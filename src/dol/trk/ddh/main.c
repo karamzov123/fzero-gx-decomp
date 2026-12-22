@@ -18,7 +18,7 @@ extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
 extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
-extern u32 EXI2_Init(u32, u32);
+extern u32 EXI2_Init(uintptr_t, uintptr_t);
 extern u32 EXI2_EnableInterrupts(void);
 extern s32 EXI2_Poll(void);
 extern s32 EXI2_ReadN(void *data, s32 size);

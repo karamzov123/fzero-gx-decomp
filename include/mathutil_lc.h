@@ -11,8 +11,8 @@ typedef struct MathutilData {
     /* 0x000 */ f32 mtxA[3][4];
     /* 0x030 */ f32 mtxB[3][4];
     /* 0x060 */ f32 unk_60[3][4];    /* a third matrix: loaded by lbl_8006DB74, stored by lbl_8006DFC4 */
-    /* 0x090 */ u32 unk_90;          /* matrix stack base (count * 0x30 bytes), set by avsystem.c */
-    /* 0x094 */ u32 unk_94;          /* matrix stack pointer, moved by the mathutil.c push/pop kernels */
+    /* 0x090 */ uintptr_t unk_90;          /* matrix stack base (count * 0x30 bytes), set by avsystem.c */
+    /* 0x094 */ uintptr_t unk_94;          /* matrix stack pointer, moved by the mathutil.c push/pop kernels */
     /* 0x098 */ u8 unk_98[0x30];
     /* 0x0C8 */ f32 unk_c8[4][4];    /* projection matrix: C_MTXPerspective / C_MTXOrtho output (sprite.c) */
     /* 0x108 */ u8 unk_108[0x8F];

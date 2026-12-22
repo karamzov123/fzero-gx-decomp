@@ -408,7 +408,7 @@ void fn_80070AC0(u32 count, s32 locked) {
     if (locked != 0) {
         lbl_801A6D00->unk_90 = alloc_blocks(count * 0x30);
     } else {
-        lbl_801A6D00->unk_90 = (u32)fn_80070CF8(count * 0x30);
+        lbl_801A6D00->unk_90 = (uintptr_t)fn_80070CF8(count * 0x30);
     }
     lbl_801A6D00->unk_94 = lbl_801A6D00->unk_90 + count * 0x30;
 }

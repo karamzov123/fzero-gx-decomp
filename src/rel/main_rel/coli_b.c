@@ -5867,7 +5867,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     u32 loc_20[3];
     struct fn_1_2A8D0_Copy12 loc_14;
     u32 loc_10;
-    u32 v1;
+    uintptr_t v1;
     u32 v3;
     int v2;
     ColiState *t4;

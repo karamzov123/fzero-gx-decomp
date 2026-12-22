@@ -75,7 +75,7 @@ typedef struct HorVer_s {
     u8 wordPerLine;
     u8 std;
     u8 wpl;
-    u32 bufAddr;
+    uintptr_t bufAddr;
     u32 tfbb;
     u32 bfbb;
     u8 xof;
@@ -188,8 +188,8 @@ static vu32 shdwChangeMode; // fzgx-allow: S2 SDK asynchronous state
 static vu64 shdwChanged; // fzgx-allow: S2 SDK asynchronous state
 static timing_s *CurrTiming;
 static u32 CurrTvMode;
-static u32 NextBufAddr;
-static u32 CurrBufAddr;
+static uintptr_t NextBufAddr;
+static uintptr_t CurrBufAddr;
 static u32 FBSet;
 
 static u16 regs[59];
@@ -632,7 +632,7 @@ static void setScalingRegs(u16 panSizeX, u16 dispSizeX, BOOL threeD) {
     }
 }
 
-static void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, VIXFBMode xfbMode, u16 dispPosY,
+static void calcFbbs(uintptr_t bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, VIXFBMode xfbMode, u16 dispPosY,
                      u32 *tfbb, u32 *bfbb) {
     u32 bytesPerLine, xoffInWords;
 
@@ -908,7 +908,7 @@ void VISetNextFrameBuffer(void *fb) {
     BOOL enabled;
 
     enabled = OSDisableInterrupts();
-    HorVer.bufAddr = (u32)fb;
+    HorVer.bufAddr = (uintptr_t)fb;
     FBSet = 1;
     setFbbRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
     OSRestoreInterrupts(enabled);

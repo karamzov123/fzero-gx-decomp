@@ -232,8 +232,8 @@ typedef struct {
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, uintptr_t, u32, ARQCallback);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern u32 OSAllocFromArenaHi(u32, u32);
-extern u32 OSAllocFromArenaLo(u32, u32);
+extern uintptr_t OSAllocFromArenaHi(u32, u32);
+extern uintptr_t OSAllocFromArenaLo(u32, u32);
 
 void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);

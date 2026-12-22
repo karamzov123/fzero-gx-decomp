@@ -522,7 +522,7 @@ extern f64 pow(f64, f64);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
 extern void spline_init(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);
-extern f32 spline_eval(f32, s32, f32 *, f32 *, f32 *);
+extern f32 spline_eval(f32, intptr_t, f32 *, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_x(s16 value);
@@ -5478,7 +5478,7 @@ u32 fn_1_F1588(void) {
 
 f32 fn_1_F1650(const u32 *value) {
     s32 i;
-    u32 bits = value[0];
+    uintptr_t bits = value[0];
     s32 sign = ((bits >> 20) & 1);
     u32 exponent = (bits >> 15) & 0x1f;
     f32 place;

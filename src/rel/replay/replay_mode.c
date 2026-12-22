@@ -74,7 +74,7 @@ extern u32 fn_1_134AD4(void);
 
 extern void fn_1_1380F0(char *);
 extern void fn_1_13ABA8(u32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_407C(void);
 extern s32 fn_1_154C84(void);
 extern u8 fn_1_154E24(void);

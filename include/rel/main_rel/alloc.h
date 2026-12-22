@@ -17,7 +17,7 @@ typedef struct {
     u16 unk_4;  // 2 loads, 5 stores
     s16 unk_6;  // 2 loads, 1 stores
     GXColor unk_8;  // 0 loads, 3 stores
-    u32 unk_C;  // 1 loads, 1 stores
+    void *unk_C;  // 1 loads, 1 stores
 } Obj_1_data_2CDC;
 extern Obj_1_data_2CDC lbl_1_data_2CDC;
 

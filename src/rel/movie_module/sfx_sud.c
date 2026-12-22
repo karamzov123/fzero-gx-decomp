@@ -2,7 +2,7 @@
 #include "sofdec/sfx.h"
 
 /* --- rel/movie_module/SFX_SUD_IsTypeC.c --- */
-extern u32 SUD_IsTypeC(u32, u32);
+extern u32 SUD_IsTypeC(uintptr_t, u32);
 
 struct fn_12_4980_Arg0 {
     u8 pad_0[0x58];

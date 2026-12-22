@@ -30,7 +30,7 @@ extern GamePad lbl_1_bss_9F8[4];
 #include "game/sound_streams.h"
 
 extern u32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, s32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_426C(u32);
 extern void fn_1_4A00(s32, u8, uintptr_t);
 extern void sound_bgm_play_new(void *, u32);

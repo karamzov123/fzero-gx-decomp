@@ -483,8 +483,8 @@ typedef struct Fn80294Entry {
 
 /* fn_1_80294 */
 typedef struct Fn80294Item {
-    u32 unk_0;
-    u32 unk_4;
+    void *unk_0;
+    void *unk_4;
 } Fn80294Item;
 
 
@@ -2202,7 +2202,7 @@ extern void *fn_1_12AC00(unsigned char *value);
 extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
 extern void fn_1_14DBCC(CarPart *);
 extern void * fn_1_14DD68(uintptr_t);
-extern u32 fn_1_14DDF4(u32);
+extern uintptr_t fn_1_14DDF4(uintptr_t);
 extern void fn_1_14E2DC(uintptr_t, s32, f32);
 extern void *fn_1_14F04(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
@@ -2225,7 +2225,7 @@ extern int fn_1_20A5C(f32 *, f32 *);
 extern s32 fn_1_210A8(Vec3 *, f32 *, s32, s32, Vec3 *);
 extern s32 fn_1_214C4(f32 *, s32, f32);
 extern void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
-extern s32 fn_1_216C0(Vec3 *, f32 *, s32);
+extern s32 fn_1_216C0(Vec3 *, f32 *, intptr_t);
 extern s32 fn_1_216F0(Vec3 *, s32, s32);
 extern s32 fn_1_224F8(Vec3 *, Vec3 *, u32 *);
 extern void fn_1_2277C(CarBody *, MachineParameterRecord *);
@@ -2251,7 +2251,7 @@ extern void *fn_1_435C(void *);
 extern void fn_1_43E8(u32);
 extern void fn_1_43F4(void);
 extern s32 fn_1_46C70();
-extern void fn_1_4FC50(u32, u32, u16, u16, u32);
+extern void fn_1_4FC50(uintptr_t, u32, u16, u16, uintptr_t);
 extern void DrawOrdSys(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
@@ -2312,7 +2312,7 @@ extern u32 fn_80007CDC(f32 *arg0);
 extern u32 fn_80007D58(f32 *arg0);
 extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
-extern void GXCopyTex(u32, u8);
+extern void GXCopyTex(uintptr_t, u8);
 extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -2326,7 +2326,7 @@ extern void fn_80072270(void *);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern u32 fn_80074A7C(uintptr_t arg0);
+extern uintptr_t fn_80074A7C(uintptr_t arg0);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
 extern uintptr_t fn_800793D4(void *, u32, u32);
@@ -2610,11 +2610,11 @@ void fn_1_9250C(void *arg0);
 void RobDispClip(void *arg0);
 void fn_1_92554(Car92554 *car, s32 arg1);
 void fn_1_933D8(CarObject *arg0, EventObject *arg1, u32 arg2);
-void fn_1_934CC(CarObject *arg0, EventObject *arg1, u32 arg2);
+void fn_1_934CC(CarObject *arg0, EventObject *arg1, uintptr_t arg2);
 void fn_1_935E4(Fn935E4Car *arg0, void *arg1, void *arg2, f32 arg3);
 void fn_1_93734(CarObject_93734 *car, void *name);
 void fn_1_943F8(CarObject *car, void *name, f32 blend);
-s32 fn_1_950E8(struct Fn1950E8Data *data);
+intptr_t fn_1_950E8(struct Fn1950E8Data *data);
 s32 fn_1_95120(struct Fn195120Owner *owner);
 void fn_1_95158(struct Fn195158Car *car);
 void fn_1_95210(void *arg0);
@@ -3222,7 +3222,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
             if ((s16)part == 1) {
                 model = fn_1_14DD68((uintptr_t)car->unk_3A0);
             } else if ((s16)part == 2) {
-                model = (void *)fn_1_14DDF4((u32)car->unk_3A0);
+                model = (void *)fn_1_14DDF4((uintptr_t)car->unk_3A0);
             }
             lbl_8006E0A4(model);
         }
@@ -4931,7 +4931,7 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
         lbl_1_bss_6D858 = 0;
     }
     if (lbl_1_bss_6D85C.unk_4 == 0) {
-        lbl_1_bss_6D85C.unk_0 = (u32)fn_1_12ADA0((const char *)(data + 0x13d0), (void *)(lbl_1_bss_6D85C.unk_4 = (u32)fn_1_12AC00(data + 0x13bc)));
+        lbl_1_bss_6D85C.unk_0 = fn_1_12ADA0((const char *)(data + 0x13d0), (void *)(lbl_1_bss_6D85C.unk_4 = fn_1_12AC00(data + 0x13bc)));
     }
     if (count > 30)
         count = 30;

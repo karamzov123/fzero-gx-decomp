@@ -9,7 +9,7 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 
 extern s32 fn_1_3F8C(const char *, void *, uintptr_t, u32);
 extern void fn_1_426C(u32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_AA6D8(s32, u8, void *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
@@ -30,12 +30,12 @@ typedef struct {
     u8 pad_1[3];
     u32 unk_4;
     void *unk_8;
-    u32 unk_C;
+    void *unk_C;
     u8 pad_10[0x14];
 } MemcardRequest;
 
 typedef struct {
-    u32 unk_0;
+    void *unk_0;
     u8 pad_4[0x40];
 } CustomMemcardAsync;
 
@@ -212,7 +212,7 @@ void fn_1_131194(void) {
         fn_80008BEC(&request, 0, 0x24);
         request.unk_4 = 0;
         request.unk_0 = 3;
-        request.unk_C = (u32)s_cm_work_buf;
+        request.unk_C = s_cm_work_buf;
         request.unk_8 = s_cm_date_str;
         sprintf(s_cm_date_str, "%02d/%02d/%02d %02d:%02d", cal.year % 100, cal.mon + 1, cal.mday, cal.hour, cal.min);
         fn_1_AA6D8(0, s_cm_slot, &request);
@@ -259,7 +259,7 @@ void fn_1_131390(void) {
         fn_80008BEC(&request, 0, 0x24);
         request.unk_4 = 0x104;
         request.unk_0 = 3;
-        request.unk_C = (u32)s_cm_work_buf;
+        request.unk_C = s_cm_work_buf;
         request.unk_8 = 0;
         fn_1_AA6D8(2, s_cm_slot, &request);
         lbl_1_bss_8CA44 = 5;
@@ -301,7 +301,7 @@ void fn_1_131558(void) {
         fn_80008BEC(s_cm_entries, 0, 0x1800);
         fn_80008BEC(&request, 0, 0x24);
         request.unk_0 = 3;
-        request.unk_C = (u32)s_cm_entries;
+        request.unk_C = s_cm_entries;
         fn_1_AA6D8(4, s_cm_slot, &request);
         lbl_1_bss_8CA44 = 7;
     }
@@ -353,7 +353,7 @@ static void custom_memcard_set_loaded(u8 loaded) {
 void fn_1_1317C4(void) {
     MemcardRequest request;
 
-    lbl_1_bss_8E384.unk_0 = (u32)fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
+    lbl_1_bss_8E384.unk_0 = fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
     fn_80008BEC(&request, 0, 0x24);
     request.unk_4 = 4;

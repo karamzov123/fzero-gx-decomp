@@ -115,7 +115,7 @@ s32 cmd_code_match(u32 *commands) {
     history_end += 0x20;
     history_index = 0;
     for (command_index = 0; command_index < command_count; command_index++) {
-        u32 command = commands[(u16)(command_count - command_index - 1)];
+        uintptr_t command = commands[(u16)(command_count - command_index - 1)];
         /* Buttons occupy bits 4..19, below the command-type byte. */
         u16 buttons = (command >> 4);
         u16 recorded = history[(u16)((history_end - history_index) % 32)];

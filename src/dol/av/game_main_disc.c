@@ -103,7 +103,7 @@ extern void fn_8006FD1C(void);
 extern s32 OSGetResetSwitchState(void);
 extern void PADRead(void *);
 extern void fn_8006B470(void *);
-extern u32 fn_8006FFCC(u32);
+extern uintptr_t fn_8006FFCC(u32);
 extern void OSResetSystem(int, u32, int);
 s32 fn_80006334(u8 *arg0);
 void fn_8000659C(void);

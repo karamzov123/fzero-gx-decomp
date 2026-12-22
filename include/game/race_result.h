@@ -16,7 +16,7 @@ typedef struct RaceResultEntry {
 } RaceResultEntry;
 
 typedef struct GamePlayer {
-    u32 unk_0;
+    void *unk_0;
     u16 unk_4;
     u16 unk_6;       /* 0x06: sum of unk_13 */
     u8 rank;         /* 0x08: from 0 */

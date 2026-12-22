@@ -774,7 +774,7 @@ extern void SFMPVF_StbyFrm(void *);
 extern void MPV_GetDecodeCounts(void *, void *, void *);
 extern void SFPLY_AddDecPic(void *, int count, int picture_type);
 extern int UTY_CmpTime(int a, int b, int c, int d);
-extern s32 MPV_CheckEmptyMacroblocks(s32 arg0, s32 length, s32 count);
+extern s32 MPV_CheckEmptyMacroblocks(intptr_t arg0, intptr_t length, s32 count);
 extern void SFTIM_UpdateItime(void *, int);
 extern int SFTIM_GetNextItime(void *, int);
 extern int MPV_GetLinkFlags(void *movie, void *out_a, void *out_b);
@@ -807,7 +807,7 @@ extern int SFBUF_GetTermFlg(void *, s32 buffer);
 extern void SFMPVF_TermDec(void *);
 extern int SFBUF_RingGetRead(void *, int, void *);
 extern int MPV_SkipToFrame(void *, void *);
-extern void SFPLY_AddSkipPic(void *, s32 count, s32 picture_type);
+extern void SFPLY_AddSkipPic(void *, s32 count, intptr_t picture_type);
 extern void SFBUF_RingAddRead(void *, s32 buffer, s32 size);
 extern int fn_12_29524(fn_12_29524_SfdBufferTransfer *, int, const unsigned char *);
 extern char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask);
@@ -826,7 +826,7 @@ extern void SFBUF_SetTermFlg(void *base, int index, int value);
 extern int fn_12_29FF8();
 extern void MPV_Finish(void);
 extern s32 MPV_Init(s32 id, void *buf);
-extern u32 SFMPVF_IsNextFrmReady(u32);
+extern u32 SFMPVF_IsNextFrmReady(uintptr_t);
 
 extern void (*const lbl_12_rodata_BD8[14])(void);
 

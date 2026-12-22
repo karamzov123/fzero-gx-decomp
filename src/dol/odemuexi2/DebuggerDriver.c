@@ -150,7 +150,7 @@ u32 DBQueryData(void) {
 }
 
 extern u32 __OSMaskInterrupts(u32);
-extern u32 __OSSetInterruptHandler(u32, uintptr_t);
+extern uintptr_t __OSSetInterruptHandler(u32, uintptr_t);
 extern u32 __OSUnmaskInterrupts(u32);
 void DBGHandler(s32 arg0, void *arg1);
 void MWCallback(void);

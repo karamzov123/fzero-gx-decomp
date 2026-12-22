@@ -849,8 +849,8 @@ typedef struct {
 
 /* fn_1_10D2F0 */
 typedef struct {
-    u32 a;
-    u32 b;
+    void *a;
+    void *b;
     f32 d;
 } Link_10D2F0;
 
@@ -4930,20 +4930,20 @@ void fn_1_10D2F0(Ctx *arg0) {
 
     q = arg0->unk_18 >> 2;
     arg0->unk_1C = q * 3 + (q - 1) * 4;
-    arg0->unk_28 = (Link_10D2F0 *)fn_1_4630(__OSCurrHeap, arg0->unk_1C * 12, "accessory.c", 0xDF0);
+    arg0->unk_28 = (Link_10D2F0 *)fn_1_4630(__OSCurrHeap, arg0->unk_1C * sizeof(Link_10D2F0), "accessory.c", 0xDF0);
 
     pairs = 0;
     for (i = 0, p = arg0->unk_24; i < arg0->unk_18 - 1; i++, p++) {
         if (p->unk_1 == (*((p) + (1))).unk_1) {
-            (*((arg0->unk_28) + pairs)).a = (u32)p;
-            (*((arg0->unk_28) + pairs)).b = (u32)(p + 1);
+            (*((arg0->unk_28) + pairs)).a = p;
+            (*((arg0->unk_28) + pairs)).b = (p + 1);
             (*((arg0->unk_28) + pairs)).d = fn_1_1289BC((void *)p, (void *)(p + 1));
             pairs++;
         }
     }
     for (i = 0, p = arg0->unk_24; i < arg0->unk_18 - q; i++, p++) {
-        (*((arg0->unk_28) + pairs)).a = (u32)p;
-        (*((arg0->unk_28) + pairs)).b = (u32)(p + q);
+        (*((arg0->unk_28) + pairs)).a = p;
+        (*((arg0->unk_28) + pairs)).b = (p + q);
         (*((arg0->unk_28) + pairs)).d = fn_1_1289BC((void *)p, (void *)(p + q));
         pairs++;
     }

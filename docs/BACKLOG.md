@@ -33,14 +33,17 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-21): 944 integer-to-pointer casts,
-    451 pointer-to-integer casts, 409 implicit 64-to-32-bit narrowings** (before the first `host64.py --apply`: 1,765, 1,342
-    and 266). This is the real size of the item: the `ptr_to_int` pattern (**53**) sees only a few spellings in REL code, and
-    the host C11 check is syntax only. 579 variables, parameters, globals and results that provably receive an address are
-    now `uintptr_t`/`intptr_t` in every declaration. What is left needs types, not widening: 120 struct fields that hold
-    pointers in `u32` (`host64.py --list` ranks them: `DBCommTable`, sel_b.c `Obj`, the three name_entry `Target`s, `SndSeq`,
-    `SndMix`, `Link_10D2F0`, `CarBody.unk_484`, `CardMgr`), 40 address-taken or callback interfaces, and locals loaded from
-    those fields. Largest files: memcard.c, car.c, adx_tsvr.c, OSLink.c, sel_b.c, background.c.
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-21): 851 integer-to-pointer casts,
+    391 pointer-to-integer casts, 450 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+    real size of the item: the `ptr_to_int` pattern (**53**) sees only a few spellings in REL code, and the host C11 check is
+    syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
+    in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
+    once reviewed in `state/host64_fields.txt`. Left: fields in private views laid over smaller variables, the sound
+    driver's byte-walked `SndState`, `sel_b.c`'s `Obj`, title task handlers (`OpTask`, `ScreenTask`), 26 address-taken or
+    callback interfaces, and locals loaded from those fields (`host64.py --list`).
+  - **Host stand-ins that do nothing:** 166 of the 173 C fallbacks beside `asm` functions have an empty body. The OS, TRK and
+    PPCArch ones belong to the layer a port replaces; `av/mathutil.c` (51), `av/mathutil_vec.c` (2), `av/avdisp.c` (5), the
+    AXFX and THP kernels do not, and the game cannot run on a host without them.
   - `unk_views`: **22** (18 in `src/rel/main_rel/effect_car.c` where retail `fn_1_6E62C` emits `lwz`/`stw` before `lfs`, 3 in `src/rel/main_rel/coli_b.c` `unk_4A0..4A8` where `car.c:fn_1_867CC` switches `lwz` to `lfs`, and 1 in `src/rel/main_rel/memcard.c` `fn_1_B40C0`).
 - **R6 (Natural C, no devices)**: `devices: 46`, `lost_code: 39`, `pragma_setters: 17` (all audited on shipped MWCC compilers).
 - **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).

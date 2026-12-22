@@ -405,7 +405,7 @@ extern void fn_1_12A2C4(u32 value);
 extern void fn_1_A7B5C(A7B5C_Obj *obj, A7B5C_Src *src, s8 kind, s8 type, fn_1_A7B5C_Vec3 *pos);
 extern u32 lbl_8006D91C(u32);
 extern u32 lbl_8006D998(u32);
-extern u32 fn_80077A18(void);
+extern uintptr_t fn_80077A18(void);
 extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh);

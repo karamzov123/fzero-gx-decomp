@@ -12,7 +12,7 @@
 #undef live_camera
 
 extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
-extern u32 fn_1_435C(uintptr_t value);
+extern uintptr_t fn_1_435C(uintptr_t value);
 extern void fn_1_426C(s16 value);
 u32 lbl_1_bss_F60[2];
 extern uintptr_t fn_800793D4(void *dst, u32 value, u32 size);
@@ -35,7 +35,7 @@ extern void *fn_80009830(int heap, s32 size, const char *file, int line);
 extern void fn_1_481E8(int arg0);
 extern u32 fn_1_566DC(void);
 extern u32 fn_80077848(void);
-extern u32 fn_8007785C(u32 count, s32 useArena);
+extern uintptr_t fn_8007785C(u32 count, s32 useArena);
 extern uintptr_t lbl_801A6CF8;
 extern uintptr_t lbl_801A6CFC;
 
@@ -265,7 +265,7 @@ void fn_1_4A00(s32 enabled, u8 mode, void *value) {
     lbl_1_data_2CDC.unk_1 = 0;
     lbl_1_data_2CDC.unk_2 = 1;
     lbl_1_data_2CDC.unk_0 = mode;
-    lbl_1_data_2CDC.unk_C = (u32)value;
+    lbl_1_data_2CDC.unk_C = value;
     allocated = (void *)fn_1_435C((uintptr_t)value);
     data->unk_6 = fn_1_3F8C(lbl_1_data_2CEC, (void (*)(void))fn_1_4E60, &lbl_1_data_2CDC, 0);
     fn_1_4010(data->unk_6, fn_1_4DE0);
@@ -274,7 +274,7 @@ void fn_1_4A00(s32 enabled, u8 mode, void *value) {
 
 void fn_1_4BB0(void) {
     if (lbl_1_data_2CDC.unk_3 & 1) {
-        u32 value = fn_1_435C(lbl_1_data_2CDC.unk_C);
+        uintptr_t value = fn_1_435C((uintptr_t)lbl_1_data_2CDC.unk_C);
         fn_1_426C(lbl_1_data_2CDC.unk_6);
         fn_1_435C(value);
     }

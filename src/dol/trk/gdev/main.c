@@ -24,7 +24,7 @@ extern s32 DBWrite(void *, s32);
 extern s32 DBRead(void *buf, u32 count);
 extern s32 DBQueryData(void);
 extern u32 DBInitInterrupts(void);
-extern u32 DBInitComm(u32, u32);
+extern u32 DBInitComm(uintptr_t, u32);
 
 s32 lbl_801A6E10 __attribute__((aligned(16)));
 extern u8 lbl_801A5E78[0x500];

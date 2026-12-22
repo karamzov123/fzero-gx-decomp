@@ -1,0 +1,39 @@
+# Struct fields reviewed as addresses in run-time objects, read by tools/consolidate/host64.py: `Struct.field [uintptr_t]`.
+# They become `void *` (or uintptr_t where the code does arithmetic on the field). Leave out private views laid over a
+# smaller variable, structs walked by byte offset, CPU contexts and file layouts: growing those breaks a host.
+GamePlayer.unk_0
+MathutilData.unk_90 uintptr_t
+MathutilData.unk_94 uintptr_t
+Obj_1_data_2CDC.unk_C
+Obj_1_data_2A7E0.unk_2C
+Obj_1_data_2A7E0.unk_34
+Obj_1_data_2A7E0_At3C.unk_18AC
+Obj_1_data_2A7E0_At3C.unk_1C58
+Obj_1_data_2A7E0_At3C.unk_1C5C
+Obj_1_data_2A7E0_At3C.unk_BD8
+SfdLibraryWork.retained_adxt
+DBCommTable.close
+DBCommTable.initialize
+DBCommTable.initialize_interrupts
+DBCommTable.open
+DBCommTable.peek
+DBCommTable.post_stop
+DBCommTable.pre_continue
+DBCommTable.read
+DBCommTable.shutdown
+DBCommTable.write
+Link_10D2F0.a
+Link_10D2F0.b
+Fn1DABB4_Entry.unk_0
+BgWinStrings.unk_0
+Fn80294Item.unk_0
+Fn80294Item.unk_4
+CustomMemcardAsync.unk_0
+RepMemcardReplay.unk_8
+Obj_4_bss_5680_Target.unk_3C
+Obj_10_bss_55CD8_Target.unk_3C
+HorVer_s.bufAddr uintptr_t
+Obj_1_bss_85250.unk_C
+MemcardRequest.unk_C
+RepMemcardText.unk_C
+fn_10_5230_Desc.unk_C

@@ -113,13 +113,13 @@ const ASMTemplate lbl_80095B80 = {0x60000000, 0x60000000, 0x60000000, 0x60000000
 
 extern void TRKConstructEvent(TRKEvent *, NubEventType);
 extern DSError TRKPostEvent(TRKEvent *);
-extern u32 HandleOpenFileSupportRequest(u32, u32, u32, s32 *);
-extern s32 HandleCloseFileSupportRequest(u32, s32 *);
+extern u32 HandleOpenFileSupportRequest(uintptr_t, u32, uintptr_t, s32 *);
+extern s32 HandleCloseFileSupportRequest(uintptr_t, s32 *);
 extern u32 HandlePositionFileSupportRequest(u32, s32 *, u32, s32 *);
-extern u32 TRKSuppAccessFile(u32, u32, u32 *, s32 *, u32, u32);
+extern u32 TRKSuppAccessFile(u32, uintptr_t, u32 *, s32 *, u32, u32);
 extern void TRK_flush_cache(uintptr_t, u32);
 extern u32 MWTRACE(u32, ...);
-extern void TRKAppendBuffer_ui8(u32, void *, u32);
+extern void TRKAppendBuffer_ui8(uintptr_t, void *, u32);
 extern s32 TRKDoNotifyStopped(s32);
 extern int TRKAppendBuffer1_ui64(TRKBuffer *, u64);
 extern int TRKReadBuffer1_ui64(TRKBuffer *, u64 *);

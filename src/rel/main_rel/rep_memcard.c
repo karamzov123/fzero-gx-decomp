@@ -11,7 +11,7 @@ typedef struct {
     u32 unk_0;
     u8 unk_4;
     u8 pad_5[0x3];
-    u32 unk_8;
+    void *unk_8;
     u32 unk_C;
     u32 unk_10;
     s8 unk_14;
@@ -23,7 +23,7 @@ typedef struct {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
-    u32 unk_C;
+    void *unk_C;
     u8 *unk_10;
     u32 unk_14;
     u32 unk_18;
@@ -181,7 +181,7 @@ void fn_1_154930(void) {
 
 // Copy the tow state into the active settings and advance the tow mode.
 void fn_1_1549B8(void) {
-    lbl_1_bss_8EDA4.unk_8 = (u32)lbl_1_bss_8ED90;
+    lbl_1_bss_8EDA4.unk_8 = lbl_1_bss_8ED90;
     lbl_1_bss_8EDA4.unk_C = lbl_1_bss_8ED94;
     lbl_1_bss_8EDA4.unk_10 = 5;
     fn_1_C0510(&lbl_1_bss_8EDA4, lbl_1_bss_8ED94, (uintptr_t)lbl_1_bss_8ED90);
@@ -310,7 +310,7 @@ void fn_1_154E4C(void) {
 
 void fn_1_154ED0(RepMemcardSource *src) {
     fn_1_154F1C();
-    lbl_1_bss_8EDF0.unk_C = (u32)src;
+    lbl_1_bss_8EDF0.unk_C = src;
     lbl_1_bss_8EDF0.unk_10 = src->unk_134;
     lbl_1_bss_8EDF0.unk_0 = 0;
     lbl_1_bss_8EDF0.unk_4 = 0;

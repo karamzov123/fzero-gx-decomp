@@ -1593,7 +1593,7 @@ typedef struct Fn41488Data {
 
 extern void ADXT_Pause(void *, s32);
 extern void ADXT_Stop(void *);
-extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, uintptr_t arg4, uintptr_t arg5, u32 arg6, u32 arg7);
+extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, uintptr_t arg4, uintptr_t arg5, u32 arg6, uintptr_t arg7);
 extern u32 GXGetTexBufferSize(u32, u32, u32, u32, u32);
 extern s16 camera_get_entry_field_0x2(u32 index);
 extern s32 camera_get_flags(void);
@@ -1679,8 +1679,8 @@ extern void fn_1_426C(u32);
 extern void fn_1_4310(u32 arg0);
 extern void fn_1_4324(u32);
 extern u32 fn_1_4338(void);
-extern u32 fn_1_434C(void);
-extern u32 fn_1_435C(uintptr_t value);
+extern uintptr_t fn_1_434C(void);
+extern uintptr_t fn_1_435C(uintptr_t value);
 extern void fn_1_43E8(u32);
 extern void fn_1_43F4(void);
 extern u32 fn_1_44A4(void);
@@ -1712,7 +1712,7 @@ extern void fn_1_50A90(void *, u32, u32, u32, u32);
 extern void fn_1_5124(uintptr_t, uintptr_t);
 extern void fn_1_5370(u32 arg0, u32 arg1);
 extern void DrawOrdSys(void);
-extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
+extern void fn_1_55A84(void (*callback)(void), void *arg0, intptr_t arg1, intptr_t arg2);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32 index, void *mtx);
@@ -1883,7 +1883,7 @@ extern u8 fn_1_F45B4(void);
 extern void RumbleInit(void);
 extern void RumbleMain(void);
 extern void RumbleEnd(void);
-extern void RumbleSetIfEnabled(s32, s32, s32);
+extern void RumbleSetIfEnabled(s32, intptr_t, intptr_t);
 extern void RumbleStopAll(void);
 extern void GameCalcLight(void *);
 extern void CarCalcLight(void *);
@@ -3753,7 +3753,7 @@ s32 lbl_1_bss_25BA0 = 0;
 s32 lbl_1_bss_25BA4 = 0;
 
 static void game_start_gameover_event(void) {
-    u32 old;
+    uintptr_t old;
 
     lbl_1_bss_25BA4 = 1;
     old = fn_1_435C(lbl_1_bss_5100);
@@ -4541,7 +4541,7 @@ s32 lbl_1_bss_25E94 = 0;
 /* The replay work release that setting_gap, next_stage_gap and GameRestart_gap share (retail holds one inlined copy in each). */
 static inline void game_replay_release(void)
 {
-    u32 heap;
+    uintptr_t heap;
 
     heap = fn_1_434C();
     if ((lbl_1_bss_3C30.unk_0 & 0x00800000) && lbl_1_bss_7EFD8.task != 0) {
@@ -4634,7 +4634,7 @@ void setting_gap(void)
 
 static void game_goto_setting(void)
 {
-    s32 heap;
+    intptr_t heap;
     struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
@@ -4731,7 +4731,7 @@ static inline void fn_1_3B7D4_copy(Obj3C30 *gs)
 
 static void game_goto_next_stage(void)
 {
-    s32 heap;
+    intptr_t heap;
     struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
@@ -4833,7 +4833,7 @@ void GameRestart_gap(s32 arg)
 
 static void game_restart(s32 mode)
 {
-    s32 heap;
+    intptr_t heap;
     struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
@@ -4941,7 +4941,7 @@ void fn_1_3181C(void)
     OSSetCurrentHeap(heap);
     for (i = 0; i < lbl_1_bss_3C30.unk_9; i++) {
         pl = &lbl_1_bss_3C30.unk_D4[i];
-        pl->unk_0 = (u32)res[i].unk_3C;
+        pl->unk_0 = res[i].unk_3C;
         t = res[i].unk_475;
         if (t != -1) {
             lbl_1_bss_262FC[t] = res[i].unk_474;
@@ -9827,7 +9827,7 @@ u32 fn_1_3FCF8(void) {
 /* fzgx:begin fn_1_3FDA8 */
 void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1) {
     s32 condition;
-    u32 value;
+    uintptr_t value;
 
     if (lbl_1_bss_5138.tickets != 0) {
         lbl_1_bss_5138.page = 0;

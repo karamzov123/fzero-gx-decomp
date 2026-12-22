@@ -78,7 +78,7 @@ extern void window_load(void);
 extern void fn_1_A8F40(s32);
 extern void fn_1_A5DEC(void);
 extern void mode_init(void);
-extern void ord_tbl_init_buffer(u32, u32);
+extern void ord_tbl_init_buffer(uintptr_t, u32);
 extern void ord_tbl_init(void *, u32, f32, f32, f32);
 extern void fn_1_55118(void);
 extern void fn_80074CF4(f32, f32, f32);

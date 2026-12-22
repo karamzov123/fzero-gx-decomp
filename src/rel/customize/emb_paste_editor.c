@@ -201,7 +201,7 @@ extern void fn_3_131C(s32, const char *);
 extern void fn_3_14C4(void *);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_FDFF4(void);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_426C(u32);
 extern void sound_bgm_play_new(void *, u32);
 extern s32 fn_1_3F8C(void *, void (*)(void), uintptr_t, u32);

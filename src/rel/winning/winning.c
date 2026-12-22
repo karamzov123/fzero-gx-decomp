@@ -188,7 +188,7 @@ extern u8 lbl_1_bss_25E98;
 
 extern void fn_1_3CF0(uintptr_t, u32);
 extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);

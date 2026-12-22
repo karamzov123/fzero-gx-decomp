@@ -51,7 +51,7 @@ extern void fn_1_DA3A0(void *state);
 extern void fn_1_E87FC(void);
 #include "game/game_main.h"
 extern void fn_1_4404(void);
-extern void fn_1_DA6A8(void *, u32);
+extern void fn_1_DA6A8(void *, uintptr_t);
 extern void fn_1_446C(void);
 extern void fn_1_76BF8(void);
 
@@ -68,11 +68,11 @@ void fn_1_D720C(void) {
 
 extern void fn_1_D79E4(void *);
 extern u8 fn_1_5300(void);
-extern void fn_1_77B80(u32);
+extern void fn_1_77B80(uintptr_t);
 extern void fn_1_76BF8(void);
 
 extern void fn_1_4404(void);
-extern void fn_1_DA6A8(void *, u32);
+extern void fn_1_DA6A8(void *, uintptr_t);
 extern void fn_1_D9224();
 extern void fn_1_446C(void);
 extern void fn_1_D9D8C();
@@ -101,12 +101,12 @@ void fn_1_D7274(void) {
     fn_1_4404();
 
     if (lbl_1_bss_7AD78[0].unk_14 != 0) {
-        fn_1_DA6A8(&lbl_1_bss_7AD78[0], obj->unk_1C58);
+        fn_1_DA6A8(&lbl_1_bss_7AD78[0], (uintptr_t)obj->unk_1C58);
         fn_80008BEC(&lbl_1_bss_7AD78[0], 0, 0x20);
     }
 
     if (lbl_1_bss_7AD78[1].unk_14 != 0) {
-        fn_1_DA6A8(&lbl_1_bss_7AD78[1], obj->unk_1C5C);
+        fn_1_DA6A8(&lbl_1_bss_7AD78[1], (uintptr_t)obj->unk_1C5C);
         fn_80008BEC(&lbl_1_bss_7AD78[1], 0, 0x20);
     }
 
@@ -444,13 +444,13 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 	return (value * scale);
 }
 
-static inline u32 fn_1_D7C44_array_read(s32 index, u32 *array) { return array[index]; }
+static inline uintptr_t fn_1_D7C44_array_read(s32 index, u32 *array) { return array[index]; }
 void fn_1_D7C44(LigEvt *arg0) {
 	BackgroundQuad obj;
 	u32 stackbuf[3];
 	LigSrc *src;
 	u32 *unk;
-	u32 handle;
+	uintptr_t handle;
 
 	src = arg0->unk_8;
 	unk = (u32 *)lbl_1_bss_38458->entries[EFFECT_MODEL_46].model;
@@ -984,12 +984,12 @@ u32 fn_1_D8F4C(s32 index, FnInput *input) {
         break;
     case 2:
         if (state->unk_1C58 == 0) {
-            state->unk_1C58 = (u32)data;
+            state->unk_1C58 = data;
         }
         break;
     case 3:
         if (state->unk_1C5C == 0) {
-            state->unk_1C5C = (u32)data;
+            state->unk_1C5C = data;
         }
         break;
     }
@@ -1538,7 +1538,7 @@ void fn_1_DA3A0(void *arg0) {
 
 
 struct FzgxCopy_12 { u32 words[3]; };
-void fn_1_DA6A8(void *arg0, u32 arg1) {
+void fn_1_DA6A8(void *arg0, uintptr_t arg1) {
     Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
     s32 temp_r5;
     intptr_t var_r3;

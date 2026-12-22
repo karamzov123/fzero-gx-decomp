@@ -775,7 +775,7 @@ extern u16 fn_1_486C4(u32 value);
 extern void fn_1_49514(u32 *value);
 extern Sprite *fn_1_4DF60(void);
 extern int fn_1_4F734(FontDrawPacket *);
-extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, u32);
+extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, uintptr_t);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
 extern void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
 extern void fn_1_51914(const FontDrawPacket *);
@@ -806,7 +806,7 @@ extern EnemyCtrlFace *fn_1_D2D24(s32);
 /* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern s32 fn_1_D2D38(void);
 extern u8 fn_1_D2D48(void);
-extern EnemyCtrlFace *fn_1_D2D58(s32);
+extern EnemyCtrlFace *fn_1_D2D58(intptr_t);
 extern s16 fn_1_E5430(s16 index);
 extern s16 fn_1_E5568(s16 id);
 extern int fn_1_EB0B0(void);

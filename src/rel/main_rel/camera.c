@@ -86,7 +86,7 @@ extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
 extern void bg_for_init_camera(void *);
-extern u32 fn_1_435C(uintptr_t value);
+extern uintptr_t fn_1_435C(uintptr_t value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void FixCameraExec(void);
 extern void frustum_save(void);
@@ -111,7 +111,7 @@ extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
-extern u8 fn_1_A3D5C(u32, s8 *, s8 *, u8 *);
+extern u8 fn_1_A3D5C(uintptr_t, s8 *, s8 *, u8 *);
 extern void fn_1_A4268(u32, u32, u8, u8);
 extern void fn_1_A3654(u32, u32);
 
@@ -212,8 +212,8 @@ u8 fn_1_5348(void) {
 }
 
 extern void fn_1_426C(s16);
-extern u32 fn_1_435C(uintptr_t);
-extern u32 fn_1_434C(void);
+extern uintptr_t fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_434C(void);
 extern void fn_1_8298(s8);
 extern void fn_1_847C(s8);
 extern void fn_1_857C(s8);
@@ -261,7 +261,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
     s8 old;
     u32 num = 0;
     u32 flag = 0;
-    u32 t;
+    uintptr_t t;
     Item *item;
     u32 kind;
     f32 f;
@@ -795,7 +795,7 @@ void fn_1_5948(u32 arg0) {
     fn_1_727C();
 }
 
-extern u32 fn_1_435C(uintptr_t value);
+extern uintptr_t fn_1_435C(uintptr_t value);
 extern void fn_1_426C(s16 value);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);

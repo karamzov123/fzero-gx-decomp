@@ -300,7 +300,7 @@ extern u16 fn_1_A5DB0(void);
 extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
 extern void fn_1_7880C(void);
 extern void fn_1_788B0();
-extern u32 GXCopyTex(u32, u32);
+extern u32 GXCopyTex(uintptr_t, u32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_76DC0(s32);

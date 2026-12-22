@@ -118,7 +118,7 @@ typedef u32 (*fn_80070E1C_Fn4)(u32, u32, u32, u32);
 typedef u32 (*fn_80070E1C_Fn5)(u32);
 typedef u32 (*fn_80070E1C_Fn6)(u32);
 
-extern u32 fn_80078F0C(u32, u32, u32, uintptr_t);
+extern uintptr_t fn_80078F0C(uintptr_t, uintptr_t, uintptr_t, uintptr_t);
 
 u32 fn_80070E1C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 alloc;

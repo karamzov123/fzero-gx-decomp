@@ -131,7 +131,7 @@ extern void fn_1_466B0(s32 arg0, s32 arg1);
 
 extern void fn_1_105744(void);
 extern s32 fn_1_106DB4(u32 arg0, u32 arg1);
-extern void fn_1_9D0EC(u32, u32, void *, void *);
+extern void fn_1_9D0EC(uintptr_t, u32, void *, void *);
 extern void fn_1_103AA8(void);
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
@@ -452,7 +452,7 @@ typedef struct {
 
 
 extern s32 project_z_to_depth24(f32);
-extern u32 project_points_to_screen(u32, uintptr_t, u32);
+extern u32 project_points_to_screen(u32, uintptr_t, uintptr_t);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -685,7 +685,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
 // Initializes the background-common state and its update callback.
 void fn_1_103AA8(void) {
     lbl_1_bss_85290 = 0.0f;
-    lbl_1_data_2A7E0.unk_34 = (u32)fn_1_103B00;
+    lbl_1_data_2A7E0.unk_34 = fn_1_103B00;
 }
 
 void fn_1_103AD4(void) {
@@ -906,7 +906,7 @@ void fn_1_103F58(void *arg0) {
 
 
 extern s32 project_z_to_depth24(f32);
-extern u32 project_points_to_screen(u32, uintptr_t, u32);
+extern u32 project_points_to_screen(u32, uintptr_t, uintptr_t);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -2044,7 +2044,7 @@ extern s32 fn_1_467F4(void);
 extern void fn_1_451E4(void);
 extern void reset_exec(void);
 extern u32 fn_1_46C70(char *);
-extern u32 fn_1_45B68(void *);
+extern uintptr_t fn_1_45B68(void *);
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 

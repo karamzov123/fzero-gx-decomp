@@ -39,7 +39,7 @@ typedef struct LSCObject {
 } LSCObject;
 
 /* read through a volatile lvalue so the access is not optimised away */
-extern volatile u32 lbl_800922C0[];
+extern volatile uintptr_t lbl_800922C0[];
 extern s32 lbl_8018AE14[];
 
 extern void LSC_LockCrs(void *);

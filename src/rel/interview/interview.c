@@ -94731,7 +94731,7 @@ extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
 extern void fn_1_81164(fn_17_49DC_Model *, s32, s16);
-extern u32 fn_1_7F254(MachineRecord *, s32);
+extern uintptr_t fn_1_7F254(MachineRecord *, s32);
 extern void fn_1_FD844(MachineRecord *, fn_17_49DC_Projector *);
 
 static inline s32 fn_17_49DC_lod(u8 flags) {

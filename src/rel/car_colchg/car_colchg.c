@@ -86,7 +86,7 @@ extern void light_init_buf(uintptr_t);
 extern void fn_1_3CF0(uintptr_t, u32);
 extern void fn_1_5124(uintptr_t, uintptr_t);
 extern u16 fn_1_3F8C(const char *, void (*)(void), uintptr_t, s32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_426C(s16);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_407C(void);

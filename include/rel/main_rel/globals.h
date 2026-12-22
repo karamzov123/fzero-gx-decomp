@@ -170,10 +170,10 @@ typedef struct {
     u32 unk_1584;  // 1 loads, 1 stores
     u32 unk_1588;  // 0 loads, 1 stores
     u8 pad_158C[0x320];
-    u32 unk_18AC;  // 0 loads, 1 stores
+    void *unk_18AC;  // 0 loads, 1 stores
     u8 pad_18B0[0x3A8];
-    u32 unk_1C58;  // 7 loads, 2 stores
-    u32 unk_1C5C;  // 7 loads, 2 stores
+    void *unk_1C58;  // 7 loads, 2 stores
+    void *unk_1C5C;  // 7 loads, 2 stores
     u8 pad_1C60[0x5FC];
     u32 unk_225C;  // 0 loads, 1 stores
     u32 unk_2260;  // 0 loads, 1 stores
@@ -201,7 +201,7 @@ typedef struct {
     f32 unk_1C[4];  // 6 loads, 0 stores
     u32 unk_2C;  // 0 loads, 3 stores
     u32 unk_30;  // 0 loads, 0 stores
-    u32 unk_34;  // 0 loads, 1 stores
+    void *unk_34;  // 0 loads, 1 stores
     u32 unk_38;  // 1 loads, 0 stores
     Obj_1_data_2A7E0_At3C *unk_3C;  // 75 loads, 0 stores
     u32 unk_40;  // 0 loads, 0 stores

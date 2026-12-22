@@ -2438,7 +2438,7 @@ void fn_1_25870(Fn_1_25870 *self);
 s32 fn_1_25A14(fn_1_25A14_Machine *m);
 void fn_1_266A8(CollisionObject *obj);
 f32 fn_1_26F34(uintptr_t arg0, f32 arg1, f32 arg2, f32 arg3);
-f32 fn_1_278B8(u32 arg0, void *arg1, f32 arg2);
+f32 fn_1_278B8(uintptr_t arg0, void *arg1, f32 arg2);
 void fn_1_27DE4(CollisionObject_278B8 *obj);
 s32 fn_1_27E34(Object *arg0);
 void fn_1_28184(Racer28184 *r);
@@ -2470,7 +2470,7 @@ void fn_1_2B684(Fn2B684Obj *obj);
 void fn_1_2BA48(St *p);
 void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold);
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src);
-s32 fn_1_2BF8C(u32 arg0, f32 arg1);
+s32 fn_1_2BF8C(uintptr_t arg0, f32 arg1);
 uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
 
 /* ---- coli.c file-scope data */

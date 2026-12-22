@@ -183,7 +183,7 @@ extern s16 lbl_10_data_456;
 extern u32 lbl_10_bss_55668;
 
 // lbl_10_data_578: .data size 0x4, 2 refs from sel.c
-extern u32 lbl_10_data_578;
+extern uintptr_t lbl_10_data_578;
 
 // lbl_10_data_7B0: .data size 0x3C, 1 refs from sel.c (own data block)
 typedef struct {
@@ -773,7 +773,7 @@ extern s32 fn_1_12F228(void);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_12EF80(u32, void *, void *);
 extern int fn_1_B7E98(int index);
-extern u32 fn_1_13F8B0(u8 key);
+extern uintptr_t fn_1_13F8B0(u8 key);
 extern MachineRecord *fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
 extern u32 SelComDisp(u32 arg0, f32 arg1);
@@ -851,10 +851,10 @@ extern void fn_1_508C4(FontDrawPacket *, f32, f32);
 extern u8 lbl_1_bss_8CA28;
 extern s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1);
 extern void fn_1_8D1C8(void *, void *, void *);
-extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, u32);
+extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, uintptr_t);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern u32 fn_1_53C9C(u32, uintptr_t, f32, f32, f32, f32, f32);
+extern u32 fn_1_53C9C(uintptr_t, uintptr_t, f32, f32, f32, f32, f32);
 extern void fn_10_1C2D8(struct Arg0 *arg0);
 extern s16 fn_1_12F028(s16 value);
 extern void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag);

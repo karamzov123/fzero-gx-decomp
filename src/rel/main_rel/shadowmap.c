@@ -106,7 +106,7 @@ extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
 extern void *ord_tbl_get_entry_for_z(f32);
 extern int fn_1_56724(void);
-extern s32 fn_1_66B8(s32, f32);
+extern s32 fn_1_66B8(intptr_t, f32);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);
 void shadowmap_draw_quad(ShadowQuad *quad);
 

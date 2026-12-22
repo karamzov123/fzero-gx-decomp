@@ -613,7 +613,7 @@ extern void *fn_1_7F49C(s16,void *,void *);
 extern s8 fn_1_8421C(uintptr_t,u32);
 extern void *fn_1_8472C(Sig_fn_1_8472C_Fn18472CObject *);
 extern void *fn_1_868C0(s8);
-extern u32 fn_1_86900(u32);
+extern uintptr_t fn_1_86900(u32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern u32 fn_1_A5D88(void);
 extern u32 fn_1_A5DB0(void);

@@ -33,7 +33,7 @@ struct fn_1_1FE8_Arg1 {
     u8 unk_4; u8 unk_5; u8 unk_6; u8 unk_7;
 };
 
-extern void fn_1_15665C(u32, s32);
+extern void fn_1_15665C(uintptr_t, s32);
 extern void fn_1_156730(s32 index);
 extern void reset_check(void *);
 extern void PADRead(void *);

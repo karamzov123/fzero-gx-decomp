@@ -15,7 +15,7 @@ extern u32 AXRNA_GetNumData(void);
 extern u32 AXRNA_SetPlaySw();
 extern u32 AXRNA_SetTransSw();
 extern u32 AXRNA_Destroy(u32);
-extern u32 AXRNA_Create(void);
+extern uintptr_t AXRNA_Create(void);
 extern u32 AXRNA_EntryErrFunc(void);
 extern u32 AXRNA_Finish(void);
 extern u32 AXRNA_Init(void);

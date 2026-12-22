@@ -1950,7 +1950,7 @@ extern BOOL DVDOpen(const char *, struct Sig_DVDOpen_DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern u64 __div2i(u64, u32, u32);
 extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
-extern u32 fn_1_154E34(s32 *);
+extern uintptr_t fn_1_154E34(s32 *);
 extern u32 fn_1_1563E8(uintptr_t, u32);
 extern void fn_1_1596DC(u32);
 extern void pad_init_state(void);

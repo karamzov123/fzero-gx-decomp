@@ -608,7 +608,7 @@ extern void fn_1_10138();
 extern void fn_1_8840(void);
 extern void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam);
 extern void fn_1_862D4(int index, void *out);
-extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, uintptr_t, u32, u32);
+extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, uintptr_t, u32, uintptr_t);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern u8 fn_1_A5848(void);
 extern u8 lbl_1_bss_17C0;

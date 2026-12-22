@@ -238,15 +238,15 @@ extern void pad_clamp_stick_gate(s8 *, s8 *, StickPoint *, StickRange *);
 extern s8 pad_clamp_axis(s8, u8 *, u8 *);
 extern u8 pad_get_port_map(u32);
 extern void timer_clear_flag_da4(void);
-extern u32 timer_set_flag_da6(u32);
+extern u32 timer_set_flag_da6(uintptr_t);
 extern u32 fn_1_3CF0(uintptr_t, u32);
 extern u32 fn_1_3F8C(uintptr_t, uintptr_t, uintptr_t, u32);
-extern u32 fn_1_407C(u32);
+extern u32 fn_1_407C(uintptr_t);
 extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32);
 extern void fn_1_41A8(void);
 extern u32 fn_1_426C(u32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern u32 fn_1_479F0(s16);
 extern void fn_1_47A60(u32);
 extern void fn_1_48418(int);
@@ -285,7 +285,7 @@ extern u32 fn_1_B8170(u32);
 extern void fn_1_B9904(u32, u32, u32, u32);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
-extern u32 RumbleInit(u32);
+extern u32 RumbleInit(uintptr_t);
 extern void RumbleMain(void);
 extern u32 RumbleEnd(void);
 extern void RumbleSet(s32, uintptr_t, uintptr_t);
@@ -1201,7 +1201,7 @@ void fn_4_800(void) {
 // Initializes both option subsystems in sequence.
 
 void fn_4_894(void) {
-    u32 first_state;
+    uintptr_t first_state;
 
     first_state = fn_1_435C(lbl_4_bss_4);
     first_state = fn_1_407C(first_state);

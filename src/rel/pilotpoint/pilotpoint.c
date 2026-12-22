@@ -75,9 +75,9 @@ extern void fn_1_A514C(s32);
 extern u32 light_calc_buf_size(u32, u32, u32);
 extern void light_init_buf(uintptr_t);
 extern void fn_1_3CF0(uintptr_t, u32);
-extern u32 fn_1_435C(uintptr_t);
-extern u32 fn_1_407C(u32);
-extern u32 timer_set_flag_da6(u32);
+extern uintptr_t fn_1_435C(uintptr_t);
+extern u32 fn_1_407C(uintptr_t);
+extern u32 timer_set_flag_da6(uintptr_t);
 extern void fn_1_41A8(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, u32);
 extern void LightMain(void *);
@@ -242,7 +242,7 @@ extern void fn_1_8D3F8(void *, FontDrawPacket *, void *, s16 *);
 extern u16 fn_1_A5DB0(void);
 
 
-extern void fn_1_13EF64(s16, s16, s32, void *, u32, fn_14_1090_Color *, s32, f32);
+extern void fn_1_13EF64(s16, s16, s32, void *, u32, fn_14_1090_Color *, intptr_t, f32);
 extern char *fn_1_13F72C(f32, s16, char *);
 extern void *fn_1_14F6F8(s16, s16, s16, MachineParameterRecord *);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);

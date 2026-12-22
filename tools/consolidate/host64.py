@@ -6,7 +6,8 @@
 CodeWarrior's u32/s32 are the same types as uintptr_t/intptr_t, so widening a declaration cannot change retail
 code, while a 64-bit host stops losing the high half of the address. Every source file is parsed with libclang;
 values are followed from pointer-to-integer casts through assignments, arguments, returns, + and - to the
-variables, parameters and function results ("carriers") that receive them, and back from integer-to-pointer casts.
+variables, parameters and function results ("carriers") that receive them. A function or global that is defined with a
+pointer but declared with an integer in another file is a carrier in that file.
 
 --apply retypes every declaration of a carrier in every file at once, turns the casts that feed it into uintptr_t
 casts, and drops an integer cast made only to be cast back to a pointer (this last edit can move retail code: build).
@@ -41,7 +42,7 @@ ci.conf.lib.clang_getSpellingLocation.argtypes = [ci.SourceLocation, ctypes.POIN
 
 class TU:
     def __init__(s, path, ver):
-        s.path = path; s.edges = []; s.casts = []; s.decls = []; s.taken = set(); s.masks = []; s.text = {}; s.site = {}; s.marked = set()
+        s.path = path; s.edges = []; s.casts = []; s.decls = []; s.taken = set(); s.masks = []; s.text = {}; s.site = {}; s.marked = set(); s.defs = set()
         args = ['-std=c11', f'-DBUILD_VERSION={VER[ver]}', f'-DVERSION_{ver}', '-Iinclude', f'-Ibuild/{ver}/include',
                 '-Wno-everything']
         tu = ci.Index.create().parse(path, args=args)
@@ -150,6 +151,9 @@ class TU:
             if is_i32(c.result_type): s.decl(c, ('R', s.fkey(c)))
             for i, a in enumerate(c.get_arguments()):
                 if is_i32(a.type): s.decl(a, ('P', s.fkey(c), i))
+            if c.is_definition():
+                if is_ptr(c.result_type): s.defs.add(('R', s.fkey(c)))
+                s.defs |= {('P', s.fkey(c), i) for i, a in enumerate(c.get_arguments()) if is_ptr(a.type)}
             old, s.fn = s.fn, c
             for x in c.get_children():
                 if x.kind == K.COMPOUND_STMT: s.walk(x, None)
@@ -159,6 +163,7 @@ class TU:
             while t.kind in (T.CONSTANTARRAY, T.INCOMPLETEARRAY): t = t.element_type
             key = s.key(c)
             if is_i32(t) and key: s.decl(c, key)
+            if key and key[0] == 'G' and is_ptr(c.type) and c.type.kind == T.POINTER and c.is_definition(): s.defs.add(key)
             ex = [x for x in c.get_children() if x.kind.is_expression()]
             if k == K.VAR_DECL and ex:
                 if is_i32(c.type): s.flow(ex[-1], key); s.walk(ex[-1], key); return
@@ -274,19 +279,19 @@ def simple(x):
 
 def work(a):
     try:
-        t = TU(*a); return t.path, t.edges, t.casts, t.decls, t.taken, t.masks, (t.site, t.marked), None
+        t = TU(*a); return t.path, t.edges, t.casts, t.decls, t.taken, t.masks, (t.site, t.marked, t.defs), None
     except Exception as e:
         import traceback
-        return a[0], [], [], [], set(), [], ({}, set()), traceback.format_exc()
+        return a[0], [], [], [], set(), [], ({}, set(), set()), traceback.format_exc()
 
 
 def is_addr(leaf, held):
     if isinstance(leaf, tuple) and leaf[0] == 'SUB':
         return any(is_addr(x, held) for x in leaf[1]) and not any(leaf[2])
-    return leaf == 'PTR' or leaf in held and leaf[0] != 'F'  # a 32-bit field has already lost the high half
+    return leaf == 'PTR' or leaf in held and (leaf[0] != 'F' or leaf in ROOMY)  # else the field already lost the high half
 
 
-FROM = {}; SITE = {}
+FROM = {}; SITE = {}; ROOMY = {}
 # Never carriers: bit intrinsics, hardware registers (32-bit bus addresses by definition) and heap handles.
 STOP = re.compile(r'ppc_intrinsics\.h|\bppc_\w+|\b__\w+Regs\b|PPCWGPipe|__OSCurrHeap|OSSetCurrentHeap|OSCreateHeap'
                   # lengths, file numbers and status codes that one mistyped caller or a reused scratch local feeds
@@ -363,10 +368,13 @@ def main(argv):
     edges, casts, decls, taken, masks, marked = [], {}, collections.defaultdict(set), set(), set(), set()
     for p, e, c, d, t, m, st, err in res:
         if err: print('FAILED', p, err); continue
-        edges += e; taken |= t; SITE.update(st[0]); marked |= st[1]; masks |= set(m)
+        edges += e; taken |= t; SITE.update(st[0]); marked |= st[1]; edges += [(('PTR',), k) for k in st[2]];  # defined as a pointer: any integer declaration is wrong
+        masks |= set(m)
         for f, o, lv, ctx in c: casts.setdefault((f, o), []).append((lv, ctx))
         for k, f, o, no in d: decls[k].add((f, o, no))
-    addr, _, veto = addresses(edges); held = addr; text = {}
+    want = dict((l.split() + ['void *'])[:2] for l in open('state/host64_fields.txt') if l.strip() and l[0] != '#')
+    ROOMY.update((k, want[k[3]]) for k in decls if k[0] == 'F' and k[3] in want)
+    addr, _, veto = addresses(edges); held = addr & decls.keys(); text = {}
 
     def src(f):
         if f not in text: text[f] = pathlib.Path(f).read_bytes()
@@ -374,29 +382,31 @@ def main(argv):
     edits = collections.defaultdict(dict); why = collections.Counter(); blocked = set()
     word = re.compile(rb'(?:(?:extern|static|inline|const|volatile|register)\s+)*(u32|s32)\b')
     plan = {}
-    for k in addr:                                  # every declaration must be a plain u32/s32 word
-        if k[0] == 'F' or k in taken: blocked.add(k); continue
+    for k in held:                                  # every declaration must be a plain u32/s32 word
+        if k[0] == 'F' and k not in ROOMY or k in taken: blocked.add(k); continue
         spots = []
         for f, o, no in decls.get(k, ()):
             m = word.match(src(f), o)
             if not m: spots = None; break
             between = src(f)[m.end(1):no]
             if re.fullmatch(rb'\s*', between): spots.append((f, m.start(1), m.end(1), None)); continue
-            if k[0] in 'LG' and re.fullmatch(rb'[^;{}()]*,\s*', between): spots.append((f, m.start(1), m.end(1), no)); continue
+            if k[0] in 'LGF' and re.fullmatch(rb'[^;{}()]*,\s*', between): spots.append((f, m.start(1), m.end(1), no)); continue
             spots = None; break
         if not spots: blocked.add(k)
         else: plan[k] = spots
     ok = lambda ctx: (ctx is None or ctx == 'BACK' or ctx in plan or
                       isinstance(ctx, tuple) and ctx[0] == 'DIFF' and False)
     # declarations; a declarator inside `u32 a, b, c;` is split out in place
-    groups = collections.defaultdict(list)
+    groups = collections.defaultdict(list); at = collections.defaultdict(list)
     for k, spots in plan.items():
-        for f, a, b, no in spots: groups[(f, a, b)].append(no)
+        for f, a, b, no in spots: groups[(f, a, b)].append(no); at[(f, a, b)].append(k)
     for (f, a, b), nos in groups.items():
         t = src(f); w = t[a:b].decode(); new = SP[w].encode()
         end = t.index(b';', a) if t.find(b';', a) >= 0 else len(t); seg = t[b:end]
         local_group = re.match(rb'\s*\w+\s*(?:\[[^\]]*\]\s*)?(?:=[^,;()]*)?,', seg) and not re.search(rb'[(){}]', seg)
         if not local_group:
+            if any(k[0] == 'F' and ROOMY[k] == 'void *' and (f, a, b, None) in plan[k] for k in at[(f, a, b)]):
+                new = b'void *'; b += len(t[b:b + 40]) - len(t[b:b + 40].lstrip(b' '))
             edits[f][(a, b)] = new; continue
         parts, pos = [], b
         for piece in seg.split(b','): parts.append((pos, piece)); pos += len(piece) + 1
@@ -415,7 +425,7 @@ def main(argv):
         m = castre.match(src(f), o)
         if not m: continue
         if not any(any(is_addr(x, plan.keys()) for x in lv) for lv, _ in uses): continue
-        if all(c == 'BACK' and 'PTR' in lv for lv, c in uses):
+        if all((c == 'BACK' or c in plan and ROOMY.get(c) == 'void *') and 'PTR' in lv for lv, c in uses):
             a, b, t = o, m.end(), src(f)            # `(T *)((u32)(x))` becomes `(T *)x`
             e = close(t, a - 1) if t[a - 1:a] == b'(' else None
             if e and simple(t[b:e]):
@@ -445,6 +455,10 @@ def main(argv):
     if '--list' in argv:
         for k in sorted(veto, key=name): print('number', name(k))
         for k, n in why.most_common(60): print(f'{n:4} {k}')
+        for k in sorted((b for b in blocked if b[0] == 'F'), key=name):
+            q = k
+            while q in FROM and FROM[q] in FROM: q = FROM[q]
+            print('field', name(k)[2:], '<-', SITE.get(k) or name(FROM.get(k, '?')) + ' ' + SITE.get(q, ''))
         for k in sorted((b for b in blocked if b[0] != 'F'), key=name): print('blocked', name(k), k in taken, len(decls.get(k, ())))
     if '--apply' in argv:
         for f, es in edits.items():

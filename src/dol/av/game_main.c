@@ -71,7 +71,7 @@ extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern u32 PADSetAnalogMode(u32);
 extern u32 fn_8006B188(void);
-extern void OSLink(void *, u32);
+extern void OSLink(void *, uintptr_t);
 extern s32 OSUnlink(void *);
 extern uintptr_t fn_800793D4(void *, u32, u32);
 s32 fn_80005E0C(void);

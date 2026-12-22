@@ -159,7 +159,7 @@ extern void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 
 extern void fn_1_24F10(CarBody *, f32);
 extern u8 * fn_1_14F04(void);
 extern s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
-extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, intptr_t, s32, s32);
+extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, intptr_t, s32, intptr_t);
 extern s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius, f32 height);
 extern void fn_1_E57FC(void *object, void *source);
 extern void fn_1_E5884(void *base, void *value);
@@ -197,7 +197,7 @@ extern void fn_1_DD890(PhysObj *);
 extern void fn_1_9CC40(void);
 
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_4E92C(const FontDrawPacket *, u32, u16, u16, u32);
+extern void fn_1_4E92C(const FontDrawPacket *, u32, u16, u16, uintptr_t);
 extern void fn_1_DE9C4(PhysObj *arg0);
 extern void fn_1_DE4B0(PhysObj *obj, Vec3 *dir);
 extern void fn_1_E1934(PhysObj *obj, PhysObj *base, s16 limit);

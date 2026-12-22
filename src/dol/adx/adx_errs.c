@@ -190,7 +190,7 @@ void ADXERR_ItoA2(int value1, int value2, signed char* string, int length)
 /* --- dol/adx/adx_errs.c --- */
 
 extern u32 SVM_CallErr(uintptr_t, ...);
-extern u32 SVM_SetCbErr(u32, u32);
+extern u32 SVM_SetCbErr(uintptr_t, uintptr_t);
 void ADXERR_CallErrFunc2(u32 arg0, u32 arg1) {
     strncpy(adxerr_msg, (void *)arg0, 255);
     strncat(adxerr_msg, (const char *)arg1, 255);

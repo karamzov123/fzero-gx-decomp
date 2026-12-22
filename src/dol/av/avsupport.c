@@ -27,7 +27,7 @@ DVDFileInfo lbl_8019E210;
 
 extern void fn_800718BC(AvDispTexObject *, void *, AvDispTexEntry *);
 extern u32 DVDOpen(void);
-extern u32 DVDReadPrio(u32, u32, u32, u32, u32);
+extern u32 DVDReadPrio(uintptr_t, uintptr_t, u32, u32, u32);
 extern u32 DVDClose(void);
 
 void fn_80071C04(AvDispTexObject *obj, AvDispTexEntry *entry) {

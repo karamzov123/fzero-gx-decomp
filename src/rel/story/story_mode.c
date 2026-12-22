@@ -167,7 +167,7 @@ extern void timer_clear_flag_da4(void);
 extern void fn_1_41A8(void);
 extern void fn_1_407C(void);
 extern u32 fn_1_426C(u32);
-extern u32 fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_435C(uintptr_t);
 extern u32 fn_1_4404(void);
 extern void fn_1_4A00(u32, u32, uintptr_t);
 extern void fn_1_4CC0(void);

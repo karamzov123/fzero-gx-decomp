@@ -147,7 +147,7 @@ s32 bg_san_handle_event_a(s32 mode, Fn1DAB5C_Obj **arg) {
         dest->unk_AF0 = obj->unk_14;
         break;
     case 4:
-        dest->unk_18AC = (u32)obj;
+        dest->unk_18AC = obj;
         break;
     }
     return 1;
@@ -163,7 +163,7 @@ extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_z(s16);
 typedef struct {
-    u32 unk_0;
+    void *unk_0;
     f32 unk_4;
     f32 unk_8;
     f32 unk_C;
@@ -215,7 +215,7 @@ u32 bg_san_handle_event_b(s32 mode, Fn1DABB4_Obj *arg1) {
         if ((s32)manager->unk_10 < 0x1e) {
             Fn1DABB4_Entry *entry = &((Fn1DABB4_Mgr *)manager)->e[((Fn1DABB4_Mgr *)manager)->count];
             Fn1DABB4_Vec values = {0.0f, 1.0f, 0.0f};
-            entry->unk_0 = (u32)arg1;
+            entry->unk_0 = arg1;
             entry->unk_4 = arg1->unk_C;
             entry->unk_8 = arg1->unk_10;
             entry->unk_C = arg1->unk_14;

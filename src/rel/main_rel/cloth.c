@@ -48,7 +48,7 @@ typedef struct {
 } Obj_1_bss_85250_At18;
 typedef struct { u32 unk_0; u32 unk_4; f32 unk_8; } Obj_1_bss_85250_At20;
 typedef struct {
-    u32 unk_0; u32 unk_4; u32 unk_8; u32 unk_C;
+    u32 unk_0; u32 unk_4; u32 unk_8; void *unk_C;
     Obj_1_bss_85250_At10 *unk_10; u32 unk_14;
     Obj_1_bss_85250_At18 *unk_18; u32 unk_1C;
     Obj_1_bss_85250_At20 *unk_20; u32 unk_24;
@@ -67,12 +67,12 @@ typedef Vec3 fn_1_102C08_Vec;
 #include "game/pad_state.h"
 #include "game/game_main.h"
 
-extern u32 fn_1_435C(uintptr_t value);
+extern uintptr_t fn_1_435C(uintptr_t value);
 extern void fn_1_3F8C(char *, void *, void *, s32);
 extern void fn_1_41A8(void);
 extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
-extern u32 fn_80077B14(void *);
+extern uintptr_t fn_80077B14(void *);
 extern void *fn_80077B64(void *);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
@@ -117,7 +117,7 @@ void cloth_init(u32 arg0, u32 arg1) {
     p->unk_C = 0;
     p->unk_10 = 0;
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)lbl_1_data_3EFB8) + 4, ((u8 *)lbl_1_data_3EFB8) + 4);
-    p->unk_C = (u32)fn_80071484(buf);
+    p->unk_C = fn_80071484(buf);
     sprintf(buf, "test_model/%s/%s.gma", ((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104 + 4, ((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104 + 4);
     p->unk_10 = (Obj_1_bss_85250_At10 *)fn_80070F44(buf, (void *)p->unk_C);
     GXInvalidateTexAll();
@@ -404,7 +404,7 @@ void cloth_build_mesh(void *arg0) {
     Obj_1_bss_85250 *p_lbl_1_bss_85250;
     uintptr_t v0;
     uintptr_t v4;
-    u32 v2;
+    uintptr_t v2;
     f64 v3;
     f64 v5;
     uintptr_t v6;
@@ -414,8 +414,8 @@ void cloth_build_mesh(void *arg0) {
     uintptr_t v7;
     uintptr_t v8;
     u32 v11;
-    s32 v14;
-    u32 v12;
+    intptr_t v14;
+    uintptr_t v12;
     uintptr_t v13;
     uintptr_t v10;
     f32 v15;
@@ -443,7 +443,7 @@ void cloth_build_mesh(void *arg0) {
     uintptr_t v52;
     f32 v53;
     uintptr_t v59;
-    u32 v60;
+    uintptr_t v60;
     f32 v62;
     p_lbl_1_bss_85250 = &lbl_1_bss_85250;
     if (arg0 != 0) {

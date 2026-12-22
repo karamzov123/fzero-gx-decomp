@@ -5,7 +5,7 @@
 
 /* --- dol/__DVDStoreErrorCode.c --- */
 extern u32 ErrorCode2Num(u32);
-extern u32 __OSLockSramEx(void);
+extern uintptr_t __OSLockSramEx(void);
 extern u32 __OSUnlockSramEx(u32);
 
 u32 __DVDStoreErrorCode(u32 arg0);

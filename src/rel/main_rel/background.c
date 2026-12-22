@@ -72,7 +72,7 @@ extern void fn_1_46DC4(char *path);
 extern u32 lbl_1_bss_384B4;
 extern uintptr_t lbl_1_bss_384B8;
 extern void fn_1_17920(s32 index, s32 arg1, f32 t);
-extern void fn_1_4270C(void *skeleton, u32 arg1, u32 motion);
+extern void fn_1_4270C(void *skeleton, uintptr_t arg1, u32 motion);
 extern void fn_1_D76F0(const f32 *pos, s32 index);
 extern void fn_1_D7758(void *pos, f32 scale);
 extern void fn_80007AB4(GXColor *color);
@@ -294,8 +294,8 @@ extern void fn_1_42E74(void *object);
 extern intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
-extern u32 fn_1_79E54(void *, void *, void *, u32, f32);
-extern u32 fn_1_7A240(void *, void *, void *, void *, f32);
+extern uintptr_t fn_1_79E54(void *, void *, void *, u32, f32);
+extern uintptr_t fn_1_7A240(void *, void *, void *, void *, f32);
 extern void lbl_8006D1BC(s16, f32 *, f32 *);
 extern u32 lbl_8006D9E8(f32, f32, f32);
 extern u32 mathutil_mtxA_rotate_z(u32);
@@ -337,7 +337,7 @@ extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void fn_80077F8C(Burner *);
-extern u32 fn_80077A18();
+extern uintptr_t fn_80077A18();
 
 extern void fn_1_D3C00(void);
 extern void fn_1_D3C04(void);
@@ -1869,7 +1869,7 @@ typedef struct { u8 pad_0[0x88]; u8 unk_88[0x18C - 0x88]; } BurnerModelEntry;
 
 typedef struct { u8 pad0[0x190]; BackgroundFx a; u8 pad1[0x100]; BackgroundFx b; } BurnerResourceObject;
 
-extern s32 fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, uintptr_t, u32, u32);
+extern s32 fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, uintptr_t, u32, uintptr_t);
 
 #define STATE (*state)
 #define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))

@@ -58,7 +58,7 @@ extern void OSSleepThread(OSThreadQueue *queue);
 extern void OSWakeupThread(OSThreadQueue *queue);
 extern void __AXSyncPBs(u32);
 extern void __AXPrintStudio(void);
-extern u32 __AXGetCommandListAddress(void);
+extern uintptr_t __AXGetCommandListAddress(void);
 extern void __AXServiceCallbackStack(void);
 extern void __AXProcessAux(void);
 extern void __AXNextFrame(void *sbuffer, void *buffer);
@@ -93,7 +93,7 @@ static u32 __AXOutputBufferMode;
 #endif
 
 void __AXOutNewFrame(u32 lessDspCycles) {
-    u32 cl;
+    uintptr_t cl;
     AXPROFILE* profile;
     u8* src;
     u8* dest;

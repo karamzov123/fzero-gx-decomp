@@ -143,7 +143,7 @@ int fn_80056950(Lsc950Table *tbl, int value) {
     return tbl->entries[count].val;
 }
 
-u32 fn_80056A50(s32 *arg0, s32 arg1) {
+uintptr_t fn_80056A50(s32 *arg0, s32 arg1) {
     s32 i;
 
     if (arg0 == 0) {
@@ -152,7 +152,7 @@ u32 fn_80056A50(s32 *arg0, s32 arg1) {
     }
 
     for (i = 0; i < 16; i++) {
-        s32 v = arg0[i * 8 + 14];
+        intptr_t v = arg0[i * 8 + 14];
         if (v == arg1) {
             break;
         }

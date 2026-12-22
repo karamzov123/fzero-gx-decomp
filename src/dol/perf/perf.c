@@ -124,7 +124,7 @@ extern void OSRegisterVersion(const char *);
 extern void GXSetDrawSyncCallback(void (*func)(u32));
 extern s32 GXSetDrawSync(u32);
 extern void GXInitXfRasMetric(void);
-extern void OSSetPeriodicAlarm(void *, u64, u32, u32, void (*)(void));
+extern void OSSetPeriodicAlarm(void *, u64, u32, uintptr_t, void (*)(void));
 extern void OSCancelAlarm(void *);
 extern void __PERFDrawInit(u32 arg0);
 

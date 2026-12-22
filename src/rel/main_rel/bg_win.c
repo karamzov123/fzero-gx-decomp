@@ -29,7 +29,7 @@ typedef struct {
 
 /* The loaded string table, kept as an address word. */
 typedef struct {
-    u32 unk_0;
+    void *unk_0;
     u32 unk_4;
     u8 pad_8[0x8];
 } BgWinStrings;
@@ -147,7 +147,7 @@ static inline u32 swap32(u32 value) {
 void bg_win_load_string_table(BgWinStringTable *obj) {
     u32 count;
 
-    lbl_1_bss_8F8D0.unk_0 = (u32)obj;
+    lbl_1_bss_8F8D0.unk_0 = obj;
     if (obj != 0) {
         obj->count = swap32(obj->count);
         obj->entries_offset = swap32(obj->entries_offset);

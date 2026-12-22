@@ -232,7 +232,7 @@ typedef struct CFTYcc422Output {
 void CFT_Ycc420plnToYcc422Tbl(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_hi) {
     register s32 prefetch;
     u32 a;
-    u32 d0;
+    uintptr_t d0;
     const u32 *y_lo;
     const u32 *cb_tbl;
     const u32 *cr_tbl;
@@ -249,7 +249,7 @@ void CFT_Ycc420plnToYcc422Tbl(const CFTYcc420Planar *src, CFTYcc422Output *dst, 
     u32 b;
     u32 u;
     u32 v;
-    u32 d1;
+    uintptr_t d1;
     u32 c;
     u32 height;
     u32 buf_width;

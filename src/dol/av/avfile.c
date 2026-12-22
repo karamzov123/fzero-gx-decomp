@@ -11,9 +11,9 @@ struct AvFileHandle {
     u32 unk_38;
 };
 
-extern u32 DVDReadPrio(u32, u32, u32, u32, u32);
-extern u32 DVDOpen(u32, u32);
-extern u32 DVDFastOpen(u32, u32);
+extern u32 DVDReadPrio(uintptr_t, uintptr_t, u32, u32, u32);
+extern u32 DVDOpen(uintptr_t, uintptr_t);
+extern u32 DVDFastOpen(u32, uintptr_t);
 extern u32 DVDClose(uintptr_t);
 extern u32 DVDReadAsyncPrio(uintptr_t, uintptr_t, u32, u32, u32, u32);
 extern BOOL DVDChangeDir(char *);

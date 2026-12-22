@@ -141,7 +141,7 @@ extern uintptr_t fn_1_8627C(s32 index);
 extern void fn_1_103090(BgAurLight *light);
 extern void fn_1_1030A4(BgAurLight *light);
 extern void fn_1_1030D4(BgAurLight *light, u32 arg);
-extern void fn_1_103264(BgAurLight *light, u32 arg);
+extern void fn_1_103264(BgAurLight *light, uintptr_t arg);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern s16 lbl_8006D24C(f32 y, f32 x);
