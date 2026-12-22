@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/axfx.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "version.h"
 #ifndef __MWERKS__
@@ -10,34 +11,6 @@ typedef struct AXFXChorusSrc {
     u32 *unk_4;
     u32 *unk_8;
 } AXFXChorusSrc;
-
-typedef struct AXFXChorus {
-    s32 *lastLeft[3];
-    s32 *lastRight[3];
-    s32 *lastSur[3];
-    u8 currentLast;
-    u8 pad_25[3];
-    s32 oldLeft[4];
-    s32 oldRight[4];
-    s32 oldSur[4];
-    u32 unk_58;
-    u32 unk_5c;
-    s32 unk_60;
-    u32 unk_64;
-    u32 unk_68;
-    u32 *unk_6c;
-    u32 *unk_70;
-    void *unk_74;
-    u32 unk_78;
-    u32 unk_7c;
-    u32 unk_80;
-    s32 unk_84;
-    u32 trigger;
-    u32 target;
-    u32 baseDelay;
-    u32 variation;
-    u32 period;
-} AXFXChorus;
 
 extern void *(*__AXFXAlloc)(u32);
 extern u32 (*__AXFXFree)(void *);
@@ -166,7 +139,7 @@ L_80024FCC:
    11 would give the seven); this keeps that. A carry out of the position moves the source ring on by one sample; do_src2 moves it
    by one more for every output (pitch 1.0 to 2.0). */
 static void host_resample(void *info, s32 whole) {
-    AXFXChorus *c = (AXFXChorus *)((u8 *)info - offsetof(AXFXChorus, unk_6c));
+    AXFX_CHORUS *c = (AXFX_CHORUS *)((u8 *)info - offsetof(AXFX_CHORUS, unk_6c));
     const s32 *ring = (const s32 *)c->unk_70;
     s32 *out = (s32 *)c->unk_6c;
     s32 *last = c->unk_74;
@@ -333,9 +306,9 @@ L_800251B0:
 void do_src2(void *info) { host_resample(info, 1); }
 #endif
 
-u32 AXFXChorusSettings(AXFXChorus *arg0);
+u32 AXFXChorusSettings(AXFX_CHORUS *arg0);
 
-s32 AXFXChorusInit(AXFXChorus *c) {
+s32 AXFXChorusInit(AXFX_CHORUS *c) {
     s32 *left;
     s32 *right;
     s32 *sur;
@@ -379,7 +352,7 @@ s32 AXFXChorusInit(AXFXChorus *c) {
     return 0;
 }
 
-s32 AXFXChorusShutdown(AXFXChorus *arg0) {
+s32 AXFXChorusShutdown(AXFX_CHORUS *arg0) {
     u32 t0;
     t0 = OSDisableInterrupts();
     __AXFXFree(arg0->lastLeft[0]);
@@ -387,7 +360,7 @@ s32 AXFXChorusShutdown(AXFXChorus *arg0) {
     return 1;
 }
 
-u32 AXFXChorusSettings(AXFXChorus *arg0) {
+u32 AXFXChorusSettings(AXFX_CHORUS *arg0) {
     u32 t0;
 
 #if VERSION == VERSION_PAL
@@ -407,7 +380,7 @@ u32 AXFXChorusSettings(AXFXChorus *arg0) {
     return 1;
 }
 
-void AXFXChorusCallback(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
+void AXFXChorusCallback(AXFXChorusSrc *arg0, AXFX_CHORUS *arg1) {
     u8 v5;
 
     u32 *v12;

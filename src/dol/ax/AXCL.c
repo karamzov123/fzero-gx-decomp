@@ -78,25 +78,25 @@ void __AXNextFrame(void *sbuffer, void *buffer);
 
 extern u16 __AXCompressorTable[3360];
 
-void __AXGetAuxAInput(u32 *address);
+void __AXGetAuxAInput(uintptr_t *address);
 
-void __AXGetAuxAInputDpl2(u32 *address);
+void __AXGetAuxAInputDpl2(uintptr_t *address);
 
-void __AXGetAuxAOutput(u32 *address);
+void __AXGetAuxAOutput(uintptr_t *address);
 
-void __AXGetAuxAOutputDpl2R(u32 *address);
+void __AXGetAuxAOutputDpl2R(uintptr_t *address);
 
-void __AXGetAuxAOutputDpl2Ls(u32 *address);
+void __AXGetAuxAOutputDpl2Ls(uintptr_t *address);
 
-void __AXGetAuxAOutputDpl2Rs(u32 *address);
+void __AXGetAuxAOutputDpl2Rs(uintptr_t *address);
 
-void __AXGetAuxBInput(u32 *address);
+void __AXGetAuxBInput(uintptr_t *address);
 
-void __AXGetAuxBOutput(u32 *address);
+void __AXGetAuxBOutput(uintptr_t *address);
 
-void __AXGetAuxBForDPL2(u32 *address);
+void __AXGetAuxBForDPL2(uintptr_t *address);
 
-void __AXGetAuxBOutputDPL2(u32 *address);
+void __AXGetAuxBOutputDPL2(uintptr_t *address);
 
 uintptr_t __AXGetStudio(void);
 
@@ -135,7 +135,7 @@ static inline void __AXWriteToCommandList(unsigned short data) {
 }
 
 void __AXNextFrame(void *sbuffer, void *buffer) {
-    u32 data;
+    uintptr_t data;
     unsigned short *command_list;
     __AXCommandListCycles = 0x1A9;
     command_list = __AXClWrite;
@@ -160,7 +160,7 @@ void __AXNextFrame(void *sbuffer, void *buffer) {
     case 2:
         break;
     }
-    data = (unsigned long)__AXGetPBs();
+    data = (uintptr_t)__AXGetPBs();
     __AXWriteToCommandList(2);
     __AXWriteToCommandList((unsigned short)(data >> 16));
     __AXWriteToCommandList((unsigned short)data);

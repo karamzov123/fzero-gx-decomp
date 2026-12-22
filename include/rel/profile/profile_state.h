@@ -81,7 +81,7 @@ struct ProfileState {
     s16 cursor;
     union { u32 unk_5C; s32 unk_5Cs; };
     u32 unk_60;
-    union { void *(*unk_64)(void); u32 unk_64u; };
+    union { void *(*unk_64)(void); uintptr_t unk_64u; };
     u32 unk_68;
     struct ProfileSub pilot;       /* the selected pilot */
     struct ProfileSub partners[3]; /* the other members of a group pilot */

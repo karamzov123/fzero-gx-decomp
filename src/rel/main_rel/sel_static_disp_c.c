@@ -581,7 +581,7 @@ void fn_1_14A284(void) {
 #define LIST_COUNT() (lbl_1_bss_8E51D == 4 ? lbl_1_bss_3C30.unk_8 : lbl_1_bss_3C30.unk_9)
 
 /* One racer's record for the race, and for the series. */
-#define RACER(n) ((u8 *)&lbl_1_bss_3C30 + (n) * 0xA0)
+#define RACER(n) (&lbl_1_bss_3C30.unk_D4[n])
 
 /* REVIEW NOTE: the five functions below are inferred. Their code stands written out, the same each time, wherever a
  * list is opened, and the file's constants come in the order that scroll_to_place, then jump_to_place, gives. */
@@ -600,12 +600,12 @@ static void scroll_to_place(s32 series) {
         pos = &lbl_1_bss_8E534;
         target = &lbl_1_bss_8E53C;
         fn_1_3F2A0();
-        lbl_1_bss_8E53C = RACER(fn_1_8623C())[0xDC];
+        lbl_1_bss_8E53C = RACER(fn_1_8623C())->rank;
         lbl_1_bss_8E53C -= lbl_1_bss_8E548 / 2 - 1;
     } else {
         pos = &lbl_1_bss_8E530;
         target = &lbl_1_bss_8E538;
-        lbl_1_bss_8E538 = RACER(fn_1_8623C())[lbl_1_bss_3C30.unk_A7 + 0xE2];
+        lbl_1_bss_8E538 = RACER(fn_1_8623C())->unk_E[lbl_1_bss_3C30.unk_A7];
         lbl_1_bss_8E538 -= lbl_1_bss_8E548 / 2 - 1;
     }
     if (*target < 0) {
@@ -625,12 +625,12 @@ static void jump_to_place(s32 series) {
         pos = &lbl_1_bss_8E534;
         target = &lbl_1_bss_8E53C;
         fn_1_3F2A0();
-        lbl_1_bss_8E53C = RACER(fn_1_8623C())[0xDC];
+        lbl_1_bss_8E53C = RACER(fn_1_8623C())->rank;
         lbl_1_bss_8E53C -= lbl_1_bss_8E548 / 2 - 1;
     } else {
         pos = &lbl_1_bss_8E530;
         target = &lbl_1_bss_8E538;
-        lbl_1_bss_8E538 = RACER(fn_1_8623C())[lbl_1_bss_3C30.unk_A7 + 0xE2];
+        lbl_1_bss_8E538 = RACER(fn_1_8623C())->unk_E[lbl_1_bss_3C30.unk_A7];
         lbl_1_bss_8E538 -= lbl_1_bss_8E548 / 2 - 1;
     }
     if (*target < 0) {
@@ -871,42 +871,22 @@ void fn_1_14B4FC(void) {
 /* fzgx:end fn_1_14B4FC */
 
 /* fzgx:begin fn_1_14B500 */
-/* local view of one seat's 0xA0-byte result record at lbl_1_bss_3C30+0xD4 (written by fn_1_2E928) */
-typedef struct {
-    u8 pad_0[0x18];
-    u16 unk_18[6];
-    u32 unk_24[5];
-    u32 unk_38[18];
-    u8 unk_80;
-    u8 unk_81;
-    u8 pad_82[0x1E];
-} fn_1_14B500_Record;
-
-/* local view of lbl_1_bss_3C30: the seat list at +0xE, the index byte at +0xA7, the records at +0xD4 */
-typedef struct {
-    u8 pad_0[0xE];
-    u8 unk_E[30];
-    u8 pad_2C[0x7B];
-    u8 unk_A7;
-    u8 pad_A8[0x2C];
-    fn_1_14B500_Record unk_D4[30];
-} fn_1_14B500_Setup;
 
 
 void fn_1_14B500(void) {
     s32 i;
     RankEntry *e;
-    fn_1_14B500_Record *rec;
+    GamePlayer *rec;
     s32 flag;
 
     /* copy the first 10 seats of the list at +0xE and fields of their records */
     for (i = 0; i < 10; i++) {
         e = &lbl_1_bss_8EF68.entries[i];
-        e->unk_1A = ((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_E[i];
-        rec = &((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_D4[e->unk_1A];
-        e->unk_0 = rec->unk_24[((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_A7];
-        e->unk_4 = rec->unk_38[((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_A7];
-        e->unk_18 = rec->unk_18[((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_A7];
+        e->unk_1A = lbl_1_bss_3C30.unk_E[i];
+        rec = &lbl_1_bss_3C30.unk_D4[e->unk_1A];
+        e->unk_0 = rec->unk_24[lbl_1_bss_3C30.unk_A7];
+        e->unk_4 = rec->unk_38[lbl_1_bss_3C30.unk_A7];
+        e->unk_18 = rec->unk_18[lbl_1_bss_3C30.unk_A7];
         e->unk_1B = rec->unk_80;
         e->unk_1C = rec->unk_81;
     }

@@ -304,7 +304,7 @@ extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
 extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
-extern void fn_1_5638C(u32 value);
+extern uintptr_t fn_1_5638C(uintptr_t callback);
 extern void fn_1_5631C(const u32 *);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
 extern u32 fn_1_56018(s32 enable);
@@ -1914,7 +1914,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
 #define v34 arg1
     uintptr_t v35, v36;
     void *v37;
-    u32 *light_table;
+    void **light_table;
     u8 *color;
     Vec3f loc_48;
     Sig_fn_1_D7724_Vec3Bits loc_3C;
@@ -1928,7 +1928,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
     GXColor loc_14;
     GXColor loc_10;
     s32 loc_54;
-    u32 *light;
+    void **light;
 
     previous = 0;
     texture_active = 0;
@@ -1956,7 +1956,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
     }
     v10 = (u8 *)arg0 + (arg1 << 6);
     state = &lbl_1_data_2A7E0;
-    light_table = &state->unk_2C;
+    light_table = state->unk_2C;
     color = (u8 *)&state->unk_2;
     v12 = arg1 << 12;
     v13 = v10;
@@ -2087,7 +2087,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         if ((OBJ->flags & 0xE000000) != 0) {
             for (v18 = 0, light = light_table; v18 < 3; v18++, light++) {
                 if (*light != 0 && ((PPC_RLWNM(OBJ->flags, (32 - (v18 + 25)) & 31, 31, 31))) != 0) {
-                    fn_1_5638C(*light);
+                    fn_1_5638C((uintptr_t)*light);
                     light_active = 1;
                 }
             }

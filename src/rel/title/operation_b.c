@@ -1,22 +1,12 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/race_state.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "font.h"
 
 typedef struct { u8 r, g, b, a; } Color8;
 
-/* The work object title_operation_setup_task sets up. */
-typedef struct ScreenTask {
-    u32 flags;
-    u8 pad_4[0xA4];
-    u32 handler_A8;
-    u32 handler_AC;
-    u8 pad_B0[0x14];
-    u32 handler_C4;
-    u8 pad_C8[0x4];
-    u32 handler_CC;
-} ScreenTask;
 
 #include "game/mode.h"
 #include "game/pad.h"
@@ -70,15 +60,15 @@ s32 title_operation_task_ac_cb(void) {
     return 0;
 }
 
-void title_operation_setup_task(ScreenTask *task) {
-    task->handler_A8 = (u32)title_operation_task_a8_cb;
-    task->handler_C4 = (u32)title_operation_task_c4_cb;
-    task->handler_CC = (u32)title_operation_task_cc_cb;
-    task->handler_AC = (u32)title_operation_task_ac_cb;
-    task->flags = task->flags | 513;
-    task->flags = (task->flags | 0x200000) | 256;
-    task->flags = task->flags | 32768;
-    task->flags = task->flags | 0x1000000;
+void title_operation_setup_task(RaceState *task) {
+    task->unk_A8 = (GameStepFn)title_operation_task_a8_cb;
+    task->unk_C4 = (s32 (*)(void))title_operation_task_c4_cb;
+    task->unk_CC = (GameModeFn)title_operation_task_cc_cb;
+    task->unk_AC = (GameStepFn)title_operation_task_ac_cb;
+    task->unk_0 = task->unk_0 | 513;
+    task->unk_0 = (task->unk_0 | 0x200000) | 256;
+    task->unk_0 = task->unk_0 | 32768;
+    task->unk_0 = task->unk_0 | 0x1000000;
     fn_1_5370(1, 0);
 }
 

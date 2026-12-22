@@ -9,6 +9,7 @@
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
+#include "game/memcard_request.h"
 #include "msl/string.h"
 #include "version.h"
 #include "dolphin/gx.h"
@@ -40,7 +41,7 @@ extern void fn_1_FA1D8(s16, s16, void *);
 extern int fn_1_B7E98(int);
 extern void sync_game_progress_save(void);
 extern void fn_1_B7CE4(int, void *);
-extern void fn_1_AA6D8(int, int, void *);
+extern void fn_1_AA6D8(int, int, MemcardRequest *);
 extern void GXSetTevColor(s32, void *);
 
 
@@ -369,19 +370,12 @@ void record_erase_course(void) {
         }
         fn_1_B7CE4(1, work);
         {
-            struct {
-                u8 type;
-                u8 pad_01[3];
-                u32 cmd;
-                void *work;
-                void *dst;
-                u8 pad_10[0x14];
-            } data;
+            MemcardRequest data;
             memset(&data, 0, sizeof(data));
-            data.type = 1;
-            data.cmd = 4;
-            data.dst = &lbl_1_bss_718E0;
-            data.work = work;
+            data.file = 1;
+            data.flags = 4;
+            data.buffer = &lbl_1_bss_718E0;
+            data.comment = (char *)work;
             fn_1_AA6D8(0, 0, &data);
         }
     }

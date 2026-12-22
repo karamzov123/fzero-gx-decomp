@@ -14,6 +14,15 @@
  "lbl_1_bss_8B3A0": {
   "type": "RaceSelect"
  },
+ "lbl_1_bss_6C7A4": {
+  "fields": {
+   "20": "uintptr_t",
+   "24": "uintptr_t"
+  }
+ },
+ "lbl_1_bss_3C30": {
+  "type": "RaceState"
+ },
  "live_camera": {
   "target": "LiveCamera"
  },
@@ -157,9 +166,7 @@
   "fields": {
    "0": "s16",
    "1C": "f32[4]",
-   "2C": "u32",
-   "30": "u32",
-   "34": "u32",
+   "2C": "void *[3]",
    "38": "u32",
    "40": "u32",
    "44": "u32",

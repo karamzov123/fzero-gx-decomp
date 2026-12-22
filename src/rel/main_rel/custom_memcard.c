@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/memcard_request.h"
 extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
@@ -10,7 +11,7 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 extern s32 fn_1_3F8C(const char *, void *, uintptr_t, u32);
 extern void fn_1_426C(u32);
 extern uintptr_t fn_1_435C(uintptr_t);
-extern void fn_1_AA6D8(s32, u8, void *);
+extern void fn_1_AA6D8(s32, u8, MemcardRequest *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
 extern s32 fn_1_B7CD4(void);
@@ -25,14 +26,6 @@ typedef struct {
     void *unk_2C;
 } MemcardEntry;
 
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[3];
-    u32 unk_4;
-    void *unk_8;
-    void *unk_C;
-    u8 pad_10[0x14];
-} MemcardRequest;
 
 typedef struct {
     void *unk_0;
@@ -209,11 +202,11 @@ void fn_1_131194(void) {
         s_cm_work_buf = buf;
         fn_80008BA8(buf, s_cm_save_ptr, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
-        fn_80008BEC(&request, 0, 0x24);
-        request.unk_4 = 0;
-        request.unk_0 = 3;
-        request.unk_C = s_cm_work_buf;
-        request.unk_8 = s_cm_date_str;
+        fn_80008BEC(&request, 0, sizeof(request));
+        request.flags = 0;
+        request.file = 3;
+        request.buffer = s_cm_work_buf;
+        request.comment = s_cm_date_str;
         sprintf(s_cm_date_str, "%02d/%02d/%02d %02d:%02d", cal.year % 100, cal.mon + 1, cal.mday, cal.hour, cal.min);
         fn_1_AA6D8(0, s_cm_slot, &request);
         lbl_1_bss_8CA44 = 3;
@@ -256,11 +249,11 @@ void fn_1_131390(void) {
         s_cm_work_buf = buf;
         fn_80008BEC(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
-        fn_80008BEC(&request, 0, 0x24);
-        request.unk_4 = 0x104;
-        request.unk_0 = 3;
-        request.unk_C = s_cm_work_buf;
-        request.unk_8 = 0;
+        fn_80008BEC(&request, 0, sizeof(request));
+        request.flags = 0x104;
+        request.file = 3;
+        request.buffer = s_cm_work_buf;
+        request.comment = 0;
         fn_1_AA6D8(2, s_cm_slot, &request);
         lbl_1_bss_8CA44 = 5;
     }
@@ -299,9 +292,9 @@ void fn_1_131558(void) {
         lbl_1_bss_8CA40 = -1;
     } else {
         fn_80008BEC(s_cm_entries, 0, 0x1800);
-        fn_80008BEC(&request, 0, 0x24);
-        request.unk_0 = 3;
-        request.unk_C = s_cm_entries;
+        fn_80008BEC(&request, 0, sizeof(request));
+        request.file = 3;
+        request.buffer = s_cm_entries;
         fn_1_AA6D8(4, s_cm_slot, &request);
         lbl_1_bss_8CA44 = 7;
     }
@@ -355,13 +348,13 @@ void fn_1_1317C4(void) {
 
     lbl_1_bss_8E384.unk_0 = fn_1_4630(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x1f3);
 
-    fn_80008BEC(&request, 0, 0x24);
-    request.unk_4 = 4;
-    request.unk_4 |= 0x4000;
-    request.unk_4 |= 0x2000;
-    request.unk_0 = 3;
-    request.unk_C = lbl_1_bss_8E384.unk_0;
-    request.unk_8 = 0;
+    fn_80008BEC(&request, 0, sizeof(request));
+    request.flags = 4;
+    request.flags |= 0x4000;
+    request.flags |= 0x2000;
+    request.file = 3;
+    request.buffer = lbl_1_bss_8E384.unk_0;
+    request.comment = 0;
 
     if (fn_1_B7E98(0) != 0) {
         fn_1_AA6D8(2, 0, &request);

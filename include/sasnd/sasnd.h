@@ -4,6 +4,7 @@
 /* sasnd Ver 1.13h: state shared by the library's translation units. Member offsets and widths
  * are measured from retail accesses; names stay offset-based until a role is established. */
 
+#include "dolphin/axfx.h"
 #include "types.h"
 #include "layout_check.h"
 #include "version.h"
@@ -421,61 +422,6 @@ typedef struct SndState {
 #endif
 } SndState;
 
-/* The AXFX library's effect work areas; only the parameters sasnd writes are named. */
-typedef struct SndFx0 { /* AXFX_REVERBSTD */
-    u8 pad_0[0x13C];
-    u8 tempDisableFX;
-    f32 coloration;
-    f32 mix;
-    f32 time;
-    f32 damping;
-    f32 preDelay;
-} SndFx0;
-
-typedef struct SndFx1 { /* AXFX_REVERBHI */
-    u8 pad_0[0x1C4];
-    u8 tempDisableFX;
-    f32 coloration;
-    f32 mix;
-    f32 time;
-    f32 damping;
-    f32 preDelay;
-    f32 crosstalk;
-} SndFx1;
-
-typedef struct SndFx2 { /* AXFX_CHORUS */
-    u8 pad_0[0x90];
-    u32 baseDelay;
-    u32 variation;
-    u32 period;
-} SndFx2;
-
-typedef struct SndFx3 { /* AXFX_DELAY */
-    u8 pad_0[0x3C];
-    u32 delay[3];
-    u32 feedback[3];
-    u32 output[3];
-} SndFx3;
-
-#if VERSION == VERSION_PAL
-typedef struct SndFxDpl2 { /* AXFX_REVERBHI_DPL2, the four-channel reverb */
-    u8 pad_0[0x254];
-    u8 tempDisableFX;
-    f32 coloration;
-    f32 mix;
-    f32 time;
-    f32 damping;
-    f32 preDelay;
-} SndFxDpl2;
-
-CHECK_SIZE(SndFxDpl2, 0x26C);
-#endif
-
-CHECK_SIZE(SndFx0, 0x154);
-CHECK_SIZE(SndFx1, 0x1E0);
-CHECK_SIZE(SndFx2, 0x9C);
-CHECK_SIZE(SndFx3, 0x60);
-
 CHECK_SIZE(SndChan, 0x10);
 CHECK_SIZE(SndMix, 0x10);
 CHECK_SIZE(SndTrack, 0x54);
@@ -531,16 +477,16 @@ typedef struct ARQRequest {
 
 /* Effect work areas of the two aux sends, defined in sasnd_core.c. */
 #if VERSION == VERSION_PAL
-extern SndFxDpl2 lbl_801964A8;
+extern AXFX_REVERBHI_DPL2 lbl_801964A8;
 #endif
-extern SndFx3 lbl_801932A8;
-extern SndFx3 lbl_80193308;
-extern SndFx2 lbl_80193368;
-extern SndFx2 lbl_80193404;
-extern SndFx1 lbl_801934A0;
-extern SndFx1 lbl_80193680;
-extern SndFx0 lbl_80193860;
-extern SndFx0 lbl_801939B4;
+extern AXFX_DELAY lbl_801932A8;
+extern AXFX_DELAY lbl_80193308;
+extern AXFX_CHORUS lbl_80193368;
+extern AXFX_CHORUS lbl_80193404;
+extern AXFX_REVERBHI lbl_801934A0;
+extern AXFX_REVERBHI lbl_80193680;
+extern AXFX_REVERBSTD lbl_80193860;
+extern AXFX_REVERBSTD lbl_801939B4;
 
 extern SndState *lbl_801A6C80;
 extern SndTrack lbl_80192D68[16];

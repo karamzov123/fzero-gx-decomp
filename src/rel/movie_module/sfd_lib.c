@@ -41,7 +41,7 @@ typedef struct SfdLibraryWork {
     s32 buffer_work;
     SfdTransportRegistry transport_registry;
     s32 reset_in_progress;
-    s32 retained_adxt;
+    void *retained_adxt;
     SfdHandle *handles[8];
 } SfdLibraryWork;
 
@@ -205,7 +205,7 @@ s32 SFD_Init(SfdLibraryConfig *config) {
     SFTIM_Init(&lbl_12_bss_7C64.timer_work, timer_source);
     SFBUF_Init(&lbl_12_bss_7C64.buffer_work);
     lbl_12_bss_7C64.reset_in_progress = 0;
-    lbl_12_bss_7C64.retained_adxt = 0;
+    lbl_12_bss_7C64.retained_adxt = NULL;
     for (i = 0; i < 8; i++) {
         lbl_12_bss_7C64.handles[i] = 0;
     }

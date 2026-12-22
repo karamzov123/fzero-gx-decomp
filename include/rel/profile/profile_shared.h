@@ -17,7 +17,7 @@ typedef struct {
 
 extern ProfileRect lbl_16_bss_860C0;
 extern ProfileBiographyBuffer lbl_16_bss_B0B8;
-extern struct fn_1_3CF0_Mgr *lbl_16_bss_14C;
-extern struct fn_1_3CF0_Mgr *lbl_16_bss_150;
+extern TaskManager *lbl_16_bss_14C;
+extern TaskManager *lbl_16_bss_150;
 
 #endif

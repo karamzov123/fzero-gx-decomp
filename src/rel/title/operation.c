@@ -2,6 +2,7 @@
  * loader and the license-card information pages). */
 #include "game/machine_record.h"
 #include "types.h"
+#include "game/race_state.h"
 #include "game/pad_state.h"
 #include "game/light.h"
 #include "game/scene_models.h"
@@ -99,7 +100,7 @@ extern void fn_1_3EB78(s32, void *, void *, u32);
 extern void fn_1_3EC88(s32, void *);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3EFF0(void *, u8);
 extern void fn_1_3F02C(void *);
@@ -409,13 +410,13 @@ static inline f32 op_read_f32(void) {
 }
 
 void fn_8_5FD4(void) {
-    u8 buf[0x14B8];
+    RaceState race;
     s32 i;
     s32 j;
 
-    fn_1_3EF14(buf);
+    fn_1_3EF14(&race);
     lbl_1_bss_7EFD8.buffer->event_count = OP_READ(8);
-    lbl_1_bss_7EFD8.player_count = buf[8];
+    lbl_1_bss_7EFD8.player_count = race.unk_8;
     for (i = 0; i < lbl_1_bss_7EFD8.buffer->event_count; i++) {
         lbl_1_bss_7EFD8.buffer->events[i].first_frame = OP_READ(14);
         lbl_1_bss_7EFD8.buffer->events[i].last_frame = OP_READ(14);
@@ -472,24 +473,14 @@ s32 fn_8_6570(void) {
     return 0;
 }
 
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0xA4];
-    u32 unk_A8;
-    u32 unk_AC;
-    u8 pad_B0[0x14];
-    u32 unk_C4;
-    u8 pad_C8[0x4];
-    u32 unk_CC;
-} OpTask;
 
 void fn_8_6594(void *arg0) {
-    OpTask *task = arg0;
+    RaceState *task = arg0;
     u32 t2;
-    task->unk_A8 = (u32)fn_8_6558;
-    task->unk_C4 = (u32)fn_8_6568;
-    task->unk_CC = (u32)fn_8_6560;
-    task->unk_AC = (u32)fn_8_6570;
+    task->unk_A8 = (GameStepFn)fn_8_6558;
+    task->unk_C4 = (s32 (*)(void))fn_8_6568;
+    task->unk_CC = (GameModeFn)fn_8_6560;
+    task->unk_AC = (GameStepFn)fn_8_6570;
     fn_1_5370(0, 0);
     task->unk_0 |= 513;
     task->unk_0 |= 0x800000;
@@ -500,15 +491,15 @@ void fn_8_6594(void *arg0) {
 }
 
 void fn_8_663C(void *arg0) {
-    OpTask *task = arg0;
+    RaceState *task = arg0;
     PartSelection parts1;
     PartSelection parts0;
     u32 t2;
 
-    task->unk_A8 = (u32)fn_8_6558;
-    task->unk_C4 = (u32)fn_8_6568;
-    task->unk_CC = (u32)fn_8_6560;
-    task->unk_AC = (u32)fn_8_6570;
+    task->unk_A8 = (GameStepFn)fn_8_6558;
+    task->unk_C4 = (s32 (*)(void))fn_8_6568;
+    task->unk_CC = (GameModeFn)fn_8_6560;
+    task->unk_AC = (GameStepFn)fn_8_6570;
     task->unk_0 |= 513;
     task->unk_0 = (task->unk_0 | 0x200000) | 256;
     task->unk_0 |= 32768;
@@ -1327,14 +1318,10 @@ static OpReplay lbl_8_data_8C64[9] = {
 };
 static char lbl_8_data_8CAC[] = "\221\200\215\354\220\340\226\276\202\360\202\315\202\266\202\337\202\334\202\267(\211\274)";  /* not referenced by any retail function */
 
-typedef union {
-    f64 align;
-    u32 v[0x14B8 / 4];
-} OpWork;
 
 void fn_8_8E00(void) {
     s32 count;
-    OpWork work;
+    RaceState work;
     OpMtx m1, m0;
     LightDef view;
     OpVec up, eye;
@@ -2394,7 +2381,7 @@ void fn_8_BC04(void) {
 }
 
 void fn_8_BD08(void) {
-    u8 buf[0x14B8];
+    RaceState race;
     FontDrawPacket pkt;
     s32 *durs;
     s32 *lens;
@@ -2404,7 +2391,7 @@ void fn_8_BD08(void) {
     s32 sum;
     s32 idx;
 
-    fn_1_3EF14(buf);
+    fn_1_3EF14(&race);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x12;
     {

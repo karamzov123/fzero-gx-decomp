@@ -101,8 +101,8 @@ typedef struct LoadSlot {
 /* A queued load command */
 typedef struct LoadCommand {
     u32 type;
-    s32 arg0;
-    u32 arg1;
+    intptr_t arg0;
+    uintptr_t arg1;
 } LoadCommand;
 
 /* The file being streamed into ARAM */
@@ -234,7 +234,7 @@ void fn_1_451E4(void) {
         if (lbl_1_bss_384C8 > 0) {
             break;
         }
-        ((void (*)(u32))cmd->arg0)(cmd->arg1);
+        ((void (*)(uintptr_t))cmd->arg0)(cmd->arg1);
         lbl_1_bss_384C4 = fn_1_45E84(lbl_1_bss_384C4);
         break;
     /* commands 1-6 open a file; they share the loader below and differ only in kind */
@@ -914,7 +914,8 @@ u32 fn_1_46A8C(u32 value) {
     return current;
 }
 
-u32 fn_1_46B44(u32 arg0, u32 arg1) {
+/* Queues a call of arg0 with the argument arg1, once the loads before it are done. */
+u32 fn_1_46B44(uintptr_t arg0, uintptr_t arg1) {
     u32 index;
     s32 next;
     LoadCommand *cmd;

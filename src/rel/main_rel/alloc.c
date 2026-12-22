@@ -17,7 +17,7 @@ extern void fn_1_426C(s16 value);
 u32 lbl_1_bss_F60[2];
 extern uintptr_t fn_800793D4(void *dst, u32 value, u32 size);
 s32 fn_1_3FC28(void);
-void fn_1_3EF14(u32 *);
+void fn_1_3EF14(RaceState *);
 extern void fn_8006CE1C(f32);
 extern void fn_1_4BB0(void);
 extern f32 fn_1_4D14(Obj_1_data_2CDC *);
@@ -403,7 +403,7 @@ void fn_1_4FEC(void) {
 }
 
 void fn_1_4FFC(void) {
-    u8 value[0x14ac];
+    RaceState race;
     u32 result;
 
     lbl_1_bss_F5C &= ~0x20000000;
@@ -415,8 +415,8 @@ void fn_1_4FFC(void) {
     }
 
     if (fn_1_3FC28() != 0) {
-        fn_1_3EF14((u32 *)value);
-        result = *(u32 *)value;
+        fn_1_3EF14(&race);
+        result = race.unk_0;
         if ((result & 0x2) != 0) {
             lbl_1_bss_7EFD8.playing = 1;
         } else {

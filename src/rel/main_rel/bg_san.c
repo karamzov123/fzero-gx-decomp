@@ -187,7 +187,7 @@ void fn_1_D74C4(void) {
         fn_1_D9D8C(tmp, obj->unk_1C5C, 1);
         fn_1_DA3A0(tmp);
     }
-    lbl_1_data_2A7E0.unk_2C = (u32)fn_1_E87FC;
+    lbl_1_data_2A7E0.unk_2C[0] = (void *)fn_1_E87FC;
 }
 
 typedef struct Fn1D75CCObj {

@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/task_types.h"
+#include "game/memcard_request.h"
 #include "game/game_progress.h"
 #include "game/save_data.h"
 #include "game/rel_module.h"
@@ -38,7 +40,7 @@
 
 /* _epilog */
 struct OptHandle {
-    u32 unk_0;
+    uintptr_t unk_0;
 };
 
 /* _epilog */
@@ -116,7 +118,6 @@ typedef struct { u32 unk_0; u32 unk_4; } Sig_fn_1_B7F58_Result;
 /* fn_4_3568 */
 
 /* fn_4_3568 */
-struct fn_4_9C14_Request { u8 unk_0; u8 pad_1[3]; u32 unk_4; void *unk_8; void *unk_C; u8 pad_10[0x14]; };
 
 
 
@@ -271,7 +272,7 @@ extern void fn_1_53E40(void *, f32, f32, f32, f32, f32, char *);
 s32 sound_bgm_play_new(void *, s32);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A6840(u32);
-extern void fn_1_AA6D8(u32, u32, void *);
+extern void fn_1_AA6D8(u32, u32, MemcardRequest *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
 extern int fn_1_B7CD4(void);
@@ -395,8 +396,8 @@ void option_name_entry_request_close(void);
 /* .bss, in address order. Zero-initialized definitions keep their source order. */
 u16 lbl_4_bss_0 = 0;
 u8 lbl_4_bss_2 = 0;
-u32 lbl_4_bss_4 = 0;
-u32 lbl_4_bss_8 = 0;
+uintptr_t lbl_4_bss_4 = 0;
+uintptr_t lbl_4_bss_8 = 0;
 u8 lbl_4_bss_C = 0;
 u8 lbl_4_bss_D = 0;
 u8 lbl_4_bss_E = 0;
@@ -1129,8 +1130,8 @@ static void fn_4_2D4(u32 arg0, char *arg1) {
 }
 
 void _prolog(void) {
-    lbl_4_bss_4 = (u32)fn_1_45D0(__OSCurrHeap, 0xE3C, "option.c", VERSION_SELECT(0x320, 0x3B9, 0x2E4));
-    lbl_4_bss_8 = (u32)fn_1_45D0(__OSCurrHeap, 0xE3C, "option.c", VERSION_SELECT(0x321, 0x3BA, 0x2E5));
+    lbl_4_bss_4 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x40), "option.c", VERSION_SELECT(0x320, 0x3B9, 0x2E4));
+    lbl_4_bss_8 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x40), "option.c", VERSION_SELECT(0x321, 0x3BA, 0x2E5));
     fn_1_3CF0(lbl_4_bss_4, 0x40);
     fn_1_3CF0(lbl_4_bss_8, 0x40);
     fn_1_435C(lbl_4_bss_4);
@@ -4792,7 +4793,7 @@ static void option_card_yes_no_input(u8 *no) {
 
 /* Runs the controller-setup save screen: checks the memory card and saves the option data. */
 void fn_4_8E38(void) {
-    struct fn_4_9C14_Request request;
+    MemcardRequest request;
     char comment[0x20];
     Sig_fn_1_B7F58_Result card;
 
@@ -4827,10 +4828,10 @@ void fn_4_8E38(void) {
             break;
         }
         if (lbl_4_bss_286 == 0) {
-            fn_80008BEC(&request, 0, 0x24);
-            request.unk_0 = 1;
-            request.unk_4 = 0;
-            request.unk_C = &lbl_1_bss_718E0;
+            fn_80008BEC(&request, 0, sizeof(request));
+            request.file = 1;
+            request.flags = 0;
+            request.buffer = &lbl_1_bss_718E0;
             fn_1_AA6D8(2, 0, &request);
             lbl_4_bss_285 = 2;
         } else if (lbl_4_bss_286 == 1) {
@@ -4889,11 +4890,11 @@ void fn_4_8E38(void) {
     case 4:
         lbl_4_bss_2B8 = lbl_1_bss_7F0C0;
         sync_game_progress_save();
-        fn_80008BEC(&request, 0, 0x24);
+        fn_80008BEC(&request, 0, sizeof(request));
         fn_80008BEC(comment, 0, 0x20);
-        request.unk_0 = 1;
-        request.unk_8 = comment;
-        request.unk_C = &lbl_1_bss_718E0;
+        request.file = 1;
+        request.comment = comment;
+        request.buffer = &lbl_1_bss_718E0;
         if (lbl_4_bss_290 != 0) {
             if (fn_1_B7F58(&card) != 0) {
                 fn_1_F7A20();
@@ -4907,10 +4908,10 @@ void fn_4_8E38(void) {
             strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
             lbl_1_bss_718C0->timestamp = fn_1_C3688();
-            request.unk_4 = 0x10000;
+            request.flags = 0x10000;
         } else {
             fn_1_B7CE4(1, comment);
-            request.unk_4 = 0;
+            request.flags = 0;
         }
         fn_1_AA6D8(0, 0, &request);
         lbl_4_bss_285 = 5;
@@ -5027,7 +5028,7 @@ void fn_4_9B20(void) {
 
 /* Runs the save-wait screen: asks to overwrite or create the save file, then writes the option data. */
 void fn_4_9C14(void) {
-    struct fn_4_9C14_Request request;
+    MemcardRequest request;
     char comment[0x20];
     Sig_fn_1_B7F58_Result card;
 
@@ -5126,11 +5127,11 @@ void fn_4_9C14(void) {
     if (lbl_4_bss_5620 != 0) {
         lbl_4_bss_2B8 = lbl_1_bss_7F0C0;
         sync_game_progress_save();
-        fn_80008BEC(&request, 0, 0x24);
+        fn_80008BEC(&request, 0, sizeof(request));
         fn_80008BEC(comment, 0, 0x20);
-        request.unk_0 = 1;
-        request.unk_8 = comment;
-        request.unk_C = &lbl_1_bss_718E0;
+        request.file = 1;
+        request.comment = comment;
+        request.buffer = &lbl_1_bss_718E0;
         if (lbl_4_bss_294[0] != 0) {
             if (fn_1_B7F58(&card) != 0) {
                 fn_1_F7A20();
@@ -5144,10 +5145,10 @@ void fn_4_9C14(void) {
             strcpy(lbl_1_bss_718E0.name, (char *)lbl_4_bss_294);
             fn_1_B7E14(comment);
             lbl_1_bss_718C0->timestamp = fn_1_C3688();
-            request.unk_4 = 0x10000;
+            request.flags = 0x10000;
         } else {
             fn_1_B7CE4(1, comment);
-            request.unk_4 = 4;
+            request.flags = 4;
         }
         fn_1_AA6D8(0, 0, &request);
         lbl_4_bss_5620 = 0;

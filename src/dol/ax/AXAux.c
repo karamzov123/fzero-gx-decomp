@@ -115,96 +115,60 @@ void __AXAuxQuit(void) {
     lbl_801A6AC4 = 0;
 }
 
-struct fn_80020E4C_Arg0 {
-    u32 unk_0;
-};
-
-uintptr_t __AXGetAuxAInput(struct fn_80020E4C_Arg0 *arg0) {
+uintptr_t __AXGetAuxAInput(uintptr_t *address) {
     if (lbl_801A6AC0 != 0) {
-    arg0->unk_0 = (u32)((u8 *)__AXBufferAuxA + (lbl_801A6AE0 * 1920));
-    return (uintptr_t)arg0;
+    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (lbl_801A6AE0 * 1920));
+    return (uintptr_t)address;
     }
-    arg0->unk_0 = 0;
+    *address = 0;
 }
 
 
-void __AXGetAuxAInputDpl2(u32 *out) {
-    *out = (u32)((u8 *)__AXBufferAuxB + lbl_801A6AE0 * 0x780 + 0x500);
+void __AXGetAuxAInputDpl2(uintptr_t *address) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + lbl_801A6AE0 * 0x780 + 0x500);
 }
 
-struct fn_80020EA0_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxAOutput(struct fn_80020EA0_Arg0 *arg0) {
-    arg0->unk_0 = (u32)((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920));
+void __AXGetAuxAOutput(uintptr_t *address) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920));
 }
 
-struct fn_80020EBC_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxAOutputDpl2R(struct fn_80020EBC_Arg0 *arg0) {
-    arg0->unk_0 = (u32)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 640);
+void __AXGetAuxAOutputDpl2R(uintptr_t *address) {
+    *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 640);
 }
 
-struct fn_80020EDC_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxAOutputDpl2Ls(struct fn_80020EDC_Arg0 *arg0) {
-    arg0->unk_0 = (u32)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 1280);
+void __AXGetAuxAOutputDpl2Ls(uintptr_t *address) {
+    *address = (uintptr_t)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 1280);
 }
 
-struct fn_80020EFC_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxAOutputDpl2Rs(struct fn_80020EFC_Arg0 *arg0) {
-    arg0->unk_0 = (u32)(((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920)) + 1280);
+void __AXGetAuxAOutputDpl2Rs(uintptr_t *address) {
+    *address = (uintptr_t)(((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920)) + 1280);
 }
 
-struct fn_80020F1C_Arg0 {
-    u32 unk_0;
-};
-
-uintptr_t __AXGetAuxBInput(struct fn_80020F1C_Arg0 *arg0) {
+uintptr_t __AXGetAuxBInput(uintptr_t *address) {
     if (lbl_801A6AC4 != 0) {
-    arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE0 * 1920));
-    return (uintptr_t)arg0;
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AE0 * 1920));
+    return (uintptr_t)address;
     }
-    arg0->unk_0 = 0;
+    *address = 0;
 }
 
-struct fn_80020F50_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxBOutput(struct fn_80020F50_Arg0 *arg0) {
-    arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920));
+void __AXGetAuxBOutput(uintptr_t *address) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920));
 }
 
-struct fn_80020F6C_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxBForDPL2(struct fn_80020F6C_Arg0 *arg0) {
-    arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE8 * 1920));
+void __AXGetAuxBForDPL2(uintptr_t *address) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AE8 * 1920));
 }
 
-struct fn_80020F88_Arg0 {
-    u32 unk_0;
-};
 
-
-void __AXGetAuxBOutputDPL2(struct fn_80020F88_Arg0 *arg0) {
-    arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AEC * 1920));
+void __AXGetAuxBOutputDPL2(uintptr_t *address) {
+    *address = (uintptr_t)((u8 *)__AXBufferAuxB + (lbl_801A6AEC * 1920));
 }
 
 extern u32 __AXClMode;

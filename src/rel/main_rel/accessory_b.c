@@ -62,7 +62,7 @@ typedef struct {
 
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s32 camera_get_state(void);
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F7E0(void);
 extern s32 fn_1_40B20(void);
@@ -498,7 +498,7 @@ void accessory_b_draw_overhead_tags(void) {
  struct Vec3 v14;
  struct Vec3 v8;
  u8 o48[0x18];
- u8 buf[5296];
+ RaceState race;
  u8 *sub;
  s32 n;
  s32 mode = 1;
@@ -518,11 +518,11 @@ void accessory_b_draw_overhead_tags(void) {
  }
  {
  if (fn_1_F2F34() != 0) return;
- fn_1_3EF14(buf);
+ fn_1_3EF14(&race);
  val=get_perspective_tan();
  n=fn_1_40B20();
  if (lbl_1_bss_960 == 9) mode=lbl_1_bss_9C.unk_7;
- for(i=0;i<buf[9];i++) {
+ for(i=0;i<race.unk_9;i++) {
  o=(struct Obj_t *)fn_1_86254(i);
  if(o->unk_0 & 0x8000880) continue;
  sub=(u8 *)o->unk_49C;

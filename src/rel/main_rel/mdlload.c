@@ -769,7 +769,7 @@ void fn_1_D4964(u8 *base) {
     }
     }
     GXInvalidateTexAll();
-    lbl_1_data_2A7E0.unk_2C=(u32)fn_1_D523C;
+    lbl_1_data_2A7E0.unk_2C[0] = (void *)fn_1_D523C;
 }
 
 struct MdlLoadState_D4FFC {
@@ -838,7 +838,7 @@ typedef struct {
     s16 unk_263A;
 } D523C_Tex;
 
-/* Callback stored by fn_1_D4964 in lbl_1_data_2A7E0.unk_2C. Does nothing when the sel entry for fn_1_5910's port is
+/* Callback stored by fn_1_D4964 in lbl_1_data_2A7E0.unk_2C[0]. Does nothing when the sel entry for fn_1_5910's port is
  * -1, when state->unk_4->unk_15 is 2, or (unless it is 1) when the five state words equal the ones saved last time;
  * otherwise saves them, issues the GX setup calls with a 2x4 texture matrix (GXLoadTexMtxImm) and advances the words. */
 void fn_1_D523C(void *arg) {

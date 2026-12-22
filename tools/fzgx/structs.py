@@ -368,7 +368,7 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
     return pre, fields, None
 
 
-CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8,
+CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "uintptr_t": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8,
                "Vec3": 12, "S16Vec3": 6, "GXColor": 4}  # Vec3: game/vec3.h, GXColor: dolphin/gx/GXStruct.h, included by a header that declares one
 
 
@@ -379,7 +379,7 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "SaveData": "game/save_data.h", "SaveRaceSelect": "game/save_data.h", "StickPoint": "game/save_data.h", "StickRange": "game/save_data.h",
                  "PadConfig": "game/save_data.h", "GameProgress": "game/game_progress.h",
                  "ProgressExtra": "game/game_progress.h",
-                 "RaceResult": "game/race_result.h", "TicketMessage": "game/race_result.h", "GridSlot": "game/race_result.h", "MachineRecord": "game/machine_record.h", "ReplayState": "game/replay_state.h", "MachineParameterTable": "game/machine_parameters.h",
+                 "RaceResult": "game/race_result.h", "RaceState": "game/race_state.h", "TicketMessage": "game/race_result.h", "GridSlot": "game/race_result.h", "MachineRecord": "game/machine_record.h", "ReplayState": "game/replay_state.h", "MachineParameterTable": "game/machine_parameters.h",
                  "AvModelArchive": "dol/av_model_archive.h"}
 
 

@@ -608,148 +608,10 @@ typedef struct fn_1_CD6C0_target {
 
 
 /* fn_1_D0428 */
-typedef struct {
-    u8 pad_0[0x5];
-    u8 unk_5;
-    u8 unk_6;
-    u8 pad_7[0x145D];
-    u32 unk_1464;
-    u8 pad_1468[0x50];
-} fn_1_D0428_Setup;
 
 
 
 /* fn_1_D07E0 */
-typedef struct {
-u32 unk_0;
-u8 unk_4;
-u8 unk_5;
-u8 unk_6;
-u8 unk_7;
-u8 unk_8;
-u8 unk_9;
-u8 pad_A[0x3];
-u8 unk_D;
-u8 unk_E;
-u8 unk_F;
-u8 pad_10[0x1C];
-u32 unk_2C;
-u8 pad_30[0x74];
-u16 unk_A4;
-u8 unk_A6;
-u8 unk_A7;
-u8 pad_A8[0x2C];
-u32 unk_D4;
-u16 unk_D8;
-u16 unk_DA;
-u8 unk_DC;
-u8 unk_DD;
-u8 unk_DE;
-u8 unk_DF;
-u8 unk_E0;
-u8 unk_E1;
-u8 unk_E2;
-u8 pad_E3[0x4];
-u8 unk_E7;
-u8 pad_E8[0x4];
-u16 unk_EC;
-u8 pad_EE[0xA];
-u32 unk_F8;
-u8 pad_FC[0x10];
-u32 unk_10C;
-u8 pad_110[0x10];
-u16 unk_120;
-u16 unk_122;
-u16 unk_124;
-u16 unk_126;
-u16 unk_128;
-u8 pad_12A[0x2];
-u32 unk_12C;
-u8 pad_130[0x1C];
-u32 unk_14C;
-u8 pad_150[0x4];
-u8 unk_154;
-u8 unk_155;
-u8 unk_156;
-u8 unk_157;
-u8 pad_158[0x1A];
-u16 unk_172;
-u8 pad_174[0x4];
-u16 unk_178;
-u8 pad_17A[0x1];
-u8 unk_17B;
-u8 unk_17C;
-u8 pad_17D[0x7A];
-u8 unk_1F7;
-u8 pad_1F8[0x20];
-u16 unk_218;
-u8 pad_21A[0x2];
-u8 unk_21C;
-u8 pad_21D[0x7A];
-u8 unk_297;
-u8 pad_298[0x20];
-u16 unk_2B8;
-u8 pad_2BA[0x2];
-u8 unk_2BC;
-u8 pad_2BD[0x7A];
-u8 unk_337;
-u8 pad_338[0x20];
-u16 unk_358;
-u8 pad_35A[0x2];
-u8 unk_35C;
-u8 pad_35D[0x7A];
-u8 unk_3D7;
-u8 pad_3D8[0x20];
-u16 unk_3F8;
-u8 pad_3FA[0x2];
-u8 unk_3FC;
-u8 pad_3FD[0x7A];
-u8 unk_477;
-u8 pad_478[0xF1C];
-u8 unk_1394;
-u8 pad_1395[0x1F];
-u32 unk_13B4;
-u8 pad_13B8[0x1C];
-u32 unk_13D4;
-u8 pad_13D8[0x1C];
-u8 unk_13F4;
-u8 unk_13F5;
-u8 unk_13F6;
-u8 pad_13F7[0x1];
-u16 unk_13F8;
-u16 unk_13FA;
-u16 unk_13FC;
-u16 unk_13FE;
-u16 unk_1400;
-u8 unk_1402;
-u8 pad_1403[0x2];
-u8 unk_1405;
-u8 pad_1406[0x5E];
-u32 unk_1464;
-u8 pad_1468[0x4];
-u8 unk_146C;
-u8 unk_146D;
-u16 unk_146E;
-u8 unk_1470;
-u8 pad_1471[0x3];
-u32 unk_1474;
-u16 unk_1478;
-u16 unk_147A;
-u16 unk_147C;
-u16 unk_147E;
-u32 unk_1480;
-u32 unk_1484;
-u32 unk_1488;
-u32 unk_148C;
-u32 unk_1490;
-u32 unk_1494;
-u32 unk_1498;
-u32 unk_149C;
-u32 unk_14A0;
-u32 unk_14A4;
-u32 unk_14A8;
-u8 pad_14AC[0x10];
-} fn_1_D07E0_Obj_1_bss_3C30;
 
 
 extern s32 camera_get_flags(void);
@@ -3707,7 +3569,7 @@ void fn_1_CFF94(u32 arg0, s16 arg1, f32 arg2) {
         return;
     }
     v6 = 28;
-    if (*((u8 *)&(*((u32 *)&lbl_1_bss_3C30)) + 5) != 2) {
+    if (lbl_1_bss_3C30.unk_5 != 2) {
         v6 = 60;
     }
 #if VERSION == VERSION_JPN
@@ -3813,8 +3675,6 @@ void fn_1_D01B0(u32 unused1, s16 unused2, f32 farg0) {
 /* fzgx:end fn_1_D01B0 */
 
 /* fzgx:begin fn_1_D0428 */
-/* the race-setup block as fn_1_3EF14 copies it to the stack (0x14B8 bytes; globals.h's 0x14BC-byte
- * Obj_1_bss_3C30 moves the frame); fields as globals.h names them */
 
 /* fn_1_128E8C's output: a time as minutes, seconds, milliseconds */
 
@@ -3841,7 +3701,7 @@ void fn_1_D0428(void) {
     s16 a;
     s16 b;
     fn_1_D0428_Record rec;
-    fn_1_D0428_Setup setup;
+    RaceState setup;
 
     now = fn_1_3F7D0();
     start = fn_1_101C0();
@@ -3926,7 +3786,7 @@ void fn_1_D07C4(u32 arg0, u32 arg1) {
 /* fzgx:begin fn_1_D07E0 */
 void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2) {
 
-fn_1_D07E0_Obj_1_bss_3C30 *p_lbl_1_bss_3C30;
+RaceState *p_lbl_1_bss_3C30;
 u8 v0;
 s32 v1;
 s32 v2;
@@ -3954,7 +3814,7 @@ t0 = lbl_8006D21C((s32)(182.04445f * (0.5f * arg0)));
 loc_20 = lbl_1_rodata_26F8;
 loc_20.image = HUD_IMAGE(0x9425);
 fn_1_51564(0, 0, 16, 14, 2, 5);
-p_lbl_1_bss_3C30 = &(*((fn_1_D07E0_Obj_1_bss_3C30 *)&lbl_1_bss_3C30));
+p_lbl_1_bss_3C30 = &lbl_1_bss_3C30;
 v0 = p_lbl_1_bss_3C30->unk_1405;
 v5 = 0;
 for (v1 = 0; v1 < 5; v1++) {
@@ -3980,7 +3840,7 @@ loc_20.color_add.g = 255.0f * v16;
 loc_20.color_add.b = 255.0f * v16;
 loc_20.color_add.a = 0;
 loc_20.z = (lbl_1_rodata_26F8.z - 0.05f) + (0.01f * (s32)(v12 % v5));
-fn_8006F78C((Fn183D28Vec3 *)((u8 *)&(*((fn_1_D07E0_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)) + v7 * 12 + 5128), &loc_14, t0);
+fn_8006F78C((Fn183D28Vec3 *)((u8 *)&lbl_1_bss_3C30 + v7 * 12 + 5128), &loc_14, t0);
 v16 = (arg1 + loc_14.value0);
 loc_20.flags = 10;
 loc_20.x = v16;

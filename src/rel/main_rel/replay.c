@@ -284,27 +284,27 @@ extern u8 fn_1_3F23C(u8);
 extern u8 fn_1_3F250(u8);
 extern u8 fn_1_3F264(u8);
 extern u8 fn_1_86810(s32);
-extern void fn_1_3EF14(u32 *);
+extern void fn_1_3EF14(RaceState *);
 void fn_1_F2F84(void) {
     ReplayState *state;
     ReplayInput *inputs;
     s32 i;
     ReplayDriver *driver;
     s32 bit;
-    struct { u8 a[0x14ac]; } loc_8;
+    RaceState race;
 
     state = &lbl_1_bss_7EFD8;
     inputs = state->buffer->inputs;
-    fn_1_3EF14((u32 *)&loc_8);
+    fn_1_3EF14(&race);
     state->buffer->event_count = 0;
     i = 0;
     while (i < fn_1_86624()) {
-        state->buffer->drivers[i].unk_4 = loc_8.a[i + 14];
+        state->buffer->drivers[i].unk_4 = race.unk_E[i];
         state->buffer->last[i] = fn_1_86810(i);
         state->buffer->slots[i] = 0xffff;
         i++;
     }
-    lbl_1_bss_7EFD8.player_count = loc_8.a[8];
+    lbl_1_bss_7EFD8.player_count = race.unk_8;
     lbl_1_bss_7EFD8.capacity = REPLAY_INPUT_MAX;
     lbl_1_bss_7EFD8.unk_14 = REPLAY_INPUT_MAX * 6;
     fn_80008BEC(inputs, 0, REPLAY_INPUT_MAX * 6);
@@ -329,9 +329,9 @@ void fn_1_F2F84(void) {
     state->buffer->unk_98 = enemy_ctrl_get_unk_3d230();
     state->buffer->unk_9C = lbl_801A63C0;
     i = 0;
-    while (i < loc_8.a[9]) {
+    while (i < race.unk_9) {
         driver = &state->buffer->drivers[i];
-        if (i < loc_8.a[8]) driver->human = 1;
+        if (i < race.unk_8) driver->human = 1;
         else driver->human = 0;
         driver->machine = fn_1_3F23C(i);
         if (driver->human != 0) {
@@ -674,7 +674,7 @@ void ReplayInfoDecode(ReplayState *state) {
 extern s16 fn_1_7B054(void);
 extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_154CD0(uintptr_t, u32);
-extern void fn_1_3EF14(u32 *);
+extern void fn_1_3EF14(RaceState *);
 extern void fn_1_78950(void);
 extern void fn_1_7899C(void);
 extern void fn_1_F43F0(u8 *, u32 *, u32, u32, u32);
@@ -691,7 +691,7 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     ReplayBuffer *v28;
     u32 v12;
     u64 ghostOffset;
-    struct { u8 a[0x14ac]; } loc_10;
+    RaceState race;
     u32 loc_8[2];
     /* frame */
     u8 * t20;
@@ -702,20 +702,20 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v0 = lbl_801A63D0;
     fn_80008BEC(v0, 0, 0x8C000);
     loc_8[0] = 0;
-    fn_1_3EF14((u32 *)&loc_10);
+    fn_1_3EF14(&race);
     fn_1_F43F0(v0, loc_8, (OSGetTick() & 0xFF), 8, 0x8C000);
     fn_1_F43F0(v0, loc_8, 5, 7, 0x8C000);
     fn_1_F43F0(v0, loc_8, fn_1_7B054(), 6, 0x8C000);
     fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->unk_98, 32, 0x8C000);
     fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->unk_9C, 32, 0x8C000);
-    fn_1_F43F0(v0, loc_8, loc_10.a[9], 5, 0x8C000);
+    fn_1_F43F0(v0, loc_8, race.unk_9, 5, 0x8C000);
     fn_1_F43F0(v0, loc_8, lbl_1_bss_8B3A0.unk_8, 3, 0x8C000);
-    fn_1_F43F0(v0, loc_8, loc_10.a[5], 2, 0x8C000);
-    fn_1_F43F0(v0, loc_8, ((*(u32 *)&loc_10 & 0x20000) != 0), 1, 0x8C000);
-    fn_1_F43F0(v0, loc_8, loc_10.a[4], 7, 0x8C000);
+    fn_1_F43F0(v0, loc_8, race.unk_5, 2, 0x8C000);
+    fn_1_F43F0(v0, loc_8, ((race.unk_0 & 0x20000) != 0), 1, 0x8C000);
+    fn_1_F43F0(v0, loc_8, race.unk_4, 7, 0x8C000);
     v3 = 0;
     v2 = 0;
-    while (v2 < loc_10.a[9]) {
+    while (v2 < race.unk_9) {
     drv = &lbl_1_bss_7EFD8.buffer->drivers[v2];
     fn_1_F43F0(v0, loc_8, drv->human, 1, 0x8C000);
     fn_1_F43F0(v0, loc_8, drv->machine, 6, 0x8C000);

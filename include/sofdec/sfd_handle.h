@@ -401,7 +401,7 @@ typedef struct SfdLibraryWork {
     int buffer_work;
     SfdTransportRegistry transport_registry;
     int reset_in_progress;
-    int retained_adxt;
+    void *retained_adxt;
     SfdHandle *handles[8];
 } SfdLibraryWork;
 

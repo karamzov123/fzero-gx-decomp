@@ -1,6 +1,7 @@
 #include "game/machine_record.h"
 #include "game/rep_memcard_tables.h"
 #include "types.h"
+#include "game/memcard_request.h"
 #include "game/save_data.h"
 #include "game/rel_module.h"
 #include "game/race_select.h"
@@ -895,14 +896,6 @@ typedef struct {
 } Obj_10_bss_55670;
 
 /* fn_10_C958 */
-typedef struct Fn10C958Data {
-    u8 unk00;
-    u8 unk01[3];
-    u32 unk04;
-    u8 unk08[4];
-    void *unk0c;
-    u8 unk10[20];
-} Fn10C958Data;
 
 
 /* fn_10_CF50 */
@@ -1230,7 +1223,7 @@ u32 lbl_10_bss_5565C;
 s32 lbl_10_bss_55660;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
-extern void fn_1_AA6D8(int, int, void *);
+extern void fn_1_AA6D8(int, int, MemcardRequest *);
 extern void load_game_progress_from_save(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);
@@ -1294,10 +1287,10 @@ void _prolog(void) {
     }
     lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), lbl_10_data_57C, 0x2AC);
     light_init_buf(lbl_10_bss_0);
-    lbl_10_bss_49384 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
-    fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49384, 0x80);
-    lbl_10_bss_49388 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
-    fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49388, 0x80);
+    lbl_10_bss_49384 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), lbl_10_data_57C, 0x2AD);
+    fn_1_3CF0((TaskManager *)lbl_10_bss_49384, 0x80);
+    lbl_10_bss_49388 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), lbl_10_data_57C, 0x2AE);
+    fn_1_3CF0((TaskManager *)lbl_10_bss_49388, 0x80);
     fn_1_5124(lbl_10_bss_49384, lbl_10_bss_49388);
     game_b_load_extra_by_index(1);
     if (state->flags & 0x40000000) {
@@ -6763,7 +6756,7 @@ u8 fn_10_C694(void) {
 
 /* fzgx:begin memcard_load_calc */
 void memcard_load_calc(void) {
-    struct { u8 type; u8 pad[3]; u32 code; u32 unk_8; void *data; u8 rest[20]; } loc_8;
+    MemcardRequest loc_8;
     if (fn_1_B7C00() != 0) return;
     if ((lbl_1_bss_7180C) != 0 && fn_1_B7E98(1) != 0) {
         if (PPC_RLWNM(lbl_10_bss_55664, 5, 31, 31)) return;
@@ -6775,10 +6768,10 @@ void memcard_load_calc(void) {
             case 0:
                 if (fn_1_B7C6C(1) == 0) {
                     lbl_10_bss_5566C = 1;
-                    fn_80008BEC(&loc_8, 0, 36);
-                    loc_8.type = 1;
-                    loc_8.code = 0xA004;
-                    loc_8.data = &lbl_1_bss_718E0;
+                    fn_80008BEC(&loc_8, 0, sizeof(loc_8));
+                    loc_8.file = 1;
+                    loc_8.flags = 0xA004;
+                    loc_8.buffer = &lbl_1_bss_718E0;
                     fn_1_AA6D8(2, 4, &loc_8);
                     lbl_10_bss_55664 &= 0x7FFFFFFF;
                     lbl_10_bss_55664 |= 0x20000000;
@@ -6788,10 +6781,10 @@ void memcard_load_calc(void) {
                 lbl_10_bss_55668 = fn_1_B7CD4();
                 load_game_progress_from_save();
                 if (fn_1_B7C5C() == 0) {
-                    fn_80008BEC(&loc_8, 0, 36);
-                    loc_8.type = 3;
-                    loc_8.code = 0xA004;
-                    loc_8.data = (u8 *)&lbl_10_bss_3C0[4];
+                    fn_80008BEC(&loc_8, 0, sizeof(loc_8));
+                    loc_8.file = 3;
+                    loc_8.flags = 0xA004;
+                    loc_8.buffer = (u8 *)&lbl_10_bss_3C0[4];
                     fn_1_AA6D8(2, 4, &loc_8);
                     lbl_10_bss_55664 &= 0xDFFFFFFF;
                     lbl_10_bss_55664 |= 0x10000000;
@@ -6841,12 +6834,12 @@ void fn_10_C954(void) {
 
 /* fzgx:begin fn_10_C958 */
 void fn_10_C958(void) {
-    Fn10C958Data data;
+    MemcardRequest data;
 
-    fn_80008BEC(&data, 0, 0x24);
-    data.unk00 = 1;
-    data.unk04 = 0x2004;
-    data.unk0c = &lbl_1_bss_718E0;
+    fn_80008BEC(&data, 0, sizeof(data));
+    data.file = 1;
+    data.flags = 0x2004;
+    data.buffer = &lbl_1_bss_718E0;
     fn_1_AA6D8(2, 4, &data);
 }
 /* fzgx:end fn_10_C958 */
@@ -6870,19 +6863,12 @@ void fn_10_C9F4(void) {
 
 /* fzgx:begin fn_10_C9F8 */
 void fn_10_C9F8(void) {
-    struct {
-        u8 kind;
-        u8 pad[3];
-        u32 value;
-        u8 pad2[4];
-        u32 buffer;
-        u8 tail[0x18];
-    } local;
+    MemcardRequest local;
 
-    fn_80008BEC(&local, 0, 0x24);
-    local.kind = 3;
-    local.value = 0x2004;
-    local.buffer = (u32)(&lbl_10_bss_3C0[4]);
+    fn_80008BEC(&local, 0, sizeof(local));
+    local.file = 3;
+    local.flags = 0x2004;
+    local.buffer = &lbl_10_bss_3C0[4];
     fn_1_AA6D8(2, 1, &local);
 }
 /* fzgx:end fn_10_C9F8 */

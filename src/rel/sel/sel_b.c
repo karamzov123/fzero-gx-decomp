@@ -626,31 +626,6 @@ enum Sig_parse_format_argument_options {
 /* fn_10_1BFC4 */
 /* fn_10_1C2D8 */
 /* fn_10_1E6F4 */
-typedef struct {
-    u32 f0;
-    u32 f4;
-    u8 pad8[8];
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1C;
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u8 pad2C[0xC];
-    u32 f38;
-    u32 f3C;
-    u32 f40;
-    u8 pad44[8];
-    u32 f4C;
-} Obj;
-/* fn_10_1E9CC */
-typedef struct {
-    u32 f0; u32 f4; u8 pad8[8]; u32 f10; u32 f14; u32 f18; u32 f1C;
-    u32 f20; u32 f24; u32 f28; u8 pad2C[0xC]; u32 f38; u32 f3C;
-    u32 f40; u8 pad44[8]; u32 f4C;
-} Sig_fn_10_1E6F4_Obj;
-/* fn_10_1E9CC */
 /* fn_10_1EF04 */
 typedef struct {
     s32 x;
@@ -663,6 +638,13 @@ typedef struct {
     s32 f1C;
     s32 f20;
 } fn_10_1EF04_Arg;
+
+/* A message dialog: the side it slides in from, its title and up to two choice panels. fn_10_1E6F4 fills it by message. */
+typedef struct SelectDialog {
+    s32 side;
+    const char *title;
+    fn_10_1EF04_Arg panels[2];
+} SelectDialog;
 /* fn_10_1EF04 */
 /* fn_10_200D8 */
 struct fn_10_200D8_Offsets { s32 a[6]; };
@@ -976,7 +958,7 @@ extern void fn_10_21978(void);
 extern void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0);
 extern u16 lbl_1_bss_8CA20;
 extern u16 lbl_1_bss_8CA22;
-extern s32 fn_10_1E6F4(s32 arg0, Obj *arg1);
+extern s32 fn_10_1E6F4(s32 arg0, SelectDialog *dialog);
 extern void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha);
 extern void fn_10_200D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
@@ -1516,29 +1498,7 @@ void fn_10_D044(void) {
 
 #define SOFDEC_ADXT_H
 
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#ifdef __MWERKS__
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == (size)) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
-#else
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__)[1]
-#endif
+#include "layout_check.h"
 
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -1906,29 +1866,6 @@ void fn_10_E45C(void) {
 /* fzgx:begin fn_10_E600 */
 #define SOFDEC_ADXT_H
 
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#ifdef __MWERKS__
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == (size)) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
-#else
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__)[1]
-#endif
 
 #define P(o) ((o)==0x44 ? 1.0f : (o)==0x48 ? 0.5f : (o)==0x4c ? 0.0f : (o)==0x58 ? 320.0f : (o)==0x74 ? 16384.0f : (o)==0x78 ? 65536.0f : (o)==0x7c ? 60.0f : (o)==0x128 ? 61.0f : (o)==0x12c ? 81.0f : (o)==0x130 ? 110.0f : (o)==0x134 ? 40.0f : (o)==0x138 ? 80.0f : (o)==0x13c ? 210.0f : (o)==0x140 ? 230.0f : (o)==0x144 ? 367.0f : (o)==0x148 ? 55.0f : (o)==0x14c ? 76.0f : (o)==0x150 ? 100.0f : (o)==0x154 ? 365.0f : (o)==0x158 ? 75.0f : (o)==0x15c ? 117.0f : (o)==0x160 ? 0.4583333432674408f : (o)==0x164 ? 165.0f : (o)==0x168 ? 155.0f : (o)==0x16c ? 87.0f : (o)==0x170 ? 184.0f : (o)==0x174 ? 90.0f : (o)==0x178 ? 381.0f : (o)==0x17c ? 475.0f : (o)==0x180 ? 174.0f : (o)==0x184 ? 423.0f : (o)==0x188 ? 194.0f : (o)==0x18c ? 8192.0f : (o)==0x190 ? 20.0f : (o)==0x194 ? -8192.0f : (o)==0x198 ? 362.0f : (o)==0x19c ? 524.0f : (o)==0x1a0 ? 72.0f : (o)==0x1a4 ? 11.0f : (o)==0x1a8 ? 0.9f : (o)==0x1ac ? 0.5416666865348816f : (o)==0x1b0 ? -4.0f : (o)==0x1b4 ? 334.0f : (o)==0x1b8 ? 341.0f : (o)==0x1bc ? -6.0f : (o)==0x1c0 ? 0.625f : (o)==0x1c4 ? 346.0f : 0.0f)
 
@@ -2509,29 +2446,6 @@ void fn_10_FF54(void) {
 /* fzgx:begin fn_10_10168 */
 #define SOFDEC_ADXT_H
 
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#ifdef __MWERKS__
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == (size)) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
-#else
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__)[1]
-#endif
 
 void fn_10_10168(void) {
     RaceSelect *state;
@@ -5305,29 +5219,6 @@ void fn_10_17E44(const RaceSelect *arg0, s32 arg1, s32 arg2) {
 /* fzgx:begin fn_10_18A50 */
 #define SOFDEC_ADXT_H
 
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#ifdef __MWERKS__
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == (size)) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
-#else
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__)[1]
-#endif
 
 
 #define fn_10_18A50_pads ((fn_10_18A50_Pad *)&lbl_1_bss_9F8)
@@ -5506,29 +5397,6 @@ void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices) {
 /* fzgx:begin fn_10_19308 */
 #define SOFDEC_ADXT_H
 
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#ifdef __MWERKS__
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == (size)) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
-#else
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__)[1]
-#endif
 
 /* label x: right-aligned against the screen edge, narrower in widescreen */
 
@@ -6558,29 +6426,6 @@ void fn_10_1BCD0(void) {
 /* fzgx:begin fn_10_1BFC4 */
 #define SOFDEC_ADXT_H
 
-#define LAYOUT_CHECK_H
-
-/* Compile-time layout checks for owned types. They declare array typedefs
- * only, so they emit no code or data under MWCC: a wrong size or offset is
- * a negative array bound and fails the compile. */
-
-#define LAYOUT_CHECK_JOIN2(a, b) a##b
-
-#define LAYOUT_CHECK_JOIN(a, b) LAYOUT_CHECK_JOIN2(a, b)
-
-#ifdef __MWERKS__
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == (size)) ? 1 : -1]
-
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
-#else
-#define CHECK_SIZE(T, size) \
-    typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[1]
-#define CHECK_OFFSET(T, field, offset) \
-    typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__)[1]
-#endif
 
 
 static inline const char * fn_10_1BFC4_read_pointer(const struct fn_10_1BFC4_arg2 * owner) { return owner->unk_4; }
@@ -7371,56 +7216,56 @@ void fn_10_1E67C(const char *text) {
 /* fzgx:end fn_10_1E67C */
 
 /* fzgx:begin fn_10_1E6F4 */
-s32 fn_10_1E6F4(s32 arg0, Obj *arg1) {
-    fn_80008BEC(arg1, 0, 0x50);
+s32 fn_10_1E6F4(s32 arg0, SelectDialog *dialog) {
+    fn_80008BEC(dialog, 0, sizeof(*dialog));
     if (((u32)(arg0 - 0x64) <= 1) || ((u32)(arg0 - 1) <= 2) || ((u32)(arg0 - 5) <= 1) || (arg0 == 7)) {
         switch (arg0) {
         case 1:
         case 0x64:
         case 0x65:
-            arg1->f4 = (u32)lbl_10_data_5C1C[1][lbl_801A66B4];
-            arg1->f14 = (u32)lbl_10_data_5C1C[2][lbl_801A66B4];
-            arg1->f38 = (u32)lbl_10_data_5C1C[3][lbl_801A66B4];
-            arg1->f18 = (u32)"";
-            arg1->f3C = (u32)"";
-            arg1->f1C = 6;
-            arg1->f40 = 7;
+            dialog->title = lbl_10_data_5C1C[1][lbl_801A66B4];
+            dialog->panels[0].fC = (Obj_1_bss_4B9CC *)lbl_10_data_5C1C[2][lbl_801A66B4];
+            dialog->panels[1].fC = (Obj_1_bss_4B9CC *)lbl_10_data_5C1C[3][lbl_801A66B4];
+            dialog->panels[0].f10 = "";
+            dialog->panels[1].f10 = "";
+            dialog->panels[0].f14 = 6;
+            dialog->panels[1].f14 = 7;
             if (arg0 == 1) {
-                arg1->f0 = 1;
+                dialog->side = 1;
             } else if (arg0 == 0x64) {
-                arg1->f28 = 1;
-                arg1->f4C = 2;
+                dialog->panels[0].f20 = 1;
+                dialog->panels[1].f20 = 2;
             } else if (arg0 == 0x65) {
-                arg1->f0 = 2;
-                arg1->f28 = 2;
-                arg1->f4C = 1;
+                dialog->side = 2;
+                dialog->panels[0].f20 = 2;
+                dialog->panels[1].f20 = 1;
             }
             break;
         case 2:
-            arg1->f18 = (u32)lbl_10_data_5C1C[4][lbl_801A66B4];
-            arg1->f1C = 10;
+            dialog->panels[0].f10 = lbl_10_data_5C1C[4][lbl_801A66B4];
+            dialog->panels[0].f14 = 10;
             break;
         case 3:
-            arg1->f4 = (u32)lbl_10_data_5C1C[5][lbl_801A66B4];
-            arg1->f18 = (u32)lbl_10_data_5C1C[6][lbl_801A66B4];
-            arg1->f1C = 10;
+            dialog->title = lbl_10_data_5C1C[5][lbl_801A66B4];
+            dialog->panels[0].f10 = lbl_10_data_5C1C[6][lbl_801A66B4];
+            dialog->panels[0].f14 = 10;
             break;
         case 5:
-            arg1->f4 = (u32)lbl_10_data_5C1C[5][lbl_801A66B4];
-            arg1->f18 = (u32)lbl_10_data_5C1C[7][lbl_801A66B4];
-            arg1->f1C = 10;
+            dialog->title = lbl_10_data_5C1C[5][lbl_801A66B4];
+            dialog->panels[0].f10 = lbl_10_data_5C1C[7][lbl_801A66B4];
+            dialog->panels[0].f14 = 10;
             break;
         case 6:
-            arg1->f4 = (u32)lbl_10_data_5C1C[5][lbl_801A66B4];
-            arg1->f18 = (u32)lbl_10_data_5C1C[8][lbl_801A66B4];
-            arg1->f1C = 10;
+            dialog->title = lbl_10_data_5C1C[5][lbl_801A66B4];
+            dialog->panels[0].f10 = lbl_10_data_5C1C[8][lbl_801A66B4];
+            dialog->panels[0].f14 = 10;
             break;
         case 7:
-            arg1->f0 = 1;
-            arg1->f4 = (u32)lbl_10_data_5C1C[9][lbl_801A66B4];
-            arg1->f38 = (u32)lbl_10_data_5C1C[10][lbl_801A66B4];
-            arg1->f3C = (u32)"";
-            arg1->f40 = 7;
+            dialog->side = 1;
+            dialog->title = lbl_10_data_5C1C[9][lbl_801A66B4];
+            dialog->panels[1].fC = (Obj_1_bss_4B9CC *)lbl_10_data_5C1C[10][lbl_801A66B4];
+            dialog->panels[1].f10 = "";
+            dialog->panels[1].f14 = 7;
             break;
         }
         return 1;
@@ -7439,15 +7284,14 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
  f32 v1,v4,v20,v22,v17,v18;
  f32 h, w;
  FontDrawPacket pkt;
- struct LocalObj { u32 a[20]; } storage;
- struct LocalObj *pObj = &storage;
-#define loc_C (*pObj)
- if (!fn_10_1E6F4(arg0, (Obj *)((Sig_fn_10_1E6F4_Obj *)&loc_C))) return;
+ SelectDialog storage;
+ SelectDialog *dialog = &storage;
+ if (!fn_10_1E6F4(arg0, dialog)) return;
  if ((s32)arg2 != 0) {
-   if ((s32)loc_C.a[0] == 2) {
+   if (dialog->side == 2) {
      v2=(s32)(640.0f*(f32)(s32)(10-arg1)/10.0f);
    } else return;
- } else if ((s32)loc_C.a[0]==1) {
+ } else if (dialog->side==1) {
    v2=(s32)(-640.0f*(f32)(s32)arg1/10.0f);
  } else v2=0;
  v4=320.0f+(f32)v2;
@@ -7466,7 +7310,7 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
  pkt.color.r=40; pkt.color.g=80; pkt.color.b=80;
  pkt.flags=6;
  fn_1_4F734(&pkt);
- if (loc_C.a[1]) {
+ if (dialog->title) {
  fn_1_49410(); fn_1_496FC(v4,90.0f);
  fn_1_495C8(1); fn_1_495B0(0x80000000);
  fn_1_49590(0.5f);
@@ -7478,34 +7322,33 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
  fn_1_49514((const FontColor *) (u32 *)(GXColor *)(&loc_8));
  }
  fn_1_49738(fn_1_5233C);
- fn_1_49748(1.0f); fn_1_4A0D8((const char *)loc_C.a[1]);
+ fn_1_49748(1.0f); fn_1_4A0D8(dialog->title);
  }
- loc_C.a[2]=v2; loc_C.a[3]=121; loc_C.a[4]=104; loc_C.a[8]=176;
- loc_C.a[11]=v2; loc_C.a[12]=232; loc_C.a[13]=80; loc_C.a[17]=286;
- if ((s32)arg2) { loc_C.a[9]=0; loc_C.a[18]=0; }
- else { loc_C.a[9]=arg1; loc_C.a[18]=arg1; }
- if (loc_C.a[6] && loc_C.a[15]) {
- if ((s32)loc_C.a[10]==1) {
+ dialog->panels[0].x=v2; dialog->panels[0].y=121; dialog->panels[0].f8=104; dialog->panels[0].f18=176;
+ dialog->panels[1].x=v2; dialog->panels[1].y=232; dialog->panels[1].f8=80; dialog->panels[1].f18=286;
+ if ((s32)arg2) { dialog->panels[0].f1C=0; dialog->panels[1].f1C=0; }
+ else { dialog->panels[0].f1C=arg1; dialog->panels[1].f1C=arg1; }
+ if (dialog->panels[0].f10 && dialog->panels[1].f10) {
+ if (dialog->panels[0].f20==1) {
  f32 c, t, k, d, s;
- c=FZ_CLAMP01((f32)(s32)loc_C.a[9]/10.0f);
- loc_C.a[3]=(s32)(121.0f+32.0f*(1.0f-c));
- loc_C.a[8]=(s32)(176.0f+32.0f*(1.0f-c));
+ c=FZ_CLAMP01((f32)dialog->panels[0].f1C/10.0f);
+ dialog->panels[0].y=(s32)(121.0f+32.0f*(1.0f-c));
+ dialog->panels[0].f18=(s32)(176.0f+32.0f*(1.0f-c));
  }
- if ((s32)loc_C.a[19]==1) {
+ if (dialog->panels[1].f20==1) {
  f32 c, t, k, d, s;
- c=FZ_CLAMP01((f32)(s32)loc_C.a[18]/10.0f);
- loc_C.a[12]=(s32)(232.0f-67.0f*(1.0f-c));
- loc_C.a[17]=(s32)(286.0f-67.0f*(1.0f-c));
+ c=FZ_CLAMP01((f32)dialog->panels[1].f1C/10.0f);
+ dialog->panels[1].y=(s32)(232.0f-67.0f*(1.0f-c));
+ dialog->panels[1].f18=(s32)(286.0f-67.0f*(1.0f-c));
  }
- fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[2]),arg3); fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[11]),arg3);
- } else if (loc_C.a[6]) {
- loc_C.a[3]=175; fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[2]),arg3);
- } else if (loc_C.a[15]) {
- loc_C.a[12]=160; loc_C.a[17]=214; fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[11]),arg3);
+ fn_10_1EF04( &dialog->panels[0],arg3); fn_10_1EF04( &dialog->panels[1],arg3);
+ } else if (dialog->panels[0].f10) {
+ dialog->panels[0].y=175; fn_10_1EF04( &dialog->panels[0],arg3);
+ } else if (dialog->panels[1].f10) {
+ dialog->panels[1].y=160; dialog->panels[1].f18=214; fn_10_1EF04( &dialog->panels[1],arg3);
  }
 }
 #undef FZ_CLAMP01
-#undef loc_C
 /* fzgx:end fn_10_1E9CC */
 
 /* fzgx:begin fn_10_1EF04 */

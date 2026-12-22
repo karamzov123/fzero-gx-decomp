@@ -972,8 +972,8 @@ void _prolog(void) {
     fn_80008BEC(&lbl_3_bss_20844, 0, 2);
     lbl_3_bss_20848 = 1;
     sound_scene_begin();
-    lbl_3_bss_2084C = fn_1_45D0(__OSCurrHeap, 0x9BC, "customize.c", VERSION_SELECT(0x3BA, 0x3E1, 0x3A1));
-    lbl_3_bss_20850 = fn_1_45D0(__OSCurrHeap, 0x9BC, "customize.c", VERSION_SELECT(0x3BB, 0x3E2, 0x3A2));
+    lbl_3_bss_2084C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "customize.c", VERSION_SELECT(0x3BA, 0x3E1, 0x3A1));
+    lbl_3_bss_20850 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "customize.c", VERSION_SELECT(0x3BB, 0x3E2, 0x3A2));
     fn_1_3CF0(lbl_3_bss_2084C, 0x20);
     fn_1_3CF0(lbl_3_bss_20850, 0x20);
     lbl_1_bss_970.unk_0 = 0;

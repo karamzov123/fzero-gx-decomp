@@ -29,6 +29,7 @@
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/machine_display.h"
 #include "types.h"
+#include "game/memcard_request.h"
 #include "game/card_file.h"
 #include "version.h"
 /* __LINE__ arguments of OSPanic/OSAlloc calls: the PAL release has extra source lines ahead of each call. */
@@ -227,18 +228,6 @@ typedef struct DriverObj {
 } DriverObj;
 
 /* fn_1_AA6D8 */
-typedef struct DriverParam {
-    u8 unk_0;
-    u8 pad_1[0x3];
-    u32 unk_4;
-    u8 pad_8[0x4];
-    DriverSub *unk_C;
-    u32 unk_10;
-    char *unk_14;
-    char *unk_18;
-    u8 pad_1C[0x4];
-    u32 unk_20;
-} DriverParam;
 
 /* fn_1_AA6D8 */
 typedef struct DriverEntry {
@@ -255,7 +244,7 @@ typedef struct DriverEntry {
 
 
 /* fn_1_AA6D8 */
-typedef void (*DriverFunc)(DriverParam *, DriverEntry *);
+typedef void (*DriverFunc)(MemcardRequest *, DriverEntry *);
 
 
 /* fn_1_AAB98 */
@@ -1022,11 +1011,6 @@ typedef struct Fn1AD1ACObject {
 } Fn1AD1ACObject;
 
 /* fn_1_AD140 */
-typedef struct Fn1AD1E4State {
-    u8 unk_00[8];
-    void *unk_08;
-    void *unk_0C;
-} Fn1AD1E4State;
 
 /* fn_1_AD140 */
 typedef struct Fn1AD1E4Data {
@@ -1133,11 +1117,6 @@ struct GhostFileNode {
 /* fn_1_AD264 */
 
 /* fn_1_AEC34 */
-typedef struct Fn1AEC34A {
-    u8 pad0[8];
-    void *payload;
-    void *result;
-} Fn1AEC34A;
 
 /* fn_1_AEC34 */
 typedef struct Fn1AEC34P {
@@ -1624,13 +1603,6 @@ typedef struct {
 } MemcardEntry_B9BE0;
 
 /* fn_1_B9BE0 */
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[0x0B];
-    McFile *unk_0C;
-    u8 pad_10[0x10];
-    u32 unk_20;
-} MemcardRequest;
 
 /* fn_1_B9DE8 */
 typedef struct {
@@ -1693,13 +1665,6 @@ s32 unk_40[2];
 } BAState;
 
 /* fn_1_BA144 */
-typedef struct BARequest {
-u8 unk_0;
-u8 pad_1[0xB];
-struct McFile *unk_C;
-u8 pad_10[0x10];
-u32 unk_20;
-} BARequest;
 
 /* fn_1_BB974 */
 #if VERSION == VERSION_JPN
@@ -1812,15 +1777,6 @@ typedef struct {
 } CalTime;
 
 /* fn_1_C062C */
-typedef struct {
-    u8 kind;
-    u8 pad_1[7];
-    char *date;
-    void *buffer;
-    u32 size;
-    char *name;
-    u8 pad_18[0xC];
-} SaveInfo;
 
 /* fn_1_C062C */
 typedef struct {
@@ -1928,9 +1884,6 @@ typedef struct {
 
 
 /* fn_1_C24A4 */
-struct fn_1_C24A4_Request {
-    u8 type; u8 pad_1[3]; u32 flags; void *name; void *data; u32 a[5];
-};
 
 /* fn_1_C3378 */
 typedef struct CARDFileInfo_L_C3378 {
@@ -2008,7 +1961,7 @@ extern f32 lbl_8006D188(s16);
 extern char *strncat(char *, const char *, unsigned long);
 
 void fn_1_AA590(void);
-void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param);
+void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param);
 void fn_1_AAB98(void);
 void fn_1_AAEB0(struct fn_1_AAEB0_Arg0 *arg0);
 void fn_1_AAF18(void);
@@ -2091,9 +2044,9 @@ void fn_1_AD140(const u8 *status_byte);
 void fn_1_AD164(void);
 void fn_1_AD168(Fn1AD168Obj *obj);
 void fn_1_AD1AC(Fn1AD1ACObject *object);
-void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object);
+void fn_1_AD1E4(MemcardRequest *request, Fn1AD1E4Object *object);
 void fn_1_AD264(struct CardTask *a);
-void fn_1_AEC34(Fn1AEC34A *request, Fn1AEC34B *operation);
+void fn_1_AEC34(MemcardRequest *request, Fn1AEC34B *operation);
 void fn_1_AECCC(MemcardObj *arg0);
 void fn_1_B03A8(void *arg0, void *arg1);
 void fn_1_B03CC(B03CC_State *arg0);
@@ -3479,13 +3432,13 @@ void fn_1_AA590(void)
 #define lbl_1_bss_71810 (*(DriverEntry *)&lbl_1_bss_71810)
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 #define lbl_1_rodata_4AE0 ((DriverDesc *)&lbl_1_rodata_4AE0)
-void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
+void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param) {
     DriverEntry *entry;
     s32 has0;
     s32 has1;
     s32 v;
 
-    if (param->unk_0 == 1) {
+    if (param->file == 1) {
         slot = 0;
     }
     switch (slot) {
@@ -3534,12 +3487,12 @@ void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
     }
 
     entry->unk_24 = ((void *)fn_1_4630(__OSCurrHeap, 0xF0, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
-    if (param->unk_0 == 0) {
-        param->unk_4 = 4;
+    if (param->file == 0) {
+        param->flags = 4;
     }
-    entry->unk_24->unk_8 = param->unk_4;
-    entry->unk_24->unk_0 = param->unk_0;
-    entry->unk_24->unk_8C = &lbl_1_rodata_4AE0[param->unk_0];
+    entry->unk_24->unk_8 = param->flags;
+    entry->unk_24->unk_0 = param->file;
+    entry->unk_24->unk_8C = &lbl_1_rodata_4AE0[param->file];
     {
         DriverObj *obj = entry->unk_24;
         v = obj->unk_8C->unk_44;
@@ -3557,7 +3510,7 @@ void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
     if (kind == 6) {
         s32 i;
         entry->unk_24->unk_8 |= 0x20;
-        entry->unk_24->unk_94 = param->unk_C;
+        entry->unk_24->unk_94 = param->buffer;
         for (i = 0; i < 0x7F; i++) {
             DriverSub *sub = &entry->unk_24->unk_94[i];
             if (sub->unk_0 != 0) {
@@ -3568,31 +3521,31 @@ void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
     } else if (kind == 3 || kind == 4) {
         entry->unk_24->unk_8 |= 0x20;
         entry->unk_24->unk_E8 = param->unk_20;
-        entry->unk_24->unk_94 = param->unk_C;
+        entry->unk_24->unk_94 = param->buffer;
         lbl_1_bss_716C0 = 0;
     } else if (kind == 5) {
         entry->unk_24->unk_8 |= 0x20;
         strcpy((void *)entry->unk_24->unk_98, (void *)((char *)entry->unk_24->unk_8C));
-        strncat(entry->unk_24->unk_98, param->unk_14, 0x1F - ((unsigned long)strlen(entry->unk_24->unk_98)));
+        strncat(entry->unk_24->unk_98, param->name, 0x1F - ((unsigned long)strlen(entry->unk_24->unk_98)));
         strcat((void *)entry->unk_24->unk_98, (void *)((char *)((u8 *)".dat")));
     } else {
         DriverObj *obj = entry->unk_24;
         u32 size = obj->unk_8C->unk_40;
         if (size == 0) {
             obj->unk_8 |= 0x20;
-            entry->unk_24->unk_B8 = param->unk_10;
-            entry->unk_24->unk_C = (param->unk_10 + 0x405F) & ~0x1FFF;
+            entry->unk_24->unk_B8 = param->size;
+            entry->unk_24->unk_C = (param->size + 0x405F) & ~0x1FFF;
             entry->unk_24->unk_E4 = entry->unk_24->unk_C;
             strcpy((void *)entry->unk_24->unk_98, (void *)((char *)entry->unk_24->unk_8C));
-            strncat(entry->unk_24->unk_98, param->unk_14, 0x1F - ((unsigned long)strlen(entry->unk_24->unk_98)));
+            strncat(entry->unk_24->unk_98, param->name, 0x1F - ((unsigned long)strlen(entry->unk_24->unk_98)));
             if (kind == 0) {
                 strcpy((void *)lbl_1_bss_772C8, (void *)entry->unk_24->unk_98);
             }
             if (entry->unk_24->unk_8 & 0x1000) {
                 strcpy((void *)entry->unk_24->unk_BC, (void *)((char *)entry->unk_24->unk_8C));
-                strncat(entry->unk_24->unk_BC, param->unk_18, 0x1F - ((unsigned long)strlen(entry->unk_24->unk_BC)));
+                strncat(entry->unk_24->unk_BC, param->old_name, 0x1F - ((unsigned long)strlen(entry->unk_24->unk_BC)));
             }
-            entry->unk_24->unk_94 = param->unk_C;
+            entry->unk_24->unk_94 = param->buffer;
         } else {
             obj->unk_B8 = size;
             entry->unk_24->unk_C = (entry->unk_24->unk_8C->unk_40 + 0x405F) & ~0x1FFF;
@@ -5157,14 +5110,14 @@ void fn_1_AD1AC(Fn1AD1ACObject *object) {
 
 // Copy pending data when the object is not already marked, then advance its state.
 
-void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object) {
+void fn_1_AD1E4(MemcardRequest *request, Fn1AD1E4Object *object) {
     if ((object->unk_24->unk_08 & 0x20) == 0) {
-        if (state->unk_08 != 0) {
+        if (request->comment != 0) {
             strncpy((char *)((u8 *)object->unk_24->unk_94 + 0x24),
-                        state->unk_08, 0x20);
+                        request->comment, 0x20);
         }
         fn_80008BA8((u8 *)object->unk_24->unk_94 + 0x2060,
-                    state->unk_0C, (u32)object->unk_24->unk_B8);
+                    request->buffer, (u32)object->unk_24->unk_B8);
     }
     object->unk_03 = 3;
 }
@@ -6065,14 +6018,14 @@ uintptr_t lbl_1_bss_7730C = 0;
 
 // Finalize the card operation and publish its completion state.
 
-void fn_1_AEC34(Fn1AEC34A *request, Fn1AEC34B *operation) {
+void fn_1_AEC34(MemcardRequest *request, Fn1AEC34B *operation) {
     if ((operation->card->flags & 0x20) == 0) {
-        if (request->payload != 0) {
+        if (request->comment != 0) {
             strncpy((char *)((u8 *)operation->card->buffer + 0x24),
-                        request->payload, 0x20);
+                        request->comment, 0x20);
         }
         fn_80008BA8((u8 *)operation->card->buffer + 0x2060,
-                    request->result, (u32)operation->card->length);
+                    request->buffer, (u32)operation->card->length);
     }
     operation->state = 3;
     lbl_1_bss_77310 = 1;
@@ -6958,10 +6911,6 @@ void fn_1_AECCC(MemcardObj *arg0) {
 }
 
 
-typedef struct Fn1B03A8Src {
-    u8 pad_00[0xC];
-    u32 field_0xC;
-} Fn1B03A8Src;
 
 typedef struct Fn1B03A8Child {
     u8 pad_00[0x8];
@@ -6981,7 +6930,7 @@ void fn_1_B03A8(void *arg0, void *arg1) {
     Fn1B03A8Obj *obj = (Fn1B03A8Obj *)arg1;
     Fn1B03A8Child *child = obj->child;
     if ((child->flags_0x8 & 0x20) == 0) {
-        child->field_0x90 = ((Fn1B03A8Src *)arg0)->field_0xC;
+        child->field_0x90 = (u32)((MemcardRequest *)arg0)->buffer;
     }
     obj->submodeReq = 0x3;
 }
@@ -11364,23 +11313,23 @@ void fn_1_B9CCC(s32 index, u32 flags) {
             count += 1;
         }
 #endif
-        fn_80008BEC(&request, 0, 0x24);
+        fn_80008BEC(&request, 0, sizeof(MemcardRequest));
         table = (u8 *)&lbl_1_bss_77380 + index * 0x1800;
         fn_80008BEC(table, 0, 0x30);
-        request.unk_0C = (McFile *)table;
+        request.buffer = table;
         request.unk_20 = flags;
 #if VERSION != VERSION_JPN
         if (count == 1) {
             if (bit_27) {
-                request.unk_0 = 4;
+                request.file = 4;
             } else if (bit_29) {
-                request.unk_0 = 2;
+                request.file = 2;
             } else if (bit_26) {
-                request.unk_0 = 5;
+                request.file = 5;
             }
         }
 #endif
-        fn_1_AA6D8(4, (u8)index, (void *)&request);
+        fn_1_AA6D8(4, (u8)index, &request);
     }
 }
 
@@ -11592,7 +11541,7 @@ BA_finish_mount(chan);
 static inline void BA_request_flags(s32 chan, u32 *flagsp) {
 s32 flags = *flagsp;
 s32 count;
-BARequest request;
+MemcardRequest request;
 if (BA_available(chan)) {
 #if VERSION != VERSION_JPN
 count = 0;
@@ -11600,18 +11549,18 @@ if (flags & 0x10) count = 1;
 if (flags & 0x20) count++;
 if (flags & 4) count++;
 #endif
-fn_80008BEC((void *)&request, 0, 0x24);
+fn_80008BEC(&request, 0, sizeof(MemcardRequest));
 fn_80008BEC((void *)&lbl_1_bss_77380[chan][0], 0, 0x30);
-request.unk_C = &lbl_1_bss_77380[chan][0];
+request.buffer = &lbl_1_bss_77380[chan][0];
 request.unk_20 = flags;
 #if VERSION != VERSION_JPN
 if (count == 1) {
-if (flags & 0x10) request.unk_0 = 4;
-else if (flags & 4) request.unk_0 = 2;
-else if (flags & 0x20) request.unk_0 = 5;
+if (flags & 0x10) request.file = 4;
+else if (flags & 4) request.file = 2;
+else if (flags & 0x20) request.file = 5;
 }
 #endif
-fn_1_AA6D8(4, chan, (void *)&request);
+fn_1_AA6D8(4, chan, &request);
 }
 }
 
@@ -13839,7 +13788,7 @@ void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second) {
     void *icon;
     char date[0x100];
     FileInfo file;
-    SaveInfo info;
+    MemcardRequest info;
     CalTime ct;
     char name[0x20];
 
@@ -13909,13 +13858,13 @@ void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second) {
     lbl_1_bss_7ABB4 = second->unk_1;
     lbl_1_bss_7ABB8 = (size2 + 0x405F) & ~0x1FFF;
     fn_80008BA8(buf + 0x2060, req->unk_8, req->unk_C);
-    fn_80008BEC((void *)&info, 0, 0x24);
-    info.kind = req->unk_10;
+    fn_80008BEC(&info, 0, sizeof(info));
+    info.file = req->unk_10;
     info.size = size2;
     info.buffer = lbl_1_bss_7A380;
     info.name = lbl_1_bss_7AB94;
-    info.date = date;
-    fn_1_AA6D8(0, req->unk_16, (void *)&info);
+    info.comment = date;
+    fn_1_AA6D8(0, req->unk_16, &info);
 }
 
 /* VIEWS */
@@ -13977,7 +13926,7 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
     char name[0x100];
     char date[0x100];
     FileInfo file;
-    SaveInfo info;
+    MemcardRequest info;
     CalTime ct;
 
     size = second->unk_24 >= 0x6000 ? second->unk_24 : 0x6000;
@@ -14033,29 +13982,23 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
         OSReport((const char *)"mem_size: %d\n", size);
         fn_80008BA8(buf + 0x2060, second->unk_2C, size);
     }
-    fn_80008BEC((void *)&info, 0, 0x24);
-    info.kind = second->unk_1;
+    fn_80008BEC(&info, 0, sizeof(info));
+    info.file = second->unk_1;
     info.size = size;
     info.buffer = lbl_1_bss_7A380;
     info.name = name;
-    info.date = date;
-    fn_1_AA6D8(0, req->unk_16, (void *)&info);
+    info.comment = date;
+    fn_1_AA6D8(0, req->unk_16, &info);
 }
 
-typedef struct Fn1C132CLocal {
-    u8 type;
-    u8 pad_1[0x13];
-    char *name;
-    u8 pad_18[0xC];
-} Fn1C132CLocal;
 
 void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2) {
-    Fn1C132CLocal local;
+    MemcardRequest local;
 
     fn_80008BEC(&local, 0, sizeof(local));
-    local.type = data->type;
+    local.file = data->type;
     local.name = data->name;
-    fn_1_AA6D8(5, (u8)object->unk16, (void *)&local);
+    fn_1_AA6D8(5, (u8)object->unk16, &local);
 }
 
 /* VIEWS */
@@ -14494,7 +14437,7 @@ s32 fn_1_C24A4(void) {
     u8 *v4;
     struct { char text[256]; } loc_F4;
     FontDrawPacket packet;
-    struct fn_1_C24A4_Request request;
+    MemcardRequest request;
     OSCalendarTime loc_50;
     struct { char text[32]; } date;
 
@@ -14569,13 +14512,13 @@ s32 fn_1_C24A4(void) {
             sprintf(date.text, (const char *)"%02d/%02d/%02d ",
                 loc_50.year % 100, loc_50.mon + 1, loc_50.mday);
             strncpy((void *)loc_F4.text, (void *)date.text, 8);
-            memset(&request, 0, 0x24);
+            memset(&request, 0, sizeof(request));
             request.flags = 4;
-            request.type = 1;
+            request.file = 1;
             request.flags |= 0x2000;
-            request.data = &lbl_1_bss_718E0;
-            request.name = &loc_F4;
-            fn_1_AA6D8(0, 0, (void *)&request);
+            request.buffer = &lbl_1_bss_718E0;
+            request.comment = loc_F4.text;
+            fn_1_AA6D8(0, 0, &request);
         }
         lbl_1_bss_7ABBC[0] = 1;
         return 1;

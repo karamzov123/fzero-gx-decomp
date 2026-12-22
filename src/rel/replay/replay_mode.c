@@ -6,6 +6,8 @@
 #include "rel/main_rel/heap.h"
 #include "scene_id.h"
 #include "types.h"
+#include "rel/main_rel/task_types.h"
+#include "game/race_state.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 
@@ -23,12 +25,6 @@ typedef struct ReplayScene {
     void (*disp)(void);
 } ReplayScene;
 
-typedef struct ReplayCallbacks {
-    u8 pad_0[0xAC];
-    u32 unk_AC;
-    u8 pad_B0[0x1C];
-    u32 unk_CC;
-} ReplayCallbacks;
 
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
@@ -54,7 +50,7 @@ extern void fn_1_3EC88(int, void *);
 extern void fn_1_3EFF0(void *, int);
 extern void fn_1_3FCB0(s32);
 extern void fn_1_3FCD4(s32);
-extern void fn_1_3EF14(void *header);
+extern void fn_1_3EF14(RaceState *);
 extern u32 fn_1_D0790(void);
 extern void fn_1_A8F78(void);
 extern u32 fn_1_3F038(void);
@@ -88,7 +84,7 @@ extern u32 fn_1_154D84(void *);
 extern void fn_1_1547FC(u32);
 extern void fn_1_41A8(void);
 
-void fn_13_A6C(ReplayCallbacks *callbacks);
+void fn_13_A6C(RaceState *race);
 void fn_13_AFC(void);
 void fn_13_B00(void);
 void fn_13_B08(void);
@@ -226,13 +222,13 @@ static inline f32 replay_read_f32(void) {
 
 
 void fn_13_3FC(void) {
-    u8 header[0x14B8];
+    RaceState race;
     s32 i;
     s32 j;
 
-    fn_1_3EF14(header);
+    fn_1_3EF14(&race);
     lbl_1_bss_7EFD8.buffer->event_count = replay_read(8);
-    lbl_1_bss_7EFD8.player_count = header[8];
+    lbl_1_bss_7EFD8.player_count = race.unk_8;
     for (i = 0; i < lbl_1_bss_7EFD8.buffer->event_count; i++) {
         lbl_1_bss_7EFD8.buffer->events[i].first_frame = replay_read(14);
         lbl_1_bss_7EFD8.buffer->events[i].last_frame = replay_read(14);
@@ -287,9 +283,9 @@ s32 fn_13_A48(void) {
 /* fzgx:end fn_13_A48 */
 
 /* fzgx:begin fn_13_A6C */
-void fn_13_A6C(ReplayCallbacks *callbacks) {
-    callbacks->unk_CC = (u32)fn_13_A40;
-    callbacks->unk_AC = (u32)fn_13_A48;
+void fn_13_A6C(RaceState *race) {
+    race->unk_CC = (GameModeFn)fn_13_A40;
+    race->unk_AC = (GameStepFn)fn_13_A48;
     lbl_13_bss_38 = 0;
 }
 /* fzgx:end fn_13_A6C */
@@ -378,7 +374,7 @@ static void menu_panel(void) {
 }
 
 void fn_13_BCC(void) {
-    lbl_13_bss_44 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
+    lbl_13_bss_44 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
     fn_1_3CF0(lbl_13_bss_44, 0x80);
     fn_1_A8F78();
     if (lbl_13_bss_3C != 0) {

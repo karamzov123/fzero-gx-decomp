@@ -16,6 +16,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "game/memcard_request.h"
 #include "game/main_rel/parts.h"
 #include "game/vec3.h"
 #include "mathutil.h"
@@ -449,7 +450,7 @@ extern void fn_1_80294(void *, void *, s32);
 extern void fn_1_984F0(void *);
 extern int fn_1_B7E98(int index);
 extern void fn_1_B9BE0(void);
-extern void fn_1_AA6D8(s32, s32, void *);
+extern void fn_1_AA6D8(s32, s32, MemcardRequest *);
 void fn_1_F1D70(void);
 extern u8 fn_1_B7C00(void);
 extern int fn_1_B7CD4(void);
@@ -1687,20 +1688,12 @@ static void ghost_probe_7E9E8(void) { lbl_1_bss_7E9E8.unk_0 = 0; }
 
 /* fzgx-tu: fn_1_EB330 */
 
-typedef struct Fn1EB330Arg {
-    u8 unk0;
-    u8 pad1[0xB];
-    void *unkC;
-    u8 pad10[0x10];
-    u32 unk20;
-    u8 pad24[0x8];
-} Fn1EB330Arg;
 
 void fn_1_EB330(void) {
     
     void **entry = lbl_1_bss_7C584;
     s32 i;
-    Fn1EB330Arg local;
+    MemcardRequest local;
 
     for (i = 0; i < 0x7f; i++, entry++) {
         if (*entry != 0) {
@@ -1720,11 +1713,11 @@ void fn_1_EB330(void) {
 
     fn_1_B9C0C();
     fn_1_B9BE0();
-    fn_80008BEC(&local, 0, 0x24);
+    fn_80008BEC(&local, 0, sizeof(local));
     fn_80008BEC(&lbl_1_bss_77380, 0, 0x30);
-    local.unk0 = 2;
-    local.unkC = &lbl_1_bss_77380;
-    local.unk20 = 4;
+    local.file = 2;
+    local.buffer = &lbl_1_bss_77380;
+    local.unk_20 = 4;
 
     if (fn_1_B7E98(0) != 0 && fn_1_B7E98(1) != 0) {
         fn_1_AA6D8(4, 2, &local);

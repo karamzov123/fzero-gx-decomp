@@ -49,7 +49,6 @@ struct fn_1_15EC40_Arg0 {
 typedef struct { s32 x,y,w,h; } Strip;
 typedef struct { Strip strips[6]; } Strips;
 typedef struct { u8 pad[4]; s16 index; } Player;
-typedef struct { u8 pad[0x24]; u32 times[4]; } PlayerRecord;
 typedef struct { u32 words[14]; } Rank;
 typedef s32 (*fn_1_15C36C_F_fn_1_5910)(void);
 typedef void (*fn_1_15C36C_F_fn_80038F10)(f32 *values);
@@ -257,8 +256,8 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     s32 width;
     s32 x;
     s32 other;
-    PlayerRecord *entry2;
-    PlayerRecord *entry;
+    GamePlayer *entry2;
+    GamePlayer *entry;
     s32 bad;
     s32 current;
     s32 work;
@@ -279,11 +278,11 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     else if (lbl_1_bss_3C30.unk_0 & 0x4000000) start = 0;
     else start = 300;
 
-    entry = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)fn_1_86254(arg1))->index * 0xA0 + 0xD4);
+    entry = &lbl_1_bss_3C30.unk_D4[((Player *)fn_1_86254(arg1))->index];
     height = (fn_1_486C4(0x941D) >> 1) & 0x7FFF;
     width = fn_1_486C4(0x941D);
     ((fn_1_15C6C0_F_fn_1_156218)fn_1_156218)(lbl_1_bss_3C30.unk_6, &rank1, &rank2, &rank3);
-    if (rank1.words[0] > (record = entry->times[lbl_1_bss_3C30.unk_A7]) || record < lbl_1_bss_3C30.unk_1464) {
+    if (rank1.words[0] > (record = entry->unk_24[lbl_1_bss_3C30.unk_A7]) || record < lbl_1_bss_3C30.unk_1464) {
         if (lbl_1_bss_3C30.unk_5 == 2 && ((fn_1_15C6C0_F_fn_1_F1B94)fn_1_F1B94)()) {
             other = fn_1_486C4(BG_WIN_IMAGE(0x9420));
             y = (240.0f - (height / 2) - (width / 2));
@@ -377,7 +376,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
     }
 
     if (lbl_1_bss_3C30.unk_5 == 2) {
-        entry2 = (PlayerRecord *)((u8 *)&lbl_1_bss_3C30 + ((Player *)fn_1_86254(arg1))->index * 0xA0 + 0xD4);
+        entry2 = &lbl_1_bss_3C30.unk_D4[((Player *)fn_1_86254(arg1))->index];
         bad = 0;
         fn_1_12EF80(lbl_1_bss_3C30.unk_6, &a, &b);
         best = lbl_1_bss_3C30.unk_1464;
@@ -386,7 +385,7 @@ void fn_1_15C6C0(s32 arg0, s32 arg1) {
         if (time.valid == 0 || current == 0x7FFFF) bad = 1;
         if (current > best) bad = 1;
         ((fn_1_15C6C0_F_fn_1_156218)fn_1_156218)(lbl_1_bss_3C30.unk_6, &rank4, &rank5, &rank6);
-        if (rank4.words[0] > (record2 = entry2->times[lbl_1_bss_3C30.unk_A7])) {
+        if (rank4.words[0] > (record2 = entry2->unk_24[lbl_1_bss_3C30.unk_A7])) {
             work = 1;
             id = 0x941D;
             if (fn_1_3F864()) {
@@ -1023,7 +1022,7 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
     }
     if (arg0->unk_0 & 8) {
         v7 = (arg0->unk_8 - 1) % 4;
-        v9 = (&lbl_1_bss_3C30.unk_13B4)[v7];
+        v9 = lbl_1_bss_3C30.unk_13B4[v7];
 #if VERSION == VERSION_JPN
         v12 = arg0->unk_C;
 #else
@@ -1033,8 +1032,8 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
         if (v9 < v12) positive = 0;
     } else {
         v7 = (lbl_1_bss_3C30.unk_13F5 - 1) % 4;
-        v9 = (&lbl_1_bss_3C30.unk_13B4)[v7];
-        v12 = (&lbl_1_bss_3C30.unk_13D4)[v7];
+        v9 = lbl_1_bss_3C30.unk_13B4[v7];
+        v12 = lbl_1_bss_3C30.unk_13D4[v7];
 #if VERSION != VERSION_JPN
         if (!v9 || !v12) return;
 #endif

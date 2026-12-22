@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/rel_module.h"
 #include "dol/gxutil.h"
 #include "font.h"
@@ -159,9 +160,9 @@ void _prolog(void) {
     }
     lbl_9_bss_0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
     light_init_buf(lbl_9_bss_0);
-    lbl_9_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x97);
+    lbl_9_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "car_colchg.c", 0x97);
     fn_1_3CF0(lbl_9_bss_C, 0x80);
-    lbl_9_bss_10 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x98);
+    lbl_9_bss_10 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "car_colchg.c", 0x98);
     fn_1_3CF0(lbl_9_bss_10, 0x80);
     fn_1_5124(lbl_9_bss_C, lbl_9_bss_10);
     lbl_1_bss_970.unk_0 = 0;

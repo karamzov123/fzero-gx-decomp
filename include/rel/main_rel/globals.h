@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/race_state.h"
 #include "game/replay_state.h"
 #include "game/game_progress.h"
 #include "dol/av_model_archive.h"
@@ -199,9 +200,7 @@ typedef struct {
     u8 pad_A[0x2];
     u32 unk_C[4];  // 0 loads, 0 stores
     f32 unk_1C[4];  // 6 loads, 0 stores
-    u32 unk_2C;  // 0 loads, 3 stores
-    u32 unk_30;  // 0 loads, 0 stores
-    void *unk_34;  // 0 loads, 1 stores
+    void *unk_2C[3];  // 0 loads, 4 stores
     u32 unk_38;  // 1 loads, 0 stores
     Obj_1_data_2A7E0_At3C *unk_3C;  // 75 loads, 0 stores
     u32 unk_40;  // 0 loads, 0 stores
@@ -232,137 +231,7 @@ typedef struct {
 extern Obj_1_data_2A7E0 lbl_1_data_2A7E0;
 
 // lbl_1_bss_3C30: .bss size 0x14BC, referenced by 95 functions, shape {'object': 407}
-typedef struct {
-    u32 unk_0;  // 31 loads, 5 stores
-    u8 unk_4;  // 3 loads, 0 stores
-    u8 unk_5;  // 34 loads, 2 stores
-    u8 unk_6;  // 12 loads, 0 stores
-    u8 unk_7;  // 1 loads, 0 stores
-    u8 unk_8;  // 47 loads, 0 stores
-    u8 unk_9;  // 55 loads, 0 stores
-    u8 pad_A[0x3];
-    u8 unk_D;  // 1 loads, 0 stores
-    u8 unk_E;  // 4 loads, 0 stores
-    u8 unk_F;  // 1 loads, 0 stores
-    u8 pad_10[0x1C];
-    u32 unk_2C;  // 1 loads, 0 stores
-    u8 pad_30[0x74];
-    u16 unk_A4;  // 2 loads, 0 stores
-    u8 unk_A6;  // 3 loads, 0 stores
-    u8 unk_A7;  // 39 loads, 0 stores
-    u8 pad_A8[0x2C];
-    u32 unk_D4;  // 2 loads, 0 stores
-    u16 unk_D8;  // 5 loads, 6 stores
-    u16 unk_DA;  // 1 loads, 2 stores
-    u8 unk_DC;  // 7 loads, 3 stores
-    u8 unk_DD;  // 2 loads, 3 stores
-    u8 unk_DE;  // 1 loads, 0 stores
-    u8 unk_DF;  // 1 loads, 0 stores
-    u8 unk_E0;  // 1 loads, 0 stores
-    u8 unk_E1;  // 1 loads, 0 stores
-    u8 unk_E2;  // 1 loads, 2 stores
-    u8 pad_E3[0x4];
-    u8 unk_E7;  // 0 loads, 2 stores
-    u8 pad_E8[0x4];
-    u16 unk_EC;  // 1 loads, 2 stores
-    u8 pad_EE[0xA];
-    u32 unk_F8;  // 2 loads, 1 stores
-    u8 pad_FC[0x10];
-    u32 unk_10C;  // 1 loads, 1 stores
-    u8 pad_110[0x10];
-    u16 unk_120;  // 3 loads, 3 stores
-    u16 unk_122;  // 1 loads, 0 stores
-    u16 unk_124;  // 1 loads, 0 stores
-    u16 unk_126;  // 1 loads, 0 stores
-    u16 unk_128;  // 1 loads, 0 stores
-    u8 pad_12A[0x2];
-    u32 unk_12C;  // 0 loads, 1 stores
-    u8 pad_130[0x1C];
-    u32 unk_14C;  // 2 loads, 3 stores
-    u8 pad_150[0x4];
-    u8 unk_154;  // 4 loads, 0 stores
-    u8 unk_155;  // 2 loads, 0 stores
-    u8 unk_156;  // 3 loads, 0 stores
-    u8 unk_157;  // 1 loads, 3 stores
-    u8 pad_158[0x1A];
-    u16 unk_172;  // 1 loads, 2 stores
-    u8 pad_174[0x4];
-    u16 unk_178;  // 0 loads, 1 stores
-    u8 pad_17A[0x1];
-    u8 unk_17B;  // 7 loads, 0 stores
-    u8 unk_17C;  // 0 loads, 1 stores
-    u8 pad_17D[0x7A];
-    u8 unk_1F7;  // 0 loads, 1 stores
-    u8 pad_1F8[0x20];
-    u16 unk_218;  // 0 loads, 1 stores
-    u8 pad_21A[0x2];
-    u8 unk_21C;  // 0 loads, 1 stores
-    u8 pad_21D[0x7A];
-    u8 unk_297;  // 0 loads, 1 stores
-    u8 pad_298[0x20];
-    u16 unk_2B8;  // 0 loads, 1 stores
-    u8 pad_2BA[0x2];
-    u8 unk_2BC;  // 0 loads, 1 stores
-    u8 pad_2BD[0x7A];
-    u8 unk_337;  // 0 loads, 1 stores
-    u8 pad_338[0x20];
-    u16 unk_358;  // 0 loads, 1 stores
-    u8 pad_35A[0x2];
-    u8 unk_35C;  // 0 loads, 1 stores
-    u8 pad_35D[0x7A];
-    u8 unk_3D7;  // 0 loads, 1 stores
-    u8 pad_3D8[0x20];
-    u16 unk_3F8;  // 0 loads, 1 stores
-    u8 pad_3FA[0x2];
-    u8 unk_3FC;  // 0 loads, 1 stores
-    u8 pad_3FD[0x7A];
-    u8 unk_477;  // 0 loads, 1 stores
-    u8 pad_478[0xF1C];
-    u8 unk_1394;  // 1 loads, 0 stores
-    u8 pad_1395[0x1F];
-    u32 unk_13B4;  // 2 loads, 1 stores
-    u8 pad_13B8[0x1C];
-    u32 unk_13D4;  // 1 loads, 1 stores
-    u8 pad_13D8[0x1C];
-    u8 unk_13F4;  // 4 loads, 1 stores
-    u8 unk_13F5;  // 3 loads, 1 stores
-    u8 unk_13F6;  // 2 loads, 0 stores
-    u8 pad_13F7[0x1];
-    u16 unk_13F8;  // 0 loads, 1 stores
-    u16 unk_13FA;  // 0 loads, 1 stores
-    u16 unk_13FC;  // 0 loads, 1 stores
-    u16 unk_13FE;  // 0 loads, 1 stores
-    u16 unk_1400;  // 0 loads, 1 stores
-    u8 unk_1402;  // 0 loads, 1 stores
-    u8 pad_1403[0x2];
-    u8 unk_1405;  // 2 loads, 0 stores
-    u8 pad_1406[0x5E];
-    u32 unk_1464;  // 5 loads, 1 stores
-    u8 pad_1468[0x4];
-    u8 unk_146C;  // 1 loads, 1 stores
-    u8 unk_146D;  // 1 loads, 1 stores
-    u16 unk_146E;  // 1 loads, 1 stores
-    u8 unk_1470;  // 1 loads, 1 stores
-    u8 pad_1471[0x3];
-    u32 unk_1474;  // 3 loads, 1 stores
-    u16 unk_1478;  // 2 loads, 1 stores
-    u16 unk_147A;  // 0 loads, 1 stores
-    u16 unk_147C;  // 0 loads, 1 stores
-    u16 unk_147E;  // 0 loads, 1 stores
-    u32 unk_1480;  // 3 loads, 1 stores
-    u32 unk_1484;  // 0 loads, 1 stores
-    u32 unk_1488;  // 0 loads, 1 stores
-    u32 unk_148C;  // 0 loads, 1 stores
-    u32 unk_1490;  // 0 loads, 1 stores
-    u32 unk_1494;  // 0 loads, 1 stores
-    u32 unk_1498;  // 0 loads, 1 stores
-    u32 unk_149C;  // 0 loads, 1 stores
-    u32 unk_14A0;  // 0 loads, 1 stores
-    u32 unk_14A4;  // 0 loads, 1 stores
-    u32 unk_14A8;  // 1 loads, 1 stores
-    u8 pad_14AC[0x10];
-} Obj_1_bss_3C30;
-extern Obj_1_bss_3C30 lbl_1_bss_3C30;
+extern RaceState lbl_1_bss_3C30;
 
 // lbl_1_bss_8B3A0: .bss size 0x14C, referenced by 87 functions, shape {'object': 255}
 extern RaceSelect lbl_1_bss_8B3A0;
@@ -601,8 +470,8 @@ typedef struct {
     u8 pad_17[0x1];
     u32 unk_18;  // 5 loads, 1 stores
     u32 unk_1C;  // 5 loads, 1 stores
-    u32 unk_20;  // 6 loads, 1 stores
-    u32 unk_24;  // 6 loads, 1 stores
+    uintptr_t unk_20;  // 6 loads, 1 stores
+    uintptr_t unk_24;  // 6 loads, 1 stores
 } Obj_1_bss_6C7A4;
 extern Obj_1_bss_6C7A4 lbl_1_bss_6C7A4;
 

@@ -303,7 +303,7 @@ typedef struct {
     s32 unk_20;     /* 0x20 */
     s32 unk_24;     /* 0x24 */
     void *unk_28;   /* 0x28 */
-    u32 unk_2C;     /* 0x2C */
+    void *unk_2C;   /* 0x2C: machine record of a garage machine */
     u32 unk_30;     /* 0x30 */
     u8 unk_34;      /* 0x34 */
     u8 unk_35;      /* 0x35 */
@@ -334,35 +334,8 @@ typedef struct {
 } Row;
 
 /* fn_1_144F40 */
-typedef struct {
-    u32 unk_0;
-    u16 unk_4;
-    u8 pad_6[2];
-    u8 unk_8;
-    u8 unk_9[5];
-    u8 unk_E[0x16];
-    u32 unk_24[10];
-    u16 unk_4C[5];
-    u8 pad_56[0x2A];
-    u8 unk_80;
-    u8 pad_81;
-    u8 unk_82;
-    u8 unk_83;
-    u8 pad_84[0x1A];
-    u16 unk_9E;
-} Record;
 
 /* fn_1_144F40 */
-typedef struct {
-    u8 pad_0[6];
-    u8 unk_6;
-    u8 pad_7[2];
-    u8 unk_9;
-    u8 pad_A[0x9D];
-    u8 unk_A7;
-    u8 pad_A8[0x2C];
-    Record unk_D4[30];
-} Setup;
 
 /* fn_1_145C6C */
 typedef struct {
@@ -524,24 +497,8 @@ struct Results56 { u32 a[14]; };
 /* fn_1_1492E0 */
 
 /* fn_1_149E2C */
-typedef struct fn_1_149E2C_Racer {
-    u8 pad_0[0xE];
-    u8 unk_E;
-    u8 pad_F[0x9];
-    u16 unk_18;
-    u8 pad_1A[0x1E];
-    u32 unk_38;
-    u8 pad_3C[0x64];
-} fn_1_149E2C_Racer;
 
 /* fn_1_149E2C */
-typedef struct fn_1_149E2C_Sel {
-    u8 pad_0[0x9];
-    u8 count;
-    u8 pad_A[0x4];
-    u8 order[0xC6];
-    fn_1_149E2C_Racer racers[1];
-} fn_1_149E2C_Sel;
 
 
 
@@ -793,7 +750,7 @@ void fn_1_1420E0(void) {
 /* fzgx:begin fn_1_1421D8 */
 void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     uintptr_t v8;
-    Obj_1_bss_3C30 *p_lbl_1_bss_3C30;
+    RaceState *p_lbl_1_bss_3C30;
     f32 v0;
     s32 v3;
     uintptr_t v2;
@@ -1718,7 +1675,7 @@ void fn_1_144A5C(const fn_1_144A5C_Args *args) {
 
 /* fzgx:begin fn_1_144E90 */
 void fn_1_144E90(void) {
-    lbl_1_bss_8E428 = (u8 *)&lbl_1_bss_3C30 + 0xE;
+    lbl_1_bss_8E428 = lbl_1_bss_3C30.unk_E;
     if (lbl_1_bss_8E51D == lbl_1_bss_8E524) {
         fn_1_144F40(0, (void *)0);
     }
@@ -1727,7 +1684,7 @@ void fn_1_144E90(void) {
 
 /* fzgx:begin fn_1_144EE8 */
 void fn_1_144EE8(void) {
-    lbl_1_bss_8E428 = (u8 *)&lbl_1_bss_3C30 + 0x1394;
+    lbl_1_bss_8E428 = lbl_1_bss_3C30.unk_1394;
     if (lbl_1_bss_8E51D == lbl_1_bss_8E524) {
         fn_1_144F40(1, (void *)0);
     }
@@ -1735,7 +1692,6 @@ void fn_1_144EE8(void) {
 /* fzgx:end fn_1_144EE8 */
 
 /* fzgx:begin fn_1_144F40 */
-#define lbl_1_bss_3C30 (*(Setup *)&lbl_1_bss_3C30)
 #define lbl_1_bss_960 (*(s16 *)&lbl_1_bss_960)
 
 /* one results row: the layout fn_1_145C6C .. fn_1_1498B8 read */
@@ -1821,7 +1777,7 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
     FontDrawPacket packet;
     s32 i;
     RankEntry *e;
-    Record *rec;
+    GamePlayer *rec;
     s32 idx;
     u32 left;
     s32 k;
@@ -1928,7 +1884,7 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
                 row->unk_42[k] = rec->unk_4C[k];
             }
             row->unk_30 = rec->unk_24[lbl_1_bss_3C30.unk_A7];
-            row->unk_60 = rec->unk_8;
+            row->unk_60 = rec->rank;
             row->unk_61 = rec->unk_83;
         }
         row->packet[0] = lbl_1_rodata_92C0;
@@ -1976,7 +1932,6 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
     }
     fn_1_52088();
 }
-#undef lbl_1_bss_3C30
 #undef lbl_1_bss_960
 
 #undef MIN
@@ -3420,9 +3375,9 @@ void fn_1_149E2C(void) {
     u32 best;
     u32 most;
     u32 i;
-    fn_1_149E2C_Racer *racer;
+    GamePlayer *racer;
 
-    lbl_1_bss_8E428 = (u8 *)&lbl_1_bss_3C30 + 0xE;
+    lbl_1_bss_8E428 = lbl_1_bss_3C30.unk_E;
     if (lbl_1_bss_8E51D == lbl_1_bss_8E524) {
         fn_1_144F40(2, (void *)0);
     }
@@ -3431,14 +3386,14 @@ void fn_1_149E2C(void) {
     fn_1_495C8(9);
     best = 0x0633B063;
     most = 0;
-    for (i = 0; i < ((fn_1_149E2C_Sel *)&lbl_1_bss_3C30)->count; i++) {
-        racer = &((fn_1_149E2C_Sel *)&lbl_1_bss_3C30)->racers[((fn_1_149E2C_Sel *)&lbl_1_bss_3C30)->order[i]];
-        if (racer->unk_E != 0xFE) {
-            if (best > racer->unk_38) {
-                best = racer->unk_38;
+    for (i = 0; i < lbl_1_bss_3C30.unk_9; i++) {
+        racer = &lbl_1_bss_3C30.unk_D4[lbl_1_bss_3C30.unk_E[i]];
+        if (racer->unk_E[0] != 0xFE) {
+            if (best > racer->unk_38[0]) {
+                best = racer->unk_38[0];
             }
-            if (most < racer->unk_18) {
-                most = racer->unk_18;
+            if (most < racer->unk_18[0]) {
+                most = racer->unk_18[0];
             }
         }
     }
@@ -3448,7 +3403,7 @@ void fn_1_149E2C(void) {
 
 /* fzgx:begin fn_1_149F04 */
 void fn_1_149F04(void) {
-    lbl_1_bss_8E428 = (u8 *)&lbl_1_bss_3C30 + 0x1394;
+    lbl_1_bss_8E428 = lbl_1_bss_3C30.unk_1394;
     if (lbl_1_bss_8E51D == lbl_1_bss_8E524) {
         fn_1_144F40(3, (void *)0);
     }
@@ -3457,7 +3412,7 @@ void fn_1_149F04(void) {
 
 /* fzgx:begin fn_1_149F5C */
 void fn_1_149F5C(void) {
-    lbl_1_bss_8E428 = (u8 *)&lbl_1_bss_3C30 + 0xE;
+    lbl_1_bss_8E428 = lbl_1_bss_3C30.unk_E;
     if (lbl_1_bss_8E51D != lbl_1_bss_8E524) {
         return;
     }

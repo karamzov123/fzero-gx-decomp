@@ -92839,8 +92839,8 @@ void _prolog(void) {
 
     state = &lbl_1_bss_525C;
     lbl_17_bss_10 = state;
-    lbl_17_bss_14 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "interview.c", IV_LINE(0x240, 0x239));
-    lbl_17_bss_18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "interview.c", IV_LINE(0x241, 0x23a));
+    lbl_17_bss_14 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x240, 0x239));
+    lbl_17_bss_18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x241, 0x23a));
     fn_1_3CF0((void *)lbl_17_bss_14, 0x80);
     fn_1_3CF0((void *)lbl_17_bss_18, 0x80);
     fn_1_47F74(0x8C);
@@ -93180,7 +93180,7 @@ void fn_17_9F8(void) {
 
 extern void fn_1_3FDA8(void *, void *);
 extern void fn_1_4A00(s32, u8, void *);
-extern void fn_1_3EF14(void *arg0);
+extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_FA088(void);
 extern s32 fn_1_FA0A0(void);
 extern s32 fn_1_FA004(void);
@@ -93188,7 +93188,7 @@ extern s32 fn_1_FA01C(void);
 
 
 void fn_17_C9C(void) {
-    u8 local[0x14c0];
+    RaceState race;
 
     lbl_17_bss_58 = 0;
     lbl_17_bss_58 |= 0x40000000;
@@ -93215,8 +93215,8 @@ void fn_17_C9C(void) {
     } else {
         lbl_17_bss_58 |= 1;
         lbl_1_bss_96A = IV_SLOT(0xc6);
-        fn_1_3EF14(local);
-        lbl_17_bss_100 = (local[0xa6]) - 1;
+        fn_1_3EF14(&race);
+        lbl_17_bss_100 = race.unk_A6 - 1;
         lbl_17_bss_F8 = fn_1_3FC9C();
         if (fn_1_FA088() != 0) {
             lbl_17_bss_F9 = 1;

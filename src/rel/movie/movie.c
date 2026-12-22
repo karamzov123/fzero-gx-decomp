@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/movie_display.h"
 #include "game/rel_module.h"
 #include "rel/main_rel/load_api.h"
@@ -296,12 +297,12 @@ u16 lbl_5_data_0[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA,
 void _prolog(void) {
     uintptr_t heap;
 
-    sHeap0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(244, 254, 243));
-    sHeap1 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(245, 255, 244));
+    sHeap0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(244, 254, 243));
+    sHeap1 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(245, 255, 244));
     fn_1_3CF0(sHeap0, 2);
     fn_1_3CF0(sHeap1, 2);
-    sHeap2 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(248, 258, 247));
-    heap = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(249, 259, 248));
+    sHeap2 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(248, 258, 247));
+    heap = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(249, 259, 248));
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);

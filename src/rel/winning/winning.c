@@ -13,6 +13,7 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/vec3.h"
 #include "psvec_set_xyz.h"
 #include "ppc_intrinsics.h"
@@ -199,7 +200,7 @@ extern void fn_1_5370(s32, s32);
 extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
 extern void fn_1_3FDA8(uintptr_t, uintptr_t);
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 extern void game_b_init_effect_archive(void);
 extern void game_b_free_effect_archive(void);
 extern void fn_1_469BC(void);
@@ -434,8 +435,8 @@ LightObj lbl_15_bss_3F8;
 u8 lbl_15_bss_438[0x48];
 
 void _prolog(void) {
-    lbl_15_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0x158);
-    lbl_15_bss_10 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0x159);
+    lbl_15_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0x158);
+    lbl_15_bss_10 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0x159);
     fn_1_3CF0(lbl_15_bss_C, 0x80);
     fn_1_3CF0(lbl_15_bss_10, 0x80);
     fn_1_479F0(0xE);
@@ -1920,8 +1921,8 @@ void fn_15_3B24(void) {
 
     racers = (win = lbl_15_bss_2C)->entries;
     lbl_15_bss_21 = 1;
-    lbl_15_bss_24 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0xA4E);
-    lbl_15_bss_28 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "winning.c", 0xA4F);
+    lbl_15_bss_24 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0xA4E);
+    lbl_15_bss_28 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0xA4F);
     fn_1_3CF0(lbl_15_bss_24, 128);
     fn_1_3CF0(lbl_15_bss_28, 128);
     fn_1_981C4();
@@ -2505,7 +2506,7 @@ void fn_15_4578(void) {
     f32 banner_t;
     FontDrawPacket packet;
     FontDrawPacket course_packet;
-    u8 snapshot[0x14B8];
+    RaceState snapshot;
     s16 count;
     s16 timeline_i;
     s16 fade_start;
@@ -2536,8 +2537,8 @@ void fn_15_4578(void) {
     if (lbl_15_bss_14 & 0x20000000) {
         racer = 1;
     } else {
-        fn_1_3EF14(snapshot);
-        racer = snapshot[0xA6];
+        fn_1_3EF14(&snapshot);
+        racer = snapshot.unk_A6;
     }
     if (lbl_15_bss_18 >= 300 && lbl_15_bss_18 < 600) {
         if (lbl_15_bss_18 > 540.0f) {

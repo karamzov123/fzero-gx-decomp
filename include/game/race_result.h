@@ -40,9 +40,9 @@ typedef struct GamePlayer {
     u8 unk_81;
     u8 unk_82;
     u8 unk_83;
-    u16 unk_84;
+    s16 unk_84;
     s16 unk_86;
-    u16 unk_88;
+    s16 unk_88;
     u16 unk_8A;
     s16 unk_8C;
     s16 unk_8E;

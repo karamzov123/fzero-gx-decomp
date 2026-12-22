@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/axfx.h"
 #include "msl/string.h"
 #include "version.h"
 #include <dolphin/os.h>
@@ -6,45 +7,6 @@
 /* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt).
  * Built with -fp_contract off, a build setting of the whole library: reverb_std.c
  * needs it too, and chorus.c, delay.c and axfx.c compile to the same code under it. */
-
-typedef struct AXFX_REVHI_DELAYLINE {
-    /* 0x00 */ s32 inPoint;
-    /* 0x04 */ s32 outPoint;
-    /* 0x08 */ s32 length;
-    /* 0x0C */ f32* inputs;
-    /* 0x10 */ f32 lastOutput;
-} AXFX_REVHI_DELAYLINE;
-
-typedef struct AXFX_REVHI_WORK {
-    /* 0x000 */ AXFX_REVHI_DELAYLINE AP[9];
-    /* 0x0B4 */ AXFX_REVHI_DELAYLINE C[9];
-    /* 0x168 */ f32 allPassCoeff;
-    /* 0x16C */ f32 combCoef[9];
-    /* 0x190 */ f32 lpLastout[3];
-    /* 0x19C */ f32 level;
-    /* 0x1A0 */ f32 damping;
-    /* 0x1A4 */ s32 preDelayTime;
-    /* 0x1A8 */ f32 crosstalk;
-    /* 0x1AC */ f32* preDelayLine[3];
-    /* 0x1B8 */ f32* preDelayPtr[3];
-} AXFX_REVHI_WORK;
-
-typedef struct AXFX_REVERBHI {
-    /* 0x000 */ AXFX_REVHI_WORK rv;
-    /* 0x1C4 */ u8 tempDisableFX;
-    /* 0x1C8 */ f32 coloration;
-    /* 0x1CC */ f32 mix;
-    /* 0x1D0 */ f32 time;
-    /* 0x1D4 */ f32 damping;
-    /* 0x1D8 */ f32 preDelay;
-    /* 0x1DC */ f32 crosstalk;
-} AXFX_REVERBHI;
-
-typedef struct AXFX_BUFFERUPDATE {
-    /* 0x00 */ s32* left;
-    /* 0x04 */ s32* right;
-    /* 0x08 */ s32* surround;
-} AXFX_BUFFERUPDATE;
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);

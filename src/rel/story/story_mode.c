@@ -1,4 +1,6 @@
 #include "types.h"
+#include "rel/main_rel/task_types.h"
+#include "game/race_state.h"
 #include "game/game_progress.h"
 #include "game/pad_state.h"
 #include "game/movie_display.h"
@@ -96,20 +98,6 @@ typedef struct StoryClock {
 
 #include "game/race_result.h"
 
-typedef struct GameTask {
-    u32 flags;
-    u8 pad_4[0xA4];
-    s32 (*unk_A8)(u32 *);
-    s32 (*unk_AC)(struct GameTask *);
-    s32 (*unk_B0)(void);
-    u32 unk_B4;
-    s32 (*unk_B8)(void);
-    s32 (*unk_BC)(struct GameTask *);
-    s32 (*unk_C0)(void);
-    s32 (*unk_C4)(void);
-    s32 (*unk_C8)(struct GameTask *);
-    s32 (*unk_CC)(void);
-} GameTask;
 
 
 
@@ -188,7 +176,7 @@ extern void game_b_free_extra(s32);
 extern void fn_1_451E4(void);
 extern s32 fn_1_467F4(void);
 extern void fn_1_46A60(void);
-extern void fn_1_46B44(void *, u32 *);
+extern void fn_1_46B44(void *, uintptr_t *);
 extern void fn_1_46BA0(uintptr_t, s32);
 extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
@@ -224,7 +212,7 @@ extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
 
-void Scenario_Init(StoryContext *context, StoryTrigger *triggers, GameTask *task);
+void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *task);
 void Scenario_Main(StoryContext *context);
 void Scenario_Disp(void);
 void fn_7_244(void);
@@ -269,13 +257,13 @@ void fn_7_20F8(void);
 void fn_7_20FC(void);
 void fn_7_2100(void);
 void fn_7_2110(void);
-void fn_7_2114(GameTask *task);
-s32 fn_7_2170(GameTask *task);
-s32 fn_7_21C8(GameTask *task);
+void fn_7_2114(RaceState *task);
+s32 fn_7_2170(RaceState *task);
+s32 fn_7_21C8(RaceState *task);
 s32 fn_7_2324(void);
 s32 fn_7_232C(u32 *arg0);
 s32 fn_7_235C(void);
-s32 fn_7_2384(GameTask *task);
+s32 fn_7_2384(RaceState *task);
 s32 fn_7_23A8(void);
 s32 fn_7_24D8(void);
 s32 fn_7_2514(void);
@@ -285,7 +273,7 @@ void fn_7_33F0(void);
 void disp_pause_menu(s32 *timer);
 void fn_7_3FCC(void);
 void fn_7_4050(void);
-void fn_7_4094(u32 *handle);
+void fn_7_4094(uintptr_t *handle);
 StoryTrigger lbl_7_data_0[28] = {
     {0, 16, 2, 0, 0, 0, 0.0f},
     {4, 1, 4, 0x50, 0, 0, 0.0f},
@@ -3671,7 +3659,7 @@ s32 lbl_7_data_12E6C = -1;
 
 u32 lbl_7_data_12E70 = -1;
 /* heap handle: fn_7_4094, queued through fn_1_46B44, frees the heap and writes -1 here */
-volatile u32 lbl_7_data_12E74 = -1;
+volatile uintptr_t lbl_7_data_12E74 = -1;
 
 s32 lbl_7_data_12E78 = -1;
 
@@ -4483,8 +4471,8 @@ void _prolog(void) {
     lbl_7_bss_14 = &lbl_7_rodata_0[lbl_7_bss_10->chapter];
     lbl_7_bss_10->unk_4 = 6;
     fn_1_A8F78();
-    lbl_7_bss_18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x5CC, "story_mode.c", VERSION_SELECT(333, 333, 313));
-    lbl_7_bss_1C = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x5CC, "story_mode.c", VERSION_SELECT(334, 334, 314));
+    lbl_7_bss_18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(333, 333, 313));
+    lbl_7_bss_1C = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(334, 334, 314));
     fn_1_3CF0(lbl_7_bss_18, 4);
     fn_1_3CF0(lbl_7_bss_1C, 4);
     lbl_7_bss_20 = 1;
@@ -4658,11 +4646,11 @@ void fn_7_520(void) {
 
 #if VERSION == VERSION_PAL
             if (size > 0x1E000) {
-                lbl_7_data_12E74 = (u32)fn_1_45D0(__OSCurrHeap, size, "story_mode.c", 608);
+                lbl_7_data_12E74 = (uintptr_t)fn_1_45D0(__OSCurrHeap, size, "story_mode.c", 608);
                 fn_1_46BA0(lbl_7_data_12E74, size);
             }
 #else
-            lbl_7_data_12E74 = (u32)fn_1_45D0(__OSCurrHeap, size, "story_mode.c", VERSION_SELECT(607, 607, 587));
+            lbl_7_data_12E74 = (uintptr_t)fn_1_45D0(__OSCurrHeap, size, "story_mode.c", VERSION_SELECT(607, 607, 587));
             fn_1_46BA0(lbl_7_data_12E74, size);
 #endif
         }
@@ -4673,7 +4661,7 @@ void fn_7_520(void) {
         game_b_load_stage_by_index(6);
         if (lbl_7_data_12E74 != -1) {
             fn_1_46BFC();
-            fn_1_46B44(fn_7_4094, (u32 *)&lbl_7_data_12E74);
+            fn_1_46B44(fn_7_4094, (uintptr_t *)&lbl_7_data_12E74);
         }
         OSSetCurrentHeap(heap);
     }
@@ -5423,22 +5411,22 @@ void fn_7_2110(void) {
 /* fzgx:end fn_7_2110 */
 
 /* fzgx:begin fn_7_2114 */
-void fn_7_2114(GameTask *task) {
+void fn_7_2114(RaceState *task) {
     lbl_7_bss_298 = 0;
     lbl_7_bss_29C = 0;
-    task->unk_AC = fn_7_21C8;
-    task->unk_C8 = fn_7_2170;
-    task->flags |= 0x100000;
+    task->unk_AC = (GameStepFn)fn_7_21C8;
+    task->unk_C8 = (GameStepFn)fn_7_2170;
+    task->unk_0 |= 0x100000;
     if (lbl_7_bss_20 != 0) {
         lbl_7_bss_20 = 0;
     } else {
-        task->flags |= 0x200;
+        task->unk_0 |= 0x200;
     }
 }
 /* fzgx:end fn_7_2114 */
 
 /* fzgx:begin fn_7_2170 */
-s32 fn_7_2170(GameTask *task) {
+s32 fn_7_2170(RaceState *task) {
     if (lbl_7_bss_14->triggers[1] != NULL) {
         Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
         Scenario_Main(&lbl_7_bss_48);
@@ -5448,18 +5436,18 @@ s32 fn_7_2170(GameTask *task) {
 /* fzgx:end fn_7_2170 */
 
 /* fzgx:begin fn_7_21C8 */
-s32 fn_7_21C8(GameTask *task) {
+s32 fn_7_21C8(RaceState *task) {
     lbl_7_bss_298 = 0;
     lbl_7_bss_29C = 0;
-    task->unk_A8 = fn_7_232C;
-    task->unk_C4 = fn_7_23A8;
-    task->unk_B0 = fn_7_2324;
-    task->unk_BC = fn_7_2384;
-    task->unk_B8 = fn_7_24D8;
-    task->unk_CC = fn_7_235C;
-    task->unk_C0 = fn_7_2514;
+    task->unk_A8 = (GameStepFn)fn_7_232C;
+    task->unk_C4 = (s32 (*)(void))fn_7_23A8;
+    task->unk_B0 = (GameStepFn)fn_7_2324;
+    task->unk_BC = (GameStepFn)fn_7_2384;
+    task->unk_B8 = (GameStepFn)fn_7_24D8;
+    task->unk_CC = (GameModeFn)fn_7_235C;
+    task->unk_C0 = (u32 (*)())fn_7_2514;
     fn_1_5370(0, 0);
-    task->flags |= 8;
+    task->unk_0 |= 8;
     fn_7_3FCC();
     if (lbl_7_bss_14->triggers[2] != NULL) {
         Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
@@ -5509,9 +5497,9 @@ s32 fn_7_235C(void) {
 /* fzgx:end fn_7_235C */
 
 /* fzgx:begin fn_7_2384 */
-s32 fn_7_2384(GameTask *task) {
+s32 fn_7_2384(RaceState *task) {
     if (lbl_7_bss_29C == 0) {
-        task->flags |= 0x80000;
+        task->unk_0 |= 0x80000;
     }
     return 0;
 }
@@ -6168,7 +6156,7 @@ void fn_7_4050(void) {
 /* fzgx:end fn_7_4050 */
 
 /* fzgx:begin fn_7_4094 */
-void fn_7_4094(u32 *handle) {
+void fn_7_4094(uintptr_t *handle) {
     u32 heap = fn_1_4404();
 
     if (*handle != -1) {

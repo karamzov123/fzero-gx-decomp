@@ -254,7 +254,7 @@ typedef struct CarBody {
     u8 unk_481;
     u8 unk_482;
     u8 unk_483;
-    u32 unk_484;
+    void *unk_484;  /* the CPU driver's state */
     void *unk_488[4];
     void *unk_498;
     CarProgress *unk_49C;

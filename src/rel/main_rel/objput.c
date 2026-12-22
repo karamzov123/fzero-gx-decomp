@@ -42,8 +42,8 @@ typedef struct {
     ObjPutColor fogColor;
     f32 fogStart;
     f32 fogEnd;
-    u32 unk_20;
-    u32 unk_24;
+    uintptr_t unk_20;
+    uintptr_t unk_24;
 } ObjPutState;
 
 /* The object being drawn: a sphere tested against the frustum. */
@@ -105,8 +105,8 @@ extern void fn_80074C74(ObjPutColor *color);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
-extern void fn_80074A7C(uintptr_t value);
-extern void fn_80077BAC(uintptr_t value);
+extern uintptr_t fn_80074A7C(uintptr_t callback);
+extern uintptr_t fn_80077BAC(uintptr_t callback);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor *color);
 extern void fn_80070D60(void *callbacks);
@@ -626,14 +626,16 @@ void fn_1_56374(u8 r, u8 g, u8 b) {
     lbl_1_bss_6C7A4.fogColor.b = b;
 }
 
-void fn_1_5638C(u32 value) {
-    lbl_1_bss_6C7A4.unk_20 = value;
-    fn_80074A7C(value);
+/* Sets the material callback, here and for the models drawn later; gives the one the library had. */
+uintptr_t fn_1_5638C(uintptr_t callback) {
+    lbl_1_bss_6C7A4.unk_20 = callback;
+    return fn_80074A7C(callback);
 }
 
-void fn_1_563B8(u32 value) {
-    lbl_1_bss_6C7A4.unk_24 = value;
-    fn_80077BAC(value);
+/* Likewise the draw callback. */
+uintptr_t fn_1_563B8(uintptr_t callback) {
+    lbl_1_bss_6C7A4.unk_24 = callback;
+    return fn_80077BAC(callback);
 }
 
 /* Applies part of a render state (scale, z mode and, when unk_24 is 0, the fog). */

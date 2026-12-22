@@ -687,7 +687,7 @@ s32 fn_1_1555B0(s32 value) {
 }
 
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -703,12 +703,6 @@ typedef struct {
     u8 pad_21[0x17];
 } RankRecord;
 
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x1440];
-    RankRecord e;
-    u8 pad_147C[0x3C];
-} RankBuf;
 
 
 
@@ -771,7 +765,7 @@ static inline void fn_1_1556B4_loop10(s32 count, u8 arg0, RankEntry *dst) {
 void fn_1_1556B4(u8 arg0, u8 arg1) {
     RankEntry t;
     RankEntry tmp[10];
-    RankBuf buf;
+    RaceState buf;
     u8 arg0_local = arg0;
     s32 i;
     RankEntry *e;
@@ -782,7 +776,7 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     RankEntry *list;
     u32 y;
     s32 j;
-    RankRecord *r;
+    TimeRecord *r;
 
     if (lbl_1_bss_8EF20[0] == 0) {
         return;
@@ -914,11 +908,11 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     lbl_1_bss_8F3E0 = 0;
     lbl_1_bss_8F3E4 = -1;
     fn_1_3EF14(&buf);
-    if (buf.flags & 0x1000) {
-        r = &buf.e;
+    if (buf.unk_0 & 0x1000) {
+        r = &buf.unk_1444;
         e = lbl_1_bss_8EF20[0];
         for (i = 9; i >= 0; i--) {
-            if (r->unk_0 == e[i].unk_0 && r->unk_18 == e[i].unk_18 && r->unk_1A == e[i].unk_1A
+            if (r->time == e[i].unk_0 && r->speed == e[i].unk_18 && r->unk_1A == e[i].unk_1A
                 && r->unk_1B == e[i].unk_1B && r->unk_1C == e[i].unk_1C && r->unk_1D == e[i].unk_1D
                 && r->unk_1E == e[i].unk_1E && r->unk_1F == e[i].unk_1F) {
                 lbl_1_bss_8F3E4 = i;
@@ -954,21 +948,21 @@ typedef double f64;
 
 
 
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 void fn_1_155FB4(char *arg) {
-    RankBuf buf;
-    RankRecord *r;
+    RaceState buf;
+    TimeRecord *r;
     RankEntry *list;
     s32 i;
 
     strncpy(s_ranking_player_name, arg, 0x10);
     s_ranking_player_name[0x10] = 0;
     fn_1_3EF14(&buf);
-    if (buf.flags & 0x1000) {
-        r = &buf.e;
+    if (buf.unk_0 & 0x1000) {
+        r = &buf.unk_1444;
         list = lbl_1_bss_8EF20[0];
         for (i = 9; i >= 0; i--) {
-            if (list[i].unk_0 == r->unk_0 && list[i].unk_18 == r->unk_18 && list[i].unk_1A == r->unk_1A
+            if (list[i].unk_0 == r->time && list[i].unk_18 == r->speed && list[i].unk_1A == r->unk_1A
                 && list[i].unk_1B == r->unk_1B && list[i].unk_1C == r->unk_1C && list[i].unk_1D == r->unk_1D
                 && list[i].unk_1E == r->unk_1E && list[i].unk_1F == r->unk_1F) {
                 strncpy(list[i].name, arg, 0x10);
@@ -976,7 +970,7 @@ void fn_1_155FB4(char *arg) {
             }
         }
         for (i = 9; i >= 0; i--) {
-            if (lbl_1_bss_8EF68.entries[i].unk_0 == r->unk_0 && lbl_1_bss_8EF68.entries[i].unk_18 == r->unk_18
+            if (lbl_1_bss_8EF68.entries[i].unk_0 == r->time && lbl_1_bss_8EF68.entries[i].unk_18 == r->speed
                 && lbl_1_bss_8EF68.entries[i].unk_1A == r->unk_1A
                 && lbl_1_bss_8EF68.entries[i].unk_1B == r->unk_1B && lbl_1_bss_8EF68.entries[i].unk_1C == r->unk_1C
                 && lbl_1_bss_8EF68.entries[i].unk_1D == r->unk_1D

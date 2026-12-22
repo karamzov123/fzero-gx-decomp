@@ -1,4 +1,7 @@
 #include "types.h"
+#include "rel/main_rel/task_types.h"
+#include "game/memcard_request.h"
+#include "game/race_state.h"
 #include "game/save_data.h"
 #include "game/pad_state.h"
 #include "game/movie_display.h"
@@ -23,26 +26,7 @@
 #include "version.h"
 #include "game/rand.h"
 
-/* The demo object whose handlers fn_8_784 installs. */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0xA4];
-    int (*step)(u32 *flags);
-    s32 (*end)(void);
-    u8 pad_B0[0x14];
-    int (*start)(void);
-    u8 pad_C8[4];
-    int (*idle)(void);
-} TitleDemoObj;
 
-/* Memory card request (fn_1_AA6D8). */
-typedef struct {
-    u8 file;
-    u32 size;
-    char *name;
-    void *buffer;
-    u8 pad_10[0x14];
-} TitleCardRequest;
 
 #include "game/mode.h"
 
@@ -96,9 +80,9 @@ extern void fn_1_5370(s32, s32);
 extern void fn_1_3EB78(s32, intptr_t, intptr_t, s32);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 extern void fn_1_3EF8C(u8);
-extern void fn_1_3EFF0(void (*)(TitleDemoObj *), u8);
+extern void fn_1_3EFF0(void (*)(RaceState *), u8);
 extern int fn_1_3F038(void);
 extern s32 fn_1_3FC38(void);
 extern void fn_1_3FC68(s32);
@@ -145,7 +129,7 @@ extern s32 fn_1_A66FC(void *);
 #define GAME_DATA_READY() fn_1_A66FC(lbl_8_bss_238)
 #endif
 extern void fn_1_A8F78(void);
-extern s32 fn_1_AA6D8(s32, s32, TitleCardRequest *);
+extern s32 fn_1_AA6D8(s32, s32, MemcardRequest *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
 extern void fn_1_B7CE4(s32, char *);
@@ -181,7 +165,7 @@ extern void title_name_entry_cleanup(void);
 extern void title_name_entry_get_name(char *);
 extern void title_name_entry_cancel(void);
 
-void fn_8_784(TitleDemoObj *obj);
+void fn_8_784(RaceState *obj);
 
 /* debug state names (nothing in the module reads the table) */
 char *title_state_names[45] = {
@@ -582,15 +566,15 @@ s32 fn_8_754(void) {
     return 0;
 }
 
-void fn_8_784(TitleDemoObj *obj) {
-    obj->step = fn_8_4D8;
-    obj->start = fn_8_704;
-    obj->idle = fn_8_6FC;
-    obj->end = fn_8_754;
+void fn_8_784(RaceState *obj) {
+    obj->unk_A8 = (GameStepFn)fn_8_4D8;
+    obj->unk_C4 = (s32 (*)(void))fn_8_704;
+    obj->unk_CC = (GameModeFn)fn_8_6FC;
+    obj->unk_AC = (GameStepFn)fn_8_754;
     lbl_8_bss_228 = 0;
     lbl_8_bss_22C = -1;
     fn_1_5370(1, 0);
-    obj->flags |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
+    obj->unk_0 |= VERSION_SELECT(0x8208109, 0x8208109, 0x208109);
     sound_bgm_play(lbl_1_bss_6EAD0->bgm, 1);
 }
 
@@ -599,8 +583,8 @@ extern void fn_8_AA8(void);
 extern void fn_8_B7C(void);
 
 void _prolog(void) {
-    lbl_8_bss_234 = fn_1_45D0(__OSCurrHeap, 0x173C, "title.c", VERSION_SELECT(753, 764, 751));
-    lbl_8_bss_238 = fn_1_45D0(__OSCurrHeap, 0x173C, "title.c", VERSION_SELECT(754, 765, 752));
+    lbl_8_bss_234 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "title.c", VERSION_SELECT(753, 764, 751));
+    lbl_8_bss_238 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "title.c", VERSION_SELECT(754, 765, 752));
     fn_1_3CF0(lbl_8_bss_234, 0x80);
     fn_1_3CF0(lbl_8_bss_238, 0x80);
     fn_1_479F0(lbl_1_bss_960);
@@ -4926,18 +4910,13 @@ void fn_8_1344(void) {
     fn_1_47F74(3);
 }
 
-/* The running demo, as fn_1_3EF14 reports it. */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x14B4];
-} TitleDemoInfo;
 
 /* Demo length: the race, then the last 20 seconds. */
 #define DEMO_FRAMES (FRAMES(9840) + FRAMES(1200))
 
 void fn_8_1394(void) {
 #if VERSION != VERSION_JPN
-    TitleDemoInfo info;
+    RaceState info;
 #endif
 
     lbl_8_bss_220 = 1.0f;
@@ -4966,27 +4945,27 @@ void fn_8_1394(void) {
 #if VERSION == VERSION_PAL
     if (lbl_8_bss_228 <= 180.0f) {
         lbl_8_bss_2 = 0;
-        info.flags &= ~4;
+        info.unk_0 &= ~4;
     } else if (FRAMES(1200) - 180.0f <= lbl_8_bss_228 && lbl_8_bss_228 <= FRAMES(1200)) {
         lbl_8_bss_2 = 0;
-        info.flags &= ~4;
+        info.unk_0 &= ~4;
     } else if (DEMO_FRAMES - 180.0f <= lbl_8_bss_228) {
         lbl_8_bss_2 = 0;
-        info.flags &= ~4;
+        info.unk_0 &= ~4;
     } else {
         lbl_8_bss_2 = 1;
-        info.flags |= 4;
+        info.unk_0 |= 4;
     }
 #else
     if (DEMO_FRAMES - 180.0f <= lbl_8_bss_228) {
         lbl_8_bss_2 = 0;
-        info.flags &= ~4;
+        info.unk_0 &= ~4;
     } else if (FRAMES(1200) - 180.0f <= lbl_8_bss_228 && lbl_8_bss_228 <= FRAMES(1200)) {
         lbl_8_bss_2 = 0;
-        info.flags &= ~4;
+        info.unk_0 &= ~4;
     } else {
         lbl_8_bss_2 = 1;
-        info.flags |= 4;
+        info.unk_0 |= 4;
     }
 #endif
 #endif
@@ -5363,7 +5342,7 @@ u8 *fn_8_5840(u8 *key);
 
 /* The memory card scene. */
 void fn_8_2660(void) {
-    TitleCardRequest request;
+    MemcardRequest request;
     char message[0x400];
     char card_name[0x20];
     char text[0x20];
@@ -5420,7 +5399,7 @@ void fn_8_2660(void) {
     case 2:
         if (fn_1_B7C00() == 0) {
             request.file = 0;
-            request.size = 0x104;
+            request.flags = 0x104;
             request.buffer = lbl_1_bss_7AC40;
             fn_1_AA6D8(2, 0, &request);
             lbl_8_bss_250[0] = 3;
@@ -5435,10 +5414,10 @@ void fn_8_2660(void) {
             } else if (ret == -4 || ret == -121 || ret == -122) {
                 request.file = 0;
                 fn_1_B7CE4(0, card_name);
-                request.name = card_name;
+                request.comment = card_name;
                 fn_1_509C();
                 request.buffer = lbl_1_bss_7AC40;
-                request.size = 0x14000;
+                request.flags = 0x14000;
                 fn_1_AA6D8(0, 0, &request);
             } else {
                 lbl_8_bss_250[0] = 5;
@@ -5594,7 +5573,7 @@ void fn_8_2660(void) {
             break;
         }
         request.file = 1;
-        request.size = 0x104;
+        request.flags = 0x104;
         request.buffer = &lbl_1_bss_718E0;
         fn_1_AA6D8(2, 0, &request);
         lbl_8_bss_250[0] = 16;
@@ -5778,9 +5757,9 @@ void fn_8_2660(void) {
         fn_1_B7E14(card_name);
         lbl_1_bss_718C0->timestamp = fn_1_C3688();
         request.file = 1;
-        request.name = card_name;
+        request.comment = card_name;
         request.buffer = &lbl_1_bss_718E0;
-        request.size = 0x14000;
+        request.flags = 0x14000;
         fn_1_AA6D8(0, 0, &request);
         lbl_8_bss_250[0] = 29;
         break;

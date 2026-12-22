@@ -170,10 +170,6 @@ typedef struct {
     f32 *unk_90;
 } Course;
 
-typedef struct {
-    u32 unk_0;
-    u8 unk_4;
-} GameState;
 
 typedef struct {
     u8 pad_0[0x1C];
@@ -1057,7 +1053,7 @@ void enemy_ctrl_update_ai(Machine *car) {
         }
         if (ai->start_delay != 0) {
             ai->throttle = 0.0f;
-            if (((GameState *)&lbl_1_bss_3C30)->unk_0 & 0x4000) {
+            if (lbl_1_bss_3C30.unk_0 & 0x4000) {
                 ai->start_delay--;
             }
         } else {
@@ -1601,7 +1597,7 @@ void enemy_ctrl_update_ai(Machine *car) {
             }
         }
         if (none) {
-            if (prog->unk_118 == ((GameState *)&lbl_1_bss_3C30)->unk_4 - 1 && cpu_level.unk_0 > 1 && cpu_level.unk_0 < 5) {
+            if (prog->unk_118 == lbl_1_bss_3C30.unk_4 - 1 && cpu_level.unk_0 > 1 && cpu_level.unk_0 < 5) {
                 tmp = *((Course *)lbl_1_bss_3BE0)->unk_90 - prog->unk_100;
             } else if (!first) {
                 tmp = *((Course *)lbl_1_bss_3BE0)->unk_90 + first_start - prog->unk_100;

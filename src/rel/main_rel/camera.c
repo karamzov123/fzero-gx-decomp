@@ -40,11 +40,6 @@ typedef struct {
     f32 x, y, z;
 } Vec;
 
-typedef struct {
-    u8 pad_0[0x6];
-    u8 unk_6;
-    u8 pad_7[0x14b1];
-} RaceInfo;
 
 typedef struct {
     u8 pad_0[0x475];
@@ -79,7 +74,7 @@ extern void fn_1_A358C(s32 arg0);
 extern u32 fn_1_86514(s32 index);
 extern f32 fn_1_8652C(s32 index);
 extern void fn_1_A4BC8(u32, u8, SoundTarget *);
-extern void fn_1_3EF14(void *arg1);
+extern void fn_1_3EF14(RaceState *);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
@@ -1788,7 +1783,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
     u8 fade;
 
     Vec p;
-    RaceInfo info;
+    RaceState info;
 
     mode = fn_1_3F0C8();
     if (mode == 0x27) {

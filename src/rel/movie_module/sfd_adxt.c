@@ -629,7 +629,7 @@ static ADXTHandle *sfadxt_CreateAdxt(SfadxtWork *work) {
         decoder = ADXT_Create(work->parameters.maximum_channels, work->parameters.decoder_buffer,
                               work->parameters.decoder_buffer_size);
     } else {
-        decoder = (ADXTHandle *)lbl_12_bss_7C64.retained_adxt;
+        decoder = lbl_12_bss_7C64.retained_adxt;
     }
     if (decoder == 0) {
         return 0;
@@ -776,7 +776,7 @@ static int sfadxt_ReleaseAdxt(SfdHandle *handle, ADXTHandle *decoder) {
         return 0;
     }
     ADXT_Stop(SFADXT_WORK(handle)->decoder);
-    lbl_12_bss_7C64.retained_adxt = (int)decoder;
+    lbl_12_bss_7C64.retained_adxt = decoder;
     return 0;
 }
 

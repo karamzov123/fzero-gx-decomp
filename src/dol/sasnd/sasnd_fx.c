@@ -47,7 +47,7 @@ static inline void FailAuxB(s32 required, s32 available) {
 #endif
 
 /* Effect parameters are stored in thousandths, after the record's type word. */
-static inline void SetReverbStd(SndFx0 *fx, u32 *param) {
+static inline void SetReverbStd(AXFX_REVERBSTD *fx, u32 *param) {
     fx->tempDisableFX = 0;
     fx->time = param[1] / 1000.0f;
     fx->preDelay = param[2] / 1000.0f;
@@ -56,7 +56,7 @@ static inline void SetReverbStd(SndFx0 *fx, u32 *param) {
     fx->mix = param[5] / 1000.0f;
 }
 
-static inline void SetReverbHi(SndFx1 *fx, u32 *param) {
+static inline void SetReverbHi(AXFX_REVERBHI *fx, u32 *param) {
     fx->tempDisableFX = 0;
     fx->time = param[1] / 1000.0f;
     fx->preDelay = param[2] / 1000.0f;
@@ -66,13 +66,13 @@ static inline void SetReverbHi(SndFx1 *fx, u32 *param) {
     fx->crosstalk = param[6] / 1000.0f;
 }
 
-static inline void SetChorus(SndFx2 *fx, u32 *param) {
+static inline void SetChorus(AXFX_CHORUS *fx, u32 *param) {
     fx->baseDelay = param[1];
     fx->variation = param[2];
     fx->period = param[3];
 }
 
-static inline void SetDelay(SndFx3 *fx, u32 *param) {
+static inline void SetDelay(AXFX_DELAY *fx, u32 *param) {
     fx->delay[0] = param[1];
     fx->delay[1] = param[2];
     fx->delay[2] = param[3];
@@ -85,7 +85,7 @@ static inline void SetDelay(SndFx3 *fx, u32 *param) {
 }
 
 #if VERSION == VERSION_PAL
-static inline void SetReverbHiDpl2(SndFxDpl2 *fx, u32 *param) {
+static inline void SetReverbHiDpl2(AXFX_REVERBHI_DPL2 *fx, u32 *param) {
     fx->tempDisableFX = 0;
     fx->time = param[1] / 1000.0f;
     fx->preDelay = param[2] / 1000.0f;

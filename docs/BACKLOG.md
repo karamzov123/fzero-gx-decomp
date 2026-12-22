@@ -33,14 +33,17 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-21): 851 integer-to-pointer casts,
-    391 pointer-to-integer casts, 450 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 823 integer-to-pointer casts,
+    331 pointer-to-integer casts, 450 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
     real size of the item: the `ptr_to_int` pattern (**53**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
-    once reviewed in `state/host64_fields.txt`. Left: fields in private views laid over smaller variables, the sound
-    driver's byte-walked `SndState`, `sel_b.c`'s `Obj`, title task handlers (`OpTask`, `ScreenTask`), 26 address-taken or
-    callback interfaces, and locals loaded from those fields (`host64.py --list`).
+    once reviewed in `state/host64_fields.txt`. The race state,
+    memory-card request, task manager and AXFX effects now have one shared type each (`game/race_state.h`,
+    `game/memcard_request.h`, `rel/main_rel/task_types.h`, `dolphin/axfx.h`) instead of private views and fixed-size
+    copies. Left: 34 fields (68 before), about a dozen of them plain numbers or console-level addresses, the rest
+    mainly in the sound driver, private memory-card views, `rob.c` and the collision stack; 21 address-taken or
+    callback interfaces; and locals loaded from those fields (`host64.py --list`).
   - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the
     matrix library, string compares, CPU skinning, display-list writers, THP colour conversion, chorus and the reverbs.
     It was compared with an interpreter running the assembly text (`reverb_hi_4ch.c`, PAL only, was not; it has the same body as

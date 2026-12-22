@@ -55,7 +55,7 @@ void bg_san_setup_lights(void) {
         bg_cas_activate_slot(2);
         bg_cas_activate_slot(4);
     }
-    lbl_1_data_2A7E0.unk_2C = (u32)bg_cas_draw_entries;
+    lbl_1_data_2A7E0.unk_2C[0] = (void *)bg_cas_draw_entries;
     fn_1_103D28(&obj->unk_BD8, 10, 0.6f);
 }
 

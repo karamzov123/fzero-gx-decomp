@@ -408,13 +408,6 @@ typedef struct {
 
 
 /* fn_1_7F58C */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x5];
-    u8 count;
-    u8 pad_A[0x14AE];
-    f64 pad_14B8;
-} CarTestInfo;
 
 /* fn_1_7F658 */
 struct fn_1_7F658_lbl_801A6410 {
@@ -1262,11 +1255,6 @@ typedef struct {
 
 
 /* fn_1_8DAB4 */
-typedef struct {
-    u8 pad_0[0x9];
-    u8 unk_9;
-    u8 pad_A[0x14AE];
-} fn_1_8DBB0_Setup;
 
 
 
@@ -2239,7 +2227,7 @@ extern void fn_1_266A8(CarBody *);
 extern MachineRecord *fn_1_36AD0(void);
 extern void timer_slot_start(s32);
 extern s16 timer_slot_elapsed_us(s32);
-extern void fn_1_3EF14(void *);
+extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F854(void);
@@ -2680,7 +2668,7 @@ static s8 lbl_1_bss_6DA5C[0x1E];
 static f32 lbl_1_bss_6DA80[440];
 static f32 lbl_1_bss_6E160[435];
 static u16 lbl_1_bss_6E82C[30][5];
-static struct { CarList *list; u32 texture; } lbl_1_bss_6E958;
+static struct { CarList *list; void *texture; } lbl_1_bss_6E958;
 
 /* TU A .data (1F1D8..209C0), retail order */
 static char lbl_1_data_1F1D8[8] = "RGAZE";
@@ -5175,7 +5163,7 @@ CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count)
     for (i = 0; i < 4; i++) {
         ((u8 *)lbl_1_bss_6D868)[i] = 0xFF;
     }
-    size = count * 0x620;
+    size = count * sizeof(CarBody);
     lbl_1_bss_6D838 = fn_1_45D0(__OSCurrHeap, size, lbl_1_data_1FFF0, 0x8DC);
     fn_800793D4(lbl_1_bss_6D838, 0, size);
     lbl_1_bss_6D84B = lbl_1_bss_6D84A;
@@ -5232,7 +5220,7 @@ CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count)
         fn_1_43F4();
         if (car->unk_474 == -1) {
             car->unk_0 |= 0x04000200;
-            car->unk_484 = (u32)fn_1_45D0(__OSCurrHeap, 0x88, lbl_1_data_1FFF0, 0x919);
+            car->unk_484 = fn_1_45D0(__OSCurrHeap, 0x88, lbl_1_data_1FFF0, 0x919);
             ((CarUnk484 *)car->unk_484)->heap = __OSCurrHeap;
             car->unk_50E = 0;
             enemy_ctrl_reset_ai_wrapper(car);
@@ -5248,7 +5236,7 @@ CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count)
     fn_1_8365C(1);
     fn_1_8176C(0);
     lbl_1_bss_6D970 = 0;
-    DCFlushRange(lbl_1_bss_6D838, lbl_1_bss_6D84A * 0x620);
+    DCFlushRange(lbl_1_bss_6D838, lbl_1_bss_6D84A * sizeof(CarBody));
     enemy_ctrl_set_mode_flag(0);
     return lbl_1_bss_6D838;
 }
@@ -6273,7 +6261,7 @@ void fn_1_854D4(void) {
     for (i = 0; i < lbl_1_bss_6D84A; i++, car++) {
         if (car->unk_484 != 0) {
             t = OSSetCurrentHeap(((CarUnk484 *)car->unk_484)->heap);
-            fn_1_46B4(__OSCurrHeap, (void *)car->unk_484, (const char *)lbl_1_data_1FFF0, 0xdd2);
+            fn_1_46B4(__OSCurrHeap, car->unk_484, (const char *)lbl_1_data_1FFF0, 0xdd2);
             car->unk_484 = 0;
             OSSetCurrentHeap(t);
         }
@@ -6750,9 +6738,6 @@ u32 fn_1_86514(int index) {
 
 /* fzgx:begin fn_1_8652C */
 f32 fn_1_8652C(int index) {
-    u32 offset;
-
-    offset = index * 0x620;
     return lbl_1_bss_6D838[index].unk_17C;
 }
 /* fzgx:end fn_1_8652C */
@@ -6984,7 +6969,7 @@ void fn_1_869E0(int index, u32 *out) {
 
 /* fzgx:begin fn_1_86A10 */
 u8 fn_1_86A10(u32 arg0) {
-    return ((u8 *)lbl_1_bss_6D838)[arg0 * 0x620 + 0x482];
+    return ((u8 *)lbl_1_bss_6D838)[arg0 * sizeof(CarBody) + (uintptr_t)&((CarBody *)0)->unk_482];
 }
 /* fzgx:end fn_1_86A10 */
 
@@ -10227,9 +10212,9 @@ f32 fn_1_8C924(s32 index) {
 
 /* fzgx:begin fn_1_8C93C */
 s32 fn_1_8C93C(s32 index) {
-    u32 ref = lbl_1_bss_6D838[index].unk_484;
-    if (ref != 0) {
-        return ((fn_1_95238_lbl_801A6D00 *)ref)->unk_0;
+    fn_1_95238_lbl_801A6D00 *ref = lbl_1_bss_6D838[index].unk_484;
+    if (ref != NULL) {
+        return ref->unk_0;
     }
     return -1;
 }
@@ -10239,7 +10224,7 @@ s32 fn_1_8C93C(s32 index) {
 s32 fn_1_8C968(s32 index) {
     u8 *data;
 
-    data = (u8 *)lbl_1_bss_6D838[index].unk_484;
+    data = lbl_1_bss_6D838[index].unk_484;
     if (data != 0) {
         return data[0x32];
     }
@@ -10756,8 +10741,8 @@ void fn_1_8D894(CarBody *car) {
     value = car->unk_0;
     car->unk_0 = value | 0x04000000;
     obj = ((intptr_t)fn_1_45D0(__OSCurrHeap, (s32)0x88, (const char *)lbl_1_data_1FFF0, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
-    car->unk_484 = obj;
-    obj = car->unk_484;
+    car->unk_484 = (void *)obj;
+    obj = (uintptr_t)car->unk_484;
     if (obj == 0) {
         value = car->unk_0;
         car->unk_0 = value & 0xFBFFFFFF;
@@ -10786,7 +10771,7 @@ void fn_1_8D988(void) {
             continue;
         }
         car->unk_0 |= 0x04000000;
-        car->unk_484 = (u32)fn_1_45D0(__OSCurrHeap, 0x88, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
+        car->unk_484 = fn_1_45D0(__OSCurrHeap, 0x88, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
         if (car->unk_484 == 0) {
             car->unk_0 &= ~0x04000000;
             continue;
@@ -10823,7 +10808,7 @@ void fn_1_8DAB4(void) {
             object->unk_474 = i;
             if (object->unk_484 != 0) {
                 value = (void *)OSSetCurrentHeap(((CarUnk484 *)object->unk_484)->heap);
-                fn_1_46B4(__OSCurrHeap, (void *)object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
+                fn_1_46B4(__OSCurrHeap, object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->unk_484 = 0;
                 OSSetCurrentHeap( (u32)(value));
             }
@@ -10875,7 +10860,7 @@ static inline s8 next_lod(Car *car, s8 lod) {
 
 void fn_1_8DBB0(void) {
     s16 *row;
-    fn_1_8DBB0_Setup setup;
+    RaceState setup;
     s32 i;
     Car *car;
     s32 lod;
@@ -10928,9 +10913,9 @@ s32 i;
 u32 limit;
 Car *car;
 s16 state;
-CarTestInfo info;
+RaceState info;
 u32 total;
-fn_1_3EF14( (void *)((CarTestInfo *)(&info)));
+fn_1_3EF14( &info);
 total = 0;
 switch (fn_1_58C4()) {
 case 1:
@@ -10954,12 +10939,12 @@ default:
 limit = 600;
 break;
 }
-if ((info.flags & 0x4000) && (fn_1_3F0C8() == 40 || fn_1_3FC18() > 0)) {
+if ((info.unk_0 & 0x4000) && (fn_1_3F0C8() == 40 || fn_1_3FC18() > 0)) {
 lbl_1_data_1FFE0 = 8.0f;
 } else {
 lbl_1_data_1FFE0 = 5.0f;
 }
-for (i = 0; i < info.count; i++) {
+for (i = 0; i < info.unk_9; i++) {
 car = get_car_8DD54(i);
 car->lod = fn_1_84408((void *)car);
 state = car->lod;
@@ -10971,7 +10956,7 @@ total += lbl_1_bss_6E82C[i][state];
 }
 }
 if (total > limit || lbl_1_bss_6D854) {
-for (i = 0; i < info.count; i++) {
+for (i = 0; i < info.unk_9; i++) {
 car = get_car_8DD54(i);
 if (lbl_1_bss_6D980[i]) {
 total -= lbl_1_bss_6E82C[i][car->lod];
@@ -10979,14 +10964,14 @@ car->lod = 5;
 }
 }
 if (total > limit) {
-for (i = 0; i < info.count; i++) {
+for (i = 0; i < info.unk_9; i++) {
 car = get_car_8DD54(i);
 if (car->lod > 0 && car->lod < 3) {
 fn_1_8E084((void *)car, (void *)&total, i);
 }
 }
 if (total > limit) {
-for (i = 0; i < info.count; i++) {
+for (i = 0; i < info.unk_9; i++) {
 car = get_car_8DD54(i);
 if (car->lod == 0) {
 fn_1_8E084((void *)car, (void *)&total, i);
@@ -11040,9 +11025,9 @@ void fn_1_8E084(Car *car, s32 *value, s32 row) {
 
 /* fzgx:begin fn_1_8E188 */
 void fn_1_8E188(void) {
-    if (lbl_1_bss_6E958.texture == 0) {
-        lbl_1_bss_6E958.texture = (u32)fn_1_12AC00((u8 *)"init/storymdl.tpl");
-        lbl_1_bss_6E958.list = (CarList *)fn_1_12ADA0("init/storymdl.gma", (void *)lbl_1_bss_6E958.texture);
+    if (lbl_1_bss_6E958.texture == NULL) {
+        lbl_1_bss_6E958.texture = fn_1_12AC00((u8 *)"init/storymdl.tpl");
+        lbl_1_bss_6E958.list = (CarList *)fn_1_12ADA0("init/storymdl.gma", lbl_1_bss_6E958.texture);
     }
 }
 /* fzgx:end fn_1_8E188 */
@@ -11051,10 +11036,10 @@ void fn_1_8E188(void) {
 // Releases both pending resource handles when the secondary handle is active.
 
 void fn_1_8E1E8(void) {
-    if (lbl_1_bss_6E958.texture != 0) {
-        fn_80071718((void *)lbl_1_bss_6E958.texture);
+    if (lbl_1_bss_6E958.texture != NULL) {
+        fn_80071718(lbl_1_bss_6E958.texture);
         fn_800711A8(lbl_1_bss_6E958.list);
-        lbl_1_bss_6E958.texture = 0;
+        lbl_1_bss_6E958.texture = NULL;
         lbl_1_bss_6E958.list = 0;
     }
 }
@@ -11065,7 +11050,7 @@ void fn_1_8E244(void *arg0) {
     Vec3 v = {0.0f, 1.5f, 1.0f};
     f32 s;
 
-    if (lbl_1_bss_6E958.texture != 0) {
+    if (lbl_1_bss_6E958.texture != NULL) {
         lbl_8006DFE8(arg0);
         s = 0.5215686559677124f;
         psvec_scale(&v.x, s, &v.x);

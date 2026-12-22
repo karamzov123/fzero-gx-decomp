@@ -361,31 +361,22 @@ extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *del
 char lbl_1_data_1D8A8[] = "effect_car.c";
 s8 lbl_1_bss_6C878[0x60];
 
-typedef struct Fn1_680F8Arg {
-    u8 pad_00[0x18];
-    s16 unk_18;
-    u16 unk_1a;
-    u8 pad_1c[0x18];
-    u32 unk_34;
-    u8 *unk_38;
-    u8 unk_3c[4];
-} Fn1_680F8Arg;
 
 
-void fn_1_680F8(Fn1_680F8Arg *arg) {
+void fn_1_680F8(EffectObject *arg) {
     u8 *p;
     EffectObject entry;
     u32 n;
     s32 i;
 
-    arg->unk_1a = 0xffff;
+    arg->view_mask = 0xffff;
 {
     u8 *base;
     base = arg->unk_38;
-    arg->unk_34 = (u32)fn_1_4630(__OSCurrHeap, 0x300, lbl_1_data_1D8A8, 0xc7);
-    fn_1_862D4(arg->unk_18, arg->unk_3c);
+    arg->model = fn_1_4630(__OSCurrHeap, 0x300, lbl_1_data_1D8A8, 0xc7);
+    fn_1_862D4(arg->id, &arg->pos);
     memset( &entry, 0, 0xe8);
-    entry.id = arg->unk_18;
+    entry.id = arg->id;
     entry.type = 4;
     p = base;
 }
@@ -399,14 +390,10 @@ void fn_1_680F8(Fn1_680F8Arg *arg) {
         lbl_1_bss_6C878[i * 24] = -1;
     }
 }
-typedef struct Fn1_68248Arg {
-    u8 pad0[0x34];
-    void *unk_34;
-} Fn1_68248Arg;
 
 // Register the effect resource with the shared effect manager.
-void fn_1_68248(Fn1_68248Arg *arg) {
-    fn_1_46B4(__OSCurrHeap, (arg->unk_34), lbl_1_data_1D8A8, 0xe2);
+void fn_1_68248(EffectObject *arg) {
+    fn_1_46B4(__OSCurrHeap, arg->model, lbl_1_data_1D8A8, 0xe2);
 }
 /* Clamp x to [lo, hi]. */
 static inline f32 fn_1_68284_clampf(f32 lo, f32 hi, f32 x) {

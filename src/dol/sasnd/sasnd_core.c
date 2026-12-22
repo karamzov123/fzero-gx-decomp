@@ -115,16 +115,16 @@ extern const s16 *const lbl_801A7348;
 SndState lbl_80193B48;
 ARQRequest lbl_80193B28;
 ARQRequest lbl_80193B08;
-SndFx0 lbl_801939B4;
-SndFx0 lbl_80193860;
-SndFx1 lbl_80193680;
-SndFx1 lbl_801934A0;
-SndFx2 lbl_80193404;
-SndFx2 lbl_80193368;
-SndFx3 lbl_80193308;
-SndFx3 lbl_801932A8;
+AXFX_REVERBSTD lbl_801939B4;
+AXFX_REVERBSTD lbl_80193860;
+AXFX_REVERBHI lbl_80193680;
+AXFX_REVERBHI lbl_801934A0;
+AXFX_CHORUS lbl_80193404;
+AXFX_CHORUS lbl_80193368;
+AXFX_DELAY lbl_80193308;
+AXFX_DELAY lbl_801932A8;
 #if VERSION == VERSION_PAL
-SndFxDpl2 lbl_801964A8;
+AXFX_REVERBHI_DPL2 lbl_801964A8;
 #endif
 SndState *lbl_801A6C80;
 volatile s32 lbl_801A6C7C; /* Updated asynchronously by the ARQ callback while polling. */

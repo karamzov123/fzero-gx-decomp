@@ -685,7 +685,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
 // Initializes the background-common state and its update callback.
 void fn_1_103AA8(void) {
     lbl_1_bss_85290 = 0.0f;
-    lbl_1_data_2A7E0.unk_34 = fn_1_103B00;
+    lbl_1_data_2A7E0.unk_2C[2] = fn_1_103B00;
 }
 
 void fn_1_103AD4(void) {

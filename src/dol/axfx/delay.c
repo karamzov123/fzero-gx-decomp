@@ -1,27 +1,9 @@
 #include "types.h"
+#include "dolphin/axfx.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "version.h"
 
 /* Bodies follow zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
-
-typedef struct AXFX_BUFFERUPDATE {
-    /* 0x00 */ s32* left;
-    /* 0x04 */ s32* right;
-    /* 0x08 */ s32* surround;
-} AXFX_BUFFERUPDATE;
-
-typedef struct AXFX_DELAY {
-    /* 0x00 */ u32 currentSize[3];
-    /* 0x0C */ u32 currentPos[3];
-    /* 0x18 */ u32 currentFeedback[3];
-    /* 0x24 */ u32 currentOutput[3];
-    /* 0x30 */ s32* left;
-    /* 0x34 */ s32* right;
-    /* 0x38 */ s32* sur;
-    /* 0x3C */ u32 delay[3];
-    /* 0x48 */ u32 feedback[3];
-    /* 0x54 */ u32 output[3];
-} AXFX_DELAY;
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);

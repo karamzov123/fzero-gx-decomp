@@ -1,48 +1,10 @@
 #include "types.h"
+#include "dolphin/axfx.h"
 #include "msl/string.h"
 #include <dolphin/os.h>
 
 /* The Dolby Pro Logic II reverb. Only the newer Dolphin SDK of the PAL disc has this file. The
  * source follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
-
-typedef struct AXFX_REVHI_DELAYLINE {
-    /* 0x00 */ s32 inPoint;
-    /* 0x04 */ s32 outPoint;
-    /* 0x08 */ s32 length;
-    /* 0x0C */ f32* inputs;
-    /* 0x10 */ f32 lastOutput;
-} AXFX_REVHI_DELAYLINE;
-
-typedef struct AXFX_REVHI_WORK_DPL2 {
-    /* 0x000 */ AXFX_REVHI_DELAYLINE AP[12];
-    /* 0x0F0 */ AXFX_REVHI_DELAYLINE C[12];
-    /* 0x1E0 */ f32 allPassCoeff;
-    /* 0x1E4 */ f32 combCoef[12];
-    /* 0x214 */ f32 lpLastout[4];
-    /* 0x224 */ f32 level;
-    /* 0x228 */ f32 damping;
-    /* 0x22C */ s32 preDelayTime;
-    /* 0x230 */ f32 crosstalk;
-    /* 0x234 */ f32* preDelayLine[4];
-    /* 0x244 */ f32* preDelayPtr[4];
-} AXFX_REVHI_WORK_DPL2;
-
-typedef struct AXFX_REVERBHI_DPL2 {
-    /* 0x000 */ AXFX_REVHI_WORK_DPL2 rv;
-    /* 0x254 */ u8 tempDisableFX;
-    /* 0x258 */ f32 coloration;
-    /* 0x25C */ f32 mix;
-    /* 0x260 */ f32 time;
-    /* 0x264 */ f32 damping;
-    /* 0x268 */ f32 preDelay;
-} AXFX_REVERBHI_DPL2;
-
-typedef struct AXFX_BUFFERUPDATE_DPL2 {
-    /* 0x00 */ s32* L;
-    /* 0x04 */ s32* R;
-    /* 0x08 */ s32* Ls;
-    /* 0x0C */ s32* Rs;
-} AXFX_BUFFERUPDATE_DPL2;
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);

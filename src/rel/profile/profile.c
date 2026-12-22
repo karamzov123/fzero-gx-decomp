@@ -3730,8 +3730,8 @@ u32 lbl_16_data_82B54[41] = {
 u8 *lbl_16_bss_0 = 0;
 char *lbl_16_bss_4[41];
 ProfileMachineText *lbl_16_bss_A8[41];
-struct fn_1_3CF0_Mgr *lbl_16_bss_14C;
-struct fn_1_3CF0_Mgr *lbl_16_bss_150;
+TaskManager *lbl_16_bss_14C;
+TaskManager *lbl_16_bss_150;
 ProfileSlot lbl_16_bss_154[2];
 #if VERSION == VERSION_PAL
 static FontDrawPacket drawPackets[2000]; /* the profile screen's own draw packet list */
@@ -3859,8 +3859,8 @@ void _prolog(void) {
     lbl_16_bss_A8[40] = &machine40;
     fn_1_4BB0();
     fn_8006CE1C(0.0f);
-    lbl_16_bss_14C = fn_1_45D0(__OSCurrHeap, 0x9BC, "profile.c", VERSION_SELECT(162, 162, 159));
-    lbl_16_bss_150 = fn_1_45D0(__OSCurrHeap, 0x9BC, "profile.c", VERSION_SELECT(163, 163, 160));
+    lbl_16_bss_14C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "profile.c", VERSION_SELECT(162, 162, 159));
+    lbl_16_bss_150 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x20), "profile.c", VERSION_SELECT(163, 163, 160));
     fn_1_3CF0(lbl_16_bss_14C, 0x20);
     fn_1_3CF0(lbl_16_bss_150, 0x20);
     fn_1_435C(lbl_16_bss_14C);
@@ -4337,7 +4337,7 @@ extern void fn_1_46838(s16);
 extern s16 fn_1_12C930(s16);
 extern u8 *fn_1_12D254(s32, s32);
 extern s16 fn_1_12CCB0(s16, s16);
-extern s16 fn_1_46B44(u32, u32);
+extern s16 fn_1_46B44(uintptr_t, uintptr_t);
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #include "rel/main_rel/task.h"
