@@ -1,4 +1,4 @@
-#include "sofdec/sfd_mpv.h"
+#include "sofdec/sfd_handle.h"
 
 /* sfd_mpvf.c (CRI SFD): the frames of the video transport. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */

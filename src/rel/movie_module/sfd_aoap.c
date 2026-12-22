@@ -13,10 +13,10 @@ int SFAOAP_Start(SfdHandle *handle);
 int SFAOAP_Stop(SfdHandle *handle);
 int SFAOAP_Pause(SfdHandle *handle, int state);
 int SFAOAP_GetWrite(SfdHandle *handle, void *transfer);
-int SFAOAP_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFAOAP_AddWrite(SfdHandle *handle, intptr_t parameter, int value);
 int SFAOAP_GetRead(SfdHandle *handle, void *transfer);
-int SFAOAP_AddRead(SfdHandle *handle, int parameter, int value);
-int SFAOAP_Seek(SfdHandle *handle, int parameter, int value);
+int SFAOAP_AddRead(SfdHandle *handle, intptr_t parameter, int value);
+int SFAOAP_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
 const SfdTransportInterface lbl_12_rodata_A80 = { /* SFD_tr_ao_auto_p */
     SFAOAP_Init, SFAOAP_Finish, SFAOAP_ExecServer, SFAOAP_Create, SFAOAP_Destroy,
@@ -158,7 +158,7 @@ int SFAOAP_GetWrite(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000A01);
 }
 
-int SFAOAP_AddWrite(SfdHandle *handle, int parameter, int value) {
+int SFAOAP_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000A01);
 }
 
@@ -166,10 +166,10 @@ int SFAOAP_GetRead(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000A01);
 }
 
-int SFAOAP_AddRead(SfdHandle *handle, int parameter, int value) {
+int SFAOAP_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000A01);
 }
 
-int SFAOAP_Seek(SfdHandle *handle, int parameter, int value) {
+int SFAOAP_Seek(SfdHandle *handle, intptr_t parameter, int value) {
     return 0;
 }

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "sofdec/sj.h"
 #include "sofdec/mwsst.h"
+#include "sofdec/sfd_frame.h"
 
 /* CRI MWPLY (Sofdec middleware player), GX version 2.73. Names come from the library's messages
  * and from the CC0 MK Deception reconstruction of a later version; the layout is GX's. */
@@ -36,36 +37,7 @@ typedef struct MwsPlyInterface {
     void (*start_mem)(MwsPlayer *player, void *data, int size);
 } MwsPlyInterface;
 
-/* Picture user data of one decoded picture. */
-typedef struct MwsPictureUserData {
-    u8 *data;
-    int size;
-} MwsPictureUserData;
 
-typedef struct SfdVideoFrameInfo {
-    int width;
-    int height;
-    int macroblocks_per_row;
-    int macroblock_rows;
-    int picture_type;
-    int display_time_value;
-    int display_time_scale;
-    int output_format;
-    void *frame_buffer;
-    int field_24;
-    int field_28;
-    int picture_order;
-    int field_30;
-    int field_34;
-    MwsPictureUserData *picture_user;
-    int structure;
-    int field_40;
-    int field_44;
-    int field_48;
-    int field_4C;
-    int field_50;
-    int field_54;
-} SfdVideoFrameInfo;
 
 /* Frame information that mwPlyGetCurFrm gives to the game. */
 typedef struct MwsFrame {

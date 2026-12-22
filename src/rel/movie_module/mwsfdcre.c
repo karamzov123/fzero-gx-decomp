@@ -1,6 +1,7 @@
 #include "sofdec/mwply.h"
 #include "msl/string.h"
 #include "sofdec/sfd_header_inf.h"
+#include "sofdec/sfd_mpv.h"
 #include "sofdec/uty_ppc.h"
 
 /* mwsfdcre.c (CRI MWPLY): creation and destruction of a player. The library is compiled with deferred
@@ -30,18 +31,6 @@ typedef struct SfdCreateConfig {
     void *handle_memory;
     int handle_memory_size;
 } SfdCreateConfig;
-
-typedef struct SfdMpvParameters {
-    int chroma_width;
-    int chroma_height;
-    int width;
-    int height;
-    int reference_buffer;
-    int maximum_width;
-    int maximum_height;
-    int frame_count;
-    int frame_buffer;
-} SfdMpvParameters;
 
 typedef struct SfdAdxtParameters {
     int stream_buffer_size;
@@ -83,9 +72,6 @@ extern LSC *LSC_Create(SJ *sj);                                             /* L
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
 extern void SFD_GetHdrInf(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
 extern int sflib_SetErrorCallback(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
-extern int fn_12_2A434(SfdHandle *sfd, void *buffer, int count, int element_size); /* SFD_SetPicUsrBuf */
-extern int fn_12_2A5C8(SfdHandle *sfd, int condition, int value);            /* SFD_SetMpvCond */
-extern void fn_12_2A6FC(SfdMpvParameters *parameters, void **reference_buffers, void **frame_buffers); /* SFD_SetMpvParaTbl */
 extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);             /* SFD_SetSupplySj */
 extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */

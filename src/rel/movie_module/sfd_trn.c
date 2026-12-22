@@ -211,7 +211,7 @@ int SFTRN_CallTrSetup(SfdHandle *handle, int callback) {
     return result;
 }
 
-int SFTRN_CallTrtTrif(SfdHandle *handle, int transport, int callback, int parameter, int value) {
+int SFTRN_CallTrtTrif(SfdHandle *handle, int transport, int callback, intptr_t parameter, int value) {
     SfdTransportCallback *callbacks = (SfdTransportCallback *)handle->transports[transport].interface;
 
     if (callbacks == 0) {

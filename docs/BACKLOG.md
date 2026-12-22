@@ -33,8 +33,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 762 integer-to-pointer casts,
-    306 pointer-to-integer casts, 440 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 752 integer-to-pointer casts,
+    301 pointer-to-integer casts, 431 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
     real size of the item: the `ptr_to_int` pattern (**53**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
@@ -45,8 +45,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     bitmap heaps, accessory entries, track queries, the curve cache and memory-card file entries followed, then the
     menus' off-screen views (`RenderView`, `game/render_view.h`), and the spot lights, sun flares and depth read-back
     requests (`game/spot_light.h`) with one work structure per course that embeds them (`game/main_rel/course_work.h`).
-    Left: 14 fields (68 before). Only one holds an address (`unk_70` of the video work in `sfd_mpv.c`, which still has
-    private copies of `SfdHandle` and its frame work); the others are numbers, flags or CPU contexts.
+    The video transport `sfd_mpv.c` now uses `SfdHandle`, which embeds the real transport work structures
+    (`SfdMpvFrameWork` in `sofdec/sfd_mpv.h`, `SfmpsWork`, `SfadxtWork`) instead of fixed-size arrays, and frame
+    addresses go through the transports as `intptr_t`. Left: 13 fields (68 before), all numbers, flags, stream lengths
+    or CPU contexts, not addresses of the game's objects.
     Also 16 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
   - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the
     matrix library, string compares, CPU skinning, display-list writers, THP colour conversion, chorus and the reverbs.
@@ -159,11 +161,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   The CRI MPV decoder handle is one type, `MPVContext` in `sofdec/mpv_context.h` (GX's 0x2000-byte Ver.1.852
   slot, size-checked): every mpv_*.c file reads it by member, including fn_12_CCC4 (mpvlib_InitHn), the header
   decoder (mpv_hdec.c: the GOP header fn_12_B9E8 is the library's own C now) and the motion compensation blocks
-  of mpv_umc.c. sfd_mpv.c keeps the handle opaque, as the SFD layer does; its picture user buffer is capacity
-  0x8C0, buffer 0x8C4, size 0x8C8. One spelling still steers registers: fn_12_BBC0's loop over
+  of mpv_umc.c. One spelling still steers registers: fn_12_BBC0's loop over
   `macroblock_positions` reuses dead bit-window locals as a `u32` cursor (a typed cursor: 40 placements, at best 14 words off).
-  Next: sfd_mpv.c's own records (`b_fn_12_27478_*`, `fn_12_284F8_*`: frame work, picture info, frame buffers),
-  `fn_1_1091D4` and `fn_1_4270C`.
+  Next: `fn_1_1091D4` and `fn_1_4270C`.
 - **R6 (`devices`: 46, `lost_code`: 39 stripped-function stand-ins that are not devices (docs/ASM_POLICY.md 3a, owner 2026-12-17), `pragma_setters`: 17 non-SDK):** all 17 non-SDK pragmas audited on shipped MWCC compilers (6 CRI ADX, 2 CRI Sofdec, 3 DOL AV/THP, 6 `main_rel`); remaining devices are CRI ADX compiler-diff workarounds, and documented scheduling/regalloc sites.
 - **R7 (naming & interfaces):** 4,262 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

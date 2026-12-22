@@ -9,7 +9,7 @@ extern void mpvdec_ResetDcPredictors(MPVContext *context);
 extern void mpvdec_ResetMotionInfo(MPVMotionInfo *motion);
 extern void SJ_SplitChunk(const SJCK *chunk, s32 size, SJCK *head, SJCK *tail);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
-extern u32 mpv_classify_start_code(const u8 *data);
+extern int mpv_classify_start_code(const u8 *data);
 extern void mpvhdec_DecSlice();
 
 extern int atoi(const char *str);

@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "sofdec/sfd_mpv.h"
 
 /* mwsfdset.c (CRI MWPLY): condition and information calls of the player. The library is compiled
  * with deferred inlining, so this file is in the opposite order of the retail code. The calls that
@@ -42,7 +43,6 @@ extern int SFD_GetCond(SfdHandle *sfd, int condition, int *value);   /* SFD_GetC
 extern int SFD_SetCond(SfdHandle *sfd, int condition, int value);    /* SFD_SetCond */
 extern int SFD_GetHnStat(SfdHandle *sfd);                              /* SFD_GetHnStat */
 extern int SFD_GetTime(SfdHandle *sfd, int *value, int *scale);      /* SFD_GetTime */
-extern int fn_12_2A55C(SfdHandle *sfd, int *count);                  /* SFD_GetNumDecPool */
 extern int SFD_SetVideoCh(SfdHandle *sfd, int channel);                 /* SFD_SetVideoCh */
 extern int SFD_SetAudioCh(SfdHandle *sfd, int channel);                 /* SFD_SetAudioCh */
 

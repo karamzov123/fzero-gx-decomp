@@ -15,10 +15,10 @@ int SFUO_Start(SfdHandle *handle);
 int SFUO_Stop(SfdHandle *handle);
 int SFUO_Pause(SfdHandle *handle, int state);
 int SFUO_GetWrite(SfdHandle *handle, void *transfer);
-int SFUO_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFUO_AddWrite(SfdHandle *handle, intptr_t parameter, int value);
 int SFUO_GetRead(SfdHandle *handle, void *transfer);
-int SFUO_AddRead(SfdHandle *handle, int parameter, int value);
-int SFUO_Seek(SfdHandle *handle, int parameter, int value);
+int SFUO_AddRead(SfdHandle *handle, intptr_t parameter, int value);
+int SFUO_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
 const SfdTransportInterface lbl_12_rodata_E90 = { /* SFD_tr_uo */
     SFUO_Init, SFUO_Finish, SFUO_ExecServer, SFUO_Create, SFUO_Destroy,
@@ -114,7 +114,7 @@ int SFUO_GetWrite(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000601);
 }
 
-int SFUO_AddWrite(SfdHandle *handle, int parameter, int value) {
+int SFUO_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000601);
 }
 
@@ -122,10 +122,10 @@ int SFUO_GetRead(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000601);
 }
 
-int SFUO_AddRead(SfdHandle *handle, int parameter, int value) {
+int SFUO_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000601);
 }
 
-int SFUO_Seek(SfdHandle *handle, int parameter, int value) {
+int SFUO_Seek(SfdHandle *handle, intptr_t parameter, int value) {
     return 0;
 }

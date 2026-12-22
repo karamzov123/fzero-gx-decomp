@@ -6,13 +6,12 @@
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int count, int size);
 
-void MPV_SkipToFrame(void *handle, SJ *sj) {
+int MPV_SkipToFrame(void *handle, SJ *sj) {
     MPVContext *mpv = handle;
     u32 state;
 
     if (MPV_CheckHandle(mpv)) {
-        MPV_ReportError(0, 0xFF03020A);
-        return;
+        return MPV_ReportError(0, 0xFF03020A);
     }
 
     state = 0xFF030305;
@@ -31,7 +30,7 @@ void MPV_SkipToFrame(void *handle, SJ *sj) {
         }
     }
 
-    MPV_ReportError(mpv, state);
+    return MPV_ReportError(mpv, state);
 }
 
 extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);

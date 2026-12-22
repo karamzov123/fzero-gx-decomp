@@ -17,34 +17,6 @@ struct ADXTHandle {
     void *rna;
 };
 
-typedef struct SfdAdxtParameters {
-    int stream_buffer_size;
-    int stream_buffer_extra_size;
-    void *stream_buffer;
-    int maximum_channels;
-    int decoder_work_size;
-    int decoder_buffer_size;
-    void *decoder_buffer;
-} SfdAdxtParameters;
-
-typedef void (*SfadxtCopyFn)(SfdHandle *handle, const u8 *data, int size, int *consumed);
-
-typedef struct SfadxtWork {
-    ADXTHandle *decoder;
-    SJ *stream_joint;
-    SfdAdxtParameters parameters;
-    int maximum_time_value;
-    int maximum_time_scale;
-    int paused;
-    int discarded_samples;
-    int header_inserted;
-    int sample_offset;
-    SfadxtCopyFn copy;
-    int seek_depth;
-    int server_frequency;
-    int copied_bytes;
-} SfadxtWork;
-
 #define SFADXT_WORK(handle) ((SfadxtWork *)(handle)->transports[3].context)
 #define SFADXT_TEST(handle) (&(handle)->timer_state.test_work)
 
@@ -122,10 +94,10 @@ int SFADXT_Start(SfdHandle *handle);
 int SFADXT_Stop(SfdHandle *handle);
 int SFADXT_Pause(SfdHandle *handle, int state);
 int SFADXT_GetWrite(SfdHandle *handle, void *transfer);
-int SFADXT_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFADXT_AddWrite(SfdHandle *handle, intptr_t parameter, int value);
 int SFADXT_GetRead(SfdHandle *handle, void *transfer);
-int SFADXT_AddRead(SfdHandle *handle, int parameter, int value);
-int SFADXT_Seek(SfdHandle *handle, int parameter, int value);
+int SFADXT_AddRead(SfdHandle *handle, intptr_t parameter, int value);
+int SFADXT_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
 /* SFD_tr_ad_adxt */
 const SfdTransportInterface lbl_12_rodata_A18 = {
@@ -643,7 +615,7 @@ int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work);
 int sfadxt_GetTime(SfdHandle *handle, int *value, int *scale);
 
 static int sfadxt_CreateSub(SfdHandle *handle) {
-    SfadxtWork *work = (SfadxtWork *)handle->adxt_work;
+    SfadxtWork *work = &handle->adxt_work;
     ADXTHandle *decoder;
     SJ *sj;
     SfdAudioOutput *output;
@@ -870,7 +842,7 @@ int SFADXT_GetWrite(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000C03);
 }
 
-int SFADXT_AddWrite(SfdHandle *handle, int parameter, int value) {
+int SFADXT_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000C03);
 }
 
@@ -878,11 +850,11 @@ int SFADXT_GetRead(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000C03);
 }
 
-int SFADXT_AddRead(SfdHandle *handle, int parameter, int value) {
+int SFADXT_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000C03);
 }
 
-int SFADXT_Seek(SfdHandle *handle, int parameter, int value) {
+int SFADXT_Seek(SfdHandle *handle, intptr_t parameter, int value) {
     SfadxtWork *work = SFADXT_WORK(handle);
     SfdSeeAudio *seek = sfadxt_GetSeek(handle, work);
     ADXTHandle *decoder;

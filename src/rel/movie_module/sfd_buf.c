@@ -483,12 +483,12 @@ void SFBUF_AddRtotSj(SfdHandle *handle, int index, int amount) {
 
 int SFBUF_VfrmGetRead(SfdHandle *handle, int index, void **output) {
     if (handle->buffers[index].active == 0) {
-        return SFTRN_CallTrtTrif(handle, handle->buffers[index].input_transport, 11, (int)output, 0);
+        return SFTRN_CallTrtTrif(handle, handle->buffers[index].input_transport, 11, (intptr_t)output, 0);
     }
     return 0;
 }
 
-int SFBUF_VfrmAddRead(SfdHandle *handle, int index, int amount) {
+int SFBUF_VfrmAddRead(SfdHandle *handle, int index, intptr_t amount) {
     int result = 0;
     SfdBufferState *buffers = handle->buffers;
     SfdBufferState *buffer = &buffers[index];

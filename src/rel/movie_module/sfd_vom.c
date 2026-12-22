@@ -5,7 +5,7 @@
 
 typedef struct SfdFrameTime SfdFrameTime;
 
-extern int SFBUF_VfrmAddRead(SfdHandle *handle, int buffer, int amount);            /* SFBUF_VfrmAddRead */
+extern int SFBUF_VfrmAddRead(SfdHandle *handle, int buffer, intptr_t amount);            /* SFBUF_VfrmAddRead */
 extern int SFBUF_VfrmGetRead(SfdHandle *handle, int buffer, SfdFrameTime **frame); /* SFBUF_VfrmGetRead */
 extern int SFTIM_IsVideoTerm(SfdHandle *handle);                                   /* SFTIM_IsVideoTerm */
 extern int SFTIM_IsGetFrmTime(SfdHandle *handle, const SfdFrameTime *frame);        /* SFTIM_IsGetFrmTime */
@@ -20,10 +20,10 @@ int SFVOM_Start(SfdHandle *handle);
 int SFVOM_Stop(SfdHandle *handle);
 int SFVOM_Pause(SfdHandle *handle, int state);
 int SFVOM_GetWrite(SfdHandle *handle, void *transfer);
-int SFVOM_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFVOM_AddWrite(SfdHandle *handle, intptr_t parameter, int value);
 int SFVOM_GetRead(SfdHandle *handle, SfdFrameTime **frame);
-int SFVOM_AddRead(SfdHandle *handle, int parameter, int value);
-int SFVOM_Seek(SfdHandle *handle, int parameter, int value);
+int SFVOM_AddRead(SfdHandle *handle, intptr_t parameter, int value);
+int SFVOM_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
 const SfdTransportInterface lbl_12_rodata_EC8 = { /* SFD_tr_vo_manu */
     SFVOM_Init, SFVOM_Finish, SFVOM_ExecServer, SFVOM_Create, SFVOM_Destroy,
@@ -91,7 +91,7 @@ int SFVOM_GetWrite(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000701);
 }
 
-int SFVOM_AddWrite(SfdHandle *handle, int parameter, int value) {
+int SFVOM_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000701);
 }
 
@@ -115,10 +115,10 @@ int SFVOM_GetRead(SfdHandle *handle, SfdFrameTime **frame) {
     return 0;
 }
 
-int SFVOM_AddRead(SfdHandle *handle, int parameter, int value) {
+int SFVOM_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
     return SFBUF_VfrmAddRead(handle, handle->transports[6].parameter_10, parameter);
 }
 
-int SFVOM_Seek(SfdHandle *handle, int parameter, int value) {
+int SFVOM_Seek(SfdHandle *handle, intptr_t parameter, int value) {
     return 0;
 }

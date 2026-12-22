@@ -5,7 +5,7 @@
 
 typedef struct SJCK {
     unsigned char *data;
-    int len;
+    s32 len;
 } SJCK;
 
 typedef struct SJ SJ;

@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "sofdec/sfd_mpv.h"
 #include "msl/string.h"
 
 /* mwsfdfrm.c (CRI MWPLY): decoded frames. The library is compiled with deferred inlining, so this
@@ -6,14 +7,6 @@
  * its message is in the retail .rodata of this file. */
 
 typedef struct SFHHandle SFHHandle;
-
-typedef struct SfdYccPlane {
-    void *cb;
-    void *cr;
-    void *y;
-    s16 c_pitch;
-    s16 y_pitch;
-} SfdYccPlane;
 
 typedef struct MwsYccPlane {
     void *y;
@@ -25,8 +18,6 @@ typedef struct MwsYccPlane {
 } MwsYccPlane;
 
 extern void SUD_FindHeader(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
-extern int fn_12_2A508(SfdHandle *sfd);                                               /* SFD_IsNextFrmReady */
-extern void fn_12_2A674(void *buffer, int width, int height, SfdYccPlane *plane);     /* SFD_CalcYccPlane */
 extern void SFD_RelFrm(SfdHandle *sfd, SfdVideoFrameInfo *frame);                    /* SFD_RelFrm */
 extern void SFD_GetFrm(SfdHandle *sfd, SfdVideoFrameInfo **frame);                   /* SFD_GetFrm */
 extern int SFD_GetRawHeader(SfdHandle *sfd, void **data, u32 *size);
@@ -238,12 +229,12 @@ void mwl_convFrmInfFromSFD(MwsPlayer *player, SfdVideoFrameInfo *source, MwsFram
     macroblocks_per_row = source->macroblocks_per_row;
     macroblock_rows = source->macroblock_rows;
     picture_type = mwl_convPtypeFromSFD(source->picture_type);
-    field_24 = source->field_24;
+    field_24 = source->decoded_dct_count;
     display_time_source = source->field_34;
     display_time_scale = source->display_time_scale;
     presentation_source = source->field_30;
     picture_order = source->picture_order;
-    field_28 = source->field_28;
+    field_28 = source->skipped_dct_count;
     if (SFD_GetFps(sfd, &frame_rate) != 0) {
         MWSFSVM_Error("E201301: MWSFD: GetFps failed.");
     }
@@ -360,15 +351,15 @@ void MWSFFRM_InitSfhInfTable(MwsPlayer *player) {
 
 /* mwPlyCalcYccPlane */
 void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output) {
-    SfdYccPlane plane;
+    MPVPlaneSet plane;
 
     fn_12_2A674(buffer, width, height, &plane);
-    output->y = plane.y;
-    output->cb = plane.cb;
-    output->cr = plane.cr;
-    output->y_pitch = plane.y_pitch;
-    output->cb_pitch = plane.c_pitch;
-    output->cr_pitch = plane.c_pitch;
+    output->y = plane.planes[2];
+    output->cb = plane.planes[0];
+    output->cr = plane.planes[1];
+    output->y_pitch = plane.luma_stride;
+    output->cb_pitch = plane.chroma_stride;
+    output->cr_pitch = plane.chroma_stride;
 }
 
 void mwPlyRelCurFrm(MwsPlayer *player) {

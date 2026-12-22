@@ -4,28 +4,6 @@
 /* sfd_mps.c (CRI SFD): the transport that decodes the MPEG system stream. The library is compiled with
  * deferred inlining, so this file is in the opposite order of the retail code. */
 
-typedef void (*SfmpsElementFn)(void *argument, int element_id);
-
-typedef struct SfmpsWork {
-    MpsHandle *decoder;
-    int max_video_bound;
-    int max_audio_bound;
-    int video_pts_baseline;
-    int audio_pts_baseline;
-    int concat_count;
-    int previous_video_stream;
-    int previous_audio_stream;
-    int first_video_stream;
-    int first_audio_stream;
-    int selected_video_id;
-    int selected_audio_id;
-    int delimiter_state;
-    SJ *element_outputs[0x44];
-    SfmpsElementFn element_callback;
-    void *element_argument;
-    u8 unknown_14C[0x1C];
-} SfmpsWork;
-
 typedef struct SfmpsLibWork {
     MpsErrorFn error_callback;
     void *error_object;
@@ -60,10 +38,10 @@ int SFMPS_Start(SfdHandle *handle);
 int SFMPS_Stop(SfdHandle *handle);
 int SFMPS_Pause(SfdHandle *handle, int state);
 int SFMPS_GetWrite(SfdHandle *handle, void *transfer);
-int SFMPS_AddWrite(SfdHandle *handle, int parameter, int value);
+int SFMPS_AddWrite(SfdHandle *handle, intptr_t parameter, int value);
 int SFMPS_GetRead(SfdHandle *handle, void *transfer);
-int SFMPS_AddRead(SfdHandle *handle, int parameter, int value);
-int SFMPS_Seek(SfdHandle *handle, int parameter, int value);
+int SFMPS_AddRead(SfdHandle *handle, intptr_t parameter, int value);
+int SFMPS_Seek(SfdHandle *handle, intptr_t parameter, int value);
 
 /* SFD_tr_sd_mps */
 const SfdTransportInterface lbl_12_rodata_B90 = {
@@ -104,7 +82,7 @@ int SFMPS_Init(SfdHandle *handle) {
     int result;
     s32 size = sizeof(SfmpsWork); /* A long, not an int: retail keeps the test of this constant. */
 
-    if (size > (int)sizeof(handle->mps_work)) {
+    if (size > (int)(0x80 * sizeof(void *))) {
         result = sflib_RecordError(0, 0xFF000D0C);
     } else {
         result = 0;
@@ -855,7 +833,7 @@ static inline void sfmps_InitWork(SfmpsWork *work) {
 void sfmps_ErrFn(void *object, int error);
 
 int SFMPS_Create(SfdHandle *handle) {
-    SfmpsWork *work = (SfmpsWork *)handle->mps_work;
+    SfmpsWork *work = &handle->mps_work;
     MpsHandle *decoder;
 
     handle->transports[1].context = work;
@@ -903,7 +881,7 @@ int SFMPS_GetWrite(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000D0B);
 }
 
-int SFMPS_AddWrite(SfdHandle *handle, int parameter, int value) {
+int SFMPS_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000D0B);
 }
 
@@ -911,7 +889,7 @@ int SFMPS_GetRead(SfdHandle *handle, void *transfer) {
     return sflib_RecordError(handle, 0xFF000D0B);
 }
 
-int SFMPS_AddRead(SfdHandle *handle, int parameter, int value) {
+int SFMPS_AddRead(SfdHandle *handle, intptr_t parameter, int value) {
     return sflib_RecordError(handle, 0xFF000D0B);
 }
 
@@ -931,7 +909,7 @@ static inline int sfmps_DecodeSystemHeaders(SfdHandle *handle, SfmpsWork *work, 
     return 0;
 }
 
-int SFMPS_Seek(SfdHandle *handle, int parameter, int value) {
+int SFMPS_Seek(SfdHandle *handle, intptr_t parameter, int value) {
     SfdSeeSystem *system = sfmps_GetSeekSystem(handle);
     SfmpsWork *work;
     int result;

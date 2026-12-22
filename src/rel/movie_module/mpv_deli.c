@@ -1,7 +1,7 @@
 #include "types.h"
 
 /* --- rel/movie_module/mpv_find_start_code_fwd.c --- */
-u32 mpv_classify_start_code(const u8 *data);
+int mpv_classify_start_code(const u8 *data);
 
 u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask) {
     u8 *end = data + size;
@@ -88,7 +88,7 @@ char *mpv_find_start_code_bwd(char *text, s32 length, u32 mask) {
 
 /* --- rel/movie_module/mpv_classify_start_code.c --- */
 /* --- rel/movie_module/mpv_classify_start_code.c --- */
-u32 mpv_classify_start_code(const u8 *data) {
+int mpv_classify_start_code(const u8 *data) {
     s32 value = (data[0] << 8) | data[1];
     u32 result;
 

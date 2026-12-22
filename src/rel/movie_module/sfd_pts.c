@@ -43,7 +43,7 @@ int SFPTS_WritePtsQue(SfdHandle *handle, int buffer, SfdPtsEntry *entry) {
     return 0;
 }
 
-static int sfpts_Search(SfdPtsEntry *entries, int current, int count, int capacity, u32 position, uintptr_t start, u32 size, uintptr_t end) {
+static int sfpts_Search(SfdPtsEntry *entries, int current, int count, int capacity, uintptr_t position, uintptr_t start, u32 size, uintptr_t end) {
     int i;
 
     for (i = 0; i < count; i++) {
@@ -70,7 +70,7 @@ static inline SfdHandle *sfpts_GetQueue(SfdHandle *handle, int buffer) {
     return base;
 }
 
-int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, u32 position, SfdPtsEntry *output) {
+int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, uintptr_t position, SfdPtsEntry *output) {
     uintptr_t end;
     SfdPtsEntry *entries;
     int index;

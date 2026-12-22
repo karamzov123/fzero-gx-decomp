@@ -4,6 +4,8 @@
 #include "types.h"
 #include "sofdec/sfd_header.h"
 #include "sofdec/sfd_header_inf.h"
+#include "sofdec/sfd_mpv.h"
+#include "sofdec/sfd_tim.h"
 #include "sofdec/sftst.h"
 #include "sofdec/sj.h"
 
@@ -28,7 +30,7 @@ typedef struct SfdErrorInfo {
 typedef int (*SfdTransportFn)(SfdHandle *handle);
 typedef int (*SfdTransportPauseFn)(SfdHandle *handle, int state);
 typedef int (*SfdTransportBufferFn)(SfdHandle *handle, void *transfer);
-typedef int (*SfdTransportTransferFn)(SfdHandle *handle, int parameter, int value);
+typedef int (*SfdTransportTransferFn)(SfdHandle *handle, intptr_t parameter, int value);
 
 typedef struct SfdTransportInterface {
     SfdTransportFn init;
@@ -100,7 +102,7 @@ typedef int (*SfdUserIsSkipFn)(SfdHandle *handle, int picture_type, int value, i
 
 typedef struct SfdTimeUnit {
     int active;
-    int fields_04[7];
+    SfdTimeCode timecode;
     int value;
     int scale;
 } SfdTimeUnit;
@@ -108,10 +110,10 @@ typedef struct SfdTimeUnit {
 typedef struct SfdTimerState {
     SfdTimeSourceFn time_sources[6];
     SfdUserIsSkipFn is_skip;
-    SfdTimeUnit unit_01C;
-    SfdTimeUnit unit_044;
+    SfdTimeUnit initial_time;
+    SfdTimeUnit maximum_time;
     SfdTimeUnit stream_time;
-    SfdTimeUnit unit_094;
+    SfdTimeUnit current_time;
     SfdTimeUnit video_start_time;
     SfdTimeUnit elapsed_time;
     int start_time_value;
@@ -153,13 +155,6 @@ typedef struct SfdTimerState {
     u8 unknown_460[0x20];
 } SfdTimerState;
 
-/* One picture time stamp of a ring buffer. */
-typedef struct SfdPtsEntry {
-    int pts;
-    u8 *data;
-    int size;
-} SfdPtsEntry;
-
 typedef struct SfdPtsQueue {
     SfdPtsEntry *entries;
     int capacity;
@@ -195,7 +190,7 @@ typedef struct SfdBufferChannel {
 
 typedef struct SfdVideoFrame {
     int state;
-    u8 unknown_04[0x58];
+    SfdVideoFrameInfo info;
 } SfdVideoFrame;
 
 typedef struct SfdBufferVideo {
@@ -273,11 +268,18 @@ typedef struct SfdUserOutput {
 } SfdUserOutput;
 
 /* What the first headers of one stream say: 0 until the headers are read. */
-typedef struct SfdSeeHead {
+typedef struct SfdRawHeader {
+    u8 data[0x200];
+    int size;
+} SfdRawHeader;
+
+typedef struct SfdSeeVideo {
     int active;
     int byte_rate;
     int field_08;
-} SfdSeeHead;
+    SfdTimeUnit initial_time;
+    SfdRawHeader raw_header;
+} SfdSeeVideo;
 
 /* What the audio transport (sfd_adxt.c) keeps of a stream for a seek. */
 typedef struct SfdSeeAudio {
@@ -332,8 +334,7 @@ typedef struct SfdSeeWork {
     int field_08;
     SfdHeaderState header;
     SfdSeeSystem system;
-    SfdSeeHead video;
-    u8 unknown_0AD0[0x22C];
+    SfdSeeVideo video;
     SfdSeeAudio audio;
     u8 unknown_0D14[0x80];
     SfdSeeTiming timing;
@@ -358,6 +359,58 @@ typedef struct SfdTimerSummary {
     int field_1C;
 } SfdTimerSummary;
 
+/* The context of transport 1 (sfd_mps.c). */
+typedef void (*SfmpsElementFn)(void *argument, int element_id);
+
+typedef struct SfmpsWork {
+    struct MpsHandle *decoder;
+    int max_video_bound;
+    int max_audio_bound;
+    int video_pts_baseline;
+    int audio_pts_baseline;
+    int concat_count;
+    int previous_video_stream;
+    int previous_audio_stream;
+    int first_video_stream;
+    int first_audio_stream;
+    int selected_video_id;
+    int selected_audio_id;
+    int delimiter_state;
+    SJ *element_outputs[0x44];
+    SfmpsElementFn element_callback;
+    void *element_argument;
+    u8 unknown_14C[0x1C];
+} SfmpsWork;
+
+/* The context of transport 3 (sfd_adxt.c). */
+typedef struct SfdAdxtParameters {
+    int stream_buffer_size;
+    int stream_buffer_extra_size;
+    void *stream_buffer;
+    int maximum_channels;
+    int decoder_work_size;
+    int decoder_buffer_size;
+    void *decoder_buffer;
+} SfdAdxtParameters;
+
+typedef void (*SfadxtCopyFn)(SfdHandle *handle, const u8 *data, int size, int *consumed);
+
+typedef struct SfadxtWork {
+    struct ADXTHandle *decoder;
+    SJ *stream_joint;
+    SfdAdxtParameters parameters;
+    int maximum_time_value;
+    int maximum_time_scale;
+    int paused;
+    int discarded_samples;
+    int header_inserted;
+    int sample_offset;
+    SfadxtCopyFn copy;
+    int seek_depth;
+    int server_frequency;
+    int copied_bytes;
+} SfadxtWork;
+
 struct SfdHandle {
     SfdCreateConfig create_config;
     int server_request;
@@ -376,9 +429,11 @@ struct SfdHandle {
     SfdBufferState buffers[8];
     SfdVideoFrame video_frames[16];
     SfdTransportState transports[9];
-    int mps_work[0x80];
-    u8 unknown_1F04[0x908];
-    int adxt_work[0x2B];
+    SfmpsWork mps_work;
+    u8 unknown_1E6C[0x54];
+    SfdMpvFrameWork mpv_work;
+    SfadxtWork adxt_work;
+    u8 unknown_2858[0x60];
     SfdAudioOutput audio_output;
     SfdUserOutput user_output;
     SfdSeekState seek_state;
@@ -423,7 +478,7 @@ int SFTRN_GetTermFlg(SfdHandle *handle, int transport);             /* SFTRN_Get
 void SFTRN_SetTermFlg(SfdHandle *handle, int transport, int terminated); /* SFTRN_SetTermFlg */
 int SFTRN_GetPrepFlg(SfdHandle *handle, int transport);             /* SFTRN_GetPrepFlg */
 void SFTRN_SetPrepFlg(SfdHandle *handle, int transport, int prepared); /* SFTRN_SetPrepFlg */
-int SFTRN_CallTrtTrif(SfdHandle *handle, int transport, int callback, int parameter, int value); /* SFTRN_CallTrtTrif */
+int SFTRN_CallTrtTrif(SfdHandle *handle, int transport, int callback, intptr_t parameter, int value); /* SFTRN_CallTrtTrif */
 int SFTRN_CallTrSetup(SfdHandle *handle, int callback);              /* SFTRN_CallTrSetup */
 
 #endif

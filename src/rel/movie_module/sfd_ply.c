@@ -3,7 +3,7 @@
 /* sfd_ply.c (CRI SFD): the player state machine. The library is compiled with deferred inlining, so
  * this file is in the opposite order of the retail code. */
 
-typedef void (*SfdPictureCountFn)(SfdHandle *handle, void *object, SfdPlaybackRuntime *runtime);
+typedef void (*SfdPictureCountFn)(SfdHandle *handle, int picture_type, SfdPlaybackRuntime *runtime);
 
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 extern void SFTMR_AddTsum(SfdTimerSummary *summary, s64 elapsed);
@@ -666,25 +666,25 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     return handle;
 }
 
-void SFPLY_AddDecPic(SfdHandle *handle, int count, void *object) {
+void SFPLY_AddDecPic(SfdHandle *handle, int count, int picture_type) {
     SfdPlaybackRuntime *runtime = &handle->playback_runtime;
     SfdPictureCountFn callback;
 
     runtime->decoded_pictures += count;
     callback = (SfdPictureCountFn)SFSET_GetCond(handle, 0x24);
     if (callback != 0) {
-        callback(handle, object, runtime);
+        callback(handle, picture_type, runtime);
     }
 }
 
-void SFPLY_AddSkipPic(SfdHandle *handle, int count, void *object) {
+void SFPLY_AddSkipPic(SfdHandle *handle, int count, int picture_type) {
     SfdPlaybackRuntime *runtime = &handle->playback_runtime;
     SfdPictureCountFn callback;
 
     runtime->skipped_pictures += count;
     callback = (SfdPictureCountFn)SFSET_GetCond(handle, 0x25);
     if (callback != 0) {
-        callback(handle, object, runtime);
+        callback(handle, picture_type, runtime);
     }
 }
 
@@ -766,7 +766,7 @@ static int sfply_StopHn(SfdHandle *handle) {
 }
 
 static int sfply_GetSupply(SfdHandle *handle, SfdBufferTransfer *transfer);
-static int sfply_SetSupply(SfdHandle *handle, int parameter, int value);
+static int sfply_SetSupply(SfdHandle *handle, intptr_t parameter, int value);
 int SFD_TermSupply(SfdHandle *handle);
 
 static int sfply_ResetHn(SfdHandle *handle) {
@@ -827,7 +827,7 @@ int SFD_TermSupply(SfdHandle *handle) {
     return 0;
 }
 
-static int sfply_SetSupply(SfdHandle *handle, int parameter, int value) {
+static int sfply_SetSupply(SfdHandle *handle, intptr_t parameter, int value) {
     if (sflib_CheckHandle(handle) != 0) {
         return sflib_RecordError(0, 0xFF000135);
     }
@@ -840,7 +840,7 @@ static int sfply_GetSupply(SfdHandle *handle, SfdBufferTransfer *transfer) {
     if (sflib_CheckHandle(handle) != 0) {
         return sflib_RecordError(0, 0xFF000134);
     }
-    result = SFTRN_CallTrtTrif(handle, 0, 9, (int)transfer, 0);
+    result = SFTRN_CallTrtTrif(handle, 0, 9, (intptr_t)transfer, 0);
     return result;
 }
 
@@ -851,7 +851,7 @@ int SFD_GetFrm(SfdHandle *handle, void **frame) {
     if (sflib_CheckHandle(handle) != 0) {
         return sflib_RecordError(0, 0xFF000136);
     }
-    result = SFTRN_CallTrtTrif(handle, 6, 11, (int)frame, 0);
+    result = SFTRN_CallTrtTrif(handle, 6, 11, (intptr_t)frame, 0);
     if (*frame != 0) {
         handle->playback_runtime.frame_outstanding = 1;
     }
@@ -863,7 +863,7 @@ int SFD_RelFrm(SfdHandle *handle, void *frame) {
         return sflib_RecordError(0, 0xFF000137);
     }
     handle->playback_runtime.frame_outstanding = 0;
-    return SFTRN_CallTrtTrif(handle, 6, 12, (int)frame, 0);
+    return SFTRN_CallTrtTrif(handle, 6, 12, (intptr_t)frame, 0);
 }
 
 int SFD_SetSupplySj(SfdHandle *handle, SfdBufferSupply *supply) {
