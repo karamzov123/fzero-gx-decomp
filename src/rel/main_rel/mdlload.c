@@ -1,6 +1,7 @@
 #include "game/fog_channel.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/som_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/os/OSArena.h"
@@ -48,8 +49,6 @@ extern void GXInitTexObjLOD(MdlTexObj *obj, int minFilt, int magFilt, f32 minLod
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073E8C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void som_decode_mem(void *src, void *dst);
-extern void som_decode_file_async(void *file, void *dst);
 extern void fn_1_627C(s32 index);
 extern s32 fn_1_66B8(void *pos, f32 radius);
 extern void fn_1_6898(u8 index, void *out);
