@@ -36,17 +36,6 @@
 #include "font.h"
 #include "game/rand.h"
 
-/* fn_1_107900 */
-typedef struct {
-    u8 unk_0[4];
-    s32 unk_4;
-    u32 unk_8;
-    u32 unk_c;
-    void *unk_10;
-    u8 pad_14[0x1C];
-    void *unk_30;
-    u8 pad_34[0x34];
-} Sig_fn_1_108870_fn_1_108870_AccessoryEntry;
 
 /* fn_1_107900 */
 typedef u32 (*fn_1_107930_Fn0)(u32);
@@ -92,12 +81,19 @@ typedef struct {
 
 /* fn_1_107C74 */
 struct BgEntry {
-    u8 pad_0[0x8];
+    u8 flags[4];
+    s32 unk_4;
     u32 unk_8;
-    BgOwner *unk_C;
-    u8 pad_10[0x24];
+    BgOwner *unk_C;       /* the machine or driver that wears it; NULL when the entry is free */
+    void *resource;
+    u8 pad_14[0x10];
+    void *entries;
+    void *indices;
+    void *extra_data;
+    void *unk_30;
     Vec3 unk_34;
-    u8 pad_40[0x28];
+    u8 pad_40[0x24];
+    u8 *positions;
 };
 
 /* fn_1_107C74 */
@@ -136,13 +132,6 @@ typedef struct {
     f32 unk_14;
 } BgObjUnk10;
 
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;  // 7 loads, 0 stores
-    u32 unk_C;  // 4 loads, 0 stores
-    BgObjUnk10 *unk_10;  // 3 loads, 0 stores
-    u8 pad_14[0x1C5C];
-} Obj_1_bss_86ED0_L;
 
 /* fn_1_107F74 */
 typedef struct {
@@ -1961,9 +1950,9 @@ void fn_1_107F50(void *arg0);
 void fn_1_107F74(BgObj *obj, int flag);
 void fn_1_108128(Fn108128Context *context, u32 stride);
 void fn_1_10846C(Obj10846C *obj);
-Sig_fn_1_108870_fn_1_108870_AccessoryEntry *fn_1_108870(void);
+BgEntry *fn_1_108870(void);
 void fn_1_1088B8(void *arg);
-void fn_1_108920(uintptr_t accessory);
+void fn_1_108920(BgEntry *acc);
 void fn_1_108A90(fn_1_108A90_Self *self, s32 idx, f32 radius, f32 cx, f32 cy, f32 cz);
 void fn_1_108BD0(Fn1108BD0_Object *object, s32 joint_index, f32 margin, f32 x, f32 y, f32 z);
 void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, f32 arg3, f32 arg4);
@@ -2307,7 +2296,7 @@ static Vec3 lbl_1_bss_88B50[256];
 static Vec3 lbl_1_bss_89750;
 
 void fn_1_107900(void) {
-    fn_80008BEC(&lbl_1_bss_86ED0, 0, 0x1c70);
+    fn_80008BEC(&lbl_1_bss_86ED0, 0, sizeof(lbl_1_bss_86ED0));
 }
 
 void fn_1_107930(fn_1_107930_Object *arg) {
@@ -2327,7 +2316,7 @@ void fn_1_107930(fn_1_107930_Object *arg) {
     s32 skip;
     u32 *p;
     u32 n;
-    Sig_fn_1_108870_fn_1_108870_AccessoryEntry *acc;
+    BgEntry *acc;
     char buf[256];
 
     if (!obj) return;
@@ -2383,9 +2372,9 @@ void fn_1_107930(fn_1_107930_Object *arg) {
         acc = fn_1_108870();
         if (acc) {
             acc->unk_8 = j;
-            acc->unk_c = (u32)obj;
-            acc->unk_10 = vtx;
-            acc->unk_0[0] = 2;
+            acc->unk_C = (BgOwner *)obj;
+            acc->resource = vtx;
+            acc->flags[0] = 2;
             acc->unk_30 = node;
             acc->unk_4 = obj->unk_8C;
         }
@@ -2493,7 +2482,6 @@ void fn_1_107F50(void *arg0) {
 }
 
 /* VIEWS */
-#define lbl_1_bss_86ED0 (*(Obj_1_bss_86ED0_L *)&lbl_1_bss_86ED0)
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
 // lbl_1_bss_960: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
@@ -2513,7 +2501,7 @@ void fn_1_107F50(void *arg0) {
 
 void fn_1_107F74(BgObj *obj, int flag) {
     u32 i;
-    Obj_1_bss_86ED0_L *e;
+    BgEntry *e;
     u8 *ent;
     s32 r;
     u32 *ids;
@@ -2521,9 +2509,9 @@ void fn_1_107F74(BgObj *obj, int flag) {
     char **names2;
     BgObjModel *model;
     if (obj == NULL) return;
-    e = &lbl_1_bss_86ED0;
-    for (i = 0; i < 0x46; i++, e = (Obj_1_bss_86ED0_L *)((u8 *)e + 0x68)) {
-        if (e == NULL || e->unk_C != (uintptr_t)obj) continue;
+    e = lbl_1_bss_86ED0;
+    for (i = 0; i < 0x46; i++, e++) {
+        if (e == NULL || e->unk_C != (BgOwner *)obj) continue;
         ids = lbl_1_data_3FFBC;
         model = obj->unk_150;
         ent = model->unk_08 + ids[e->unk_8] * 0x18c;
@@ -2534,9 +2522,9 @@ void fn_1_107F74(BgObj *obj, int flag) {
         mathutil_mtxA_rotate_x(obj->ry);
         lbl_8006E14C(obj->scale);
         lbl_8006DFC4(ent + 0x88);
-        r = test_sphere_in_frustum(e->unk_10->unk_8, e->unk_10->unk_14) ? 1 : 0;
+        r = test_sphere_in_frustum(((BgObjUnk10 *)e->resource)->unk_8, ((BgObjUnk10 *)e->resource)->unk_14) ? 1 : 0;
         if (flag != 0 && r == 0) continue;
-        if ((void *)e->unk_10 == NULL) continue;
+        if (e->resource == NULL) continue;
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "SPADE_MANT") != NULL) {
@@ -2549,7 +2537,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
             }
         }
         fn_80072558();
-        fn_1_556B8((void *)e->unk_10);
+        fn_1_556B8(e->resource);
         if (lbl_1_bss_960 != 4) {
             names = lbl_1_data_3FCAC;
             if (strstr(names[e->unk_8], "_MANT") != NULL) {
@@ -2559,7 +2547,6 @@ void fn_1_107F74(BgObj *obj, int flag) {
     }
 }
 
-#undef lbl_1_bss_86ED0
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_BG_COMMON_H
 #undef FZGX_TYPES_LBL_1_BSS_86ED0
@@ -2743,12 +2730,12 @@ void fn_1_10846C(Obj10846C *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-Sig_fn_1_108870_fn_1_108870_AccessoryEntry *fn_1_108870(void) {
+BgEntry *fn_1_108870(void) {
     u32 i;
 
     for (i = 0; i < 0x46; i++) {
-        if (((Sig_fn_1_108870_fn_1_108870_AccessoryEntry *)&lbl_1_bss_86ED0)[i].unk_c == 0) {
-            return &((Sig_fn_1_108870_fn_1_108870_AccessoryEntry *)&lbl_1_bss_86ED0)[i];
+        if (lbl_1_bss_86ED0[i].unk_C == NULL) {
+            return &lbl_1_bss_86ED0[i];
         }
     }
     return 0;
@@ -2758,27 +2745,16 @@ void fn_1_1088B8(void *arg) {
     u32 i;
 
     for (i = 0; i < 0x46; i++) {
-        Sig_fn_1_108870_fn_1_108870_AccessoryEntry *entry = ((Sig_fn_1_108870_fn_1_108870_AccessoryEntry *)&lbl_1_bss_86ED0) + i;
-        if (entry->unk_c == (uintptr_t)arg) {
-            fn_1_108920((uintptr_t)entry);
+        BgEntry *entry = lbl_1_bss_86ED0 + i;
+        if (entry->unk_C == arg) {
+            fn_1_108920(entry);
         }
     }
 }
 
 /* VIEWS */
-typedef struct {
-    u8 pad_0[0x10];
-    void *resource;
-    u8 pad_14[0x10];
-    void *entries;
-    void *indices;
-    void *extra_data;
-    u8 pad_30[0x34];
-    u8 *positions;
-} Accessory108920;
 
-void fn_1_108920(uintptr_t accessory) {
-    Accessory108920 *acc = (Accessory108920 *)accessory;
+void fn_1_108920(BgEntry *acc) {
     void *resource;
     intptr_t matrix_address;
     s32 source_offset;

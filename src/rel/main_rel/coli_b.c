@@ -160,10 +160,6 @@ typedef struct {
 } Entity;
 
 /* stcoli_unload */
-typedef struct {
-    u32 count;
-    u32 entries[1];
-} Stack;
 
 /* stcoli_unload */
 typedef struct {
@@ -1425,13 +1421,6 @@ typedef struct Fn_1_25870 {
 } Fn_1_25870;
 
 /* fn_1_25A14 */
-typedef struct fn_1_25A14_Result {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x4];
-    Vec3 unk_C;
-    u32 unk_18;
-} fn_1_25A14_Result;
 
 /* fn_1_25A14 */
 typedef struct fn_1_25A14_Corner5C {
@@ -1469,7 +1458,7 @@ typedef struct fn_1_25A14_Machine {
     fn_1_25A14_Corner5C unk_244[4];
     fn_1_25A14_Corner30 unk_3B4[4];
     u8 pad_474[0x14];
-    fn_1_25A14_Result **unk_488[4];
+    TrackQuery *unk_488[4];
     u8 pad_498[0x4];
     fn_1_25A14_Course *unk_49C;
     u8 pad_4A0[0x6C];
@@ -2317,7 +2306,7 @@ int fn_1_17FCC(int a, int b, int c);
 int fn_1_180F4(int first, int second, int count, int ascending);
 void fn_1_181CC(int a, int b, int c);
 void fn_1_181F0(int a, int b, int c);
-void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t);
+void fn_1_18214(Entity *arg0, f32 *arg1, CurveCache *arg2, f32 t);
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d);
 void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, s32 arg9);
 void fn_1_18F28(Fn118F28Object *obj, int *args, int arg2, float value);
@@ -2343,7 +2332,7 @@ int fn_1_20994(void *arg, f32 *out);
 s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
 s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos);
 s32 fn_1_214C4(f32 *out, s32 start, f32 x);
-void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
+s32 fn_1_21644(void *arg0, f32 *arg1, s32 index);
 void fn_1_216C0(void *arg0, void *arg1, void *arg2);
 s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub);
 void fn_1_2192C(void *self, void *arg);
@@ -2412,7 +2401,7 @@ void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold);
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src);
 struct Fn_1_2BF8C_Machine;
 s32 fn_1_2BF8C(struct Fn_1_2BF8C_Machine *arg0);
-uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
+void fn_1_2C688(CarBody *car);
 
 static inline f32 coli_vec_sq_len(const Vec3 *v)
 {
@@ -3836,10 +3825,10 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     f32 len0;
     s32 id;
     fn_1_25A14_Corner30 *c;
-    fn_1_25A14_Result *r;
+    TrackResult *r;
     u32 flags;
     fn_1_25A14_Corner5C *h;
-    fn_1_25A14_Result **pair;
+    TrackQuery *pair;
     fn_1_25A14_Corner30 *corner;
     s32 ok;
     SceneWork *p;
@@ -3896,7 +3885,7 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
         fn_1_2A8D0((void *)m, (u8 *)corner, (void *)pair, flags, vecs[i], (void *)refs[i], masks, 1 << (31 - i));
     }
     for (i = 0; i < 4; i++) {
-        r = m->unk_488[i][1];
+        r = m->unk_488[i]->prev;
         if (hit) {
             r->unk_C = out0;
         } else {
@@ -3914,7 +3903,7 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     if ((fn_1_7B054() != 29 && fn_1_7B054() != 39) || hit == 0) {
         for (i = 0; i < 4; i++) {
             pair = m->unk_488[i];
-            if (m->unk_50F != 0 || (pair[1]->unk_4 & 0xF0000000) != 0xF0000000) {
+            if (m->unk_50F != 0 || (pair->prev->flags & 0xF0000000) != 0xF0000000) {
                 if (!(m->unk_0 & 2) && m->unk_1C8 > 1.1920928955078125e-07f) {
                     m->unk_50F = 1;
                 }
@@ -3971,7 +3960,7 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
         v = 0;
     }
     for (i = 0; i < 4; i++) {
-        m->unk_488[i][1]->unk_18 = v;
+        m->unk_488[i]->prev->unk_18 = v;
     }
     for (i = 0; i < 4; i++) {
         psvec_add(&vecs[i][0], &vecs[i][2], &m->unk_3B4[i].unk_24);
@@ -6692,89 +6681,32 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
 /* fzgx:end fn_1_2BF8C */
 
 /* fzgx:begin fn_1_2C688 */
-typedef struct Fn12C688ItemA {
-    u32 ptr_0;
-    u32 ptr_4;
-    u8 pad_08[0xB8];
-} Fn12C688ItemA;
+/* Clears a machine's track queries, curve cache and progress. */
+void fn_1_2C688(CarBody *car) {
+    s32 i;
+    TrackQuery *query;
+    CarProgress *progress;
 
-typedef struct Fn12C688ItemB {
-    u8 pad_00[0x80];
-    u32 unk_80;
-    u8 pad_84[0x0C];
-    u32 ptr_90;
-    u32 ptr_94;
-    u8 pad_98[0x04];
-    u32 unk_9C;
-    u8 pad_A0[0x18];
-    u32 unk_B8;
-    u8 pad_BC[0x1C];
-    u32 unk_D8;
-    u8 pad_DC[0x3B];
-} Fn12C688ItemB;
-
-typedef struct Fn12C688Obj {
-    u8 pad_000[0x488];
-    Fn12C688ItemA *items_488[4];
-    void *ptr_498;
-    Fn12C688ItemB *ptr_49C;
-} Fn12C688Obj;
-
-uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2) {
-    Fn12C688Obj *obj = (Fn12C688Obj *)arg0;
-    u32 v1;
-    s32 v0;
-    Fn12C688ItemA *v2;
-    uintptr_t v3;
-    uintptr_t v4;
-    u32 v5;
-    Fn12C688ItemB *v6;
-    uintptr_t t0;
-    uintptr_t t1;
-    uintptr_t t2;
-    v0 = 0;
-    v1 = arg0;
-    do {
-    v2 = ((Fn12C688Obj *)v1)->items_488[0];
-    v3 = arg0;
-    v4 = arg1;
-    v5 = arg2;
-    if (v2 != 0) {
-    v3 = (uintptr_t)v2;
-    v4 = 0;
-    v5 = 192;
-    t0 = (uintptr_t)memset( (void *)(v3), v4, v5);
-    v3 = t0;
-    v3 = ((uintptr_t)v2 + 8);
-    v2->ptr_0 = v3;
-    v2->ptr_4 = ((u32)v2 + 100);
+    for (i = 0; i < 4; i++) {
+        query = car->unk_488[i];
+        if (query != NULL) {
+            memset(query, 0, sizeof(TrackQuery));
+            query->cur = &query->results[0];
+            query->prev = &query->results[1];
+        }
     }
-    v0++;
-    v1 += 4;
-    } while (v0 < 4);
-    v3 = (uintptr_t)obj->ptr_498;
-    if (v3 != 0) {
-    v4 = 0;
-    v5 = 404;
-    t1 = (uintptr_t)memset( (void *)(v3), v4, v5);
-    v3 = t1;
+    if (car->unk_498 != NULL) {
+        memset(car->unk_498, 0, sizeof(CurveCache));
     }
-    v6 = obj->ptr_49C;
-    if (v6 != 0) {
-    v3 = (uintptr_t)v6;
-    v4 = 0;
-    v5 = 279;
-    t2 = (uintptr_t)memset( (void *)(v3), v4, v5);
-    v3 = t2;
-    v4 = ((uintptr_t)v6 + 184);
-    v6->unk_80 = 0;
-    v3 = ((uintptr_t)v6 + 200);
-    v6->ptr_90 = v4;
-    v6->ptr_94 = v3;
-    v6->unk_9C = -1;
-    v6->unk_B8 = -1;
-    v6->unk_D8 = -1;
+    progress = car->unk_49C;
+    if (progress != NULL) {
+        memset(progress, 0, (uintptr_t)&((CarProgress *)0)->unk_117);
+        progress->unk_80 = 0;
+        progress->unk_90 = progress->unk_B8;
+        progress->unk_94 = progress->unk_C8;
+        progress->unk_9C[0] = -1;
+        progress->unk_B8[0] = -1;
+        progress->unk_D8[0] = -1;
     }
-    return v3;
 }
 /* fzgx:end fn_1_2C688 */

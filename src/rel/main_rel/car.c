@@ -730,18 +730,6 @@ typedef struct {
     f32 value;
 } Fn14F04Result;
 
-/* fn_1_85F70 */
-typedef struct {
-    u8 pad_0[0x118];
-    u32 unk_118;
-    u32 unk_11c;
-    u8 pad_120[0x20];
-    u32 unk_140;
-    f32 unk_144;
-    f32 unk_148;
-    f32 unk_14c;
-    f32 unk_150;
-} FzgxChild;
 
 /* fn_1_8623C */
 struct fn_1_862A8_Arg1 {
@@ -2212,7 +2200,7 @@ extern int fn_1_20994(void *arg, f32 *out);
 extern int fn_1_20A5C(f32 *, f32 *);
 extern s32 fn_1_210A8(Vec3 *, f32 *, s32, s32, Vec3 *);
 extern s32 fn_1_214C4(f32 *, s32, f32);
-extern void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
+extern s32 fn_1_21644(void *arg0, f32 *arg1, s32 index);
 extern s32 fn_1_216C0(Vec3 *, f32 *, intptr_t);
 extern s32 fn_1_216F0(Vec3 *, s32, s32);
 extern s32 fn_1_224F8(Vec3 *, Vec3 *, u32 *);
@@ -5177,9 +5165,9 @@ CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count)
     for (i = 0; i < count; i++, car++) {
         lbl_1_bss_6D8F4[car->index] = 0;
         for (j = 0; j < 4; j++) {
-            car->unk_488[j] = fn_1_45D0(__OSCurrHeap, 0xC0, lbl_1_data_1FFF0, 0x8EE);
+            car->unk_488[j] = fn_1_45D0(__OSCurrHeap, sizeof(TrackQuery), lbl_1_data_1FFF0, 0x8EE);
         }
-        car->unk_498 = fn_1_45D0(__OSCurrHeap, 0x194, lbl_1_data_1FFF0, 0x8EF);
+        car->unk_498 = fn_1_45D0(__OSCurrHeap, sizeof(CurveCache), lbl_1_data_1FFF0, 0x8EF);
         car->unk_49C = fn_1_45D0(__OSCurrHeap, 0x1FC, lbl_1_data_1FFF0, 0x8F0);
         savedata = fn_1_36AD0();
         playerIndex = 0;
@@ -6513,11 +6501,6 @@ void fn_1_85F70(void *car, f32 arg) {
 }
 /* fzgx:end fn_1_85F70 */
 
-typedef struct {
-    u8 pad_0[0x49C];
-    FzgxChild *unk_49C;
-} Fn185F90Obj;
-
 /* fzgx:begin fn_1_85F90 */
 void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     f32 *pos;
@@ -6527,23 +6510,23 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     f32 *base;
     f32 dd;
     u8 *p;
-    FzgxChild *child;
+    CarProgress *child;
 
-    child = ((Fn185F90Obj *)obj)->unk_49C;
+    child = ((CarBody *)obj)->unk_49C;
     if (((0) == lbl_1_bss_3BE0) || ((0) == child)) {
         lbl_8006D7F4(0.0f, 1.0f, -0.1f);
         active = 1;
     } else {
-        pos = &child->unk_148;
+        pos = &child->unk_148.x;
         dd = d;
         *pos = b;
         pos[1] = c;
         pos[2] = dd;
-        base = &child->unk_148;
+        base = &child->unk_148.x;
         if (mode < 0) {
             result = fn_1_20A5C(base, &value);
         } else {
-            result = (int)fn_1_21644( base, &value, (void *)(mode));
+            result = fn_1_21644(base, &value, mode);
         }
         child->unk_140 = result;
         child->unk_144 = value;
@@ -6565,7 +6548,7 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     }
     fn_1_23500(obj, a);
     if (child != 0 && active) {
-        (child->unk_11c = (0));
+        (child->unk_11C = (0));
         child->unk_118 = 0;
     }
 }
@@ -9134,7 +9117,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             p->unk_B8[0] = p->unk_D8[0];
         }
         p->unk_AC = car->pos;
-        p->unk_B8[0] = ((s32)fn_1_21644((void *)&p->unk_AC, (void *)p->unk_C8, (void *)p->unk_B8[0]));
+        p->unk_B8[0] = fn_1_21644(&p->unk_AC, p->unk_C8, p->unk_B8[0]);
     }
 
     if (first != 0) {

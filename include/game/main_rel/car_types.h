@@ -72,6 +72,29 @@ typedef struct CarTime {
     u16 ms;
 } CarTime;
 
+/* the last two answers of a track query: cur and prev point at results[0] and results[1] and trade places */
+typedef struct TrackResult {
+    u32 unk_0;
+    u32 flags;
+    u8 pad_8[0x4];
+    Vec3 unk_C;
+    u32 unk_18;
+    u8 pad_1C[0x40];
+} TrackResult;
+
+typedef struct TrackQuery {
+    TrackResult *cur;
+    TrackResult *prev;
+    TrackResult results[2];
+} TrackQuery;
+
+/* key positions of the last ten track segments whose curves were evaluated (fn_1_18214) */
+typedef struct CurveCache {
+    u32 count;
+    void *segments[10];
+    s32 cursors[10][9];
+} CurveCache;
+
 /* the race progress record a body's unk_49C points to (fn_1_83070 allocates 0x1FC bytes) */
 typedef struct CarProgress {
     u8 pad_0[0x30];
@@ -255,8 +278,8 @@ typedef struct CarBody {
     u8 unk_482;
     u8 unk_483;
     void *unk_484;  /* the CPU driver's state */
-    void *unk_488[4];
-    void *unk_498;
+    TrackQuery *unk_488[4];  /* one per corner */
+    CurveCache *unk_498;
     CarProgress *unk_49C;
     u32 unk_4A0;
     u32 unk_4A4;

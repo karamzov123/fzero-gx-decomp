@@ -261,7 +261,7 @@ void sfxcnv_MakeTable(void) {
 
 void sfxcnv_CnvZbitToCft16(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3) {
     struct { u32 v[6]; } vec_a;
-    struct { u32 v[6]; } vec_b;
+    struct { u32 mode; void *dst; u32 v[4]; } vec_b;
     s32 x;
     s32 y;
     u32 mode;
@@ -300,12 +300,12 @@ void sfxcnv_CnvZbitToCft16(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, v
         break;
     }
 
-    vec_b.v[0] = mode;
-    vec_b.v[1] = (u32)arg3;
-    vec_b.v[2] = (u32)x;
-    vec_b.v[3] = (u32)y;
-    vec_b.v[4] = arg1->unk_08;
-    vec_b.v[5] = (u32)(arg1->unk_0c / 2);
+    vec_b.mode = mode;
+    vec_b.dst = arg3;
+    vec_b.v[0] = (u32)x;
+    vec_b.v[1] = (u32)y;
+    vec_b.v[2] = arg1->unk_08;
+    vec_b.v[3] = (u32)(arg1->unk_0c / 2);
 
     switch (arg2) {
     case 0x10:

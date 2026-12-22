@@ -26,7 +26,7 @@ u32 lbl_1_bss_7ACE8 = 0;
 u32 lbl_1_bss_7ACEC;
 uintptr_t lbl_1_bss_7ACF0;
 
-extern u32 fn_80008F88(void*, u32);
+extern u32 fn_80008F88(void *start, void *end);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(uintptr_t);
 extern void fn_800711A8(uintptr_t);
@@ -199,7 +199,7 @@ void fn_1_D1780(void) {
     lbl_1_bss_7ACEC = 0x40000;
     result = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x40000, "face.c", 0x14a);
     lbl_1_bss_7ACF0 = result;
-    lbl_1_data_3D924 = fn_80008F88((void*)result, result + lbl_1_bss_7ACEC);
+    lbl_1_data_3D924 = fn_80008F88((void *)result, (void *)(result + lbl_1_bss_7ACEC));
 }
 /* fzgx:end fn_1_D1780 */
 
@@ -517,7 +517,7 @@ void fn_1_D1F88(void) {
 /* fzgx:end fn_1_D1F88 */
 
 /* fzgx:begin fn_1_D2110 */
-extern u32 fn_80008F88(void*, u32);
+extern u32 fn_80008F88(void *start, void *end);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(uintptr_t);
 extern void fn_800711A8(uintptr_t);

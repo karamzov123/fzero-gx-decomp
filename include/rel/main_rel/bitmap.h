@@ -16,18 +16,6 @@ extern u8 lbl_1_data_1A368[0x9];
 // lbl_1_data_1A374: .data size 0x19, 4 refs from bitmap.c (own data block)
 extern u8 lbl_1_data_1A374[0x19];
 
-// lbl_1_data_6CA0: .data size 0x24, 3 refs from bitmap.c
-#ifndef FZGX_TYPEDEF_Obj_1_data_6CA0
-#define FZGX_TYPEDEF_Obj_1_data_6CA0
-typedef struct {
-    u32 unk_0;  // 3 loads, 2 stores
-    u32 unk_4;  // 2 loads, 1 stores
-    u32 unk_8;  // 2 loads, 0 stores
-    u8 pad_C[0x18];
-} Obj_1_data_6CA0;
-#endif
-extern Obj_1_data_6CA0 lbl_1_data_6CA0;
-
 // lbl_1_bss_3E058: .bss size 0x4, 2 refs from bitmap.c
 extern u32 lbl_1_bss_3E058;
 

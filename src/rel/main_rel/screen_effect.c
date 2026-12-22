@@ -27,59 +27,8 @@ typedef struct {
     s32 half_size;
 } ScreenCaptureRect;
 
-typedef struct fn_1_76650_ScreenEffect {
-    u8 pad_00[0xa0];
-    s32 field_a0;
-    s32 field_a4;
-    s32 field_a8;
-    s32 field_ac;
-    s32 field_b0;
-    u8 pad_b4[0x14];
-    s32 field_c8;
-    s32 field_cc;
-    s32 field_d0;
-    s32 field_d4;
-    s32 field_d8;
-    s32 field_dc;
-    s32 field_e0;
-    f32 field_e4;
-    ScreenCaptureRect capture;
-    s16 copy_x, copy_y;
-    s16 copy_width, copy_height;
-    s16 texture_width, texture_height;
-    s32 field_104;
-    u8 field_108;
-} fn_1_76650_ScreenEffect;
-
 CHECK_SIZE(ScreenCaptureRect, 0x10);
-CHECK_OFFSET(fn_1_76650_ScreenEffect, capture, 0xE8);
-CHECK_SIZE(fn_1_76650_ScreenEffect, 0x10C);
 
-typedef struct Fn_1_72980_Obj {
-    u8 pad_0[0xdc];
-    u32 unk_dc;
-} Fn_1_72980_Obj;
-
-struct fn_1_729F8_Arg0 {
-    u8 pad_0[0xDC];
-    s32 unk_DC;
-    s32 unk_E0;
-    f32 unk_E4;
-    u16 unk_E8;
-    u16 unk_EA;
-    s16 unk_EC;
-    s16 unk_EE;
-    u16 unk_F0;
-    u16 unk_F2;
-    u32 unk_F4;
-    u16 unk_F8;
-    u16 unk_FA;
-    u16 unk_FC;
-    u16 unk_FE;
-    u16 unk_100;
-    u16 unk_102;
-    u32 unk_104;
-};
 
 typedef struct fn_1_75D84_Rect {
     s16 unk_0;
@@ -96,36 +45,6 @@ typedef struct fn_1_75D84_Size {
     s16 unk_4;
     s16 unk_6;
 } fn_1_75D84_Size;
-
-struct fn_1_761B8_Arg0 {
-    u8 pad_0[0xE0];
-    u32 unk_E0;
-};
-
-typedef struct {
-    u8 pad_0[0xa0];
-    u32 unk_a0[5];
-    u32 unk_b4[5];
-    s32 unk_c8[5];
-    u32 unk_dc;
-    u32 unk_e0;
-    f32 unk_e4;
-    u16 unk_e8;
-    u16 unk_ea;
-    u16 unk_ec;
-    u16 unk_ee;
-    u16 unk_f0;
-    u16 unk_f2;
-    u32 unk_f4;
-    u16 unk_f8;
-    u16 unk_fa;
-    u16 unk_fc;
-    u16 unk_fe;
-    u16 unk_100;
-    u16 unk_102;
-    u32 unk_104;
-    u8 unk_108;
-} FnScreenEffect;
 
 typedef struct {
     s16 unk_0;
@@ -145,40 +64,6 @@ typedef struct {
 
 struct Sig_fn_8004E278_fn_8004E278_Arg0 {
     u32 unk_0;
-};
-
-struct fn_1_76448_Arg0 {
-    u8 pad_0[0xA0];
-    u32 unk_A0[1];
-    u8 pad_A4[0x38];
-    u32 unk_DC;
-    u8 pad_E0[0x14];
-    u32 unk_F4;
-    s16 unk_F8;
-    s16 unk_FA;
-    s16 unk_FC;
-    s16 unk_FE;
-    s16 unk_100;
-    s16 unk_102;
-};
-
-typedef struct Fn1_76964Obj {
-    u8 pad_0[0xB4];
-    u32 unk_B4[6];
-    u8 pad_CC[0x10];
-    u32 unk_DC;
-    u8 pad_E0[0x20];
-    s16 unk_100;
-    s16 unk_102;
-} Fn1_76964Obj;
-
-struct fn_1_76A94_Obj {
-    u8 pad_0[0xA0];
-    u32 unk_A0[15];
-    u32 unk_DC;
-    u8 pad_E0[0x20];
-    s16 unk_100;
-    s16 unk_102;
 };
 
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
@@ -233,6 +118,27 @@ typedef struct Sig_GXInitTexObjLOD__GXTexObj {
     u8 texture_flags;
 } Sig_GXInitTexObjLOD_GXTexObj;
 
+/* One of the eight screen effects, lbl_1_bss_6C8EC. */
+typedef struct ScreenEffect {
+    Sig_GXInitTexObjLOD_GXTexObj tex[5];
+    void *images[5];      /* 0xA0 */
+    u32 image_sizes[5];   /* 0xB4 */
+    s32 image_borrowed[5]; /* 0xC8: the image belongs to the caller and is not freed */
+    s32 kind;             /* 0xDC: 0 when the entry is free */
+    s32 frame;            /* 0xE0 */
+    f32 unk_E4;
+    ScreenCaptureRect capture; /* 0xE8 */
+    s16 copy_x, copy_y;   /* 0xF8 */
+    s16 copy_width, copy_height;
+    s16 texture_width, texture_height;
+    void (*callback)(void *); /* 0x104 */
+    u8 unk_108;
+} ScreenEffect;
+
+CHECK_OFFSET(ScreenEffect, capture, 0xE8);
+CHECK_SIZE(ScreenEffect, 0x10C);
+
+
 typedef enum Sig_GXInitTexObjLOD__GXTexFilter {
     Sig_GXInitTexObjLOD_GX_NEAR,
     Sig_GXInitTexObjLOD_GX_LINEAR,
@@ -270,16 +176,16 @@ typedef struct Node {
     u32 count;
     Elem *elems;
 } Node;
-extern void fn_1_76650(fn_1_76650_ScreenEffect *effect);
+extern void fn_1_76650(ScreenEffect *effect);
 extern void fn_1_4E500(void);
 extern void fn_1_4E638(s32 arg);
 extern void fn_1_4E6F4(void);
-extern void fn_1_72980(Fn_1_72980_Obj *arg0);
-extern void * fn_1_729F8(struct fn_1_729F8_Arg0 *);
+extern void fn_1_72980(ScreenEffect *arg0);
+extern void * fn_1_729F8(ScreenEffect *);
 #include "mathutil_data.h"
 #include "game/game_main.h"
 extern void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *size);
-extern void fn_1_761B8(struct fn_1_761B8_Arg0 *, u32);
+extern void fn_1_761B8(ScreenEffect *, u32);
 extern void fn_1_76C60();
 extern void fn_1_76EB8(void);
 extern void fn_1_77200();
@@ -297,17 +203,17 @@ extern void fn_80073A58(int index, void *arg, s8 value);
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
 extern u16 fn_1_A5DB0(void);
-extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
+extern void fn_1_76448(ScreenEffect *, u32);
 extern void fn_1_7880C(void);
 extern void fn_1_788B0();
-extern u32 GXCopyTex(uintptr_t, u32);
+extern u32 GXCopyTex(void *, u32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_76DC0(s32);
-extern f32 fn_1_76704(void *, void *);
-extern void fn_1_76964(Fn1_76964Obj *obj);
-extern void fn_1_769FC(u32 *, u8);
-extern void fn_1_76A94(struct fn_1_76A94_Obj *, u8);
+extern f32 fn_1_76704(ScreenEffect *effect, const ScreenCaptureRect *rect);
+extern void fn_1_76964(ScreenEffect *obj);
+extern void fn_1_769FC(ScreenEffect *effect, u8 index);
+extern void fn_1_76A94(ScreenEffect *, u8);
 extern void fn_1_76DBC(void);
 extern u16 fn_1_A5D9C(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
@@ -345,7 +251,7 @@ uintptr_t lbl_1_bss_6C8DC = 0;
 u32 lbl_1_bss_6C8E0 = 0; /* no retained code reads this word */
 u32 lbl_1_bss_6C8E4 = 0;
 u32 lbl_1_bss_6C8E8 = 0;
-Obj_1_bss_6C8EC lbl_1_bss_6C8EC;
+ScreenEffect lbl_1_bss_6C8EC[8];
 static u8 sPacketActive;
 static FontDrawPacket sPacket;
 static Sig_GXInitTexObjLOD_GXTexObj *lbl_1_bss_6D1A8;
@@ -383,36 +289,30 @@ void fn_1_72648(void) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0xa0];
-    u32 unk_A0;
-    u8 pad_A4[0x24];
-    u32 unk_C8;
-} fn_1_7269C_ScreenEffectEntry;
 void fn_1_7269C(u8 slot, u8 index, void *arg2) {
-    fn_1_7269C_ScreenEffectEntry *object;
+    ScreenEffect *object;
 
-    object = (fn_1_7269C_ScreenEffectEntry *)((u8 *)&lbl_1_bss_6C8EC + slot * 0x10c);
+    object = &lbl_1_bss_6C8EC[slot];
     fn_1_727BC(slot, index);
-    ((fn_1_7269C_ScreenEffectEntry *)((u8 *)object + index * 4))->unk_A0 = (u32)arg2;
-    ((fn_1_7269C_ScreenEffectEntry *)((u8 *)object + index * 4))->unk_C8 = 1;
-    fn_1_76A94((struct fn_1_76A94_Obj *)object, index);
+    object->images[index] = arg2;
+    object->image_borrowed[index] = 1;
+    fn_1_76A94((ScreenEffect *)object, index);
     fn_1_76DBC();
 }
 
 // Initialize the effect system and return the requested slot subregion.
 void *fn_1_72714(u8 slot, u8 index) {
     fn_1_727BC(slot, index);
-    return (u8 *)&lbl_1_bss_6C8EC + slot * 0x10c + index * 0x20;
+    return &lbl_1_bss_6C8EC[slot].tex[index];
 }
 
 // Initialize the selected screen-effect slot with its requested value.
-void fn_1_72768(u8 slot, uintptr_t value) {
-    Obj_1_bss_6C8EC *entry;
+void fn_1_72768(u8 slot, void (*callback)(void *)) {
+    ScreenEffect *entry;
 
     fn_1_727BC(slot, 0);
-    entry = (Obj_1_bss_6C8EC *)((u8 *)&lbl_1_bss_6C8EC + slot * 0x10c);
-    entry->unk_104 = value;
+    entry = &lbl_1_bss_6C8EC[slot];
+    entry->callback = callback;
 }
 
 Obj_1_data_1D960 lbl_1_data_1D960 = {{0x00,0x00,0x00,0x01}, 0x00000011, {0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x39,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x3A,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x13,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x27}};
@@ -434,13 +334,13 @@ void fn_1_727BC(u8 arg0, u8 arg1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    Obj_1_bss_6C8EC *obj;
+    ScreenEffect *obj;
     struct fn_1_727BC_lbl_1_data_1D960_58_E6 *table;
     s32 valid;
     v0 = (arg0 & 0xFF);
-    obj = (Obj_1_bss_6C8EC *)((u8 *)&lbl_1_bss_6C8EC + v0 * 0x10C);
+    obj = &lbl_1_bss_6C8EC[v0];
     if (v0 <= 7) {
-        v1 = obj->unk_DC;
+        v1 = obj->kind;
         v2 = (arg1 & 0xFF);
         table = (struct fn_1_727BC_lbl_1_data_1D960_58_E6 *)&lbl_1_data_1D9B8;
         v3 = (table)[v1].unk_5 - 1;
@@ -450,46 +350,36 @@ void fn_1_727BC(u8 arg0, u8 arg1) {
     OSPanic((const char *)lbl_1_data_1DAC0, 394, lbl_1_data_1DAEC);
 }
 
-struct fn_1_76650_ScreenEffect;
 void fn_1_72848(void) {
     u8 i;
 
     // Reset each screen-effect entry before clearing the active-effect flag.
     for (i = 0; i < 8; i++) {
-        fn_1_76650((struct fn_1_76650_ScreenEffect *)((u8 *)&lbl_1_bss_6C8EC + i * 0x10c));
+        fn_1_76650(&lbl_1_bss_6C8EC[i]);
     }
     sPacketActive = 0;
 }
 
-typedef struct {
-    u8 pad_0[0xdc];
-    s32 unk_DC;
-    s32 unk_E0;
-    u8 pad_E4[0x20];
-    void (*unk_104)(void *);
-} fn_1_728B0_ScreenEffectEntry;
-struct Fn_1_72980_Obj;
-struct fn_1_729F8_Arg0;
 void fn_1_728B0(void) {
     u8 i;
     u8 *base;
-    fn_1_728B0_ScreenEffectEntry *obj;
+    ScreenEffect *obj;
     void *result;
 
     if (sPacketActive == 0) {
         fn_1_4E500();
         fn_1_4E638(0);
-        base = (u8 *)&lbl_1_bss_6C8EC;
+        base = (u8 *)lbl_1_bss_6C8EC;
         for (i = 0; i < 8; i++) {
-            obj = (fn_1_728B0_ScreenEffectEntry *)(base + i * 0x10c);
-            if (obj->unk_DC != 0) {
-                if (obj->unk_DC == 0xe && obj->unk_E0 == 0) {
-                    obj->unk_E0 = obj->unk_E0 + 1;
+            obj = (ScreenEffect *)(base + i * sizeof(ScreenEffect));
+            if (obj->kind != 0) {
+                if (obj->kind == 0xe && obj->frame == 0) {
+                    obj->frame = obj->frame + 1;
                 } else {
-                    fn_1_72980((struct Fn_1_72980_Obj *)obj);
-                    result = fn_1_729F8((struct fn_1_729F8_Arg0 *)obj);
-                    if (obj->unk_104 != 0) {
-                        obj->unk_104(result);
+                    fn_1_72980(obj);
+                    result = fn_1_729F8(obj);
+                    if (obj->callback != 0) {
+                        obj->callback(result);
                     }
                 }
             }
@@ -498,7 +388,7 @@ void fn_1_728B0(void) {
     }
 }
 
-void fn_1_72980(Fn_1_72980_Obj *arg0) {
+void fn_1_72980(ScreenEffect *arg0) {
     int index;
     u8 *entry;
     int i;
@@ -506,7 +396,7 @@ void fn_1_72980(Fn_1_72980_Obj *arg0) {
     entry = (u8 *)arg0;
     i = 0;
     index = 0;
-    while (i < ((u8 *)&lbl_1_data_1D9B8)[arg0->unk_dc * 6 + 5]) {
+    while (i < ((u8 *)&lbl_1_data_1D9B8)[arg0->kind * 6 + 5]) {
         fn_80073778(entry, index);
         index++;
         entry += 0x20;
@@ -516,7 +406,6 @@ void fn_1_72980(Fn_1_72980_Obj *arg0) {
 
 struct fn_1_75D84_Rect;
 struct fn_1_75D84_Size;
-struct fn_1_761B8_Arg0;
 union Color { struct {u8 r, g, b, a;} bytes; u32 word; };
 /* The four vec3 rows and the colour/scratch words are members of a single
    aggregate each in the original; splitting them changes the stack layout. */
@@ -526,7 +415,7 @@ union Color { struct {u8 r, g, b, a;} bytes; u32 word; };
 #define v18C (vbuf + 9)
 #define w88 color88
 
-void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
+void *fn_1_729F8(ScreenEffect *arg0)
 {
     f32 vbuf[12];
     f32 m138[12];
@@ -578,16 +467,16 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
     { const union Color initial = {{0xFF,0xFF,0xFF,0xFF}}; color80 = initial; }
     v18C[0] = 0.0f;
     v168[0] = 0.0f;
-    w = arg0->unk_EC;
+    w = arg0->capture.width;
     v174[1] = 0.0f;
     v168[1] = 0.0f;
     v180[0] = w;
     v174[0] = w;
-    w = arg0->unk_EE;
+    w = arg0->capture.height;
     v18C[1] = w;
     v180[1] = w;
 
-    switch (arg0->unk_DC) {
+    switch (arg0->kind) {
     case 0:
     case 37:
         break;
@@ -600,239 +489,239 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
     case 1:
         mode = 1;
     common012:
-        color84.bytes.a = (255.0f - (arg0->unk_E0 * 255) / 40.0f);
+        color84.bytes.a = (255.0f - (arg0->frame * 255) / 40.0f);
         color7c = color84.word;
         GXSetTevColor(1, &color7c);
-        fn_1_761B8((struct fn_1_761B8_Arg0 *)arg0, mode);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_761B8(arg0, mode);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 4:
-        if (arg0->unk_E0 == 0)
+        if (arg0->frame == 0)
             arg0->unk_E4 = 1.0f;
-        v168[0] = v18C[0] = -(0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v174[0] = v180[0] = (0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v168[1] = v174[1] = -(0.5f * arg0->unk_EE) * arg0->unk_E4;
-        v180[1] = v18C[1] = (0.5f * arg0->unk_EE) * arg0->unk_E4;
+        v168[0] = v18C[0] = -(0.5f * arg0->capture.width) * arg0->unk_E4;
+        v174[0] = v180[0] = (0.5f * arg0->capture.width) * arg0->unk_E4;
+        v168[1] = v174[1] = -(0.5f * arg0->capture.height) * arg0->unk_E4;
+        v180[1] = v18C[1] = (0.5f * arg0->capture.height) * arg0->unk_E4;
         lbl_8006D758();
-        v168[0] = v168[0] + 0.5f * arg0->unk_EC;
-        v174[0] = v174[0] + 0.5f * arg0->unk_EC;
-        v180[0] = v180[0] + 0.5f * arg0->unk_EC;
-        v18C[0] = v18C[0] + 0.5f * arg0->unk_EC;
-        v168[1] = v168[1] + 0.5f * arg0->unk_EE;
-        v174[1] = v174[1] + 0.5f * arg0->unk_EE;
-        v180[1] = v180[1] + 0.5f * arg0->unk_EE;
-        v18C[1] = v18C[1] + 0.5f * arg0->unk_EE;
-        arg0->unk_E0++;
+        v168[0] = v168[0] + 0.5f * arg0->capture.width;
+        v174[0] = v174[0] + 0.5f * arg0->capture.width;
+        v180[0] = v180[0] + 0.5f * arg0->capture.width;
+        v18C[0] = v18C[0] + 0.5f * arg0->capture.width;
+        v168[1] = v168[1] + 0.5f * arg0->capture.height;
+        v174[1] = v174[1] + 0.5f * arg0->capture.height;
+        v180[1] = v180[1] + 0.5f * arg0->capture.height;
+        v18C[1] = v18C[1] + 0.5f * arg0->capture.height;
+        arg0->frame++;
         arg0->unk_E4 -= 0.025f;
         if (arg0->unk_E4 < 0.025f)
             fn_1_76C60(arg0);
         s78 = color84.word;
         GXSetTevColor(1, &s78);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 5:
-        if (arg0->unk_E0 == 0)
+        if (arg0->frame == 0)
             arg0->unk_E4 = 1.0f;
-        v168[0] = v18C[0] = -(0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v174[0] = v180[0] = (0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v168[1] = v174[1] = -(0.5f * arg0->unk_EE) * arg0->unk_E4;
-        v180[1] = v18C[1] = (0.5f * arg0->unk_EE) * arg0->unk_E4;
+        v168[0] = v18C[0] = -(0.5f * arg0->capture.width) * arg0->unk_E4;
+        v174[0] = v180[0] = (0.5f * arg0->capture.width) * arg0->unk_E4;
+        v168[1] = v174[1] = -(0.5f * arg0->capture.height) * arg0->unk_E4;
+        v180[1] = v18C[1] = (0.5f * arg0->capture.height) * arg0->unk_E4;
         lbl_8006D758();
-        mathutil_mtxA_rotate_z((-(40.96f * (arg0->unk_E0 * arg0->unk_E0))));
+        mathutil_mtxA_rotate_z((-(40.96f * (arg0->frame * arg0->frame))));
         lbl_8006E1B0(v168, v168);
         lbl_8006E1B0(v174, v174);
         lbl_8006E1B0(v180, v180);
         lbl_8006E1B0(v18C, v18C);
-        v168[0] = v168[0] + 0.5f * arg0->unk_EC;
-        v174[0] = v174[0] + 0.5f * arg0->unk_EC;
-        v180[0] = v180[0] + 0.5f * arg0->unk_EC;
-        v18C[0] = v18C[0] + 0.5f * arg0->unk_EC;
-        v168[1] = v168[1] + 0.5f * arg0->unk_EE;
-        v174[1] = v174[1] + 0.5f * arg0->unk_EE;
-        v180[1] = v180[1] + 0.5f * arg0->unk_EE;
-        v18C[1] = v18C[1] + 0.5f * arg0->unk_EE;
-        arg0->unk_E0++;
+        v168[0] = v168[0] + 0.5f * arg0->capture.width;
+        v174[0] = v174[0] + 0.5f * arg0->capture.width;
+        v180[0] = v180[0] + 0.5f * arg0->capture.width;
+        v18C[0] = v18C[0] + 0.5f * arg0->capture.width;
+        v168[1] = v168[1] + 0.5f * arg0->capture.height;
+        v174[1] = v174[1] + 0.5f * arg0->capture.height;
+        v180[1] = v180[1] + 0.5f * arg0->capture.height;
+        v18C[1] = v18C[1] + 0.5f * arg0->capture.height;
+        arg0->frame++;
         arg0->unk_E4 -= 0.025f;
         if (arg0->unk_E4 < 0.025f)
             fn_1_76C60(arg0);
         s74 = color84.word;
         GXSetTevColor(1, &s74);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 6:
-        v168[0] = v18C[0] = arg0->unk_E0 * ((-arg0->unk_EC) / 40.0f);
-        v174[0] = v180[0] = arg0->unk_EC + arg0->unk_E0 * ((-arg0->unk_EC) / 40.0f);
+        v168[0] = v18C[0] = arg0->frame * ((-arg0->capture.width) / 40.0f);
+        v174[0] = v180[0] = arg0->capture.width + arg0->frame * ((-arg0->capture.width) / 40.0f);
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
-        fn_1_761B8((struct fn_1_761B8_Arg0 *)arg0, 1);
+        v180[1] = v18C[1] = arg0->capture.height;
+        fn_1_761B8(arg0, 1);
         s70 = color84.word;
         GXSetTevColor(1, &s70);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 7:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         lbl_8006D758();
-        mathutil_mtxA_rotate_z((-(409.6f * arg0->unk_E0)));
+        mathutil_mtxA_rotate_z((-(409.6f * arg0->frame)));
         lbl_8006E1B0(v168, v168);
         lbl_8006E1B0(v174, v174);
         lbl_8006E1B0(v180, v180);
         lbl_8006E1B0(v18C, v18C);
-        fn_1_761B8((struct fn_1_761B8_Arg0 *)arg0, 1);
+        fn_1_761B8(arg0, 1);
         s6C = color84.word;
         GXSetTevColor(1, &s6C);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 8:
-        if (arg0->unk_E0 == 0)
+        if (arg0->frame == 0)
             arg0->unk_E4 = 0.0f;
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         s68 = color84.word;
         GXSetTevColor(1, &s68);
         fn_800734A8(0, 0, 0, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
-        v168[0] = v18C[0] = -(0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v174[0] = v180[0] = (0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v168[1] = v174[1] = -(0.5f * arg0->unk_EE) * arg0->unk_E4;
-        v180[1] = v18C[1] = (0.5f * arg0->unk_EE) * arg0->unk_E4;
-        v168[0] = v168[0] + 0.5f * arg0->unk_EC;
-        v174[0] = v174[0] + 0.5f * arg0->unk_EC;
-        v180[0] = v180[0] + 0.5f * arg0->unk_EC;
-        v18C[0] = v18C[0] + 0.5f * arg0->unk_EC;
-        v168[1] = v168[1] + 0.5f * arg0->unk_EE;
-        v174[1] = v174[1] + 0.5f * arg0->unk_EE;
-        v180[1] = v180[1] + 0.5f * arg0->unk_EE;
-        v18C[1] = v18C[1] + 0.5f * arg0->unk_EE;
-        arg0->unk_E0++;
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
+        v168[0] = v18C[0] = -(0.5f * arg0->capture.width) * arg0->unk_E4;
+        v174[0] = v180[0] = (0.5f * arg0->capture.width) * arg0->unk_E4;
+        v168[1] = v174[1] = -(0.5f * arg0->capture.height) * arg0->unk_E4;
+        v180[1] = v18C[1] = (0.5f * arg0->capture.height) * arg0->unk_E4;
+        v168[0] = v168[0] + 0.5f * arg0->capture.width;
+        v174[0] = v174[0] + 0.5f * arg0->capture.width;
+        v180[0] = v180[0] + 0.5f * arg0->capture.width;
+        v18C[0] = v18C[0] + 0.5f * arg0->capture.width;
+        v168[1] = v168[1] + 0.5f * arg0->capture.height;
+        v174[1] = v174[1] + 0.5f * arg0->capture.height;
+        v180[1] = v180[1] + 0.5f * arg0->capture.height;
+        v18C[1] = v18C[1] + 0.5f * arg0->capture.height;
+        arg0->frame++;
         arg0->unk_E4 += 0.025f;
         if (arg0->unk_E4 > 1.0f)
             arg0->unk_E4 = 1.0f;
-        if (arg0->unk_E0 > 40.0f)
+        if (arg0->frame > 40.0f)
             fn_1_76C60(arg0);
         s64 = color84.word;
         GXSetTevColor(1, &s64);
         fn_800734A8(0, 0, 1, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 9:
-        if (arg0->unk_E0 == 0)
+        if (arg0->frame == 0)
             arg0->unk_E4 = 0.0f;
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         s60 = color84.word;
         GXSetTevColor(1, &s60);
         fn_800734A8(0, 0, 0, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
-        v168[0] = v18C[0] = -(0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v174[0] = v180[0] = (0.5f * arg0->unk_EC) * arg0->unk_E4;
-        v168[1] = v174[1] = -(0.5f * arg0->unk_EE) * arg0->unk_E4;
-        v180[1] = v18C[1] = (0.5f * arg0->unk_EE) * arg0->unk_E4;
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
+        v168[0] = v18C[0] = -(0.5f * arg0->capture.width) * arg0->unk_E4;
+        v174[0] = v180[0] = (0.5f * arg0->capture.width) * arg0->unk_E4;
+        v168[1] = v174[1] = -(0.5f * arg0->capture.height) * arg0->unk_E4;
+        v180[1] = v18C[1] = (0.5f * arg0->capture.height) * arg0->unk_E4;
         lbl_8006D758();
-        mathutil_mtxA_rotate_z((-(40.96f * ((40.0f - arg0->unk_E0) * (40.0f - arg0->unk_E0)))));
+        mathutil_mtxA_rotate_z((-(40.96f * ((40.0f - arg0->frame) * (40.0f - arg0->frame)))));
         lbl_8006E1B0(v168, v168);
         lbl_8006E1B0(v174, v174);
         lbl_8006E1B0(v180, v180);
         lbl_8006E1B0(v18C, v18C);
-        v168[0] = v168[0] + 0.5f * arg0->unk_EC;
-        v174[0] = v174[0] + 0.5f * arg0->unk_EC;
-        v180[0] = v180[0] + 0.5f * arg0->unk_EC;
-        v18C[0] = v18C[0] + 0.5f * arg0->unk_EC;
-        v168[1] = v168[1] + 0.5f * arg0->unk_EE;
-        v174[1] = v174[1] + 0.5f * arg0->unk_EE;
-        v180[1] = v180[1] + 0.5f * arg0->unk_EE;
-        v18C[1] = v18C[1] + 0.5f * arg0->unk_EE;
-        arg0->unk_E0++;
+        v168[0] = v168[0] + 0.5f * arg0->capture.width;
+        v174[0] = v174[0] + 0.5f * arg0->capture.width;
+        v180[0] = v180[0] + 0.5f * arg0->capture.width;
+        v18C[0] = v18C[0] + 0.5f * arg0->capture.width;
+        v168[1] = v168[1] + 0.5f * arg0->capture.height;
+        v174[1] = v174[1] + 0.5f * arg0->capture.height;
+        v180[1] = v180[1] + 0.5f * arg0->capture.height;
+        v18C[1] = v18C[1] + 0.5f * arg0->capture.height;
+        arg0->frame++;
         arg0->unk_E4 += 0.025f;
         if (arg0->unk_E4 > 1.0f)
             arg0->unk_E4 = 1.0f;
-        if (arg0->unk_E0 > 40.0f)
+        if (arg0->frame > 40.0f)
             fn_1_76C60(arg0);
         s5C = color84.word;
         GXSetTevColor(1, &s5C);
         fn_800734A8(0, 0, 1, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 10:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         s58 = color84.word;
         GXSetTevColor(1, &s58);
         fn_800734A8(0, 0, 0, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
-        v168[0] = v18C[0] = (40.0f - arg0->unk_E0) * ((-arg0->unk_EC) / 40.0f);
-        v174[0] = v180[0] = arg0->unk_EC + (40.0f - arg0->unk_E0) * ((-arg0->unk_EC) / 40.0f);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
+        v168[0] = v18C[0] = (40.0f - arg0->frame) * ((-arg0->capture.width) / 40.0f);
+        v174[0] = v180[0] = arg0->capture.width + (40.0f - arg0->frame) * ((-arg0->capture.width) / 40.0f);
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
-        fn_1_761B8((struct fn_1_761B8_Arg0 *)arg0, 1);
+        v180[1] = v18C[1] = arg0->capture.height;
+        fn_1_761B8(arg0, 1);
         s54 = color84.word;
         GXSetTevColor(1, &s54);
         fn_800734A8(0, 0, 1, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 11:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         s50 = color84.word;
         GXSetTevColor(1, &s50);
         fn_800734A8(0, 0, 0, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         lbl_8006D758();
-        mathutil_mtxA_rotate_z((-(409.6f * (40.0f - arg0->unk_E0))));
+        mathutil_mtxA_rotate_z((-(409.6f * (40.0f - arg0->frame))));
         lbl_8006E1B0(v168, v168);
         lbl_8006E1B0(v174, v174);
         lbl_8006E1B0(v180, v180);
         lbl_8006E1B0(v18C, v18C);
-        fn_1_761B8((struct fn_1_761B8_Arg0 *)arg0, 1);
+        fn_1_761B8(arg0, 1);
         s4C = color84.word;
         GXSetTevColor(1, &s4C);
         fn_800734A8(0, 0, 1, 255);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 12:
     case 13:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         color84.bytes.a = 0xff;
-        flag = (arg0->unk_DC == 12);
+        flag = (arg0->kind == 12);
         s48 = color84.word;
         GXSetTevColor(2, &s48);
         color84.bytes.a = flag ? 0xfe : 0xff;
         s44 = color84.word;
         GXSetTevColor(1, &s44);
         lbl_8006D758();
-        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
-        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 33, 1);
-        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 36, 1);
-        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 39, 1);
         fn_800724C8();
         fn_8007245C(0x2200);
@@ -898,22 +787,22 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_800728A8(1, 4, 5, 0);
         fn_800720B0(0);
         fn_80072864(2);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 14:
     case 15:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
-        if (arg0->unk_DC == 12) {
+        v180[1] = v18C[1] = arg0->capture.height;
+        if (arg0->kind == 12) {
             color84.bytes.a = 0xff;
             flag = 1;
-        } else if (arg0->unk_DC == 13) {
+        } else if (arg0->kind == 13) {
             color84.bytes.a = 0xff;
             flag = 0;
-        } else if (arg0->unk_DC == 14) {
+        } else if (arg0->kind == 14) {
             color84.bytes.a = 0x80;
             flag = 0;
         } else {
@@ -968,7 +857,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_800728A8(1, 4, 5, 0);
         fn_800720B0(0);
         fn_80072864(2);
-        if (arg0->unk_DC == 15) {
+        if (arg0->kind == 15) {
             lbl_8006D784(m138);
             aC0[0] = 0.5f * m138[0];
             aC0[1] = 0.5f * m138[1];
@@ -981,7 +870,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
             fn_800738E0(0, 0, 3);
             fn_80073D60(2, 0, 1, 0, 1);
         }
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         fn_80073678(1);
         fn_80073898(0);
         fn_80072C24(0, 15, 2, 8, 4);
@@ -992,9 +881,9 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
 
     case 36:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         color84.bytes.a = 0xff;
         s38 = color84.word;
         GXSetTevColor(2, &s38);
@@ -1036,7 +925,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_800728A8(1, 4, 5, 0);
         fn_800720B0(0);
         fn_80072864(2);
-        if (arg0->unk_DC == 15) {
+        if (arg0->kind == 15) {
             lbl_8006D784(m108);
             aA8[0] = 0.5f * m108[0];
             aA8[1] = 0.5f * m108[1];
@@ -1049,7 +938,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
             fn_800738E0(0, 0, 3);
             fn_80073D60(2, 0, 1, 0, 1);
         }
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         fn_80073678(1);
         fn_80073898(0);
         fn_80072C24(0, 15, 2, 8, 4);
@@ -1060,22 +949,22 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
 
     case 16:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         lbl_8006D758();
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
-        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 33, 1);
-        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 36, 1);
-        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = -2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 39, 1);
-        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->unk_EC;
-        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->unk_EE;
+        lbl_801A6D00->mtxA[0][3] = -2.0f / arg0->capture.width;
+        lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->capture.height;
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 42, 1);
         fn_800724C8();
         fn_8007245C(0x2200);
@@ -1103,7 +992,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         for (; i < 4; i++) {
             fn_800745A4(1, 1, 4, id, 0, 125);
             id += 3;
-            fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+            fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         }
         break;
 
@@ -1132,9 +1021,9 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
 
     case 25:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         fn_800724C8();
         fn_8007245C(0x2200);
         fn_80074660(1);
@@ -1147,28 +1036,28 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_800745A4(0, 1, 4, 30, 0, 125);
         lbl_8006D758();
         GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 1);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 26:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         fn_1_77200();
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 27:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         fn_1_77200();
         fn_1_4E220(&sPacket, 1, 1, 2, 33);
         fn_80074660(2);
         fn_80073678(2);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 28:
@@ -1191,7 +1080,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072C24(0, 8, 14, 12, 15);
         fn_80072D64(0, 10, 0, 0, 1, 0);
         fn_800728A8(1, 3, 3, 0);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 29:
@@ -1231,7 +1120,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072E20(0, 0, 0, 0, 1, 0);
         fn_800728A8(1, 4, 5, 0);
         fn_80074918(1, 7, 0);
-        fn_1_77C5C(v168, (const fn_1_77C5C_Rect *)&arg0->unk_E8, (const fn_1_77C5C_Size *)&arg0->unk_F8);
+        fn_1_77C5C(v168, (const fn_1_77C5C_Rect *)&arg0->capture.x, (const fn_1_77C5C_Size *)&arg0->copy_x);
         break;
 
     case 30:
@@ -1269,24 +1158,24 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072CC4(1, 7, 7, 7, 7);
         fn_80072E20(1, 0, 0, 0, 1, 0);
         fn_800728A8(1, 1, 5, 0);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 31:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         s20 = color84.word;
         GXSetTevColor(1, &s20);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 32:
         v168[0] = v18C[0] = 0.0f;
-        v174[0] = v180[0] = arg0->unk_EC;
+        v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
-        v180[1] = v18C[1] = arg0->unk_EE;
+        v180[1] = v18C[1] = arg0->capture.height;
         fn_80074660(2);
         fn_800745A4(0, 1, 4, 60, 0, 125);
         fn_800745A4(1, 1, 4, 60, 0, 125);
@@ -1344,7 +1233,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80074788(0);
         fn_80073898(0);
         fn_800728A8(1, 1, 0, 0);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         fn_80072808();
         break;
 
@@ -1356,7 +1245,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072D64(0, 0, 0, 0, 1, 0);
         fn_80072CC4(0, 7, 7, 7, 1);
         fn_80072E20(0, 0, 0, 0, 1, 0);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
     case 34:
@@ -1388,7 +1277,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072E20(2, 0, 0, 0, 1, 0);
         fn_80073678(3);
         fn_800728A8(1, 1, 0, 0);
-        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
+        fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
     }
 }
@@ -1434,68 +1323,34 @@ void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *si
     GXTexCoord2f32(s[3], t[3]);
 }
 
-void fn_1_761B8(struct fn_1_761B8_Arg0 *arg0, u32 arg1) {
+void fn_1_761B8(ScreenEffect *arg0, u32 arg1) {
     u32 v0;
     f32 v1;
-    v0 = (arg0->unk_E0 + arg1);
-    arg0->unk_E0 = v0;
-    v1 = (s32)arg0->unk_E0;
+    v0 = (arg0->frame + arg1);
+    arg0->frame = v0;
+    v1 = (s32)arg0->frame;
     if (v1 > 40.0f) {
         fn_1_76C60();
     }
 }
 
-struct Sig_fn_1_76448_fn_1_76448_Arg0 {
-    u8 pad_0[0xA0];
-    u32 unk_A0[1];
-    u8 pad_A4[0x38];
-    u32 unk_DC;
-    s32 unk_E0;
-    u8 pad_E4[0x14];
-    s16 unk_F8;
-};
-typedef struct {
-    u8 pad_0[0xa0];
-    u32 unk_a0[5];
-    u32 unk_b4[5];
-    s32 unk_c8[5];
-    u32 unk_dc;
-    u32 unk_e0;
-    f32 unk_e4;
-    u16 unk_e8;
-    u16 unk_ea;
-    u16 unk_ec;
-    u16 unk_ee;
-    u16 unk_f0;
-    u16 unk_f2;
-    u32 unk_f4;
-    u16 unk_f8;
-    u16 unk_fa;
-    u16 unk_fc;
-    u16 unk_fe;
-    u16 unk_100;
-    u16 unk_102;
-    u32 unk_104;
-    u8 unk_108;
-} Sig_fn_1_76C60_FnScreenEffect;
-struct fn_1_76448_Arg0;
 void fn_1_76218(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
     u8 var_r29;
     u8 var_r29_2;
-    struct Sig_fn_1_76448_fn_1_76448_Arg0 *temp_r28;
-    struct Sig_fn_1_76448_fn_1_76448_Arg0 *temp_r28_2;
+    ScreenEffect *temp_r28;
+    ScreenEffect *temp_r28_2;
 
     var_r5 = 0;
     if (arg0 != 0) {
         var_r29 = 0;
         while (var_r29 < 8U) {
-            temp_r28 = (struct Sig_fn_1_76448_fn_1_76448_Arg0 *)((u8 *)&lbl_1_bss_6C8EC + (var_r29 * 0x10C));
-            if ((s32) temp_r28->unk_DC == 0x25) {
-                DCInvalidateRange((struct Sig_fn_8004E278_fn_8004E278_Arg0 *)(*(struct Sig_fn_8004E278_fn_8004E278_Arg0 **)((u8 *)(temp_r28) + 160)), (*(u32 *)((u8 *)(temp_r28) + 180)));
-                fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28), (0U));
-                fn_1_76C60((Sig_fn_1_76C60_FnScreenEffect *)((Sig_fn_1_76C60_FnScreenEffect *) temp_r28));
+            temp_r28 = &lbl_1_bss_6C8EC[var_r29];
+            if ((s32) temp_r28->kind == 0x25) {
+                DCInvalidateRange(temp_r28->images[0], temp_r28->image_sizes[0]);
+                fn_1_76448(temp_r28, 0U);
+                fn_1_76C60(temp_r28);
                 var_r5 = 1;
             }
             var_r29 += 1;
@@ -1503,18 +1358,18 @@ void fn_1_76218(s32 arg0) {
     }
     var_r29_2 = 0;
     while (var_r29_2 < 8U) {
-        temp_r28_2 = (struct Sig_fn_1_76448_fn_1_76448_Arg0 *)((u8 *)&lbl_1_bss_6C8EC + (var_r29_2 * 0x10C));
-        temp_r4 = temp_r28_2->unk_DC;
-        if ((temp_r4 != 0) && ((*((u8 *)(temp_r28_2) + 264)) == 0)) {
+        temp_r28_2 = &lbl_1_bss_6C8EC[var_r29_2];
+        temp_r4 = temp_r28_2->kind;
+        if ((temp_r4 != 0) && (temp_r28_2->unk_108 == 0)) {
             if (arg0 != 0) {
                 switch (temp_r4) {
                 case 0xE:
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (2U));
+                    fn_1_76448(temp_r28_2, 2U);
                     break;
                 case 0x17:
                 case 0x18:
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (1U));
+                    fn_1_76448(temp_r28_2, 0U);
+                    fn_1_76448(temp_r28_2, 1U);
                     break;
                 }
             } else {
@@ -1527,20 +1382,20 @@ void fn_1_76218(s32 arg0) {
                 case 29:
                 case 33:
                 case 35:
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
+                    fn_1_76448(temp_r28_2, 0U);
                     break;
                 case 14:
                 case 30:
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (1U));
+                    fn_1_76448(temp_r28_2, 0U);
+                    fn_1_76448(temp_r28_2, 1U);
                     break;
                 case 12:
                 case 13:
                 case 15:
                 case 36:
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (1U));
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (2U));
+                    fn_1_76448(temp_r28_2, 0U);
+                    fn_1_76448(temp_r28_2, 1U);
+                    fn_1_76448(temp_r28_2, 2U);
                     break;
                 case 1:
                 case 2:
@@ -1549,25 +1404,25 @@ void fn_1_76218(s32 arg0) {
                 case 5:
                 case 6:
                 case 7:
-                    if (temp_r28_2->unk_E0 == 0) {
-                        fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
+                    if (temp_r28_2->frame == 0) {
+                        fn_1_76448(temp_r28_2, 0U);
                     }
                     break;
                 case 8:
                 case 9:
                 case 10:
                 case 11:
-                    if (temp_r28_2->unk_E0 == 0) {
-                        fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
+                    if (temp_r28_2->frame == 0) {
+                        fn_1_76448(temp_r28_2, 0U);
                     }
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (1U));
+                    fn_1_76448(temp_r28_2, 1U);
                     break;
                 case 34:
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (2U));
+                    fn_1_76448(temp_r28_2, 2U);
                     fn_1_7880C();
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (0U));
+                    fn_1_76448(temp_r28_2, 0U);
                     fn_1_788B0();
-                    fn_1_76448((struct fn_1_76448_Arg0 *)(temp_r28_2), (1U));
+                    fn_1_76448(temp_r28_2, 1U);
                     break;
                 }
             }
@@ -1581,32 +1436,23 @@ void fn_1_76218(s32 arg0) {
 }
 char lbl_1_data_1DC54[] = "Error!: ScrefcSetMode   Manager is Full\n";
 
-void fn_1_76448(struct fn_1_76448_Arg0 *arg0, u32 arg1) {
+void fn_1_76448(ScreenEffect *arg0, u32 arg1) {
     u32 v0;
     s32 v1;
     u8 v2;
     uintptr_t v3;
     v0 = (arg1 & 0xFF);
-    v1 = (arg0->unk_DC * 6);
+    v1 = (arg0->kind * 6);
     v2 = *(((u8 *)&lbl_1_data_1D9B8 + v1) + v0);
     v3 = (uintptr_t)((u8 *)&lbl_1_data_1D960 + (v2 << 3));
-    fn_80074300(arg0->unk_F8 & 0xFFFF, arg0->unk_FA & 0xFFFF, arg0->unk_FC & 0xFFFF, arg0->unk_FE & 0xFFFF);
-    fn_80074438(arg0->unk_100 & 0xFFFF, arg0->unk_102 & 0xFFFF, *(u32 *)(v3 + 4), arg0->unk_F4 & 0xFF);
-    GXCopyTex(arg0->unk_A0[v0], 0);
+    fn_80074300(arg0->copy_x & 0xFFFF, arg0->copy_y & 0xFFFF, arg0->copy_width & 0xFFFF, arg0->copy_height & 0xFFFF);
+    fn_80074438(arg0->texture_width & 0xFFFF, arg0->texture_height & 0xFFFF, *(u32 *)(v3 + 4), arg0->capture.half_size & 0xFF);
+    GXCopyTex(arg0->images[v0], 0);
 }
 
-typedef struct fn_1_76504_Effect {
-    u8 pad_0[0xA0];
-    u32 unk_A0[15];
-    s32 unk_DC;
-    u8 pad_E0[0x2C];
-} fn_1_76504_Effect;
-struct fn_1_76650_ScreenEffect;
-struct Fn1_76964Obj;
-struct fn_1_76A94_Obj;
-u8 fn_1_76504(s32 kind, s32 arg1, s32 flag) {
+u8 fn_1_76504(s32 kind, const ScreenCaptureRect *rect, s32 flag) {
     u8 *data = (u8 *)&lbl_1_data_1D960;
-    fn_1_76504_Effect *effect;
+    ScreenEffect *effect;
     u8 i;
     u8 j;
 
@@ -1617,32 +1463,32 @@ u8 fn_1_76504(s32 kind, s32 arg1, s32 flag) {
         return 0xFF;
     }
     for (i = 0; i < 8; i++) {
-        effect = (fn_1_76504_Effect *)((u8 *)&lbl_1_bss_6C8EC + i * 0x10C);
-        if (effect->unk_DC == 0) {
+        effect = &lbl_1_bss_6C8EC[i];
+        if (effect->kind == 0) {
             goto found;  /* fzgx-allow: S1 retail falls from the exhausted loop straight into OSPanic */
         }
     }
     OSPanic((const char *)data + 0x160, SCREEN_EFFECT_LINE(2169), (const char *)data + 0x2F4);
 found:
-    fn_1_76650((struct fn_1_76650_ScreenEffect *)effect);
-    effect->unk_DC = kind;
-    fn_1_76DC0(effect->unk_DC);
-    fn_1_76704(effect, (void *)arg1);
-    fn_1_76964((struct Fn1_76964Obj *)effect);
+    fn_1_76650(effect);
+    effect->kind = kind;
+    fn_1_76DC0(effect->kind);
+    fn_1_76704(effect, rect);
+    fn_1_76964(effect);
     kind = (s32)(data + 0x58);
-    for (j = 0; j < ((u8 *)kind)[effect->unk_DC * 6 + 5]; j++) {
+    for (j = 0; j < ((u8 *)kind)[effect->kind * 6 + 5]; j++) {
         if (flag != 0) {
-            fn_1_769FC((u32 *)effect, j);
-            fn_1_76A94((struct fn_1_76A94_Obj *)effect, j);
+            fn_1_769FC(effect, j);
+            fn_1_76A94(effect, j);
         } else {
-            effect->unk_A0[j] = 0;
+            effect->images[j] = 0;
         }
     }
     fn_1_76DBC();
     return i;
 }
 
-void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
+void fn_1_76650(ScreenEffect *effect) {
     s32 value;
 
     effect->capture.unk_A = 0;
@@ -1659,28 +1505,26 @@ void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
     value = fn_1_A5D9C();
     effect->texture_height = value;
     effect->copy_height = value;
-    effect->field_dc = 0;
-    effect->field_e0 = 0;
-    effect->field_e4 = 1.0f;
-    effect->field_104 = 0;
-    effect->field_108 = 0;
-    effect->field_a0 = 0;
-    effect->field_c8 = 0;
-    effect->field_a4 = 0;
-    effect->field_cc = 0;
-    effect->field_a8 = 0;
-    effect->field_d0 = 0;
-    effect->field_ac = 0;
-    effect->field_d4 = 0;
-    effect->field_b0 = 0;
-    effect->field_d8 = 0;
+    effect->kind = 0;
+    effect->frame = 0;
+    effect->unk_E4 = 1.0f;
+    effect->callback = 0;
+    effect->unk_108 = 0;
+    effect->images[0] = 0;
+    effect->image_borrowed[0] = 0;
+    effect->images[1] = 0;
+    effect->image_borrowed[1] = 0;
+    effect->images[2] = 0;
+    effect->image_borrowed[2] = 0;
+    effect->images[3] = 0;
+    effect->image_borrowed[3] = 0;
+    effect->images[4] = 0;
+    effect->image_borrowed[4] = 0;
 }
 
 struct fn_1_76704_Copy16 { u32 a[4]; };
 u8 lbl_1_data_1DC80[] = "Error!: ScrefcSetModeLocsize   Copy size is zero.\n";
-f32 fn_1_76704(void * arg0, void * arg1) {
-    fn_1_76650_ScreenEffect *effect = arg0;
-    const ScreenCaptureRect *rect = arg1;
+f32 fn_1_76704(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     s32 a;
     s32 b;
     f32 v8;
@@ -1738,33 +1582,33 @@ typedef struct {
     u8 unk_0[5];
     u8 unk_5;
 } Fn1_76964Record;
-void fn_1_76964(Fn1_76964Obj *obj) {
+void fn_1_76964(ScreenEffect *obj) {
     int i;
 
-    for (i = 0; i < ((Fn1_76964Record *)&lbl_1_data_1D9B8)[obj->unk_DC].unk_5; i++) {
-        obj->unk_B4[i] = GXGetTexBufferSize(
-            obj->unk_100,
-            obj->unk_102,
+    for (i = 0; i < ((Fn1_76964Record *)&lbl_1_data_1D9B8)[obj->kind].unk_5; i++) {
+        obj->image_sizes[i] = GXGetTexBufferSize(
+            obj->texture_width,
+            obj->texture_height,
             *(u32 *)((u8 *)&lbl_1_data_1D960 +
-                     ((*(u8 *)((u8 *)&lbl_1_data_1D9B8 + obj->unk_DC * 6 + i)) << 3)),
+                     ((*(u8 *)((u8 *)&lbl_1_data_1D9B8 + obj->kind * 6 + i)) << 3)),
             0,
             0);
     }
 }
 
-void fn_1_769FC(u32 *arg0, u8 index)
+void fn_1_769FC(ScreenEffect *effect, u8 index)
 {
     lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
 
-    arg0[index + 0x28] =
-        (u32)fn_1_45D0(__OSCurrHeap, arg0[index + 0x2D], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
+    effect->images[index] =
+        fn_1_45D0(__OSCurrHeap, effect->image_sizes[index], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
 
-    arg0[index + 0x32] = 0;
+    effect->image_borrowed[index] = 0;
 
     OSSetCurrentHeap(lbl_1_bss_6C8E8);
 }
 
-void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
+void fn_1_76A94(ScreenEffect *obj, u8 arg1) {
     u32 i;
     u32 fmt;
     u32 w;
@@ -1774,7 +1618,7 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
     u8 *row;
 
     i = arg1 & 0xFF;
-    row = (u8 *)&lbl_1_data_1D9B8 + (obj->unk_DC * 6);
+    row = (u8 *)&lbl_1_data_1D9B8 + (obj->kind * 6);
     fmt = row[i];
     tbl = (u32 *)&lbl_1_data_1D960;
     fidx = fmt << 3;
@@ -1782,91 +1626,86 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
         w = 64;
         h = 64;
     } else if (fmt == 8) {
-        w = obj->unk_100 / 2;
-        h = obj->unk_102 / 2;
+        w = obj->texture_width / 2;
+        h = obj->texture_height / 2;
     } else {
-        w = obj->unk_100;
-        h = obj->unk_102;
+        w = obj->texture_width;
+        h = obj->texture_height;
     }
     if (fmt != 3) {
-        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)obj->unk_A0[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
+        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
     } else {
-        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)obj->unk_A0[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
+        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
     }
-    GXInitTexObjLOD((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
+    GXInitTexObjLOD(&obj->tex[i], Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
 
 void fn_1_76BD0(u8 index, u8 value) {
-    Obj_1_bss_6C8EC *obj =
-        (Obj_1_bss_6C8EC *)((u8 *)&lbl_1_bss_6C8EC + index * 0x10c);
+    ScreenEffect *obj =
+        &lbl_1_bss_6C8EC[index];
 
-    if ((s32)obj->unk_DC != 0) {
+    if ((s32)obj->kind != 0) {
         obj->unk_108 = value;
     }
 }
 
-typedef struct {
-    u8 pad_0[0xDC];
-    s32 unk_DC;
-    u8 pad_E0[0x2C];
-} fn_1_76BF8_ScreenEffectEntry;
 void fn_1_76BF8(void) {
     u8 i;
-    fn_1_76BF8_ScreenEffectEntry *entry;
+    ScreenEffect *entry;
 
-    entry = (fn_1_76BF8_ScreenEffectEntry *)&lbl_1_bss_6C8EC;
+    entry = lbl_1_bss_6C8EC;
     for (i = 0; i < 8; i++) {
-        entry = (fn_1_76BF8_ScreenEffectEntry *)((u8 *)&lbl_1_bss_6C8EC + i * 0x10C);
-        if (entry->unk_DC != 0) {
+        entry = &lbl_1_bss_6C8EC[i];
+        if (entry->kind != 0) {
             fn_1_76C60();
         }
     }
 }
 
 // Clears the active screen-effect state and resets its rendering parameters.
-void fn_1_76C60(FnScreenEffect *arg) {
+void fn_1_76C60(ScreenEffect *arg) {
     u8 i;
     u16 value;
 
     lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
     i = 0;
-    while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->unk_dc * 6 + 5]) {
-        if (arg->unk_c8[i] == 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)arg->unk_a0[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
-            arg->unk_a0[i] = 0;
+    while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->kind * 6 + 5]) {
+        if (arg->image_borrowed[i] == 0) {
+            fn_1_46B4(__OSCurrHeap, (void *)arg->images[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
+            arg->images[i] = 0;
         }
         i++;
     }
     OSSetCurrentHeap(lbl_1_bss_6C8E8);
-    arg->unk_f2 = 0;
-    arg->unk_f0 = 0;
-    arg->unk_ea = 0;
-    arg->unk_e8 = 0;
-    arg->unk_ec = 0x280;
-    arg->unk_ee = 0x1e0;
-    arg->unk_f4 = 0;
-    arg->unk_fa = 0;
-    arg->unk_f8 = 0;
-    arg->unk_100 = 0x280;
-    arg->unk_fc = 0x280;
+    arg->capture.unk_A = 0;
+    arg->capture.unk_8 = 0;
+    arg->capture.y = 0;
+    arg->capture.x = 0;
+    arg->capture.width = 0x280;
+    arg->capture.height = 0x1e0;
+    arg->capture.half_size = 0;
+    arg->copy_y = 0;
+    arg->copy_x = 0;
+    arg->texture_width = 0x280;
+    arg->copy_width = 0x280;
     value = fn_1_A5D9C();
-    arg->unk_102 = value;
-    arg->unk_fe = value;
-    arg->unk_dc = 0;
-    arg->unk_e0 = 0;
-    arg->unk_e4 = 1.0f;
-    arg->unk_104 = 0;
+    arg->texture_height = value;
+    arg->copy_height = value;
+    arg->kind = 0;
+    arg->frame = 0;
+    arg->unk_E4 = 1.0f;
+    arg->callback = 0;
     arg->unk_108 = 0;
-    arg->unk_a0[0] = 0;
-    arg->unk_c8[0] = 0;
-    arg->unk_a0[1] = 0;
-    arg->unk_c8[1] = 0;
-    arg->unk_a0[2] = 0;
-    arg->unk_c8[2] = 0;
-    arg->unk_a0[3] = 0;
-    arg->unk_c8[3] = 0;
-    arg->unk_a0[4] = 0;
-    arg->unk_c8[4] = 0;
+    arg->images[0] = 0;
+    arg->image_borrowed[0] = 0;
+    arg->images[1] = 0;
+    arg->image_borrowed[1] = 0;
+    arg->images[2] = 0;
+    arg->image_borrowed[2] = 0;
+    arg->images[3] = 0;
+    arg->image_borrowed[3] = 0;
+    arg->images[4] = 0;
+    arg->image_borrowed[4] = 0;
     fn_1_76DBC();
 }
 

@@ -71,7 +71,7 @@ Obj_1_data_3EF30 lbl_1_data_3EF30 = {
 #include "dol/boot_picture.h"
 extern u32 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, u32, void *);
-extern void fn_1_72768(u32, uintptr_t);
+extern void fn_1_72768(u32, void *);
 extern void bg_cas_draw_views(void);
 
 void bg_cas_setup_view(void) {
@@ -80,7 +80,7 @@ void bg_cas_setup_view(void) {
 
     obj->unk_16C = (u8)fn_1_76504(35, local, 0);
     fn_1_7269C((u8)obj->unk_16C, 0, lbl_801A63D0);
-    fn_1_72768((u8)obj->unk_16C, (uintptr_t)bg_cas_draw_views);
+    fn_1_72768((u8)obj->unk_16C, bg_cas_draw_views);
 }
 
 extern void fn_1_76BF8(void);

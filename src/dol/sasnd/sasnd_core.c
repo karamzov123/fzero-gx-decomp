@@ -315,7 +315,7 @@ void fn_8006953C(u32 cmd) {
     if (!(lbl_801A6C80->seq[idx].flags2 & 0x80)) {
         lbl_801A6C80->seq[idx].flags = 0x90;
         lbl_801A6C80->seq[idx].base = rec_2;
-        lbl_801A6C80->seq[idx].loop = (u32)(rec_2 + 4);
+        lbl_801A6C80->seq[idx].loop = (uintptr_t)(rec_2 + 4);
         lbl_801A6C80->seq[idx].cur = lbl_801A6608;
         if (lbl_801A6C80->unk_448 == 0) {
             lbl_801A6C80->seq[idx].vol = 0x7F0000;
@@ -472,7 +472,7 @@ void fn_80068EB4(void) {
         c = *p;
         if (c == 0xFF) {
             p = (u8 *)((i)[lbl_801A6C80->seq]).loop;
-            if ((u32)p == SEQ_NO_LOOP) {
+            if ((uintptr_t)p == SEQ_NO_LOOP) {
                 ((i)[lbl_801A6C80->seq]).flags = 0;
                 continue;
             }
@@ -510,7 +510,7 @@ void fn_80068EB4(void) {
                 }
             }
             /* command 0: call, the return address goes to loop */
-            ((i)[lbl_801A6C80->seq]).loop = (u32)p;
+            ((i)[lbl_801A6C80->seq]).loop = (uintptr_t)p;
             p = ((i)[lbl_801A6C80->seq]).base + arg;
             goto top; /* resume parsing at p */
         }
@@ -617,7 +617,7 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,uintptr_t arg5) {
         lbl_801A6C80->unk_1A0 = ARAlloc(arg2);
         lbl_801A6C80->unk_1A4 = lbl_801A6C80->unk_1A0;
         enabled = OSDisableInterrupts();
-        lbl_801A6C80->unk_100 = (u32)OSAllocFromHeap(__OSCurrHeap,arg1);
+        lbl_801A6C80->unk_100 = (uintptr_t)OSAllocFromHeap(__OSCurrHeap,arg1);
         OSRestoreInterrupts(enabled);
     }
     arg4 = OSDisableInterrupts();

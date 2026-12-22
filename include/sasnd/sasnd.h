@@ -40,8 +40,8 @@ typedef struct SndChan {
 } SndChan;
 
 typedef struct SndMix {
-    u32 unk_0;
-    u32 unk_4;
+    u8 *unk_0;
+    u8 *unk_4;
     u8 unk_8;
     u8 unk_9;
     u8 unk_A;
@@ -335,7 +335,7 @@ typedef struct SndSeq {
     u32 cmd;
     s32 wait;
     u8 *base;
-    u32 loop;
+    uintptr_t loop;  /* return address of a called sequence, SEQ_NO_LOOP without one */
     u8 *cur;
     s32 vol;
     s32 prevVol;
@@ -344,8 +344,8 @@ typedef struct SndSeq {
 
 typedef struct SndState {
     SndChan chan[16];
-    u32 unk_100;
-    u32 unk_104[16];
+    uintptr_t unk_100;
+    uintptr_t unk_104[16];
     u32 unk_144[16];
     u8 unk_184[16];
     u32 unk_194;

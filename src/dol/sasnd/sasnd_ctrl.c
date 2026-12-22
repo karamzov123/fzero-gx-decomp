@@ -237,15 +237,15 @@ void fn_800643F4(u32 cmd) {
         lbl_801A6C80->curChan = slot;
         switch (command) {
         case 0x9000: {
-            chOffset = ((u8)ch) << 5;
-            if ((*(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x589) & 0x80) && (*(u8 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4)) != NULL) {
-                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[4];
+            chOffset = ((u8)ch) * sizeof(SndSlot);
+            if ((((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].unk_1 & 0x80) && ((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].seq != NULL) {
+                layer = &((u16 *)((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].seq)[4];
                 fn_8005DCEC(layer, ch);
-                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[5];
+                layer = &((u16 *)((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].seq)[5];
                 fn_8005DCEC(layer, ch);
-                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[6];
+                layer = &((u16 *)((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].seq)[6];
                 fn_8005DCEC(layer, ch);
-                layer = &(*(u16 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4))[7];
+                layer = &((u16 *)((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].seq)[7];
                 fn_8005DCEC(layer, ch);
             }
             break;
@@ -255,8 +255,8 @@ void fn_800643F4(u32 cmd) {
             SndBank *bank;
             u8 *hdr;
 
-            chOffset = ((u8)ch) << 5;
-            *(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x58C) = value;
+            chOffset = ((u8)ch) * sizeof(SndSlot);
+            ((SndState *)((u8 *)lbl_801A6C80 + chOffset))->slot[0].unk_3[1] = value;
             chan = (SndState *)((u8 *)lbl_801A6C80 + chOffset);
             bank = lbl_801A6C80->chan[slot].bank;
             if (chan->slot[0].unk_1 & 2) {
@@ -730,8 +730,8 @@ void fn_80065390(void) {
     data = (u8 *)bank + bank->listOffset;
     if (bank->list[1] != 0) {
         SndStopHeldVoices(idx);
-        lbl_801A6C80->mix[idx].unk_4 = (u32)(data + bank->list[1]);
-        ptr = (u8 *)lbl_801A6C80->mix[idx].unk_4;
+        lbl_801A6C80->mix[idx].unk_4 = data + bank->list[1];
+        ptr = lbl_801A6C80->mix[idx].unk_4;
         if (ptr[1] != 0x80) {
             lbl_801A6C80->mix[idx].unk_B = ptr[1];
         }
@@ -814,7 +814,7 @@ void fn_80065528(u32 force) {
         if (!*table) {
             return;
         }
-        command = (u8 *)(state->mix[slot].unk_0 = (u32)(data + *table));
+        command = state->mix[slot].unk_0 = data + *table;
         lbl_801A6C80->mix[slot].unk_8 = selected;
         if (command[1] != 0x80) {
             lbl_801A6C80->mix[slot].unk_A = command[1];
@@ -852,8 +852,8 @@ void fn_800657F4(u8 channel) {
     if (entry != 0) {
         u8 *list;
 
-        lbl_801A6C80->mix[channel].unk_4 = (u32)(data + entry);
-        list = (u8 *)lbl_801A6C80->mix[channel].unk_4;
+        lbl_801A6C80->mix[channel].unk_4 = data + entry;
+        list = lbl_801A6C80->mix[channel].unk_4;
         if (list[1] != 0x80) {
             lbl_801A6C80->mix[channel].unk_B = list[1];
         }

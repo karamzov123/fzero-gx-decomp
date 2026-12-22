@@ -1,5 +1,6 @@
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
+#include "rel/main_rel/bitmap_resource.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
@@ -83,11 +84,6 @@ extern void fn_1_4F724(void);
 
 /* bitmap sets: per set, ten (bitmap, image) pairs ended by -1 */
 extern s32 lbl_1_data_67F0[];
-extern struct {
-    s32 id;
-    u32 unk_4;
-    u32 unk_8;
-} lbl_1_data_6CA0[3];
 
 /* An ARAM slot. flags: 0x80000000 being loaded, 0x40000000 file, 0x10000000 locked, 0x08000000 unnamed,
  * 0x04000000 archive. */
@@ -1232,9 +1228,9 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
 void fn_1_479B0(void) {
     fn_1_47EE4(0);
     fn_1_485C8(0);
-    lbl_1_data_6CA0[0].id = -1;
-    lbl_1_data_6CA0[1].id = -1;
-    lbl_1_data_6CA0[2].id = -1;
+    lbl_1_data_6CA0[0].heap = -1;
+    lbl_1_data_6CA0[1].heap = -1;
+    lbl_1_data_6CA0[2].heap = -1;
 }
 
 void fn_1_479F0(s16 index) {

@@ -1842,7 +1842,7 @@ extern void fn_1_FA67C(s32);
 extern void fn_1_FCF74(void);
 extern void fn_80006E10(const char *path);
 extern u32 fn_800075AC(u32, u32, u32);
-extern u32 fn_80008F88(u32 start, u32 end);
+extern u32 fn_80008F88(void *start, void *end);
 extern s32 ADXT_IsReadyPlayStart(void *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80067344(int arg0, int arg1, u32 arg2, int arg3);
@@ -6568,7 +6568,7 @@ void fn_1_36330(void) {
     }
     lbl_1_bss_26C40 = (uintptr_t)fn_1_4630(__OSCurrHeap, lbl_1_bss_26C3C, "game.c", VERSION_SELECT(6596, 6609, 6549));
     heap = lbl_1_bss_25CCC =
-        fn_80008F88(lbl_1_bss_26C40, lbl_1_bss_26C40 + lbl_1_bss_26C3C);
+        fn_80008F88((void *)lbl_1_bss_26C40, (void *)(lbl_1_bss_26C40 + lbl_1_bss_26C3C));
     game_heap_report(__OSCurrHeap);
     game_save_heap_free(heap);
     if (lbl_1_bss_962 == 0xA0 || lbl_1_bss_962 == 0xA2) {
@@ -6586,7 +6586,7 @@ void fn_1_36330(void) {
     }
     lbl_1_bss_26C18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, lbl_1_bss_26C44, "game.c", VERSION_SELECT(6626, 6639, 6579));
     heap = lbl_1_bss_262F8 =
-        fn_80008F88(lbl_1_bss_26C18, lbl_1_bss_26C18 + lbl_1_bss_26C44);
+        fn_80008F88((void *)lbl_1_bss_26C18, (void *)(lbl_1_bss_26C18 + lbl_1_bss_26C44));
     game_heap_report(__OSCurrHeap);
     game_save_heap_free(heap);
     get_perspective(&lbl_1_bss_26C48, &lbl_1_bss_26C4C, &lbl_1_bss_26C50,

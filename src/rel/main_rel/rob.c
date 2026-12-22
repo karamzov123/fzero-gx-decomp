@@ -2102,8 +2102,8 @@ typedef struct Fn8E7D0Car {
     f32 unk_B8;
     void *unk_BC[5];
     u32 unk_D0[5];
-    u32 unk_E4[5];
-    u32 unk_F8[5][4];
+    void *unk_E4[5];     /* models, by level of detail group */
+    void *unk_F8[5][4];  /* texture files */
     Fn8E7D0Part unk_148;
     Fn8E7D0Part unk_168;
     Fn8E7D0Part unk_188;
@@ -2264,8 +2264,8 @@ typedef struct Fn9012CCar {
     u8 pad_A0[0x8];
     Vec3 unk_A8;
     u8 pad_B4[0x30];
-    u32 unk_E4[5];
-    u32 unk_F8[5][4];
+    void *unk_E4[5];     /* models, by level of detail group */
+    void *unk_F8[5][4];  /* texture files */
     Fn9012CPart unk_148[6];
     Fn9012CPart unk_208[20];
 } Fn9012CCar;
@@ -2614,7 +2614,7 @@ typedef struct Fn196230Obj {
     u8 unk_00[0x4];
     s32 ids[5];
     u8 unk_18[0xE4 - 0x18];
-    u32 handles[5];
+    void *handles[5];
     void *files[5][4];
 } Fn196230Obj;
 
@@ -6995,7 +6995,7 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
                         fn_1_12A2B8(0);
                     }
                     fn_1_12AB38("chara");
-                    obj->handles[i] = ((u32)fn_1_12ADA0((void *)buf, (void *)obj->files[i][j]));
+                    obj->handles[i] = fn_1_12ADA0(buf, obj->files[i][j]);
                     fn_1_12AB38("..");
                 }
                 break;

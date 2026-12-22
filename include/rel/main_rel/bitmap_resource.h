@@ -3,6 +3,15 @@
 
 #include "types.h"
 
+/* One of the three bitmap heaps, lbl_1_data_6CA0. heap is -1 until fn_1_48418 creates it. */
+typedef struct BitmapHeap {
+    s32 heap;
+    void *start;
+    u32 size;
+} BitmapHeap;
+
+extern BitmapHeap lbl_1_data_6CA0[3];
+
 /* Bitmap resource table lbl_1_data_FCD4[188], 0x28 bytes each.
  * Retail data gives each record seven archive paths selected by the language
  * index lbl_801A66B4. The loader fn_1_47AD4 records the heap index (an entry of

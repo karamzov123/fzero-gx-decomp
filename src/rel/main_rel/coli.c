@@ -8,6 +8,7 @@
 #include "dol/mem_util.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
+#include "game/main_rel/car_types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background_curve.h"
@@ -158,11 +159,6 @@ typedef struct {
     f32 szv;
 } Entity;
 
-/* stcoli_unload */
-typedef struct {
-    u32 count;
-    u32 entries[1];
-} Stack;
 
 
 /* stcoli_unload */
@@ -1573,13 +1569,6 @@ typedef struct Fn_1_25870 {
 } Fn_1_25870;
 
 /* fn_1_25A14 */
-typedef struct fn_1_25A14_Result {
-    u8 pad_0[0x4];
-    u32 unk_4;
-    u8 pad_8[0x4];
-    Vec3 unk_C;
-    u32 unk_18;
-} fn_1_25A14_Result;
 
 /* fn_1_25A14 */
 typedef struct fn_1_25A14_Corner5C {
@@ -1617,7 +1606,7 @@ typedef struct fn_1_25A14_Machine {
     fn_1_25A14_Corner5C unk_244[4];
     fn_1_25A14_Corner30 unk_3B4[4];
     u8 pad_474[0x14];
-    fn_1_25A14_Result **unk_488[4];
+    TrackQuery *unk_488[4];
     u8 pad_498[0x4];
     fn_1_25A14_Course *unk_49C;
     u8 pad_4A0[0x6C];
@@ -2377,7 +2366,7 @@ int fn_1_17FCC(int a, int b, int c);
 int fn_1_180F4(int first, int second, int count, int ascending);
 void fn_1_181CC(int a, int b, int c);
 void fn_1_181F0(int a, int b, int c);
-void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t);
+void fn_1_18214(Entity *arg0, f32 *arg1, CurveCache *arg2, f32 t);
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d);
 void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, s32 arg9);
 void fn_1_18F28(StcoliNode *node, StcoliVec *vec, void *arg3, f32 value);
@@ -2403,7 +2392,7 @@ int fn_1_20994(void *arg, f32 *out);
 s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
 s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos);
 s32 fn_1_214C4(f32 *out, s32 start, f32 x);
-void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
+s32 fn_1_21644(void *arg0, f32 *arg1, s32 index);
 void fn_1_216C0(void *arg0, void *arg1, void *arg2);
 s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub);
 void fn_1_2192C(void *self, void *arg, f32 t);
@@ -4239,7 +4228,7 @@ void fn_1_181F0(int a, int b, int c) {
 /* fzgx:end fn_1_181F0 */
 
 /* fzgx:begin fn_1_18214 */
-void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
+void fn_1_18214(Entity *arg0, f32 *arg1, CurveCache *arg2, f32 t) {
     Cfg *v0 = arg0->cfg;
     s32 *slot;
     f32 a;
@@ -4248,9 +4237,9 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
     f32 r;
 
     if (arg2 != 0) {
-        slot = (s32 *)((u8 *)arg2 + arg2->count * 36 + 44);
-        if (arg2->entries[arg2->count] != (uintptr_t)arg0) {
-            fn_80008BEC((u8 *)arg2 + arg2->count * 36 + 44, 0, (u32)((void *)36));
+        slot = arg2->cursors[arg2->count];
+        if (arg2->segments[arg2->count] != arg0) {
+            fn_80008BEC(arg2->cursors[arg2->count], 0, sizeof(arg2->cursors[0]));
         }
         if (v0->f3c != NULL) {
             a = bg_curve_eval_cursor(v0->f18, v0->f3c, slot, t);
@@ -4387,7 +4376,7 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
         arg1[2] = arg1[2] * r;
     }
     if (arg2 != 0) {
-        arg2->entries[arg2->count] = (u32)arg0;
+        arg2->segments[arg2->count] = arg0;
         if ((s32)arg2->count < 9) {
             arg2->count = arg2->count + 1;
         }
@@ -7799,19 +7788,19 @@ s32 fn_1_214C4(f32 *out, s32 start, f32 x) {
 /* fzgx:end fn_1_214C4 */
 
 /* fzgx:begin fn_1_21644 */
-void *fn_1_21644(void *arg0, f32 *arg1, void *arg2) {
+s32 fn_1_21644(void *arg0, f32 *arg1, s32 index) {
     int local;
 
     int status;
 
     local = 0;
-    status = ((int)fn_1_16BA0((void *)arg0, (void *)arg1, (intptr_t)arg2, (void *)&local, 0));
+    status = ((int)fn_1_16BA0((void *)arg0, (void *)arg1, index, (void *)&local, 0));
     if (status < 0) {
         local = 0;
-        *arg1 = fn_1_16E68((void *)arg0, (intptr_t)arg2, 0);
-        return arg2;
+        *arg1 = fn_1_16E68((void *)arg0, index, 0);
+        return index;
     }
-    return (void *)status;
+    return status;
 }
 /* fzgx:end fn_1_21644 */
 

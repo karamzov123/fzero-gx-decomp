@@ -20,7 +20,7 @@ extern char lbl_1_data_1A364[4];
 extern u8 lbl_1_data_19098[0x2F0];
 extern u8 lbl_1_data_19FC4[0x2F0];
 
-extern int fn_80008F88(int, int);
+extern int fn_80008F88(void *start, void *end);
 extern void fn_8006FDEC(void);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
@@ -80,8 +80,8 @@ s32 fn_1_47AD4(BitmapResource *arg0,s32 arg1,s32 arg2,s32 arg3) {
 #else
  if(fn_1_45730((void *)name,&info)==0) return 0;
 #endif
- if(arg1==0) *(&lbl_1_data_6CA0.unk_0+arg1*3)=__OSCurrHeap;
- handle=*(&lbl_1_data_6CA0.unk_0+arg1*3);
+ if(arg1==0) lbl_1_data_6CA0[arg1].heap=__OSCurrHeap;
+ handle=lbl_1_data_6CA0[arg1].heap;
  len=strlen(name);
  if(len>=3 && strncmp(&name[len-3],lbl_1_data_1A364,3)==0) {
   if(fn_1_458A0(&info,lbl_1_bss_3E000,0x20,0)<0) return 0;
@@ -301,13 +301,11 @@ void fn_1_48214(s32 index, s32 enabled) {
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x21f));
                 record->loaded = 0;
             } else {
-                BitmapEntry *bitmap =
-                    (BitmapEntry *)((u8 *)&lbl_1_data_6CA0 +
-                                    record->heap * 12);
+                BitmapHeap *bitmap = &lbl_1_data_6CA0[record->heap];
 
-                fn_1_46B4(bitmap->unk_0, record->images->textures,
+                fn_1_46B4(bitmap->heap, record->images->textures,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x223));
-                fn_1_46B4(bitmap->unk_0, record->images,
+                fn_1_46B4(bitmap->heap, record->images,
                           (char *)lbl_1_data_1A368, BITMAP_LINE(0x224));
                 record->loaded = 0;
                 if (enabled == 0) {
@@ -337,14 +335,8 @@ void fn_1_48214(s32 index, s32 enabled) {
     }
 }
 
-typedef struct {
-    s32 unk_0;
-    s32 unk_4;
-    s32 unk_8;
-} BitmapSlot;
-
 void fn_1_48418(int index) {
-    BitmapSlot *obj = (BitmapSlot *)&lbl_1_data_6CA0 + index;
+    BitmapHeap *obj = lbl_1_data_6CA0 + index;
     int valid;
     if (index > 2) {
         valid = 0;
@@ -354,9 +346,9 @@ void fn_1_48418(int index) {
     if (valid == 0) {
         OSPanic((const char *)lbl_1_data_1A368, BITMAP_LINE(0x248), (const char *)lbl_1_data_1A390);
     }
-    if (obj->unk_0 == -1) {
-        obj->unk_4 = (s32)fn_1_45D0(__OSCurrHeap, obj->unk_8, (const char *)lbl_1_data_1A368, BITMAP_LINE(0x250));
-        obj->unk_0 = fn_80008F88(obj->unk_4, obj->unk_4 + obj->unk_8);
+    if (obj->heap == -1) {
+        obj->start = fn_1_45D0(__OSCurrHeap, obj->size, (const char *)lbl_1_data_1A368, BITMAP_LINE(0x250));
+        obj->heap = fn_80008F88(obj->start, (u8 *)obj->start + obj->size);
     }
 }
 
@@ -364,10 +356,10 @@ void fn_1_48418(int index) {
 void fn_1_484CC(s32 index) {
     BitmapResource *texture_record;
     s16 texture_index;
-    u32 *bitmap_entry;
+    BitmapHeap *bitmap_heap;
 
-    bitmap_entry = (u32 *)((u8 *)&lbl_1_data_6CA0 + index * 12);
-    if (*(s32 *)bitmap_entry == -1) {
+    bitmap_heap = &lbl_1_data_6CA0[index];
+    if (bitmap_heap->heap == -1) {
         return;
     }
 
@@ -382,10 +374,10 @@ void fn_1_484CC(s32 index) {
         texture_record++;
     }
 
-    OSDestroyHeap(bitmap_entry[0]);
-    fn_1_46B4(__OSCurrHeap, (void *)bitmap_entry[1],
+    OSDestroyHeap(bitmap_heap->heap);
+    fn_1_46B4(__OSCurrHeap, bitmap_heap->start,
               (char *)lbl_1_data_1A368, BITMAP_LINE(0x265));
-    bitmap_entry[0] = (u32)-1;
+    bitmap_heap->heap = -1;
 }
 
 u32 fn_1_485A8(s32 index) {
