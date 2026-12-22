@@ -29,6 +29,7 @@
 #define SEL_PAL(usa, pal) (usa)
 #endif
 #include "types.h"
+#include "game/render_view.h"
 #include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "rel/sel/globals.h"
@@ -109,18 +110,7 @@ extern u8 lbl_10_bss_51B7C[0x1380];
 extern u8 lbl_10_bss_52EFC[0x2700];
 
 // lbl_10_bss_5197C: .bss size 0x200, 4 refs from sel.c
-typedef struct {
-    u8 pad_0[0x30];
-    u16 unk_30;  // 2 loads, 0 stores
-    u16 unk_32;  // 2 loads, 0 stores
-    u32 unk_34;  // 2 loads, 0 stores
-    u8 pad_38[0xC];
-    f32 unk_44;  // 0 loads, 4 stores
-    u8 pad_48[0x18];
-    u32 unk_60;  // 2 loads, 0 stores
-    u8 pad_64[0x19C];
-} Obj_10_bss_5197C;
-extern Obj_10_bss_5197C lbl_10_bss_5197C;
+extern RenderView lbl_10_bss_5197C[4];
 
 // lbl_10_data_454: .data size 0x2, 3 refs from sel.c
 extern s16 lbl_10_data_454;
@@ -136,12 +126,7 @@ typedef struct {
 extern Obj_10_bss_49390 lbl_10_bss_49390;
 
 // lbl_10_bss_517EC: .bss size 0x190, 3 refs from sel.c
-typedef struct {
-    u8 pad_0[0x44];
-    f32 unk_44;  // 0 loads, 2 stores
-    u8 pad_48[0x148];
-} Obj_10_bss_517EC;
-extern Obj_10_bss_517EC lbl_10_bss_517EC;
+extern RenderView lbl_10_bss_517EC[4];
 
 // lbl_10_data_2B4: .data size 0x1A0, 3 refs from sel.c
 extern u8 lbl_10_data_2B4[0x1A0];
@@ -299,17 +284,6 @@ typedef struct {
     f64 unk_0;
 } Sig_fn_1_B7F58_Result;
 /* fn_10_D5D4 */
-typedef struct {
-    u8 pad_0[0x30];
-    u16 unk_30;
-    u16 unk_32;
-    u32 unk_34;
-    u8 pad_38[0xC];
-    f32 unk_44;
-    u8 pad_48[0x18];
-    u32 unk_60;
-    u8 pad_64[0x19C];
-} SelView;
 /* fn_10_D5D4 */
 struct Arg0 {
     u32 unk_0;
@@ -444,14 +418,6 @@ typedef struct SelVec {
     f32 x, y, z;
 } SelVec;
 /* fn_10_12C14 */
-typedef struct SelSprite {
-    u8 pad_0[0x30];
-    u16 width;
-    u16 height;
-    u32 image;
-    u8 pad_38[0x28];
-    u32 format;
-} SelSprite;
 /* fn_10_13128 */
 typedef struct {
     f32 x;
@@ -545,7 +511,6 @@ typedef struct {
 } fn_10_18A50_Pad;
 /* fn_10_18C54 */
 /* fn_10_18DD0 */
-typedef struct Sig_fn_1_8CED0_Fn8CED0Window Sig_fn_1_8CED0_Fn8CED0Window;
 /* fn_10_18DD0 */
 typedef struct SelParam {
     s16 id;
@@ -580,16 +545,6 @@ typedef struct {
     u8 pad_66[2];
 } SelCarDesc;
 /* fn_10_1973C */
-typedef struct {
-    u8 pad_0[0x30];
-    u16 unk_30;
-    u16 unk_32;
-    u32 unk_34;
-    u8 pad_38[0xc];
-    f32 unk_44;
-    u8 pad_48[0x18];
-    u32 unk_60;
-} Obj_5197C;
 /* fn_10_19C90 */
 typedef struct {
     s16 unk_0;
@@ -732,7 +687,7 @@ struct fn_10_1D314_Arg0 {
 };
 extern f32 lbl_8006D188(s32);
 extern s16 fn_10_91E8(void);
-extern u32 lbl_10_bss_51788[25];
+extern RenderView lbl_10_bss_51788[1];
 extern s32 lbl_1_bss_7180C;
 extern s16 lbl_1_bss_8CA26;
 #include "game/mode.h"
@@ -832,8 +787,7 @@ extern void fn_10_139E4(void);
 extern void fn_1_508C4(FontDrawPacket *, f32, f32);
 extern u8 lbl_1_bss_8CA28;
 extern s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1);
-extern void fn_1_8D1C8(void *, void *, void *);
-extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, uintptr_t);
+extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern u32 fn_1_53C9C(uintptr_t, uintptr_t, f32, f32, f32, f32, f32);
@@ -846,7 +800,6 @@ extern s32 fn_10_19924(s16 *id);
 extern s16 fn_1_12C7B8(s16 arg);
 extern void fn_1_51914(void *);
 extern void fn_1_51990(void *obj);
-extern void fn_1_8CED0(void *, u16, u16);
 extern s32 fn_10_19C90(s16 *id);
 extern f32 fn_1_520F8(s32 value);
 extern f32 fn_1_521B8(s32 value);
@@ -942,7 +895,6 @@ extern u16 fn_1_A5D88(void);
 extern void fn_1_13E080(u32, u32, u32, u32);
 extern void fn_1_52250(const FontDrawPacket *, FontVertex *);
 extern u16 fn_1_A5D9C(void);
-extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 extern void fn_1_131B90(void);
 extern void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_1_131C08(void);
@@ -3266,7 +3218,7 @@ void fn_10_12C14(void) {
     } else {
         pos.y -= 2.0f;
     }
-    fn_1_8D1C8(&(*((SelSprite *)&lbl_10_bss_51788)), fn_10_13128, &pos);
+    fn_1_8D1C8(lbl_10_bss_51788, (RenderViewCallback)fn_10_13128, &pos);
     packet = lbl_1_rodata_26F8;
     if ((state->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
         offset = fn_1_B7F58( (Sig_fn_1_B7F58_Result *)(u32 *)(result)) == 1 ? 0.0f : 6.0f;
@@ -3284,8 +3236,8 @@ void fn_10_12C14(void) {
         packet.scale_y *= 2.0f;
     }
     packet.flags = 10;
-    fn_1_4FC50(&packet, ((SelSprite *)&lbl_10_bss_51788)->image, ((SelSprite *)&lbl_10_bss_51788)->width, ((SelSprite *)&lbl_10_bss_51788)->height,
-               ((SelSprite *)&lbl_10_bss_51788)->format);
+    fn_1_4FC50(&packet, lbl_10_bss_51788[0].format, lbl_10_bss_51788[0].texture_width, lbl_10_bss_51788[0].texture_height,
+               lbl_10_bss_51788[0].image);
 }
 /* fzgx:end fn_10_12C14 */
 
@@ -5331,11 +5283,11 @@ void fn_10_18DD0(void) {
         desc.scale_y *= 2.0f;
     }
 
-    fn_1_8CED0( (void *)((Sig_fn_1_8CED0_Fn8CED0Window *)&lbl_10_bss_517EC), fn_1_A5D88() >> 1, fn_1_A5D9C() >> 1);
-    lbl_10_bss_517EC.unk_44 = 55.0f;
+    fn_1_8CED0( lbl_10_bss_517EC, fn_1_A5D88() >> 1, fn_1_A5D9C() >> 1);
+    lbl_10_bss_517EC[0].fov_y = 55.0f;
     fn_10_0(&col, &row, lbl_1_bss_8B3A0.players[param.id].car, 0);
     param.bits[param.id] = !!(lbl_10_bss_1C[row][col].unk_4 & 0x80000000);
-    fn_1_8D3F8(&lbl_10_bss_517EC, &desc, fn_1_131C08, &param);
+    fn_1_8D3F8(lbl_10_bss_517EC, &desc, (RenderViewCallback)fn_1_131C08, &param);
 }
 /* fzgx:end fn_10_18DD0 */
 
@@ -5371,11 +5323,11 @@ void fn_10_19040(void) {
         init.scale_y *= 2.0f;
     }
     init.scale_x *= (init.scale_y *= 0.627451f);
-    fn_1_8CED0(&lbl_10_bss_517EC, 640, 400);
-    lbl_10_bss_517EC.unk_44 = 30.0f;
+    fn_1_8CED0(lbl_10_bss_517EC, 640, 400);
+    lbl_10_bss_517EC[0].fov_y = 30.0f;
     fn_10_0(&a, &b, kind, 0);
     desc.flags[desc.idx] = (lbl_10_bss_1C[b][a].unk_4 & 0x80000000) != 0;
-    fn_1_8D3F8(&lbl_10_bss_517EC, &init, fn_1_131C08, &desc);
+    fn_1_8D3F8(lbl_10_bss_517EC, &init, (RenderViewCallback)fn_1_131C08, &desc);
 }
 /* fzgx:end fn_10_19040 */
 
@@ -5416,7 +5368,7 @@ void fn_10_19308(void) {
     s32 flag;
     s32 w;
     s8 kind;
-    SelView *view;
+    RenderView *view;
 
     if (lbl_1_bss_8B3A0.flags & 0x100) {
         player = (s16)lbl_1_bss_8B3A0.port;
@@ -5461,17 +5413,17 @@ void fn_10_19308(void) {
         pkt3.unk_54 = (f32)(kind == 4);
         pkt3.flags = 0x0400000A;
         pkt3.vertex_callback = fn_10_12E34;
-        view = &(*((SelView *)&lbl_10_bss_5197C));
+        view = lbl_10_bss_5197C;
         if (kind == 4) {
-            fn_1_8CED0( (void *)(SelView *)(view), 0x70, 0x70);
-            view->unk_44 = 30.0f;
-            fn_1_8D1C8(view, fn_10_19924, &sel);
+            fn_1_8CED0( view, 0x70, 0x70);
+            view->fov_y = 30.0f;
+            fn_1_8D1C8(view, (RenderViewCallback)fn_10_19924, &sel);
         }
         if (lbl_1_bss_8CA28) {
             pkt3.scale_x *= 2.0f;
             pkt3.scale_y *= 2.0f;
         }
-        fn_1_4FC50(&pkt3, view->unk_34, view->unk_30, view->unk_32, view->unk_60);
+        fn_1_4FC50(&pkt3, view->format, view->texture_width, view->texture_height, view->image);
     }
 }
 #undef SEL_LABEL_X
@@ -5482,7 +5434,7 @@ void fn_10_19308(void) {
 
 void fn_10_1973C(void) {
     s8 *tab;
-    Obj_5197C *p;
+    RenderView *p;
     s16 idx;
     FontDrawPacket car;
     FontDrawPacket pkt;
@@ -5504,11 +5456,11 @@ void fn_10_1973C(void) {
     car.alpha = 0.7f;
     fn_1_51990(&car);
 
-    p = &(*(Obj_5197C *)&lbl_10_bss_5197C);
+    p = lbl_10_bss_5197C;
     if (tab[idx * 0x14] == 4) {
         fn_1_8CED0(p, fn_1_48690(pkt.image), fn_1_486C4(pkt.image));
-        p->unk_44 = 30.0f;
-        fn_1_8D1C8(p, (cb_t)fn_10_19C90, (void *)&idx);
+        p->fov_y = 30.0f;
+        fn_1_8D1C8(p, (RenderViewCallback)fn_10_19C90, (void *)&idx);
     }
 
     if (lbl_1_bss_8CA28) {
@@ -5516,7 +5468,7 @@ void fn_10_1973C(void) {
         car.scale_y *= 2.0f;
     }
 
-    fn_1_4FC50(&car, p->unk_34, p->unk_30, p->unk_32, p->unk_60);
+    fn_1_4FC50(&car, p->format, p->texture_width, p->texture_height, p->image);
 }
 /* fzgx:end fn_10_1973C */
 
@@ -5748,8 +5700,6 @@ static inline s16 fn_10_1A458_kind(s16 id) {
     return t;
 }
 
-typedef struct { u8 pad_0[0x44]; f32 unk_44; u8 pad_48[0x1C]; } fn_10_1A458_View;
-
 void fn_10_1A458(void) {
     s16 i;
     s16 a;
@@ -5802,9 +5752,9 @@ void fn_10_1A458(void) {
                     pkt2.scale_x *= 2.0f;
                     pkt2.scale_y *= 2.0f;
                 }
-                fn_1_8CED0(&((fn_10_1A458_View *)&lbl_10_bss_5197C)[n], 0x91, 0x72);
-                ((fn_10_1A458_View *)&lbl_10_bss_5197C)[n].unk_44 = 30.0f;
-                fn_1_8D3F8(&((fn_10_1A458_View *)&lbl_10_bss_5197C)[n], &pkt2, fn_10_1A760, &j);
+                fn_1_8CED0(&lbl_10_bss_5197C[n], 0x91, 0x72);
+                lbl_10_bss_5197C[n].fov_y = 30.0f;
+                fn_1_8D3F8(&lbl_10_bss_5197C[n], &pkt2, (RenderViewCallback)fn_10_1A760, &j);
                 n++;
             }
         }
@@ -5989,7 +5939,7 @@ void SelMagCardDataDisp(void) {
     config.a48 = 0.0f;
     config.a4c = 0.0f;
     config.flag = (u8)bg_lig_const_zero_f();
-    fn_1_8D3F8(&lbl_10_bss_517EC, &desc, fn_1_131C08, &config);
+    fn_1_8D3F8(lbl_10_bss_517EC, &desc, (RenderViewCallback)fn_1_131C08, &config);
     desc = lbl_1_rodata_26F8;
     desc.x = 442.0f;
     desc.y = 200.0f;
@@ -6005,9 +5955,9 @@ void SelMagCardDataDisp(void) {
     config.a44 = 0.0f;
     config.a48 = 0.5f;
     config.a4c = 0.0f;
-    fn_1_8CED0(&lbl_10_bss_5197C, 640, 396);
-    lbl_10_bss_5197C.unk_44 = 30.0f;
-    fn_1_8D3F8(&lbl_10_bss_5197C, &desc, fn_1_131B90, &config);
+    fn_1_8CED0(lbl_10_bss_5197C, 640, 396);
+    lbl_10_bss_5197C[0].fov_y = 30.0f;
+    fn_1_8D3F8(lbl_10_bss_5197C, &desc, (RenderViewCallback)fn_1_131B90, &config);
     fn_1_134AD4();
     fn_1_13DA0C();
     fn_1_13DC54();

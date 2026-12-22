@@ -14,6 +14,7 @@
 #include "rel/main_rel/machine_display.h"
 #include "rel/main_rel/car_name.h"
 #include "types.h"
+#include "game/render_view.h"
 #include "game/vec3.h"
 #include "version.h"
 #include "rel/main_rel/sprite_color.h"
@@ -41,40 +42,6 @@ typedef struct Sig_fn_8006F038_Vec3 {
 } Sig_fn_8006F038_Vec3;
 
 
-typedef struct fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car {
-    f32 field_00;
-    f32 field_04;
-    f32 field_08;
-    f32 field_0c;
-    f32 field_10;
-    f32 field_14;
-    f32 field_18;
-    f32 field_1c;
-    f32 field_20;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40[4];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car;
 
 struct fn_1_13ABA8_lbl_1_rodata_8C14 {
     u32 unk_0; u32 unk_4; u32 unk_8; u32 unk_C; u32 unk_10; u32 unk_14;
@@ -103,7 +70,7 @@ struct S16 {
 typedef struct {
     u16 unk_00;
     u8 unk_02[0x1E];
-    u32 unk_20;
+    RenderView *unk_20;
     u8 unk_24[0x14];
     f32 unk_38;
     f32 unk_3C;
@@ -162,8 +129,6 @@ extern void bg_lig_map_index(u8 arg0, u8 *arg1, s8 *arg2);
 extern void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index);
 extern s32 lbl_1_bss_8E3D0[];
 extern int bg_lig_const_zero_f(void);
-extern void fn_1_8CED0(void* arg0, int arg1, int arg2);
-extern void fn_1_8D3F8(void* arg0, void* arg1, void* arg2, void* arg3);
 #if VERSION == VERSION_PAL
 #endif
 #if VERSION == VERSION_PAL
@@ -400,7 +365,7 @@ typedef struct Sig_fn_1_FCFA4_CasObj {
 } Sig_fn_1_FCFA4_CasObj;
 typedef struct {
     u8 pad0[0x20];
-    void *unk_20;
+    RenderView *unk_20;
     u8 pad24[0x14];
     f32 unk_38;
     f32 unk_3C;
@@ -416,7 +381,7 @@ typedef struct {
     u8 pad_0[0x18];
     f32 unk_18;
     f32 unk_1C;
-    void *unk_20;
+    RenderView *unk_20;
     u8 pad_24[0x14];
     f32 unk_38;
     f32 unk_3C;
@@ -430,14 +395,10 @@ typedef struct {
     void *unk_80;
 } StaticDispObj;
 
-typedef struct {
-    u8 pad_0[0x44];
-    f32 unk_44;
-} Fn139F18Child;
 
 typedef struct {
     u8 pad_0[0x24];
-    Fn139F18Child* unk_24;
+    RenderView *unk_24;
     u8 pad_28[0x10];
     f32 unk_38;
     f32 unk_3c;
@@ -450,7 +411,7 @@ typedef struct {
 typedef struct fn_1_13A21C_Obj {
     s16 player;
     u8 pad_2[0x1E];
-    u8 *icons;
+    RenderView *icons;
     u8 pad_24[0x14];
     f32 unk_38;
     f32 unk_3C;
@@ -463,7 +424,7 @@ typedef struct fn_1_13A21C_Obj {
 struct fn_1_13A460_Arg0 {
     u16 unk_0;
     u8 pad_2[0x22];
-    u32 unk_24;
+    RenderView *unk_24;
     u8 pad_28[0x10];
     f32 unk_38;
     f32 unk_3C;
@@ -473,7 +434,7 @@ struct fn_1_13A460_Arg0 {
     f32 unk_4C;
 };
 
-struct Arg { s16 index; u8 pad_2[0x22]; u8 *unk_24; u8 pad_28[0x10]; f32 f[6]; };
+struct Arg { s16 index; u8 pad_2[0x22]; RenderView *unk_24; u8 pad_28[0x10]; f32 f[6]; };
 
 void fn_1_1332FC(s32 left, s32 top, u8 page);
 
@@ -3911,7 +3872,6 @@ void fn_1_139AEC(Arg0Struct *arg0) {
 
     i = 0;
     var_r29 = 1;
-    var_r31 = 0x64;
     for (; i < 4; i++) {
         if (!(u8)bg_lig_const_one_b((u8)i)) {
             continue;
@@ -3921,11 +3881,10 @@ void fn_1_139AEC(Arg0Struct *arg0) {
         }
 
         sp8.x = (var_r29 - 1) * 87 + 66;
-        fn_1_8CED0((u8 *)arg0->unk_20 + var_r31, 140, 100);
-        *(f32 *)((u8 *)arg0->unk_20 + var_r31 + 0x44) = 3.0e1f;
+        fn_1_8CED0(&arg0->unk_20[var_r29], 140, 100);
+        arg0->unk_20[var_r29].fov_y = 3.0e1f;
         arg0->unk_64 = i;
-        fn_1_8D3F8((u8 *)arg0->unk_20 + var_r31, &sp8, fn_1_131C08, arg0);
-        var_r31 += 100;
+        fn_1_8D3F8(&arg0->unk_20[var_r29], &sp8, (RenderViewCallback)fn_1_131C08, arg0);
         var_r29++;
     }
 }
@@ -3964,11 +3923,11 @@ void fn_1_139D60(StaticDispObj *self) {
 
     self->unk_64 = (u8)bg_lig_const_zero_f();
     fn_1_8CED0(self->unk_20, 0x230, 0x190);
-    ((f32 *)self->unk_20)[0x44 / 4] = 3.0e1f;
+    self->unk_20->fov_y = 3.0e1f;
     if ((lbl_1_bss_8B3A0.flags & 0x40000000) != 0) {
         self->unk_64 = (u8)bg_lig_const_zero_f();
     }
-    fn_1_8D3F8(self->unk_20, &packet, fn_1_131C08, self);
+    fn_1_8D3F8(self->unk_20, &packet, (RenderViewCallback)fn_1_131C08, self);
 }
 
 
@@ -3994,86 +3953,18 @@ void fn_1_139F18(Fn139F18Obj* self) {
     }
 
     fn_1_8CED0(self->unk_24, 0x280, 0x18c);
-    self->unk_24->unk_44 = 3.0e1f;
-    fn_1_8D3F8(self->unk_24, &local, fn_1_131B90, self);
+    self->unk_24->fov_y = 3.0e1f;
+    fn_1_8D3F8(self->unk_24, &local, (RenderViewCallback)fn_1_131B90, self);
 }
 
 
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    u16 unk_28;
-    u16 unk_2A;
-    u16 unk_2C;
-    u16 unk_2E;
-    u16 unk_30;
-    u16 unk_32;
-    u32 unk_34;
-    u8 unk_38;
-    u8 unk_39;
-    u8 unk_3A;
-    u8 unk_3B;
-    u32 unk_3C;
-    u8 unk_40[4];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    u16 unk_54;
-    u16 unk_56;
-    u32 unk_58;
-    u8 unk_5C[4];
-} fn_1_13A038_Sig_fn_1_8CED0_Fn1_8CED0State;
 
-typedef struct {
-    f32 field_00;
-    f32 field_04;
-    f32 field_08;
-    f32 field_0c;
-    f32 field_10;
-    f32 field_14;
-    f32 field_18;
-    f32 field_1c;
-    f32 field_20;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40[4];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_13A038_Sig_fn_1_8D3F8_Fn1_8D3F8Car;
 
 
 void fn_1_13A038(Car *car)
 {
     FontDrawPacket v;
-    s32 x;
-    u32 off;
+    s32 row; /* views used so far */
     s32 i;
 
     car->unk_38 = 0.0f;
@@ -4083,8 +3974,7 @@ void fn_1_13A038(Car *car)
     car->unk_4C = 0.0f;
 
     i = 0;
-    x = 140;
-    off = 0;
+    row = 0;
 
     for (; i < 4; i++) {
         s16 kind = lbl_1_bss_8B3A0.players[i].car;
@@ -4103,7 +3993,7 @@ void fn_1_13A038(Car *car)
 
         v = lbl_1_rodata_26F8;
         v.x = 312.0f;
-        v.y = x;
+        v.y = 140 + row * 201;
         v.z = 161.0f;
         v.flags = 10;
 
@@ -4115,12 +4005,11 @@ void fn_1_13A038(Car *car)
         v.scale_x *= 1.1822916f;
         v.scale_y *= 1.1822916f;
 
-        fn_1_8CED0((fn_1_13A038_Sig_fn_1_8CED0_Fn1_8CED0State *)(car->unk_20 + off), 0x1A0, 0xC0);
-        *(f32 *)(car->unk_20 + off + 0x44) = 3.0e1f;
-        fn_1_8D3F8((fn_1_13A038_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)(car->unk_20 + off), &v, fn_1_131C08, car);
+        fn_1_8CED0(&car->unk_20[row], 0x1A0, 0xC0);
+        car->unk_20[row].fov_y = 3.0e1f;
+        fn_1_8D3F8(&car->unk_20[row], &v, (RenderViewCallback)fn_1_131C08, car);
 
-        x += 201;
-        off += 100;
+        row++;
     }
 }
 
@@ -4164,10 +4053,10 @@ void fn_1_13A21C(fn_1_13A21C_Obj *obj) {
         }
         packet.scale_x *= 1.1f;
         packet.scale_y *= 1.1f;
-        fn_1_8CED0(obj->icons + offset, 0xA0, 0x78);
-        *(f32 *)(obj->icons + offset + 0x44) = 30.0f;
-        fn_1_8D3F8(obj->icons + offset, &packet, fn_1_131C08, obj);
-        offset += 0x64;
+        fn_1_8CED0(&obj->icons[offset], 0xA0, 0x78);
+        obj->icons[offset].fov_y = 30.0f;
+        fn_1_8D3F8(&obj->icons[offset], &packet, (RenderViewCallback)fn_1_131C08, obj);
+        offset++;
     }
 }
 
@@ -4202,9 +4091,9 @@ void fn_1_13A460(struct fn_1_13A460_Arg0 *arg0) {
             if (v == 0x21) {
                 loc.y -= 16.0f;
             }
-            fn_1_8CED0(&((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)arg0->unk_24)[row], 0x1A0, 0xC0);
-            ((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)arg0->unk_24)[row].field_44 = 30.0f;
-            fn_1_8D3F8(&((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)arg0->unk_24)[row], &loc, (void *)fn_1_131B90, arg0);
+            fn_1_8CED0(&arg0->unk_24[row], 0x1A0, 0xC0);
+            arg0->unk_24[row].fov_y = 30.0f;
+            fn_1_8D3F8(&arg0->unk_24[row], &loc, (RenderViewCallback)fn_1_131B90, arg0);
             row++;
         }
     }
@@ -4257,10 +4146,10 @@ loc.scale_y *= 2.0f;
 }
 loc.scale_x *= 1.0857143f;
 loc.scale_y *= 1.0857143f;
-fn_1_8CED0(arg0->unk_24 + off, 0xa0, 0x8c);
-*(f32 *)(arg0->unk_24 + off + 0x44) = 3.0e1f;
-fn_1_8D3F8(arg0->unk_24 + off, &loc, fn_1_131B90, arg0);
-off += 100;
+fn_1_8CED0(&arg0->unk_24[off], 0xa0, 0x8c);
+arg0->unk_24[off].fov_y = 3.0e1f;
+fn_1_8D3F8(&arg0->unk_24[off], &loc, (RenderViewCallback)fn_1_131B90, arg0);
+off++;
 }
 }
 }

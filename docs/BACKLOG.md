@@ -33,8 +33,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 799 integer-to-pointer casts,
-    308 pointer-to-integer casts, 440 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 762 integer-to-pointer casts,
+    306 pointer-to-integer casts, 440 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
     real size of the item: the `ptr_to_int` pattern (**53**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
@@ -42,10 +42,12 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     memory-card request, task manager and AXFX effects now have one shared type each (`game/race_state.h`,
     `game/memcard_request.h`, `rel/main_rel/task_types.h`, `dolphin/axfx.h`) instead of private views and fixed-size
     copies. Screen effects,
-    bitmap heaps, accessory entries, track queries, the curve cache and memory-card file entries followed. Left: 16 fields
-    (68 before). Only three hold addresses: the capture view's image (`Fn1_8D0A4State`, private copies in seven files), the
-    object embedded at `Obj_1_data_2A7E0_At3C.unk_BD8`, and one in `sfd_mpv.c`; the others are numbers, flags or CPU
-    contexts. Also 17 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
+    bitmap heaps, accessory entries, track queries, the curve cache and memory-card file entries followed, then the
+    menus' off-screen views (`RenderView`, `game/render_view.h`), and the spot lights, sun flares and depth read-back
+    requests (`game/spot_light.h`) with one work structure per course that embeds them (`game/main_rel/course_work.h`).
+    Left: 14 fields (68 before). Only one holds an address (`unk_70` of the video work in `sfd_mpv.c`, which still has
+    private copies of `SfdHandle` and its frame work); the others are numbers, flags or CPU contexts.
+    Also 16 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
   - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the
     matrix library, string compares, CPU skinning, display-list writers, THP colour conversion, chorus and the reverbs.
     It was compared with an interpreter running the assembly text (`reverb_hi_4ch.c`, PAL only, was not; it has the same body as
@@ -146,7 +148,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   mission values `lbl_1_bss_84` (`hud_source.h`), the fog channels `lbl_1_bss_6D620` (`fog_channel.h`), the card file
   table `lbl_1_bss_77380` (`card_file.h`), the fixed camera `lbl_1_bss_7ADE8` (`bg_for_camera.h`) and the course light
   tables `lbl_1_data_2A8D8`/`2A92C` (`LightPair` in `light.h`). sel.c's `lbl_1_bss_8B5F4` stays volatile: without it
-  `_prolog` and `fn_10_5230` differ. The mode modules' conflicts are gone too (`customize_view.h`, `sofdec/mpv_tables.h`,
+  `_prolog` and `fn_10_5230` differ. The mode modules' conflicts are gone too (`render_view.h`, `sofdec/mpv_tables.h`,
   `trk_state.h`). `decl_census.py` now lists only `lbl_1_bss_8B5F4` (`lbl_3_bss_6DE20` is unified as `u8[0xFD40]`; `toolkit_b.c` indexes it by `0xA20` stride, preserving the `0x20`-byte tail). Offset views, by `views_census.py`: driver.c's default
   poses (`DriverPose` in `driver_pose.h`, 44 entries) and the effects (`EffectObject` in `effect.h`: every
   handler in effect.c, its two arrays, and 19 spawn records in effect_car.c). All callers of `fn_1_58E3C` now use

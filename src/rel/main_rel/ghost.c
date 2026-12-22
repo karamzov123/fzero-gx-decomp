@@ -552,7 +552,6 @@ void fn_1_EFA18(void);
 void fn_1_EFA4C(void);
 void fn_1_EFA88(void);
 void fn_1_F0164(void);
-extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 /* @@DATA@@ */
 Obj_1_bss_7E9E8 lbl_1_bss_7E9E8;

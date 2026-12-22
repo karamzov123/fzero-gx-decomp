@@ -11,6 +11,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "game/main_rel/course_work.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "mathutil.h"
@@ -19,17 +20,18 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
+void fn_1_D9224(CourseFlag *state, void *model);
+void fn_1_D9D8C(CourseFlag *state, void *model, s32 index);
+void fn_1_DA3A0(CourseFlag *flag);
+void fn_1_DA6A8(CourseFlag *flag, void *model);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
 extern void *fn_1_9D260();
 extern void fn_1_72648(void);
-extern void fn_1_103090(void *);
-extern void fn_1_1030A4(void *);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
 extern void ord_tbl_insert_node(void *, void *);
-extern void fn_1_103264(void *, void *);
 
 #include "rel/main_rel/bg_lig.h"
 
@@ -45,13 +47,9 @@ extern void fn_1_D83E4(struct LigLightObj *obj, u32 index);
 struct LigSeg;
 extern void fn_1_D7A10(struct LigSeg *obj);
 
-extern void fn_1_D9224();
-extern void fn_1_D9D8C();
-extern void fn_1_DA3A0(void *state);
 extern void fn_1_E87FC(void);
 #include "game/game_main.h"
 extern void fn_1_4404(void);
-extern void fn_1_DA6A8(void *, uintptr_t);
 extern void fn_1_446C(void);
 extern void fn_1_76BF8(void);
 
@@ -72,11 +70,7 @@ extern void fn_1_77B80(uintptr_t);
 extern void fn_1_76BF8(void);
 
 extern void fn_1_4404(void);
-extern void fn_1_DA6A8(void *, uintptr_t);
-extern void fn_1_D9224();
 extern void fn_1_446C(void);
-extern void fn_1_D9D8C();
-extern void fn_1_DA3A0(void *state);
 void fn_1_D7274(void) {
     Obj_1_data_2A7E0_At3C *obj;
     s32 i;
@@ -97,37 +91,37 @@ void fn_1_D7274(void) {
         fn_1_72648();
     }
 
-    fn_1_D8CA8((fn_1_D8CA8_LigObject *)obj);
+    fn_1_D8CA8((BgSanWork *)obj);
     fn_1_4404();
 
-    if (lbl_1_bss_7AD78[0].unk_14 != 0) {
-        fn_1_DA6A8(&lbl_1_bss_7AD78[0], (uintptr_t)obj->unk_1C58);
-        fn_80008BEC(&lbl_1_bss_7AD78[0], 0, 0x20);
+    if (lbl_1_bss_7AD78[0].nodes != NULL) {
+        fn_1_DA6A8(&lbl_1_bss_7AD78[0], ((BgSanWork *)obj)->unk_1C58);
+        fn_80008BEC(&lbl_1_bss_7AD78[0], 0, sizeof(CourseFlag));
     }
 
-    if (lbl_1_bss_7AD78[1].unk_14 != 0) {
-        fn_1_DA6A8(&lbl_1_bss_7AD78[1], (uintptr_t)obj->unk_1C5C);
-        fn_80008BEC(&lbl_1_bss_7AD78[1], 0, 0x20);
+    if (lbl_1_bss_7AD78[1].nodes != NULL) {
+        fn_1_DA6A8(&lbl_1_bss_7AD78[1], ((BgSanWork *)obj)->unk_1C5C);
+        fn_80008BEC(&lbl_1_bss_7AD78[1], 0, sizeof(CourseFlag));
     }
 
-    if (obj->unk_1C58 != 0) {
-        fn_80008BEC(&lbl_1_bss_7AD78[0], 0, 0x20);
-        fn_1_D9224(&lbl_1_bss_7AD78[0], obj->unk_1C58);
+    if (((BgSanWork *)obj)->unk_1C58 != 0) {
+        fn_80008BEC(&lbl_1_bss_7AD78[0], 0, sizeof(CourseFlag));
+        fn_1_D9224(&lbl_1_bss_7AD78[0], ((BgSanWork *)obj)->unk_1C58);
     }
 
-    if (obj->unk_1C5C) {
-        fn_80008BEC(&lbl_1_bss_7AD78[1], 0, 0x20);
-        fn_1_D9224(&lbl_1_bss_7AD78[1], obj->unk_1C5C);
+    if (((BgSanWork *)obj)->unk_1C5C) {
+        fn_80008BEC(&lbl_1_bss_7AD78[1], 0, sizeof(CourseFlag));
+        fn_1_D9224(&lbl_1_bss_7AD78[1], ((BgSanWork *)obj)->unk_1C5C);
     }
 
     fn_1_446C();
     for (i = 0; i < 0x78; i++) {
-        if (obj->unk_1C58 != 0) {
-            fn_1_D9D8C(&lbl_1_bss_7AD78[0], obj->unk_1C58, 0);
+        if (((BgSanWork *)obj)->unk_1C58 != 0) {
+            fn_1_D9D8C(&lbl_1_bss_7AD78[0], ((BgSanWork *)obj)->unk_1C58, 0);
             fn_1_DA3A0(&lbl_1_bss_7AD78[0]);
         }
-        if (obj->unk_1C5C != 0) {
-            fn_1_D9D8C(&lbl_1_bss_7AD78[1], obj->unk_1C5C, 1);
+        if (((BgSanWork *)obj)->unk_1C5C != 0) {
+            fn_1_D9D8C(&lbl_1_bss_7AD78[1], ((BgSanWork *)obj)->unk_1C5C, 1);
             fn_1_DA3A0(&lbl_1_bss_7AD78[1]);
         }
     }
@@ -160,7 +154,7 @@ void fn_1_D744C(void) {
 
 // Initializes background-light data and installs the completion callback.
 void fn_1_D74C4(void) {
-    Obj_1_bss_7AD78 *tmp;
+    CourseFlag *tmp;
     Obj_1_data_2A7E0_At3C *obj;
     Obj_1_data_2A7E0_At3C *arg;
     s32 count;
@@ -177,50 +171,45 @@ void fn_1_D74C4(void) {
     }
 
     fn_1_D7A10((struct LigSeg *)obj);
-    fn_1_D8D58((fn_1_D8D58_LigObject *)obj, arg);
-    if (obj->unk_1C58 != 0) {
-        fn_1_D9D8C(&lbl_1_bss_7AD78[0], obj->unk_1C58, 0);
+    fn_1_D8D58((BgSanWork *)obj, arg);
+    if (((BgSanWork *)obj)->unk_1C58 != 0) {
+        fn_1_D9D8C(&lbl_1_bss_7AD78[0], ((BgSanWork *)obj)->unk_1C58, 0);
         fn_1_DA3A0(&lbl_1_bss_7AD78[0]);
     }
-    if (obj->unk_1C5C != 0) {
+    if (((BgSanWork *)obj)->unk_1C5C != 0) {
         tmp = &lbl_1_bss_7AD78[1];
-        fn_1_D9D8C(tmp, obj->unk_1C5C, 1);
+        fn_1_D9D8C(tmp, ((BgSanWork *)obj)->unk_1C5C, 1);
         fn_1_DA3A0(tmp);
     }
     lbl_1_data_2A7E0.unk_2C[0] = (void *)fn_1_E87FC;
 }
 
-typedef struct Fn1D75CCObj {
-    u8 pad_0000[0x1C58];
-    u32 unk_1C58;
-    u32 unk_1C5C;
-} Fn1D75CCObj;
 
 void fn_1_D75CC(void) {
-    u32 *temp_r31;
-    Fn1D75CCObj *temp_r30;
-    u32 temp_r4;
-    u32 temp_r4_2;
+    CourseFlag *temp_r31;
+    BgSanWork *temp_r30;
+    void *temp_r4;
+    void *temp_r4_2;
 
-    temp_r30 = (Fn1D75CCObj *)lbl_1_data_2A7E0.unk_3C;
+    temp_r30 = (BgSanWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_4404();
     temp_r4 = temp_r30->unk_1C58;
-    if (temp_r4 != 0) {
+    if (temp_r4 != NULL) {
         fn_1_DA6A8(&lbl_1_bss_7AD78[0], temp_r4);
-        fn_80008BEC(&lbl_1_bss_7AD78[0], 0, 0x20U);
-        temp_r30->unk_1C58 = 0U;
+        fn_80008BEC(&lbl_1_bss_7AD78[0], 0, sizeof(CourseFlag));
+        temp_r30->unk_1C58 = NULL;
     }
     temp_r4_2 = temp_r30->unk_1C5C;
-    if (temp_r4_2 != 0) {
-        temp_r31 = (u32 *)&lbl_1_bss_7AD78[1];
+    if (temp_r4_2 != NULL) {
+        temp_r31 = &lbl_1_bss_7AD78[1];
         fn_1_DA6A8(temp_r31, temp_r4_2);
-        fn_80008BEC(temp_r31, 0, 0x20U);
-        temp_r30->unk_1C5C = 0U;
+        fn_80008BEC(temp_r31, 0, sizeof(CourseFlag));
+        temp_r30->unk_1C5C = NULL;
     }
     fn_1_446C();
     fn_1_76BF8();
     fn_1_72648();
-    fn_1_D8D08((LigContainer *)temp_r30);
+    fn_1_D8D08((BgSanWork *)temp_r30);
 }
 
 void fn_1_D7688(void) {
@@ -228,7 +217,7 @@ void fn_1_D7688(void) {
     void *value = fn_1_9D260(&lbl_1_data_2A7E0);
     fn_1_D8784((fn_1_D8784_LigObject *)obj);
     fn_1_D7B7C((struct LigDrawEntry *)obj);
-    fn_1_D8EEC((LigContainer *)obj, value);
+    fn_1_D8EEC((BgSanWork *)obj, value);
     fn_1_9AD88();
 }
 
@@ -607,7 +596,6 @@ void fn_1_D8388(void *obj, s32 unused) {
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_lig.h"
 
-extern void fn_1_1030D4(fn_1_D8D58_LigEntry *entry, void *arg);
 
 
 
@@ -886,26 +874,26 @@ void fn_1_D8878(LigSource *src) {
     bg_draw_quad(&packet);
 }
 
-void fn_1_D8CA8(fn_1_D8CA8_LigObject *obj) {
-    s32 count = obj->count;
-    fn_1_D8CA8_LigEntry *entry = obj->entries;
+void fn_1_D8CA8(BgSanWork *work) {
+    s32 count = work->spots.count;
+    SpotLight *light = work->spots.lights;
 
     while (count > 0) {
-        entry->field_68 = 1;
-        fn_1_103090(entry);
+        light->point_count = 1;
+        fn_1_103090(light);
         count--;
-        entry++;
+        light++;
     }
 }
 
-void fn_1_D8D08(LigContainer *container) {
-    s32 count = container->count;
-    fn_1_D8D08_LigEntry *entry = container->entries;
+void fn_1_D8D08(BgSanWork *work) {
+    s32 count = work->spots.count;
+    SpotLight *light = work->spots.lights;
 
     while (count > 0) {
-        fn_1_1030A4(entry);
+        fn_1_1030A4(light);
         count--;
-        entry++;
+        light++;
     }
 }
 
@@ -913,51 +901,50 @@ void fn_1_D8D08(LigContainer *container) {
 
 
 extern f32 lbl_8006D188(s32 value);
-extern void fn_1_1030D4(fn_1_D8D58_LigEntry *entry, void *arg);
 
-void fn_1_D8D58(fn_1_D8D58_LigObject *obj, void *arg) {
-    s32 count = obj->count;
-    fn_1_D8D58_LigEntry *entry = obj->entries;
+void fn_1_D8D58(BgSanWork *work, void *arg) {
+    s32 count = work->spots.count;
+    SpotLight *light = work->spots.lights;
 
     while (count > 0) {
-        u32 flags = entry->flags;
+        u32 flags = light->flags;
 
         if ((flags >> 28) & 1) {
             f32 x = 0.65f;
             f32 y = 0.75f;
-            entry->x = x;
-            entry->y = y;
-            entry->z = 1.0f;
+            light->color.x = x;
+            light->color.y = y;
+            light->color.z = 1.0f;
         } else if ((flags >> 29) & 1) {
             f32 y = 0.0f;
             f32 x = 1.0f;
-            entry->x = x;
-            entry->y = y;
-            entry->z = y;
+            light->color.x = x;
+            light->color.y = y;
+            light->color.z = y;
         } else {
-            entry->x = PPC_FABS(lbl_8006D188(
+            light->color.x = PPC_FABS(lbl_8006D188(
                 (lbl_801A66A0 * 182.04444885253906f)));
-            entry->y = PPC_FABS(lbl_8006D188(
+            light->color.y = PPC_FABS(lbl_8006D188(
                 (lbl_801A66A0 * 182.04444885253906f * 0.5)));
-            entry->z = PPC_FABS(lbl_8006D188(
+            light->color.z = PPC_FABS(lbl_8006D188(
                 (lbl_801A66A0 * 182.04444885253906f * 2.0)));
         }
 
-        fn_1_1030D4(entry, arg);
+        fn_1_1030D4(light, arg);
         count--;
-        entry++;
+        light++;
     }
 }
 
 // Applies the operation to each entry in the object.
-void fn_1_D8EEC(LigContainer *obj, void *arg) {
-    s32 count = obj->count;
-    fn_1_D8D08_LigEntry *entry = obj->entries;
+void fn_1_D8EEC(BgSanWork *work, void *arg) {
+    s32 count = work->spots.count;
+    SpotLight *light = work->spots.lights;
 
     while (count > 0) {
-        fn_1_103264(entry, arg);
+        fn_1_103264(light, arg);
         count--;
-        entry++;
+        light++;
     }
 }
 
@@ -983,13 +970,13 @@ u32 fn_1_D8F4C(s32 index, FnInput *input) {
         state->unk_6D0 = value;
         break;
     case 2:
-        if (state->unk_1C58 == 0) {
-            state->unk_1C58 = data;
+        if (((BgSanWork *)state)->unk_1C58 == 0) {
+            ((BgSanWork *)state)->unk_1C58 = data;
         }
         break;
     case 3:
-        if (state->unk_1C5C == 0) {
-            state->unk_1C5C = data;
+        if (((BgSanWork *)state)->unk_1C5C == 0) {
+            ((BgSanWork *)state)->unk_1C5C = data;
         }
         break;
     }
@@ -1057,46 +1044,15 @@ s32 fn_1_D8FC4(s32 arg0, s32 arg1) {
 }
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_D9224_Vec;
 
 /* one 0x44-byte node of the state's node array */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u16 unk_4[4];
-    u8 pad_C[4];
-    fn_1_D9224_Vec unk_10;
-    fn_1_D9224_Vec unk_1C;
-    fn_1_D9224_Vec unk_28;
-    fn_1_D9224_Vec unk_34;
-    f32 unk_40;
-} fn_1_D9224_Node;
 
 /* one 0xC-byte link between two nodes */
-typedef struct {
-    fn_1_D9224_Node *unk_0;
-    fn_1_D9224_Node *unk_4;
-    f32 unk_8;
-} fn_1_D9224_Link;
 
-typedef struct {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u32 unk_10;
-    fn_1_D9224_Node *unk_14;
-    fn_1_D9224_Link *unk_18;
-    fn_1_D9224_Vec *unk_1C;
-} fn_1_D9224_State;
 
 /* 0x40-byte vertex of the model returned by fn_80077B14 */
 typedef struct {
-    fn_1_D9224_Vec unk_0;
+    Vec3 unk_0;
     u8 pad_C[0x29];
     u8 unk_35;
     u8 pad_36[0xA];
@@ -1106,49 +1062,49 @@ extern void *fn_80077B64(void *);
 extern void *fn_80077B14(void *);
 #define CLAMP_D9224(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
-void fn_1_D9224(fn_1_D9224_State *state, void *model) {
+void fn_1_D9224(CourseFlag *state, void *model) {
     u32 *count;
     fn_1_D9224_Vertex *verts;
     u32 i;
     u32 j;
     u32 k;
     u32 c;
-    fn_1_D9224_Node *a;
-    fn_1_D9224_Node *b;
-    fn_1_D9224_Node *p;
-    fn_1_D9224_Node *first;
-    fn_1_D9224_Node *best;
+    CourseFlagNode *a;
+    CourseFlagNode *b;
+    CourseFlagNode *p;
+    CourseFlagNode *first;
+    CourseFlagNode *best;
     f32 min;
     f32 d;
     f32 f;
-    fn_1_D9224_Vec ref;
-    fn_1_D9224_Node t1;
-    fn_1_D9224_Node tmp;
-    fn_1_D9224_Node t6;
-    fn_1_D9224_Node t5;
-    fn_1_D9224_Node t4;
-    fn_1_D9224_Node t3;
-    fn_1_D9224_Node t2;
+    Vec3 ref;
+    CourseFlagNode t1;
+    CourseFlagNode tmp;
+    CourseFlagNode t6;
+    CourseFlagNode t5;
+    CourseFlagNode t4;
+    CourseFlagNode t3;
+    CourseFlagNode t2;
 
     if (model != NULL) {
-        state->unk_C = 0;
-        state->unk_10 = 0;
+        state->node_count = 0;
+        state->link_count = 0;
         count = fn_80077B64(model);
         verts = fn_80077B14(model);
-        state->unk_14 = fn_1_4630(__OSCurrHeap, *count * sizeof(fn_1_D9224_Node), "bg_san.c", 0x516);
-        state->unk_1C = fn_1_4630(__OSCurrHeap, *count * sizeof(fn_1_D9224_Vec), "bg_san.c", 0x517);
+        state->nodes = fn_1_4630(__OSCurrHeap, *count * sizeof(CourseFlagNode), "bg_san.c", 0x516);
+        state->positions = fn_1_4630(__OSCurrHeap, *count * sizeof(Vec3), "bg_san.c", 0x517);
         for (i = 0; i < *count; i++) {
-            state->unk_1C[i] = verts->unk_0;
+            state->positions[i] = verts->unk_0;
             verts++;
         }
 
         verts = fn_80077B14(model);
-        state->unk_C = 0;
+        state->node_count = 0;
         for (i = 0; i < *count; i++, verts++) {
-            fn_1_D9224_Node *nodes = state->unk_14;
+            CourseFlagNode *nodes = state->nodes;
             u32 found = -1;
-            u32 m = state->unk_C;
-            fn_1_D9224_Node *g = nodes;
+            u32 m = state->node_count;
+            CourseFlagNode *g = nodes;
 
             for (j = 0; j < m; j++, g++) {
                 if (mathutil_vec_distance_sq((Vec3 *)&g->unk_10, (Vec3 *)&verts->unk_0) < 1e-05) {
@@ -1160,14 +1116,14 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             if (found != -1) {
                 g = &nodes[found];
                 g->unk_4[g->unk_2] = i;
-                state->unk_14[found].unk_2++;
+                state->nodes[found].unk_2++;
             } else {
-                g = &nodes[state->unk_C];
+                g = &nodes[state->node_count];
                 g->unk_28 = verts->unk_0;
                 g->unk_1C = g->unk_28;
                 g->unk_10 = g->unk_1C;
                 {
-                    fn_1_D9224_Vec zero = {0.0f, 0.0f, 0.0f};
+                    Vec3 zero = {0.0f, 0.0f, 0.0f};
                     g->unk_34 = zero;
                 }
                 g->unk_0 = verts->unk_35;
@@ -1175,12 +1131,12 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
                 g->unk_2 = 1;
                 g->unk_4[0] = i;
                 g->unk_1 = 0;
-                state->unk_C++;
+                state->node_count++;
             }
         }
 
-        p = state->unk_14;
-        for (i = 0; i < state->unk_C; i++, p++) {
+        p = state->nodes;
+        for (i = 0; i < state->node_count; i++, p++) {
             if (p->unk_0 & 1) {
                 p->unk_40 = -1.0f;
                 p->unk_0 = 0;
@@ -1190,10 +1146,10 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             }
         }
 
-        a = state->unk_14;
-        for (i = 0; i < state->unk_C - 1; i++, a++) {
-            b = &state->unk_14[i] + 1;
-            for (j = i + 1; j < state->unk_C; j++, b++) {
+        a = state->nodes;
+        for (i = 0; i < state->node_count - 1; i++, a++) {
+            b = &state->nodes[i] + 1;
+            for (j = i + 1; j < state->node_count; j++, b++) {
                 if (!(a->unk_0 & 1) && (b->unk_0 & 1)) {
                     t1 = *a;
                     *a = *b;
@@ -1202,10 +1158,10 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             }
         }
 
-        a = state->unk_14;
-        for (i = 0; i < state->unk_C - 1; i++, a++) {
-            b = &state->unk_14[i] + 1;
-            for (j = i + 1; j < state->unk_C; j++, b++) {
+        a = state->nodes;
+        for (i = 0; i < state->node_count - 1; i++, a++) {
+            b = &state->nodes[i] + 1;
+            for (j = i + 1; j < state->node_count; j++, b++) {
                 if (!(a->unk_0 & 1) && !(b->unk_0 & 1) && a->unk_10.x > b->unk_10.x) {
                     t2 = *a;
                     *a = *b;
@@ -1214,8 +1170,8 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             }
         }
 
-        a = state->unk_14;
-        for (i = 0; i < state->unk_C; i++, a++) {
+        a = state->nodes;
+        for (i = 0; i < state->node_count; i++, a++) {
             if (!(a->unk_0 & 1)) {
                 break;
             }
@@ -1244,11 +1200,11 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             }
         }
 
-        best = state->unk_14;
+        best = state->nodes;
         min = 100000.0f;
         ref.x = best[33].unk_10.x;
         ref.y = best[42].unk_10.y;
-        for (i = 0, a = best; i < state->unk_C - 1; i++, a++) {
+        for (i = 0, a = best; i < state->node_count - 1; i++, a++) {
             if (a->unk_0 & 1) {
                 /* Planar distance through the 3D kernel: z is a literal 0.0f, which retail squares. */
                 d = lbl_8006D0B4(mathutil_sum_of_sq_3(a->unk_10.x - ref.x, a->unk_10.y - ref.y, 0.0f));
@@ -1258,15 +1214,15 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
                 }
             }
         }
-        t5 = state->unk_14[31];
-        state->unk_14[31] = *best;
+        t5 = state->nodes[31];
+        state->nodes[31] = *best;
         *best = t5;
 
-        best = state->unk_14;
+        best = state->nodes;
         min = 100000.0f;
         ref.x = best[41].unk_10.x;
         ref.y = best[52].unk_10.y;
-        for (i = 0, a = best; i < state->unk_C; i++, a++) {
+        for (i = 0, a = best; i < state->node_count; i++, a++) {
             if (a->unk_0 & 1) {
                 d = lbl_8006D0B4(mathutil_sum_of_sq_3(a->unk_10.x - ref.x, a->unk_10.y - ref.y, 0.0f));
                 if (min > d) {
@@ -1275,17 +1231,17 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
                 }
             }
         }
-        t6 = state->unk_14[32];
-        state->unk_14[32] = *best;
+        t6 = state->nodes[32];
+        state->nodes[32] = *best;
         *best = t6;
 
-        tmp = state->unk_14[32];
-        for (i = 33, a = &state->unk_14[33]; i < 42; i++, a++) {
+        tmp = state->nodes[32];
+        for (i = 33, a = &state->nodes[33]; i < 42; i++, a++) {
             a[-1] = a[0];
         }
-        state->unk_14[41] = tmp;
+        state->nodes[41] = tmp;
 
-        for (i = 0, a = &state->unk_14[31]; i < state->unk_C - 31; i++, a++) {
+        for (i = 0, a = &state->nodes[31]; i < state->node_count - 31; i++, a++) {
             f = ((s32)i / 11 + 1) / 12.0f;
             a->unk_40 = -CLAMP_D9224(f, 0.0f, 1.0f);
             if (i == 0 || i == 10) {
@@ -1293,61 +1249,36 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
             }
         }
 
-        state->unk_10 = 220;
-        state->unk_18 = fn_1_4630(__OSCurrHeap, state->unk_10 * sizeof(fn_1_D9224_Link), "bg_san.c", 0x5C7);
+        state->link_count = 220;
+        state->links = fn_1_4630(__OSCurrHeap, state->link_count * sizeof(CourseFlagLink), "bg_san.c", 0x5C7);
 
         c = 0;
-        for (i = 0, a = &state->unk_14[31]; i < state->unk_C - 32; i++, a++) {
+        for (i = 0, a = &state->nodes[31]; i < state->node_count - 32; i++, a++) {
             if ((i + 1) % 11 != 0) {
-                state->unk_18[c].unk_0 = a;
-                state->unk_18[c].unk_4 = a + 1;
-                state->unk_18[c].unk_8 = mathutil_sum_of_sq_3(a->unk_10.x - (a + 1)->unk_10.x, a->unk_10.y - (a + 1)->unk_10.y, a->unk_10.z - (a + 1)->unk_10.z);
+                state->links[c].unk_0 = a;
+                state->links[c].unk_4 = a + 1;
+                state->links[c].unk_8 = mathutil_sum_of_sq_3(a->unk_10.x - (a + 1)->unk_10.x, a->unk_10.y - (a + 1)->unk_10.y, a->unk_10.z - (a + 1)->unk_10.z);
                 c++;
             }
         }
-        for (i = 0, a = &state->unk_14[31]; i < state->unk_C - 42; i++, a++) {
-            state->unk_18[c].unk_0 = a;
-            state->unk_18[c].unk_4 = a + 11;
-            state->unk_18[c].unk_8 = mathutil_sum_of_sq_3(a->unk_10.x - (a + 11)->unk_10.x, a->unk_10.y - (a + 11)->unk_10.y, a->unk_10.z - (a + 11)->unk_10.z);
+        for (i = 0, a = &state->nodes[31]; i < state->node_count - 42; i++, a++) {
+            state->links[c].unk_0 = a;
+            state->links[c].unk_4 = a + 11;
+            state->links[c].unk_8 = mathutil_sum_of_sq_3(a->unk_10.x - (a + 11)->unk_10.x, a->unk_10.y - (a + 11)->unk_10.y, a->unk_10.z - (a + 11)->unk_10.z);
             c++;
         }
     }
 }
 
-typedef Vec3 fn_1_D9D8C_Vec;
 
 /* one 0x44-byte node of the state's node array */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 unk_3;
-    u16 unk_4[6];
-    fn_1_D9D8C_Vec unk_10;
-    fn_1_D9D8C_Vec unk_1C;
-    fn_1_D9D8C_Vec unk_28;
-    fn_1_D9D8C_Vec unk_34;
-    f32 unk_40;
-} fn_1_D9D8C_Node;
 
 /* one 0xC-byte link between two nodes */
-typedef struct {
-    fn_1_D9D8C_Node *unk_0;
-    fn_1_D9D8C_Node *unk_4;
-    f32 unk_8;
-} fn_1_D9D8C_Link;
 
-typedef struct {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u32 unk_10;
-    fn_1_D9D8C_Node *unk_14;
-    fn_1_D9D8C_Link *unk_18;
-} fn_1_D9D8C_State;
 
 /* 0x40-byte vertex of the model returned by fn_80077B14 */
 typedef struct {
-    fn_1_D9D8C_Vec unk_0;
+    Vec3 unk_0;
     u8 pad_C[0x34];
 } fn_1_D9D8C_Vertex;
 
@@ -1362,7 +1293,7 @@ static inline f64 randf_D9D8C(void) {
 }
 
 /* random push added to a node's velocity */
-static inline void jitter_D9D8C(fn_1_D9D8C_Node *node) {
+static inline void jitter_D9D8C(CourseFlagNode *node) {
     node->unk_34.x += 0.02f * randf_D9D8C() - 0.005f;
     node->unk_34.y += 0.004f * (f32)randf_D9D8C();
     node->unk_34.z += 0.02f * 10.0 * randf_D9D8C() - 0.02f * 5.0;
@@ -1370,18 +1301,18 @@ static inline void jitter_D9D8C(fn_1_D9D8C_Node *node) {
 /* Steps the node and link arrays of `state`: moves free nodes by their velocity, relaxes the links four
  * times, damps the velocities and adds a random push, then copies each node's position into the model's
  * vertices listed in the node. */
-void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
+void fn_1_D9D8C(CourseFlag *state, void *model, s32 index) {
     fn_1_D9D8C_Vertex *verts;
     u32 j;
     u32 pass;
-    fn_1_D9D8C_Link *link;
-    fn_1_D9D8C_Node *a;
-    fn_1_D9D8C_Node *b;
+    CourseFlagLink *link;
+    CourseFlagNode *a;
+    CourseFlagNode *b;
     u32 i;
-    fn_1_D9D8C_Node *node;
+    CourseFlagNode *node;
     f32 len;
-    fn_1_D9D8C_Vec d;
-    fn_1_D9D8C_Vec *dp = &d;
+    Vec3 d;
+    Vec3 *dp = &d;
     f32 inv;
     f32 r;
     f32 wa;
@@ -1392,7 +1323,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
     if (state != NULL && model != NULL) {
         verts = (fn_1_D9D8C_Vertex *)fn_80077B14(model);
 
-        for (i = 0, node = state->unk_14; i < state->unk_C; i++, node++) {
+        for (i = 0, node = state->nodes; i < state->node_count; i++, node++) {
             if (!(node->unk_0 & 1)) {
                 node->unk_1C = node->unk_10;
                 node->unk_10.x += node->unk_34.x;
@@ -1404,7 +1335,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
         }
 
         for (pass = 0; pass < 4; pass++) {
-            for (j = 0, link = state->unk_18; j < state->unk_10; j++, link++) {
+            for (j = 0, link = state->links; j < state->link_count; j++, link++) {
                 a = link->unk_0;
                 b = link->unk_4;
                 if (a != NULL && b != NULL) {
@@ -1435,7 +1366,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
             }
         }
 
-        for (i = 0, node = state->unk_14; i < state->unk_C; i++, node++) {
+        for (i = 0, node = state->nodes; i < state->node_count; i++, node++) {
             node->unk_34.x *= 0.9;
             node->unk_34.y *= 0.9;
             node->unk_34.z *= 0.9;
@@ -1450,7 +1381,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
             }
         }
 
-        for (i = 0, node = state->unk_14; i < state->unk_C; i++, node++) {
+        for (i = 0, node = state->nodes; i < state->node_count; i++, node++) {
             for (j = 0; j < node->unk_2; j++) {
                 verts[node->unk_4[j]].unk_0 = node->unk_10;
             }
@@ -1461,119 +1392,87 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 
-struct VertexLocal { u8 pad[12]; Vec3 normal; u8 rest[40]; };
-typedef struct Fn1DA3A0Obj {
-    u8 pad_00[0x04];
-    u32 unk_04;
-    u8 pad_08[0x04];
-    u32 count_0C;
-    u8 pad_10[0x04];
-    u32 ptr_14;
-    u32 ptr_18;
-    u32 ptr_1C;
-} Fn1DA3A0Obj;
+struct VertexLocal { Vec3 position; Vec3 normal; u8 rest[40]; };
 
-void fn_1_DA3A0(void *arg0) {
- Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
- u32 v0;
- struct VertexLocal *v1;
- u32 v2;
- u8 *v3;
- u8 *v16;
- u32 v17;
- s32 v18;
- Vec3 loc_20;
- Vec3 loc_14;
- Vec3 loc_8;
- if (obj != 0) {
-  v0 = obj->unk_04;
-  if (v0 != 0) {
-   v1 = (struct VertexLocal *)fn_80077B14((void *)v0);
-   v2 = 0;
-   v3 = (u8 *)(obj->ptr_14 + 2108);
-   while (v2 < (obj->count_0C - 31)) {
-    if (v2 > (obj->count_0C - 12)) {
-     if (v2 + 1 == 11) {
-      psvec_sub(v3 + -52, v3 + 16, &loc_20);
-      psvec_sub(v3 + -732, v3 + 16, &loc_14);
-      lbl_8006D668(&loc_20);
-      lbl_8006D668(&loc_14);
-      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
-     } else {
-      psvec_sub(v3 + -732, v3 + 16, &loc_20);
-      psvec_sub(v3 + 84, v3 + 16, &loc_14);
-      lbl_8006D668(&loc_20);
-      lbl_8006D668(&loc_14);
-      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
-     }
-    } else {
-     if (v2 + 1 == 11) {
-      psvec_sub(v3 + 764, v3 + 16, &loc_20);
-      psvec_sub(v3 + -52, v3 + 16, &loc_14);
-      lbl_8006D668(&loc_20);
-      lbl_8006D668(&loc_14);
-      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
-     } else {
-      psvec_sub(v3 + 84, v3 + 16, &loc_20);
-      psvec_sub(v3 + 764, v3 + 16, &loc_14);
-      lbl_8006D668(&loc_20);
-      lbl_8006D668(&loc_14);
-      mathutil_vec_cross_prod(&loc_20, &loc_14, &loc_8);
-     }
+/* Recomputes the normals of the flag's 11-wide grid (nodes 31 and up) and stores them in the model's vertices. */
+void fn_1_DA3A0(CourseFlag *flag) {
+    void *model;
+    struct VertexLocal *vertices;
+    u32 i;
+    CourseFlagNode *node;
+    u16 *index;
+    u32 j;
+    Vec3 a;
+    Vec3 b;
+    Vec3 normal;
+
+    if (flag != NULL) {
+        model = flag->model;
+        if (model != NULL) {
+            vertices = (struct VertexLocal *)fn_80077B14(model);
+            node = &flag->nodes[31];
+            for (i = 0; i < flag->node_count - 31; i++, node++) {
+                if (i > flag->node_count - 12) {
+                    if (i + 1 == 11) {
+                        psvec_sub(&node[-1].unk_10, &node->unk_10, &a);
+                        psvec_sub(&node[-11].unk_10, &node->unk_10, &b);
+                        lbl_8006D668(&a);
+                        lbl_8006D668(&b);
+                        mathutil_vec_cross_prod(&a, &b, &normal);
+                    } else {
+                        psvec_sub(&node[-11].unk_10, &node->unk_10, &a);
+                        psvec_sub(&node[1].unk_10, &node->unk_10, &b);
+                        lbl_8006D668(&a);
+                        lbl_8006D668(&b);
+                        mathutil_vec_cross_prod(&a, &b, &normal);
+                    }
+                } else {
+                    if (i + 1 == 11) {
+                        psvec_sub(&node[11].unk_10, &node->unk_10, &a);
+                        psvec_sub(&node[-1].unk_10, &node->unk_10, &b);
+                        lbl_8006D668(&a);
+                        lbl_8006D668(&b);
+                        mathutil_vec_cross_prod(&a, &b, &normal);
+                    } else {
+                        psvec_sub(&node[1].unk_10, &node->unk_10, &a);
+                        psvec_sub(&node[11].unk_10, &node->unk_10, &b);
+                        lbl_8006D668(&a);
+                        lbl_8006D668(&b);
+                        mathutil_vec_cross_prod(&a, &b, &normal);
+                    }
+                }
+                for (j = 0; j < node->unk_2; j++) {
+                    vertices[node->unk_4[j]].normal = normal;
+                }
+            }
+        }
     }
-    v16 = v3;
-    v17 = 0;
-    while (v17 < *(v3 + 2)) {
-     v18 = *(u16 *)(v16 + 4);
-     v16 += 2;
-     v17++;
-     v1[v18].normal = loc_8;
-    }
-    v2++;
-    v3 += 68;
-   }
-  }
- }
 }
 
 
 struct FzgxCopy_12 { u32 words[3]; };
-void fn_1_DA6A8(void *arg0, uintptr_t arg1) {
-    Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
-    s32 temp_r5;
-    intptr_t var_r3;
-    s32 var_r6;
-    u32 *temp_r30;
-    u32 temp_r4;
-    u32 temp_r4_2;
-    u32 temp_r4_3;
-    u32 var_r7;
+void fn_1_DA6A8(CourseFlag *flag, void *model) {
+    u32 *count;
+    struct VertexLocal *vertex;
+    u32 i;
 
-    if (obj != NULL) {
-        temp_r30 = (fn_80077B64((void *)arg1));
-        var_r3 = (intptr_t)fn_80077B14((void *)arg1);
-        var_r7 = 0U;
-        var_r6 = 0;
-        while (var_r7 < (*temp_r30)) {
-            var_r7 += 1;
-            temp_r5 = obj->ptr_1C + var_r6;
-            var_r6 += 0xC;
-            *(struct FzgxCopy_12 *)(var_r3) = *(const struct FzgxCopy_12 *)(temp_r5);
-            var_r3 += 0x40;
-                    }
-        temp_r4 = obj->ptr_14;
-        if (temp_r4 != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)temp_r4, "bg_san.c", 0x6B6);
+    if (flag != NULL) {
+        count = fn_80077B64(model);
+        vertex = fn_80077B14(model);
+        for (i = 0; i < *count; i++) {
+            vertex->position = flag->positions[i];
+            vertex++;
         }
-        temp_r4_2 = obj->ptr_18;
-        if (temp_r4_2 != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, "bg_san.c", 0x6B9);
+        if (flag->nodes != NULL) {
+            fn_1_46B4(__OSCurrHeap, flag->nodes, "bg_san.c", 0x6B6);
         }
-        temp_r4_3 = obj->ptr_1C;
-        if (temp_r4_3 != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, "bg_san.c", 0x6BC);
+        if (flag->links != NULL) {
+            fn_1_46B4(__OSCurrHeap, flag->links, "bg_san.c", 0x6B9);
+        }
+        if (flag->positions != NULL) {
+            fn_1_46B4(__OSCurrHeap, flag->positions, "bg_san.c", 0x6BC);
         }
     }
 }
 
-Obj_1_bss_7AD78 lbl_1_bss_7AD78[2];
+CourseFlag lbl_1_bss_7AD78[2];

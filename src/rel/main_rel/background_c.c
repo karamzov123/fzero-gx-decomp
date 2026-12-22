@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/spot_light.h"
 #include "dolphin/gx/GXFunc.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
@@ -8,8 +9,8 @@ extern void GXPeekZ(u32, u32, void *);
 extern void GXPokeAlphaRead(u32);
 extern void GXPeekARGB(u32, u32, u32 *);
 
-Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
-void *lbl_1_bss_6EA84;
+PeekZNode *lbl_1_bss_6EA80;
+PeekZNode **lbl_1_bss_6EA84;
 
 f32 bg_curve_eval(f32 t, s32 count, BackgroundCurveKey *keys) {
     return eval_background_curve(count, keys, 0, t);
@@ -24,59 +25,40 @@ f32 bg_curve_eval_one(f32 t, s32 count, BackgroundCurveKey *keys) {
 }
 
 void peek_z_init(void) {
-    lbl_1_bss_6EA80 = 0;
+    lbl_1_bss_6EA80 = NULL;
     lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
 }
-
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    u32 unk_4;
-    u8 unk_8;
-} Fn_1_9E1D0_Entry;
-
-typedef struct Fn_1_9E1D0_Node {
-    struct Fn_1_9E1D0_Node *unk_0;
-    s32 unk_4;
-    Fn_1_9E1D0_Entry *unk_8;
-} Fn_1_9E1D0_Node;
 
 void peek_z_exec(void) {
     s32 count;
-    Fn_1_9E1D0_Node *node;
-    Fn_1_9E1D0_Entry *entry;
+    PeekZNode *node;
+    PeekZPoint *point;
     u32 result;
 
-    node = (Fn_1_9E1D0_Node *)lbl_1_bss_6EA80;
-    while (node != 0) {
-        entry = node->unk_8;
-        count = node->unk_4;
+    node = lbl_1_bss_6EA80;
+    while (node != NULL) {
+        point = node->points;
+        count = node->count;
         while (count > 0) {
-            if (entry->unk_4 == 0) {
-                GXPeekZ((u16)entry->unk_0, (u16)entry->unk_2, &entry->unk_4);
+            if (point->depth == 0) {
+                GXPeekZ((u16)point->x, (u16)point->y, &point->depth);
                 GXPokeAlphaRead(2);
-                GXPeekARGB((u16)entry->unk_0, (u16)entry->unk_2, &result);
-                entry->unk_8 = (result >> 24);
+                GXPeekARGB((u16)point->x, (u16)point->y, &result);
+                point->alpha = (result >> 24);
             }
             count--;
-            entry++;
+            point++;
         }
-        node = node->unk_0;
+        node = node->next;
     }
-    lbl_1_bss_6EA80 = 0;
+    lbl_1_bss_6EA80 = NULL;
     lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
 }
 
-typedef struct {
-    s16 x;
-    s16 y;
-    u32 flags;
-    u32 pad;
-} ScreenPoint;
 
 /* Projects camera-space points to clamped screen coordinates. */
-void project_points_to_screen(s32 count, Vec3f *src, ScreenPoint *dst) {
-    Vec3f p;
+void project_points_to_screen(s32 count, const Vec3 *src, PeekZPoint *dst) {
+    Vec3 p;
     f32 proj[7];
     f32 vp[6];
     f32 halfW, halfH;
@@ -98,7 +80,7 @@ void project_points_to_screen(s32 count, Vec3f *src, ScreenPoint *dst) {
 
     for (i = 0; i < count; i++) {
         p = src[i];
-        dst[i].flags = 0x1000000;
+        dst[i].depth = 0x1000000;
         if (p.z < 0.0f) {
             t = 1.0f / p.z;
             ny = proj[4] + t * (p.y * proj[3]);
@@ -126,7 +108,7 @@ void project_points_to_screen(s32 count, Vec3f *src, ScreenPoint *dst) {
             }
             dst[i].x = p.x;
             dst[i].y = p.y;
-            dst[i].flags = 0;
+            dst[i].depth = 0;
         }
     }
 }
@@ -153,34 +135,26 @@ s32 project_z_to_depth24(f32 arg0) {
     return (u32)value;
 }
 
-typedef struct Node Node;
-struct Node {
-    Node *next;
-};
-
 // Append a node to the linked-list tail and terminate the new tail.
-void peek_z_add_node(Node *node) {
-    Node *tail;
-
-    tail = (Node *)lbl_1_bss_6EA84;
-    tail->next = node;
-    node->next = 0;
-    lbl_1_bss_6EA84 = node;
+void peek_z_add_node(PeekZNode *node) {
+    *lbl_1_bss_6EA84 = node;
+    node->next = NULL;
+    lbl_1_bss_6EA84 = &node->next;
 }
 
 // Removes a node from the background-node chain and updates its tail link.
-void peek_z_remove_node(Obj_1_bss_6EA80_Target *node) {
-    u32 *link;
+void peek_z_remove_node(PeekZNode *node) {
+    PeekZNode **link;
 
-    link = (u32 *)&lbl_1_bss_6EA80;
-    while (*link != 0 && *link != (uintptr_t)node) {
-        link = (u32 *)*link;
+    link = &lbl_1_bss_6EA80;
+    while (*link != NULL && *link != node) {
+        link = &(*link)->next;
     }
-    if (*link == 0) {
+    if (*link == NULL) {
         return;
     }
-    *link = node->unk_0;
-    if (lbl_1_bss_6EA84 == node) {
+    *link = node->next;
+    if (lbl_1_bss_6EA84 == &node->next) {
         lbl_1_bss_6EA84 = link;
     }
 }

@@ -2,6 +2,7 @@
 #define REL_SEL_SEL_H
 
 #include "types.h"
+#include "game/render_view.h"
 #include "game/machine_record.h"
 #include "rel/sel/globals.h"
 
@@ -141,18 +142,7 @@ extern u8 lbl_10_bss_51B7C[0x1380];
 extern u8 lbl_10_bss_52EFC[0x2700];
 
 // lbl_10_bss_5197C: .bss size 0x200, 4 refs from sel.c
-typedef struct {
-    u8 pad_0[0x30];
-    u16 unk_30;  // 2 loads, 0 stores
-    u16 unk_32;  // 2 loads, 0 stores
-    u32 unk_34;  // 2 loads, 0 stores
-    u8 pad_38[0xC];
-    f32 unk_44;  // 0 loads, 4 stores
-    u8 pad_48[0x18];
-    u32 unk_60;  // 2 loads, 0 stores
-    u8 pad_64[0x19C];
-} Obj_10_bss_5197C;
-extern Obj_10_bss_5197C lbl_10_bss_5197C;
+extern RenderView lbl_10_bss_5197C[4];
 
 // lbl_10_data_454: .data size 0x2, 3 refs from sel.c
 extern s16 lbl_10_data_454;
@@ -168,12 +158,7 @@ typedef struct {
 extern Obj_10_bss_49390 lbl_10_bss_49390;
 
 // lbl_10_bss_517EC: .bss size 0x190, 3 refs from sel.c
-typedef struct {
-    u8 pad_0[0x44];
-    f32 unk_44;  // 0 loads, 2 stores
-    u8 pad_48[0x148];
-} Obj_10_bss_517EC;
-extern Obj_10_bss_517EC lbl_10_bss_517EC;
+extern RenderView lbl_10_bss_517EC[4];
 
 // lbl_10_data_2B4: .data size 0x1A0, 3 refs from sel.c
 extern u8 lbl_10_data_2B4[0x1A0];

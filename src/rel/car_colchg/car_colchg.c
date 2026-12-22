@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/render_view.h"
 #include "rel/main_rel/task_types.h"
 #include "game/rel_module.h"
 #include "dol/gxutil.h"
@@ -46,10 +47,6 @@ typedef struct ColchgSelect {
     s16 unk_C;
 } ColchgSelect;
 
-/* a menu panel (fn_1_8CED0 / fn_1_8D3F8) */
-typedef struct ColchgPanel {
-    u8 data[0x64];
-} ColchgPanel;
 
 typedef struct CarEntry {
     s16 id;
@@ -95,10 +92,6 @@ extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
 extern void fn_1_7FA04(void *);
-extern void fn_1_8CED0(void *, u16, u16);
-extern void fn_1_8D0A4(void *);
-extern void fn_1_8D168(void *);
-extern void fn_1_8D3F8(void *, void *, s32 (*)(ColchgCar *), void *);
 extern void LightMain(void);
 extern void fn_8006CE1C(f32);
 extern void fn_80074CF4(f32, f32, f32);
@@ -145,7 +138,7 @@ ColchgCar *lbl_9_bss_4 = NULL;
 ColchgSelect *lbl_9_bss_8;
 uintptr_t lbl_9_bss_C;
 uintptr_t lbl_9_bss_10;
-ColchgPanel lbl_9_bss_14[2];
+RenderView lbl_9_bss_14[2];
 s16 lbl_9_bss_DC;
 u32 lbl_9_bss_E0[2];
 
@@ -664,10 +657,10 @@ void colchg_selcar_disp(ColchgCar *cars) {
         panel.y = 0.5f * (480.0f * (i % 2));
         switch (i) {
         case 0:
-            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_120C, &cars[car_id]);
+            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, (RenderViewCallback)fn_9_120C, &cars[car_id]);
             break;
         case 1:
-            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_1310, &cars[car_id]);
+            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, (RenderViewCallback)fn_9_1310, &cars[car_id]);
             break;
         }
     }
@@ -702,10 +695,10 @@ void colchg_selmate_disp(ColchgCar *cars) {
         panel.y = 480.0f * (i % 2) * 0.5f;
         switch (i) {
         case 0:
-            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_120C, &cars[car_id]);
+            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, (RenderViewCallback)fn_9_120C, &cars[car_id]);
             break;
         case 1:
-            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_1310, &cars[car_id]);
+            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, (RenderViewCallback)fn_9_1310, &cars[car_id]);
             break;
         }
     }
@@ -726,10 +719,10 @@ void colchg_chgcol_disp(ColchgCar *cars) {
         panel.y = 480.0f * (i % 2) * 0.5f;
         switch (i) {
         case 0:
-            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_120C, &cars[car_id]);
+            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, (RenderViewCallback)fn_9_120C, &cars[car_id]);
             break;
         case 1:
-            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, fn_9_1310, &cars[car_id]);
+            fn_1_8D3F8(&lbl_9_bss_14[i], &panel, (RenderViewCallback)fn_9_1310, &cars[car_id]);
             break;
         }
     }

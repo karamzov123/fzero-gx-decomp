@@ -395,39 +395,8 @@ typedef struct CarR29 {
 } CarR29;
 
 /* fn_1_7F3AC */
-typedef struct fn_1_8D210_car {
-    f32 position[6];
-    f32 scale_z;
-    f32 scale_y;
-    f32 scale_x;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 pad_41[3];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_8D210_car;
 
 /* fn_1_7F3AC */
-typedef s32 (*fn_1_8D210_callback)(u32);
 
 /* fn_1_7F3AC */
 typedef struct {
@@ -1708,93 +1677,12 @@ typedef struct CarDbgObj {
 
 
 /* fn_1_8CC04 */
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    u16 unk_28;
-    u16 unk_2A;
-    u16 unk_2C;
-    u16 unk_2E;
-    u16 unk_30;
-    u16 unk_32;
-    u32 unk_34;
-    u8 unk_38;
-    u8 unk_39;
-    u8 unk_3A;
-    u8 unk_3B;
-    u32 unk_3C;
-    u8 unk_40;
-    u8 unk_41[3];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    u16 unk_54;
-    u16 unk_56;
-    u32 unk_58;
-    u8 unk_5C[4];
-} Fn1_8CED0State;
 
 /* fn_1_8CC04 */
-typedef struct {
-    u8 pad_00[0x2c];
-    u16 width;
-    u16 height;
-    u8 pad_30[4];
-    u32 arg34;
-    u8 pad_38[0x28];
-    u32 result;
-} Fn1_8D0A4State;
 
 /* fn_1_8CC04 */
-typedef struct Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Fn1_8D168State;
 
 /* fn_1_8D210 */
-typedef struct Fn1_8D3F8Car {
-    f32 field_00;
-    f32 field_04;
-    f32 field_08;
-    f32 field_0c;
-    f32 field_10;
-    f32 field_14;
-    f32 field_18;
-    f32 field_1c;
-    f32 field_20;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40[4];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} Fn1_8D3F8Car;
 
 
 
@@ -3233,13 +3121,6 @@ f32 fn_1_8CA70(u32 a, s32 b);
 f32 fn_1_8CAF4(u32 a, s32 b);
 void fn_1_8CB78(EntryTable *table);
 void fn_1_8CC04(CarDbgObj *obj, s8 sel, s16 x, s16 y, u32 value, f32 scale);
-void fn_1_8CED0(Fn1_8CED0State *state, u16 arg1, u16 arg2);
-void fn_1_8D0A4(Fn1_8D0A4State *state);
-void fn_1_8D168(Fn1_8D168State *state);
-void fn_1_8D1C8(uintptr_t arg0, uintptr_t arg1, u32 arg2);
-void fn_1_8D1EC(uintptr_t arg0, uintptr_t arg1, u32 arg2);
-s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 enable);
-u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3);
 u32 fn_1_8D5F0(s16 index);
 s16 fn_1_8D640(s16 index);
 u32 fn_1_8D690(s16 arg0);

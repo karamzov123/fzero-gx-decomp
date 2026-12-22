@@ -14,6 +14,7 @@
 #include "msl/string.h"
 #include "msl/stdio.h"
 #include "types.h"
+#include "game/render_view.h"
 #include "version.h"
 #include "font.h"
 #include "rel/profile/profile_state.h"
@@ -21,10 +22,6 @@
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_shared.h"
 
-/* one 0x64-byte record per player panel, set up by fn_1_8CED0 */
-typedef struct {
-    u8 pad_0[0x64];
-} ProfileSlot;
 
 #include "game/game_main.h"
 #include "game/mode.h"
@@ -59,8 +56,6 @@ extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
 extern void game_b_load_extra_by_index(u32);
 extern u16 fn_1_A5D88(void);
-extern void fn_1_8CED0(void *, u16, u16);
-extern void fn_1_8D0A4(void *);
 extern void DrawOrdSys(void);
 extern void LightMain(u8 *buf);
 
@@ -3732,7 +3727,7 @@ char *lbl_16_bss_4[41];
 ProfileMachineText *lbl_16_bss_A8[41];
 TaskManager *lbl_16_bss_14C;
 TaskManager *lbl_16_bss_150;
-ProfileSlot lbl_16_bss_154[2];
+RenderView lbl_16_bss_154[2];
 #if VERSION == VERSION_PAL
 static FontDrawPacket drawPackets[2000]; /* the profile screen's own draw packet list */
 #endif
@@ -3970,7 +3965,6 @@ extern void fn_1_41A8(void);
 extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
 #include "rel/main_rel/heap.h"
-extern void fn_1_8D168(ProfileSlot *);
 extern void reset_exec(void);
 void _epilog(void) {
     s16 i;
@@ -4321,7 +4315,6 @@ s16 fn_16_E20(void) {
 #include "rel/profile/profile_shared.h"
 #include "rel/profile/profile_state.h"
 
-struct Panel { u8 pad0[0xA8]; f32 depth; };
 
 
 
@@ -4386,7 +4379,7 @@ static void profileSetPilotView(void) {
     lbl_1_bss_8B614.unk_40 = 0.0f;
     lbl_1_bss_8B614.unk_44 = 0.5f;
     lbl_1_bss_8B614.unk_48 = 0.0f;
-    ((struct Panel *)lbl_16_bss_154)->depth = 30.0f;
+    lbl_16_bss_154[1].fov_y = 30.0f;
 }
 
 /* camera of the machine page */

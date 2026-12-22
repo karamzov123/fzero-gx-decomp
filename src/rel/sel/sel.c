@@ -1,6 +1,7 @@
 #include "game/machine_record.h"
 #include "game/rep_memcard_tables.h"
 #include "types.h"
+#include "game/render_view.h"
 #include "game/memcard_request.h"
 #include "game/save_data.h"
 #include "game/rel_module.h"
@@ -558,8 +559,8 @@ typedef struct {
     s16 unk_16;
     u32 unk_18;
     u8 *unk_1C;
-    u8 *unk_20;
-    u8 *unk_24;
+    RenderView *unk_20;
+    RenderView *unk_24;
     u32 unk_28;
     u32 unk_2C;
     u32 unk_30;
@@ -1066,15 +1067,14 @@ extern void fn_1_7B4C0(void);
 u8 lbl_10_bss_51754;
 s32 lbl_10_bss_51758[4];
 s32 lbl_10_bss_51768[4][2];
-u8 lbl_10_bss_51788[0x64];
-u8 lbl_10_bss_517EC[0x190];
-u8 lbl_10_bss_5197C[0x190];
+RenderView lbl_10_bss_51788[1];
+RenderView lbl_10_bss_517EC[4];
+RenderView lbl_10_bss_5197C[4];
 
 extern void fn_1_12C0EC(void *);
 extern void fn_1_151EF8(s16 *, s16, void *, s16, s16);
 extern void fn_1_12F10C(void *);
 extern u16 fn_1_A5D88(void);
-extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void SelCarMapDisp(void);
 extern int fn_1_B7F58(s64 *);
 extern void fn_1_13F81C(void);
@@ -1096,7 +1096,6 @@ extern void fn_10_2323C(void);
 extern void mode_set_draw_flag(u32);
 extern void fn_1_FDFF4(void);
 extern void fn_1_4BB0(void);
-extern void fn_1_12C000(void *, s32);
 extern void fn_1_12AF7C(void);
 extern void fn_1_13F8C4(void);
 extern void fn_1_13F9F0(void);
@@ -3032,7 +3031,7 @@ void fn_10_436C(void) {
     u8 *base;
     s32 offset;
     s16 i;
-    s32 n;
+    s16 n;
     base = (*(u8 (*)[0x50004])&(*((Obj_10_bss_0 *)&lbl_10_bss_0))) + 0x50000;
     fn_1_4BB0();
     fn_10_C594();
@@ -3066,9 +3065,9 @@ void fn_10_436C(void) {
         if (s->flags & 0x20000000) {
             n = 1;
         }
-        fn_1_12C000(base + 0x197c, n);
-        fn_1_12C000(base + 0x17ec, n);
-        fn_1_12C000(base + 0x1788, 1);
+        fn_1_12C000((RenderView *)(base + 0x197c), n);
+        fn_1_12C000((RenderView *)(base + 0x17ec), n);
+        fn_1_12C000((RenderView *)(base + 0x1788), 1);
         if (s->flags & 0x100) {
             fn_1_48140(0xa0);
         }
@@ -3510,7 +3509,7 @@ void fn_10_5230(void) {
     desc->unk_16 = lbl_10_data_45A;
     desc->unk_18 = lbl_10_data_45C;
     desc->unk_20 = lbl_10_bss_517EC;
-    desc->unk_24 = (*(u8 (*)[0x198])&lbl_10_bss_5197C);
+    desc->unk_24 = lbl_10_bss_5197C;
     desc->unk_2C = 8;
     desc->unk_28 = 8;
     desc->unk_30 = 0xF0000000;
@@ -4418,7 +4417,7 @@ void fn_10_75D4(void) {
     players->players[player].car = 0x31;
     if (!(gs->flags & (1U << 31))) {
         fn_1_12BF7C(lbl_10_bss_517EC, 1, fn_1_A5D88(), 0x1E0);
-        fn_1_12BF7C((*(u8 (*)[0x200])&lbl_10_bss_5197C), 1, fn_1_A5D88(), 0x1E0);
+        fn_1_12BF7C(lbl_10_bss_5197C, 1, fn_1_A5D88(), 0x1E0);
     }
     if (!(gs->flags & (1U << 31))) {
         const char *names[1] = {"SEL_WAIT"};
@@ -4638,8 +4637,8 @@ void fn_10_7E84(void) {
 
     flags = state->flags;
     if ((flags & (1u << 31)) == 0) {
-        fn_1_12C000(base + 0x17ec, 1);
-        fn_1_12C000(base + 0x197c, 1);
+        fn_1_12C000((RenderView *)(base + 0x17ec), 1);
+        fn_1_12C000((RenderView *)(base + 0x197c), 1);
     }
 
     if (((SelBaseTail *)base)->handle_1740 != -1) {

@@ -2,7 +2,7 @@
 #include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "types.h"
-#include "game/customize_view.h"
+#include "game/render_view.h"
 #include "game/game_progress.h"
 #include "game/light.h"
 #include "game/scene_models.h"
@@ -40,6 +40,7 @@ typedef struct {
     u8 pad_2E[2];
 } CustomizeState;
 extern CustomizeState lbl_3_bss_F0;
+extern RenderView lbl_3_bss_241E0[4];
 typedef struct {
     s16 count;
     s16 items[26];
@@ -189,7 +190,6 @@ extern s32 fn_3_837C(s16);
 void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
 void fn_3_26A34(s16 x, s16 y, s16 z);
 extern void fn_1_133DBC(void *);
-extern void fn_1_8D1EC(void *, void *, void *);
 extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_1_138120(void *);
@@ -232,7 +232,6 @@ extern u32 fn_1_8D5F0(s16);
 extern s32 fn_1_F7C48(s16);
 extern s16 fn_1_8D640(s16);
 s32 fn_3_20374(Vec3 *);
-extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special, u32 icon, s16 left, s16 right);
 void fn_3_28378(s16 x, s16 y, s16 z, s32 image);
 s32 fn_3_20748(Vec3 *);
@@ -2308,16 +2307,16 @@ void CD_PartsShopDisp(void) {
     f32 length;
 
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].unk_38 = 0;
-    lbl_3_bss_241E0[0].unk_58 = 0;
-    lbl_3_bss_241E0[0].unk_0 = 0.0f;
-    lbl_3_bss_241E0[0].unk_4 = -71.0f;
-    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+    lbl_3_bss_241E0[0].clear = 0;
+    lbl_3_bss_241E0[0].fill = 0;
+    lbl_3_bss_241E0[0].left = 0.0f;
+    lbl_3_bss_241E0[0].top = -71.0f;
+    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
+    lbl_3_bss_241E0[0].aspect = get_aspect_ratio();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EC2C, 0);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1EC2C, NULL);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 #if VERSION == VERSION_JPN
     if (lbl_3_bss_7EBA0 > 6)
@@ -2862,13 +2861,13 @@ void CD_PartsSelDisp(void) {
         s16 cat;
 
         fn_1_133DBC((void *)1);
-        lbl_3_bss_241E0[0].unk_38 = 0;
-        lbl_3_bss_241E0[0].unk_58 = 0;
-        lbl_3_bss_241E0[0].unk_0 = 147.0f;
-        lbl_3_bss_241E0[0].unk_4 = 0.0f;
-        lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-        lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
-        fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1F958, NULL);
+        lbl_3_bss_241E0[0].clear = 0;
+        lbl_3_bss_241E0[0].fill = 0;
+        lbl_3_bss_241E0[0].left = 147.0f;
+        lbl_3_bss_241E0[0].top = 0.0f;
+        lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+        lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+        fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1F958, NULL);
         fn_3_24138(166, 214, 200);
         cat = lbl_3_bss_20.category;
 #if VERSION == VERSION_JPN
@@ -3321,13 +3320,13 @@ void CD_ColChgDisp(void) {
 
     language = lbl_3_bss_F0.language;
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].unk_38 = 0;
-    lbl_3_bss_241E0[0].unk_58 = 0;
-    lbl_3_bss_241E0[0].unk_0 = 147.0f;
-    lbl_3_bss_241E0[0].unk_4 = 0.0f;
-    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1FF7C, 0);
+    lbl_3_bss_241E0[0].clear = 0;
+    lbl_3_bss_241E0[0].fill = 0;
+    lbl_3_bss_241E0[0].left = 147.0f;
+    lbl_3_bss_241E0[0].top = 0.0f;
+    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1FF7C, NULL);
     fn_1_134AD4();
     if (fn_3_837C(lbl_3_bss_F0.index) == 1) {
         fn_1_13ABA8(TOOLKIT_B_MODE_B);
@@ -3749,15 +3748,15 @@ void CD_CarShopDisp(void) {
         view.flags = 10;
         view.flags |= 0x04000000;
         view.vertex_callback = fn_3_2406C;
-        lbl_3_bss_241E0[0].unk_38 = 1;
-        lbl_3_bss_241E0[0].unk_58 = 1;
-        lbl_3_bss_241E0[0].unk_0 = lbl_3_bss_241E0[0].unk_4 = 0.0f;
-        lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-        lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+        lbl_3_bss_241E0[0].clear = 1;
+        lbl_3_bss_241E0[0].fill = 1;
+        lbl_3_bss_241E0[0].left = lbl_3_bss_241E0[0].top = 0.0f;
+        lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+        lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
 #if VERSION != VERSION_JPN
-        lbl_3_bss_241E0[0].unk_48 = 1.3333334f;
+        lbl_3_bss_241E0[0].aspect = 1.3333334f;
 #endif
-        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, fn_3_20374, &origin);
+        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, (RenderViewCallback)fn_3_20374, &origin);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
@@ -4002,17 +4001,17 @@ void CD_FZCarSelDisp(void) {
         view.y = 308.0f + offset;
         view.z = 80.0f;
         view.flags = 10;
-        lbl_3_bss_241E0[0].unk_38 = 1;
-        lbl_3_bss_241E0[0].unk_58 = 1;
-        lbl_3_bss_241E0[0].unk_0 = lbl_3_bss_241E0[0].unk_4 = 0.0f;
-        lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-        lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+        lbl_3_bss_241E0[0].clear = 1;
+        lbl_3_bss_241E0[0].fill = 1;
+        lbl_3_bss_241E0[0].left = lbl_3_bss_241E0[0].top = 0.0f;
+        lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+        lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
         view.flags |= 0x04000000;
         view.vertex_callback = fn_3_2406C;
 #if VERSION != VERSION_JPN
-        lbl_3_bss_241E0[0].unk_48 = 1.3333334f;
+        lbl_3_bss_241E0[0].aspect = 1.3333334f;
 #endif
-        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, fn_3_20748, &origin);
+        fn_1_8D3F8(&lbl_3_bss_241E0[0], &view, (RenderViewCallback)fn_3_20748, &origin);
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
@@ -4119,16 +4118,16 @@ void CD_SaveNoSel(void) {
     s16 slot;
 
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].unk_38 = 0;
-    lbl_3_bss_241E0[0].unk_58 = 0;
-    lbl_3_bss_241E0[0].unk_0 = 0.0f;
-    lbl_3_bss_241E0[0].unk_4 = -98.0f;
-    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+    lbl_3_bss_241E0[0].clear = 0;
+    lbl_3_bss_241E0[0].fill = 0;
+    lbl_3_bss_241E0[0].left = 0.0f;
+    lbl_3_bss_241E0[0].top = -98.0f;
+    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
+    lbl_3_bss_241E0[0].aspect = get_aspect_ratio();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_20B3C, &lbl_3_bss_F0.index);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_20B3C, &lbl_3_bss_F0.index);
     fn_1_134AD4();
     fn_1_13ABA8(TOOLKIT_B_MODE_A);
     fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(43), lbl_3_bss_F0.language));
@@ -4381,16 +4380,16 @@ void CD_ItemShopDisp(void) {
     f32 time;
 
     fn_1_133DBC((void *)1);
-    lbl_3_bss_241E0[0].unk_38 = 0;
-    lbl_3_bss_241E0[0].unk_58 = 0;
-    lbl_3_bss_241E0[0].unk_0 = 0.0f;
-    lbl_3_bss_241E0[0].unk_4 = -71.0f;
-    lbl_3_bss_241E0[0].unk_8 = lbl_3_bss_241E0[0].unk_20;
-    lbl_3_bss_241E0[0].unk_C = lbl_3_bss_241E0[0].unk_24;
+    lbl_3_bss_241E0[0].clear = 0;
+    lbl_3_bss_241E0[0].fill = 0;
+    lbl_3_bss_241E0[0].left = 0.0f;
+    lbl_3_bss_241E0[0].top = -71.0f;
+    lbl_3_bss_241E0[0].width = lbl_3_bss_241E0[0].scissor_width;
+    lbl_3_bss_241E0[0].height = lbl_3_bss_241E0[0].scissor_height;
 #if VERSION != VERSION_JPN
-    lbl_3_bss_241E0[0].unk_48 = get_aspect_ratio();
+    lbl_3_bss_241E0[0].aspect = get_aspect_ratio();
 #endif
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_1EFE4, 0);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_1EFE4, NULL);
     fn_3_2A2F8(552, 25, 5, 15, lbl_1_bss_7F0C0.tickets);
 #if VERSION == VERSION_JPN
     if (lbl_3_bss_7E23C > 5)
@@ -4716,13 +4715,13 @@ void fn_3_2C73C(void *colors, CustomizeModel *model, Vec3 from, Vec3 to, S16Vec3
     lbl_3_bss_A2498.z = from.z * rest + to.z * ratio;
     lbl_3_bss_A24A4 = (Vec3){0.0f, 0.0f, 0.0f};
     lbl_3_bss_A2494 = t;
-    lbl_3_bss_241E0[0].unk_38 = 0;
-    lbl_3_bss_241E0[0].unk_58 = 0;
-    lbl_3_bss_241E0[0].unk_0 = 14.0f * CLAMP(t, 0.0f, 10.0f);
-    lbl_3_bss_241E0[0].unk_4 = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
+    lbl_3_bss_241E0[0].clear = 0;
+    lbl_3_bss_241E0[0].fill = 0;
+    lbl_3_bss_241E0[0].left = 14.0f * CLAMP(t, 0.0f, 10.0f);
+    lbl_3_bss_241E0[0].top = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
     if (entry->flags & 0x04000000) {
         fn_1_151BDC(colors);
     }
-    fn_1_8D1EC(&lbl_3_bss_241E0[0], fn_3_2C290, model);
+    fn_1_8D1EC(&lbl_3_bss_241E0[0], (RenderViewCallback)fn_3_2C290, model);
 }
 

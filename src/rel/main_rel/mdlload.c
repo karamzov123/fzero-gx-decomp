@@ -13,6 +13,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/sprite_color.h"
 #include "rel/main_rel/archive_load.h"
 #include "ppc_intrinsics.h"
@@ -69,10 +70,6 @@ extern void fn_1_9AD88(Obj_1_data_2A7E0 *obj);
 extern void *fn_1_9D260(void);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
-extern void fn_1_103090(void *ptr);
-extern void fn_1_1030A4(void *ptr);
-extern void fn_1_1030D4(void *ptr, void *arg);
-extern void fn_1_103264(void *ptr, void *arg);
 extern void fn_1_105AB8(u8 *base, s32 index);
 extern void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den);
 extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
@@ -80,10 +77,10 @@ extern void bg_lig_spawn_line_particle(void *obj, u32 *arg1, s16 arg2);
 
 void *fn_1_D3B6C(AvModelArchive *model);
 void fn_1_D3BE8(void *resource);
-void fn_1_D3F24(void *base);
-void fn_1_D3F88(void *base);
+void fn_1_D3F24(BgLigWork *work);
+void fn_1_D3F88(BgLigWork *work);
 s32 fn_1_D3E90(void);
-void fn_1_D4174(void *base, void *arg);
+void fn_1_D4174(BgLigWork *work, void *arg);
 void fn_1_D47D8(void *state, s32 index);
 void fn_1_D4360(void *state);
 void fn_1_D4964(u8 *base);
@@ -95,7 +92,7 @@ struct fn_1_D59A8_obj;
 void fn_1_D59A8(struct fn_1_D59A8_obj *obj);
 void fn_1_D4370(void *arg0);
 void fn_1_D41D8(void);
-void fn_1_D3FDC(void *arg0, void *arg1);
+void fn_1_D3FDC(BgLigWork *work, void *arg);
 void fn_1_D523C(void *state);
 void fn_1_D550C(void *arg);
 
@@ -297,20 +294,14 @@ void fn_1_D3BE8(void *resource) {
 void fn_1_D3C00(void) {
 }
 
-typedef struct MdlloadResetState {
-    u8 pad0[0xE7E0];
-    u32 count;
-    u8 padE7E4[0x1580];
-    u32 unkFD64;
-} MdlloadResetState;
 
 void fn_1_D3C04(void) {
-    MdlloadResetState *state = (MdlloadResetState *)lbl_1_data_2A7E0.unk_3C;
+    BgLigWork *state = (BgLigWork *)lbl_1_data_2A7E0.unk_3C;
 
-    state->count = 0;
+    state->spots.count = 0;
     fn_1_9A508();
     fn_1_D3F24(state);
-    state->unkFD64 = (u32)-1;
+    state->unk_FD64 = (u32)-1;
 }
 
 /* Initializes the model-loader state for every available entry. */
@@ -355,11 +346,11 @@ void fn_1_D3CF4(void) {
     fn_1_D59A8((struct fn_1_D59A8_obj *)obj);
     fn_1_D4370(obj);
     fn_1_D41D8();
-    fn_1_D3FDC(obj, t1);
+    fn_1_D3FDC((BgLigWork *)obj, t1);
 }
 
 void fn_1_D3DDC(void) {
-    fn_1_D3F88(lbl_1_data_2A7E0.unk_3C);
+    fn_1_D3F88((BgLigWork *)lbl_1_data_2A7E0.unk_3C);
 }
 
 /* Refreshes the model state and applies the indexed limit when loading is inactive. */
@@ -377,7 +368,7 @@ void fn_1_D3E08(void) {
         fn_1_1067A8(&model->unk_20, ((f32 *)model)[model_index], 30.0f);
     }
 
-    fn_1_D4174(model, update_value);
+    fn_1_D4174((BgLigWork *)model, update_value);
 }
 
 // fn_1_D3E8C: empty in retail (single blr).
@@ -402,97 +393,72 @@ s32 fn_1_D3E90(void) {
     return fn_1_1FB80(data, 1);
 }
 
-typedef struct MdlloadCountHeader {
+
+
+void fn_1_D3F24(BgLigWork *work) {
     s32 count;
-} MdlloadCountHeader;
+    SpotLight *light;
 
-typedef struct MdlloadResetItem {
-    u8 pad0[0x68];
-    s32 unk68;
-    u8 pad6C[0x40];
-} MdlloadResetItem;
-
-void fn_1_D3F24(void *base) {
-    s32 value;
-    s32 count;
-    char *ptr;
-
-    value = 1;
-    ptr = (char *)base + 0x10000;
-    count = ((MdlloadCountHeader *)(ptr - 0x1820))->count;
-    ptr -= 0x181c;
-
+    light = work->spots.lights;
+    count = work->spots.count;
     while (count > 0) {
-        ((MdlloadResetItem *)ptr)->unk68 = value;
-        fn_1_103090(ptr);
+        light->point_count = 1;
+        fn_1_103090(light);
         count--;
-        ptr += 0xac;
+        light++;
     }
 }
 
 // Iterate through items in a structure, calling fn_1_1030A4 on each.
-void fn_1_D3F88(void *base) {
+void fn_1_D3F88(BgLigWork *work) {
     s32 count;
-    char *ptr;
+    SpotLight *light;
 
-    ptr = (char *)base + 0x10000;
-    count = ((MdlloadCountHeader *)(ptr - 0x1820))->count;
-    ptr -= 0x181c;
-
+    light = work->spots.lights;
+    count = work->spots.count;
     while (count > 0) {
-        fn_1_1030A4(ptr);
+        fn_1_1030A4(light);
         count--;
-        ptr += 0xac;
+        light++;
     }
 }
 
-typedef struct ColorEntry {
-    u8 pad0[8];
-    u32 flags;
-    u8 padC[0x20];
-    f32 red;
-    f32 green;
-    f32 blue;
-    u8 pad38[0x74];
-} ColorEntry;
 
-void fn_1_D3FDC(void *arg0, void *arg1) {
+void fn_1_D3FDC(BgLigWork *work, void *arg) {
     s32 count;
-    ColorEntry *entry = (ColorEntry *)((u8 *)arg0 + 0xE7E4);
-    count = ((MdlloadCountHeader *)((u8 *)arg0 + 0xE7E0))->count;
+    SpotLight *light = work->spots.lights;
+    count = work->spots.count;
     while (count > 0) {
-        if ((entry->flags >> 28) & 1) {
-            entry->red = 0.65f;
-            entry->green = 0.75f;
-            entry->blue = 1.0f;
-        } else if ((entry->flags >> 29) & 1) {
-            entry->red = 1.0f;
-            entry->green = 0.0f;
-            entry->blue = 0.0f;
+        if ((light->flags >> 28) & 1) {
+            light->color.x = 0.65f;
+            light->color.y = 0.75f;
+            light->color.z = 1.0f;
+        } else if ((light->flags >> 29) & 1) {
+            light->color.x = 1.0f;
+            light->color.y = 0.0f;
+            light->color.z = 0.0f;
         } else {
-            entry->red = PPC_FABS(lbl_8006D188((182.04444885253906f * lbl_801A66A0)));
-            entry->green = PPC_FABS(lbl_8006D188((0.5 * (182.04444885253906f * lbl_801A66A0))));
-            entry->blue = PPC_FABS(lbl_8006D188((2.0 * (182.04444885253906f * lbl_801A66A0))));
+            light->color.x = PPC_FABS(lbl_8006D188((182.04444885253906f * lbl_801A66A0)));
+            light->color.y = PPC_FABS(lbl_8006D188((0.5 * (182.04444885253906f * lbl_801A66A0))));
+            light->color.z = PPC_FABS(lbl_8006D188((2.0 * (182.04444885253906f * lbl_801A66A0))));
         }
-        fn_1_1030D4(entry, arg1);
+        fn_1_1030D4(light, arg);
         count--;
-        entry++;
+        light++;
     }
 }
 
 /* Process each model-load entry in the caller-provided table. */
-void fn_1_D4174(void *base, void *arg) {
-    s32 remaining;
-    char *entry;
+void fn_1_D4174(BgLigWork *work, void *arg) {
+    s32 count;
+    SpotLight *light;
 
-    entry = (char *)base + 0x10000;
-    remaining = ((MdlloadCountHeader *)(entry - 0x1820))->count;
-    entry -= 0x181c;
-
-    while (remaining > 0) {
-        fn_1_103264(entry, arg);
-        remaining--;
-        entry += 0xac;
+    light = work->spots.lights;
+    count = work->spots.count;
+    while (count > 0) {
+        fn_1_103264(light, arg);
+        count--;
+        light++;
     }
 }
 

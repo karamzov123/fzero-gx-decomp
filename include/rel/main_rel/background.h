@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BACKGROUND_H
 
 #include "types.h"
+#include "game/spot_light.h"
 #include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/globals.h"
 
@@ -25,15 +26,10 @@ f32 eval_background_curve_cached(s32 count, const BackgroundCurveKey *keys, s32 
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_1_bss_6EA84: .bss size 0x4, 4 refs from background.c
-extern void *lbl_1_bss_6EA84;
+extern PeekZNode **lbl_1_bss_6EA84;
 
 // lbl_1_bss_6EA80: .bss size 0x4, 3 refs from background.c
-typedef struct {
-    u32 unk_0;  // 1 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-} Obj_1_bss_6EA80_Target;
-extern Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
+extern PeekZNode *lbl_1_bss_6EA80;
 
 // lbl_1_data_2CCBC: .data size 0x64, 1 refs from background.c (own data block)
 typedef struct {

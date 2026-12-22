@@ -18,6 +18,7 @@
 #include "msl/stdio.h"
 #include "scene_id.h"
 #include "types.h"
+#include "game/render_view.h"
 #include "rel/main_rel/task_types.h"
 #include "game/memcard_request.h"
 #include "game/race_state.h"
@@ -214,7 +215,6 @@ extern s16 fn_1_12CCB0(s16, s16);
 extern u16 fn_1_A5D88(void);
 extern u32 game_b_strtable_find(void *, const char *);
 extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
 extern void RobExec(void *);
 extern void fn_1_933D8(fn_14_2C80_Elem *, void *, u16);
@@ -241,7 +241,6 @@ typedef struct PPRect {
 extern void fn_1_14E9E4(int, PPMachineInfo *);
 extern char *fn_1_14EA74(s16, char *, s16);
 extern s16 fn_1_14F344(s16);
-extern void fn_1_8D3F8(void *, FontDrawPacket *, void *, s16 *);
 extern u16 fn_1_A5DB0(void);
 
 
@@ -258,7 +257,6 @@ extern void fn_1_8F494(fn_14_2C80_Elem *);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_426C(s32);
 extern void fn_1_14DC68(void *, s16);
-extern void fn_1_12C000(void *, s16);
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
 typedef struct PPReward {
@@ -559,12 +557,12 @@ s16 lbl_14_bss_166;
 MachineRecord lbl_14_bss_180 __attribute__((aligned(32)));
 void *lbl_14_bss_8340; /* struct PilotPoint records */
 struct PilotPoint *lbl_14_bss_8344;
-void *lbl_14_bss_8348;
-void *lbl_14_bss_834C;
+RenderView *lbl_14_bss_8348;
+RenderView *lbl_14_bss_834C;
 fn_14_2C80_Rec *lbl_14_bss_8350;
 fn_14_2C80_Elem lbl_14_bss_8354[3];
-u8 lbl_14_bss_91F4[0x64];
-u8 lbl_14_bss_9258[0x64];
+RenderView lbl_14_bss_91F4[1];
+RenderView lbl_14_bss_9258[1];
 s32 lbl_14_bss_92BC;
 s32 lbl_14_bss_92C0;
 PPCamera lbl_14_bss_92C4;
@@ -1666,8 +1664,8 @@ void fn_14_2C80(void) {
     mask = lbl_14_data_2F30;
     lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x888);
     lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x889);
-    lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap, lbl_14_bss_160 * 0x12C, "pilotpoint.c", 0x88A);
-    lbl_14_bss_834C = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * 0x64, "pilotpoint.c", 0x88B);
+    lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap, lbl_14_bss_160 * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
+    lbl_14_bss_834C = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(RenderView), "pilotpoint.c", 0x88B);
     lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * 0xEA0, "pilotpoint.c", 0x88D);
 
     word = lbl_14_data_2F38;
@@ -2719,7 +2717,7 @@ void fn_14_6044(s16 arg0, s16 arg1) {
             if (fn_1_14F344(lbl_14_bss_110.unk_8[i].unk_0) == 1) {
                 spr.y += 7.0f;
             }
-            fn_1_8D3F8((u8 *)lbl_14_bss_8348 + cnt0 * 100, &spr, fn_14_3AE8, &cnt0);
+            fn_1_8D3F8(&lbl_14_bss_8348[cnt0], &spr, (RenderViewCallback)fn_14_3AE8, &cnt0);
             spr.y = savedY;
             cnt0++;
         }
@@ -2727,7 +2725,7 @@ void fn_14_6044(s16 arg0, s16 arg1) {
             spr.x = arg0 + 0x221;
             spr.flags |= 0x4000000;
             spr.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_14_600C;
-            fn_1_8D3F8((u8 *)lbl_14_bss_834C + cnt1 * 100, &spr, fn_14_3DF0, &cnt1);
+            fn_1_8D3F8(&lbl_14_bss_834C[cnt1], &spr, (RenderViewCallback)fn_14_3DF0, &cnt1);
             cnt1++;
         }
         if (i == lbl_14_bss_110.unk_4) {
@@ -2825,7 +2823,7 @@ void fn_14_6494(void) {
     s.scale_y = 0.75f;
     s.scale_x = 0.75f;
     s.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))fn_14_645C;
-    fn_1_8D3F8(lbl_14_bss_9258, &s, fn_14_4460, 0);
+    fn_1_8D3F8(lbl_14_bss_9258, &s, (RenderViewCallback)fn_14_4460, NULL);
 
     {
     GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
@@ -3195,7 +3193,7 @@ static void draw_card(void) {
     s.y = 332.0f;
     s.z = 40.0f;
     s.flags = 10;
-    fn_1_8D3F8(lbl_14_bss_91F4, &s, fn_14_4008, 0);
+    fn_1_8D3F8(lbl_14_bss_91F4, &s, (RenderViewCallback)fn_14_4008, NULL);
 
     {
     static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};

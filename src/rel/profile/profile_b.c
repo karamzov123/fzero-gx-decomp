@@ -2,6 +2,7 @@
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "game/machine_parameters.h"
 #include "types.h"
+#include "game/render_view.h"
 #include "game/light.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dol/gxutil.h"
@@ -16,16 +17,12 @@
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_shared.h"
 
-/* one 0x64-byte record per player panel, set up by fn_1_8CED0 */
-typedef struct {
-    u8 pad_0[0x64];
-} ProfileSlot;
 
 typedef struct {
     f32 x, y, z;
 } ProfileVec;
 
-extern ProfileSlot lbl_16_bss_154[2];
+extern RenderView lbl_16_bss_154[2];
 extern ProfileMachineText *lbl_16_bss_A8[41];
 extern ProfileMachine lbl_16_bss_220[41];
 extern s16 lbl_16_bss_B060[41];
@@ -66,7 +63,6 @@ extern void fn_1_13ABA8(u32);
 extern void fn_1_870BC(void *, u32, void *, u32, u32, f32);
 extern u32 fn_1_8E728(void *, u32);
 extern void fn_1_9250C(void *);
-extern void fn_1_8D3F8(ProfileSlot *, FontDrawPacket *, s32 (*)(u32), struct ProfileState *);
 extern void CalcSingleLight(void *);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
@@ -1309,7 +1305,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.z = 3.0f;
         packet.alpha = fade;
         packet.flags = 14;
-        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, profile_render_pilot_model, &lbl_1_bss_8B614);
+        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, (RenderViewCallback)profile_render_pilot_model, &lbl_1_bss_8B614);
         packet = lbl_1_rodata_26F8;
         packet.image = lbl_16_data_830C0[fn_1_12C930(lbl_1_bss_8B614.unk_C)][lbl_1_bss_8B614.unk_30];
         packet.x = 440.0f;
@@ -1329,7 +1325,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.z = 3.0f;
         packet.alpha = 1.0f;
         packet.flags = 14;
-        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, profile_render_pilot_model, &lbl_1_bss_8B614);
+        fn_1_8D3F8(&lbl_16_bss_154[1], &packet, (RenderViewCallback)profile_render_pilot_model, &lbl_1_bss_8B614);
         return;
     }
     packet = lbl_1_rodata_26F8;
@@ -1355,7 +1351,7 @@ void DriverProfileDisp(void *context) {
     packet.y = 240.0f + lbl_1_rodata_8558[lbl_1_bss_8B614.unk_C];
     packet.z = 300.0f;
     packet.flags = 10;
-    fn_1_8D3F8(lbl_16_bss_154, &packet, profile_render_turntable_machine, &lbl_1_bss_8B614);
+    fn_1_8D3F8(lbl_16_bss_154, &packet, (RenderViewCallback)profile_render_turntable_machine, &lbl_1_bss_8B614);
     profile_draw_pilot_portrait_or_model();
     fn_1_133DBC(NULL);
     profile_draw_title_bar(lbl_1_bss_8B614.unk_C);
@@ -1532,7 +1528,7 @@ void MachineProfileDisp(void *context) {
         packet.scale_y *= 1.34f;
     }
     packet.flags = 10;
-    fn_1_8D3F8(lbl_16_bss_154, &packet, profile_render_machine_preview, &lbl_1_bss_8B614);
+    fn_1_8D3F8(lbl_16_bss_154, &packet, (RenderViewCallback)profile_render_machine_preview, &lbl_1_bss_8B614);
     fn_1_133DBC(0);
     if (lbl_1_bss_8B614.unk_2C == 0) {
         profile_draw_title_bar(lbl_1_bss_8B614.unk_C);

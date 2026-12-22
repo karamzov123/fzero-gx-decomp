@@ -1,4 +1,4 @@
-#include "game/customize_view.h"
+#include "game/render_view.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/game_progress.h"
@@ -61,7 +61,6 @@ void fn_3_130A8(void); /* rel/customize/emblem.c */
 void timer_clear_flag_da4(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_41A8(void); /* rel/main_rel/_prolog_b.c */
 void fn_1_6400(void); /* rel/main_rel/camera.c */
-void fn_1_8D168(void *); /* rel/main_rel/car.c */
 void game_b_free_extra(u32); /* rel/main_rel/game_b.c */
 void fn_1_56298(f32, f32, f32, f32); /* rel/main_rel/objput.c */
 void sound_scene_end(void); /* rel/main_rel/sound.c */
@@ -81,8 +80,6 @@ s16 fn_1_14F01C(s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 fn_1_8D690(s16); /* rel/main_rel/car.c */
 void fn_80008BEC(void *, int, u32); /* dol/render/render_util.c */
 void * fn_1_435C(void *); /* rel/main_rel/_prolog_b.c */
-void fn_1_8CED0(void *, u16, u16); /* rel/main_rel/car.c */
-void fn_1_8D0A4(void *); /* rel/main_rel/car.c */
 void fn_1_47F74(s32); /* rel/main_rel/bitmap.c */
 void fn_1_F8D5C(s16, void *); /* rel/main_rel/spline_d.c */
 int sprintf(char *, const char *, ...); /* dol/printf.c */
@@ -107,7 +104,6 @@ void fn_1_495B0(u32); /* rel/main_rel/font.c */
 void fn_1_49590(f32); /* rel/main_rel/font.c */
 void fn_1_4955C(f32, f32); /* rel/main_rel/font.c */
 void fn_1_4954C(f32); /* rel/main_rel/font.c */
-void fn_1_495C8(u8); /* rel/main_rel/font.c */
 void fn_1_496FC(f32, f32); /* rel/main_rel/font.c */
 void fn_1_4A0D8(const char *); /* rel/main_rel/font.c */
 void fn_1_131004(void); /* rel/main_rel/custom_memcard.c */
@@ -827,7 +823,7 @@ void *lbl_3_bss_20850;
 CustomizeEntry *lbl_3_bss_20854;
 CustomizeEntry lbl_3_bss_20860[4] __attribute__((aligned(32)));
 u8 lbl_3_bss_21960[4][0xA20];
-CustomizeView lbl_3_bss_241E0[4];
+RenderView lbl_3_bss_241E0[4];
 s32 lbl_3_bss_24370;
 CustomizeConfirmFn lbl_3_bss_24374;
 s16 *lbl_3_bss_24378;

@@ -8,6 +8,7 @@
 #include "rel/main_rel/heap.h"
 #include "version.h"
 #include "types.h"
+#include "game/spot_light.h"
 #include "layout_check.h"
 #include "game/vec3.h"
 #include "font.h"
@@ -164,18 +165,7 @@ typedef struct fn_1_77384_Work {
     s32 unk_E0;
 } fn_1_77384_Work;
 
-typedef struct Elem {
-    s16 x;
-    s16 y;
-    u32 unk_4;
-    u32 unk_8;
-} Elem;
 
-typedef struct Node {
-    struct Node *next;
-    u32 count;
-    Elem *elems;
-} Node;
 extern void fn_1_76650(ScreenEffect *effect);
 extern void fn_1_4E500(void);
 extern void fn_1_4E638(s32 arg);
@@ -230,7 +220,6 @@ extern Sig_GXInitTexObj__GXTexFmt GXGetTexObjFmt(Sig_GXInitTexObjLOD_GXTexObj *o
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void *GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
-extern void peek_z_add_node(Node *node);
 extern u8 fn_1_7879C(u32);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void fn_1_727BC(u8 slot, u8 index);
@@ -260,8 +249,8 @@ static u16 lbl_1_bss_6D1AE;
 static u16 lbl_1_bss_6D1B0;
 static u8 lbl_1_bss_6D1B2;
 static BOOL sGridInit;
-static Node sGridNode;
-static Elem sGridElems[66];
+static PeekZNode sGridNode;
+static PeekZPoint sGridElems[66];
 static u32 sGridAlpha[66];
 
 
@@ -272,10 +261,10 @@ extern char lbl_1_data_1DAD0[];
    creates. fn_1_D1780 in face.c is its twin for the face windows. The original line numbers are not known. */
 void screen_effect_create_heap(u32 size) {
     if (lbl_1_bss_6C8DC != 0) {
-        OSPanic((const char *)lbl_1_data_1DAC0, __LINE__, lbl_1_data_1DAD0);
+        OSPanic((const char *)lbl_1_data_1DAC0, 369, lbl_1_data_1DAD0);
     }
     lbl_1_bss_6C8E0 = size;
-    lbl_1_bss_6C8DC = (uintptr_t)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
+    lbl_1_bss_6C8DC = (uintptr_t)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, 372);
     {
         extern int fn_80008F88(void *start, void *end);
         lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
@@ -2017,12 +2006,12 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
 
     if (!sGridInit) {
         sGridNode.count = 66;
-        sGridNode.elems = sGridElems;
+        sGridNode.points = sGridElems;
         for (i = 0; i <= 5; i++) {
             for (j = 0; j <= 10; j++) {
-                sGridNode.elems[i * 11 + j].x = 639.0f * (pos[0] * (10 - j) / 10.0f + pos[3] * j / 10.0f) / 640.0f;
-                sGridNode.elems[i * 11 + j].y = (pos[1] * (5 - i) / 5.0f + pos[10] * i / 5.0f) * (fn_1_A5DB0() - 1) / 480.0f;
-                sGridNode.elems[i * 11 + j].unk_4 = 0;
+                sGridNode.points[i * 11 + j].x = 639.0f * (pos[0] * (10 - j) / 10.0f + pos[3] * j / 10.0f) / 640.0f;
+                sGridNode.points[i * 11 + j].y = (pos[1] * (5 - i) / 5.0f + pos[10] * i / 5.0f) * (fn_1_A5DB0() - 1) / 480.0f;
+                sGridNode.points[i * 11 + j].depth = 0;
             }
         }
         sGridInit = 1;
@@ -2044,7 +2033,7 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
     for (i = 0; i <= 5; i++) {
         for (j = 0; j <= 10; j++) {
             if (i != 5) {
-                sGridAlpha[i * 11 + j] += 0.2f * (s32)(sGridNode.elems[i * 11 + j].unk_4 - sGridAlpha[i * 11 + j]);
+                sGridAlpha[i * 11 + j] += 0.2f * (s32)(sGridNode.points[i * 11 + j].depth - sGridAlpha[i * 11 + j]);
             } else {
                 sGridAlpha[i * 11 + j] = 0;
             }
@@ -2085,7 +2074,7 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
 
     for (i = 0; i <= 5; i++) {
         for (j = 0; j <= 10; j++) {
-            sGridNode.elems[i * 11 + j].unk_4 = 0;
+            sGridNode.points[i * 11 + j].depth = 0;
         }
     }
 }

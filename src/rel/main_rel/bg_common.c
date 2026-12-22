@@ -19,6 +19,7 @@
 #include "rel/main_rel/heap.h"
 #include <dolphin/os/OSThread.h>
 #include "types.h"
+#include "game/spot_light.h"
 #include "version.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
@@ -60,10 +61,6 @@ extern ClothBoxVertex lbl_1_data_3F2EC[8];
 #define BG_COMMON_LINE(usa) (usa)
 #endif
 
-typedef struct Sig_fn_1_9E598_Node Sig_fn_1_9E598_Node;
-struct Sig_fn_1_9E598_Node {
-    Sig_fn_1_9E598_Node *next;
-};
 
 typedef struct {
     Vec3 unk_0;
@@ -111,7 +108,6 @@ typedef struct {
 } fn_1_104730_Entry;
 
 extern void fn_1_103B00();
-extern void peek_z_remove_node(void *);
 extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -135,7 +131,6 @@ extern void fn_1_9D0EC(uintptr_t, u32, void *, void *);
 extern void fn_1_103AA8(void);
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
-extern void peek_z_remove_node(void *);
 
 /* the two models registered through fn_1_106DB4 (cases 3 and 4) */
 typedef struct {
@@ -226,71 +221,33 @@ void fn_1_103058(void) {
     }
 }
 
-typedef struct ClothState {
-    u8 _pad68[0x68];
-    void *field_68;
-    u8 _pad6c[8];
-    void *field_74;
-    void *field_78;
-    u8 field_7c;
-} ClothState;
 
-void fn_1_103090(ClothState *self) {
-    self->field_74 = self->field_68;
-    self->field_78 = &self->field_7c;
+void fn_1_103090(SpotLight *light) {
+    light->peek.count = light->point_count;
+    light->peek.points = light->peek_points;
 }
 
-typedef struct Cloth {
-    u8 pad_00[0x68];
-    s32 field_68;
-    u8 field_6c[4];
-    u8 field_70[1];
-} Cloth;
 
-void fn_1_1030A4(Cloth *self) {
-    if (self->field_68 != 0) {
-        peek_z_remove_node(&self->field_70);
+void fn_1_1030A4(SpotLight *light) {
+    if (light->point_count != 0) {
+        peek_z_remove_node(&light->peek);
     }
 }
 
-typedef struct fn_1_1030D4_Anim {
-    f32 start;
-    f32 end;
-    u8 pad_8[0x6C];
-    BackgroundCurve rot_x;
-    u8 pad_7C[0x10];
-    BackgroundCurve rot_y;
-    u8 pad_94[0x10];
-    BackgroundCurve rot_z;
-} fn_1_1030D4_Anim;
-
-typedef struct fn_1_1030D4_Obj {
-    u8 pad_0[0x18];
-    s16 rot_x;
-    s16 rot_y;
-    s16 rot_z;
-    u16 flags;
-    u8 pad_20[0x10];
-    fn_1_1030D4_Anim *anim;
-} fn_1_1030D4_Obj;
-
-typedef struct fn_1_1030D4_Arg {
-    fn_1_1030D4_Obj *obj;
-    u32 pad_4;
-    u32 flags;
-} fn_1_1030D4_Arg;
 
 
-void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
-    fn_1_1030D4_Obj *obj;
-    fn_1_1030D4_Anim *anim;
+
+
+void fn_1_1030D4(SpotLight *light, void *arg) {
+    CourseObject *obj;
+    CourseObjectAnim *anim;
     f32 t;
     f32 len;
 
-    if (!((arg->flags >> 30) & 1)) {
+    if (!((light->flags >> 30) & 1)) {
         return;
     }
-    obj = arg->obj;
+    obj = light->object;
     anim = obj->anim;
     if (obj == 0) {
         return;
@@ -396,41 +353,8 @@ char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
 #ifndef GAME_MAIN_REL_BG_LIG_TYPES_H
 #define GAME_MAIN_REL_BG_LIG_TYPES_H
 
-typedef struct {
-    u8 pad_0[0xC];
-    Vec3f unk_C;
-    s16 unk_18;
-    s16 unk_1A;
-    s16 unk_1C;
-    u8 pad_1E[2];
-    f32 unk_20;
-    u8 pad_24[4];
-    f32 unk_28;
-} BgLigParent;
 
-typedef struct {
-    BgLigParent *unk_0;
-    u8 pad_4[4];
-    u32 unk_8;
-    Vec3f unk_C;
-    f32 unk_18;
-    u8 pad_1C[4];
-    f32 unk_20;
-    s16 unk_24;
-    s16 unk_26;
-    s16 unk_28;
-    u8 pad_2A[2];
-    Vec3f unk_2C;
-    Vec3f unk_38[4];
-    s32 unk_68;
-    f32 unk_6C;
-    Sig_fn_1_9E598_Node unk_70;
-    u8 pad_74[4];
-    u32 unk_78;
-    u8 pad_7C[0x30];
-} fn_1_D8EEC_LigEntry;
 
-extern void fn_1_103264(fn_1_D8EEC_LigEntry *entry, void *arg);
 
 #endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
@@ -452,7 +376,7 @@ typedef struct {
 
 
 extern s32 project_z_to_depth24(f32);
-extern u32 project_points_to_screen(u32, uintptr_t, uintptr_t);
+extern void project_points_to_screen(s32, const Vec3 *, PeekZPoint *);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -461,7 +385,6 @@ extern void fn_1_557C4(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
-extern void peek_z_add_node(Sig_fn_1_9E598_Node *);
 static inline f32 bg_common_vec_sq_len(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -471,23 +394,11 @@ static inline f32 bg_common_vec_sq_len(const void *v)
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-typedef struct {
-    u8 pad_00[0x08];
-    Vec3f unk_08;
-    f32 unk_14;
-    u8 pad_18[0x0C];
-    void *unk_24;
-} BgModelHeader;
 
-typedef struct {
-    u8 pad_00[4];
-    u32 unk_04;
-    u8 pad_08[4];
-} Fn1_103264_Entry;
 
-void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
+void fn_1_103264(SpotLight *light, void *arg) {
     struct AvModel *v2;
-    BgLigParent *parent;
+    CourseObject *object;
     struct AvModel *v3;
     f32 v27, v25, v22, v21, v73, v4, v23, v28, v6, v29, v30, v20, v7, v5;
     f32 v11, v10, v12, v31, v14, v16;
@@ -495,39 +406,39 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     s16 v24, v33, v26;
     f32 v32, v34, v35, v36, v37, v38, v39;
     u32 v40, v41;
-    Fn1_103264_Entry *v43;
+    PeekZPoint *v43;
     f32 v45, v44, v42;
-    Vec3f *v48;
+    Vec3 *v48;
     s32 v47;
     f32 v61, v62, v63, v64, v65, v67, v68, v69, v71, v72, v74, v75, v76;
     u32 v66, v70;
     f32 loc_48[12];
     f32 loc_2C[7];
-    Vec3f loc_20;
-    Vec3f loc_14;
-    Vec3f loc_8;
+    Vec3 loc_20;
+    Vec3 loc_14;
+    Vec3 loc_8;
     s32 i;
-    parent = arg0->unk_0;
+    object = light->object;
     v3 = lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
-    loc_14 = arg0->unk_2C;
-    if (((arg0->unk_8 >> 30) & 1) != 0) {
-        v4 = parent->unk_20;
+    loc_14 = light->color;
+    if (((light->flags >> 30) & 1) != 0) {
+        v4 = object->scale.x;
         v5 = 1.0f / v4;
-        v6 = parent->unk_28;
+        v6 = object->scale.z;
         v7 = 1.0f / v3->radius;
-        lbl_8006D9D8((CamEntry *)&parent->unk_C);
-        mathutil_mtxA_rotate_z(parent->unk_1C);
-        mathutil_mtxA_rotate_y(parent->unk_1A);
-        mathutil_mtxA_rotate_x(parent->unk_18);
+        lbl_8006D9D8((CamEntry *)&object->pos);
+        mathutil_mtxA_rotate_z(object->rot_z);
+        mathutil_mtxA_rotate_y(object->rot_y);
+        mathutil_mtxA_rotate_x(object->rot_x);
     } else {
-        v4 = arg0->unk_18;
+        v4 = light->length;
         v5 = 1.0f / v4;
-        v6 = arg0->unk_20;
+        v6 = light->radius;
         v7 = 1.0f / v3->radius;
-        lbl_8006D9D8((CamEntry *)&arg0->unk_C);
-        mathutil_mtxA_rotate_z(arg0->unk_28);
-        mathutil_mtxA_rotate_y(arg0->unk_26);
-        mathutil_mtxA_rotate_x(arg0->unk_24);
+        lbl_8006D9D8((CamEntry *)&light->pos);
+        mathutil_mtxA_rotate_z(light->rot_z);
+        mathutil_mtxA_rotate_y(light->rot_y);
+        mathutil_mtxA_rotate_x(light->rot_x);
     }
     v10 = 0.5f * v4;
     v11 = 0.0f;
@@ -535,8 +446,8 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     loc_8.x = v10;
     loc_8.z = v11;
     if (test_sphere_in_frustum(&loc_8, v10 + 5.0f * v6) == 0) {
-        v14 = arg0->unk_6C;
-        arg0->unk_6C = v14 + 0.2f * (-1.0f - v14);
+        v14 = light->visibility;
+        light->visibility = v14 + 0.2f * (-1.0f - v14);
     } else {
         v12 = 0.0f;
         lbl_8006E1F0(&loc_20, 1.0f, v12, v12);
@@ -550,7 +461,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
         fn_1_56000(1, 3, 0);
         v12 = 0.0f;
         fn_1_56298(v12, v12, v12, v12);
-        if (((arg0->unk_8 >> 27) & 1) == 0) {
+        if (((light->flags >> 27) & 1) == 0) {
             v12 = loc_20.z;
             if (v12 < 0.0f) {
                 v20 = 1.0f + v12;
@@ -601,15 +512,15 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             fn_1_557C4(v3);
             lbl_8006DB30();
         }
-        if (arg0->unk_68 == 0 || loc_8.z > -(v28 = v28 + v23)) {
-            arg0->unk_6C = 1.0f;
+        if (light->point_count == 0 || loc_8.z > -(v28 = v28 + v23)) {
+            light->visibility = 1.0f;
         } else {
             GXGetProjectionv(loc_2C);
             v40 = project_z_to_depth24(loc_8.z + v28);
-            v43 = (Fn1_103264_Entry *)arg0->unk_78;
+            v43 = light->peek.points;
             v42 = 0.0f;
-            for (i = 0; i < arg0->unk_68; i++) {
-                if (v43->unk_04 > v40) {
+            for (i = 0; i < light->point_count; i++) {
+                if (v43->depth > v40) {
                     v42 += 1.0f;
                 }
                 v43++;
@@ -617,17 +528,17 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             if (0.0f == v42) {
                 v42 = -0.1f;
             }
-            v45 = arg0->unk_6C;
-            arg0->unk_6C = v45 + 0.25f * (v42 - v45);
-            v47 = arg0->unk_68;
-            v48 = arg0->unk_38;
+            v45 = light->visibility;
+            light->visibility = v45 + 0.25f * (v42 - v45);
+            v47 = light->point_count;
+            v48 = light->points;
             for (; v47 > 0; v47--) {
                 *v48++ = loc_8;
             }
-            project_points_to_screen(arg0->unk_68, (uintptr_t)arg0->unk_38, arg0->unk_78);
-            peek_z_add_node(&arg0->unk_70);
+            project_points_to_screen(light->point_count, light->points, light->peek.points);
+            peek_z_add_node(&light->peek);
         }
-        if (arg0->unk_6C > 0.0f) {
+        if (light->visibility > 0.0f) {
             if (loc_20.z > 0.6f) {
                 v62 = 2.5f;
                 v63 = loc_20.z - 0.6f;
@@ -637,7 +548,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v28 = v65 * (v6 * (1.0f + 2.0e1f * v5));
                 if (test_sphere_in_frustum(&v2->center, v28) != 0) {
                     lbl_8006DAEC();
-                    v68 = v5 * arg0->unk_6C;
+                    v68 = v5 * light->visibility;
                     fn_1_5621C(loc_14.x * v68, loc_14.y * v68, loc_14.z * v68, v68);
                     lbl_8006D7B0();
                     lbl_8006DB74(loc_48);
@@ -659,7 +570,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
                 v28 = 1.5f * (v6 * (v72 + 3.0e1f * v5));
                 if (test_sphere_in_frustum(&v2->center, v28) != 0) {
                     lbl_8006DAEC();
-                    v76 = 0.5f * v5 * arg0->unk_6C;
+                    v76 = 0.5f * v5 * light->visibility;
                     fn_1_5621C(loc_14.x * v76, loc_14.y * v76, loc_14.z * v76, v76);
                     lbl_8006D7B0();
                     mathutil_mtxA_rotate_z((s16)(-v17));
@@ -697,7 +608,6 @@ void fn_1_103AD4(void) {
 }
 
 extern void fn_1_103B00();
-extern void peek_z_remove_node(void *);
 extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -750,7 +660,7 @@ void fn_1_103B00(BgTexObj *obj) {
     f32 v;
 
     s = obj->state;
-    fn_80073778(((BgModelHeader *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->unk_24, s.unk_C);
+    fn_80073778(((CourseModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->unk_24, s.unk_C);
 
     scale = 2.0f * lbl_1_bss_85290;
     v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
@@ -775,104 +685,55 @@ void fn_1_103B00(BgTexObj *obj) {
 
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void lbl_8006D91C(s32 arg0);
-typedef struct Fn1_103D28_Item {
-    s32 field0;
-    f32 field4;
-    f32 field8;
-} Fn1_103D28_Item;
 
-typedef struct Fn1_103D28_Group {
-    u8 pad0[4];
-    Fn1_103D28_Item item;
-    u8 pad1[0xe0];
-} Fn1_103D28_Group;
 
-typedef struct Fn1_103D28_Buf {
-    u8 pad0[0x50];
-} Fn1_103D28_Buf;
 
-typedef struct Fn1_103D28_Rec {
-    s32 count;
-    void *ptr;
-    s32 self;
-    u8 pad0[0xf0];
-} Fn1_103D28_Rec;
 
-typedef struct Fn1_103D28_S4 {
-    u8 pad0[0x14];
-    f32 value;
-} Fn1_103D28_S4;
 
-typedef struct Fn1_103D28_S3 {
-    u8 pad0[8];
-    Fn1_103D28_S4 *link;
-} Fn1_103D28_S3;
 
-typedef struct Fn1_103D28_S2 {
-    u8 pad0[8];
-    Fn1_103D28_S3 *link;
-} Fn1_103D28_S2;
 
-typedef struct Fn1_103D28_S1 {
-    u8 pad0[8];
-    Fn1_103D28_S2 *link;
-} Fn1_103D28_S1;
 
-typedef struct Fn1_103D28_S0 {
-    Fn1_103D28_S1 *link;
-} Fn1_103D28_S0;
 
-typedef struct Fn1_103D28_Obj {
-    Fn1_103D28_Group groups[4];
-    u8 pad0[4];
-    Fn1_103D28_Buf bufs[4];
-    f32 f[4];
-    f32 g[4];
-    u8 pad1[0x3c4];
-    Fn1_103D28_Rec recs[4];
-} Fn1_103D28_Obj;
 
-void fn_1_103D28(Fn1_103D28_Obj *arg0, f32 arg1, u32 arg2) {
+void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
     s32 j;
-    Fn1_103D28_Item *entry;
+    Vec3 *offset;
     u32 value;
     u32 count;
-    Fn1_103D28_S4 *node;
+    CourseModel *model;
     s32 i;
 
-    if (*(u32 *)arg0 != 0) {
-        value = arg2 & 0xff;
+    if (flare->object != NULL) {
+        value = num & 0xff;
         for (i = 0; i < 4; i++) {
-            arg0->recs[i].count = arg0->g[i];
-            arg0->recs[i].ptr = &arg0->recs[i].self;
-            memset(&arg0->bufs[i], 0, __cvt_fp2unsigned(4.0f * arg0->g[i]));
-            arg0->f[i] = arg1;
+            flare->peek[i].node.count = flare->count[i];
+            flare->peek[i].node.points = flare->peek[i].points;
+            memset(flare->visibility[i], 0, __cvt_fp2unsigned(4.0f * flare->count[i]));
+            flare->target[i] = target;
             count = (value < 0x14) ? value : 0x14;
-            arg0->g[i] = (s32)count;
-            entry = &arg0->groups[i].item;
-            node = ((Fn1_103D28_S3 *)((Fn1_103D28_S2 *)((Fn1_103D28_S1 *)((Fn1_103D28_S0 *)arg0)->link)->link)->link)->link;
-            j = arg0->g[i];
+            flare->count[i] = (s32)count;
+            offset = flare->offsets[i];
+            model = flare->object->model->entry->model;
+            j = flare->count[i];
             while (j > 0) {
-                lbl_8006D91C(((4.0f * j) / arg0->g[i] * 65536.0f));
-                lbl_8006E1F0(entry, 0.3f * node->value * (j / arg0->g[i]), 0.0f, 0.0f);
+                lbl_8006D91C(((4.0f * j) / flare->count[i] * 65536.0f));
+                lbl_8006E1F0(offset, 0.3f * model->radius * (j / flare->count[i]), 0.0f, 0.0f);
                 j--;
-                entry++;
+                offset++;
             }
         }
     }
 }
 
-void fn_1_103F10(void *arg) {
-    int count;
-    u8 *entry;
+void fn_1_103F10(CourseFlare *flare) {
+    s32 i;
+    CourseFlarePeek *peek;
 
-    entry = (u8 *)arg + 0x8e4;
-    count = 4;
-    do {
-        peek_z_remove_node(entry);
-        count--;
-        entry += 0xfc;
-    } while (count > 0);
+    peek = flare->peek;
+    for (i = 4; i > 0; i--) {
+        peek_z_remove_node(&peek->node);
+        peek++;
+    }
 }
 
 typedef void (*Fn103FCC)(void *);
@@ -886,16 +747,16 @@ typedef struct Fn1_103F58_Object {
 extern Fn1_103F58_Object *ord_tbl_alloc_node(s32 arg0);
 extern void ord_tbl_insert_node(void *arg0, Fn1_103F58_Object *arg1);
 
-void fn_1_103F58(void *arg0) {
+void fn_1_103F58(CourseFlare *flare) {
     void *value;
     Fn1_103F58_Object *object;
 
-    if (*(u32 *)arg0 != 0) {
+    if (flare->object != NULL) {
         value = ord_tbl_get_entry(0);
         object = ord_tbl_alloc_node(12);
         if (object != 0) {
             object->callback = fn_1_103FCC;
-            object->context = arg0;
+            object->context = flare;
             ord_tbl_insert_node(value, object);
         }
     }
@@ -906,7 +767,7 @@ void fn_1_103F58(void *arg0) {
 
 
 extern s32 project_z_to_depth24(f32);
-extern u32 project_points_to_screen(u32, uintptr_t, uintptr_t);
+extern void project_points_to_screen(s32, const Vec3 *, PeekZPoint *);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -914,27 +775,12 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
-extern void peek_z_add_node(Sig_fn_1_9E598_Node *);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void fn_80072B7C(u32);
-typedef struct Fn1_103FCC_Vec {
-    f32 x, y, z;
-} Fn1_103FCC_Vec;
 
-typedef struct Fn1_103FCC_Obj {
-    u8 pad_00[0x08];
-    u32 unk_08;           /* 0x08 */
-    Fn1_103FCC_Vec pos;   /* 0x0C */
-    s16 rot_x;            /* 0x18 */
-    s16 rot_y;            /* 0x1A */
-    s16 rot_z;            /* 0x1C */
-    u8 pad_1E[0x02];
-    Fn1_103FCC_Vec scale; /* 0x20 */
-} Fn1_103FCC_Obj;
 
 
 void fn_1_103FCC(void *arg0) {
-    u32 v2;
     f32 v4;
     f32 v5;
     f32 v7;
@@ -942,23 +788,21 @@ void fn_1_103FCC(void *arg0) {
     f32 v10;
     f32 v11;
     f32 v12;
-    u32 v16;
     s32 v19;
-    uintptr_t v20;
-    u32 v21;
+    f32 *v20;
+    PeekZPoint *v21;
     f32 v22;
     f32 v23;
     f32 v24;
-    u32 v25;
-    u32 v26;
+    Vec3 *v25;
     s32 v27;
-    Fn1_103FCC_Vec *v28;
-    Fn1_103FCC_Vec *v29;
+    Vec3 *v28;
+    Vec3 *v29;
     f32 v35;
     f32 v37;
     f32 v38;
     s32 v39;
-    uintptr_t v41;
+    f32 *v41;
     f32 v42;
     f32 v46;
     f32 v45;
@@ -973,19 +817,19 @@ void fn_1_103FCC(void *arg0) {
     f32 v67;
     struct { u32 a[12]; } loc_40;
     struct { f32 a[7]; } loc_24;
-    Fn1_103FCC_Vec loc_18;
+    Vec3 loc_18;
     f32 loc_14;
     f32 loc_10;
     f32 loc_C;
     f32 loc_8;
     s32 t11;
-    BgModelHeader *v64;
+    CourseModel *v64;
     s32 v54;
     s32 v51;
-    Fn1_103FCC_Obj *v1;
+    CourseObject *v1;
     s32 v65;
-    BgModelHeader *v49;
-    BgModelHeader *v3;
+    CourseModel *v49;
+    CourseModel *v3;
     s32 v50;
     f32 v57;
     f32 v14;
@@ -996,23 +840,23 @@ void fn_1_103FCC(void *arg0) {
     f32 v6;
     f32 v44;
     f32 *v18;
+    Vec3 *v26;
     s32 t0;
-    u32 v0;
-    u32 v13;
+    CourseFlare *flare;
+    PeekZNode *node;
 
     t0 = fn_1_5910();
     get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
-    v0 = *(u32 *)((u8 *)arg0 + 8);
-    v1 = *(Fn1_103FCC_Obj **)(v0);
-    v2 = *(u32 *)((u8 *)v1->unk_08 + 8);
-    v3 = *(BgModelHeader **)(v2 + 8);
+    flare = ((Fn1_103F58_Object *)arg0)->context;
+    v1 = flare->object;
+    v3 = v1->model->entry->model;
     lbl_8006DCA4();
     lbl_8006E0A4(&v1->pos);
     mathutil_mtxA_rotate_z(v1->rot_z);
     mathutil_mtxA_rotate_y(v1->rot_y);
     mathutil_mtxA_rotate_x(v1->rot_x);
     lbl_8006E13C(&v1->scale);
-    lbl_8006E0A4(&v3->unk_08);
+    lbl_8006E0A4(&v3->center);
     v4 = 0.0f;
     fn_1_56298(v4, v4, v4, v4);
     GXGetProjectionv((f32 *)&loc_24);
@@ -1024,36 +868,35 @@ void fn_1_103FCC(void *arg0) {
         v10 = v5 / v7;
         v11 = (loc_18.y * loc_24.a[3]);
         v12 = (v10 * (loc_18.x * loc_24.a[1]));
-        v13 = v0 + t0 * 252 + 2276;
+        node = &flare->peek[t0].node;
         v14 = loc_24.a[2] + v12;
         v15 = loc_24.a[4] + v10 * v11;
-        t11 = project_z_to_depth24(v7 + v3->unk_14);
-        v16 = *(u32 *)(v13 + 8);
-        v18 = (f32 *)(v0 + t0 * 80 + 964);
-        v20 = (uintptr_t)v18;
-        v21 = v16;
-        for (v19 = ((f32 *)((u8 *)v0 + 1300))[t0]; v19 > 0; v19--) {
-            if (*(u32 *)(v21 + 4) > t11) {
-                v22 = *(f32 *)v20;
+        t11 = project_z_to_depth24(v7 + v3->radius);
+        v21 = node->points;
+        v18 = flare->visibility[t0];
+        v20 = v18;
+        for (v19 = flare->count[t0]; v19 > 0; v19--) {
+            if (v21->depth > t11) {
+                v22 = *v20;
                 v8 = 0.5f;
-                *(f32 *)v20 = v22 + v8 * (((f32 *)((u8 *)v0 + 1284))[t0] - v22);
-            } else if (*(u8 *)(v21 + 8) == 255) {
-                v23 = *(f32 *)v20;
+                *v20 = v22 + v8 * (flare->target[t0] - v22);
+            } else if (v21->alpha == 255) {
+                v23 = *v20;
                 v8 = 0.5f;
-                *(f32 *)v20 = v23 + v8 * (-0.1f - v23);
+                *v20 = v23 + v8 * (-0.1f - v23);
             } else {
-                v24 = *(f32 *)v20;
+                v24 = *v20;
                 v8 = 0.5f;
-                *(f32 *)v20 = v24 + v8 * (-0.1f - v24);
+                *v20 = v24 + v8 * (-0.1f - v24);
             }
-            v20 += 4;
-            v21 += 12;
+            v20++;
+            v21++;
         }
-        v25 = v0 + t0 * 240 + 1316;
-        v26 = v0 + t0 * 240 + 4;
-        v27 = ((f32 *)((u8 *)v0 + 1300))[t0];
-        v28 = (Fn1_103FCC_Vec *)v26;
-        v29 = (Fn1_103FCC_Vec *)v25;
+        v25 = flare->points[t0];
+        v26 = flare->offsets[t0];
+        v27 = flare->count[t0];
+        v28 = v26;
+        v29 = v25;
         for (v19 = v27; v19 > 0; v19--) {
             *v29 = loc_18;
             v29->x += v28->x;
@@ -1061,8 +904,8 @@ void fn_1_103FCC(void *arg0) {
             v28++;
             v29++;
         }
-        project_points_to_screen((s32)((f32 *)((u8 *)v0 + 1300))[t0], v25, *(u32 *)(v13 + 8));
-        peek_z_add_node((Sig_fn_1_9E598_Node *)v13);
+        project_points_to_screen(flare->count[t0], v25, node->points);
+        peek_z_add_node(node);
         lbl_8006D7B0();
         lbl_8006DB74(&loc_40);
         v35 = 1.0f;
@@ -1071,18 +914,18 @@ void fn_1_103FCC(void *arg0) {
         lbl_8006E14C(v36);
         lbl_8006DFC4(&loc_40);
         v40 = 0.0f;
-        v41 = (uintptr_t)v18;
+        v41 = v18;
         psvec_set(&loc_18, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         lbl_8006DAEC();
-        v38 = ((f32 *)((u8 *)v0 + 1300))[t0];
+        v38 = flare->count[t0];
         v37 = v40;
         for (v39 = v38; v39 > 0; v39--) {
-            v8 = *(f32 *)v41;
+            v8 = *v41;
             if (v8 < v37) {
             } else {
                 v40 += v8;
             }
-            v41 += 4;
+            v41++;
         }
         v38 = 2.0f / v38;
         v40 *= v38;
@@ -1104,23 +947,23 @@ void fn_1_103FCC(void *arg0) {
         fn_1_56000(1, 3, 0);
         v8 = 8192.0f;
         v48 = 24576.0f;
-        v49 = *(BgModelHeader **)(v0 + 3284);
+        v49 = flare->model;
         v50 = (v48 + v8 * (0.7f * v14 + v15));
         lbl_8006DAEC();
-        v51 = ((f32 *)((u8 *)v0 + 1300))[t0];
+        v51 = flare->count[t0];
         v54 = v51 << 16;
         while (v51 > 0) {
             v57 = *v18;
             if (!(v57 <= 0.0f)) {
                 lbl_8006DAEC();
-                lbl_8006E0A4((void *)v26);
-                v59 = v54 / ((f32 *)((u8 *)v0 + 1300))[t0];
+                lbl_8006E0A4(v26);
+                v59 = v54 / flare->count[t0];
                 mathutil_mtxA_rotate_z((s32)(v50 + v59));
-                v8 = v47 * (v57 * (8.0f / ((f32 *)((u8 *)v0 + 1300))[t0]));
+                v8 = v47 * (v57 * (8.0f / flare->count[t0]));
                 fn_1_5621C(v8, v8, v8, 1.0f);
                 v60 = 0.2f;
                 v61 = v60 * (1.0f + v57);
-                v8 = (v6 * (v61 * -loc_18.z)) / (v49->unk_14 * v36);
+                v8 = (v6 * (v61 * -loc_18.z)) / (v49->radius * v36);
                 lbl_8006E14C(v8);
                 fn_80072B7C(0);
                 fn_80072558();
@@ -1131,7 +974,7 @@ void fn_1_103FCC(void *arg0) {
             v54 -= 0x10000;
             v51--;
             v18++;
-            v26 += 12;
+            v26++;
         }
         lbl_8006DB30();
         v8 = 1.0f;
@@ -1140,7 +983,7 @@ void fn_1_103FCC(void *arg0) {
         v8 = 0.5f * v15;
         v62 = 4096.0f;
         v63 = 24576.0f;
-        v64 = *(BgModelHeader **)(v0 + 3284);
+        v64 = flare->model;
         v65 = (v63 + v62 * (v14 + v8));
         if (v44 > 0.0f) {
             fn_1_56000(1, 3, 0);
@@ -1152,7 +995,7 @@ void fn_1_103FCC(void *arg0) {
             v67 = 4.0f;
             v8 = v67 * -loc_18.z;
             v8 *= v6;
-            v8 /= (v64->unk_14 * v36);
+            v8 /= (v64->radius * v36);
             lbl_8006E14C(v8);
             fn_80072B7C(0);
             fn_80072558();
@@ -1172,7 +1015,6 @@ void fn_1_104710(void) {
 
 #include "mathutil_lc.h"
 extern void fn_1_103B00();
-extern void peek_z_remove_node(void *);
 extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -1311,7 +1153,6 @@ void fn_1_104730(int index, int use_matrix) {
 }
 
 extern void fn_1_103B00();
-extern void peek_z_remove_node(void *);
 extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -1608,7 +1449,6 @@ void fn_1_105768(void) {
 }
 
 extern void fn_1_103B00();
-extern void peek_z_remove_node(void *);
 extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
@@ -1688,7 +1528,7 @@ void fn_1_10576C(void) {
             v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
             v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
-        v4 = (uintptr_t)((BgModelHeader *)v10)->unk_24;
+        v4 = (uintptr_t)((CourseModel *)v10)->unk_24;
         i = 0;
         while (i < v8->textureCount) {
             if (v9->unk_D == 1) v9->object = (void *)v4;
@@ -1711,7 +1551,7 @@ void fn_1_10576C(void) {
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
         v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
-        v10 = (uintptr_t)((BgModelHeader *)v10)->unk_24;
+        v10 = (uintptr_t)((CourseModel *)v10)->unk_24;
         v11 = 0;
         while (v11 < v12->textureCount) {
             if (v13->unk_D == 1) v13->object = (void *)v10;

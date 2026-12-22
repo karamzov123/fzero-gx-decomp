@@ -16,6 +16,7 @@
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "types.h"
+#include "game/render_view.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/archive_load.h"
@@ -325,39 +326,8 @@ struct Fn196A68Object {
 
 
 /* fn_1_7F3AC */
-typedef struct fn_1_8D210_car {
-    f32 position[6];
-    f32 scale_z;
-    f32 scale_y;
-    f32 scale_x;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 pad_41[3];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_8D210_car;
 
 /* fn_1_7F3AC */
-typedef s32 (*fn_1_8D210_callback)(u32);
 
 /* fn_1_7F3AC */
 typedef struct {
@@ -1132,93 +1102,12 @@ typedef struct CarDbgRect {
 } CarDbgRect;
 
 /* fn_1_8CC04 */
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    u16 unk_28;
-    u16 unk_2A;
-    u16 unk_2C;
-    u16 unk_2E;
-    u16 unk_30;
-    u16 unk_32;
-    u32 unk_34;
-    u8 unk_38;
-    u8 unk_39;
-    u8 unk_3A;
-    u8 unk_3B;
-    u32 unk_3C;
-    u8 unk_40;
-    u8 unk_41[3];
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    u16 unk_54;
-    u16 unk_56;
-    u32 unk_58;
-    u8 unk_5C[4];
-} Fn1_8CED0State;
 
 /* fn_1_8CC04 */
-typedef struct {
-    u8 pad_00[0x2c];
-    u16 width;
-    u16 height;
-    u8 pad_30[4];
-    u32 arg34;
-    u8 pad_38[0x28];
-    u32 result;
-} Fn1_8D0A4State;
 
 /* fn_1_8CC04 */
-typedef struct Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Fn1_8D168State;
 
 /* fn_1_8D210 */
-typedef struct Fn1_8D3F8Car {
-    f32 field_00;
-    f32 field_04;
-    f32 field_08;
-    f32 field_0c;
-    f32 field_10;
-    f32 field_14;
-    f32 field_18;
-    f32 field_1c;
-    f32 field_20;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40[4];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} Fn1_8D3F8Car;
 
 /* fn_1_8D210 */
 typedef struct {
@@ -2227,7 +2116,8 @@ extern void *fn_1_435C(void *);
 extern void fn_1_43E8(u32);
 extern void fn_1_43F4(void);
 extern s32 fn_1_46C70();
-extern void fn_1_4FC50(uintptr_t, u32, u16, u16, uintptr_t);
+extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
+s32 fn_1_8D210(RenderView *view, RenderViewCallback callback, void *arg, s32 enable);
 extern void DrawOrdSys(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
@@ -2288,7 +2178,7 @@ extern u32 fn_80007CDC(f32 *arg0);
 extern u32 fn_80007D58(f32 *arg0);
 extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
-extern void GXCopyTex(uintptr_t, u8);
+extern void GXCopyTex(void *, u8);
 extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -2541,13 +2431,6 @@ f32 fn_1_8CA70(u32 a, s32 b);
 f32 fn_1_8CAF4(u32 a, s32 b);
 void fn_1_8CB78(EntryTable *table);
 void fn_1_8CC04(CarDbgObj *obj, s8 sel, s16 x, s16 y, u32 value, f32 scale);
-void fn_1_8CED0(Fn1_8CED0State *state, u16 arg1, u16 arg2);
-void fn_1_8D0A4(Fn1_8D0A4State *state);
-void fn_1_8D168(Fn1_8D168State *state);
-void fn_1_8D1C8(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg);
-void fn_1_8D1EC(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg);
-s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 enable);
-u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3);
 u32 fn_1_8D5F0(s16 index);
 s16 fn_1_8D640(s16 index);
 u32 fn_1_8D690(s16 arg0);
@@ -10440,52 +10323,53 @@ void fn_1_8CC04(CarDbgObj *obj, s8 sel, s16 x, s16 y, u32 value, f32 scale) {
 /* fzgx:end fn_1_8CC04 */
 
 /* fzgx:begin fn_1_8CED0 */
-void fn_1_8CED0(Fn1_8CED0State *state, u16 arg1, u16 arg2) {
+void fn_1_8CED0(RenderView *view, u16 arg1, u16 arg2) {
     u16 h = arg2;
     u32 w = arg1;
 
-    state->unk_00 = 0.0f;
-    state->unk_04 = 0.0f;
-    state->unk_08 = w;
-    state->unk_0C = h;
-    state->unk_10 = 0.0f;
-    state->unk_14 = 1.0f;
-    state->unk_18 = 0.0f;
-    state->unk_1C = 0.0f;
-    state->unk_20 = w;
-    state->unk_24 = h;
-    state->unk_28 = 0;
-    state->unk_2A = 0;
-    state->unk_2C = arg1;
-    state->unk_2E = arg2;
+    view->left = 0.0f;
+    view->top = 0.0f;
+    view->width = w;
+    view->height = h;
+    view->near_z = 0.0f;
+    view->far_z = 1.0f;
+    view->scissor_left = 0.0f;
+    view->scissor_top = 0.0f;
+    view->scissor_width = w;
+    view->scissor_height = h;
+    view->copy_left = 0;
+    view->copy_top = 0;
+    view->copy_width = arg1;
+    view->copy_height = arg2;
     if (lbl_1_bss_8CA28 != 0) {
-        state->unk_34 = 5;
+        view->format = 5;
     } else {
-        state->unk_34 = 6;
+        view->format = 6;
     }
-    state->unk_38 = 1;
+    view->clear = 1;
     if (lbl_1_bss_8CA28 != 0) {
-        state->unk_39 = 1;
+        view->mipmap = 1;
     } else {
-        state->unk_39 = 0;
+        view->mipmap = 0;
     }
-    w = state->unk_39;
+    w = view->mipmap;
     if ((w) != 0) {
-        state->unk_30 = state->unk_2C >> 1;
-        state->unk_32 = state->unk_2E >> 1;
+        view->texture_width = view->copy_width >> 1;
+        view->texture_height = view->copy_height >> 1;
     } else {
-        state->unk_30 = state->unk_2C;
-        state->unk_32 = state->unk_2E;
+        view->texture_width = view->copy_width;
+        view->texture_height = view->copy_height;
     }
-    state->unk_3A = 1;
-    state->unk_3C = 7;
-    state->unk_40 = 0;
-    state->unk_44 = 55.0f;
-    state->unk_48 = (0.9333333373069763f * arg1) / arg2;
-    state->unk_4C = 0.10000000149011612f;
-    state->unk_50 = 90000.0f;    state->unk_54 = 1;
-    fn_80008BEC((void *)state->unk_5C, 0, 4);
-    state->unk_58 = 1;
+    view->z_compare = 1;
+    view->z_function = 7;
+    view->z_update = 0;
+    view->fov_y = 55.0f;
+    view->aspect = (0.9333333373069763f * arg1) / arg2;
+    view->near_plane = 0.10000000149011612f;
+    view->far_plane = 90000.0f;
+    view->draw_ordered = 1;
+    fn_80008BEC((void *)view->fill_color, 0, 4);
+    view->fill = 1;
 }
 /* fzgx:end fn_1_8CED0 */
 
@@ -10496,30 +10380,30 @@ static inline u32 abs_value(u32 value) {
     return (low ^ sign) - sign;
 }
 
-void fn_1_8D0A4(Fn1_8D0A4State *state) {
-    if (state->width == 0 && state->height == 0) {
-        state->result = 0;
+void fn_1_8D0A4(RenderView *view) {
+    if (view->copy_width == 0 && view->copy_height == 0) {
+        view->image = NULL;
     } else {
-        if (abs_value(state->width) != 0 || abs_value(state->height) != 0) {
-            state->width = 0x280;
-            state->height = 0x1e0;
+        if (abs_value(view->copy_width) != 0 || abs_value(view->copy_height) != 0) {
+            view->copy_width = 0x280;
+            view->copy_height = 0x1e0;
         }
-        state->result = ((u32)fn_1_4630(
+        view->image = fn_1_4630(
             __OSCurrHeap,
-            (u32)(GXGetTexBufferSize(state->width, state->height, state->arg34, 0, 0)),
+            (u32)(GXGetTexBufferSize(view->copy_width, view->copy_height, view->format, 0, 0)),
             (const char *)&lbl_1_data_1FFF0,
-            (u32)VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8)));
+            (u32)VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8));
     }
 }
 /* fzgx:end fn_1_8D0A4 */
 
 /* fzgx:begin fn_1_8D168 */
-void fn_1_8D168(Fn1_8D168State *state) {
+void fn_1_8D168(RenderView *view) {
     fn_8006FDEC();
     fn_8006FEFC();
-    if (state->field_60 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)state->field_60, (const char *)(lbl_1_data_1FFF0), VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
-        state->field_60 = 0;
+    if (view->image != NULL) {
+        fn_1_46B4(__OSCurrHeap, view->image, (const char *)(lbl_1_data_1FFF0), VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
+        view->image = NULL;
     }
 }
 /* fzgx:end fn_1_8D168 */
@@ -10530,14 +10414,14 @@ static char lbl_1_data_20950[24] = "%2d %7s %0x (%2.1f%)\n";
 static char lbl_1_data_20968[24] = "----------------------\n";
 static char lbl_1_data_20980[20] = "Total %0x (%2.1f%)";
 
-void fn_1_8D1C8(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg) {
-    fn_1_8D210(car, callback, arg, 1);
+void fn_1_8D1C8(RenderView *view, RenderViewCallback callback, void *arg) {
+    fn_1_8D210(view, callback, arg, 1);
 }
 /* fzgx:end fn_1_8D1C8 */
 
 /* fzgx:begin fn_1_8D1EC */
-void fn_1_8D1EC(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg) {
-    fn_1_8D210(car, callback, arg, 0);
+void fn_1_8D1EC(RenderView *view, RenderViewCallback callback, void *arg) {
+    fn_1_8D210(view, callback, arg, 0);
 }
 /* fzgx:end fn_1_8D1EC */
 
@@ -10545,7 +10429,7 @@ void fn_1_8D1EC(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg) {
 /* rodata tables shared by the functions of this unit and the next ones */
 const u32 lbl_1_rodata_3D34[41] = {0x60000000, 0x60000000, 0xC0000000, 0x60000000, 0xC0000000, 0xC0000000, 0xC0000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x00000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000};  /* fzgx-allow: A1 bit masks, not addresses */
 static const u16 lbl_1_rodata_3DD8[42] = {0x000A, 0x0008, 0x0063, 0x0007, 0x0063, 0x0063, 0x0063, 0x0008, 0x0007, 0x000C, 0x0008, 0x000A, 0x0008, 0x0008, 0x0008, 0x000A, 0x0007, 0x000A, 0x0007, 0x000C, 0x000C, 0x000C, 0x000A, 0x0007, 0x000A, 0x0008, 0x000A, 0x000A, 0x0007, 0x000A, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0000};
-s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 enable) {
+s32 fn_1_8D210(RenderView *view, RenderViewCallback callback, void *arg, s32 enable) {
     u8 local_34[24];
     u8 local_14[4];
     u8 local_10[4];
@@ -10561,22 +10445,22 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     GXGetScissor( (u32 *)(local_14), (u32 *)(local_10), (u32 *)(local_c), (u32 *)(local_8));
     GXGetProjectionv( (f32*)(local_18));
     frustum_save();
-    C_MTXPerspective( (f32 *)(local_4c), car->field_44, car->field_48, car->field_4c, car->field_50);
+    C_MTXPerspective( (f32 *)(local_4c), view->fov_y, view->aspect, view->near_plane, view->far_plane);
     fn_800737E4(local_4c, 0);
-    GXSetViewport(car->position[0], car->position[1], car->position[2], car->position[3], car->position[4], car->position[5]);
-    fn_80074188(__cvt_fp2unsigned(car->scale_z), __cvt_fp2unsigned(car->scale_y),
-                __cvt_fp2unsigned(car->scale_x), __cvt_fp2unsigned(car->field_24));
+    GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
+    fn_80074188(__cvt_fp2unsigned(view->scissor_left), __cvt_fp2unsigned(view->scissor_top),
+                __cvt_fp2unsigned(view->scissor_width), __cvt_fp2unsigned(view->scissor_height));
     lbl_8006D758();
-    fn_80074918(car->field_3a, car->field_3c, car->field_40);
-    if (car->field_58 != 0)
-        fn_80008204(&car->field_5c);
+    fn_80074918(view->z_compare, view->z_function, view->z_update);
+    if (view->fill != 0)
+        fn_80008204(&view->fill_color);
     result = callback(arg);
-    if (car->field_54 != 0)
+    if (view->draw_ordered != 0)
         DrawOrdSys();
     if (enable != 0) {
-        fn_80074300(car->field_28, car->field_2a, car->field_2c, car->field_2e);
-        fn_80074438(car->field_30, car->field_32, car->field_34, car->field_39);
-        GXCopyTex(car->field_60, car->field_38);
+        fn_80074300(view->copy_left, view->copy_top, view->copy_width, view->copy_height);
+        fn_80074438(view->texture_width, view->texture_height, view->format, view->mipmap);
+        GXCopyTex(view->image, view->clear);
         GXInvalidateTexAll();
     }
     fn_80074918(1, 3, 0);
@@ -10591,7 +10475,7 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
 /* fzgx:end fn_1_8D210 */
 
 /* fzgx:begin fn_1_8D3F8 */
-u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
+u32 fn_1_8D3F8(RenderView *view, const FontDrawPacket *packet, RenderViewCallback callback, void *arg) {
     u32 local_14;
     u32 local_10;
     u32 local_0c;
@@ -10607,23 +10491,23 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXGetScissor( &local_08, &local_0c, &local_10, &local_14);
     GXGetProjectionv((f32 *)local_30);
     frustum_save();
-    C_MTXPerspective( (f32 *)(local_7c), car->field_44, car->field_48, car->field_4c, car->field_50);
+    C_MTXPerspective( (f32 *)(local_7c), view->fov_y, view->aspect, view->near_plane, view->far_plane);
     fn_800737E4(local_7c, 0);
-    GXSetViewport(car->field_00, car->field_04, car->field_08, car->field_0c, car->field_10, car->field_14);
-    fn_80074188(__cvt_fp2unsigned(car->field_18), __cvt_fp2unsigned(car->field_1c),
-                __cvt_fp2unsigned(car->field_20), __cvt_fp2unsigned(car->field_24));
+    GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
+    fn_80074188(__cvt_fp2unsigned(view->scissor_left), __cvt_fp2unsigned(view->scissor_top),
+                __cvt_fp2unsigned(view->scissor_width), __cvt_fp2unsigned(view->scissor_height));
     lbl_8006D758();
-    fn_80074918(car->field_3a, car->field_3c, car->field_40[0]);
-    if (car->field_58 != 0) {
-        fn_80008204(&car->field_5c);
+    fn_80074918(view->z_compare, view->z_function, view->z_update);
+    if (view->fill != 0) {
+        fn_80008204(&view->fill_color);
     }
-    result = callback(arg3);
-    if (car->field_54 != 0) {
+    result = callback(arg);
+    if (view->draw_ordered != 0) {
         DrawOrdSys();
     }
-    fn_80074300(car->field_28, car->field_2a, car->field_2c, car->field_2e);
-    fn_80074438(car->field_30, car->field_32, car->field_34, car->field_39);
-    GXCopyTex(car->field_60, car->field_38);
+    fn_80074300(view->copy_left, view->copy_top, view->copy_width, view->copy_height);
+    fn_80074438(view->texture_width, view->texture_height, view->format, view->mipmap);
+    GXCopyTex(view->image, view->clear);
     GXInvalidateTexAll();
     fn_80074918(1, 3, 0);
     frustum_restore();
@@ -10631,7 +10515,7 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     GXSetViewport(local_18[0], local_18[1], local_18[2], local_18[3], local_18[4], local_18[5]);
     fn_80074188(local_08, local_0c, local_10, local_14);
     fn_80072270(local_30);
-    fn_1_4FC50(arg1, car->field_34, car->field_30, car->field_32, car->field_60);
+    fn_1_4FC50(packet, view->format, view->texture_width, view->texture_height, view->image);
     return result;
 }
 /* fzgx:end fn_1_8D3F8 */

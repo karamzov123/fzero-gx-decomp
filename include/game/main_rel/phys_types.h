@@ -5,6 +5,7 @@
 // see the file prologue, so each used to carry an identical private copy). Hand-owned (librarian).
 
 #include "types.h"
+#include "game/render_view.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
@@ -82,10 +83,6 @@ typedef struct {
     f32 unk_28;
 } PhysDebugObj;
 
-typedef struct Sig_fn_1_8D168_Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Sig_fn_1_8D168_Fn1_8D168State;
 
 typedef struct {
     f32 value0;
@@ -142,17 +139,7 @@ typedef struct PhysScreenBlock {
     f32 unk_200;
     f32 unk_204;
     f32 unk_208;
-    u8 unk_20C[0x30];
-    u16 unk_23C;
-    u16 unk_23E;
-    u32 unk_240;
-    u8 pad_244[0xC];
-    f32 unk_250;
-    f32 unk_254;
-    f32 unk_258;
-    f32 unk_25C;
-    u8 pad_260[0xC];
-    u32 unk_26C;
+    RenderView view;
     u8 unk_270[0x20];
 } PhysScreenBlock;
 

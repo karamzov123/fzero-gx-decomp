@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/spot_light.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/mathutil.h"
 #include "game/vec3.h"
@@ -7,10 +8,8 @@
 
 extern void fn_1_9AD54(void);
 extern void bg_cas_update_entries(void);
-extern void fn_1_103F58(void *arg);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern void fn_1_103D28(void *arg0, u32 arg1, f32 arg2);
 extern void bg_cas_init_entries(u32 *, u32);
 extern u32 bg_cas_draw_entries();
 extern void bg_cas_activate_slot(int);
@@ -24,29 +23,47 @@ void bg_san_dispatch_init(void) {
     bg_san_stage_init(lbl_1_data_2A7E0.unk_3C);
 }
 
-struct fn_1_DA7E4_Sub {
-    u8 pad_0[0x9A0];
-    u32 blk[141];
-    u32 unk_BD4;
-    u32 unk_BD8;
-};
 
+
+typedef struct {
+    void *unk_0;
+    f32 unk_4;
+    f32 unk_8;
+    f32 unk_C;
+    u8 pad_10[0xC];
+    u32 unk_1C;
+    u8 pad_20[0x2C];
+    f32 unk_4C;
+} Fn1DABB4_Entry;
+
+/* the work memory of the bg_big course */
+typedef struct BgBigWork {
+    u8 pad_000[0x10];
+    s32 count;
+    Fn1DABB4_Entry entries[30];
+    u8 pad_974[0x2C];
+    u32 unk_9A0[84];
+    f32 unk_AF0;
+    u8 pad_AF4[0xE0];
+    u32 unk_BD4;
+    CourseFlare flare;
+} BgBigWork;
 
 void bg_san_setup_lights(void) {
-    struct fn_1_DA7E4_Sub *obj;
+    BgBigWork *obj;
     u32 tmp[4];
     s32 n;
     s32 i;
 
-    obj = (struct fn_1_DA7E4_Sub *)lbl_1_data_2A7E0.unk_3C;
+    obj = (BgBigWork *)lbl_1_data_2A7E0.unk_3C;
     n = fn_1_58C4();
     for (i = 0; i < n; i++) {
-        tmp[i] = obj->blk[i];
+        tmp[i] = obj->unk_9A0[i];
     }
     fn_1_9A508();
     n = fn_1_58C4();
     for (i = 0; i < n; i++) {
-        obj->blk[i] = tmp[i];
+        obj->unk_9A0[i] = tmp[i];
     }
     if (obj->unk_BD4 != 0) {
         bg_cas_init_entries(&obj->unk_BD4, 1);
@@ -56,7 +73,7 @@ void bg_san_setup_lights(void) {
         bg_cas_activate_slot(4);
     }
     lbl_1_data_2A7E0.unk_2C[0] = (void *)bg_cas_draw_entries;
-    fn_1_103D28(&obj->unk_BD8, 10, 0.6f);
+    fn_1_103D28(&obj->flare, 0.6f, 10);
 }
 
 #include "rel/main_rel/bg_san.h"
@@ -80,12 +97,11 @@ void bg_san_update_scene(void) {
 #include "rel/main_rel/bg_san.h"
 
 extern void bg_cas_deactivate_slot(u32 value);
-extern void fn_1_103F10(void *state);
 extern void bg_san_stage_step();
 
 // Loads pending background resources before advancing the scene state.
 void bg_san_reset_cas_slots(void) {
-    Obj_1_data_2A7E0_At3C *state = lbl_1_data_2A7E0.unk_3C;
+    BgBigWork *state = (BgBigWork *)lbl_1_data_2A7E0.unk_3C;
 
     if (state->unk_BD4 != 0) {
         bg_cas_deactivate_slot(0);
@@ -94,14 +110,14 @@ void bg_san_reset_cas_slots(void) {
         bg_cas_deactivate_slot(4);
     }
 
-    fn_1_103F10(&state->unk_BD8);
+    fn_1_103F10(&state->flare);
     bg_san_stage_step(state);
 }
 
 #include "rel/main_rel/bg_san.h"
 
 void bg_san_draw_scene(void) {
-    fn_1_103F58(&lbl_1_data_2A7E0.unk_3C->unk_BD8);
+    fn_1_103F58(&((BgBigWork *)lbl_1_data_2A7E0.unk_3C)->flare);
     fn_1_9AD88();
 }
 
@@ -132,12 +148,12 @@ typedef struct {
 } Fn1DAB5C_Obj;
 
 s32 bg_san_handle_event_a(s32 mode, Fn1DAB5C_Obj **arg) {
-    Obj_1_data_2A7E0_At3C *dest;
+    BgBigWork *dest;
     Fn1DAB5C_Obj *obj;
     u32 val;
 
     obj = *arg;
-    dest = lbl_1_data_2A7E0.unk_3C;
+    dest = (BgBigWork *)lbl_1_data_2A7E0.unk_3C;
     val = obj->unk_24;
     switch (mode) {
     case 1:
@@ -147,7 +163,7 @@ s32 bg_san_handle_event_a(s32 mode, Fn1DAB5C_Obj **arg) {
         dest->unk_AF0 = obj->unk_14;
         break;
     case 4:
-        dest->unk_18AC = obj;
+        dest->flare.model = (CourseModel *)obj;
         break;
     }
     return 1;
@@ -162,22 +178,7 @@ extern void lbl_8006D91C(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_z(s16);
-typedef struct {
-    void *unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    u8 pad_10[0xC];
-    u32 unk_1C;
-    u8 pad_20[0x2C];
-    f32 unk_4C;
-} Fn1DABB4_Entry;
 
-typedef struct {
-    u8 pad[0x10];
-    s32 count;
-    Fn1DABB4_Entry e[30];
-} Fn1DABB4_Mgr;
 
 typedef struct {
     u32 unk_0;
@@ -196,9 +197,9 @@ typedef struct {
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
 u32 bg_san_handle_event_b(s32 mode, Fn1DABB4_Obj *arg1) {
-    Obj_1_data_2A7E0_At3C *manager;
+    BgBigWork *manager;
 
-    manager = lbl_1_data_2A7E0.unk_3C;
+    manager = (BgBigWork *)lbl_1_data_2A7E0.unk_3C;
     switch (mode) {
     case 0:
         arg1->unk_0 |= 0x02000000;
@@ -212,8 +213,8 @@ u32 bg_san_handle_event_b(s32 mode, Fn1DABB4_Obj *arg1) {
         break;
     case 4:
         arg1->unk_0 |= 0x04000000;
-        if ((s32)manager->unk_10 < 0x1e) {
-            Fn1DABB4_Entry *entry = &((Fn1DABB4_Mgr *)manager)->e[((Fn1DABB4_Mgr *)manager)->count];
+        if (manager->count < 0x1e) {
+            Fn1DABB4_Entry *entry = &manager->entries[manager->count];
             Fn1DABB4_Vec values = {0.0f, 1.0f, 0.0f};
             entry->unk_0 = arg1;
             entry->unk_4 = arg1->unk_C;
@@ -229,12 +230,12 @@ u32 bg_san_handle_event_b(s32 mode, Fn1DABB4_Obj *arg1) {
             mathutil_mtxA_rotate_x(arg1->unk_18);
             lbl_8006E13C(&arg1->unk_20);
             lbl_8006DB74((u8 *)entry + 0x1C);
-            ((Fn1DABB4_Mgr *)manager)->count++;
+            manager->count++;
             entry->unk_4C = MAX(arg1->unk_20, MAX(arg1->unk_24, arg1->unk_28));
         }
         break;
     case 8:
-        manager->unk_BD8 = (u32)arg1;
+        manager->flare.object = (CourseObject *)arg1;
         break;
     }
     return 1;

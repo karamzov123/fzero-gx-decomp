@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "game/spot_light.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -37,19 +38,6 @@ typedef struct {
     u32 unk_3C;
 } BgAurObj;
 
-/* Spot light, updated by the shared background light code (fn_1_103090 and friends). */
-typedef struct {
-    BgAurObj *obj;
-    u8 pad_4[0x4];
-    u32 flags;
-    u8 pad_C[0x20];
-    f32 r;
-    f32 g;
-    f32 b;
-    u8 pad_38[0x30];
-    u32 active;
-    u8 pad_6C[0x40];
-} BgAurLight;
 
 typedef struct {
     u8 r;
@@ -99,8 +87,7 @@ typedef struct {
 typedef struct {
     s32 setup;
     s32 timer[32];
-    s32 light_count;
-    BgAurLight lights[32];
+    SpotLightList spots;
     BgAurMotes motes;
     BgAurElev elevs[64];
     s32 elev_count;
@@ -133,15 +120,11 @@ extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *state);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
-extern u32 fn_1_9D260(void);
+extern void *fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
 extern f32 get_perspective_tan(void);
 extern void fn_1_627C();
 extern uintptr_t fn_1_8627C(s32 index);
-extern void fn_1_103090(BgAurLight *light);
-extern void fn_1_1030A4(BgAurLight *light);
-extern void fn_1_1030D4(BgAurLight *light, u32 arg);
-extern void fn_1_103264(BgAurLight *light, uintptr_t arg);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern s16 lbl_8006D24C(f32 y, f32 x);
@@ -150,8 +133,8 @@ extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void fn_800736C0(u32 reg, BgAurColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
-void fn_1_150D3C(BgAurWork *work, u32 arg);
-void fn_1_150ED0(BgAurWork *work, u32 arg);
+void fn_1_150D3C(BgAurWork *work, void *arg);
+void fn_1_150ED0(BgAurWork *work, void *arg);
 void fn_1_150F30(BgAurWork *work);
 void fn_1_150F74(BgAurWork *work);
 void fn_1_151054(BgAurWork *work);
@@ -166,7 +149,7 @@ void fn_1_150500(void) {
 void fn_1_150518(void) {
     BgAurWork *work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
 
-    work->light_count = 0;
+    work->spots.count = 0;
     work->elev_count = 0;
     fn_1_9A508(&lbl_1_data_2A7E0);
     fn_1_150C8C(work);
@@ -186,7 +169,7 @@ void fn_1_150574(void) {
 
 void fn_1_1505B4(void) {
     BgAurWork *work;
-    u32 result;
+    void *result;
 
     work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
@@ -198,7 +181,7 @@ void fn_1_1505B4(void) {
 
 void fn_1_150608(void) {
     BgAurWork *work;
-    u32 result;
+    void *result;
 
     work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD88();
@@ -321,12 +304,12 @@ void fn_1_1507C4(BgAurVec *pos, BgAurVec *vel) {
 
 void fn_1_150C8C(BgAurWork *work) {
     s32 count;
-    BgAurLight *light;
+    SpotLight *light;
 
-    count = work->light_count;
-    light = work->lights;
+    count = work->spots.count;
+    light = work->spots.lights;
     while (count > 0) {
-        light->active = 1;
+        light->point_count = 1;
         fn_1_103090(light);
         count -= 1;
         light += 1;
@@ -335,10 +318,10 @@ void fn_1_150C8C(BgAurWork *work) {
 
 void fn_1_150CEC(BgAurWork *work) {
     s32 count;
-    BgAurLight *light;
+    SpotLight *light;
 
-    count = work->light_count;
-    light = work->lights;
+    count = work->spots.count;
+    light = work->spots.lights;
     while (count > 0) {
         fn_1_1030A4(light);
         count -= 1;
@@ -346,25 +329,25 @@ void fn_1_150CEC(BgAurWork *work) {
     }
 }
 
-void fn_1_150D3C(BgAurWork *work, u32 arg) {
+void fn_1_150D3C(BgAurWork *work, void *arg) {
     s32 count;
-    BgAurLight *light;
+    SpotLight *light;
 
-    count = work->light_count;
-    light = work->lights;
+    count = work->spots.count;
+    light = work->spots.lights;
     while (count > 0) {
         if (((light->flags >> 28) & 1) != 0) {
-            light->r = 0.65f;
-            light->g = 0.75f;
-            light->b = 1.0f;
+            light->color.x = 0.65f;
+            light->color.y = 0.75f;
+            light->color.z = 1.0f;
         } else if (((light->flags >> 29) & 1) != 0) {
-            light->r = 1.0f;
-            light->g = 0.0f;
-            light->b = 0.0f;
+            light->color.x = 1.0f;
+            light->color.y = 0.0f;
+            light->color.z = 0.0f;
         } else {
-            light->r = PPC_FABS(lbl_8006D188(182.044449f * lbl_801A66A0));
-            light->g = PPC_FABS(lbl_8006D188(182.044449f * lbl_801A66A0 * 0.5));
-            light->b = PPC_FABS(lbl_8006D188(182.044449f * lbl_801A66A0 * 2.0));
+            light->color.x = PPC_FABS(lbl_8006D188(182.044449f * lbl_801A66A0));
+            light->color.y = PPC_FABS(lbl_8006D188(182.044449f * lbl_801A66A0 * 0.5));
+            light->color.z = PPC_FABS(lbl_8006D188(182.044449f * lbl_801A66A0 * 2.0));
         }
         fn_1_1030D4(light, arg);
         count -= 1;
@@ -680,12 +663,12 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     }
 }
 
-void fn_1_150ED0(BgAurWork *work, u32 arg) {
+void fn_1_150ED0(BgAurWork *work, void *arg) {
     s32 count;
-    BgAurLight *light;
+    SpotLight *light;
 
-    count = work->light_count;
-    light = work->lights;
+    count = work->spots.count;
+    light = work->spots.lights;
     while (count > 0) {
         fn_1_103264(light, arg);
         count -= 1;
@@ -919,40 +902,40 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
     work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
     switch (type) {
     case 0:
-        work->lights[work->light_count].flags |= 0x40000000;
-        work->lights[work->light_count].flags |= 0x10000000;
-        work->lights[work->light_count].obj = obj;
-        work->light_count++;
-        if (work->light_count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x10000000;
+        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x542, "SPOT LIGHT OVER!");
         }
         break;
     case 1:
-        work->lights[work->light_count].flags |= 0x40000000;
-        work->lights[work->light_count].flags |= 0x20000000;
-        work->lights[work->light_count].obj = obj;
-        work->light_count++;
-        if (work->light_count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x20000000;
+        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x549, "SPOT LIGHT OVER!");
         }
         break;
     case 2:
-        work->lights[work->light_count].flags |= 0x40000000;
-        work->lights[work->light_count].flags |= 0x10000000;
-        work->lights[work->light_count].flags |= 0x08000000;
-        work->lights[work->light_count].obj = obj;
-        work->light_count++;
-        if (work->light_count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x10000000;
+        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x551, "SPOT LIGHT OVER!");
         }
         break;
     case 3:
-        work->lights[work->light_count].flags |= 0x40000000;
-        work->lights[work->light_count].flags |= 0x20000000;
-        work->lights[work->light_count].flags |= 0x08000000;
-        work->lights[work->light_count].obj = obj;
-        work->light_count++;
-        if (work->light_count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x20000000;
+        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x559, "SPOT LIGHT OVER!");
         }
         break;

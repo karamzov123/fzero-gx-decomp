@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BG_LIG_H
 
 #include "types.h"
+#include "game/main_rel/course_work.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 
@@ -19,50 +20,18 @@ typedef struct {
 void fn_1_D7EF4(LigParticle *entry, u32 index);
 void bg_lig_spawn_spark_particle(Vec3 *position, f32 scale);
 
-typedef struct {
-    u8 pad_00[0x68];
-    u32 field_68;
-    u8 pad_6c[0x40];
-} fn_1_D8CA8_LigEntry;
 
-typedef struct {
-    u8 pad_00[0x6d4];
-    s32 count;
-    fn_1_D8CA8_LigEntry entries[1];
-} fn_1_D8CA8_LigObject;
 
-void fn_1_D8CA8(fn_1_D8CA8_LigObject *obj);
+void fn_1_D8CA8(BgSanWork *work);
 
-typedef struct {
-    u8 data[0xac];
-} fn_1_D8D08_LigEntry;
 
-typedef struct {
-    u8 pad[0x6d4];
-    s32 count;
-    fn_1_D8D08_LigEntry entries[1];
-} LigContainer;
 
-void fn_1_D8D08(LigContainer *container);
-void fn_1_D8EEC(LigContainer *container, void *arg);
+void fn_1_D8D08(BgSanWork *work);
+void fn_1_D8EEC(BgSanWork *work, void *arg);
 
-typedef struct {
-    u8 pad_000[8];
-    u32 flags;
-    u8 pad_00c[0x20];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad_038[0x74];
-} fn_1_D8D58_LigEntry;
 
-typedef struct {
-    u8 pad_000[0x6d4];
-    s32 count;
-    fn_1_D8D58_LigEntry entries[1];
-} fn_1_D8D58_LigObject;
 
-void fn_1_D8D58(fn_1_D8D58_LigObject *obj, void *arg);
+void fn_1_D8D58(BgSanWork *work, void *arg);
 
 typedef struct {
     u8 pad_000[0x6c0];
@@ -75,17 +44,7 @@ void fn_1_D8784(fn_1_D8784_LigObject *obj);
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_1_bss_7AD78: .bss size 0x40, 0 refs from bg_lig.c
-typedef struct {
-    u8 pad_0[0x4];
-    void *unk_4;  // 0 loads, 0 stores
-    u8 pad_8[0x4];
-    u32 unk_C;  // 0 loads, 0 stores
-    u32 unk_10;  // 0 loads, 0 stores
-    void *unk_14;  // 2 loads, 0 stores
-    void *unk_18;  // 0 loads, 0 stores
-    void *unk_1C;  // 0 loads, 0 stores
-} Obj_1_bss_7AD78;
-extern Obj_1_bss_7AD78 lbl_1_bss_7AD78[2];
+extern CourseFlag lbl_1_bss_7AD78[2];
 
 // jumptable_1_data_3DC08: .data size 0x2C, 1 refs from bg_lig.c (own data block)
 extern u8 jumptable_1_data_3DC08[0x2C];

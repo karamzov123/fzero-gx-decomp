@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/main_rel/course_work.h"
 #include "dol/mathutil.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
@@ -6,68 +7,55 @@
 #include "game/vec3.h"
 #include "game/bg_for_camera.h"
 
-/* A spot light of the course light list (0xAC bytes). */
-typedef struct {
-    s32 data; /* 0x00 */
-    u32 unk_04;
-    u32 flags; /* 0x08 */
-    u8 unk_0C[0xA0];
-} BgForSpotLight;
 
-typedef struct {
-    s32 count; /* 0x0000 */
-    BgForSpotLight lights[32]; /* 0x0004 */
-    u32 unk_1584;
-    s32 unk_1588; /* 0x1588 */
-} BgForLightList;
 
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 
 BgForCamera lbl_1_bss_7ADE8;
 
-s32 bg_for_add_spot_light(s32 type, s32 data) {
-    BgForLightList *list = (BgForLightList *)lbl_1_data_2A7E0.unk_3C;
+s32 bg_for_add_spot_light(s32 type, CourseObject *data) {
+    BgForWork *work = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
 
     switch (type) {
     case 0:
-        list->unk_1588 = data;
+        work->flare.object = data;
         break;
     case 1:
-        list->lights[list->count].flags |= 0x40000000;
-        list->lights[list->count].flags |= 0x10000000;
-        list->lights[list->count].data = data;
-        list->count++;
-        if (list->count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x10000000;
+        work->spots.lights[work->spots.count].object = data;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x21D, "SPOT LIGHT OVER!");
         }
         break;
     case 2:
-        list->lights[list->count].flags |= 0x40000000;
-        list->lights[list->count].flags |= 0x20000000;
-        list->lights[list->count].data = data;
-        list->count++;
-        if (list->count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x20000000;
+        work->spots.lights[work->spots.count].object = data;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x224, "SPOT LIGHT OVER!");
         }
         break;
     case 3:
-        list->lights[list->count].flags |= 0x40000000;
-        list->lights[list->count].flags |= 0x10000000;
-        list->lights[list->count].flags |= 0x08000000;
-        list->lights[list->count].data = data;
-        list->count++;
-        if (list->count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x10000000;
+        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].object = data;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x22C, "SPOT LIGHT OVER!");
         }
         break;
     case 4:
-        list->lights[list->count].flags |= 0x40000000;
-        list->lights[list->count].flags |= 0x20000000;
-        list->lights[list->count].flags |= 0x08000000;
-        list->lights[list->count].data = data;
-        list->count++;
-        if (list->count >= 32) {
+        work->spots.lights[work->spots.count].flags |= 0x40000000;
+        work->spots.lights[work->spots.count].flags |= 0x20000000;
+        work->spots.lights[work->spots.count].flags |= 0x08000000;
+        work->spots.lights[work->spots.count].object = data;
+        work->spots.count++;
+        if (work->spots.count >= 32) {
             OSPanic("bg_for.c", 0x234, "SPOT LIGHT OVER!");
         }
         break;

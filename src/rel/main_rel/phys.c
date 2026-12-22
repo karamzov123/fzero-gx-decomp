@@ -184,10 +184,7 @@ extern Obj_1_bss_84428 *bg_cas_get_state(void);
 extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
 #include "game/story_progress.h"
-extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern f32 get_perspective_tan(void);
-extern void fn_1_8CED0(void* object, s32 value0, s32 value1);
-extern void fn_1_8D0A4(void* object);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern f32 get_aspect_ratio(void);
@@ -197,7 +194,7 @@ extern void fn_1_DD890(PhysObj *);
 extern void fn_1_9CC40(void);
 
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_4E92C(const FontDrawPacket *, u32, u16, u16, uintptr_t);
+extern void fn_1_4E92C(const FontDrawPacket *, u32, u16, u16, void *);
 extern void fn_1_DE9C4(PhysObj *arg0);
 extern void fn_1_DE4B0(PhysObj *obj, Vec3 *dir);
 extern void fn_1_E1934(PhysObj *obj, PhysObj *base, s16 limit);
@@ -2957,7 +2954,7 @@ void fn_1_E35F0(void) {
     uintptr_t v5;
     
     if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
-    fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)lbl_1_bss_7AEB8.block.unk_20C);
+    fn_1_8D168(&lbl_1_bss_7AEB8.block.view);
     lbl_1_bss_7AEB8.flags = (lbl_1_bss_7AEB8.flags & 0x7FFFFFFF);
     }
     v0 = lbl_1_bss_7AE88;
@@ -3038,7 +3035,6 @@ void fn_1_E3778(void) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/phys.h"
 
-extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 
 typedef struct {
@@ -3110,8 +3106,8 @@ void PhysObjPostDisp(void) {
         sp8.x = (320.0f);
         sp8.y = (240.0f);
         sp8.z = (255.0f);
-        sp8.scale_x *= ((640.0f) / lbl_1_bss_7AEB8.block.unk_23C);
-        sp8.scale_y *= ((480.0f) / lbl_1_bss_7AEB8.block.unk_23E);
+        sp8.scale_x *= ((640.0f) / lbl_1_bss_7AEB8.block.view.texture_width);
+        sp8.scale_y *= ((480.0f) / lbl_1_bss_7AEB8.block.view.texture_height);
         if (fn_1_A5DC4()) {
             sp8.scale_x *= (1.27058828f);
             sp8.scale_y *= (1.27058828f);
@@ -3119,9 +3115,9 @@ void PhysObjPostDisp(void) {
         sp8.color = (GXColor){0, 0, 0, 0};
         sp8.alpha = (0.5f);
         sp8.flags = 10;
-        fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.unk_240,
-                   lbl_1_bss_7AEB8.block.unk_23C, lbl_1_bss_7AEB8.block.unk_23E,
-                   lbl_1_bss_7AEB8.block.unk_26C);
+        fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.view.format,
+                   lbl_1_bss_7AEB8.block.view.texture_width, lbl_1_bss_7AEB8.block.view.texture_height,
+                   lbl_1_bss_7AEB8.block.view.image);
     }
 
     fn_1_9C724();
@@ -3616,7 +3612,6 @@ void * fn_1_E54A8(s16 type, s16 index) {
 }
 
 /* fzgx-tu: fn_1_E5568 */
-extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 
 typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } E5568Entry;
@@ -4470,7 +4465,7 @@ void fn_1_E7E00(void) {
     uintptr_t v5;
     
     if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
-    fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)lbl_1_bss_7AEB8.block.unk_20C);
+    fn_1_8D168(&lbl_1_bss_7AEB8.block.view);
     lbl_1_bss_7AEB8.flags = (lbl_1_bss_7AEB8.flags & 0x7FFFFFFF);
     }
     v0 = lbl_1_bss_7AE88;
@@ -4707,16 +4702,11 @@ u32 fn_1_E86FC(StringValueTable* table, const char* string) {
 }
 
 /* fzgx-tu: fn_1_E87A4 */
-void fn_1_E87A4(f32 value0, f32 value1) {
-    s32 converted0;
-    s32 converted1;
-    void* object;
+void fn_1_E87A4(f32 width, f32 height) {
+    RenderView *view = &lbl_1_bss_7AEB8.block.view;
 
-    converted0 = value0;
-    converted1 = value1;
-    object = lbl_1_bss_7AEB8.block.unk_20C;
-    fn_1_8CED0(object, converted0, converted1);
-    fn_1_8D0A4(object);
+    fn_1_8CED0(view, width, height);
+    fn_1_8D0A4(view);
 }
 
 /* fzgx-tu: fn_1_E87FC */
@@ -5054,19 +5044,19 @@ void PhysShadowPreRend(void) {
     }
 
     camera = ((Camera *)game_camera_get());
-    lbl_1_bss_7AEB8.block.unk_250 = camera->unk_8;
+    lbl_1_bss_7AEB8.block.view.fov_y = camera->unk_8;
     camera = ((Camera *)game_camera_get());
-    camera_y = lbl_1_bss_7AEB8.block.unk_250;
-    lbl_1_bss_7AEB8.block.unk_254 = camera->unk_C;
+    camera_y = lbl_1_bss_7AEB8.block.view.fov_y;
+    lbl_1_bss_7AEB8.block.view.aspect = camera->unk_C;
 
     if (camera_y < 1.0f || camera_y > 179.0f) {
-        lbl_1_bss_7AEB8.block.unk_250 = 55.0f;
-        lbl_1_bss_7AEB8.block.unk_254 = get_aspect_ratio();
+        lbl_1_bss_7AEB8.block.view.fov_y = 55.0f;
+        lbl_1_bss_7AEB8.block.view.aspect = get_aspect_ratio();
     }
 
-    lbl_1_bss_7AEB8.block.unk_258 = 0.1f;
-    lbl_1_bss_7AEB8.block.unk_25C = 90000.0f;
-    fn_1_8D1C8(lbl_1_bss_7AEB8.block.unk_20C, (void (*)(void))fn_1_E8938, 0);
+    lbl_1_bss_7AEB8.block.view.near_plane = 0.1f;
+    lbl_1_bss_7AEB8.block.view.far_plane = 90000.0f;
+    fn_1_8D1C8(&lbl_1_bss_7AEB8.block.view, (RenderViewCallback)fn_1_E8938, NULL);
 }
 
 /* LOST CODE (docs/LOST_CODE.md): two functions that seem to draw debug lines are gone. Only a vector, colours and a
