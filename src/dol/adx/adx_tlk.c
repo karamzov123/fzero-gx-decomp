@@ -1,74 +1,6 @@
 #include "types.h"
 #include "msl/string.h"
-#include "sofdec/sj.h"
-
-typedef struct AdxSjdHandle AdxSjdHandle;
-typedef struct ADXStream ADXStream;
-typedef struct AXRNAHandle AXRNAHandle;
-typedef struct LSCObject LSCObject;
-typedef struct ADX_AMP ADX_AMP;
-
-typedef struct ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    AdxSjdHandle *decoder;
-    ADXStream *stream;
-    AXRNAHandle *rna;
-    SJ *stream_sj;
-    SJ *input_sj;
-    SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    ADX_AMP *amplifier;
-    SJ *amplifier_input[2];
-    SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} ADXTHandle;
+#include "sofdec/adxt.h"
 
 enum {
     ADXT_MAX_HANDLES = 16,
@@ -117,7 +49,7 @@ extern void ADXSJD_ExecServer(void);
 extern void ADXRNA_ExecServer(void);
 extern s32 ADXRNA_DiscardData(AXRNAHandle *rna, s32 samples);
 extern void ADXT_ExecHndl(ADXTHandle *handle);
-extern u32 fn_80047548(void);
+extern void fn_80047548(void (*)(void *, const char *), void *);
 extern void ADXERR_CallErrFunc1(const char *message);
 extern void ADXRNA_SetPlaySw(AXRNAHandle *rna, s32 enabled);
 extern void ADXRNA_SetTransSw(AXRNAHandle *rna, s32 enabled);
@@ -146,12 +78,12 @@ extern u32 ADXSTM_SetEos(ADXStream *, u32);
 extern u32 ADXSTM_EntryEosFunc(ADXStream *, uintptr_t, uintptr_t);
 extern u32 ADXSTM_Seek(ADXStream *, u32);
 extern void ADXSTM_StopNw(ADXStream *);
-extern void ADXSTM_BindFileNw(ADXStream *, uintptr_t, u32, u32, u32);
+extern void ADXSTM_BindFileNw(ADXStream *, const char *, void *, s32, s32);
 extern s32 ADXSTM_Start(ADXStream *);
 extern s32 ADXSTM_GetNumSctIbuf(ADXStream *stream);
 extern void fn_80056CD0(LSCObject *controller);
 extern void LSC_SetStmHndl(LSCObject *, ADXStream *);
-extern u32 LSC_Destroy(LSCObject *);
+extern void LSC_Destroy(LSCObject *);
 extern LSCObject *LSC_Create(SJ *);
 extern void ADXAMP_Stop(ADX_AMP *amplifier);
 extern void ADXAMP_Start(ADX_AMP *amplifier);
@@ -163,7 +95,6 @@ s32 ADXT_GetStat(ADXTHandle *handle);
 s32 ADXT_GetNumChan(ADXTHandle *handle);
 s32 ADXT_GetSfreq(ADXTHandle *handle);
 void ADXT_Destroy(ADXTHandle *arg0);
-
 
 
 s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples) {
@@ -291,14 +222,15 @@ s32 ADXT_DiscardSmpl(ADXTHandle *handle, s32 samples) {
     return discarded;
 }
 
-void fn_8004BBA4(void) {
-    fn_80047548();
+/* ADXT_EntryErrFunc */
+void fn_8004BBA4(void (*callback)(void *object, const char *message), void *object) {
+    fn_80047548(callback, object);
 }
 
-void ADXT_GetTranspose(void) {
+void ADXT_GetTranspose(ADXTHandle *handle, s32 *semitones, s32 *cents) {
 }
 
-void ADXT_SetTranspose(void) {
+void ADXT_SetTranspose(ADXTHandle *handle, s32 semitones, s32 cents) {
 }
 
 s32 ADXT_GetStatPause(ADXTHandle *object) {
@@ -653,34 +585,36 @@ void ADXT_Stop(ADXTHandle *handle) {
     ADXT_Stop_inline(handle);
 }
 
+static inline void adxt_start_sj(ADXTHandle *adxt, SJ *sj) {
+    s32 i;
+
+    for (i = 0; i < adxt->maximum_channels; i++) {
+        adxt->output_sj[i]->interface->reset(adxt->output_sj[i]);
+    }
+    ADXSJD_SetInSj(adxt->decoder, sj);
+    adxt->input_sj = sj;
+    ADXSJD_Start(adxt->decoder);
+    adxt->status = ADXT_STATUS_DECODING_HEADER;
+    adxt->loop_count = 0;
+    adxt->decoder_ready = 0;
+    adxt->eos_sector = 0x7FFFFFFF;
+    adxt->loop_sample_count = -1;
+    adxt->playback_time = 0;
+    adxt->linked_decoded_samples = 0;
+    adxt->playback_start_vsync = lbl_80178CB8;
+    if (adxt->amplifier != 0) {
+        ADXAMP_Start(adxt->amplifier);
+    }
+}
+
 void ADXT_StartSj(ADXTHandle *handle, SJ *input) {
-    s32 channel;
-    ADXTHandle *cursor;
     if (handle == 0 || input == 0) {
         ADXERR_CallErrFunc1("E02080812 ADXT_StartSj: parameter error");
         return;
     }
     ADXT_Stop_inline(handle);
     ADXCRS_Lock();
-    cursor = handle;
-    for (channel = 0; channel < handle->maximum_channels; channel++) {
-        cursor->output_sj[0]->interface->reset(cursor->output_sj[0]);
-        cursor = (ADXTHandle *)((u8 *)cursor + 4);
-    }
-    ADXSJD_SetInSj(handle->decoder, input);
-    handle->input_sj = input;
-    ADXSJD_Start(handle->decoder);
-    handle->status = ADXT_STATUS_DECODING_HEADER;
-    handle->loop_count = 0;
-    handle->decoder_ready = 0;
-    handle->eos_sector = 0x7FFFFFFF;
-    handle->loop_sample_count = -1;
-    handle->playback_time = 0;
-    handle->linked_decoded_samples = 0;
-    handle->playback_start_vsync = lbl_80178CB8;
-    if (handle->amplifier != 0) {
-        ADXAMP_Start(handle->amplifier);
-    }
+    adxt_start_sj(handle, input);
     handle->stream_type = ADXT_STREAM_TYPE_SJ;
     handle->link_enabled = 1;
     if (handle->decoder != 0) {
@@ -688,49 +622,19 @@ void ADXT_StartSj(ADXTHandle *handle, SJ *input) {
     ADXCRS_Unlock();
 }
 
-void adxt_start_stm(ADXTHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    s32 v2;
-    SJ *v0;
-    ADXTHandle *v1;
-    u32 v3;
-    ADX_AMP *v4;
-
-    ADXSTM_SetBufSize(arg0->stream, arg0->minimum_buffer_sectors << 11, arg0->stream_buffer_sectors << 11);
-    ADXSTM_SetEos(arg0->stream, 25);
-    ADXSTM_EntryEosFunc(arg0->stream, 0, 0);
-    ADXSTM_Seek(arg0->stream, 0);
-    ADXSTM_StopNw(arg0->stream);
-    ADXSTM_ReleaseFileNw(arg0->stream);
-    ADXSTM_BindFileNw(arg0->stream, arg1, arg2, arg3, arg4);
-    ADXSTM_Start(arg0->stream);
-    v0 = arg0->stream_sj;
-    v1 = arg0;
-    v2 = 0;
-    while (v2 < arg0->maximum_channels) {
-        v1->output_sj[0]->interface->reset(v1->output_sj[0]);
-        v1 = (ADXTHandle *)((u8 *)v1 + 4);
-        v2++;
-    }
-    ADXSJD_SetInSj(arg0->decoder, v0);
-    arg0->input_sj = v0;
-    ADXSJD_Start(arg0->decoder);
-    arg0->status = 1;
-    v3 = (0x80000000 - 1);
-    arg0->loop_count = 0;
-    arg0->decoder_ready = 0;
-    arg0->eos_sector = v3;
-    arg0->loop_sample_count = -1;
-    arg0->playback_time = 0;
-    arg0->linked_decoded_samples = 0;
-    arg0->playback_start_vsync = lbl_80178CB8;
-    v4 = arg0->amplifier;
-    if (v4 != 0) {
-        ADXAMP_Start(v4);
-    }
+void adxt_start_stm(ADXTHandle *adxt, const char *filename, void *directory, s32 file_offset, s32 file_sectors) {
+    ADXSTM_SetBufSize(adxt->stream, adxt->minimum_buffer_sectors << 11, adxt->stream_buffer_sectors << 11);
+    ADXSTM_SetEos(adxt->stream, 25);
+    ADXSTM_EntryEosFunc(adxt->stream, 0, 0);
+    ADXSTM_Seek(adxt->stream, 0);
+    ADXSTM_StopNw(adxt->stream);
+    ADXSTM_ReleaseFileNw(adxt->stream);
+    ADXSTM_BindFileNw(adxt->stream, filename, directory, file_offset, file_sectors);
+    ADXSTM_Start(adxt->stream);
+    adxt_start_sj(adxt, adxt->stream_sj);
 }
 
 void ADXT_Destroy(ADXTHandle *arg0) {
-    ADXTHandle *v7;
     ADXStream *v4;
     s32 v6;
     if (arg0 == 0) {
@@ -770,24 +674,22 @@ void ADXT_Destroy(ADXTHandle *arg0) {
             sj->interface->destroy(sj);
         }
         v6 = 0;
-        v7 = arg0;
         while (v6 < arg0->maximum_channels) {
-            if (v7->output_sj[0] != 0) {
-                SJ *sj = v7->output_sj[0];
-                v7->output_sj[0] = 0;
+            if (arg0->output_sj[v6] != 0) {
+                SJ *sj = arg0->output_sj[v6];
+                arg0->output_sj[v6] = 0;
                 sj->interface->destroy(sj);
             }
-            if (v7->amplifier_input[0] != 0) {
-                SJ *sj = v7->amplifier_input[0];
-                v7->amplifier_input[0] = 0;
+            if (arg0->amplifier_input[v6] != 0) {
+                SJ *sj = arg0->amplifier_input[v6];
+                arg0->amplifier_input[v6] = 0;
                 sj->interface->destroy(sj);
             }
-            if (v7->amplifier_output[0] != 0) {
-                SJ *sj = v7->amplifier_output[0];
-                v7->amplifier_output[0] = 0;
+            if (arg0->amplifier_output[v6] != 0) {
+                SJ *sj = arg0->amplifier_output[v6];
+                arg0->amplifier_output[v6] = 0;
                 sj->interface->destroy(sj);
             }
-            v7 = (ADXTHandle *)((u8 *)v7 + 4);
             v6++;
         }
         if (arg0->amplifier != 0) {

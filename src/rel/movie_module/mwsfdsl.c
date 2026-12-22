@@ -3,7 +3,7 @@
 /* mwsfdsl.c (CRI MWPLY): seamless and loop playback. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int fn_8004F818(int partition, int file, char *filename, int *offset, int *length, int *end_position); /* ADXF_GetFnameRangeEx */
+extern int fn_8004F818(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
 extern void LSC_Start(LSC *loader);
 extern void LSC_SetLpFlg(LSC *loader, int loop);                          /* LSC_SetLpFlg */
 extern void LSC_SetFlowLimit(LSC *loader, int limit);                         /* LSC_SetFlowLimit */
@@ -12,7 +12,7 @@ extern int fn_80056B50(LSC *loader, int index);                          /* LSC_
 extern int LSC_GetNumStm(LSC *loader);                                     /* LSC_GetNumStm */
 extern int LSC_GetStat(LSC *loader);                                     /* LSC_GetStat */
 extern void fn_80056CD0(LSC *loader);                                    /* LSC_Stop */
-extern int LSC_EntryFileRange(LSC *loader, const char *filename, int offset, int length, int end_position); /* LSC_EntryFileRange */
+extern int LSC_EntryFileRange(LSC *loader, const char *filename, void *directory, int offset, int sector_count); /* LSC_EntryFileRange */
 extern int LSC_EntryFname(LSC *loader, const char *filename);               /* LSC_EntryFname */
 extern int SFD_SetConcatPlay(SfdHandle *sfd);                                  /* SFD_SetConcatPlay */
 extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
@@ -110,17 +110,17 @@ int mwPlyGetNumSlFiles(MwsPlayer *player) {
 
 void mwPlyEntryAfs(MwsPlayer *player, int partition, int file) {
     LSC *loader;
+    void *directory;
     int offset;
-    int length;
-    int end_position;
+    int sector_count;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122636: mwPlyEntryAfs: handle is invalid.");
         return;
     }
     loader = player->loader;
-    if (fn_8004F818(partition, file, mwsfsl_afs_fname, &offset, &length, &end_position) == 0) {
-        LSC_EntryFileRange(loader, mwsfsl_afs_fname, offset, length, end_position);
+    if (fn_8004F818(partition, file, mwsfsl_afs_fname, &directory, &offset, &sector_count) == 0) {
+        LSC_EntryFileRange(loader, mwsfsl_afs_fname, directory, offset, sector_count);
     } else {
         MWSFSVM_Error("E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d", partition, file);
     }

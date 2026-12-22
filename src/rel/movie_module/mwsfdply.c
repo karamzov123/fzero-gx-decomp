@@ -4,7 +4,7 @@
 /* mwsfdply.c (CRI MWPLY): start, stop and pause. The library is compiled with deferred inlining,
  * so this file is in the opposite order of the retail code. */
 
-extern int fn_8004F818(int partition, int file, char *filename, int *offset, int *length, int *end_position); /* ADXF_GetFnameRangeEx */
+extern int fn_8004F818(int partition, int file, char *filename, void **directory, int *offset, int *sector_count); /* ADXF_GetFnameRangeEx */
 extern void fn_80056CD0(LSC *loader);                                /* LSC_Stop */
 extern SJ *SJMEM_Create(void *buffer, int size);                      /* SJMEM_Create */
 extern int SFD_Standby(SfdHandle *sfd);                              /* SFD_Standby */
@@ -116,9 +116,9 @@ void mwSfdStartFnameSub(MwsPlayer *player, const char *filename, int offset, int
     mwsfply_StopDecoder(player);
     mw_sfd_start_ex(player);
     mwsfply_RecordFname(player, filename);
+    player->file_directory = NULL;
     player->file_offset = 0;
-    player->file_length = 0;
-    player->file_end_position = 0xFFFFF;
+    player->file_sectors = 0xFFFFF;
     player->start_requested = 1;
     MWSFSEE_StartFnameSub1(player, offset, length);
     MWSFSEE_StartFnameSub2(player, offset, length);
@@ -246,14 +246,14 @@ static inline void mwsfply_RecordFname(MwsPlayer *player, const char *filename) 
 }
 
 static inline void mwsfply_RecordAfs(MwsPlayer *player, int partition, int file) {
-    int length;
-    int end_position;
     int offset;
+    int sector_count;
+    void *directory;
 
-    if (fn_8004F818(partition, file, player->filename, &offset, &length, &end_position) == 0) {
+    if (fn_8004F818(partition, file, player->filename, &directory, &offset, &sector_count) == 0) {
+        player->file_directory = directory;
         player->file_offset = offset;
-        player->file_length = length;
-        player->file_end_position = end_position;
+        player->file_sectors = sector_count;
         player->start_requested = 1;
     } else {
         MWSFSVM_Error(afsRangeError);

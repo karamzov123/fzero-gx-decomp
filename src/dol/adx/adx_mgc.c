@@ -56,13 +56,13 @@ extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbUnlock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object);
 extern ADXMThread *fn_800102AC(void);
-extern u32 OSGetThreadPriority(void);
+extern s32 OSGetThreadPriority(void *thread);
 extern void OSSetThreadPriority(void *thread, s32 priority);
 extern s32 OSResumeThread(void *thread);
 extern s32 OSSuspendThread(void *thread);
 extern BOOL OSCreateThread(void *thread, void *(*func)(void *), void *param, void *stack, u32 stackSize, s32 priority, u16 attr);
 extern void OSCancelThread(void *thread);
-extern u32 SVM_SetCbErr(void);
+extern void SVM_SetCbErr(void (*)(void *, const char *), void *);
 extern s32 SVM_ExecSvrMwIdle(void);
 extern void SVM_ExecSvrFs(void);
 extern void SVM_ExecSvrVsync(void);
@@ -165,7 +165,7 @@ void adxm_lock(void) {
         OSDisableScheduler();
         adxm_set_prio = 1;
         value = (OSThread *)fn_800102AC();
-        result = OSGetThreadPriority();
+        result = OSGetThreadPriority(value);
         OSSetThreadPriority(value, adxm_save_tprm.lock_priority);
         lbl_8017F608 = result;
         adxm_set_prio = 0;
@@ -264,8 +264,8 @@ void adxm_mwidle_proc(void) {
     adxm_mwidle_end = 1;
 }
 
-void ADXM_SetCbErr(void) {
-    SVM_SetCbErr();
+void ADXM_SetCbErr(void (*callback)(void *object, const char *message), void *object) {
+    SVM_SetCbErr(callback, object);
 }
 
 void ADXM_SetupThrd(ADXMThreadParams *params) {

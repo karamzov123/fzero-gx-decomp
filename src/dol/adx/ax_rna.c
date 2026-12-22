@@ -20,36 +20,6 @@ static const char *const lbl_800927C8[] = {
 
 // The retail code performs this read even though its value is discarded.
 
-struct fn_8005A668_Arg0 {
-    u8 pad_0[0xA0];
-    u16 unk_A0;
-};
-
-void AXRNA_SetAdjsfreqFlg(struct fn_8005A668_Arg0 *arg0, u32 arg1) {
-    if (arg0 == 0) { return; }
-    arg0->unk_A0 = arg1;
-}
-
-// AXRNA_DiscardData: returns a constant.
-int AXRNA_DiscardData(void) {
-    return 0;
-}
-
-// AXRNA_SetStmHdInfo: returns a constant.
-int AXRNA_SetStmHdInfo(void) {
-    return 0;
-}
-
-struct fn_8005A688_Arg0 {
-    u8 pad_0[0x80];
-    u32 unk_80;
-};
-
-void AXRNA_SetBitPerSmpl(struct fn_8005A688_Arg0 *arg0, u32 arg1) {
-    if (arg0 == 0) { return; }
-    arg0->unk_80 = arg1;
-}
-
 typedef struct SJCK {
     unsigned char *data;
     int len;
@@ -218,6 +188,27 @@ typedef struct AXRNAHandle {
     ARQRequest requests[2];
 } AXRNAHandle;
 
+void AXRNA_SetAdjsfreqFlg(AXRNAHandle *handle, int enabled) {
+    if (handle == 0) { return; }
+    handle->adjust_sample_rate = enabled;
+}
+
+// AXRNA_DiscardData: returns a constant.
+int AXRNA_DiscardData(AXRNAHandle *handle, int samples) {
+    return 0;
+}
+
+// AXRNA_SetStmHdInfo: returns a constant.
+int AXRNA_SetStmHdInfo(AXRNAHandle *handle, void *info) {
+    return 0;
+}
+
+void AXRNA_SetBitPerSmpl(AXRNAHandle *handle, int bits) {
+    if (handle == 0) { return; }
+    handle->bits_per_sample = bits;
+}
+
+
 void MIXSetPan(AXVPB *voice, int pan);
 
 extern int axrna_pan_tbl[31];
@@ -241,40 +232,24 @@ void AXRNA_SetOutPan(AXRNAHandle *handle, int channel, int pan) {
     }
 }
 
-struct fn_80026D90_Arg0;
-extern u32 MIXSetInput(struct fn_80026D90_Arg0 *, u32);
+extern void MIXSetInput(AXVPB *voice, int input);
 
-struct AXRNAHandle;
+void AXRNA_SetOutVol(AXRNAHandle *handle, s32 volume) {
+    AXVPB *voice;
+    int channel;
 
-void AXRNA_SetOutVol(struct AXRNAHandle *handle, s32 value) {
-    u8 *slot;
-    u32 volume;
-    s32 i;
-    u32 nonpositive;
-    u32 channel_volume;
-    struct fn_80026D90_Arg0 *voice;
-
-    channel_volume = value;
     if (handle != 0) {
-        nonpositive = channel_volume & ((s32)channel_volume >> 31);
-        volume = -999;
-        if ((s32)nonpositive > -999) {
-            volume = nonpositive;
-        }
-        if ((s32)volume != (s32)*(u32 *)((u8 *)handle + 132)) {
-            *(u32 *)((u8 *)handle + 132) = volume;
-            i = 0;
-            slot = (u8 *)handle;
-            while (i < (s8)*(u8 *)((u8 *)handle + 2)) {
+        volume = volume < 0 ? volume : 0;
+        volume = volume > -999 ? volume : -999;
+        if (volume != handle->output_volume) {
+            handle->output_volume = volume;
+            for (channel = 0; channel < handle->allocated_channels; channel++) {
                 GCRNA_LockCs();
-                voice = *(struct fn_80026D90_Arg0 **)(slot + 8);
+                voice = handle->voices[channel];
                 if (voice != 0) {
-                    channel_volume = volume;
-                    MIXSetInput(voice, channel_volume);
+                    MIXSetInput(voice, volume);
                 }
                 GCRNA_UnlockCs();
-                slot += 4;
-                i++;
             }
         }
     }
@@ -283,35 +258,23 @@ void AXRNA_SetOutVol(struct AXRNAHandle *handle, s32 value) {
 extern void AXSetVoiceSrcType(void *, s32);
 extern void AXSetVoiceSrc(void *, void *);
 
-typedef struct AdxtSlot {
-    u8 _pad0[2];
-    s8 count;
-    u8 _pad3[5];
-    void *voice[7];
-    s32 rate;
-    u8 _pad28[0x78];
-    s16 flagA0;
-    s16 flagA2;
-    u32 flagA4;
-} AdxtSlot;
-
-void AXRNA_SetSfreq(AdxtSlot *p, s32 rate) {
+void AXRNA_SetSfreq(AXRNAHandle *p, s32 rate) {
     u16 sync[7];
     s32 i;
     s32 adj;
 
     if (p != 0) {
-        p->rate = rate;
+        p->sample_rate = rate;
         adj = (rate * 1124 + 1124) / 1125;
-        for (i = 0; i < p->count; i++) {
+        for (i = 0; i < p->allocated_channels; i++) {
             GCRNA_LockCs();
-            if (p->voice[i] != 0) {
-                if (p->flagA0 == 1) {
+            if (p->voices[i] != 0) {
+                if (p->adjust_sample_rate == 1) {
                     u32 r = adj;
 
-                    if (rate == 32000 && p->flagA2 == 0 && p != 0) {
-                        p->flagA4 = 0;
-                        p->flagA2 = 1;
+                    if (rate == 32000 && p->sample_rate_state == 0 && p != 0) {
+                        p->source_type = 0;
+                        p->sample_rate_state = 1;
                     }
                     sync[0] = r / 32000;
                     sync[1] = (r << 8) / 125;
@@ -324,17 +287,17 @@ void AXRNA_SetSfreq(AdxtSlot *p, s32 rate) {
                 sync[4] = 0;
                 sync[5] = 0;
                 sync[6] = 0;
-                AXSetVoiceSrcType(p->voice[i], p->flagA4);
-                AXSetVoiceSrc(p->voice[i], sync);
+                AXSetVoiceSrcType(p->voices[i], p->source_type);
+                AXSetVoiceSrc(p->voices[i], sync);
             }
             GCRNA_UnlockCs();
         }
     }
 }
 
-void AXRNA_SetNumChan(u8 *ptr, u8 value) {
-    if (ptr != 0) {
-        ptr[3] = value;
+void AXRNA_SetNumChan(AXRNAHandle *handle, int channels) {
+    if (handle != 0) {
+        handle->num_channels = channels;
     }
 }
 
@@ -583,7 +546,6 @@ void axrna_end_trans(unsigned long request_address) {
 /* --- dol/axrna_update_play.c --- */
 
 
-
 static inline u32 axrna_get_voice_address(const AXVPB *voice) {
     return *(const u32 *)&voice->pb.addr.currentAddressHi;
 }
@@ -643,125 +605,28 @@ void axrna_update_play(AXRNAHandle *handle) {
 
 /* --- dol/AXRNA_GetNumRoom.c --- */
 /* --- dol/AXRNA_GetNumRoom.c --- */
-typedef u32 (*fn_8005B010_Fn0)(u32, u32);
+int AXRNA_GetNumRoom(AXRNAHandle *handle) {
+    SJ *sj;
 
-u32 AXRNA_GetNumRoom(u32 arg0) {
-    u32 v0;
-    u32 t0;
-    v0 = arg0;
-    if (arg0 == 0) {
-    v0 = -1;
-    } else {
-    v0 = (v0 + ((s8)*(u8 *)((u8 *)v0 + 3) << 2));
-    v0 = *(u32 *)((u8 *)v0 + 52);
-    t0 = ((fn_8005B010_Fn0)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 0) + 36))(v0, 0);
-    v0 = t0;
-    v0 = ((u32)v0 >> 1);
+    if (handle == 0) {
+        return -1;
     }
-    return v0;
+    sj = handle->buffers[handle->num_channels - 1];
+    return (u32)sj->interface->get_num_data(sj, 0) >> 1;
 }
 
-/* --- dol/AXRNA_GetNumData.c --- */
-typedef u32 (*fn_8005B068_Fn0)(u32, u32);
+int AXRNA_GetNumData(AXRNAHandle *handle) {
+    SJ *sj;
 
-s32 AXRNA_GetNumData(u32 arg0) {
-    u32 v0;
-    u32 t0;
-    v0 = arg0;
-    if (arg0 == 0) {
-        v0 = -1;
-    } else {
-        v0 = (v0 + ((s8)*(u8 *)((u8 *)v0 + 3) << 2));
-        v0 = *(u32 *)((u8 *)v0 + 52);
-        t0 = ((fn_8005B068_Fn0)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 0) + 36))(v0, 0);
-        v0 = t0;
-        v0 = (4096 - ((u32)v0 >> 1));
+    if (handle == 0) {
+        return -1;
     }
-    return v0;
+    sj = handle->buffers[handle->num_channels - 1];
+    return 4096 - ((u32)sj->interface->get_num_data(sj, 0) >> 1);
 }
 
 /* --- dol/AXRNA_SetPlaySw.c --- */
-typedef struct SJCK_u1 {
-    unsigned char *data;
-    long len;
-} SJCK_u1;
-
-typedef struct SJ_u1 SJ_u1;
-
-typedef struct SJInterface_u1 SJInterface_u1;
-
-
-struct SJInterface_u1 {
-    void *reserved[3];
-    void (*destroy)(SJ_u1 *sj);
-    const void *(*get_uuid)(SJ_u1 *sj);
-    void (*reset)(SJ_u1 *sj);
-    void (*get_chunk)(SJ_u1 *sj, long channel, long max_size, SJCK_u1 *chunk);
-    void (*unget_chunk)(SJ_u1 *sj, int channel, SJCK_u1 *chunk);
-    void (*put_chunk)(SJ_u1 *sj, int channel, SJCK_u1 *chunk);
-    int (*get_num_data)(SJ_u1 *sj, int channel);
-    int (*is_get_chunk)(SJ_u1 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ_u1 *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ_u1 {
-    const SJInterface_u1 *interface;
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-typedef struct AXRNAHandle_u1 {
-    signed char used;
-    unsigned char switches;
-    signed char allocated_channels;
-    signed char num_channels;
-    int play_position;
-    AXVPB *voices[2];
-    RNAResource *resources[2];
-    u32 aram_addresses[2];
-    int buffer_size;
-    int sample_rate;
-    u32 request_owners[2];
-    SJ_u1 *inputs[2];
-    SJ_u1 *buffers[2];
-    SJCK_u1 input_chunks[2];
-    SJCK_u1 buffer_chunks[2];
-// Hardware or OS state can change asynchronously.
-    int transfer_pending[2];
-    int transfer_samples;
-    int transfer_position;
-// Hardware or OS state can change asynchronously.
-    int flash_pending[2];
-    int flash_samples;
-    int flash_position;
-    int bits_per_sample;
-    int output_volume;
-    int output_pan[2];
-    int surround_pan;
-    int aux_a;
-    int aux_b;
-    int fader;
-    short adjust_sample_rate;
-    short sample_rate_state;
-    int source_type;
-    ARQRequest requests[2];
-} AXRNAHandle_u1;
-
-void AXRNA_SetPlaySw(AXRNAHandle_u1 *handle, int enabled);
+void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled);
 
 void AXSetVoiceState(AXVPB *voice, unsigned short state);
 
@@ -773,14 +638,14 @@ void GCRNA_UnlockCs(void);
 
 void RNAERR_CallErrFunc(const char *message);
 
-static inline int axrna_get_play_switch_u2(const AXRNAHandle_u1 *handle) {
+static inline int axrna_get_play_switch_u2(const AXRNAHandle *handle) {
     if (handle == 0) {
         return -1;
     }
     return (handle->switches >> 1) & 1;
 }
 
-void AXRNA_SetPlaySw(AXRNAHandle_u1 *handle, int enabled) {
+void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
     AXPBADDR address;
     s32 last;
     s32 loop;
@@ -830,98 +695,17 @@ void AXRNA_SetPlaySw(AXRNAHandle_u1 *handle, int enabled) {
 }
 
 /* --- dol/AXRNA_SetTransSw.c --- */
-typedef struct SJCK_u2 {
-    unsigned char *data;
-    long len;
-} SJCK_u2;
-
-typedef struct SJ_u2 SJ_u2;
-
-typedef struct SJInterface_u2 SJInterface_u2;
-
-
-struct SJInterface_u2 {
-    void *reserved[3];
-    void (*destroy)(SJ_u2 *sj);
-    const void *(*get_uuid)(SJ_u2 *sj);
-    void (*reset)(SJ_u2 *sj);
-    void (*get_chunk)(SJ_u2 *sj, long channel, long max_size, SJCK_u2 *chunk);
-    void (*unget_chunk)(SJ_u2 *sj, int channel, SJCK_u2 *chunk);
-    void (*put_chunk)(SJ_u2 *sj, int channel, SJCK_u2 *chunk);
-    int (*get_num_data)(SJ_u2 *sj, int channel);
-    int (*is_get_chunk)(SJ_u2 *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ_u2 *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ_u2 {
-    const SJInterface_u2 *interface;
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-typedef struct AXRNAHandle_u2 {
-    signed char used;
-    unsigned char switches;
-    signed char allocated_channels;
-    signed char num_channels;
-    int play_position;
-    AXVPB *voices[2];
-    RNAResource *resources[2];
-    u32 aram_addresses[2];
-    int buffer_size;
-    int sample_rate;
-    u32 request_owners[2];
-    SJ_u2 *inputs[2];
-    SJ_u2 *buffers[2];
-    SJCK_u2 input_chunks[2];
-    SJCK_u2 buffer_chunks[2];
-// Hardware or OS state can change asynchronously.
-    int transfer_pending[2];
-    int transfer_samples;
-    int transfer_position;
-// Hardware or OS state can change asynchronously.
-    int flash_pending[2];
-    int flash_samples;
-    int flash_position;
-    int bits_per_sample;
-    int output_volume;
-    int output_pan[2];
-    int surround_pan;
-    int aux_a;
-    int aux_b;
-    int fader;
-    short adjust_sample_rate;
-    short sample_rate_state;
-    int source_type;
-    ARQRequest requests[2];
-} AXRNAHandle_u2;
-
-
 void *memset(void *dst, int c, unsigned long n);
 
 
-static inline int axrna_get_transfer_switch_u2(AXRNAHandle_u2 *handle) {
+static inline int axrna_get_transfer_switch_u2(AXRNAHandle *handle) {
     if (handle == 0) {
         return -1;
     }
     return handle->switches & 1;
 }
 
-void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
+void AXRNA_SetTransSw(AXRNAHandle *handle, int enabled) {
     long channel;
     long retry;
     long spin;
@@ -936,8 +720,8 @@ void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
         GCRNA_LockCs();
         for (channel = 0; channel < handle->num_channels; channel++) {
             handle->buffers[channel]->interface->reset(handle->buffers[channel]);
-            memset(&handle->input_chunks[channel], 0, sizeof(SJCK_u2));
-            memset(&handle->buffer_chunks[channel], 0, sizeof(SJCK_u2));
+            memset(&handle->input_chunks[channel], 0, sizeof(SJCK));
+            memset(&handle->buffer_chunks[channel], 0, sizeof(SJCK));
             memset(&handle->requests[channel], 0, sizeof(ARQRequest));
             handle->transfer_pending[channel] = 0;
         }
@@ -980,69 +764,35 @@ void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
 }
 
 
-typedef void (*fn_8005B464_Fn0)(void *);
-
-typedef struct fn_8005B464_Vtbl {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    fn_8005B464_Fn0 fn0;
-} fn_8005B464_Vtbl;
-
-typedef struct fn_8005B464_Node {
-    fn_8005B464_Vtbl *vtable;
-} fn_8005B464_Node;
-
-typedef struct fn_8005B464_Obj {
-    u8 unk0[2];
-    s8 count;
-    u8 unk3;
-    u32 unk4;
-    u32 field8;
-    u32 unkC;
-    u32 field10;
-    u32 unk14[9];
-    fn_8005B464_Node *field38;
-} fn_8005B464_Obj;
-
 void RNARES_Destroy(void *);
 void AXFreeVoice(void *);
 extern void MIXReleaseChannel(void *);
 extern void GCRNA_UnlockCs(void);
 extern void GCRNA_LockCs(void);
 
-void AXRNA_Destroy(u32 arg0) {
-    fn_8005B464_Obj *p;
-    s32 i;
+void AXRNA_Destroy(AXRNAHandle *handle) {
+    int channel;
 
-    if (arg0 != 0) {
-        AXRNA_SetPlaySw((AXRNAHandle_u1 *)arg0, 0);
-        AXRNA_SetTransSw((AXRNAHandle_u2 *)arg0, 0);
-        p = (fn_8005B464_Obj *)arg0;
-        i = 0;
-        while (i < ((fn_8005B464_Obj *)arg0)->count) {
-            if (p->field38 != 0) {
-                p->field38->vtable->fn0(p->field38);
+    if (handle != 0) {
+        AXRNA_SetPlaySw(handle, 0);
+        AXRNA_SetTransSw(handle, 0);
+        for (channel = 0; channel < handle->allocated_channels; channel++) {
+            if (handle->buffers[channel] != 0) {
+                handle->buffers[channel]->interface->destroy(handle->buffers[channel]);
             }
-            if (p->field10 != 0) {
-                RNARES_Destroy((void *)(p->field10));
+            if (handle->resources[channel] != 0) {
+                RNARES_Destroy(handle->resources[channel]);
             }
             GCRNA_LockCs();
-            if (p->field8 != 0) {
-                MIXReleaseChannel((void *)p->field8);
-                AXFreeVoice((void *)(p->field8));
+            if (handle->voices[channel] != 0) {
+                MIXReleaseChannel(handle->voices[channel]);
+                AXFreeVoice(handle->voices[channel]);
             }
             GCRNA_UnlockCs();
-            p = (fn_8005B464_Obj *)((u8 *)p + 4);
-            i++;
         }
-        memset((void *)arg0, 0, 232);
+        memset(handle, 0, sizeof(AXRNAHandle));
     }
 }
-
-
-
-
 
 
 int lbl_80132558 = 1;
@@ -1153,8 +903,8 @@ static inline void AXRNA_Destroy_inl(AXRNAHandle *handle) {
     if (handle == 0) {
         return;
     }
-    AXRNA_SetPlaySw((AXRNAHandle_u1 *)handle, 0);
-    AXRNA_SetTransSw((AXRNAHandle_u2 *)handle, 0);
+    AXRNA_SetPlaySw((AXRNAHandle *)handle, 0);
+    AXRNA_SetTransSw((AXRNAHandle *)handle, 0);
     for (channel = 0; channel < handle->allocated_channels; channel++) {
         if (handle->buffers[channel] != 0) {
             handle->buffers[channel]->interface->destroy(handle->buffers[channel]);
@@ -1263,7 +1013,6 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
 }
 
 
-
 /* --- dol/axrna_voice_drop.c --- */
 
 void MIXReleaseChannel(void *);
@@ -1300,10 +1049,7 @@ void RNARES_Destroy(void *);
 void RNARES_Finish(void);
 
 
-
-
 extern u32 axrna_init_cnt;
-
 
 
 void AXRNA_Finish(void) {
@@ -1341,8 +1087,10 @@ void AXRNA_Init(void) {
 /* --- dol/AXRNA_EntryErrFunc.c --- */
 /* --- dol/AXRNA_EntryErrFunc.c --- */
 /* --- dol/AXRNA_EntryErrFunc.c --- */
-extern u32 RNAERR_EntryErrFunc(void);
+typedef void (*RNAErrCallback)(void *object, const char *message);
 
-void AXRNA_EntryErrFunc(void) {
-    RNAERR_EntryErrFunc();
+extern void RNAERR_EntryErrFunc(RNAErrCallback callback, void *object);
+
+void AXRNA_EntryErrFunc(RNAErrCallback callback, void *object) {
+    RNAERR_EntryErrFunc(callback, object);
 }

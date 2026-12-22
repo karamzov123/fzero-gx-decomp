@@ -556,7 +556,7 @@ void ADXSJD_Start(AdxSjdHandle *arg0) {
 }
 
 // ADXSJD_TermSupply: empty in retail (single blr).
-void ADXSJD_TermSupply(void) {
+void ADXSJD_TermSupply(AdxSjdHandle *handle) {
 }
 
 void ADXSJD_SetMaxDecSmpl(AdxSjdHandle *arg0, u32 arg1) {

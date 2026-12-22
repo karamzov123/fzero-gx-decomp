@@ -1,105 +1,14 @@
 #include "types.h"
 #include "msl/string.h"
-
-typedef struct SJCK {
-    unsigned char *data;
-    int len;
-} SJCK;
-
-typedef struct SJ SJ;
-typedef struct SJInterface SJInterface;
-typedef void (*SJErrorCallback)(void *object, int error);
-
-struct SJInterface {
-    void *reserved[3];
-    void (*destroy)(SJ *sj);
-    const void *(*get_uuid)(SJ *sj);
-    void (*reset)(SJ *sj);
-    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
-    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
-    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
-    int (*get_num_data)(SJ *sj, int channel);
-    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ {
-    const SJInterface *interface;
-};
-
-typedef struct AdxSjdHandle AdxSjdHandle;
-typedef struct ADXStream ADXStream;
-typedef struct AXRNAHandle AXRNAHandle;
-typedef struct LSCObject LSCObject;
-typedef struct ADX_AMP ADX_AMP;
-
-typedef struct ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    AdxSjdHandle *decoder;
-    ADXStream *stream;
-    AXRNAHandle *rna;
-    SJ *stream_sj;
-    SJ *input_sj;
-    SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    ADX_AMP *amplifier;
-    SJ *amplifier_input[2];
-    SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    s32 pending_filename;
-    s32 pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} ADXTHandle;
+#include "sofdec/adxt.h"
+#include "sofdec/sj.h"
 
 enum {
     ADXT_STATUS_DECODING_HEADER = 1,
     ADXT_STATUS_BUFFERING = 2,
     ADXT_STATUS_PLAYING = 3,
     ADXT_STATUS_DRAINING = 4,
+    ADXT_STATUS_END = 5,
     ADXT_STATUS_ERROR = 6,
     ADXT_STREAM_TYPE_FILE = 0,
     ADXT_STREAM_TYPE_RANGE = 1,
@@ -112,15 +21,6 @@ enum {
     ADXSTM_STATUS_ERROR = 4,
     ADXT_SECTOR_SIZE = 0x800,
     ADXT_MIN_PLAY_DATA = 0x40
-};
-
-typedef s32 (*Fn1)(u32, s32);
-typedef s32 (*Fn2)(u32, s32, u32, void *);
-typedef s32 (*Fn3)(u32, s32, void *);
-
-struct Vec {
-    u32 *a;
-    u32 b;
 };
 
 u32 lbl_8017E5A8[4];
@@ -142,7 +42,7 @@ extern s32 ADXSJD_GetLpStartPos(void *);
 extern s32 ADXSJD_GetTotalNumSmpl(void *);
 extern s32 ADXSJD_GetOutBps(void *);
 extern s32 ADXSJD_GetFormat(void *);
-extern intptr_t ADXSJD_GetSpsdInfo(void *);
+extern void *ADXSJD_GetSpsdInfo(void *);
 extern s16 ADXSJD_GetDefPan(void *, s32);
 extern s16 ADXSJD_GetDefOutVol(void *);
 extern void ADXSJD_RestoreSnapshot(void *);
@@ -158,25 +58,25 @@ extern void ADXSJD_Start(void *);
 extern void ADXSJD_ExecHndl(void *);
 extern void ADXSJD_TermSupply(void *);
 extern void ADXSJD_SetMaxDecSmpl(void *, s32);
-extern void ADXRNA_SetTransSw(void *, s32);
-extern s32 ADXRNA_GetNumData(void *);
-extern s32 ADXRNA_GetNumRoom(void *);
-extern void ADXRNA_SetPlaySw(void *, s32);
-extern void ADXRNA_SetBitPerSmpl(void *, s32);
-extern void ADXRNA_SetSfreq(void *, s32);
-extern void ADXRNA_SetNumChan(void *, s32);
-extern void ADXRNA_SetTotalNumSmpl(void *, s32);
+extern void ADXRNA_SetTransSw(AXRNAHandle *, s32);
+extern s32 ADXRNA_GetNumData(AXRNAHandle *);
+extern s32 ADXRNA_GetNumRoom(AXRNAHandle *);
+extern void ADXRNA_SetPlaySw(AXRNAHandle *, s32);
+extern void ADXRNA_SetBitPerSmpl(AXRNAHandle *, s32);
+extern void ADXRNA_SetSfreq(AXRNAHandle *, s32);
+extern void ADXRNA_SetNumChan(AXRNAHandle *, s32);
+extern void ADXRNA_SetTotalNumSmpl(AXRNAHandle *, s32);
 extern void ADXRNA_SetOutVol(AXRNAHandle *, s32);
-extern void ADXRNA_SetStmHdInfo(void *, intptr_t);
-extern void ADXRNA_SetOutPan(void *, s32, s32);
-extern s32 ADXT_GetNumChan(void *);
-extern s32 ADXT_GetStat(char *);
-extern void adxt_start_stm(ADXTHandle *, s32, s32, s32, s32);
+extern void ADXRNA_SetStmHdInfo(AXRNAHandle *, void *);
+extern void ADXRNA_SetOutPan(AXRNAHandle *, s32, s32);
+extern s32 ADXT_GetNumChan(ADXTHandle *);
+extern s32 ADXT_GetStat(ADXTHandle *);
+extern void adxt_start_stm(ADXTHandle *, const char *, void *, s32, s32);
 extern s32 ADXSTM_GetStat(void *);
 extern void ADXSTM_SetEos(void *, s32);
 extern void ADXSTM_EntryEosFunc(void *, void (*)(void *), void *);
 extern s32 ADXSTM_Seek(void *, s32);
-extern s32 LSC_GetStat(void *);
+extern s32 LSC_GetStat(LSCObject *);
 extern void ADXERR_ItoA2(s32, s32, char *, s32);
 extern void ADXT_GetTranspose(ADXTHandle *, s32 *, s32 *);
 extern void ADXT_SetTranspose(ADXTHandle *, s32, s32);
@@ -192,115 +92,120 @@ void adxt_eos_entry(void *object);
 void adxt_trap_entry(void *object);
 void adxt_trap_entry_lps(void *object);
 
-void ADXT_ExecHndl(u32 arg0) {
-    struct Vec loc;
-    u8 *g = (u8 *)&lbl_8017E5A8;
+static inline void adxt_stat_playing(ADXTHandle *adxt, u32 *g) {
+    s32 n, i;
+    s32 res;
+    SJ *sj;
 
-    if (arg0 == 0) {
+    if (ADXSJD_GetStat(adxt->decoder) != ADXSJD_STATUS_INPUT_END) {
+        return;
+    }
+    n = ADXSJD_GetNumChan(adxt->decoder);
+    g[2] = n;
+    for (i = 0; i < n; i++) {
+        sj = adxt->output_sj[i];
+        res = sj->interface->get_num_data(sj, 1);
+        g[1] = res;
+        if (res >= ADXT_MIN_PLAY_DATA) {
+            break;
+        }
+    }
+    if (i == n) {
+        ADXRNA_SetTransSw(adxt->rna, 0);
+        adxt->status = ADXT_STATUS_DRAINING;
+    }
+}
+
+static inline void adxt_stat_prep(ADXTHandle *adxt) {
+    SJCK chunk;
+    s32 i;
+    s32 n2;
+    AdxSjdHandle *decoder;
+    AXRNAHandle *rna;
+    s32 cnt;
+    int sz;
+    s32 n1;
+    SJ *sj;
+
+    rna = adxt->rna;
+    decoder = adxt->decoder;
+    n1 = ADXRNA_GetNumData(rna);
+    n2 = ADXRNA_GetNumRoom(rna);
+    if (n1 >= (adxt->maximum_decode_samples << 1) || n2 <= ADXSJD_GetBlkSmpl(decoder) ||
+        ADXSJD_GetStat(adxt->decoder) == ADXSJD_STATUS_INPUT_END) {
+        if (adxt->suppress_playback == 0) {
+            if (adxt->paused == 0) {
+                ADXRNA_SetPlaySw(rna, 1);
+                adxt->playback_time = 0;
+                adxt->playback_start_vsync = lbl_80178CB8;
+            }
+            adxt->status = ADXT_STATUS_PLAYING;
+        }
+        adxt->decoder_ready = 1;
+    }
+    if (ADXSJD_GetStat(adxt->decoder) == ADXSJD_STATUS_INPUT_END) {
+        cnt = ADXT_GetNumChan(adxt);
+        sz = adxt->maximum_decode_samples * cnt * 2;
+        for (i = 0; i < cnt; i++) {
+            sj = adxt->output_sj[i];
+            sj->interface->get_chunk(sj, 0, sz, &chunk);
+            memset(chunk.data, 0, chunk.len);
+            sj->interface->put_chunk(sj, 1, &chunk);
+        }
+    }
+}
+
+static inline void adxt_stat_decend(ADXTHandle *adxt, u32 *g) {
+    g[0] = ADXRNA_GetNumData(adxt->rna);
+    if (ADXRNA_GetNumData(adxt->rna) <= 0) {
+        ADXRNA_SetPlaySw(adxt->rna, 0);
+        adxt->status = ADXT_STATUS_END;
+    }
+}
+
+void ADXT_ExecHndl(ADXTHandle *adxt) {
+    u32 *g = lbl_8017E5A8;
+
+    if (adxt == NULL) {
         ADXERR_CallErrFunc1("E02080842 ADXT_ExecHndl: parameter error");
     } else {
-        if (*(s8 *)(arg0 + 1) == 3) {
-            if (ADXSJD_GetStat((void *)*(u32 *)(arg0 + 4)) == 3) {
-                s32 n = ADXSJD_GetNumChan((void *)*(u32 *)(arg0 + 4));
-                s32 i;
-                u32 q = arg0;
-
-                *(u32 *)(g + 8) = n;
-                for (i = 0; i < n; i++) {
-                    u32 v = *(u32 *)(q + 0x18);
-                    s32 res = ((Fn1)*(u32 *)((u8 *)*(u32 *)v + 0x24))(v, 1);
-
-                    *(u32 *)(g + 4) = res;
-                    if (res >= 0x40) {
-                        break;
-                    }
-                    q += 4;
-                }
-                if (i == n) {
-                    ADXRNA_SetTransSw((void *)*(u32 *)(arg0 + 0xc), 0);
-                    *(u8 *)((u8 *)arg0 + 1) = 4;
-                }
-            }
-        } else if (*(s8 *)(arg0 + 1) == 1) {
-            adxt_stat_decinfo((ADXTHandle *)arg0);
-        } else if (*(s8 *)(arg0 + 1) == 2) {
-            u32 b;
-            u32 a = *(u32 *)(arg0 + 0xc);
-            s32 n1;
-            s32 n2;
-
-            b = *(u32 *)(arg0 + 4);
-            n1 = ADXRNA_GetNumData((void *)a);
-            n2 = ADXRNA_GetNumRoom((void *)a);
-            if (n1 < (*(s32 *)(arg0 + 0x48) << 1) &&
-                n2 > ADXSJD_GetBlkSmpl((void *)b) &&
-                ADXSJD_GetStat((void *)*(u32 *)(arg0 + 4)) != 3) {
-                goto L390; /* Keep the verified branch to L390. */
-            }
-            if (*(s8 *)(arg0 + 0x70) == 0) {
-                if (*(s8 *)(arg0 + 0x72) == 0) {
-                    ADXRNA_SetPlaySw((void *)a, 1);
-                    *(u32 *)((u8 *)arg0 + 0x9c) = 0;
-                    *(u32 *)((u8 *)arg0 + 0xa0) = lbl_80178CB8;
-                }
-                *(u8 *)((u8 *)arg0 + 1) = 3;
-            }
-            *(u8 *)((u8 *)arg0 + 0x71) = 1;
-        L390:
-            if (ADXSJD_GetStat((void *)*(u32 *)(arg0 + 4)) == 3) {
-                s32 cnt = ADXT_GetNumChan((void *)arg0);
-                s32 i;
-                u32 v;
-                u32 sz;
-                u32 q;
-
-                q = arg0;
-                i = 0;
-                sz = (*(s32 *)(arg0 + 0x48) * cnt) << 1;
-                while (i < cnt) {
-                    v = *(u32 *)(q + 0x18);
-                    ((Fn2)*(u32 *)((u8 *)*(u32 *)v + 0x18))(v, 0, sz, &loc);
-                    memset(loc.a, 0, loc.b);
-                    ((Fn3)*(u32 *)((u8 *)*(u32 *)v + 0x20))(v, 1, &loc);
-                    q += 4;
-                    i++;
-                }
-            }
-        } else if (*(s8 *)(arg0 + 1) == 4) {
-            *(u32 *)(g + 0) = ADXRNA_GetNumData((void *)*(u32 *)((u8 *)arg0 + 0xc));
-            if (ADXRNA_GetNumData((void *)*(u32 *)(arg0 + 0xc)) <= 0) {
-                ADXRNA_SetPlaySw((void *)*(u32 *)(arg0 + 0xc), 0);
-                *(u8 *)((u8 *)arg0 + 1) = 5;
-            }
+        if (adxt->status == ADXT_STATUS_PLAYING) {
+            adxt_stat_playing(adxt, g);
+        } else if (adxt->status == ADXT_STATUS_DECODING_HEADER) {
+            adxt_stat_decinfo(adxt);
+        } else if (adxt->status == ADXT_STATUS_BUFFERING) {
+            adxt_stat_prep(adxt);
+        } else if (adxt->status == ADXT_STATUS_DRAINING) {
+            adxt_stat_decend(adxt, g);
         }
 
-        if (*(u32 *)(arg0 + 8) != 0) {
-            if (ADXT_GetStat((char *)arg0) != 0) {
-                switch (*(s8 *)(arg0 + 2)) {
-                case 0:
-                case 1:
-                    if (ADXSTM_GetStat((void *)*(u32 *)(arg0 + 8)) == 3) {
-                        ADXSJD_TermSupply((void *)*(u32 *)(arg0 + 4));
+        if (adxt->stream != NULL) {
+            if (ADXT_GetStat(adxt) != 0) {
+                switch (adxt->stream_type) {
+                case ADXT_STREAM_TYPE_FILE:
+                case ADXT_STREAM_TYPE_RANGE:
+                    if (ADXSTM_GetStat(adxt->stream) == ADXSTM_STATUS_END) {
+                        ADXSJD_TermSupply(adxt->decoder);
                     }
                     break;
-                case 2:
-                    ADXSJD_TermSupply((void *)*(u32 *)(arg0 + 4));
+                case ADXT_STREAM_TYPE_MEMORY:
+                    ADXSJD_TermSupply(adxt->decoder);
                     break;
-                case 3:
+                case ADXT_STREAM_TYPE_LINKED:
                     break;
                 }
             }
         }
-        if (*(u32 *)(arg0 + 8) != 0) {
-            if (ADXSTM_GetStat((void *)*(u32 *)(arg0 + 8)) == 4) {
-                *(s16 *)((u8 *)arg0 + 0x60) = -1;
-                *(u8 *)((u8 *)arg0 + 1) = 6;
+        if (adxt->stream != NULL) {
+            if (ADXSTM_GetStat(adxt->stream) == ADXSTM_STATUS_ERROR) {
+                adxt->error_code = -1;
+                adxt->status = ADXT_STATUS_ERROR;
             }
         }
-        if (*(u32 *)(arg0 + 0x94) != 0) {
-            if (LSC_GetStat((void *)*(u32 *)(arg0 + 0x94)) == 3) {
-                *(s16 *)((u8 *)arg0 + 0x60) = -1;
-                *(u8 *)((u8 *)arg0 + 1) = 6;
+        if (adxt->linked_stream_controller != NULL) {
+            if (LSC_GetStat(adxt->linked_stream_controller) == 3) {
+                adxt->error_code = -1;
+                adxt->status = ADXT_STATUS_ERROR;
             }
         }
     }
@@ -316,7 +221,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     s32 nsmpl;
     s32 nsct;
     s32 format;
-    intptr_t loop;
+    void *loop;
     s32 lvol;
     s32 rvol;
     char buf[32];

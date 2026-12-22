@@ -25,7 +25,7 @@ extern void MWSFSVM_UnlockCb1(int state);
 extern int MWSFSVM_LockCb1(void);
 extern int MWSTM_GetStat(ADXStream *stream);                       /* MWSTM_GetStat */
 extern int MWSTM_ReqStart(ADXStream *stream);                       /* MWSTM_ReqStart */
-extern void MWSTM_SetFileRange(ADXStream *stream, const char *filename, int offset, int length, int end_position); /* MWSTM_SetFileRange */
+extern void MWSTM_SetFileRange(ADXStream *stream, const char *filename, void *directory, int offset, int sector_count); /* MWSTM_SetFileRange */
 extern int MWSTM_IsFsStatErr(ADXStream *stream);                       /* MWSTM_IsFsStatErr */
 extern void MWSFSEE_ChkSupply(MwsPlayer *player);                      /* MWSFSEE_ChkSupply */
 extern void MWSFCRE_SetSupplySj(MwsPlayer *player);                      /* MWSFCRE_SetSupplySj */
@@ -47,8 +47,8 @@ static inline int mwsfsvr_StartStream(MwsPlayer *player) {
     if (player->supply_sj != 0) {
         player->supply_sj->interface->reset(player->supply_sj);
     }
-    MWSTM_SetFileRange(player->stream, player->filename, player->file_offset, player->file_length,
-                player->file_end_position);
+    MWSTM_SetFileRange(player->stream, player->filename, player->file_directory, player->file_offset,
+                player->file_sectors);
     if (MWSTM_ReqStart(player->stream) == -1) {
         player->status = 4;
         MWSFLIB_SetErrCode(-0x66);

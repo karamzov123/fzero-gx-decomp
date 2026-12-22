@@ -1,9 +1,9 @@
 #include "types.h"
 #include "runtime/va_list.h"
 
-typedef void (*LscErrFn)(u32, char *);
+typedef void (*LscErrFn)(void *, const char *);
 LscErrFn lbl_80188970 = 0;
-u32 lbl_80188974 = 0;
+void *lbl_80188974 = NULL;
 char lbl_80188978[256];
 #ifdef __MWERKS__
 extern void vsprintf(char *, const char *, void *);
@@ -22,12 +22,12 @@ void LSC_CallErrFunc(const char *fmt, ...) {
     }
 }
 
-void LSC_EntryErrFunc(u32 arg0, u32 arg1) {
-    if (arg0 == 0) {
+void LSC_EntryErrFunc(LscErrFn callback, void *object) {
+    if (callback == NULL) {
         lbl_80188970 = 0;
-        lbl_80188974 = 0;
+        lbl_80188974 = NULL;
     } else {
-        lbl_80188970 = (LscErrFn)arg0;
-        lbl_80188974 = arg1;
+        lbl_80188970 = callback;
+        lbl_80188974 = object;
     }
 }

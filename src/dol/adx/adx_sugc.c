@@ -6,11 +6,11 @@ static const char *const s_adx_gcsdk_ver_ptr = s_adx_gcsdk_ver;
 static const char s_mfs[] = "MFS";
 static const char s_gcd[] = "GCD";
 
-extern void cvFsEntryErrFunc(void (*)(u32, u32), u32);
+extern void cvFsEntryErrFunc(CvFsErrorCallback, void *);
 extern void cvFsSetDefDev(const char *);
-extern u32 ADXERR_CallErrFunc1(u32, u32);
+extern void ADXERR_CallErrFunc1(const char *, const char *);
 
-void adxgc_err_dvd(u32 arg0, u32 arg1);
+void adxgc_err_dvd(void *object, const char *message, void *handle);
 
 void ADXGC_SetupDvdFs(u32 *p) {
     /* retail keeps this dead load of the version string pointer: a volatile read reproduces it */
@@ -27,6 +27,6 @@ void ADXGC_SetupDvdFs(u32 *p) {
     }
 }
 
-void adxgc_err_dvd(u32 arg0, u32 arg1) {
-    ADXERR_CallErrFunc1(arg1, arg1);
+void adxgc_err_dvd(void *object, const char *message, void *handle) {
+    ADXERR_CallErrFunc1(message, message);
 }

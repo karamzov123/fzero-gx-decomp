@@ -1,42 +1,7 @@
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "msl/string.h"
-
-typedef struct SJ SJ;
-typedef struct ADXStream ADXStream;
-
-typedef struct LSCStreamInfo {
-    s32 id;
-    const char *filename;
-    u32 filename_checksum;
-    void *directory;
-    s32 offset;
-    s32 sector_count;
-    s32 state;
-    s32 read_sectors;
-} LSCStreamInfo;
-
-typedef struct LSCObject {
-    s8 used;
-    s8 state;
-    s8 reading;
-    s8 loop;
-    s8 paused;
-    u8 reserved_05[3];
-    SJ *sj;
-    s32 reserved_0C;
-    s32 reserved_10;
-    s32 minimum_buffer_size;
-    s32 buffer_size;
-    s32 write_position;
-    s32 read_position;
-    s32 stream_count;
-    ADXStream *stream;
-    s32 file_sectors;
-    s32 reserved_30;
-    s32 reserved_34;
-    LSCStreamInfo stream_info[16];
-} LSCObject;
+#include "sofdec/lsc.h"
 
 static u32 lsc_init_cnt;
 LSCObject lsc_obj[16];
@@ -46,7 +11,7 @@ extern s32 lbl_8018AE14[];
 
 extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
-extern void LSC_EntryErrFunc(int, int);
+extern void LSC_EntryErrFunc(void (*)(void *, const char *), void *);
 extern void LSC_UnlockCrs();
 extern void LSC_CallErrFunc(const char *format, ...);
 extern void LSC_CallStatFunc(void);
@@ -73,7 +38,7 @@ void LSC_Finish(void) {
             }
             i++;
         } while (i < 0x10);
-        memset(lsc_obj, 0, 0x2380);
+        memset(lsc_obj, 0, sizeof(lsc_obj));
         LSC_EntryErrFunc(0, 0);
     }
     LSC_UnlockCrs(local);
@@ -86,7 +51,7 @@ void LSC_Init(void) {
     (void)lbl_800922C0;
     LSC_LockCrs((u32 *)&loc_8);
     if ((s32)lsc_init_cnt == 0) {
-        memset(lsc_obj, 0, 0x2380);
+        memset(lsc_obj, 0, sizeof(lsc_obj));
         LSC_EntryErrFunc(0, 0);
     }
     value = lsc_init_cnt;

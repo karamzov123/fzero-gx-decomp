@@ -6,7 +6,7 @@ extern void ADXF_CloseAll(void);
 /* GC/1.3.2 under -inline deferred lays these out in reverse definition order: the reference count
  * first, the handle table last. */
 ADXFFile lbl_80186B68[16];
-u32 lbl_80186768[256];
+AdxfPartitionEntry *lbl_80186768[256];
 s32 lbl_80186764;
 ADXFCommandRecord lbl_80186664[16];
 u16 lbl_80186644[16];

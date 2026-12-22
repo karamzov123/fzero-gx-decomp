@@ -147,7 +147,7 @@ void fn_80046F7C(u32 value);
 /* ADXERR_ItoA2, from the CC0 MK Deception decomp (adx_errs.c) */
 
 extern char *strncat(char *destination, const char *source, unsigned long size);
-typedef void (*AdxErrCallback)(void *, char *);
+typedef void (*AdxErrCallback)(void *, const char *);
 static AdxErrCallback adxerr_func = 0;
 static void *adxerr_obj = 0;
 static signed char adxerr_tmp[32];
@@ -189,29 +189,30 @@ void ADXERR_ItoA2(int value1, int value2, signed char* string, int length)
 
 /* --- dol/adx/adx_errs.c --- */
 
-extern u32 SVM_CallErr(uintptr_t, ...);
-extern u32 SVM_SetCbErr(uintptr_t, uintptr_t);
-void ADXERR_CallErrFunc2(u32 arg0, u32 arg1) {
-    strncpy(adxerr_msg, (void *)arg0, 255);
-    strncat(adxerr_msg, (const char *)arg1, 255);
+extern void SVM_CallErr(const char *, ...);
+extern void SVM_SetCbErr(void (*)(void *, const char *), void *);
+void ADXERR_CallErrFunc2(const char *message1, const char *message2) {
+    strncpy(adxerr_msg, message1, 255);
+    strncat(adxerr_msg, message2, 255);
     if (adxerr_func != 0) {
         adxerr_func(adxerr_obj, adxerr_msg);
     }
-    SVM_CallErr((uintptr_t)adxerr_msg);
+    SVM_CallErr(adxerr_msg);
 }
 
-void ADXERR_CallErrFunc1(u32 arg0) {
-    strncpy(adxerr_msg, (void *)arg0, 255);
+void ADXERR_CallErrFunc1(const char *message) {
+    strncpy(adxerr_msg, message, 255);
     if (adxerr_func != 0) {
         adxerr_func(adxerr_obj, adxerr_msg);
     }
-    SVM_CallErr((uintptr_t)adxerr_msg);
+    SVM_CallErr(adxerr_msg);
 }
 
-void fn_80047548(u32 arg0, u32 arg1) {
-    adxerr_func = (AdxErrCallback)arg0;
-    adxerr_obj = (void *)arg1;
-    SVM_SetCbErr(arg0, arg1);
+/* ADXERR_EntryErrFunc */
+void fn_80047548(AdxErrCallback callback, void *object) {
+    adxerr_func = callback;
+    adxerr_obj = object;
+    SVM_SetCbErr(callback, object);
 }
 
 void ADXERR_Finish(void) {

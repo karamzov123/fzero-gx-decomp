@@ -2,9 +2,6 @@
 
 
 /* --- dol/adxgc_err_dvd.c --- */
-extern u32 ADXERR_CallErrFunc1(u32, u32);
-
-void adxgc_err_dvd(u32 arg0, u32 arg1);
 
 /* --- dol/ADXGC_SetAdjsfreqFlg.c --- */
 extern u32 ADXRNA_SetAdjsfreqFlg(u32);

@@ -188,7 +188,7 @@ static CvFsObject lbl_80187774[40];
 #define cvfs_tbl lbl_80187574
 #define cvfs_obj lbl_80187774
 
-void cvFsCallUsrErrFn(void);
+void cvFsCallUsrErrFn(void *object, const char *message, void *handle);
 
 static inline void cvFsError(const char* message)
 {
@@ -428,13 +428,13 @@ static inline CvFsInterface* addDevice(char* name,
 
 
 
-void cvFsEntryErrFunc(u32 arg0, u32 arg1) {
-    if (arg0 == 0) {
-        cvfs_errfn = 0;
-        cvfs_errobj = 0;
+void cvFsEntryErrFunc(CvFsErrorCallback callback, void *object) {
+    if (callback == NULL) {
+        cvfs_errfn = NULL;
+        cvfs_errobj = NULL;
     } else {
-        cvfs_errfn = (CvFsErrorCallback)arg0;
-        cvfs_errobj = (void *)arg1;
+        cvfs_errfn = callback;
+        cvfs_errobj = object;
     }
 }
 
@@ -472,65 +472,45 @@ int cvFsGetFileSize(const char* filename)
     return 0;
 }
 
-typedef u32 (*fn_800546A0_Fn0)(u32, u32, u32);
-typedef u32 (*fn_800546A0_Fn1)(u32);
+int cvFsGetStat(CvFsObject *handle) {
+    int result = CVFS_STATUS_ERROR;
 
-struct fn_800546A0_Object {
-    u32 vtable;
-    u32 value;
-};
-
-
-s32 cvFsGetStat(struct fn_800546A0_Object *arg0) {
-    s32 result = 3;
-
-    if (arg0 == 0) {
-        if (cvfs_errfn != 0) {
-            ((fn_800546A0_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)status_bad_handle, 0);
-        }
-        return 3;
-    } else if (*(u32 *)((u8 *)arg0->vtable + 44) != 0) {
-        result = ((fn_800546A0_Fn1)*(u32 *)((u8 *)arg0->vtable + 44))(arg0->value);
-    } else if (cvfs_errfn != 0) {
-        ((fn_800546A0_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)status_bad_interface, 0);
+    if (handle == NULL) {
+        cvFsError(status_bad_handle);
+        return CVFS_STATUS_ERROR;
     }
-
+    if (handle->interface->GetStat != NULL) {
+        result = handle->interface->GetStat(handle->object);
+    } else {
+        cvFsError(status_bad_interface);
+    }
     return result;
 }
-
-extern CvFsDevice lbl_80187574[32];
 
 void cvFsExecServer(void) {
     int i;
     CvFsInterface *interface;
     for (i = 0; i < 32; i++) {
-        interface = lbl_80187574[i].interface;
+        interface = cvfs_tbl[i].interface;
         if (interface != ((void *)0) && interface->ExecServer != ((void *)0)) {
             interface->ExecServer();
         }
     }
 }
 
-typedef u32 (*fn_800547C8_Fn0)(u32, u32, u32);
-typedef u32 (*fn_800547C8_Fn1)(u32);
-
-void cvFsStopTr(u32 arg0) {
-    if (arg0 == 0) {
-        if (((uintptr_t)cvfs_errfn) != 0) {
-            ((fn_800547C8_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)stop_bad_handle, 0);
-        }
+void cvFsStopTr(CvFsObject *handle) {
+    if (handle == NULL) {
+        cvFsError(stop_bad_handle);
+        return;
+    }
+    if (handle->interface->StopTr != NULL) {
+        handle->interface->StopTr(handle->object);
     } else {
-        if (*(u32 *)((u8 *)*(u32 *)(arg0) + 40) != 0) {
-            ((fn_800547C8_Fn1)*(u32 *)((u8 *)*(u32 *)(arg0) + 40))(*(u32 *)(arg0 + 4));
-        } else {
-            if (((uintptr_t)cvfs_errfn) != 0) {
-                ((fn_800547C8_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)stop_bad_interface, 0);
-            }
-        }
+        cvFsError(stop_bad_interface);
     }
 }
 
-int cvFsReqRd(CvFsObject *handle, int offset, int origin) {
+int cvFsReqRd(CvFsObject *handle, int sectors, void *buffer) {
     int result;
     if (handle == ((void *)0)) {
         cvFsError(read_bad_handle);
@@ -538,7 +518,7 @@ int cvFsReqRd(CvFsObject *handle, int offset, int origin) {
     }
     if (handle->interface->ReqRd != ((void *)0)) {
         result = handle->interface->ReqRd(
-            handle->object, offset, (void *)origin);
+            handle->object, sectors, buffer);
     } else {
         result = 0;
         cvFsError(read_bad_interface);
@@ -561,70 +541,32 @@ int cvFsSeek(CvFsObject *handle, int offset, int origin) {
     return result;
 }
 
-typedef u32 (*fn_800549F0_Fn0)(u32, u32, u32);
-typedef u32 (*fn_800549F0_Fn1)(u32);
-typedef u32 (*fn_800549F0_Fn2)(u32, u32, u32);
-s32 cvFsTell(u32 arg0, u32 arg1, u32 arg2) {
-    uintptr_t v0;
-    uintptr_t v1;
-    uintptr_t v2;
-    uintptr_t v3;
-    u32 t0, t1, t2;
-    v0 = arg0;
-    if (arg0 == 0) {
-    v1 = arg1;
-    v2 = arg2;
-    if (((uintptr_t)cvfs_errfn) != 0) {
-    v2 = (uintptr_t)&lbl_80187434;
-    v1 = (uintptr_t)tell_bad_handle;
-    v0 = *(u32 *)(v2);
-    v2 = 0;
-    t0 = ((fn_800549F0_Fn0)cvfs_errfn)(v0, v1, v2);
-    v0 = t0;
+int cvFsTell(CvFsObject *handle) {
+    int result;
+
+    if (handle == NULL) {
+        cvFsError(tell_bad_handle);
+        return 0;
     }
-    v0 = 0;
+    if (handle->interface->Tell != NULL) {
+        result = handle->interface->Tell(handle->object);
     } else {
-    v1 = *(u32 *)(v0);
-    v2 = *(u32 *)(v1 + 28);
-    if (v2 != 0) {
-    v0 = *(u32 *)(v0 + 4);
-    t1 = ((fn_800549F0_Fn1)v2)(v0);
-    v0 = t1;
-    v3 = v0;
-    } else {
-    v3 = 0;
-    if (((uintptr_t)cvfs_errfn) != 0) {
-    v0 = ((uintptr_t)cvfs_errobj);
-    t2 = ((fn_800549F0_Fn2)cvfs_errfn)(v0, (u32)tell_bad_interface, 0);
-    v0 = t2;
+        result = 0;
+        cvFsError(tell_bad_interface);
     }
-    }
-    v0 = v3;
-    }
-    return v0;
+    return result;
 }
 
-typedef u32 (*fn_80054AB0_Fn0)(u32, u32, u32);
-typedef u32 (*fn_80054AB0_Fn1)(u32);
-typedef u32 (*fn_80054AB0_Fn2)(u32, u32, u32);
-void cvFsClose(void *arg0) {
-    s32 (*temp_r12)(s32);
-
-    if (arg0 == NULL) {
-        if (((uintptr_t)cvfs_errfn) != 0) {
-            ((s32 (*)(u32, u32 *, s32))(cvfs_errfn))(((u32)cvfs_errobj), (u32 *)close_bad_handle, 0);
-        }
+void cvFsClose(CvFsObject *handle) {
+    if (handle == NULL) {
+        cvFsError(close_bad_handle);
+        return;
+    }
+    if (handle->interface->Close != NULL) {
+        handle->interface->Close(handle->object);
+        releaseHandle(handle);
     } else {
-        temp_r12 = (s32 (*)(s32))(*(s32 (**)(s32))((u8 *)((*(void **)((u8 *)(arg0)))) + 20));
-        if (temp_r12 != NULL) {
-            temp_r12(*(s32 *)((u8 *)(arg0) + 4));
-            (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-            (*(void **)((u8 *)(arg0))) = NULL;
-            return;
-        }
-        if (((uintptr_t)cvfs_errfn) != 0) {
-            ((s32 (*)(u32, u32 *, s32))(cvfs_errfn))(((u32)cvfs_errobj), (u32 *)close_bad_interface, 0);
-        }
+        cvFsError(close_bad_interface);
     }
 }
 
@@ -679,62 +621,24 @@ CvFsObject* cvFsOpen(const char* filename, void* parameter, int mode)
     return handle;
 }
 
-struct fn_800551D0_entry {
-    u32 unk_0;
-    char text[12];
-};
+void cvFsSetDefDev(char *name) {
+    int length;
 
-struct fn_800551D0_state {
-    void (*callback)(u32, u32, u32);
-    u32 callback_arg;
-    u8 unk_8[0x130];
-    char buffer[0xc];
-    struct fn_800551D0_entry entries[0x20];
-};
-
-static inline s32 fn_800551D0_find(char *arg0, struct fn_800551D0_entry *entry, u32 len) {
-    s32 i;
-
-    for (i = 0; i < 0x20; i++) {
-        if (strncmp(arg0, entry->text, len) == 0) {
-            return 1;
-        }
-        entry++;
-    }
-    return 0;
-}
-
-void cvFsSetDefDev(char *arg0) {
-    struct fn_800551D0_state *state;
-    u32 len;
-    u32 count;
-    s32 i;
-
-    state = ((struct fn_800551D0_state *)&lbl_80187430);
-    if (arg0 == 0) {
-        if (state->callback != 0) {
-            state->callback(state->callback_arg, (u32)set_default_bad_device, 0);
-        }
+    if (name == NULL) {
+        cvFsError(set_default_bad_device);
         return;
     }
-    len = strlen(arg0);
-    if (len == 0) {
-        state->buffer[0] = 0;
+    length = strlen(name);
+    if (length == 0) {
+        cvfs_defdev[0] = '\0';
         return;
     }
-    count = strlen(arg0) + 1;
-    for (i = 0; i < count; i++) {
-        if (arg0[i] >= 'a' && arg0[i] <= 'z') {
-            arg0[i] -= 0x20;
-        }
-    }
-    if (fn_800551D0_find(arg0, state->entries, len) == 1) {
-        memcpy(state->buffer, arg0, len + 1);
+    toUpperStr(name);
+    if (isExistingDevice(name, length) == 1) {
+        memcpy(cvfs_defdev, name, length + 1);
         return;
     }
-    if (state->callback != 0) {
-        state->callback(state->callback_arg, (u32)set_default_unknown_device, 0);
-    }
+    cvFsError(set_default_unknown_device);
 }
 
 void cvFsAddDev(char* name, CvFsInterfaceFactory factory, void* init_parameter)
@@ -756,13 +660,12 @@ void cvFsAddDev(char* name, CvFsInterfaceFactory factory, void* init_parameter)
     if (interface == NULL) {
         cvFsError(add_device_failed);
     } else if (interface->EntryErrFunc != NULL) {
-        interface->EntryErrFunc((CvFsErrorCallback)cvFsCallUsrErrFn, NULL);
+        interface->EntryErrFunc(cvFsCallUsrErrFn, NULL);
     }
 }
 
-typedef void (*fn_80055580_Fn0)(void *);
-void cvFsCallUsrErrFn(void) {
+void cvFsCallUsrErrFn(void *object, const char *message, void *handle) {
     if (cvfs_errfn != NULL) {
-        ((fn_80055580_Fn0)cvfs_errfn)(cvfs_errobj);
+        cvfs_errfn(cvfs_errobj, message, handle);
     }
 }

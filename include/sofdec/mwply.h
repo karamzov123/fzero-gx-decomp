@@ -143,9 +143,9 @@ struct MwsPlayer {
     char *filename;
     int filename_capacity;
     int start_requested;
+    void *file_directory;
     int file_offset;
-    int file_length;
-    int file_end_position;
+    int file_sectors;
     SJ *supply_sj;
     SJ *input_sj;
     void *input_buffer;
