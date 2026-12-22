@@ -294,7 +294,24 @@ L_80023C08:
     blr
 }
 #else
-void DoCrossTalk(uintptr_t left, uintptr_t right, f32 a, f32 b) { (void)left; (void)right; (void)a; (void)b; }
+static s32 host_round(f32 x) { /* to nearest, as fctiw */
+    return (s32)(((f64)x + 6755399441055744.0) - 6755399441055744.0);
+}
+
+/* Mixes a share of each channel into the other. */
+void DoCrossTalk(uintptr_t left, uintptr_t right, f32 a, f32 b) {
+    s32 *l = (s32 *)left;
+    s32 *r = (s32 *)right;
+    s32 i;
+
+    for (i = 0; i < 160; i++) {
+        f32 x = l[i];
+        f32 y = r[i];
+
+        l[i] = host_round(x * b + y * a);
+        r[i] = host_round(x * a + y * b);
+    }
+}
 #endif
 
 #ifdef __MWERKS__
@@ -654,7 +671,42 @@ L_80024164:
     blr
 }
 #else
-void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) { (void)input; (void)rv; (void)channel; }
+#define AXFX_HOST_LINE AXFX_REVHI_DELAYLINE
+#include "dol/axfx_host.h"
+
+/* One channel, 160 samples in place: three combs, two all-pass filters, a low-pass and a third
+   all-pass. Retail stores the advanced pre-delay pointer beside the wrong base register, so the
+   pre-delay never moves and is one sample long; the stray store itself is left out here. */
+void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) {
+    s32 *buffer = (s32 *)input;
+    AXFX_REVHI_WORK *work = (AXFX_REVHI_WORK *)rv;
+    AXFX_REVHI_DELAYLINE *ap = &work->AP[channel * 3];
+    AXFX_REVHI_DELAYLINE *comb = &work->C[channel * 3];
+    f32 *combCoef = &work->combCoef[channel * 3];
+    f32 g = work->allPassCoeff;
+    f32 wet = work->level * lbl_801A6FB8;
+    f32 dry = lbl_801A6FB8 - wet;
+    s32 i;
+
+    for (i = 0; i < 160; i++) {
+        f32 in = buffer[i];
+        f32 x = in;
+        f32 sum;
+
+        if (work->preDelayTime != 0) {
+            x = *work->preDelayPtr[channel];
+            *work->preDelayPtr[channel] = in;
+        }
+        sum = axfx_comb(&comb[0], combCoef[0], x);
+        sum += axfx_comb(&comb[1], combCoef[1], x);
+        sum += axfx_comb(&comb[2], combCoef[2], x);
+        sum = axfx_all_pass(&ap[0], g, sum);
+        sum = axfx_all_pass(&ap[1], g, sum) * lbl_801A6FB4;
+        sum += work->damping * work->lpLastout[channel];
+        work->lpLastout[channel] = sum;
+        buffer[i] = (s32)(wet * axfx_all_pass(&ap[2], g, sum) + dry * in);
+    }
+}
 #endif
 
 #if VERSION == VERSION_PAL

@@ -563,7 +563,40 @@ L_00000C7C:
     blr
 }
 #else
-static void HandleReverbDpl2(s32 *sptr, AXFX_REVHI_WORK_DPL2 *rv, s32 k) { (void)sptr; (void)rv; (void)k; }
+#define AXFX_HOST_LINE AXFX_REVHI_DELAYLINE
+#include "dol/axfx_host.h"
+
+/* One channel, 160 samples in place: three combs, two all-pass filters, a low-pass and a third
+   all-pass. Retail stores the advanced pre-delay pointer beside the wrong base register, so the
+   pre-delay never moves and is one sample long; the stray store itself is left out here. */
+static void HandleReverbDpl2(s32 *buffer, AXFX_REVHI_WORK_DPL2 *work, s32 channel) {
+    AXFX_REVHI_DELAYLINE *ap = &work->AP[channel * 3];
+    AXFX_REVHI_DELAYLINE *comb = &work->C[channel * 3];
+    f32 *combCoef = &work->combCoef[channel * 3];
+    f32 g = work->allPassCoeff;
+    f32 wet = work->level * value0_6;
+    f32 dry = value0_6 - wet;
+    s32 i;
+
+    for (i = 0; i < 160; i++) {
+        f32 in = buffer[i];
+        f32 x = in;
+        f32 sum;
+
+        if (work->preDelayTime != 0) {
+            x = *work->preDelayPtr[channel];
+            *work->preDelayPtr[channel] = in;
+        }
+        sum = axfx_comb(&comb[0], combCoef[0], x);
+        sum += axfx_comb(&comb[1], combCoef[1], x);
+        sum += axfx_comb(&comb[2], combCoef[2], x);
+        sum = axfx_all_pass(&ap[0], g, sum);
+        sum = axfx_all_pass(&ap[1], g, sum) * value0_3;
+        sum += work->damping * work->lpLastout[channel];
+        work->lpLastout[channel] = sum;
+        buffer[i] = (s32)(wet * axfx_all_pass(&ap[2], g, sum) + dry * in);
+    }
+}
 #endif
 
 static void ReverbHICallbackDpl2(s32* l, s32* r, s32* ls, s32* rs, AXFX_REVHI_WORK_DPL2* rv) {

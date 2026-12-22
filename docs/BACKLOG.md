@@ -41,9 +41,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     once reviewed in `state/host64_fields.txt`. Left: fields in private views laid over smaller variables, the sound
     driver's byte-walked `SndState`, `sel_b.c`'s `Obj`, title task handlers (`OpTask`, `ScreenTask`), 26 address-taken or
     callback interfaces, and locals loaded from those fields (`host64.py --list`).
-  - **Host stand-ins that do nothing:** 166 of the 173 C fallbacks beside `asm` functions have an empty body. The OS, TRK and
-    PPCArch ones belong to the layer a port replaces; `av/mathutil.c` (51), `av/mathutil_vec.c` (2), `av/avdisp.c` (5), the
-    AXFX and THP kernels do not, and the game cannot run on a host without them.
+  - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the
+    matrix library, string compares, CPU skinning, display-list writers, THP colour conversion, chorus and the reverbs.
+    It was compared with an interpreter running the assembly text (`reverb_hi_4ch.c`, PAL only, was not; it has the same body as
+    `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
+    register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **22** (18 in `src/rel/main_rel/effect_car.c` where retail `fn_1_6E62C` emits `lwz`/`stw` before `lfs`, 3 in `src/rel/main_rel/coli_b.c` `unk_4A0..4A8` where `car.c:fn_1_867CC` switches `lwz` to `lfs`, and 1 in `src/rel/main_rel/memcard.c` `fn_1_B40C0`).
 - **R6 (Natural C, no devices)**: `devices: 46`, `lost_code: 39`, `pragma_setters: 17` (all audited on shipped MWCC compilers).
 - **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).

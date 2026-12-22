@@ -499,7 +499,14 @@ L_8006FC34:
     blr
 }
 #else
-void fn_8006FC1C(void) {}
+/* 1 when two strings are equal. Like retail, the first characters are not checked for the end. */
+s32 fn_8006FC1C(const char *a, const char *b) {
+    if (*a != *b) return 0;
+    do {
+        if (*++a != *++b) return 0;
+    } while (*a != 0);
+    return 1;
+}
 #endif
 
 #ifdef __MWERKS__
@@ -531,6 +538,14 @@ L_8006FCAC:
     blr
 }
 #else
-void fn_8006FC5C(void) {}
+/* The same for at most n characters; 0 when n is 0. */
+s32 fn_8006FC5C(const char *a, const char *b, s32 n) {
+    if (n == 0 || *a != *b) return 0;
+    while (--n != 0) {
+        if (*++a != *++b) return 0;
+        if (*a == 0) break;
+    }
+    return 1;
+}
 #endif
 

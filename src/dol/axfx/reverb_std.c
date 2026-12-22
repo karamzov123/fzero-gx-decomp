@@ -430,7 +430,44 @@ L_80024C04:
     blr
 }
 #else
-void HandleReverb_reverb_std(s32 *input, Fn800244C8_ReverbStd *rv) { (void)input; (void)rv; }
+#define AXFX_HOST_LINE AXFX_REVSTD_DELAYLINE
+#include "dol/axfx_host.h"
+
+/* The three channels lie one after the other, 160 samples each, and are changed in place: a
+   pre-delay, two combs, an all-pass filter, a low-pass and a second all-pass. */
+void HandleReverb_reverb_std(s32 *input, Fn800244C8_ReverbStd *rv) {
+    f32 g = rv->allPassCoeff;
+    f32 wet = rv->level * value0_6;
+    f32 dry = value0_6 - wet;
+    s32 channel;
+    s32 i;
+
+    for (channel = 0; channel < 3; channel++) {
+        AXFX_REVSTD_DELAYLINE *ap = &rv->AP[channel * 2];
+        AXFX_REVSTD_DELAYLINE *comb = &rv->C[channel * 2];
+
+        for (i = 0; i < 160; i++, input++) {
+            f32 in = *input;
+            f32 x = in;
+            f32 sum;
+
+            if (rv->preDelayTime != 0) {
+                f32 *p = rv->preDelayPtr[channel];
+
+                x = *p;
+                *p++ = in;
+                if (p == rv->preDelayLine[channel] + (rv->preDelayTime - 1)) p = rv->preDelayLine[channel];
+                rv->preDelayPtr[channel] = p;
+            }
+            sum = axfx_comb(&comb[0], rv->combCoef[channel * 2], x);
+            sum += axfx_comb(&comb[1], rv->combCoef[channel * 2 + 1], x);
+            sum = axfx_all_pass(&ap[0], g, sum) * value0_3;
+            sum += rv->damping * rv->lpLastout[channel];
+            rv->lpLastout[channel] = sum;
+            *input = (s32)(wet * axfx_all_pass(&ap[1], g, sum) + dry * in);
+        }
+    }
+}
 #endif
 
 #if VERSION == VERSION_PAL

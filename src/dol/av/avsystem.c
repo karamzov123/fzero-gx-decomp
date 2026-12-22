@@ -103,7 +103,7 @@ void fn_80070158(s32 useLC) {
 
     if (useLC) {
         LCEnable();
-        lbl_801A6CF0 = 0xE0000000;
+        lbl_801A6CF0 = LC_BASE;
         lbl_801A6CE0 |= 2;
     } else {
         lbl_801A6CF0 = (uintptr_t)fn_80070CF8(0x4000);

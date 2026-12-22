@@ -1140,7 +1140,27 @@ asm void fn_8003BCE4(register u8 *out, register u8 *y, register u8 *u, register 
     blr
 }
 #else
-void fn_8003BCE4(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { (void)out; (void)y; (void)u; (void)v; (void)alpha; }
+/* YCbCr to RGBA for a row of four pixels in a GX RGBA8 tile (alpha and red, then green and blue
+   0x20 bytes later). One chroma sample covers `share` pixels. */
+static u8 host_u8(f32 x) {
+    return x <= 0.0f ? 0 : x >= 255.0f ? 255 : (u8)x;
+}
+
+static void host_yuv_row(u8 *out, const u8 *y, const u8 *u, const u8 *v, const u8 *alpha, s32 share) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        f32 cb = u[i / share] - sYCbCrBias;
+        f32 cr = v[i / share] - sYCbCrBias;
+
+        out[2 * i] = *alpha;
+        out[2 * i + 1] = host_u8(sCrToR * cr + y[i]);
+        out[2 * i + 0x20] = host_u8(sCbToG * cb + (sCrToG * cr + y[i]));
+        out[2 * i + 0x21] = host_u8(sCbToB * cb + y[i]);
+    }
+}
+
+void fn_8003BCE4(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { host_yuv_row(out, y, u, v, alpha, 2); }
 #endif
 
 #ifdef __MWERKS__
@@ -1189,5 +1209,5 @@ asm void fn_8003BD78(register u8 *out, register u8 *y, register u8 *u, register 
     blr
 }
 #else
-void fn_8003BD78(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { (void)out; (void)y; (void)u; (void)v; (void)alpha; }
+void fn_8003BD78(u8 *out, u8 *y, u8 *u, u8 *v, u8 *alpha) { host_yuv_row(out, y, u, v, alpha, 1); }
 #endif
