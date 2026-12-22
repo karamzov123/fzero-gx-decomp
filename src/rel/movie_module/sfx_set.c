@@ -116,22 +116,22 @@ void fn_12_750(Fn12750Object *self, u32 value) {
 
 /* --- rel/movie_module/fn_12_758.c --- */
 /* --- rel/movie_module/fn_12_758.c --- */
-extern void SFXA_GetLuminance(void *);
+extern void SFXA_GetLuminance(void *alpha, s32 *low, s32 *high, s32 *reverse);
 
 typedef struct MovieModule_u2 {
     u8 pad2c[0x2c];
     void *value;
 } MovieModule_u2;
 
-void fn_12_758(MovieModule_u2 *self) {
-    SFXA_GetLuminance(self->value);
+void fn_12_758(MovieModule_u2 *self, s32 *low, s32 *high, s32 *reverse) {
+    SFXA_GetLuminance(self->value, low, high, reverse);
 }
 
 /* --- rel/movie_module/fn_12_77C.c --- */
-extern void SFXA_SetLuminance(void *value);
+extern void SFXA_SetLuminance(void *alpha, s32 low, s32 high, s32 reverse);
 
-void fn_12_77C(MovieModule_u2 *self) {
-    SFXA_SetLuminance(self->value);
+void fn_12_77C(MovieModule_u2 *self, s32 low, s32 high, s32 reverse) {
+    SFXA_SetLuminance(self->value, low, high, reverse);
 }
 
 /* --- rel/movie_module/fn_12_7A0.c --- */
@@ -140,10 +140,10 @@ typedef struct Fn127A0Object {
     void *value;
 } Fn127A0Object;
 
-extern void SFXZ_GetClipRange(void *value);
+extern void SFXZ_GetClipRange(void *zmv, f32 *near_clip, f32 *far_clip);
 
-void fn_12_7A0(Fn127A0Object *self) {
-    SFXZ_GetClipRange(self->value);
+void fn_12_7A0(Fn127A0Object *self, f32 *near_clip, f32 *far_clip) {
+    SFXZ_GetClipRange(self->value, near_clip, far_clip);
 }
 
 /* --- rel/movie_module/fn_12_7C4.c --- */
@@ -153,10 +153,10 @@ typedef struct MovieModule_u3 {
     void *value;
 } MovieModule_u3;
 
-extern void SFXZ_SetClipRange(void *value);
+extern void SFXZ_SetClipRange(void *zmv, f32 near_clip, f32 far_clip);
 
-void fn_12_7C4(MovieModule_u3 *self) {
-    SFXZ_SetClipRange(self->value);
+void fn_12_7C4(MovieModule_u3 *self, f32 near_clip, f32 far_clip) {
+    SFXZ_SetClipRange(self->value, near_clip, far_clip);
 }
 
 /* --- rel/movie_module/fn_12_7E8.c --- */

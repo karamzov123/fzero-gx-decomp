@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dol/avfile.h"
 #include "game/game_main.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
@@ -15,11 +16,6 @@
 #include "dol/av_display.h"
 #endif
 #include "game/scene_work.h"
-typedef struct {
-    u8 pad[0x34];
-    u32 length;
-    u8 tail[0x10];
-} DVDFileInfo;
 
 typedef struct Module {
     u8 pad[0x34];
@@ -40,7 +36,6 @@ extern u32 OSInit(void);
 extern u32 VIInit(void);
 extern void mathutil_init(void);
 extern u32 fn_800063AC(void);
-extern u32 fn_80006B30(uintptr_t);
 extern u32 fn_800071B8(void);
 extern u32 fn_8006CCC8(void);
 extern f32 fn_8006CD40(f32);
@@ -49,8 +44,7 @@ extern u32 fn_80070538(void);
 extern u32 fn_80070620(u32);
 extern u32 fn_80070774(u32, u32, u32);
 extern u32 fn_80070AC0(u32, u32);
-extern s32 fn_80006354(DVDFileInfo *, void *, u32, u32);
-extern void fn_80006AFC(void);
+extern s32 fn_80006354(DVDFileInfo *, void *, s32, s32);
 extern void fn_8006FCB4(void);
 extern void fn_8006FF8C(s32);
 extern void fn_8007075C(u32);
@@ -163,7 +157,7 @@ void fn_80005660(void) {
     OSInit();
     DVDInit();
     fn_80006AFC();
-    fn_80006B30((uintptr_t)fn_80006354);
+    fn_80006B30(fn_80006354);
     VIInit();
     mathutil_init();
     fn_80070158(1);
@@ -175,11 +169,11 @@ void fn_80005660(void) {
     reset_match = (u32)PPC_CNTLZW(((u32)1 << 31) - reset_code) >> 5;
     if (reset_match && OSGetProgressiveMode() != 0) {
         v1 = 1;
-        t12 = fn_80070620(v1);
+        fn_80070620(v1);
         v1 = t12;
     } else {
         v1 = 0;
-        t13 = fn_80070620(v1);
+        fn_80070620(v1);
         v1 = t13;
     }
     fn_80070774(1, 0xC0000, 1);
@@ -231,20 +225,17 @@ void fn_800057F8(void) {
 }
 
 void fn_80005858(void) {
-    struct {
-        u8 pad[0x34];
-        u32 size;
-    } info;
+    DVDFileInfo info;
     void *buffer;
     u32 size;
 
-    if (DVDOpen(VERSION_SELECT("fze.str", "fzp.str", "fz.str"), (DVDFileInfo *)&info)) {
-        size = (info.size + 0x1f) & ~0x1f;
+    if (DVDOpen(VERSION_SELECT("fze.str", "fzp.str", "fz.str"), &info)) {
+        size = (info.length + 0x1f) & ~0x1f;
         buffer = OSAllocFromArenaHi(size, 0x20);
-        if (fn_80006354((DVDFileInfo *)&info, buffer, size, 0)) {
+        if (fn_80006354(&info, buffer, size, 0)) {
             OSSetStringTable(buffer);
         }
-        DVDClose((DVDFileInfo *)&info);
+        DVDClose(&info);
     }
 }
 
@@ -255,9 +246,9 @@ u8 fn_800058D8(void) {
         t0 = PADInit();
         v0 = t0;
         v0 = 3;
-        t1 = PADSetAnalogMode(v0);
+        PADSetAnalogMode(v0);
         v0 = t1;
-        t2 = fn_8006B188();
+        fn_8006B188();
         v0 = t2;
         v0 = lbl_801A66AC;
         lbl_801A66AC = (v0 + 1);

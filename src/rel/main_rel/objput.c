@@ -1,3 +1,4 @@
+#include "dol/av_model_archive.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "dol/gxutil.h"
@@ -85,8 +86,6 @@ typedef struct {
 #include "game/scene_work.h"
 extern void fn_800777D4(void);
 extern void fn_80072808(void);
-extern uintptr_t fn_80070DE0(uintptr_t);
-extern uintptr_t fn_80070DF0(uintptr_t);
 extern void fn_800749B0(s32 index, void *mtx);
 extern void fn_800780A4(ObjPutObject *obj);
 extern void *ord_tbl_get_entry_for_pos(ObjPutVec *pos);
@@ -99,7 +98,7 @@ extern s32 test_scaled_sphere_in_frustum(ObjPutVec *center, f32 radius, f32 scal
 extern void fn_80077E7C(ObjPutObject *obj);
 extern void fn_80077F8C(ObjPutObject *obj);
 extern void fn_800781B8(ObjPutObject *obj);
-extern void fn_80074CF4();
+extern void fn_80074CF4(f32 r, f32 g, f32 b);
 extern void fn_80074B40(ObjPutColor *color);
 extern void fn_80074C74(ObjPutColor *color);
 extern void fn_80077B04(f32 value);
@@ -109,7 +108,6 @@ extern uintptr_t fn_80074A7C(uintptr_t callback);
 extern uintptr_t fn_80077BAC(uintptr_t callback);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor *color);
-extern void fn_80070D60(void *callbacks);
 
 void fn_1_55210(ObjPutObject *obj);
 void fn_1_556B8(ObjPutObject *obj);
@@ -161,8 +159,8 @@ void fn_1_55118(void) {
     fn_800777D4();
     fn_1_565F8();
     fn_80072808();
-    fn_80070DE0((uintptr_t)fn_1_56664);
-    fn_80070DF0((uintptr_t)fn_1_566A0);
+    fn_80070DE0(fn_1_56664);
+    fn_80070DF0(fn_1_566A0);
     lbl_1_bss_6C79C = 0x60;
     lbl_1_bss_6C7A0 = 1.0f;
     init_state(&lbl_1_bss_6C7A4);
@@ -532,8 +530,8 @@ void fn_1_55FC4(f32 scale) {
     lbl_1_bss_6C7A0 = scale;
 }
 
-void fn_1_55FD0(void) {
-    fn_80074CF4();
+void fn_1_55FD0(f32 r, f32 g, f32 b) {
+    fn_80074CF4(r, g, b);
 }
 
 void fn_1_55FF0(f32 scale) {
@@ -706,15 +704,15 @@ void fn_1_565F4(void) {
 
 /* Registers the module's callbacks. */
 void fn_1_565F8(void) {
-    void (*callbacks[6])(void);
+    AvFileCallbacks callbacks;
 
-    callbacks[0] = (void (*)(void))fn_1_565E8;
-    callbacks[1] = (void (*)(void))fn_1_45730;
-    callbacks[2] = (void (*)(void))fn_1_45B2C;
-    callbacks[3] = (void (*)(void))fn_1_458A0;
-    callbacks[4] = (void (*)(void))fn_1_45850;
-    callbacks[5] = fn_1_565F4;
-    fn_80070D60(callbacks);
+    callbacks.getHandle = (struct DVDFileInfo *(*)(void))fn_1_565E8;
+    callbacks.open = (s32 (*)(const char *, struct DVDFileInfo *))fn_1_45730;
+    callbacks.getSize = (u32 (*)(struct DVDFileInfo *))fn_1_45B2C;
+    callbacks.read = (s32 (*)(struct DVDFileInfo *, void *, s32, s32))fn_1_458A0;
+    callbacks.close = (s32 (*)(struct DVDFileInfo *))fn_1_45850;
+    callbacks.release = (void (*)(struct DVDFileInfo *))fn_1_565F4;
+    fn_80070D60(&callbacks);
 }
 
 /* Allocation callback: allocates from the module heap. */

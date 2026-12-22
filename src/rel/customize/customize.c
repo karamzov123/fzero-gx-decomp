@@ -130,7 +130,7 @@ void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
 void fn_1_7F3AC(void *); /* rel/main_rel/car.c: defined with four parameters, called with one */
 void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c (defined with a u32) */
 f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
-void bg_for_init_camera(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
+void bg_for_init_camera(void *camera, f32 aspect);
 void fn_1_80F1C(s32, void *); /* rel/main_rel/car.c */
 void fn_1_14DBCC(void *); /* rel/main_rel/sel_static_disp_c.c */
 void fn_80071718(void *); /* dol/av/avload.c */
@@ -2923,8 +2923,7 @@ void fn_3_5CE4(Vec3 *pos, Vec3 *target) {
     fn_80008BA8(&lbl_3_bss_6DD78.pos, &pos, sizeof(Vec3));
     fn_80008BA8(&lbl_3_bss_6DD78.target, &target, sizeof(Vec3));
     lbl_3_bss_6DD78.up = up;
-    get_aspect_ratio();
-    bg_for_init_camera(&lbl_3_bss_6DD78);
+    bg_for_init_camera(&lbl_3_bss_6DD78, get_aspect_ratio());
 }
 
 /* ==== fn_3_5D84 ==== */

@@ -250,8 +250,9 @@ int bg_lig_const_zero_f(void) {
     return 0;
 }
 
-// bg_lig_noop_a: empty in retail (single blr).
-void bg_lig_noop_a(void) {
+/* Gives its argument back (retail: a single blr, and the callers use the result). */
+u8 bg_lig_noop_a(u8 value) {
+    return value;
 }
 
 int bg_lig_callback_a(void *unused, void *arg)

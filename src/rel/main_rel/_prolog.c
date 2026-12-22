@@ -838,13 +838,12 @@ void fn_1_E34(void) {
 }
 
 
-extern u32 pad_reset_rumble_flag(u32);
-extern u32 sound_streams_resume(void);
+extern void pad_reset_rumble_flag(void);
+extern void sound_streams_resume(void);
 
 void fn_1_E78(void) {
-    u32 t0;
-    t0 = sound_streams_resume();
-    pad_reset_rumble_flag(t0);
+    sound_streams_resume();
+    pad_reset_rumble_flag();
 }
 
 

@@ -14,7 +14,7 @@ compared with the definition's parameter count.
 import argparse, collections, concurrent.futures, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BUILD = {'GFZE01': 0, 'GFZJ01': 1, 'GFZP01': 2}
+BUILD = {'GFZE01': 0, 'GFZP01': 1, 'GFZJ01': 2}
 KEYWORDS = {'if', 'while', 'for', 'switch', 'return', 'sizeof', 'else', 'do', 'case', 'defined', '__attribute__',
             '__typeof__', '__asm__', 'asm', '_Alignof', '_Static_assert', '__builtin_offsetof', '__declspec'}
 IDENT = re.compile(r'[A-Za-z_]\w*')
@@ -67,6 +67,8 @@ def scan(path, version):
     where = lambda p: src[min(bisect.bisect_right(starts, p) - 1, len(src) - 1)]
     defs, calls, depth, i, last = {}, [], 0, 0, 0
     body_params = set()
+    # function pointer variables: assigned somewhere, or declared as (*name)(...)
+    variables = set(re.findall(r'\b([A-Za-z_]\w*)\s*=[^=]', t)) | set(re.findall(r'\(\*(\w+)\)\s*\(', t))
     for m in re.finditer(r'[{};]|[A-Za-z_]\w*(?=\s*\()', t):
         w = m[0]
         if w == '{': depth += 1; last = m.end(); continue
@@ -87,7 +89,7 @@ def scan(path, version):
                     h = head.split()
                     defs[w] = (n, 'static' in h, 'void' in h and '*' not in head)
             continue
-        if w in body_params: continue
+        if w in body_params or w in variables: continue
         before = t[max(0, m.start() - 40):m.start()].rstrip()
         if before.endswith(('.', '->')): continue
         prev = re.search(r'([A-Za-z_]\w*|\*)$', before)

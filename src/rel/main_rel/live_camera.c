@@ -1613,7 +1613,7 @@ void fn_1_DF74(void) {
     }
 }
 
-void fn_1_E174(f32 arg0) {
+void fn_1_E174(void) {
     f32 *level;
     s16 sel;
     s16 i;
@@ -1892,16 +1892,12 @@ struct fn_1_EBE4_Arg0 {
     u16 unk_6A;
 };
 
-u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
+void fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     void * v2;
     void * v0;
     uintptr_t v3;
     u32 v1;
-    u32 v6;
     s16 t0;
-    u32 t3;
-    u32 t4;
-    u32 t5;
     lbl_1_bss_17AE = 0;
     lbl_1_bss_17B0 = -1;
     v0 = (u8 *)lbl_1_data_4488;
@@ -1960,22 +1956,16 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     if ((lbl_1_data_4500) != 42) {
     lbl_1_data_4500 = 42;
     }
-    t3 = sound_bgm_play(lbl_1_bss_6EAD0->bgm, 1);
-    v6 = t3;
-    v6 = (lbl_1_data_4500 & 0xFF);
-    t4 = fn_1_A1CE8(v6);
-    v6 = t4;
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 1);
+    fn_1_A1CE8(lbl_1_data_4500 & 0xFF);
     } else {
-    t5 = fn_1_F2F34();
-    v6 = t5;
-    if ((s32)v6 != 0 && (s32)arg2 == 0) {
+    if ((s32)fn_1_F2F34() != 0 && (s32)arg2 == 0) {
     arg0->unk_0 = 0;
     }
     }
     if (lbl_1_bss_17AC != 0) {
     lbl_1_bss_17C0 = 2;
     }
-    return v6;
 }
 
 typedef struct {
@@ -2416,9 +2406,8 @@ void fn_1_FB50(fn_1_FB50_LiveCamera *camera) {
     }
 }
 
-void fn_1_FCB0(arg0, arg1)
+void fn_1_FCB0(arg0)
 fn_1_FCB0_Sig_fn_1_101D0_Fn_1_101D0_State * arg0;
-f32 arg1;
 {
     u8 v0;
     f64 v1;

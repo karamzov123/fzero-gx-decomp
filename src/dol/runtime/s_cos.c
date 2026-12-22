@@ -30,7 +30,7 @@ f64 copysign(f64 a, f64 b);
 
 /* --- dol/fn_80087E80.c --- */
 extern f64 __kernel_cos(f64, f64);
-extern u32 __ieee754_rem_pio2(f64 *, f64);
+extern s32 __ieee754_rem_pio2(f64 x, f64 *y);
 extern f64 __kernel_sin(u32, f64, f64);
 
 f64 fn_80087E80(f64 value) {
@@ -47,7 +47,7 @@ f64 fn_80087E80(f64 value) {
         return value - value;
     }
 
-    quadrant = __ieee754_rem_pio2(parts, value) & 3;
+    quadrant = __ieee754_rem_pio2(value, parts) & 3;
     switch (quadrant) {
     case 0:
         return __kernel_cos(parts[0], parts[1]);

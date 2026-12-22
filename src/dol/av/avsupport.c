@@ -26,9 +26,9 @@ DVDFileInfo lbl_8019E210;
 
 
 extern void fn_800718BC(AvDispTexObject *, void *, AvDispTexEntry *);
-extern u32 DVDOpen(void);
-extern u32 DVDReadPrio(uintptr_t, uintptr_t, u32, u32, u32);
-extern u32 DVDClose(void);
+extern BOOL DVDOpen(const char *path, DVDFileInfo *file);
+extern s32 DVDReadPrio(DVDFileInfo *file, void *buffer, s32 length, s32 offset, s32 priority);
+extern BOOL DVDClose(DVDFileInfo *file);
 
 void fn_80071C04(AvDispTexObject *obj, AvDispTexEntry *entry) {
     if (obj->flags & 0x00200000) {
@@ -52,21 +52,21 @@ DVDFileInfo *fn_80071CB4(void) {
     return &lbl_8019E210;
 }
 
-void fn_80071CC0(void) {
-    DVDOpen();
+BOOL fn_80071CC0(const char *path, DVDFileInfo *file) {
+    return DVDOpen(path, file);
 }
 
 u32 fn_80071CE0(DVDFileInfo *file) {
     return file->length;
 }
 
-void fn_80071CE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    DVDReadPrio(arg0, arg1, arg2, arg3, 2);
+s32 fn_80071CE8(DVDFileInfo *file, void *buffer, s32 length, s32 offset) {
+    return DVDReadPrio(file, buffer, length, offset, 2);
 }
 
-void fn_80071D0C(void) {
-    DVDClose();
+BOOL fn_80071D0C(DVDFileInfo *file) {
+    return DVDClose(file);
 }
 
-void fn_80071D2C(void) {
+void fn_80071D2C(DVDFileInfo *file) {
 }

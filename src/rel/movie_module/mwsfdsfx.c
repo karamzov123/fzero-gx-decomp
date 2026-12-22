@@ -52,8 +52,8 @@ extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /*
 extern void fn_12_750(SFXHandle *sfx, int adjustment);                       /* SFX_SetColAdj */
 extern void fn_12_758(SFXHandle *sfx, int *value_a, int *value_b, int *flag);
 extern void fn_12_77C(SFXHandle *sfx, int value_a, int value_b, int flag);
-extern void fn_12_7A0(SFXHandle *sfx);
-extern void fn_12_7C4(SFXHandle *sfx);
+extern void fn_12_7A0(SFXHandle *sfx, f32 *near_clip, f32 *far_clip);
+extern void fn_12_7C4(SFXHandle *sfx, f32 near_clip, f32 far_clip);
 extern void fn_12_7E8(SFXHandle *sfx, void **data, int *size);               /* SFX_GetTagInf */
 extern void fn_12_818(SFXHandle *sfx, void *data, int size);                 /* SFX_SetTagInf */
 extern void fn_12_8B4(SFXHandle *sfx, int *width, int *height);              /* SFX_GetOutBufSize */
@@ -588,12 +588,12 @@ static void mwsftag_SetSfxTag(MwsPlayer *player) {
     fn_12_818(sfx, result.data, result.len);
 }
 
-void MWSFSFX_ResetSfxState(MwsPlayer *player) {
-    fn_12_7C4(player->sfx);
+void MWSFSFX_ResetSfxState(MwsPlayer *player, f32 near_clip, f32 far_clip) {
+    fn_12_7C4(player->sfx, near_clip, far_clip);
 }
 
-void MWSFSFX_ClearSfxState(MwsPlayer *player) {
-    fn_12_7A0(player->sfx);
+void MWSFSFX_ClearSfxState(MwsPlayer *player, f32 *near_clip, f32 *far_clip) {
+    fn_12_7A0(player->sfx, near_clip, far_clip);
 }
 
 void MWSFSFX_SetSfxParams(MwsPlayer *player, int value_a, int value_b, int flag) {

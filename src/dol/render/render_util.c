@@ -492,7 +492,8 @@ void fn_80008DB4(void *first, f32 amount, void *second, void *out) {
 }
 
 #if VERSION == VERSION_USA
-void fn_80008E30(void) {
+s32 fn_80008E30(s32 frames) {
+    return frames;
 }
 #elif VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);

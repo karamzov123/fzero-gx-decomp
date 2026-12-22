@@ -50,7 +50,7 @@ extern void fn_80070620(s32 value);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
 extern void pad_update_connections(void);
-extern void fn_1_4A00(s32 arg0, s32 arg1, uintptr_t arg2);
+extern void fn_1_4A00(s32 arg0, s32 arg1, void *arg2);
 extern void fn_1_49514(ProgColor *color);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
@@ -79,7 +79,7 @@ u8 tv_mode_language = 0; /* the language the question started in */
 #endif
 u32 lbl_1_bss_6F5F0;
 #if VERSION != VERSION_JPN
-u32 lbl_1_bss_6F5F4;
+void *lbl_1_bss_6F5F4; /* the title scene's task manager */
 #endif
 s32 lbl_1_bss_6F600;
 #if VERSION == VERSION_PAL
@@ -500,16 +500,23 @@ s32 fn_1_A6480(void) {
 
 #if VERSION == VERSION_PAL
 /* PAL does not ask for progressive scan. */
-s32 fn_1_A66FC(s32 value) {
+s32 fn_1_A66FC(void *manager) {
     return 1;
 }
 #else
+/* The Japanese release does not take the task manager. */
+#if VERSION == VERSION_JPN
+#define PROGRESSIVE_ASK_PARAMS void
+#else
+#define PROGRESSIVE_ASK_PARAMS void *manager
+#endif
+
 // Records the reset state and performs the appropriate relocation startup or recovery.
-s32 fn_1_A66FC(s32 value) {
+s32 fn_1_A66FC(PROGRESSIVE_ASK_PARAMS) {
     s32 result;
 
 #if VERSION != VERSION_JPN
-    lbl_1_bss_6F5F4 = value;
+    lbl_1_bss_6F5F4 = manager;
 #endif
     if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
         if (OSGetProgressiveMode() != 0) {

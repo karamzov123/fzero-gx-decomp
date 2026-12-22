@@ -40,8 +40,14 @@ extern s32 lbl_1_data_416B8[][3];
 
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_A5DB0(void);
-/* Old-style declaration: profile_draw_title_bar calls it without the image argument (r3 still holds the image there). */
+/* Old-style declaration: profile_draw_title_bar leaves out the image argument. r3 still holds the image there, and only
+ * a call without the argument gives retail's register order. A host build passes the image. */
 extern u16 fn_1_486C4();
+#ifdef __MWERKS__
+#define TITLE_BAR_HEIGHT() fn_1_486C4()
+#else
+#define TITLE_BAR_HEIGHT() fn_1_486C4(IMAGE_TITLE_BAR)
+#endif
 extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 #if VERSION == VERSION_PAL
@@ -182,7 +188,7 @@ void profile_draw_title_bar(s16 car) {
     packet.y = 20.0f;
     packet.z = 10.0f;
     packet.alpha = 0.6f;
-    fn_1_51678(&packet, packet.image, 0, 0, 8, fn_1_486C4());
+    fn_1_51678(&packet, packet.image, 0, 0, 8, TITLE_BAR_HEIGHT());
     packet.scale_x *= (456.0f + extra * 2) / 8.0f;
     fn_1_4F734(&packet);
     packet = lbl_1_rodata_26F8;
@@ -191,7 +197,7 @@ void profile_draw_title_bar(s16 car) {
     packet.y = 20.0f;
     packet.z = 10.0f;
     packet.alpha = 0.6f;
-    fn_1_51678(&packet, packet.image, 8, 0, 24, fn_1_486C4());
+    fn_1_51678(&packet, packet.image, 8, 0, 24, TITLE_BAR_HEIGHT());
     fn_1_4F734(&packet);
     packet = lbl_1_rodata_26F8;
     packet.image = IMAGE_TITLE_BAR;
@@ -199,7 +205,7 @@ void profile_draw_title_bar(s16 car) {
     packet.y = 20.0f;
     packet.z = 10.0f;
     packet.alpha = 0.6f;
-    fn_1_51678(&packet, packet.image, 32, 0, 8, fn_1_486C4());
+    fn_1_51678(&packet, packet.image, 32, 0, 8, TITLE_BAR_HEIGHT());
     packet.scale_x *= 20.0f;
     fn_1_4F734(&packet);
 
@@ -1431,9 +1437,8 @@ void DriverProfileDisp(void *context) {
 }
 
 /* Height of a pilot's model above the turntable. */
-f32 profile_get_machine_model_height(pilot, unused)
+f32 profile_get_machine_model_height(pilot)
 u32 pilot;
-f32 unused;
 {
     f32 v;
 

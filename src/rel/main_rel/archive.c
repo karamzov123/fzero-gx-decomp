@@ -84,8 +84,8 @@ void fn_1_12A2D0(intptr_t value) {
 /* fzgx:end fn_1_12A2D0 */
 
 /* fzgx:begin fn_1_12A32C */
-void fn_1_12A32C(void *arg0) {
-    fn_1_12A350( (char *)(void *)(arg0), 0);
+uintptr_t fn_1_12A32C(void *arg0) {
+    return fn_1_12A350( (char *)(void *)(arg0), 0);
 }
 /* fzgx:end fn_1_12A32C */
 
@@ -310,7 +310,7 @@ s32 fn_1_12A9BC(void *arg0, void *arg1) {
 /* fzgx:end fn_1_12A9BC */
 
 /* fzgx:begin fn_1_12AAC8 */
-void fn_1_12AAC8(void *arg0) {
+u32 fn_1_12AAC8(void *arg0) {
     ARCFileInfo local_8;
     ARCHandle *obj;
 
@@ -318,7 +318,7 @@ void fn_1_12AAC8(void *arg0) {
     if (ARCOpen(obj, arg0, &local_8) == 0) {
         OSPanic(lbl_1_data_40608, 0x1BE, lbl_1_data_4076C);
     }
-    ARCGetLength(&local_8);
+    return ARCGetLength(&local_8);
 }
 /* fzgx:end fn_1_12AAC8 */
 

@@ -80,7 +80,7 @@ extern s8 lbl_1_bss_6F2C4;
 extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
-extern void bg_for_init_camera(void *);
+extern void bg_for_init_camera(void *camera, f32 aspect);
 extern uintptr_t fn_1_435C(uintptr_t value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void FixCameraExec(void);
@@ -214,7 +214,7 @@ extern void fn_1_847C(s8);
 extern void fn_1_857C(s8);
 extern void GameCameraExec(void);
 extern void LiveCameraExec(void);
-extern u32 fn_1_EBE4(void *, s32, u32, f32);
+extern void fn_1_EBE4(void *, s32, u32, f32);
 
 typedef struct {
     u8 pad_0[4];
@@ -380,7 +380,7 @@ typedef struct {
 } fn_1_56B8_Camera;
 
 
-extern u32 fn_1_EBE4(void *, s32, u32, f32);
+extern void fn_1_EBE4(void *, s32, u32, f32);
 extern void fn_1_EE04(fn_1_56B8_Camera *);
 
 void fn_1_56B8(void) {
@@ -1334,7 +1334,7 @@ static inline void change_camera(u32 buttons, GameCameraEntry *entries) {
     fn_1_86254(old_index)->active = -1;
     fn_1_86254((s16)new_index)->active = 0;
 }
-void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
+void fn_1_6BC0(void) {
     Obj_1_bss_F68_Target *state;
     state = lbl_1_bss_F68;
     if (state == 0) {
@@ -1354,7 +1354,7 @@ void camera_set_result(s16 value) {
 }
 
 // Forward the camera state's status to the next update stage.
-void camera_forward_status(void) {
+u32 camera_forward_status(void) {
     Obj_1_bss_F68_Target *state = lbl_1_bss_F68;
     u32 value;
 
@@ -1366,7 +1366,7 @@ void camera_forward_status(void) {
         value = state->unk_4A;
     }
 
-    fn_1_6D2C(value);
+    return fn_1_6D2C(value);
 }
 
 
@@ -2283,7 +2283,7 @@ typedef struct {
 
 
 
-extern void bg_for_init_camera(void *);
+extern void bg_for_init_camera(void *camera, f32 aspect);
 extern void FixCameraExec(void);
 
 void fn_1_857C(s8 arg0) {
@@ -2292,8 +2292,7 @@ void fn_1_857C(s8 arg0) {
 
     (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_48 = 0xb;
     lbl_1_data_3310 = &lbl_1_bss_7ADE8;
-    get_aspect_ratio();
-    bg_for_init_camera(lbl_1_data_3310);
+    bg_for_init_camera(lbl_1_data_3310, get_aspect_ratio());
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);
     result = fn_1_3F8C("FixCameraExec", FixCameraExec, lbl_1_data_3310, 0x14);
     {

@@ -33,8 +33,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **210** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 495 integer-to-pointer casts,
-    284 pointer-to-integer casts, 418 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 493 integer-to-pointer casts,
+    285 pointer-to-integer casts, 415 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
     real size of the item: the `ptr_to_int` pattern (**42**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
@@ -53,11 +53,15 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `u32` table addresses are gone. Left: 13 fields (68 before), all numbers, flags, stream lengths
     or CPU contexts, not addresses of the game's objects.
     Also 16 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
-  - **Calls that lose arguments (`python3 tools/consolidate/callargs.py`): 144** (157 when first measured, 2026-12-22). A
-    wrapper written `void f(void) { g(); }` matches because f's register arguments are still there for g; on any other
-    platform they are gone. No other metric sees it: the code matches, and an old-style declaration compiles. The ADX
-    library's 13 are done. The rest are callers that must pass the value, or definitions with parameters the
-    original did not have (`lab_unused`, `arg_sp0`).
+  - **Calls that lose arguments (`python3 tools/consolidate/callargs.py`): 0** in all three regions (157 when first
+    measured, 2026-12-22). A wrapper written `void f(void) { g(); }` matches because f's register arguments are still
+    there for g; on any other platform they are gone. No other metric sees it: the code matches, and an old-style
+    declaration compiles. Run the checker after every batch and keep it at 0. `--void` lists the mirror case, a result used
+    from a function defined `void`; the ones that carried a value are fixed (the `ADXSJD_Get*` queries, `fn_1_12A32C`,
+    `camera_forward_status` and others), what is left are unused or stripped results and assembly bodies. `--extra` lists
+    arguments the callee ignores. Two calls keep retail's missing argument under `__MWERKS__` and pass the intended value
+    on a host: `LOAD_SLOT` in `toolkit_b.c` and `TITLE_BAR_HEIGHT` in `profile_b.c`. The second is inferred from the
+    register order only, so it may still be a matching gap.
   - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the
     matrix library, string compares, CPU skinning, display-list writers, THP colour conversion, chorus and the reverbs.
     It was compared with an interpreter running the assembly text (`reverb_hi_4ch.c`, PAL only, was not; it has the same body as

@@ -1919,7 +1919,6 @@ typedef struct Fn198104Obj {
 
 extern void C_MTXPerspective(f32 *out, f32 a1, f32 a2, f32 a3, f32 a4);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 arg2, u32 arg3, u32 arg4);
-extern s32 __cvt_fp2unsigned(f32);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 camera_get_values(f32 *, f32 *);
 extern void get_line_clear(void);
@@ -2066,7 +2065,7 @@ extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 #include "game/pad_state.h"
 extern f32 lbl_8006D188(s16);
-extern s16 lbl_8006D46C(void);
+extern s16 lbl_8006D46C(f32 x);
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
 extern void lbl_8006D848(f32);
 extern void lbl_8006DD7C(void);
@@ -2084,7 +2083,7 @@ void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);
 void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
 void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 void *fn_1_7F254(void *arg0, s16 arg1);
-void fn_1_7F3AC(Car *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2);
+void fn_1_7F3AC(Car *car);
 uintptr_t fn_1_7F428(u32 arg0);
 void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
 void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize);
@@ -3088,7 +3087,7 @@ void *fn_1_7F254(void *arg0, s16 arg1) {
 /* fzgx:end fn_1_7F254 */
 
 /* fzgx:begin fn_1_7F3AC */
-void fn_1_7F3AC(Car *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
+void fn_1_7F3AC(Car *car) {
     u32 shift;
     u32 flags;
     if (car != 0 && car->unk_3A4 != 0) {
@@ -6241,7 +6240,7 @@ void fn_1_85C58(s32 index, f32 arg1) {
 
 /* fzgx:begin fn_1_85F70 */
 void fn_1_85F70(void *car, f32 arg) {
-    fn_1_23500();
+    fn_1_23500(car, arg);
 }
 /* fzgx:end fn_1_85F70 */
 
@@ -9413,8 +9412,7 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
                 psvec_set(&b, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                 {
                     f64 s = sign_of(b.x);
-                    lbl_8006D6FC(&a, &b);
-                    ang = s * lbl_8006D46C();
+                    ang = s * lbl_8006D46C(lbl_8006D6FC(&a, &b));
                     if (q->unk_7C & 1) {
                         ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                     }
@@ -9456,8 +9454,7 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
                     b.x = (b.x < 0.0f) ? b.x + half : b.x - half;
                     {
                         f64 s = sign_of(b.x);
-                        lbl_8006D6FC(&a, &b);
-                        ang = s * lbl_8006D46C();
+                        ang = s * lbl_8006D46C(lbl_8006D6FC(&a, &b));
                         if (q->unk_7C & 1) {
                             ang = sign_of(ang) * (32768.0 - PPC_FABS(ang));
                         }
@@ -10309,8 +10306,8 @@ s32 fn_1_8D210(RenderView *view, RenderViewCallback callback, void *arg, s32 ena
     C_MTXPerspective( (f32 *)(local_4c), view->fov_y, view->aspect, view->near_plane, view->far_plane);
     fn_800737E4(local_4c, 0);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
-    fn_80074188(__cvt_fp2unsigned(view->scissor_left), __cvt_fp2unsigned(view->scissor_top),
-                __cvt_fp2unsigned(view->scissor_width), __cvt_fp2unsigned(view->scissor_height));
+    fn_80074188((u32)view->scissor_left, (u32)view->scissor_top,
+                (u32)view->scissor_width, (u32)view->scissor_height);
     lbl_8006D758();
     fn_80074918(view->z_compare, view->z_function, view->z_update);
     if (view->fill != 0)
@@ -10355,8 +10352,8 @@ u32 fn_1_8D3F8(RenderView *view, const FontDrawPacket *packet, RenderViewCallbac
     C_MTXPerspective( (f32 *)(local_7c), view->fov_y, view->aspect, view->near_plane, view->far_plane);
     fn_800737E4(local_7c, 0);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
-    fn_80074188(__cvt_fp2unsigned(view->scissor_left), __cvt_fp2unsigned(view->scissor_top),
-                __cvt_fp2unsigned(view->scissor_width), __cvt_fp2unsigned(view->scissor_height));
+    fn_80074188((u32)view->scissor_left, (u32)view->scissor_top,
+                (u32)view->scissor_width, (u32)view->scissor_height);
     lbl_8006D758();
     fn_80074918(view->z_compare, view->z_function, view->z_update);
     if (view->fill != 0) {

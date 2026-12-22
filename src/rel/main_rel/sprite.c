@@ -160,7 +160,6 @@ extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
-extern u32 __cvt_fp2unsigned(f32);
 extern int fn_1_159588(int arg);
 extern s32 fn_1_3F164(void);
 extern u16 fn_1_486C4(u32);
@@ -227,7 +226,7 @@ s32 fn_1_4EB74(const FontDrawPacket *self);
 s32 fn_1_4EC74(const FontDrawPacket *packet);
 void fn_1_4F724(void);
 s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
-void fn_1_4FD64(f32 arg0);
+void fn_1_4FD64(void);
 void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 void fn_1_50190(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy);
@@ -585,7 +584,7 @@ void fn_1_4E220(FontDrawPacket *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
         height = arg0->height;
         size = width * size;
         size = height * size;
-        DCFlushRange(arg0->pixels, __cvt_fp2unsigned(size));
+        DCFlushRange(arg0->pixels, (u32)size);
         {
             u32 w = arg0->width, h = arg0->height;
             GXInitTexObj(&lbl_1_bss_4E688, arg0->pixels, w, h, (GXTexFmt)arg0->format, GX_CLAMP, GX_CLAMP, 0);
@@ -1051,7 +1050,7 @@ s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, voi
 /* fzgx:end fn_1_4FC50 */
 
 /* fzgx:begin fn_1_4FD64 */
-void fn_1_4FD64(f32 arg0) {
+void fn_1_4FD64(void) {
     u16 *a;
     s32 i;
     a = lbl_801A66CC->unk_8B8;

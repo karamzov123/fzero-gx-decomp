@@ -8,6 +8,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/dvd.h"
+#include "dol/avfile.h"
 #include "sdk_addresses.h"
 
 /* ARAM DMA request queue (ARQ), Dolphin SDK names */
@@ -27,21 +28,7 @@ typedef struct ARQRequest {
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length,
                            ARQCallback callback);
 extern BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
-/* A file opened through the DOL file layer: kind 0 is a DVD file, kind 1 is resident. */
-typedef struct LoadFile {
-    u32 kind;
-    DVDFileInfo info;
-    u8 pad_40[8];
-} LoadFile;
 
-extern s32 fn_80006C2C(s32 entry, LoadFile *file);
-extern intptr_t fn_80006CE4(LoadFile *file);
-extern intptr_t fn_80006D1C(LoadFile *file, void *addr, intptr_t length, u32 offset);
-extern intptr_t fn_80006DAC(LoadFile *file, void *addr, s32 length, u32 offset, DVDCallback callback, void *done, s32 prio);
-extern u32 fn_80006DE8(LoadFile *file);
-extern void *fn_80006DFC(LoadFile *file);
-extern void fn_80006FE0(char *buf, u32 size);
-extern s32 fn_8000700C(const char *path);
 extern void fn_8000659C(void);
 
 /* An ARAM archive: header, entries (12 bytes each) and name table */
@@ -104,7 +91,7 @@ typedef struct LoadCommand {
 /* The file being streamed into ARAM */
 typedef struct LoadWork {
     u32 flags;
-    LoadFile file;
+    AvFile file;
     LoadSlot *slot;
     u32 index;
     u32 chunk;
@@ -115,7 +102,7 @@ typedef struct LoadWork {
 /* An opened file: kind 1 is a file already in ARAM (slot), else a DOL file */
 typedef struct LoadHandle {
     s32 kind;
-    LoadFile file;
+    AvFile file;
     LoadSlot slot;
 } LoadHandle;
 
@@ -493,7 +480,7 @@ void *fn_1_45B68(LoadHandle *handle) {
     case 1:
         return (void *)handle->slot.addr;
     default:
-        return fn_80006DFC(&handle->file);
+        return (void *)fn_80006DFC(&handle->file);
     }
 }
 
@@ -957,7 +944,7 @@ u32 fn_1_46BA0(uintptr_t arg0, u32 arg1) {
     return current;
 }
 
-s32 fn_1_46BFC(u32 arg0) {
+s32 fn_1_46BFC(void) {
     LoadCommand *cmd;
     u32 value;
     s32 current;

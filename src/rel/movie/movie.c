@@ -139,10 +139,10 @@ extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
 extern void fn_1_3CF0(uintptr_t, u32);
-extern u32 timer_set_flag_da6(uintptr_t);
-extern u32 fn_1_407C(uintptr_t);
+extern void timer_set_flag_da6(void);
+extern void fn_1_407C(void);
 extern uintptr_t fn_1_435C(uintptr_t);
-extern void fn_1_41A8(uintptr_t);
+extern void fn_1_41A8(void);
 extern void timer_clear_flag_da4(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, u32);
 extern void fn_1_4A00(s32, u8, uintptr_t);
@@ -340,10 +340,15 @@ void fn_5_200(void) {
 
 /* fzgx:begin fn_5_220 */
 void fn_5_220(void) {
-    fn_1_407C(fn_1_435C(sHeap0));
-    timer_set_flag_da6(fn_1_407C(fn_1_435C(sHeap2)));
-    fn_1_407C(fn_1_435C(sHeap1));
-    fn_1_407C(fn_1_435C(sHeap3));
+    fn_1_435C(sHeap0);
+    fn_1_407C();
+    fn_1_435C(sHeap2);
+    fn_1_407C();
+    timer_set_flag_da6();
+    fn_1_435C(sHeap1);
+    fn_1_407C();
+    fn_1_435C(sHeap3);
+    fn_1_407C();
 }
 /* fzgx:end fn_5_220 */
 
@@ -352,10 +357,14 @@ void _epilog(void) {
     fn_8006CE1C(0.0f);
     timer_clear_flag_da4();
     StaffRollStop();
-    fn_1_41A8(fn_1_435C(sHeap0));
-    fn_1_41A8(fn_1_435C(sHeap1));
-    fn_1_41A8(fn_1_435C(sHeap2));
-    fn_1_41A8(fn_1_435C(sHeap3));
+    fn_1_435C(sHeap0);
+    fn_1_41A8();
+    fn_1_435C(sHeap1);
+    fn_1_41A8();
+    fn_1_435C(sHeap2);
+    fn_1_41A8();
+    fn_1_435C(sHeap3);
+    fn_1_41A8();
     sound_scene_end();
     fn_1_47A60(8);
     fn_800068F4(sPrevMain);
@@ -1704,10 +1713,14 @@ void fn_5_3C44(void) {
         sCapture = 0;
     }
     StaffRollStop();
-    fn_1_41A8(fn_1_435C(sHeap0));
-    fn_1_41A8(fn_1_435C(sHeap1));
-    fn_1_41A8(fn_1_435C(sHeap2));
-    fn_1_41A8(fn_1_435C(sHeap3));
+    fn_1_435C(sHeap0);
+    fn_1_41A8();
+    fn_1_435C(sHeap1);
+    fn_1_41A8();
+    fn_1_435C(sHeap2);
+    fn_1_41A8();
+    fn_1_435C(sHeap3);
+    fn_1_41A8();
     fn_80070704(1);
     sMode = -2;
 }

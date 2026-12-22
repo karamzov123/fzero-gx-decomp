@@ -33,6 +33,25 @@ struct AvTextureList {
 
 #define AV_TEXTURE_LIST_CALLER_STORAGE 1u
 
+struct DVDFileInfo;
+
+/* How avload.c reads a file: the game installs its own set over the plain DVD one. */
+typedef struct AvFileCallbacks {
+    struct DVDFileInfo *(*getHandle)(void);
+    s32 (*open)(const char *path, struct DVDFileInfo *file);
+    u32 (*getSize)(struct DVDFileInfo *file);
+    s32 (*read)(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
+    s32 (*close)(struct DVDFileInfo *file);
+    void (*release)(struct DVDFileInfo *file);
+} AvFileCallbacks;
+
+typedef void *(*AvAllocFn)(u32 size);
+typedef void (*AvFreeFn)(void *ptr);
+
+void fn_80070D60(AvFileCallbacks *callbacks);
+AvAllocFn fn_80070DE0(AvAllocFn alloc);
+AvFreeFn fn_80070DF0(AvFreeFn release);
+
 struct AvTextureList *fn_80071484(const char *path);
 struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list);
 

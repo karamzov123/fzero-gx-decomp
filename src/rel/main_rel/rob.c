@@ -2850,7 +2850,7 @@ extern s32 game_b_strtable_find(void *arg0, void *arg1);
 extern struct Fn1967A8Resource *motasglist_eval_node(void *arg0);
 extern void motasglist_apply_track(void *arg0);
 extern struct Fn197174Entry *motasglist_get_track_item(struct Fn197174Owner *owner, void *arg1, s32 index);
-extern struct Fn197174Root *motasglist_get_entry(void);
+extern struct Fn197174Root *motasglist_get_entry(void *list, s32 index);
 extern void motasglist_bind_data(struct Fn1967A8Resource *arg0, void *arg1);
 extern void motasglist_reloc_entries(Fn8F62CMotion *data);
 extern void motasglist_interp_entry(void *, u32, void *);
@@ -2907,7 +2907,7 @@ void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);
 void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
 void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 void *fn_1_7F254(void *arg0, void *arg1);
-void fn_1_7F3AC(CarFn_1_7F3AC *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2);
+void fn_1_7F3AC(CarFn_1_7F3AC *car);
 uintptr_t fn_1_7F428(u32 arg0);
 void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
@@ -7254,7 +7254,7 @@ void fn_1_96F20(CarData_96F20 *car) {
 
 /* fzgx:begin fn_1_97174 */
 s32 fn_1_97174(struct Fn197174Owner *owner, void *arg1, void *arg2) {
-    struct Fn197174Root *root = motasglist_get_entry();
+    struct Fn197174Root *root = motasglist_get_entry(owner, (s32)arg1);
     s32 index = 0;
 
     while (index < root->count) {

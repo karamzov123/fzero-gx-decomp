@@ -178,7 +178,7 @@ extern void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_S
 extern void fn_1_761B8(ScreenEffect *, u32);
 extern void fn_1_76C60();
 extern void fn_1_76EB8(void);
-extern void fn_1_77200();
+extern void fn_1_77200(void *effect);
 extern void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size);
 extern void fn_1_4E220(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -1033,7 +1033,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        fn_1_77200();
+        fn_1_77200(arg0);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
@@ -1042,7 +1042,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        fn_1_77200();
+        fn_1_77200(arg0);
         fn_1_4E220(&sPacket, 1, 1, 2, 33);
         fn_80074660(2);
         fn_80073678(2);
@@ -1319,7 +1319,7 @@ void fn_1_761B8(ScreenEffect *arg0, u32 arg1) {
     arg0->frame = v0;
     v1 = (s32)arg0->frame;
     if (v1 > 40.0f) {
-        fn_1_76C60();
+        fn_1_76C60(arg0);
     }
 }
 
@@ -1646,7 +1646,7 @@ void fn_1_76BF8(void) {
     for (i = 0; i < 8; i++) {
         entry = &lbl_1_bss_6C8EC[i];
         if (entry->kind != 0) {
-            fn_1_76C60();
+            fn_1_76C60(entry);
         }
     }
 }
@@ -2106,10 +2106,7 @@ void fn_1_7880C(void)
     GXDrawSphere(10, 10);
 }
 
-void fn_1_788B0(lab_unused0, lab_unused1, lab_unused2)
-u32 lab_unused0;
-u32 lab_unused1;
-u16 lab_unused2;
+void fn_1_788B0(void)
 {
     Vec3 pos = { 0.0f, 0.0f, 0.0f };
     Vec3 scale = { 20.0f, 20.0f, 20.0f };

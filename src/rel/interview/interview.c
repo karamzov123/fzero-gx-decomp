@@ -169,7 +169,7 @@ static inline s32 interview_ticket_shown(void) {
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void camera_c_update_free_cam(void);
-extern void camera_update_state(void);
+extern void camera_update_state(void *);
 extern void fn_8006F4E0(void *arg0);
 extern f32 get_aspect_ratio(void);
 extern void frustum_set_camera(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
@@ -92916,7 +92916,7 @@ void fn_17_2B4(void) {
     lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
     camera_c_update_free_cam();
     state = camera_get_state_object();
-    camera_update_state();
+    camera_update_state(state);
     lbl_8006DCA4();
     fn_8006F4E0(&local);
     state_value = state->unk_1C;

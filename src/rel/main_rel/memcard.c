@@ -1857,7 +1857,6 @@ extern void CARDFormatAsync(u8 byte, int value);
 extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, struct Sig_DVDOpen_DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
-extern u64 __div2i(u64, u32, u32);
 extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
 extern uintptr_t fn_1_154E34(s32 *);
 extern u32 fn_1_1563E8(uintptr_t, u32);
@@ -13705,7 +13704,7 @@ void fn_1_C0510(Fn1C0510Obj *obj) {
     void *second;
 
     time = OSGetTime();
-    lbl_1_bss_7AB90 = __div2i(time, 0, OS_TIMER_CLOCK);
+    lbl_1_bss_7AB90 = (s64)time / OS_TIMER_CLOCK;
 
     if (obj->first != -1 && obj->second != -1) {
         first = (u8 *)lbl_1_bss_77380 + obj->first * sizeof(lbl_1_bss_77380[0]) + obj->second * sizeof(McFile);

@@ -5914,7 +5914,7 @@ Sig_fn_1_FCFA4_CasObj *fn_1_13F8B0(u8 slot) {
     return lbl_1_bss_8E3E4[slot];
 }
 
-void fn_1_13F8C4(s32 arg_sp0) {
+void fn_1_13F8C4(void) {
     s32 temp_r27;
     u8 var_r26;
     void *temp_r4;

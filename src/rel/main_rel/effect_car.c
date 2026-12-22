@@ -601,7 +601,7 @@ void fn_1_68284(u32 arg0) {
 #undef S8_AT
 #undef DISTANCE
 // Stub function that immediately returns.
-void fn_1_68B68(void) {
+void fn_1_68B68(void *effect) {
 }
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
@@ -1608,10 +1608,9 @@ static f64 fn_1_6B8A4_size(f32 power) {
     return 0.3f + 0.2 * (power * (fn_1_584AC() / 32767.0f));
 }
 
-void fn_1_6B8A4(arg0, arg1, arg2)
+void fn_1_6B8A4(arg0, arg1)
 EffectCarObj *arg0;
 Vec3 *arg1;
-f32 arg2;
 {
     CarBody *v0;
     intptr_t v1;
@@ -2575,10 +2574,9 @@ static void effect_car_throw_debris(Fn1_6DD68Car *car, void *unused, u32 count) 
     }
 }
 
-void fn_1_6E62C(arg0, arg1, arg2)
+void fn_1_6E62C(arg0, arg1)
 EffectCarObj *arg0;
 Vec3 *arg1;
-f32 arg2;
 {
     CarBody *v0;
     s32 v1;
@@ -2654,7 +2652,6 @@ f32 arg2;
     loc_50.view_mask = 0;
     t1 = fn_1_58C4();
     v1 = t1;
-    v4 = arg2;
     if ((u32)t1 < 2) {
     t2 = camera_get_mode();
     v1 = t2;
@@ -3646,7 +3643,7 @@ void fn_1_71CA0(void *arg0, void *arg1, u16 arg2) {
         ((struct {
             u8 pad[0x58];
             s16 field_58;
-        } *)arg0)->field_58 = fn_1_72318();
+        } *)arg0)->field_58 = fn_1_72318(arg0);
     }
     if (arg2 == 0xaa) {
         fn_1_71D0C(arg0, arg1);

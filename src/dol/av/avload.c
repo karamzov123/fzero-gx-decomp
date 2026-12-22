@@ -33,16 +33,14 @@ typedef struct TexFile {
     u8 *unk_8;
 } TexFile;
 
-typedef void (*AvloadFreeFn)(void *);
-
-uintptr_t lbl_801A6D24;
-uintptr_t lbl_801A6D20;
-uintptr_t lbl_801A6D1C;
-uintptr_t lbl_801A6D18;
-uintptr_t lbl_801A6D14;
-uintptr_t lbl_801A6D10;
-uintptr_t lbl_801A6D0C;
-AvloadFreeFn lbl_801A6D08;
+struct DVDFileInfo *(*lbl_801A6D24)(void);
+s32 (*lbl_801A6D20)(const char *path, struct DVDFileInfo *file);
+u32 (*lbl_801A6D1C)(struct DVDFileInfo *file);
+s32 (*lbl_801A6D18)(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
+s32 (*lbl_801A6D14)(struct DVDFileInfo *file);
+void (*lbl_801A6D10)(struct DVDFileInfo *file);
+AvAllocFn lbl_801A6D0C;
+AvFreeFn lbl_801A6D08;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
@@ -50,120 +48,101 @@ extern void fn_80071C04(void *, uintptr_t);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
 
-void fn_8007174C(uintptr_t arg0, uintptr_t arg1);
+void fn_8007174C(const char *format, const char *name);
 u32 fn_800717BC(u32 arg0, u32 arg1);
 void fn_800718BC(Layer *layer, TexHeader *tex, TexFile *file);
 
-struct fn_80070D60_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-};
-
-void fn_80070D60(struct fn_80070D60_Arg0 *arg0) {
-    lbl_801A6D24 = arg0->unk_0;
-    lbl_801A6D20 = arg0->unk_4;
-    lbl_801A6D1C = arg0->unk_8;
-    lbl_801A6D18 = arg0->unk_C;
-    lbl_801A6D14 = arg0->unk_10;
-    lbl_801A6D10 = arg0->unk_14;
+void fn_80070D60(AvFileCallbacks *callbacks) {
+    lbl_801A6D24 = callbacks->getHandle;
+    lbl_801A6D20 = callbacks->open;
+    lbl_801A6D1C = callbacks->getSize;
+    lbl_801A6D18 = callbacks->read;
+    lbl_801A6D14 = callbacks->close;
+    lbl_801A6D10 = callbacks->release;
 }
 
-extern void fn_80071CB4(void);
-extern void fn_80071CC0(void);
-extern void fn_80071CE0(void);
-extern void fn_80071CE8(void);
-extern void fn_80071D0C(void);
-extern void fn_80071D2C(void);
+extern struct DVDFileInfo *fn_80071CB4(void);
+extern s32 fn_80071CC0(const char *path, struct DVDFileInfo *file);
+extern u32 fn_80071CE0(struct DVDFileInfo *file);
+extern s32 fn_80071CE8(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
+extern s32 fn_80071D0C(struct DVDFileInfo *file);
+extern void fn_80071D2C(struct DVDFileInfo *file);
 
 void fn_80070D94(void) {
-    lbl_801A6D24 = (uintptr_t)fn_80071CB4;
-    lbl_801A6D20 = (uintptr_t)fn_80071CC0;
-    lbl_801A6D1C = (uintptr_t)fn_80071CE0;
-    lbl_801A6D18 = (uintptr_t)fn_80071CE8;
-    lbl_801A6D14 = (uintptr_t)fn_80071D0C;
-    lbl_801A6D10 = (uintptr_t)fn_80071D2C;
+    lbl_801A6D24 = fn_80071CB4;
+    lbl_801A6D20 = fn_80071CC0;
+    lbl_801A6D1C = fn_80071CE0;
+    lbl_801A6D18 = fn_80071CE8;
+    lbl_801A6D14 = fn_80071D0C;
+    lbl_801A6D10 = fn_80071D2C;
 }
 
-uintptr_t fn_80070DE0(uintptr_t arg0) {
-    uintptr_t v0;
-    v0 = lbl_801A6D0C;
-    lbl_801A6D0C = arg0;
-    return v0;
+AvAllocFn fn_80070DE0(AvAllocFn alloc) {
+    AvAllocFn previous = lbl_801A6D0C;
+    lbl_801A6D0C = alloc;
+    return previous;
 }
 
-uintptr_t fn_80070DF0(uintptr_t arg0) {
-    uintptr_t v0;
-    v0 = (uintptr_t)lbl_801A6D08;
-    lbl_801A6D08 = (AvloadFreeFn)arg0;
-    return v0;
+AvFreeFn fn_80070DF0(AvFreeFn release) {
+    AvFreeFn previous = lbl_801A6D08;
+    lbl_801A6D08 = release;
+    return previous;
 }
 
-extern void fn_80071C64(void);
-extern void fn_80071C8C(void);
+extern void *fn_80071C64(u32 size);
+extern void fn_80071C8C(void *ptr);
 
 void fn_80070E00(void) {
-    lbl_801A6D0C = (uintptr_t)fn_80071C64;
-    lbl_801A6D08 = (AvloadFreeFn)fn_80071C8C;
+    lbl_801A6D0C = fn_80071C64;
+    lbl_801A6D08 = fn_80071C8C;
 }
 
-typedef u32 (*fn_80070E1C_Fn0)(u32, u32);
-typedef s32 (*fn_80070E1C_Fn1)(u32, u32);
-typedef u32 (*fn_80070E1C_Fn2)(u32);
-typedef u32 (*fn_80070E1C_Fn3)(u32);
-typedef u32 (*fn_80070E1C_Fn4)(u32, u32, u32, u32);
-typedef u32 (*fn_80070E1C_Fn5)(u32);
-typedef u32 (*fn_80070E1C_Fn6)(u32);
+extern u8 *fn_80078F0C(void *model, struct AvTextureList *textures, u8 *objects, char *name);
 
-extern uintptr_t fn_80078F0C(uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-
-u32 fn_80070E1C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u32 alloc;
+void *fn_80070E1C(const char *path, struct AvTextureList *textures) {
+    void *model;
     u32 size;
-    u32 t0;
+    struct DVDFileInfo *handle;
 
-    t0 = ((fn_80070E1C_Fn0)lbl_801A6D24)(arg0, arg1);
-    if (((fn_80070E1C_Fn1)lbl_801A6D20)(arg0, t0) == 0) {
-        return 0;
+    handle = lbl_801A6D24();
+    if (lbl_801A6D20(path, handle) == 0) {
+        return NULL;
     }
-    size = ((fn_80070E1C_Fn2)lbl_801A6D1C)(t0);
-    alloc = ((fn_80070E1C_Fn3)lbl_801A6D0C)((size + 31) & ~0x1F);
-    if (alloc == 0) {
-        fn_8007174C((uintptr_t)"alloc: <%s> not enough memory.", arg0);
+    size = lbl_801A6D1C(handle);
+    model = lbl_801A6D0C((size + 31) & ~0x1F);
+    if (model == NULL) {
+        fn_8007174C("alloc: <%s> not enough memory.", path);
     }
-    ((fn_80070E1C_Fn4)lbl_801A6D18)(t0, alloc, size, 0);
-    ((fn_80070E1C_Fn5)lbl_801A6D14)(t0);
-    ((fn_80070E1C_Fn6)lbl_801A6D10)(t0);
-    if (*(u32 *)alloc != 0x47434D46) {
-        OSReport(("invalid model format<%s>\n"), arg0);
-        return 0;
+    lbl_801A6D18(handle, model, size, 0);
+    lbl_801A6D14(handle);
+    lbl_801A6D10(handle);
+    if (*(u32 *)model != 0x47434D46) {
+        OSReport("invalid model format<%s>\n", path);
+        return NULL;
     }
-    fn_80078F0C(alloc, arg1, 0, (uintptr_t)("Single Load Model"));
-    return alloc;
+    fn_80078F0C(model, textures, NULL, "Single Load Model");
+    return model;
 }
 
 AvModelArchive *fn_80070F44(const char *path, struct AvTextureList *textures) {
     void *file;
     s32 size;
     AvModelArchive *archive;
-    s32 handle;
+    struct DVDFileInfo *handle;
 
-    handle = ((s32 (*)())(lbl_801A6D24))();
-    if (((s32 (*)(const char *, s32))(lbl_801A6D20))(path, handle) == 0) {
+    handle = lbl_801A6D24();
+    if (lbl_801A6D20(path, handle) == 0) {
         return NULL;
     }
-    size = ((s32 (*)(s32))(lbl_801A6D1C))(handle);
-    archive = (((void *(*)(s32))(lbl_801A6D0C))(((size + 0x1F) & 0xFFFFFFE0) + 0x20));
+    size = lbl_801A6D1C(handle);
+    archive = lbl_801A6D0C(((size + 0x1F) & 0xFFFFFFE0) + 0x20);
     if (archive == NULL) {
-        fn_8007174C((uintptr_t)("alloc: <%s> not enough memory."), (uintptr_t)path);
+        fn_8007174C("alloc: <%s> not enough memory.", path);
     }
     file = ((u8 *)(archive) + 0x20);
-    ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(handle, file, size, 0);
-    ((s32 (*)(s32))(lbl_801A6D14))(handle);
-    ((s32 (*)(s32))(lbl_801A6D10))(handle);
+    lbl_801A6D18(handle, file, size, 0);
+    lbl_801A6D14(handle);
+    lbl_801A6D10(handle);
     fn_80078DA8(archive, file, textures);
     return archive;
 }
@@ -174,9 +153,9 @@ void *fn_80071044(u32 address, u32 size, struct AvTextureList *textures) {
     void *data;
 
     rounded_size = (size + 0x1f) & ~0x1f;
-    buffer = ((void *(*)(u32))lbl_801A6D0C)(rounded_size + 0x20);
+    buffer = lbl_801A6D0C(rounded_size + 0x20);
     if (buffer == 0) {
-        fn_8007174C((uintptr_t)"alloc: <%s> not enough memory.", (uintptr_t)"from ARAM");
+        fn_8007174C("alloc: <%s> not enough memory.", "from ARAM");
     }
     data = (u8 *)buffer + 0x20;
     DCInvalidateRange(data, rounded_size);
@@ -193,9 +172,9 @@ AvModelArchive *fn_80071100(void *data, AvModelArchive *archive, struct AvTextur
     s32 allocated = 0;
 
     if (archive == NULL) {
-        archive = ((void *(*)(u32))lbl_801A6D0C)(32);
+        archive = lbl_801A6D0C(32);
         if (archive == NULL) {
-            fn_8007174C((uintptr_t)"alloc: <%s> not enough memory.", (uintptr_t)"from MEMORY");
+            fn_8007174C("alloc: <%s> not enough memory.", "from MEMORY");
         }
         allocated = 1;
     }
@@ -403,21 +382,21 @@ struct AvTextureList *fn_80071484(const char *path) {
     s32 size;
     struct AvTextureList *list;
     s32 *file;
-    s32 handle;
+    struct DVDFileInfo *handle;
 
-    handle = ((s32 (*)())(lbl_801A6D24))();
-    if (((s32 (*)(const char *, s32))(lbl_801A6D20))(path, handle) == 0) {
+    handle = lbl_801A6D24();
+    if (lbl_801A6D20(path, handle) == 0) {
         return NULL;
     }
-    size = ((s32 (*)(s32))(lbl_801A6D1C))(handle);
-    list = ((void *(*)(s32))(lbl_801A6D0C))(((size + 0x1F) & 0xFFFFFFE0) + 0x20);
+    size = lbl_801A6D1C(handle);
+    list = lbl_801A6D0C(((size + 0x1F) & 0xFFFFFFE0) + 0x20);
     if (list == NULL) {
-        fn_8007174C((uintptr_t)"alloc: tex:<%s> not enough memory.", (uintptr_t)path);
+        fn_8007174C("alloc: tex:<%s> not enough memory.", path);
     }
     file = (void *)(((uintptr_t)list + 0x3F) & ~(uintptr_t)0x1F);
-    ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(handle, file, size, 0);
-    ((s32 (*)(s32))(lbl_801A6D14))(handle);
-    ((s32 (*)(s32))(lbl_801A6D10))(handle);
+    lbl_801A6D18(handle, file, size, 0);
+    lbl_801A6D14(handle);
+    lbl_801A6D10(handle);
     list->count = *file;
     list->entries = file + 1;
     list->file = file;
@@ -430,9 +409,9 @@ struct AvTextureList *fn_800715A0(u32 address, u32 size) {
     struct AvTextureList *list;
     s32 *file;
 
-    list = ((void *(*)(u32))lbl_801A6D0C)(rounded + 32);
+    list = lbl_801A6D0C(rounded + 32);
     if (list == NULL) {
-        fn_8007174C((uintptr_t)"alloc: tex:<%s> not enough memory.", (uintptr_t)"from ARAM");
+        fn_8007174C("alloc: tex:<%s> not enough memory.", "from ARAM");
     }
     file = (s32 *)(((uintptr_t)list + 63) & ~31);
     DCInvalidateRange(file, rounded);
@@ -452,9 +431,9 @@ struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list) {
     s32 allocated = 0;
 
     if (list == NULL) {
-        list = ((void *(*)(s32))lbl_801A6D0C)(0x20);
+        list = lbl_801A6D0C(0x20);
         if (list == NULL) {
-            fn_8007174C((uintptr_t)"alloc: tex:<%s> not enough memory.", (uintptr_t)"from MEMORY");
+            fn_8007174C("alloc: tex:<%s> not enough memory.", "from MEMORY");
         }
         allocated = 1;
     }
@@ -476,7 +455,7 @@ struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list) {
  * and no function left in it uses them in that order. The body is written from this file's own routines. */
 GXTexObj *AvTextureListCreateTexObjs(struct AvTextureList *list) {
     TexHeader *tex = list->entries;
-    GXTexObj *objs = ((void *(*)(u32))lbl_801A6D0C)(list->count * sizeof(GXTexObj));
+    GXTexObj *objs = lbl_801A6D0C(list->count * sizeof(GXTexObj));
     u8 max_lod;
     s32 i;
 
@@ -498,14 +477,14 @@ void fn_80071718(struct AvTextureList *list) {
     }
 }
 
-void fn_8007174C(uintptr_t arg0, uintptr_t arg1) {
+void fn_8007174C(const char *format, const char *name) {
     char buf[1024];
-    sprintf(buf, (const char *)arg0, arg1);
+    sprintf(buf, format, name);
     OSPanic("avload.c", 498, buf);
 }
 
-void fn_80071794(u32 lab_unused0) {
-    ((void (*)(void))lbl_801A6D0C)();
+void *fn_80071794(u32 size) {
+    return lbl_801A6D0C(size);
 }
 
 u32 fn_800717BC(u32 arg0, u32 arg1) {

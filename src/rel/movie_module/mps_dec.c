@@ -80,15 +80,11 @@ extern void mps_parse_packet_header();
         (dst) |= v7 >> (64 - (n) - v5); \
     }
 
-void mps_parse_packet_header(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+void mps_parse_packet_header(arg0, arg1, arg2, arg3)
 struct fn_12_5810_Arg0 *arg0;
 const void *arg1;
 int *arg2;
 int arg3;
-u32 arg4;
-u32 arg5;
-u32 arg6;
-u32 arg7;
 {
     void *v0;
     u32 *v1;

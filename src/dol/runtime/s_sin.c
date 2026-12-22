@@ -40,7 +40,7 @@ double modf(double x, double *iptr);
 
 /* --- dol/sin.c --- */
 extern f64 __kernel_sin(s32, f64, f64);
-extern s32 __ieee754_rem_pio2(f64 *);
+extern s32 __ieee754_rem_pio2(f64 x, f64 *y);
 extern f64 __kernel_cos(f64, f64);
 
 f64 sin(f64 angle) {
@@ -62,7 +62,7 @@ f64 sin(f64 angle) {
         return angle - angle;
     }
 
-    quadrant = __ieee754_rem_pio2(values);
+    quadrant = __ieee754_rem_pio2(angle, values);
     switch (quadrant & 3) {
     case 0:
         return __kernel_sin(1, values[0], values[1]);

@@ -58,8 +58,8 @@ int lbl_1_bss_DC4;
 uintptr_t lbl_1_bss_DC8;
 DelayFreeEntry lbl_1_bss_DCC[33];
 
-void fn_1_4404(void) {
-    lbl_1_data_2C70 = OSSetCurrentHeap(lbl_1_bss_DC0);
+s32 fn_1_4404(void) {
+    return lbl_1_data_2C70 = OSSetCurrentHeap(lbl_1_bss_DC0);
 }
 
 void fn_1_4438(void) {

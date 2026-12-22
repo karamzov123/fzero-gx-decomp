@@ -592,11 +592,11 @@ BOOL fn_8006A3A4(void) {
 }
 #endif
 
-s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,uintptr_t arg5) {
+s32 fn_80068BFC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     BOOL enabled;
     u32 *buffer;
     u32 i;
-    arg5 = (uintptr_t)lbl_801A7328;
+    uintptr_t arg5 = (uintptr_t)lbl_801A7328;
     lbl_801A6C78 = 0;
     lbl_801A6C7C = 0;
     lbl_801A6C80 = &lbl_80193B48;

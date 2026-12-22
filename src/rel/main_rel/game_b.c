@@ -16,8 +16,7 @@ typedef struct StringTable {
     char *strings;
 } StringTable;
 
-extern void fn_1_48B0(uintptr_t size, u32 align);
-extern uintptr_t fn_80070DE0(uintptr_t callback);
+extern void *fn_1_48B0(u32 size, u32 align);
 extern void *fn_1_D3884(char *path);
 extern void fn_800711A8(void *model);
 extern void fn_80071718(void *texture);
@@ -50,20 +49,20 @@ void game_b_load_extra_named(u32 index, char *name);
 void game_b_free_extra(u32 index);
 
 // Initializes the related game state with the standard allocation size.
-void game_b_alloc_state(void *arg0) {
-    fn_1_48B0((uintptr_t)arg0, 0x20);
+void *game_b_alloc_state(u32 size) {
+    return fn_1_48B0(size, 0x20);
 }
 
 // Initializes the shared resource handles when the subsystem is enabled.
 void game_b_init_resources(void) {
-    uintptr_t previous;
+    AvAllocFn previous;
     void *decoded_data;
     if ((lbl_801A6CE0 & 1) == 0) {
         lbl_1_bss_38450 = 0;
         lbl_1_bss_38454 = 0;
         return;
     }
-    previous = fn_80070DE0((uintptr_t)game_b_alloc_state);
+    previous = fn_80070DE0(game_b_alloc_state);
     decoded_data = fn_1_D3884("init/common.tpl");
     lbl_1_bss_38450 = (uintptr_t)decoded_data;
     lbl_1_bss_38454 = fn_1_D358C("init/common.gma", decoded_data);

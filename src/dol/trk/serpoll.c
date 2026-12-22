@@ -65,7 +65,7 @@ extern DSError TRKReleaseMutex(void *);
 extern void MWTRACE(u32, ...);
 extern void TRKConstructEvent(InitData *data, int value);
 extern void TRKPostEvent(InitData *data);
-extern void TRKGetBuffer(void);
+extern void *TRKGetBuffer(s32 index);
 extern s32 TRKPollUART(void);
 extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);
@@ -126,7 +126,7 @@ void TRKGetInput(void) {
 
     result = TRKTestForPacket();
     if (result != -1) {
-        TRKGetBuffer();
+        TRKGetBuffer(result);
         TRKConstructEvent(&buffer, 2);
         lbl_801A5098[0] = -1;
         buffer.unk8 = result;

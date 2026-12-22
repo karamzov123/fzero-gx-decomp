@@ -4,7 +4,7 @@
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
-extern s32 DVDCancel();
+extern s32 DVDCancel(DVDCommandBlock *block);
 
 typedef unsigned int uint;
 
@@ -190,8 +190,8 @@ BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo) {
     return 1;
 }
 
-s32 DVDClose(void) {
-    DVDCancel();
+s32 DVDClose(DVDFileInfo *fileInfo) {
+    DVDCancel(&fileInfo->cb);
     return 1;
 }
 

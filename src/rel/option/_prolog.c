@@ -239,10 +239,10 @@ extern void pad_clamp_stick_gate(s8 *, s8 *, StickPoint *, StickRange *);
 extern s8 pad_clamp_axis(s8, u8 *, u8 *);
 extern u8 pad_get_port_map(u32);
 extern void timer_clear_flag_da4(void);
-extern u32 timer_set_flag_da6(uintptr_t);
+extern void timer_set_flag_da6(void);
 extern u32 fn_1_3CF0(uintptr_t, u32);
 extern u32 fn_1_3F8C(uintptr_t, uintptr_t, uintptr_t, u32);
-extern u32 fn_1_407C(uintptr_t);
+extern void fn_1_407C(void);
 extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32);
 extern void fn_1_41A8(void);
@@ -1202,13 +1202,12 @@ void fn_4_800(void) {
 // Initializes both option subsystems in sequence.
 
 void fn_4_894(void) {
-    uintptr_t first_state;
+    fn_1_435C(lbl_4_bss_4);
+    fn_1_407C();
+    timer_set_flag_da6();
 
-    first_state = fn_1_435C(lbl_4_bss_4);
-    first_state = fn_1_407C(first_state);
-    timer_set_flag_da6(first_state);
-
-    fn_1_407C(fn_1_435C(lbl_4_bss_8));
+    fn_1_435C(lbl_4_bss_8);
+    fn_1_407C();
 }
 
 // Module teardown: fades the overlay, resets the option camera and font state,

@@ -304,7 +304,6 @@ s32 fn_1_F7BE4(s16 arg0) {
     }
     return v1;
 }
-extern u64 __shl2i(u32, u32, s32);
 
 s32 fn_1_F7C48(s16 arg) {
     u64 mask = (u64)1 << arg;
@@ -449,10 +448,10 @@ s32 fn_1_F809C(s32 value) {
 s32 fn_1_F8158(s32 value) {
     u64 mask;
     if ((s16)value > 63) {
-        mask = __shl2i(0, 1, (s16)(value - 64));
+        mask = ((u64)1 << (s16)(value - 64));
         return (lbl_1_bss_7F0C0.parts_new_64 & mask) ? 1 : 0;
     }
-    mask = __shl2i(0, 1, (s16)value);
+    mask = ((u64)1 << (s16)value);
     return (lbl_1_bss_7F0C0.parts_new_0 & mask) ? 1 : 0;
 }
 void fn_1_F8214(s16 value) {

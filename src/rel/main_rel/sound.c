@@ -15,6 +15,7 @@
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/dvd.h"
+#include "dol/avfile.h"
 #include "dolphin/ax.h"
 #include "rel/main_rel/ptclput.h"
 #include "sofdec/sj.h"
@@ -322,10 +323,6 @@ extern f32 lbl_8006D188(s32);
 extern void fn_1_8658C(int index, Vec3 *out);
 extern void fn_1_6898(u8 index, u32 *output);
 extern s32 camera_get_state(void);
-extern s32 fn_80006B70(const char *, void *);
-extern void *fn_80006DE8(void *);
-extern uintptr_t fn_80006D1C(void *, uintptr_t, intptr_t, u32);
-extern void fn_80006CE4(void *);
 extern long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line);
 extern void OSLink(void *, void *);
 extern void OSLinkFixed(void *, void *);
@@ -1790,8 +1787,7 @@ void sound_system_restart(void) {
 #else
     fn_800658A8((uintptr_t)fn_1_A04AC);
     fn_8006589C((uintptr_t)fn_1_9FF54);
-    fn_1_44A4();
-    fn_80065890();
+    fn_80065890(fn_1_44A4());
 #endif
     ADXT_Stop(lbl_1_bss_6EAD0->bgm);
     ADXT_Destroy(lbl_1_bss_6EAD0->bgm);
@@ -3010,7 +3006,7 @@ static inline f32 fn_1_A2FC8_clamp(f32 x, f32 hi, f32 lo)
 {
     return x < lo ? lo : (x > hi ? hi : x);
 }
-void fn_1_A2FC8(s32 arg0, f32 arg1, u32 unused2, u32 unused3, u32 unused4) {
+void fn_1_A2FC8(s32 arg0, f32 arg1) {
     
     s32 id = arg0;
     u8 snd;
@@ -4248,7 +4244,7 @@ typedef struct Fn1A5AA0Object {
 
 void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     u8 *p = (u8 *)&lbl_1_data_33FF0;
-    u32 buf[18];
+    AvFile file;
     u32 count;
     intptr_t flag;
     uintptr_t avail;
@@ -4268,12 +4264,12 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     arg1->unk0 = 0;
     arg1->unk4 = 0;
 
-    if (fn_80006B70(arg0, buf) != 0) {
-        avail = ((uintptr_t)fn_80006DE8(buf) + 0x1f) & ~0x1f;
+    if (fn_80006B70(arg0, &file) != 0) {
+        avail = (fn_80006DE8(&file) + 0x1f) & ~0x1f;
         flag = avail;
         arg1->unk0 = fn_1_45D0(__OSCurrHeap, avail, (const char *)(p + 0x150), 0x48);
-        flag = fn_80006D1C(buf, (uintptr_t)arg1->unk0, flag, 0);
-        fn_80006CE4(buf);
+        flag = fn_80006D1C(&file, arg1->unk0, flag, 0);
+        fn_80006CE4(&file);
 
         if (flag != 0) {
             s = (Fn1A5AA0Section *)arg1->unk0;

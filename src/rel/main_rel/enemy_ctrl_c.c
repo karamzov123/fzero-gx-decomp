@@ -382,7 +382,7 @@ void fn_1_CB404(u8 value);
 void fn_1_CC27C(s32 arg0, s32 arg1, s32 arg2);
 void fn_1_CC8E4(s32 arg0, s32 arg1, s32 arg2);
 void fn_1_CD36C(s32 arg0, s32 arg1, s32 arg2);
-void fn_1_D0728(u32 arg0, u32 arg1);
+void fn_1_D0728(void);
 void fn_1_D0790(void);
 void fn_1_D07AC(u32 index, u32 value);
 void fn_1_D07C4(u32 arg0, u32 arg1);

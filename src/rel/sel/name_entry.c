@@ -1337,7 +1337,7 @@ void name_entry_finish(void) {
 /* fzgx:end name_entry_finish */
 
 /* fzgx:begin name_entry_confirm_default */
-void name_entry_confirm_default(u32 arg0) {
+void name_entry_confirm_default(void) {
     name_entry_set_default_name();
     lbl_10_bss_55CD8->unk_0 |= 0x10000000;
 }

@@ -278,7 +278,7 @@ extern s32 fn_1_FA004(void);
 extern void fn_1_FA01C(void);
 extern s32 fn_1_FA088(void);
 extern void fn_1_FA0A0(void);
-extern void get_line_update(void);
+extern void get_line_update(void *);
 extern void accessory_b_draw_marker_tag(void *, Vec3 *, u8 *, void *, u8, u8, u8, f32);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12C7B8(s32);
@@ -510,8 +510,7 @@ void fn_15_260(void) {
     fn_1_407C();
     timer_set_flag_da6();
     if (fn_1_8DB94() != 0) {
-        fn_1_86254(0);
-        get_line_update();
+        get_line_update(fn_1_86254(0));
     }
     if (camera_get_flags() != 0) {
         camera_update();

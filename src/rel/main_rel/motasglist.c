@@ -183,7 +183,7 @@ struct fn_1_41850_Obj {
     u8 unk_4C;
 };
 
-void motasglist_apply_track(void *arg0, s32 arg_sp0) {
+void motasglist_apply_track(void *arg0) {
     struct fn_1_41850_Obj *obj = (struct fn_1_41850_Obj *)arg0;
     void *temp_r4;
     void *temp_r4_2;

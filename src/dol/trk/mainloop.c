@@ -1,27 +1,6 @@
 #include "types.h"
 
 
-/* --- dol/powf.c --- */
-/* --- dol/powf.c --- */
-extern f64 pow(void);
-
-f32 powf(f32 arg0);
-
-/* --- dol/tanf.c --- */
-extern f64 tan(void);
-
-f32 tanf(void);
-
-/* --- dol/sinf.c --- */
-extern f64 sin(f32);
-
-f32 sinf(f32 arg0);
-
-/* --- dol/cosf.c --- */
-extern f64 fn_80087E80(f32);
-
-f32 cosf(f32 arg0);
-
 /* --- dol/TRKNubMainLoop.c --- */
 typedef int DSError;
 

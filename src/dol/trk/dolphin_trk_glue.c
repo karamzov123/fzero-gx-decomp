@@ -150,8 +150,8 @@ s32 TRKReadUARTN(u32 arg0, u32 arg1) {
     return ((s32)((-t0) | t0) >> 31);
 }
 
-void TRKPollUART(void) {
-    ((DBCommVoidFn)gDBCommTable.peek)();
+s32 TRKPollUART(void) {
+    return ((s32 (*)(void))gDBCommTable.peek)();
 }
 
 void EnableEXI2Interrupts(void) {

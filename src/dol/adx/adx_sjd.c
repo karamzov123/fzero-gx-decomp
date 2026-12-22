@@ -206,7 +206,7 @@ extern s32 SJRBF_GetBufSize(SJ *sj);
 extern s32 SJRBF_GetXtrSize(SJ *sj);
 extern void ADXERR_CallErrFunc2(const char *msg1, const char *msg2);
 extern u32 ADXB_SetAhxDecSmpl(void *, u32);
-extern u32 ADXB_SetAhxInSj(void *, u32);
+extern u32 ADXB_SetAhxInSj(void *, SJ *);
 extern void ADXCRS_Unlock(void);
 extern void ADXCRS_Lock(void);
 
@@ -254,12 +254,12 @@ s32 ADXSJD_GetDefOutVol(AdxSjdHandle *arg0) {
     return v0;
 }
 
-void ADXSJD_GetLpEndOfst(AdxSjdHandle *arg0) {
-    ADXB_GetLpEndOfst(arg0->decoder);
+s32 ADXSJD_GetLpEndOfst(AdxSjdHandle *arg0) {
+    return ADXB_GetLpEndOfst(arg0->decoder);
 }
 
-void ADXSJD_GetLpEndPos(AdxSjdHandle *arg0) {
-    ADXB_GetLpEndPos(arg0->decoder);
+s32 ADXSJD_GetLpEndPos(AdxSjdHandle *arg0) {
+    return ADXB_GetLpEndPos(arg0->decoder);
 }
 
 u32 ADXSJD_GetLpStartOfst(AdxSjdHandle *arg0) {
@@ -272,36 +272,36 @@ u32 ADXSJD_GetLpStartOfst(AdxSjdHandle *arg0) {
     return v0;
 }
 
-void ADXSJD_GetLpStartPos(AdxSjdHandle *arg0) {
-    ADXB_GetLpStartPos(arg0->decoder);
+s32 ADXSJD_GetLpStartPos(AdxSjdHandle *arg0) {
+    return ADXB_GetLpStartPos(arg0->decoder);
 }
 
-void ADXSJD_GetNumLoop(AdxSjdHandle *arg0) {
-    ADXB_GetNumLoop(arg0->decoder);
+s32 ADXSJD_GetNumLoop(AdxSjdHandle *arg0) {
+    return ADXB_GetNumLoop(arg0->decoder);
 }
 
-void ADXSJD_GetTotalNumSmpl(AdxSjdHandle *arg0) {
-    ADXB_GetTotalNumSmpl(arg0->decoder);
+s32 ADXSJD_GetTotalNumSmpl(AdxSjdHandle *arg0) {
+    return ADXB_GetTotalNumSmpl(arg0->decoder);
 }
 
-void ADXSJD_GetBlkSmpl(AdxSjdHandle *arg0) {
-    ADXB_GetBlkSmpl(arg0->decoder);
+s32 ADXSJD_GetBlkSmpl(AdxSjdHandle *arg0) {
+    return ADXB_GetBlkSmpl(arg0->decoder);
 }
 
-void ADXSJD_GetOutBps(AdxSjdHandle *arg0) {
-    ADXB_GetOutBps(arg0->decoder);
+s32 ADXSJD_GetOutBps(AdxSjdHandle *arg0) {
+    return ADXB_GetOutBps(arg0->decoder);
 }
 
-void ADXSJD_GetNumChan(AdxSjdHandle *arg0) {
-    ADXB_GetNumChan(arg0->decoder);
+s32 ADXSJD_GetNumChan(AdxSjdHandle *arg0) {
+    return ADXB_GetNumChan(arg0->decoder);
 }
 
-void ADXSJD_GetSfreq(AdxSjdHandle *arg0) {
-    ADXB_GetSfreq(arg0->decoder);
+s32 ADXSJD_GetSfreq(AdxSjdHandle *arg0) {
+    return ADXB_GetSfreq(arg0->decoder);
 }
 
-void ADXSJD_GetFormat(AdxSjdHandle *arg0) {
-    ADXB_GetFormat(arg0->decoder);
+s32 ADXSJD_GetFormat(AdxSjdHandle *arg0) {
+    return ADXB_GetFormat(arg0->decoder);
 }
 
 void ADXSJD_SetTrapDtLen(AdxSjdHandle *arg0, u32 arg1) {
@@ -564,8 +564,8 @@ void ADXSJD_SetMaxDecSmpl(AdxSjdHandle *arg0, u32 arg1) {
     ADXB_SetAhxDecSmpl(arg0->decoder, arg1);
 }
 
-void ADXSJD_SetInSj(AdxSjdHandle *arg0, u32 arg1) {
-    arg0->input = (SJ *)arg1;
+void ADXSJD_SetInSj(AdxSjdHandle *arg0, SJ *arg1) {
+    arg0->input = arg1;
     ADXB_SetAhxInSj(arg0->decoder, arg1);
 }
 

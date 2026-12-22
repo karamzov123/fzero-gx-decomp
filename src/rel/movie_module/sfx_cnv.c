@@ -527,12 +527,11 @@ typedef struct {
 } fn_12_F70_Loc8;
 
 
-void sfxcnv_CnvToYuv422(arg0, arg1, arg2, arg3, arg4)
+void sfxcnv_CnvToYuv422(arg0, arg1, arg2, arg3)
 struct fn_12_F70_Arg0 *arg0;
 struct fn_12_F70_Arg1 *arg1;
 u32 arg2;
 s32 arg3;
-s32 arg4;
 {
     fn_12_F70_Loc24 loc24;
     fn_12_F70_Loc8 loc8;
@@ -1486,6 +1485,6 @@ int arg;
 /* --- rel/movie_module/sfxcnv_Cleanup.c --- */
 /* --- rel/movie_module/sfxcnv_Cleanup.c --- */
 
-void sfxcnv_Cleanup(void) {
-    fn_12_2F04();
+void sfxcnv_Cleanup(MovieState *state, MovieData *data, int arg) {
+    fn_12_2F04(state, data, arg);
 }

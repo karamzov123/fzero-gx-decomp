@@ -72,8 +72,8 @@ void fn_800725DC(GXStateColor color);
 void fn_80072614(GXStateColor color);
 extern void GXSetFog(s32, f32, f32, f32, f32, GXStateColor);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void GXSetProjectionv();
-extern u32 GXBeginDisplayList(void);
+extern void GXSetProjectionv(const f32 *projection);
+extern void GXBeginDisplayList(void *list, u32 size);
 extern u32 GXEndDisplayList(void);
 extern void GXClearVtxDesc(u32 value);
 extern void GXSetVtxDesc(u32 index, u32 value);
@@ -318,10 +318,10 @@ void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     lbl_8019F008[4] = m[1][2];
     lbl_8019F008[5] = m[2][2];
     lbl_8019F008[6] = m[2][3];
-    GXSetProjectionv();
+    GXSetProjectionv(lbl_8019F008);
 }
 
-void fn_80072270(AvDispProj *arg0, u32 arg1, f32 arg2, f32 arg3) {
+void fn_80072270(AvDispProj *arg0) {
     f32 zero = 0.0f;
     if (zero == arg0->unk_0) {
         lbl_8019E250.unk_4 = PPC_FABS(arg0->unk_18 / (arg0->unk_14 - 1.0f));
@@ -346,15 +346,15 @@ void fn_80072344(void) {
 
 void fn_80072378(void) {
     memcpy(&lbl_8019F008, &lbl_8019F024, 28);
-    GXSetProjectionv(&lbl_8019F008);
+    GXSetProjectionv(lbl_8019F008);
 }
 
-void fn_800723B8(void) {
-    GXBeginDisplayList();
+void fn_800723B8(void *list, u32 size) {
+    GXBeginDisplayList(list, size);
 }
 
-void fn_800723D8(void) {
-    GXEndDisplayList();
+u32 fn_800723D8(void) {
+    return GXEndDisplayList();
 }
 
 void fn_800723F8(void) {

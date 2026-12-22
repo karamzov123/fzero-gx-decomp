@@ -536,7 +536,6 @@ struct fn_1_13F8C4_lbl_801A6410_fn_1_14AED4 {
 
 
 extern void C_MTXOrtho(fn_1_568F8_Mtx44 *, f32, f32, f32, f32, f32, f32);
-extern u32 __cvt_fp2unsigned(f32);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_12EF80(s16, void *, void *);
 extern void fn_1_13D460(s32, s32, s32, s32);
@@ -3346,10 +3345,10 @@ void fn_1_149C64(const FontDrawPacket *packet, FontVertex *vertices) {
 void fn_1_149CA4(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     fn_1_520A0();
     fn_1_52070(0x140);
-    fn_80074188(__cvt_fp2unsigned(fn_1_520F8(arg0)),
-                __cvt_fp2unsigned((arg1 * (fn_1_A5DB0() & 0xffff)) / 480.0f),
-                __cvt_fp2unsigned(fn_1_521B8(arg2)),
-                __cvt_fp2unsigned((arg3 * (fn_1_A5DB0() & 0xffff)) / 480.0f));
+    fn_80074188((u32)(fn_1_520F8(arg0)),
+                (u32)((arg1 * (fn_1_A5DB0() & 0xffff)) / 480.0f),
+                (u32)(fn_1_521B8(arg2)),
+                (u32)((arg3 * (fn_1_A5DB0() & 0xffff)) / 480.0f));
     fn_1_520CC();
 }
 /* fzgx:end fn_1_149CA4 */

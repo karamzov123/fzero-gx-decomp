@@ -3355,8 +3355,7 @@ void fn_1_E50F0(void *base, Cb arg) {
     } locals;
 
     lbl_8006DCA4(base, arg);
-    get_perspective_tan();
-    fn_8006F828((char *)base + 0x54, locals.values);
+    fn_8006F828((char *)base + 0x54, locals.values, get_perspective_tan());
     fn_1_E4A38(base, locals.values[0], locals.values[1], arg);
 }
 
@@ -3387,8 +3386,7 @@ void fn_1_E5164(void *arg0, Cb arg1) {
     s16 v0;
 
     lbl_8006DCA4(arg0, arg1);
-    get_perspective_tan();
-    fn_8006F828((u8 *)arg0 + 0x54, &out.v0);
+    fn_8006F828((u8 *)arg0 + 0x54, &out.v0, get_perspective_tan());
     v1 = out.v1;
     v0 = out.v0;
     {
@@ -3417,8 +3415,7 @@ void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
     s16 a;
 
     lbl_8006DCA4(arg0, fmt);
-    get_perspective_tan();
-    fn_8006F828(&arg0->unk_54, &v);
+    fn_8006F828(&arg0->unk_54, &v, get_perspective_tan());
     b = v.value1;
     a = v.value0;
     if (fmt == fn_1_4AE0C) {
@@ -3561,7 +3558,7 @@ struct fn_1_E5770_Arg0 {
     u64 unk_138;
 };
 
-s32 fn_1_E5770(struct fn_1_E5770_Arg0 *arg0, u32 arg1, u64 mask) {
+s32 fn_1_E5770(struct fn_1_E5770_Arg0 *arg0, u64 mask) {
     return (arg0->unk_138 & mask) ? 1 : 0;
 }
 

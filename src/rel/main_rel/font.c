@@ -2,6 +2,7 @@
 /* Compile settings (units.json): GC/2.5 with -fp_contract off. With contraction on, fn_1_492F0, fn_1_4A0D8,
  * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
  * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
+#include "dol/avfile.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -181,10 +182,6 @@ typedef struct FontToggle {
 
 
 /* fn_1_4B83C */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x48];
-} MsgData;
 
 /* fn_1_4B83C */
 typedef void (*ARQCallback)(u32);
@@ -243,9 +240,6 @@ extern s32 fn_1_A6F1C(void);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
 extern void fn_1_A8EB0(int, int);
-extern s32 fn_80006B70(void *, void *);
-extern uintptr_t fn_80006D1C(MsgData *, void *, uintptr_t, u32);
-extern u32 fn_80006DE8(MsgData *);
 extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
 extern void GXSetTevColor(u32, FontColor);
@@ -2690,7 +2684,7 @@ void fn_1_4B8DC(void)
 {
     u32 size;
     char *src = "./font/fnt_asc_24x24.bin";
-    MsgData msg;
+    AvFile msg;
     uintptr_t arenaHi;
     void *p;
     u32 q;

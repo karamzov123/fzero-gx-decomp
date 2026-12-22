@@ -1352,12 +1352,12 @@ extern void avline_free_pool(void);
 extern void avline_reset_pool(void);
 extern s32 avline_add_buffered(u16, u16, void *);
 extern s32 fn_1_66B8(void *, f32);
-extern void fn_1_680F8(void);
-extern void fn_1_68248(void);
-extern void fn_1_68284(void);
-extern void fn_1_68B68(void);
-extern void fn_1_69BBC(void);
-extern void fn_1_69BCC(void);
+extern void fn_1_680F8(void *effect);
+extern void fn_1_68248(void *effect);
+extern void fn_1_68284(void *effect);
+extern void fn_1_68B68(void *effect);
+extern void fn_1_69BBC(void *effect);
+extern void fn_1_69BCC(void *effect);
 extern s32 fn_1_6EC0(u8);
 extern u32 fn_1_707C(u32);
 extern void *fn_1_86254(int);
@@ -1427,12 +1427,12 @@ s16 fn_1_58F50(const void *source);
 s16 fn_1_59078(EffectObject *arg0);
 void fn_1_591A0(s32 id);
 void fn_1_59290(void);
-void fn_1_5942C(void);
-void fn_1_5944C(void);
-void fn_1_5946C(void);
-void fn_1_5948C(void);
-void fn_1_594AC(void);
-void fn_1_594CC(void);
+void fn_1_5942C(void *effect);
+void fn_1_5944C(void *effect);
+void fn_1_5946C(void *effect);
+void fn_1_5948C(void *effect);
+void fn_1_594AC(void *effect);
+void fn_1_594CC(void *effect);
 void fn_1_594EC(void);
 void fn_1_594F0(void);
 void fn_1_594F4(void);
@@ -1533,11 +1533,11 @@ void fn_1_617A4(EffectObject *object);
 void fn_1_618B8(EffectObject *p);
 void fn_1_619E4(EffectObject *obj);
 void fn_1_61C84(void);
-void fn_1_61C88(void);
-void fn_1_61CA8(void);
-void fn_1_61CC8(void);
-void fn_1_61CE8(void);
-void fn_1_620C4(void);
+void fn_1_61C88(void *effect);
+void fn_1_61CA8(void *effect);
+void fn_1_61CC8(void *effect);
+void fn_1_61CE8(void *effect);
+void fn_1_620C4(void *effect);
 void fn_1_620C8(void *arg0);
 void fn_1_62360(void *arg0);
 void fn_1_62794(void *arg0);
@@ -2309,38 +2309,38 @@ void fn_1_59290(void) {
 /* fzgx:begin fn_1_5942C */
 // fn_1_5942C: wrapper that calls fn_1_680F8
 
-void fn_1_5942C(void) {
-    fn_1_680F8();
+void fn_1_5942C(void *effect) {
+    fn_1_680F8(effect);
 }
 /* fzgx:end fn_1_5942C */
 
 /* fzgx:begin fn_1_5944C */
-void fn_1_5944C(void) {
-    fn_1_68284();
+void fn_1_5944C(void *effect) {
+    fn_1_68284(effect);
 }
 /* fzgx:end fn_1_5944C */
 
 /* fzgx:begin fn_1_5946C */
-void fn_1_5946C(void) {
-    fn_1_68B68();
+void fn_1_5946C(void *effect) {
+    fn_1_68B68(effect);
 }
 /* fzgx:end fn_1_5946C */
 
 /* fzgx:begin fn_1_5948C */
-void fn_1_5948C(void) {
-    fn_1_68248();
+void fn_1_5948C(void *effect) {
+    fn_1_68248(effect);
 }
 /* fzgx:end fn_1_5948C */
 
 /* fzgx:begin fn_1_594AC */
-void fn_1_594AC(void) {
-    fn_1_69BBC();
+void fn_1_594AC(void *effect) {
+    fn_1_69BBC(effect);
 }
 /* fzgx:end fn_1_594AC */
 
 /* fzgx:begin fn_1_594CC */
-void fn_1_594CC(void) {
-    fn_1_69BCC();
+void fn_1_594CC(void *effect) {
+    fn_1_69BCC(effect);
 }
 /* fzgx:end fn_1_594CC */
 
@@ -5505,26 +5505,26 @@ void fn_1_61C84(void) {
 int fn_1_61D08();
 int fn_1_61E60();
 int fn_1_61EF4();
-void fn_1_61C88(void) {
-    fn_1_61D08();
+void fn_1_61C88(void *effect) {
+    fn_1_61D08(effect);
 }
 /* fzgx:end fn_1_61C88 */
 
 /* fzgx:begin fn_1_61CA8 */
-void fn_1_61CA8(void) {
-    fn_1_61EF4();
+void fn_1_61CA8(void *effect) {
+    fn_1_61EF4(effect);
 }
 /* fzgx:end fn_1_61CA8 */
 
 /* fzgx:begin fn_1_61CC8 */
-void fn_1_61CC8(void) {
-    fn_1_620C4();
+void fn_1_61CC8(void *effect) {
+    fn_1_620C4(effect);
 }
 /* fzgx:end fn_1_61CC8 */
 
 /* fzgx:begin fn_1_61CE8 */
-void fn_1_61CE8(void) {
-    fn_1_61E60();
+void fn_1_61CE8(void *effect) {
+    fn_1_61E60(effect);
 }
 /* fzgx:end fn_1_61CE8 */
 
@@ -5629,7 +5629,7 @@ int fn_1_61EF4(Obj_61EF4 *self) {
 /* fzgx:begin fn_1_620C4 */
 // fn_1_620C4: empty in retail (single blr).
 
-void fn_1_620C4(void) {
+void fn_1_620C4(void *effect) {
 }
 /* fzgx:end fn_1_620C4 */
 

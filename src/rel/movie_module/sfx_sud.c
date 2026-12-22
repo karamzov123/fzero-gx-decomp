@@ -10,8 +10,8 @@ struct fn_12_4980_Arg0 {
     u32 unk_5C;
 };
 
-void SFX_SUD_IsTypeC(struct fn_12_4980_Arg0 *arg0) {
-    SUD_IsTypeC(arg0->unk_58, arg0->unk_5C);
+s32 SFX_SUD_IsTypeC(struct fn_12_4980_Arg0 *arg0) {
+    return SUD_IsTypeC(arg0->unk_58, arg0->unk_5C);
 }
 
 /* --- rel/movie_module/SFX_SUD_IsTypeD.c --- */
@@ -23,8 +23,8 @@ struct fn_12_49AC_Arg0 {
     u32 unk_5C;
 };
 
-void SFX_SUD_IsTypeD(struct fn_12_49AC_Arg0 *arg0) {
-    SUD_IsTypeD(arg0->unk_58, arg0->unk_5C);
+s32 SFX_SUD_IsTypeD(struct fn_12_49AC_Arg0 *arg0) {
+    return SUD_IsTypeD(arg0->unk_58, arg0->unk_5C);
 }
 
 /* --- rel/movie_module/SFX_SUD_IsSet.c --- */

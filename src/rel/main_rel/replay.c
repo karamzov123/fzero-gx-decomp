@@ -683,7 +683,7 @@ static inline void ReplayWriteGhostByte_F3BC0(u32 value, u8 *buffer, u32 *bits) 
     fn_1_F43F0(buffer, bits, value, 8, 0x8C000);
 }
 
-void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void fn_1_F3BC0(void) {
     u32 v2;
     u32 v3;
     u8 v8;

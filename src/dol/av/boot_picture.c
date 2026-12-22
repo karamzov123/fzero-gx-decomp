@@ -73,7 +73,7 @@ void fn_80005A08(void) {
 
 void fn_80005AD0(uintptr_t arg0) {
     u32 t0;
-    t0 = GXInitTexObj(arg0, lbl_801A63D0, 640, 480, 14, 0, 0, 0);
+    GXInitTexObj(arg0, lbl_801A63D0, 640, 480, 14, 0, 0, 0);
     GXInvalidateTexAll();
 }
 

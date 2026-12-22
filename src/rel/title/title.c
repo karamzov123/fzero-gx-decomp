@@ -64,10 +64,10 @@ extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_8006CE1C(f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern u32 fn_1_37E98(void);
-extern void timer_set_flag_da6(uintptr_t);
+extern void timer_set_flag_da6(void);
 extern void fn_1_3CF0(void *, u32);
 extern s32 fn_1_3F8C(const char *, void (*)(void), void *, u32);
-extern u32 fn_1_407C(uintptr_t);
+extern void fn_1_407C(void);
 extern void fn_1_41A8(void);
 extern void fn_1_426C(s32);
 extern uintptr_t fn_1_435C(void *);
@@ -643,8 +643,11 @@ void fn_8_954(void) {
 }
 
 void fn_8_AA8(void) {
-    timer_set_flag_da6(fn_1_407C(fn_1_435C(lbl_8_bss_234)));
-    fn_1_407C(fn_1_435C(lbl_8_bss_238));
+    fn_1_435C(lbl_8_bss_234);
+    fn_1_407C();
+    timer_set_flag_da6();
+    fn_1_435C(lbl_8_bss_238);
+    fn_1_407C();
 }
 
 /* Load the game data that is kept for good. */

@@ -1668,7 +1668,7 @@ extern void fn_1_79100(void);
 extern u32 fn_1_7ACDC(u8);
 extern void fn_1_7B084(u32, int);
 extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
-extern void light_init_buf(void);
+extern void light_init_buf(uintptr_t);
 extern void LightMain(void);
 extern void FogMain(void);
 extern void FogOff(void);
@@ -1749,7 +1749,7 @@ extern void fn_1_A8F78(void);
 extern void debug_print_enable(void);
 extern void debug_print_disable(void);
 extern int fn_1_B7E98(int);
-extern u32 enemy_ctrl_init(void);
+extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void);
 extern void enemy_ctrl_cleanup(void);
 extern void enemy_ctrl_set_mode_flag(u8);
@@ -1841,7 +1841,7 @@ extern int fn_1_FA180(u8, u8);
 extern void fn_1_FA67C(s32);
 extern void fn_1_FCF74(void);
 extern void fn_80006E10(const char *path);
-extern u32 fn_800075AC(u32, u32, u32);
+extern void fn_800075AC(u32, u32, u32);
 extern u32 fn_80008F88(void *start, void *end);
 extern s32 ADXT_IsReadyPlayStart(void *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
@@ -2051,7 +2051,7 @@ void fn_1_3FC68(s32 enabled);
 u32 fn_1_3FC8C(void);
 void fn_1_3FCB0(s32 value);
 void fn_1_3FCD4(u32 mask);
-u32 fn_1_3FCF8(void);
+void fn_1_3FCF8(void);
 void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1);
 void fn_1_3FF90(void);
 int fn_1_4017C(void);
@@ -4402,8 +4402,7 @@ void fn_1_30054(void)
     game_heap_report(__OSCurrHeap);
     fn_1_154708(lbl_1_bss_25CA4);
     game_heap_report(__OSCurrHeap);
-    fn_1_86254(0);
-    enemy_ctrl_init();
+    enemy_ctrl_init(fn_1_86254(0));
     fn_1_435C(lbl_1_bss_25B88);
     fn_1_43E8(0x101);
     lbl_1_bss_3C14 = fn_1_3F8C("EnemyTotalControlMain", EnemyTotalControlMain, fn_1_86254(0), 2);
@@ -6287,7 +6286,7 @@ void fn_1_3522C(void) {
     }
     created = light_calc_buf_size(32, 32, 64);
     lbl_1_bss_3C24 = (uintptr_t)fn_1_45D0(__OSCurrHeap, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
-    light_init_buf();
+    light_init_buf(lbl_1_bss_3C24);
     fn_1_435C(lbl_1_bss_25CA4);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_1_bss_3C24, 3);
     game_heap_report(__OSCurrHeap);
@@ -9684,11 +9683,9 @@ void fn_1_3FCD4(u32 mask) {
 /* fzgx:end fn_1_3FCD4 */
 
 /* fzgx:begin fn_1_3FCF8 */
-u32 fn_1_3FCF8(void) {
+void fn_1_3FCF8(void) {
     u32 v0;
     RaceState *p;
-    u32 v1;
-    u32 t0;
     lbl_1_bss_3C30.unk_1480[0] = 0;
     lbl_1_bss_3C30.unk_1478[0] = 0;
     lbl_1_bss_3C30.unk_1480[1] = 0;
@@ -9719,10 +9716,7 @@ u32 fn_1_3FCF8(void) {
         p->unk_D4[5].unk_4 = 0;
         p = (RaceState *)((u8 *)p + 6 * sizeof(GamePlayer));
     }
-    v1 = 0x80000000;
-    t0 = fn_800075AC(v1, 8192, 1);
-    v1 = t0;
-    return v1;
+    fn_800075AC(0x80000000, 8192, 1);
 }
 /* fzgx:end fn_1_3FCF8 */
 

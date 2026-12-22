@@ -157,7 +157,7 @@ s32 HandleCloseFileSupportRequest(void *arg0, u32 *arg1) {
     return result;
 }
 
-u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, u32 *length, void *buffer) {
+u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, u32 *length) {
     MessageBufferID local_10;
     MessageBufferID local_c;
     MessageBuffer *local_8;

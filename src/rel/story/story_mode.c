@@ -161,7 +161,7 @@ extern void fn_1_4A00(u32, u32, uintptr_t);
 extern void fn_1_4CC0(void);
 extern void fn_1_4E060(void);
 extern void fn_1_5370(s32, s32);
-extern u32 fn_1_627C(u32);
+extern void fn_1_627C(u32);
 extern s32 fn_1_3F8C(const char *, void *, void *, s32);
 extern void fn_1_3EF8C(s32);
 extern void fn_1_3EFF0(void *, s32);
@@ -182,7 +182,7 @@ extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_47E54(u32);
 extern s32 som_is_thread_running(void);
-extern void light_init_buf(void);
+extern void light_init_buf(uintptr_t);
 extern void LightMain(void);
 extern u32 light_calc_buf_size(s32, s32, s32);
 extern void fn_1_7FD7C(void *);
@@ -195,7 +195,7 @@ extern void fn_1_A8F78(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);
 extern u8 fn_1_B7C00(void);
-extern u32 fn_1_C6F8C(u32);
+extern void fn_1_C6F8C(void);
 extern void fn_1_C7224(void);
 extern s32 camera_get_state(void);
 extern void reset_exec(void);
@@ -4498,7 +4498,7 @@ void _prolog(void) {
         lbl_1_bss_96A = 0x86;
     }
     lbl_7_bss_0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
-    light_init_buf();
+    light_init_buf(lbl_7_bss_0);
     fn_1_3F8C("LightMain", LightMain, (void *)lbl_7_bss_0, 2);
     lbl_1_bss_7167C = fn_7_244;
     lbl_1_bss_71680 = fn_7_25C;
@@ -4533,7 +4533,8 @@ void fn_7_25C(void) {
         fn_1_9A770();
         fn_1_C7224();
         fn_1_407C();
-        fn_1_C6F8C(fn_1_627C(0));
+        fn_1_627C(0);
+        fn_1_C6F8C();
     }
 }
 /* fzgx:end fn_7_25C */

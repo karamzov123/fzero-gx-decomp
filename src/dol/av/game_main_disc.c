@@ -832,7 +832,7 @@ static inline void InitFontCache(void) {
 }
 #endif
 
-void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
+void fn_800063AC(void) {
 #if VERSION == VERSION_PAL
     lbl_801A66F4 = lbl_8012205C;
     lbl_801A66F0 = 6;

@@ -1,21 +1,15 @@
 #include "types.h"
+#include "dol/avfile.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 
-typedef u32 (*AvReadCallback)(u32, u32, u32, u32);
+#define FILE_RESIDENT 1
 
-struct AvFileHandle {
-    u32 unk_0;
-    u8 pad_4[0x30];
-    void *unk_34;
-    u32 unk_38;
-};
-
-extern u32 DVDReadPrio(uintptr_t, uintptr_t, u32, u32, u32);
-extern u32 DVDOpen(uintptr_t, uintptr_t);
-extern u32 DVDFastOpen(u32, uintptr_t);
-extern u32 DVDClose(uintptr_t);
-extern u32 DVDReadAsyncPrio(uintptr_t, uintptr_t, u32, u32, u32, u32);
+extern s32 DVDReadPrio(DVDFileInfo *info, void *addr, s32 length, s32 offset, s32 prio);
+extern BOOL DVDOpen(const char *path, DVDFileInfo *info);
+extern BOOL DVDFastOpen(s32 entry, DVDFileInfo *info);
+extern BOOL DVDClose(DVDFileInfo *info);
+extern BOOL DVDReadAsyncPrio(DVDFileInfo *info, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern BOOL DVDChangeDir(char *);
 extern s32 DVDConvertPathToEntrynum(const char *);
 u8 lbl_8015BD40[256];
@@ -26,10 +20,9 @@ char **lbl_801A6700;
 u32 lbl_801A66FC;
 u32 lbl_801A66F8;
 
-void fn_80006B30(AvReadCallback callback);
-u32 fn_80006B4C(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+s32 fn_80006B4C(DVDFileInfo *info, void *addr, s32 length, s32 offset);
 void fn_80006BDC(const char *fmt, ...);
-u32 fn_80006C4C(s32 arg0, u32 arg1);
+BOOL fn_80006C4C(s32 entry, AvFile *file);
 
 void fn_80006AFC(void) {
     strcpy((char *)lbl_8015BD40, "/");
@@ -40,113 +33,87 @@ void fn_80006B30(AvReadCallback callback) {
     lbl_801A6708 = callback != 0 ? callback : fn_80006B4C;
 }
 
-u32 fn_80006B4C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    return DVDReadPrio(arg0, arg1, arg2, arg3, 2);
+s32 fn_80006B4C(DVDFileInfo *info, void *addr, s32 length, s32 offset) {
+    return DVDReadPrio(info, addr, length, offset, 2);
 }
 
-void fn_80006B70(u32 arg0, u32 arg1) {
-    fn_80006BDC("file:%s\n", arg0);
+BOOL fn_80006B70(const char *path, AvFile *file) {
+    fn_80006BDC("file:%s\n", path);
     fn_80006BDC("open from DVD...");
-    *(u32 *)((u8 *)arg1 + 0) = 0;
-    DVDOpen(arg0, (arg1 + 4));
+    file->kind = 0;
+    return DVDOpen(path, &file->info);
 }
 
 void fn_80006BDC(const char *fmt, ...) {
 }
 
-u32 fn_80006C2C(s32 arg0, u32 arg1) {
-    return fn_80006C4C(arg0, arg1);
+BOOL fn_80006C2C(s32 entry, AvFile *file) {
+    return fn_80006C4C(entry, file);
 }
 
-u32 fn_80006C4C(s32 arg0, u32 arg1) {
-    u32 result = 0;
+BOOL fn_80006C4C(s32 entry, AvFile *file) {
+    BOOL result = 0;
 
-    if (arg0 < 0) {
+    if (entry < 0) {
         return 0;
     }
 
-    fn_80006BDC("entry num:%08x\n", arg0);
-    if ((arg0 & 0x7fff0000) == 0) {
+    fn_80006BDC("entry num:%08x\n", entry);
+    if ((entry & 0x7fff0000) == 0) {
         fn_80006BDC("open from DVD...");
-        result = DVDFastOpen(arg0, arg1 + 4);
+        result = DVDFastOpen(entry, &file->info);
         if (result != 0) {
-            *(u32 *)arg1 = 0;
+            file->kind = 0;
         }
     }
 
     return result;
 }
 
-uintptr_t fn_80006CE4(struct AvFileHandle *arg0, u32 arg1) {
-    uintptr_t v0;
-    uintptr_t v1;
-    u32 t0;
-    v0 = (uintptr_t)arg0;
-    v1 = arg1;
-    if ((s32)arg0->unk_0 != 1) {
-        v0 += 4;
-        t0 = DVDClose(v0);
-        v0 = t0;
-        v1 = v0;
+s32 fn_80006CE4(AvFile *file) {
+    s32 result;
+
+    if ((s32)file->kind != FILE_RESIDENT) {
+        result = DVDClose(&file->info);
     }
-    v0 = v1;
-    return v0;
+    return result;
 }
 
-uintptr_t fn_80006D1C(struct AvFileHandle *arg0, uintptr_t arg1, uintptr_t arg2, u32 arg3) {
-    uintptr_t v0;
-    uintptr_t v1;
-    uintptr_t v2;
-    u32 v3;
-    uintptr_t v4;
-    u32 t1;
-    v0 = (uintptr_t)arg0;
-    v1 = arg1;
-    v2 = arg2;
-    v3 = arg3;
-    if ((s32)arg0->unk_0 != 1) {
-        fn_80006BDC("reading from DVD...", v1);
-        v1 = arg1;
-        v2 = arg2;
-        v3 = arg3;
-        v0 = ((uintptr_t)arg0 + 4);
-        t1 = lbl_801A6708(v0, v1, v2, v3);
-        v0 = t1;
-        v4 = v0;
+s32 fn_80006D1C(AvFile *file, void *addr, s32 length, s32 offset) {
+    s32 result;
+
+    if ((s32)file->kind != FILE_RESIDENT) {
+        fn_80006BDC("reading from DVD...", addr);
+        result = lbl_801A6708(&file->info, addr, length, offset);
     }
-    fn_80006BDC("done(%x bytes).\n", v4);
-    return v4;
+    fn_80006BDC("done(%x bytes).\n", result);
+    return result;
 }
 
-uintptr_t fn_80006DAC(struct AvFileHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    uintptr_t v0;
-    uintptr_t v1;
-    u32 t0;
-    v0 = (uintptr_t)arg0;
-    v1 = arg5;
-    if ((s32)arg0->unk_0 != 1) {
-        v0 += 4;
-        v1 = 2;
-        t0 = DVDReadAsyncPrio(v0, arg1, arg2, arg3, arg4, v1);
-        v0 = t0;
-        v1 = v0;
+/* The result is kept in the unused `done` parameter: retail holds it in r8. */
+s32 fn_80006DAC(AvFile *file, void *addr, s32 length, s32 offset, DVDCallback callback, void *done, s32 prio) {
+    if ((s32)file->kind != FILE_RESIDENT) {
+        done = (void *)DVDReadAsyncPrio(&file->info, addr, length, offset, callback, 2);
     }
-    v0 = v1;
-    return v0;
+    return (s32)done;
 }
 
-u32 fn_80006DE8(struct AvFileHandle *arg0) {
-    if ((s32)arg0->unk_0 == 1) {
-        return (u32)arg0;
+u32 fn_80006DE8(AvFile *file) {
+    u32 length;
+
+    if ((s32)file->kind != FILE_RESIDENT) {
+        length = file->info.length;
     }
-    return arg0->unk_38;
+    return length;
 }
 
-void *fn_80006DFC(struct AvFileHandle *object) {
-    if ((s32)object->unk_0 != 1) {
-        object = object->unk_34;
+u32 fn_80006DFC(AvFile *file) {
+    u32 start;
+
+    if ((s32)file->kind != FILE_RESIDENT) {
+        start = file->info.startAddr;
     }
-    return object;
+    return start;
 }
 
 void fn_80006E10(const char *path) {
@@ -193,8 +160,8 @@ void fn_80006E10(const char *path) {
     }
 }
 
-void fn_80006FE0(void *arg0, u32 arg1) {
-    strncpy((char *)arg0, (const char *)lbl_8015BD40, arg1);
+void fn_80006FE0(char *buf, u32 size) {
+    strncpy(buf, (const char *)lbl_8015BD40, size);
 }
 
 /* The file name and a message of a function the linker removed (FileReadAsync). */

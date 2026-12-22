@@ -11,7 +11,7 @@ extern void fn_1_12F194(void);
 extern void timer_set_flag_da5(void);
 extern void timer_set_flag_da6(void);
 extern u32 camera_set_state_flag(u32);
-extern u32 window_call_hook_3(u32);
+extern void window_call_hook_3(void);
 #include "game/game_main.h"
 
 extern void rel_loader_load(void);
@@ -82,7 +82,7 @@ extern void fn_1_156590(void);
 extern void fn_1_156594(void);
 extern void fn_1_156598(void);
 
-u32 mode_reset_camera_window(void);
+void mode_reset_camera_window(void);
 
 s16 lbl_1_bss_960 = 0;
 s16 lbl_1_bss_962 = 0;
@@ -434,10 +434,9 @@ void mode_set_draw_flag(u32 arg0) {
     lbl_1_bss_96C = arg0;
 }
 
-u32 mode_reset_camera_window(void) {
-    u32 t0;
-    t0 = camera_set_state_flag(0);
-    return window_call_hook_3(t0);
+void mode_reset_camera_window(void) {
+    camera_set_state_flag(0);
+    window_call_hook_3();
 }
 
 void mode_submode_error_init(void) {

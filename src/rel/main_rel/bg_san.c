@@ -49,7 +49,7 @@ extern void fn_1_D7A10(struct LigSeg *obj);
 
 extern void fn_1_E87FC(void);
 #include "game/game_main.h"
-extern void fn_1_4404(void);
+extern s32 fn_1_4404(void);
 extern void fn_1_446C(void);
 extern void fn_1_76BF8(void);
 
@@ -69,7 +69,7 @@ extern u8 fn_1_5300(void);
 extern void fn_1_77B80(uintptr_t);
 extern void fn_1_76BF8(void);
 
-extern void fn_1_4404(void);
+extern s32 fn_1_4404(void);
 extern void fn_1_446C(void);
 void fn_1_D7274(void) {
     Obj_1_data_2A7E0_At3C *obj;

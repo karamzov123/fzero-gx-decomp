@@ -598,7 +598,7 @@ static inline void GenerateLines(s32 index) {
     }
 }
 
-void enemy_ctrl_init(Machine *arg0, f32 arg1) {
+void enemy_ctrl_init(Machine *arg0) {
     EnemyTrack *track;
     s32 loaded;
     EnemyFile *fp;

@@ -135,30 +135,26 @@ void GXGetProjectionv(f32 *out) {
     Copy6Floats(gx->projMtx, &out[1]);
 }
 #else
-extern u32 __cvt_fp2unsigned(f32);
 
 void GXSetProjectionv(f32* values) {
-    u32 first = __cvt_fp2unsigned(values[0]);
-    GXData * context = gx;
-
-    context->projType = first;
-    context->projMtx[0] = values[1];
-    context->projMtx[1] = values[2];
-    context->projMtx[2] = values[3];
-    context->projMtx[3] = values[4];
-    context->projMtx[4] = values[5];
-    context->projMtx[5] = values[6];
+    gx->projType = (u32)values[0];
+    gx->projMtx[0] = values[1];
+    gx->projMtx[1] = values[2];
+    gx->projMtx[2] = values[3];
+    gx->projMtx[3] = values[4];
+    gx->projMtx[4] = values[5];
+    gx->projMtx[5] = values[6];
 
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = 0x00061020;
-    GXWGFifo.f32 = context->projMtx[0];
-    GXWGFifo.f32 = context->projMtx[1];
-    GXWGFifo.f32 = context->projMtx[2];
-    GXWGFifo.f32 = context->projMtx[3];
-    GXWGFifo.f32 = context->projMtx[4];
-    GXWGFifo.f32 = context->projMtx[5];
-    GXWGFifo.u32 = context->projType;
-    context->bpSentNot = 1;
+    GXWGFifo.f32 = gx->projMtx[0];
+    GXWGFifo.f32 = gx->projMtx[1];
+    GXWGFifo.f32 = gx->projMtx[2];
+    GXWGFifo.f32 = gx->projMtx[3];
+    GXWGFifo.f32 = gx->projMtx[4];
+    GXWGFifo.f32 = gx->projMtx[5];
+    GXWGFifo.u32 = gx->projType;
+    gx->bpSentNot = 1;
 }
 
 void GXGetProjectionv(f32* out) {

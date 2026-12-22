@@ -77,7 +77,7 @@ extern u8 fn_1_154E24(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_1596DC(u32);
 extern u32 fn_1_484CC(u32);
-extern void sound_scene_end(u32);
+extern void sound_scene_end(void);
 extern void fn_1_47A60(s16);
 extern void game_b_free_extra(u32);
 extern u32 fn_1_154D84(void *);
@@ -445,7 +445,8 @@ void fn_13_CDC(void) {
 /* fzgx:begin fn_13_E8C */
 void fn_13_E8C(void) {
     fn_1_1596DC(2);
-    sound_scene_end(fn_1_484CC(2));
+    fn_1_484CC(2);
+    sound_scene_end();
     fn_1_47A60(lbl_1_bss_960);
     game_b_free_extra(1);
     lbl_13_bss_4C = fn_1_154D84(lbl_801A63D0);

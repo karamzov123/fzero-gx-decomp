@@ -654,7 +654,6 @@ void fn_1_103B00(BgTexObj *obj) {
     obj->state = s;
 }
 
-extern u32 __cvt_fp2unsigned(f32 x);
 extern void lbl_8006D91C(s32 arg0);
 
 
@@ -671,7 +670,7 @@ void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
         for (i = 0; i < 4; i++) {
             flare->peek[i].node.count = flare->count[i];
             flare->peek[i].node.points = flare->peek[i].points;
-            memset(flare->visibility[i], 0, __cvt_fp2unsigned(4.0f * flare->count[i]));
+            memset(flare->visibility[i], 0, (u32)(4.0f * flare->count[i]));
             flare->target[i] = target;
             count = (value < 0x14) ? value : 0x14;
             flare->count[i] = (s32)count;

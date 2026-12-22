@@ -246,7 +246,7 @@ extern void FogInit(void);
 extern u32 lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
 extern void *fn_1_D3768(void *name, void *user);
-extern u32 fn_80077D40(void);
+extern u32 fn_80077D40();
 extern u32 fn_80077BD4();
 extern void stcoli_load(s32 course, s32 initModels);
 extern void fn_1_F6A8(void);
@@ -258,7 +258,6 @@ extern void *fn_1_D38C4(void *name);
 extern void *fn_1_D35D4(void *name, void *user);
 #include "game/game_main.h"
 extern s8 fn_1_A5DC4(void);
-extern u32 __cvt_fp2unsigned(f32);
 extern void save_perspective(void);
 extern f32 lbl_8006D188(s16);
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
@@ -1556,9 +1555,9 @@ void fn_1_7ACDC(u32 course) {
             sprintf(texture_file, "%sst%02d.tpl.lz", "stage/", course);
             sprintf(file, "%sst%02d.gma.lz", "stage/", course);
             lbl_1_bss_6D770 = fn_1_D3A4C(texture_file);
-            lbl_1_bss_6D798 = fn_80077D40();
+            lbl_1_bss_6D798 = fn_80077D40(lbl_1_bss_6D770);
             lbl_1_bss_6D774 = fn_1_D3768(file, lbl_1_bss_6D770);
-            lbl_1_bss_6D79C = fn_80077BD4();
+            lbl_1_bss_6D79C = fn_80077BD4(lbl_1_bss_6D774);
         }
         stcoli_load(course, 1);
         fn_1_F6A8();
@@ -1786,8 +1785,8 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
 
 #if VERSION != VERSION_JPN
     if (fn_1_A5DC4() != 0) {
-        x = __cvt_fp2unsigned(320.0f - (320.0f * (320.0f - x)) / 427.0f);
-        w = __cvt_fp2unsigned((640.0f * w) / 854.0f);
+        x = (u32)(320.0f - (320.0f * (320.0f - x)) / 427.0f);
+        w = (u32)((640.0f * w) / 854.0f);
     }
 #endif
     if (lbl_1_bss_6D770 == 0 || lbl_1_bss_6D774 == 0) {

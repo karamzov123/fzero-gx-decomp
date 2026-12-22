@@ -263,7 +263,7 @@ typedef struct {
     s32 unk_4;
 } Fn112B120Entry;
 
-void fn_1_12B120(SelStaticCtx *arg0, uintptr_t arg1, uintptr_t arg2, s32 *arg3, void *arg4, s32 *arg5, s32 arg_sp0) {
+void fn_1_12B120(SelStaticCtx *arg0, uintptr_t arg1, uintptr_t arg2, s32 *arg3, void *arg4, s32 *arg5) {
     s32 *var_r31;
     s16 var_r31_2;
     u32 temp_r24;
@@ -340,9 +340,9 @@ typedef struct {
     void *unk_1C;
 } FnObj;
 
-void fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
+s32 fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
                  void *arg4, void *arg5, void *arg6) {
-    fn_1_12BB18(arg0->unk_4, arg0->unk_8, &lbl_1_bss_8B3A0,
+    return fn_1_12BB18(arg0->unk_4, arg0->unk_8, &lbl_1_bss_8B3A0,
                 arg0->unk_1C, (intptr_t)arg6);
 }
 /* fzgx:end fn_1_12B3BC */
@@ -362,7 +362,7 @@ typedef struct fn_1_12B3F8_Arg0 {
     u32 unk_34;                 /* 0x34 */
 } fn_1_12B3F8_Arg0;
 
-void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, u32 arg3, u32 arg4, s32 *arg5, s32 arg_sp0) {
+void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, u32 arg3, u32 arg4, s32 *arg5) {
     fn_1_12B3F8_Arg0 *obj = (fn_1_12B3F8_Arg0 *)arg0;
     s16 var_r30;
 

@@ -80,8 +80,8 @@ extern u32 light_calc_buf_size(u32, u32, u32);
 extern void light_init_buf(uintptr_t);
 extern void fn_1_3CF0(uintptr_t, u32);
 extern uintptr_t fn_1_435C(uintptr_t);
-extern u32 fn_1_407C(uintptr_t);
-extern u32 timer_set_flag_da6(uintptr_t);
+extern void fn_1_407C(void);
+extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
 extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, u32);
 extern void LightMain(void *);
@@ -629,8 +629,11 @@ void _epilog(void) {
 
 /* fzgx:begin fn_14_220 */
 void fn_14_220(void) {
-    timer_set_flag_da6(fn_1_407C(fn_1_435C(lbl_14_bss_1C)));
-    fn_1_407C(fn_1_435C(lbl_14_bss_20));
+    fn_1_435C(lbl_14_bss_1C);
+    fn_1_407C();
+    timer_set_flag_da6();
+    fn_1_435C(lbl_14_bss_20);
+    fn_1_407C();
 }
 /* fzgx:end fn_14_220 */
 

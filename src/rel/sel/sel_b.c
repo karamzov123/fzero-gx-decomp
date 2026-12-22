@@ -815,7 +815,6 @@ extern int vsprintf(char *buf, const char *format, va_list args);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern int bg_lig_const_zero_f(void);
 extern u8 fn_1_128DD8(u8 value);
-extern void *__cvt_fp2unsigned(f64);
 extern void *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
 extern u32 fn_1_53FE4(void *, u32);
 extern void fn_1_4CF3C(f32 x, const char *format, ...);
@@ -6714,7 +6713,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
             f2 = (f32)(u32)arg0->unk_30[fn_1_128DD8(lbl_10_bss_5568C)] / ratio;
             f1 = (100.0f) * f2;
             f1 = (0.5f) + f1;
-            sprintf(buf, "%d", __cvt_fp2unsigned(f1));
+            sprintf(buf, "%d", (u32)f1);
         } else {
             sprintf(buf, "0");
         }
@@ -6734,7 +6733,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
             f2 = (f32)(u32)arg0->unk_30[fn_1_128DD8(lbl_10_bss_5568C)] / ratio;
             f1 = (100.0f) * f2;
             f1 = (0.5f) + f1;
-            sprintf(buf, "%d", __cvt_fp2unsigned(f1));
+            sprintf(buf, "%d", (u32)f1);
         } else {
             sprintf(buf, "0");
         }
