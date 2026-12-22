@@ -22,4 +22,7 @@ typedef struct Vec3f {
     f32 x, y, z;
 } Vec3f;
 
+/* The bits of a float as an integer: the game seeds its small random offsets with those of a position. */
+#define FLOAT_BITS(f) (*(u32 *)&(f))
+
 #endif  // GAME_VEC3_H

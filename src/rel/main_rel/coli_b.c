@@ -4183,9 +4183,9 @@ void fn_1_29A0C(CarBody *m)
     /* the locked-cache matrix (LC_BASE) gets the position as its translation */
     mathutil_mtxA_set_translate(&pos);
     amp = 5.999999848427251e-05f * m->unk_478;
-    hash = (*(u32 *)(&m->vel.z)) ^ ((*(u32 *)(&m->vel.x)) ^ (*(u32 *)(&m->vel.y)));
-    t = amp * ((u16)(hash ^ *(u32 *)&m->unk_A0.x) / 65536.0f);
-    mathutil_mtxA_rotate_z((10430.3779296875f * (amp * ((u16)(hash ^ (*(u32 *)(&m->unk_A0.y))) / 65536.0f))));
+    hash = FLOAT_BITS(m->vel.z) ^ (FLOAT_BITS(m->vel.x) ^ FLOAT_BITS(m->vel.y));
+    t = amp * ((u16)(hash ^ FLOAT_BITS(m->unk_A0.x)) / 65536.0f);
+    mathutil_mtxA_rotate_z((10430.3779296875f * (amp * ((u16)(hash ^ FLOAT_BITS(m->unk_A0.y)) / 65536.0f))));
     mathutil_mtxA_rotate_x((10430.3779296875f * t));
     if (m->unk_0 & 0x20) {
         f32 w = m->unk_C8;
@@ -4206,9 +4206,9 @@ void fn_1_29A0C(CarBody *m)
         if (t > 1.0f) {
             t = 1.0f;
         }
-        jitter.x = (u16)(hash ^ (*(u32 *)(&m->unk_A0.y))) / 65536.0f - 0.5f;
+        jitter.x = (u16)(hash ^ FLOAT_BITS(m->unk_A0.y)) / 65536.0f - 0.5f;
         jitter.y = 0.0f;
-        jitter.z = (u16)(hash ^ *(u32 *)&m->unk_A0.z) / 65536.0f - 0.5f;
+        jitter.z = (u16)(hash ^ FLOAT_BITS(m->unk_A0.z)) / 65536.0f - 0.5f;
         lbl_8006E1C0((void *)&jitter, (void *)&jitter);
         psvec_scale(&jitter, 0.15f * t, &jitter);
         lbl_8006E0A4(&jitter);
@@ -4766,11 +4766,11 @@ void fn_1_2B524(CarBody *self) {
     Vec3 r;
     Vec3 w;
 
-    a = *(u32 *)&self->pos.x ^ *(u32 *)&self->pos.y;
-    h = *(u32 *)&self->pos.z ^ a;
-    h = h ^ *(u32 *)&self->unk_224;
-    a = (h ^ *(u32 *)&self->unk_A0.x) & 0xFFFF;
-    b = (h ^ *(u32 *)&self->unk_A0.y) & 0xFFFF;
+    a = FLOAT_BITS(self->pos.x) ^ FLOAT_BITS(self->pos.y);
+    h = FLOAT_BITS(self->pos.z) ^ a;
+    h = h ^ FLOAT_BITS(self->unk_224);
+    a = (h ^ FLOAT_BITS(self->unk_A0.x)) & 0xFFFF;
+    b = (h ^ FLOAT_BITS(self->unk_A0.y)) & 0xFFFF;
     fa = (2.0f * (a / 65536.0f)) - 1.0f;
     fb = 0.5f + (1.5f * (b / 65536.0f));
     if (fa > 0.0f) {
@@ -4826,10 +4826,10 @@ void fn_1_2B684(CarBody *obj) {
     f32 dot;
     f32 top;
 
-    hash = *(u32 *)&obj->pos.x ^ *(u32 *)&obj->pos.y ^ *(u32 *)&obj->pos.z;
-    dir.x = (2.0f * (((hash ^ *(u32 *)&obj->unk_A0.x) & 0xFFFF) / 65536.0f)) - 1.0f;
+    hash = FLOAT_BITS(obj->pos.x) ^ FLOAT_BITS(obj->pos.y) ^ FLOAT_BITS(obj->pos.z);
+    dir.x = (2.0f * (((hash ^ FLOAT_BITS(obj->unk_A0.x)) & 0xFFFF) / 65536.0f)) - 1.0f;
     dir.y = 0.0f;
-    dir.z = (2.0f * (((hash ^ *(u32 *)&obj->unk_A0.y) & 0xFFFF) / 65536.0f)) - 1.0f;
+    dir.z = (2.0f * (((hash ^ FLOAT_BITS(obj->unk_A0.y)) & 0xFFFF) / 65536.0f)) - 1.0f;
     t = dir.x;
     if (t > 0.0f) {
         t += 0.5f;

@@ -6378,11 +6378,11 @@ u32 fn_1_862A8(u32 arg0, struct fn_1_862A8_Arg1 *arg1) {
     u32 v1;
     u32 v2;
     v0 = &lbl_1_bss_6D838[arg0];
-    v1 = *(u32 *)&v0->unk_1BC.x;
-    v2 = *(u32 *)&v0->unk_1BC.y;
+    v1 = FLOAT_BITS(v0->unk_1BC.x);
+    v2 = FLOAT_BITS(v0->unk_1BC.y);
     arg1->unk_0 = v1;
     arg1->unk_4 = v2;
-    arg1->unk_8 = *(u32 *)&v0->unk_1BC.z;
+    arg1->unk_8 = FLOAT_BITS(v0->unk_1BC.z);
     return v1;
 }
 /* fzgx:end fn_1_862A8 */
