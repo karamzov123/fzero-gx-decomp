@@ -107,7 +107,7 @@ void MPVMC_Copy16x16HalfH(MPVMCContext *context) {
     u32 a3, w0, a0, w1, a1, w2, a2, w3, v0, v1, v2, v3, v4;
     u32 m1 = 0xFEFEFEFE;
     u32 m2 = 0x01010101;
-    switch ((u32)s & 3) {
+    switch ((uintptr_t)s & 3) {
     case 0:
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)s, stride);
@@ -380,7 +380,7 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
 void MPVMC_Copy16x16Full(MPVMCContext *context) {
     const u8 *s = context->reference0;
     PPC_DCBT((void *)s, 0);
-    switch ((u32)s & 7) {
+    switch ((uintptr_t)s & 7) {
     case 0: {
         s32 stride = context->reference_stride;
         double *d = (double *)context->destination;

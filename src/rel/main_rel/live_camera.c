@@ -608,7 +608,7 @@ extern void fn_1_10138();
 extern void fn_1_8840(void);
 extern void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam);
 extern void fn_1_862D4(int index, void *out);
-extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
+extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, uintptr_t, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern u8 fn_1_A5848(void);
 extern u8 lbl_1_bss_17C0;
@@ -616,7 +616,7 @@ extern void fn_1_101D0(Fn_1_101D0_State *self);
 extern void fn_1_FCB0();
 extern void fn_1_A5858(u8 value);
 extern s32 camera_get_state(void);
-extern u32 fn_1_8627C(s32 index);
+extern uintptr_t fn_1_8627C(s32 index);
 extern u32 fn_1_584AC(void);
 extern void fn_1_FB50(fn_1_FB50_LiveCamera *camera);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
@@ -1895,7 +1895,7 @@ struct fn_1_EBE4_Arg0 {
 u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     void * v2;
     void * v0;
-    u32 v3;
+    uintptr_t v3;
     u32 v1;
     u32 v6;
     s16 t0;
@@ -1913,12 +1913,12 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     arg0->unk_C = (arg0->unk_C & 0xFFF7FFFF);
     v1 = 0;
     v2 = v0;
-    v3 = (u32)arg0;
+    v3 = (uintptr_t)arg0;
     do {
     t0 = fn_1_7B054();
     v3 = t0;
     v3 = (s16)v3;
-    if (*(s32 *)(v2) == (s32)v3) {
+    if (*(s32 *)(v2) == (intptr_t)v3) {
     arg0->unk_C = (arg0->unk_C | 0x80000);
     }
     v1++;
@@ -3493,7 +3493,7 @@ void fn_1_1212C(Lc1212C *cam) {
 }
 
 // Prints the live-camera status text for the current camera event.
-void fn_1_12620(s32 arg0) {
+void fn_1_12620(intptr_t arg0) {
     char buf[0x74];
 
     fn_80006E10(lbl_1_data_4638);

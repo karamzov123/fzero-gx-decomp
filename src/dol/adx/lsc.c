@@ -486,7 +486,7 @@ void LSC_SetStmHndl(Fn8005710CObject *object, int value) {
 }
 
 u32 LSC_Destroy(u32 arg0) {
-    u32 v0;
+    uintptr_t v0;
     u32 t0, t1, t2, t3;
     v0 = arg0;
     if (arg0 != 0) {

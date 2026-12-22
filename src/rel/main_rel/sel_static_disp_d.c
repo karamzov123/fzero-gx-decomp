@@ -28,7 +28,7 @@ extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
-extern MachineRecord *fn_1_36AD0(s16 arg0, u32 arg1);
+extern MachineRecord *fn_1_36AD0(s16 arg0, uintptr_t arg1);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FF0(f32 scale);
 extern void fn_1_8019C(void *arg0);
@@ -1165,7 +1165,7 @@ MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineP
 
 /* fzgx:begin fn_1_14FC80 */
 void fn_1_14FC80(s16 index, MachineParameterRecord *out) {
-    MachineRecord *record = fn_1_36AD0(index, (u32)out) + index;
+    MachineRecord *record = fn_1_36AD0(index, (uintptr_t)out) + index;
 
     fn_1_14F6F8(record->parts[0].id, record->parts[1].id, record->parts[2].id, out);
 }

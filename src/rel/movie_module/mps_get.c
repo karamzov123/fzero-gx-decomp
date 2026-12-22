@@ -42,7 +42,7 @@ typedef struct fn_12_6A18_MovieModule {
     u8 pad[0x14];
     fn_12_6A18_MovieValues values;
 } fn_12_6A18_MovieModule;
-extern s32 mps_check_handle_invalid(u32 arg0);
+extern intptr_t mps_check_handle_invalid(uintptr_t arg0);
 extern int mps_set_error(int arg0, int arg1);
 
 typedef struct {
@@ -51,7 +51,7 @@ typedef struct {
 } fn_12_683C_MovieModule;
 
 int MPS_GetValuesAtA0(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
-    if (mps_check_handle_invalid((u32)module)) {
+    if (mps_check_handle_invalid((uintptr_t)module)) {
         return mps_set_error(0, 0xff020203);
     }
     *result = module->values;
@@ -60,7 +60,7 @@ int MPS_GetValuesAtA0(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *re
 
 
 int MPS_GetValuesAt20(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
-    if (mps_check_handle_invalid( (u32)(fn_12_68D4_MovieModule *)(module))) {
+    if (mps_check_handle_invalid( (uintptr_t)(fn_12_68D4_MovieModule *)(module))) {
         return mps_set_error(0, 0xff020202);
     }
     *result = module->values;
@@ -71,7 +71,7 @@ int MPS_GetValuesAt20(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *re
 
 
 int MPS_GetValuesAt40Indexed(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, int index) {
-    if (mps_check_handle_invalid( (u32)(fn_12_696C_MovieModule *)(module))) {
+    if (mps_check_handle_invalid( (uintptr_t)(fn_12_696C_MovieModule *)(module))) {
         return mps_set_error(0, 0xff020202);
     }
     *result = module->values[index];
@@ -84,7 +84,7 @@ int MPS_GetValuesAt40Indexed(fn_12_696C_MovieModule *module, fn_12_696C_MovieVal
 
 
 int MPS_GetValuesAt14(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
-    if (mps_check_handle_invalid( (u32)(fn_12_6A18_MovieModule *)(module))) {
+    if (mps_check_handle_invalid( (uintptr_t)(fn_12_6A18_MovieModule *)(module))) {
         return mps_set_error(0, 0xff020201);
     }
     *result = module->values;

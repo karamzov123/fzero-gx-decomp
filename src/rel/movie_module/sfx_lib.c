@@ -86,7 +86,7 @@ SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     handle->depth_enabled = 1;
     handle->field_28 = 0;
     handle->table_type = 0;
-    handle->work_buffers[0] = (u8 *)(((u32)buffer + 31) & ~31);
+    handle->work_buffers[0] = (u8 *)(((uintptr_t)buffer + 31) & ~31);
     handle->work_buffers[1] = handle->work_buffers[0] + 0x400;
     handle->work_buffers[2] = handle->work_buffers[1] + 0x400;
     handle->work_buffers[3] = handle->work_buffers[2] + 0x400;

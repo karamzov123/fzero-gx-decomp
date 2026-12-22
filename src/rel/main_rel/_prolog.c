@@ -137,7 +137,7 @@ extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
-extern u32 bg_win_load_string_table(u32);
+extern u32 bg_win_load_string_table(uintptr_t);
 extern void fn_80006E10(void *);
 extern u32 fn_1_48780(void);
 extern u32 fn_1_37E98(void);
@@ -175,7 +175,7 @@ u32 lbl_1_bss_0 = 0;
 u32 lbl_1_bss_4 = 0;
 static u32 s_bss_8 = 0;
 #if VERSION == VERSION_PAL
-static u32 s_gmo_buffer = 0; /* the language's .gmo file: kept, because the language can change */
+static uintptr_t s_gmo_buffer = 0; /* the language's .gmo file: kept, because the language can change */
 #endif
 u32 lbl_1_bss_C;
 static CardSlot s_card_slot0;
@@ -187,16 +187,16 @@ MovieDisplay lbl_1_bss_58;
    movie_module's prolog fills. */
 u32 lbl_1_bss_958[2];
 char lbl_1_bss_198[31][64];
-u32 lbl_1_bss_194, lbl_1_bss_190, lbl_1_bss_18C, lbl_1_bss_188, lbl_1_bss_184, lbl_1_bss_180;
-u32 lbl_1_bss_17C, lbl_1_bss_178, lbl_1_bss_174, lbl_1_bss_170, lbl_1_bss_16C, lbl_1_bss_168;
-u32 lbl_1_bss_164, lbl_1_bss_160, lbl_1_bss_15C, lbl_1_bss_158, lbl_1_bss_154, lbl_1_bss_150;
-u32 lbl_1_bss_14C, lbl_1_bss_148, lbl_1_bss_144, lbl_1_bss_140, lbl_1_bss_13C, lbl_1_bss_138;
-u32 lbl_1_bss_134, lbl_1_bss_130, lbl_1_bss_12C, lbl_1_bss_128, lbl_1_bss_124, lbl_1_bss_120;
-u32 lbl_1_bss_11C, lbl_1_bss_118, lbl_1_bss_114, lbl_1_bss_110, lbl_1_bss_10C, lbl_1_bss_108;
-u32 lbl_1_bss_104, lbl_1_bss_100, lbl_1_bss_FC, lbl_1_bss_F8, lbl_1_bss_F4, lbl_1_bss_F0;
-u32 lbl_1_bss_EC, lbl_1_bss_E8, lbl_1_bss_E4, lbl_1_bss_E0, lbl_1_bss_DC, lbl_1_bss_D8;
-u32 lbl_1_bss_D4, lbl_1_bss_D0, lbl_1_bss_CC, lbl_1_bss_C8, lbl_1_bss_C4, lbl_1_bss_C0;
-u32 lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_bss_A8;
+uintptr_t lbl_1_bss_194, lbl_1_bss_190, lbl_1_bss_18C, lbl_1_bss_188, lbl_1_bss_184, lbl_1_bss_180;
+uintptr_t lbl_1_bss_17C, lbl_1_bss_178, lbl_1_bss_174, lbl_1_bss_170, lbl_1_bss_16C, lbl_1_bss_168;
+uintptr_t lbl_1_bss_164, lbl_1_bss_160, lbl_1_bss_15C, lbl_1_bss_158, lbl_1_bss_154, lbl_1_bss_150;
+uintptr_t lbl_1_bss_14C, lbl_1_bss_148, lbl_1_bss_144, lbl_1_bss_140, lbl_1_bss_13C, lbl_1_bss_138;
+uintptr_t lbl_1_bss_134, lbl_1_bss_130, lbl_1_bss_12C, lbl_1_bss_128, lbl_1_bss_124, lbl_1_bss_120;
+uintptr_t lbl_1_bss_11C, lbl_1_bss_118, lbl_1_bss_114, lbl_1_bss_110, lbl_1_bss_10C, lbl_1_bss_108;
+uintptr_t lbl_1_bss_104, lbl_1_bss_100, lbl_1_bss_FC, lbl_1_bss_F8, lbl_1_bss_F4, lbl_1_bss_F0;
+uintptr_t lbl_1_bss_EC, lbl_1_bss_E8, lbl_1_bss_E4, lbl_1_bss_E0, lbl_1_bss_DC, lbl_1_bss_D8;
+uintptr_t lbl_1_bss_D4, lbl_1_bss_D0, lbl_1_bss_CC, lbl_1_bss_C8, lbl_1_bss_C4, lbl_1_bss_C0;
+uintptr_t lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_bss_A8;
 static u32 s_bss_78;
 static u32 s_bss_7C;
 StoryProgress lbl_1_bss_9C;
@@ -522,10 +522,10 @@ void *fn_1_634(void) {
 }
 
 void fn_1_668(void) {
-    u32 arena_lo;
-    u32 aligned_lo;
+    uintptr_t arena_lo;
+    uintptr_t aligned_lo;
 
-    arena_lo = (u32)OSGetArenaLo();
+    arena_lo = (uintptr_t)OSGetArenaLo();
     OSGetArenaHi();
     *lbl_1_data_8.arena_lo = arena_lo;
     aligned_lo = (arena_lo + lbl_1_data_8.arena_lo_size + 0x1f) & ~0x1f;
@@ -658,9 +658,9 @@ void fn_1_814(void *raw_arg0) {
     struct fn_1_814_Arg0 *arg0 = (struct fn_1_814_Arg0 *)raw_arg0;
     u32 v2;
     u32 unk_4;
-    u32 v3;
+    uintptr_t v3;
     struct { u32 a[24]; } loc_8;
-    u32 t3;
+    uintptr_t t3;
     struct fn_1_814_Arg0 *v0;
     struct fn_1_814_Arg0 *w;
 
@@ -677,7 +677,7 @@ void fn_1_814(void *raw_arg0) {
         v2 = unk_4 & ~0x1F;
 #if VERSION == VERSION_PAL
         if (s_gmo_buffer == 0) {
-            v3 = (u32)OSGetArenaHi() - 0x2800;
+            v3 = (uintptr_t)OSGetArenaHi() - 0x2800;
             OSSetArenaHi((void *)v3);
             s_gmo_buffer = v3;
         } else {
@@ -686,7 +686,7 @@ void fn_1_814(void *raw_arg0) {
         fn_1_458A0(&loc_8, (void *)v3, v2, 0);
         fn_1_45850(&loc_8);
 #else
-        t3 = (u32)OSGetArenaHi();
+        t3 = (uintptr_t)OSGetArenaHi();
         v3 = t3 - v2;
         fn_1_458A0(&loc_8, (void *)v3, v2, 0);
         fn_1_45850(&loc_8);
@@ -762,7 +762,7 @@ void fn_1_95C(void) {
     u32 j;
     char *name;
     u32 i;
-    u32 size;
+    uintptr_t size;
     u8 *group;
 
     /* "game" (the directory), then "cardata.lz" */
@@ -805,7 +805,7 @@ void fn_1_95C(void) {
 
         /* the custom parts from 0x1F04: 25 bodies, 25 cockpits, 25 boosters, all named 0x238053C0 */
         name = (char *)(calc_linear_offset(458, 0x140000, 0x645892, 0x1C5892) + 0x53C0);
-        size = (u32)data + 0x1F04; /* size is free again: it holds the parts base (retail register order) */
+        size = (uintptr_t)data + 0x1F04; /* size is free again: it holds the parts base (retail register order) */
         for (j = 0; j < 3; j++) {
             group = (u8 *)size + j * calc_linear_offset(6, 2, j + 7, j + 20) * 0xB4;
             for (i = 0; i < calc_linear_offset(2, 6, 7, 20); i++) {

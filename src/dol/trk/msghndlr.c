@@ -24,7 +24,7 @@ typedef struct TRKReplyBuffer {
 extern s32 TRKTargetStop(void);
 extern s32 TRKWriteUARTN(void *, u32);
 extern s32 TRKSetBufferPosition(TRKBuffer *, u32);
-extern u32 TRKResetBuffer(TRKBuffer *, u32);
+extern uintptr_t TRKResetBuffer(TRKBuffer *, u32);
 extern s32 TRKMessageSend(TRKBuffer *);
 extern s32 TRKTargetStopped(void);
 extern s32 TRKTargetContinue(void);
@@ -33,8 +33,8 @@ extern s32 TRKTargetSingleStep(u32, u32);
 extern s32 TRKTargetStepOutOfRange(u32, u32, u32);
 extern DSError TRKTargetAccessDefault(u32, u32, TRKBuffer *, size_t *, BOOL);
 extern DSError TRKTargetAccessExtended1(u32, u32, TRKBuffer *, size_t *, BOOL);
-extern u32 TRKTargetAccessFP(u32, u32, u32, void *, u32);
-extern u32 TRKTargetAccessExtended2(u32, u32, u32, void *, u32);
+extern u32 TRKTargetAccessFP(u32, u32, uintptr_t, void *, u32);
+extern u32 TRKTargetAccessExtended2(u32, u32, uintptr_t, void *, u32);
 extern DSError TRKAppendBuffer(TRKBuffer *, const void *, size_t);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *, const u8 *, int);
 extern DSError TRKReadBuffer(TRKBuffer *, void *, size_t);
@@ -45,7 +45,7 @@ extern void SetUseSerialIO(u32 serialIO);
 
 #if VERSION == VERSION_PAL
 /* The PAL SDK's debugger also reads and writes audio RAM, which needs a 32-byte aligned buffer. */
-extern DSError TRKTargetAccessARAM(u32 data, u32 start, u32 *length, BOOL read);
+extern DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read);
 #define MEMORY_BUFFER(name) u8 name[0x820] __attribute__((aligned(32)))
 #else
 #define MEMORY_BUFFER(name) u8 name[0x800]
@@ -258,13 +258,13 @@ s32 TRKDoWriteRegisters(TRKBuffer *arg0) {
         result = TRKTargetAccessDefault(f1C, f20, self, &size, 0);
         break;
     case 1:
-        result = TRKTargetAccessFP(f1C, f20, (u32)self, &size, 0);
+        result = TRKTargetAccessFP(f1C, f20, (uintptr_t)self, &size, 0);
         break;
     case 2:
         result = TRKTargetAccessExtended1(f1C, f20, self, &size, 0);
         break;
     case 3:
-        result = TRKTargetAccessExtended2(f1C, f20, (u32)self, &size, 0);
+        result = TRKTargetAccessExtended2(f1C, f20, (uintptr_t)self, &size, 0);
         break;
     default:
         result = 0x703;
@@ -344,13 +344,13 @@ s32 TRKDoReadRegisters(TRKBuffer *arg0) {
     v10 = TRKTargetAccessDefault(0, 36, arg0, (size_t *)&loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error reading  default regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessFP(0, 33, (u32)arg0, &loc_8, 1);
+    if (!v10) v10 = TRKTargetAccessFP(0, 33, (uintptr_t)arg0, &loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error FP regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
     if (!v10) v10 = TRKTargetAccessExtended1(0, 96, arg0, (size_t *)&loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error extended1 regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessExtended2(0, 31, (u32)arg0, &loc_8, 1);
+    if (!v10) v10 = TRKTargetAccessExtended2(0, 31, (uintptr_t)arg0, &loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error extended2 regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
     if (v10) {
@@ -408,7 +408,7 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
 #if VERSION == VERSION_PAL
     if (options & 0x40) {
         TRKReadBuffer(buffer, data + (start & 0x1F), transferred);
-        result = TRKTargetAccessARAM((u32)data, start, &transferred, 0);
+        result = TRKTargetAccessARAM((uintptr_t)data, start, &transferred, 0);
     } else
 #endif
     {
@@ -476,7 +476,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
     transferred = length;
 #if VERSION == VERSION_PAL
     if (options & 0x40) {
-        result = TRKTargetAccessARAM((u32)data, start, &transferred, 1);
+        result = TRKTargetAccessARAM((uintptr_t)data, start, &transferred, 1);
     } else
 #endif
     {

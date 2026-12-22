@@ -105,7 +105,7 @@ SJ *stream;
     int consumed;
 
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    words = (const u32 *)((u32)context->header_chunk.data & ~3);
+    words = (const u32 *)((uintptr_t)context->header_chunk.data & ~3);
     bit_offset = (context->header_chunk.data - (const u8 *)words) * 8;
     first_bits = words[0];
     second_word = words[1];
@@ -497,7 +497,7 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
 
     ctx->user_data_index = 3;
     movie->interface->get_chunk(movie, 1, 0x7fffffff, &ctx->header_chunk);
-    p = (u32 *)((u32)ctx->header_chunk.data & ~3);
+    p = (u32 *)((uintptr_t)ctx->header_chunk.data & ~3);
     shift = ((u32)ctx->header_chunk.data - (u32)p) * 8;
     word = p[1];
     p += 2;
@@ -586,7 +586,7 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
     context->user_data_index = 2;
     context->condition_state.picture.group_count++;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    words = (const u32 *)((u32)context->header_chunk.data & ~3);
+    words = (const u32 *)((uintptr_t)context->header_chunk.data & ~3);
     word = words[1];
     bit_offset = (context->header_chunk.data - (u8 *)words) << 3;
     words += 2;
@@ -698,14 +698,14 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     u32 flag;
     u32 next;
     s32 shift;
-    u32 current;
+    uintptr_t current;
     u32 *p;
     u32 value;
-    u32 word;
+    uintptr_t word;
 
     context->user_data_index = 1;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    p = (u32 *)((u32)context->header_chunk.data & ~3);
+    p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
     shift = ((u32)context->header_chunk.data - (u32)p) * 8;
     word = p[1];
     p += 2;
@@ -756,7 +756,7 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     width = context->condition_state.picture.macroblocks_per_row;
     next = context->condition_state.conditions[6] != 3;
     if (width * context->condition_state.picture.macroblock_rows < 0x654) {
-        current = (u32)context->macroblock_positions;
+        current = (uintptr_t)context->macroblock_positions;
         word = current + 0xca8;
         j = 0;
         i = 0;
@@ -840,7 +840,7 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
     u8 *cursor;
     stream->interface->get_chunk(
         stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    p = (u32 *)((u32)context->header_chunk.data & ~3);
+    p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
     initial = p[1];
     bits = ((u32)context->header_chunk.data - (u32)p) * 8;
     p += 2;
@@ -869,7 +869,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     u8 *cursor;
     stream->interface->get_chunk(
         stream, 1, 0x7FFFFFFF, &context->header_chunk);
-    p = (u32 *)((u32)context->header_chunk.data & ~3);
+    p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
     initial = p[1];
     bits = ((u32)context->header_chunk.data - (u32)p) * 8;
     p += 2;

@@ -127,7 +127,7 @@ int ADX_DecodeInfoAinf(u8 *buffer, int buffer_len, int *ainf_len, u8 ainf[16],
     }
     ainf_offset = version == 4 ? 0x20 : 0x14;
     {
-        u8 *q = (u8 *)(ainf_offset + (u32)base);
+        u8 *q = (u8 *)(ainf_offset + (uintptr_t)base);
         tag = (((q)[4]) << 24) | (((q)[5]) << 16) | (((q)[6]) << 8) | ((q)[7]);
     }
     if (tag != 0x41494E46) {

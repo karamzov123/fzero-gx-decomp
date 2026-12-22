@@ -306,7 +306,7 @@ extern u8 lbl_1_bss_3BC0[32];
 extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
-void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, intptr_t arg1);
 void stcoli_patch_course_models(s32 index);
 
 ColiHeader *lbl_1_bss_3BE0;
@@ -377,7 +377,7 @@ void stcoli_bind_groups(Fn1_1384C_List **arg0) {
     }
 }
 
-void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1) {
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, intptr_t arg1) {
     Fn1_13A28 *child;
 
     if (arg0->unk_04 != 0) {
@@ -429,7 +429,7 @@ void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1) {
     }
 }
 
-#define OFFSET_TO_PTR(base, offset) (void *)((u32)(offset) + (u32)(base))
+#define OFFSET_TO_PTR(base, offset) (void *)((uintptr_t)(offset) + (uintptr_t)(base))
 
 static inline void adjust_anim_ptrs(ColiAnim **pAnim, ColiHeader *base) {
     *pAnim = OFFSET_TO_PTR(base, *pAnim);
@@ -464,10 +464,10 @@ static inline void adjust_sub54_anim(ColiSub54Anim **pAnim, ColiHeader *base) {
 
 static inline void adjust_sub54_ptrs(ColiSub54Ptrs **pPtrs, ColiHeader *base) {
     *pPtrs = OFFSET_TO_PTR(base, *pPtrs);
-    if ((*pPtrs)->unk_0 != NULL) (*pPtrs)->unk_0 = (void *)((u32)base + (u32)(*pPtrs)->unk_0);
-    if ((*pPtrs)->unk_4 != NULL) (*pPtrs)->unk_4 = (void *)((u32)base + (u32)(*pPtrs)->unk_4);
-    if ((*pPtrs)->unk_8 != NULL) (*pPtrs)->unk_8 = (void *)((u32)base + (u32)(*pPtrs)->unk_8);
-    if ((*pPtrs)->unk_C != NULL) (*pPtrs)->unk_C = (void *)((u32)base + (u32)(*pPtrs)->unk_C);
+    if ((*pPtrs)->unk_0 != NULL) (*pPtrs)->unk_0 = (void *)((uintptr_t)base + (uintptr_t)(*pPtrs)->unk_0);
+    if ((*pPtrs)->unk_4 != NULL) (*pPtrs)->unk_4 = (void *)((uintptr_t)base + (uintptr_t)(*pPtrs)->unk_4);
+    if ((*pPtrs)->unk_8 != NULL) (*pPtrs)->unk_8 = (void *)((uintptr_t)base + (uintptr_t)(*pPtrs)->unk_8);
+    if ((*pPtrs)->unk_C != NULL) (*pPtrs)->unk_C = (void *)((uintptr_t)base + (uintptr_t)(*pPtrs)->unk_C);
 }
 
 static inline void adjust_sub54_c(ColiSub54C **pC, ColiHeader *base) {
@@ -551,7 +551,7 @@ void stcoli_load(s32 course, s32 initModels) {
             RELOC(model->base);
             RELOC(model->unk_8);
             if (prev != model->unk_8) {
-                adjust_model_tree_ptrs((struct Fn1_13A28 *)model->unk_8, (s32)lbl_1_bss_3BE0);
+                adjust_model_tree_ptrs((struct Fn1_13A28 *)model->unk_8, (intptr_t)lbl_1_bss_3BE0);
             }
             prev = model->unk_8;
         }

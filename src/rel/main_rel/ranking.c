@@ -730,12 +730,12 @@ static inline s32 fn_1_1555B0_local(s32 value) {
     index = index_1 + index_0 * 6;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)((u32)lbl_1_bss_8EF20[0] + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
+        fn_80008BA8((void *)((uintptr_t)lbl_1_bss_8EF20[0] + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
     }
 
     fn_80008BEC(lbl_1_bss_8EF68.entries, 0, 0x230);
     for (j = 0; j < 10; j++) {
-        fn_80008BA8(&lbl_1_bss_8EF68.entries[j], (void *)((u32)lbl_1_bss_8EF20[0] + j * 0x38), 0x38);
+        fn_80008BA8(&lbl_1_bss_8EF68.entries[j], (void *)((uintptr_t)lbl_1_bss_8EF20[0] + j * 0x38), 0x38);
     }
 
     return 112;

@@ -567,7 +567,7 @@ void axrna_end_trans(unsigned long request_address) {
     entry = &((struct fn_8005ADBC_Entry *)(void *)axrna_obj)[(s32)(sign + index_bits) >> 1];
     slot = (((value & 1) ^ sign) - sign);
     slot4 = slot << 2;
-    state = (s32 *)(slot4 + (u32)((u8 *)entry + 0x60));
+    state = (s32 *)(slot4 + (uintptr_t)((u8 *)entry + 0x60));
     if (*state == 1) {
         pair = (u8 *)entry + (slot << 3);
         entry->obj_30[slot]->vtable->fn(entry->obj_30[slot], 0, pair + 0x40);

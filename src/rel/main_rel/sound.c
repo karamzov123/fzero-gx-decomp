@@ -223,7 +223,7 @@ extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 fn_80068BFC();
 extern void AIInit(u8 *stack);
 extern void fn_1_4438(void);
-extern u32 sound_axfx_alloc(u32 size);
+extern uintptr_t sound_axfx_alloc(u32 size);
 extern void sound_axfx_free(void *arg);
 extern void fn_1_9FF50(void);
 extern void fn_1_9FF54(void);
@@ -231,16 +231,16 @@ extern void sound_ax_frame_callback(void);
 extern void fn_1_A04AC(void);
 extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
 extern void fn_80020724(void);
-extern void AXRegisterCallback(u32 arg0);
-extern void AXInitProfile(u32 buffer, u32 count);
-extern void AXFXSetHooks(u32 arg0, u32 arg1);
+extern void AXRegisterCallback(uintptr_t arg0);
+extern void AXInitProfile(uintptr_t buffer, u32 count);
+extern void AXFXSetHooks(uintptr_t arg0, uintptr_t arg1);
 extern void AXARTInit(void);
 extern void ADXT_Init(void);
 extern void fn_8004B7D4();
 extern void fn_8004BBA4();
 extern void fn_80065890();
-extern u32 fn_8006589C(u32);
-extern u32 fn_800658A8(u32);
+extern u32 fn_8006589C(uintptr_t);
+extern u32 fn_800658A8(uintptr_t);
 extern void fn_80067974(void);
 extern void AXARTServiceSounds(void);
 extern void MIXUpdateSettings(void);
@@ -300,7 +300,7 @@ extern void sound_unload_mode_bank(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 extern s32 DVDClose();
 extern s32 fn_800658B4(s32 arg0, u32 arg1);
-extern u32 fn_80006354(void *arg0, u32 arg1, u32 arg2, u32 arg3);
+extern u32 fn_80006354(void *arg0, uintptr_t arg1, u32 arg2, u32 arg3);
 extern u32 fn_80066C14(void *, u32);
 extern s32 fn_1_F2F34(void);
 extern void ADXT_StartFname(void *, const char *);
@@ -324,7 +324,7 @@ extern void fn_1_6898(u8 index, u32 *output);
 extern s32 camera_get_state(void);
 extern s32 fn_80006B70(const char *, void *);
 extern void *fn_80006DE8(void *);
-extern u32 fn_80006D1C(void *, u32, s32, u32);
+extern uintptr_t fn_80006D1C(void *, uintptr_t, intptr_t, u32);
 extern void fn_80006CE4(void *);
 extern long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line);
 extern void OSLink(void *, void *);
@@ -1508,7 +1508,7 @@ f32 lbl_1_bss_6EAC0;
 u8 lbl_1_bss_6EAC4;
 u8 lbl_1_bss_6EAC5;
 u8 lbl_1_bss_6EAC6;
-u32 lbl_1_bss_6EAC8;
+uintptr_t lbl_1_bss_6EAC8;
 u32 lbl_1_bss_6EACC;
 SoundStreams *lbl_1_bss_6EAD0;
 AXPROFILE lbl_1_bss_6EAD8[32];
@@ -1553,11 +1553,11 @@ f32 lbl_1_bss_6F524[30];
 u8 lbl_1_bss_6F520[4];
 
 // Initialize the sound resource and register it with the sound system.
-u32 sound_axfx_alloc(u32 size) {
-    u32 result;
+uintptr_t sound_axfx_alloc(u32 size) {
+    uintptr_t result;
 
     lbl_1_bss_6EA9C = OSSetCurrentHeap(fn_1_44A4());
-    result = ((u32)fn_1_45D0(__OSCurrHeap, size, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
+    result = ((uintptr_t)fn_1_45D0(__OSCurrHeap, size, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
     OSSetCurrentHeap(lbl_1_bss_6EA9C);
     return result;
 }
@@ -1600,7 +1600,7 @@ void sound_aram_init(void) {
 
 void sound_system_init(void) {
     f32 f0;
-    u32 t11;
+    uintptr_t t11;
     u32 t12;
     u32 t17;
     u32 t23;
@@ -1610,11 +1610,11 @@ void sound_system_init(void) {
     lbl_1_bss_6EAA5 = 0;
 #endif
     lbl_1_bss_6EAA6 = 0;
-    AXFXSetHooks((u32)sound_axfx_alloc, (u32)sound_axfx_free);
+    AXFXSetHooks((uintptr_t)sound_axfx_alloc, (uintptr_t)sound_axfx_free);
     AXInit();
     AXARTInit();
     MIXInit();
-    AXRegisterCallback((u32)sound_ax_frame_callback);
+    AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     ADXT_Init();
@@ -1630,7 +1630,7 @@ void sound_system_init(void) {
     lbl_1_bss_6EAC5 = 0;
     lbl_1_bss_6EAC6 = 0;
     fn_1_4438();
-    t11 = (u32)fn_1_45D0(__OSCurrHeap, 0x28000, lbl_1_data_33F1C, SOUND_LINE(0xf4, 0xf0, 281));
+    t11 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x28000, lbl_1_data_33F1C, SOUND_LINE(0xf4, 0xf0, 281));
     lbl_1_bss_6EAC8 = t11;
     t12 = ARAlloc(0x6be000);
     lbl_1_bss_6EACC = t12;
@@ -1640,8 +1640,8 @@ void sound_system_init(void) {
     fn_800678E4(lbl_1_data_345E8, lbl_1_data_34628);
     fn_80065890((u32)fn_1_A04AC);
 #else
-    fn_800658A8((u32)fn_1_A04AC);
-    fn_8006589C((u32)fn_1_9FF54);
+    fn_800658A8((uintptr_t)fn_1_A04AC);
+    fn_8006589C((uintptr_t)fn_1_9FF54);
     t17 = fn_1_44A4();
     fn_80065890(t17);
 #endif
@@ -1659,7 +1659,7 @@ void sound_system_init(void) {
         fn_1_A2E24(0, 0xa0000800, 0);
     }
     fn_80020724();
-    AXInitProfile((u32)(&lbl_1_bss_6EAD8), 32);
+    AXInitProfile((uintptr_t)(&lbl_1_bss_6EAD8), 32);
     lbl_1_bss_6EA98 = 0;
     lbl_1_bss_6EAB0 = 1;
 }
@@ -1773,8 +1773,8 @@ void sound_system_restart(void) {
     u32 v4;
     u32 t17, t18, t19, t20;
     lbl_1_bss_6EAA6 = 0;
-    AXFXSetHooks((u32)sound_axfx_alloc, (u32)sound_axfx_free);
-    AXRegisterCallback((u32)sound_ax_frame_callback);
+    AXFXSetHooks((uintptr_t)sound_axfx_alloc, (uintptr_t)sound_axfx_free);
+    AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     fn_8004BBA4((u32)fn_1_9FF50, 0);
@@ -1788,8 +1788,8 @@ void sound_system_restart(void) {
 #if VERSION == VERSION_PAL
     fn_80065890((u32)fn_1_A04AC);
 #else
-    fn_800658A8((u32)fn_1_A04AC);
-    fn_8006589C((u32)fn_1_9FF54);
+    fn_800658A8((uintptr_t)fn_1_A04AC);
+    fn_8006589C((uintptr_t)fn_1_9FF54);
     fn_1_44A4();
     fn_80065890();
 #endif
@@ -2118,7 +2118,7 @@ void sound_load_mode_bank(void) {
         length_134 = loc_134.length;
         buffer_134 = (void *)fn_1_45D0(__OSCurrHeap, length_134 = (length_134 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_134) {
-            fn_80006354(&loc_134, (u32)buffer_134, length_134, 0);
+            fn_80006354(&loc_134, (uintptr_t)buffer_134, length_134, 0);
             DVDClose((DVDCommandBlock *)&loc_134);
             fn_80066C14(buffer_134, 0);
             fn_1_46B4(__OSCurrHeap, buffer_134, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2130,7 +2130,7 @@ void sound_load_mode_bank(void) {
         length_F8 = loc_F8.length;
         buffer_F8 = (void *)fn_1_45D0(__OSCurrHeap, length_F8 = (length_F8 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_F8) {
-            fn_80006354(&loc_F8, (u32)buffer_F8, length_F8, 0);
+            fn_80006354(&loc_F8, (uintptr_t)buffer_F8, length_F8, 0);
             DVDClose((DVDCommandBlock *)&loc_F8);
             fn_80066C14(buffer_F8, 0);
             fn_1_46B4(__OSCurrHeap, buffer_F8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2142,7 +2142,7 @@ void sound_load_mode_bank(void) {
         length_BC = loc_BC.length;
         buffer_BC = (void *)fn_1_45D0(__OSCurrHeap, length_BC = (length_BC + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_BC) {
-            fn_80006354(&loc_BC, (u32)buffer_BC, length_BC, 0);
+            fn_80006354(&loc_BC, (uintptr_t)buffer_BC, length_BC, 0);
             DVDClose((DVDCommandBlock *)&loc_BC);
             fn_80066C14(buffer_BC, 1);
             fn_1_46B4(__OSCurrHeap, buffer_BC, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2153,7 +2153,7 @@ void sound_load_mode_bank(void) {
         length_80 = loc_80.length;
         buffer_80 = (void *)fn_1_45D0(__OSCurrHeap, length_80 = (length_80 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_80) {
-            fn_80006354(&loc_80, (u32)buffer_80, length_80, 0);
+            fn_80006354(&loc_80, (uintptr_t)buffer_80, length_80, 0);
             DVDClose((DVDCommandBlock *)&loc_80);
             fn_80066C14(buffer_80, 2);
             fn_1_46B4(__OSCurrHeap, buffer_80, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2165,7 +2165,7 @@ void sound_load_mode_bank(void) {
         length_44 = loc_44.length;
         buffer_44 = (void *)fn_1_45D0(__OSCurrHeap, length_44 = (length_44 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_44) {
-            fn_80006354(&loc_44, (u32)buffer_44, length_44, 0);
+            fn_80006354(&loc_44, (uintptr_t)buffer_44, length_44, 0);
             DVDClose((DVDCommandBlock *)&loc_44);
             fn_80066C14(buffer_44, 3);
             fn_1_46B4(__OSCurrHeap, buffer_44, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2176,7 +2176,7 @@ void sound_load_mode_bank(void) {
         length_8 = loc_8.length;
         buffer_8 = (void *)fn_1_45D0(__OSCurrHeap, length_8 = (length_8 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_8) {
-            fn_80006354(&loc_8, (u32)buffer_8, length_8, 0);
+            fn_80006354(&loc_8, (uintptr_t)buffer_8, length_8, 0);
             DVDClose((DVDCommandBlock *)&loc_8);
             fn_80066C14(buffer_8, 3);
             fn_1_46B4(__OSCurrHeap, buffer_8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -4260,9 +4260,9 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     u8 *p = (u8 *)&lbl_1_data_33FF0;
     u32 buf[18];
     u32 count;
-    s32 flag;
-    u32 avail;
-    u32 link;
+    intptr_t flag;
+    uintptr_t avail;
+    uintptr_t link;
     Fn1A5AA0Section *s;
     u32 sz;
     void *b;
@@ -4279,15 +4279,15 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     arg1->unk4 = 0;
 
     if (fn_80006B70(arg0, buf) != 0) {
-        avail = ((u32)fn_80006DE8(buf) + 0x1f) & ~0x1f;
+        avail = ((uintptr_t)fn_80006DE8(buf) + 0x1f) & ~0x1f;
         flag = avail;
         arg1->unk0 = fn_1_45D0(__OSCurrHeap, avail, (const char *)(p + 0x150), 0x48);
-        flag = fn_80006D1C(buf, (u32)arg1->unk0, flag, 0);
+        flag = fn_80006D1C(buf, (uintptr_t)arg1->unk0, flag, 0);
         fn_80006CE4(buf);
 
         if (flag != 0) {
             s = (Fn1A5AA0Section *)arg1->unk0;
-            link = ((((0x1f) + ((u32)s)) + s->unk48)) & ~0x1f;
+            link = ((((0x1f) + ((uintptr_t)s)) + s->unk48)) & ~0x1f;
             sz = (link + s->unk20) - (u32)s;
 
             if (sz > avail) {
@@ -4295,7 +4295,7 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
                 if (flag == 0) {
                     b = fn_1_45D0(__OSCurrHeap, ((Fn1A5AA0Section *)arg1->unk0)->unk20, (const char *)(p + 0x150), 0x58);
                     arg1->unk4 = b;
-                    link = (u32)b;
+                    link = (uintptr_t)b;
                 }
             }
 

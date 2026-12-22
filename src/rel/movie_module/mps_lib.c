@@ -36,7 +36,7 @@ extern void MPS_Noop6A88(void);
 
 
 
-u32 lbl_12_bss_4DB0 = 0;
+uintptr_t lbl_12_bss_4DB0 = 0;
 const char *lbl_12_bss_4DB4 = 0;
 u32 lbl_12_bss_4DB8[2];
 
@@ -63,7 +63,7 @@ static inline s32 fn_12_6A90_report_error(s32 unused, s32 error) {
 
 s32 mps_free_handle(fn_12_6A90_MovieModule_u1 *module) {
     s32 invalid;
-    lbl_12_bss_4DB0 = (u32)module;
+    lbl_12_bss_4DB0 = (uintptr_t)module;
     if (module == 0) {
         invalid = -1;
     } else if (module->state == 1) {
@@ -216,8 +216,8 @@ MovieEntry *mps_alloc_handle(void) {
 
 /* --- rel/movie_module/mps_check_handle_invalid.c --- */
 
-s32 mps_check_handle_invalid(u32 arg0) {
-    u32 v0;
+intptr_t mps_check_handle_invalid(uintptr_t arg0) {
+    uintptr_t v0;
     u32 v1;
     lbl_12_bss_4DB0 = arg0;
     v0 = arg0;
@@ -277,7 +277,7 @@ s32 mps_set_error_callback(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCa
         handler->callback = callback;
         handler->argument = argument;
     } else {
-        lbl_12_bss_4DB0 = (u32)module;
+        lbl_12_bss_4DB0 = (uintptr_t)module;
 
         invalid = check_module(module);
         if (invalid != 0) {
@@ -318,7 +318,7 @@ typedef struct fn_12_6DE8_MovieError {
 
 
 static inline s32 fn_12_6DE8_check_item(MovieItem *item) {
-    lbl_12_bss_4DB0 = (u32)item;
+    lbl_12_bss_4DB0 = (uintptr_t)item;
     if (item == NULL) {
         return -1;
     }

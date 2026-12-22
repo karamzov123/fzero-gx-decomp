@@ -43,12 +43,12 @@ int SFPTS_WritePtsQue(SfdHandle *handle, int buffer, SfdPtsEntry *entry) {
     return 0;
 }
 
-static int sfpts_Search(SfdPtsEntry *entries, int current, int count, int capacity, u32 position, u32 start, u32 size, u32 end) {
+static int sfpts_Search(SfdPtsEntry *entries, int current, int count, int capacity, u32 position, uintptr_t start, u32 size, uintptr_t end) {
     int i;
 
     for (i = 0; i < count; i++) {
-        u32 entry_start = (u32)entries[current].data;
-        u32 entry_end = entry_start + entries[current].size;
+        uintptr_t entry_start = (uintptr_t)entries[current].data;
+        uintptr_t entry_end = entry_start + entries[current].size;
 
         if (entry_end <= end) {
             if (entry_start <= position && position < entry_end) {
@@ -71,21 +71,21 @@ static inline SfdHandle *sfpts_GetQueue(SfdHandle *handle, int buffer) {
 }
 
 int SFPTS_ReadPtsQue(SfdHandle *handle, int buffer, u32 position, SfdPtsEntry *output) {
-    u32 end;
+    uintptr_t end;
     SfdPtsEntry *entries;
     int index;
     int next;
     int offset;
     int capacity;
     int count;
-    u32 start;
+    uintptr_t start;
     u32 size;
     SfdHandle *base;
 
     output->pts = -1;
     base = sfpts_GetQueue(handle, buffer);
     entries = base->buffers[0].work.ring.pts_queue.entries;
-    start = (u32)base->buffers[0].work.ring.supply.buffer;
+    start = (uintptr_t)base->buffers[0].work.ring.supply.buffer;
     size = base->buffers[0].work.ring.supply.buffer_size;
     if (entries == 0) {
         return 0;

@@ -122,8 +122,8 @@ typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
 void bg_lig_draw_quad(s32 heap, HeapView *pos, f32 width, f32 height) {
 HeapBlock *head;
-u32 lo;
-u32 hi;
+uintptr_t lo;
+uintptr_t hi;
 HeapBlock *block;
 u32 index;
 HeapBlock *scan;
@@ -131,8 +131,8 @@ u32 count;
 f32 start, end;
 f32 depth;
 head = (HeapBlock *)fn_8000961C(heap);
-lo = (u32)OSGetArenaLo();
-hi = (u32)OSGetArenaHi();
+lo = (uintptr_t)OSGetArenaLo();
+hi = (uintptr_t)OSGetArenaHi();
 fn_80074918(0, 7, 0);
 fn_80074788(1);
 fn_80074660(0);

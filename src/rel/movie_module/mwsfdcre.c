@@ -473,7 +473,7 @@ SfdHandle *mwsfcre_CreateSfd(MwsPlayer *player, MwsCreateParams *params) {
         return 0;
     }
 
-    mwsfd_sisjadr = (u8 *)(((u32)stream_work + 0x3F) & ~0x3F);
+    mwsfd_sisjadr = (u8 *)(((uintptr_t)stream_work + 0x3F) & ~0x3F);
     current_width = params->width;
     current_height = params->height;
     mwsfd_mpvpara.chroma_width = (((current_width / 2) + 31) / 32) * 32;

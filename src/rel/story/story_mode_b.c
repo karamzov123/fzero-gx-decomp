@@ -398,7 +398,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
     case 0: {
         u32 *flags = (u32 *)trigger->unk_4;
         s32 truth;
-        switch ((s32)flags) {
+        switch ((intptr_t)flags) {
         case 0: flags = &context->flags244; break;
         case 1: flags = &context->flags240; break;
         }
@@ -534,7 +534,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         s32 op = trigger->unk_C;
         f32 radius = trigger->unk_14;
         StoryVehicle *vehicle;
-        if ((s32)pos == 0) pos = &fn_1_86254(lbl_7_bss_1994)->pos;
+        if ((intptr_t)pos == 0) pos = &fn_1_86254(lbl_7_bss_1994)->pos;
         vehicle = fn_1_86254(id);
         v1 = Scenario_CompareF32(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
         break;
@@ -1118,7 +1118,7 @@ for(i=first;i<=end;i++) {
         u32 *flags;
         s32 op,value;
         flags=(u32 *)arg1->unk_8; op=arg1->unk_4; value=arg1->unk_C;
-        switch((s32)flags) {
+        switch((intptr_t)flags) {
         case 0: flags=&arg0->flags244;break;
         case 1: flags=&arg0->flags240;break;
         case 2: flags=(u32 *)lbl_7_bss_1964;break;

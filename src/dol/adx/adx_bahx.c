@@ -6,7 +6,7 @@ typedef u32 (*fn_800433A4_Fn0)(u32);
 
 fn_800433A4_Fn0 lbl_8017A280;
 
-void ADXB_ExecOneAhx(u32 arg0) {
+void ADXB_ExecOneAhx(uintptr_t arg0) {
     lbl_8017A280(arg0);
 }
 

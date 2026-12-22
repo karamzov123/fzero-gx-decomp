@@ -11,7 +11,7 @@
 #include "rel/main_rel/bg_san.h"
 
 extern void fn_1_DC6FC(void *context);
-extern void fn_1_DC5E8(Obj_1_data_2A7E0_At3C *, s32);
+extern void fn_1_DC5E8(Obj_1_data_2A7E0_At3C *, intptr_t);
 extern void fn_1_9AD54(void);
 extern void fn_1_103F58(void *arg);
 extern void fn_1_9AD88(void);
@@ -59,11 +59,11 @@ void fn_1_627C(s32);
 void fn_1_DC268(void) {
     Obj_1_data_2A7E0_At3C *scene_data;
     s32 entry_index;
-    s32 entry_count;
+    intptr_t entry_count;
 
     scene_data = lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
-    entry_count = (s32)fn_1_9D260();
+    entry_count = (intptr_t)fn_1_9D260();
     fn_1_DCB10();
     fn_1_DC454(scene_data, entry_count);
 
@@ -94,10 +94,10 @@ void fn_1_DC2F8(void) {
 // Builds the active background scene and publishes it to the renderer.
 void fn_1_DC33C(void) {
     Obj_1_data_2A7E0_At3C *background;
-    s32 scene_data;
+    intptr_t scene_data;
 
     background = lbl_1_data_2A7E0.unk_3C;
-    scene_data = (s32)fn_1_9D260(&lbl_1_data_2A7E0);
+    scene_data = (intptr_t)fn_1_9D260(&lbl_1_data_2A7E0);
     fn_1_103F58(&background->unk_1588);
     fn_1_DC6FC(background);
     fn_1_DC5E8(background, scene_data);
@@ -217,7 +217,7 @@ typedef struct fn_1_DC5E8_Container {
 } fn_1_DC5E8_Container;
 
 // Apply the supplied argument to each active entry in the container.
-void fn_1_DC5E8(Obj_1_data_2A7E0_At3C *container, s32 arg) {
+void fn_1_DC5E8(Obj_1_data_2A7E0_At3C *container, intptr_t arg) {
     s32 count;
     fn_1_DC5E8_Entry *entry;
     fn_1_DC5E8_Container *data;

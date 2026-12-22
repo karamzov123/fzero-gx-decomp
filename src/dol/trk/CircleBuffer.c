@@ -70,7 +70,7 @@ s32 CircleBufferWriteBytes(CircleBuffer *arg0, void *arg1, u32 arg2) {
     return v0;
 }
 
-void CircleBufferInitialize(CircleBuffer *arg0, u32 arg1, u32 arg2) {
+void CircleBufferInitialize(CircleBuffer *arg0, uintptr_t arg1, u32 arg2) {
     u32 v0;
     arg0->start_ptr = arg1;
     arg0->size = arg2;

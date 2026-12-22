@@ -40,7 +40,7 @@ extern u32 OSInit(void);
 extern u32 VIInit(void);
 extern void mathutil_init(void);
 extern u32 fn_800063AC(void);
-extern u32 fn_80006B30(u32);
+extern u32 fn_80006B30(uintptr_t);
 extern u32 fn_800071B8(void);
 extern u32 fn_8006CCC8(void);
 extern f32 fn_8006CD40(f32);
@@ -73,7 +73,7 @@ extern u32 PADSetAnalogMode(u32);
 extern u32 fn_8006B188(void);
 extern void OSLink(void *, u32);
 extern s32 OSUnlink(void *);
-extern u32 fn_800793D4(void *, u32, u32);
+extern uintptr_t fn_800793D4(void *, u32, u32);
 s32 fn_80005E0C(void);
 
 void fn_80005660(void);
@@ -163,7 +163,7 @@ void fn_80005660(void) {
     OSInit();
     DVDInit();
     fn_80006AFC();
-    fn_80006B30((u32)fn_80006354);
+    fn_80006B30((uintptr_t)fn_80006354);
     VIInit();
     mathutil_init();
     fn_80070158(1);

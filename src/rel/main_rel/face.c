@@ -24,12 +24,12 @@ u8 lbl_1_bss_7ACE4 = 0;
 u8 lbl_1_bss_7ACE5 = 0;
 u32 lbl_1_bss_7ACE8 = 0;
 u32 lbl_1_bss_7ACEC;
-u32 lbl_1_bss_7ACF0;
+uintptr_t lbl_1_bss_7ACF0;
 
 extern u32 fn_80008F88(void*, u32);
 extern void fn_1_D2F50(void);
-extern void fn_80071718(u32);
-extern void fn_800711A8(u32);
+extern void fn_80071718(uintptr_t);
+extern void fn_800711A8(uintptr_t);
 extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
@@ -81,7 +81,7 @@ s32 fn_1_D123C(u8 arg0) {
     s32 sid;
     Fn1_D123CPtr *ptr;
     s16 f;
-    u32 v4;
+    uintptr_t v4;
     u8 v1;
     u8 v5;
     u32 *entry;
@@ -95,7 +95,7 @@ s32 fn_1_D123C(u8 arg0) {
     sid = (s8)arg0;
     v1 = fn_1_12C7B8(fn_1_86690(sid));
     ptr = (Fn1_D123CPtr *)fn_1_868C0(sid);
-    v4 = (u32)lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
+    v4 = (uintptr_t)lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
     f = ptr->unk_3B8;
     v5 = f;
     v5 %= 4;
@@ -140,7 +140,7 @@ s32 fn_1_D123C(u8 arg0) {
     } else {
         entry = fn_1_45D0(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
     }
-    aligned = (u32 *)(((u32)entry + 0x3F) & ~0x1F);
+    aligned = (u32 *)(((uintptr_t)entry + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
     fn_1_458A0(&res, aligned, size, 0);
     entry[0] = aligned[0];
@@ -194,10 +194,10 @@ s32 fn_1_D123C(u8 arg0) {
 /* fzgx:begin fn_1_D1780 */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void fn_1_D1780(void) {
-    u32 result;
+    uintptr_t result;
 
     lbl_1_bss_7ACEC = 0x40000;
-    result = (u32)fn_1_45D0(__OSCurrHeap, 0x40000, "face.c", 0x14a);
+    result = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x40000, "face.c", 0x14a);
     lbl_1_bss_7ACF0 = result;
     lbl_1_data_3D924 = fn_80008F88((void*)result, result + lbl_1_bss_7ACEC);
 }
@@ -258,7 +258,7 @@ extern u8 fn_1_86624(void);
 
 void fn_1_D19B8(u8 *arg0) {
     s32 v2;
-    u32 v1;
+    uintptr_t v1;
     u8 v3;
     s8 v6;
     s32 i;
@@ -271,7 +271,7 @@ void fn_1_D19B8(u8 *arg0) {
     fn_1_465D0("face_tpl.arc", 3);
     i = 0;
     while (i < (s8)fn_1_86624()) {
-        v1 = (u32)lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
+        v1 = (uintptr_t)lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
         fn_1_868C0(i);
         v2 = 31 - PPC_CNTLZW((s8)*arg0);
         v3 = v2;
@@ -350,8 +350,8 @@ extern u8 fn_1_D2E44(u32);
 extern u32 fn_1_3F440(u8);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
-extern void fn_80071718(u32);
-extern void fn_800711A8(u32);
+extern void fn_80071718(uintptr_t);
+extern void fn_800711A8(uintptr_t);
 
 void fn_1_D1C94(void) {
     Ent *obj;
@@ -393,11 +393,11 @@ void fn_1_D1C94(void) {
             if (obj->unk_4 != 0xff) {
                 u32 off = obj->unk_4 & 0xFF;
                 if (lbl_1_bss_7ACE0[off] != NULL) {
-                    fn_80071718((u32)lbl_1_bss_7ACE0[off]);
+                    fn_80071718((uintptr_t)lbl_1_bss_7ACE0[off]);
                     lbl_1_bss_7ACE0[off] = NULL;
                 }
                 if (lbl_1_bss_7ACDC[off] != NULL) {
-                    fn_800711A8((u32)lbl_1_bss_7ACDC[off]);
+                    fn_800711A8((uintptr_t)lbl_1_bss_7ACDC[off]);
                     lbl_1_bss_7ACDC[off] = NULL;
                 }
             }
@@ -490,11 +490,11 @@ void fn_1_D1F88(void) {
             if (i < lbl_1_bss_7ACE5) {
                 index = obj->unk_4 & 0xFF;
                 if (lbl_1_bss_7ACE0[index] != NULL) {
-                    fn_80071718((u32)lbl_1_bss_7ACE0[index]);
+                    fn_80071718((uintptr_t)lbl_1_bss_7ACE0[index]);
                     lbl_1_bss_7ACE0[index] = NULL;
                 }
                 if (lbl_1_bss_7ACDC[index] != NULL) {
-                    fn_800711A8((u32)lbl_1_bss_7ACDC[index]);
+                    fn_800711A8((uintptr_t)lbl_1_bss_7ACDC[index]);
                     lbl_1_bss_7ACDC[index] = NULL;
                 }
             }
@@ -519,8 +519,8 @@ void fn_1_D1F88(void) {
 /* fzgx:begin fn_1_D2110 */
 extern u32 fn_80008F88(void*, u32);
 extern void fn_1_D2F50(void);
-extern void fn_80071718(u32);
-extern void fn_800711A8(u32);
+extern void fn_80071718(uintptr_t);
+extern void fn_800711A8(uintptr_t);
 extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
@@ -659,11 +659,11 @@ void Face(void) {
                 if ((s32)lbl_1_bss_7ACE8 == 0 && f->unk10 < 6 && f->unk14 >= 6) {
                     idx = (u8)f->id;
                     if (lbl_1_bss_7ACE0[idx] != NULL) {
-                        fn_80071718((u32)lbl_1_bss_7ACE0[idx]);
+                        fn_80071718((uintptr_t)lbl_1_bss_7ACE0[idx]);
                         lbl_1_bss_7ACE0[idx] = NULL;
                     }
                     if (lbl_1_bss_7ACDC[idx] != NULL) {
-                        fn_800711A8((u32)lbl_1_bss_7ACDC[idx]);
+                        fn_800711A8((uintptr_t)lbl_1_bss_7ACDC[idx]);
                         lbl_1_bss_7ACDC[idx] = NULL;
                     }
                 }
@@ -979,7 +979,7 @@ Obj_1_bss_7ACD8_Target *fn_1_D2D58(void *obj) {
     s32 i;
 
     for (i = 0; i < lbl_1_bss_7ACE5; i++) {
-        if ((u32)obj == lbl_1_bss_7ACD8[i].unk_10) {
+        if ((uintptr_t)obj == lbl_1_bss_7ACD8[i].unk_10) {
             if (fn_1_3F0C8(obj) == 0x29 &&
                 (fn_1_864E8(lbl_1_bss_7ACD8[i].unk_4) & 0x20000880) != 0) {
                 return 0;

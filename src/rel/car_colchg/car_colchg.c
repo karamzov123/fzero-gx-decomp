@@ -82,11 +82,11 @@ extern ColorEntry *lbl_1_data_1FB6C[];
 
 
 extern u32 light_calc_buf_size(u32, u32, u32);
-extern void light_init_buf(u32);
-extern void fn_1_3CF0(u32, u32);
-extern void fn_1_5124(u32, u32);
-extern u16 fn_1_3F8C(const char *, void (*)(void), u32, s32);
-extern u32 fn_1_435C(u32);
+extern void light_init_buf(uintptr_t);
+extern void fn_1_3CF0(uintptr_t, u32);
+extern void fn_1_5124(uintptr_t, uintptr_t);
+extern u16 fn_1_3F8C(const char *, void (*)(void), uintptr_t, s32);
+extern u32 fn_1_435C(uintptr_t);
 extern void fn_1_426C(s16);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_407C(void);
@@ -139,11 +139,11 @@ s32 fn_9_1310(ColchgCar *car);
 
 s16 lbl_9_data_0 = 5;
 
-u32 lbl_9_bss_0 = 0;
+uintptr_t lbl_9_bss_0 = 0;
 ColchgCar *lbl_9_bss_4 = NULL;
 ColchgSelect *lbl_9_bss_8;
-u32 lbl_9_bss_C;
-u32 lbl_9_bss_10;
+uintptr_t lbl_9_bss_C;
+uintptr_t lbl_9_bss_10;
 ColchgPanel lbl_9_bss_14[2];
 s16 lbl_9_bss_DC;
 u32 lbl_9_bss_E0[2];
@@ -157,11 +157,11 @@ void _prolog(void) {
     for (i = 0; i < 0x29; i++) {
         lbl_9_bss_4[i].unk_324 = -1;
     }
-    lbl_9_bss_0 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
+    lbl_9_bss_0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "car_colchg.c", 0x96);
     light_init_buf(lbl_9_bss_0);
-    lbl_9_bss_C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x97);
+    lbl_9_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x97);
     fn_1_3CF0(lbl_9_bss_C, 0x80);
-    lbl_9_bss_10 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x98);
+    lbl_9_bss_10 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "car_colchg.c", 0x98);
     fn_1_3CF0(lbl_9_bss_10, 0x80);
     fn_1_5124(lbl_9_bss_C, lbl_9_bss_10);
     lbl_1_bss_970.unk_0 = 0;
@@ -267,7 +267,7 @@ void fn_9_534(void) {
 void colchg_selcar_init(void) {
     fn_9_1BCC();
     fn_1_435C(lbl_9_bss_10);
-    lbl_9_bss_DC = fn_1_3F8C("colchg_selcar_disp", (void (*)(void))colchg_selcar_disp, (u32)lbl_9_bss_4, 8);
+    lbl_9_bss_DC = fn_1_3F8C("colchg_selcar_disp", (void (*)(void))colchg_selcar_disp, (uintptr_t)lbl_9_bss_4, 8);
     fn_1_4A00(1, 15, (void *)lbl_9_bss_10);
 }
 /* fzgx:end colchg_selcar_init */
@@ -314,7 +314,7 @@ void colchg_selmate_init(void) {
     ColorEntry *entries = lbl_1_data_1FB6C[lbl_9_bss_8->car];
 
     fn_1_435C(lbl_9_bss_10);
-    lbl_9_bss_DC = fn_1_3F8C("colchg_selmate_disp", (void (*)(void))colchg_selmate_disp, (u32)lbl_9_bss_4, 8);
+    lbl_9_bss_DC = fn_1_3F8C("colchg_selmate_disp", (void (*)(void))colchg_selmate_disp, (uintptr_t)lbl_9_bss_4, 8);
     fn_1_4A00(1, 15, (void *)lbl_9_bss_10);
     lbl_9_bss_8->color_id = entries[lbl_9_bss_8->color].id;
     lbl_9_bss_E0[0] = entries[lbl_9_bss_8->color].color;
@@ -392,7 +392,7 @@ void fn_9_A18(void) {
 /* fzgx:begin colchg_chgcol_init */
 void colchg_chgcol_init(void) {
     fn_1_435C(lbl_9_bss_10);
-    lbl_9_bss_DC = fn_1_3F8C("colchg_chgcol_disp", (void (*)(void))colchg_chgcol_disp, (u32)lbl_9_bss_4, 8);
+    lbl_9_bss_DC = fn_1_3F8C("colchg_chgcol_disp", (void (*)(void))colchg_chgcol_disp, (uintptr_t)lbl_9_bss_4, 8);
     fn_1_4A00(1, 15, (void *)lbl_9_bss_10);
 }
 /* fzgx:end colchg_chgcol_init */

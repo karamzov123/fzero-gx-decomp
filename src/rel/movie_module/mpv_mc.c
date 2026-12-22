@@ -94,7 +94,7 @@ void MPVMC08_OneRefH2(MPVMCContext *context) {
     m2 = 0x01010101;
     d = (u32 *)context->destination;
     stride = context->reference_stride;
-    switch ((u32)s & 3) {
+    switch ((uintptr_t)s & 3) {
     case 0:
         for (i = 0; i < 4; i++) {
             MPVMC08_H2_ROWS_AL0(s, stride, d, m1, m2, A, B, C, D, x, y);
@@ -139,7 +139,7 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
     reference1 = context->reference1;
     destination = (u32 *)context->destination;
     stride = context->reference_stride;
-    switch ((u32)reference0 & 3) {
+    switch ((uintptr_t)reference0 & 3) {
     case 0:
         for (row = 0; row < 8; row++) {
             w0 = ((const u32 *)reference0)[0];
@@ -225,7 +225,7 @@ void MPVMC08_OneRefV2(MPVMCContext *context) {
 void MPVMC08_OneRef1p(MPVMCContext *context) {
     register const u8 *s = context->reference0;
     PPC_DCBT((void *)s, 0);
-    switch ((u32)s & 7) {
+    switch ((uintptr_t)s & 7) {
     case 0: {
         MPVMC08_COPY_AL0(context, s);
         break;

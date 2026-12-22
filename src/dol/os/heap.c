@@ -6,8 +6,8 @@
 
 #define ALIGNMENT 32
 
-#define InRange(cell, arenaStart, arenaEnd) ((u32)arenaStart <= (u32)cell) && ((u32)cell < (u32)arenaEnd)
-#define OFFSET(n, a) (((u32)(n)) & ((a) - 1))
+#define InRange(cell, arenaStart, arenaEnd) ((uintptr_t)arenaStart <= (uintptr_t)cell) && ((uintptr_t)cell < (uintptr_t)arenaEnd)
+#define OFFSET(n, a) (((uintptr_t)(n)) & ((a) - 1))
 
 typedef struct Cell {
     struct Cell *prev;
@@ -91,9 +91,9 @@ void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps) {
         hd->free = hd->allocated = NULL;
     }
     end = (u8 *)HeapArray + arraySize;
-    ArenaEnd = (void *)((u32)arenaEnd & ~(ALIGNMENT - 1));
+    ArenaEnd = (void *)((uintptr_t)arenaEnd & ~(ALIGNMENT - 1));
     CurrHeap = -1;
-    start = (void *)(((u32)end + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
+    start = (void *)(((uintptr_t)end + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
     ArenaStart = start;
     fn_80009468(end);
     return start;
@@ -115,8 +115,8 @@ int fn_80008FB0(void *start, void *end) {
     Cell *cell;
 
     fn_8000951C((int)start);
-    start = (void *)(((u32)start + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
-    end = (void *)((u32)end & ~(ALIGNMENT - 1));
+    start = (void *)(((uintptr_t)start + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
+    end = (void *)((uintptr_t)end & ~(ALIGNMENT - 1));
     hd = HeapArray;
     heap = 0;
     while (heap < NumHeaps) {
@@ -378,7 +378,7 @@ long fn_80009CAC(void *ptr, u32 size) {
     return fn_80009CD4(ptr, size, "", 0);
 }
 
-static inline u32 find_block(u32 link, u32 address) {
+static inline u32 find_block(u32 link, uintptr_t address) {
     while (link) {
         if (link == address) return link;
         link = *(u32 *)(link + 4);
@@ -387,10 +387,10 @@ static inline u32 find_block(u32 link, u32 address) {
 }
 
 long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line) {
-    u32 arg0 = (u32)ptr;
+    uintptr_t arg0 = (uintptr_t)ptr;
     u32 v0;
     u32 v7, v11, v14, v16, v13, v15, v20, v21, v23, v24, v28, v29, v30, v31;
-    u32 v19, v17, v9, v18, v25, v26, v12, v8, v27, v22, v10;
+    uintptr_t v19, v17, v9, v18, v25, v26, v12, v8, v27, v22, v10;
     v0 = CurrHeap;
     fn_8000951C(0);
     v7 = v0 * 12;

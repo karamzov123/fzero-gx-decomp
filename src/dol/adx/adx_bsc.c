@@ -221,11 +221,11 @@ const s16 lbl_800900D0[1024] = {
 
 AdxBasicDecoderExt lbl_8017A29C[16];
 
-extern u32 ADXB_ExecOneWav(u32);
-extern u32 ADXB_ExecOneAhx(u32);
-extern u32 ADXB_ExecOneAiff(u32);
-extern u32 ADXB_ExecOneAu(u32);
-extern u32 ADXB_ExecOneSpsd(u32);
+extern u32 ADXB_ExecOneWav(uintptr_t);
+extern u32 ADXB_ExecOneAhx(uintptr_t);
+extern u32 ADXB_ExecOneAiff(uintptr_t);
+extern u32 ADXB_ExecOneAu(uintptr_t);
+extern u32 ADXB_ExecOneSpsd(uintptr_t);
 extern s32 ADXPD_GetStat(void *xpd);
 extern void ADXPD_EntrySte(void *xpd, const u16 *input, s32 blocks, s16 *left, s16 *right);
 extern void ADXPD_Start(void *xpd);
@@ -277,15 +277,15 @@ void ADXB_ExecHndl(AdxBasicDecoder *arg0) {
     if (v0 == 0) {
         ADXB_ExecOneAdx(arg0);
     } else if (v0 == 10) {
-        ADXB_ExecOneAhx((u32)arg0);
+        ADXB_ExecOneAhx((uintptr_t)arg0);
     } else if (v0 == 2) {
-        ADXB_ExecOneSpsd((u32)arg0);
+        ADXB_ExecOneSpsd((uintptr_t)arg0);
     } else if (v0 == 3) {
-        ADXB_ExecOneAiff((u32)arg0);
+        ADXB_ExecOneAiff((uintptr_t)arg0);
     } else if (v0 == 4) {
-        ADXB_ExecOneAu((u32)arg0);
+        ADXB_ExecOneAu((uintptr_t)arg0);
     } else if (v0 == 1) {
-        ADXB_ExecOneWav((u32)arg0);
+        ADXB_ExecOneWav((uintptr_t)arg0);
     }
 }
 

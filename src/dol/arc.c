@@ -136,7 +136,7 @@ s32 ARCConvertPathToEntrynum(ARCHandle *arg0, u8 *p) {
             return i;
         }
         idx = i;
-        p = (u8 *)(len + (u32)p);
+        p = (u8 *)(len + (uintptr_t)p);
         p = p + 1;
     }
 }

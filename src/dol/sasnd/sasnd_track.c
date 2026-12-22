@@ -235,7 +235,7 @@ s16 fn_80060950(SndRegion *info, u8 value, u8 index, f32 *out_db, s16 *out_level
     n = (range->slope * (value - low)) >> 8;
     sample = lbl_801A6C80->chan[lbl_80192D68[index].bank].bank;
     /* sample->unk_84 + sample->levelOffset, spelled as integers: retail adds the offset first (add r4,r3,r4) */
-    p = (u8 *)(sample->levelOffset + (u32)sample + 0x84);
+    p = (u8 *)(sample->levelOffset + (uintptr_t)sample + 0x84);
     n += range->val;
     for (i = 0; i < n; i++) {
         p++;
@@ -300,7 +300,7 @@ void fn_80060BDC(u32 arg0) {
 
 static inline SndWave *GetBankWave(u8 track, u16 sample) {
     SndBank *bank = lbl_801A6C80->chan[lbl_80192D68[track].bank].bank;
-    SndWave *w = (SndWave *)(bank->waveOffset + (u32)bank + 4);
+    SndWave *w = (SndWave *)(bank->waveOffset + (uintptr_t)bank + 4);
     u32 i;
 
     for (i = 0; i < sample - 0x100; i++) {

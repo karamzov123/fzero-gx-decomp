@@ -608,9 +608,9 @@ extern f32 fn_1_520F8(s32),fn_1_521B8(s32);
 extern f32 fn_1_521B8(s32 value);
 extern u32 fn_1_53830(u32, u32, void *, void *, f32);
 extern u32 fn_1_53B14(void *, f32, f32, f32, f32, f32);
-extern u32 fn_1_53C9C(void *, u32, f32, f32, f32, f32, f32);
+extern u32 fn_1_53C9C(void *, uintptr_t, f32, f32, f32, f32, f32);
 extern void *fn_1_7F49C(s16,void *,void *);
-extern s8 fn_1_8421C(u32,u32);
+extern s8 fn_1_8421C(uintptr_t,u32);
 extern void *fn_1_8472C(Sig_fn_1_8472C_Fn18472CObject *);
 extern void *fn_1_868C0(s8);
 extern u32 fn_1_86900(u32);
@@ -792,11 +792,11 @@ void fn_1_1420E0(void) {
 
 /* fzgx:begin fn_1_1421D8 */
 void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
-    u32 v8;
+    uintptr_t v8;
     Obj_1_bss_3C30 *p_lbl_1_bss_3C30;
     f32 v0;
     s32 v3;
-    u32 v2;
+    uintptr_t v2;
  s32 x = arg0;
  s32 y = arg1;
     f32 v4;
@@ -817,7 +817,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     fn_1_496FC((s32)arg0, (s32)arg1);
     fn_1_4AE0C("[");
     p_lbl_1_bss_3C30 = &lbl_1_bss_3C30;
-    v2 = (u32)lbl_1_data_2AA24[lbl_1_data_2B0D4[p_lbl_1_bss_3C30->unk_6]];
+    v2 = (uintptr_t)lbl_1_data_2AA24[lbl_1_data_2B0D4[p_lbl_1_bss_3C30->unk_6]];
     v3 = arg0;
     v3 += 23.0f;
     fn_1_4966C(2.0f, 0.0f);
@@ -831,7 +831,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     v3 += t15;
     v3 += 14;
     v7 = p_lbl_1_bss_3C30->unk_6 * 24;
-    v8 = (u32)lbl_1_data_2BD54[p_lbl_1_bss_3C30->unk_6][lbl_801A66B4];
+    v8 = (uintptr_t)lbl_1_data_2BD54[p_lbl_1_bss_3C30->unk_6][lbl_801A66B4];
     fn_1_494DC(42);
     v10 = 0.0f;
     fn_1_4966C(v10, v10);
@@ -966,7 +966,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   }
  } else fn_1_4A0D8(fn_1_7F49C(v5,0,loc_68));
  if(v2) {
-  t24=fn_1_8421C((u32)v2,0);
+  t24=fn_1_8421C((uintptr_t)v2,0);
   GXGetProjectionv((f32 *)&loc_2C);
   GXGetScissor(&loc_18,&loc_14,&loc_10,&loc_C);
   C_MTXOrtho((void *)&loc_D4,0.0f,480.0f,0.0f,640.0f,0.0f,90000.0f);
@@ -1356,7 +1356,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
         fn_1_4F734(&loc_94);
         draw_color(arg0 + 332, arg1 + 18, arg2, cur->unk_8, cur->unk_9, cur->unk_A, loc_24);
     }
-    e = (struct fn_1_143780_entry *)((u32)obj + 0x1d8);
+    e = (struct fn_1_143780_entry *)((uintptr_t)obj + 0x1d8);
     draw_color(arg0 + 332, arg1 + 179, arg2, e->unk_8, e->unk_9, e->unk_A, loc_2C);
     loc_94 = lbl_1_rodata_26F8;
     loc_94.image = 18;
@@ -2833,7 +2833,7 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
 #endif
                 }
             } else {
-                fn_1_53C9C(0, (u32)loc_A8, (arg1->unk_68 + 290), (arg1->unk_64 + 46), 0.01f, 20.0f,
+                fn_1_53C9C(0, (uintptr_t)loc_A8, (arg1->unk_68 + 290), (arg1->unk_64 + 46), 0.01f, 20.0f,
                            (9.0f + 7.0f * MIN(1.0f, (arg1->unk_78 - 40.0f) / 5.0f)) / 24.0f);
             }
 #else

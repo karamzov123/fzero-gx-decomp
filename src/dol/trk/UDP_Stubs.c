@@ -58,10 +58,10 @@ typedef struct FILE {
 
 u8 lbl_801A5650[8];
 extern s32 GetTRKConnected();
-extern u8 TRKPositionFile(u32 arg0, u32 arg1, u32 arg2, u8 arg3);
+extern u8 TRKPositionFile(u32 arg0, u32 arg1, uintptr_t arg2, u8 arg3);
 extern u32 TRKCloseFile(u32, u32);
-extern u32 TRKOpenFile(u32, u32, u32, u32);
-extern u32 TRKAccessFile(u32, u32, u32 *, u32);
+extern u32 TRKOpenFile(u32, uintptr_t, u32, uintptr_t);
+extern u32 TRKAccessFile(u32, u32, u32 *, uintptr_t);
 #pragma dont_inline on
 u8 GetUseSerialIO(void) {
     return lbl_801A5650[0];
@@ -89,7 +89,7 @@ int __position_file(u32 arg0, u32 *arg1, int arg2, void (*idle)(void)) {
         mode = 2;
     }
 
-    value = TRKPositionFile(0xD4, arg0, (u32)arg1, mode);
+    value = TRKPositionFile(0xD4, arg0, (uintptr_t)arg1, mode);
     switch (value) {
     case 0:
         return 0;
@@ -181,7 +181,7 @@ s32 __open_file(const char *arg0, FileMode *arg1, FILE *arg2) {
             v5 |= 8;
         }
         v0 = 210;
-        t1 = TRKOpenFile(v0, (u32)arg0, v5, (u32)arg2);
+        t1 = TRKOpenFile(v0, (uintptr_t)arg0, v5, (uintptr_t)arg2);
         v0 = t1;
         v7 = (v0 & 0xFF);
         switch (v7) {
@@ -207,7 +207,7 @@ int __write_file(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
         return 1;
     }
     v0 = *arg2;
-    v1 = TRKAccessFile(0xd0, arg0, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd0, arg0, &v0, (uintptr_t)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:
@@ -227,7 +227,7 @@ int __read_file(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
         return 1;
     }
     v0 = *arg2;
-    v1 = TRKAccessFile(0xd1, arg0, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd1, arg0, &v0, (uintptr_t)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:
@@ -250,7 +250,7 @@ s32 __TRK_write_console(void *arg0, void *arg1, u32 *arg2) {
         return 1;
     }
     v0 = *arg2;
-    v1 = TRKAccessFile(0xd0, 1, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd0, 1, &v0, (uintptr_t)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:
@@ -278,7 +278,7 @@ int __read_console(u32 arg0, u8 *arg1, size_t *arg2, void (*idle)(void)) {
         return 1;
     }
     v0 = *arg2;
-    v1 = TRKAccessFile(0xd1, 0, &v0, (u32)arg1);
+    v1 = TRKAccessFile(0xd1, 0, &v0, (uintptr_t)arg1);
     *arg2 = v0;
     switch ((v1 & 0xff)) {
     case 0:

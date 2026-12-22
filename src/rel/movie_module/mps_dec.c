@@ -35,7 +35,7 @@ struct fn_12_5810_Arg0 {
     u32 unk_1C;
 };
 extern s32 MPS_ClassifyStartCode(const u8 *data);
-extern s32 mps_check_handle_invalid(u32 arg0);
+extern intptr_t mps_check_handle_invalid(uintptr_t arg0);
 extern int mps_set_error(int, int);
 extern void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
@@ -46,7 +46,7 @@ extern void mps_parse_packet_header();
 
 #undef READ_BITS
 #define READ_BITS(n, dst) \
-    if ((s32)v5 >= 32 - (n)) { \
+    if ((intptr_t)v5 >= 32 - (n)) { \
         v5 -= 32 - (n); \
         if (v5 != 0) { \
             v10 |= v7 >> ((n) - v5); \
@@ -66,7 +66,7 @@ extern void mps_parse_packet_header();
 #undef SKIP_BITS
 #define SKIP_BITS(n) \
     v5 += (n); \
-    if ((s32)v5 >= 32) { \
+    if ((intptr_t)v5 >= 32) { \
         v5 -= 32; \
         v10 = v7 << v5; \
         v7 = *(u32 *)v8; \
@@ -76,7 +76,7 @@ extern void mps_parse_packet_header();
     }
 #define PEEK_BITS(n, dst) \
     (dst) = v10 >> (32 - (n)); \
-    if ((s32)v5 > 32 - (n)) { \
+    if ((intptr_t)v5 > 32 - (n)) { \
         (dst) |= v7 >> (64 - (n) - v5); \
     }
 
@@ -95,10 +95,10 @@ u32 arg7;
     u32 v2;
     u32 v3;
     u32 v4;
-    s32 v5;
+    intptr_t v5;
     u32 v10;
     u32 v7;
-    u32 v8;
+    uintptr_t v8;
     u32 v6;
     u32 v12;
     u32 v11;
@@ -116,12 +116,12 @@ u32 arg7;
     u32 v23;
     u32 v24;
     v0 = (u8 *)arg1 + 3;
-    v1 = (u32 *)((u32)v0 & ~3);
+    v1 = (u32 *)((uintptr_t)v0 & ~3);
     v2 = ((u32)v0 - (u32)v1) << 3;
     v10 = *v1;
     v5 = v2;
     v7 = v1[1];
-    v8 = (u32)(v1 + 2);
+    v8 = (uintptr_t)(v1 + 2);
     v10 <<= v5;
     READ_BITS(8, v6);
     arg0->unk_0 = v6;
@@ -275,10 +275,10 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     const u32 *words;
     const u8 *end;
     u32 *out;
-    u32 address;
+    uintptr_t address;
 
     out = (u32 *)output;
-    address = (u32)data + 4;
+    address = (uintptr_t)data + 4;
     words = (const u32 *)(address & ~3);
     bits = (address - (u32)words) * 8;
     current = *words++;
@@ -342,7 +342,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
 void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
 {
     const u8 *start = data + 4;
-    const u32 *p = (const u32 *)((u32)start & ~3);
+    const u32 *p = (const u32 *)((uintptr_t)start & ~3);
     int bits = ((u32)start - (u32)p) * 8;
     u32 word = *p++;
     u32 next = *p++;
@@ -390,7 +390,7 @@ int mps_decode_stream(MovieModule *movie, const u8 *data, int size, int *offset,
 
     *offset = 0;
     *flags = 0;
-    if (mps_check_handle_invalid( (u32)(MovieModule *)(movie))) {
+    if (mps_check_handle_invalid( (uintptr_t)(MovieModule *)(movie))) {
         return mps_set_error(0, 0xff020301);
     }
 

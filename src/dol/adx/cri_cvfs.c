@@ -516,15 +516,15 @@ typedef u32 (*fn_800547C8_Fn1)(u32);
 
 void cvFsStopTr(u32 arg0) {
     if (arg0 == 0) {
-        if (((u32)cvfs_errfn) != 0) {
-            ((fn_800547C8_Fn0)((u32)cvfs_errfn))(((u32)cvfs_errobj), (u32)stop_bad_handle, 0);
+        if (((uintptr_t)cvfs_errfn) != 0) {
+            ((fn_800547C8_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)stop_bad_handle, 0);
         }
     } else {
         if (*(u32 *)((u8 *)*(u32 *)(arg0) + 40) != 0) {
             ((fn_800547C8_Fn1)*(u32 *)((u8 *)*(u32 *)(arg0) + 40))(*(u32 *)(arg0 + 4));
         } else {
-            if (((u32)cvfs_errfn) != 0) {
-                ((fn_800547C8_Fn0)((u32)cvfs_errfn))(((u32)cvfs_errobj), (u32)stop_bad_interface, 0);
+            if (((uintptr_t)cvfs_errfn) != 0) {
+                ((fn_800547C8_Fn0)cvfs_errfn)(((u32)cvfs_errobj), (u32)stop_bad_interface, 0);
             }
         }
     }
@@ -565,21 +565,21 @@ typedef u32 (*fn_800549F0_Fn0)(u32, u32, u32);
 typedef u32 (*fn_800549F0_Fn1)(u32);
 typedef u32 (*fn_800549F0_Fn2)(u32, u32, u32);
 s32 cvFsTell(u32 arg0, u32 arg1, u32 arg2) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
+    uintptr_t v0;
+    uintptr_t v1;
+    uintptr_t v2;
+    uintptr_t v3;
     u32 t0, t1, t2;
     v0 = arg0;
     if (arg0 == 0) {
     v1 = arg1;
     v2 = arg2;
-    if (((u32)cvfs_errfn) != 0) {
-    v2 = (u32)&lbl_80187434;
-    v1 = (u32)tell_bad_handle;
+    if (((uintptr_t)cvfs_errfn) != 0) {
+    v2 = (uintptr_t)&lbl_80187434;
+    v1 = (uintptr_t)tell_bad_handle;
     v0 = *(u32 *)(v2);
     v2 = 0;
-    t0 = ((fn_800549F0_Fn0)((u32)cvfs_errfn))(v0, v1, v2);
+    t0 = ((fn_800549F0_Fn0)cvfs_errfn)(v0, v1, v2);
     v0 = t0;
     }
     v0 = 0;
@@ -593,9 +593,9 @@ s32 cvFsTell(u32 arg0, u32 arg1, u32 arg2) {
     v3 = v0;
     } else {
     v3 = 0;
-    if (((u32)cvfs_errfn) != 0) {
-    v0 = ((u32)cvfs_errobj);
-    t2 = ((fn_800549F0_Fn2)((u32)cvfs_errfn))(v0, (u32)tell_bad_interface, 0);
+    if (((uintptr_t)cvfs_errfn) != 0) {
+    v0 = ((uintptr_t)cvfs_errobj);
+    t2 = ((fn_800549F0_Fn2)cvfs_errfn)(v0, (u32)tell_bad_interface, 0);
     v0 = t2;
     }
     }
@@ -611,8 +611,8 @@ void cvFsClose(void *arg0) {
     s32 (*temp_r12)(s32);
 
     if (arg0 == NULL) {
-        if (((u32)cvfs_errfn) != 0) {
-            ((s32 (*)(u32, u32 *, s32))(((u32)cvfs_errfn)))(((u32)cvfs_errobj), (u32 *)close_bad_handle, 0);
+        if (((uintptr_t)cvfs_errfn) != 0) {
+            ((s32 (*)(u32, u32 *, s32))(cvfs_errfn))(((u32)cvfs_errobj), (u32 *)close_bad_handle, 0);
         }
     } else {
         temp_r12 = (s32 (*)(s32))(*(s32 (**)(s32))((u8 *)((*(void **)((u8 *)(arg0)))) + 20));
@@ -622,8 +622,8 @@ void cvFsClose(void *arg0) {
             (*(void **)((u8 *)(arg0))) = NULL;
             return;
         }
-        if (((u32)cvfs_errfn) != 0) {
-            ((s32 (*)(u32, u32 *, s32))(((u32)cvfs_errfn)))(((u32)cvfs_errobj), (u32 *)close_bad_interface, 0);
+        if (((uintptr_t)cvfs_errfn) != 0) {
+            ((s32 (*)(u32, u32 *, s32))(cvfs_errfn))(((u32)cvfs_errobj), (u32 *)close_bad_interface, 0);
         }
     }
 }

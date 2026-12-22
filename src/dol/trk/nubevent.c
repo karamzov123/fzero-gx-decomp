@@ -49,7 +49,7 @@ typedef struct TRKEventQueue {
 
 TRKEventQueue lbl_801A36B8 __attribute__((aligned(8)));
 
-extern u32 TRKReleaseBuffer(u32);
+extern uintptr_t TRKReleaseBuffer(u32);
 DSError TRKInitializeMutex(void *);
 DSError TRKAcquireMutex(void *);
 DSError TRKReleaseMutex(void *);

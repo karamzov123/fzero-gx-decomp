@@ -585,8 +585,8 @@ AhxDecoder *fn_800517C0(AhxDecoder *obj, u32 size) {
         return 0;
     }
 
-    entry->samples = (f32 *)(((u32)entry + 0x23) & ~31);
-    if ((u32)entry->samples & 0x1f) {
+    entry->samples = (f32 *)(((uintptr_t)entry + 0x23) & ~31);
+    if ((uintptr_t)entry->samples & 0x1f) {
         for (;;) {
         }
     }

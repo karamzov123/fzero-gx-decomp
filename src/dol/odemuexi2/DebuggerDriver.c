@@ -98,10 +98,10 @@ int DBWrite(const void *src, int size) {
 }
 
 u8 lbl_801A6E3C;
-u32 lbl_801A6E38;
+uintptr_t lbl_801A6E38;
 s32 lbl_801A6E34;
 u32 lbl_801A6E30;
-u32 lbl_801A6E2C;
+uintptr_t lbl_801A6E2C;
 u32 lbl_801A6E28 __attribute__((aligned(8)));
 
 BOOL DBGRead(u32 count, u32 *buffer, s32 size);
@@ -150,7 +150,7 @@ u32 DBQueryData(void) {
 }
 
 extern u32 __OSMaskInterrupts(u32);
-extern u32 __OSSetInterruptHandler(u32, u32);
+extern u32 __OSSetInterruptHandler(u32, uintptr_t);
 extern u32 __OSUnmaskInterrupts(u32);
 void DBGHandler(s32 arg0, void *arg1);
 void MWCallback(void);
@@ -158,8 +158,8 @@ void MWCallback(void);
 u32 DBInitInterrupts(void) {
     __OSMaskInterrupts((0x20000 + -32768));
     __OSMaskInterrupts(64);
-    lbl_801A6E2C = (u32)MWCallback;
-    __OSSetInterruptHandler(25, (u32)DBGHandler);
+    lbl_801A6E2C = (uintptr_t)MWCallback;
+    __OSSetInterruptHandler(25, (uintptr_t)DBGHandler);
     return __OSUnmaskInterrupts(64);
 }
 
@@ -167,7 +167,7 @@ u32 DBInitInterrupts(void) {
 
 void DBInitComm(u32 *arg0, u32 arg1) {
     BOOL enabled = OSDisableInterrupts();
-    lbl_801A6E38 = (u32)&lbl_801A6E3C;
+    lbl_801A6E38 = (uintptr_t)&lbl_801A6E3C;
     *arg0 = lbl_801A6E38;
     lbl_801A6E28 = arg1;
     __OSMaskInterrupts(0x18000);

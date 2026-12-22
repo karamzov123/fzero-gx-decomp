@@ -102,7 +102,7 @@ s32 MPV_CheckEmptyMacroblocks(const u8 *data, s32 length, s32 macroblock_count) 
     const u8 *cursor;
     const u32 *words;
 
-    words = (const u32 *)((u32)data & ~3);
+    words = (const u32 *)((uintptr_t)data & ~3);
     bit_offset = (data - (const u8 *)words) * 8;
     bits = *words++;
     bits <<= bit_offset;

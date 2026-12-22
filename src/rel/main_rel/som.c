@@ -482,11 +482,11 @@ u8 som_read_byte_sync(void *arg0, u8 *arg1) {
     return result;
 }
 
-extern u32 fn_1_45964(void *a, void *buf, s32 n, u32 off, void (*cb)(u32));
+extern uintptr_t fn_1_45964(void *a, void *buf, s32 n, u32 off, void (*cb)(u32));
 extern void som_dma_callback(u32 request);
 
 static inline void som_start_read(SomRing *s, void *file, void **buffers, int n) {
-    u32 queued;
+    uintptr_t queued;
     DCInvalidateRange(buffers[s->b23b8], lbl_1_data_5184);
     s->read_status = SOM_READ_PENDING;
     queued = fn_1_45964(file, buffers[s->b23b8], n, s->w232c, som_dma_callback);

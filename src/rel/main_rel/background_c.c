@@ -173,7 +173,7 @@ void peek_z_remove_node(Obj_1_bss_6EA80_Target *node) {
     u32 *link;
 
     link = (u32 *)&lbl_1_bss_6EA80;
-    while (*link != 0 && *link != (u32)node) {
+    while (*link != 0 && *link != (uintptr_t)node) {
         link = (u32 *)*link;
     }
     if (*link == 0) {

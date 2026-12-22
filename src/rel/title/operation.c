@@ -141,7 +141,7 @@ extern void fn_1_F47A0(u32);
 extern void CalcSingleLight(void *);
 extern void camera_init(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void fn_80006E10(u32);
+extern void fn_80006E10(uintptr_t);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
@@ -526,10 +526,10 @@ void fn_8_663C(void *arg0) {
     parts0.indices[0] = 7;
     parts0.indices[1] = 27;
     parts0.indices[2] = 59;
-    fn_80006E10((u32)"vehicle_parts/");
+    fn_80006E10((uintptr_t)"vehicle_parts/");
     fn_1_14D728(&parts1, lbl_8_bss_2B8);
     fn_1_14D728(&parts0, lbl_8_bss_2BC);
-    fn_80006E10((u32)"..");
+    fn_80006E10((uintptr_t)"..");
     OSSetCurrentHeap(t2);
 }
 
@@ -1567,9 +1567,9 @@ void fn_8_988C(void) {
     u8 res[0x5c];
     u8 buf[0xfc];
     s32 i;
-    u32 base;
+    uintptr_t base;
     s32 j;
-    u32 dest;
+    uintptr_t dest;
 
     fn_1_A8F78();
     fn_1_4BB0();
@@ -1601,7 +1601,7 @@ void fn_8_988C(void) {
             }
             fn_1_458A0(res, lbl_8_bss_2B0, (fn_1_45B2C(res) + 31) & ~31, 0);
             fn_1_45850(res);
-            base = (u32)lbl_8_bss_2B0;
+            base = (uintptr_t)lbl_8_bss_2B0;
             fn_80008BA8(machine_data[0], (void *)base, 0x5a0);
             fn_80008BA8(data_42C[0], (void *)(base + 0x5a0), 0x1fc);
             dest = base + 0x79c;

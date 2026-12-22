@@ -7,9 +7,9 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
 
-extern s32 fn_1_3F8C(const char *, void *, u32, u32);
+extern s32 fn_1_3F8C(const char *, void *, uintptr_t, u32);
 extern void fn_1_426C(u32);
-extern u32 fn_1_435C(u32);
+extern u32 fn_1_435C(uintptr_t);
 extern void fn_1_AA6D8(s32, u8, void *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
@@ -79,8 +79,8 @@ void *s_cm_save_ptr;
 void *s_cm_load_ptr;
 void **s_cm_list_ptr;
 void *s_cm_work_buf;
-u32 s_cm_main_group;
-u32 s_cm_disp_group;
+uintptr_t s_cm_main_group;
+uintptr_t s_cm_disp_group;
 u32 s_cm_main_task;
 u32 s_cm_disp_task;
 u32 lbl_1_bss_8CA6C;
@@ -90,7 +90,7 @@ MemcardEntry s_cm_entries[128];
 u8 lbl_1_bss_8E380;
 CustomMemcardAsync lbl_1_bss_8E384;
 
-void fn_1_130EE8(u32 arg0, u32 arg1) {
+void fn_1_130EE8(uintptr_t arg0, uintptr_t arg1) {
     lbl_1_bss_8CA40 = -1;
     lbl_1_bss_8CA44 = -1;
     s_cm_slot = -1;

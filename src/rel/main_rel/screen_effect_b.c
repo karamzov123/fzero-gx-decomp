@@ -226,11 +226,11 @@ extern void fn_80071718(void *);
 extern void fn_800711A8(void *);
 extern void stcoli_unload(void);
 extern void fn_1_FA84(void);
-extern s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
+extern intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
 extern void stcoli_preload(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
-extern void fn_1_12620(s32 arg0);
-extern s32 fn_1_46DC4(s32 value);
+extern void fn_1_12620(intptr_t arg0);
+extern s32 fn_1_46DC4(intptr_t value);
 extern s16 fn_1_6B48(s32 index);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
@@ -239,7 +239,7 @@ extern void fn_1_7AA50(f32 time);
 extern void fn_1_7A9B8(void);
 extern void fn_1_862D4(int index, Vec3 *out);
 extern u32 fn_1_56018(s32 enable);
-extern s32 fn_1_7A648(void *arg0);
+extern intptr_t fn_1_7A648(void *arg0);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_1_556F8(Sig_fn_1_556F8_Fn1_556F8Object *);
@@ -541,7 +541,7 @@ void StageDisp(void) {
     Sig_fn_1_79C88_EffectManager **v10;
     StageDispInst *v18;
     Obj_1_data_2A7E0 *v2;
-    u32 v14;
+    uintptr_t v14;
     f32 v6,v16,v20;
     if(lbl_1_data_1DFA4.unk_8 != -1) {
         v0=&lbl_1_bss_3BE0;
@@ -592,7 +592,7 @@ void StageDisp(void) {
                     v6=v18->scale.x>v18->scale.y?v18->scale.x:v18->scale.y;
                     v20=v18->scale.z>v6?v18->scale.z:v6;
                     fn_1_55FC4(v20);
-                    {u32 v8=fn_1_79C88(v18->effect, 0, 0, v20);
+                    {uintptr_t v8=fn_1_79C88(v18->effect, 0, 0, v20);
                     if(v8) fn_1_5575C((Sig_fn_1_5575C_Fn1_5575CObject *)v8);}
                     v11++; v18++;
                 }
@@ -965,7 +965,7 @@ typedef struct {
 
 
 static inline f32 fn_1_79C88_operand(f32 left, f32 right) { return left * right; }
-s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
+intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
     EffectData *data;
     f32 *rodata = (((f32 *)&lbl_1_rodata_3278));
     EffectNode *node;
@@ -1032,7 +1032,7 @@ s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
         if (out != 0) {
             *out = node->type;
         }
-        return (s32)node->resource;
+        return (intptr_t)node->resource;
     }
     if (out != 0) {
         *out = 0;
@@ -1333,7 +1333,7 @@ return ((void *)0) ;
 
 
 
-s32 fn_1_7A648(void *arg0) {
+intptr_t fn_1_7A648(void *arg0) {
     return fn_1_79C88((EffectManager *)arg0, 0, 0, 1.0f);
 }
 
@@ -1744,7 +1744,7 @@ void fn_1_7B084(void *object, int value) {
         stcoli_preload(object, 1);
     }
     fn_1_46EA8(value);
-    fn_1_12620((s32)object);
+    fn_1_12620((intptr_t)object);
     sprintf(text_a, "enemy_line/line%02d.bin", object);
     fn_1_465D0(text_a, 1);
     fn_1_46EA8(0);
@@ -1758,9 +1758,9 @@ void fn_1_7B184(void *arg) {
     sprintf(buf_28, "%sst%02d.gma.lz", "stage/", arg);
     sprintf(buf_08, "stage/COLI_COURSE%02d.lz", arg);
 
-    fn_1_46DC4((u32)buf_48);
-    fn_1_46DC4((u32)buf_28);
-    fn_1_46DC4((u32)buf_08);
+    fn_1_46DC4((uintptr_t)buf_48);
+    fn_1_46DC4((uintptr_t)buf_28);
+    fn_1_46DC4((uintptr_t)buf_08);
 }
 
 

@@ -15,8 +15,8 @@ static void InitDefaultHeap(void) {
     arenaHi = OSGetArenaHi();
     arenaLo = OSInitAlloc(arenaLo, arenaHi, 1);
     OSSetArenaLo(arenaLo);
-    arenaLo = (void *)(((u32)arenaLo + 0x1F) & ~0x1F);
-    arenaHi = (void *)((u32)arenaHi & ~0x1F);
+    arenaLo = (void *)(((uintptr_t)arenaLo + 0x1F) & ~0x1F);
+    arenaHi = (void *)((uintptr_t)arenaHi & ~0x1F);
     OSSetCurrentHeap(OSCreateHeap(arenaLo, arenaHi));
     OSSetArenaLo(arenaLo = arenaHi);
 }

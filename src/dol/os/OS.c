@@ -134,9 +134,9 @@ extern u32 __DVDLongFileNameFlag;
 
 extern u32 __PADSpec;
 
-extern u32 BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
+extern uintptr_t BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
 
-extern u32 BOOT_REGION_END AT_ADDRESS(FZGX_ADDR_BOOT_REGION_END);
+extern uintptr_t BOOT_REGION_END AT_ADDRESS(FZGX_ADDR_BOOT_REGION_END);
 
 vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
@@ -268,13 +268,13 @@ void ClearArena(void) {
         memset(OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
         return;
     }
-    if ((u32)OSGetArenaLo() < (u32)__OSSavedRegionStart) {
-        if ((u32)OSGetArenaHi() <= (u32)__OSSavedRegionStart) {
+    if ((uintptr_t)OSGetArenaLo() < (uintptr_t)__OSSavedRegionStart) {
+        if ((uintptr_t)OSGetArenaHi() <= (uintptr_t)__OSSavedRegionStart) {
             memset((void *)OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
             return;
         }
         memset(OSGetArenaLo(), 0U, (u32)__OSSavedRegionStart - (u32)OSGetArenaLo());
-        if ((u32)OSGetArenaHi() > (u32)__OSSavedRegionEnd) {
+        if ((uintptr_t)OSGetArenaHi() > (uintptr_t)__OSSavedRegionEnd) {
             memset((void *)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
         }
     }
@@ -327,7 +327,7 @@ void OSInit(void) {
                                                                  : BootInfo_801A6748->arenaLo);
         if ((BootInfo_801A6748->arenaLo == ((void *)0)) && (BI2DebugFlag != 0) &&
             (*BI2DebugFlag < 2)) {
-            debugArenaLo = (char *)(((u32)_stack_addr + 0x1f) & ~0x1f);
+            debugArenaLo = (char *)(((uintptr_t)_stack_addr + 0x1f) & ~0x1f);
             OSSetArenaLo(debugArenaLo);
         }
         OSSetArenaHi((BootInfo_801A6748->arenaHi == ((void *)0)) ? __ArenaHi

@@ -155,10 +155,10 @@ extern void fn_1_50164(f32, f32, f32, f32, void *);
 extern void fn_1_50A90(void *, s32, s32, s32, s32);
 extern void fn_1_49514(GXColor *);
 extern char *fn_1_14EA74(s16, char *, s16);
-extern void fn_1_870BC(u32, u32, u32, u32, u32, f32);
+extern void fn_1_870BC(uintptr_t, u32, uintptr_t, u32, u32, f32);
 extern void fn_1_87238(void *, s32, f32);
 extern void fn_1_151BDC(void *);
-extern u32 fn_1_14E2DC(u32, u32, f32);
+extern u32 fn_1_14E2DC(uintptr_t, u32, f32);
 extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void fn_800737E4(void *, s32);
@@ -193,7 +193,7 @@ extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern s32 fn_1_1310E0(void);
 extern s32 fn_1_B7F08(void);
 extern u32 fn_3_12D4(void);
-extern void fn_1_130EE8(u32, u32);
+extern void fn_1_130EE8(uintptr_t, uintptr_t);
 extern void CustomMemcardMain(void);
 extern void fn_1_131004(void);
 extern void fn_1_131050(MachineRecord *, u32);
@@ -201,10 +201,10 @@ extern void fn_3_131C(s32, const char *);
 extern void fn_3_14C4(void *);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_FDFF4(void);
-extern u32 fn_1_435C(u32);
+extern u32 fn_1_435C(uintptr_t);
 extern void fn_1_426C(u32);
 extern void sound_bgm_play_new(void *, u32);
-extern s32 fn_1_3F8C(void *, void (*)(void), u32, u32);
+extern s32 fn_1_3F8C(void *, void (*)(void), uintptr_t, u32);
 extern s32 fn_1_80CC4(u32, u32, u32, void *);
 extern void *fn_1_7F254(void *, s32);
 extern s32 fn_1_F7BE4(s16);
@@ -958,7 +958,7 @@ void fn_3_E5D4(PasteCam *cam) {
     Car work __attribute__((aligned(32)));
 
     if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.car < 0x29) {
-        fn_1_870BC((u32)lbl_3_bss_7EDCC, 0, (u32)lbl_3_bss_7EDCC, 0, 1, 1.0f);
+        fn_1_870BC((uintptr_t)lbl_3_bss_7EDCC, 0, (uintptr_t)lbl_3_bss_7EDCC, 0, 1, 1.0f);
         if (fn_3_F948(lbl_3_bss_7EE40.emblems) && lbl_3_bss_7EDD8.unk_1C == 0) {
             fn_1_87238(lbl_3_bss_7EDCC, 0, 1.0f);
         }
@@ -969,7 +969,7 @@ void fn_3_E5D4(PasteCam *cam) {
         work.unk_3A4 = lbl_3_bss_7EDD0;
         work.unk_3BA = 0;
         fn_1_151BDC(&lbl_3_bss_7EE40);
-        fn_1_14E2DC((u32)lbl_3_bss_7EDC8, 0, 1.0f);
+        fn_1_14E2DC((uintptr_t)lbl_3_bss_7EDC8, 0, 1.0f);
     }
 }
 

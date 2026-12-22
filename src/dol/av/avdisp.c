@@ -499,7 +499,7 @@ u8 *fn_80078360(AvMaterial *material, AvTexture *textures, AvSkinList *skin, u8 
                     fn_80078344(material->skinnedList[i], material->skinnedSize[i]);
                 } else {
                     if (model->flags & 0x20) {
-                        material->skinnedList[i] = (void *)(((u32)model->skinnedEnd + 31) & ~0x1F);
+                        material->skinnedList[i] = (void *)(((uintptr_t)model->skinnedEnd + 31) & ~0x1F);
                         fn_800723B8(material->skinnedList[i], 0x80000);
                         GXResetWriteGatherPipe();
                     }
@@ -921,9 +921,9 @@ void fn_80078DA8(AvModelArchive *archive, AvModelFile *file, AvTextureList *text
             entry->model = 0;
             entry->name = lbl_801A6628;
         } else {
-            model = (AvModel *)(archive->models + (u32)entry->model);
+            model = (AvModel *)(archive->models + (uintptr_t)entry->model);
             entry->model = model;
-            entry->name = archive->names + (u32)entry->name;
+            entry->name = archive->names + (uintptr_t)entry->name;
             total += model->textureCount;
         }
     }

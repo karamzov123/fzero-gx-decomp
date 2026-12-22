@@ -578,15 +578,15 @@ struct fn_80026DB8_Arg0 {
 };
 
 u32 MIXReleaseChannel(struct fn_80026D70_Arg0 *arg0) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 0) = 0;
     return v0;
 }
 
 u32 MIXSetInput(struct fn_80026D90_Arg0 *arg0, u32 arg1) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 8) = arg1;
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x10000000);
     return v0;
@@ -602,8 +602,8 @@ struct fn_80026DD4_Arg0 {
 };
 
 u32 MIXAuxAPostFader(struct fn_80026DD4_Arg0 *arg0) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 4) = (lbl_80176160[arg0->unk_18].mode & ~0x1);
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x40000000);
     return v0;
@@ -615,8 +615,8 @@ struct fn_80026E04_Arg0 {
 };
 
 u32 MIXAuxAPreFader(struct fn_80026E04_Arg0 *arg0) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 4) = ((lbl_80176160[arg0->unk_18].mode | 0x40000000) | 1);
     return v0;
 }
@@ -627,8 +627,8 @@ struct fn_80026E2C_Arg0 {
 };
 
 u32 MIXSetAuxA(struct fn_80026E2C_Arg0 *arg0, u32 arg1) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 12) = arg1;
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x40000000);
     return v0;
@@ -646,8 +646,8 @@ struct fn_80026E84_Arg0 {
 };
 
 u32 MIXAuxBPreFader(struct fn_80026E84_Arg0 *arg0) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 4) = ((lbl_80176160[arg0->unk_18].mode | 0x40000000) | 2);
     return v0;
 }
@@ -658,9 +658,9 @@ struct fn_80026EAC_Arg0 {
 };
 
 u32 MIXSetAuxB(struct fn_80026EAC_Arg0 *arg0, u32 arg1) {
-    u32 v0;
+    uintptr_t v0;
     if (lbl_801A6B88 == 3) { return (u32)arg0; }
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 16) = arg1;
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x40000000);
     return v0;
@@ -682,8 +682,8 @@ struct fn_80026FB8_Arg0 {
 };
 
 void MIXSetPan(struct fn_80026EE0_Arg0 *arg0, s32 arg1) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     if (arg1 < 0) {
         arg1 = 0;
     } else if (arg1 > 127) {
@@ -695,9 +695,9 @@ void MIXSetPan(struct fn_80026EE0_Arg0 *arg0, s32 arg1) {
 }
 
 void MIXSetSPan(struct fn_80026F4C_Arg0 *arg0, s32 arg1) {
-    u32 v0;
+    uintptr_t v0;
 
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     if (arg1 < 0) {
         arg1 = 0;
     } else if (arg1 > 0x7f) {
@@ -709,8 +709,8 @@ void MIXSetSPan(struct fn_80026F4C_Arg0 *arg0, s32 arg1) {
 }
 
 u32 MIXSetFader(struct fn_80026FB8_Arg0 *arg0, u32 arg1) {
-    u32 v0;
-    v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
+    uintptr_t v0;
+    v0 = (uintptr_t)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 28) = arg1;
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x40000000);
     return v0;

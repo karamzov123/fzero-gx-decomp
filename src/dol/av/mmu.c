@@ -22,8 +22,8 @@ typedef struct PTE {
 
 void fn_80007664(PTE *pte, u32 ea, u32 pa);
 
-extern u32 fn_80007730(u32);
-extern u32 fn_800077E0(u32);
+extern uintptr_t fn_80007730(u32);
+extern uintptr_t fn_800077E0(uintptr_t);
 u16 lbl_801A6726;
 u16 lbl_801A6724;
 u32 lbl_801A6720;
@@ -32,7 +32,7 @@ u32 lbl_801A6718;
 u32 lbl_801A6714;
 u32 lbl_801A6710;
 extern u32 lbl_801A6CE0;
-extern u32 lbl_801A6CF8;
+extern uintptr_t lbl_801A6CF8;
 
 typedef struct Entry {
     u32 a : 1;
@@ -47,22 +47,22 @@ typedef struct Entry {
     u8 i : 2;
 } Entry;
 
-void fn_80007700(Entry *pte, u32 ea);
-u32 fn_80007654(u32 ea);
+void fn_80007700(Entry *pte, uintptr_t ea);
+u32 fn_80007654(uintptr_t ea);
 
 void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 
 static inline u8 *page_span(void *base) {
-    return (u8 *)((u32)base & 0xFFF) + 0xFFF;
+    return (u8 *)((uintptr_t)base & 0xFFF) + 0xFFF;
 }
 
 /* Original VM initialization routine: C arena/page-table setup wrapping SDR1/SR/DBAT asm. */
 void fn_800071B8(void) {
-    u32 arena;
+    uintptr_t arena;
     u32 i;
 
     lbl_801A6714 = 1;
-    arena = (u32)OSGetArenaHi();
+    arena = (uintptr_t)OSGetArenaHi();
     arena -= 0x40000;
     arena &= ~0x3FFFF;
     OSSetArenaHi((void *)arena);
@@ -205,7 +205,7 @@ void fn_800074C4(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
 
 void fn_800075AC(u32 arg0, u32 arg1, u32 arg2) {
     u8 flags;
-    u32 addr;
+    uintptr_t addr;
     u32 i;
     u32 n;
     Entry *entry;
@@ -217,7 +217,7 @@ void fn_800075AC(u32 arg0, u32 arg1, u32 arg2) {
     arg1 += (u32)offset;
     flags = arg2 ? 3 : 0;
     n = arg1 >> 12;
-    addr = (u32)base;
+    addr = (uintptr_t)base;
     for (i = 0; i < n; i++) {
         entry = (Entry *)fn_800077E0(addr);
         if (entry != 0) {
@@ -239,7 +239,7 @@ asm u32 fn_80007654(register u32 ea) {
     blr
 }
 #else
-u32 fn_80007654(u32 ea) { (void)ea; return 0; }
+u32 fn_80007654(uintptr_t ea) { (void)ea; return 0; }
 #endif
 
 /* Original VM PTE update routine: C bitfield updates wrapping TLB/cache invalidation asm. */
@@ -290,14 +290,14 @@ asm void fn_80007700(register Entry *pte, register u32 ea) {
     blr
 }
 #else
-void fn_80007700(Entry *pte, u32 ea) { (void)pte; (void)ea; }
+void fn_80007700(Entry *pte, uintptr_t ea) { (void)pte; (void)ea; }
 #endif
 
-extern u32 fn_800079C4(u32);
-extern u32 fn_80007A00(u32);
+extern u32 fn_800079C4(uintptr_t);
+extern u32 fn_80007A00(uintptr_t);
 extern u8 *fn_800079A0(u32);
 
-u32 fn_80007730(u32 arg0) {
+uintptr_t fn_80007730(u32 arg0) {
     u32 values[2];
     u32 i;
     u8 *p;
@@ -312,7 +312,7 @@ u32 fn_80007730(u32 arg0) {
         for (j = 0; j < 8; j++) {
             if (((p[0] >> 7) & 1) == 0) {
                 entry[j * 8 + 3] = (entry[j * 8 + 3] & ~0x40) | ((i << 6) & 0x40);
-                return (u32)(entry + j * 8);
+                return (uintptr_t)(entry + j * 8);
             }
             p += 8;
         }
@@ -321,7 +321,7 @@ u32 fn_80007730(u32 arg0) {
 }
 
 
-u32 fn_800077E0(u32 key) {
+uintptr_t fn_800077E0(uintptr_t key) {
     u32 tab[2];
     u32 h;
     u32 hi;
@@ -339,7 +339,7 @@ u32 fn_800077E0(u32 key) {
         p = base;
         for (j = 0; j < 8; j++) {
             if (((p[0] >> 7) & 1) && i == ((p[3] >> 6) & 1) && hi == (p[3] & 0x3F) && h == ((*(u32 *)p >> 7) & 0xFFFFFF)) {
-                return (u32)(base + j * 8);
+                return (uintptr_t)(base + j * 8);
             }
             p += 8;
         }
@@ -364,14 +364,14 @@ asm u8 *fn_800079A0(register u32 hash) {
 u8 *fn_800079A0(u32 hash) { (void)hash; return 0; }
 #endif
 
-u32 fn_800079C4(u32 arg0) {
+u32 fn_800079C4(uintptr_t arg0) {
     u32 t0;
     t0 = fn_80007654(arg0);
     return ((((arg0 >> 12) & 0xFFFF) ^ (t0 & 0x7FFFF)) << 6);
 }
 
 
-u32 fn_80007A00(u32 value) {
+u32 fn_80007A00(uintptr_t value) {
     s32 result;
 
     result = fn_80007654(value);

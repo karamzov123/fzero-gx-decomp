@@ -138,7 +138,7 @@ void MPVUMC_PredictBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 c
         stride = blk->stride;
         blk++;
         if (cbp >= 0) {
-            if (((u32)d & 0x1F) == 0) {
+            if (((uintptr_t)d & 0x1F) == 0) {
                 coef += 64;
                 for (j = 4; j != 0; j--) {
                     PPC_DCBZ(d, 0);
@@ -161,7 +161,7 @@ void MPVUMC_PredictBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 c
                     pred1 += 0x10;
                 }
             }
-        } else if (((u32)d & 0x1F) == 0) {
+        } else if (((uintptr_t)d & 0x1F) == 0) {
             for (j = 4; j != 0; j--) {
                 PPC_DCBZ(d, 0);
                 sfxmc_avg_add_row0(coef, pred0, pred1, d);
@@ -219,7 +219,7 @@ u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s3
         if (cbp >= 0) {
             next_coef = coef + 64;
             n = stride / 8;
-            if (((u32)d & 0x1F) == 0) {
+            if (((uintptr_t)d & 0x1F) == 0) {
                 PPC_DCBZ(d, 0);
                 f8 = ((f64 *)pred)[0];
                 f9 = ((f64 *)pred)[1];
@@ -276,7 +276,7 @@ u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s3
                 *(f64 *)(q2 + n * 8) = f11;
             }
             pred += 0x40;
-        } else if (((u32)d & 0x1F) == 0) {
+        } else if (((uintptr_t)d & 0x1F) == 0) {
             for (j = 4; j != 0; j--) {
                 PPC_DCBZ(d, 0);
                 sfxmc_add_row0(coef, pred, d);
@@ -432,7 +432,7 @@ void MPVUMC_CopyOutputBlock(u8 *src, MPVOutputBlocks *out, void *unused) {
         p = q->destination;
         stride = q->stride;
         q++;
-        if (((u32)p & 0x1F) == 0) {
+        if (((uintptr_t)p & 0x1F) == 0) {
             for (i = 2; i != 0; i--) {
                 PPC_DCBZ(p, 0);
                 psq3_row(src, p);

@@ -110,9 +110,9 @@ struct fn_8004E204_Arg0 {
     u32 unk_C;
 };
 
-s32 ADXPD_EntrySte(struct fn_8004E204_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    u32 v0;
-    v0 = (u32)arg0;
+intptr_t ADXPD_EntrySte(struct fn_8004E204_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    uintptr_t v0;
+    v0 = (uintptr_t)arg0;
     if ((s32)arg0->unk_C == 0) {
         *(u32 *)((u8 *)v0 + 20) = 2;
         *(u32 *)((u8 *)v0 + 24) = arg1;
@@ -163,7 +163,7 @@ struct fn_8004E278_Arg0 {
 };
 
 void ADXPD_Destroy(struct fn_8004E278_Arg0 *arg0) {
-    if ((u32)arg0 != 0) {
+    if ((uintptr_t)arg0 != 0) {
         arg0->unk_0 = 0;
         memset(arg0, 0, 60);
     }

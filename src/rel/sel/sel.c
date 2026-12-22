@@ -153,7 +153,7 @@ extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
-extern void fn_1_5124(u32, u32);
+extern void fn_1_5124(uintptr_t, uintptr_t);
 extern void game_b_load_extra_by_index(u32);
 extern void fn_1_48418(int);
 extern void fn_1_479F0(s16);
@@ -183,7 +183,7 @@ extern void fn_1_12C060(void *);
 extern void sound_stream_fade_update(void);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
-extern void fn_1_46DC4(s32);
+extern void fn_1_46DC4(intptr_t);
 extern void ADXT_SetOutVol(void *, u32);
 extern void ADXT_Stop(void *);
 extern void sound_scene_end(void);
@@ -301,8 +301,8 @@ SelCell lbl_10_bss_1C[6][19];
    (0x3C0, after the 0x390-byte grid). */
 MachineRecord lbl_10_bss_3C0[9] __attribute__((aligned(32)));
 SelCarEntry *lbl_10_bss_49380;
-u32 lbl_10_bss_49384;
-u32 lbl_10_bss_49388;
+uintptr_t lbl_10_bss_49384;
+uintptr_t lbl_10_bss_49388;
 s16 lbl_10_bss_4938C;
 s8 lbl_10_bss_4938E;
 u8 lbl_10_bss_4938F;
@@ -1041,7 +1041,7 @@ extern void fn_1_3F810(u8, u32);
 extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
 
-extern void fn_1_4A00(s32, u8, u32);
+extern void fn_1_4A00(s32, u8, uintptr_t);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
 extern void fn_1_12F1E8(s32);
@@ -1125,7 +1125,7 @@ extern void SelComDisp(void);
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
-extern void fn_1_12B120(u8 *, u32, u32, s32 *, void *, s32 *);
+extern void fn_1_12B120(u8 *, uintptr_t, uintptr_t, s32 *, void *, s32 *);
 extern void fn_1_7B084(void *, int);
 extern void fn_1_9A958(int, int);
 extern void fn_1_46EA8(u32);
@@ -1148,9 +1148,9 @@ extern s16 fn_1_12B3BC(void *, void *, void *, void *, void *, s32 *, s32);
 extern void fn_1_7B184(s32);
 extern void fn_1_9AA2C(s32);
 extern void fn_1_12E0B8(s16, s16, void *, void *, s32, const char * *, u32);
-extern void fn_800713E0(u32, u32);
+extern void fn_800713E0(uintptr_t, uintptr_t);
 extern void fn_1_8019C(u32);
-extern void fn_1_12B3F8(void *, u32, u32, void *, void *, void *);
+extern void fn_1_12B3F8(void *, uintptr_t, uintptr_t, void *, void *, void *);
 extern void fn_1_12C6BC(u32);
 extern void fn_10_1B658(void);
 #include "game/scene_models.h"
@@ -1168,7 +1168,7 @@ extern void fn_1_8F494(void *);
 extern void fn_80071718(void *);
 extern void fn_10_1B65C(void);
 extern void SelMagNameInputDisp(void);
-extern u32 name_entry_init(u32, u32, u32);
+extern u32 name_entry_init(uintptr_t, uintptr_t, u32);
 extern void name_entry_confirm_default(void);
 extern s32 name_entry_update(void);
 extern void name_entry_finish(void);
@@ -1190,7 +1190,7 @@ extern void fn_1_80270(void *, void *);
 extern void fn_1_80058(s8, u8 *);
 extern void fn_1_80C18(u8 *, u8 *, s8);
 extern void fn_1_14DB48(MachineRecord *, void *, u32);
-extern void fn_1_12A2D0(s32);
+extern void fn_1_12A2D0(intptr_t);
 extern void fn_1_12C5E4(void *);
 extern void fn_1_12A734(s32);
 extern void fn_1_14DBCC(void *);
@@ -1213,7 +1213,7 @@ extern void fn_1_7F58C(s16, char *, u8, s32);
 extern void fn_1_36A94(u8, MachineRecord *);
 u32 lbl_10_bss_55604;
 s16 lbl_10_bss_55608;
-extern void fn_1_130EE8(u32, u32);
+extern void fn_1_130EE8(uintptr_t, uintptr_t);
 extern s32 fn_1_1310E0(void);
 extern void fn_1_131084(u32, s32);
 fn_10_B2C8_Slot lbl_10_bss_5560C[4];
@@ -1294,9 +1294,9 @@ void _prolog(void) {
     }
     lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), lbl_10_data_57C, 0x2AC);
     light_init_buf(lbl_10_bss_0);
-    lbl_10_bss_49384 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
+    lbl_10_bss_49384 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AD);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49384, 0x80);
-    lbl_10_bss_49388 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
+    lbl_10_bss_49388 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, lbl_10_data_57C, 0x2AE);
     fn_1_3CF0((struct fn_1_3CF0_Mgr *)lbl_10_bss_49388, 0x80);
     fn_1_5124(lbl_10_bss_49384, lbl_10_bss_49388);
     game_b_load_extra_by_index(1);
@@ -1546,7 +1546,7 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_6400();
     fn_1_46BFC();
-    fn_1_46DC4((s32)"vehicle/vehicle_sel.arc.lz");
+    fn_1_46DC4((intptr_t)"vehicle/vehicle_sel.arc.lz");
 
     if (lbl_1_bss_960 != 1 || lbl_1_bss_962 != 0x10) {
         if (lbl_1_bss_6EAD0 != 0) {
@@ -2872,7 +2872,7 @@ void fn_10_3DE0(u8 index, MachineRecord *entries, s16 slot) {
         } else {
             entry->entrant.car = value;
             *(CopyData *)object =
-                *(CopyData *)((u8 *)((u32)lbl_10_bss_49380) + value * 0x440);
+                *(CopyData *)((u8 *)lbl_10_bss_49380 + value * 0x440);
         }
 
         object->slot3ba = slot;
@@ -4244,15 +4244,15 @@ void fn_10_7130(void) {
         off = value * 0x440;
         if ((lbl_10_data_45A) !=
             (s16)((lbl_10_data_45A) +
-                  *(s16 *)((u8 *)((u32)lbl_10_bss_49380) + off + 0x3b8) % 4)) {
+                  *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) % 4)) {
             fn_800713E0(
-                *(u32 *)((u8 *)((u32)lbl_10_bss_49380) + off +
+                *(u32 *)((u8 *)lbl_10_bss_49380 + off +
                          (lbl_10_data_454) * 0xc + 0x338),
-                *(u32 *)((u8 *)((u32)lbl_10_bss_49380) + off +
+                *(u32 *)((u8 *)lbl_10_bss_49380 + off +
                          lbl_10_data_45A % 4 * 4 + 0x37c));
             fn_1_8019C(*(u32 *)((u8 *)(lbl_10_bss_49380) + off +
                                 (lbl_10_data_454) * 0xc + 0x338));
-            *(s16 *)((u8 *)((u32)lbl_10_bss_49380) + off + 0x3b8) =
+            *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) =
                 lbl_10_data_45A;
         }
     }
@@ -6610,9 +6610,9 @@ void fn_10_C298(RaceSelect *self, int index) {
 
 /* fzgx:begin fn_10_C2BC */
 void fn_10_C2BC(void) {
-    u32 value;
+    uintptr_t value;
 
-    value = ((u32)fn_1_4630(__OSCurrHeap, 0x20700, lbl_10_data_57C, SEL_LATE_LINE(0x1766)));
+    value = ((uintptr_t)fn_1_4630(__OSCurrHeap, 0x20700, lbl_10_data_57C, SEL_LATE_LINE(0x1766)));
     (*(u32 (*)[2])&lbl_10_bss_5565C)[0] = value;
     fn_1_130EE8(lbl_10_bss_49384, lbl_10_bss_49388);
     lbl_10_bss_14 = (-1);

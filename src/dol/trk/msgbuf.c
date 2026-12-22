@@ -35,7 +35,7 @@ TRKBuffer lbl_801A36E8[3] __attribute__((aligned(8)));
 const char lbl_800956A0[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
 extern u32 MWTRACE(u32, ...);
-extern u32 TRKWriteUARTN(u32, u32);
+extern u32 TRKWriteUARTN(uintptr_t, u32);
 extern u32 TRKReleaseMutex(void *);
 extern u32 TRKAcquireMutex(void *);
 extern void usr_puts_serial(const char *);
@@ -266,28 +266,28 @@ s32 TRKSetBufferPosition(TRKBuffer *arg0, u32 arg1) {
     return v0;
 }
 
-u32 TRKResetBuffer(TRKBuffer *arg0, u32 arg1) {
+uintptr_t TRKResetBuffer(TRKBuffer *arg0, u32 arg1) {
     arg0->length = 0;
     arg0->position = 0;
     if ((s32)arg1 == 0) {
-        return (u32)TRK_memset(arg0->data, 0, sizeof(arg0->data));
+        return (uintptr_t)TRK_memset(arg0->data, 0, sizeof(arg0->data));
     }
-    return (u32)arg0;
+    return (uintptr_t)arg0;
 }
 
-u32 TRKReleaseBuffer(u32 arg0) {
-    u32 v0;
+uintptr_t TRKReleaseBuffer(u32 arg0) {
+    uintptr_t v0;
     s32 v1;
     u32 t0, t1;
     v0 = arg0;
     if ((s32)arg0 != -1) {
-        if ((s32)v0 >= 0) {
-            if ((s32)v0 < 3) {
+        if ((intptr_t)v0 >= 0) {
+            if ((intptr_t)v0 < 3) {
                 v1 = (v0 * 2192);
-                v0 = (u32)((u8 *)&lbl_801A36E8 + v1);
+                v0 = (uintptr_t)((u8 *)&lbl_801A36E8 + v1);
                 t0 = TRKAcquireMutex((void *)v0);
                 v0 = t0;
-                v0 = (u32)((u8 *)&lbl_801A36E8 + v1);
+                v0 = (uintptr_t)((u8 *)&lbl_801A36E8 + v1);
                 *(u32 *)((u8 *)((u8 *)&lbl_801A36E8 + v1) + 4) = 0;
                 t1 = TRKReleaseMutex((void *)v0);
                 v0 = t1;
@@ -297,12 +297,12 @@ u32 TRKReleaseBuffer(u32 arg0) {
     return v0;
 }
 
-u32 TRKGetBuffer(s32 arg0) {
-    u32 v0;
+uintptr_t TRKGetBuffer(s32 arg0) {
+    uintptr_t v0;
 
     v0 = 0;
     if (arg0 >= 0 && arg0 < 3) {
-        v0 = (u32)((u8 *)&lbl_801A36E8 + arg0 * 0x890);
+        v0 = (uintptr_t)((u8 *)&lbl_801A36E8 + arg0 * 0x890);
     }
     return v0;
 }

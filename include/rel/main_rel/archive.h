@@ -20,7 +20,7 @@ typedef struct {
 extern ArchiveTable lbl_1_bss_897AC;
 
 
-extern u32 lbl_1_bss_897A0;
+extern uintptr_t lbl_1_bss_897A0;
 extern u8 lbl_1_bss_8B2C0[0x20];
 extern u32 lbl_1_data_40600;
 

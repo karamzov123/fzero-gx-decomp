@@ -154,7 +154,7 @@ typedef struct {
 extern Obj_10_bss_55670 lbl_10_bss_55670;
 
 // lbl_10_bss_49384: .bss size 0x4, 2 refs from sel.c
-extern u32 lbl_10_bss_49384;
+extern uintptr_t lbl_10_bss_49384;
 
 extern u16 lbl_10_bss_51752;
 
@@ -854,7 +854,7 @@ extern void fn_1_8D1C8(void *, void *, void *);
 extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, u32);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern u32 fn_1_53C9C(u32, u32, f32, f32, f32, f32, f32);
+extern u32 fn_1_53C9C(u32, uintptr_t, f32, f32, f32, f32, f32);
 extern void fn_10_1C2D8(struct Arg0 *arg0);
 extern s16 fn_1_12F028(s16 value);
 extern void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag);
@@ -930,7 +930,7 @@ extern void fn_80073A58(s32, void *, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;
-extern void fn_1_14E2DC(u32, s16, f32);
+extern void fn_1_14E2DC(uintptr_t, s16, f32);
 extern u8 lbl_10_bss_4EEC0[10368];
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -3613,16 +3613,16 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                             for (k = 0; k < 9; k++) {
                                 other = fn_1_12F118();
                                 if (memcmp(&fn_1_36AD0()[idx], &other[k], sizeof(MachineRecord)) == 0) {
-                                    fn_1_14E2DC((u32)(lbl_10_bss_493A0 + k * 0xA20),
+                                    fn_1_14E2DC((uintptr_t)(lbl_10_bss_493A0 + k * 0xA20),
                                                 lbl_10_data_456, scale);
                                     break;
                                 }
                             }
                         } else {
-                            fn_1_14E2DC((u32)e, lbl_10_data_456, scale);
+                            fn_1_14E2DC((uintptr_t)e, lbl_10_data_456, scale);
                         }
                     } else {
-                        fn_1_14E2DC((u32)(lbl_10_bss_493A0 + idx * 0xA20), lbl_10_data_456, scale);
+                        fn_1_14E2DC((uintptr_t)(lbl_10_bss_493A0 + idx * 0xA20), lbl_10_data_456, scale);
                     }
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
@@ -3745,12 +3745,12 @@ u32 SelComDisp(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    t5 = fn_1_53C9C(v1, (u32)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t5 = fn_1_53C9C(v1, (uintptr_t)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t5;
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    t6 = fn_1_53C9C(v1, (u32)"Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t6 = fn_1_53C9C(v1, (uintptr_t)"Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t6;
     }
     return v1;
@@ -3774,12 +3774,12 @@ u32 SelSinglecheckDisp(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    t5 = fn_1_53C9C(v1, (u32)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t5 = fn_1_53C9C(v1, (uintptr_t)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t5;
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    t6 = fn_1_53C9C(v1, (u32)"Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t6 = fn_1_53C9C(v1, (uintptr_t)"Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t6;
     }
     return v1;
@@ -8356,7 +8356,7 @@ void fn_10_22330(s32 show) {
             fn_1_49590(0.5f);
             /* min(1, (time - 40) / 5): the argument is written twice, as a MIN macro does */
             t = (1.0f < (time - 40.0f) / 5.0f) ? 1.0f : (time - 40.0f) / 5.0f;
-            fn_1_53C9C(0, (u32)(char *)buf, 466.0f, 453.0f, 0.00999999978f, 20.0f, (9.0f + 7.0f * t) / 24.0f);
+            fn_1_53C9C(0, (uintptr_t)(char *)buf, 466.0f, 453.0f, 0.00999999978f, 20.0f, (9.0f + 7.0f * t) / 24.0f);
         }
     }
 
@@ -8573,12 +8573,12 @@ void fn_10_22998(u32 * arg0) {
     fn_1_496FC((3.2e+02f), (236.0f));
     fn_1_4955C((0.6666667f), (0.75f));
     fn_1_495B0(0x80000000);
-    fn_1_4AE0C((const char *)(u32)((u8 *)(u32)("Your Record PASSWORD")));
+    fn_1_4AE0C((const char *)((u8 *)("Your Record PASSWORD")));
     fn_1_496FC((216.0f), (316.0f));
     fn_1_4955C((0.5f), (0.41666666f));
-    fn_1_4AE0C((const char *)(u32)((u8 *)(u32)("MACHINE DATA")));
+    fn_1_4AE0C((const char *)((u8 *)("MACHINE DATA")));
     fn_1_496FC((4.6e+02f), (316.0f));
-    fn_1_4AE0C((const char *)(u32)((u8 *)(u32)("BEST TOTAL TIME")));
+    fn_1_4AE0C((const char *)((u8 *)("BEST TOTAL TIME")));
     fn_1_49410();
     *(GXColor *)&loc_14 = c1;
     fn_1_49514((const FontColor *)&loc_14);
@@ -8608,7 +8608,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_53B14( (s32)((void *)0), (3.2e+02f), (148.0f), (504.0f), (4e+01f), (0.101f));
     fn_1_4955C((0.625f), (0.7083333f));
     fn_1_496FC((3.2e+02f), (192.0f));
-    fn_1_4AE0C((const char *)(u32)((u8 *)(u32)("ID: %s")), ((u8 *)(fn_1_15B418())));
+    fn_1_4AE0C((const char *)((u8 *)("ID: %s")), ((u8 *)(fn_1_15B418())));
     fn_1_53B14( (s32)((void *)0), (3.2e+02f), (192.0f), (504.0f), (4e+01f), (0.101f));
     fn_1_49410();
     fn_1_495FC();

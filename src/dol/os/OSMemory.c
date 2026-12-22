@@ -137,7 +137,7 @@ static asm void RealMode(register u32 addr) {
     rfi
 }
 #else
-static void RealMode(u32 addr) { (void)addr; }
+static void RealMode(uintptr_t addr) { (void)addr; }
 #endif
 
 
@@ -174,9 +174,9 @@ void __OSInitMemoryProtection() {
         __MEMRegs[20] = 2;
     }
     if (simulatedSize <= 0x1800000) {
-        RealMode((u32)&Config24MB);
+        RealMode((uintptr_t)&Config24MB);
     } else if (simulatedSize <= 0x3000000) {
-        RealMode((u32)&Config48MB);
+        RealMode((uintptr_t)&Config48MB);
     }
     __OSUnmaskInterrupts((0x80000000u >> (4)));
     OSRestoreInterrupts(enabled);

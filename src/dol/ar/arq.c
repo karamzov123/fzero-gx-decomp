@@ -23,7 +23,7 @@ typedef struct ARQRequest {
     ARQCallback callback;
 } ARQRequest;
 
-void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
+void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 
 s32 lbl_801A6A24;
 u32 lbl_801A6A20;
@@ -68,7 +68,7 @@ void __ARQServiceQueueLo(void) {
 void __ARQCallbackHack(void) {
 }
 
-void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
+void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 
 static inline void __ARQPopTaskQueueHi(void);
 
@@ -118,7 +118,7 @@ void ARQInit(void) {
         lbl_801A6A24 = 1;
     }
 }
-void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest,
+void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest,
                  u32 length, ARQCallback callback) {
     BOOL enabled;
     request->next = 0;

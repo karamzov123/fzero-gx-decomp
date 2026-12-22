@@ -117,7 +117,7 @@ extern u32 HandleOpenFileSupportRequest(u32, u32, u32, s32 *);
 extern s32 HandleCloseFileSupportRequest(u32, s32 *);
 extern u32 HandlePositionFileSupportRequest(u32, s32 *, u32, s32 *);
 extern u32 TRKSuppAccessFile(u32, u32, u32 *, s32 *, u32, u32);
-extern void TRK_flush_cache(u32, u32);
+extern void TRK_flush_cache(uintptr_t, u32);
 extern u32 MWTRACE(u32, ...);
 extern void TRKAppendBuffer_ui8(u32, void *, u32);
 extern s32 TRKDoNotifyStopped(s32);
@@ -181,7 +181,7 @@ L_8008B120:
     blr
 }
 #else
-void TRK_ppc_memcpy(u32 dst, u32 src, u32 n, u32 writeMsr, u32 readMsr) { (void)dst; (void)src; (void)n; (void)writeMsr; (void)readMsr; }
+void TRK_ppc_memcpy(uintptr_t dst, uintptr_t src, u32 n, u32 writeMsr, u32 readMsr) { (void)dst; (void)src; (void)n; (void)writeMsr; (void)readMsr; }
 #endif
 
 #ifdef __MWERKS__
@@ -432,7 +432,7 @@ void TRKInterruptHandlerEnableInterrupts(void) {  }
 #endif
 
 DSError TRKTargetReadInstruction(void *data, u32 start);
-s32 TRKTargetAccessMemory(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
+s32 TRKTargetAccessMemory(uintptr_t arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
 DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions readWriteable);
 
 #if VERSION != VERSION_USA
@@ -474,10 +474,10 @@ void WriteFPSCR(f64 *value) { (void)value; }
 #endif
 
 #if VERSION == VERSION_PAL
-extern void TRK__read_aram(u32 data, u32 start, u32 *length);
-extern void TRK__write_aram(u32 data, u32 start, u32 *length);
+extern void TRK__read_aram(uintptr_t data, u32 start, u32 *length);
+extern void TRK__write_aram(uintptr_t data, u32 start, u32 *length);
 
-DSError TRKTargetAccessARAM(u32 data, u32 start, u32 *length, BOOL read) {
+DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read) {
     DSError error = 0;
     TRKExceptionStatus status = gTRKExceptionStatus;
 
@@ -778,7 +778,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     buf1.code[0] = 0x7C98E2A6;
     buf1.code[1] = 0x90830000;
     buf1.code[9] = 0x4E800020;
-    TRK_flush_cache((u32)&buf1, 0x28);
+    TRK_flush_cache((uintptr_t)&buf1, 0x28);
     ((void (*)(void *, void *))&buf1)(&sprVal, lbl_801A5624);
 
     sprVal |= 0xA0000000;
@@ -787,7 +787,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     buf2.code[0] = (0x8083U << 16);
     buf2.code[1] = 0x7C98E3A6;
     buf2.code[9] = 0x4E800020;
-    TRK_flush_cache((u32)&buf2, 0x28);
+    TRK_flush_cache((uintptr_t)&buf2, 0x28);
     ((void (*)(void *, void *))&buf2)(&sprVal, lbl_801A5624);
 
     sprVal = 0;
@@ -796,7 +796,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     buf3.code[0] = (0x8083U << 16);
     buf3.code[1] = 0x7C90E3A6;
     buf3.code[9] = 0x4E800020;
-    TRK_flush_cache((u32)&buf3, 0x28);
+    TRK_flush_cache((uintptr_t)&buf3, 0x28);
     ((void (*)(void *, void *))&buf3)(&sprVal, lbl_801A5624);
 
     *bytesReadOrWritten = 0;
@@ -806,7 +806,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
             buf_write = lbl_80095B58;
             buf_write.code[0] = readRegisters ? ((reg << 21) | 0xF0030000) : ((reg << 21) | 0xE0030000);
             buf_write.code[9] = 0x4E800020;
-            TRK_flush_cache((u32)&buf_write, 0x28);
+            TRK_flush_cache((uintptr_t)&buf_write, 0x28);
             ((void (*)(void *, void *))&buf_write)(val, lbl_801A5624);
             err = TRKAppendBuffer1_ui64(buffer, *(u64 *)val);
         } else {
@@ -814,7 +814,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
             buf_read = lbl_80095B58;
             buf_read.code[0] = readRegisters ? ((reg << 21) | 0xF0030000) : ((reg << 21) | 0xE0030000);
             buf_read.code[9] = 0x4E800020;
-            TRK_flush_cache((u32)&buf_read, 0x28);
+            TRK_flush_cache((uintptr_t)&buf_read, 0x28);
             ((void (*)(void *, void *))&buf_read)(val, lbl_801A5624);
             err = 0;
         }
@@ -869,7 +869,7 @@ DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, TRKBuffer 
 
 static inline s32 ExecuteInstructions(u64 *value, ASMTemplate *instructions) {
     instructions->code[9] = 0x4E800020;
-    TRK_flush_cache((u32)instructions, 40);
+    TRK_flush_cache((uintptr_t)instructions, 40);
     ((void (*)(u64 *, void *))instructions)(value, lbl_801A5624);
     return 0;
 }
@@ -976,7 +976,7 @@ DSError TRKTargetReadInstruction(void *data, u32 start) {
     u32 loc_8[2];
     u32 t0;
     loc_8[0] = 4;
-    t0 = TRKTargetAccessMemory((u32)data, start, loc_8, 0, 1);
+    t0 = TRKTargetAccessMemory((uintptr_t)data, start, loc_8, 0, 1);
     v0 = t0;
     if ((s32)t0 == 0) {
         if (loc_8[0] != 4) {
@@ -986,7 +986,7 @@ DSError TRKTargetReadInstruction(void *data, u32 start) {
     return (DSError)v0;
 }
 
-s32 TRKTargetAccessMemory(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
+s32 TRKTargetAccessMemory(uintptr_t arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
     TRKExceptionStatus *status;
     TRKExceptionStatus save;
     u32 v0;

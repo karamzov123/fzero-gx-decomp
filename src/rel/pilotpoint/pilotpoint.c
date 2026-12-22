@@ -73,9 +73,9 @@ extern void fn_1_A514C(s32);
 
 
 extern u32 light_calc_buf_size(u32, u32, u32);
-extern void light_init_buf(u32);
-extern void fn_1_3CF0(u32, u32);
-extern u32 fn_1_435C(u32);
+extern void light_init_buf(uintptr_t);
+extern void fn_1_3CF0(uintptr_t, u32);
+extern u32 fn_1_435C(uintptr_t);
 extern u32 fn_1_407C(u32);
 extern u32 timer_set_flag_da6(u32);
 extern void fn_1_41A8(void);
@@ -520,10 +520,10 @@ s32 lbl_14_bss_4 = 0;
 s32 lbl_14_bss_8 = 0;
 s32 lbl_14_bss_C = 0;
 s32 lbl_14_bss_10 = 0;
-u32 lbl_14_bss_14 = 0;
+uintptr_t lbl_14_bss_14 = 0;
 void *lbl_14_bss_18 = NULL;
-u32 lbl_14_bss_1C;
-u32 lbl_14_bss_20;
+uintptr_t lbl_14_bss_1C;
+uintptr_t lbl_14_bss_20;
 s32 lbl_14_bss_24;
 s32 lbl_14_bss_28;
 s32 lbl_14_bss_2C;
@@ -579,13 +579,13 @@ void _prolog(void) {
     lbl_1_bss_71680 = fn_14_268;
     lbl_1_bss_71684 = fn_14_2A0;
 
-    lbl_14_bss_14 = (u32)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
+    lbl_14_bss_14 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
     light_init_buf(lbl_14_bss_14);
 
-    lbl_14_bss_1C = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 788);
+    lbl_14_bss_1C = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 788);
     fn_1_3CF0(lbl_14_bss_1C, 0x80);
 
-    lbl_14_bss_20 = (u32)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 789);
+    lbl_14_bss_20 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x173C, "pilotpoint.c", 789);
     fn_1_3CF0(lbl_14_bss_20, 0x80);
 
     fn_1_435C(lbl_14_bss_20);

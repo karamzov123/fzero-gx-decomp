@@ -262,12 +262,12 @@ s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priori
 }
 
 // Store a value in the indexed entry of the active table.
-u32 fn_1_4010(u32 arg0, u32 arg1) {
+uintptr_t fn_1_4010(u32 arg0, u32 arg1) {
     struct fn_1_3CF0_Mgr *table = (struct fn_1_3CF0_Mgr *)lbl_1_bss_DAC;
     struct fn_1_3CF0_Node *entry = &table->fixed[arg0];
 
     entry->unk_18 = arg1;
-    return (u32)entry;
+    return (uintptr_t)entry;
 }
 
 struct fn_1_4030_lbl_1_bss_DA8 {
@@ -295,14 +295,14 @@ typedef struct Fn1_4060Base {
     u32 *slot_08;
 } Fn1_4060Base;
 
-u32 fn_1_4060(void) {
+uintptr_t fn_1_4060(void) {
     Fn1_4060Base *base;
     u32 *slot;
 
     base = (Fn1_4060Base *)lbl_1_bss_DA8;
     slot = base->slot_08;
     *slot = 0;
-    return (u32)slot;
+    return (uintptr_t)slot;
 }
 
 struct fn_1_407C_lbl_1_bss_DAC {
@@ -337,7 +337,7 @@ typedef struct Fn1407CMgr {
 } Fn1407CMgr;
 
 void fn_1_407C(void) {
-    u32 var_r31;
+    uintptr_t var_r31;
     Fn1407CMgr *temp_r30;
     s32 temp_r29;
     u8 temp_r28;
@@ -347,7 +347,7 @@ void fn_1_407C(void) {
 
     var_r27 = 0;
     temp_r30 = (Fn1407CMgr *)(*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0;
-    var_r31 = (u32)temp_r30;
+    var_r31 = (uintptr_t)temp_r30;
     temp_r29 = temp_r30->skip_mask_10;
     temp_r28 = temp_r30->flag_mask_14;
     do {

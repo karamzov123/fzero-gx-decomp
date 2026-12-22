@@ -16,8 +16,8 @@ typedef struct StringTable {
     char *strings;
 } StringTable;
 
-extern void fn_1_48B0(u32 size, u32 align);
-extern u32 fn_80070DE0(u32 callback);
+extern void fn_1_48B0(uintptr_t size, u32 align);
+extern uintptr_t fn_80070DE0(uintptr_t callback);
 extern void *fn_1_D3884(char *path);
 extern void fn_800711A8(void *model);
 extern void fn_80071718(void *texture);
@@ -36,10 +36,10 @@ char *lbl_1_data_66A0[8] = {
     NULL,
 };
 
-u32 lbl_1_bss_38450;
+uintptr_t lbl_1_bss_38450;
 AvModelArchive *lbl_1_bss_38454;
 AvModelArchive *lbl_1_bss_38458;
-u32 lbl_1_bss_3845C;
+uintptr_t lbl_1_bss_3845C;
 AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
 s32 lbl_1_bss_3847C[7];
 void *lbl_1_bss_38498[7];
@@ -51,21 +51,21 @@ void game_b_free_extra(u32 index);
 
 // Initializes the related game state with the standard allocation size.
 void game_b_alloc_state(void *arg0) {
-    fn_1_48B0((u32)arg0, 0x20);
+    fn_1_48B0((uintptr_t)arg0, 0x20);
 }
 
 // Initializes the shared resource handles when the subsystem is enabled.
 void game_b_init_resources(void) {
-    u32 previous;
+    uintptr_t previous;
     void *decoded_data;
     if ((lbl_801A6CE0 & 1) == 0) {
         lbl_1_bss_38450 = 0;
         lbl_1_bss_38454 = 0;
         return;
     }
-    previous = fn_80070DE0((u32)game_b_alloc_state);
+    previous = fn_80070DE0((uintptr_t)game_b_alloc_state);
     decoded_data = fn_1_D3884("init/common.tpl");
-    lbl_1_bss_38450 = (u32)decoded_data;
+    lbl_1_bss_38450 = (uintptr_t)decoded_data;
     lbl_1_bss_38454 = fn_1_D358C("init/common.gma", decoded_data);
     fn_80070DE0(previous);
 }
@@ -80,7 +80,7 @@ void game_b_init_effect_archive(void) {
     void *value;
     if (lbl_1_bss_38458 == 0) {
         value = fn_1_D3884("init/efcmdl.tpl");
-        lbl_1_bss_3845C = (u32)value;
+        lbl_1_bss_3845C = (uintptr_t)value;
         lbl_1_bss_38458 = fn_1_D358C("init/efcmdl.gma", value);
     }
 }

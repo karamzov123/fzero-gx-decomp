@@ -184,11 +184,11 @@ void SFADXT_SetSpeed(SfdHandle *handle, int speed) {
 void SFD_SetAdxtPara(SfdAdxtParameters *parameters) {
     lbl_12_bss_6990.stream_buffer_size = parameters->stream_buffer_size;
     lbl_12_bss_6990.stream_buffer_extra_size = parameters->stream_buffer_extra_size;
-    lbl_12_bss_6990.stream_buffer = (void *)(((u32)parameters->stream_buffer + 0x1F) & ~0x1F);
+    lbl_12_bss_6990.stream_buffer = (void *)(((uintptr_t)parameters->stream_buffer + 0x1F) & ~0x1F);
     lbl_12_bss_6990.maximum_channels = parameters->maximum_channels;
     lbl_12_bss_6990.decoder_work_size = parameters->decoder_work_size;
     lbl_12_bss_6990.decoder_buffer_size = parameters->decoder_buffer_size;
-    lbl_12_bss_6990.decoder_buffer = (void *)(((u32)parameters->decoder_buffer + 0x1F) & ~0x1F);
+    lbl_12_bss_6990.decoder_buffer = (void *)(((uintptr_t)parameters->decoder_buffer + 0x1F) & ~0x1F);
 }
 
 int SFADXT_Init(SfdHandle *handle) {
@@ -520,7 +520,7 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
     const u8 *position;
     const u8 *end;
     const u8 *latest_offset;
-    u32 latest_end;
+    uintptr_t latest_end;
     int found;
     const u8 *limit;
 
@@ -538,8 +538,8 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
                 int end_size;
 
                 found = 1;
-                if (ADXT_IsEndcode(position, 0x12, &end_size) != 0 && latest_end < (u32)position) {
-                    latest_end = (u32)position;
+                if (ADXT_IsEndcode(position, 0x12, &end_size) != 0 && latest_end < (uintptr_t)position) {
+                    latest_end = (uintptr_t)position;
                     latest_offset = offset;
                 }
                 break;

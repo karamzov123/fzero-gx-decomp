@@ -4,6 +4,7 @@
 #include <types.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
+#include "ppc_intrinsics.h"
 
 extern u32 lbl_801A6BF0;
 
@@ -24,10 +25,10 @@ static void __GXXfVtxSpecs(void) {
     nNrm = gx->hasBiNrms ? 2 : gx->hasNrms ? 1 : 0;
 
     /* the attributes in use are contiguous from the lowest field up */
-    nCols = 33 - __cntlzw(GET_REG_FIELD(gx->vcdLo, 4, 13));
+    nCols = 33 - PPC_CNTLZW(GET_REG_FIELD(gx->vcdLo, 4, 13));
     nCols /= 2;
 
-    nTex = 33 - __cntlzw(GET_REG_FIELD(gx->vcdHi, 16, 0));
+    nTex = 33 - PPC_CNTLZW(GET_REG_FIELD(gx->vcdHi, 16, 0));
     nTex /= 2;
 #else
     nCols = GET_REG_FIELD(gx->vcdLo, 2, 13) ? 1 : 0;
@@ -505,12 +506,12 @@ void GXGetVtxAttrFmtv(GXVtxFmt vat, GXVtxAttrFmt *fmt) {
 
 void GXSetArray(GXAttr attr, void *base_ptr, u8 stride) {
     GXAttr cpAttr;
-    u32 phyAddr;
+    uintptr_t phyAddr;
     if (attr == GX_VA_NBT) {
         attr = GX_VA_NRM;
     }
     cpAttr = attr - GX_VA_POS;
-    phyAddr = (u32)base_ptr & 0x3FFFFFFF;
+    phyAddr = (uintptr_t)base_ptr & 0x3FFFFFFF;
     do {
         long regAddr;
         GXWGFifo.u8 = (u8)(8);

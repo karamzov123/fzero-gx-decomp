@@ -3,6 +3,7 @@
 #include "dol/trk_state.h"
 #include "version.h"
 #if VERSION == VERSION_PAL
+#include "ppc_intrinsics.h"
 #include "ppc_ops.h"
 #endif
 
@@ -26,7 +27,7 @@ u32 lbl_8015B898[16] = {
 extern u8 gTRKInterruptVectorTable[];
 
 extern u32 __TRK_get_MSR(void);
-extern void TRK_flush_cache(u32, u32);
+extern void TRK_flush_cache(uintptr_t, u32);
 extern u32 EnableEXI2Interrupts(void);
 
 void TRKSaveExtended1Block(void);
@@ -136,18 +137,18 @@ void InitMetroTRK_BBA(void) {  }
 extern u32 ARGetDMAStatus(void);
 extern u16 __ARGetInterruptStatus(void);
 extern void __ARClearInterrupt(void);
-extern void ARStartDMA(u32 type, u32 mainmem, u32 aram, u32 length);
+extern void ARStartDMA(u32 type, uintptr_t mainmem, u32 aram, u32 length);
 
 /* Debugger access to audio RAM (MetroTRK dolphin_trk.c; from zeldaret/tp, CC0, dcb97bed). */
-void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
+void TRK__write_aram(register intptr_t c, register u32 start, u32 *length) {
     u8 buffer[32] __attribute__((aligned(32)));
     u32 busy;
-    register s32 data = c;
-    register u32 block;
+    register intptr_t data = c;
+    register uintptr_t block;
     u32 aram;
     u32 size;
     u16 pending;
-    register u32 last;
+    register uintptr_t last;
     register s32 counter;
     u32 i;
 
@@ -161,7 +162,7 @@ void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
     size = (size + 0x1F) & ~0x1F;
 
     for (i = 0; i < size; i += 0x20) {
-        __dcbf((void *)counter, data);
+        PPC_DCBF((void *)counter, data);
         counter += 0x20;
     }
 
@@ -175,14 +176,14 @@ void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
     counter = start & 0x1F;
     if (counter) {
         last = aram;
-        block = (u32)buffer;
+        block = (uintptr_t)buffer;
         ppc_dcbi_line((void *)block);
         __ARClearInterrupt();
         ARStartDMA(1, block, aram, 0x20);
         while (!__ARGetInterruptStatus()) {
         }
         TRK_memcpy((void *)c, buffer, counter);
-        __dcbf((void *)c, 0);
+        PPC_DCBF((void *)c, 0);
     }
 
     start += *length;
@@ -191,7 +192,7 @@ void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
         u32 end = start & ~0x1F;
 
         if (end != last) {
-            block = (u32)buffer;
+            block = (uintptr_t)buffer;
             ppc_dcbi_line((void *)block);
             __ARClearInterrupt();
             ARStartDMA(1, block, end, 0x20);
@@ -200,9 +201,9 @@ void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
         }
         last = c + start;
         TRK_memcpy((void *)last, buffer + counter, 0x20 - counter);
-        __dcbf((void *)last, 0);
+        PPC_DCBF((void *)last, 0);
     }
-    __sync();
+    PPC_SYNC();
     __ARClearInterrupt();
     ARStartDMA(0, c, aram, size);
     if (!pending) {
@@ -212,7 +213,7 @@ void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
     }
 }
 
-void TRK__read_aram(register s32 c, register u32 start, u32 *length) {
+void TRK__read_aram(register intptr_t c, register u32 start, u32 *length) {
     u32 busy;
     s32 i;
     register s32 counter;
@@ -273,7 +274,7 @@ static inline void TRK_copy_vector(u32 offset) {
     void *destination = (void *)TRKTargetTranslate(offset);
 
     TRK_memcpy(destination, gTRKInterruptVectorTable + offset, 0x100);
-    TRK_flush_cache((u32)destination, 0x100);
+    TRK_flush_cache((uintptr_t)destination, 0x100);
 }
 
 void __TRK_copy_vectors(void) {
@@ -303,12 +304,12 @@ void __TRK_copy_vectors(void) {
 
 u32 fn_8008D154(u32 arg0) {
     u32 v0;
-    u32 v1;
+    uintptr_t v1;
     v0 = lbl_801A5638[0].unk_0;
     v1 = v0;
     if (arg0 >= v0) {
         if (arg0 < (v1 + 16384)) {
-            v1 = (u32)&gTRKCPUState;
+            v1 = (uintptr_t)&gTRKCPUState;
             if ((*(u32 *)(v1 + 568) & 0x3) != 0) {
                 return arg0;
             }

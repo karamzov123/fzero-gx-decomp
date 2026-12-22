@@ -12,10 +12,10 @@
 #undef live_camera
 
 extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
-extern u32 fn_1_435C(u32 value);
+extern u32 fn_1_435C(uintptr_t value);
 extern void fn_1_426C(s16 value);
 u32 lbl_1_bss_F60[2];
-extern u32 fn_800793D4(void *dst, u32 value, u32 size);
+extern uintptr_t fn_800793D4(void *dst, u32 value, u32 size);
 s32 fn_1_3FC28(void);
 void fn_1_3EF14(u32 *);
 extern void fn_8006CE1C(f32);
@@ -36,8 +36,8 @@ extern void fn_1_481E8(int arg0);
 extern u32 fn_1_566DC(void);
 extern u32 fn_80077848(void);
 extern u32 fn_8007785C(u32 count, s32 useArena);
-extern u32 lbl_801A6CF8;
-extern u32 lbl_801A6CFC;
+extern uintptr_t lbl_801A6CF8;
+extern uintptr_t lbl_801A6CFC;
 
 typedef struct {
     int heap;
@@ -55,7 +55,7 @@ static char lbl_1_data_2CD0[] = "alloc.c";
 
 s32 lbl_1_bss_DC0;
 int lbl_1_bss_DC4;
-u32 lbl_1_bss_DC8;
+uintptr_t lbl_1_bss_DC8;
 DelayFreeEntry lbl_1_bss_DCC[33];
 
 void fn_1_4404(void) {
@@ -78,7 +78,7 @@ int fn_1_44A4(void) {
 void fn_1_44B4(void) {
     void *hi = OSGetArenaHi();
     void *lo = OSGetArenaLo();
-    lbl_1_bss_DC8 = (u32)OSInitAlloc(lo, hi, 8);
+    lbl_1_bss_DC8 = (uintptr_t)OSInitAlloc(lo, hi, 8);
     lbl_1_bss_DC4 = OSCreateHeap((void *)lbl_1_bss_DC8, (void *)(lbl_1_bss_DC8 + 0xE0000 - 2848));
     lbl_1_bss_DC0 = -1;
 }
@@ -168,7 +168,7 @@ void fn_1_4730(int heap, void *allocation, u32 size, const char *file, int line)
 }
 
 
-s32 fn_1_48B0(u32 arg0, u32 arg1) {
+s32 fn_1_48B0(uintptr_t arg0, u32 arg1) {
     s32 v0;
     v0 = (arg1 * ((lbl_801A6CF8 - arg0) / arg1));
     if ((arg1 * ((lbl_801A6CF8 - arg0) / arg1)) < lbl_801A6CFC) {
@@ -182,9 +182,9 @@ s32 fn_1_48B0(u32 arg0, u32 arg1) {
 
 
 
-s32 fn_1_48E8(u32 size, u32 align) {
-    s32 start = lbl_801A6CFC;
-    u32 end;
+intptr_t fn_1_48E8(u32 size, u32 align) {
+    intptr_t start = lbl_801A6CFC;
+    uintptr_t end;
 
     start = align * ((start - 1) / align + 1);
     end = start + size;
@@ -266,10 +266,10 @@ void fn_1_4A00(s32 enabled, u8 mode, void *value) {
     lbl_1_data_2CDC.unk_2 = 1;
     lbl_1_data_2CDC.unk_0 = mode;
     lbl_1_data_2CDC.unk_C = (u32)value;
-    allocated = (void *)fn_1_435C((u32)value);
+    allocated = (void *)fn_1_435C((uintptr_t)value);
     data->unk_6 = fn_1_3F8C(lbl_1_data_2CEC, (void (*)(void))fn_1_4E60, &lbl_1_data_2CDC, 0);
     fn_1_4010(data->unk_6, fn_1_4DE0);
-    fn_1_435C((u32)allocated);
+    fn_1_435C((uintptr_t)allocated);
 }
 
 void fn_1_4BB0(void) {

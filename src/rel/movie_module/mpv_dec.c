@@ -35,11 +35,11 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
     s32 len;
     u8 run_code;
     s32 old;
-    s32 n;
+    intptr_t n;
 
     arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
 
-    ptr = (const u32 *)((u32)arg0->header_chunk.data & ~3);
+    ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
     sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
     w0 = ptr[0] << sh;
     w1 = ptr[1];
@@ -138,7 +138,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
             break;
         }
         sh8 = sh & 7;
-        n = (u32)ptr;
+        n = (uintptr_t)ptr;
         n += ((sh - sh8 + 7) >> 3);
         n -= 8;
         n -= (u32)arg0->header_chunk.data;
@@ -150,7 +150,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
         arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
-        ptr = (const u32 *)((u32)arg0->header_chunk.data & ~3);
+        ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
         sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
         w0 = ptr[0] << sh;
         w1 = ptr[1];
@@ -804,11 +804,11 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
     s32 len;
     u8 run_code;
     s32 old;
-    s32 n;
+    intptr_t n;
 
     arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
 
-    ptr = (const u32 *)((u32)arg0->header_chunk.data & ~3);
+    ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
     sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
     w0 = ptr[0] << sh;
     w1 = ptr[1];
@@ -914,7 +914,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
         sh = arg0->bit_reader.bit_offset;
         ptr = arg0->bit_reader.words;
         sh8 = sh & 7;
-        n = (u32)ptr;
+        n = (uintptr_t)ptr;
         n += ((sh - sh8 + 7) >> 3);
         n -= 8;
         n -= (u32)arg0->header_chunk.data;
@@ -926,7 +926,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
         arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
-        ptr = (const u32 *)((u32)arg0->header_chunk.data & ~3);
+        ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
         sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
         w0 = ptr[0] << sh;
         w1 = ptr[1];

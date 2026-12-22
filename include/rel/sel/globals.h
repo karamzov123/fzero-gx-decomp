@@ -20,6 +20,6 @@ typedef struct {
 extern Obj_10_bss_0 lbl_10_bss_0;
 
 // lbl_10_bss_49388: .bss size 0x4, referenced by 28 functions, shape {'object': 39}
-extern u32 lbl_10_bss_49388;
+extern uintptr_t lbl_10_bss_49388;
 
 #endif  // REL_SEL_GLOBALS_H

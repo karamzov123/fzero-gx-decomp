@@ -129,7 +129,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void fn_1_E57F4(void *base, f32 value);
-extern void fn_1_DCFA4(u32);
+extern void fn_1_DCFA4(uintptr_t);
 extern void fn_1_55FF0(f32 scale);
 extern f32 fn_1_E5734(PhysObj *self);
 #include "game/game_main.h"
@@ -159,7 +159,7 @@ extern void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 
 extern void fn_1_24F10(CarBody *, f32);
 extern u8 * fn_1_14F04(void);
 extern s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
-extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, s32, s32, s32);
+extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, intptr_t, s32, s32);
 extern s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius, f32 height);
 extern void fn_1_E57FC(void *object, void *source);
 extern void fn_1_E5884(void *base, void *value);
@@ -255,15 +255,15 @@ char *lbl_1_data_3DCC8[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"}
  * unit and is emitted at the end. */
 u32 lbl_1_bss_7AE88 = 0;
 s16 lbl_1_bss_7AE8C = 0;
-u32 lbl_1_bss_7AE90 = 0;
+uintptr_t lbl_1_bss_7AE90 = 0;
 s16 lbl_1_bss_7AE94 = 0;
-u32 lbl_1_bss_7AE98 = 0;
+uintptr_t lbl_1_bss_7AE98 = 0;
 s16 lbl_1_bss_7AE9C = 0;
-u32 lbl_1_bss_7AEA0 = 0;
+uintptr_t lbl_1_bss_7AEA0 = 0;
 s16 lbl_1_bss_7AEA4 = 0;
-u32 lbl_1_bss_7AEA8 = 0;
+uintptr_t lbl_1_bss_7AEA8 = 0;
 s16 lbl_1_bss_7AEAC = 0;
-u32 lbl_1_bss_7AEB0 = 0;
+uintptr_t lbl_1_bss_7AEB0 = 0;
 s16 lbl_1_bss_7AEB4 = 0;
 s16 lbl_1_bss_7B14E;
 Vec3 lbl_1_bss_7B150;
@@ -389,7 +389,7 @@ typedef struct DCFA4Sub {
     f32 unk_17C;        /* 0x17C */
 } DCFA4Sub;
 
-void fn_1_DCFA4(u32 arg0) {
+void fn_1_DCFA4(uintptr_t arg0) {
     DCFA4Obj *obj = (DCFA4Obj *)arg0;
     u64 flags;
     DCFA4Sub *v0;
@@ -509,7 +509,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
-    fn_1_DCFA4((u32)obj);
+    fn_1_DCFA4((uintptr_t)obj);
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
     mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
@@ -578,7 +578,7 @@ typedef struct DD890Entry {
 } DD890Entry;
 
 void fn_1_DD890(PhysObj *arg0) {
-    u32 v0;
+    uintptr_t v0;
     f32 v1;
     f32 v7;
     f32 v11;
@@ -594,7 +594,7 @@ void fn_1_DD890(PhysObj *arg0) {
     DDMtx tempMtx;
     s16 angles[3];
     f32 length;
-    v0 = (u32)arg0;
+    v0 = (uintptr_t)arg0;
 
     if (arg0 != 0) {
     if ((FLAGS & 1ULL) == 0) {
@@ -2020,27 +2020,27 @@ void fn_1_E1C10(void) {
     if (lbl_1_bss_7AE94 != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AE94, 1);
     }
-    lbl_1_bss_7AE90 = (u32)objs;
+    lbl_1_bss_7AE90 = (uintptr_t)objs;
     objs = (Elem1A8 *)lbl_1_bss_7AE98;
     if (lbl_1_bss_7AE9C != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AE9C, 2);
     }
-    lbl_1_bss_7AE98 = (u32)objs;
+    lbl_1_bss_7AE98 = (uintptr_t)objs;
     objs = (Elem1A8 *)lbl_1_bss_7AEA0;
     if (lbl_1_bss_7AEA4 != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AEA4, 3);
     }
-    lbl_1_bss_7AEA0 = (u32)objs;
+    lbl_1_bss_7AEA0 = (uintptr_t)objs;
     objs = (Elem1A8 *)lbl_1_bss_7AEA8;
     if (lbl_1_bss_7AEAC != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AEAC, 4);
     }
-    lbl_1_bss_7AEA8 = (u32)objs;
+    lbl_1_bss_7AEA8 = (uintptr_t)objs;
     objs = (Elem1A8 *)lbl_1_bss_7AEB0;
     if (lbl_1_bss_7AEB4 != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AEB4, 5);
     }
-    lbl_1_bss_7AEB0 = (u32)objs;
+    lbl_1_bss_7AEB0 = (uintptr_t)objs;
 }
 
 /* fzgx-tu: fn_1_E1E9C */
@@ -2949,12 +2949,12 @@ void fn_1_E3324(void) {
 
 /* fzgx-tu: fn_1_E35F0 */
 void fn_1_E35F0(void) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
+    uintptr_t v0;
+    uintptr_t v1;
+    uintptr_t v2;
+    uintptr_t v3;
+    uintptr_t v4;
+    uintptr_t v5;
     
     if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
     fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)lbl_1_bss_7AEB8.block.unk_20C);
@@ -3375,11 +3375,11 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
     f32 *fv;
     char loc_8[0x20];
 
-    if ((u32)arg3 == (u32)fn_1_4AE0C) {
+    if ((uintptr_t)arg3 == (uintptr_t)fn_1_4AE0C) {
         fn_1_496FC((s16)arg1, (s16)arg2);
         fn_1_4955C(0.4f, 0.4f);
     } else {
-        if ((u32)arg3 == (u32)fn_1_A8DD4) {
+        if ((uintptr_t)arg3 == (uintptr_t)fn_1_A8DD4) {
             fn_1_A8EF8(arg1, arg2);
         }
     }
@@ -4462,12 +4462,12 @@ void fn_1_E7764(void) {
 
 /* fzgx-tu: fn_1_E7E00 */
 void fn_1_E7E00(void) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
+    uintptr_t v0;
+    uintptr_t v1;
+    uintptr_t v2;
+    uintptr_t v3;
+    uintptr_t v4;
+    uintptr_t v5;
     
     if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
     fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)lbl_1_bss_7AEB8.block.unk_20C);

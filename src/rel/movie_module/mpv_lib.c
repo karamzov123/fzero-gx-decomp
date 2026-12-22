@@ -61,7 +61,7 @@ s32 MPV_CheckHandle(MPVContext *handle) {
 }
 
 extern MovieManager lbl_12_bss_528C;
-s32 MPV_SetCondition(MPVContext *movie, s32 index, s32 value) {
+s32 MPV_SetCondition(MPVContext *movie, s32 index, intptr_t value) {
     s32 *conditions = 0;
     MovieManager *manager;
     s32 count;
@@ -70,7 +70,7 @@ s32 MPV_SetCondition(MPVContext *movie, s32 index, s32 value) {
     s32 result;
 
     if (index == 8 && value == 0) {
-        value = (s32)MPV_DefaultCallback;
+        value = (intptr_t)MPV_DefaultCallback;
     }
     if (movie == 0) {
         manager = &lbl_12_bss_528C;
@@ -344,9 +344,9 @@ static inline void mpv_init_clip(u8 *lc_clip) {
 s32 MPV_Init(s32 max_handles, void *work_buf) {
     s32 err;
     u32 hid2;
-    u32 buf;
+    uintptr_t buf;
     u8 *work_end;
-    u32 aligned;
+    uintptr_t aligned;
     u8 *lc_buf;
     s32 i;
     MPVContext *obj;
@@ -376,7 +376,7 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
     }
     lbl_12_bss_528C.hid2 = hid2;
 
-    buf = (u32)work_buf;
+    buf = (uintptr_t)work_buf;
     if ((s32)lbl_12_bss_528C.use_alias != 0) {
         buf |= 0x02000000;
     }

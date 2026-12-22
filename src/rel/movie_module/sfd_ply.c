@@ -612,10 +612,10 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
 
     work = create->handle_memory;
     UTY_MemsetD((u32 *)work, 0, create->handle_memory_size >> 2);
-    handle = (SfdHandle *)(((u32)work + 0x1F) & ~0x1F);
+    handle = (SfdHandle *)(((uintptr_t)work + 0x1F) & ~0x1F);
     handle->requested_state = 0;
     handle->playback_state = 0;
-    create->buffer.memory = (u8 *)(((u32)create->buffer.memory + 0x1F) & ~0x1F);
+    create->buffer.memory = (u8 *)(((uintptr_t)create->buffer.memory + 0x1F) & ~0x1F);
     handle->create_config = *create;
     handle->server_request = 1;
     handle->paused = 0;

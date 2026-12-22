@@ -337,7 +337,7 @@ void fn_80053BFC(void) {
             char *src2;
             char *dst2;
 
-            ahxSynthWindow = (f32 *)(((u32)lbl_801319E0 + 0x1F) & ~0x1F);
+            ahxSynthWindow = (f32 *)(((uintptr_t)lbl_801319E0 + 0x1F) & ~0x1F);
             dst1 = (char *)ahxSynthWindow + 0x800;
 
             for (n = 0x2AB; n > 0; n--) {
@@ -353,7 +353,7 @@ void fn_80053BFC(void) {
             }
 
             src2 = (char *)ahxSynthMatrix + 0x2000;
-            ahxSynthTransform = (f32 *)(((u32)ahxSynthMatrix + 0x1F) & ~0x1F);
+            ahxSynthTransform = (f32 *)(((uintptr_t)ahxSynthMatrix + 0x1F) & ~0x1F);
             dst2 = (char *)ahxSynthTransform + 0x2000;
 
             for (n = 0xAAB; n > 0; n--) {
@@ -382,7 +382,7 @@ void fn_80053DB4(AhxSynth *synth, u32 input, u32 channel, void *out) {
     transform = synth->transform;
     ring = (f32 *)(buf + 0x14 + (index << 2));
     lbl_801873C0[0] = fn_80053A30();
-    if ((input & 0x1F) != 0 || ((u32)transform & 0x1F) != 0) {
+    if ((input & 0x1F) != 0 || ((uintptr_t)transform & 0x1F) != 0) {
         while (1) {
         }
     }

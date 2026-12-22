@@ -16,8 +16,8 @@ s32 lbl_801A6B40; /* __AXSpbAS */
 s32 lbl_801A6B3C; /* __AXSpbAR */
 s32 lbl_801A6B38; /* __AXSpbAL */
 
-u32 __AXGetStudio(void) {
-    return (u32)&lbl_80164D20;
+uintptr_t __AXGetStudio(void) {
+    return (uintptr_t)&lbl_80164D20;
 }
 
 void __AXDepopFade(s32 *hostSum, s32 *dspVolume, s16 *dspDelta) {

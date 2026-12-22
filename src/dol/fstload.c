@@ -83,8 +83,8 @@ void __fstLoad() {
     void *arenaHi;
     arenaHi = OSGetArenaHi();
     bootInfo = (OSBootInfo *)((void *)((u32)(0) + (0x8000 << 16)));
-    idTmp = (DVDDiskID *)(((((u32)idTmpBuf + 31) & ~31)));
-    bb2 = (DVDBB2 *)(((((u32)bb2Buf + 31) & ~31)));
+    idTmp = (DVDDiskID *)(((((uintptr_t)idTmpBuf + 31) & ~31)));
+    bb2 = (DVDBB2 *)(((((uintptr_t)bb2Buf + 31) & ~31)));
     DVDReset();
     DVDReadDiskID(&block, idTmp, cb);
     while (DVDGetDriveStatus() != 0)

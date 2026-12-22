@@ -8,7 +8,7 @@ u32 lbl_801A6AEC;
 u32 lbl_801A6AE8;
 u32 lbl_801A6AE4;
 u32 lbl_801A6AE0;
-u32 lbl_801A6ADC;
+uintptr_t lbl_801A6ADC;
 u8 *lbl_801A6AD8;
 u8 *lbl_801A6AD4;
 u8 *lbl_801A6AD0;
@@ -119,10 +119,10 @@ struct fn_80020E4C_Arg0 {
     u32 unk_0;
 };
 
-u32 __AXGetAuxAInput(struct fn_80020E4C_Arg0 *arg0) {
+uintptr_t __AXGetAuxAInput(struct fn_80020E4C_Arg0 *arg0) {
     if (lbl_801A6AC0 != 0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxA + (lbl_801A6AE0 * 1920));
-    return (u32)arg0;
+    return (uintptr_t)arg0;
     }
     arg0->unk_0 = 0;
 }
@@ -172,10 +172,10 @@ struct fn_80020F1C_Arg0 {
     u32 unk_0;
 };
 
-u32 __AXGetAuxBInput(struct fn_80020F1C_Arg0 *arg0) {
+uintptr_t __AXGetAuxBInput(struct fn_80020F1C_Arg0 *arg0) {
     if (lbl_801A6AC4 != 0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE0 * 1920));
-    return (u32)arg0;
+    return (uintptr_t)arg0;
     }
     arg0->unk_0 = 0;
 }
@@ -215,7 +215,7 @@ void __AXProcessAux(void) {
     lbl_801A6AD0 = (u8 *)&__AXBufferAuxA[lbl_801A6AE0][0];
     lbl_801A6AD4 = (u8 *)&__AXBufferAuxA[lbl_801A6AE4][0];
     lbl_801A6AD8 = (u8 *)&__AXBufferAuxB[lbl_801A6AE0][0];
-    lbl_801A6ADC = (u32)&__AXBufferAuxB[lbl_801A6AE4][0];
+    lbl_801A6ADC = (uintptr_t)&__AXBufferAuxB[lbl_801A6AE4][0];
 
     if (lbl_801A6AC0) {
         if (__AXClMode == 2) {

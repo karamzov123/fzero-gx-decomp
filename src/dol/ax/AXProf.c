@@ -4,10 +4,10 @@
 u32 lbl_801A6B7C;
 u32 lbl_801A6B78;
 u32 lbl_801A6B74;
-u32 lbl_801A6B70;
+uintptr_t lbl_801A6B70;
 
-u32 __AXGetCurrentProfile(void) {
-    u32 result;
+uintptr_t __AXGetCurrentProfile(void) {
+    uintptr_t result;
 
     if (lbl_801A6B7C != 0) {
         result = lbl_801A6B70 + lbl_801A6B78++ * 56;
@@ -17,7 +17,7 @@ u32 __AXGetCurrentProfile(void) {
     return 0;
 }
 
-void AXInitProfile(u32 buffer, u32 count) {
+void AXInitProfile(uintptr_t buffer, u32 count) {
     lbl_801A6B70 = buffer;
     lbl_801A6B74 = count;
     lbl_801A6B78 = 0;

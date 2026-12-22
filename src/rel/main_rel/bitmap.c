@@ -14,7 +14,7 @@
 
 #include "game/game_main.h"
 extern u8 lbl_1_bss_3E000[32];
-u32 lbl_1_bss_3E020;
+uintptr_t lbl_1_bss_3E020;
 u8 lbl_1_bss_3E024[52];
 extern char lbl_1_data_1A364[4];
 extern u8 lbl_1_data_19098[0x2F0];
@@ -68,7 +68,7 @@ s32 fn_1_47AD4(BitmapResource *arg0,s32 arg1,s32 arg2,s32 arg3) {
  u32 i;
  void *tmp;
  s32 len;
- s32 tmp_fn_1_45850;
+ intptr_t tmp_fn_1_45850;
  fn_8006FDEC();
  name=arg0->paths[lbl_801A66B4];
 #if VERSION == VERSION_PAL
@@ -393,7 +393,7 @@ u32 fn_1_485A8(s32 index) {
 }
 
 void fn_1_485C8(u32 arg0) {
-    lbl_1_bss_3E020 = (u32)lbl_1_data_FCD4[arg0].images;
+    lbl_1_bss_3E020 = (uintptr_t)lbl_1_data_FCD4[arg0].images;
 }
 
 // Find the resource matching value, load its data, and return the destination buffer.

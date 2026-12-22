@@ -41,11 +41,11 @@ void ResetProc(s32 chan) {
 s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32)) {
     BOOL interrupts;
     u32 unused[2];
-    s32 result;
+    intptr_t result;
     SISteeringControl *entry;
 
     entry = &lbl_8015CC10[channel];
-    result = callback != 0 ? (s32)callback : (s32)(u32)DefaultCallback;
+    result = callback != 0 ? (intptr_t)callback : (intptr_t)(uintptr_t)DefaultCallback;
     interrupts = OSDisableInterrupts();
     if (entry->callback != 0) {
         result = -2;

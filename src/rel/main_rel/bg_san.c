@@ -1541,7 +1541,7 @@ struct FzgxCopy_12 { u32 words[3]; };
 void fn_1_DA6A8(void *arg0, u32 arg1) {
     Fn1DA3A0Obj *obj = (Fn1DA3A0Obj *)arg0;
     s32 temp_r5;
-    s32 var_r3;
+    intptr_t var_r3;
     s32 var_r6;
     u32 *temp_r30;
     u32 temp_r4;
@@ -1551,7 +1551,7 @@ void fn_1_DA6A8(void *arg0, u32 arg1) {
 
     if (obj != NULL) {
         temp_r30 = (fn_80077B64((void *)arg1));
-        var_r3 = (s32)fn_80077B14((void *)arg1);
+        var_r3 = (intptr_t)fn_80077B14((void *)arg1);
         var_r7 = 0U;
         var_r6 = 0;
         while (var_r7 < (*temp_r30)) {

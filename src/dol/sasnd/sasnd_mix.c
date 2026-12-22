@@ -112,7 +112,7 @@ s32 fn_80069FCC(SndNote *note, u8 channel) {
 
     bank = lbl_801A6C80->chan[lbl_801A6C80->curChan].bank;
     count = note->unk_9;
-    p = (u8 *)(bank->levelOffset + (u32)bank + note->unk_2C * 0x80 + 4);
+    p = (u8 *)(bank->levelOffset + (uintptr_t)bank + note->unk_2C * 0x80 + 4);
     for (i = 0; i < count; i++) {
         p++;
     }

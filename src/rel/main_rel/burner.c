@@ -34,8 +34,8 @@ extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
-extern void fn_80071718(u32);
-extern void fn_800711A8(u32);
+extern void fn_80071718(uintptr_t);
+extern void fn_800711A8(uintptr_t);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
@@ -308,7 +308,7 @@ void fn_1_984F0(void *object) {
     while (node != 0) {
         BurnerNode_984F0 *next = node->next;
 
-        if (node->key == (u32)object) {
+        if (node->key == (uintptr_t)object) {
             BurnerCallback_984F0 callback = *(BurnerCallback_984F0 *)(table + node->index * 0x14 + 0x4);
             callback(node, table + node->index * 0x14);
             fn_1_98840((BurnerObj *)node);
@@ -459,7 +459,7 @@ void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
     arg0->unk_44 = fn_1_584AC() & 1;
     lbl_8006D7DC((void *)(v0 + 124));
     lbl_8006DFC4((void *)(v0 + 236));
-    lbl_8006E1B0((void *)((u32)arg0 + 12), (void *)((u32)arg0 + 88));
+    lbl_8006E1B0((void *)((uintptr_t)arg0 + 12), (void *)((uintptr_t)arg0 + 88));
 }
 
 // fn_1_988D8: empty in retail (single blr).
@@ -742,8 +742,8 @@ extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
-extern void fn_80071718(u32);
-extern void fn_800711A8(u32);
+extern void fn_80071718(uintptr_t);
+extern void fn_800711A8(uintptr_t);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, s32 arg1, s32 arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);

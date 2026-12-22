@@ -803,7 +803,7 @@ void ADXT_Destroy(ADXTHandle *arg0) {
 
 ADXTHandle *ADXT_Create(s32 arg0, void *arg1, s32 arg2) {
     ADXTHandle *v2;
-    u8 *v0 = (u8 *)(((u32)arg1 + 63) & ~0x3F);
+    u8 *v0 = (u8 *)(((uintptr_t)arg1 + 63) & ~0x3F);
     s32 v1 = arg2 - (v0 - (u8 *)arg1);
     s32 channels = arg0;
     s32 v5;

@@ -230,7 +230,7 @@ typedef struct {
 
 
 extern u32 ARGetDMAStatus(void);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, u32, u32, ARQCallback);
+extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, uintptr_t, u32, ARQCallback);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern u32 OSAllocFromArenaHi(u32, u32);
 extern u32 OSAllocFromArenaLo(u32, u32);
@@ -244,7 +244,7 @@ extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
 extern void fn_1_A8EB0(int, int);
 extern s32 fn_80006B70(void *, void *);
-extern u32 fn_80006D1C(MsgData *, void *, u32, u32);
+extern uintptr_t fn_80006D1C(MsgData *, void *, uintptr_t, u32);
 extern u32 fn_80006DE8(MsgData *);
 extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
@@ -353,7 +353,7 @@ void fn_1_53B14(FontColor *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 /* TU A .bss (tentative definitions: MWCC places them in first-access order) */
 s32 lbl_1_bss_3E058 = 0;
 f32 lbl_1_bss_3E05C = 0.0f;
-u32 lbl_1_bss_3E060[FONT_SLOT_COUNT];
+uintptr_t lbl_1_bss_3E060[FONT_SLOT_COUNT];
 s32 lbl_1_bss_3F60C[FONT_SLOT_COUNT];
 s32 lbl_1_bss_40BB8;
 s32 lbl_1_bss_40BBC[0x2C];
@@ -727,7 +727,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3E060[tex] = OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
-        lbl_1_bss_3E060[tex] = (u32)fn_1_45D0(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
+        lbl_1_bss_3E060[tex] = (uintptr_t)fn_1_45D0(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
     }
     if (lbl_1_bss_3E060[tex] == 0) {
         OSPanic("font.c", FONT_LINE(0x150, 0x14F, 411), "cannot OSAlloc at font_test_init\n");
@@ -2691,13 +2691,13 @@ void fn_1_4B8DC(void)
     u32 size;
     char *src = "./font/fnt_asc_24x24.bin";
     MsgData msg;
-    u32 arenaHi;
+    uintptr_t arenaHi;
     void *p;
     u32 q;
     s32 flag;
     s32 tmp_call2;
 
-    arenaHi = (u32)OSGetArenaHi();
+    arenaHi = (uintptr_t)OSGetArenaHi();
 
     tmp_call2 = fn_80006B70(src, &msg);
     if (tmp_call2 == 0) {
@@ -2750,7 +2750,7 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
     }
 
     DCInvalidateRange(arg2, len);
-    ARQPostRequest((ARQRequest *)lbl_1_bss_4BA60, 1, 1, 1, (void *)dest, (u32)arg2,
+    ARQPostRequest((ARQRequest *)lbl_1_bss_4BA60, 1, 1, 1, (void *)dest, (uintptr_t)arg2,
         len, (ARQCallback)fn_1_4B8CC);
 
     while (lbl_1_bss_4BA5C != 0) {

@@ -367,7 +367,7 @@ void enemy_ctrl_cleanup(void);
 void enemy_ctrl_reset_ai_wrapper(void *arg0);
 void enemy_ctrl_update_ai(Machine *car);
 void enemy_ctrl_apply_ai_output(Fn1C6ED4Enemy *self);
-u32 enemy_ctrl_get_line_data(void);
+uintptr_t enemy_ctrl_get_line_data(void);
 void enemy_ctrl_set_mode_flag(u8 value);
 void fn_1_C6F8C(void);
 void fn_1_C7224(void);

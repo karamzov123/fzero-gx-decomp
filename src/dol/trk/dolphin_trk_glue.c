@@ -138,7 +138,7 @@ void ReserveEXI2Port(void) {
     ((DBCommVoidFn)gDBCommTable.post_stop)();
 }
 
-s32 TRKWriteUARTN(u32 arg0, u32 arg1) {
+s32 TRKWriteUARTN(uintptr_t arg0, u32 arg1) {
     u32 t0;
     t0 = ((DBCommIOFn)gDBCommTable.write)(arg0, arg1);
     return ((s32)((-t0) | t0) >> 31);

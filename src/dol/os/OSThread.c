@@ -55,7 +55,7 @@ void OSLoadContext(OSContext *context);
 u32 OSSaveContext(OSContext *context);
 void OSSetCurrentContext(OSContext *context);
 void OSClearContext(OSContext *context);
-void OSInitContext(OSContext *context, u32 pc, u32 sp);
+void OSInitContext(OSContext *context, uintptr_t pc, uintptr_t sp);
 void __OSPromoteThread(OSThread *thread, OSPriority priority);
 
 static inline void OSInitMutexQueue(OSMutexQueue *queue) {
@@ -389,13 +389,13 @@ void __OSReschedule(void) {
 BOOL OSCreateThread(OSThread *thread, OSThreadStartFunction func, void *param, void *stack,
                  u32 stackSize, OSPriority priority, u16 attr) {
     BOOL enable;
-    u32 stackThing;
+    uintptr_t stackThing;
     int i;
     u32 tmp[2];
     if (priority < 0 || priority > 31) {
         return 0;
     }
-    stackThing = ((u32)stack & 0xFFFFFFF8);
+    stackThing = ((uintptr_t)stack & ~(uintptr_t)0x7);
     thread->state = OS_THREAD_STATE_READY;
     thread->attr = attr & 0x0001u;
     thread->base = priority;
@@ -407,7 +407,7 @@ BOOL OSCreateThread(OSThread *thread, OSThreadStartFunction func, void *param, v
     OSInitMutexQueue(&thread->queueMutex);
     *(u32 *)(stackThing - 8) = 0;
     *(u32 *)(stackThing - 4) = 0;
-    OSInitContext(&thread->context, (u32)func, (u32)(stackThing - 8));
+    OSInitContext(&thread->context, (uintptr_t)func, (uintptr_t)(stackThing - 8));
     thread->context.lr = (u32)&OSExitThread;
     thread->context.gpr[3] = (u32)param;
     thread->stackBase = stack;

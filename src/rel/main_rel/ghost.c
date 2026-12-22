@@ -419,7 +419,7 @@ extern void fn_1_1596DC(int);
 extern void fn_1_484CC(s32);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void *fn_1_435C(void *manager);
-extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
+extern s32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, u32);
 void GhostCalc(void);
 void GhostDisp(void);
 extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
@@ -441,9 +441,9 @@ extern void fn_1_80058(s8, void *);
 extern void fn_1_80130();
 extern void fn_1_800C4();
 extern void * fn_1_7F518(s16, void *, s32);
-extern u32 fn_1_12A350(char *name, u32 arg1);
+extern uintptr_t fn_1_12A350(char *name, u32 arg1);
 extern void fn_1_12A2B8(u32 value);
-extern void fn_1_12A2D0(s32 value);
+extern void fn_1_12A2D0(intptr_t value);
 extern void fn_1_12AB38(void *arg0);
 extern void fn_1_80294(void *, void *, s32);
 extern void fn_1_984F0(void *);
@@ -527,7 +527,7 @@ extern void mathutil_mtxA_rotate_z(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_x(s16 value);
 extern void fn_8006E5FC(void *);
-extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback);
+extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
 extern void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *table);
 extern void mathutil_mtxA_from_quat(void *);
 void fn_1_F190C(s32 slot);
@@ -570,8 +570,8 @@ s8 lbl_1_bss_7EA24;
 u8 lbl_1_bss_7EA25;
 u8 lbl_1_bss_7EA26;
 u32 lbl_1_bss_7EA28;
-u32 lbl_1_bss_7EA2C;
-u32 lbl_1_bss_7EA30;
+uintptr_t lbl_1_bss_7EA2C;
+uintptr_t lbl_1_bss_7EA30;
 u32 lbl_1_bss_7EA34;
 u32 lbl_1_bss_7EA38;
 f32 lbl_1_bss_7EA3C;
@@ -741,7 +741,7 @@ u32 lbl_1_bss_7B194 = 0;
 
 s32 lbl_1_bss_7B198 = 0;
 
-u32 lbl_1_bss_7B19C = 0;
+uintptr_t lbl_1_bss_7B19C = 0;
 
 s32 lbl_1_bss_7B1A0 = 0;
 
@@ -803,9 +803,9 @@ s32 lbl_1_bss_7C8BC;
 
 s32 lbl_1_bss_7C8C0;
 
-u32 lbl_1_bss_7C8C4;
+uintptr_t lbl_1_bss_7C8C4;
 
-u32 lbl_1_bss_7C8C8;
+uintptr_t lbl_1_bss_7C8C8;
 
 u8 lbl_1_bss_7C8CC;
 
@@ -958,7 +958,7 @@ void fn_1_E9680(void) {
 
 /* fzgx-tu: fn_1_E9770 */
 
-void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
+void fn_1_E9770(uintptr_t a, uintptr_t b, u8 race_type, u8 course) {
     u8 file1[0x5C];
     u8 file2[0x5C];
     char path1[0x100];
@@ -991,9 +991,9 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     lbl_1_bss_7C8C0 = 0;
     lbl_1_bss_7C8C4 = a;
     lbl_1_bss_7C8C8 = b;
-    fn_1_435C( (void *)(u32)(a));
+    fn_1_435C( (void *)(uintptr_t)(a));
     lbl_1_bss_7C8BC = fn_1_3F8C("GhostCalc", GhostCalc, 0, 0x1D);
-    fn_1_435C( (void *)(u32)(b));
+    fn_1_435C( (void *)(uintptr_t)(b));
     lbl_1_bss_7C8C0 = fn_1_3F8C("GhostDisp", GhostDisp, 0, 0x1A);
     lbl_1_bss_7B190 = 0;
     lbl_1_data_3E530 = -1;
@@ -1188,11 +1188,11 @@ void fn_1_E9CFC(void) {
     if (lbl_1_bss_960 == 9) {
         OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
-    fn_1_435C( (void *)(u32)(lbl_1_bss_7C8C4));
+    fn_1_435C( (void *)(uintptr_t)(lbl_1_bss_7C8C4));
     if (lbl_1_bss_7C8BC != 0) {
         fn_1_426C(lbl_1_bss_7C8BC);
     }
-    fn_1_435C( (void *)(u32)(lbl_1_bss_7C8C8));
+    fn_1_435C( (void *)(uintptr_t)(lbl_1_bss_7C8C8));
     if (lbl_1_bss_7C8C0 != 0) {
         fn_1_426C(lbl_1_bss_7C8C0);
     }
@@ -2459,8 +2459,8 @@ void fn_1_ECE04(void)
     lbl_1_bss_7EA28 = 0;
     if (fn_1_F2F34() == 0) {
         lbl_1_bss_7C9A0 = 0;
-        lbl_1_bss_7EA2C = (u32)lbl_1_bss_7C864;
-        lbl_1_bss_7EA30 = (u32)lbl_1_bss_7C868;
+        lbl_1_bss_7EA2C = (uintptr_t)lbl_1_bss_7C864;
+        lbl_1_bss_7EA30 = (uintptr_t)lbl_1_bss_7C868;
         lbl_1_bss_7B18C = 0;
         lbl_1_bss_7B180 = 0;
         lbl_1_bss_7B194 = 0;
@@ -2561,7 +2561,7 @@ void fn_1_ECF88(void) {
             if ((v1 & 4) != 0 && (s32)lbl_1_bss_7EA40 < 3) {
                 for (v8 = lbl_1_bss_7B180 - 14; v8 < lbl_1_bss_7B180 - 10; v8++) {
                     if ((s32)v8 > 0) {
-                        *(u8 *)(((u32)lbl_1_bss_7C868) + v8) = 1;
+                        *(u8 *)(((uintptr_t)lbl_1_bss_7C868) + v8) = 1;
                     }
                 }
                 lbl_1_bss_7B194 = 1;
@@ -2606,7 +2606,7 @@ packed_flag:
         loc_10 = fn_1_F17B4(&loc_1C[2][3]);
         ghost_pack_bits(&((GhostFrame *)lbl_1_bss_7EA2C)->packed, &loc_18, &loc_14, &loc_10);
 
-        v14 = *(f32 *)(((u32)lbl_1_bss_7EA18) + 256) / *(f32 *)(((u32)lbl_1_bss_7EA18) + 252);
+        v14 = *(f32 *)(((uintptr_t)lbl_1_bss_7EA18) + 256) / *(f32 *)(((uintptr_t)lbl_1_bss_7EA18) + 252);
         lbl_1_bss_7EA20 = v14;
         if (0.8 < v14 &&lbl_1_bss_7EA1C < 0.2) {
             lbl_1_bss_7EA24--;
@@ -3360,7 +3360,7 @@ if (lbl_1_bss_960 == 9) {
 if ((s32)lbl_1_bss_7C848 >= 0 && (s32)lbl_1_bss_7C94C == 0) {
 player = fn_1_3F0D8(0, &speed, &misc);
 ptime = ((player)->min * 60000 + (player)->sec * 1000 + (player)->ms) ;
-rec = (GhostRecord_EEB44 *)((u32)lbl_1_bss_7C834[0]);
+rec = (GhostRecord_EEB44 *)lbl_1_bss_7C834[0];
 if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
 lbl_1_bss_7C8CC = 3;
 } else {
@@ -3416,7 +3416,7 @@ lbl_1_bss_7EA14 = 1;
 fn_1_8645C(0, mtx);
 for (f = lbl_1_bss_7B180 - 3; f < lbl_1_bss_7B180; f++) {
 if (f > 0 && f < 0x7080) {
-lapFlags = (u8 *)((u32)lbl_1_bss_7C868);
+lapFlags = (u8 *)lbl_1_bss_7C868;
 lapFlags[f] = 1;
 }
 }
@@ -4004,12 +4004,12 @@ void fn_1_EF768(void) {
     void **p;
     u32 i;
     void *v;
-    u32 h;
+    uintptr_t h;
     Obj_1_bss_7ECB4 *o;
 
     
     fn_1_EE530();
-    h = (u32)fn_1_4630(__OSCurrHeap, 0x3ea8, (const char *)"ghost.c", GHOST_LINE(0xf14));
+    h = (uintptr_t)fn_1_4630(__OSCurrHeap, 0x3ea8, (const char *)"ghost.c", GHOST_LINE(0xf14));
     lbl_1_bss_7B19C = h;
     fn_80008BA8((void *)h, &lbl_1_bss_7B1AC[0], 0x28);
     fn_80008BA8((void *)(lbl_1_bss_7B19C + 0x28), lbl_1_bss_7C584[0], 0x3e80);
@@ -5602,7 +5602,7 @@ void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCFlushRange(buf, len);
-    ARQPostRequest((ARQRequest *)temp, 1, 0, 1, (u32)buf, aramAddr, len, (ARQCallback)fn_1_F1950);
+    ARQPostRequest((ARQRequest *)temp, 1, 0, 1, (uintptr_t)buf, aramAddr, len, (ARQCallback)fn_1_F1950);
     while (lbl_1_bss_7ECFC == 0) {
     }
     ARQSetChunkSize(result);
@@ -5631,7 +5631,7 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCInvalidateRange(buf, len);
-    ARQPostRequest((ARQRequest *)work, 1, 1, 1, addr, (u32)buf, len, (ARQCallback)fn_1_F1950);
+    ARQPostRequest((ARQRequest *)work, 1, 1, 1, addr, (uintptr_t)buf, len, (ARQCallback)fn_1_F1950);
     // The completion flag is set asynchronously by fn_1_F1950.
     while (lbl_1_bss_7ECFC == 0) {
     }

@@ -45,7 +45,7 @@ extern u8 lbl_1_bss_7ACE5;
 extern u32 lbl_1_bss_7ACE8;
 
 // lbl_1_bss_7ACF0: .bss size 0x8, 2 refs from face.c
-extern u32 lbl_1_bss_7ACF0;
+extern uintptr_t lbl_1_bss_7ACF0;
 
 typedef struct FaceWindowModule {
     void *data;

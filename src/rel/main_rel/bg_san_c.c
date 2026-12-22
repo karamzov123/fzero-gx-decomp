@@ -666,7 +666,7 @@ void fn_1_DB9B0(void *arg0) {
                 fn_1_681C(fn_1_5910(), &loc_8);
                 v43 = v13;
                 v13 = (v13 + 8) % 128;
-                v52 = (DB9B0Point *)((u32)v0 + (v43 << 4) + 2056);
+                v52 = (DB9B0Point *)((uintptr_t)v0 + (v43 << 4) + 2056);
                 psvec_sub(&v52->pos, &loc_8, &loc_44);
                 psvec_sub(&v52->pos, (v0 + (v13 << 4) + 2056), &loc_38);
                 DB9B0_cross(&loc_44, &loc_38, &loc_20);

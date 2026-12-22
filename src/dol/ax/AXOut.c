@@ -49,7 +49,7 @@ extern void DSPInit(void);
 extern void DSPAddTask(DSPTaskInfo *task);
 extern void DSPAssertTask(DSPTaskInfo *task);
 extern void DSPCancelTask(DSPTaskInfo *task);
-extern void AIInitDMA(u32, u32);
+extern void AIInitDMA(uintptr_t, u32);
 extern void AIStartDMA(void);
 extern void AIStopDMA(void);
 extern void *AIRegisterDMACallback(void (*callback)(void));
@@ -133,7 +133,7 @@ void __AXOutNewFrame(u32 lessDspCycles) {
 #endif
     {
         __AXOutFrame &= 1;
-        AIInitDMA((u32)&__AXOutBuffer[__AXOutFrame][0], sizeof(__AXOutBuffer[0]));
+        AIInitDMA((uintptr_t)&__AXOutBuffer[__AXOutFrame][0], sizeof(__AXOutBuffer[0]));
     }
 
     __AXLocalProfile.axFrameEnd = OSGetTime();
@@ -276,7 +276,7 @@ void __AXOutInit(void)
     } else
 #endif
     {
-        AIInitDMA((u32)&__AXOutBuffer[__AXOutFrame][0], sizeof(__AXOutBuffer[0]));
+        AIInitDMA((uintptr_t)&__AXOutBuffer[__AXOutFrame][0], sizeof(__AXOutBuffer[0]));
     }
 
     AIStartDMA();

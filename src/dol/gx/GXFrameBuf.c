@@ -402,7 +402,7 @@ void GXCopyDisp(void *dest, GXBool doClear);
 void GXCopyDisp(void* dest, GXBool clear) {
     u32 reg;
     u32 tempPeCtrl;
-    u32 phyAddr;
+    uintptr_t phyAddr;
     u8 changePeCtrl;
 
     if (clear) {
@@ -430,7 +430,7 @@ void GXCopyDisp(void* dest, GXBool clear) {
     GX_WRITE_RAS_REG(gx->cpDispSize);
     GX_WRITE_RAS_REG(gx->cpDispStride);
 
-    phyAddr = (u32)dest & 0x3FFFFFFF;
+    phyAddr = (uintptr_t)dest & 0x3FFFFFFF;
     reg = 0;
     SET_REG_FIELD(reg, 21, 0, phyAddr >> 5);
     SET_REG_FIELD(reg, 8, 24, 0x4B);
@@ -458,7 +458,7 @@ void GXCopyTex(void *dest, GXBool doClear);
 void GXCopyTex(void* dest, GXBool clear) {
     u32 reg;
     u32 tempPeCtrl;
-    u32 phyAddr;
+    uintptr_t phyAddr;
     u8 changePeCtrl;
 
     if (clear) {
@@ -494,7 +494,7 @@ void GXCopyTex(void* dest, GXBool clear) {
     GX_WRITE_RAS_REG(gx->cpTexSize);
     GX_WRITE_RAS_REG(gx->cpTexStride);
 
-    phyAddr = (u32)dest & 0x3FFFFFFF;
+    phyAddr = (uintptr_t)dest & 0x3FFFFFFF;
     reg = 0;
     SET_REG_FIELD(reg, 21, 0, phyAddr >> 5);
     SET_REG_FIELD(reg, 8, 24, 0x4B);

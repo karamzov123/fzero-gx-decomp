@@ -1321,7 +1321,7 @@ extern u32 GXGetTexBufferSize(u16, u16, u32, u32, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
-extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9);
+extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, intptr_t arg7, s32 arg8, s32 arg9);
 extern void timer_slot_start(u32);
 extern u32 timer_slot_elapsed_us(s32 arg0);
 extern s16 fn_1_3F0C8(void);
@@ -1329,7 +1329,7 @@ extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
 extern u32 fn_1_3FC8C(void);
 extern void motasglist_for_each_type(Fn1967A8Resource_635BC *arg0, s32 arg1, void (*arg2)(void), void *arg3);
-extern void fn_1_4730(u32 value, u32 count, u32 size, const char *file, int line);
+extern void fn_1_4730(u32 value, uintptr_t count, u32 size, const char *file, int line);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
@@ -4330,7 +4330,7 @@ Vec3 loc_3C, loc_30;
 f32 loc_24[3];
 Fn5EB98Color loc_20;
 Vec3 origin;
-u32 v30,v29,v23;
+uintptr_t v30,v29,v23;
 v0 = (Fn5EB98Obj *)arg0->unk_8;
 
 fn_1_8636C(v0->unk_18, &loc_DC);
@@ -4364,7 +4364,7 @@ v24=loc_24[0]*v20; v25=loc_24[1]*v20; v26=loc_24[2]*v20;
 loc_24[0]=v24; loc_24[1]=v25; loc_24[2]=v26;
 v23=(u32)(((u8 *)lbl_1_data_1D7A8));
 v29=(u32)(((u8 *)lbl_1_data_1D7D0));
-v30=(u32)(((u8 *)lbl_1_data_1D7F8));
+v30=(uintptr_t)(((u8 *)lbl_1_data_1D7F8));
 (*(f32 *)((v23)+(8))) =loc_3C.x; (*(f32 *)((v23)+(12))) =v24; (*(f32 *)((v23)+(16))) =loc_24[0]; (*(f32 *)((v23)+(28))) =loc_30.x;
 v33=v0->unk_70.x *v19;
 (*(f32 *)((v29)+(8))) =loc_3C.y; (*(f32 *)((v29)+(12))) =v25;
@@ -5569,7 +5569,7 @@ int fn_1_61E60(Fn1_61E60Object *object) {
     Fn1_61E60Node *node = object->unk_38;
 
     if (node != 0) {
-        fn_1_4730( (u32)(__OSCurrHeap), (u32)(node->unk_20), 1, "effect.c", 0x17D5);
+        fn_1_4730( (u32)(__OSCurrHeap), (uintptr_t)(node->unk_20), 1, "effect.c", 0x17D5);
         node->unk_20 = 0;
         fn_1_46B4(__OSCurrHeap, (object->unk_38), "effect.c", 0x17D8);
         object->unk_38 = 0;
@@ -6778,14 +6778,14 @@ void fn_1_648DC(EffectObject *effect) {
 /* fzgx:begin fn_1_64E1C */
 void fn_1_64E1C(EffectObject *arg0) {
     f32 v0;
-    u32 v1;
+    uintptr_t v1;
     f32 v2;
     f32 v3;
     u32 v4;
     f32 v5;
     struct { f32 a[3]; } loc_8;
     v0 = arg0->scale_target;
-    v1 = (u32)arg0->model;
+    v1 = (uintptr_t)arg0->model;
     loc_8.a[0] = (arg0->pos.x + (v0 * arg0->unk_A0.x));
     loc_8.a[1] = (arg0->pos.y + (v0 * arg0->unk_A0.y));
     v2 = arg0->pos.z;

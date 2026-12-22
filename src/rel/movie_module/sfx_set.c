@@ -173,11 +173,11 @@ struct fn_12_7E8_Arg2 {
     u32 unk_0;
 };
 
-u32 fn_12_7E8(struct fn_12_7E8_Arg0 *arg0, struct fn_12_7E8_Arg1 *arg1, struct fn_12_7E8_Arg2 *arg2) {
+uintptr_t fn_12_7E8(struct fn_12_7E8_Arg0 *arg0, struct fn_12_7E8_Arg1 *arg1, struct fn_12_7E8_Arg2 *arg2) {
     if ((s32)arg0->unk_10 != 1) {
     arg1->unk_0 = 0;
     arg2->unk_0 = 0;
-    return (u32)arg0;
+    return (uintptr_t)arg0;
     }
     arg1->unk_0 = arg0->unk_14;
     arg2->unk_0 = arg0->unk_18;
@@ -204,7 +204,7 @@ typedef struct Sig_SJ_SearchTag_SJCK {
 } Sig_SJ_SearchTag_SJCK;
 
 extern unsigned char *SJ_SearchTag(const Sig_SJ_SearchTag_SJCK *needle, const char *name, const char *tag, Sig_SJ_SearchTag_SJCK *out);
-extern void SFXZ_ParseTagInfo(void *value, u32 arg1, u32 arg2);
+extern void SFXZ_ParseTagInfo(void *value, uintptr_t arg1, u32 arg2);
 
 void fn_12_818(MovieModule_u4 *self, u32 arg1, u32 arg2) {
     void *value = self->value;
@@ -218,7 +218,7 @@ void fn_12_818(MovieModule_u4 *self, u32 arg1, u32 arg2) {
     if (SJ_SearchTag(&tag, lbl_12_rodata_50, lbl_12_rodata_58, &out) == 0) {
         SFXZ_ParseTagInfo(value, 0, 0);
     } else {
-        SFXZ_ParseTagInfo(value, (u32)out.data, (u32)out.len);
+        SFXZ_ParseTagInfo(value, (uintptr_t)out.data, (u32)out.len);
     }
     self->state = 1;
 }

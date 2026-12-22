@@ -12,4 +12,6 @@ struct OSResetFunctionInfo {
     OSResetFunctionInfo *next;
     OSResetFunctionInfo *prev;
 };
+
+void OSRegisterResetFunction(OSResetFunctionInfo *func);
 #endif

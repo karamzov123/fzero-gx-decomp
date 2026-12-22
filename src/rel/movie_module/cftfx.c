@@ -133,9 +133,9 @@ void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 he
     c_step = planes.cb_pitch & ~1;
     y_rewind = y_step * 2;
     for (block_y = 0; block_y < blocks_down; block_y++) {
-        u16 *cr_next = (u16 *)(c_step + (u32)cr);
+        u16 *cr_next = (u16 *)(c_step + (uintptr_t)cr);
         s32 block_x;
-        cb_next = (u16 *)(c_step + (u32)cb);
+        cb_next = (u16 *)(c_step + (uintptr_t)cb);
         for (block_x = 0; block_x < blocks_across; block_x++) {
             if (block_x >= 0 && block_x < blocks_across) {
                 u32 first_luma = *(u32 *)y1;
@@ -201,7 +201,7 @@ void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Outp
     u32 *output = (u32 *)destination->data;
     u32 *y = (u32 *)source->y;
     u32 pixels;
-    u32 low = 0;
+    uintptr_t low = 0;
     for (block_y = 0; block_y < height_in_blocks; block_y++) {
         for (block_x = 0; block_x < width_in_blocks; block_x++) {
             pixels = *y;
@@ -228,9 +228,9 @@ void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Outp
                 (((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF;
             (output + 6)[1] &= (low) | 0x00FF00FF;
             y -= y_step * 4;
-            low = (u32)y + 4;
+            low = (uintptr_t)y + 4;
             y = (u32 *)low;
-            low = (u32)output + 64;
+            low = (uintptr_t)output + 64;
             output = (u32 *)low;
         }
         y += y_step * 3;

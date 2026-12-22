@@ -26,7 +26,7 @@ struct SIOutput {
 };
 
 u32 lbl_801A6834;
-u32 lbl_801A6830;
+uintptr_t lbl_801A6830;
 
 u32 SIReadSteering(u32 channel, struct SIOutput *response) {
     u32 interrupts;
@@ -90,17 +90,17 @@ void SamplingHandler(u32 unused, void *context) {
 
 /* --- dol/PADSetSamplingCallback.c --- */
 /* --- dol/PADSetSamplingCallback.c --- */
-extern u32 SIRegisterPollingHandler(u32);
-extern u32 SIUnregisterPollingHandler(u32);
+extern u32 SIRegisterPollingHandler(uintptr_t);
+extern u32 SIUnregisterPollingHandler(uintptr_t);
 
-u32 PADSetSamplingCallback(u32 arg0) {
-    u32 v0;
+uintptr_t PADSetSamplingCallback(uintptr_t arg0) {
+    uintptr_t v0;
     v0 = lbl_801A6830;
     lbl_801A6830 = arg0;
     if (arg0 != 0) {
-    SIRegisterPollingHandler((u32)SamplingHandler);
+    SIRegisterPollingHandler((uintptr_t)SamplingHandler);
     } else {
-    SIUnregisterPollingHandler((u32)SamplingHandler);
+    SIUnregisterPollingHandler((uintptr_t)SamplingHandler);
     }
     return v0;
 }

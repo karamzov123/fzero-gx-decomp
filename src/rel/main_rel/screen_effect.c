@@ -341,7 +341,7 @@ extern void fn_1_9A1E8(void);
 
 /* .bss */
 u32 lbl_1_bss_6C8D8 = 0;
-u32 lbl_1_bss_6C8DC = 0;
+uintptr_t lbl_1_bss_6C8DC = 0;
 u32 lbl_1_bss_6C8E0 = 0; /* no retained code reads this word */
 u32 lbl_1_bss_6C8E4 = 0;
 u32 lbl_1_bss_6C8E8 = 0;
@@ -369,7 +369,7 @@ void screen_effect_create_heap(u32 size) {
         OSPanic((const char *)lbl_1_data_1DAC0, __LINE__, lbl_1_data_1DAD0);
     }
     lbl_1_bss_6C8E0 = size;
-    lbl_1_bss_6C8DC = (u32)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
+    lbl_1_bss_6C8DC = (uintptr_t)fn_1_45D0(__OSCurrHeap, size, (const char *)lbl_1_data_1DAC0, __LINE__);
     {
         extern int fn_80008F88(void *start, void *end);
         lbl_1_bss_6C8E4 = fn_80008F88((void *)lbl_1_bss_6C8DC, (void *)(lbl_1_bss_6C8DC + lbl_1_bss_6C8E0));
@@ -407,7 +407,7 @@ void *fn_1_72714(u8 slot, u8 index) {
 }
 
 // Initialize the selected screen-effect slot with its requested value.
-void fn_1_72768(u8 slot, u32 value) {
+void fn_1_72768(u8 slot, uintptr_t value) {
     Obj_1_bss_6C8EC *entry;
 
     fn_1_727BC(slot, 0);
@@ -1585,11 +1585,11 @@ void fn_1_76448(struct fn_1_76448_Arg0 *arg0, u32 arg1) {
     u32 v0;
     s32 v1;
     u8 v2;
-    u32 v3;
+    uintptr_t v3;
     v0 = (arg1 & 0xFF);
     v1 = (arg0->unk_DC * 6);
     v2 = *(((u8 *)&lbl_1_data_1D9B8 + v1) + v0);
-    v3 = (u32)((u8 *)&lbl_1_data_1D960 + (v2 << 3));
+    v3 = (uintptr_t)((u8 *)&lbl_1_data_1D960 + (v2 << 3));
     fn_80074300(arg0->unk_F8 & 0xFFFF, arg0->unk_FA & 0xFFFF, arg0->unk_FC & 0xFFFF, arg0->unk_FE & 0xFFFF);
     fn_80074438(arg0->unk_100 & 0xFFFF, arg0->unk_102 & 0xFFFF, *(u32 *)(v3 + 4), arg0->unk_F4 & 0xFF);
     GXCopyTex(arg0->unk_A0[v0], 0);

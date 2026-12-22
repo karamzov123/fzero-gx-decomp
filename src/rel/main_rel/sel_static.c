@@ -112,7 +112,7 @@ typedef struct { u8 pad0[8]; Sig_fn_1_933D8_Fn933D8Data *field_8; void *field_c;
 
 struct fn_1_12E468_Arg0 { u16 unk_0; };
 
-extern s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data, MachinePlayerState *states, s32 force);
+extern s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data, MachinePlayerState *states, intptr_t force);
 extern void fn_1_8D168(void *arg);
 extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);
 extern void fn_1_14DBCC(void *arg);
@@ -139,7 +139,7 @@ extern void fn_1_12BF7C(void *, s16, u32, u32);
 extern void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2);
 extern MachineRecord *fn_1_12F118(void);
 extern void fn_1_12C47C(void *, void *, s32);
-extern void fn_1_12D404(u8 *, u8 *, u32, u32, s32 *, s32 (*)[2], u32, u32, s32, const char **, u32);
+extern void fn_1_12D404(u8 *, u8 *, u32, uintptr_t, s32 *, s32 (*)[2], uintptr_t, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
 extern int fn_1_8623C(void);
@@ -155,7 +155,7 @@ extern u8 bg_lig_const_zero_b(void);
 extern void fn_1_12F17C(void);
 extern void fn_1_80058(s8 arg0, u8 *arg1);
 extern void fn_1_80270(void *arg0, void *arg1);
-extern void fn_1_12A2D0(s32 value);
+extern void fn_1_12A2D0(intptr_t value);
 extern void fn_1_12A2B8(u32);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_12AC00(void *arg0);
@@ -267,7 +267,7 @@ typedef struct {
     s32 unk_4;
 } Fn112B120Entry;
 
-void fn_1_12B120(SelStaticCtx *arg0, u32 arg1, u32 arg2, s32 *arg3, void *arg4, s32 *arg5, s32 arg_sp0) {
+void fn_1_12B120(SelStaticCtx *arg0, uintptr_t arg1, uintptr_t arg2, s32 *arg3, void *arg4, s32 *arg5, s32 arg_sp0) {
     s32 *var_r31;
     s16 var_r31_2;
     u32 temp_r24;
@@ -347,7 +347,7 @@ typedef struct {
 void fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
                  void *arg4, void *arg5, void *arg6) {
     fn_1_12BB18(arg0->unk_4, arg0->unk_8, &lbl_1_bss_8B3A0,
-                arg0->unk_1C, (s32)arg6);
+                arg0->unk_1C, (intptr_t)arg6);
 }
 /* fzgx:end fn_1_12B3BC */
 
@@ -602,7 +602,7 @@ char lbl_1_data_40BC0[] = "SelS_MiniStageDisp";
 
 
 s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
-                MachinePlayerState *states, s32 force) {
+                MachinePlayerState *states, intptr_t force) {
     s16 i;
     s16 id;
     s8 delta;
@@ -1139,7 +1139,7 @@ void fn_1_12D354(void *arg0, void *arg1, void *arg2) {
 /* fzgx:end fn_1_12D354 */
 
 /* fzgx:begin fn_1_12D404 */
-static inline void startChildTasks(s16 id, u8 *objects, s32 *handles, u32 priority, u32 manager) {
+static inline void startChildTasks(s16 id, u8 *objects, s32 *handles, uintptr_t priority, uintptr_t manager) {
     s16 j;
 
     for (j = 0; j < fn_1_12CB04(id); j++) {
@@ -1150,15 +1150,15 @@ static inline void startChildTasks(s16 id, u8 *objects, s32 *handles, u32 priori
     }
 }
 
-void fn_1_12D404(u8 *machines, u8 *children, u32 mask, u32 heap,
-                 s32 *handles, s32 (*childHandles)[2], u32 priority, u32 mask2,
+void fn_1_12D404(u8 *machines, u8 *children, u32 mask, uintptr_t heap,
+                 s32 *handles, s32 (*childHandles)[2], uintptr_t priority, u32 mask2,
                  s32 tracked, const char **names, u32 count) {
     s32 slotOffset;
     u8 *machine;
     s32 *handle;
     u8 *child;
     s32 (*childHandle)[2];
-    u32 taskPriority;
+    uintptr_t taskPriority;
     u32 playerMask;
     s16 player;
     s16 id;

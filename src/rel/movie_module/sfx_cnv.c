@@ -200,7 +200,7 @@ extern void CFTFX_Ycc420ToRgba8Tile(Fn12_A5C_3 *, Fn12_A5C_2 *, s32);
 extern void SFXZ_MakeZ16Table(s32, s32, s32);
 extern int SFX_GetCompoType();
 extern s32 SFXZ_IsClipRangeValid(const MovieData *movie);
-extern void sfxcnv_CnvZbitToCft32(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3);
+extern void sfxcnv_CnvZbitToCft32(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, intptr_t param3);
 extern void sfxcnv_CnvZbitToCft16(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3);
 extern void sfxcnv_CnvFrmZcmnImpl(MovieModule *module, MovieArg *arg1, s32 arg2, void *arg3);
 extern void CFT_Ycc420plnToY84C44(fn_12_D88_Loc *, s32, s32, s32, s32);
@@ -216,11 +216,11 @@ extern void CFTFX_MakeYcc422ColAdjTbl(void* table);
 extern void CFT_MakeYcc422DefaultTbl(void* buffer);
 extern void sfxcnv_DispatchYuv422(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *arg2);
 extern void sfxcnv_CnvFrmYUV422(void *arg0, void *arg1, void *arg2);
-extern u32 fn_12_68C(u32, u32);
-extern u32 fn_12_6B8(u32, u32);
+extern u32 fn_12_68C(uintptr_t, u32);
+extern u32 fn_12_6B8(uintptr_t, u32);
 extern void fn_12_8B4(void *, void *, void *);
 extern u32 SFX_GetStatus(void);
-extern void sfxcnv_CnvFrmYUV422Field(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2);
+extern void sfxcnv_CnvFrmYUV422Field(uintptr_t arg0, struct fn_12_13D0_Arg1 *arg1, uintptr_t arg2);
 extern void CFTFX_NoopF();
 extern void CFTFX_NoopE();
 extern void CFTFX_NoopC();
@@ -321,7 +321,7 @@ void sfxcnv_CnvZbitToCft16(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, v
     }
 }
 
-void sfxcnv_CnvZbitToCft32(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
+void sfxcnv_CnvZbitToCft32(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, intptr_t param3) {
     Fn12_A5C_3 var3;
     Fn12_A5C_2 var2;
     s32 product;
@@ -408,7 +408,7 @@ void sfxcnv_CnvFrmZcmnImpl(MovieModule *module, MovieArg *arg1, s32 arg2, void *
     } else {
         switch (arg1->value) {
         case 3:
-            sfxcnv_CnvZbitToCft32( (Fn12_A5C_0 *)(void *)(module), (Fn12_A5C_1 *)(void *)(arg1), arg2, (s32)(void *)(arg3));
+            sfxcnv_CnvZbitToCft32( (Fn12_A5C_0 *)(void *)(module), (Fn12_A5C_1 *)(void *)(arg1), arg2, (intptr_t)(void *)(arg3));
             break;
         case 2:
             sfxcnv_CnvZbitToCft16( (Fn12_8E4_Self *)(void *)(module), (Fn12_8E4_Arg1 *)(void *)(arg1), arg2, arg3);
@@ -638,7 +638,7 @@ void sfxcnv_DispatchYuv422(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *ar
     switch (temp_r0) {                              /* irregular */
     case 0x11:
         if (fn_12_748((Sig_fn_12_748_MovieModule *)(arg0)) != 1) {
-            sfxcnv_CnvToYuv422((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(0U));
+            sfxcnv_CnvToYuv422((uintptr_t)((uintptr_t)(arg0)), (uintptr_t)(arg1), (void *)(arg2), (u32)(0U));
             return;
         }
         temp_r3 = arg0->state;
@@ -652,10 +652,10 @@ void sfxcnv_DispatchYuv422(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *ar
             arg0->state = 0x16;
             CFTFX_MakeYcc422ColAdjTbl(arg0->handle);
         }
-        sfxcnv_CnvToYuv422((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(1U));
+        sfxcnv_CnvToYuv422((uintptr_t)((uintptr_t)(arg0)), (uintptr_t)(arg1), (void *)(arg2), (u32)(1U));
         return;
     case 0x101:
-        sfxcnv_CnvToYuv422((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(0U));
+        sfxcnv_CnvToYuv422((uintptr_t)((uintptr_t)(arg0)), (uintptr_t)(arg1), (void *)(arg2), (u32)(0U));
         return;
     case 0x1001:
         temp_r3_2 = arg0->state;
@@ -669,7 +669,7 @@ void sfxcnv_DispatchYuv422(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *ar
             arg0->state = 0x15;
             CFT_MakeYcc422DefaultTbl(arg0->handle);
         }
-        sfxcnv_CnvToYuv422((u32)((u32)(arg0)), (u32)(arg1), (void *)(arg2), (u32)(1U));
+        sfxcnv_CnvToYuv422((uintptr_t)((uintptr_t)(arg0)), (uintptr_t)(arg1), (void *)(arg2), (u32)(1U));
         return;
     default:
     case 0x41:
@@ -709,7 +709,7 @@ void SFX_CnvFrmMbARGB8888(void) {
     SFX_ReportError(0, 0, "E212172: SFX_CnvFrmMbARGB8888 : frmfmt is not support.");
 }
 
-void sfxcnv_CnvFrmYUV422Field(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
+void sfxcnv_CnvFrmYUV422Field(uintptr_t arg0, struct fn_12_13D0_Arg1 *arg1, uintptr_t arg2) {
     u32 v0;
     u32 v1;
     s32 v2;
@@ -721,11 +721,11 @@ void sfxcnv_CnvFrmYUV422Field(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) 
     v1 = arg1->unk_48;
     v2 = ((s32)(((u32)v0 >> 31) + v0) >> 1);
     arg1->unk_48 = ((s32)(((u32)v1 >> 31) + v1) >> 1);
-    fn_12_68C((u32)arg1, v2);
-    sfxcnv_CnvFrmYUV422( (void *)(u32)(arg0), (void *)((u32)arg1), (void *)(u32)(arg2));
-    fn_12_68C((u32)arg1, v0);
-    fn_12_6B8((u32)arg1, v2);
-    sfxcnv_CnvFrmYUV422( (void *)(u32)(arg0), (void *)((u32)arg1), (void *)(u32)((arg2 + (loc_C[0] << 1))));
+    fn_12_68C((uintptr_t)arg1, v2);
+    sfxcnv_CnvFrmYUV422( (void *)(uintptr_t)(arg0), (void *)arg1, (void *)(uintptr_t)(arg2));
+    fn_12_68C((uintptr_t)arg1, v0);
+    fn_12_6B8((uintptr_t)arg1, v2);
+    sfxcnv_CnvFrmYUV422( (void *)(uintptr_t)(arg0), (void *)arg1, (void *)(uintptr_t)((arg2 + (loc_C[0] << 1))));
 }
 
 /* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
@@ -764,7 +764,7 @@ void sfxcnv_CnvFrmYUV422Dispatch(Sig_fn_12_740_MovieModule *arg0, struct Sig_fn_
             break;
         }
         if (var_r31 == 1) {
-            sfxcnv_CnvFrmYUV422Field((u32)(arg0), (struct fn_12_13D0_Arg1 *)(arg1), (u32)(arg2));
+            sfxcnv_CnvFrmYUV422Field((uintptr_t)(arg0), (struct fn_12_13D0_Arg1 *)(arg1), (uintptr_t)(arg2));
             return;
         }
         goto block_16; /* Preserves the retail branch. */
@@ -792,7 +792,7 @@ static inline void fn_12_1578_MakeTable(u8 *v30) {
 
 void sfxcnv_CnvToArgb8888Legacy(MovieState *arg0, MovieData *arg1, int arg2) {
     int v0;
-    u32 v1;
+    uintptr_t v1;
     f32 v2;
     u32 unk_1;
     int v4;
@@ -860,7 +860,7 @@ void sfxcnv_CnvToArgb8888Legacy(MovieState *arg0, MovieData *arg1, int arg2) {
     case 17:
     t0 = fn_12_748((Sig_fn_12_748_MovieModule *)arg0);
     v1 = t0;
-    if ((s32)v1 != 1) {
+    if ((intptr_t)v1 != 1) {
     loc_44[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
     loc_44[1] = v1;
@@ -901,14 +901,14 @@ case 257:
     } else {
     v1 = *(u32 *)((u8 *)arg0 + 52);
     v0 = 1;
-    if ((s32)v1 == 100) {
+    if ((intptr_t)v1 == 100) {
     v0 = 0;
-    } else if ((s32)v1 == 21) {
+    } else if ((intptr_t)v1 == 21) {
     v0 = 0;
     }
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 21;
-    v1 = (u32)arg0->table;
+    v1 = (uintptr_t)arg0->table;
     CFT_MakeYcc422DefaultTbl((void *)v1);
     }
     loc_38[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
@@ -952,14 +952,14 @@ case 257:
     case 4097:
     v1 = *(u32 *)((u8 *)arg0 + 52);
     v0 = 1;
-    if ((s32)v1 == 100) {
+    if ((intptr_t)v1 == 100) {
     v0 = 0;
-    } else if ((s32)v1 == 21) {
+    } else if ((intptr_t)v1 == 21) {
     v0 = 0;
     }
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 21;
-    v1 = (u32)arg0->table;
+    v1 = (uintptr_t)arg0->table;
     CFT_MakeYcc422DefaultTbl((void *)v1);
     }
     loc_2C[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
@@ -1006,16 +1006,16 @@ case 257:
     if ((s32)v12 == 100) {
     v13 = 0;
     } else if ((s32)v12 == 2) {
-    v1 = (u32)arg0->alpha_obj;
+    v1 = (uintptr_t)arg0->alpha_obj;
     t9 = SFXA_NeedLuminanceUpdate((SFXAObject *)v1);
     v1 = t9;
-    if ((s32)v1 != 1) {
+    if ((intptr_t)v1 != 1) {
     v13 = 0;
     }
     }
     if (v13 == 1) {
     arg0->table_mode = 2;
-    v1 = (u32)arg0->alpha_obj;
+    v1 = (uintptr_t)arg0->alpha_obj;
     SFXA_UpdateLuminanceTable((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }
     loc_20[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
@@ -1059,14 +1059,14 @@ case 257:
     case 65:
     v1 = *(u32 *)((u8 *)arg0 + 52);
     v0 = 1;
-    if ((s32)v1 == 100) {
+    if ((intptr_t)v1 == 100) {
     v0 = 0;
-    } else if ((s32)v1 == 3) {
+    } else if ((intptr_t)v1 == 3) {
     v0 = 0;
     }
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 3;
-    v1 = (u32)arg0->alpha_obj;
+    v1 = (uintptr_t)arg0->alpha_obj;
     SFXA_ApplyDefaultTable((SFXAObject *)v1, arg1->unk_4C, (void *)arg0->table);
     }
     loc_14[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
@@ -1110,9 +1110,9 @@ case 257:
     case 33:
     v1 = *(u32 *)((u8 *)arg0 + 52);
     v0 = 1;
-    if ((s32)v1 == 100) {
+    if ((intptr_t)v1 == 100) {
     v0 = 0;
-    } else if ((s32)v1 == 1) {
+    } else if ((intptr_t)v1 == 1) {
     v0 = 0;
     }
     if (v0 == 1) {
@@ -1151,7 +1151,7 @@ case 257:
     default:
     case 241:
     case 257:
-    v1 = (u32)(arg0);
+    v1 = (uintptr_t)(arg0);
     SFX_ReportError((void *)v1, (void *)arg1, "E201182: CnvToArgb8888 : compo is not support.");
     }
     }

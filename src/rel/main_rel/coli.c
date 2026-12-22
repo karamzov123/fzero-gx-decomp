@@ -2354,7 +2354,7 @@ extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 
 void stcoli_bind_groups(Fn1_1384C_List **arg0);
-void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, intptr_t arg1);
 void stcoli_load(s32 course, s32 initModels);
 void stcoli_unload(void);
 void stcoli_preload(char *arg0, int arg1);
@@ -2363,11 +2363,11 @@ void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
-s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, Racer *racer);
+s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, intptr_t arg7, s32 arg8, Racer *racer);
 s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3);
-s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict);
-f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub);
-u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ctx, void *arg6);
+s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, intptr_t idx, s32 *sub, s32 strict);
+f32 fn_1_16E68(Vec3 *pos, intptr_t idx, s32 sub);
+u32 fn_1_17098(void *arg0, uintptr_t arg1, u32 v1, uintptr_t arg3, u32 arg4, ColiContext *ctx, void *arg6);
 void fn_1_17920(s32 index, f32 t, void *arg1);
 s32 fn_1_17A9C(Vec3 *pos);
 int fn_1_17B5C(int a, int b, int count, f32 threshold);
@@ -2407,7 +2407,7 @@ void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
 void fn_1_216C0(void *arg0, void *arg1, void *arg2);
 s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub);
 void fn_1_2192C(void *self, void *arg, f32 t);
-void fn_1_21950(u32 arg0, f32 arg1, f32 arg2);
+void fn_1_21950(uintptr_t arg0, f32 arg1, f32 arg2);
 void fn_1_21BE4(Fn_1_21BE4 *self, void *arg, f32 t);
 void fn_1_21C5C(void *self, void *arg, f32 t);
 void fn_1_21CA0(Fn_1_21BE4 *self, void *arg);
@@ -2437,7 +2437,7 @@ void fn_1_25480(Fn_1_25480_Obj *p);
 void fn_1_25870(Fn_1_25870 *self);
 s32 fn_1_25A14(fn_1_25A14_Machine *m);
 void fn_1_266A8(CollisionObject *obj);
-f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3);
+f32 fn_1_26F34(uintptr_t arg0, f32 arg1, f32 arg2, f32 arg3);
 f32 fn_1_278B8(u32 arg0, void *arg1, f32 arg2);
 void fn_1_27DE4(CollisionObject_278B8 *obj);
 s32 fn_1_27E34(Object *arg0);
@@ -2471,7 +2471,7 @@ void fn_1_2BA48(St *p);
 void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold);
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src);
 s32 fn_1_2BF8C(u32 arg0, f32 arg1);
-u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
+uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
 
 /* ---- coli.c file-scope data */
 typedef void (*ColiTestFn)(void *, void *, u32, void *, void *, void *, void *, s32, f32);
@@ -2838,7 +2838,7 @@ static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, fn_1_14F18_Poly *poly, s32 coun
     return 1;
 }
 
-s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, Racer *racer) {
+s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, intptr_t arg7, s32 arg8, Racer *racer) {
     Vec3 a;
     Vec3 b;
     Vec3 p0;
@@ -2903,7 +2903,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
     p0 = *arg0;
     cell = ((ColiCourse *)lbl_1_bss_3BE0)->cells;
     if (flags & 5) {
-        fn_1_17098((void *)arg0, (u32)arg1, flags, (u32)arg5, arg6, (void *)arg7, (void *)arg8);
+        fn_1_17098((void *)arg0, (uintptr_t)arg1, flags, (uintptr_t)arg5, arg6, (void *)arg7, (void *)arg8);
     }
     if ((flags & 0x4000000) && fn_1_7B054() == 15) {
         flags &= ~4;
@@ -3346,7 +3346,7 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
 #define GAME_VEC3_H
 
 
-s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict) {
+s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, intptr_t idx, s32 *sub, s32 strict) {
     f32 thr;
     f32 neg;
     f32 a;
@@ -3466,7 +3466,7 @@ s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict) {
 /* Where the point lies between the segment's two boundary planes, 0 to 1. The first and last segments test the
  * sign of z in place of one plane; each case loads its own components (_s first, _e last, _m middle). */
 
-f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
+f32 fn_1_16E68(Vec3 *pos, intptr_t idx, s32 sub) {
     f32 thresh;
     s32 count;
     StcoliPlanePair *p;
@@ -3596,7 +3596,7 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
  * inline function the folded amount is created after inlining and takes r0 (7 words). */
 #define coli_bit(flags, bit) PPC_RLWNM((flags), ((bit) + 1) & 31, 31, 31)
 
-static inline void coli_dispatch(void *arg0, u32 arg1, u32 flags, struct Sig_fn_1_18B40_fn_1_18B40_Obj *obj, struct Sig_fn_1_18B40_fn_1_18B40_Vec *vector, ColiContext *ctx, void *arg6, s32 index, f32 t) {
+static inline void coli_dispatch(void *arg0, uintptr_t arg1, u32 flags, struct Sig_fn_1_18B40_fn_1_18B40_Obj *obj, struct Sig_fn_1_18B40_fn_1_18B40_Vec *vector, ColiContext *ctx, void *arg6, s32 index, f32 t) {
     ((f32 *)vector)[0] = 1.0f;
     ((f32 *)vector)[1] = 1.0f;
     ((f32 *)vector)[2] = 1.0f;
@@ -3620,7 +3620,7 @@ static inline void coli_skip(ColiContext *ctx) {
     if (ctx->result->count < 3) ctx->result->count++;
 }
 
-u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ctx, void *arg6) {
+u32 fn_1_17098(void *arg0, uintptr_t arg1, u32 v1, uintptr_t arg3, u32 arg4, ColiContext *ctx, void *arg6) {
     s32 v0;
     s32 i;
     s32 last;
@@ -3683,16 +3683,16 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
         }
         if (v1 & 0x20000) {
             tmpItem = item;
-            result = ((int)fn_1_16BA0((void *)point, (void *)&tmpTime, (s32)((void *)index), (void *)&tmpItem, 1));
+            result = ((int)fn_1_16BA0((void *)point, (void *)&tmpTime, (intptr_t)((void *)index), (void *)&tmpItem, 1));
             if (result < 0) {
-                time = fn_1_16E68((void *)point, (s32)((void *)index), item);
+                time = fn_1_16E68((void *)point, (intptr_t)((void *)index), item);
             } else {
                 index = result;
                 time = tmpTime;
                 item = tmpItem;
             }
         } else {
-            index = ((int)fn_1_16BA0((void *)point, (void *)&time, (s32)((void *)index), (void *)&item, 0));
+            index = ((int)fn_1_16BA0((void *)point, (void *)&time, (intptr_t)((void *)index), (void *)&item, 0));
         }
         if (index < 0) {
             if (ctx) coli_skip(ctx);
@@ -4249,7 +4249,7 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
 
     if (arg2 != 0) {
         slot = (s32 *)((u8 *)arg2 + arg2->count * 36 + 44);
-        if (arg2->entries[arg2->count] != (u32)arg0) {
+        if (arg2->entries[arg2->count] != (uintptr_t)arg0) {
             fn_80008BEC((u8 *)arg2 + arg2->count * 36 + 44, 0, (u32)((void *)36));
         }
         if (v0->f3c != NULL) {
@@ -7805,10 +7805,10 @@ void *fn_1_21644(void *arg0, f32 *arg1, void *arg2) {
     int status;
 
     local = 0;
-    status = ((int)fn_1_16BA0((void *)arg0, (void *)arg1, (s32)arg2, (void *)&local, 0));
+    status = ((int)fn_1_16BA0((void *)arg0, (void *)arg1, (intptr_t)arg2, (void *)&local, 0));
     if (status < 0) {
         local = 0;
-        *arg1 = fn_1_16E68((void *)arg0, (s32)arg2, 0);
+        *arg1 = fn_1_16E68((void *)arg0, (intptr_t)arg2, 0);
         return arg2;
     }
     return (void *)status;
@@ -7820,7 +7820,7 @@ void fn_1_216C0(void *arg0, void *arg1, void *arg2) {
     int local;
 
     local = 0;
-    ((int)fn_1_16BA0((void *)arg0, (void *)arg1, (s32)arg2, (void *)((int *)(&local)), 0));
+    ((int)fn_1_16BA0((void *)arg0, (void *)arg1, (intptr_t)arg2, (void *)((int *)(&local)), 0));
 }
 /* fzgx:end fn_1_216C0 */
 
@@ -7927,7 +7927,7 @@ static inline void gx_pos3(f32 x, f32 y, f32 z) {
     GX_FIFO = z;
 }
 
-void fn_1_21950(u32 arg0, f32 left, f32 right) {
+void fn_1_21950(uintptr_t arg0, f32 left, f32 right) {
     f32 *width = (f32 *)arg0;
     int hasLeft;
     int hasRight;
@@ -8003,14 +8003,14 @@ void fn_1_21BE4(Fn_1_21BE4 *self, void *arg, f32 t) {
     } else {
         value1 = 0.0f;
     }
-    fn_1_21950( (u32)(arg), value1, value2);
+    fn_1_21950( (uintptr_t)(arg), value1, value2);
 }
 /* fzgx:end fn_1_21BE4 */
 
 /* fzgx:begin fn_1_21C5C */
 void fn_1_21C5C(void *self, void *arg, f32 t) {
     fn_1_18214((void *)self, (void *)arg, (void *)0, t);
-    fn_1_21950( (u32)(arg), 1.0f, 1.0f);
+    fn_1_21950( (uintptr_t)(arg), 1.0f, 1.0f);
 }
 /* fzgx:end fn_1_21C5C */
 
@@ -8029,7 +8029,7 @@ void fn_1_21CA0(Fn_1_21BE4 *self, void *arg) {
     } else {
         value1 = 0.0f;
     }
-    fn_1_21950( (u32)(arg), value1, value2);
+    fn_1_21950( (uintptr_t)(arg), value1, value2);
 }
 /* fzgx:end fn_1_21CA0 */
 

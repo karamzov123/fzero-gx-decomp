@@ -137,7 +137,7 @@ extern u32 fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
 extern f32 get_perspective_tan(void);
 extern void fn_1_627C();
-extern u32 fn_1_8627C(s32 index);
+extern uintptr_t fn_1_8627C(s32 index);
 extern void fn_1_103090(BgAurLight *light);
 extern void fn_1_1030A4(BgAurLight *light);
 extern void fn_1_1030D4(BgAurLight *light, u32 arg);

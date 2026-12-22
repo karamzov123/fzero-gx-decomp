@@ -186,12 +186,12 @@ int mfCiGetSctLen(void *object) {
 typedef u32 (*fn_80059D04_Fn0)(u32, u32, u32);
 CvFsStatus mfCiGetStat(void *object) {
     s8 *arg0 = object;
-    u32 v0;
+    uintptr_t v0;
     u32 t0;
     if (arg0 == 0) {
-        if (((u32)lbl_80190178) != 0) {
-            v0 = ((u32)lbl_8019017C);
-            t0 = ((fn_80059D04_Fn0)((u32)lbl_80190178))(v0, (u32)"E0092912:handl is null.", 0);
+        if (((uintptr_t)lbl_80190178) != 0) {
+            v0 = ((uintptr_t)lbl_8019017C);
+            t0 = ((fn_80059D04_Fn0)lbl_80190178)(v0, (u32)"E0092912:handl is null.", 0);
             v0 = t0;
         }
         return 0;
@@ -209,8 +209,8 @@ typedef struct Fn80059D68 {
 void fn_80059D68(void *object) {
     Fn80059D68 *self = object;
     if (self == 0) {
-        if (((u32)lbl_80190178) != 0) {
-            ((fn_80059D68_Fn0)((u32)lbl_80190178))(
+        if (((uintptr_t)lbl_80190178) != 0) {
+            ((fn_80059D68_Fn0)lbl_80190178)(
                 ((u32)lbl_8019017C), "E0092912:handl is null.", 0);
         }
     } else {

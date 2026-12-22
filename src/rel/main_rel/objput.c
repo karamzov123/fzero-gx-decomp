@@ -85,8 +85,8 @@ typedef struct {
 #include "game/scene_work.h"
 extern void fn_800777D4(void);
 extern void fn_80072808(void);
-extern u32 fn_80070DE0(u32);
-extern u32 fn_80070DF0(u32);
+extern uintptr_t fn_80070DE0(uintptr_t);
+extern uintptr_t fn_80070DF0(uintptr_t);
 extern void fn_800749B0(s32 index, void *mtx);
 extern void fn_800780A4(ObjPutObject *obj);
 extern void *ord_tbl_get_entry_for_pos(ObjPutVec *pos);
@@ -105,7 +105,7 @@ extern void fn_80074C74(ObjPutColor *color);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
-extern void fn_80074A7C(u32 value);
+extern void fn_80074A7C(uintptr_t value);
 extern void fn_80077BAC(u32 value);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor *color);
@@ -161,8 +161,8 @@ void fn_1_55118(void) {
     fn_800777D4();
     fn_1_565F8();
     fn_80072808();
-    fn_80070DE0((u32)fn_1_56664);
-    fn_80070DF0((u32)fn_1_566A0);
+    fn_80070DE0((uintptr_t)fn_1_56664);
+    fn_80070DF0((uintptr_t)fn_1_566A0);
     lbl_1_bss_6C79C = 0x60;
     lbl_1_bss_6C7A0 = 1.0f;
     init_state(&lbl_1_bss_6C7A4);

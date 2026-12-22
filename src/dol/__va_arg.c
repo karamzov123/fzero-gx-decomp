@@ -44,7 +44,7 @@ void *__va_arg(__va_list list, int type) {
     } else {
         *register_index = 8;
         address = list->input_arg_area;
-        address = (char *)(((u32)address + (size - 1)) & ~(size - 1));
+        address = (char *)(((uintptr_t)address + (size - 1)) & ~(size - 1));
         list->input_arg_area = address + size;
     }
     if (type == 0)

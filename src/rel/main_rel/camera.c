@@ -86,7 +86,7 @@ extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
 extern void bg_for_init_camera(void *);
-extern u32 fn_1_435C(u32 value);
+extern u32 fn_1_435C(uintptr_t value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void FixCameraExec(void);
 extern void frustum_save(void);
@@ -137,7 +137,7 @@ s8 lbl_1_bss_F7C = 0;
 u8 lbl_1_bss_F7D[136];
 
 
-void fn_1_5124(u32 arg0, u32 arg1) {
+void fn_1_5124(uintptr_t arg0, uintptr_t arg1) {
     LiveCamera *allocated;
 
     if (lbl_1_bss_F68 != 0) {
@@ -212,7 +212,7 @@ u8 fn_1_5348(void) {
 }
 
 extern void fn_1_426C(s16);
-extern u32 fn_1_435C(u32);
+extern u32 fn_1_435C(uintptr_t);
 extern u32 fn_1_434C(void);
 extern void fn_1_8298(s8);
 extern void fn_1_847C(s8);
@@ -795,7 +795,7 @@ void fn_1_5948(u32 arg0) {
     fn_1_727C();
 }
 
-extern u32 fn_1_435C(u32 value);
+extern u32 fn_1_435C(uintptr_t value);
 extern void fn_1_426C(s16 value);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);

@@ -9,7 +9,7 @@ extern void PADControlMotor(int index, int value);
 extern int fn_1_866B4(s8);
 extern int fn_1_864FC(s8);
 
-void RumbleSet(s32 idx, s32 kind, s32 val);
+void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 void RumbleStopAll(void);
 
 u8 lbl_1_data_3E8F0 = 0x0F;
@@ -95,7 +95,7 @@ void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
     if (value >= 0) {
         switch (fn_1_864FC(value) & 0x10) {
         case 0:
-            RumbleSet(arg0, (s32)arg1, (s32)arg2);
+            RumbleSet(arg0, (intptr_t)arg1, (intptr_t)arg2);
             break;
         default:
             break;
@@ -103,7 +103,7 @@ void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
     }
 }
 
-void RumbleSet(s32 idx, s32 kind, s32 val) {
+void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
     Obj_1_bss_7F02C *p;
     if ((lbl_1_bss_7F028 & 1) == 0) return;
     if (kind == 0) return;

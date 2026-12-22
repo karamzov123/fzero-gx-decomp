@@ -48,11 +48,11 @@ typedef enum AvSysZFmt16 {
 } AvSysZFmt16;
 
 
-extern void VISetNextFrameBuffer(u32);
-extern void *GXInit(u32, u32);
+extern void VISetNextFrameBuffer(uintptr_t);
+extern void *GXInit(uintptr_t, u32);
 extern u32 GXSetDispCopyYScale(f32);
-extern void GXInitFifoBase(void *, u32, u32);
-extern void GXInitFifoPtrs(void *, u32, u32);
+extern void GXInitFifoBase(void *, uintptr_t, u32);
+extern void GXInitFifoPtrs(void *, uintptr_t, uintptr_t);
 extern void GXSetDispCopyGamma(u32);
 extern void GXCopyDisp(void *, u8);
 extern u32 LCEnable(void);
@@ -76,10 +76,10 @@ u8 lbl_801A6620 = 1;
 u8 lbl_801A6621 = 1;
 
 MathutilData *lbl_801A6D00;
-u32 lbl_801A6CFC;
-u32 lbl_801A6CF8;
+uintptr_t lbl_801A6CFC;
+uintptr_t lbl_801A6CF8;
 GXRenderModeObj *lbl_801A6CF4;
-u32 lbl_801A6CF0;
+uintptr_t lbl_801A6CF0;
 u32 lbl_801A6CEC;
 u8 lbl_801A6CEA;
 u8 lbl_801A6CE9;
@@ -91,8 +91,8 @@ u8 lbl_8019E140[16];
 GXRenderModeObj lbl_8019E150;
 u8 lbl_8019E18C[0x80]; /* GXFifoObj */
 
-static inline u32 LCAlloc(u32 size) {
-    u32 p = lbl_801A6CF0 + lbl_801A6CEC;
+static inline uintptr_t LCAlloc(u32 size) {
+    uintptr_t p = lbl_801A6CF0 + lbl_801A6CEC;
 
     lbl_801A6CEC += size;
     return p;
@@ -106,7 +106,7 @@ void fn_80070158(s32 useLC) {
         lbl_801A6CF0 = 0xE0000000;
         lbl_801A6CE0 |= 2;
     } else {
-        lbl_801A6CF0 = (u32)fn_80070CF8(0x4000);
+        lbl_801A6CF0 = (uintptr_t)fn_80070CF8(0x4000);
     }
     lbl_801A6CEC = 0;
     lbl_801A6D00 = (MathutilData *)LCAlloc(sizeof(MathutilData));
@@ -124,12 +124,12 @@ void fn_80070158(s32 useLC) {
     }
 }
 
-s32 fn_800702E4(u32 arg0) {
+intptr_t fn_800702E4(u32 arg0) {
     s32 k;
     s32 i;
     s32 j;
     u32 n;
-    u32 result;
+    uintptr_t result;
 
     result = 0;
     for (i = 0; i < 16; i++) {
@@ -181,10 +181,10 @@ void fn_80070538(void) {
     u32 var_r3;
     u32 temp_r31;
     void *temp_r30;
-    u32 var_r29;
+    uintptr_t var_r29;
 
     temp_r30 = OSGetArenaLo();
-    var_r29 = (u32)OSGetArenaHi();
+    var_r29 = (uintptr_t)OSGetArenaHi();
     lbl_801A6CF8 = 0;
     lbl_801A6CFC = 0;
     temp_r31 = OSGetConsoleSimulatedMemSize();
@@ -281,28 +281,28 @@ void fn_8007075C(u32 arg0) {
 
 void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     void *t5;
-    u32 t4;
-    u32 t0;
-    u32 v2;
+    uintptr_t t4;
+    uintptr_t t0;
+    uintptr_t v2;
     s32 v1;
     u32 v0;
 
     v0 = (((((lbl_801A6CF4->fbWidth + 15) & 0xFFF0) * 528) << 1));
-    t0 = (u32)fn_80070CF8(v0);
+    t0 = (uintptr_t)fn_80070CF8(v0);
     v1 = ((v0 + 31) & ~0x1F);
     DCFlushRange((void *)t0, v1);
     if ((lbl_801A6CE0 & 0x10) == 0) {
-        v2 = (u32)fn_80070CF8(v0);
+        v2 = (uintptr_t)fn_80070CF8(v0);
         DCFlushRange((void *)v2, v1);
     }
-    t4 = (u32)fn_80070CF8(arg1);
+    t4 = (uintptr_t)fn_80070CF8(arg1);
     lbl_801A6CE4 = arg1;
     t5 = GXInit(t4, arg1);
     lbl_801A6D30->fifos[0] = t5;
     if ((s32)arg0 != 0) {
         lbl_801A6CE0 = (lbl_801A6CE0 | 4);
         lbl_801A6D30->fifos[1] = lbl_8019E18C;
-        t4 = (u32)fn_80070CF8(arg1);
+        t4 = (uintptr_t)fn_80070CF8(arg1);
         GXInitFifoBase(lbl_8019E18C, t4, arg1);
         GXInitFifoPtrs(lbl_8019E18C, t4, t4);
     }
@@ -357,11 +357,11 @@ void fn_80070A58(void) {
 }
 
 /* the body of fn_800702E4 (same TU), which retail inlines here with the block count computed from a byte size */
-static inline u32 alloc_blocks(u32 size) {
+static inline uintptr_t alloc_blocks(u32 size) {
     u32 count;
     s32 i;
     u32 n;
-    u32 result;
+    uintptr_t result;
     s32 j;
 
     result = 0;

@@ -1134,7 +1134,7 @@ s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block) {
 
 s32 DVDGetDriveStatus(void) {
     u32 v0;
-    u32 v1;
+    uintptr_t v1;
     u32 v2;
     u32 t0, t1, t2;
     t0 = OSDisableInterrupts();
@@ -1146,17 +1146,17 @@ s32 DVDGetDriveStatus(void) {
     if ((s32)PausingFlag != 0) {
     v1 = 8;
     } else {
-    v1 = (u32)executing;
+    v1 = (uintptr_t)executing;
     if (v1 == 0) {
     v1 = 0;
     } else {
-    if (v1 == (u32)&DummyCommandBlock) {
+    if (v1 == (uintptr_t)&DummyCommandBlock) {
     v1 = 0;
     } else {
     t1 = OSDisableInterrupts();
     v2 = t1;
     v1 = *(u32 *)((u8 *)v1 + 12);
-    if ((s32)v1 == 3) {
+    if ((intptr_t)v1 == 3) {
     v1 = 1;
     }
     t2 = OSRestoreInterrupts(v2);

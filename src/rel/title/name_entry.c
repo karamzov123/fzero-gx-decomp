@@ -62,8 +62,8 @@ typedef struct NameEntryRGBA {
 #include "game/name_tables.h"
 
 
-extern void fn_1_435C(u32);
-extern u32 fn_1_4060(void);
+extern void fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_4060(void);
 extern void fn_1_49514(NameEntryRGBA);
 extern void *fn_800793D4(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
@@ -1122,7 +1122,7 @@ static void name_entry_set_default_name(void) {
         lbl_8_bss_550->unk_E = i;
     }
 }
-extern void fn_1_435C(u32);
+extern void fn_1_435C(uintptr_t);
 extern void game_b_load_extra_by_index(u32);
 extern void title_name_entry_line_task();
 extern void title_name_entry_main_task(void);

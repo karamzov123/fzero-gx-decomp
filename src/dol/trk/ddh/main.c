@@ -15,7 +15,7 @@ extern void MWTRACE(s32 level, const char *format, ...);
 
 extern s32 CircleBufferReadBytes(CircleBuffer *cb, u32 data, u32 size);
 extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
-extern void CircleBufferInitialize(CircleBuffer *cb, u32 buffer, u32 size);
+extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
 extern u32 EXI2_Init(u32, u32);
@@ -142,7 +142,7 @@ s32 ddh_cc_initialize(u32 arg0, u32 arg1) {
     MWTRACE(1, "CALLING EXI2_Init\n");
     EXI2_Init(arg0, arg1);
     MWTRACE(1, "DONE CALLING EXI2_Init\n");
-    CircleBufferInitialize(&lbl_801A5E58, (u32)lbl_801A5658, 2048);
+    CircleBufferInitialize(&lbl_801A5E58, (uintptr_t)lbl_801A5658, 2048);
     return 0;
 }
 

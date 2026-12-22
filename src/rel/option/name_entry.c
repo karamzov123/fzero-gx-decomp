@@ -60,8 +60,8 @@ typedef struct {
 
 #include "game/name_tables.h"
 
-extern void fn_1_435C(u32);
-extern u32 fn_1_4060(void);
+extern void fn_1_435C(uintptr_t);
+extern uintptr_t fn_1_4060(void);
 extern void game_b_load_extra_by_index(u32);
 extern u32 game_b_free_extra(u32);
 extern u32 fn_1_A8F78(void);
@@ -74,7 +74,7 @@ extern u32 fn_1_13ABA8(u32);
 extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_49514(MenuColor);
 extern f32 lbl_8006D188(s16);
-extern u32 fn_800793D4(void *, s32, u32);
+extern uintptr_t fn_800793D4(void *, s32, u32);
 extern char *strncat(char *, const char *, size_t);
 const char lbl_4_rodata_410[] = "\211p\220\224";
 const char lbl_4_rodata_418[] =
@@ -1198,7 +1198,7 @@ static void name_entry_set_default_name(void) {
     }
 }
 
-void option_name_entry_init(u32 arg0, u32 arg1, u8 arg2) {
+void option_name_entry_init(uintptr_t arg0, uintptr_t arg1, u8 arg2) {
 Node *n;
 u32 i;
 

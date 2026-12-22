@@ -413,7 +413,7 @@ asm void OSInitContext(register OSContext *context, register u32 pc, register u3
     b OSClearContext
 }
 #else
-void OSInitContext(OSContext *context, u32 pc, u32 newsp) { (void)context; (void)pc; (void)newsp; }
+void OSInitContext(OSContext *context, uintptr_t pc, uintptr_t newsp) { (void)context; (void)pc; (void)newsp; }
 #endif
 
 void OSDumpContext(OSContext *context) {

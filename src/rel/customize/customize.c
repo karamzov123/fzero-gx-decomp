@@ -143,7 +143,7 @@ s32 fn_1_12A32C(const char *path); /* defined returning void */ /* rel/main_rel/
 void fn_1_12A2B8(u32); /* rel/main_rel/archive.c */
 void fn_1_80C18(void *, void *, s8); /* rel/main_rel/car.c */
 void fn_1_12A734(s32); /* rel/main_rel/archive.c */
-void fn_1_12A2D0(s32); /* rel/main_rel/archive.c */
+void fn_1_12A2D0(intptr_t); /* rel/main_rel/archive.c */
 void fn_1_7F934(void *); /* rel/main_rel/car.c */
 void cmd_code_init(void *); /* rel/main_rel/bg_win.c */
 s32 fn_8006FDEC(void); /* dol/av/avframe.c */

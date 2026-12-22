@@ -172,8 +172,8 @@ typedef struct {
 extern void fn_1_10576C(void);
 
 /* .bss, in retail order: the two `= 0` scalars come first, the rest in first-use order */
-u32 lbl_1_bss_85280 = 0;
-u32 lbl_1_bss_85284 = 0;
+uintptr_t lbl_1_bss_85280 = 0;
+uintptr_t lbl_1_bss_85284 = 0;
 u32 lbl_1_bss_85288[2];
 f32 lbl_1_bss_85290;
 s32 lbl_1_bss_85294;
@@ -190,7 +190,7 @@ u32 lbl_1_bss_85B80;
 u32 lbl_1_bss_85B84;
 volatile u8 lbl_1_bss_85B88; /* double-buffer index, flipped by the loader thread fn_1_106CAC */
 u8 lbl_1_bss_85B89;
-u32 lbl_1_bss_85B8C[3];
+uintptr_t lbl_1_bss_85B8C[3];
 OSThread lbl_1_bss_85B98;
 u8 lbl_1_bss_85EC0[0x1000] __attribute__((aligned(32)));
 
@@ -452,7 +452,7 @@ typedef struct {
 
 
 extern s32 project_z_to_depth24(f32);
-extern u32 project_points_to_screen(u32, u32, u32);
+extern u32 project_points_to_screen(u32, uintptr_t, u32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -624,7 +624,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
             for (; v47 > 0; v47--) {
                 *v48++ = loc_8;
             }
-            project_points_to_screen(arg0->unk_68, (u32)arg0->unk_38, arg0->unk_78);
+            project_points_to_screen(arg0->unk_68, (uintptr_t)arg0->unk_38, arg0->unk_78);
             peek_z_add_node(&arg0->unk_70);
         }
         if (arg0->unk_6C > 0.0f) {
@@ -906,7 +906,7 @@ void fn_1_103F58(void *arg0) {
 
 
 extern s32 project_z_to_depth24(f32);
-extern u32 project_points_to_screen(u32, u32, u32);
+extern u32 project_points_to_screen(u32, uintptr_t, u32);
 extern void lbl_8006D7B0(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -944,7 +944,7 @@ void fn_1_103FCC(void *arg0) {
     f32 v12;
     u32 v16;
     s32 v19;
-    u32 v20;
+    uintptr_t v20;
     u32 v21;
     f32 v22;
     f32 v23;
@@ -958,7 +958,7 @@ void fn_1_103FCC(void *arg0) {
     f32 v37;
     f32 v38;
     s32 v39;
-    u32 v41;
+    uintptr_t v41;
     f32 v42;
     f32 v46;
     f32 v45;
@@ -1030,7 +1030,7 @@ void fn_1_103FCC(void *arg0) {
         t11 = project_z_to_depth24(v7 + v3->unk_14);
         v16 = *(u32 *)(v13 + 8);
         v18 = (f32 *)(v0 + t0 * 80 + 964);
-        v20 = (u32)v18;
+        v20 = (uintptr_t)v18;
         v21 = v16;
         for (v19 = ((f32 *)((u8 *)v0 + 1300))[t0]; v19 > 0; v19--) {
             if (*(u32 *)(v21 + 4) > t11) {
@@ -1071,7 +1071,7 @@ void fn_1_103FCC(void *arg0) {
         lbl_8006E14C(v36);
         lbl_8006DFC4(&loc_40);
         v40 = 0.0f;
-        v41 = (u32)v18;
+        v41 = (uintptr_t)v18;
         psvec_set(&loc_18, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         lbl_8006DAEC();
         v38 = ((f32 *)((u8 *)v0 + 1300))[t0];
@@ -1343,7 +1343,7 @@ extern u8 lbl_1_bss_6F239;
 extern void fn_1_104730(int, int);
 extern void fn_1_627C(int);
 extern void fn_1_106D30(void);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallback);
+extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 
 
 
@@ -1628,7 +1628,7 @@ extern u32 lbl_1_bss_85288[2];
 
 struct Table10576C { u32 a[10]; };
 extern s16 fn_1_3F0C8(void);
-extern u32 fn_1_86244(void);
+extern uintptr_t fn_1_86244(void);
 extern u8 fn_1_3F114(void);
 extern void *fn_1_8627C(s32);
 
@@ -1646,9 +1646,9 @@ void fn_1_10576C(void) {
     AvModel *v8;
     AvTexture *v9;
     s32 v5;
-    u32 v10;
+    uintptr_t v10;
     s32 i;
-    u32 v4;
+    uintptr_t v4;
     AvModel *v12;
     AvTexture *v13;
     s32 v11;
@@ -1685,10 +1685,10 @@ void fn_1_10576C(void) {
         v8 = *(AvModel **)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
         v9 = (AvTexture *)(v8 + 1);
         if (fn_1_3F114() - 1 <= v7->unk_11C && fn_1_3F114() != 0)
-            v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
+            v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
-            v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
-        v4 = (u32)((BgModelHeader *)v10)->unk_24;
+            v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
+        v4 = (uintptr_t)((BgModelHeader *)v10)->unk_24;
         i = 0;
         while (i < v8->textureCount) {
             if (v9->unk_D == 1) v9->object = (void *)v4;
@@ -1710,8 +1710,8 @@ void fn_1_10576C(void) {
             else v21 = fn_1_3F114() - v7->unk_11C - 1;
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
-        v10 = (u32)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
-        v10 = (u32)((BgModelHeader *)v10)->unk_24;
+        v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
+        v10 = (uintptr_t)((BgModelHeader *)v10)->unk_24;
         v11 = 0;
         while (v11 < v12->textureCount) {
             if (v13->unk_D == 1) v13->object = (void *)v10;
@@ -2102,7 +2102,7 @@ void fn_1_10688C(void) {
         OSReport("already allocated jpeg_decode_ram!\n");
     } else {
         lbl_1_bss_85284 =
-            (u32)fn_1_45D0(__OSCurrHeap, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
+            (uintptr_t)fn_1_45D0(__OSCurrHeap, lbl_1_bss_85B80, lbl_1_data_3F34C, BG_COMMON_LINE(0x847));
     }
     size = GXGetTexBufferSize(0x80, 0x80, 6, 0, 0);
     lbl_1_bss_85B84 = size;
@@ -2112,7 +2112,7 @@ void fn_1_10688C(void) {
         lbl_1_data_3F284[0] = (u32)fn_1_4630(__OSCurrHeap, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
         lbl_1_data_3F284[1] =
             (u32)fn_1_4630(__OSCurrHeap, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
-        lbl_1_bss_85280 = (u32)fn_1_4630(__OSCurrHeap, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
+        lbl_1_bss_85280 = (uintptr_t)fn_1_4630(__OSCurrHeap, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
     }
     lbl_1_bss_85B88 = 0;
     lbl_1_bss_85B89 = 0;
@@ -2125,7 +2125,7 @@ void fn_1_10688C(void) {
         tex = model->unk_40;
         for (k = 0; k < model->unk_18; k++) {
             if (tex->unk_D == 1) {
-                lbl_1_bss_85B8C[lbl_1_bss_85B89++] = (u32)tex->unk_8;
+                lbl_1_bss_85B8C[lbl_1_bss_85B89++] = (uintptr_t)tex->unk_8;
                 GXInitTexObj(tex->unk_8, (void *)lbl_1_data_3F284[lbl_1_bss_85B88], 0x80,
                              0x80, 6, 0, 0, 0);
             }
@@ -2217,7 +2217,7 @@ s32 fn_1_106DB4(u32 arg0, u32 arg1) {
         counter = &lbl_1_bss_85288[0];
         entry = (u8 *)lbl_1_bss_3BE0->unk_54;
         *counter = 0;
-        while ((u32)entry != arg1) {
+        while ((uintptr_t)entry != arg1) {
             entry += 0x40;
             *counter = *counter + 1;
         }
@@ -2226,7 +2226,7 @@ s32 fn_1_106DB4(u32 arg0, u32 arg1) {
         counter = &lbl_1_bss_85288[1];
         entry = (u8 *)lbl_1_bss_3BE0->unk_54;
         *counter = 0;
-        while ((u32)entry != arg1) {
+        while ((uintptr_t)entry != arg1) {
             entry += 0x40;
             *counter = *counter + 1;
         }

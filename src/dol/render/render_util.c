@@ -433,7 +433,7 @@ void fn_80008BA8(void *dst, const void *src, u32 size) {
 }
 
 void fn_80008BEC(void *dest, int value, u32 size) {
-    if (((u32)dest & 0x1F) == 0) {
+    if (((uintptr_t)dest & 0x1F) == 0) {
         fn_800793D4(dest, value, size);
     } else {
         memset(dest, (u8)value, size);

@@ -383,7 +383,7 @@ extern void fn_1_A7E60(s8 arg0, s8 arg1, FnA7E60Object *object, s32 arg3, void *
 extern void *fn_1_D3884(void *name);
 extern void fn_80006E10(const char *path);
 extern u32 fn_80077D40();
-extern u32 fn_80071470(u32, u32);
+extern uintptr_t fn_80071470(uintptr_t, u32);
 extern void fn_80071718(void *value);
 extern void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1);
 extern void fn_1_A8528(void *arg0, void *arg1);
@@ -400,7 +400,7 @@ extern void fn_1_12AB38(void *arg0);
 extern CarR29 *fn_80071268(void *, void *);
 extern void *fn_1_12AC00(void *arg0);
 extern void fn_1_12A2B8(u32 value);
-extern void fn_1_12A2D0(s32 value);
+extern void fn_1_12A2D0(intptr_t value);
 extern void fn_1_12A2C4(u32 value);
 extern void fn_1_A7B5C(A7B5C_Obj *obj, A7B5C_Src *src, s8 kind, s8 type, fn_1_A7B5C_Vec3 *pos);
 extern u32 lbl_8006D91C(u32);
@@ -550,8 +550,8 @@ static inline void driver_copy_textures(Entry *entry, s32 variant) {
                     sprintf(buffer, driver_texture_variant_format, lbl_1_data_20D1C[index], variant);
                 }
                 resource = fn_1_D3884(buffer);
-                fn_80008BA8((void *)fn_80071470((u32)slot->unk_108->unk_8, 0),
-                            (void *)fn_80071470((u32)resource->unk_8, 0), fn_80077D40(resource));
+                fn_80008BA8((void *)fn_80071470((uintptr_t)slot->unk_108->unk_8, 0),
+                            (void *)fn_80071470((uintptr_t)resource->unk_8, 0), fn_80077D40(resource));
                 fn_80071718(resource);
             }
         }
@@ -943,7 +943,7 @@ struct Sig_fn_1_97174_Fn197174Owner {
 void fn_1_A7E60(s8 arg0, s8 arg1, FnA7E60Object *object, s32 arg3, void *arg4) {
     char buffer[0x80];
     s32 index;
-    s32 format_value;
+    intptr_t format_value;
 
     index = arg1;
     object->unk_fc = ((s32 *)lbl_1_data_26B60)[index];
@@ -958,7 +958,7 @@ void fn_1_A7E60(s8 arg0, s8 arg1, FnA7E60Object *object, s32 arg3, void *arg4) {
     }
 
     fn_1_12AB38("chara");
-    format_value = (s32)lbl_1_data_20D1C[index];
+    format_value = (intptr_t)lbl_1_data_20D1C[index];
     sprintf(buffer, driver_texture_format, format_value);
     object->unk_108 = fn_1_12AC00(buffer);
     sprintf(buffer, "%s_100.gma", format_value);

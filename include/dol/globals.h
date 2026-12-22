@@ -99,7 +99,7 @@ typedef struct {
 extern Obj_80177960 lbl_80177960;
 
 // lbl_801A6D38: .sbss size 0x8, referenced by 49 functions, shape {}
-extern u32 lbl_801A6D38;
+extern uintptr_t lbl_801A6D38;
 
 // lbl_8018FEB0: .bss size 0x30, referenced by 22 functions, shape {'object': 227}
 typedef struct {

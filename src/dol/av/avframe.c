@@ -12,7 +12,7 @@
 extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CE4;
 
-extern void VISetNextFrameBuffer(u32);
+extern void VISetNextFrameBuffer(uintptr_t);
 extern void GXSetDrawDone(void);
 extern u32 GXGetFifoPtrs(u32, u32 *, u32 *);
 extern void GXSetGPFifo(void *);
@@ -20,7 +20,7 @@ extern u32 GXSetCPUFifo(void *);
 extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
 extern void GXClearVtxDesc(void);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern u32 GXSetDrawDoneCallback(u32);
+extern u32 GXSetDrawDoneCallback(uintptr_t);
 extern u32 GXGetGPFifo(void);
 extern u32 GXGetCPUFifo(void);
 extern void GXSaveCPUFifo(void);
@@ -67,7 +67,7 @@ AvVertexAttrFormat avVertexAttrsPositionNormal[3] = {
 
 void fn_8006FCB4(void) {
     VISetBlack(0);
-    GXSetDrawDoneCallback((u32)fn_800700F4);
+    GXSetDrawDoneCallback((uintptr_t)fn_800700F4);
     lbl_801A6CB4 = 0;
     GXDrawDone();
     lbl_801A6CD0 = 1;

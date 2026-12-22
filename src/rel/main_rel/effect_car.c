@@ -307,7 +307,7 @@ extern void fn_1_862D4(int value, void *result);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_A3C78(s32 arg0, s32 arg1);
 extern void fn_1_6BFB8(u32 arg0);
-extern u32 fn_1_8627C(s32 index);
+extern uintptr_t fn_1_8627C(s32 index);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count);
 extern void fn_1_6E62C();
@@ -1627,7 +1627,7 @@ Vec3 *arg1;
 f32 arg2;
 {
     CarBody *v0;
-    s32 v1;
+    intptr_t v1;
     CarCorner *v2;
     s32 v3;
     register f32 v4;
@@ -1710,7 +1710,7 @@ f32 arg2;
     {
     if (loc_50.view_mask == 0) {
     t3 = (memset( (void *)(&loc_50), 0, 232));
-    v1 = (s32)(t3);
+    v1 = (intptr_t)(t3);
     v26 = arg0->unk_18;
     loc_50.id = v26;
     loc_50.type = 24;
@@ -2600,7 +2600,7 @@ f32 arg2;
     register f32 v4;
     f32 v5;
     f32 v6;
-    u32 v8;
+    uintptr_t v8;
     f32 v9;
     register f32 v39;
     register f32 v38;
@@ -2675,7 +2675,7 @@ f32 arg2;
     if (arg0->unk_18 == v1 || (lbl_801A66A0 & 0x1) == 0) {
     v2 = &v0->unk_244[0];
     v3 = 4;
-    v8 = (u32)v0;
+    v8 = (uintptr_t)v0;
     do {
     if ((v2->unk_0 & 0x2) == 0) {
     v21 = arg0->unk_48.x;

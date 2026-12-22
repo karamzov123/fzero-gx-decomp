@@ -66,7 +66,7 @@ extern u32 lbl_1_data_1A2B4[44];
 extern u8 lbl_1_bss_3820C;
 
 // lbl_1_bss_38450: .bss size 0x4, 3 refs from game.c
-extern u32 lbl_1_bss_38450;
+extern uintptr_t lbl_1_bss_38450;
 
 // lbl_1_bss_3C2A: .bss size 0x6, 3 refs from game.c
 extern s16 lbl_1_bss_3C2A;
@@ -95,7 +95,7 @@ typedef struct {
 extern Obj_1_bss_5104 lbl_1_bss_5104;
 
 // lbl_1_bss_5100: .bss size 0x4, 2 refs from game.c
-extern u32 lbl_1_bss_5100;
+extern uintptr_t lbl_1_bss_5100;
 
 // lbl_1_data_66A0: .data size 0x20, 2 refs from game.c (own data block)
 extern u8 lbl_1_data_66A0[0x20];
@@ -132,7 +132,7 @@ extern u8 lbl_1_bss_8E51D;
 extern u32 lbl_1_bss_26B50;
 
 // lbl_1_bss_3845C: .bss size 0x4, 2 refs from game.c
-extern u32 lbl_1_bss_3845C;
+extern uintptr_t lbl_1_bss_3845C;
 
 // lbl_1_bss_381F5: .bss size 0x1, 2 refs from game.c
 extern u8 lbl_1_bss_381F5;

@@ -2946,9 +2946,9 @@ extern void fn_1_107F2C(Car92554 *);
 extern void fn_1_107F50(Car92554 *);
 extern void *fn_1_12A290(s32);
 extern void fn_1_12A2B8(u32 value);
-extern void fn_1_12A2D0(s32);
+extern void fn_1_12A2D0(intptr_t);
 extern s32 fn_1_12A32C(char *);
-extern u32 fn_1_12A6D8(char *);
+extern uintptr_t fn_1_12A6D8(char *);
 extern void fn_1_12A734(s32 value);
 extern s32 fn_1_12A8A4(void *, void *);
 extern s32 fn_1_12A9BC(void *, void *);
@@ -2995,11 +2995,11 @@ extern void camera_c_set_view(Vec3 *, Vec3 *, s32);
 extern void fn_80007AB4(u8 *arg0);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
-extern void ADXT_StartFname(ADXTHandle *, u32);
-extern void fn_800711A8(u32);
+extern void ADXT_StartFname(ADXTHandle *, uintptr_t);
+extern void fn_800711A8(uintptr_t);
 extern void *fn_80071268(void *, void *);
-extern void fn_800713E0(u32, u32);
-extern u32 fn_80071718(u32);
+extern void fn_800713E0(uintptr_t, uintptr_t);
+extern u32 fn_80071718(uintptr_t);
 extern void fn_800725DC(GXColor *);
 extern void fn_80072614(GXColor *);
 extern u32 *fn_80077A18(void);
@@ -3020,7 +3020,7 @@ void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
 void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 void *fn_1_7F254(void *arg0, void *arg1);
 void fn_1_7F3AC(CarFn_1_7F3AC *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2);
-u32 fn_1_7F428(u32 arg0);
+uintptr_t fn_1_7F428(u32 arg0);
 void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
 void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize);
@@ -3043,7 +3043,7 @@ void fn_1_80C18(u8 *arg0, u8 *arg1, s8 arg2);
 s32 fn_1_80CC4(s32 id, s32 mode, s32 suffix, void *arg3);
 void fn_1_80F1C(s32 arg0, void *arg1);
 void fn_1_80F80(u32 *p, s16 idx, s16 mask);
-void fn_1_810E4(u32 arg0);
+void fn_1_810E4(uintptr_t arg0);
 void fn_1_81164(Fn81164Car *car, s16 from, s16 to);
 void fn_1_81408(Fn81164Car *car, u8 fromMask, u8 toMask);
 s8 fn_1_816E8(u32 base, s8 index);
@@ -3059,7 +3059,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode);
 void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4);
 void fn_1_82C70(void *manager, u8 index, Fn1_82C70_Car *car, Fn1_82C70_Work *work_base, u8 flag);
 void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2);
-F83070Car *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count);
+F83070Car *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count);
 void fn_1_835E0(void *car_context, void *initial_state, void *callback_context);
 void fn_1_8365C(s32 enabled);
 void fn_1_83694(u8 *car);
@@ -3090,9 +3090,9 @@ void fn_1_8616C(void);
 void fn_1_86194(void);
 void fn_1_861B4(void);
 int fn_1_8623C(void);
-u32 fn_1_86244(void);
+uintptr_t fn_1_86244(void);
 void *fn_1_86254(int index);
-u32 fn_1_8627C(s32 index);
+uintptr_t fn_1_8627C(s32 index);
 u32 fn_1_862A8(u32 arg0, struct fn_1_862A8_Arg1 *arg1);
 void fn_1_862D4(int index, RawVec3 *out);
 void fn_1_8636C(int index, void *arg);
@@ -3128,7 +3128,7 @@ f32 fn_1_86A2C(fn_1_86A2C_Car *car);
 f32 fn_1_86A2C_old(void * arg0);
 void fn_1_86E08(fn_1_86E08_Car *car);
 void fn_1_87074(void);
-void fn_1_870BC(Car870BC *car, s32 a, s32 b, s16 c, u8 d, f32 x);
+void fn_1_870BC(Car870BC *car, s32 a, intptr_t b, s16 c, u8 d, f32 x);
 void fn_1_87238(struct fn_1_87238_Car *car, s8 index, f32 f1);
 void fn_1_87448(Fn1_87448_Obj *self, Fn1_87448_Arg1 *arg1, s8 arg2, int flag, f32 f);
 void fn_1_875B4(void *arg, int value_1, int value_2, f32 value);
@@ -3258,7 +3258,7 @@ void fn_1_8E1E8(void);
 void fn_1_8E244(void *arg0);
 void fn_1_8E3A4(fn_1_8E3A4_Object *obj);
 void fn_1_8E448(GlobalObject *obj, u32 value);
-void fn_1_8E450(u32 value);
+void fn_1_8E450(uintptr_t value);
 void fn_1_8E480(void);
 void fn_1_8E4A4(s32 id, u32 flags, void *arg);
 void fn_1_8E728(struct Unk_1_8E728 *p, u8 arg1);
@@ -3286,7 +3286,7 @@ s32 fn_1_950E8(struct Fn1950E8Data *data);
 s32 fn_1_95120(struct Fn195120Owner *owner);
 void fn_1_95158(struct Fn195158Car *car);
 void fn_1_95210(void *arg0);
-void fn_1_95238(u32 arg0, EventList_95158 *arg1);
+void fn_1_95238(uintptr_t arg0, EventList_95158 *arg1);
 void fn_1_9550C(Owner *owner, Config *config);
 void fn_1_956B8(struct Fn1956B8Data *data);
 void fn_1_956EC(s32 id, u32 mask);
@@ -4275,7 +4275,7 @@ void fn_1_8E728(struct Unk_1_8E728 *p, u8 idx) {
                 u32 v0 = p->field_e4[i];
                 u32 v1 = p->field_f8[i][idx];
                 if (v0 != 0 && v1 != 0) {
-                    fn_800713E0((u32)((struct Sig_fn_800713E0_fn_800713E0_Arg0 *)v0), v1);
+                    fn_800713E0((uintptr_t)((struct Sig_fn_800713E0_fn_800713E0_Arg0 *)v0), v1);
                 }
             }
             p->field_98 = idx;
@@ -4528,8 +4528,8 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
     s32 j;
     u32 size;
     char *name;
-    u32 src;
-    u32 dst;
+    uintptr_t src;
+    uintptr_t dst;
     u32 orig;
     u32 total;
 
@@ -5587,7 +5587,7 @@ void fn_1_913FC(Fn9012CCar *car) {
     fn_1_A8EB0(1, 0xA);
     if (keep) {
         if (0.0f == lbl_1_data_27920->unk_6C) {
-            fn_1_95238((u32)car, (void *)lbl_1_data_27920);
+            fn_1_95238((uintptr_t)car, (void *)lbl_1_data_27920);
         } else {
             fn_1_9550C((void *)car, (void *)lbl_1_data_27920);
         }
@@ -6027,7 +6027,7 @@ void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
             }
             target->field_A = (u16)value;
         }
-        fn_1_93734( (void *)((u32)(CarObject *)(arg0)), (void *)((game_b_strtable_get(arg1->field_c, result & 0xffff))));
+        fn_1_93734( (void *)((CarObject *)(arg0)), (void *)((game_b_strtable_get(arg1->field_c, result & 0xffff))));
     }
     fn_1_4270C(arg1->field_8, 0, result & 0xffff);
     *(u16 *)arg1 = (u16)result;
@@ -6523,7 +6523,7 @@ static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
     arg0->part_id = id;
 }
 
-void fn_1_95238(u32 arg0, EventList_95158 *arg1) {
+void fn_1_95238(uintptr_t arg0, EventList_95158 *arg1) {
     EventList_95158 *v2;
     EventList_95158 *v1;
     u32 v0;
@@ -6888,7 +6888,7 @@ void fn_1_96130(void *arg0) {
 
 void fn_1_9617C(struct CarResourceState *car, void *resource) {
     fn_1_12AB38((void *)"motion");
-    if (fn_1_12A8A4( (void *)((u32)(resource)), (void *)&car->unk_0C) != 0) {
+    if (fn_1_12A8A4( (void *)resource, (void *)&car->unk_0C) != 0) {
         game_b_reloc_table(car->unk_0C);
         fn_1_426E4(car->unk_08, car->unk_0C);
     }
@@ -6955,7 +6955,7 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
                 fn_1_12AB38("chara");
                 file = ((void *)fn_1_12AC00((void *)buf));
                 obj->files[i][j] = file;
-                ok[i][j] = ((u32)file | -(u32)file) >> 31;
+                ok[i][j] = ((u32)file | -(uintptr_t)file) >> 31;
                 fn_1_12AB38("..");
             }
             if (ok[i][j] == 0) {
@@ -6975,7 +6975,7 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
                     fn_1_12AB38("chara");
                     file = ((void *)fn_1_12AC00((void *)buf));
                     obj->files[i][j] = file;
-                    ok[i][j] = ((u32)file | -(u32)file) >> 31;
+                    ok[i][j] = ((u32)file | -(uintptr_t)file) >> 31;
                     fn_1_12AB38("..");
                 }
             }
@@ -7440,7 +7440,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
         } else {
             sprintf(path, "snd/ahx/%s.ahx", arg0->name);
         }
-        ADXT_StartFname(lbl_1_bss_6EAD0->voice, (u32)path);
+        ADXT_StartFname(lbl_1_bss_6EAD0->voice, (uintptr_t)path);
         arg0->start = 0;
         arg0->kind = arg0->prevKind = arg0->track[arg0->index].kind;
         arg0->count = 0;
@@ -7685,7 +7685,7 @@ u8 fn_1_97F80(struct Fn197F80Object *rob, const char *name) {
         return 1;
     }
 
-    fn_1_12A2D0((s32)rob->unk_4A4);
+    fn_1_12A2D0((intptr_t)rob->unk_4A4);
     fn_1_12A2B8(1);
     fn_1_12AB38((void *)((const char *)("lip/")));
     if (((int)fn_1_12A8A4((void *)path, (void *)&resource)) == 0) {

@@ -2192,7 +2192,7 @@ typedef struct StcoliOut2BD30 {
 
 extern void fn_1_694A4(s32, Vec3 *, Vec3 *, f32);
 extern s16 fn_1_7B054(void);
-extern u32 fn_1_8627C(s32 index);
+extern uintptr_t fn_1_8627C(s32 index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_1_8A168(void *);
 extern void fn_1_8A190(void *, void *);
@@ -2294,7 +2294,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 void stcoli_bind_groups(Fn1_1384C_List **arg0);
-void adjust_model_tree_ptrs(Fn1_13A28 *arg0, s32 arg1);
+void adjust_model_tree_ptrs(Fn1_13A28 *arg0, intptr_t arg1);
 void stcoli_load(s32 course, s32 initModels);
 void stcoli_unload(void);
 void stcoli_preload(char *arg0, int arg1);
@@ -2303,11 +2303,11 @@ void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
-s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, Racer *racer);
+s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, intptr_t arg7, s32 arg8, Racer *racer);
 s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3);
-s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict);
-f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub);
-u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ctx, void *arg6);
+s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, intptr_t idx, s32 *sub, s32 strict);
+f32 fn_1_16E68(Vec3 *pos, intptr_t idx, s32 sub);
+u32 fn_1_17098(void *arg0, uintptr_t arg1, u32 v1, uintptr_t arg3, u32 arg4, ColiContext *ctx, void *arg6);
 void fn_1_17920(s32 index, void *arg1, f32 t);
 s32 fn_1_17A9C(Vec3 *pos);
 int fn_1_17B5C(int a, int b, int count, f32 threshold);
@@ -2347,7 +2347,7 @@ void *fn_1_21644(void *arg0, f32 *arg1, void *arg2);
 void fn_1_216C0(void *arg0, void *arg1, void *arg2);
 s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub);
 void fn_1_2192C(void *self, void *arg);
-void fn_1_21950(u32 arg0, f32 arg1, f32 arg2);
+void fn_1_21950(uintptr_t arg0, f32 arg1, f32 arg2);
 void fn_1_21BE4(Fn_1_21BE4 *self, void *arg);
 void fn_1_21C5C(void *self, void *arg);
 void fn_1_21CA0(Fn_1_21BE4 *self, void *arg);
@@ -2377,7 +2377,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 speed);
 void fn_1_25870(Fn_1_25870 *self);
 s32 fn_1_25A14(fn_1_25A14_Machine *m);
 void fn_1_266A8(CollisionObject *obj);
-f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3);
+f32 fn_1_26F34(uintptr_t arg0, f32 arg1, f32 arg2, f32 arg3);
 f32 fn_1_278B8(CarBody *arg0, HoverCorner *arg1, f32 arg2);
 void fn_1_27DE4(CollisionObject_278B8 *obj);
 s32 fn_1_27E34(Object *arg0);
@@ -2412,7 +2412,7 @@ void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold);
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src);
 struct Fn_1_2BF8C_Machine;
 s32 fn_1_2BF8C(struct Fn_1_2BF8C_Machine *arg0);
-u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
+uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
 
 static inline f32 coli_vec_sq_len(const Vec3 *v)
 {
@@ -2512,7 +2512,7 @@ static void stcoli_restart(CarBody *obj)
     bit = obj->unk_0& 1;
     count = obj->unk_4C2;
     lbl_8006DAEC();
-    lbl_8006DBAC((void *)((u32)obj + 0x594));
+    lbl_8006DBAC((void *)((uintptr_t)obj + 0x594));
     fn_1_22F90((CarBody *)obj, 0);
     obj->unk_214 = timer;
     obj->unk_0|= 0x400;
@@ -2811,7 +2811,7 @@ arg0->unk_184 = (f32)arg0->unk_5DA;
     arg0->unk_514=-1; arg0->unk_5D8=0;
     lbl_8006DAEC(); v10=(0.0f);
     mathutilData->mtxA[0][3]=v10; mathutilData->mtxA[1][3]=v10; mathutilData->mtxA[2][3]=v10;
-    lbl_8006DB74((void *)((u32)((u8 *)arg0+236))); lbl_8006DB74((void *)((u32)((u8 *)arg0+284))); fn_1_29968((Machine *)arg0);
+    lbl_8006DB74((void *)(((u8 *)arg0+236))); lbl_8006DB74((void *)(((u8 *)arg0+284))); fn_1_29968((Machine *)arg0);
     lbl_8006DC34(arg0->unk_520);
     arg0->unk_520[0][3]=arg0->pos.x;
     arg0->unk_520[1][3]=arg0->pos.y;
@@ -3663,7 +3663,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     } else {
         slip = 0.0f;
     }
-    drive = fn_1_26F34((u32)p, drive, yaw, slip);
+    drive = fn_1_26F34((uintptr_t)p, drive, yaw, slip);
     grip = fn_1_2B478((void *)p);
     grip = 0.6f + (f64)(0.55f * PPC_FABS(grip));
     if (grip > 1.0f) {
@@ -4344,7 +4344,7 @@ typedef struct Fn_1_26F34Arg0 {
     s8 unk_474;
 } Fn_1_26F34Arg0;
 
-f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+f32 fn_1_26F34(uintptr_t arg0, f32 arg1, f32 arg2, f32 arg3) {
  u32 v0=U(0), v1; s32 v9;
  f32 v5, v16, v36, v41, v2, v45, v49, v52, v54, v60, v66;
  f32 v6, v7, v28, v30, v31, v32;
@@ -5849,7 +5849,7 @@ int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1
  Vec3 local; f32 work[4]; ColiState *result; int status; Fn1_2A694Actor *actor;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]); } lbl_8006DAEC();
- status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(s32)swap,self->field498,(void *)self)); lbl_8006DB30();
+ status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(intptr_t)swap,self->field498,(void *)self)); lbl_8006DB30();
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
  if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
   *out0=result->hits[4].correction; *out1=local;
@@ -5878,7 +5878,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     lbl_8006DAEC();
     loc_14 = *(struct fn_1_2A8D0_Copy12 *)(arg1 + 24);
     v0 = arg0->field49c;
-    v2 = ((int)fn_1_15578((void *)&loc_14, (void *)(arg1 + 12), (void *)&loc_10, (void *)loc_20, (u32)arg3, (void *)&v0->v9c, (s32)v0->v98, (s32)arg2, (s32)arg0->field498, (void *)arg0));
+    v2 = ((int)fn_1_15578((void *)&loc_14, (void *)(arg1 + 12), (void *)&loc_10, (void *)loc_20, (u32)arg3, (void *)&v0->v9c, (s32)v0->v98, (intptr_t)arg2, (s32)arg0->field498, (void *)arg0));
     lbl_8006DB30();
     if (arg2 != 0) {
         v1 = arg2[0];
@@ -6363,7 +6363,7 @@ void fn_1_2BA48(St *p) {
 	}
 #endif
 	if (!(p->unk_0 & 0x2)) {
-		fn_1_2B684((void *)((u32)p));
+		fn_1_2B684((void *)p);
 	}
 	if (p->unk_4e0 < 0x3c) {
 		psvec_add(&p->unk_4f0, &p->unk_4e4, &p->unk_4e4);
@@ -6720,18 +6720,18 @@ typedef struct Fn12C688Obj {
     Fn12C688ItemB *ptr_49C;
 } Fn12C688Obj;
 
-u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2) {
+uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2) {
     Fn12C688Obj *obj = (Fn12C688Obj *)arg0;
     u32 v1;
     s32 v0;
     Fn12C688ItemA *v2;
-    u32 v3;
-    u32 v4;
+    uintptr_t v3;
+    uintptr_t v4;
     u32 v5;
     Fn12C688ItemB *v6;
-    u32 t0;
-    u32 t1;
-    u32 t2;
+    uintptr_t t0;
+    uintptr_t t1;
+    uintptr_t t2;
     v0 = 0;
     v1 = arg0;
     do {
@@ -6740,35 +6740,35 @@ u32 fn_1_2C688(u32 arg0, u32 arg1, u32 arg2) {
     v4 = arg1;
     v5 = arg2;
     if (v2 != 0) {
-    v3 = (u32)v2;
+    v3 = (uintptr_t)v2;
     v4 = 0;
     v5 = 192;
-    t0 = (u32)memset( (void *)(v3), v4, v5);
+    t0 = (uintptr_t)memset( (void *)(v3), v4, v5);
     v3 = t0;
-    v3 = ((u32)v2 + 8);
+    v3 = ((uintptr_t)v2 + 8);
     v2->ptr_0 = v3;
     v2->ptr_4 = ((u32)v2 + 100);
     }
     v0++;
     v1 += 4;
     } while (v0 < 4);
-    v3 = (u32)obj->ptr_498;
+    v3 = (uintptr_t)obj->ptr_498;
     if (v3 != 0) {
     v4 = 0;
     v5 = 404;
-    t1 = (u32)memset( (void *)(v3), v4, v5);
+    t1 = (uintptr_t)memset( (void *)(v3), v4, v5);
     v3 = t1;
     }
     v6 = obj->ptr_49C;
     if (v6 != 0) {
-    v3 = (u32)v6;
+    v3 = (uintptr_t)v6;
     v4 = 0;
     v5 = 279;
-    t2 = (u32)memset( (void *)(v3), v4, v5);
+    t2 = (uintptr_t)memset( (void *)(v3), v4, v5);
     v3 = t2;
-    v4 = ((u32)v6 + 184);
+    v4 = ((uintptr_t)v6 + 184);
     v6->unk_80 = 0;
-    v3 = ((u32)v6 + 200);
+    v3 = ((uintptr_t)v6 + 200);
     v6->ptr_90 = v4;
     v6->ptr_94 = v3;
     v6->unk_9C = -1;

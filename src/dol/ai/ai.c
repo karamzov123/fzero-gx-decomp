@@ -43,7 +43,7 @@ void __AI_set_stream_sample_rate(u32 rate);
 void __AISHandler(s16 interrupt, OSContext *context);
 void __AIDHandler(s16 interrupt, OSContext *context);
 
-void AIInitDMA(u32 addr, u32 length) {
+void AIInitDMA(uintptr_t addr, u32 length) {
     s32 oldInts;
     oldInts = OSDisableInterrupts();
     __DSPRegs[24] = (u16)((__DSPRegs[24] & ~0x3FF) | (addr >> 16));

@@ -98,7 +98,7 @@ void __AXGetAuxBForDPL2(u32 *address);
 
 void __AXGetAuxBOutputDPL2(u32 *address);
 
-u32 __AXGetStudio(void);
+uintptr_t __AXGetStudio(void);
 
 AXPB *__AXGetPBs(void);
 

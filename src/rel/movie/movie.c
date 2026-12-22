@@ -137,14 +137,14 @@ extern s32 (*lbl_1_bss_170)(MoviePlayer *);
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
-extern void fn_1_3CF0(u32, u32);
+extern void fn_1_3CF0(uintptr_t, u32);
 extern u32 timer_set_flag_da6(u32);
 extern u32 fn_1_407C(u32);
-extern u32 fn_1_435C(u32);
+extern u32 fn_1_435C(uintptr_t);
 extern void fn_1_41A8(u32);
 extern void timer_clear_flag_da4(void);
-extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
-extern void fn_1_4A00(s32, u8, u32);
+extern s32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, u32);
+extern void fn_1_4A00(s32, u8, uintptr_t);
 extern void StaffRollStop(void);
 extern s32 StaffRollIsActive(void);
 extern s32 StaffRollIsFinished(void);
@@ -182,7 +182,7 @@ extern s32 fn_1_4E92C(FontDrawPacket *, u32, s16, s16, void *);
 extern u8 fn_1_40ED4(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, void *, u32, void (*)(u32));
+extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, void *, u32, void (*)(u32));
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(GXTexObj *, u32, u32, f32, f32, f32, u8, u8, u32);
@@ -240,10 +240,10 @@ static s32 sTimer = 0;                  /* 0x18 */
 static u8 sAdvance = 0;                 /* 0x1C */
 static void (*sPrevMain)(void) = NULL;  /* 0x20 */
 static void (*sPrevDisp)(void) = NULL;  /* 0x24 */
-static u32 sHeap0 = 0;                  /* 0x28 */
-static u32 sHeap1 = 0;                  /* 0x2C */
-static u32 sHeap2 = 0;                  /* 0x30 */
-static u32 sHeap3 = 0;                  /* 0x34 */
+static uintptr_t sHeap0 = 0;                  /* 0x28 */
+static uintptr_t sHeap1 = 0;                  /* 0x2C */
+static uintptr_t sHeap2 = 0;                  /* 0x30 */
+static uintptr_t sHeap3 = 0;                  /* 0x34 */
 static u8 sRelInfo[8];                  /* 0x38 */
 static s8 sMode;            /* 0x40 */
 static s8 sPauseReq;        /* 0x41 */
@@ -294,14 +294,14 @@ u16 lbl_5_data_0[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA,
 
 /* fzgx:begin _prolog */
 void _prolog(void) {
-    u32 heap;
+    uintptr_t heap;
 
-    sHeap0 = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(244, 254, 243));
-    sHeap1 = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(245, 255, 244));
+    sHeap0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(244, 254, 243));
+    sHeap1 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(245, 255, 244));
     fn_1_3CF0(sHeap0, 2);
     fn_1_3CF0(sHeap1, 2);
-    sHeap2 = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(248, 258, 247));
-    heap = (u32)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(249, 259, 248));
+    sHeap2 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(248, 258, 247));
+    heap = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x584, "movie.c", VERSION_SELECT(249, 259, 248));
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);

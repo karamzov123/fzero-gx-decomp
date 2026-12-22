@@ -88,7 +88,7 @@ extern void fn_80071ED4(u32, f32, f32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(struct Mtx44Struct *, s32);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
-extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
+extern u32 DVDReadAsyncPrio(uintptr_t, uintptr_t, u32, u32, u32, u32);
 extern u32 OSGetFontEncode(void);
 extern void *OSAllocFromArenaHi(u32, u32);
 extern u32 OSLoadFont(OSFontHeader *, void *);
@@ -483,13 +483,13 @@ static void InitFontCache(void) {
     StringGroup *group;
     void *font;
     void *temp;
-    u32 arena;
+    uintptr_t arena;
     s32 groupIndex;
     u32 language;
     char **strings;
     s32 stringIndex;
 
-    arena = (u32)OSGetArenaHi();
+    arena = (uintptr_t)OSGetArenaHi();
     font = OSAllocFromArenaHi(0x10120, 32);
     temp = OSAllocFromArenaHi(0x3000, 32);
     OSLoadFont((OSFontHeader *)font, temp);
@@ -751,7 +751,7 @@ void fn_80006340(u32 arg0) {
     lbl_801A66DB = 0;
 }
 
-u32 fn_80006354(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+u32 fn_80006354(u32 arg0, uintptr_t arg1, u32 arg2, u32 arg3) {
     lbl_801A66DB = 1;
     DVDReadAsyncPrio(arg0, arg1, arg2, arg3, (u32)fn_80006340, 2);
     while ((s8)lbl_801A66DB != 0) {
@@ -778,7 +778,7 @@ static inline void InitFontCache(void) {
     s32 groupIndex;
     char **strings;
     s32 stringIndex;
-    u32 arena;
+    uintptr_t arena;
 
     if ((OSGetFontEncode() & 0xFFFF) == 1) {
         lbl_801A66F4 = VERSION_SELECT(lbl_8012205C, lbl_8012205C, discMessagesJapanese);
@@ -787,7 +787,7 @@ static inline void InitFontCache(void) {
         lbl_801A66F4 = lbl_8012205C;
         lbl_801A66F0 = 6;
     }
-    arena = (u32)OSGetArenaHi();
+    arena = (uintptr_t)OSGetArenaHi();
     if ((OSGetFontEncode() & 0xFFFF) == 1) {
         font = OSAllocFromArenaHi(0x90EE4, 32);
         temp = OSAllocFromArenaHi(0x4D000, 32);

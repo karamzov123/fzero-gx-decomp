@@ -36,15 +36,15 @@ struct AXAllocBlock {
 
 static AXVPBNode *__AXStackHead[32];
 static AXVPBNode *__AXStackTail[32];
-u32 lbl_801A6AB8;
+uintptr_t lbl_801A6AB8;
 extern void __AXSetPBDefault(AXVPBNode *);
 
-u32 __AXPopCallbackStack(void);
-u32 __AXRemoveFromStack(AXVPBNode *arg0);
+uintptr_t __AXPopCallbackStack(void);
+uintptr_t __AXRemoveFromStack(AXVPBNode *arg0);
 void __AXPushFreeStack(AXVPBNode *arg0);
 
-u32 __AXGetStackHead(u32 index) {
-    return (u32)__AXStackHead[index];
+uintptr_t __AXGetStackHead(u32 index) {
+    return (uintptr_t)__AXStackHead[index];
 }
 
 void __AXServiceCallbackStack(void) {
@@ -155,11 +155,11 @@ void __AXPushFreeStack(AXVPBNode *arg0) {
 
 void __AXPushCallbackStack(AXVPBNode *arg0) {
     arg0->unk_8 = lbl_801A6AB8;
-    lbl_801A6AB8 = (u32)arg0;
+    lbl_801A6AB8 = (uintptr_t)arg0;
 }
 
-u32 __AXPopCallbackStack(void) {
-    u32 ptr;
+uintptr_t __AXPopCallbackStack(void) {
+    uintptr_t ptr;
 
     ptr = lbl_801A6AB8;
     if (ptr == 0) {
@@ -169,7 +169,7 @@ u32 __AXPopCallbackStack(void) {
     return ptr;
 }
 
-u32 __AXRemoveFromStack(AXVPBNode *arg0) {
+uintptr_t __AXRemoveFromStack(AXVPBNode *arg0) {
     u32 v0;
     u32 v1;
     u32 v2;
@@ -182,16 +182,16 @@ u32 __AXRemoveFromStack(AXVPBNode *arg0) {
     if (v1 == v2) {
         *(u32 *)((u8 *)((u8 *)&__AXStackTail + (v0 << 2)) + 0) = 0;
         *(u32 *)((u8 *)((u8 *)&__AXStackHead + (v0 << 2)) + 0) = 0;
-        return (u32)arg0;
+        return (uintptr_t)arg0;
     }
-    if ((u32)arg0 == v1) {
+    if ((uintptr_t)arg0 == v1) {
         v3 = *(u32 *)(arg0);
         *(u32 *)((u8 *)((u8 *)&__AXStackHead + (v0 << 2)) + 0) = v3;
         v3 = *(u32 *)(((u8 *)&__AXStackHead + (v0 << 2)));
         *(u32 *)((u8 *)v3 + 4) = 0;
         return v3;
     }
-    if ((u32)arg0 == v2) {
+    if ((uintptr_t)arg0 == v2) {
         v3 = *(u32 *)((u8 *)arg0 + 4);
         *(u32 *)((u8 *)((u8 *)&__AXStackTail + (v0 << 2)) + 0) = v3;
         v3 = *(u32 *)(((u8 *)&__AXStackTail + (v0 << 2)));
@@ -202,7 +202,7 @@ u32 __AXRemoveFromStack(AXVPBNode *arg0) {
     arg0 = (AXVPBNode *)*(u32 *)(arg0);
     *(u32 *)((u8 *)v4 + 0) = (u32)arg0;
     *(u32 *)((u8 *)arg0 + 4) = v4;
-    return (u32)arg0;
+    return (uintptr_t)arg0;
 }
 
 void AXFreeVoice(AXVPBNode *arg0) {
@@ -260,7 +260,7 @@ static inline AXVPBNode *__AXPopStackFromBottom(u32 priority) {
     return voice;
 }
 
-u32 AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
+uintptr_t AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
     u32 interrupts;
     AXVPBNode *voice;
     u32 i;
@@ -288,7 +288,7 @@ u32 AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
         __AXSetPBDefault(voice);
     }
     OSRestoreInterrupts(interrupts);
-    return (u32)voice;
+    return (uintptr_t)voice;
 }
 
 void AXSetVoicePriority(AXVPBNode *arg0, u32 arg1) {

@@ -402,38 +402,38 @@ void fn_8005CBF4(u32 arg0) {
     u32 v4;
     u32 v5;
     s32 v7;
-    u32 v8;
+    uintptr_t v8;
     u32 v9;
     u32 v10;
-    u32 v11;
+    uintptr_t v11;
     s32 v14;
-    u32 v15;
+    uintptr_t v15;
     u32 v16;
     u32 v17;
-    u32 v18;
+    uintptr_t v18;
     u8 v19;
     s32 v21;
-    u32 v22;
+    uintptr_t v22;
     u32 v23;
     u32 v24;
-    u32 v25;
+    uintptr_t v25;
     s32 v28;
-    u32 v29;
+    uintptr_t v29;
     u32 v30;
     u32 v31;
-    u32 v32;
+    uintptr_t v32;
     u8 v33;
     s32 v35;
-    u32 v36;
+    uintptr_t v36;
     u32 v37;
     u32 v38;
-    u32 v39;
+    uintptr_t v39;
     u8 v40;
     s32 v42;
-    u32 v43;
+    uintptr_t v43;
     u32 v44;
     u32 v45;
-    u32 v46;
+    uintptr_t v46;
     u32 v47;
     u32 v2;
     v1 = lbl_801A6C80->command;
@@ -442,7 +442,7 @@ void fn_8005CBF4(u32 arg0) {
     while (v3 < 64) {
         if (arg0 + 0x60000000 == 256) {
             v7 = (u32)v3 * 280;
-            v8 = (u32)lbl_801A6C80 + v7;
+            v8 = (uintptr_t)lbl_801A6C80 + v7;
             if ((*(u8 *)(v8 + 5136) & 0x80) == 0 && *(u8 *)(v8 + 5128) != 255) {
                 AXSetVoiceState(*(void **)(v8 + 5172), 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
@@ -460,7 +460,7 @@ void fn_8005CBF4(u32 arg0) {
                 v10 = v7 + 5129;
                 lbl_801A6C80->voice[v3].time = v5;
                 lbl_801A6C80->voice[v3].active = v5;
-                v11 = (u32)lbl_801A6C80 + v7;
+                v11 = (uintptr_t)lbl_801A6C80 + v7;
                 if (*(u8 *)(v11 + 5137) == (u32)v3) {
                     *(u8 *)((u8 *)v11 + 5137) = v4;
                 } else if (*(u8 *)(v11 + 5138) == (u32)v3) {
@@ -470,7 +470,7 @@ void fn_8005CBF4(u32 arg0) {
         }
         else if (arg0 + 0x60000000 == 512) {
             v14 = (u32)v3 * 280;
-            v15 = (u32)lbl_801A6C80 + v14;
+            v15 = (uintptr_t)lbl_801A6C80 + v14;
             if (*(u8 *)(v15 + 5128) == 1 && *(u8 *)(v15 + 5128) != 255) {
                 AXSetVoiceState(*(void **)(v15 + 5172), 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
@@ -488,7 +488,7 @@ void fn_8005CBF4(u32 arg0) {
                 v17 = v14 + 5129;
                 lbl_801A6C80->voice[v3].time = v5;
                 lbl_801A6C80->voice[v3].active = v5;
-                v18 = (u32)lbl_801A6C80 + v14;
+                v18 = (uintptr_t)lbl_801A6C80 + v14;
                 if (*(u8 *)(v18 + 5137) == (u32)v3) {
                     *(u8 *)((u8 *)v18 + 5137) = v4;
                 } else if (*(u8 *)(v18 + 5138) == (u32)v3) {
@@ -498,7 +498,7 @@ void fn_8005CBF4(u32 arg0) {
         }
         else if (arg0 + 0x60000000 == 768) {
             v21 = (u32)v3 * 280;
-            v22 = (u32)lbl_801A6C80 + v21;
+            v22 = (uintptr_t)lbl_801A6C80 + v21;
             v19 = lbl_801A6C80->voice[v3].state;
             if (v19 == 2 && (lbl_801A6C80->voice[v3].prio & 0x80) == 0 && v19 != 255) {
                 AXSetVoiceState(lbl_801A6C80->voice[v3].obj, 0);
@@ -517,7 +517,7 @@ void fn_8005CBF4(u32 arg0) {
                 v24 = v21 + 5129;
                 lbl_801A6C80->voice[v3].time = v5;
                 lbl_801A6C80->voice[v3].active = v5;
-                v25 = (u32)lbl_801A6C80 + v21;
+                v25 = (uintptr_t)lbl_801A6C80 + v21;
                 if (*(u8 *)(v25 + 5137) == (u32)v3) {
                     *(u8 *)((u8 *)v25 + 5137) = v4;
                 } else if (*(u8 *)(v25 + 5138) == (u32)v3) {
@@ -527,7 +527,7 @@ void fn_8005CBF4(u32 arg0) {
         }
         else if (arg0 + 0x60000000 == 4352) {
             v28 = (u32)v3 * 280;
-            v29 = (u32)lbl_801A6C80 + v28;
+            v29 = (uintptr_t)lbl_801A6C80 + v28;
             if ((*(u32 *)(v29 + 5152) & 0xF) == v2 && (*(u8 *)(v29 + 5136) & 0x80) == 0 && *(u8 *)(v29 + 5128) != 255) {
                 AXSetVoiceState(*(void **)(v29 + 5172), 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
@@ -545,7 +545,7 @@ void fn_8005CBF4(u32 arg0) {
                 v31 = v28 + 5129;
                 lbl_801A6C80->voice[v3].time = v5;
                 lbl_801A6C80->voice[v3].active = v5;
-                v32 = (u32)lbl_801A6C80 + v28;
+                v32 = (uintptr_t)lbl_801A6C80 + v28;
                 if (*(u8 *)(v32 + 5137) == (u32)v3) {
                     *(u8 *)((u8 *)v32 + 5137) = v4;
                 } else if (*(u8 *)(v32 + 5138) == (u32)v3) {
@@ -555,7 +555,7 @@ void fn_8005CBF4(u32 arg0) {
         }
         else if (arg0 + 0x60000000 == 4608) {
             v35 = (u32)v3 * 280;
-            v36 = (u32)lbl_801A6C80 + v35;
+            v36 = (uintptr_t)lbl_801A6C80 + v35;
             v33 = lbl_801A6C80->voice[v3].state;
             if (v33 == 1 && (lbl_801A6C80->voice[v3].time & 0xF) == v2 && v33 != 255) {
                 AXSetVoiceState(lbl_801A6C80->voice[v3].obj, 0);
@@ -574,7 +574,7 @@ void fn_8005CBF4(u32 arg0) {
                 v38 = v35 + 5129;
                 lbl_801A6C80->voice[v3].time = v5;
                 lbl_801A6C80->voice[v3].active = v5;
-                v39 = (u32)lbl_801A6C80 + v35;
+                v39 = (uintptr_t)lbl_801A6C80 + v35;
                 if (*(u8 *)(v39 + 5137) == (u32)v3) {
                     *(u8 *)((u8 *)v39 + 5137) = v4;
                 } else if (*(u8 *)(v39 + 5138) == (u32)v3) {
@@ -584,7 +584,7 @@ void fn_8005CBF4(u32 arg0) {
         }
         else if (arg0 + 0x60000000 == 4864) {
             v42 = (u32)v3 * 280;
-            v43 = (u32)lbl_801A6C80 + v42;
+            v43 = (uintptr_t)lbl_801A6C80 + v42;
             v40 = lbl_801A6C80->voice[v3].state;
             if (v40 == 2 && (lbl_801A6C80->voice[v3].time & 0xF) == v2 && (lbl_801A6C80->voice[v3].prio & 0x80) == 0 && v40 != 255) {
                 AXSetVoiceState(lbl_801A6C80->voice[v3].obj, 0);
@@ -603,7 +603,7 @@ void fn_8005CBF4(u32 arg0) {
                 v45 = v42 + 5129;
                 lbl_801A6C80->voice[v3].time = v5;
                 lbl_801A6C80->voice[v3].active = v5;
-                v46 = (u32)lbl_801A6C80 + v42;
+                v46 = (uintptr_t)lbl_801A6C80 + v42;
                 if (*(u8 *)(v46 + 5137) == (u32)v3) {
                     *(u8 *)((u8 *)v46 + 5137) = v4;
                 } else if (*(u8 *)(v46 + 5138) == (u32)v3) {
@@ -809,7 +809,7 @@ s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, 
     bank = lbl_801A6C80->chan[lbl_801A6C80->curChan].bank;
     if (HAS_BANK(bank)) {
         /* the record address spelled as integers, as in fn_80069FCC.c */
-        p = (u8 *)(bank->levelOffset + (u32)bank + arg0->unk_6 * 0x80 + 4);
+        p = (u8 *)(bank->levelOffset + (uintptr_t)bank + arg0->unk_6 * 0x80 + 4);
         for (i = 0; i < count; i++) {
             p++;
         }
@@ -983,7 +983,7 @@ static inline s32 fn_scale(s32 x, s32 range, u8 slot) {
 
 static inline SndWave *GetBankWave(u16 sample) {
     SndBank *bank = lbl_801A6C80->chan[lbl_801A6C80->curChan].bank;
-    SndWave *w = (SndWave *)(bank->waveOffset + (u32)bank + 4);
+    SndWave *w = (SndWave *)(bank->waveOffset + (uintptr_t)bank + 4);
     u32 i;
 
     for (i = 0; i < sample - 0x100; i++) {

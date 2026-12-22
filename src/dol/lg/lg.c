@@ -237,7 +237,7 @@ s32 lbl_8019E114[11];
 extern void SIReadSteering(s32, void *);
 extern s32 SIResetSteeringAsync(s32, void *);
 extern void SIControlSteering(u32, u32, s32);
-extern u32 PADSetSamplingCallback(u32);
+extern uintptr_t PADSetSamplingCallback(uintptr_t);
 extern f64 pow(f32, f32);
 extern f64 sin(f64);
 s32 fn_8006B3F0(Fn8006B048Entry *data);
@@ -501,7 +501,7 @@ void fn_8006B188(void) {
             i++;
             off += 0x1248;
         } while (i < 4);
-        PADSetSamplingCallback((u32)fn_8006AF94);
+        PADSetSamplingCallback((uintptr_t)fn_8006AF94);
         lbl_801A6C88 = 1;
     }
 }

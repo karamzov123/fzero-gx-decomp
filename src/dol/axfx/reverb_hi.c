@@ -294,7 +294,7 @@ L_80023C08:
     blr
 }
 #else
-void DoCrossTalk(u32 left, u32 right, f32 a, f32 b) { (void)left; (void)right; (void)a; (void)b; }
+void DoCrossTalk(uintptr_t left, uintptr_t right, f32 a, f32 b) { (void)left; (void)right; (void)a; (void)b; }
 #endif
 
 #ifdef __MWERKS__
@@ -654,7 +654,7 @@ L_80024164:
     blr
 }
 #else
-void HandleReverb_reverb_hi(u32 input, u32 rv, u32 channel) { (void)input; (void)rv; (void)channel; }
+void HandleReverb_reverb_hi(uintptr_t input, uintptr_t rv, u32 channel) { (void)input; (void)rv; (void)channel; }
 #endif
 
 #if VERSION == VERSION_PAL
@@ -731,15 +731,15 @@ static void ReverbHICallback(s32* left, s32* right, s32* surround, AXFX_REVHI_WO
         switch(k) {
         case 0:
             if (0.0f != rv->crosstalk) {
-                DoCrossTalk((u32)left, (u32)right, 0.5f * rv->crosstalk, 1.0f - (0.5f * rv->crosstalk));
+                DoCrossTalk((uintptr_t)left, (uintptr_t)right, 0.5f * rv->crosstalk, 1.0f - (0.5f * rv->crosstalk));
             }
-            HandleReverb_reverb_hi((u32)left, (u32)rv, 0);
+            HandleReverb_reverb_hi((uintptr_t)left, (uintptr_t)rv, 0);
             break;
         case 1:
-            HandleReverb_reverb_hi((u32)right, (u32)rv, 1);
+            HandleReverb_reverb_hi((uintptr_t)right, (uintptr_t)rv, 1);
             break;
         case 2:
-            HandleReverb_reverb_hi((u32)surround, (u32)rv, 2);
+            HandleReverb_reverb_hi((uintptr_t)surround, (uintptr_t)rv, 2);
             break;
         }
     }
