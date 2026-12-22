@@ -268,7 +268,7 @@ typedef struct CarBody {
     CarCorner unk_244[4];
     CarSub3B4 unk_3B4[4];
     s8 unk_474;
-    u8 unk_475;
+    s8 unk_475;             /* the player who drives it, -1 for the CPU */
     u8 unk_476;
     u8 pad_477[0x1];
     f32 unk_478;

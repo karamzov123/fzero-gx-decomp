@@ -6729,12 +6729,12 @@ f32 fn_1_86A2C(CarBody *car) {
     f32 ofs[3];
 
     result = 1.0f;
-    camera = car->unk_475;
+    camera = (u8)car->unk_475;
     if ((s32)fn_1_6EC0(camera) != 0) {
         if (car->unk_0 & 0x10000) {
             result = 1.0f;
-        } else if ((u32)fn_1_5910() == (s8)car->unk_475) {
-            if (camera_get_entry_field_0xa4(car->unk_475) != 0 && camera_get_entry_field_0xa4(car->unk_475) != 1) {
+        } else if ((u32)fn_1_5910() == car->unk_475) {
+            if (camera_get_entry_field_0xa4((u8)car->unk_475) != 0 && camera_get_entry_field_0xa4((u8)car->unk_475) != 1) {
                 result = 1.0f;
             } else {
                 slot = car->index;

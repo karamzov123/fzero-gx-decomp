@@ -17,6 +17,7 @@
 #include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
+#include "game/sel_car.h"
 #include "ppc_intrinsics.h"
 #include "sofdec/sj.h"
 #include "rel/main_rel/task.h"
@@ -111,27 +112,6 @@ typedef struct {
     u8 pad_0[0x58];
     void *value;
 } SelArcInfo;
-
-typedef struct {
-    u8 pad_0[0x324];
-    s32 unk_324;
-    u8 pad_328[0x440 - 0x328];
-} SelCarEntry;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 typedef struct {
     s16 id;
@@ -2864,7 +2844,7 @@ void fn_10_3DE0(u8 index, MachineRecord *entries, s16 slot) {
         } else {
             entry->entrant.car = value;
             *(CopyData *)object =
-                *(CopyData *)((u8 *)lbl_10_bss_49380 + value * 0x440);
+                *(CopyData *)&lbl_10_bss_49380[value];
         }
 
         object->slot3ba = slot;
