@@ -24,7 +24,8 @@ typedef struct FogColor {
     u8 a;
 } FogColor;
 
-extern u32 lbl_1_bss_3BE0;
+struct CourseFile;
+extern struct CourseFile *lbl_1_bss_3BE0;
 
 extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);

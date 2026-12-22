@@ -52,9 +52,6 @@ typedef unsigned long long u64;
 typedef unsigned short u16;
 
 
-
-
-
 typedef struct Sig_fn_1_E86FC_StringValueEntry {
     u32 value;
     const u8* string;
@@ -336,8 +333,6 @@ static void phys_draw_color(u32 first) {
 }
 
 
-
-
 typedef struct DCFA4Mtx { f32 m[3][4]; } DCFA4Mtx;
 static inline void matrix_translation(DCFA4Mtx *m) {
     mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &m->m[0][3], &m->m[1][3], &m->m[2][3]);
@@ -568,11 +563,6 @@ static inline f32 fn_1_DD890_clamp(f32 value, f32 lower, f32 upper) {
     return value;
 }
 
-typedef struct DD890Entry {
-    u32 unk_00;         /* 0x00 */
-    u8 pad_04[0x28];
-    f32 unk_2C;         /* 0x2C (44) */
-} DD890Entry;
 
 void fn_1_DD890(PhysObj *arg0) {
     uintptr_t v0;
@@ -580,9 +570,9 @@ void fn_1_DD890(PhysObj *arg0) {
     f32 v7;
     f32 v11;
     f32 v14;
-    u32 v17;
+    CourseObject *v17;
     s16 i;
-    DD890Entry *v18;
+    CourseObject *v18;
     s32 v19;
     f32 v20;
     f32 t6;
@@ -621,11 +611,11 @@ void fn_1_DD890(PhysObj *arg0) {
     }
     lbl_8006DFE8(&arg0->unk_C4);
     if ((FLAGS & 0x2000000ULL) != 0) {
-        v17 = lbl_1_bss_3BE0->unk_54;
-        v18 = (DD890Entry *)(v17 + (S(14) << 6));
-        v18->unk_00 &= 0x7FFFFFFF;
+        v17 = lbl_1_bss_3BE0->objects;
+        v18 = &v17[S(14)];
+        v18->flags &= 0x7FFFFFFF;
         t6 = fn_1_E5734(arg0);
-        v18->unk_2C = 1.0f - t6;
+        v18->alpha = 1.0f - t6;
         lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
         if (S(10) == 5 || S(10) == 1) {
             v19 = (lbl_801A66A0 * 6) % 360;
@@ -633,18 +623,18 @@ void fn_1_DD890(PhysObj *arg0) {
             mathutil_mtxA_rotate_y((v20 * (u32)v19));
         }
         lbl_8006DB74(&mtx);
-        fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, S(14), S(14), (Vec3 *)&mtx);
-        v18->unk_00 |= 0x80000000;
+        fn_1_9BBE4(lbl_1_bss_3BE0->objects, S(14), S(14), (Vec3 *)&mtx);
+        v18->flags |= 0x80000000;
         for (i = 0; i < 4; i++) {
             if (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) != -1) {
-                v18 = (DD890Entry *)(lbl_1_bss_3BE0->unk_54 + (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) << 6));
-                v18->unk_00 &= 0x7FFFFFFF;
+                v18 = &lbl_1_bss_3BE0->objects[*(s16 *)((u8 *)arg0 + i * 2 + 0x10)];
+                v18->flags &= 0x7FFFFFFF;
                 t6 = fn_1_E5734(arg0);
-                v18->unk_2C = 1.0f - t6;
+                v18->alpha = 1.0f - t6;
                 lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
                 lbl_8006DB74(&mtx);
-                fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Vec3 *)&mtx);
-                v18->unk_00 |= 0x80000000;
+                fn_1_9BBE4(lbl_1_bss_3BE0->objects, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Vec3 *)&mtx);
+                v18->flags |= 0x80000000;
             }
         }
     } else {
@@ -1638,11 +1628,6 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
 
 
 /* fzgx-tu: fn_1_E07B8 */
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x8];
-} Entry;
-
 
 
 static inline void fn_1_E07B8_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
@@ -1749,7 +1734,7 @@ s32 fn_1_E07B8(PhysObj *obj) {
     case 1:
         if (obj->unk_100[0] >= 0 &&
             fn_1_15578(&cur, &prev, &t, &hit, 1, &obj->unk_100[0],
-                       ((Entry *)lbl_1_bss_3BE0->unk_C)[obj->unk_100[0]].unk_0, 0, 0, 0) != 0) {
+                       lbl_1_bss_3BE0->segments[obj->unk_100[0]].checkpoint_count, 0, 0, 0) != 0) {
             fn_80008BA8(&obj->unk_11C, &hit, sizeof(Vec3));
             lbl_8006D668( (void *)(Vec3 *)(&obj->unk_11C));
             if ((obj->unk_138 & 0x10000) != 0) {
@@ -1773,7 +1758,7 @@ s32 fn_1_E07B8(PhysObj *obj) {
     default:
         if (obj->unk_100[0] >= 0 &&
             fn_1_15578(&cur, &prev, &t, &hit, 5, &obj->unk_100[0],
-                       ((Entry *)lbl_1_bss_3BE0->unk_C)[obj->unk_100[0]].unk_0, 0, 0, 0) != 0) {
+                       lbl_1_bss_3BE0->segments[obj->unk_100[0]].checkpoint_count, 0, 0, 0) != 0) {
             if ((((struct { u8 pad_0[0x118]; u32 unk_118; } *)p)->unk_118 & 4) != 0) {
                 slide(obj, (Vec3 *)&hit, 0.05000000074505806f * obj->unk_18);
             }
@@ -2245,79 +2230,12 @@ u8 pad_A2[0x56];
 } fn_1_E1E9C_Obj_1_data_2A7E0;
 
 
-typedef struct {
-u32 unk_0;
-f32 unk_4;
-u32 unk_8;
-u32 unk_C;
-u8 pad_10[0x4];
-u32 unk_14;
-u32 unk_18;
-u32 unk_1C;
-u8 pad_20[0x4];
-u32 unk_24;
-u8 pad_28[0x4];
-u32 unk_2C;
-u8 pad_30[0xC];
-u32 unk_3C;
-u8 pad_40[0x4];
-u32 unk_44;
-u32 unk_48;
-u32 unk_4C;
-u32 unk_50;
-u32 unk_54;
-u8 pad_58[0x4];
-u32 unk_5C;
-u32 unk_60;
-u32 unk_64;
-u32 unk_68;
-u32 unk_6C;
-u32 unk_70;
-u32 unk_74;
-u32 unk_78;
-u8 pad_7C[0x1];
-u8 unk_7D;
-u8 pad_7E[0x2];
-u32 unk_80;
-u32 unk_84;
-u32 unk_88;
-u32 unk_8C;
-u32 unk_90;
-u32 unk_94;
-u32 unk_98;
-u32 unk_9C;
-u32 unk_A0;
-u32 unk_A4;
-u32 unk_A8;
-u32 unk_AC;
-u32 unk_B0;
-u32 unk_B4;
-u32 unk_B8;
-u32 unk_BC;
-f32 unk_C0;
-f32 unk_C4;
-f32 unk_C8;
-f32 unk_CC;
-u32 unk_D0;
-u32 unk_D4;
-} fn_1_E1E9C_Obj_1_bss_3BE0_Target;
-
-
-typedef struct {
-u32 flags;
-void *name;
-} PhysEntryInfo;
-typedef struct {
-u32 flags;
-u8 pad_4[0x4];
-PhysEntryInfo *info;
-} fn_1_E1E9C_PhysEntry;
 void fn_1_E1E9C(PhysObj *obj) {
 char buf[0x20];
 s16 result;
 fn_1_E1E9C_Obj_1_data_2A7E0_At3C *state;
 s32 i;
-fn_1_E1E9C_PhysEntry *entry;
+CourseObject *entry;
 s16 j;
 state = ((fn_1_E1E9C_Obj_1_data_2A7E0 *)&lbl_1_data_2A7E0)->unk_3C;
 if ((obj->unk_138 & 0x2000000ULL) != 0) {
@@ -2377,27 +2295,27 @@ obj->unk_10[3] = -1;
 switch (obj->unk_A) {
 case 5:
 strcpy(buf, "LIGS_ENEBALL01");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { result = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
 strcpy(buf, "LIGS_ENERING01_A_LOD");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { obj->unk_10[0] = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { obj->unk_10[0] = i; break; } } ;
 strcpy(buf, "LIGS_ENERING02_A_LOD");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { obj->unk_10[1] = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { obj->unk_10[1] = i; break; } } ;
 strcpy(buf, "LIGS_ENERING03_A_LOD");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { obj->unk_10[2] = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { obj->unk_10[2] = i; break; } } ;
 break;
 case 1:
 strcpy(buf, "POD");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { result = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
 strcpy(buf, "ENELING01");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { obj->unk_10[0] = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { obj->unk_10[0] = i; break; } } ;
 strcpy(buf, "ENELING02");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { obj->unk_10[1] = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { obj->unk_10[1] = i; break; } } ;
 strcpy(buf, "ENEFLASH01");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { obj->unk_10[2] = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { obj->unk_10[2] = i; break; } } ;
 break;
 case 4:
 strcpy(buf, "COIN");
-for (i = 0; i < (s32)((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) { if (fn_8006FC5C((*(fn_1_E1E9C_PhysEntry **)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + i * 0x40 + 8))->info->name, buf, strlen(buf))) { result = i; break; } } ;
+for (i = 0; i < lbl_1_bss_3BE0->object_count; i++) { if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name, buf, strlen(buf))) { result = i; break; } } ;
 break;
 }
 }
@@ -2405,16 +2323,16 @@ if (result == -1) {
 obj->unk_138 &= ~0x2000000ULL;
 } else {
 obj->unk_E = result;
-entry = (fn_1_E1E9C_PhysEntry *)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + (obj->unk_E << 6));
+entry = &lbl_1_bss_3BE0->objects[obj->unk_E];
 switch (obj->unk_A) {
 case 4:
-entry->info->flags |= 0x20;
+entry->models->flags |= 0x20;
 break;
 }
 entry->flags |= 0x80000000;
 for (j = 0; j < 4; j++) {
 if (obj->unk_10[j] != -1) {
-((fn_1_E1E9C_PhysEntry *)(((fn_1_E1E9C_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54 + (obj->unk_10[j] << 6)))->flags |= 0x80000000;
+lbl_1_bss_3BE0->objects[obj->unk_10[j]].flags |= 0x80000000;
 }
 }
 }
@@ -2633,8 +2551,6 @@ typedef struct {
 } fn_1_E2AE8_Obj;
 
 
-
-
 void fn_1_E2AE8(void) {
     s16 n;
     fn_1_E2AE8_Obj *obj;
@@ -2722,28 +2638,7 @@ void fn_1_E2AE8(void) {
 }
 
 /* fzgx-tu: fn_1_E2DCC */
-/* a 0x24-byte record of the course header's list at +0xA8 */
-typedef struct {
-    Vec3 unk_0;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    u8 pad_12[0x2];
-    Vec3 unk_14;
-    u32 unk_20;
-} Record24;
 
-/* a 0x38-byte record of the course header's list at +0xB8 */
-typedef struct {
-    u8 pad_0[0x2];
-    u8 unk_2;
-    u8 unk_3;
-    Vec3 unk_4;
-    BackgroundCurve *unk_10;
-    Vec3 unk_14;
-    Vec3 unk_20;
-    Vec3 unk_2C;
-} Record38;
 
 void fn_1_E2DCC(void) {
     s16 *cp;
@@ -2753,77 +2648,77 @@ void fn_1_E2DCC(void) {
     s16 k;
     s16 i;
     s16 type;
-    Record24 *rec;
-    Record38 *story;
+    CourseSpawn *rec;
+    CourseStoryObject *story;
     PhysObj *obj;
     BackgroundCurve *curves;
     s16 n;
     s16 counts[6];
 
-    n = lbl_1_bss_3BE0->unk_A4;
+    n = lbl_1_bss_3BE0->spawn_count;
     fn_80008BEC(counts, 0, sizeof(counts));
-    rec = (Record24 *)lbl_1_bss_3BE0->unk_A8;
+    rec = lbl_1_bss_3BE0->spawns;
     for (i = 0; i < n; i++, rec++) {
-        if (rec->unk_20 & 0x40000000) {
+        if (rec->flags & 0x40000000) {
             type = 1;
-        } else if (rec->unk_20 & 0x80000000) {
+        } else if (rec->flags & 0x80000000) {
             type = 5;
         } else {
             continue;
         }
         cp = counts;
         obj = ((PhysObj *)fn_1_E54A8(type, cp[type]));
-        fn_80008BA8(&obj->unk_54, &rec->unk_0, 12);
-        fn_80008BA8(&obj->unk_60, &rec->unk_0, 12);
-        fn_80008BA8(&obj->unk_F4, &rec->unk_14, 12);
-        fn_80008BA8(&obj->unk_94, &rec->unk_0, 12);
-        obj->unk_78.x = 9.58738019107841e-05f * rec->unk_C;
-        obj->unk_78.y = 9.58738019107841e-05f * rec->unk_E;
-        obj->unk_78.z = 9.58738019107841e-05f * rec->unk_10;
+        fn_80008BA8(&obj->unk_54, &rec->pos, 12);
+        fn_80008BA8(&obj->unk_60, &rec->pos, 12);
+        fn_80008BA8(&obj->unk_F4, &rec->scale, 12);
+        fn_80008BA8(&obj->unk_94, &rec->pos, 12);
+        obj->unk_78.x = 9.58738019107841e-05f * rec->rot_x;
+        obj->unk_78.y = 9.58738019107841e-05f * rec->rot_y;
+        obj->unk_78.z = 9.58738019107841e-05f * rec->rot_z;
         obj->unk_138 |= 0x800;
         cp[type]++;
     }
 
-    if ((s32)lbl_1_bss_3BE0->unk_B4 > 0) {
-        story = (Record38 *)lbl_1_bss_3BE0->unk_B8;
+    if (lbl_1_bss_3BE0->story_object_count > 0) {
+        story = lbl_1_bss_3BE0->story_objects;
         if (fn_1_7B054() == 37) {
             group = (lbl_1_bss_960 == 9) ? (u8)lbl_1_bss_9C.difficulty : 0;
-            for (j = 0; j < (s32)lbl_1_bss_3BE0->unk_B4; j++, story++) {
-                if ((story->unk_3 & 0xFU) == group) {
+            for (j = 0; j < lbl_1_bss_3BE0->story_object_count; j++, story++) {
+                if ((story->group & 0xFU) == group) {
                     obj = ((PhysObj *)fn_1_E54A8(1, counts[1]));
-                    fn_80008BA8(&obj->unk_54, &story->unk_2C, 12);
-                    fn_80008BA8(&obj->unk_60, &story->unk_2C, 12);
-                    fn_80008BA8(&obj->unk_F4, &story->unk_14, 12);
-                    obj->unk_78.x = 0.01745329238474369f * story->unk_20.x;
-                    obj->unk_78.y = 0.01745329238474369f * story->unk_20.y;
-                    obj->unk_78.z = 0.01745329238474369f * story->unk_20.z;
+                    fn_80008BA8(&obj->unk_54, &story->pos, 12);
+                    fn_80008BA8(&obj->unk_60, &story->pos, 12);
+                    fn_80008BA8(&obj->unk_F4, &story->scale, 12);
+                    obj->unk_78.x = 0.01745329238474369f * story->rot.x;
+                    obj->unk_78.y = 0.01745329238474369f * story->rot.y;
+                    obj->unk_78.z = 0.01745329238474369f * story->rot.z;
                     obj->unk_138 |= 0x800;
                     counts[1]++;
                 }
             }
         } else {
             lbl_8006DAEC();
-            for (k = 0; k < (s32)lbl_1_bss_3BE0->unk_B4; k++, story++) {
+            for (k = 0; k < lbl_1_bss_3BE0->story_object_count; k++, story++) {
                 obj = ((PhysObj *)fn_1_E54A8(2, k));
-                curves = story->unk_10;
-                obj->unk_E = story->unk_3;
-                obj->unk_15C = -story->unk_2 * 20;
+                curves = story->anim;
+                obj->unk_E = story->group;
+                obj->unk_15C = -story->delay * 20;
                 obj->unk_160 = curves;
-                obj->unk_164 = &story->unk_14;
-                obj->unk_168 = &story->unk_20;
-                obj->unk_16C = &story->unk_2C;
-                lbl_8006D7DC( (void *)(Vec3 *)(&story->unk_2C));
-                mathutil_mtxA_rotate_z(182.04444885253906f * story->unk_20.z);
-                mathutil_mtxA_rotate_y(182.04444885253906f * story->unk_20.y);
-                mathutil_mtxA_rotate_x(182.04444885253906f * story->unk_20.x);
+                obj->unk_164 = &story->scale;
+                obj->unk_168 = &story->rot;
+                obj->unk_16C = &story->pos;
+                lbl_8006D7DC( (void *)(Vec3 *)(&story->pos));
+                mathutil_mtxA_rotate_z(182.04444885253906f * story->rot.z);
+                mathutil_mtxA_rotate_y(182.04444885253906f * story->rot.y);
+                mathutil_mtxA_rotate_x(182.04444885253906f * story->rot.x);
                 lbl_8006E0B4(bg_curve_eval(0.0f, curves[3].count, curves[3].keys), bg_curve_eval(0.0f, curves[4].count, curves[4].keys),
                              bg_curve_eval(0.0f, curves[5].count, curves[5].keys));
                 mathutil_mtxA_rotate_z(182.04444885253906f * bg_curve_eval(0.0f, curves[2].count, curves[2].keys));
                 mathutil_mtxA_rotate_y(182.04444885253906f * bg_curve_eval(0.0f, curves[1].count, curves[1].keys));
                 mathutil_mtxA_rotate_x(182.04444885253906f * bg_curve_eval(0.0f, curves[0].count, curves[0].keys));
-                obj->unk_F4.x = story->unk_14.x * story->unk_4.x;
-                obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
-                obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
+                obj->unk_F4.x = story->scale.x * story->size.x;
+                obj->unk_F4.y = story->scale.y * story->size.y;
+                obj->unk_F4.z = story->scale.z * story->size.z;
                 /* Locked cache: the current matrix at LC_BASE is not a data symbol. */
                 mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &obj->unk_54);
                 obj->unk_60 = obj->unk_54;
@@ -2860,15 +2755,12 @@ static inline void phys_init_each_object(void) {
 /* course header +0xA4/+0xA8: the miscellaneous trigger list (0x24 each); counts the entries whose +0x20 top bit is set */
 static inline void fn_1_E3324_count_flagged_misc_triggers(void) {
     s16 i;
-    struct MiscTrigger {
-        u8 pad_0[0x20];
-        u32 flags;
-    } *trigger;
+    CourseSpawn *trigger;
     s16 n;
 
-    n = lbl_1_bss_3BE0->unk_A4;
+    n = lbl_1_bss_3BE0->spawn_count;
     lbl_1_bss_7AEB4 = i = 0;
-    trigger = (struct MiscTrigger *)lbl_1_bss_3BE0->unk_A8;
+    trigger = lbl_1_bss_3BE0->spawns;
     for (; i < n; i++, trigger++) {
         if (trigger->flags & 0x80000000) {
             lbl_1_bss_7AEB4++;
@@ -2882,15 +2774,15 @@ static inline s32 fn_1_E3324_count_story_triggers(void) {
     u8 sel;
     s16 i;
     s32 total;
-    u8 *trigger;
+    CourseStoryObject *trigger;
     s32 count;
 
-    trigger = (u8 *)lbl_1_bss_3BE0->unk_B8;
+    trigger = lbl_1_bss_3BE0->story_objects;
     sel = lbl_1_bss_960 == 9 ? (u8)lbl_1_bss_9C.difficulty : 0;
     count = 0;
-    total = lbl_1_bss_3BE0->unk_B4;
-    for (i = 0; i < total; i++, trigger += 0x38) {
-        if ((u32)(trigger[3] & 0xF) == sel) {
+    total = lbl_1_bss_3BE0->story_object_count;
+    for (i = 0; i < total; i++, trigger++) {
+        if ((u32)(trigger->group & 0xF) == sel) {
             count++;
         }
     }
@@ -2915,7 +2807,7 @@ void fn_1_E3324(void) {
         lbl_1_bss_7AE9C = 0;
     } else {
         lbl_1_bss_7AE94 = 0;
-        lbl_1_bss_7AE9C = lbl_1_bss_3BE0->unk_B4;
+        lbl_1_bss_7AE9C = lbl_1_bss_3BE0->story_object_count;
     }
     fn_1_E1C10();
     name.value = lbl_1_data_3DDA8;
@@ -3036,7 +2928,6 @@ void fn_1_E3778(void) {
 #include "rel/main_rel/phys.h"
 
 
-
 typedef struct {
     u8 pad_0[0xA];
     s16 unk_A;
@@ -3059,8 +2950,7 @@ void PhysObjDisp(void) {
         entry = (PhysEntry *)fn_1_E54A8(group, 0);
         if (entry != 0 && entry->unk_A == 4 &&
             (entry->flags_138 & 0x80000000000ULL) == 0) {
-            fn_80077E0C(*(void **)((u8 *)*(void **)((u8 *)*(void **)(lbl_1_bss_3BE0->unk_54 +
-                (entry->unk_E << 6) + 8) + 8) + 8));
+            fn_80077E0C(lbl_1_bss_3BE0->objects[entry->unk_E].models->lods->model);
             fn_80076134();
         }
         for (i = 0; i < count; i++, entry++) {
@@ -3075,18 +2965,6 @@ void PhysObjDisp(void) {
 /* fzgx-tu: PhysObjPostDisp */
 #include "game/main_rel/phys_types.h"
 
-
-
-typedef struct Node_80077E0C {
-    u8 pad[8];
-    struct Node_80077E0C *child;
-} Node_80077E0C;
-
-typedef struct Elem_3BE0 {
-    u8 pad[8];
-    Node_80077E0C *node;
-    u8 pad2[0x40 - 12];
-} Elem_3BE0;
 
 typedef struct Obj_1A8 {
     u8 pad_0[0xA];
@@ -3128,8 +3006,8 @@ void PhysObjPostDisp(void) {
             Obj_1A8 *obj = fn_1_E54A8(i, 0);
             if (obj != NULL && obj->unk_A == 4 &&
                 (obj->unk_138 & (0x800ULL << 32))) {
-                Elem_3BE0 *arr = (Elem_3BE0 *)lbl_1_bss_3BE0->unk_54;
-                fn_80077E0C(arr[obj->unk_E].node->child->child);
+                CourseObject *arr = lbl_1_bss_3BE0->objects;
+                fn_80077E0C(arr[obj->unk_E].models->lods->model);
                 fn_80076134();
             }
             obj = fn_1_E54A8(i, 0);
@@ -3530,8 +3408,6 @@ void fn_1_E5164(void *arg0, Cb arg1) {
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "rel/main_rel/phys.h"
-
-
 
 
 void fn_1_E52F8(PhysObj *arg0, void (*fmt)(const char *, ...))
@@ -3948,7 +3824,6 @@ s16 lbl_1_bss_7B14C = 0;
 #include "game/rand.h"
 
 
-
 static inline void E5CC4_place(PhysObj *e, f32 scale, s32 n) {
     e->unk_54.x = scale * (e->unk_8 % n) - 0.5f * scale * n;
     e->unk_54.y = scale * (e->unk_8 / (n * n));
@@ -4186,7 +4061,6 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
 #include "rel/main_rel/phys.h"
 
 
-
 typedef struct {
     u8 pad_0[0x18];
     f32 unk_18;
@@ -4266,7 +4140,6 @@ void fn_1_E733C(u8 *obj, s16 count) {
 #define GAME_MAIN_REL_PHYS_TYPES_H
 
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
-
 
 
 void fn_1_E7524(PhysDebugObj *obj) {
@@ -4528,8 +4401,7 @@ static inline void E7F88Objects(void) {
         count = fn_1_E5430(group);
         entry = (E7F88Entry *)fn_1_E54A8(group, 0);
         if (entry != 0 && entry->unk_A == 4 && (entry->unk_138 & 0x80000000000ULL) == 0) {
-            fn_80077E0C(*(void **)((u8 *)*(void **)((u8 *)*(void **)(lbl_1_bss_3BE0->unk_54 +
-                (entry->unk_E << 6) + 8) + 8) + 8));
+            fn_80077E0C(lbl_1_bss_3BE0->objects[entry->unk_E].models->lods->model);
             fn_80076134();
         }
         for (i = 0; i < count; i++, entry++) {
@@ -4749,63 +4621,7 @@ typedef struct {
 u8 pad_0[0x19];
 u8 unk_19; /* 1 loads, 0 stores */
 } fn_1_E8938_Obj_1_bss_8B3A0_AtA4;
-/* ((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0): .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
-typedef struct {
-u32 unk_0; /* 7 loads, 0 stores */
-f32 unk_4; /* 1 loads, 0 stores */
-u32 unk_8; /* 28 loads, 0 stores */
-u32 unk_C; /* 40 loads, 0 stores */
-u8 pad_10[0x4];
-u32 unk_14; /* 2 loads, 1 stores */
-u32 unk_18; /* 9 loads, 0 stores */
-u32 unk_1C; /* 11 loads, 1 stores */
-u8 pad_20[0x4];
-u32 unk_24; /* 2 loads, 1 stores */
-u8 pad_28[0x4];
-u32 unk_2C; /* 1 loads, 1 stores */
-u8 pad_30[0xC];
-u32 unk_3C; /* 1 loads, 1 stores */
-u8 pad_40[0x4];
-u32 unk_44; /* 1 loads, 1 stores */
-u32 unk_48; /* 22 loads, 0 stores */
-u32 unk_4C; /* 1 loads, 0 stores */
-u32 unk_50; /* 1 loads, 0 stores */
-u32 unk_54; /* 40 loads, 1 stores */
-u8 pad_58[0x4];
-u32 unk_5C; /* 1 loads, 0 stores */
-u32 unk_60; /* 1 loads, 1 stores */
-u32 unk_64; /* 3 loads, 0 stores */
-u32 unk_68; /* 6 loads, 1 stores */
-u32 unk_6C; /* 1 loads, 0 stores */
-u32 unk_70; /* 2 loads, 1 stores */
-u32 unk_74; /* 1 loads, 0 stores */
-u32 unk_78; /* 1 loads, 1 stores */
-u8 pad_7C[0x1];
-u8 unk_7D; /* 11 loads, 0 stores */
-u8 pad_7E[0x2];
-u32 unk_80; /* 5 loads, 1 stores */
-u32 unk_84; /* 2 loads, 1 stores */
-u32 unk_88; /* 1 loads, 0 stores */
-u32 unk_8C; /* 1 loads, 1 stores */
-u32 unk_90; /* 10 loads, 1 stores */
-u32 unk_94; /* 1 loads, 0 stores */
-u32 unk_98; /* 2 loads, 1 stores */
-u32 unk_9C; /* 1 loads, 0 stores */
-u32 unk_A0; /* 2 loads, 1 stores */
-u32 unk_A4; /* 7 loads, 0 stores */
-u32 unk_A8; /* 7 loads, 1 stores */
-u32 unk_AC; /* 1 loads, 0 stores */
-u32 unk_B0; /* 2 loads, 1 stores */
-u32 unk_B4; /* 6 loads, 0 stores */
-u32 unk_B8; /* 4 loads, 1 stores */
-u32 unk_BC; /* 5 loads, 1 stores */
-f32 unk_C0; /* 1 loads, 0 stores */
-f32 unk_C4; /* 1 loads, 0 stores */
-f32 unk_C8; /* 1 loads, 0 stores */
-f32 unk_CC; /* 1 loads, 0 stores */
-u32 unk_D0; /* 3 loads, 0 stores */
-u32 unk_D4; /* 2 loads, 0 stores */
-} fn_1_E8938_Obj_1_bss_3BE0_Target;
+/* lbl_1_bss_3BE0: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 
 /* Generated by `fzgx headers --module main_rel --tu phys.c`: globals of phys.c (referenced by its */
 /* functions or living in its .data block), layouts recovered from every access in the module. */
@@ -4825,9 +4641,6 @@ typedef struct E8938Render {
 u8 pad0[8]; Vec3 center; f32 radius;
 u8 pad18[0xc]; void *field24;
 } E8938Render;
-typedef struct E8938Frame { u32 field0; char *name; E8938Render *object; u32 fieldc; } E8938Frame;
-typedef struct E8938Model { u32 field0; s32 count; E8938Frame *frames; } E8938Model;
-typedef struct E8938Entry { u8 pad0[8]; E8938Model *model; u8 padc[0x34]; } E8938Entry;
 typedef struct E8938Phys {
 E8938Render *render; u32 field4; s16 id; u8 pada[0x4a];
 Vec3 pos; u8 pad60[0x24]; f32 scale;
@@ -4837,12 +4650,12 @@ u8 pad104[0x34]; u64 flags; u8 pad140[0x68];
 } E8938Phys;
 typedef struct E8938Angles { s16 x,y,z; } E8938Angles;
 typedef struct E8938Mtx { f32 m[12]; } E8938Mtx;
-static inline E8938Entry *E8938_find(char *name) {
+static inline CourseObject *E8938_find(char *name) {
 s16 i;
-for (i=0; i < (s32)((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_48; i++) {
-if (fn_8006FC5C(((E8938Entry *)((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54)[i].model->frames->name,
+for (i=0; i < lbl_1_bss_3BE0->object_count; i++) {
+if (fn_8006FC5C(lbl_1_bss_3BE0->objects[i].models->lods->name,
 name,((u32)strlen(name))))
-return &((E8938Entry *)((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk_54)[i];
+return &lbl_1_bss_3BE0->objects[i];
 }
 return 0;
 }
@@ -4902,7 +4715,7 @@ Vec3 facing;
 f32 quat[4];
 Vec3 origin;
 E8938Angles angles;
-E8938Entry *entry;
+CourseObject *entry;
 E8938Render *render;
 E8938Phys *p;
 s16 j;
@@ -4927,7 +4740,7 @@ v0=0;
 v1=0;
 v2=t0;
 entry=E8938_find("BIGROCK01");
-render=entry->model->frames->object;
+render=(E8938Render *)entry->models->lods->model;
 fn_80073778(render->field24,0);
 fn_80073778(render->field24,1);
 origin=(Vec3){0.0f, 0.0f, 0.0f};
@@ -4942,13 +4755,13 @@ if (*v2->field49c->current+3 < sector || *v2->field49c->current-2 > sector) cont
 sprintf(name,"BIGROCK%02d",sector);
 if (sector==11) sprintf(name,"BIGROCK011");
 entry=E8938_find(name);
-render=entry->model->frames[entry->model->count-1].object;
+render=(E8938Render *)entry->models->lods[entry->models->count-1].model;
 if (test_sphere_in_frustum(&render->center,render->radius)) fn_1_556B8(render);
 }
 for (j=1;j<=5;j++) {
 sprintf(name,"C38_ROAD%02d",j);
 entry=E8938_find(name);
-render=entry->model->frames[entry->model->count-1].object;
+render=(E8938Render *)entry->models->lods[entry->models->count-1].model;
 if (test_sphere_in_frustum(&render->center,render->radius)) fn_1_556B8(render);
 }
 f=1.0f;

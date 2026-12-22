@@ -21,23 +21,6 @@
 
 typedef Vec3 BgAurVec;
 
-/* One parameter of a background model animation (its value is in frames). */
-typedef struct {
-    u8 pad_0[0x4];
-    f32 value;
-} BgAurParam;
-
-/* Background model object animated by the lights and elevators. */
-typedef struct {
-    u32 flags;
-    u8 pad_4[0xC];
-    f32 value;
-    u8 pad_14[0x20];
-    BgAurParam **params;
-    u8 pad_38[0x4];
-    u32 unk_3C;
-} BgAurObj;
-
 
 typedef struct {
     u8 r;
@@ -56,7 +39,7 @@ typedef struct {
     f32 offset[3];
     f32 step[3];
     f32 step0[3];
-    BgAurObj *obj;
+    CourseObject *obj;
     /* set by the registration type of fn_1_15176C */
     u8 type45;
     u8 type6;
@@ -101,10 +84,6 @@ typedef struct {
     f32 duration;
 } BgAurWork;
 
-typedef struct {
-    BgAurVec pos;
-    u8 pad_C[0x18];
-} BgAurPoint;
 
 typedef struct {
     u8 pad_0[0x118];
@@ -194,7 +173,7 @@ void fn_1_150650(void) {
 
 void fn_1_150654(void) {
     s32 i;
-    BgAurPoint *point;
+    CourseSpawn *point;
     BgAurWork *work;
     s32 x;
 
@@ -203,9 +182,9 @@ void fn_1_150654(void) {
         return;
     }
 
-    point = (BgAurPoint *)lbl_1_bss_3BE0->unk_A8;
+    point = lbl_1_bss_3BE0->spawns;
     i = 0;
-    while (i < (s32)lbl_1_bss_3BE0->unk_A4) {
+    while (i < lbl_1_bss_3BE0->spawn_count) {
         u32 n = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
 
         lbl_801A63C0 = n;
@@ -760,7 +739,7 @@ void fn_1_151054(BgAurWork *work) {
     if (work->started != 0) {
         for (i = 0; i < work->elev_count; i++) {
             BgAurElev *elev = &work->elevs[i];
-            BgAurObj *obj = elev->obj;
+            CourseObject *obj = elev->obj;
             if (elev->type45 || elev->type6) {
                 f32 duration;
                 f32 elapsed;
@@ -836,8 +815,8 @@ void fn_1_151054(BgAurWork *work) {
                     elev->offset[1] += elev->step[1];
                     elev->offset[2] += elev->step[2];
                     for (axis = 0; axis < 3; axis++) {
-                        if (obj->params != NULL && obj->params[axis] != NULL) {
-                            obj->params[axis]->value = scale * elev->offset[axis] / lbl_1_data_2A7E0.unk_1C[0];
+                        if (obj->motion != NULL && obj->motion->uv_scroll[axis] != NULL) {
+                            obj->motion->uv_scroll[axis][1] = scale * elev->offset[axis] / lbl_1_data_2A7E0.unk_1C[0];
                         }
                     }
                 }
@@ -853,9 +832,9 @@ void fn_1_151054(BgAurWork *work) {
     for (i = 0; i < work->elev_count; i++) {}
     for (i = 0; i < work->elev_count; i++) {
         BgAurElev *elev = &work->elevs[i];
-        BgAurObj *obj = elev->obj;
+        CourseObject *obj = elev->obj;
         if (elev->type45 || elev->type6) {
-            obj->value = elev->base + elev->pos;
+            obj->pos.y = elev->base + elev->pos;
         }
     }
 }
@@ -868,17 +847,17 @@ void fn_1_151668(BgAurWork *work) {
     work->wait = -1;
     for (i = 0; i < work->elev_count; i++) {
         BgAurElev *elev = &work->elevs[i];
-        BgAurObj *obj = elev->obj;
+        CourseObject *obj = elev->obj;
 
         if (elev->type45 != 0) {
-            obj->value = elev->base;
+            obj->pos.y = elev->base;
             obj->flags |= (u32)1 << 31;
         }
         if (elev->type6 != 0 || elev->type7 != 0) {
             f32 scale = 60.0f;
             for (j = 0; j < 3; j++) {
-                if (obj->params != NULL && obj->params[j] != NULL) {
-                    obj->params[j]->value = scale * elev->step0[j];
+                if (obj->motion != NULL && obj->motion->uv_scroll[j] != NULL) {
+                    obj->motion->uv_scroll[j][1] = scale * elev->step0[j];
                 }
             }
         }
@@ -892,7 +871,7 @@ int fn_1_151764(void) {
     return 1;
 }
 
-s32 fn_1_15176C(s32 type, BgAurObj *obj) {
+s32 fn_1_15176C(s32 type, CourseObject *obj) {
     BgAurWork *work;
     BgAurElev *elev;
 
@@ -904,7 +883,7 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
     case 0:
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x10000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x542, "SPOT LIGHT OVER!");
@@ -913,7 +892,7 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
     case 1:
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x20000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x549, "SPOT LIGHT OVER!");
@@ -923,7 +902,7 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x10000000;
         work->spots.lights[work->spots.count].flags |= 0x08000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x551, "SPOT LIGHT OVER!");
@@ -933,7 +912,7 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x20000000;
         work->spots.lights[work->spots.count].flags |= 0x08000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)obj;
+        work->spots.lights[work->spots.count].object = obj;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_aur.c", 0x559, "SPOT LIGHT OVER!");
@@ -945,7 +924,7 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
     case 7:
     case 8:
         elev = &work->elevs[work->elev_count];
-        obj->unk_3C = 0;
+        obj->matrix = 0;
         elev->obj = obj;
         if (type == 4 || type == 5) {
             elev->type45 = 1;
@@ -958,11 +937,11 @@ s32 fn_1_15176C(s32 type, BgAurObj *obj) {
         }
         if (work->setup == 0) {
             s32 i;
-            elev->base = obj->value;
+            elev->base = obj->pos.y;
             /* frame counts -> seconds */
             for (i = 0; i < 3; i++) {
-                if (obj->params != NULL && obj->params[i] != NULL) {
-                    elev->step0[i] = obj->params[i]->value / 60.0f;
+                if (obj->motion != NULL && obj->motion->uv_scroll[i] != NULL) {
+                    elev->step0[i] = obj->motion->uv_scroll[i][1] / 60.0f;
                 }
             }
         }

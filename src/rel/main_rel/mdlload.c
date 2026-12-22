@@ -73,7 +73,7 @@ extern f32 get_perspective_tan(void);
 extern void fn_1_105AB8(u8 *base, s32 index);
 extern void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den);
 extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
-extern void bg_lig_spawn_line_particle(void *obj, u32 *arg1, s16 arg2);
+extern void bg_lig_spawn_line_particle(Vec3 *a, Vec3 *b, s16 kind);
 
 void *fn_1_D3B6C(AvModelArchive *model);
 void fn_1_D3BE8(void *resource);
@@ -462,20 +462,11 @@ void fn_1_D4174(BgLigWork *work, void *arg) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0xC];
-    s16 unk_C;
-    s16 unk_E;
-    u8 pad_10[0x4];
-    u32 unk_14;
-    u8 pad_18[0x8];
-    u32 unk_20;
-} MdlloadItem;
 
 void fn_1_D41D8(void) {
-    Obj_1_bss_3BE0_Target **root;
+    CourseFile **root;
     s32 i;
-    MdlloadItem *item;
+    CourseSpawn *item;
 
     if (fn_1_3F0C8() == 0x28) {
         return;
@@ -483,9 +474,9 @@ void fn_1_D41D8(void) {
 
     root = &lbl_1_bss_3BE0;
     i = 0;
-    item = (MdlloadItem *)(*root)->unk_A8;
-    while (i < (s32)(*root)->unk_A4) {
-        if (item->unk_20 & 1) {
+    item = (*root)->spawns;
+    while (i < (*root)->spawn_count) {
+        if (item->flags & 1) {
             s32 random_value;
             s32 divisor;
             s32 remainder;
@@ -493,10 +484,10 @@ void fn_1_D41D8(void) {
             random_value = (lbl_801A63C0 * 0x676A4B6B + 0x33CB);
             lbl_801A63C0 = random_value;
             random_value = (random_value >> 16) & 0x7FFF;
-            divisor = (u16)item->unk_C;
+            divisor = (u16)item->rot_x;
             remainder = random_value % divisor;
             if ((remainder >> 7) == 0) {
-                bg_lig_spawn_line_particle(item, &item->unk_14, item->unk_E);
+                bg_lig_spawn_line_particle(&item->pos, &item->scale, item->rot_y);
             }
         }
         i++;

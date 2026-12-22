@@ -23,21 +23,12 @@
 #include "lc_mtx.h"
 
 
-
-
-
-
-
-
 typedef struct SplineMain {
     u8 pad0[4];
     u8 unk_4;
     u8 pad5[0x163];
     f32 unk_168;
 } SplineMain;
-
-
-
 
 
 typedef struct {
@@ -131,7 +122,6 @@ extern void fn_1_9A508();
 extern const f32 lbl_1_rodata_76A8;
 
 
-
 // fn_1_FE5E0: No-op return
 void fn_1_FE5E0(void) {
     return;
@@ -221,16 +211,6 @@ void fn_1_FE7D4(void) {
 }
 
 
-/* one 0x24-byte spawn point of the background table */
-typedef struct {
-    Vec3 from;  /* 0x00 */
-    s16 unk_C;
-    s16 unk_E;
-    u8 pad_10[4];
-    Vec3 to;    /* 0x14 */
-    u8 pad_20[4];
-} FE7D8_Spawn;
-
 typedef struct {
     s32 life;        /* 0x00 */
     Vec3 pos;      /* 0x04 */
@@ -278,24 +258,24 @@ typedef struct CasEmitterGroup {
 extern void lbl_8006D5F0(void *, void *, f32);
 
 void fn_1_FE7D8(CasEmitter *p, s32 arg1) {
-    FE7D8_Spawn *e;
+    CourseSpawn *e;
     Vec3 d;
 
-    e = (FE7D8_Spawn *)lbl_1_bss_3BE0->unk_A8;
-    e += (u16)fn_1_584AC() % (s32)lbl_1_bss_3BE0->unk_A4;
+    e = lbl_1_bss_3BE0->spawns;
+    e += (u16)fn_1_584AC() % lbl_1_bss_3BE0->spawn_count;
     p->active = arg1;
     if (arg1 != 0) {
         p->life = 100.0f + 300.0f * RANDF();
-        p->pos = e->from;
+        p->pos = e->pos;
         p->prev = p->pos;
-        d.x = e->to.x - e->from.x;
-        d.y = e->to.y - e->from.y;
-        d.z = e->to.z - e->from.z;
+        d.x = e->scale.x - e->pos.x;
+        d.y = e->scale.y - e->pos.y;
+        d.z = e->scale.z - e->pos.z;
         {
-            lbl_8006D5F0(&d, &p->vel, (e->unk_E >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
+            lbl_8006D5F0(&d, &p->vel, (e->rot_y >> 7) * (15.0f + 4.0f * RANDF()) / 10.0f);
         }
         p->size = 2.0f + 2.0f * RANDF();
-        p->size *= (e->unk_C >> 7) / 10.0f;
+        p->size *= (e->rot_x >> 7) / 10.0f;
     } else {
         p->life = 200.0f + 400.0f * RANDF();
         {
@@ -329,7 +309,7 @@ void fn_1_FEC7C(void *object) {
     entry = group->entries;
     memset(entry, 0, sizeof(group->entries));
     index = 0;
-    while (index < (count = lbl_1_bss_3BE0->unk_A4)) {
+    while (index < (count = lbl_1_bss_3BE0->spawn_count)) {
         fn_1_FE7D8(entry, 1);
         fn_1_FF420(entry);
         index++;
@@ -435,7 +415,6 @@ void fn_1_FED34(void *arg0) {
         em++;
     } while (var_r30 < 0x64);
 }
-
 
 
 typedef struct FF038Sprite {
@@ -545,11 +524,6 @@ void fn_1_FF038(void *owner_raw) {
 }
 
 
-
-
-
-
-
 typedef enum Sig_GXInitTexObj__GXTexFmt {
     Sig_GXInitTexObj_GX_TF_I4 = 0x0,
     Sig_GXInitTexObj_GX_TF_I8 = 0x1,
@@ -604,11 +578,6 @@ typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
     Sig_GXInitTexObjLOD_GX_ANISO_4,
     Sig_GXInitTexObjLOD_GX_MAX_ANISOTROPY,
 } Sig_GXInitTexObjLOD_GXAnisotropy;
-
-
-
-
-
 
 
 /* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
@@ -842,8 +811,6 @@ void fn_1_FFC60(void *arg0) {
 // stcoli). Hand-owned (librarian).
 
 #endif  // GAME_VEC3_H
-
-
 
 
 static inline f32 fn_1_FFE7C_clamp(f32 value, f32 minimum, f32 maximum) {
@@ -1301,7 +1268,6 @@ void fn_1_1011CC(int arg0, int arg1) {
 }
 
 
-
 int fn_1_101348(int index, u32 *value) {
     Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
 
@@ -1323,14 +1289,10 @@ int fn_1_101348(int index, u32 *value) {
 }
 
 
-struct fn_1_1013A0_Arg1 {
-    u32 unk_0;
-};
-
-s32 fn_1_1013A0(s32 arg0, struct fn_1_1013A0_Arg1 *arg1) {
+s32 fn_1_1013A0(s32 arg0, CourseObject *arg1) {
     switch (arg0) {
     case 0:
-        arg1->unk_0 |= 0x1000000;
+        arg1->flags |= 0x1000000;
         break;
     }
 
@@ -1341,7 +1303,6 @@ s32 fn_1_1013A0(s32 arg0, struct fn_1_1013A0_Arg1 *arg1) {
 // fn_1_1013C0: empty in retail (single blr).
 void fn_1_1013C0(void) {
 }
-
 
 
 void fn_1_1013C4(void) {
@@ -1382,20 +1343,20 @@ int fn_1_10144C(void) {
 }
 
 
-int fn_1_101454(int arg0, u32 *arg1) {
+int fn_1_101454(int arg0, CourseObject *arg1) {
     Obj_1_data_2A7E0_At3C *entry;
-    u8 *cursor;
+    CourseObject *cursor;
 
     entry = lbl_1_data_2A7E0.unk_3C;
     switch (arg0) {
     case 0:
-        cursor = (u8 *)lbl_1_bss_3BE0->unk_54;
+        cursor = lbl_1_bss_3BE0->objects;
         entry->unk_0 = 0;
-        while (cursor != (u8 *)arg1) {
+        while (cursor != arg1) {
             entry->unk_0 += 1;
-            cursor += 0x40;
+            cursor++;
         }
-        *arg1 |= 1u << 31;
+        arg1->flags |= 1u << 31;
         break;
     default:
         goto done; /* The default case skips the zero-argument body. */

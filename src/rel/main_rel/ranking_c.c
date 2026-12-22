@@ -15,14 +15,6 @@ typedef Vec3 RankingVector;
 
 
 
-typedef struct {
-    u32 flags;
-    u8 pad_4[8];
-    RankingVector position;
-    s16 angle_x, angle_y, angle_z;
-    u8 pad_1E[0x1E];
-    u32 unk_3C;
-} RankingModel;
 
 typedef struct {
     s32 active;
@@ -33,7 +25,7 @@ typedef struct {
     s32 ix;
     s32 iy;
     s32 iz;
-    RankingModel *model;
+    CourseObject *model;
 } RankingSlot;
 
 typedef struct {
@@ -65,27 +57,27 @@ extern u32 lbl_801A63C0;
  * whose literals land at the head of .rodata (0xD958..0xD977) and whose code
  * is stripped by the linker (strip_allow.txt). */
 static void snap_to_grid(RankingSlot *record) {
-    RankingModel *obj = record->model;
+    CourseObject *obj = record->model;
     s32 *grid_x = &record->ix;
     s32 ix, iy, iz;
     f32 *z_component;
 
-    *grid_x = (s32)(10.0f + obj->position.x / 100.0f) < 0 ? 0
-            : (s32)(10.0f + obj->position.x / 100.0f) > 19 ? 19
-            : (s32)(10.0f + obj->position.x / 100.0f);
-    record->iy = (s32)(10.0f + obj->position.y / 100.0f) < 0 ? 0
-               : (s32)(10.0f + obj->position.y / 100.0f) > 19 ? 19
-               : (s32)(10.0f + obj->position.y / 100.0f);
-    record->iz = (s32)(20.0f + obj->position.z / 100.0f) < 0 ? 0
-               : (s32)(20.0f + obj->position.z / 100.0f) > 39 ? 39
-               : (s32)(20.0f + obj->position.z / 100.0f);
+    *grid_x = (s32)(10.0f + obj->pos.x / 100.0f) < 0 ? 0
+            : (s32)(10.0f + obj->pos.x / 100.0f) > 19 ? 19
+            : (s32)(10.0f + obj->pos.x / 100.0f);
+    record->iy = (s32)(10.0f + obj->pos.y / 100.0f) < 0 ? 0
+               : (s32)(10.0f + obj->pos.y / 100.0f) > 19 ? 19
+               : (s32)(10.0f + obj->pos.y / 100.0f);
+    record->iz = (s32)(20.0f + obj->pos.z / 100.0f) < 0 ? 0
+               : (s32)(20.0f + obj->pos.z / 100.0f) > 39 ? 39
+               : (s32)(20.0f + obj->pos.z / 100.0f);
     ix = record->ix;
     iy = record->iy;
     iz = record->iz;
     obj = record->model;
-    obj->position.x = (100.0f * ix) - 1000.0f;
-    obj->position.y = (100.0f * iy) - 1000.0f;
-    z_component = &obj->position.z;
+    obj->pos.x = (100.0f * ix) - 1000.0f;
+    obj->pos.y = (100.0f * iy) - 1000.0f;
+    z_component = &obj->pos.z;
     *z_component = 100.0f * (f32)iz - 2000.0f;
 }
 
@@ -170,24 +162,24 @@ void ranking_c_update(void) {
             slot->spin.z = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 900) / 900.0f));
             spin_y = 768.0f;
             spin_z = 1280.0f;
-            slot->model->angle_x += (s32)(256.0f * slot->spin.x);
-            slot->model->angle_y += (s32)(spin_y * slot->spin.y);
-            slot->model->angle_z += (s32)(spin_z * slot->spin.z);
+            slot->model->rot_x += (s32)(256.0f * slot->spin.x);
+            slot->model->rot_y += (s32)(spin_y * slot->spin.y);
+            slot->model->rot_z += (s32)(spin_z * slot->spin.z);
         } else {
             damp = 0.01;
-            slot->model->angle_x = (slot->model->angle_x + damp * -slot->model->angle_x);
-            slot->model->angle_y = (slot->model->angle_y + damp * -slot->model->angle_y);
-            slot->model->angle_z = (slot->model->angle_z + damp * -slot->model->angle_z);
+            slot->model->rot_x = (slot->model->rot_x + damp * -slot->model->rot_x);
+            slot->model->rot_y = (slot->model->rot_y + damp * -slot->model->rot_y);
+            slot->model->rot_z = (slot->model->rot_z + damp * -slot->model->rot_z);
         }
         slot->model->flags &= 0xFEFFFFFF;
         if (slot->active != 0 && ((s32)data->unk_4 == 1 || (s32)data->unk_4 >= 3)) {
             if (slot->cooldown != 0) {
                 slot->cooldown--;
             }
-            psvec_add(&slot->model->position, &slot->velocity, &slot->model->position);
+            psvec_add(&slot->model->pos, &slot->velocity, &slot->model->pos);
             fn_1_681C(0, (u32 *)&lbl_801A66CC->scratchVec);
             width_x = 800.0f;
-            x = slot->model->position.x;
+            x = slot->model->pos.x;
             center_x = lbl_801A66CC->scratchVec.x;
             upper_x = width_x + center_x;
             if (x > upper_x) inside_x = 0;
@@ -195,12 +187,12 @@ void ranking_c_update(void) {
             else inside_x = 1;
             if (inside_x) {
                 width_y = 500.0f;
-                y = slot->model->position.y;
+                y = slot->model->pos.y;
                 if (y > width_y + (center_y = lbl_801A66CC->scratchVec.y)) inside_y = 0;
                 else if (y < center_y - width_y) inside_y = 0;
                 else inside_y = 1;
                 if (inside_y) {
-                    z = slot->model->position.z;
+                    z = slot->model->pos.z;
                     if (z > upper_x) inside_z = 0;
                     else if (z < lbl_801A66CC->scratchVec.z - 800.0f) inside_z = 0;
                     else inside_z = 1;
@@ -208,26 +200,26 @@ void ranking_c_update(void) {
                     if (inside_z) goto no_wrap;
                 }
             }
-            if (x > upper_x) slot->model->position.x = center_x - 800.0f;
-            else if (x < center_x - 800.0f) slot->model->position.x = upper_x;
+            if (x > upper_x) slot->model->pos.x = center_x - 800.0f;
+            else if (x < center_x - 800.0f) slot->model->pos.x = upper_x;
             wrap_width_y = 500.0f;
-            wrap_y = slot->model->position.y;
+            wrap_y = slot->model->pos.y;
             wrap_center_y = lbl_801A66CC->scratchVec.y;
             wrap_upper_y = wrap_width_y + wrap_center_y;
-            if (wrap_y > wrap_upper_y) slot->model->position.y = wrap_center_y - wrap_width_y;
-            else if (wrap_y < wrap_center_y - wrap_width_y) slot->model->position.y = wrap_upper_y;
+            if (wrap_y > wrap_upper_y) slot->model->pos.y = wrap_center_y - wrap_width_y;
+            else if (wrap_y < wrap_center_y - wrap_width_y) slot->model->pos.y = wrap_upper_y;
             wrap_width_z = 800.0f;
-            wrap_z = slot->model->position.z;
+            wrap_z = slot->model->pos.z;
             wrap_center_z = lbl_801A66CC->scratchVec.z;
             wrap_upper_z = wrap_width_z + wrap_center_z;
-            if (wrap_z > wrap_upper_z) slot->model->position.z = wrap_center_z - wrap_width_z;
-            else if (wrap_z < wrap_center_z - wrap_width_z) slot->model->position.z = wrap_upper_z;
+            if (wrap_z > wrap_upper_z) slot->model->pos.z = wrap_center_z - wrap_width_z;
+            else if (wrap_z < wrap_center_z - wrap_width_z) slot->model->pos.z = wrap_upper_z;
 no_wrap:
             other = (RankingSlot *)(&data->unk_2724 + 0x34BA);
             collided = 0;
             for (j = 0; j < (s32)data->unk_0; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
-                    if (mathutil_vec_distance_sq((Vec3 *)&slot->model->position, (Vec3 *)&other->model->position) <= 40000.0f) {
+                    if (mathutil_vec_distance_sq((Vec3 *)&slot->model->pos, (Vec3 *)&other->model->pos) <= 40000.0f) {
                         lbl_801A66CC->scratchVec = slot->velocity;
                         slot->velocity = other->velocity;
                         other->velocity = lbl_801A66CC->scratchVec;
@@ -287,7 +279,7 @@ static inline void set_direction_z(RankingSlot *record, f32 magnitude) {
     record->velocity = vec;
 }
 
-s8 ranking_c_spawn_object(u32 arg0, RankingModel *arg1, f32 arg2) {
+s8 ranking_c_spawn_object(u32 arg0, CourseObject *arg1, f32 arg2) {
     Obj_1_data_2A7E0_At3C *effects;
     RankingSlot *record;
     f32 magnitude;
@@ -297,7 +289,7 @@ s8 ranking_c_spawn_object(u32 arg0, RankingModel *arg1, f32 arg2) {
     switch (arg0) {
     case 0:
         if (arg1 == 0) break;
-        arg1->unk_3C = 0;
+        arg1->matrix = 0;
         record = (RankingSlot *)((u8 *)effects + effects->unk_0 * 60 + 0xFA0C);
         record->model = arg1;
         clear_record_copy(record);

@@ -50,14 +50,6 @@ typedef struct CarTestLight {
 } CarTestLight;
 
 
-
-
-
-
-
-
-
-
 /* fn_1_7EB8C */
 typedef struct {
     void *f_0;
@@ -134,14 +126,6 @@ struct Fn195158Object {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-/* fn_1_7F3AC */
-
-
-
-
-
-
 
 
 /* fn_1_7F3AC */
@@ -326,10 +310,6 @@ struct Fn196A68Object {
 
 
 /* fn_1_7F3AC */
-
-/* fn_1_7F3AC */
-
-/* fn_1_7F3AC */
 typedef struct {
     u8 pad[0x15];
     u8 code;
@@ -354,8 +334,6 @@ typedef struct {
 } Sig_fn_1_55628_Fn1_55628Object;
 
 
-
-
 /* fn_1_7F3AC */
 typedef struct Sig_fn_1_97174_Fn197174Owner Sig_fn_1_97174_Fn197174Owner;
 
@@ -377,13 +355,10 @@ typedef struct {
 } Fn1_87448_Arg1;
 
 
-/* fn_1_7F58C */
-
 /* fn_1_7F658 */
 struct fn_1_7F658_lbl_801A6410 {
     u32 unk_0;
 };
-
 
 
 /* fn_1_7FAA8 */
@@ -527,7 +502,6 @@ struct fn_1_83858_lbl_1_bss_9F8 {
 };
 
 
-
 /* fn_1_84038 */
 typedef struct {
     u8 _pad[8];
@@ -565,9 +539,6 @@ s32 f15C;
 } State850C4;
 
 
-
-
-
 /* fn_1_85688 */
 typedef struct Fn195158Object_fn_1_85688 Fn195158Object_fn_1_85688;
 
@@ -580,8 +551,6 @@ struct Fn195158Object_fn_1_85688 {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-
 
 
 /* fn_1_85688 */
@@ -673,7 +642,6 @@ struct Fn196A68Object_fn_1_85688 {
 };
 
 
-
 /* fn_1_85688 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_85688 Sig_fn_1_97174_Fn197174Owner_fn_1_85688;
 
@@ -717,7 +685,6 @@ struct fn_1_867CC_Arg1 {
 };
 
 
-
 /* fn_1_86900 */
 typedef struct Fn195158Object_fn_1_86900 Fn195158Object_fn_1_86900;
 
@@ -730,8 +697,6 @@ struct Fn195158Object_fn_1_86900 {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-
 
 
 /* fn_1_86900 */
@@ -823,7 +788,6 @@ struct Fn196A68Object_fn_1_86900 {
 };
 
 
-
 /* fn_1_86900 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_86900 Sig_fn_1_97174_Fn197174Owner_fn_1_86900;
 
@@ -834,35 +798,9 @@ struct Sig_fn_1_97174_Fn197174Owner_fn_1_86900 {
 };
 
 
-
-
-
-
 /* fn_1_892CC */
 typedef struct { u32 a, b, c; } V3;
 
-/* fn_1_892FC */
-typedef struct {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    Vec3 unk_C;
-    u8 pad_18[0xC];
-    f32 unk_24;
-    Vec3 unk_28;
-    u8 pad_34[0xC];
-    f32 unk_40;
-    f32 unk_44;
-    u8 pad_48[0x5];
-    s8 unk_4D;
-    u8 pad_4E[0x2];
-} Seg892FC;
-
-/* fn_1_892FC */
-typedef struct {
-    s32 unk_0;
-    Seg892FC *unk_4;
-    u32 unk_8;
-} Entry892FC;
 
 /* fn_1_892FC */
 typedef struct {
@@ -876,37 +814,12 @@ typedef struct {
     u8 unk_400[1][0x80];
 } Frame892FC;
 
-/* fn_1_892FC */
-
-
-
-
-
-/* fn_1_8A1B4 */
-typedef struct {
-    u8 pad_0[0x18];
-    Vec3 unk_18;
-    f32 unk_24;
-    Vec3 unk_28;
-    Vec3 unk_34;
-    f32 unk_40;
-    f32 unk_44;
-    u8 pad_48[0x8];
-} Seg8A1B4;
-
-/* fn_1_8A1B4 */
-typedef struct {
-    s32 unk_0;
-    Seg8A1B4 *unk_4;
-    u32 unk_8;
-} Entry8A1B4;
 
 /* fn_1_8A1B4 */
 typedef struct {
     u8 pad_0[0x1474];
     u32 unk_1474;
 } Racer8A1B4;
-
 
 
 /* fn_1_8B880 */
@@ -921,8 +834,6 @@ struct Fn195158Object_fn_1_8B8A4 {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-
 
 
 /* fn_1_8B880 */
@@ -1014,7 +925,6 @@ struct Fn196A68Object_fn_1_8B8A4 {
 };
 
 
-
 /* fn_1_8B880 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_8B8A4 Sig_fn_1_97174_Fn197174Owner_fn_1_8B8A4;
 
@@ -1052,7 +962,6 @@ struct CarTable {
     u8 unk_2b[0x231];
     u8 unk_25c;
 };
-
 
 
 /* fn_1_8CB78 */
@@ -1101,13 +1010,6 @@ typedef struct CarDbgRect {
     u8 pad_1C[0x34];
 } CarDbgRect;
 
-/* fn_1_8CC04 */
-
-/* fn_1_8CC04 */
-
-/* fn_1_8CC04 */
-
-/* fn_1_8D210 */
 
 /* fn_1_8D210 */
 typedef struct {
@@ -1130,14 +1032,6 @@ typedef struct {
 } Fn1_8D7C8Data;
 
 
-
-/* fn_1_8DAB4 */
-
-
-
-
-
-
 /* fn_1_8E084 */
 typedef struct Fn195158Object_np_fn_1_8E084 Fn195158Object_np_fn_1_8E084;
 
@@ -1150,8 +1044,6 @@ struct Fn195158Object_np_fn_1_8E084 {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-
 
 
 /* fn_1_8E084 */
@@ -1243,8 +1135,6 @@ struct Fn196A68Object_np_fn_1_8E084 {
 };
 
 
-
-
 /* fn_1_8E084 */
 typedef struct {
     void *ptr;
@@ -1259,7 +1149,6 @@ typedef struct {
 } CarList;
 
 
-
 /* fn_1_8E4A4 */
 typedef struct Fn195158Object_fn_1_8E4A4 Fn195158Object_fn_1_8E4A4;
 
@@ -1272,8 +1161,6 @@ struct Fn195158Object_fn_1_8E4A4 {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-
 
 
 /* fn_1_8E4A4 */
@@ -1363,7 +1250,6 @@ struct Fn196A68Object_fn_1_8E4A4 {
     void *unk_1F0;
     void *unk_1F4;
 };
-
 
 
 /* fn_1_8E4A4 */
@@ -1510,9 +1396,6 @@ typedef struct Fn9012CCar {
 } Fn9012CCar;
 
 
-/* fn_1_9012C */
-
-
 /* fn_1_913FC */
 typedef struct {
     s32 unk_0;
@@ -1550,7 +1433,6 @@ typedef struct {
     Fn1913FCSlot unk_148[6];
     Fn1913FCSlot unk_208[20];
 } Fn1913FCCar;
-
 
 
 /* fn_1_92554 */
@@ -1692,7 +1574,6 @@ struct Fn1956B8Data {
 };
 
 
-
 /* fn_1_95158 */
 typedef struct Fn195158Object_fn_1_956EC Fn195158Object_fn_1_956EC;
 
@@ -1705,8 +1586,6 @@ struct Fn195158Object_fn_1_956EC {
     u8 unk_30[0x58];
     u8 unk_88[0x04];
 };
-
-
 
 
 /* fn_1_95158 */
@@ -1798,7 +1677,6 @@ struct Fn196A68Object_fn_1_956EC {
 };
 
 
-
 /* fn_1_95158 */
 typedef struct Sig_fn_1_97174_Fn197174Owner_fn_1_956EC Sig_fn_1_97174_Fn197174Owner_fn_1_956EC;
 
@@ -1807,9 +1685,6 @@ struct Sig_fn_1_97174_Fn197174Owner_fn_1_956EC {
     u8 unk_00[0x14];
     u8 *base;
 };
-
-
-
 
 
 /* fn_1_9617C */
@@ -1968,11 +1843,6 @@ struct Fn197174Entry {
 };
 
 
-
-
-
-
-
 /* fn_1_97288 */
 typedef struct AdxSjdHandle AdxSjdHandle;
 
@@ -1995,7 +1865,6 @@ struct fn_1_97288_Arg0 {
 };
 
 
-
 /* fn_1_977BC */
 typedef struct { u8 pad[0x4C]; f32 frame; } RobMotion;
 
@@ -2016,9 +1885,6 @@ typedef struct { u8 pad[0x88]; f32 matrix[3][4]; u8 padB8[0x18C - 0xB8]; } RobJo
 
 /* fn_1_977BC */
 typedef struct { u8 pad[8]; RobJoint *joints; } RobView;
-
-
-
 
 
 /* fn_1_977BC */
@@ -2980,7 +2846,6 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 #define lbl_1_bss_6D7E8 _h_6D7E8
 
 #undef lbl_1_bss_6D7E8
-
 
 
 void fn_1_7EB8C(Car *arg0) {
@@ -4499,7 +4364,6 @@ static inline void fn_1_818BC_suffix(s16 kind, char *name) {
     }
 }
 
-/* fn_1_80C18 */
 
 static inline void fn_1_818BC_load(Car *car, Entry818BC **entry, s8 count) {
     s8 i;
@@ -4519,7 +4383,6 @@ static inline void fn_1_818BC_load(Car *car, Entry818BC **entry, s8 count) {
     fn_1_12AB38(lbl_1_data_1FFF8);
 }
 
-/* fn_1_81164 */
 
 static inline void fn_1_818BC_move(Car *car, s16 from, s16 to) {
     char buf[0x20];
@@ -5812,7 +5675,6 @@ static f64 clamp_01(f32 x) {
 }
 /* VIEWS2 */
 /* VIEWS */
-#define lbl_1_bss_3BE0 (*(void * *)&lbl_1_bss_3BE0)
 /* The TU's .bss objects starting at lbl_1_bss_6D820, addressed off one section base. */
 
 /* Nearest set bit of car->lod_mask above (2..4) and at/below (2..0) slot 2. */
@@ -5995,7 +5857,6 @@ void fn_1_84860(Car *car) {
         fn_1_55FD0(color.r / 255.0f, color.g / 255.0f, color.b / 255.0f);
     }
 }
-#undef lbl_1_bss_3BE0
 /* fzgx:end fn_1_84860 */
 
 /* fzgx:begin fn_1_850C4 */
@@ -6284,7 +6145,7 @@ void fn_1_85934(f32 arg) {
 
     if (lbl_1_bss_3BE0 != 0) {
         result = (Fn14F04Result *)fn_1_14F04();
-        count = lbl_1_bss_3BE0->unk_8;
+        count = lbl_1_bss_3BE0->segment_count;
         if (count > 0) {
             count--;
         } else {
@@ -6361,7 +6222,7 @@ void fn_1_85C58(s32 index, f32 arg1) {
         hit = fn_1_20994(&pos, &height);
         fn_1_17920(height, hit, 0);
         lbl_8006DBAC((void *)((Vec3 *)p));
-        if (lbl_1_bss_3BE0->unk_7D != 0 && hit == 0 && height < 0.0f) {
+        if (lbl_1_bss_3BE0->is_loop != 0 && hit == 0 && height < 0.0f) {
             lbl_8006E0B4(0.0f, 0.0f, z);
         }
         n = count[kind];
@@ -6413,7 +6274,7 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
         }
         child->unk_140 = result;
         child->unk_144 = value;
-        if (lbl_1_bss_3BE0->unk_7D != 0 && ((0) == result) && value < 0.0f) {
+        if (lbl_1_bss_3BE0->is_loop != 0 && ((0) == result) && value < 0.0f) {
             p = ((u8 *)fn_1_14F04()) + 0x400;
             fn_1_17920(0.0f, 0, 0);
             lbl_8006DBAC( (void *)((Vec3 *)(p)));
@@ -6422,7 +6283,7 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
             active = 0;
         } else {
             fn_1_892FC((void *)obj, (void *)((int)(&b)), (void *)((int)(&d)));
-            if (0 != lbl_1_bss_3BE0->unk_7D) {
+            if (0 != lbl_1_bss_3BE0->is_loop) {
                 active = 1;
             } else {
                 active = 0;
@@ -8353,10 +8214,10 @@ void fn_1_892E8(u32 *p, u32 val) {
 #include "mathutil_mtxA_set_translate_at.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil_vec_dot_prod.h"
-static inline Entry8A1B4 *fn_1_8A1B4_table(void) {
-    Entry8A1B4 *t;
+static inline CourseSegment *fn_1_8A1B4_table(void) {
+    CourseSegment *t;
 
-    t = (Entry8A1B4 *)lbl_1_bss_3BE0->unk_C;
+    t = lbl_1_bss_3BE0->segments;
     return t;
 }
 
@@ -8365,36 +8226,36 @@ static inline Entry8A1B4 *fn_1_8A1B4_table(void) {
 static s32 fn_1_8A1B4_clear(CarBody *car, s32 *cp, s32 count) {
     s32 k;
     s32 j;
-    Entry8A1B4 *e;
-    Seg8A1B4 *s;
+    CourseSegment *e;
+    CourseCheckpoint *s;
     Vec3 tmp;
 
     for (k = -1; k <= 1; k++) {
         e = &fn_1_8A1B4_table()[(count + (*cp - k)) % count];
-        for (j = 0; j < e->unk_0; j++) {
-            s = &e->unk_4[j];
+        for (j = 0; j < e->checkpoint_count; j++) {
+            s = &e->checkpoints[j];
             if (k == -1) {
-                if (car->pos.y > s->unk_34.y - 200.0f) {
+                if (car->pos.y > s->end.y - 200.0f) {
                     return 0;
                 }
-                if (mathutil_vec_distance_sq(&car->pos, &s->unk_34) <= 40000.0f) {
+                if (mathutil_vec_distance_sq(&car->pos, &s->end) <= 40000.0f) {
                     return 0;
                 }
             } else if (k == 1) {
-                if (car->pos.y > s->unk_18.y - 200.0f) {
+                if (car->pos.y > s->start.y - 200.0f) {
                     return 0;
                 }
-                if (mathutil_vec_distance_sq(&car->pos, &s->unk_18) <= 40000.0f) {
+                if (mathutil_vec_distance_sq(&car->pos, &s->start) <= 40000.0f) {
                     return 0;
                 }
             } else {
-                if (car->pos.y > s->unk_34.y - 200.0f) {
+                if (car->pos.y > s->end.y - 200.0f) {
                     return 0;
                 }
-                if (car->pos.y > s->unk_18.y - 200.0f) {
+                if (car->pos.y > s->start.y - 200.0f) {
                     return 0;
                 }
-                if (200.0f >= fn_1_1FDB0(&car->pos, &s->unk_18, &s->unk_34, &tmp)) {
+                if (200.0f >= fn_1_1FDB0(&car->pos, &s->start, &s->end, &tmp)) {
                     return 0;
                 }
             }
@@ -8418,9 +8279,9 @@ static inline s32 fn_1_892FC_nonfinite(f32 x) {
 void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     CarProgress *p;
     Frame892FC *frame;
-    Seg892FC *sa;
-    Seg892FC *sb;
-    Seg892FC *s0;
+    CourseCheckpoint *sa;
+    CourseCheckpoint *sb;
+    CourseCheckpoint *s0;
     Vec3 *pv;
     f32 *m;
     s32 bad;
@@ -8435,7 +8296,7 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     u32 j;
     s32 next;
     s32 n;
-    u32 tb;
+    CourseCheckpoint **tb; /* the checkpoints member of the first segment, stepped by whole segments */
     s32 i;
     register f32 n1x;
     register f32 n1y;
@@ -8474,11 +8335,11 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
         lbl_8006D7F4(0.0f, 1.0f, -0.1f);
         return;
     }
-    count = lbl_1_bss_3BE0->unk_8;
+    count = lbl_1_bss_3BE0->segment_count;
     cp = p->unk_140;
     frac = p->unk_144;
-    sa = *(Seg892FC **)(lbl_1_bss_3BE0->unk_C + 4 + cp * 0xC);
-    dist = sa->unk_40 + (f32)(frac * (sa->unk_44 - sa->unk_40));
+    sa = lbl_1_bss_3BE0->segments[cp].checkpoints;
+    dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
     if (p->unk_118 > p->unk_154 || p->unk_11C > p->unk_158) {
         dist = 5.0f;
         cp = fn_1_214C4(&frac, cp, dist);
@@ -8487,20 +8348,20 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
         p->unk_11C = p->unk_158;
     }
 
-    if (lbl_1_bss_3BE0->unk_7D != 0) {
+    if (lbl_1_bss_3BE0->is_loop != 0) {
         if (5.0f > dist) {
             dist = 5.0f;
             cp = fn_1_214C4(&frac, cp, dist);
-        } else if (5.0f > *(f32 *)lbl_1_bss_3BE0->unk_90 - dist) {
-            dist = *(f32 *)lbl_1_bss_3BE0->unk_90 - 5.0f;
+        } else if (5.0f > *lbl_1_bss_3BE0->length - dist) {
+            dist = *lbl_1_bss_3BE0->length - 5.0f;
             cp = fn_1_214C4(&frac, cp, dist);
         }
-    } else if (5.0f > dist || 5.0f > *(f32 *)lbl_1_bss_3BE0->unk_90 - dist) {
+    } else if (5.0f > dist || 5.0f > *lbl_1_bss_3BE0->length - dist) {
         if (p->unk_148.z < 0.0f) {
             dist = 5.0f;
             cp = fn_1_214C4(&frac, cp, dist);
         } else {
-            dist = *(f32 *)lbl_1_bss_3BE0->unk_90 - 5.0f;
+            dist = *lbl_1_bss_3BE0->length - 5.0f;
             cp = fn_1_214C4(&frac, cp, dist);
         }
     }
@@ -8531,20 +8392,20 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     if (n != cp && fn_1_17C6C(n, cp, count) == 0) {
         for (i = 0; i < count; i++) {
             a = (cp + i + count) % count;
-            sa = ((Entry892FC *)lbl_1_bss_3BE0->unk_C)[a].unk_4;
+            sa = lbl_1_bss_3BE0->segments[a].checkpoints;
             next = (a + 1) % count;
             if (next == 0) {
                 break;
             }
-            if (sa->unk_4D == 0
+            if (sa->joins_next == 0
 #if VERSION != VERSION_JPN
                 || (next == 0x8C && fn_1_7B054() == 3)
 #endif
             ) {
                 frac = 0.0f;
                 cp = next;
-                sa = *(Seg892FC **)(lbl_1_bss_3BE0->unk_C + 4 + cp * 0xC);
-                dist = sa->unk_40 + (f32)(frac * (sa->unk_44 - sa->unk_40));
+                sa = lbl_1_bss_3BE0->segments[cp].checkpoints;
+                dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
                 break;
             }
         }
@@ -8558,14 +8419,14 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     if (fn_1_7B054() == 3 && (cp == 0x3F || cp == 0x3E)) {
         frac = 0.0f;
         cp = 0x40;
-        sa = ((Entry892FC *)lbl_1_bss_3BE0->unk_C)[0x40].unk_4;
-        dist = sa->unk_40 + (f32)(frac * (sa->unk_44 - sa->unk_40));
+        sa = lbl_1_bss_3BE0->segments[0x40].checkpoints;
+        dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
     }
     if (fn_1_7B054() == 0x23 && (cp == 0x90 || (cp == 0x91 && frac < 0.1f))) {
         frac = 0.1f;
         cp = 0x91;
-        sa = ((Entry892FC *)lbl_1_bss_3BE0->unk_C)[0x91].unk_4;
-        dist = sa->unk_40 + (f32)(frac * (sa->unk_44 - sa->unk_40));
+        sa = lbl_1_bss_3BE0->segments[0x91].checkpoints;
+        dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
     }
     if (fn_1_7B054() == 9) {
         f32 tbl[4][2] = {{16361.0f, 16361.0f}, {16661.0f, 16661.0f}, {16961.0f, 16961.0f}, {17261.0f, 17261.0f}};
@@ -8573,8 +8434,8 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
         for (j = 0; j < 4; j++) {
             if (tbl[j][0] - 10.0f < dist && 10.0f + tbl[j][1] > dist) {
                 cp = fn_1_214C4(&frac, cp, 10.0f + tbl[j][1]);
-                sa = ((Entry892FC *)lbl_1_bss_3BE0->unk_C)[cp].unk_4;
-                dist = sa->unk_40 + (f32)(frac * (sa->unk_44 - sa->unk_40));
+                sa = lbl_1_bss_3BE0->segments[cp].checkpoints;
+                dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
             }
         }
     }
@@ -8585,8 +8446,8 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
         for (k = 0; k < 7; k++) {
             if (tbl[k][0] - 10.0f < dist && 10.0f + tbl[k][1] > dist) {
                 cp = fn_1_214C4(&frac, cp, 10.0f + tbl[k][1]);
-                sa = ((Entry892FC *)lbl_1_bss_3BE0->unk_C)[cp].unk_4;
-                dist = sa->unk_40 + (f32)(frac * (sa->unk_44 - sa->unk_40));
+                sa = lbl_1_bss_3BE0->segments[cp].checkpoints;
+                dist = sa->track_start + (f32)(frac * (sa->track_end - sa->track_start));
             }
         }
     }
@@ -8721,24 +8582,24 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
             cp1 = 0x8A;
         }
         if (0.0f != x) {
-            tb = lbl_1_bss_3BE0->unk_C + 4;
-            s0 = *(Seg892FC **)(tb + cp0 * 0xC);
-            sb = *(Seg892FC **)(tb + cp1 * 0xC);
+            tb = &lbl_1_bss_3BE0->segments->checkpoints;
+            s0 = *(CourseCheckpoint **)((u8 *)tb + cp0 * sizeof(CourseSegment));
+            sb = *(CourseCheckpoint **)((u8 *)tb + cp1 * sizeof(CourseSegment));
             mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lbl_801A66CC->scratchVec);
             px = lbl_801A66CC->scratchVec.x;
             py = lbl_801A66CC->scratchVec.y;
             pz = lbl_801A66CC->scratchVec.z;
-            n1x = s0->unk_C.x;
-            n1y = s0->unk_C.y;
-            n1z = s0->unk_C.z;
-            n2x = sb->unk_28.x;
-            n2y = sb->unk_28.y;
-            n2z = sb->unk_28.z;
+            n1x = s0->start_normal.x;
+            n1y = s0->start_normal.y;
+            n1z = s0->start_normal.z;
+            n2x = sb->end_normal.x;
+            n2y = sb->end_normal.y;
+            n2z = sb->end_normal.z;
             /* distances of the point to the two planes */
             MATHUTIL_DOT_3(dot1, px, py, pz, n1x, n1y, n1z);
             MATHUTIL_DOT_3(dot2, px, py, pz, n2x, n2y, n2z);
-            da = s0->unk_8 + dot1;
-            db = sb->unk_24 + dot2;
+            da = s0->start_distance + dot1;
+            db = sb->end_distance + dot2;
             t = da / (da + db);
             if (t < 0.0f) {
                 t = 0.0f;
@@ -8912,10 +8773,10 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
     s32 changed;
     s32 below;
     s32 belowPrev;
-    Entry8A1B4 *tbl;
-    Entry8A1B4 *e;
-    Seg8A1B4 *sb;
-    Seg8A1B4 *sa;
+    CourseSegment *tbl;
+    CourseSegment *e;
+    CourseCheckpoint *sb;
+    CourseCheckpoint *sa;
     Frame892FC *frame;
     f32 *m;
     f32 a;
@@ -8940,7 +8801,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
 
     p = car->unk_49C;
     dir = 0;
-    if (p != NULL && lbl_1_bss_3BE0 != NULL && (count = lbl_1_bss_3BE0->unk_8) != 0) {
+    if (p != NULL && lbl_1_bss_3BE0 != NULL && (count = lbl_1_bss_3BE0->segment_count) != 0) {
     if (p->unk_80 != 0) {
         p->unk_1F0 = car->pos;
     }
@@ -8984,10 +8845,10 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             p->unk_D8[0] = car->unk_1CC;
             p->unk_E8[0] = car->unk_1D0;
             if (!(car->unk_0 & 0x20000000) && p->unk_B8[0] < p->unk_D8[0]) {
-                sa = *(Seg8A1B4 **)(lbl_1_bss_3BE0->unk_C + 4 + p->unk_B8[0] * 0xC);
-                sb = *(Seg8A1B4 **)(lbl_1_bss_3BE0->unk_C + 4 + p->unk_D8[0] * 0xC);
-                a = sa->unk_40 + (f32)(p->unk_C8[0] * (sa->unk_44 - sa->unk_40));
-                b = sb->unk_40 + (f32)(p->unk_E8[0] * (sb->unk_44 - sb->unk_40));
+                sa = lbl_1_bss_3BE0->segments[p->unk_B8[0]].checkpoints;
+                sb = lbl_1_bss_3BE0->segments[p->unk_D8[0]].checkpoints;
+                a = sa->track_start + (f32)(p->unk_C8[0] * (sa->track_end - sa->track_start));
+                b = sb->track_start + (f32)(p->unk_E8[0] * (sb->track_end - sb->track_start));
                 diff = b - a - lbl_8006D0B4(fn_1_8A1B4_dist2(&p->unk_AC, &car->pos));
                 if (fn_1_7B054() == 3) {
                     if (diff > 1500.0f) {
@@ -9031,7 +8892,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
         bestDist = 0.0f;
         tbl = fn_1_8A1B4_table();
         best = 0;
-        for (i = 1; i < tbl[idx].unk_0; i++) {
+        for (i = 1; i < tbl[idx].checkpoint_count; i++) {
             r = fn_1_210A8(&car->pos, &frac, *p->unk_90, i, &pt);
             if (r < 0) {
                 p->unk_90[i] = *p->unk_90;
@@ -9051,7 +8912,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             }
             p->unk_9C[i] = fn_1_216F0(&car->pos, p->unk_90[i], i);
         }
-        p->unk_98 = tbl[idx].unk_0;
+        p->unk_98 = tbl[idx].checkpoint_count;
     } else {
         p->unk_98 = 0;
     }
@@ -9060,7 +8921,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
         bestDist2 = 0.0f;
         tbl = fn_1_8A1B4_table();
         best = 0;
-        for (i = 1; i < tbl[idx].unk_0; i++) {
+        for (i = 1; i < tbl[idx].checkpoint_count; i++) {
             r = fn_1_210A8(&car->pos, &frac2, p->unk_B8[0], i, &pt2);
             if (r < 0) {
                 p->unk_B8[i] = p->unk_B8[0];
@@ -9142,7 +9003,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
 
     if (!(car->unk_0 & 0x08000000)) {
         prev = p->unk_100;
-        p->unk_FC = *(f32 *)lbl_1_bss_3BE0->unk_90;
+        p->unk_FC = *lbl_1_bss_3BE0->length;
         if (p->unk_B8[0] < 0) {
             p->unk_100 = 0.0f;
             prev = 0.0f;
@@ -9150,20 +9011,20 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             if (p->unk_B8[branch] < 0) {
                 branch = 0;
             }
-            sa = &fn_1_8A1B4_table()[p->unk_B8[branch]].unk_4[branch];
-            p->unk_100 = sa->unk_40 + (f32)(p->unk_C8[branch] * (sa->unk_44 - sa->unk_40));
+            sa = &fn_1_8A1B4_table()[p->unk_B8[branch]].checkpoints[branch];
+            p->unk_100 = sa->track_start + (f32)(p->unk_C8[branch] * (sa->track_end - sa->track_start));
         }
         cur = p->unk_100;
         changed = fn_1_8A1B4_changed(p);
-        if (lbl_1_bss_3BE0->unk_7D != 0) {
-            sa = fn_1_8A1B4_table()[0].unk_4;
+        if (lbl_1_bss_3BE0->is_loop != 0) {
+            sa = fn_1_8A1B4_table()[0].checkpoints;
             if (changed != 0 || (PPC_FABS(cur) < 50.0 && PPC_FABS(prev) < 50.0)) {
                 za = car->pos.z;
                 zb = p->unk_1F0.z;
                 below = za < 0.0f;
                 belowPrev = zb < 0.0f;
                 if (below && !belowPrev) {
-                    if (-1.0f < car->pos.y - sa->unk_18.y || -1.0f < p->unk_1F0.y - sa->unk_18.y ||
+                    if (-1.0f < car->pos.y - sa->start.y || -1.0f < p->unk_1F0.y - sa->start.y ||
                         fn_1_7B054() == 0x21 || fn_1_7B054() == 0x29) {
                         dir = 1;
                     }
@@ -9173,24 +9034,24 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             }
             if (dir == 0) {
                 e = fn_1_8A1B4_table();
-                sb = e[count - 1].unk_4;
+                sb = e[count - 1].checkpoints;
                 if (changed != 0 || (PPC_FABS(p->unk_FC - cur) < 50.0 && PPC_FABS(p->unk_FC - prev) < 50.0)) {
-                    da = car->pos.x * sb->unk_28.x;
+                    da = car->pos.x * sb->end_normal.x;
                     w = p->unk_1F0.x;
-                    db = w * sb->unk_28.x;
-                    da += car->pos.y * sb->unk_28.y;
-                    db += p->unk_1F0.y * sb->unk_28.y;
+                    db = w * sb->end_normal.x;
+                    da += car->pos.y * sb->end_normal.y;
+                    db += p->unk_1F0.y * sb->end_normal.y;
                     w = car->pos.z;
-                    da += w * sb->unk_28.z;
+                    da += w * sb->end_normal.z;
                     w = p->unk_1F0.z;
-                    db += w * sb->unk_28.z;
-                    w = sb->unk_24;
+                    db += w * sb->end_normal.z;
+                    w = sb->end_distance;
                     za = w + da;
                     zb = w + db;
                     below = za < 0.0f;
                     belowPrev = zb < 0.0f;
                     if (below && !belowPrev) {
-                        if (-1.0f < car->pos.y - sb->unk_34.y || -1.0f < p->unk_1F0.y - sb->unk_34.y ||
+                        if (-1.0f < car->pos.y - sb->end.y || -1.0f < p->unk_1F0.y - sb->end.y ||
                             fn_1_7B054() == 0x21 || fn_1_7B054() == 0x29) {
                             dir = 1;
                         }
@@ -9200,7 +9061,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 }
             }
         } else {
-            sa = fn_1_8A1B4_table()[0].unk_4;
+            sa = fn_1_8A1B4_table()[0].checkpoints;
             if (changed != 0 || ((cur < 50.0f || p->unk_FC - cur < 50.0f) &&
                                  (prev < 50.0f || p->unk_FC - prev < 50.0f))) {
                 za = car->pos.z;
@@ -9208,7 +9069,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 below = za < 0.0f;
                 belowPrev = zb < 0.0f;
                 if (below && !belowPrev) {
-                    if (-1.0f < car->pos.y - sa->unk_18.y || -1.0f < p->unk_1F0.y - sa->unk_18.y ||
+                    if (-1.0f < car->pos.y - sa->start.y || -1.0f < p->unk_1F0.y - sa->start.y ||
                         fn_1_7B054() == 0x21) {
                         dir = 1;
                     }
@@ -9290,7 +9151,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
         }
         fn_1_8A1B4_split(&p->unk_160[0]);
         fn_1_8A1B4_add(&p->unk_1E4, &p->unk_1D8, &p->unk_160[0]);
-        if (lbl_1_bss_3BE0->unk_7D != 0) {
+        if (lbl_1_bss_3BE0->is_loop != 0) {
             p->unk_F8 = p->unk_100;
         } else {
             p->unk_F8 = p->unk_100 + (f32)(p->unk_FC * p->unk_11C);
@@ -9421,7 +9282,7 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
     s32 m;
 
     /* retail tests the course word signed (cmpwi), though globals.h types it u32 */
-    if (lbl_1_bss_3BE0 != NULL && (s32)lbl_1_bss_3BE0->unk_8 != 0) {
+    if (lbl_1_bss_3BE0 != NULL && lbl_1_bss_3BE0->segment_count != 0) {
         lbl_1_bss_6D84B = 0;
         lbl_1_bss_6D84C = 0;
         for (i = 0; i < lbl_1_bss_6D84A; i++) {

@@ -32,10 +32,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R5 (Portable game C)**:
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
-  - `offset_views`: **255** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 752 integer-to-pointer casts,
-    301 pointer-to-integer casts, 431 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
-    real size of the item: the `ptr_to_int` pattern (**53**) sees only a few spellings in REL code, and the host C11 check is
+  - `offset_views`: **210** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 625 integer-to-pointer casts,
+    298 pointer-to-integer casts, 430 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+    real size of the item: the `ptr_to_int` pattern (**42**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
     once reviewed in `state/host64_fields.txt`. The race state,
@@ -47,7 +47,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     requests (`game/spot_light.h`) with one work structure per course that embeds them (`game/main_rel/course_work.h`).
     The video transport `sfd_mpv.c` now uses `SfdHandle`, which embeds the real transport work structures
     (`SfdMpvFrameWork` in `sofdec/sfd_mpv.h`, `SfmpsWork`, `SfadxtWork`) instead of fixed-size arrays, and frame
-    addresses go through the transports as `intptr_t`. Left: 13 fields (68 before), all numbers, flags, stream lengths
+    addresses go through the transports as `intptr_t`. The course file `stage/COLI_COURSE%02d.lz` is one set of types
+    (`game/course_data.h`: `CourseFile`, `CourseSegment`, `CourseObject`, `CourseModelSet`, `CourseCell`) from the loader
+    `stcoli.c` to the collision, car, physics, camera and background code; about 70 private views of its tables and the
+    `u32` table addresses are gone. Left: 13 fields (68 before), all numbers, flags, stream lengths
     or CPU contexts, not addresses of the game's objects.
     Also 16 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
   - **Host stand-ins that do nothing: 102** (166 on 2026-12-21). The game's own assembly now has working C for a host: the

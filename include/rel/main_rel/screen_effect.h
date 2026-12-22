@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_SCREEN_EFFECT_H
 
 #include "types.h"
+#include "game/course_data.h"
 #include "game/light.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/globals.h"
@@ -40,29 +41,7 @@ extern u8 lbl_1_data_1DAC0[0x10];
 extern u32 lbl_1_data_1DCF0;
 
 // lbl_1_bss_3BE4: .bss size 0x1C, 5 refs from screen_effect.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_3BE4
-#define FZGX_TYPEDEF_Obj_1_bss_3BE4
-typedef struct {
-    u32 unk_0;  // 12 loads, 4 stores
-    u8 pad_4[0x4];
-    f32 unk_8;  // 1 loads, 3 stores
-    f32 unk_C;  // 1 loads, 3 stores
-    f32 unk_10;  // 1 loads, 3 stores
-    f32 unk_14;  // 0 loads, 3 stores
-    f32 unk_18;  // 0 loads, 3 stores
-    f32 unk_1C;  // 0 loads, 3 stores
-    s16 unk_20;  // 2 loads, 3 stores
-    s16 unk_22;  // 2 loads, 3 stores
-    s16 unk_24;  // 2 loads, 3 stores
-    s16 unk_26;  // 1 loads, 3 stores
-    s16 unk_28;  // 1 loads, 3 stores
-    s16 unk_2A;  // 1 loads, 3 stores
-    u8 pad_2C[0x6C];
-    f32 unk_98;  // 0 loads, 2 stores
-    u32 unk_9C;  // 2 loads, 2 stores
-} Obj_1_bss_3BE4;
-#endif
-extern Obj_1_bss_3BE4 lbl_1_bss_3BE4;
+extern CourseCellState *lbl_1_bss_3BE4;
 
 // lbl_1_bss_6D7A8: .bss size 0x18, 5 refs from screen_effect.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_6D7A8

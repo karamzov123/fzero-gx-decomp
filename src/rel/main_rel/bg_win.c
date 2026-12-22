@@ -39,81 +39,75 @@ typedef struct {
     u8 pad_0[0x04];
     fn_1_15B70C_Vec3 grp[5];
     u8 pad_40[0x0C];
-    u32 *ptr_4C;
-    u32 *ptr_50;
-    u32 *ptr_54;
-    u32 *ptr_58;
+    CourseObject *ptr_4C;
+    CourseObject *ptr_50;
+    CourseObject *ptr_54;
+    CourseObject *ptr_58;
     u8 cnt_5C;
     u8 cnt_5D;
     u8 cnt_5E;
     u8 pad_5F;
-    u32 *ptr_60[5];
-    u32 *ptr_74[20];
-    u32 *ptr_C4[20];
+    CourseObject *ptr_60[5];
+    CourseObject *ptr_74[20];
+    CourseObject *ptr_C4[20];
 } fn_1_15B70C_Obj;
-typedef struct {
-    u8 pad_0[0x0C];
-    fn_1_15B70C_Vec3 vec;
-    u8 pad_18[0x24];
-    u32 unk_3C;
-} fn_1_15B70C_Entry;
 extern s32 fn_8006FC1C(const char *a, const char *b);
 BgWinStrings lbl_1_bss_8F8D0;
 
-s32 bg_win_register_entry(s32 kind, fn_1_15B70C_Entry *entry) {
+s32 bg_win_register_entry(s32 kind, CourseObject *entry) {
     fn_1_15B70C_Obj *obj;
 
     obj = (fn_1_15B70C_Obj *)lbl_1_data_2A7E0.unk_3C;
     switch (kind) {
     case 0:
-        obj->grp[0] = entry->vec;
+        obj->grp[0] = *(fn_1_15B70C_Vec3 *)&entry->pos;
         break;
     case 1:
-        obj->grp[1] = entry->vec;
+        obj->grp[1] = *(fn_1_15B70C_Vec3 *)&entry->pos;
         break;
     case 2:
-        entry->unk_3C = 0;
-        obj->grp[2] = entry->vec;
-        obj->ptr_4C = (u32 *)entry;
+        entry->matrix = 0;
+        obj->grp[2] = *(fn_1_15B70C_Vec3 *)&entry->pos;
+        obj->ptr_4C = entry;
         if (obj->cnt_5D < 20) {
-            obj->ptr_74[obj->cnt_5D] = (u32 *)entry;
+            obj->ptr_74[obj->cnt_5D] = entry;
         }
         obj->cnt_5D++;
         break;
     case 3:
-        entry->unk_3C = 0;
-        obj->grp[3] = entry->vec;
-        obj->ptr_50 = (u32 *)entry;
+        entry->matrix = 0;
+        obj->grp[3] = *(fn_1_15B70C_Vec3 *)&entry->pos;
+        obj->ptr_50 = entry;
         if (obj->cnt_5D < 20) {
-            obj->ptr_74[obj->cnt_5D] = (u32 *)entry;
+            obj->ptr_74[obj->cnt_5D] = entry;
         }
         obj->cnt_5D++;
         break;
     case 4:
-        entry->unk_3C = 0;
-        obj->grp[4] = entry->vec;
-        obj->ptr_54 = (u32 *)entry;
+        entry->matrix = 0;
+        obj->grp[4] = *(fn_1_15B70C_Vec3 *)&entry->pos;
+        obj->ptr_54 = entry;
         if (obj->cnt_5D < 20) {
-            obj->ptr_74[obj->cnt_5D] = (u32 *)entry;
+            obj->ptr_74[obj->cnt_5D] = entry;
         }
         obj->cnt_5D++;
         break;
     case 5:
-        entry->unk_3C = 0;
-        obj->ptr_58 = (u32 *)entry;
+        entry->matrix = 0;
+        obj->ptr_58 = entry;
         if (obj->cnt_5D < 20) {
-            obj->ptr_74[obj->cnt_5D] = (u32 *)entry;
+            obj->ptr_74[obj->cnt_5D] = entry;
         }
         obj->cnt_5D++;
         break;
     case 6:
         if (obj->cnt_5C < 5) {
-            obj->ptr_60[obj->cnt_5C] = (u32 *)entry;
+            obj->ptr_60[obj->cnt_5C] = entry;
         }
         obj->cnt_5C++;
     case 7:
         if (obj->cnt_5D < 20) {
-            obj->ptr_74[obj->cnt_5D] = (u32 *)entry;
+            obj->ptr_74[obj->cnt_5D] = entry;
         }
         obj->cnt_5D++;
         break;
@@ -121,7 +115,7 @@ s32 bg_win_register_entry(s32 kind, fn_1_15B70C_Entry *entry) {
     case 9:
     case 10:
         if (obj->cnt_5E < 20) {
-            obj->ptr_C4[obj->cnt_5E] = (u32 *)entry;
+            obj->ptr_C4[obj->cnt_5E] = entry;
         }
         obj->cnt_5E++;
         break;

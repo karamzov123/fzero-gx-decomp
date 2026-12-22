@@ -28,11 +28,6 @@
 
 
 
-typedef struct {
-u32 flags;
-s32 count;
-void *entries;
-} Sig_fn_1_7A67C_EffectTable;
 
 typedef float f32;
 
@@ -50,16 +45,7 @@ f32 unk_AC;
 f32 unk_B0;
 };
 
-typedef struct {
-u8 pad_0[0x8];
-u8 unk_8[0xC];
-f32 unk_14;
-} EffectObj;
 
-typedef struct {
-u8 pad_0[0x8];
-EffectObj *obj;
-} EffectHolder;
 
 
 
@@ -163,11 +149,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u32 flags;
-    s32 count;
-    void *nodes;
-} EffectManager;
 
 typedef struct { u8 unk_00[8]; u32 unk_08,unk_0C,unk_10; f32 unk_14; } Sig_fn_1_556F8_Fn1_556F8Object;
 
@@ -226,7 +207,7 @@ extern void fn_80071718(void *);
 extern void fn_800711A8(void *);
 extern void stcoli_unload(void);
 extern void fn_1_FA84(void);
-extern intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value);
+extern intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value);
 extern void stcoli_preload(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(intptr_t arg0);
@@ -420,7 +401,7 @@ void StageCalc(void) {
         fn_1_7A6B4();
         fn_1_7A9B8();
         if (lbl_1_bss_3BE0 != NULL) {
-            if (lbl_1_bss_3BE0->unk_80 != 0) {
+            if (lbl_1_bss_3BE0->fog_curves != 0) {
                 fn_1_7AA50(lbl_1_data_1DFA4.unk_0);
             }
             cur = lbl_1_bss_6D620;
@@ -510,53 +491,33 @@ void StageCalc(void) {
 }
 
 
-typedef struct { u32 flags; s32 count; void *nodes; } Sig_fn_1_79C88_EffectManager;
-typedef struct StageDispInst {
-    EffectManager *effect;  /* 0x00 */
-    Vec3 pos;               /* 0x04 */
-    s16 rot_x;              /* 0x10 */
-    s16 rot_y;              /* 0x12 */
-    s16 rot_z;              /* 0x14 */
-    u8 pad_16[2];
-    Vec3 scale;             /* 0x18 */
-} StageDispInst;
 
-typedef struct StageDispGroup {
-    u8 pad_00[0xD4];
-    u32 count;                                  /* 0x0D4 */
-    StageDispInst *insts;                       /* 0x0D8 */
-    u32 effect_count;                           /* 0x0DC */
-    Sig_fn_1_79C88_EffectManager **effects;     /* 0x0E0 */
-    u8 pad_E4[0x2C];
-    f32 *uv_scroll[4];                          /* 0x110 */
-    u8 pad_120[0x390];
-} StageDispGroup;
 
 void StageDisp(void) {
-    Obj_1_bss_3BE0_Target **v0;
+    CourseFile **v0;
     u32 v4;
     u32 v3;
-    StageDispGroup *v1;
+    CourseCell *v1;
     u32 v11;
-    Sig_fn_1_79C88_EffectManager **v10;
-    StageDispInst *v18;
+    CourseModelSet **v10;
+    CourseInstance *v18;
     Obj_1_data_2A7E0 *v2;
     uintptr_t v14;
     f32 v6,v16,v20;
     if(lbl_1_data_1DFA4.unk_8 != -1) {
         v0=&lbl_1_bss_3BE0;
         if(*v0) {
-            v1=(StageDispGroup *)(*v0)->unk_1C;
+            v1=(*v0)->cells;
             v3=*(u32 *)&lbl_1_bss_3BE4;
             v2=&lbl_1_data_2A7E0;
             v4=0;
-            while(v4 < (*v0)->unk_18) {
+            while(v4 < (*v0)->cell_count) {
                 if(v4==0) lbl_8006DCA4();
                 else lbl_8006DFE8((void *)(v3+44));
                 fn_80072558();
-                v10=v1->effects;
+                v10=v1->models;
                 v11=0;
-                while(v11 < v1->effect_count) {
+                while(v11 < v1->model_count) {
                     v14=fn_1_7A648(*v10);
                     if(v14) {
                         if(v1->uv_scroll[0] || v1->uv_scroll[1] || v1->uv_scroll[2] || v1->uv_scroll[3]) {
@@ -579,10 +540,10 @@ void StageDisp(void) {
                     }
                     v11++; v10++;
                 }
-                v18=((StageDispGroup *)(*v0)->unk_1C)[v4].insts;
+                v18=(*v0)->cells[v4].instances;
                 lbl_8006DAEC();
                 v11=0;
-                while(v11 < ((StageDispGroup *)(*v0)->unk_1C)[v4].count) {
+                while(v11 < (*v0)->cells[v4].instance_count) {
                     lbl_8006DBE4();
                     lbl_8006E0A4(&v18->pos);
                     mathutil_mtxA_rotate_z(v18->rot_z);
@@ -592,7 +553,7 @@ void StageDisp(void) {
                     v6=v18->scale.x>v18->scale.y?v18->scale.x:v18->scale.y;
                     v20=v18->scale.z>v6?v18->scale.z:v6;
                     fn_1_55FC4(v20);
-                    {uintptr_t v8=fn_1_79C88(v18->effect, 0, 0, v20);
+                    {uintptr_t v8=fn_1_79C88(v18->models, 0, 0, v20);
                     if(v8) fn_1_5575C((Sig_fn_1_5575C_Fn1_5575CObject *)v8);}
                     v11++; v18++;
                 }
@@ -810,61 +771,41 @@ void fn_1_79654(void) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0xc];
-    f32 unk_C;
-} ScreenEffectSourceF4;
 
-typedef struct {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    u8 pad_12[0x6];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    u8 pad_24[0xd0];
-    ScreenEffectSourceF4 *unk_F4;
-    u8 pad_F8[0xc];
-    u32 unk_104;
-} ScreenEffectSource;
 
 
 void fn_1_79810(void) {
     u32 source_flags;
-    Obj_1_bss_3BE4 *dst;
-    ScreenEffectSource *src;
+    CourseCellState *dst;
+    CourseCell *src;
     s32 i;
 
-    dst = *(Obj_1_bss_3BE4 **)&lbl_1_bss_3BE4;
-    src = (ScreenEffectSource *)lbl_1_bss_3BE0->unk_1C;
-    for (i = 0; i < (s32)lbl_1_bss_3BE0->unk_18; i++, src = (ScreenEffectSource *)((u8 *)src + 0x4b0), dst++) {
+    dst = lbl_1_bss_3BE4;
+    src = lbl_1_bss_3BE0->cells;
+    for (i = 0; i < lbl_1_bss_3BE0->cell_count; i++, src++, dst++) {
         source_flags = dst->unk_9C;
         fn_80008BEC(dst, 0, 0xa0);
         dst->unk_9C = source_flags;
-        dst->unk_8 = src->unk_0;
-        dst->unk_C = src->unk_4;
-        dst->unk_10 = src->unk_8;
-        dst->unk_14 = src->unk_0 - src->unk_18;
-        dst->unk_18 = src->unk_4 - src->unk_1C;
-        dst->unk_1C = src->unk_8 - src->unk_20;
-        dst->unk_20 = src->unk_C;
-        dst->unk_22 = src->unk_E;
-        dst->unk_24 = src->unk_10;
-        dst->unk_26 = src->unk_C;
-        dst->unk_28 = src->unk_E;
-        dst->unk_2A = src->unk_10;
+        dst->pos.x = src->pos.x;
+        dst->pos.y = src->pos.y;
+        dst->pos.z = src->pos.z;
+        dst->previous_offset.x = src->pos.x - src->origin.x;
+        dst->previous_offset.y = src->pos.y - src->origin.y;
+        dst->previous_offset.z = src->pos.z - src->origin.z;
+        dst->rot_x = src->rot_x;
+        dst->rot_y = src->rot_y;
+        dst->rot_z = src->rot_z;
+        dst->previous_rot_x = src->rot_x;
+        dst->previous_rot_y = src->rot_y;
+        dst->previous_rot_z = src->rot_z;
         lbl_8006D758();
-        lbl_8006DB74((u8 *)dst + 0x2c);
-        lbl_8006E0C8((u8 *)src + 0x18);
-        lbl_8006DB74((u8 *)dst + 0x5c);
-        if (src->unk_F4 != 0) {
-            dst->unk_98 = src->unk_F4->unk_C;
+        lbl_8006DB74(dst->matrix);
+        lbl_8006E0C8(&src->origin);
+        lbl_8006DB74(dst->previous_matrix);
+        if (src->extra != 0) {
+            dst->unk_98 = src->extra->unk_0C;
         }
-        dst->unk_0 |= src->unk_104;
+        dst->flags |= src->flags;
     }
 }
 
@@ -913,9 +854,9 @@ void fn_1_79948(void) {
     const ScreenFxEntry *ent;
     s32 i;
 
-    if (lbl_1_bss_3BE0 != NULL && lbl_1_bss_3BE0->unk_80 != 0) {
+    if (lbl_1_bss_3BE0 != NULL && lbl_1_bss_3BE0->fog_curves != 0) {
         lbl_1_bss_6D758.key.enabled = 1;
-        lbl_1_bss_6D758.key.type = lbl_1_bss_3BE0->unk_84 != 0 ? *(s8 *)lbl_1_bss_3BE0->unk_84 : 4;
+        lbl_1_bss_6D758.key.type = lbl_1_bss_3BE0->fog_type != 0 ? *lbl_1_bss_3BE0->fog_type : 4;
         fn_1_7AA50(0.0f);
     } else {
         fx_reset(&lbl_1_bss_6D758);
@@ -945,17 +886,7 @@ void fn_1_79948(void) {
     FogInit();
 }
 
-typedef struct {
-    u32 type;
-    u32 unk04;
-    void *resource;
-    f32 threshold;
-} EffectNode;
 
-typedef struct {
-    u8 unk00[0x14];
-    f32 scale;
-} EffectData;
 
 typedef struct {
     u8 unk00[0x8];
@@ -965,10 +896,10 @@ typedef struct {
 
 
 static inline f32 fn_1_79C88_operand(f32 left, f32 right) { return left * right; }
-intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
-    EffectData *data;
+intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value) {
+    AvModel *data;
     f32 *rodata = (((f32 *)&lbl_1_rodata_3278));
-    EffectNode *node;
+    CourseModelLod *node;
     EffectResult result;
     f32 phase;
     f32 limit;
@@ -978,13 +909,13 @@ intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
     s32 index;
     s32 i;
 
-    node = (EffectNode *)manager->nodes;
-    data = (EffectData *)node->resource;
+    node = manager->lods;
+    data = node->model;
     if (((0) == data)) {
         return 0;
     }
 
-    lbl_8006E1B0((u8 *)data + 8, &result);
+    lbl_8006E1B0(&data->center, &result);
     phase = -result.angle;
     limit = -lbl_801A6D00->mtxA[2][3];
     if ((manager->flags & 2) != 0) {
@@ -1004,7 +935,7 @@ intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
         if (phase < 1.1920929e-07f) {
             index = 0;
         } else {
-            tmp = 2.0f * data->scale;
+            tmp = 2.0f * data->radius;
             value = tmp * value;
             factor = phase * get_perspective_tan();
             inv = 240.0f;
@@ -1019,10 +950,10 @@ intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
         }
     }
 
-    if (node->resource != 0 && index < manager->count) {
+    if (node->model != 0 && index < manager->count) {
         if (reverse != 0) {
             for (i = index; i < manager->count; i++) {
-                if (node->resource == 0) {
+                if (node->model == 0) {
                     break;
                 }
                 node++;
@@ -1030,9 +961,9 @@ intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
             node--;
         }
         if (out != 0) {
-            *out = node->type;
+            *out = node->flags;
         }
-        return (intptr_t)node->resource;
+        return (intptr_t)node->model;
     }
     if (out != 0) {
         *out = 0;
@@ -1040,12 +971,6 @@ intptr_t fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
     return 0;
 }
 
-typedef struct {
-u32 id;
-u32 unk_4;
-void *unk_8;
-f32 time;
-} fn_1_79E54_EffectEntry;
 static inline f32 effect_clamp_final(f32 low, f32 high, f32 value)
 {
 if (value < low) {
@@ -1054,12 +979,12 @@ return low;
 return value > high ? high : value;
 }
 }
-void *fn_1_79E54(Sig_fn_1_7A67C_EffectTable *arg0, u32 *outId, f32 *outF, s32 advance, f32 scale) { s32 n31;
+void *fn_1_79E54(CourseModelSet *arg0, u32 *outId, f32 *outF, s32 advance, f32 scale) { s32 n31;
 s32 n30;
 const struct fn_1_7A240_lbl_1_rodata_3278 *c;
-Sig_fn_1_7A67C_EffectTable *tbl;
-EffectObj *obj;
-fn_1_79E54_EffectEntry *e;
+CourseModelSet *tbl;
+struct AvModel *obj;
+CourseModelLod *e;
 s32 i;
 s32 has1;
 s32 has40;
@@ -1072,13 +997,13 @@ f32 factor;
 f32 t;
 f32 k;
 f32 prevTime;
-fn_1_79E54_EffectEntry *p;
+CourseModelLod *p;
 Vec3 pos;
 blend = scale;
 c = (const struct fn_1_7A240_lbl_1_rodata_3278 *)&lbl_1_rodata_3278;
 *outF = c->unk_54;
-e = (fn_1_79E54_EffectEntry *)arg0->entries;
-obj = (EffectObj *)e->unk_8;
+e = arg0->lods;
+obj = e->model;
 if (obj == ((void *)0) ) {
 return ((void *)0) ;
 }
@@ -1093,7 +1018,7 @@ result = c->unk_70;
 } else {
 result = lbl_1_data_4;
 }
-lbl_8006E1B0((Vec3 *)obj->unk_8, &pos);
+lbl_8006E1B0(&obj->center, &pos);
 depth = -pos.z;
 dist = -lbl_801A6D00->mtxA[2][3];
 if (tbl->flags & 2) {
@@ -1101,17 +1026,17 @@ if (dist < c->unk_AC) {
 i = 0;
 } else {
 for (i = 0; i < tbl->count; i++, e++) {
-if (dist < e->time) {
+if (dist < e->threshold) {
 if (has1) {
 result = dist;
-p = (fn_1_79E54_EffectEntry *)tbl->entries + n30 - 1;
-prevTime = p[-1].time;
-t = (dist - prevTime) / (p->time - prevTime);
+p = tbl->lods + n30 - 1;
+prevTime = p[-1].threshold;
+t = (dist - prevTime) / (p->threshold - prevTime);
 *outF = ((t) < c->unk_70 ? c->unk_70 : ((t) > c->unk_54 ? c->unk_54 : (t))) ;
 }
 if (has40) {
 if (!(tbl->flags & 0x80)) {
-factor = c->unk_B0 * obj->unk_14;
+factor = c->unk_B0 * obj->radius;
 blend = factor * blend;
 result = c->unk_80 * blend / (depth * get_perspective_tan());
 } else if (!has1) {
@@ -1126,19 +1051,19 @@ break;
 if (depth < c->unk_AC) {
 i = 0;
 } else {
-f32 factorB = c->unk_B0 * obj->unk_14;
+f32 factorB = c->unk_B0 * obj->radius;
 f32 inv;
 blend = factorB * blend;
 k = depth * get_perspective_tan();
 inv = c->unk_80;
 for (i = 0; i < n31; i++, e++) {
-t = e->time / inv;
+t = e->threshold / inv;
 if (blend > t * k) {
 if (has1) {
 result = c->unk_80 * blend / k;
-p = (fn_1_79E54_EffectEntry *)tbl->entries + n30 - 1;
-prevTime = p[-1].time;
-t = (result - prevTime) / (p->time - prevTime);
+p = tbl->lods + n30 - 1;
+prevTime = p[-1].threshold;
+t = (result - prevTime) / (p->threshold - prevTime);
 *outF = ((t) < c->unk_70 ? c->unk_70 : ((t) > c->unk_54 ? c->unk_54 : (t))) ;
 }
 if (has40) {
@@ -1153,12 +1078,12 @@ break;
 }
 }
 }
-if (e->unk_8 != ((void *)0) && i < n31) {
+if (e->model != ((void *)0) && i < n31) {
 if (advance && i != n31 - 1) {
     s32 j;
     for (j = i; j < n31 - 1; j++) {
         e++;
-        if (!e->unk_8) {
+        if (!e->model) {
             e--;
             break;
         }
@@ -1168,18 +1093,18 @@ if (has40) {
 struct { f32 low; f32 high; } bounds;
 f32 endTime;
 if (*outF >= (bounds.high = c->unk_54)) {
-p = (fn_1_79E54_EffectEntry *)tbl->entries + count - 1;
-endTime = p->time;
-t = (endTime - result) / (endTime - p[-1].time);
+p = tbl->lods + count - 1;
+endTime = p->threshold;
+t = (endTime - result) / (endTime - p[-1].threshold);
 bounds.low = c->unk_70;
 *outF = effect_clamp_final(bounds.low, bounds.high, t);
 }
 }
 if (*outF > c->unk_70) {
 if (outId != ((void *)0) ) {
-*outId = e->id;
+*outId = e->flags;
 }
-return e->unk_8;
+return e->model;
 }
 }
 if (outId != ((void *)0) ) {
@@ -1188,18 +1113,12 @@ if (outId != ((void *)0) ) {
 return ((void *)0) ;
 }
 
-typedef struct {
-u32 id;
-u32 unk_4;
-void *unk_8;
-f32 time;
-} fn_1_7A240_EffectEntry;
-void *fn_1_7A240(Sig_fn_1_7A67C_EffectTable *arg0, u32 *outId, f32 *outF, Sig_fn_1_7A67C_EffectTable *arg3, f32 scale) { s32 n31;
+void *fn_1_7A240(CourseModelSet *arg0, u32 *outId, f32 *outF, CourseModelSet *arg3, f32 scale) { s32 n31;
 s32 n30;
 const struct fn_1_7A240_lbl_1_rodata_3278 *c;
-Sig_fn_1_7A67C_EffectTable *tbl;
-EffectObj *obj;
-fn_1_7A240_EffectEntry *e;
+CourseModelSet *tbl;
+struct AvModel *obj;
+CourseModelLod *e;
 s32 i;
 s32 has1;
 s32 has40;
@@ -1211,11 +1130,11 @@ f32 factor;
 f32 t;
 f32 k;
 f32 prevTime;
-fn_1_7A240_EffectEntry *p;
+CourseModelLod *p;
 Vec3 pos;
 c = (const struct fn_1_7A240_lbl_1_rodata_3278 *)&lbl_1_rodata_3278;
 *outF = c->unk_54;
-obj = ((EffectHolder *)arg0->entries)->obj;
+obj = arg0->lods->model;
 if (obj == ((void *)0) ) {
 return ((void *)0) ;
 }
@@ -1226,7 +1145,7 @@ tbl = arg0;
 }
 count = tbl->count;
 has40 = tbl->flags & 0x40;
-e = (fn_1_7A240_EffectEntry *)tbl->entries;
+e = tbl->lods;
 has1 = tbl->flags & 1;
 n30 = has40 ? count - 2 : count;
 n31 = has1 ? n30 - 1 : n30;
@@ -1235,7 +1154,7 @@ result = c->unk_70;
 } else {
 result = lbl_1_data_4;
 }
-lbl_8006E1B0((Vec3 *)obj->unk_8, &pos);
+lbl_8006E1B0(&obj->center, &pos);
 depth = -pos.z;
 if (arg0->flags & 2) {
 dist = -lbl_801A6D00->mtxA[2][3];
@@ -1243,24 +1162,24 @@ dist = -lbl_801A6D00->mtxA[2][3];
 dist = depth;
 }
 if (arg3 != ((void *)0) ) {
-dist -= obj->unk_14;
+dist -= obj->radius;
 }
 if (tbl->flags & 2) {
 if (dist < c->unk_AC) {
 i = 0;
 } else {
 for (i = 0; i < tbl->count; i++, e++) {
-if (dist < e->time) {
+if (dist < e->threshold) {
 if (has1) {
 result = dist;
-p = (fn_1_7A240_EffectEntry *)tbl->entries + n30 - 1;
-prevTime = p[-1].time;
-t = (dist - prevTime) / (p->time - prevTime);
+p = tbl->lods + n30 - 1;
+prevTime = p[-1].threshold;
+t = (dist - prevTime) / (p->threshold - prevTime);
 *outF = ((t) < c->unk_70 ? c->unk_70 : ((t) > c->unk_54 ? c->unk_54 : (t))) ;
 }
 if (has40) {
 if (!(tbl->flags & 0x80)) {
-factor = c->unk_B0 * obj->unk_14;
+factor = c->unk_B0 * obj->radius;
 scale = factor * scale;
 result = c->unk_80 * scale / (depth * get_perspective_tan());
 } else if (!has1) {
@@ -1275,19 +1194,19 @@ break;
 if (depth < c->unk_AC) {
 i = 0;
 } else {
-f32 factorB = c->unk_B0 * obj->unk_14;
+f32 factorB = c->unk_B0 * obj->radius;
 f32 scaled = factorB * scale;
 f32 inv;
 k = depth * get_perspective_tan();
 inv = c->unk_80;
 for (i = 0; i < n31; i++, e++) {
-t = e->time / inv;
+t = e->threshold / inv;
 if (scaled > t * k) {
 if (has1) {
 result = c->unk_80 * scaled / k;
-p = (fn_1_7A240_EffectEntry *)tbl->entries + n30 - 1;
-prevTime = p[-1].time;
-t = (result - prevTime) / (p->time - prevTime);
+p = tbl->lods + n30 - 1;
+prevTime = p[-1].threshold;
+t = (result - prevTime) / (p->threshold - prevTime);
 *outF = ((t) < c->unk_70 ? c->unk_70 : ((t) > c->unk_54 ? c->unk_54 : (t))) ;
 }
 if (has40) {
@@ -1302,24 +1221,24 @@ break;
 }
 }
 }
-if (e->unk_8 != ((void *)0) && i < n31) {
+if (e->model != ((void *)0) && i < n31) {
 if (arg3 != ((void *)0) ) {
-obj = fn_1_7A67C( (EffectTable *)(Sig_fn_1_7A67C_EffectTable *)(arg0));
+obj = fn_1_7A67C( (EffectTable *)(CourseModelSet *)(arg0));
 }
 if (has40) {
 struct { f32 low; f32 high; } bounds;
 f32 endTime;
 if (*outF >= (bounds.high = c->unk_54)) {
-p = (fn_1_7A240_EffectEntry *)tbl->entries + count - 1;
-endTime = p->time;
-t = (endTime - result) / (endTime - p[-1].time);
+p = tbl->lods + count - 1;
+endTime = p->threshold;
+t = (endTime - result) / (endTime - p[-1].threshold);
 bounds.low = c->unk_70;
 *outF = effect_clamp_final(bounds.low, bounds.high, t);
 }
 }
 if (*outF > c->unk_70 && obj != ((void *)0) ) {
 if (outId != ((void *)0) ) {
-*outId = e->id;
+*outId = e->flags;
 }
 return obj;
 }
@@ -1334,7 +1253,7 @@ return ((void *)0) ;
 
 
 intptr_t fn_1_7A648(void *arg0) {
-    return fn_1_79C88((EffectManager *)arg0, 0, 0, 1.0f);
+    return fn_1_79C88((CourseModelSet *)arg0, 0, 0, 1.0f);
 }
 
 
@@ -1361,94 +1280,73 @@ void *fn_1_7A67C(EffectTable *table) {
 }
 
 
-typedef struct fn_1_7A6B4_Anim {
-    BackgroundCurve rot[3];
-    BackgroundCurve pos[3];
-} fn_1_7A6B4_Anim;
 
-typedef struct fn_1_7A6B4_Source {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    s16 rot_x;
-    s16 rot_y;
-    s16 rot_z;
-    u16 flags;
-    fn_1_7A6B4_Anim *anim;
-    f32 base_x;
-    f32 base_y;
-    f32 base_z;
-    u8 pad_24[0xE4];
-    f32 start;
-    f32 end;
-    u8 pad_110[0x3A0];
-} fn_1_7A6B4_Source;
 
 
 void fn_1_7A6B4(void) {
-    Obj_1_bss_3BE0_Target **manager;
-    Obj_1_bss_3BE4 *dst;
-    fn_1_7A6B4_Source *src;
+    CourseFile **manager;
+    CourseCellState *dst;
+    CourseCell *src;
     s32 i;
-    fn_1_7A6B4_Anim *anim;
+    BackgroundCurve *anim;
     f32 t;
     f32 len;
 
 
     manager = &lbl_1_bss_3BE0;
-    dst = (Obj_1_bss_3BE4 *)lbl_1_bss_3BE4.unk_0;
+    dst = lbl_1_bss_3BE4;
     i = 0;
-    src = (fn_1_7A6B4_Source *)(*manager)->unk_1C;
-    while (i < (s32)(*manager)->unk_18) {
+    src = (*manager)->cells;
+    while (i < (*manager)->cell_count) {
         anim = src->anim;
         if (anim != 0) {
             t = lbl_1_data_1DFA4.unk_0;
-            if (!(src->flags & 1)) {
+            if (!(src->anim_flags & 1)) {
                 len = src->end - src->start;
                 t -= (len * fpscr_floor(t / len));
                 t += src->start;
             }
             t /= 60.0f;
-            if (anim->rot[0].keys != 0) {
-                dst->unk_26 = dst->unk_20;
-                dst->unk_20 = 182.044449f * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
+            if (anim[0].keys != 0) {
+                dst->previous_rot_x = dst->rot_x;
+                dst->rot_x = 182.044449f * bg_curve_eval(t, anim[0].count, anim[0].keys);
             }
-            if (anim->rot[1].keys != 0) {
-                dst->unk_28 = dst->unk_22;
-                dst->unk_22 = 182.044449f * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
+            if (anim[1].keys != 0) {
+                dst->previous_rot_y = dst->rot_y;
+                dst->rot_y = 182.044449f * bg_curve_eval(t, anim[1].count, anim[1].keys);
             }
-            if (anim->rot[2].keys != 0) {
-                dst->unk_2A = dst->unk_24;
-                dst->unk_24 = 182.044449f * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
+            if (anim[2].keys != 0) {
+                dst->previous_rot_z = dst->rot_z;
+                dst->rot_z = 182.044449f * bg_curve_eval(t, anim[2].count, anim[2].keys);
             }
-            if (anim->pos[0].keys != 0) {
-                dst->unk_14 = dst->unk_8 - src->base_x;
-                dst->unk_8 = bg_curve_eval(t, anim->pos[0].count, anim->pos[0].keys);
+            if (anim[3].keys != 0) {
+                dst->previous_offset.x = dst->pos.x - src->origin.x;
+                dst->pos.x = bg_curve_eval(t, anim[3].count, anim[3].keys);
             }
-            if (anim->pos[1].keys != 0) {
-                dst->unk_18 = dst->unk_C - src->base_y;
-                dst->unk_C = bg_curve_eval(t, anim->pos[1].count, anim->pos[1].keys);
+            if (anim[4].keys != 0) {
+                dst->previous_offset.y = dst->pos.y - src->origin.y;
+                dst->pos.y = bg_curve_eval(t, anim[4].count, anim[4].keys);
             }
-            if (anim->pos[2].keys != 0) {
-                dst->unk_1C = dst->unk_10 - src->base_z;
-                dst->unk_10 = bg_curve_eval(t, anim->pos[2].count, anim->pos[2].keys);
+            if (anim[5].keys != 0) {
+                dst->previous_offset.z = dst->pos.z - src->origin.z;
+                dst->pos.z = bg_curve_eval(t, anim[5].count, anim[5].keys);
             }
-            lbl_8006D7DC(&dst->unk_8);
-            mathutil_mtxA_rotate_z(dst->unk_24);
-            mathutil_mtxA_rotate_y(dst->unk_22);
-            mathutil_mtxA_rotate_x(dst->unk_20 - src->rot_x);
+            lbl_8006D7DC(&dst->pos);
+            mathutil_mtxA_rotate_z(dst->rot_z);
+            mathutil_mtxA_rotate_y(dst->rot_y);
+            mathutil_mtxA_rotate_x(dst->rot_x - src->rot_x);
             mathutil_mtxA_rotate_y(-src->rot_y);
             mathutil_mtxA_rotate_z(-src->rot_z);
             lbl_8006E0C8(src);
-            lbl_8006DB74((u8 *)dst + 0x2c);
-            lbl_8006D7DC(&dst->unk_14);
-            mathutil_mtxA_rotate_z(dst->unk_2A);
-            mathutil_mtxA_rotate_y(dst->unk_28);
-            mathutil_mtxA_rotate_x(dst->unk_26 - src->rot_x);
+            lbl_8006DB74(dst->matrix);
+            lbl_8006D7DC(&dst->previous_offset);
+            mathutil_mtxA_rotate_z(dst->previous_rot_z);
+            mathutil_mtxA_rotate_y(dst->previous_rot_y);
+            mathutil_mtxA_rotate_x(dst->previous_rot_x - src->rot_x);
             mathutil_mtxA_rotate_y(-src->rot_y);
             mathutil_mtxA_rotate_z(-src->rot_z);
             lbl_8006E0C8(src);
-            lbl_8006DB74((u8 *)dst + 0x5c);
+            lbl_8006DB74(dst->previous_matrix);
         }
         i++;
         dst++;
@@ -1456,31 +1354,21 @@ void fn_1_7A6B4(void) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0xf4];
-    void *resource;
-    u8 pad_f8[0x4b0 - 0xf8];
-} fn_1_7A9B8_ScreenEffect;
 
-typedef struct {
-    u8 pad_0[0x2c];
-    u8 reset_data[0x60];
-    u8 load_data[0x14];
-} fn_1_7A9B8_ScreenEffectEntry;
 
 // Resets the active screen-effect entries and releases each attached resource.
 void fn_1_7A9B8(void) {
-    fn_1_7A9B8_ScreenEffectEntry *entry;
-    fn_1_7A9B8_ScreenEffect *effect;
+    CourseCellState *entry;
+    CourseCell *effect;
     s32 i;
 
     i = 0;
-    entry = (fn_1_7A9B8_ScreenEffectEntry *)lbl_1_bss_3BE4.unk_0;
-    effect = (fn_1_7A9B8_ScreenEffect *)lbl_1_bss_3BE0->unk_1C;
-    while (i < (s32)lbl_1_bss_3BE0->unk_18) {
-        if (effect->resource != 0) {
-            lbl_8006DBAC(&entry->reset_data);
-            lbl_8006E1B0(effect->resource, &entry->load_data);
+    entry = lbl_1_bss_3BE4;
+    effect = lbl_1_bss_3BE0->cells;
+    while (i < lbl_1_bss_3BE0->cell_count) {
+        if (effect->extra != 0) {
+            lbl_8006DBAC(&entry->matrix);
+            lbl_8006E1B0(effect->extra, &entry->unk_8C);
         }
         i++;
         entry++;
@@ -1504,7 +1392,7 @@ void fn_1_7AA50(f32 time) {
     f32 t;
     f32 len;
 
-    c = (BackgroundCurve *)lbl_1_bss_3BE0->unk_80;
+    c = lbl_1_bss_3BE0->fog_curves;
     lo = lbl_1_data_4;
     hi = 0.0f;
     if (lo > c[0].keys[0].time) {
@@ -1578,26 +1466,6 @@ typedef struct {
 
 // lbl_1_data_1DCF0: .data size 0x4, 5 refs from screen_effect.c (own data block)
 
-// lbl_1_bss_3BE4: .bss size 0x1C, 5 refs from screen_effect.c
-typedef struct {
-    u32 unk_0;  // 12 loads, 4 stores
-    u8 pad_4[0x4];
-    f32 unk_8;  // 1 loads, 3 stores
-    f32 unk_C;  // 1 loads, 3 stores
-    f32 unk_10;  // 1 loads, 3 stores
-    f32 unk_14;  // 0 loads, 3 stores
-    f32 unk_18;  // 0 loads, 3 stores
-    f32 unk_1C;  // 0 loads, 3 stores
-    s16 unk_20;  // 2 loads, 3 stores
-    s16 unk_22;  // 2 loads, 3 stores
-    s16 unk_24;  // 2 loads, 3 stores
-    s16 unk_26;  // 1 loads, 3 stores
-    s16 unk_28;  // 1 loads, 3 stores
-    s16 unk_2A;  // 1 loads, 3 stores
-    u8 pad_2C[0x6C];
-    f32 unk_98;  // 0 loads, 2 stores
-    u32 unk_9C;  // 2 loads, 2 stores
-} Obj_1_bss_3BE4;
 
 // lbl_1_bss_6D7A8: .bss size 0x18, 5 refs from screen_effect.c
 

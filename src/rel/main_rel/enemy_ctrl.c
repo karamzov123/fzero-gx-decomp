@@ -165,10 +165,6 @@ typedef struct {
     s32 unk_118;
 } Progress;
 
-typedef struct {
-    u8 pad_0[0x90];
-    f32 *unk_90;
-} Course;
 
 
 typedef struct {
@@ -1598,9 +1594,9 @@ void enemy_ctrl_update_ai(Machine *car) {
         }
         if (none) {
             if (prog->unk_118 == lbl_1_bss_3C30.unk_4 - 1 && cpu_level.unk_0 > 1 && cpu_level.unk_0 < 5) {
-                tmp = *((Course *)lbl_1_bss_3BE0)->unk_90 - prog->unk_100;
+                tmp = *lbl_1_bss_3BE0->length - prog->unk_100;
             } else if (!first) {
-                tmp = *((Course *)lbl_1_bss_3BE0)->unk_90 + first_start - prog->unk_100;
+                tmp = *lbl_1_bss_3BE0->length + first_start - prog->unk_100;
             } else {
                 tmp = 10000.0f;
             }

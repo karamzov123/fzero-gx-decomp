@@ -17,26 +17,13 @@ typedef struct {
     f32 z;
 } BgTowVec;
 
-/* A stage object handed to the background (0x40 bytes). */
-typedef struct {
-    u32 flags;
-    u32 unk_4;
-    u32 unk_8;
-    BgTowVec pos;
-    s16 rotX;
-    s16 rotY;
-    s16 rotZ;
-    s16 unk_1E;
-    BgTowVec scale;
-    u8 pad_2C[0x14];
-} BgTowObj;
 
 /* The search lights: the main object, the other parts and one camera setup per viewport. */
 typedef struct {
     s32 otherCount;
     s32 camPointCount;
-    BgTowObj *main;
-    BgTowObj *others[16];
+    CourseObject *main;
+    CourseObject *others[16];
     s32 otherFlags[16];
     BgTowVec pos[4];
     BgTowVec dir[4];
@@ -51,7 +38,7 @@ typedef struct {
 /* The background work of the tower stage (lbl_1_data_2A7E0.unk_3C). */
 typedef struct {
     s32 windowCount;
-    BgTowObj *windows[64];
+    CourseObject *windows[64];
     s32 step[64];
     f32 timer[64];
     f32 level[64];
@@ -192,13 +179,13 @@ void fn_1_153B24(BgTowWork *work) {
 
 void fn_1_153C60(BgTowWork *work) {
     s32 i;
-    BgTowObj *obj;
+    CourseObject *obj;
     f32 mtx0[12];
     f32 mtx1[12];
 
     for (i = 0; i < work->windowCount; i++) {
         obj = work->windows[i];
-        if (obj->unk_4 == 0xFFFFFFFF || (obj->unk_4 & lbl_1_data_2A7E0.unk_50) != 0) {
+        if (obj->view_mask == 0xFFFFFFFF || (obj->view_mask & lbl_1_data_2A7E0.unk_50) != 0) {
             lbl_8006DFE8(work->windowMtx[i]);
             lbl_8006E13C(&obj->scale);
             lbl_8006E0A4((u8 *)work->model + 8);
@@ -320,11 +307,11 @@ void fn_1_1540B0(BgTowWork *work) {
 
 void fn_1_154164(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 all) {
     f32 *pos;
-    BgTowObj *part;
+    CourseObject *part;
     s32 i;
     BgTowSearch *list;
     f32 mtx[12];
-    BgTowObj parts[17];
+    CourseObject parts[17];
 
     list = &work->search;
     if (list->main == NULL) {
@@ -353,9 +340,9 @@ void fn_1_154164(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 al
         lbl_8006DFC4(rotation);
         lbl_8006E0C8(&parts[0].pos);
         lbl_8006E0A4(pos);
-        mathutil_mtxA_rotate_z(parts[i + 1].rotZ);
-        mathutil_mtxA_rotate_y(parts[i + 1].rotY);
-        mathutil_mtxA_rotate_x(parts[i + 1].rotX);
+        mathutil_mtxA_rotate_z(parts[i + 1].rot_z);
+        mathutil_mtxA_rotate_y(parts[i + 1].rot_y);
+        mathutil_mtxA_rotate_x(parts[i + 1].rot_x);
         lbl_8006E13C(&part->scale);
         lbl_8006DB74(mtx);
         fn_1_9BBE4(part, 0, 0, mtx);
@@ -376,7 +363,7 @@ u32 fn_1_1543E8(s32 kind, void **source) {
     return 1;
 }
 
-s32 fn_1_154410(s32 kind, BgTowObj *obj) {
+s32 fn_1_154410(s32 kind, CourseObject *obj) {
     BgTowWork *work = (BgTowWork *)lbl_1_data_2A7E0.unk_3C;
     BgTowSearch *search;
 
@@ -389,9 +376,9 @@ s32 fn_1_154410(s32 kind, BgTowObj *obj) {
         work->step[work->windowCount] = ((work->level[work->windowCount] - 0.005f) / -0.032f);
         work->wait[work->windowCount] = 0.0f;
         lbl_8006D7DC(&obj->pos);
-        mathutil_mtxA_rotate_z(obj->rotZ);
-        mathutil_mtxA_rotate_y(obj->rotY);
-        mathutil_mtxA_rotate_x(obj->rotX);
+        mathutil_mtxA_rotate_z(obj->rot_z);
+        mathutil_mtxA_rotate_y(obj->rot_y);
+        mathutil_mtxA_rotate_x(obj->rot_x);
         lbl_8006DB74(work->windowMtx[work->windowCount]);
         work->windowCount++;
         if (work->windowCount >= 64) {
@@ -421,9 +408,9 @@ s32 fn_1_154410(s32 kind, BgTowObj *obj) {
     case 4:
         search = &work->search;
         lbl_8006D7DC(&obj->pos);
-        mathutil_mtxA_rotate_z(obj->rotZ);
-        mathutil_mtxA_rotate_y(obj->rotY);
-        mathutil_mtxA_rotate_x(obj->rotX);
+        mathutil_mtxA_rotate_z(obj->rot_z);
+        mathutil_mtxA_rotate_y(obj->rot_y);
+        mathutil_mtxA_rotate_x(obj->rot_x);
         lbl_8006DB74(search->camPointMtx[search->camPointCount]);
         search->camPointCount++;
         if (search->camPointCount >= 16) {

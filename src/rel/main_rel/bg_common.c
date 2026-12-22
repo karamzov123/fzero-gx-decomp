@@ -126,40 +126,17 @@ extern void fn_1_466B0(s32 arg0, s32 arg1);
 
 
 extern void fn_1_105744(void);
-extern s32 fn_1_106DB4(u32 arg0, u32 arg1);
-extern void fn_1_9D0EC(uintptr_t, u32, void *, void *);
+extern s32 fn_1_106DB4(u32 arg0, CourseObject *arg1);
+extern void fn_1_9D0EC(CourseObject *, s32, void *, void *);
 extern void fn_1_103AA8(void);
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
 
-/* the two models registered through fn_1_106DB4 (cases 3 and 4) */
-typedef struct {
-    f32 x;
-    f32 y;
-} BgCommonScale;
 
 typedef struct {
-    u8 pad_0[0x4];
-    BgCommonScale *scale;
-} BgCommonModelASub;
-
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 pad_C[0x28];
-    BgCommonModelASub *unk_34;
-} BgCommonModelA;
-
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x14];
-    u16 unk_18;
-} BgCommonModelB;
-
-typedef struct {
-    u32 unk_0;
-    BgCommonModelA *unk_4;
-    BgCommonModelB *unk_8;
+    CourseObject *unk_0;
+    CourseObject *unk_4;
+    CourseObject *unk_8;
     s16 unk_C;
 } BgCommonModels;
 
@@ -192,7 +169,7 @@ u8 lbl_1_bss_85EC0[0x1000] __attribute__((aligned(32)));
 // Initialize the cloth subsystem and reset its shared state.
 void fn_1_102FD0(void) {
     fn_1_105744();
-    fn_1_9D0EC(lbl_1_bss_3BE0->unk_54, lbl_1_bss_3BE0->unk_48,
+    fn_1_9D0EC(lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count,
                lbl_1_data_3F244, fn_1_106DB4);
     fn_1_103AA8();
     lbl_1_bss_85288[0] = -1;
@@ -235,9 +212,6 @@ void fn_1_1030A4(SpotLight *light) {
 }
 
 
-
-
-
 void fn_1_1030D4(SpotLight *light, void *arg) {
     CourseObject *obj;
     CourseObjectAnim *anim;
@@ -257,7 +231,7 @@ void fn_1_1030D4(SpotLight *light, void *arg) {
     }
     t = lbl_1_data_2A7E0.unk_1C[0] - anim->start;
     len = anim->end - anim->start;
-    if (obj->flags & 1) {
+    if (obj->anim_flags & 1) {
         if (t > len) {
             t = len;
         }
@@ -266,14 +240,14 @@ void fn_1_1030D4(SpotLight *light, void *arg) {
     }
     t += anim->start;
     t /= 6.0e1f;
-    if (anim->rot_x.keys != 0) {
-        obj->rot_x = 182.04445f * bg_curve_eval(t, anim->rot_x.count, anim->rot_x.keys);
+    if (anim->rot[0].keys != 0) {
+        obj->rot_x = 182.04445f * bg_curve_eval(t, anim->rot[0].count, anim->rot[0].keys);
     }
-    if (anim->rot_y.keys != 0) {
-        obj->rot_y = 182.04445f * bg_curve_eval(t, anim->rot_y.count, anim->rot_y.keys);
+    if (anim->rot[1].keys != 0) {
+        obj->rot_y = 182.04445f * bg_curve_eval(t, anim->rot[1].count, anim->rot[1].keys);
     }
-    if (anim->rot_z.keys != 0) {
-        obj->rot_z = 182.04445f * bg_curve_eval(t, anim->rot_z.count, anim->rot_z.keys);
+    if (anim->rot[2].keys != 0) {
+        obj->rot_z = 182.04445f * bg_curve_eval(t, anim->rot[2].count, anim->rot[2].keys);
     }
 }
 
@@ -354,8 +328,6 @@ char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
 #define GAME_MAIN_REL_BG_LIG_TYPES_H
 
 
-
-
 #endif  // GAME_MAIN_REL_BG_LIG_TYPES_H
 #ifndef GAME_MAIN_REL_CAMERA_TYPES_H
 #define GAME_MAIN_REL_CAMERA_TYPES_H
@@ -393,7 +365,6 @@ static inline f32 bg_common_vec_sq_len(const void *v)
 
     return mathutil_sum_of_sq_3(x, y, z);
 }
-
 
 
 void fn_1_103264(SpotLight *light, void *arg) {
@@ -660,7 +631,7 @@ void fn_1_103B00(BgTexObj *obj) {
     f32 v;
 
     s = obj->state;
-    fn_80073778(((CourseModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->unk_24, s.unk_C);
+    fn_80073778(((AvModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_27].model)->textureObjects, s.unk_C);
 
     scale = 2.0f * lbl_1_bss_85290;
     v = (((u16)fn_1_584AC() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
@@ -687,20 +658,12 @@ extern u32 __cvt_fp2unsigned(f32 x);
 extern void lbl_8006D91C(s32 arg0);
 
 
-
-
-
-
-
-
-
-
 void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
     s32 j;
     Vec3 *offset;
     u32 value;
     u32 count;
-    CourseModel *model;
+    AvModel *model;
     s32 i;
 
     if (flare->object != NULL) {
@@ -713,7 +676,7 @@ void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
             count = (value < 0x14) ? value : 0x14;
             flare->count[i] = (s32)count;
             offset = flare->offsets[i];
-            model = flare->object->model->entry->model;
+            model = flare->object->models->lods->model;
             j = flare->count[i];
             while (j > 0) {
                 lbl_8006D91C(((4.0f * j) / flare->count[i] * 65536.0f));
@@ -779,7 +742,6 @@ extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern void fn_80072B7C(u32);
 
 
-
 void fn_1_103FCC(void *arg0) {
     f32 v4;
     f32 v5;
@@ -823,13 +785,13 @@ void fn_1_103FCC(void *arg0) {
     f32 loc_C;
     f32 loc_8;
     s32 t11;
-    CourseModel *v64;
+    AvModel *v64;
     s32 v54;
     s32 v51;
     CourseObject *v1;
     s32 v65;
-    CourseModel *v49;
-    CourseModel *v3;
+    AvModel *v49;
+    AvModel *v3;
     s32 v50;
     f32 v57;
     f32 v14;
@@ -849,7 +811,7 @@ void fn_1_103FCC(void *arg0) {
     get_perspective(&loc_14, &loc_10, &loc_C, &loc_8);
     flare = ((Fn1_103F58_Object *)arg0)->context;
     v1 = flare->object;
-    v3 = v1->model->entry->model;
+    v3 = v1->models->lods->model;
     lbl_8006DCA4();
     lbl_8006E0A4(&v1->pos);
     mathutil_mtxA_rotate_z(v1->rot_z);
@@ -1187,7 +1149,6 @@ extern void fn_1_106D30(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 
 
-
 void Starter(void *arg0, f32 arg1) {
     s32 count;
     fn_1_104730_Entry *rec;
@@ -1478,17 +1439,17 @@ typedef struct Fn10576CTarget {
 } Fn10576CTarget;
 
 void fn_1_10576C(void) {
-    BgCommonModelB *v22;
+    CourseObject *v22;
     BgCommonModels *p_lbl_1_bss_854B8;
-    BgCommonModelA *v1;
+    CourseObject *v1;
     s32 v0;
     Fn10576CTarget *v7;
     AvModel *v8;
     AvTexture *v9;
-    s32 v5;
-    uintptr_t v10;
+    CourseObject *v5;
+    AvModel *v10;
     s32 i;
-    uintptr_t v4;
+    void *v4;
     AvModel *v12;
     AvTexture *v13;
     s32 v11;
@@ -1502,12 +1463,12 @@ void fn_1_10576C(void) {
     if (v1 != 0) {
         if (fn_1_3F0C8() == 39) {
             v2 = 0.21f;
-            v1->unk_34->scale->x = v2;
-            v1->unk_34->scale->y = v2;
+            v1->motion->uv_scroll[1][0] = v2;
+            v1->motion->uv_scroll[1][1] = v2;
         } else {
             v3 = 0.25f;
-            v1->unk_34->scale->x = v3;
-            v1->unk_34->scale->y = v3;
+            v1->motion->uv_scroll[1][0] = v3;
+            v1->motion->uv_scroll[1][1] = v3;
         }
     }
 #if VERSION == VERSION_JPN
@@ -1522,23 +1483,23 @@ void fn_1_10576C(void) {
 #endif
     v1 = p_lbl_1_bss_854B8->unk_4;
     if (v1 != 0) {
-        v8 = *(AvModel **)((u8 *)*(u32 *)(v1->unk_8 + 8) + 8);
+        v8 = v1->models->lods->model;
         v9 = (AvTexture *)(v8 + 1);
         if (fn_1_3F114() - 1 <= v7->unk_11C && fn_1_3F114() != 0)
-            v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
+            v10 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[12].model;
         else
-            v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
-        v4 = (uintptr_t)((CourseModel *)v10)->unk_24;
+            v10 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[11].model;
+        v4 = v10->textureObjects;
         i = 0;
         while (i < v8->textureCount) {
-            if (v9->unk_D == 1) v9->object = (void *)v4;
+            if (v9->unk_D == 1) v9->object = v4;
             v9++;
             i++;
         }
     }
     v5 = lbl_1_bss_854B8.unk_0;
-    if ((u32)v5 != 0) {
-        v12 = *(AvModel **)((u8 *)*(u32 *)((u8 *)*(u32 *)(v5 + 8) + 8) + 8);
+    if (v5 != 0) {
+        v12 = v5->models->lods->model;
         v13 = (AvTexture *)(v12 + 1);
         {
             static const struct Table10576C table = { { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 } };
@@ -1550,21 +1511,21 @@ void fn_1_10576C(void) {
             else v21 = fn_1_3F114() - v7->unk_11C - 1;
             v21 = loc_8.a[v21];
         } else v21 = loc_8.a[9];
-        v10 = (uintptr_t)lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
-        v10 = (uintptr_t)((CourseModel *)v10)->unk_24;
+        v10 = lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[v21].model;
+        v4 = v10->textureObjects;
         v11 = 0;
         while (v11 < v12->textureCount) {
-            if (v13->unk_D == 1) v13->object = (void *)v10;
+            if (v13->unk_D == 1) v13->object = v4;
             v13++;
             v11++;
         }
     }
     v22 = lbl_1_bss_854B8.unk_8;
-    if (v22 != 0 && (v22->unk_0 & 0x80000000) == 0) {
-        if (v7->unk_11C == 0 || (u32)fn_1_58C4() != 1) v22->unk_0 |= 0x80000000;
-        if (lbl_1_bss_854B8.unk_C <= 22) v22->unk_18 = 16384;
-        else if (lbl_1_bss_854B8.unk_C <= 60) v22->unk_18 = ((60 - lbl_1_bss_854B8.unk_C) << 14) / 38;
-        else v22->unk_18 = 0;
+    if (v22 != 0 && (v22->flags & 0x80000000) == 0) {
+        if (v7->unk_11C == 0 || (u32)fn_1_58C4() != 1) v22->flags |= 0x80000000;
+        if (lbl_1_bss_854B8.unk_C <= 22) v22->rot_x = 16384;
+        else if (lbl_1_bss_854B8.unk_C <= 60) v22->rot_x = ((60 - lbl_1_bss_854B8.unk_C) << 14) / 38;
+        else v22->rot_x = 0;
     }
 }
 
@@ -1651,7 +1612,6 @@ extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
-
 
 
 static inline f32 spread(s32 k) {
@@ -2034,40 +1994,40 @@ void fn_1_106D30(void) {
     OSResumeThread(&lbl_1_bss_85B98);
 }
 
-s32 fn_1_106DB4(u32 arg0, u32 arg1) {
+s32 fn_1_106DB4(u32 arg0, CourseObject *arg1) {
     u32 *counter;
-    u8 *entry;
+    CourseObject *entry;
 
     switch (arg0) {
     case 0:
-        *(u32 *)arg1 |= 0x08000000;
+        arg1->flags |= 0x08000000;
         break;
     case 1:
         lbl_1_bss_854B8.unk_0 = arg1;
         break;
     case 3:
-        lbl_1_bss_854B8.unk_4 = (BgCommonModelA *)arg1;
+        lbl_1_bss_854B8.unk_4 = arg1;
         break;
     case 4:
-        lbl_1_bss_854B8.unk_8 = (BgCommonModelB *)arg1;
-        ((Obj_1_bss_3BE0_Target *)arg1)->unk_3C = 0;
-        *(u32 *)arg1 &= 0x7FFFFFFF;
+        lbl_1_bss_854B8.unk_8 = arg1;
+        arg1->matrix = 0;
+        arg1->flags &= 0x7FFFFFFF;
         break;
     case 5:
         counter = &lbl_1_bss_85288[0];
-        entry = (u8 *)lbl_1_bss_3BE0->unk_54;
+        entry = lbl_1_bss_3BE0->objects;
         *counter = 0;
-        while ((uintptr_t)entry != arg1) {
-            entry += 0x40;
+        while (entry != arg1) {
+            entry++;
             *counter = *counter + 1;
         }
         break;
     case 6:
         counter = &lbl_1_bss_85288[1];
-        entry = (u8 *)lbl_1_bss_3BE0->unk_54;
+        entry = lbl_1_bss_3BE0->objects;
         *counter = 0;
-        while ((uintptr_t)entry != arg1) {
-            entry += 0x40;
+        while (entry != arg1) {
+            entry++;
             *counter = *counter + 1;
         }
         break;

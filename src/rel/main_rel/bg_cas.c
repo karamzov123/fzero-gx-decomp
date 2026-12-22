@@ -585,27 +585,27 @@ int bg_cas_event_a(int flag, u32 *value) {
     return 1;
 }
 
-int bg_cas_event_b(int mode, u32 *value) {
+int bg_cas_event_b(int mode, CourseObject *value) {
     Obj_1_data_2A7E0_At3C *entry = lbl_1_data_2A7E0.unk_3C;
 
     switch (mode) {
     case 0: {
-        u8 *cursor = (u8 *)lbl_1_bss_3BE0->unk_54;
+        CourseObject *cursor = lbl_1_bss_3BE0->objects;
         entry->unk_0 = 0;
-        while (cursor != (u8 *)value) {
+        while (cursor != value) {
             u32 count = entry->unk_0;
-            cursor += 0x40;
+            cursor++;
             entry->unk_0 = count + 1;
         }
-        *value |= 0x80000000;
+        value->flags |= 0x80000000;
         break;
     }
 
     case 1: {
         u8 *p = (u8 *)entry + 4;
-        ((u32 *)(p + 4))[*p] = (u32)value;
+        ((CourseObject **)(p + 4))[*p] = value;
         *(u8 *)p = *(u8 *)p + 1;
-        *value |= 0x80000000;
+        value->flags |= 0x80000000;
         if (*p >= 0x10) {
             OSPanic("bg_cas.c", 0x2f2, "DICE OVER!");
         }

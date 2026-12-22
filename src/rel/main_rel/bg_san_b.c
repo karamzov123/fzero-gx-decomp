@@ -163,7 +163,7 @@ s32 bg_san_handle_event_a(s32 mode, Fn1DAB5C_Obj **arg) {
         dest->unk_AF0 = obj->unk_14;
         break;
     case 4:
-        dest->flare.model = (CourseModel *)obj;
+        dest->flare.model = (struct AvModel *)obj;
         break;
     }
     return 1;
@@ -180,62 +180,49 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_z(s16);
 
 
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x8];
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    s16 unk_18;
-    s16 unk_1A;
-    s16 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-} Fn1DABB4_Obj;
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
-u32 bg_san_handle_event_b(s32 mode, Fn1DABB4_Obj *arg1) {
+u32 bg_san_handle_event_b(s32 mode, CourseObject *arg1) {
     BgBigWork *manager;
 
     manager = (BgBigWork *)lbl_1_data_2A7E0.unk_3C;
     switch (mode) {
     case 0:
-        arg1->unk_0 |= 0x02000000;
+        arg1->flags |= 0x02000000;
         break;
     case 1:
-        arg1->unk_0 |= 0x02000000;
+        arg1->flags |= 0x02000000;
         break;
     case 2:
     case 3:
-        arg1->unk_0 |= 0x02000000;
+        arg1->flags |= 0x02000000;
         break;
     case 4:
-        arg1->unk_0 |= 0x04000000;
+        arg1->flags |= 0x04000000;
         if (manager->count < 0x1e) {
             Fn1DABB4_Entry *entry = &manager->entries[manager->count];
             Fn1DABB4_Vec values = {0.0f, 1.0f, 0.0f};
             entry->unk_0 = arg1;
-            entry->unk_4 = arg1->unk_C;
-            entry->unk_8 = arg1->unk_10;
-            entry->unk_C = arg1->unk_14;
-            lbl_8006D91C(arg1->unk_1C);
-            mathutil_mtxA_rotate_y(arg1->unk_1A);
-            mathutil_mtxA_rotate_x(arg1->unk_18);
+            entry->unk_4 = arg1->pos.x;
+            entry->unk_8 = arg1->pos.y;
+            entry->unk_C = arg1->pos.z;
+            lbl_8006D91C(arg1->rot_z);
+            mathutil_mtxA_rotate_y(arg1->rot_y);
+            mathutil_mtxA_rotate_x(arg1->rot_x);
             lbl_8006E1C0(&values, (u8 *)entry + 0x10);
-            lbl_8006D7DC(&arg1->unk_C);
-            mathutil_mtxA_rotate_z(arg1->unk_1C);
-            mathutil_mtxA_rotate_y(arg1->unk_1A);
-            mathutil_mtxA_rotate_x(arg1->unk_18);
-            lbl_8006E13C(&arg1->unk_20);
+            lbl_8006D7DC(&arg1->pos);
+            mathutil_mtxA_rotate_z(arg1->rot_z);
+            mathutil_mtxA_rotate_y(arg1->rot_y);
+            mathutil_mtxA_rotate_x(arg1->rot_x);
+            lbl_8006E13C(&arg1->scale);
             lbl_8006DB74((u8 *)entry + 0x1C);
             manager->count++;
-            entry->unk_4C = MAX(arg1->unk_20, MAX(arg1->unk_24, arg1->unk_28));
+            entry->unk_4C = MAX(arg1->scale.x, MAX(arg1->scale.y, arg1->scale.z));
         }
         break;
     case 8:
-        manager->flare.object = (CourseObject *)arg1;
+        manager->flare.object = arg1;
         break;
     }
     return 1;

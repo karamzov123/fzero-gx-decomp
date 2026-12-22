@@ -364,29 +364,19 @@ void fn_1_DC764(Handler *handler) {
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_san.h"
 
-typedef struct fn_1_DCB10_Entry {
-    Vec3 position;
-    u8 pad_0c[0x14];
-    u32 flags;
-} fn_1_DCB10_Entry;
 
-typedef struct fn_1_DCB10_Container {
-    u8 pad_00[0xa4];
-    s32 count;
-    fn_1_DCB10_Entry *entries;
-} fn_1_DCB10_Container;
 
 void fn_1_DCB10(void) {
-    fn_1_DCB10_Container **global;
+    CourseFile **global;
     s32 i;
-    fn_1_DCB10_Entry *entry;
+    CourseSpawn *entry;
 
-    global = (fn_1_DCB10_Container **)&lbl_1_bss_3BE0;
+    global = &lbl_1_bss_3BE0;
     i = 0;
-    entry = (*global)->entries;
-    while (i < (*global)->count) {
+    entry = (*global)->spawns;
+    while (i < (*global)->spawn_count) {
         if (entry->flags & 2) {
-            bg_lig_spawn_spark_particle(&entry->position, 6.0f);
+            bg_lig_spawn_spark_particle(&entry->pos, 6.0f);
         }
         i++;
         entry++;

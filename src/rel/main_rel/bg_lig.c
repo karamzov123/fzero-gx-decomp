@@ -17,10 +17,10 @@
 #define SB0 (*(s16 *)(p - 0x1888))
 #define SB1 (*(s16 *)(p - 0x1886))
 
-s32 bg_lig_select_light(u32 arg0, u32 *arg1) {
+s32 bg_lig_select_light(u32 arg0, CourseObject *arg1) {
     BgLigWork *work;
     u8 *p;
-    u8 *scan;
+    CourseObject *scan;
 
     work = (BgLigWork *)lbl_1_data_2A7E0.unk_3C;
     p = (u8 *)work + 0x10000;
@@ -29,7 +29,7 @@ s32 bg_lig_select_light(u32 arg0, u32 *arg1) {
     case 0:
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x10000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)arg1;
+        work->spots.lights[work->spots.count].object = arg1;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_lig.c", 0x577, "SPOT LIGHT OVER!");
@@ -38,7 +38,7 @@ s32 bg_lig_select_light(u32 arg0, u32 *arg1) {
     case 1:
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x20000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)arg1;
+        work->spots.lights[work->spots.count].object = arg1;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_lig.c", 0x57e, "SPOT LIGHT OVER!");
@@ -48,7 +48,7 @@ s32 bg_lig_select_light(u32 arg0, u32 *arg1) {
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x10000000;
         work->spots.lights[work->spots.count].flags |= 0x08000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)arg1;
+        work->spots.lights[work->spots.count].object = arg1;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_lig.c", 0x586, "SPOT LIGHT OVER!");
@@ -58,43 +58,43 @@ s32 bg_lig_select_light(u32 arg0, u32 *arg1) {
         work->spots.lights[work->spots.count].flags |= 0x40000000;
         work->spots.lights[work->spots.count].flags |= 0x20000000;
         work->spots.lights[work->spots.count].flags |= 0x08000000;
-        work->spots.lights[work->spots.count].object = (CourseObject *)arg1;
+        work->spots.lights[work->spots.count].object = arg1;
         work->spots.count++;
         if (work->spots.count >= 32) {
             OSPanic("bg_lig.c", 0x58e, "SPOT LIGHT OVER!");
         }
         break;
     case 5:
-        *arg1 |= 0x01000000;
+        arg1->flags |= 0x01000000;
         break;
     case 6:
         if ((s32)fn_1_58C4() <= 2) {
-            *arg1 |= 0x02000000;
+            arg1->flags |= 0x02000000;
             SB0 = 0x1b;
             SB1 = 0x28;
         } else {
-            *arg1 &= ~0x02000000;
+            arg1->flags &= ~0x02000000;
         }
         break;
     case 7:
     case 8:
     case 9:
         if ((s32)fn_1_58C4() <= 2) {
-            *arg1 |= 0x02000000;
+            arg1->flags |= 0x02000000;
             SB0 = 0x18;
             SB1 = 0x18;
         } else {
-            *arg1 &= ~0x02000000;
+            arg1->flags &= ~0x02000000;
         }
         break;
     case 10:
-        scan = (u8 *)lbl_1_bss_3BE0->unk_54;
+        scan = lbl_1_bss_3BE0->objects;
         *(s32 *)(p - 0x29c) = 0;
-        while (scan != (u8 *)arg1) {
-            scan += 0x40;
+        while (scan != arg1) {
+            scan++;
             *(s32 *)(p - 0x29c) = *(s32 *)(p - 0x29c) + 1;
         }
-        *arg1 |= 0x80000000;
+        arg1->flags |= 0x80000000;
         break;
     default:
         break;

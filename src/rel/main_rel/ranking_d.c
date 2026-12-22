@@ -582,22 +582,18 @@ void fn_1_15B520(void) {
 void fn_1_15B540(void) {
 }
 
-typedef struct {
-    u32 flags;
-    u8 pad_04[0x3c];
-} fn_1_15B544_RankingEntry;
 
 // Set the high flag on each ranking entry managed by the singleton.
 void fn_1_15B544(void) {
     s16 i;
-    fn_1_15B544_RankingEntry *entry;
+    CourseObject *entry;
 
     i = 0;
-    entry = (fn_1_15B544_RankingEntry *)lbl_1_bss_3BE0->unk_54;
-    while (i < (s32)lbl_1_bss_3BE0->unk_48) {
+    entry = lbl_1_bss_3BE0->objects;
+    while (i < lbl_1_bss_3BE0->object_count) {
         entry->flags |= 0x80000000u;
         i++;
-        entry = (fn_1_15B544_RankingEntry *)((u8 *)entry + 0x40);
+        entry++;
     }
 }
 

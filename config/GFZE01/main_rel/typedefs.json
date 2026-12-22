@@ -377,5 +377,11 @@
  },
  "lbl_1_bss_6C84C": {
   "type": "EffectObject *"
+ },
+ "lbl_1_bss_3BE0": {
+  "type": "CourseFile *"
+ },
+ "lbl_1_bss_3BE4": {
+  "type": "CourseCellState *"
  }
 }

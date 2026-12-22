@@ -373,29 +373,14 @@ typedef struct DB53CGroup {
     DB53CItem items[1];
 } DB53CGroup;
 
-typedef struct DB53CEntryData {
-    u8 pad_0[0x38];
-    u32 flags;
-} DB53CEntryData;
 
 typedef struct DB53CCam {
     u8 pad_0[0xB8];
     s32 idx;
 } DB53CCam;
 
-typedef struct DB53CEntry {
-    u8 pad_0[0x8];
-    DB53CEntryData *data;
-} DB53CEntry;
 
-typedef struct DB53CTable {
-    u8 pad_0[0xC];
-    DB53CEntry *entries;
-} DB53CTable;
 
-typedef struct DB53CGlobal3BE0 {
-    DB53CTable *table;
-} DB53CGlobal3BE0;
 
 typedef struct DB53CTexHolder {
     u8 pad_0[0x24];
@@ -514,9 +499,9 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
             if (cam != NULL) {
                 s32 idx = cam->idx;
                 if (idx >= 0) {
-                    DB53CEntryData *data = ((DB53CGlobal3BE0 *)&lbl_1_bss_3BE0)->table->entries[idx].data;
+                    CourseTrackNode *data = lbl_1_bss_3BE0->segments[idx].track;
                     if (data != NULL) {
-                        flags |= data->flags;
+                        flags |= data->unk_38;
                     }
                 }
             }
@@ -738,18 +723,18 @@ int fn_1_DC1B8(void) {
 
 typedef struct {
     u8 pad_0[0x14];
-    u32 unk_14;
+    CourseObject *object;
     u8 pad_18[0x1008];
 } BgSanEntry;
 
-int fn_1_DC1C0(int arg0, int arg1) {
+int fn_1_DC1C0(int arg0, CourseObject *arg1) {
     Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
     switch (arg0) {
     case 0:
         if ((s32)obj->unk_10 < 20) {
             BgSanEntry *entry = (BgSanEntry *)obj;
             entry += obj->unk_10;
-            entry->unk_14 = arg1;
+            entry->object = arg1;
             obj->unk_10 = obj->unk_10 + 1;
         }
         break;
