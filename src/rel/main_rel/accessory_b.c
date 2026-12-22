@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/camera_view.h"
@@ -26,23 +27,6 @@ typedef struct {
 
 
 
-
-typedef struct {
-    u8 pad_0[0x104];
-    u16 angle;
-    u8 pad_106[2];
-    f32 height;
-} Car_12907C;
-
-struct Obj_t {
-    u32 unk_0;
-    u8 pad_4[0x148];
-    u8 unk_14C[4];
-    u8 pad_150[0x325];
-    s8 unk_475;
-    u8 pad_476[0x26];
-    u32 unk_49C;
-};
 
 struct E30 {
     u8 pad[0x30];
@@ -78,7 +62,7 @@ extern void *fn_1_55210(void *);
 extern s32 fn_1_6B48(u32 index);
 extern s32 fn_1_6EC0(u8);
 extern void *fn_1_86254(s32);
-extern Car_12907C *fn_1_8627C(s32);
+extern CarProgress *fn_1_8627C(s32);
 extern void fn_1_862A8(s32, struct Vec3 *);
 extern void fn_1_862D4(s32, Vec3 *);
 extern u32 fn_1_864E8(s32);
@@ -252,11 +236,11 @@ void CheckDisp(void) {
     if ((u8)fn_1_86810(id) + 1 >= count) {
         return;
     }
-    height = fn_1_8627C(target)->height;
+    height = fn_1_8627C(target)->unk_108;
     {
-        Car_12907C *car = fn_1_8627C(id);
-        dh = height - car->height;
-        tilt = car->angle;
+        CarProgress *car = fn_1_8627C(id);
+        dh = height - car->unk_108;
+        tilt = car->unk_104;
     }
     scale = 1.0f;
     if (dh > 40.0f) {
@@ -502,7 +486,7 @@ void accessory_b_draw_overhead_tags(void) {
  u8 *sub;
  s32 n;
  s32 mode = 1;
- struct Obj_t *o;
+ CarBody *o;
  f32 val;
  s32 idx;
  u8 self;
@@ -523,7 +507,7 @@ void accessory_b_draw_overhead_tags(void) {
  n=fn_1_40B20();
  if (lbl_1_bss_960 == 9) mode=lbl_1_bss_9C.unk_7;
  for(i=0;i<race.unk_9;i++) {
- o=(struct Obj_t *)fn_1_86254(i);
+ o=(CarBody *)fn_1_86254(i);
  if(o->unk_0 & 0x8000880) continue;
  sub=(u8 *)o->unk_49C;
  if(o->unk_475 != -1 && fn_1_5910() == o->unk_475) continue;
@@ -537,22 +521,22 @@ void accessory_b_draw_overhead_tags(void) {
  if(idx!=-1) {
  if(((0)[lbl_1_bss_89780]) != 0) {
  if(bg_lig_callback_a((void *)(u8)idx,o48)!=0) {
- accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)o48,(void *)0,0,self,0,val);
+ accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)o48,(void *)0,0,self,0,val);
  continue;
  }
  }
- accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
+ accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t2C[idx]].model,0,self,0,val);
  continue;
  }
  if(mode!=0) {
  u8 lvl=sub[0x115];
  if(lvl<3) {
- accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
+ accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)0,lbl_1_bss_38458->entries[t3C[lvl]].model,0,self,0,val);
  continue;
  }
  }
  if(!self) continue;
- accessory_b_draw_marker_tag((void *)o->unk_14C,(void *)&v20,(void *)0,(void *)0,0,self,0,val);
+ accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)0,(void *)0,0,self,0,val);
  }
  if(fn_1_F1D60()!=0) {
  if(lbl_1_bss_960==9 && lbl_1_bss_9C.unk_6==-2) {

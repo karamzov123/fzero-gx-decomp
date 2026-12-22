@@ -10,7 +10,7 @@
  * records, and the steps the mode installs. fn_1_3EFF0 registers the function that installs them; fn_1_3EF14 copies
  * the whole state out. It holds pointers, so a copy or view must use this type. */
 
-struct Racer;
+struct CarBody;
 typedef struct RaceState RaceState;
 typedef u32 (*GameStepFn)(void *gs);
 typedef int (*GameModeFn)(RaceState *gs);
@@ -42,7 +42,7 @@ struct RaceState {
     s32 (*unk_C4)(void);
     GameStepFn unk_C8;
     GameModeFn unk_CC;
-    void (*unk_D0)(struct RaceState *, struct Racer *);
+    void (*unk_D0)(struct RaceState *, struct CarBody *);
     GamePlayer unk_D4[30];
     u8 unk_1394[32];
     u32 unk_13B4[8];

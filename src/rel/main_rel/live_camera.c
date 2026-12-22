@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -1364,11 +1365,6 @@ typedef struct {
     s16 unk_8;
 } DA6CArg;
 
-typedef struct {
-    u8 pad_0[0x475];
-    s8 unk_475;
-} DA6CRacer;
-
 void fn_1_DA6C(DA6CArg *arg0) {
     s16 temp_r31;
     s32 var_r30;
@@ -1395,7 +1391,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     var_r30 = 1;
     if ((lbl_1_bss_9F8[0].pressed.analog >> 6) & 1) {
         var_r30 = 1;
-        ((DA6CRacer *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
+        ((CarBody *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
         arg0->unk_6++;
         n = fn_1_86624();
         if (arg0->unk_6 > n - 1) {
@@ -1405,7 +1401,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
         } else {
             var_r3 = arg0->unk_6;
         }
-        ((DA6CRacer *)fn_1_86254(var_r3))->unk_475 = 0;
+        ((CarBody *)fn_1_86254(var_r3))->unk_475 = 0;
         fn_1_6DD0(0);
         fn_1_8A0C(0);
         fn_1_56B8();
@@ -1420,7 +1416,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
 
     if ((lbl_1_bss_9F8[0].pressed.analog >> 7) & 1) {
         var_r30 = -1;
-        ((DA6CRacer *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
+        ((CarBody *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
         arg0->unk_6--;
         n = fn_1_86624();
         if (arg0->unk_6 > n - 1) {
@@ -1430,7 +1426,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
         } else {
             var_r3 = arg0->unk_6;
         }
-        ((DA6CRacer *)fn_1_86254(var_r3))->unk_475 = 0;
+        ((CarBody *)fn_1_86254(var_r3))->unk_475 = 0;
         fn_1_6DD0(0);
         fn_1_8A0C(0);
         fn_1_56B8();
@@ -1447,7 +1443,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     if ((flags & 0x800) && !(flags & 1)) {
         temp_r31 = arg0->unk_6;
         do {
-            ((DA6CRacer *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
+            ((CarBody *)fn_1_86254(arg0->unk_6))->unk_475 = -1;
             arg0->unk_6 += var_r30;
             if (arg0->unk_6 > fn_1_86624() - 1) {
                 var_r3 = 0;
@@ -1456,7 +1452,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
             } else {
                 var_r3 = arg0->unk_6;
             }
-            ((DA6CRacer *)fn_1_86254(var_r3))->unk_475 = 0;
+            ((CarBody *)fn_1_86254(var_r3))->unk_475 = 0;
             if (arg0->unk_6 >= fn_1_86624()) {
                 arg0->unk_6 = 0;
             }

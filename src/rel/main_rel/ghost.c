@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
 #include "msl/math.h"
@@ -2501,20 +2502,10 @@ void fn_1_ECF68(void) {
 
 /* game/vec3.h: inlined above */
 
-typedef struct Fn1ECF88Obj {
-    u32 unk0;
-    u8 pad4[0x4];
-    f32 unk8;
-    u8 padC[0x88];
-    Vec3 unk94;
-    u8 padA0[0x174];
-    u16 unk214;
-} Fn1ECF88Obj;
-
 void fn_1_ECF88(void) {
         u32 v0;
     u32 v1;
-    Fn1ECF88Obj *v3;
+    CarBody *v3;
     u32 v8;
     f32 v9;
     f32 v14;
@@ -2535,13 +2526,13 @@ void fn_1_ECF88(void) {
         lbl_1_bss_7B190 = 1;
     } else {
         lbl_1_bss_7EA3C = 1.0f - v1 / 1.6e+04f;
-        v3 = (Fn1ECF88Obj *)fn_1_86254(0);
-        if ((v3->unk0 & 4) != 0) {
+        v3 = (CarBody *)fn_1_86254(0);
+        if ((v3->unk_0 & 4) != 0) {
             lbl_1_bss_7EA40++;
         } else {
             lbl_1_bss_7EA40 = 0;
         }
-        if ((v3->unk0 & 8) != 0) {
+        if ((v3->unk_0 & 8) != 0) {
             lbl_1_bss_7EA38++;
         } else if (lbl_1_bss_7EA38 != 0) {
             lbl_1_bss_7EA38 = 0;
@@ -2549,7 +2540,7 @@ void fn_1_ECF88(void) {
         if ((s32)fn_1_F1588() != 0) {
             *(u8 *)lbl_1_bss_7EA30 = 1;
         } else {
-            v1 = v3->unk0;
+            v1 = v3->unk_0;
             if ((v1 & 4) != 0 && (s32)lbl_1_bss_7EA40 < 3) {
                 for (v8 = lbl_1_bss_7B180 - 14; v8 < lbl_1_bss_7B180 - 10; v8++) {
                     if ((s32)v8 > 0) {
@@ -2560,9 +2551,9 @@ void fn_1_ECF88(void) {
                 *(u8 *)lbl_1_bss_7EA30 = 1;
             } else {
                 if ((v1 & 0x800000) != 0 || (v1 & 0x10) != 0) {
-                    v9 = lbl_8006D0B4(ghost_vec_sq_len(&v3->unk94));
+                    v9 = lbl_8006D0B4(ghost_vec_sq_len(&v3->vel));
                     {
-                    f64 speed = v9 / v3->unk8;
+                    f64 speed = v9 / v3->mass;
                     if (216.0 * speed > 500.0) {
                         lbl_1_bss_7B194 = 1;
                         *(u8 *)lbl_1_bss_7EA30 = 1;
@@ -2571,7 +2562,7 @@ void fn_1_ECF88(void) {
                     }
                     }
                 }
-                if (v3->unk214 == 60) {
+                if (v3->unk_214 == 60) {
                     lbl_1_bss_7B194 = 1;
                     *(u8 *)lbl_1_bss_7EA30 = 1;
                 } else if ((s32)lbl_1_bss_7B194 != 0) {

@@ -10,6 +10,7 @@
 // (librarian).
 
 #include "types.h"
+#include "layout_check.h"
 #include "game/vec3.h"
 
 typedef struct CarModelItem {
@@ -74,13 +75,18 @@ typedef struct CarTime {
 
 /* the last two answers of a track query: cur and prev point at results[0] and results[1] and trade places */
 typedef struct TrackResult {
-    u32 unk_0;
+    s32 count;
     u32 flags;
-    u8 pad_8[0x4];
+    s32 any;
     Vec3 unk_C;
     u32 unk_18;
-    u8 pad_1C[0x40];
+    void *segments[4];      /* a track segment of any shape */
+    f32 times[4];
+    u32 masks[4];
+    s32 ids[4];
 } TrackResult;
+
+CHECK_SIZE(TrackResult, 0x5C);
 
 typedef struct TrackQuery {
     TrackResult *cur;
@@ -154,15 +160,17 @@ typedef struct CarProgress {
 
 /* one of the four corners of a body (0x5C bytes) */
 typedef struct CarCorner {
-    u32 unk_0;
-    u8 pad_4[0x4];
+    u32 unk_0;      /* 2: in contact with the ground */
+    f32 unk_4;
     Vec3 unk_8;
     Vec3 unk_14;
-    Vec3 unk_20;
-    Vec3 unk_2C;
+    Vec3 unk_20;    /* position in the world */
+    Vec3 unk_2C;    /* two normals of the track */
     Vec3 unk_38;
-    Vec3 unk_44;
-    Vec3 unk_50;
+    f32 unk_44;     /* compression and length of the suspension */
+    f32 unk_48;
+    Vec3 unk_4C;    /* its force, and the magnitude */
+    f32 unk_58;
 } CarCorner;
 
 /* one of four 0x30-byte records at CarBody+0x3B4 */
@@ -181,12 +189,14 @@ typedef struct CarBody {
     f32 mass;
     f32 unk_C;
     f32 unk_10;
-    u8 pad_14[0x8];
+    f32 unk_14;
+    f32 unk_18;
     f32 unk_1C;
     f32 unk_20;
     f32 unk_24;
     f32 unk_28;
-    u8 pad_2C[0x8];
+    f32 unk_2C;
+    f32 unk_30;
     f32 unk_34;
     f32 unk_38;
     char name[0x20];
@@ -194,10 +204,10 @@ typedef struct CarBody {
     Vec3 pos;
     Vec3 unk_88;
     Vec3 vel;
-    f32 unk_A0;
-    f32 unk_A4;
-    f32 unk_A8;
-    u8 pad_AC[0xC];
+    Vec3 unk_A0;
+    f32 unk_AC;
+    f32 unk_B0;
+    f32 unk_B4;
     f32 unk_B8;
     f32 unk_BC;
     f32 unk_C0;
@@ -212,7 +222,7 @@ typedef struct CarBody {
     f32 unk_E4;
     f32 unk_E8;
     f32 unk_EC[3][4];
-    u8 pad_11C[0x30];
+    f32 unk_11C[3][4];
     f32 mtx[3][4];
     f32 unk_17C;
     f32 unk_180;
@@ -225,22 +235,15 @@ typedef struct CarBody {
     u16 unk_194;
     u8 unk_196;
     u8 unk_197;
-    f32 unk_198;
-    f32 unk_19C;
-    f32 unk_1A0;
-    f32 unk_1A4;
-    f32 unk_1A8;
-    f32 unk_1AC;
-    f32 unk_1B0;
-    f32 unk_1B4;
-    f32 unk_1B8;
-    u32 unk_1BC;
-    u32 unk_1C0;
-    u32 unk_1C4;
+    Vec3 unk_198;
+    Vec3 unk_1A4;
+    Vec3 unk_1B0;
+    Vec3 unk_1BC;
     f32 unk_1C8;
     s32 unk_1CC;
     f32 unk_1D0;
-    u8 pad_1D4[0x18];
+    Vec3 unk_1D4;
+    Vec3 unk_1E0;
     f32 unk_1EC;
     f32 unk_1F0;
     f32 unk_1F4;
@@ -258,10 +261,14 @@ typedef struct CarBody {
     u8 unk_217;
     u32 unk_218;
     u32 unk_21C;
-    u8 pad_220[0x4];
+    f32 unk_220;
     f32 unk_224;
     f32 unk_228;
-    u8 pad_22C[0x14];
+    f32 unk_22C;
+    f32 unk_230;
+    f32 unk_234;
+    f32 unk_238;
+    f32 unk_23C;
     u8 unk_240;
     u8 unk_241;
     u8 pad_242[0x2];
@@ -270,7 +277,7 @@ typedef struct CarBody {
     s8 unk_474;
     s8 unk_475;             /* the player who drives it, -1 for the CPU */
     u8 unk_476;
-    u8 pad_477[0x1];
+    u8 unk_477;
     f32 unk_478;
     u32 unk_47C;
     u8 unk_480;
@@ -285,10 +292,10 @@ typedef struct CarBody {
     u32 unk_4A4;
     u32 unk_4A8;
     f32 unk_4AC;
-    u8 pad_4B0[0x2];
+    s16 unk_4B0;
     u8 unk_4B2;
     u8 unk_4B3;
-    u8 pad_4B4[0xC];
+    Vec3 unk_4B4;
     u8 unk_4C0;
     u8 unk_4C1;
     u8 unk_4C2;
@@ -296,20 +303,16 @@ typedef struct CarBody {
     u8 unk_4C4;
     u8 unk_4C5;
     u16 unk_4C6;
-    u8 pad_4C8[0xC];
+    Vec3 unk_4C8;
     f32 unk_4D4;
     f32 unk_4D8;
     f32 unk_4DC;
     u16 unk_4E0;
     u8 pad_4E2[0x2];
-    f32 unk_4E4;
-    f32 unk_4E8;
-    f32 unk_4EC;
-    f32 unk_4F0;
-    f32 unk_4F4;
-    f32 unk_4F8;
+    Vec3 unk_4E4;
+    Vec3 unk_4F0;
     u32 unk_4FC;
-    u8 pad_500[0xC];
+    Vec3 unk_500;
     u8 unk_50C;
     u8 unk_50D;
     u8 unk_50E;
@@ -321,13 +324,15 @@ typedef struct CarBody {
     f32 unk_520[3][4];
     f32 unk_550[3][4];
     f32 unk_580;
-    u8 pad_584[0x8];
+    f32 unk_584;
+    f32 unk_588;
     u32 unk_58C;
     u8 unk_590;
     u8 unk_591;
     u8 unk_592;
     u8 unk_593;
-    u8 pad_594[0x40];
+    f32 unk_594[3][4];
+    f32 unk_5C4[4];
     f32 unk_5D4;
     u8 unk_5D8;
     u8 unk_5D9;
@@ -339,6 +344,8 @@ typedef struct CarBody {
     u8 pad_615[0x7];
     u32 unk_61C;
 } CarBody;
+
+CHECK_SIZE(CarBody, 0x620);
 
 /* a 0x14-byte record of a machine; the first 12 bytes are copied out as a vector */
 typedef struct CarJoint {
@@ -364,7 +371,7 @@ typedef struct Car {
     u8 lod_mask;
     u8 pad_38D[0x3];
     u32 unk_390;
-    u8 *unk_394;
+    void *unk_394;  /* the driver who sits in it */
     u8 pad_398[0x8];
     CarPart *unk_3A0;
     void *unk_3A4;

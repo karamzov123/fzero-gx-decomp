@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "game/main_rel/car_types.h"
 #include "rel/main_rel/course_background.h"
 #include "game/scene_models.h"
 #include "game/pad_state.h"
@@ -69,31 +70,6 @@ struct fn_1_E252C_lbl_801A63C0 {
 
 
 typedef struct E8938State { u8 pad0[0x90]; s32 *current; } E8938State;
-
-typedef struct Sig_fn_1_24F10_Fn_1_24F10 {
-int flags;
-unsigned char pad04[0x2c];
-f32 field30;
-unsigned char pad34[0x150];
-f32 field184;
-unsigned char pad188[0x34];
-Vec3 field1bc;
-unsigned char pad1c8[0x4c];
-u16 field214;
-unsigned char pad216[0x0e];
-f32 field224;
-unsigned char pad228[0x24d];
-u8 field475;
-unsigned char pad476[0x26];
-E8938State *field49c;
-unsigned char pad4a0[0xc];
-f32 field4ac;
-unsigned char pad4b0[0xe3];
-u8 field593;
-unsigned char pad594[0x46];
-u16 field5da;
-} Sig_fn_1_24F10_Fn_1_24F10;
-
 
 typedef struct { u8 r; u8 g; u8 b; u8 a; } E7F88Color;
 
@@ -4702,8 +4678,8 @@ s32 fn_1_E8938(u32 arg0, u32 arg1) {
 PhysTables *p_lbl_1_bss_7AE88;
 s32 v0;
 s32 v1;
-Sig_fn_1_24F10_Fn_1_24F10 *v2;
-Sig_fn_1_24F10_Fn_1_24F10 *t0;
+CarBody *v2;
+CarBody *t0;
 E8938Mtx matrix;
 char name[32];
 Vec3 delta;
@@ -4732,7 +4708,7 @@ f32 depth;
 f32 f;
 p_lbl_1_bss_7AE88=(PhysTables *)&lbl_1_bss_7AE88;
 
-t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(lbl_1_bss_8B3A0.port));
+t0=((CarBody *)fn_1_86254(lbl_1_bss_8B3A0.port));
 v0=0;
 v1=0;
 v2=t0;
@@ -4748,7 +4724,7 @@ fn_80072558();
 f=0.0f;
 fn_1_5621C(f,f,f,f);
 for (sector=2;sector<=34;sector++) {
-if (*v2->field49c->current+3 < sector || *v2->field49c->current-2 > sector) continue;
+if (*v2->unk_49C->unk_90+3 < sector || *v2->unk_49C->unk_90-2 > sector) continue;
 sprintf(name,"BIGROCK%02d",sector);
 if (sector==11) sprintf(name,"BIGROCK011");
 entry=E8938_find(name);
@@ -4770,7 +4746,7 @@ visible=0; near=0; middle=0;
 p=E8938_get_impl(p_lbl_1_bss_7AE88,i,k) ;
 lbl_8006DFE8(&p->matrix);
 if(test_scaled_sphere_in_frustum(&p->render->center,p->render->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
-difference=p->sector-*v2->field49c->current;
+difference=p->sector-*v2->unk_49C->unk_90;
 distance=difference < 0 ? -difference : difference;
 if(distance<2) near=1;
 else if(distance<4) middle=1;
@@ -4783,14 +4759,14 @@ else if(middle==1) mode=6;
 base=(Vec3){0.0f, 0.0f, 1.0f};
 size=p->sx*p->scale;
 depth=2.0f*size;
-fn_1_681C(v2->field475, (u32 *)(void *)(&delta));
+fn_1_681C((u8)v2->unk_475, (u32 *)(void *)(&delta));
 psvec_sub(&p->pos,&delta,&delta);
 delta.y=0.0f;
 mathutil_mtxA_rotate_x(0x4000);
 f=E8938_lensq(&delta);
 if((2.0f+size)*(2.0f+size)>=f) {
 if(((struct { u8 pad_0[0xa4]; s16 unk_a4; } *)game_camera_get())->unk_a4==0) continue;
-fn_80008BA8(&facing,&v2->field1bc,12);
+fn_80008BA8(&facing,&v2->unk_1BC,12);
 fn_8006E978( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
 fn_8006F6A8( (BgForMatrixAngles *)(void *)(&angles));

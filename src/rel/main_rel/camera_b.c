@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/camera_view.h"
@@ -47,12 +48,6 @@ s16 unk_78;
 u8 pad_7A[0x2A];
 s16 unk_A4;
 } camera_update_transition_Camera;
-
-typedef struct CameraTarget {
-    u8 pad_000[0x394];
-    void *data;
-} CameraTarget;
-
 
 typedef struct {
     f32 x, y, z;
@@ -314,11 +309,11 @@ typedef struct fn_1_8B10_CameraEntry {
 
 
 void camera_get_view_preset(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
-    CameraTarget *target;
+    Car *target;
     CameraData *data;
 
-    target = ((CameraTarget *)fn_1_868C0(camera->kind));
-    if (camera->index == 0 && target != 0 && (data = target->data) != 0) {
+    target = ((Car *)fn_1_868C0(camera->kind));
+    if (camera->index == 0 && target != 0 && (data = target->unk_394) != 0) {
         output->x0 = 0.3f + data->x;
         output->y0 = data->y;
         output->flags0 = 0;

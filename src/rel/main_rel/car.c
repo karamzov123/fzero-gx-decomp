@@ -2961,7 +2961,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
             lbl_8006E0A4(&pos);
             if (car->body != NULL) {
                 lim = 30.0f;
-                lim = clamp_rotation(-lim * car->body->unk_A4 / 256.0f, -lim, lim);
+                lim = clamp_rotation(-lim * car->body->unk_A0.y / 256.0f, -lim, lim);
                 mathutil_mtxA_rotate_y(182.04444885253906f * lim);
             }
         } else if (flags & 0x40000000) {
@@ -6378,11 +6378,11 @@ u32 fn_1_862A8(u32 arg0, struct fn_1_862A8_Arg1 *arg1) {
     u32 v1;
     u32 v2;
     v0 = &lbl_1_bss_6D838[arg0];
-    v1 = v0->unk_1BC;
-    v2 = v0->unk_1C0;
+    v1 = *(u32 *)&v0->unk_1BC.x;
+    v2 = *(u32 *)&v0->unk_1BC.y;
     arg1->unk_0 = v1;
     arg1->unk_4 = v2;
-    arg1->unk_8 = v0->unk_1C4;
+    arg1->unk_8 = *(u32 *)&v0->unk_1BC.z;
     return v1;
 }
 /* fzgx:end fn_1_862A8 */
@@ -7204,7 +7204,7 @@ void fn_1_879B0(Car *object) {
     lbl_8006D7DC((void *)value1);
 
     if (object->body != 0) {
-        mathutil_mtxA_rotate_y(182.04445f * CLAMP(-30.0f * object->body->unk_A4 / 256.0f, -30.0f, 30.0f));
+        mathutil_mtxA_rotate_y(182.04445f * CLAMP(-30.0f * object->body->unk_A0.y / 256.0f, -30.0f, 30.0f));
     }
 
     lbl_8006DB74((void *)object->parts);

@@ -90,6 +90,9 @@ class Merger:
             if off == 0 and size >= sz: return p, ty, d
             if size == el and off % el == 0 and len(d) == 1: return p + f'[{off // el}]', ty, []
             if size == el and off % el == 0: return p + f'[{off // el // d[1]}][{off // el % d[1]}]', ty, []
+            if base(ty) in self.OL.structs and '*' not in ty and len(d) == 1:
+                r = self.member(base(ty), off % el, size)
+                return r and (p + f'[{off // el}].' + r[0], r[1], r[2])
             return None
         if base(ty) in self.OL.structs and '*' not in ty:
             r = self.member(base(ty), off, size)
@@ -112,7 +115,7 @@ class Merger:
         while d and t[j:j + 1] == '[':
             x, j2 = bracket(t, j); step = size // d[0]
             if re.fullmatch(r'\s*(0x[0-9A-Fa-f]+|\d+)[uU]?\s*', x): off += int(x.strip().rstrip('uU'), 0) * step
-            else: var += f'[{x}]'
+            else: var += f'[{self.sub(x)}]'
             size = step; d.pop(0); j = j2
         if var:
             g = next((x for x in flat(self.OL, ct) if x[0] == o and x[4]), None)
@@ -164,23 +167,28 @@ class Merger:
         pats = [r'(?<![\w.>])(' + '|'.join(map(re.escape, vs)) + r')\s*->\s*'] if vs else []
         if val: pats.append(r'(?<![\w.>])(' + '|'.join(map(re.escape, val)) + r')\.')
         pats.append(r'\(\((?:struct )?(' + self.VN + r') \*\)')
-        R = re.compile('|'.join('(?:' + p + ')' for p in pats)); out = []; pos = i = 0
-        while True:
-            m = R.search(t, i)
-            if not m: break
-            e = m.end()
-            if m[0].startswith('(('):
-                vt = m.groups()[-1]; n = 1
-                while n: n += {'(': 1, ')': -1}.get(t[e], 0); e += 1
-                k = re.compile(r'\s*->\s*').match(t, e)
-                if not k: i = m.end(); continue
-                pre = f'(({self.M[vt]} *){t[m.end():e - 1]})->'; e = k.end()
-            elif m[0].endswith('.'): v = m[0][:-1]; vt = val[v]; pre = m[0]
-            else: v = m[1]; vt = vs[v]; pre = v + '->'
-            q = self.walk(t, e, pre, vt, self.M[vt], line(m.start()))
-            if not q: i = m.end(); continue
-            out += [t[pos:m.start()], q[0]]; pos = i = q[1]
-        t = ''.join(out) + t[pos:]
+        R = re.compile('|'.join('(?:' + p + ')' for p in pats)); at_line = [0]
+
+        def sub(t, top=False):
+            out = []; pos = i = 0
+            while True:
+                m = R.search(t, i)
+                if not m: break
+                if top: at_line[0] = line(m.start())
+                e = m.end()
+                if m[0].startswith('(('):
+                    vt = m.groups()[-1]; n = 1
+                    while n: n += {'(': 1, ')': -1}.get(t[e], 0); e += 1
+                    k = re.compile(r'\s*->\s*').match(t, e)
+                    if not k: i = m.end(); continue
+                    pre = f'(({self.M[vt]} *){t[m.end():e - 1]})->'; e = k.end()
+                elif m[0].endswith('.'): v = m[0][:-1]; vt = val[v]; pre = m[0]
+                else: v = m[1]; vt = vs[v]; pre = v + '->'
+                q = self.walk(t, e, pre, vt, self.M[vt], at_line[0])
+                if not q: i = m.end(); continue
+                out += [t[pos:m.start()], q[0]]; pos = i = q[1]
+            return ''.join(out) + t[pos:]
+        self.sub = sub; t = sub(t, True)
         for v, o in hs.items(): t = re.sub(r'\b(?:[us]32 |uintptr_t |void ?\* ?)' + v + r'\b(?=\s*[,;)])', f'{o} *{v}', t, count=1)
         for v, o in [*hs.items(), *((v, self.M[x]) for v, x in vs.items())]:   # casts to what the variable now is
             alias = '|'.join([x for x in self.M if self.M[x] == o] + [o])

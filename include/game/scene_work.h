@@ -33,7 +33,7 @@ typedef struct OrdTblNode {
 } OrdTblNode;
 
 /* coli.c, coli_b.c */
-struct fn_1_1C0D0_Ctx;
+struct TrackQuery;
 
 typedef struct ColiContact {
     s32 unk_0;
@@ -88,7 +88,7 @@ typedef struct ColiState {
     s32 num_contacts;
     ColiProbe probes[4];
     ColiVolume volumes[4];
-    struct fn_1_1C0D0_Ctx *ctx;
+    struct TrackQuery *ctx;
 } ColiState;
 
 typedef struct SceneWork {
