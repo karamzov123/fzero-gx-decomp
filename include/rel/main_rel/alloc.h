@@ -31,11 +31,7 @@ extern u32 lbl_1_bss_F58;
 extern u32 lbl_1_bss_7AC40;
 
 // lbl_1_bss_7AC20: .bss size 0x20, 2 refs from alloc.c
-typedef struct {
-    u32 unk_0;  // 0 loads, 2 stores
-    u8 pad_4[0x1C];
-} Obj_1_bss_7AC20;
-extern Obj_1_bss_7AC20 lbl_1_bss_7AC20;
+extern u32 lbl_1_bss_7AC20[8];
 
 // live_camera: .bss size 0x4, 2 refs from alloc.c
 typedef struct {

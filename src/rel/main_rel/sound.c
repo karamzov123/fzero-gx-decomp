@@ -293,17 +293,7 @@ extern long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line);
 extern void OSLink(void *, void *);
 extern void OSLinkFixed(void *, void *);
 
-typedef struct {
-    u8 flags;
-    u8 id;
-    u8 unk_2;
-    u8 vol;
-    s8 unk_4;
-    u8 pad_5[5];
-    u8 unk_A;
-    u8 pad_B[5];
-    f32 pitch;
-} SndRow;
+#include "game/sound_slot.h"
 
 
 
@@ -1479,7 +1469,7 @@ u8 lbl_1_bss_6F1D8;
 u32 lbl_1_bss_6F1DC;
 u8 lbl_1_bss_6F1E0;
 u8 lbl_1_bss_6F1E1;
-SndRow lbl_1_bss_6F1E4[4];
+SoundSlot lbl_1_bss_6F1E4[4];
 u8 lbl_1_bss_6F234[4];
 u8 lbl_1_bss_6F238;
 u8 lbl_1_bss_6F239;
@@ -1856,7 +1846,7 @@ void sound_scene_begin(void) {
 }
 
 void fn_1_A0978(void) {
-    SndRow *slot;
+    SoundSlot *slot;
     s32 i;
     s32 id;
     u32 flags;
@@ -2923,7 +2913,7 @@ tail:
 
 
 void fn_1_A31E4(void) {
-    SndRow *tbl;
+    SoundSlot *tbl;
     s32 n;
     s32 count = 0;
     u8 count2;

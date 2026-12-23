@@ -529,12 +529,7 @@ typedef struct {
     u32 mask;
 } fn_10_B2C8_Cell;
 
-/* fn_10_B2C8 */
-typedef struct {
-    u8 pad_0[0x12];
-    s8 unk_12;
-    u8 pad_13;
-} fn_10_B2C8_Slot;
+#include "rel/sel/slot_kind.h"
 
 
 /* fn_10_C210 */
@@ -921,7 +916,7 @@ s16 lbl_10_bss_55608;
 extern void fn_1_130EE8(void *, void *);
 extern s32 fn_1_1310E0(void);
 extern void fn_1_131084(void *, s32);
-fn_10_B2C8_Slot lbl_10_bss_5560C[4];
+SelSlotKind lbl_10_bss_5560C[4];
 extern int fn_1_1317B4(void);
 extern int fn_1_B7C5C(void);
 extern void fn_1_131004(void);
@@ -5726,7 +5721,7 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
     s16 who;
     s16 custom;
     GamePad *pad;
-    fn_10_B2C8_Slot *kind;
+    SelSlotKind *kind;
     RaceSelectRecord *rec;
     s16 *slot;
     s64 used;
@@ -5766,7 +5761,7 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
                 }
                 return -1;
             }
-            if ((lbl_1_bss_8B3A0.flags & 0x40000000) && (lbl_1_bss_8B3A0.flags & 0x1000) && kind->unk_12 == 4) {
+            if ((lbl_1_bss_8B3A0.flags & 0x40000000) && (lbl_1_bss_8B3A0.flags & 0x1000) && kind->kind == 4) {
                 fn_1_12E0B8(i, machine, &lbl_10_bss_51B7C[i], lbl_10_bss_52EFC[i], 1,
                             lbl_1_data_407BC, 4);
             }

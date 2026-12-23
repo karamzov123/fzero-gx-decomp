@@ -139,37 +139,7 @@ extern GamePad lbl_1_bss_D58;
 // lbl_1_data_4068: .data size 0x1, 3 refs from camera.c (own data block)
 extern u16 lbl_1_data_4068;
 
-// lbl_1_bss_6F1E4: .bss size 0x55, 2 refs from camera.c
-typedef struct {
-    u8 unk_0;  // 12 loads, 11 stores
-    u8 unk_1;  // 9 loads, 3 stores
-    u8 unk_2;  // 0 loads, 1 stores
-    u8 pad_3[0x1];
-    u8 unk_4;  // 0 loads, 1 stores
-    u8 unk_5;  // 0 loads, 1 stores
-    u8 unk_6;  // 2 loads, 6 stores
-    u8 pad_7[0x1];
-    u16 unk_8;  // 3 loads, 5 stores
-    u8 unk_A;  // 0 loads, 1 stores
-    u8 pad_B[0x1];
-    f32 unk_C;  // 0 loads, 1 stores
-    f32 unk_10;  // 1 loads, 1 stores
-    u8 pad_14[0x1];
-    u8 unk_15;  // 1 loads, 0 stores
-    u8 pad_16[0x13];
-    u8 unk_29;  // 1 loads, 0 stores
-    u8 pad_2A[0x13];
-    u8 unk_3D;  // 1 loads, 0 stores
-    u8 pad_3E[0x17];
-} Obj_1_bss_6F1E4;
-extern Obj_1_bss_6F1E4 lbl_1_bss_6F1E4;
-
-// lbl_1_bss_6F524: .bss size 0x78, 2 refs from camera.c
-typedef struct {
-    f32 unk_0;  // 0 loads, 1 stores
-    u8 pad_4[0x74];
-} Obj_1_bss_6F524;
-extern Obj_1_bss_6F524 lbl_1_bss_6F524;
+#include "game/sound_slot.h"
 
 // camera_flag_0: .bss size 0x1, 2 refs from camera.c
 extern u8 camera_flag_0;

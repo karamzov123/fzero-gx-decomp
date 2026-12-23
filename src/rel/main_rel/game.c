@@ -735,22 +735,7 @@ extern void fn_80074D18(u32);
 extern s32 ghost_test_record_flag0(s32 arg);
 extern u8 lbl_1_bss_17AC;
 #include "game/sound_streams.h"
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 pad_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 pad_7;
-    u16 unk_8;
-    u8 unk_A;
-    u8 pad_B;
-    f32 unk_C;
-    f32 unk_10;
-} SoundSlot;
-extern SoundSlot lbl_1_bss_6F1E4[4];
+#include "game/sound_slot.h"
 extern u32 lbl_1_bss_6F23C;
 extern u8 lbl_1_bss_6F316;
 extern u8 lbl_1_bss_6F317;

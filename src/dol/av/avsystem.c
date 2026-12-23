@@ -118,7 +118,7 @@ void fn_80070158(s32 useLC) {
     lbl_801A6D00 = (MathutilData *)LCAlloc(sizeof(MathutilData));
     lbl_801A6D30 = (AvDisplay *)LCAlloc(sizeof(AvDisplay));
     lbl_801A6CEC = (((lbl_801A6CEC - 1) >> 5) + 1) << 5;
-    lbl_801A6D38 = LCAlloc(0xCA0);
+    lbl_801A6D38 = (struct GXStateCache *)LCAlloc(0xCA0);
     lbl_801A6CEC = (lbl_801A6CEC + 0x3FF) & ~0x3FF;
     for (i = 0; i < 16; i++) {
         u8 value;

@@ -17,14 +17,7 @@ typedef struct {
     char *name;
 } PrintEntry;
 
-typedef struct {
-    u8 pad_0[4];
-    u8 unk_4;
-    u8 unk_5;
-    u8 pad_6[0x32];
-} FontEntry;
-
-extern FontEntry lbl_1_data_1AEA8[];
+#include "game/font_info.h"
 extern void fn_1_49514(GXColor value);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
@@ -222,12 +215,12 @@ int debug_print_puts(const char *str) {
     lbl_1_bss_71658++;
     lbl_1_bss_6F648.name = end;
     if ((p->unk_2 >> 1) & 1) {
-        scale_x = lbl_1_data_1AEA8[lbl_1_data_35990[lbl_1_bss_6F648.unk_0]].unk_4;
+        scale_x = lbl_1_data_1AEA8[lbl_1_data_35990[lbl_1_bss_6F648.unk_0]].width;
     } else {
         scale_x = 1;
     }
     if ((p->unk_2 >> 1) & 1) {
-        scale_y = lbl_1_data_1AEA8[lbl_1_data_35990[lbl_1_bss_6F648.unk_0]].unk_5;
+        scale_y = lbl_1_data_1AEA8[lbl_1_data_35990[lbl_1_bss_6F648.unk_0]].height;
     } else {
         scale_y = 1;
     }

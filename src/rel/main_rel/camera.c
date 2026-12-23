@@ -59,7 +59,7 @@ extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 extern u8 lbl_1_bss_6EAC6;
-extern u8 lbl_1_bss_6F244[128];
+extern u8 lbl_1_bss_6F244;
 #ifdef __MWERKS__
 extern s32 fn_1_3F864(void);
 #else
@@ -1547,7 +1547,7 @@ void fn_1_715C(u8 index, s16 value) {
         } else if (game_camera_entries[index].unk_A4 == 0 &&
                    lbl_1_bss_F78 != 0) {
             fn_1_A2DF4(index, 0xa5000000U,
-                       (&lbl_1_bss_6F1E4.unk_8)[index * 10]);
+                       lbl_1_bss_6F1E4[index].unk_8);
             lbl_1_bss_F78 = 0;
         }
     }
@@ -1578,7 +1578,7 @@ void fn_1_727C(void) {
     index = fn_1_86624();
     camera_index = lbl_1_bss_F68->unk_4A;
     if (!(lbl_1_bss_F68 != 0 && index != 0 && (lbl_1_bss_6EAB4 & 0x20) == 0
-        && fn_1_3F864() != 0 && fn_1_4C10() == 0 && lbl_1_bss_6F244[0] != 0
+        && fn_1_3F864() != 0 && fn_1_4C10() == 0 && lbl_1_bss_6F244 != 0
         && lbl_1_bss_6EAC6 != 0)) {
         return;
     } else {
@@ -1605,21 +1605,6 @@ f32 lbl_1_data_35C8[8] = { 1.0f, 1.0f, 0.8f, 0.7f, 0.4f, 0.3f, 0.2f, 0.1f };
 
 
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 pad_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 pad_7;
-    u16 unk_8;
-    u8 unk_A;
-    u8 pad_B;
-    f32 unk_C;
-    f32 unk_10;
-} SoundSlot;
 
 extern void fn_1_862D4(s32, Vec *);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
@@ -1705,7 +1690,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
 
     id = camera_get_mode();
     for (kk = 0; kk < 4; kk++) {
-        prev[kk] = ((SoundSlot *)&lbl_1_bss_6F1E4)[kk].unk_1;
+        prev[kk] = lbl_1_bss_6F1E4[kk].id;
     }
     numCams = fn_1_58C4();
     me = lbl_1_bss_F68->unk_4A;
@@ -1716,7 +1701,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
     for (i = 0; i < count; i++) {
         lbl_1_bss_6F59C[i] = i;
         fn_1_862D4(i, &p);
-        ((f32 *)&lbl_1_bss_6F524)[i] = dist_sq(&p, pos);
+        lbl_1_bss_6F524[i] = dist_sq(&p, pos);
     }
     qsort(lbl_1_bss_6F59C, count, 1, (int (*)(const void *, const void *))camera_compare_values);
 
@@ -1784,30 +1769,30 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
             speed *= 16.9333324f;
             vol = __OSf32tou8(CLAMP(speed, 1.0f, 127.0f));
 
-            if (lbl_1_bss_6F59C[j] != ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_1) {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_1 = lbl_1_bss_6F59C[j];
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 |= 3;
+            if (lbl_1_bss_6F59C[j] != lbl_1_bss_6F1E4[me].id) {
+                lbl_1_bss_6F1E4[me].id = lbl_1_bss_6F59C[j];
+                lbl_1_bss_6F1E4[me].flags |= 3;
             } else {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 &= ~1;
+                lbl_1_bss_6F1E4[me].flags &= ~1;
             }
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_C = ((f32 *)&lbl_1_bss_6F524)[lbl_1_bss_6F59C[j]];
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_2 = fade;
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_4 = pan;
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_5 = span;
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_A = level;
-            if (((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 & 2) {
-                u8 now = ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_6;
+            lbl_1_bss_6F1E4[me].unk_C = lbl_1_bss_6F524[lbl_1_bss_6F59C[j]];
+            lbl_1_bss_6F1E4[me].unk_2 = fade;
+            lbl_1_bss_6F1E4[me].unk_4 = pan;
+            lbl_1_bss_6F1E4[me].unk_5 = span;
+            lbl_1_bss_6F1E4[me].unk_A = level;
+            if (lbl_1_bss_6F1E4[me].flags & 2) {
+                u8 now = lbl_1_bss_6F1E4[me].unk_6;
                 u8 d = now - vol;
                 if (PPC_ABS(d) > 4) {
                     if (d > 0) {
-                        ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_6 = now + 4;
+                        lbl_1_bss_6F1E4[me].unk_6 = now + 4;
                     } else {
-                        ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_6 = now - 4;
+                        lbl_1_bss_6F1E4[me].unk_6 = now - 4;
                     }
                 }
             } else {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 &= ~2;
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_6 = vol;
+                lbl_1_bss_6F1E4[me].flags &= ~2;
+                lbl_1_bss_6F1E4[me].unk_6 = vol;
             }
 
             fn_1_A47F4(me, vol, me, &echoA, &echoB);
@@ -1831,15 +1816,15 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     fn_1_A2DF4(me, 0xa6000000, vol);
                 }
                 for (k = 0; k < numCams; k++) {
-                    if (((SoundSlot *)&lbl_1_bss_6F1E4)[k].unk_1 != 0xff && !(fn_1_864E8(((SoundSlot *)&lbl_1_bss_6F1E4)[k].unk_1) & 0x80) &&
-                        ((fn_1_86514(((SoundSlot *)&lbl_1_bss_6F1E4)[k].unk_1) >> 29) & 1)) {
+                    if (lbl_1_bss_6F1E4[k].id != 0xff && !(fn_1_864E8(lbl_1_bss_6F1E4[k].id) & 0x80) &&
+                        ((fn_1_86514(lbl_1_bss_6F1E4[k].id) >> 29) & 1)) {
                         slotA = k;
                         break;
                     }
                 }
                 for (k = 0; k < numCams; k++) {
-                    if (((SoundSlot *)&lbl_1_bss_6F1E4)[k].unk_1 != 0xff && !(fn_1_864E8(((SoundSlot *)&lbl_1_bss_6F1E4)[k].unk_1) & 0x80) &&
-                        ((fn_1_86514(((SoundSlot *)&lbl_1_bss_6F1E4)[k].unk_1) >> 25) & 1)) {
+                    if (lbl_1_bss_6F1E4[k].id != 0xff && !(fn_1_864E8(lbl_1_bss_6F1E4[k].id) & 0x80) &&
+                        ((fn_1_86514(lbl_1_bss_6F1E4[k].id) >> 25) & 1)) {
                         slotB = k;
                         break;
                     }
@@ -1869,11 +1854,11 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     }
                 }
                 if (((fn_1_86514(id) >> 26) & 1) && fn_1_8652C(id) > 850.0f &&
-                    !(((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 & 4)) {
+                    !(lbl_1_bss_6F1E4[me].flags & 4)) {
                     sound_se_play(0xa90a0700);
-                    ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 |= 4;
+                    lbl_1_bss_6F1E4[me].flags |= 4;
                 } else {
-                    ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_0 &= ~4;
+                    lbl_1_bss_6F1E4[me].flags &= ~4;
                 }
                 switch (lbl_1_bss_F68->unk_48) {
                 case 9:
@@ -1962,41 +1947,41 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         speed *= 16.9333324f;
         vol = __OSf32tou8(CLAMP(speed, 1.0f, 127.0f));
 
-        if (lbl_1_bss_6F59C[n] != ((SoundSlot *)&lbl_1_bss_6F1E4)[me].unk_1) {
+        if (lbl_1_bss_6F59C[n] != lbl_1_bss_6F1E4[me].id) {
             found = 0;
             for (kk = 0; kk < 4; kk++) {
                 if (prev[kk] == lbl_1_bss_6F59C[n]) {
                     found = 1;
                 }
             }
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_1 = lbl_1_bss_6F59C[n];
+            lbl_1_bss_6F1E4[first].id = lbl_1_bss_6F59C[n];
             if (!found) {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 |= 3;
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8 = lbl_801A66C8 % 3 + 1;
-                fn_1_A2DF4(first, 0xa5000000, ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_8);
+                lbl_1_bss_6F1E4[first].flags |= 3;
+                lbl_1_bss_6F1E4[first].unk_8 = lbl_801A66C8 % 3 + 1;
+                fn_1_A2DF4(first, 0xa5000000, lbl_1_bss_6F1E4[first].unk_8);
             } else {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~1;
+                lbl_1_bss_6F1E4[first].flags &= ~1;
             }
         }
-        ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_C = ((f32 *)&lbl_1_bss_6F524)[lbl_1_bss_6F59C[n]];
-        ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_2 = fade;
-        ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_4 = pan;
-        ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_5 = span;
-        ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_A = gain;
-        if (((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 & 2) {
-            u8 now = ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_6;
+        lbl_1_bss_6F1E4[first].unk_C = lbl_1_bss_6F524[lbl_1_bss_6F59C[n]];
+        lbl_1_bss_6F1E4[first].unk_2 = fade;
+        lbl_1_bss_6F1E4[first].unk_4 = pan;
+        lbl_1_bss_6F1E4[first].unk_5 = span;
+        lbl_1_bss_6F1E4[first].unk_A = gain;
+        if (lbl_1_bss_6F1E4[first].flags & 2) {
+            u8 now = lbl_1_bss_6F1E4[first].unk_6;
             u8 d = now - vol;
             if (PPC_ABS(d) > 4) {
                 if (d > 0) {
-                    ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_6 = now + 4;
+                    lbl_1_bss_6F1E4[first].unk_6 = now + 4;
                 } else {
-                    ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_6 = now - 4;
+                    lbl_1_bss_6F1E4[first].unk_6 = now - 4;
                 }
             } else {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~2;
+                lbl_1_bss_6F1E4[first].flags &= ~2;
             }
         } else {
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_6 = vol;
+            lbl_1_bss_6F1E4[first].unk_6 = vol;
         }
 
         fn_1_A47F4(first, vol, me, &echoA, &echoB);
@@ -2019,16 +2004,16 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                 fn_1_A2DF4(first, 0xa6000000, vol);
             }
             if (((fn_1_86514(lbl_1_bss_6F59C[n]) >> 26) & 1) && fn_1_8652C(lbl_1_bss_6F59C[n]) > 850.0f &&
-                !(((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 & 4)) {
+                !(lbl_1_bss_6F1E4[first].flags & 4)) {
                 sound_se_play(0xa90a0700);
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 |= 4;
+                lbl_1_bss_6F1E4[first].flags |= 4;
             } else {
-                ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_0 &= ~4;
+                lbl_1_bss_6F1E4[first].flags &= ~4;
             }
-        } else if (((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_1 != 0xff) {
+        } else if (lbl_1_bss_6F1E4[first].id != 0xff) {
             fn_1_A2DF4(first, 0xa6000000, 0);
             fn_1_A2DF4(first, 0xa5100000, 0);
-            ((SoundSlot *)&lbl_1_bss_6F1E4)[first].unk_1 = 0xff;
+            lbl_1_bss_6F1E4[first].id = 0xff;
         }
         lbl_1_bss_6F2C8[first] = flags;
         done++;
@@ -2040,7 +2025,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
 
 
 s32 camera_compare_values(const u8 *lhs_index, const u8 *rhs_index) {
-    f32 *camera_values = &lbl_1_bss_6F524.unk_0;
+    f32 *camera_values = lbl_1_bss_6F524;
     f32 lhs_value = camera_values[*lhs_index];
     f32 rhs_value = camera_values[*rhs_index];
 

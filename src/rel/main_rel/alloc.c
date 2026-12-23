@@ -426,17 +426,17 @@ void fn_1_4FFC(void) {
 // Initialize the allocation state and report whether initialization succeeded.
 s32 fn_1_509C(void) {
     lbl_1_bss_7AC40 = lbl_1_bss_F58;
-    if (memcmp(&lbl_1_bss_7AC20, &lbl_1_bss_7AC40, 4) == 0) {
+    if (memcmp(lbl_1_bss_7AC20, &lbl_1_bss_7AC40, 4) == 0) {
         return 0;
     }
 
-    lbl_1_bss_7AC20.unk_0 = lbl_1_bss_7AC40;
+    lbl_1_bss_7AC20[0] = lbl_1_bss_7AC40;
     return 1;
 }
 
 void fn_1_5104(void) {
     lbl_1_bss_F58 = lbl_1_bss_7AC40;
-    lbl_1_bss_7AC20.unk_0 = lbl_1_bss_7AC40;
+    lbl_1_bss_7AC20[0] = lbl_1_bss_7AC40;
 }
 
 GXColor lbl_1_data_2CD8 = { 0x00U, 0x00U, 0x00U, 0xFFU };

@@ -10,6 +10,7 @@
 #ifndef __MWERKS__
 #include "dolphin/gx.h" /* GXWGFifo, for the C forms of the asm kernels */
 #endif
+#include "dolphin/gx/GXPriv.h"
 #include "game/vec3.h"
 #include "dol/av_material.h"
 #include "dol/av_model_archive.h"
@@ -108,7 +109,6 @@ extern void fn_80075908(AvMaterial *material, AvTexture *textures);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 
-extern u32 *const gx; /* the GX library context */
 
 void fn_80077848(void);
 #ifdef __MWERKS__
@@ -1004,8 +1004,8 @@ void fn_80078D60(AvCullMode mode) {
 
     if (lbl_801A6D9C != mode) {
         lbl_801A6D9C = mode;
-        genMode = (gx[0x204 / 4] & 0xFFFF3FFF) | (mode << 14);
-        gx[0x204 / 4] = genMode;
+        genMode = (gx->genMode & 0xFFFF3FFF) | (mode << 14);
+        gx->genMode = genMode;
         func_8008D6BC(genMode);
     }
 }

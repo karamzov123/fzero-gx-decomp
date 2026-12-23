@@ -76,12 +76,7 @@ extern u32 lbl_10_data_0;
 
 extern u8 lbl_10_bss_55CE0;
 // lbl_10_bss_5560C: .bss size 0x50, 6 refs from sel.c
-typedef struct {
-    u8 pad_0[0x12];
-    s8 kind;
-    u8 pad_13[0x1];
-} SelSlotKind;
-extern SelSlotKind lbl_10_bss_5560C[4];
+#include "rel/sel/slot_kind.h"
 
 // lbl_10_bss_18: .bss size 0x2, 5 refs from sel.c
 extern s16 lbl_10_bss_18;

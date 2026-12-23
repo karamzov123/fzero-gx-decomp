@@ -51,9 +51,6 @@ typedef struct Obj69BCC {
 } Obj69BCC;
 
 
-struct fn_1_6AF70_lbl_1_bss_6F3A4 {
-    f32 unk_0[30];
-};
 
 
 #include "game/game_main.h"
@@ -128,7 +125,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void fn_8006E2B0(void *, void *);
 extern void fn_8006F1F0(void *arg0, void *arg1, void *arg2);
 extern u32 lbl_801A63C0;
-extern struct fn_1_6AF70_lbl_1_bss_6F3A4 lbl_1_bss_6F3A4;
+#include "game/sound_slot.h"
 extern s16 fn_1_72318();
 extern void fn_1_71D0C();
 extern void fn_1_71024(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
@@ -1146,7 +1143,7 @@ void fn_1_6AF70(EffectObject *arg0, Vec3 *normal) {
             rest = rest - 2.0f;
         }
     }
-    lbl_1_bss_6F3A4.unk_0[body->index] = 0.5f * total;
+    lbl_1_bss_6F3A4[body->index] = 0.5f * total;
 }
 #undef CLAMP
 /* a power of at most 0.9 */

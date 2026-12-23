@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_SEL_STATIC_DISP_H
 
 #include "types.h"
+#include "game/main_rel/car_progress.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/rank_entries.h"
@@ -98,22 +99,7 @@ extern u16 lbl_1_data_4247C;
 extern u32 lbl_1_bss_8E544;
 
 // lbl_1_bss_26314: .bss size 0x7F0, 2 refs from sel_static_disp.c
-typedef struct {
-    u8 pad_0[0x115];
-    u8 unk_115;  // 1 loads, 0 stores
-    u8 pad_116[0xB6];
-    u32 unk_1CC;  // 1 loads, 0 stores
-    f32 unk_1D0;  // 1 loads, 0 stores
-    u8 unk_1D4;  // 1 loads, 0 stores
-    u8 unk_1D5;  // 1 loads, 0 stores
-    u16 unk_1D6;  // 1 loads, 0 stores
-    u8 pad_1D8[0x8];
-    u8 unk_1E0;  // 1 loads, 0 stores
-    u8 unk_1E1;  // 1 loads, 0 stores
-    u16 unk_1E2;  // 1 loads, 0 stores
-    u8 pad_1E4[0x60C];
-} Obj_1_bss_26314;
-extern Obj_1_bss_26314 lbl_1_bss_26314;
+extern CarProgress lbl_1_bss_26314[4];
 
 // lbl_1_bss_3C04: .bss size 0x4, 2 refs from sel_static_disp.c
 extern u32 lbl_1_bss_3C04;
