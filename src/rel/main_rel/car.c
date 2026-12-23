@@ -1804,9 +1804,10 @@ void fn_1_7FA04(Car *arg0) {
 /* fzgx:end fn_1_7FA04 */
 
 /* fzgx:begin fn_1_7FAA8 */
-/* WARNING: compiler-diff device, not original code: the wrapper with a zero parameter only makes the
- * compiler copy one zero from another register. */
-static inline s32 fn_1_7FAA8_impl(CarListEntry *list, s32 count, s32 initial) {
+/* Loads every listed machine's parts and returns their total size.
+ * REVIEW NOTE: inferred helper. Its s8 parameter is retail's `extsb` of the count, and its own copy of the list pointer
+ * and of the per-entry zero are the two register copies retail makes; written directly in fn_1_7FAA8, 45 words differ. */
+static inline s32 load_all(CarListEntry *list, s8 count) {
     u8 *base = (u8 *)lbl_1_data_1F1D8;
     s32 total;
     s8 i;
@@ -1826,10 +1827,10 @@ static inline s32 fn_1_7FAA8_impl(CarListEntry *list, s32 count, s32 initial) {
     fn_80006E10((const char *)(base + 0xe0c));
     entry = list;
     names = (char **)(base + 0x324);
-    for (i = 0; i < (s8)count; entry++, i++) {
-        sub = initial;
+    for (i = 0; i < count; entry++, i++) {
+        sub = 0;
+        flag = 0;
         id = entry->id;
-        flag = sub;
         if (entry->flagsC & 0x100000) {
             flag = 1;
         }
@@ -1897,7 +1898,7 @@ static inline s32 fn_1_7FAA8_impl(CarListEntry *list, s32 count, s32 initial) {
 }
 
 s32 fn_1_7FAA8(CarListEntry *list, s32 count) {
-    return fn_1_7FAA8_impl(list, count, 0);
+    return load_all(list, count);
 }
 /* fzgx:end fn_1_7FAA8 */
 
