@@ -4,14 +4,7 @@
 #include "types.h"
 #include "layout_check.h"
 #include "game/vec3.h"
-
-/* One model of a driver's body. */
-typedef struct DriverPart {
-    /* 0x00 */ u32 unk_0;
-    /* 0x04 */ const char *model_name;
-    /* 0x08 */ const char *joints; /* joint numbers its skin follows, one per matrix; NULL when it is rigid */
-    /* 0x0C */ u8 pad_C[0x18];
-} DriverPart;
+#include "game/character_part.h"
 
 /* A character sitting in a machine (three per machine) or shown on its own (one per character). driver.c. */
 typedef struct Driver {
@@ -27,7 +20,7 @@ typedef struct Driver {
     /* 0x0EC */ s16 rot_x;
     /* 0x0EE */ s16 rot_z;
     /* 0x0F0 */ Vec3 pos;
-    /* 0x0FC */ DriverPart *parts;
+    /* 0x0FC */ CharacterPart *parts;
     /* 0x100 */ s32 part_count;
     /* 0x104 */ void *model;
     /* 0x108 */ void *textures;

@@ -60,7 +60,6 @@ extern void fn_1_46DC4(char *path);
 extern AvModelArchive *lbl_1_bss_384B4;
 extern struct AvTextureList *lbl_1_bss_384B8;
 extern void fn_1_17920(s32 index, s32 arg1, f32 t);
-extern void fn_1_4270C(void *skeleton, uintptr_t arg1, u32 motion);
 extern void fn_1_D76F0(const f32 *pos, s32 index);
 extern void fn_1_D7758(void *pos, f32 scale);
 extern void fn_80007AB4(GXColor *color);
@@ -70,11 +69,6 @@ extern void fn_1_9DB04(void);
 extern s32 fn_1_3FC48(void);
 extern s32 fn_1_9D230();
 
-
-typedef struct {
-    u8 pad[8];
-    u8 *entries;
-} fn_1_9D360_BurnerTable;
 
 typedef struct {
     f32 x;
@@ -151,7 +145,7 @@ extern u8 fn_1_7B074(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_80071718(void *textures);
 extern void fn_800711A8(void *archive);
-extern void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices);
+extern void fn_1_9D360(Burner *burner, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
@@ -176,8 +170,7 @@ extern u32 fn_80077BD4();
 extern void fn_1_9CF78(void *arg0, FilterCallback arg1);
 extern void fn_1_9D994(int);
 extern s8 fn_1_86624(void);
-extern void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *, s32);
-extern void fn_1_42E74(void *object);
+extern void fn_1_9ADCC(CourseObjectSkeleton *, s32);
 extern intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
@@ -219,12 +212,10 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 extern u8 * fn_1_14F04(void);
 extern void fn_1_85C58(s32 index, f32 arg1);
 extern void fn_80006E10(const char *path);
-extern void fn_1_4247C(void *, void *, void *);
-extern void fn_1_426E4(void *, void *);
 extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void fn_80077F8C(Burner *);
-extern uintptr_t fn_80077A18();
+extern f32 (**fn_80077A18(void))[4];
 
 extern void fn_1_D3C00(void);
 extern void fn_1_D3C04(void);
@@ -1096,8 +1087,8 @@ u32 lbl_1_bss_6EA50;
 u32 lbl_1_bss_6EA54;
 CourseModelSet lbl_1_bss_6EA58;
 CourseModelSet lbl_1_bss_6EA68;
-uintptr_t lbl_1_bss_6EA78;
-uintptr_t lbl_1_bss_6EA7C;
+MotionArchive **lbl_1_bss_6EA78; /* the motions of each kind of skeleton */
+void **lbl_1_bss_6EA7C; /* the skeleton files */
 
 extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 
@@ -1397,45 +1388,31 @@ void fn_1_9AD88(void) {
     fn_1_9CC6C(lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count);
 }
 
-typedef struct {
-    u8 pad_0[0x8];
-    u8 unk_8;
-    u8 unk_9;
-    u8 pad_A;
-    s8 unk_B;
-    s32 slots[4];
-} BurnerEntry;
-
-typedef struct {
-    u8 pad_0[0x24];
-    u32 unk_24;
-} BurnerParent;
-
-void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *arg0, s32 arg1) {
+void fn_1_9ADCC(CourseObjectSkeleton *arg0, s32 arg1) {
     s32 i;
-    BurnerEntry *entry;
+    CourseMotionRange *entry;
     s32 *slotp;
     s32 value;
     u32 temp_word;
-    u8 temp[3];
+    char temp[3];
     u32 ret;
 
-    entry = (BurnerEntry *)arg0->unk_C;
+    entry = arg0->ranges;
     i = 0;
-    while (i < (s32)arg0->unk_8) {
+    while (i < arg0->count) {
         if ((entry->unk_9 & lbl_1_data_2A7E0.unk_48) != 0 &&
-            (arg1 == 0 || entry->unk_B >= 0)) {
-            slotp = &entry->slots[lbl_1_data_2A7E0.unk_60];
+            (arg1 == 0 || entry->hold >= 0)) {
+            slotp = &entry->frame[lbl_1_data_2A7E0.unk_60];
             if (*slotp == -1) {
                 if (arg1 == 0) {
-                    if (entry->unk_B < 0) {
+                    if (entry->hold < 0) {
                         value = 1;
                     } else {
                         value = 0;
                     }
                 } else {
                     fn_1_862D4(lbl_1_data_2A7E0.unk_5C, &temp_word);
-                    if ((1 << (entry->unk_B + 0x10)) & fn_1_1FB80(&temp_word, -65536)) {
+                    if ((1 << (entry->hold + 0x10)) & fn_1_1FB80(&temp_word, -65536)) {
                         value = 1;
                     } else {
                         value = 0;
@@ -1443,41 +1420,42 @@ void fn_1_9ADCC(Obj_1_data_2A7E0_At3C *arg0, s32 arg1) {
                 }
                 if (value) {
                     s32 j;
-                    BurnerEntry *scan;
+                    Skeleton *skeleton;
+                    CourseMotionRange *scan;
                     s32 slot;
                     u8 c;
 
-                    scan = (BurnerEntry *)arg0->unk_C;
+                    scan = arg0->ranges;
                     j = 0;
-                    while (j < (s32)arg0->unk_8) {
+                    while (j < arg0->count) {
                         slot = lbl_1_data_2A7E0.unk_60;
-                        if (scan->slots[slot] >= 0) {
+                        if (scan->frame[slot] >= 0) {
                             if ((scan->unk_9 & 1) != 0) {
-                                scan->slots[slot] = -2;
+                                scan->frame[slot] = -2;
                             } else {
-                                scan->slots[slot] = -1;
+                                scan->frame[slot] = -1;
                             }
                         }
                         j++;
-                        scan = (BurnerEntry *)((u8 *)scan + 0x1c);
+                        scan++;
                     }
                     *slotp = 0;
-                    arg0 = (Obj_1_data_2A7E0_At3C *)arg0->unk_4;
-                    c = entry->unk_8;
+                    skeleton = arg0->skeleton;
+                    c = entry->motion;
                     temp[0] = 0x4d;
                     temp[1] = (c + 0x30);
                     temp[2] = 0;
-                    ret = game_b_strtable_find((void *)((BurnerParent *)arg0)->unk_24, (char *)temp);
+                    ret = game_b_strtable_find(&skeleton->motions->names, temp);
                     if (ret == 0xffffffff) {
                         ret = 0;
                     }
-                    fn_1_4270C(arg0, 0, ret & 0xffff);
+                    fn_1_4270C(skeleton, 0, ret & 0xffff);
                     return;
                 }
             }
         }
         i++;
-        entry = (BurnerEntry *)((u8 *)entry + 0x1c);
+        entry++;
     }
 }
 
@@ -1506,13 +1484,13 @@ static s32 fn_1_9AF80_restart(CourseObjectSkeleton *list) {
     s32 found = 0;
     s32 j = 0;
     CourseMotionRange *entry = list->ranges;
-    CourseSkeleton *owner = list->skeleton;
+    Skeleton *owner = list->skeleton;
     s32 *frame;
 
     for (; j < list->count; j++, entry++) {
         frame = &entry->frame[lbl_1_data_2A7E0.unk_60];
         if (*frame >= 0) {
-            owner->frame = (f32)entry->lo + (*frame % (entry->hi - entry->lo));
+            owner->motion.frame = (f32)entry->lo + (*frame % (entry->hi - entry->lo));
             fn_1_42E74(owner);
             found = 1;
             break;
@@ -1616,7 +1594,7 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
                     if (lbl_1_data_2A7E0.unk_6[(obj->anim_flags >> 14) & 3] != 0) {
                         if (list->ranges->lo == 0 && list->ranges->hi == 0) {
                             if (list->skeleton) {
-                                frame = (s32)list->skeleton->frame + 1;
+                                frame = (s32)list->skeleton->motion.frame + 1;
                                 entry->frame[0] = entry->frame[1] = entry->frame[2] = entry->frame[3] = frame;
                             }
                         } else if (anim) {
@@ -1638,11 +1616,11 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
             player = lbl_1_data_2A7E0.unk_5C;
             if (player >= 0 && player < fn_1_86624() && slot < 4) {
                 obj->flags &= ~0x800000;
-                fn_1_9ADCC((Obj_1_data_2A7E0_At3C *)list, 1);
+                fn_1_9ADCC(list, 1);
                 if (fn_1_9AF80_restart(list)) {
                     obj->flags |= 0x800000;
                 } else {
-                    fn_1_9ADCC((Obj_1_data_2A7E0_At3C *)list, 0);
+                    fn_1_9ADCC(list, 0);
                     if (fn_1_9AF80_restart(list)) {
                         obj->flags |= 0x800000;
                     }
@@ -1923,7 +1901,7 @@ void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             if (v36->kind == 1) {
                 if ((s16)v14 < 4) {
                     lbl_8006DAEC();
-                    lbl_8006DFC4(OBJ->skeleton->skeleton->joints[29].matrix);
+                    lbl_8006DFC4(OBJ->skeleton->skeleton->joints[29].mtx);
                     psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     lbl_8006DCA4();
                     v37 = &loc_48;
@@ -1939,7 +1917,7 @@ void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             } else if (v36->kind == 3) {
                 if ((s16)v14 < 4) {
                     lbl_8006DAEC();
-                    lbl_8006DFC4(OBJ->skeleton->skeleton->joints[5].matrix);
+                    lbl_8006DFC4(OBJ->skeleton->skeleton->joints[5].mtx);
                     psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     lbl_8006DCA4();
                     fn_8006E250(&loc_48, &loc_48);
@@ -1954,8 +1932,8 @@ void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             }
             v35 = OBJ->skeleton;
             v37 = v35->skeleton->joints;
-            v37 = (CourseJoint *)v37 + lbl_1_data_2C830[v35->kind].count;
-            lbl_8006DFC4(((CourseJoint *)v37)->matrix);
+            v37 = (SkeletonJoint *)v37 + lbl_1_data_2C830[v35->kind].count;
+            lbl_8006DFC4(((SkeletonJoint *)v37)->mtx);
             v34 = test_scaled_sphere_in_frustum(&v31->center, v31->radius, v20);
             lbl_8006DB30();
         } else {
@@ -2355,8 +2333,6 @@ intptr_t fn_1_9CE1C(const char *arg0, s32 arg1) {
     return 0;
 }
 
-extern uintptr_t lbl_1_bss_6EA78;
-extern uintptr_t lbl_1_bss_6EA7C;
 
 typedef struct {
     s32 type;
@@ -2526,14 +2502,14 @@ void fn_1_9D2EC(void) {
 }
 
 // Builds the burner's entry pointers from its index list, then finalizes it.
-void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices) {
-    void **out;
+void fn_1_9D360(Burner *burner, Skeleton *skeleton, u8 *indices) {
+    f32 (**out)[4];
     s32 i;
 
-    out = (void **)fn_80077A18(burner);
+    out = fn_80077A18();
     i = 0;
     while (i < burner->count) {
-        *out = table->entries + 0x88 + indices[i] * 0x18c;
+        *out = skeleton->joints[indices[i]].mtx;
         out++;
         i++;
     }
@@ -2548,7 +2524,7 @@ void fn_1_9D3E8(void *arg0, void *arg1, void *arg2) {
 /* looks up the entry named "M<n>" (n from byte 8 of the animator's +0xC record) in its skeleton's +0x24 table
  * and passes its index to fn_1_4270C, index 0 when there is no such entry */
 static inline void fn_1_9D420_motion(CourseObjectSkeleton *anim) {
-    CourseSkeleton *skel;
+    Skeleton *skel;
     char key[3];
     u32 index;
     u8 c;
@@ -2558,7 +2534,7 @@ static inline void fn_1_9D420_motion(CourseObjectSkeleton *anim) {
     key[0] = 'M';
     key[1] = c + '0';
     key[2] = 0;
-    index = game_b_strtable_find(skel->motions, key);
+    index = game_b_strtable_find(&skel->motions->names, key);
     if (index == 0xFFFFFFFF) {
         index = 0;
     }
@@ -2577,12 +2553,12 @@ void fn_1_9D420(CourseObject *obj, s32 count) {
     u32 nlen;
     u32 mlen;
     char *model;
-    void **skl;
-    void **mta;
+    u16 **skl;
+    MotionArchive **mta;
 
     fn_80006E10("motion");
-    lbl_1_bss_6EA78 = (uintptr_t)fn_1_4630(__OSCurrHeap, 0x14, "background.c", 0x8D3);
-    lbl_1_bss_6EA7C = (uintptr_t)fn_1_4630(__OSCurrHeap, 0x14, "background.c", 0x8D4);
+    lbl_1_bss_6EA78 = fn_1_4630(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D3);
+    lbl_1_bss_6EA7C = fn_1_4630(__OSCurrHeap, 5 * sizeof(void *), "background.c", 0x8D4);
     for (i = 0; i < count; i++, obj++) {
         if ((obj->flags & 0x1000) && obj->skeleton != NULL) {
             for (j = 0; j < 5; j++) {
@@ -2594,7 +2570,7 @@ void fn_1_9D420(CourseObject *obj, s32 count) {
                 if (((diff == 5 && fn_8006FC5C(&model[mlen - 5], "_SKL0", strlen("_SKL0")) != 0) ||
                      (diff == 4 && fn_8006FC5C(&model[mlen - 4], "_SKL", strlen("_SKL")) != 0)) &&
                     fn_8006FC5C(name, model, nlen) != 0) {
-                    skl = (void **)lbl_1_bss_6EA7C;
+                    skl = (u16 **)lbl_1_bss_6EA7C;
                     if (skl[j] == NULL) {
                         sprintf(path, "%s.skl", name);
                         if (fn_1_45730(path, info) != 0) {
@@ -2608,10 +2584,10 @@ void fn_1_9D420(CourseObject *obj, s32 count) {
                     if (skl[j] != NULL) {
                         obj->skeleton->kind = j;
                         obj->skeleton->skeleton =
-                            fn_1_45D0(__OSCurrHeap, *(u16 *)skl[j] * sizeof(CourseJoint) + sizeof(CourseSkeleton), "background.c", 0x8FC);
-                        fn_1_4247C(obj->skeleton->skeleton, (u8 *)obj->skeleton->skeleton + sizeof(CourseSkeleton), skl[j]);
+                            fn_1_45D0(__OSCurrHeap, *skl[j] * sizeof(SkeletonJoint) + sizeof(Skeleton), "background.c", 0x8FC);
+                        fn_1_4247C(obj->skeleton->skeleton, (SkeletonJoint *)(obj->skeleton->skeleton + 1), skl[j]);
                     }
-                    mta = (void **)lbl_1_bss_6EA78;
+                    mta = lbl_1_bss_6EA78;
                     if (mta[j] == NULL) {
                         sprintf(path, "%s_test.mta", name);
                         if (fn_1_45730(path, info) != 0) {
@@ -2637,19 +2613,19 @@ void fn_1_9D420(CourseObject *obj, s32 count) {
 
 void fn_1_9D77C(CourseObject *items, s32 count) {
     s32 i;
-    u32 *first;
-    u32 *second;
+    MotionArchive **first;
+    u16 **second;
 
-    first = (u32 *)lbl_1_bss_6EA78;
-    second = (u32 *)lbl_1_bss_6EA7C;
+    first = lbl_1_bss_6EA78;
+    second = (u16 **)lbl_1_bss_6EA7C;
 
     for (i = 0; i < 5; i++) {
         if (lbl_1_bss_6EA78 != 0 && first != 0 && *first != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)*first, "background.c", 0x922);
+            fn_1_46B4(__OSCurrHeap, *first, "background.c", 0x922);
             *first = 0;
         }
         if (lbl_1_bss_6EA7C != 0 && second != 0 && *second != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)*second, "background.c", 0x923);
+            fn_1_46B4(__OSCurrHeap, *second, "background.c", 0x923);
             *second = 0;
         }
         first++;
@@ -2669,11 +2645,11 @@ void fn_1_9D77C(CourseObject *items, s32 count) {
     }
 
     if (lbl_1_bss_6EA78 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EA78, "background.c", 0x92e);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA78, "background.c", 0x92e);
         lbl_1_bss_6EA78 = 0;
     }
     if (lbl_1_bss_6EA7C != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_6EA7C, "background.c", 0x92f);
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA7C, "background.c", 0x92f);
         lbl_1_bss_6EA7C = 0;
     }
 }

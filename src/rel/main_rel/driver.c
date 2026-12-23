@@ -50,20 +50,7 @@ typedef struct CarR29 {
 #include "game/vec3.h"
 
 typedef Vec3 fzgx_Vec;
-
-/* A joint of a loaded character model. */
-typedef struct DriverBone {
-    u8 pad_0[0x14];
-    f32 length;             /* 0x014 */
-    u8 pad_18[0x70];
-    f32 mtx[3][4];          /* 0x088 */
-    u8 pad_B8[0xD4];
-} DriverBone;               /* 0x18C */
-
-typedef struct DriverSkeleton {
-    u8 pad_0[8];
-    DriverBone *bones;
-} DriverSkeleton;
+#include "game/skeleton.h"
 
 typedef Sig_parse_format_MkVaListState Sig_parse_format_va_list;
 
@@ -98,7 +85,7 @@ extern void *fn_1_12AC00(void *arg0);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(intptr_t value);
 extern void fn_1_12A2C4(u32 value);
-extern void fn_1_A7B5C(Driver *obj, DriverSkeleton *src, s8 kind, s8 type, Vec3 *seat);
+extern void fn_1_A7B5C(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
 extern u32 lbl_8006D91C(u32);
 extern u32 lbl_8006D998(u32);
 extern uintptr_t fn_80077A18(void);
@@ -369,7 +356,7 @@ static inline void A7B5C_init(Driver *obj, s8 kind, s8 type) {
         }
     }
 }
-void fn_1_A7B5C(Driver *obj, DriverSkeleton *src, s8 kind, s8 type, Vec3 *seat) {
+void fn_1_A7B5C(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) {
 f32 (*joints)[3][4];
 DriverPose *entry;
 s32 off;
@@ -383,16 +370,16 @@ obj->seat = ((Vec3 *)&lbl_1_data_343C4)[type];
 if (src != NULL) {
 joints = obj->joints;
 for (i = 0; i < 10; i++, joints++) {
-lbl_8006DD14(src->bones[(s8)(&lbl_1_data_34348.unk_0)[i]].mtx, joints);
+lbl_8006DD14(src->joints[(s8)(&lbl_1_data_34348.unk_0)[i]].mtx, joints);
 }
-obj->hand_offset[0].x = src->bones[9].mtx[0][3];
-obj->hand_offset[0].y = src->bones[9].mtx[1][3];
-obj->hand_offset[0].z = src->bones[9].mtx[2][3];
-obj->hand_offset[1].x = src->bones[14].mtx[0][3];
-obj->hand_offset[1].y = src->bones[14].mtx[1][3];
-obj->hand_offset[1].z = src->bones[14].mtx[2][3];
-obj->upper_arm = src->bones[8].length;
-obj->forearm = src->bones[9].length;
+obj->hand_offset[0].x = src->joints[9].mtx[0][3];
+obj->hand_offset[0].y = src->joints[9].mtx[1][3];
+obj->hand_offset[0].z = src->joints[9].mtx[2][3];
+obj->hand_offset[1].x = src->joints[14].mtx[0][3];
+obj->hand_offset[1].y = src->joints[14].mtx[1][3];
+obj->hand_offset[1].z = src->joints[14].mtx[2][3];
+obj->upper_arm = src->joints[8].length;
+obj->forearm = src->joints[9].length;
 } else {
 f32 (*joints)[3][4];
 s32 j;
@@ -436,8 +423,8 @@ void fn_1_A7E60(s8 arg0, s8 arg1, Driver *driver, s32 arg3, Vec3 *seat) {
     const char *format_value;
 
     index = arg1;
-    driver->parts = ((DriverPart **)lbl_1_data_26B60)[index];
-    driver->part_count = ((s32 *)lbl_1_data_26C14)[index];
+    driver->parts = lbl_1_data_26B60[index];
+    driver->part_count = lbl_1_data_26C14[index];
 
     if (arg3 != -1) {
         fn_1_12A2B8( (1));
@@ -554,7 +541,7 @@ void fn_1_A8270(Driver *self, s32 arg1) {
 	s32 i;
 	void **out;
 	void *model;
-	DriverPart *part;
+	CharacterPart *part;
 	struct fn_1_A8270_Rec *rec;
 	s32 ok;
 
@@ -563,7 +550,7 @@ void fn_1_A8270(Driver *self, s32 arg1) {
 	lbl_8006DAEC();
 	for (i = 0; i < self->part_count; i++) {
 		part = &self->parts[i];
-		rec = (struct fn_1_A8270_Rec *)fn_80071268(model, (void *)part->model_name);
+		rec = (struct fn_1_A8270_Rec *)fn_80071268(model, part->model_name);
 		if (rec != 0) {
 			lbl_8006D9D8(&self->pos);
 			mathutil_mtxA_rotate_z(self->rot_z);

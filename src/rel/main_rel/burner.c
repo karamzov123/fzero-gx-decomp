@@ -43,7 +43,6 @@ extern u32 fn_1_584AC(void);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 game_b_strtable_find(uintptr_t arg0, void *arg1);
-extern void fn_1_4270C(void *arg0, uintptr_t arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
 extern void lbl_8006D848(f32);
 #include "font.h"
@@ -710,7 +709,6 @@ extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern u32 game_b_strtable_find(uintptr_t arg0, void *arg1);
-extern void fn_1_4270C(void *arg0, uintptr_t arg1, u32 arg2);
 extern f32 lbl_1_rodata_4260[16];
 extern void lbl_8006D848(f32);
 

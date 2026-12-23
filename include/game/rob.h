@@ -7,21 +7,9 @@
 #include "layout_check.h"
 #include "game/vec3.h"
 #include "game/skeleton.h"
+#include "game/character_part.h"
 #include "dol/av_model_archive.h"
 #include "game/motion_list.h"
-
-/* One model of a character, on foot or in the machine. */
-typedef struct RobPart {
-    /* 0x00 */ u16 unk_0;
-    /* 0x02 */ u16 joint;           /* the joint a rigid model hangs from */
-    /* 0x04 */ char *model_name;
-    /* 0x08 */ const u8 *joints;    /* the joints its skin follows, one per matrix; NULL when it is rigid */
-    /* 0x0C */ f32 rot_x;           /* degrees */
-    /* 0x10 */ f32 rot_y;
-    /* 0x14 */ f32 rot_z;
-    /* 0x18 */ Vec3 pos;
-} RobPart;
-CHECK_SIZE(RobPart, 0x24);
 
 /* A skeleton and the motions it can play. */
 typedef struct RobSlot {
@@ -95,7 +83,7 @@ typedef struct Rob {
     /* 0x0A8 */ Vec3 pos;
     /* 0x0B4 */ f32 height;
     /* 0x0B8 */ f32 scale;
-    /* 0x0BC */ RobPart *parts[5];
+    /* 0x0BC */ CharacterPart *parts[5];
     /* 0x0D0 */ s32 part_count[5];
     /* 0x0E4 */ AvModelArchive *models[5];
     /* 0x0F8 */ struct AvTextureList *textures[5][4];

@@ -5,16 +5,12 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/archive_load.h"
 #include "rel/main_rel/globals.h"
+#include "game/string_table.h"
 
 typedef struct RelocData {
     u32 count;
     u32 values[1];
 } RelocData;
-
-typedef struct StringTable {
-    u32 count;
-    char *strings;
-} StringTable;
 
 extern void *fn_1_48B0(u32 size, u32 align);
 extern void *fn_1_D3884(char *path);

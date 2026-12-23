@@ -4,10 +4,7 @@
 #include "types.h"
 #include "version.h"
 
-typedef struct {
-    u32 count;
-    char *strings;
-} StringTable;
+#include "game/string_table.h"
 
 typedef struct Course {
     u8 pad0[0x24];

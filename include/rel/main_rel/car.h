@@ -94,13 +94,13 @@ typedef struct {
 extern Obj_1_data_27924 lbl_1_data_27924;
 
 // lbl_1_data_22A24: .data size 0x5, 1 refs from car.c (own data block)
-extern u32 lbl_1_data_22A24;
+extern char lbl_1_data_22A24[5];
 
 // lbl_1_data_22A1C: .data size 0x5, 1 refs from car.c (own data block)
-extern u32 lbl_1_data_22A1C;
+extern char lbl_1_data_22A1C[5];
 
 // lbl_1_data_24EF0: .data size 0x7, 1 refs from car.c (own data block)
-extern u32 lbl_1_data_24EF0;
+extern char lbl_1_data_24EF0[7];
 
 // lbl_1_data_2090C: .data size 0x88, 1 refs from car.c (own data block)
 extern u8 lbl_1_data_2090C[0x88];
@@ -109,10 +109,11 @@ extern u8 lbl_1_data_2090C[0x88];
 extern u8 jumptable_1_data_207F0[0xA4];
 
 // lbl_1_data_26B60: .data size 0xB4, 1 refs from car.c (own data block)
-extern u8 lbl_1_data_26B60[0xB4];
+struct CharacterPart;
+extern struct CharacterPart *lbl_1_data_26B60[45];
 
-// lbl_1_data_26C14: .data size 0x13C, 1 refs from car.c (own data block)
-extern u8 lbl_1_data_26C14[0x13C];
+// lbl_1_data_26C14: .data size 0xB4, 1 refs from car.c (own data block)
+extern s32 lbl_1_data_26C14[45];
 
 // lbl_1_data_20D1C: .data size 0xB4, 1 refs from car.c (own data block)
 extern char *lbl_1_data_20D1C[45];

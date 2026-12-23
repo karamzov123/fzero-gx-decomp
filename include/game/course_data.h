@@ -2,6 +2,7 @@
 #define GAME_COURSE_DATA_H
 
 #include "types.h"
+#include "game/skeleton.h"
 #include "game/vec3.h"
 #include "rel/main_rel/background_curve.h"
 
@@ -112,23 +113,6 @@ typedef struct CourseObjectMotion {
     /* 0x24 */ Vec3 scale;
 } CourseObjectMotion;
 
-typedef struct CourseJoint {
-    /* 0x000 */ u8 pad_000[0x88];
-    /* 0x088 */ u8 matrix[0x30];
-    /* 0x0B8 */ u8 pad_0B8[0xD4];
-} CourseJoint;
-
-/* The skeleton state that background.c builds behind a placed object's animator (the joints follow it). */
-typedef struct CourseSkeleton {
-    /* 0x00 */ u8 pad_00[0x08];
-    /* 0x08 */ CourseJoint *joints;
-    /* 0x0C */ u8 pad_0C[0x18];
-    /* 0x24 */ void *motions;
-    /* 0x28 */ u8 pad_28[0x24];
-    /* 0x4C */ f32 frame;
-    /* 0x50 */ u8 pad_50[0x20];
-} CourseSkeleton;
-
 typedef struct CourseMotionRange {
     /* 0x00 */ s32 lo;
     /* 0x04 */ s32 hi;
@@ -141,7 +125,7 @@ typedef struct CourseMotionRange {
 
 typedef struct CourseObjectSkeleton {
     /* 0x00 */ s32 kind; /* index of the skeleton file, set when it is loaded */
-    /* 0x04 */ CourseSkeleton *skeleton;
+    /* 0x04 */ Skeleton *skeleton;
     /* 0x08 */ s32 count;
     /* 0x0C */ CourseMotionRange *ranges;
 } CourseObjectSkeleton;

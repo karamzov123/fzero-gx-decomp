@@ -110,7 +110,7 @@ struct Table {
 };
 typedef struct {
     const char *entries[44][6];
-} StringTable;
+} LocalizedNames;
 
 const fn_1_F9028_Table lbl_1_rodata_6E38 = {{
     {0, 0, 99, -1, -1},
@@ -176,7 +176,7 @@ const struct Table lbl_1_rodata_6FF0 = {{
     {"Ghost", EURO("Geist", "Fant\364me", "Fantasma", "Fantasma"), "\203S\201[\203X\203g"},
     {"Sound", EURO("Sound", "Son", "Sonido", "Musica"), "\203T\203E\203\223\203h"},
 }};
-const StringTable lbl_1_rodata_7050 = {{
+const LocalizedNames lbl_1_rodata_7050 = {{
     {"Prologue Black Shadow's Disgrace", EURO("Prolog Black Shadows Schande", "Prologue La disgr\342ce de Black Shadow", "Pr\363logo Black Shadow cae en desgracia", "Prologo La vergogna di Black Shadow"), "\203U\203X\203g\201[\203\212\201[\203I\203u\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223 \203v\203\215\203\215\201[\203O"},
     {"Chapter 1 Captain Falcon Trains", EURO("Kapitel 1 Captain Falcons Training", "Chapitre 1 L'entra\356nement de Captain Falcon", "Cap\355tulo 1 El Captain Falcon se entrena", "Capitolo 1 Captain Falcon si allena"), "\221\3461\230b \203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223\202\314\223\301\214P"},
     {"Chapter 2 Goroh: The Vengeful Samurai", EURO("Kapitel 2 Goroh: Der rachs\374chtige Samurai", "Chapitre 2 Goroh: le samoura\357 vindicatif", "Cap\355tulo 2 Goroh: el samurai rencoroso", "Capitolo 2 Goroh: il samurai vendicativo"), "\221\3462\230b \225\234\217Q\202\314\203T\203\200\203\211\203C\203S\203\215\201["},
@@ -749,7 +749,7 @@ char *fn_1_F8DC4(s16 index0, s16 index1, char *buffer) {
 
 
 char *fn_1_F8E30(s16 index, s16 category, char *buffer) {
-    StringTable table_a = lbl_1_rodata_7050;
+    LocalizedNames table_a = lbl_1_rodata_7050;
     fn_1_F9028_Table table_b = lbl_1_rodata_6E38;
     s16 result[5];
     int idx = index;
