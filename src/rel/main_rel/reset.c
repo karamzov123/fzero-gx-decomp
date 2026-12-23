@@ -35,7 +35,7 @@ u8 lbl_1_bss_7AD58;
 void reset_exec(void) {
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int result;
-    u32 callback;
+    void *callback;
 
     if (state->unk_0 != 0 || state->unk_1 != 0) {
         result = fn_1_B7E48();
@@ -124,7 +124,7 @@ void reset_check(u16 *data) {
 void reset_force(void) {
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int result;
-    u32 callback;
+    void *callback;
 
     state->unk_0 = 1;
     result = fn_1_B7E48();

@@ -169,7 +169,7 @@ typedef struct {
     u8 pad_110C[0x4];
     u32 unk_1110;  // 0 loads, 1 stores
     u8 pad_1114[0x470];
-    u32 unk_1584;  // 1 loads, 1 stores
+    void *unk_1584;  // 1 loads, 1 stores
     u32 unk_1588;  // 0 loads, 1 stores
     u8 pad_158C[0x320];
     void *unk_18AC;  // 0 loads, 1 stores

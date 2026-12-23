@@ -120,7 +120,7 @@ typedef struct MovieModule {
     u8 unk0[4];
     s32 field4;
     u8 unk8[0x18];
-    u32 field20;
+    void *field20;
 } MovieModule;
 
 typedef struct MovieArg {
@@ -402,7 +402,7 @@ void sfxcnv_CnvFrmZcmnImpl(MovieModule *module, MovieArg *arg1, s32 arg2, void *
         module->field4 = ((u32)SFX_GetCompoType(arg1, "COMPO"));
     }
 
-    if (SFXZ_IsClipRangeValid( (const MovieData *)(u32)(module->field20)) != 1) {
+    if (SFXZ_IsClipRangeValid( module->field20) != 1) {
         SFX_ReportError( (void *)(module), (void *)(arg1), "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.");
     } else {
         switch (arg1->value) {
@@ -420,8 +420,8 @@ void sfxcnv_CnvFrmZcmnImpl(MovieModule *module, MovieArg *arg1, s32 arg2, void *
     }
 }
 
-void sfxcnv_CnvFrmZ32(u32 arg0, u32 arg1, u32 arg2) {
-    sfxcnv_CnvFrmZcmnImpl( (MovieModule *)(u32)(arg0), (MovieArg *)(u32)(arg1), 0x20, (void *)(u32)(arg2));
+void sfxcnv_CnvFrmZ32(MovieModule *arg0, MovieArg *arg1, void *arg2) {
+    sfxcnv_CnvFrmZcmnImpl(arg0, arg1, 0x20, arg2);
 }
 
 /* --- rel/movie_module/sfxcnv_CnvFrmZ16.c --- */

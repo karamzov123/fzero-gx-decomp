@@ -11,8 +11,8 @@ extern int MPV_GoNextDelimSj(SJ *stream);
 extern s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *base);
 extern s16 *lbl_12_bss_6944;
 extern s16 *lbl_12_bss_6940;
-extern u32 lbl_12_bss_6924;
-extern u32 lbl_12_bss_6920;
+extern s16 *lbl_12_bss_6924;
+extern s16 *lbl_12_bss_6920;
 
 static inline void mpvdec_CallMacroblockCallback(MPVContext *context) {
     void (*callback)(void *) = (void (*)(void *))context->condition_state.conditions[8];
@@ -40,7 +40,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
     arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
 
     ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-    sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
+    sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
     w0 = ptr[0] << sh;
     w1 = ptr[1];
     ptr += 2;
@@ -141,7 +141,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
         n = (uintptr_t)ptr;
         n += ((sh - sh8 + 7) >> 3);
         n -= 8;
-        n -= (u32)arg0->header_chunk.data;
+        n -= (uintptr_t)arg0->header_chunk.data;
         /* Split off the consumed prefix when fewer than 2 KiB remain. */
         if (arg0->header_chunk.len - n > 0x800) {
             continue;
@@ -151,7 +151,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
         ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-        sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
+        sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
         w0 = ptr[0] << sh;
         w1 = ptr[1];
         ptr += 2;
@@ -168,7 +168,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
 
     arg0->header_bit_offset = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
-    n = (u32)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (u32)arg0->header_chunk.data;
+    n = (uintptr_t)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (uintptr_t)arg0->header_chunk.data;
     SJ_SplitChunk(&arg0->header_chunk, n, &arg0->header_chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
@@ -473,9 +473,9 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *ba
         peek |= next_bits >> (53 - bit_offset);
     }
     if ((peek >> 7) == 0) {
-        entry = *(s16 *)(lbl_12_bss_6924 + (peek << 1));
+        entry = lbl_12_bss_6924[peek];
     } else {
-        entry = *(s16 *)(lbl_12_bss_6920 + ((peek >> 6) << 1));
+        entry = lbl_12_bss_6920[peek >> 6];
     }
 
     motion_code = (s8)entry;
@@ -809,7 +809,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
     arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
 
     ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-    sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
+    sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
     w0 = ptr[0] << sh;
     w1 = ptr[1];
     ptr += 2;
@@ -917,7 +917,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
         n = (uintptr_t)ptr;
         n += ((sh - sh8 + 7) >> 3);
         n -= 8;
-        n -= (u32)arg0->header_chunk.data;
+        n -= (uintptr_t)arg0->header_chunk.data;
         /* Split off the consumed prefix when fewer than 2 KiB remain. */
         if (arg0->header_chunk.len - n > 0x800) {
             continue;
@@ -927,7 +927,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
         ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
-        sh = ((u32)arg0->header_chunk.data - (u32)ptr) * 8;
+        sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
         w0 = ptr[0] << sh;
         w1 = ptr[1];
         ptr += 2;
@@ -944,7 +944,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
 
     arg0->header_bit_offset = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
-    n = (u32)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (u32)arg0->header_chunk.data;
+    n = (uintptr_t)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (uintptr_t)arg0->header_chunk.data;
     SJ_SplitChunk(&arg0->header_chunk, n, &arg0->header_chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);

@@ -12,7 +12,7 @@
 extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CE4;
 
-extern void VISetNextFrameBuffer(uintptr_t);
+extern void VISetNextFrameBuffer(void *);
 extern void GXSetDrawDone(void);
 extern u32 GXGetFifoPtrs(uintptr_t, u32 *, u32 *);
 extern void GXSetGPFifo(void *);
@@ -97,7 +97,7 @@ void fn_8006FD1C(void) {
     lbl_801A6CD8 = value_8;
     fn_80072B28(1);
     fn_8007001C();
-    GXCopyDisp((void *)lbl_801A6D30->currentBuffer, 1);
+    GXCopyDisp(lbl_801A6D30->currentBuffer, 1);
     fn_80070100();
     lbl_801A6CCC = VIGetRetraceCount();
     lbl_801A6CC8 = OSGetTick();

@@ -38,7 +38,7 @@ extern void MPS_Noop6A88(void);
 
 uintptr_t lbl_12_bss_4DB0 = 0;
 const char *lbl_12_bss_4DB4 = 0;
-u32 lbl_12_bss_4DB8[2];
+void *lbl_12_bss_4DB8[2];
 
 /* --- rel/movie_module/mps_free_handle.c --- */
 typedef struct fn_12_6A90_MovieModule_u1 {
@@ -53,7 +53,7 @@ typedef struct fn_12_6A90_MovieError {
 
 
 static inline s32 fn_12_6A90_report_error(s32 unused, s32 error) {
-    fn_12_6A90_MovieError *handler = (fn_12_6A90_MovieError *)lbl_12_bss_4DB8[0];
+    fn_12_6A90_MovieError *handler = lbl_12_bss_4DB8[0];
     handler->error = error;
     if (handler->callback != 0) {
         handler->callback(handler->argument, error);
@@ -157,7 +157,7 @@ MovieEntry *mps_alloc_handle(void) {
     MovieModule *module;
     MovieEntry *entry;
 
-    module = (MovieModule *)((lbl_12_bss_4DB8)[0]);
+    module = lbl_12_bss_4DB8[0];
     entry = fn_12_6B28_find(module);
     if (NULL == entry) {
         return NULL;
@@ -261,7 +261,7 @@ static inline s32 check_module(fn_12_6CA8_MovieModule_u1 *module) {
 }
 
 static inline s32 fn_12_6CA8_report_error(s32 unused, s32 error) {
-    fn_12_6CA8_MovieError *handler = (fn_12_6CA8_MovieError *)lbl_12_bss_4DB8[0];
+    fn_12_6CA8_MovieError *handler = lbl_12_bss_4DB8[0];
     handler->error = error;
     if (handler->callback != 0) {
         handler->callback(handler->argument, error);
@@ -273,7 +273,7 @@ s32 mps_set_error_callback(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCa
     s32 invalid;
 
     if (module == 0) {
-        fn_12_6CA8_MovieError *handler = (fn_12_6CA8_MovieError *)lbl_12_bss_4DB8[0];
+        fn_12_6CA8_MovieError *handler = lbl_12_bss_4DB8[0];
         handler->callback = callback;
         handler->argument = argument;
     } else {
@@ -292,7 +292,7 @@ s32 mps_set_error_callback(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCa
 
 s32 mps_set_error(fn_12_6D5C_MovieObject *movie, s32 value) {
     if (movie == 0) {
-        movie = (*((fn_12_6D5C_MovieObject * *)&lbl_12_bss_4DB8));
+        movie = lbl_12_bss_4DB8[0];
         movie->callback_arg1 = value;
         if (value != 0) {
             if (movie->callback0 != 0) {
@@ -329,7 +329,7 @@ static inline s32 fn_12_6DE8_check_item(MovieItem *item) {
 }
 
 static inline void fn_12_6DE8_report_error(s32 unused, s32 error) {
-    fn_12_6DE8_MovieError *handler = (fn_12_6DE8_MovieError *)(*((fn_12_6DE8_MovieObject * *)&lbl_12_bss_4DB8));
+    fn_12_6DE8_MovieError *handler = lbl_12_bss_4DB8[0];
     handler->error = error;
     if (handler->callback != 0) {
         handler->callback(handler->argument, error);
@@ -340,8 +340,8 @@ void mps_shutdown(void) {
     MovieItem *item;
     s32 i;
     s32 count;
-    count = (*((fn_12_6DE8_MovieObject * *)&lbl_12_bss_4DB8))->count;
-    item = (*((fn_12_6DE8_MovieObject * *)&lbl_12_bss_4DB8))->items;
+    count = ((fn_12_6DE8_MovieObject *)lbl_12_bss_4DB8[0])->count;
+    item = ((fn_12_6DE8_MovieObject *)lbl_12_bss_4DB8[0])->items;
     for (i = 0; i < count; item++, i++) {
         if (item->state != 1) {
             if (fn_12_6DE8_check_item(item) != 0) {
@@ -370,10 +370,10 @@ static inline s32 initialize_entries(s32 count, void *memory) {
     u32 word_count;
 
     lbl_12_bss_4DB4 = lbl_12_rodata_668;
-    lbl_12_bss_4DB8[0] = (u32)memory;
+    lbl_12_bss_4DB8[0] = memory;
     word_count = (u32)((count - 1) * 0xc0 + 0xd0) >> 2;
     UTY_MemsetD((u32 *)memory, 0, word_count);
-    workspace = (MovieModule *)lbl_12_bss_4DB8[0];
+    workspace = lbl_12_bss_4DB8[0];
     workspace->callback_words[0] = 0;
     workspace->callback_words[1] = 0;
     workspace->callback_words[2] = 0;

@@ -1657,7 +1657,7 @@ extern s32 fn_8006B6F8();
 
 typedef struct {
     u32 flags;
-    u32 value04;
+    void *value04;
     u8 unk08[8];
     u32 handle10;
     u8 unk14[0x20];
@@ -1712,7 +1712,7 @@ void fn_1_157070(State *state) {
         request.unk21 = 0;
 
         if (!(state->flags & 4)) {
-            if (ranking_open_request(&state->handle10, (void *)state->value04, &request) && !(state->flags & 4)) {
+            if (ranking_open_request(&state->handle10, state->value04, &request) && !(state->flags & 4)) {
                 if (fn_8006B6F8(state->handle10) >= 0) {
                     state->flags |= 4;
                 }

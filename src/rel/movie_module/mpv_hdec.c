@@ -498,7 +498,7 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
     ctx->user_data_index = 3;
     movie->interface->get_chunk(movie, 1, 0x7fffffff, &ctx->header_chunk);
     p = (u32 *)((uintptr_t)ctx->header_chunk.data & ~3);
-    shift = ((u32)ctx->header_chunk.data - (u32)p) * 8;
+    shift = ((u8 *)ctx->header_chunk.data - (u8 *)p) * 8;
     word = p[1];
     p += 2;
     if (shift >= 32) { word = *p++; shift -= 32; }
@@ -706,7 +706,7 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     context->user_data_index = 1;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
     p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
-    shift = ((u32)context->header_chunk.data - (u32)p) * 8;
+    shift = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
     word = p[1];
     p += 2;
     if (shift >= 32) {
@@ -842,7 +842,7 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
         stream, 1, 0x7FFFFFFF, &context->header_chunk);
     p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
     initial = p[1];
-    bits = ((u32)context->header_chunk.data - (u32)p) * 8;
+    bits = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -871,7 +871,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
         stream, 1, 0x7FFFFFFF, &context->header_chunk);
     p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
     initial = p[1];
-    bits = ((u32)context->header_chunk.data - (u32)p) * 8;
+    bits = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;

@@ -57,7 +57,7 @@ typedef struct {
     s16 unk_E;
     u32 unk_10;
     u32 unk_14;
-    u32 unk_18;
+    const char *unk_18;
     s16 unk_1C;
     u8 pad_1E[0x2];
     s16 unk_20;
@@ -312,8 +312,8 @@ void StaffRollDispScroll(void) {
             }
             fn_1_496FC(v4->unk_4,pos);
             fn_1_495A0(alpha);
-            if ((s32)v4->unk_10 != 6) fn_1_4CF3C(284.0f-v4->unk_4, (const char*)v4->unk_18);
-            else fn_1_4AE0C((const char*)v4->unk_18);
+            if ((s32)v4->unk_10 != 6) fn_1_4CF3C(284.0f-v4->unk_4, v4->unk_18);
+            else fn_1_4AE0C(v4->unk_18);
         }
         v4 = (Obj_1_bss_8F574_At0*)((u8*)v4+0x1c);
     }
@@ -480,7 +480,7 @@ void StaffRollDispPage(void) {
                 }
                 }
                 fn_1_495A0(alpha);
-                fn_1_4A0D8((const char *)v2->unk_18);
+                fn_1_4A0D8(v2->unk_18);
                 x += v2->unk_20;
                 y += v2->unk_22;
                 v2 = (Obj_1_bss_8F574_At0 *)((u8 *)v2 + 0x1C);

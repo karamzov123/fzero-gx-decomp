@@ -57,9 +57,9 @@ typedef struct {
 
 /* fn_1_7EB8C */
 typedef struct {
-    u32 f_0;
+    void *f_0;
     u32 f_4;
-    u32 f_8;
+    void *f_8;
 } SubEntry;
 
 /* fn_1_7F3AC */
@@ -1291,7 +1291,7 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 void fn_1_7EB8C(Car *arg0) {
     ListEntry *table;
     s8 index;
-    u32 value;
+    void *value;
     f32 arg_f;
     Vec3 vec;
 
@@ -1325,7 +1325,7 @@ void fn_1_7EB8C(Car *arg0) {
     lbl_8006D848(arg_f);
     lbl_8006DFC4(lbl_801A6D00->unk_60);
     fn_80072558();
-    fn_1_556B8((void *)value);
+    fn_1_556B8(value);
 }
 /* fzgx:end fn_1_7EB8C */
 

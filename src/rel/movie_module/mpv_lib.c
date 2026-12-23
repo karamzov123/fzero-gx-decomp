@@ -28,7 +28,7 @@ extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
 extern void MPV_SetUsrSj(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
 extern void DCT_FsriClearParams(DctFsriParams *params);
-extern int MPVM2V_Create(void);
+extern void *MPVM2V_Create(void);
 extern void MPVM2V_Finish(void);
 
 typedef struct MovieDefaultConfig {
@@ -243,7 +243,7 @@ MPVContext *MPV_Create(void) {
     }
     movie_lc_clear(slot);
     slot = MPV_InitHandle(slot);
-    slot->m2v_handle = (void *)MPVM2V_Create();
+    slot->m2v_handle = MPVM2V_Create();
     return slot;
 }
 

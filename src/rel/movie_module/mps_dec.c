@@ -113,7 +113,7 @@ int arg3;
     u32 v24;
     v0 = (u8 *)arg1 + 3;
     v1 = (u32 *)((uintptr_t)v0 & ~3);
-    v2 = ((u32)v0 - (u32)v1) << 3;
+    v2 = ((u8 *)v0 - (u8 *)v1) << 3;
     v10 = *v1;
     v5 = v2;
     v7 = v1[1];
@@ -218,7 +218,7 @@ int arg3;
             *(u32 *)&arg0->pad_10[8] = -1;
         }
         v5 = v8 + ((v5 + 7) >> 3);
-        *arg2 = (v5 - 8) - (u32)arg1;
+        *arg2 = (v5 - 8) - (uintptr_t)arg1;
         arg0->unk_1C = arg0->unk_C + v14 - *arg2;
     }
 }
@@ -276,7 +276,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     out = (u32 *)output;
     address = (uintptr_t)data + 4;
     words = (const u32 *)(address & ~3);
-    bits = (address - (u32)words) * 8;
+    bits = (address - (uintptr_t)words) * 8;
     current = *words++;
     next = *words++;
     current <<= bits;
@@ -339,7 +339,7 @@ void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
 {
     const u8 *start = data + 4;
     const u32 *p = (const u32 *)((uintptr_t)start & ~3);
-    int bits = ((u32)start - (u32)p) * 8;
+    int bits = ((u8 *)start - (u8 *)p) * 8;
     u32 word = *p++;
     u32 next = *p++;
     u32 a, c, e, g, j;

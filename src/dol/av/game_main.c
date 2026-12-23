@@ -311,9 +311,9 @@ void initVideoMode(void) {
     fn_8007423C(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
     fn_800743C4(lbl_801A6CF4->fbWidth, lbl_801A6CF4->xfbHeight);
     GXSetDispCopyYScale(GXGetYScaleFactor(lbl_801A6CF4->efbHeight, lbl_801A6CF4->xfbHeight));
-    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 1);
-    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[1], 0);
-    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 0);
+    GXCopyDisp(lbl_801A6D30->frameBuffers[0], 1);
+    GXCopyDisp(lbl_801A6D30->frameBuffers[1], 0);
+    GXCopyDisp(lbl_801A6D30->frameBuffers[0], 0);
     VIConfigure(lbl_801A6CF4);
     VIWaitForRetrace();
     VIWaitForRetrace();

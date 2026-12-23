@@ -110,7 +110,7 @@ extern void *fn_1_12AC00(void *arg0);
 #include "game/scene_models.h"
 extern void fn_80071718(void *arg);
 extern const MachineMapping lbl_1_rodata_8180;
-extern void fn_1_12D354(void *, void *, void *);
+extern void fn_1_12D354(s32, u32, Rob *);
 extern void fn_1_12CEA8(s16 arg0, Rob *cars, u32 arg2, u32 arg3, s32 arg4);
 extern int game_b_strtable_find(StringTable *, const char *);
 extern u8 lbl_1_bss_8B5CC[32];
@@ -1023,7 +1023,7 @@ void fn_1_12CEA8(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked) {
         machine = fn_1_12CCB0(id, i);
         if (machine != -1) {
             if (tracked) {
-                fn_1_12D354((void *)machine, (void *)mask, &cars[i]);
+                fn_1_12D354(machine, mask, &cars[i]);
                 fn_1_8F198(&cars[i], machine, mask, mask2);
             } else {
                 fn_1_8F45C(&cars[i], machine, mask, mask2);
@@ -1061,7 +1061,7 @@ char *fn_1_12D254(s32 machine, s32 mode) {
 
 /* fzgx:begin fn_1_12D354 */
 // Registers an object in the first available archive slot and reports overflow.
-void fn_1_12D354(void *arg0, void *arg1, void *arg2) {
+void fn_1_12D354(s32 machine, u32 mask, Rob *arg2) {
     u32 slot;
 
     if (arg2 == 0) {
@@ -1126,7 +1126,7 @@ void fn_1_12D404(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager *heap,
             }
             value = fn_1_12C930(id);
             if (tracked) {
-                fn_1_12D354((void *)value, (void *)playerMask, machine);
+                fn_1_12D354(value, playerMask, machine);
                 fn_1_8F198(machine, value, playerMask, mask2);
             } else {
                 fn_1_8F45C((machine), value, playerMask, mask2);

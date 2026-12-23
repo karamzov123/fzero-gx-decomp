@@ -116,7 +116,6 @@ extern void fn_17_7098();
 extern void fn_17_71C0();
 extern void fn_17_71DC(void);
 extern void fn_17_72BC(void);
-extern uintptr_t fn_17_72C0(u32 arg0);
 extern void fn_17_74C0();
 extern void fn_17_750C();
 /* the 0x5E-byte record at lbl_17_bss_60+0x18 that fn_17_750C and fn_17_74C0 hand to fn_17_7728 and fn_17_7A74 */
@@ -90804,6 +90803,8 @@ typedef struct {
     u8 question[0x80];
     char *text; /* 0x134 */
 } InterviewScript;
+
+InterviewScript *fn_17_72C0(u32 arg0);
 #define IV_SCRIPT(text) \
     {0, 0, 0, 0, {{0, ""}, {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}}, 0.0f, 0, "", 0, 0, "", 1.0f, 1.0f, "", (char *)text}
 
@@ -92666,7 +92667,7 @@ typedef struct {
     u8 pad_A[0x2];
     s16 unk_C;
     u8 pad_E[0x2];
-    u32 unk_10;
+    InterviewScript *unk_10;
     InterviewScript *unk_14;
     IvChild unk_18;
 } Obj_17_bss_60;
@@ -93737,7 +93738,7 @@ void fn_17_2414(void) {
     width = title_width;
     for (i = 0; i < lbl_17_bss_104; i++) {
         n = iv_question(lbl_17_bss_10->entries[0].type, lbl_17_bss_100, lbl_17_bss_F8, i);
-        record = &((InterviewScript *)lbl_17_bss_60.unk_10)[n - 1];
+        record = &lbl_17_bss_60.unk_10[n - 1];
 #if VERSION == VERSION_JPN
         fn_1_4AEC0(1);
 #else
@@ -93823,10 +93824,10 @@ static void fn_17_2938_start(void) {
 #endif
     fn_1_154F1C();
     if (lbl_17_bss_60.unk_10 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
     }
     lbl_17_bss_60.unk_8 = mode->type;
-    lbl_17_bss_60.unk_14 = (InterviewScript *)(lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8));
+    lbl_17_bss_60.unk_14 = lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8);
 #if VERSION != VERSION_JPN
     if (lbl_17_bss_54 == 0) {
         fn_1_154FC0();
@@ -93965,7 +93966,7 @@ void fn_17_2D5C(TaskManager *arg0, TaskManager *arg1) {
     fn_17_71C0(&lbl_17_bss_60);
     lbl_17_bss_60.unk_8 = owner->car;
     lbl_17_bss_60.unk_C = 0;
-    lbl_17_bss_60.unk_14 = (InterviewScript *)(lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8));
+    lbl_17_bss_60.unk_14 = lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8);
     fn_1_154E4C();
     fn_1_C2454();
 }
@@ -95317,7 +95318,7 @@ void fn_17_5FA8(void) {
 
 void fn_17_602C(void) {
     if (lbl_17_bss_60.unk_10 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(0xed7, 0xea0));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_60.unk_10, "interview.c", IV_LINE(0xed7, 0xea0));
     }
 }
 
@@ -95779,7 +95780,7 @@ void fn_17_7098(Obj_17_bss_60 *interview) {
     interview->unk_0 = 0;
     interview->unk_4 &= ~1;
     interview->unk_4 = 2;
-    interview->unk_14 = (InterviewScript *)(interview->unk_10 + interview->unk_C * 0x138);
+    interview->unk_14 = &interview->unk_10[interview->unk_C];
     fn_17_74C0(interview);
     fn_1_154ED0(interview->unk_14);
     lbl_17_bss_1 = 0;
@@ -95819,10 +95820,10 @@ typedef struct {
 
 extern s16 fn_1_12C930(s16);
 
-uintptr_t fn_17_72C0(u32 arg0) {
+InterviewScript *fn_17_72C0(u32 arg0) {
     char buf[128];
     int i;
-    uintptr_t p;
+    InterviewScript *p;
     InterviewScript *q;
     File_72C0 file;
     char *name;
@@ -95858,11 +95859,11 @@ uintptr_t fn_17_72C0(u32 arg0) {
     }
     {
         const u32 size = (fn_1_45B2C(&file) + 0x1f) & ~0x1f;
-        p = (uintptr_t)fn_1_4630(__OSCurrHeap, size, "interview.c", IV_LINE(0x118f, 0x1144));
-        fn_1_458A0(&file, (void *)p, size, 0);
+        p = fn_1_4630(__OSCurrHeap, size, "interview.c", IV_LINE(0x118f, 0x1144));
+        fn_1_458A0(&file, p, size, 0);
     }
     fn_1_45850(&file);
-    for (i = 0, q = (InterviewScript *)p; i < 16; i++, q++) {
+    for (i = 0, q = p; i < 16; i++, q++) {
 #if VERSION == VERSION_PAL
         q->unk_2 = IV_UNPACK(q->unk_2);
         q->unk_4 = IV_UNPACK(q->unk_4);
@@ -95882,7 +95883,7 @@ uintptr_t fn_17_72C0(u32 arg0) {
         q->unk_96 = IV_UNPACK(q->unk_96);
         q->unk_98 = IV_UNPACK(q->unk_98);
 #endif
-        q->text += p;
+        q->text += (uintptr_t)p; /* the file stores the offset */
     }
     fn_80006E10("..");
     return p;

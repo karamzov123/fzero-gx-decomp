@@ -188,7 +188,7 @@ uintptr_t fn_12_7E8(struct fn_12_7E8_Arg0 *arg0, struct fn_12_7E8_Arg1 *arg1, st
 typedef struct MovieModule_u4 {
     u8 pad10[0x10];
     u32 state;
-    u32 arg1;
+    void *arg1;
     u32 arg2;
     u8 pad1c[4];
     void *value;
@@ -206,14 +206,14 @@ typedef struct Sig_SJ_SearchTag_SJCK {
 extern unsigned char *SJ_SearchTag(const Sig_SJ_SearchTag_SJCK *needle, const char *name, const char *tag, Sig_SJ_SearchTag_SJCK *out);
 extern void SFXZ_ParseTagInfo(void *object, u8 *data, s32 size);
 
-void fn_12_818(MovieModule_u4 *self, u32 arg1, u32 arg2) {
+void fn_12_818(MovieModule_u4 *self, void *arg1, u32 arg2) {
     void *value = self->value;
     Sig_SJ_SearchTag_SJCK tag;
     Sig_SJ_SearchTag_SJCK out;
 
     self->arg1 = arg1;
     self->arg2 = arg2;
-    tag.data = (unsigned char *)arg1;
+    tag.data = arg1;
     tag.len = arg2;
     if (SJ_SearchTag(&tag, lbl_12_rodata_50, lbl_12_rodata_58, &out) == 0) {
         SFXZ_ParseTagInfo(value, 0, 0);

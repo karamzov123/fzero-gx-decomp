@@ -55,16 +55,16 @@ void bg_cas_init_slot_parts(u8 index);
 u8 lbl_1_bss_84450;
 CasEntry lbl_1_bss_84454[5];
 u8 lbl_1_bss_85084;
-u32 lbl_1_bss_85088[14];
+void *lbl_1_bss_85088[14];
 
 u8 *bg_cas_get_flag(void) {
     return &lbl_1_bss_84450;
 }
 
-void bg_cas_init_entries(u32 *values, u8 count) {
+void bg_cas_init_entries(void **values, u8 count) {
     u8 ids[5] = {0x49, 0x4A, 0x4B, 0x4C, 0x64};
-    u32 *src;
-    u32 *dst;
+    void **src;
+    void **dst;
     int i;
 
     fn_80008BEC(lbl_1_bss_84454, 0, 0xc30);
@@ -79,7 +79,7 @@ void bg_cas_init_entries(u32 *values, u8 count) {
     src = values;
     for (i = 0; i < lbl_1_bss_85084; i++) {
         *dst = *src;
-        GXInitTexObjLOD((void *)*dst, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObjLOD(*dst, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
         src++;
         dst++;
     }
@@ -379,7 +379,7 @@ void bg_cas_draw_entries(CasState *state) {
                 mtx[5] = 0.0f;
                 GXLoadTexMtxImm(layer->mtx, tex, 1);
                 fn_800745A4(x, 1, 4, tex, 0, 0x7d);
-                fn_80073778((void *)lbl_1_bss_85088[entry->pal[j]], y);
+                fn_80073778(lbl_1_bss_85088[entry->pal[j]], y);
                 fn_800738E0(z, x, y);
                 fn_80073D60(k, z, 0, 0, w);
                 fn_800739E0(z, 0, 0);
@@ -395,7 +395,7 @@ void bg_cas_draw_entries(CasState *state) {
                 cur.x = MAX(cur.x, x2 + 1);
                 cur.tex = MAX(cur.tex, tex2 + 3);
                 cur.y = MAX(cur.y, y2 + 1);
-                fn_80073778((void *)lbl_1_bss_85088[entry->pal[j]], y2);
+                fn_80073778(lbl_1_bss_85088[entry->pal[j]], y2);
                 GXLoadTexMtxImm(layer->mtx, tex2, 1);
                 fn_800745A4(x2, 1, 4, tex2, 0, 0x7d);
                 fn_800734A8(k, x2, y2, 4);

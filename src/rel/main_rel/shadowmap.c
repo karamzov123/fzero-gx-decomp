@@ -72,7 +72,7 @@ typedef struct ShadowQuad {
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 
-extern void *GXGetTexBufferSize(int, int, int, int, int);
+extern u32 GXGetTexBufferSize(int, int, int, int, int);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
@@ -106,7 +106,7 @@ void shadowmap_draw_quad(ShadowQuad *quad);
 static const ShadowColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
 
 void shadowmap_init(ShadowMap *maps, int count) {
-    void *size;
+    u32 size;
     int i;
     ShadowMap *map;
 
@@ -118,7 +118,7 @@ void shadowmap_init(ShadowMap *maps, int count) {
         map->state = 0;
         map->alpha = 0.0f;
         map->texObj = fn_1_45D0(__OSCurrHeap, 0x20, "shadowmap.c", 0x67);
-        map->texBuf = fn_1_45D0(__OSCurrHeap, (int)size, "shadowmap.c", 0x68);
+        map->texBuf = fn_1_45D0(__OSCurrHeap, size, "shadowmap.c", 0x68);
         map->model = NULL;
         map->target = NULL;
         GXInitTexObj(map->texObj, map->texBuf, 0x40, 0x40, 0, 0, 0, 0);

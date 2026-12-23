@@ -382,7 +382,7 @@ typedef struct FnNode {
 struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 { u8 pad_0[0xC]; f32 unk_C; };
 
 /* fn_1_5EB98 */
-struct fn_1_5EB98_Arg0 { u8 pad_0[8]; u32 unk_8; };
+struct fn_1_5EB98_Arg0 { u8 pad_0[8]; void *unk_8; };
 
 /* fn_1_5EB98 */
 typedef struct {
@@ -709,7 +709,7 @@ struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0_638E8 {
 struct fn_1_638E8_row { Vec3 a[8]; };
 
 /* fn_1_638E8 */
-struct fn_1_638E8_Arg0 { u8 pad_0[8]; u32 unk_8; };
+struct fn_1_638E8_Arg0 { u8 pad_0[8]; void *unk_8; };
 
 /* fn_1_638E8 */
 
@@ -3821,7 +3821,7 @@ f32 loc_24[3];
 Fn5EB98Color loc_20;
 Vec3 origin;
 uintptr_t v30,v29,v23;
-v0 = (Fn5EB98Obj *)arg0->unk_8;
+v0 = arg0->unk_8;
 
 fn_1_8636C(v0->unk_18, &loc_DC);
 fn_1_867CC(v0->unk_18, &loc_48);
@@ -5752,7 +5752,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     s32 t6;
     s32 t13;
 
-    v0 = (EffectObject *)arg0->unk_8;
+    v0 = arg0->unk_8;
     t0 = fn_1_5910();
     if (camera_get_entry_field_0xa4((t0 & 0xFF)) == 0 &&
         (s32)fn_1_707C((v0->id & 0xFF)) != 0) {

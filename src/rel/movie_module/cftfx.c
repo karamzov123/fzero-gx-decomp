@@ -270,21 +270,21 @@ u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
             v1 |= (u32)(table)[((y) += 4)[-1] & 0xFF] << 8;
             (output)[0] &= v0 | 0x00FF00FF;
             (output)[1] &= v1 | 0x00FF00FF;
-            row2 += (u32)(y + 4) - 4;
+            row2 += (uintptr_t)(y + 4) - 4;
             v0 = (((u32)(table)[(row2)[0] & 0xFF] & 0xFF) << 24);
             v0 |= (u32)(table)[(row2)[1] & 0xFF] << 8;
             v1 = (((u32)(table)[(row2)[2] & 0xFF] & 0xFF) << 24);
             v1 |= (u32)(table)[((row2) += 4)[-1] & 0xFF] << 8;
             (output + 2)[0] &= v0 | 0x00FF00FF;
             (output + 2)[1] &= v1 | 0x00FF00FF;
-            row3 += (u32)(row2 + 4) - 4;
+            row3 += (uintptr_t)(row2 + 4) - 4;
             v0 = (((u32)(table)[(row3)[0] & 0xFF] & 0xFF) << 24);
             v0 |= (u32)(table)[(row3)[1] & 0xFF] << 8;
             v1 = (((u32)(table)[(row3)[2] & 0xFF] & 0xFF) << 24);
             v1 |= (u32)(table)[((row3) += 4)[-1] & 0xFF] << 8;
             (output + 4)[0] &= v0 | 0x00FF00FF;
             (output + 4)[1] &= v1 | 0x00FF00FF;
-            row4 += (u32)(row3 + 4) - 4;
+            row4 += (uintptr_t)(row3 + 4) - 4;
             v0 = (((u32)(table)[(row4)[0] & 0xFF] & 0xFF) << 24);
             v0 |= (u32)(table)[(row4)[1] & 0xFF] << 8;
             v1 = (((u32)(table)[(row4)[2] & 0xFF] & 0xFF) << 24);
@@ -292,7 +292,7 @@ u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
             (output + 6)[0] &= v0 | 0x00FF00FF;
             (output + 6)[1] &= v1 | 0x00FF00FF;
             row3 = (u8 *)(y_stride - 4);
-            row3 += (u32)(row4 + 4) - 4;
+            row3 += (uintptr_t)(row4 + 4) - 4;
             y = row3 - rewind + 4;
             output += 16;
         }

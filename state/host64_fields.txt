@@ -13,6 +13,8 @@ Obj_1_data_2A7E0.unk_38
 Obj_1_data_2A7E0.unk_7C
 Obj_1_data_2A7E0.unk_80
 Obj_1_data_2A7E0_At3C.unk_170
+Obj_1_data_2A7E0_At3C.unk_1584
+Obj_1_bss_7AD48.unk_4
 Obj_1_data_2A7E0_At3C.unk_18AC
 Obj_1_data_2A7E0_At3C.unk_1C58
 Obj_1_data_2A7E0_At3C.unk_1C5C

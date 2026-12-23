@@ -697,9 +697,9 @@ void fn_1_A6870(u32 *mode) {
 #if VERSION == VERSION_PAL
     GXSetDispCopyYScale(GXGetYScaleFactor(lbl_801A6CF4->efbHeight, lbl_801A6CF4->xfbHeight));
 #endif
-    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 1);
-    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[1], 0);
-    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 0);
+    GXCopyDisp(lbl_801A6D30->frameBuffers[0], 1);
+    GXCopyDisp(lbl_801A6D30->frameBuffers[1], 0);
+    GXCopyDisp(lbl_801A6D30->frameBuffers[0], 0);
 #if VERSION == VERSION_PAL
     VIConfigure(lbl_801A6CF4);
     VIWaitForRetrace();

@@ -11,7 +11,7 @@ int MPVM2V_DecHeader(void) {
 void MPVM2V_Destroy(void) {
 }
 
-int MPVM2V_Create(void) {
+void *MPVM2V_Create(void) {
     return 0;
 }
 

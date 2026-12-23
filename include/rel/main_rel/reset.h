@@ -13,7 +13,7 @@ typedef struct {
     u8 unk_1;  // 1 loads, 0 stores
     u8 unk_2;  // 2 loads, 2 stores
     u8 pad_3[0x1];
-    u32 unk_4;  // 2 loads, 0 stores
+    void *unk_4;  // 2 loads, 0 stores
     u8 unk_8;  // 2 loads, 2 stores
     u8 unk_9;  // 1 loads, 2 stores
     u8 unk_A;  // 2 loads, 4 stores

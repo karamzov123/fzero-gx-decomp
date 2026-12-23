@@ -1885,7 +1885,7 @@ void fn_1_6DD68(EffectObject *car, void *unused, u32 count) {
     work.id = car->id;
     work.type = 20;
     work.view_mask = 3;
-    work.model = (void *)obj->unk_1584;
+    work.model = obj->unk_1584;
     ratio = fn_1_584AC() / 32767.0f;
     pos = (Vec3){ratio - 0.5, 0.1f, 0.0f};
     lbl_8006DC6C(car->mtx);

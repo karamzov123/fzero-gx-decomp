@@ -1360,7 +1360,7 @@ typedef struct {
     u8 pad_0[0x18];
     u16 unk_18;  // 2 loads, 0 stores
     u8 pad_1A[0xA];
-    u32 unk_24;  // 2 loads, 0 stores
+    u8 *unk_24;  // 2 loads, 0 stores
 } Obj_1_bss_6D778_At0;
 
 // lbl_1_bss_6C8D8: .bss size 0x4, 3 refs from screen_effect.c

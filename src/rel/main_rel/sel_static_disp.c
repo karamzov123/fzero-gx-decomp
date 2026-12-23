@@ -5771,7 +5771,7 @@ extern void fn_1_7F3AC(void* object);
 typedef struct {
     s16 first;
     u16 pad;
-    u32 vals[6];
+    const char *vals[6];
 } fn_1_13F72C_Entry;
 
 typedef struct {
@@ -5810,7 +5810,7 @@ char *fn_1_13F72C(f32 farg0, s16 arg0, char *arg1) {
     i = 0;
     while (1) {
         if (farg0 >= p->first) {
-            strcpy(arg1, (const char *)(tbl.e[i].vals[arg0]));
+            strcpy(arg1, tbl.e[i].vals[arg0]);
             return arg1;
         }
         p++;

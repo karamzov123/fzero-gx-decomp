@@ -73,7 +73,7 @@ extern f32 fn_1_8CAF4(u32, s32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 extern f32 get_perspective_inv_tan(void);
-extern u8 bg_lig_callback_a(void *, void *);
+extern u8 bg_lig_callback_a(u8, void *);
 extern u32 fn_1_EB0B0(void);
 extern u8 *fn_1_F1C54(u32);
 extern s32 fn_1_F1D60(void);
@@ -500,7 +500,7 @@ void accessory_b_draw_overhead_tags(void) {
  fn_1_862A8(i,&v20);
  if(idx!=-1) {
  if(((0)[lbl_1_bss_89780]) != 0) {
- if(bg_lig_callback_a((void *)(u8)idx,o48)!=0) {
+ if(bg_lig_callback_a(idx,o48)!=0) {
  accessory_b_draw_marker_tag(o->mtx,(void *)&v20,(void *)o48,(void *)0,0,self,0,val);
  continue;
  }

@@ -10,7 +10,7 @@ extern void fn_1_9AD54(void);
 extern void bg_cas_update_entries(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern void bg_cas_init_entries(u32 *, u32);
+extern void bg_cas_init_entries(void **, u32);
 extern u32 bg_cas_draw_entries();
 extern void bg_cas_activate_slot(int);
 
@@ -45,7 +45,7 @@ typedef struct BgBigWork {
     u32 unk_9A0[84];
     f32 unk_AF0;
     u8 pad_AF4[0xE0];
-    u32 unk_BD4;
+    void *unk_BD4;
     CourseFlare flare;
 } BgBigWork;
 
@@ -144,13 +144,13 @@ typedef struct {
     u8 pad_0[0x14];
     f32 unk_14;
     u8 pad_18[0xC];
-    u32 unk_24;
+    void *unk_24;
 } Fn1DAB5C_Obj;
 
 s32 bg_san_handle_event_a(s32 mode, Fn1DAB5C_Obj **arg) {
     BgBigWork *dest;
     Fn1DAB5C_Obj *obj;
-    u32 val;
+    void *val;
 
     obj = *arg;
     dest = (BgBigWork *)lbl_1_data_2A7E0.unk_3C;
