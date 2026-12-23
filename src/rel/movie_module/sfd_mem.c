@@ -69,7 +69,7 @@ int SFMEM_GetWrite(SfdHandle *handle, void *transfer) {
 }
 
 int SFMEM_AddWrite(SfdHandle *handle, intptr_t parameter, int value) {
-    return SFBUF_RingAddWrite(handle, handle->transports[0].parameter_14, parameter, value);
+    return SFBUF_RingAddWrite(handle, handle->transports[0].parameter_14, (int)parameter, value);
 }
 
 int SFMEM_GetRead(SfdHandle *handle, void *transfer) {

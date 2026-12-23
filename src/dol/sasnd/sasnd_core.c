@@ -1579,7 +1579,7 @@ s32 fn_800678E4(u32 *bankSize, u32 *waveSize) {
                 total += *waveSize;
                 next = lbl_801A6C80->unk_1AC[i - 1] + *waveSize;
                 if (total <= lbl_801A6C80->unk_23C) {
-                    lbl_801A6C80->unk_1AC[i] = next;
+                    lbl_801A6C80->unk_1AC[i] = (u32)next;
                     lbl_801A6C80->unk_1EC[i - 1] = *waveSize;
                 } else {
                     ret = -5;
@@ -2063,7 +2063,7 @@ s32 fn_80065B08(u32 *size) {
             next = lbl_801A6C80->unk_1AC[i - 1] + *size;
             lbl_801A6C80->unk_1EC[i - 1] = *size;
             if (next <= lbl_801A6C80->unk_1AC[0] + lbl_801A6C80->unk_23C) {
-                lbl_801A6C80->unk_1AC[i] = next;
+                lbl_801A6C80->unk_1AC[i] = (u32)next;
             } else {
                 ret = -1;
                 break;

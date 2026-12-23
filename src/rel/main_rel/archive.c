@@ -121,7 +121,7 @@ found:
         OSPanic(lbl_1_data_40608, 0x97, missingFile);
     }
     {
-        s32 slot = lbl_1_bss_897A0;
+        s32 slot = (s32)lbl_1_bss_897A0;
         lbl_1_bss_897AC.entries[slot].active = 1;
         return slot;
     }

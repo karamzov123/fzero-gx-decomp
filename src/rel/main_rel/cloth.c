@@ -403,7 +403,7 @@ void cloth_build_mesh(void *arg0) {
                 ((CasNode *)v17)->unk_4[((CasNode *)v17)->unk_2] = v4;
                 ((CasNode *)((u8 *)lbl_1_bss_85268 + v14 * 68))->unk_2++;
             } else {
-                v20 = v0 * 68;
+                v20 = (u32)(v0 * 68);
                 v6 = v10 + v20;
                 fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 40), (struct fn_1_101BC4_Copy12 *)v2);
                 fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 28), (struct fn_1_101BC4_Copy12 *)(v6 + 40));

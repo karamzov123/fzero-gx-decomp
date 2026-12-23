@@ -4,7 +4,7 @@
  * this file is in the opposite order of the retail code. */
 
 /* A slot of SfdTransportInterface, called by its index: always four arguments. */
-typedef int (*SfdTransportCallback)(SfdHandle *handle, int parameter, int value, int reserved);
+typedef int (*SfdTransportCallback)(SfdHandle *handle, intptr_t parameter, int value, int reserved);
 
 static int sftrn_CallInit(const SfdTransportInterface **entry) {
     int i;

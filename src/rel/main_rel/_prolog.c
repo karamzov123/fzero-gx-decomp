@@ -26,9 +26,9 @@ typedef struct CardSlot {
 } CardSlot;
 
 struct ArenaData {
-    u32 *arena_lo;
+    uintptr_t *arena_lo;
     u32 arena_lo_size;
-    u32 *aligned_lo;
+    uintptr_t *aligned_lo;
     u32 aligned_lo_size;
 };
 
@@ -79,7 +79,7 @@ extern void window_load(void);
 extern void fn_1_A8F40(s32);
 extern void fn_1_A5DEC(void);
 extern void mode_init(void);
-extern void ord_tbl_init_buffer(uintptr_t, u32);
+extern void ord_tbl_init_buffer(void *, u32);
 extern void ord_tbl_init(void *, u32, f32, f32, f32);
 extern void fn_1_55118(void);
 extern void fn_80074CF4(f32, f32, f32);
@@ -177,7 +177,7 @@ static u32 s_bss_8 = 0;
 #if VERSION == VERSION_PAL
 static uintptr_t s_gmo_buffer = 0; /* the language's .gmo file: kept, because the language can change */
 #endif
-u32 lbl_1_bss_C;
+uintptr_t lbl_1_bss_C;
 static CardSlot s_card_slot0;
 static CardSlot s_card_slot1;
 static u32 s_prev_tick;
@@ -185,7 +185,7 @@ u32 lbl_1_bss_54;
 MovieDisplay lbl_1_bss_58;
 /* These objects take reverse definition order. 0xA8..0x198 is the movie function table that
    movie_module's prolog fills. */
-u32 lbl_1_bss_958[2];
+uintptr_t lbl_1_bss_958[2];
 char lbl_1_bss_198[31][64];
 uintptr_t lbl_1_bss_194, lbl_1_bss_190, lbl_1_bss_18C, lbl_1_bss_188, lbl_1_bss_184, lbl_1_bss_180;
 uintptr_t lbl_1_bss_17C, lbl_1_bss_178, lbl_1_bss_174, lbl_1_bss_170, lbl_1_bss_16C, lbl_1_bss_168;
@@ -380,7 +380,7 @@ void _prolog(void) {
     lbl_1_bss_968 = 10;
     fn_1_6D4(&lbl_1_bss_8B3A0);
     fn_1_798();
-    ord_tbl_init_buffer(lbl_1_bss_C, 0x18000);
+    ord_tbl_init_buffer((void *)lbl_1_bss_C, 0x18000);
     ord_tbl_init(lbl_1_bss_64710, 0x1000, 0.0f, 0.0f, 400.0f);
     fn_1_55118();
     fn_80074CF4(0.4f, 0.4f, 0.4f);

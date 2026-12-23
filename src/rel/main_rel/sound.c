@@ -4013,8 +4013,8 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     if (fn_80006B70(arg0, &file) != 0) {
         avail = (fn_80006DE8(&file) + 0x1f) & ~0x1f;
         flag = avail;
-        arg1->unk0 = fn_1_45D0(__OSCurrHeap, avail, (const char *)(p + 0x150), 0x48);
-        flag = fn_80006D1C(&file, arg1->unk0, flag, 0);
+        arg1->unk0 = fn_1_45D0(__OSCurrHeap, (u32)avail, (const char *)(p + 0x150), 0x48);
+        flag = fn_80006D1C(&file, arg1->unk0, (s32)flag, 0);
         fn_80006CE4(&file);
 
         if (flag != 0) {

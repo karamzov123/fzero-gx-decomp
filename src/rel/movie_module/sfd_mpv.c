@@ -558,7 +558,7 @@ int fn_12_29524(SfdBufferTransfer *transfer, int current_type, const u8 *delimit
     }
     if ((uintptr_t)delimiter >= (uintptr_t)transfer->chunks[0].data &&
         (uintptr_t)delimiter < (uintptr_t)transfer->chunks[0].data + transfer->chunks[0].len) {
-        int overflow = (uintptr_t)delimiter + 4 - ((uintptr_t)transfer->chunks[0].data + transfer->chunks[0].len);
+        int overflow = (int)((uintptr_t)delimiter + 4 - ((uintptr_t)transfer->chunks[0].data + transfer->chunks[0].len));
 
         if (overflow > 0) {
             if (overflow > transfer->chunks[1].len) {
@@ -571,7 +571,7 @@ int fn_12_29524(SfdBufferTransfer *transfer, int current_type, const u8 *delimit
         }
     } else if ((uintptr_t)delimiter >= (uintptr_t)transfer->chunks[1].data &&
                (uintptr_t)delimiter < (uintptr_t)transfer->chunks[1].data + transfer->chunks[1].len) {
-        int overflow = (uintptr_t)delimiter + 4 - ((uintptr_t)transfer->chunks[1].data + transfer->chunks[1].len);
+        int overflow = (int)((uintptr_t)delimiter + 4 - ((uintptr_t)transfer->chunks[1].data + transfer->chunks[1].len));
 
         if (overflow > 0) {
             return 1;

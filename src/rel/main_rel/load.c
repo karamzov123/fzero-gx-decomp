@@ -60,7 +60,7 @@ extern s32 ARCConvertPathToEntrynum(ArcInfo *info, const char *path);
 
 extern void reset_exec(void);
 extern void timer_slot_start(u32 arg0);
-extern u32 lbl_1_bss_958[2];
+extern uintptr_t lbl_1_bss_958[2];
 
 typedef struct Color {
     u8 r, g, b, a;
@@ -950,7 +950,7 @@ u32 fn_1_46BA0(uintptr_t arg0, u32 arg1) {
 
 s32 fn_1_46BFC(void) {
     LoadCommand *cmd;
-    u32 value;
+    uintptr_t value;
     s32 current;
     s32 next;
 
