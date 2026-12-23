@@ -6,7 +6,7 @@
 void __stdio_atexit(void);
 void __prep_buffer(FILE *file);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
-int fseek(FILE *file, u32 offset, int origin);
+int fseek(FILE *file, long offset, int origin);
 int fwide(FILE *file, int mode);
 #include "msl/string.h"
 extern void *__memrchr(const void *memory, int character, size_t count);

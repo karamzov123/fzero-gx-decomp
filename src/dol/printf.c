@@ -58,7 +58,7 @@ void *memchr(const void *src, int val, size_t n);
 char *strchr(const char *string, int character);
 /* strcpy */
 char *strcpy(char *destination, const char *source);
-int wcstombs(char *dst, const wchar_t *src, size_t n);
+size_t wcstombs(char *dst, const wchar_t *src, size_t n);
 void *__va_arg(__va_list args, int type);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,

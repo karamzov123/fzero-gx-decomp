@@ -57,7 +57,7 @@ void __DBExceptionDestination(void) {
 }
 #endif
 
-BOOL __DBIsExceptionMarked(u32 arg0) {
+BOOL __DBIsExceptionMarked(u8 arg0) {
     return (__DBInterface->exceptionMask & (1 << (arg0 & 0xFF)));
 }
 

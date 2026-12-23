@@ -26,14 +26,14 @@ extern void __begin_critical_region(s32);
 extern void __end_critical_region(s32);
 extern void fclose(FILE *);
 extern s32 fflush(FILE *);
-extern void *malloc(u32);
+extern void *malloc(size_t);
 extern void free(void *);
 extern int setvbuf(FILE *, char *, int, size_t);
 
 s32 __flush_line_buffered_output_files(void);
 s32 __flush_all(void);
 void __close_all(void);
-void __init_file(FILE *file, FileMode mode, char *buf, u32 size);
+void __init_file(FILE *file, FileMode mode, char *buf, size_t size);
 FILE *__find_unopened_file(void);
 
 FILE *__find_unopened_file(void) {
@@ -58,7 +58,7 @@ FILE *__find_unopened_file(void) {
     return 0;
 }
 
-void __init_file(FILE *file, FileMode mode, char *buf, u32 size) {
+void __init_file(FILE *file, FileMode mode, char *buf, size_t size) {
     file->handle = 0;
     file->mode.bits = mode;
     file->state.io_state = 0;

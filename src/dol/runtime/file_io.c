@@ -36,7 +36,7 @@ int __flush_all(void);
 void __init_file(FILE *file, FileMode mode, char *buffer, size_t buffer_size);
 FILE *__find_unopened_file(void);
 int __open_file(const char *name, FileMode mode, FILE *file);
-int fseek(FILE *file, u32 offset, int origin);
+int fseek(FILE *file, long offset, int origin);
 long ftell(FILE *file);
 void clearerr(FILE *file);
 void free(void *allocation);

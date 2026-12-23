@@ -22,7 +22,7 @@ s32 fn_8003A91C(ThpDec *d);
 /* Rounds a / b up, as a signed division. */
 #define THPROUNDUP(a, b) (((s32)(a) + ((s32)(b) - 1)) / (s32)(b))
 
-s32 fn_80039C40(ThpDec *d) {
+u8 fn_80039C40(ThpDec *d) {
     u8 i;
     u32 b;
     ThpComp *c;
@@ -66,7 +66,7 @@ s32 fn_80039C40(ThpDec *d) {
     return 0;
 }
 
-s32 fn_80039E48(ThpDec *arg0) {
+u8 fn_80039E48(ThpDec *arg0) {
     u16 v2;
     u8 v4;
     u32 v5;

@@ -637,7 +637,7 @@ void __pool_free(MemPoolObj *pool, void *ptr) {
     }
 }
 
-void *malloc(unsigned long size) {
+void *malloc(size_t size) {
     void *ptr;
 
     __begin_critical_region(1);

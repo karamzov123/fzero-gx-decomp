@@ -68,7 +68,7 @@ extern s32 fn_8006496C(u32);
 #ifdef __MWERKS__
 extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
 #else
-extern void MIXInitChannel(void *, u32, int, s32, s32, s16, s16, s32);
+extern void MIXInitChannel(void *, u32, int, int, int, int, int, int);
 #endif
 extern void AXSetVoiceSrc(void *, SndSrc *);
 extern void AXSetVoiceSrcRatio(void *, f32);

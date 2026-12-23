@@ -89,11 +89,11 @@ extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(struct Mtx44Struct *, s32);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
-extern u32 OSGetFontEncode(void);
+extern u16 OSGetFontEncode(void);
 extern void *OSAllocFromArenaHi(u32, u32);
 extern u32 OSLoadFont(OSFontHeader *, void *);
 extern void *OSAllocFromArenaLo(u32, u32);
-extern void OSGetFontTexel(u8 *, void *, u32, u32, u32 *);
+extern char *OSGetFontTexel(char *, void *, s32, s32, s32 *);
 extern void DCStoreRange(void *, u32);
 extern s32 DVDGetDriveStatus(void);
 extern void fn_80007B68(void);
@@ -470,7 +470,7 @@ static inline void CacheText(u8 *text) {
         if (i < count) continue;
         glyph->code = code;
         glyph->image = OSAllocFromArenaLo(0x120, 32);
-        OSGetFontTexel(start, glyph->image, 0, 6, &width);
+        OSGetFontTexel((char *)start, glyph->image, 0, 6, (s32 *)&width);
         DCStoreRange(glyph->image, 0x120);
         glyph->width = width;
         count++;
@@ -669,7 +669,7 @@ static void show_message(s32 msg) {
 }
 
 s32 fn_80006334(u8 *arg0) {
-    if ((OSGetFontEncode() & 0xFFFF) == 1 && (*arg0 & 0x80)) {
+    if (OSGetFontEncode() == 1 && (*arg0 & 0x80)) {
         return 1;
     }
     return 0;
@@ -780,7 +780,7 @@ static inline void InitFontCache(void) {
     s32 stringIndex;
     uintptr_t arena;
 
-    if ((OSGetFontEncode() & 0xFFFF) == 1) {
+    if (OSGetFontEncode() == 1) {
         lbl_801A66F4 = VERSION_SELECT(lbl_8012205C, lbl_8012205C, discMessagesJapanese);
         lbl_801A66F0 = 6;
     } else {
@@ -788,7 +788,7 @@ static inline void InitFontCache(void) {
         lbl_801A66F0 = 6;
     }
     arena = (uintptr_t)OSGetArenaHi();
-    if ((OSGetFontEncode() & 0xFFFF) == 1) {
+    if (OSGetFontEncode() == 1) {
         font = OSAllocFromArenaHi(0x90EE4, 32);
         temp = OSAllocFromArenaHi(0x4D000, 32);
     } else {
@@ -818,7 +818,7 @@ static inline void InitFontCache(void) {
                 if (i < count) continue;
                 glyph->code = code;
                 glyph->image = OSAllocFromArenaLo(0x120, 32);
-                OSGetFontTexel(start, glyph->image, 0, 6, &width);
+                OSGetFontTexel((char *)start, glyph->image, 0, 6, (s32 *)&width);
                 DCStoreRange(glyph->image, 0x120);
                 glyph->width = width;
                 count++;

@@ -5630,7 +5630,7 @@ void fn_1_13EDDC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
 }
 
 
-extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, MachineParameterRecord *arg3);
+extern MachineParameterRecord *fn_1_14F6F8(s16 arg0, s16 arg1, s16 arg2, MachineParameterRecord *arg3);
 
 void fn_1_13EE60(s16 arg0, s16 arg1, void *arg2) {
     MachineRecord *base;

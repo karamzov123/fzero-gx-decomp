@@ -240,7 +240,7 @@ extern s32 lbl_8006D24C(f32 x, f32 y);
 extern void *fn_800793D4(void *arg0, u32 arg1, u32 arg2);
 extern size_t fread(void *dst, size_t size, size_t count, void *file);
 extern EnemyFile *fopen(const char *name, const char *mode);
-extern u32 fwrite(const void *data, u32 size, u32 count, void *file);
+extern size_t fwrite(const void *data, size_t size, size_t count, void *file);
 extern int fflush(void *file);
 extern int fclose(void *file);
 

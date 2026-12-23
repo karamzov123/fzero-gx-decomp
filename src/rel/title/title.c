@@ -37,7 +37,7 @@
 #include "game/system_cursor.h"
 extern u8 lbl_1_bss_7AC40[];
 extern s32 lbl_1_bss_7180C;
-extern u32 lbl_1_bss_7C850[3];
+extern u32 lbl_1_bss_7C850;
 #include "game/sound_streams.h"
 
 extern u32 lbl_801A63C0;
@@ -5986,7 +5986,7 @@ void fn_8_516C(void) {
         fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3405, 3525, 3233));
         lbl_8_bss_8 = 0;
     }
-    lbl_1_bss_7C850[0]++;
+    lbl_1_bss_7C850++;
     if (lbl_8_bss_23D == 0) {
         fn_8_69D8();
     }
@@ -6052,7 +6052,7 @@ void fn_8_5514(void) {
         fn_1_46B4(__OSCurrHeap, lbl_8_bss_8, "title.c", VERSION_SELECT(3560, 3680, 3388));
         lbl_8_bss_8 = 0;
     }
-    lbl_1_bss_7C850[0]++;
+    lbl_1_bss_7C850++;
     if (lbl_8_bss_23D == 0) {
         fn_8_6C50();
     }

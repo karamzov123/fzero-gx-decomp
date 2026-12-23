@@ -1956,7 +1956,7 @@ s32 fn_1_106CAC(void) {
 
 extern s32 fn_1_106CAC(void);
 extern s32 OSIsThreadTerminated(void *arg0);
-extern u32 OSCreateThread(void *arg0, void *(*arg1)(void *), void *arg2, void *arg3, u32 arg4, u32 arg5, u32 arg6);
+extern BOOL OSCreateThread(void *thread, void *(*func)(void *), void *param, void *stack, u32 stackSize, s32 priority, u16 attr);
 extern s32 OSResumeThread(void *arg0);
 
 void fn_1_106D30(void) {

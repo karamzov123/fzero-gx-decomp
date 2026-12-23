@@ -538,7 +538,7 @@ void OSCancelThread(OSThread *thread) {
     return;
 }
 
-long OSResumeThread(OSThread *thread) {
+s32 OSResumeThread(OSThread *thread) {
     int enabled = OSDisableInterrupts();
     long suspendCount;
     (void)0;

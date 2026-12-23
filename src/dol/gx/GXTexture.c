@@ -294,11 +294,11 @@ u32 GXGetTexObjData(struct fn_800360D8_Arg0 *arg0) {
     return ((arg0->unk_C & 0x1FFFFF) << 5);
 }
 
-u32 GXGetTexObjWidth(struct GXGetTexObjWidth_Arg0 *arg0) {
+u16 GXGetTexObjWidth(struct GXGetTexObjWidth_Arg0 *arg0) {
     return ((arg0->unk_8 & 0x3FF) + 1);
 }
 
-u32 GXGetTexObjHeight(struct GXGetTexObjHeight_Arg0 *arg0) {
+u16 GXGetTexObjHeight(struct GXGetTexObjHeight_Arg0 *arg0) {
     return (((arg0->unk_8 >> 10) & 0x3FF) + 1);
 }
 

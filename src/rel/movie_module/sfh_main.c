@@ -8,18 +8,7 @@ typedef struct SFHObjectInfo {
     SFHHandle *objects;
 } SFHObjectInfo;
 
-#ifdef __MWERKS__
-void *memset(void *destination, s32 value, u32 size);
-#else
-void *memset(void *destination, s32 value, unsigned long size);
-#endif
-void *memcpy(void *destination, const void *source, u32 size);
-#ifdef __MWERKS__
-s32 memcmp(const void *a, const void *b, u32 size);
-#else
-s32 memcmp(const void *a, const void *b, unsigned long size);
-#endif
-const char *strstr(const char *text, const char *pattern);
+#include "msl/string.h"
 
 const char lbl_12_rodata_10A8[] = "\nCRI SFH/GC Ver.1.14 Build:May  9 2003 15:19:31\n";
 
