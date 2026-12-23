@@ -61,7 +61,7 @@ extern void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, void *
 extern void *mwPlyGetAdxtHn(void *player);
 extern void *mwPlyGetInputSj(void *player);
 extern void *mwPlyGetSfdHn(void *player);
-extern void mwPlySetMallocFn(void);
+extern void mwPlySetMallocFn(void *(*malloc_fn)(void *, int), void (*free_fn)(void *, void *), void *object);
 
 extern uintptr_t lbl_1_bss_194;
 extern uintptr_t lbl_1_bss_190;

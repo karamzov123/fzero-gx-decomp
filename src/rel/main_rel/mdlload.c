@@ -910,6 +910,6 @@ void fn_1_D59A8(BgLigWork *work) {
 const f32 lbl_1_rodata_6320 = 0.70710677f;
 
 // fn_1_D5C68: returns a constant.
-int fn_1_D5C68(void) {
+s32 fn_1_D5C68(u32 arg0, void *arg1) {
     return 0;
 }

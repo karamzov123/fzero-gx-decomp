@@ -44,7 +44,7 @@ AvFreeFn lbl_801A6D08;
 
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
-extern void fn_80071C04(void *, uintptr_t);
+extern void fn_80071C04(void *, void *);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 
@@ -343,7 +343,7 @@ struct fn_800713E0_Arg0 {
     struct fn_800713E0_Entry **entries;
 };
 
-void fn_800713E0(struct fn_800713E0_Arg0 *arg0, uintptr_t arg1) {
+void fn_800713E0(struct fn_800713E0_Arg0 *arg0, void *arg1) {
     u8 *child;
     s32 offset;
     s32 i;

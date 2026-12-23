@@ -261,7 +261,7 @@ void ranking_c_finish(void) {
 void ranking_c_noop_159060(void) {
 }
 
-int ranking_c_return_zero(void) {
+s32 ranking_c_return_zero(u32 arg0, void *arg1) {
     return 0;
 }
 
@@ -288,7 +288,7 @@ static inline void set_direction_z(RankingSlot *record, f32 magnitude) {
     record->velocity = vec;
 }
 
-s8 ranking_c_spawn_object(u32 arg0, CourseObject *arg1, f32 arg2) {
+s32 ranking_c_spawn_object(s32 arg0, CourseObject *arg1) {
     RankingWork *effects;
     RankingSlot *record;
     f32 magnitude;

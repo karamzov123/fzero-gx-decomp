@@ -124,7 +124,7 @@ extern void OSRegisterVersion(const char *);
 extern void GXSetDrawSyncCallback(void (*func)(u32));
 extern void GXSetDrawSync(u16 token);
 extern void GXInitXfRasMetric(void);
-extern void OSSetPeriodicAlarm(void *, u64, u32, uintptr_t, void (*)(void));
+extern void OSSetPeriodicAlarm(void *, u64, u64, void (*)(void));
 extern void OSCancelAlarm(void *);
 extern void __PERFDrawInit(u32 arg0);
 
@@ -540,7 +540,7 @@ void PERFStartAutoSampling(f32 arg0) {
 
     v0 = OS_BUS_CLOCK;
     period = (arg0 * ((v0 >> 2) / 1000));
-    OSSetPeriodicAlarm(lbl_80178BF0, OSGetTime(), 0, period, PERFTimerCallback);
+    OSSetPeriodicAlarm(lbl_80178BF0, OSGetTime(), (u64)period, PERFTimerCallback);
 }
 
 void PERFStopAutoSampling(void) {

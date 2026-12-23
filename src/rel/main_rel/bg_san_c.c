@@ -699,7 +699,7 @@ f32 fn_1_DC084(Vec3 *pos) {
 }
 
 // fn_1_DC1B8: returns a constant.
-int fn_1_DC1B8(void) {
+s32 fn_1_DC1B8(u32 arg0, void *arg1) {
     return 0;
 }
 

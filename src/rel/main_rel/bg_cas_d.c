@@ -1214,7 +1214,7 @@ void fn_1_101448(void) {
 
 
 // fn_1_10144C: returns a constant.
-int fn_1_10144C(void) {
+s32 fn_1_10144C(u32 arg0, void *arg1) {
     return 0;
 }
 

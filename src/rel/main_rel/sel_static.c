@@ -285,9 +285,9 @@ typedef struct {
 } FnObj;
 
 s32 fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
-                 void *arg4, void *arg5, void *arg6) {
+                 void *arg4, void *arg5, s32 arg6) {
     return fn_1_12BB18(arg0->unk_4, arg0->unk_8, &lbl_1_bss_8B3A0,
-                arg0->unk_1C, (intptr_t)arg6);
+                arg0->unk_1C, arg6);
 }
 /* fzgx:end fn_1_12B3BC */
 

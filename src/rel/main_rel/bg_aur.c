@@ -867,7 +867,7 @@ void fn_1_151668(BgAurWork *work) {
     }
 }
 
-int fn_1_151764(void) {
+s32 fn_1_151764(u32 arg0, void *arg1) {
     return 1;
 }
 

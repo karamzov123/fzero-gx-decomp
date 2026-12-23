@@ -538,7 +538,7 @@ extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void fn_800711A8(void *);
 extern void fn_800712E4(void *arg0, void *arg1, void *arg2);
-extern void fn_800713E0(void *arg0, uintptr_t arg1);
+extern void fn_800713E0(void *arg0, void *arg1);
 extern uintptr_t fn_80071470(uintptr_t, u32);
 extern void fn_80071718(void *);
 extern void fn_80072270(void *);
@@ -4759,7 +4759,7 @@ void fn_1_870BC(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x)
     }
     i = d;
     if (car->cv != i) {
-        uintptr_t v = (uintptr_t)car->tex[i % 4];
+        void *v = car->tex[i % 4];
         if (v != 0) {
             uintptr_t s;
             fn_800713E0(car->lods[signed_a].info, v);

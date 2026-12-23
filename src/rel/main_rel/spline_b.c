@@ -549,12 +549,12 @@ void spline_b_draw_obj(struct fn_1_F65A0_Arg0 *obj) {
 
 
 // spline_b_const_a: returns a constant.
-int spline_b_const_a(void) {
+s32 spline_b_const_a(u32 arg0, void *arg1) {
     return 1;
 }
 
 
 // spline_b_const_b: returns a constant.
-int spline_b_const_b(void) {
+s32 spline_b_const_b(s32 arg0, CourseObject *arg1) {
     return 1;
 }

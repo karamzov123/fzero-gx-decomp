@@ -785,11 +785,11 @@ extern u8 bg_lig_const_zero_f(void);
 extern void bg_lig_map_index(u8, s8 *, s8 *);
 extern u8 bg_lig_noop_a(u8);
 extern void fn_1_12B5B4(s16, s16);
-extern s16 fn_1_12B3BC(void *, void *, void *, void *, void *, s32 *, s32);
+extern s32 fn_1_12B3BC(void *, void *, void *, void *, void *, s32 *, s32);
 extern void fn_1_7B184(s32);
 extern void fn_1_9AA2C(s32);
 extern void fn_1_12E0B8(s16, s16, void *, void *, s32, const char * *, u32);
-extern void fn_800713E0(uintptr_t, uintptr_t);
+extern void fn_800713E0(void *, void *);
 extern void fn_1_8019C(uintptr_t);
 extern void fn_1_12B3F8(void *, void *, void *, void *, void *, void *);
 extern void fn_1_12C6BC(MachineParts *parts);
@@ -3859,10 +3859,10 @@ void fn_10_7130(void) {
             (s16)((lbl_10_data_45A) +
                   *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) % 4)) {
             fn_800713E0(
-                *(u32 *)((u8 *)lbl_10_bss_49380 + off +
-                         (lbl_10_data_454) * 0xc + 0x338),
-                *(u32 *)((u8 *)lbl_10_bss_49380 + off +
-                         lbl_10_data_45A % 4 * 4 + 0x37c));
+                *(void **)((u8 *)lbl_10_bss_49380 + off +
+                           (lbl_10_data_454) * 0xc + 0x338),
+                *(void **)((u8 *)lbl_10_bss_49380 + off +
+                           lbl_10_data_45A % 4 * 4 + 0x37c));
             fn_1_8019C(*(u32 *)((u8 *)(lbl_10_bss_49380) + off +
                                 (lbl_10_data_454) * 0xc + 0x338));
             *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) =

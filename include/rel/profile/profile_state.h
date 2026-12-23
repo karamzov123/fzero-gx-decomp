@@ -27,7 +27,7 @@ typedef struct {
     u8 pad_328[0x10];
     void *objects[5][3];
     u8 pad_374[8];
-    u32 items[49];
+    void *items[49];
 } ProfileMachine;
 
 /* The profile screen state (lbl_1_bss_8B614, owned by main.rel). Each module function sees it

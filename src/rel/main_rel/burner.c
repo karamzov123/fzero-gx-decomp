@@ -35,7 +35,7 @@ extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
 extern void fn_80071718(struct AvTextureList *list);
 extern void fn_800711A8(void *archive);
-extern void fn_1_55A84(void (*callback)(void), void *arg0, intptr_t arg1, intptr_t arg2);
+extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
@@ -557,7 +557,7 @@ extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
 extern void fn_80071718(struct AvTextureList *list);
 extern void fn_800711A8(void *archive);
-extern void fn_1_55A84(void (*callback)(void), void *arg0, intptr_t arg1, intptr_t arg2);
+extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 

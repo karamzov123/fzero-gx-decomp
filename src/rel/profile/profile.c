@@ -4320,7 +4320,7 @@ extern s16 fn_1_46B44(uintptr_t, uintptr_t);
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
 extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *, void *);
-extern void fn_800713E0(void *, uintptr_t);
+extern void fn_800713E0(void *, void *);
 extern void fn_1_8019C(void *);
 extern void fn_1_A1964(u8 arg);
 
@@ -4737,7 +4737,7 @@ extern void MachineProfileDisp(void *context);
 extern s32 fn_1_80CC4(s32,s32,s32,void *);
 extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *,void *);
-extern void fn_800713E0(void *,uintptr_t);
+extern void fn_800713E0(void *, void *);
 extern void fn_1_8019C(void *);
 
 void fn_16_1D18(void) {

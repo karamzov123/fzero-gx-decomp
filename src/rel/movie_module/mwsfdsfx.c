@@ -37,7 +37,7 @@ void MWSFSFX_Finish(void) {
     SFX_Finish();
 }
 
-int MWSFSFX_CalcHnWorkSiz(void) {
+int MWSFSFX_CalcHnWorkSiz(int width, int height) {
     return 0x301F;
 }
 
