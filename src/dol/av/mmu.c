@@ -52,11 +52,6 @@ u32 fn_80007654(uintptr_t ea);
 
 void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 
-/* WARNING: compiler-diff device, not original code: the pointer result only orders two registers. */
-static inline u8 *page_span(void *base) {
-    return (u8 *)((uintptr_t)base & 0xFFF) + 0xFFF;
-}
-
 /* Original VM initialization routine: C arena/page-table setup wrapping SDR1/SR/DBAT asm. */
 void fn_800071B8(void) {
     uintptr_t arena;
@@ -206,26 +201,23 @@ void fn_800074C4(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
 
 void fn_800075AC(u32 arg0, u32 arg1, u32 arg2) {
     u8 flags;
-    uintptr_t addr;
+    uintptr_t base;
+    uintptr_t ea;
     u32 i;
     u32 n;
     Entry *entry;
-    void *base;
-    u8 *offset;
 
-    base = (void *)(arg0 & ~0xFFF);
-    offset = page_span(base);
-    arg1 += (u32)offset;
+    base = arg0 & ~0xFFF;
+    ea = base;
+    n = (arg1 + (base & 0xFFF) + 0xFFF) >> 12;
     flags = arg2 ? 3 : 0;
-    n = arg1 >> 12;
-    addr = (uintptr_t)base;
     for (i = 0; i < n; i++) {
-        entry = (Entry *)fn_800077E0(addr);
+        entry = (Entry *)fn_800077E0(ea);
         if (entry != 0) {
             entry->i = flags;
-            fn_80007700(entry, addr);
+            fn_80007700(entry, ea);
         }
-        addr += 0x1000;
+        ea += 0x1000;
     }
 }
 
