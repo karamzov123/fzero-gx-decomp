@@ -34,7 +34,7 @@ extern ProfileRect lbl_16_bss_860C0;
 
 #include "game/name_tables.h"
 
-extern s32 lbl_1_data_416B8[][3];
+extern s32 lbl_1_data_416B8[41][3];
 #include "game/game_main.h"
 #include "mathutil_data.h"
 

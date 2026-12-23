@@ -6,7 +6,7 @@
 /* rep_memcard.c's tables, which the machine selection also reads. */
 typedef struct RepMemcardWindow {
     u16 unk_0;
-    u8 pad_2[10];
+    u16 unk_2[5];
     u16 unk_C;
     u16 unk_E;
     u16 unk_10;
@@ -15,9 +15,7 @@ typedef struct RepMemcardWindow {
 } RepMemcardWindow;
 
 typedef struct RepMemcardWindowSpec {
-    u8 pad_0[44];
-    RepMemcardWindow window;
-    u8 pad_42[44];
+    RepMemcardWindow windows[5];
 } RepMemcardWindowSpec;
 
 typedef struct RepMemcardPair {

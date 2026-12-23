@@ -1461,7 +1461,7 @@ void fn_10_D2C(void) {
     if (lbl_1_bss_8B3A0.flags & 0x40000000) {
         const RepMemcardWindow *w;
         arg6 = idx;
-        w = &lbl_1_rodata_D5DC[arg6].window;
+        w = &lbl_1_rodata_D5DC[arg6].windows[2];
         fn_1_3F4B8(w->unk_0, (u16)(w->unk_C + w->unk_14), w->unk_E, w->unk_10, w->unk_12, w->unk_14);
         fn_1_3F800(lbl_1_rodata_D870[arg6]);
         fn_1_3F810(lbl_1_rodata_D888[arg6].unk_0, lbl_1_rodata_D888[arg6].unk_4);

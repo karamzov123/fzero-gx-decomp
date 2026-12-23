@@ -106,11 +106,6 @@ extern struct AvTextureList *lbl_1_bss_6D770;
 extern u8 jumptable_1_data_1DBC0[0x94];
 
 // lbl_1_data_1DFB0: .data size 0x508, 1 refs from screen_effect.c (own data block)
-typedef struct {
-    f32 unk_0;  // 2 loads, 1 stores
-    u8 pad_4[0x504];
-} Obj_1_data_1DFB0;
-extern Obj_1_data_1DFB0 lbl_1_data_1DFB0;
 
 // lbl_1_data_1E5C0: .data size 0x34, 1 refs from screen_effect.c (own data block)
 extern LightDef lbl_1_data_1E5C0;

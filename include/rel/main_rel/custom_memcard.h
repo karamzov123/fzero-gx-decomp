@@ -34,13 +34,7 @@ extern Obj_1_bss_8E384 lbl_1_bss_8E384;
 extern s16 lbl_1_bss_962;
 
 // lbl_1_data_416B8: .data size 0x1EC, 1 refs from custom_memcard.c (own data block)
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;  // 1 loads, 0 stores
-    u32 unk_8;  // 1 loads, 0 stores
-    u8 pad_C[0x1E0];
-} Obj_1_data_416B8;
-extern Obj_1_data_416B8 lbl_1_data_416B8;
+extern s32 lbl_1_data_416B8[41][3];
 
 // lbl_1_data_418D4: .data size 0x18, 1 refs from custom_memcard.c (own data block)
 extern const char *lbl_1_data_418D4[6];

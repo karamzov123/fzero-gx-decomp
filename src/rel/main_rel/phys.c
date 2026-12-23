@@ -3509,7 +3509,7 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     }
 }
 
-Obj_1_data_3E184 lbl_1_data_3E184 = {{0, 0, 0, 0, 0xC1, 0xA0, 0, 0}, 0.0f};
+Vec3 lbl_1_data_3E184 = {0.0f, -20.0f, 0.0f};
 
 /* The line of fn_1_E7524's menu that the cursor is on. The explicit zero keeps it here in .bss, ahead of the test state
  * that fn_1_E5CC4 uses first. */
@@ -3547,7 +3547,7 @@ static inline void E5CC4_plane_dist(Vec3 *p, Vec3 *o, Vec3 *n, f32 *dist) {
 
 /* height of the object above the floor plane */
 static inline void E5CC4_floor_dist(PhysObj *e, Vec3 *n, f32 *dist) {
-    E5CC4_plane_dist(&e->unk_54, (Vec3 *)&lbl_1_data_3E184, n, dist);
+    E5CC4_plane_dist(&e->unk_54, &lbl_1_data_3E184, n, dist);
 }
 
 
@@ -3678,7 +3678,7 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
                 lander->unk_138 |= 0x40000000;
             }
         } else {
-            res = fn_1_DF2A4(&lander->unk_60, &lander->unk_54, lander->unk_C4, (Vec3 *)&lbl_1_data_3E184, &lbl_1_bss_7B150,
+            res = fn_1_DF2A4(&lander->unk_60, &lander->unk_54, lander->unk_C4, &lbl_1_data_3E184, &lbl_1_bss_7B150,
                              &hit, &lander->unk_88, lander->unk_1A0 * lander->unk_F4.x, lander->unk_1A4 * lander->unk_F4.y);
             if (res != 0) {
                 lander->unk_138 |= 0x40000000;

@@ -150,7 +150,7 @@ extern s32 lbl_3_bss_7EC04;
 
 extern s32 lbl_3_bss_24370;
 
-extern s32 lbl_1_data_416B8[][3];
+extern s32 lbl_1_data_416B8[41][3];
 #include "game/mode.h"
 
 extern s16 lbl_3_bss_7EBAC;

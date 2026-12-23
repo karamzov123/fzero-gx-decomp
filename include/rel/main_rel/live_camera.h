@@ -84,12 +84,12 @@ extern u32 lbl_1_bss_17B0;
 extern u32 lbl_1_data_4440[0x7];
 
 // lbl_1_data_4754: .data size 0x60, 2 refs from live_camera.c (own data block)
-typedef struct {
-    u8 pad_0[0xC];
-    s16 unk_C;  // 1 loads, 0 stores
-    u8 pad_E[0x52];
-} Obj_1_data_4754;
-extern Obj_1_data_4754 lbl_1_data_4754;
+typedef struct LiveCameraSpot {
+    Vec3 offset;
+    s16 roll;
+    u8 unk_E[2];
+} LiveCameraSpot;
+extern LiveCameraSpot lbl_1_data_4754[6];
 
 // lbl_1_bss_6F243: .bss size 0x1, 2 refs from live_camera.c
 extern u8 lbl_1_bss_6F243;

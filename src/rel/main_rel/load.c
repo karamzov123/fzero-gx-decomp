@@ -72,7 +72,7 @@ extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
 
 /* bitmap sets: per set, ten (bitmap, image) pairs ended by -1 */
-extern s32 lbl_1_data_67F0[];
+extern s32 lbl_1_data_67F0[15][10][2];
 
 /* An ARAM slot. flags: 0x80000000 being loaded, 0x40000000 file, 0x10000000 locked, 0x08000000 unnamed,
  * 0x04000000 archive. */
@@ -1222,7 +1222,7 @@ void fn_1_479F0(s16 index) {
     s32 *entry;
     s32 i;
 
-    entry = lbl_1_data_67F0 + index * 20;
+    entry = lbl_1_data_67F0[index][0];
     for (i = 0; i < 10; i++, entry += 2) {
         if (entry[0] != -1) {
             fn_1_48004(entry[0], entry[1]);
@@ -1237,7 +1237,7 @@ void fn_1_47A60(s16 index) {
     s32 *entry;
     s32 i;
 
-    entry = lbl_1_data_67F0 + index * 20;
+    entry = lbl_1_data_67F0[index][0];
     for (i = 0; i < 10; i++) {
         if (entry[i * 2] != -1) {
             fn_1_48140(entry[i * 2]);

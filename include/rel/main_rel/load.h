@@ -39,12 +39,7 @@ extern u32 lbl_1_bss_384D0;
 extern u8 lbl_1_data_6730[0x4C];
 
 // lbl_1_data_67F0: .data size 0x4B0, 2 refs from load.c (own data block)
-typedef struct {
-    u32 unk_0;  // 2 loads, 0 stores
-    u32 unk_4;  // 1 loads, 0 stores
-    u8 pad_8[0x4A8];
-} Obj_1_data_67F0;
-extern Obj_1_data_67F0 lbl_1_data_67F0;
+extern s32 lbl_1_data_67F0[15][10][2];
 
 // lbl_1_bss_384C8: .bss size 0x4, 2 refs from load.c
 extern u32 lbl_1_bss_384C8;

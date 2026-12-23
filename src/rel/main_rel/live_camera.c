@@ -75,12 +75,12 @@ typedef struct {
 extern LiveCameraEntry lbl_1_data_47B4[20];
 
 // lbl_1_data_4754: .data size 0x60, 2 refs from live_camera.c (own data block)
-typedef struct {
-    u8 pad_0[0xC];
-    s16 unk_C;  // 1 loads, 0 stores
-    u8 pad_E[0x52];
-} Obj_1_data_4754;
-extern Obj_1_data_4754 lbl_1_data_4754;
+typedef struct LiveCameraSpot {
+    Vec3 offset;
+    s16 roll;
+    u8 unk_E[2];
+} LiveCameraSpot;
+extern LiveCameraSpot lbl_1_data_4754[6];
 
 #include "game/race_result.h"
 
@@ -751,10 +751,13 @@ char lbl_1_data_471C[16] = "livecam_1.bin";
 char lbl_1_data_472C[20] = "livecam_ball_%d.bin";
 char lbl_1_data_4740[20] = "livecam_ball_1.bin";
 
-Obj_1_data_4754 lbl_1_data_4754 __attribute__((aligned(4))) = {
-    {0x40U, 0xA0U, 0x00U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0xC0U, 0xA0U, 0x00U, 0x00U},
-    -8192,
-    {0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0xC0U, 0xA0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0x41U, 0x20U, 0x00U, 0x00U, 0xE0U, 0x00U, 0xFFU, 0x00U, 0x3FU, 0x00U, 0x00U, 0x00U, 0x3FU, 0x00U, 0x00U, 0x00U, 0xC0U, 0xA0U, 0x00U, 0x00U, 0xE0U, 0x00U, 0x00U, 0x00U, 0xC1U, 0x20U, 0x00U, 0x00U, 0x41U, 0xA0U, 0x00U, 0x00U, 0x40U, 0xA0U, 0x00U, 0x00U, 0x00U, 0x00U, 0xFFU, 0x00U}
+LiveCameraSpot lbl_1_data_4754[6] __attribute__((aligned(4))) = {
+    {{5.0f, 10.0f, -5.0f}, -8192, 2, 0},
+    {{0.0f, 5.0f, -5.0f}, 0, 1, 0},
+    {{0.0f, 10.0f, 5.0f}, 0, 1, 0},
+    {{10.0f, 5.0f, 10.0f}, -8192, 255, 0},
+    {{0.5f, 0.5f, -5.0f}, -8192, 0, 0},
+    {{-10.0f, 20.0f, 5.0f}, 0, 255, 0},
 };
 
 LiveCameraEntry lbl_1_data_47B4[20] __attribute__((aligned(4))) = {
@@ -2847,14 +2850,14 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     }
 }
 
-static inline void fn_1_1138C_read_pointer(fn_1_1138C_Cam *c, Obj_1_data_4754 *base, s32 index)
+static inline void fn_1_1138C_read_pointer(fn_1_1138C_Cam *c, LiveCameraSpot *base, s32 index)
 {
     u8 *row = (u8 *)base;
-    Obj_1_data_4754 *entry;
+    LiveCameraSpot *entry;
 
     row += index << 4;
-    entry = (Obj_1_data_4754 *)row;
-    c->unk_5C = entry->unk_C;
+    entry = (LiveCameraSpot *)row;
+    c->unk_5C = entry->roll;
     c->unk_58 = 55.0f;
 }
 static inline void fn_1_1138C_approach(V3 *cur, V3 *target, f32 t) {
@@ -2880,12 +2883,12 @@ void fn_1_1138C(fn_1_1138C_Cam *c)
     fn_1_862D4(c->unk_6, (Vec3 *)(void *)(&a));
     lbl_8006DC6C(c->unk_7C);
     mathutil_mtxA_set_translate((Vec3 *)(void *)&a);
-    lbl_8006E1B0((u8 *)&lbl_1_data_4754 + c->unk_4 * 16, c->unk_1C);
+    lbl_8006E1B0(&lbl_1_data_4754[c->unk_4].offset, c->unk_1C);
     c->unk_4C = a;
     fn_1_862A8(c->unk_6, (V3 *)(void *)(&b));
     fn_1_1138C_approach((V3 *)&c->unk_70, &b, lbl_1_data_4484);
     {
-        Obj_1_data_4754 *base = &lbl_1_data_4754;
+        LiveCameraSpot *base = lbl_1_data_4754;
         fn_1_1138C_read_pointer(c, base, c->unk_4);
     }
 }
@@ -2920,7 +2923,7 @@ void fn_1_11544(LiveCam *cam) {
     lbl_8006DC6C(sp_48);
 
     mathutil_mtxA_set_translate((Vec3 *)(void *)&sp_3c);
-    lbl_8006E1B0((u8 *)&lbl_1_data_4754 + cam->unk_4 * 16, cam->unk_1c);
+    lbl_8006E1B0(&lbl_1_data_4754[cam->unk_4].offset, cam->unk_1c);
 
     cam->unk_4c = sp_3c;
 

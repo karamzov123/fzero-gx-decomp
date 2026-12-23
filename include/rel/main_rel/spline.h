@@ -60,22 +60,14 @@ extern u8 lbl_1_data_3E910[0xA0];
 extern u8 jumptable_1_data_3E8F4[0x1C];
 
 // lbl_1_data_3EED0: .data size 0x60, 1 refs from spline.c (own data block)
-typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
-    u8 unk_1;  // 1 loads, 0 stores
-    u8 unk_2;  // 1 loads, 0 stores
-    u8 unk_3;  // 1 loads, 0 stores
-    u8 pad_4[0x5C];
-} Obj_1_data_3EED0;
-extern Obj_1_data_3EED0 lbl_1_data_3EED0;
+/* A face of the unit cube: its corner indices and inward normal. */
+typedef struct CubeFace {
+    u8 corner[4];
+    Vec3 normal;
+} CubeFace;
+extern CubeFace lbl_1_data_3EED0[6];
 
 // lbl_1_data_3EF30: .data size 0x60, 1 refs from spline.c (own data block)
-typedef struct {
-    u32 unk_0;  // 4 loads, 0 stores
-    u32 unk_4;  // 4 loads, 0 stores
-    u32 unk_8;  // 4 loads, 0 stores
-    u8 pad_C[0x54];
-} Obj_1_data_3EF30;
-extern Obj_1_data_3EF30 lbl_1_data_3EF30;
+extern Vec3 lbl_1_data_3EF30[8];
 
 #endif  // REL_MAIN_REL_SPLINE_H
