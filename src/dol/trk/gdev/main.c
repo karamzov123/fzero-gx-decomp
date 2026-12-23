@@ -2,9 +2,9 @@
 #include "types.h"
 
 typedef struct CircleBuffer {
-    u32 read_ptr;
-    u32 write_ptr;
-    u32 start_ptr;
+    uintptr_t read_ptr;
+    uintptr_t write_ptr;
+    uintptr_t start_ptr;
     u32 size;
     u32 bytes_to_read;
     u32 bytes_to_write;
@@ -13,7 +13,7 @@ typedef struct CircleBuffer {
 
 extern void MWTRACE(u32 arg0, ...);
 
-extern s32 CircleBufferReadBytes(CircleBuffer *cb, u32 data, u32 size);
+extern s32 CircleBufferReadBytes(CircleBuffer *cb, uintptr_t data, u32 size);
 extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
 extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
@@ -85,7 +85,7 @@ u32 gdev_cc_write(void *buffer, s32 size) {
     return 0;
 }
 
-s32 gdev_cc_read(u32 data, int size) {
+s32 gdev_cc_read(uintptr_t data, int size) {
     u8 buffer[0x500];
     int original_size;
     u32 result;

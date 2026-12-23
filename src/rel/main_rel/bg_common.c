@@ -1910,7 +1910,7 @@ s32 fn_1_106CAC(void) {
 
 extern s32 fn_1_106CAC(void);
 extern s32 OSIsThreadTerminated(void *arg0);
-extern u32 OSCreateThread(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, u32 arg5, u32 arg6);
+extern u32 OSCreateThread(void *arg0, void *(*arg1)(void *), void *arg2, void *arg3, u32 arg4, u32 arg5, u32 arg6);
 extern long OSResumeThread(void *arg0);
 
 void fn_1_106D30(void) {
@@ -1918,7 +1918,7 @@ void fn_1_106D30(void) {
         return;
     }
     lbl_1_bss_854C8 = 0;
-    OSCreateThread(&lbl_1_bss_85B98, fn_1_106CAC, 0,
+    OSCreateThread(&lbl_1_bss_85B98, (void *(*)(void *))fn_1_106CAC, 0,
                    lbl_1_bss_85EC0 + sizeof(lbl_1_bss_85EC0), 0x1000, 0x1E, 1);
     OSResumeThread(&lbl_1_bss_85B98);
 }

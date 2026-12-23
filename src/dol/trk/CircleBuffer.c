@@ -2,9 +2,9 @@
 #include "msl/string.h"
 
 typedef struct CircleBuffer {
-    u32 read_ptr;
-    u32 write_ptr;
-    u32 start_ptr;
+    uintptr_t read_ptr;
+    uintptr_t write_ptr;
+    uintptr_t start_ptr;
     u32 size;
     u32 bytes_to_read;
     u32 bytes_to_write;
@@ -13,10 +13,10 @@ typedef struct CircleBuffer {
 
 extern void MWEnterCriticalSection(void *);
 extern void MWExitCriticalSection(void *);
-extern u32 MWInitializeCriticalSection(void *, u32, u32);
+extern u32 MWInitializeCriticalSection(void *, uintptr_t, u32);
 
-s32 CircleBufferReadBytes(CircleBuffer *arg0, u32 arg1, u32 arg2) {
-    u32 v2;
+s32 CircleBufferReadBytes(CircleBuffer *arg0, uintptr_t arg1, u32 arg2) {
+    uintptr_t v2;
 
     if (arg2 > arg0->bytes_to_read) {
         return -1;
@@ -41,9 +41,9 @@ s32 CircleBufferReadBytes(CircleBuffer *arg0, u32 arg1, u32 arg2) {
 }
 
 s32 CircleBufferWriteBytes(CircleBuffer *arg0, void *arg1, u32 arg2) {
-    u32 v0;
+    uintptr_t v0;
     u32 v1;
-    u32 v2;
+    uintptr_t v2;
     if (arg2 > arg0->bytes_to_write) {
         v0 = -1;
     } else {
@@ -71,7 +71,7 @@ s32 CircleBufferWriteBytes(CircleBuffer *arg0, void *arg1, u32 arg2) {
 }
 
 void CircleBufferInitialize(CircleBuffer *arg0, uintptr_t arg1, u32 arg2) {
-    u32 v0;
+    uintptr_t v0;
     arg0->start_ptr = arg1;
     arg0->size = arg2;
     arg0->read_ptr = arg0->start_ptr;

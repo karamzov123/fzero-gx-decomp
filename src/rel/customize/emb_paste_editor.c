@@ -107,9 +107,9 @@ typedef struct {
     u32 unk_C;
     u8 pad_10[0x10410];
     u32 unk_10420;
-    void (*unk_10424)(void);
-    void (*unk_10428)(void);
-    void (*unk_1042C)(void);
+    int (*unk_10424)(void *);
+    void (*unk_10428)(void *, void *, f32);
+    void (*unk_1042C)(void *, void *);
     u8 pad_10430[0x10];
 } PasteWork;
 
@@ -162,10 +162,10 @@ extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void fn_800737E4(void *, s32);
 extern void fn_1_FD844(void *, void *);
-extern void fn_1_FD1D4(void);
-extern void fn_1_FD27C(void);
-extern void fn_1_FD324(void);
-extern void fn_1_FDC00(void);
+extern void fn_1_FD1D4(void *, void *);
+extern void fn_1_FD27C(void *, void *);
+extern int fn_1_FD324(void *);
+extern void fn_1_FDC00(void *, void *, f32);
 extern void fn_1_133DBC(void *context);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);

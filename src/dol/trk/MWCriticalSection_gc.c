@@ -16,7 +16,7 @@ void MWExitCriticalSection(struct fn_8008E718_Arg0 *arg0) {
 }
 
 /* --- dol/MWEnterCriticalSection.c --- */
-void MWEnterCriticalSection(u32 arg0) {
+void MWEnterCriticalSection(void *arg0) {
     u32 t0;
     t0 = OSDisableInterrupts();
     *(u32 *)((u8 *)arg0 + 0) = t0;

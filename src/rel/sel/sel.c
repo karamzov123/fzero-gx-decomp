@@ -387,9 +387,9 @@ typedef struct SelResult {
     u8 kind4;                   /* 0x4 */
     u8 pad05[0x10420 - 0x5];
     u32 zero10420;              /* 0x10420 */
-    void (*cb10424)(void);      /* 0x10424 */
-    void (*cb10428)(void);      /* 0x10428 */
-    void (*cb1042c)(void);      /* 0x1042c */
+    int (*cb10424)(void *);      /* 0x10424 */
+    void (*cb10428)(void *, void *, f32); /* 0x10428 */
+    void (*cb1042c)(void *, void *);      /* 0x1042c */
 } SelResult;
 
 /* fn_10_3DE0 */
@@ -737,9 +737,9 @@ extern void fn_1_13F974(u8);
 extern SelResult *fn_1_13F8B0(u8);
 extern fn_10_3DE0_SelObject *fn_1_13F9DC(u8);
 extern void *fn_1_7F254(MachineRecord *, s16);
-extern void fn_1_FD324(void);
-extern void fn_1_FDC00(void);
-extern void fn_1_FD27C(void);
+extern int fn_1_FD324(void *);
+extern void fn_1_FDC00(void *, void *, f32);
+extern void fn_1_FD27C(void *, void *);
 extern u32 fn_1_FD844(MachineRecord *, void *);
 extern void fn_10_2323C(void);
 extern void mode_set_draw_flag(u32);

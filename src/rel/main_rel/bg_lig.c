@@ -177,10 +177,10 @@ while (block) {
 HeapColor color = { 0xFF, 0x00, 0x00, 0xFF };
 GXSetTevColor(1, color);
 GXBegin(128, 7, 4);
-VERT(pos->x+(((u32)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((u32)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((u32)block+block->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
-VERT(pos->x+(((u32)(block) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
+VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
+VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
+VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
 block = block->next;
 }
 head = head->next;
@@ -204,10 +204,10 @@ GXSetTevColor(1, blink);
 index++;
 }
 GXBegin(128, 7, 4);
-VERT(pos->x+(((u32)(head) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((u32)head+head->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((u32)head+head->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
-VERT(pos->x+(((u32)(head) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
+VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
+VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
+VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
 head = head->next;
 }
 }

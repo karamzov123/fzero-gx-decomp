@@ -56,9 +56,9 @@ int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short dela
     }
     /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): dead compares of the stack-parameter
      * addresses. They mark the slots as escaped, which gives retail's load order, and emit nothing. */
-    escaped = (int)&random_state == result;
-    escaped = (int)&random_multiplier == result;
-    escaped = (int)&random_increment == result;
+    escaped = (intptr_t)&random_state == result;
+    escaped = (intptr_t)&random_multiplier == result;
+    escaped = (intptr_t)&random_increment == result;
     return result;
 }
 #pragma opt_dead_assignments reset
@@ -146,9 +146,9 @@ int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
     /* WARNING: compiler-diff device, not original code: dead compares of the stack-parameter addresses, kept by
      * `opt_dead_assignments off` around this function. They change the whole allocation, beyond the escape in
      * docs/CRI_COMPILER.md. */
-    escaped = (int)&random_state == num_samples;
-    escaped = (int)&random_multiplier == num_samples;
-    escaped = (int)&random_increment == num_samples;
+    escaped = (intptr_t)&random_state == num_samples;
+    escaped = (intptr_t)&random_multiplier == num_samples;
+    escaped = (intptr_t)&random_increment == num_samples;
     delay_left[0] = previous_left;
     delay_left[1] = older_left;
     delay_right[0] = previous_right;
@@ -273,9 +273,9 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
     }
     /* WARNING: compiler-diff device, not original code: dead compares of the stack-parameter addresses, kept by
      * `opt_dead_assignments off`, as in ADX_DecodeSte4AsSte. */
-    escaped = (int)&random_state == num_samples;
-    escaped = (int)&random_multiplier == num_samples;
-    escaped = (int)&random_increment == num_samples;
+    escaped = (intptr_t)&random_state == num_samples;
+    escaped = (intptr_t)&random_multiplier == num_samples;
+    escaped = (intptr_t)&random_increment == num_samples;
     delay_left[0] = previous_left;
     delay_left[1] = older_left;
     delay_right[0] = previous_right;
@@ -336,7 +336,7 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
     }
     /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): a dead compare of the stack parameter's
      * address. It marks the slot as escaped, which gives retail's load order, and emits nothing. */
-    escaped = (int)&random_increment == num_blocks;
+    escaped = (intptr_t)&random_increment == num_blocks;
     delay[0] = previous;
     delay[1] = older;
     return num_blocks;
