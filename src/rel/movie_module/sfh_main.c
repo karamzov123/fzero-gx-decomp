@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "sofdec/sfh.h"
 
 typedef struct SFHObjectInfo {
@@ -280,10 +281,11 @@ s32 fn_12_31B5C(SFHHandle *handle, u8 stream_id, s32 *result) {
 /* fzgx:end fn_12_31B5C */
 
 /* fzgx:begin fn_12_31CA4 */
+/* The .sfd header is little-endian. */
 static inline u32 sfh_swap_word(u32 value) {
     u32 low = (u16)value;
 
-    return (low << 24) | ((low << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24);
+    return LE_SWAPPED(value, (low << 24) | ((low << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24));
 }
 
 s32 fn_12_31CA4(SFHHandle *handle, u8 stream_id, s32 *result) {
@@ -348,7 +350,7 @@ static inline s32 sfh_read_header_u8(SFHHandle *handle, s32 offset, s32 *result)
 }
 
 static inline s32 sfh_swap_half(s16 value) {
-    return (s16)(u16)(((value << 8) & 0xFF00) | ((value >> 8) & 0xFF));
+    return LE_SWAPPED(value, (s16)(u16)(((value << 8) & 0xFF00) | ((value >> 8) & 0xFF)));
 }
 
 s32 fn_12_321E8(SFHHandle *handle, s32 *result) {

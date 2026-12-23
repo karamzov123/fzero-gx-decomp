@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 
 extern int lbl_8017B028;
 const int lbl_800911E0[16] __attribute__((aligned(32))) = {
@@ -100,12 +101,12 @@ int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
     for (block = 0; block < num_samples / 2; block++) {
         short code;
 
-        code = *(const short *)input;
+        code = BE_S16(*(const short *)input);
         if (code & 0x8000) return block * 2;
         gain_left = ((code ^ *state) & 0x1fff) + 1;
         *state = increment + *state * multiplier;
         *state &= 0x7fff;
-        code = *(const short *)(input + 18);
+        code = BE_S16(*(const short *)(input + 18));
         if (code & 0x8000) return block * 2;
         gain_right = ((code ^ *state) & 0x1fff) + 1;
         *state = increment + *state * multiplier;
@@ -202,12 +203,12 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
     for (block = 0; block < num_blocks; block++) {
         short code;
 
-        code = *(const short *)src;
+        code = BE_S16(*(const short *)src);
         if (code & 0x8000) return block * 2;
         gain_left = ((code ^ *state) & 0x1fff) + 1;
         *state = increment + *state * multiplier;
         *state &= 0x7fff;
-        code = *(const short *)(src + 18);
+        code = BE_S16(*(const short *)(src + 18));
         if (code & 0x8000) return block * 2;
         gain_right = ((code ^ *state) & 0x1fff) + 1;
         *state = increment + *state * multiplier;
@@ -310,7 +311,7 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
     previous = delay[0];
     older = delay[1];
     for (block = 0; block < num_blocks; block++) {
-        code = *(const short *)input;
+        code = BE_S16(*(const short *)input);
         if (code & 0x8000) return block;
         key = *random_state;
         gain = ((code ^ key) & 0x1fff) + 1;

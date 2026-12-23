@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "msl/string.h"
 
 /* --- rel/movie_module/MEM_Copy.c --- */
@@ -17,7 +18,7 @@ void *MEM_Copy(void *dst, const void *src, u32 size) {
             (dst) = v10 >> (32 - (n)); \
             v10 = v7; \
         } \
-        v7 = *(u32 *)v8; \
+        v7 = BE32(*(u32 *)v8); \
         v8 += 4; \
     } else { \
         (dst) = v10 >> (32 - (n)); \
@@ -29,7 +30,7 @@ void *MEM_Copy(void *dst, const void *src, u32 size) {
     if ((s32)v5 >= 32) { \
         v5 -= 32; \
         v10 = v7 << v5; \
-        v7 = *(u32 *)v8; \
+        v7 = BE32(*(u32 *)v8); \
         v8 += 4; \
     } else { \
         v10 <<= (n); \

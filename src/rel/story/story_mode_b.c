@@ -67,8 +67,7 @@ typedef struct StoryEventObject {
     u8 pad_10[0x44];
     Vec pos;
     u8 pad_60[0xD8];
-    u32 flags138;
-    u32 flags13C;
+    u64 flags;
 } StoryEventObject;
 
 typedef struct StoryTime {
@@ -501,12 +500,12 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
             }
             break;
         case 3: {
-            u64 flags = *(u64 *)&fn_1_E54A8(a, b)->flags138;
+            u64 flags = fn_1_E54A8(a, b)->flags;
             if (flags & (s64)c) v1 = 1;
             break;
         }
         case 4: {
-            u64 flags = *(u64 *)&fn_1_E54A8(a, b)->flags138;
+            u64 flags = fn_1_E54A8(a, b)->flags;
             if (flags & ((s64)c << 32)) v1 = 1;
             break;
         }
@@ -722,7 +721,7 @@ static inline void set_slot(u8 *a,u8 *b,u32 *c,s32 slot,u32 x,u32 y,u32 flags) {
     c[slot]=flags;
 }
 static inline void clear_object_flags(StoryEventObject *obj,u32 high,u32 low) {
-    *(u64 *)&obj->flags138 &= ~(((u64)high << 32) | low);
+    obj->flags &= ~(((u64)high << 32) | low);
 }
 void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
     s32 i;
@@ -851,11 +850,11 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
             if(value!=-1) {
                 s32 group=(s16)index;
                 StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(group,value);
-                obj->flags13C |= extra;
+                obj->flags |= (u32)extra;
             } else {
     s16 k;
 for(k=0;k<fn_1_E5430(index);k++) {
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,k); obj->flags13C |= extra;
+                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,k); obj->flags |= (u32)extra;
             }
 }
             break;
@@ -863,11 +862,11 @@ for(k=0;k<fn_1_E5430(index);k++) {
             if(value!=-1) {
                 s32 group=(s16)index;
                 StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(group,value);
-                obj->flags138 |= extra;
+                obj->flags |= (u64)extra << 32;
             } else {
     s16 k;
 for(k=0;k<fn_1_E5430(index);k++) {
-                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,k); obj->flags138 |= extra;
+                StoryEventObject *obj=(StoryEventObject *)fn_1_E54A8(index,k); obj->flags |= (u64)extra << 32;
             }
 }
             break;

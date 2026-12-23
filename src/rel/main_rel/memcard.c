@@ -815,7 +815,7 @@ s32 lbl_1_bss_7180C;
 static CardTask lbl_1_bss_71810;
 static u8 lbl_1_bss_718B0;
 static u8 lbl_1_bss_718B1;
-static u16 lbl_1_bss_718B2;
+static u8 lbl_1_bss_718B2;
 static s32 lbl_1_bss_718B4;
 static u8 lbl_1_bss_718B8;
 static u8 lbl_1_bss_718B9;
@@ -825,11 +825,11 @@ SaveRaceSelect *lbl_1_bss_718C0;
 SaveData lbl_1_bss_718E0 __attribute__((aligned(32)));
 static s32 lbl_1_bss_772C0[2];
 static u8 lbl_1_bss_772C8[0x40];
-static u8 lbl_1_bss_77308;
+static volatile u8 lbl_1_bss_77308; /* fzgx-allow: S2 retail reloads it after a store to another variable */
 static u8 lbl_1_bss_77309;
 static s8 lbl_1_bss_7730A;
 s32 lbl_1_bss_77310;
-static u32 lbl_1_bss_77314;
+static u8 lbl_1_bss_77314;
 static s32 lbl_1_bss_77318;
 static s32 lbl_1_bss_7731C;
 static s32 lbl_1_bss_77320;
@@ -2033,8 +2033,6 @@ static void *lbl_1_data_3C714[41] = {(void *)fn_1_AAF18, (void *)fn_1_AB434, (vo
 /* lbl_1_data_3CC0C..3CDE0: jump table (compiler-generated) */
 /* lbl_1_data_3CEF4..3CF18: jump table (compiler-generated) */
 
-/* VIEWS */
-#define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 void fn_1_AA590(void)
 {
 
@@ -2076,11 +2074,8 @@ void fn_1_AA590(void)
     lbl_1_bss_772C0[0] = -1;
     lbl_1_bss_772C0[1] = -1;
 }
-#undef lbl_1_bss_718B2
 #undef lbl_1_data_3C1E4
 
-/* VIEWS */
-#define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param) {
     CardTask *entry;
     s32 has0;
@@ -2214,10 +2209,7 @@ void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param) {
 
     ((DriverFunc *)(((u8 *)lbl_1_data_3C630)))[kind](param, entry);
 }
-#undef lbl_1_bss_718B2
 
-/* VIEWS */
-#define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 static inline int fn_1_AAB98_confirm(void) {
     if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         sound_se_play_always(0xA9011100);
@@ -2713,7 +2705,6 @@ void fn_1_AB458(void) {
 void fn_1_AB45C(int index) {
     lbl_1_bss_716C8[index].mounted = 1;
 }
-#undef lbl_1_bss_718B2
 
 /* VIEWS */
 void fn_1_AB478(CardTask *obj) {
@@ -7809,8 +7800,6 @@ void fn_1_B40C0(void *arg0)
 
 typedef void (*MemcardChannelFunc)(CardTask *);
 
-/* VIEWS */
-#define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 #define MC_ALL_PADS lbl_1_bss_D58 /* every port's buttons ORed */
 
 static inline void fn_1_B4AC0_closeChannel(CardTask *c) {
@@ -8014,7 +8003,6 @@ void fn_1_B4AC0(void) {
     }
 }
 
-#undef lbl_1_bss_718B2
 
 void fn_1_B5258(char *destination, void *unused, const char *source, const char *suffix) {
     char buffer[0x400];
@@ -8040,8 +8028,6 @@ void fn_1_B5258(char *destination, void *unused, const char *source, const char 
     }
 }
 
-/* VIEWS */
-#define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */
@@ -8141,7 +8127,6 @@ void fn_1_B5310(void) {
     fn_1_49410();
 }
 
-#undef lbl_1_bss_718B2
 
 /* VIEWS */
 /* a message table row: one string per language */
@@ -8366,8 +8351,6 @@ void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex) {
     vertex[1].x = value;
 }
 
-/* VIEWS */
-#define lbl_1_bss_77314 (*(u8 *)&lbl_1_bss_77314)
 /* VIEWS */
 
 /* a message table row: one string per language */
@@ -8706,11 +8689,9 @@ void fn_1_B5F20(void) {
 
 
 #undef CLAMP
-#undef lbl_1_bss_77314
 
 /* VIEWS */
 #define lbl_1_bss_71810 (*(u8 (*)[0xA1])&lbl_1_bss_71810)
-#define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 /* FILE-SCOPE */ typedef char *StrRow_1_B6B28[6];
 
 /* Tint colour for the overlay text: pool colour with full alpha. */
@@ -9062,7 +9043,6 @@ u32 fn_1_B7C5C(void) {
     return lbl_1_bss_718B4;
 }
 #undef lbl_1_bss_71810
-#undef lbl_1_bss_718B2
 
 /* VIEWS */
 s32 fn_1_B7C6C(u32 arg0) {
@@ -9908,7 +9888,7 @@ u32 i;
 u32 count;
 s32 rank;
 struct { u8 a, b, c; u8 pad[9]; } out20;
-u32 out1c, out18, out14;
+u8 out1c[4], out18[4], out14[4];
 u8 out13, out12, out11, out10;
 s16 n;
 u64_L *serial;
@@ -10109,12 +10089,12 @@ if (lbl_1_bss_77380[0][j].type == 5) {
 if (lbl_1_bss_960 == 2)
 fn_80008BA8(&lbl_1_bss_7A39C[0][j], lbl_1_bss_77380[0][j].info, 8);
 else {
-fn_1_F4810((void *)lbl_1_bss_77380[0][j].info, (void *)&out14, (void *)&out1c, (void *)&out12, (void *)&out11, (void *)&out10, (void *)&out13, (void *)&out18, (void *)&out20);
-lbl_1_bss_7A39C[0][j].unk_0 = *(u8 *)&out14;
+fn_1_F4810((void *)lbl_1_bss_77380[0][j].info, (void *)out14, (void *)out1c, (void *)&out12, (void *)&out11, (void *)&out10, (void *)&out13, (void *)out18, (void *)&out20);
+lbl_1_bss_7A39C[0][j].unk_0 = out14[0];
 lbl_1_bss_7A39C[0][j].unk_1 = out11;
 lbl_1_bss_7A39C[0][j].unk_2 = out10;
-lbl_1_bss_7A39C[0][j].unk_3 = *(u8 *)&out1c;
-lbl_1_bss_7A39C[0][j].unk_4 = *(u8 *)&out18;
+lbl_1_bss_7A39C[0][j].unk_3 = out1c[0];
+lbl_1_bss_7A39C[0][j].unk_4 = out18[0];
 lbl_1_bss_7A39C[0][j].unk_5 = out20.a;
 lbl_1_bss_7A39C[0][j].unk_6 = out20.b;
 lbl_1_bss_7A39C[0][j].unk_7 = out20.c;
@@ -10126,12 +10106,12 @@ if (lbl_1_bss_77380[1][j].type == 5) {
 if (lbl_1_bss_960 == 2)
 fn_80008BA8(&lbl_1_bss_7A39C[1][j], lbl_1_bss_77380[1][j].info, 8);
 else {
-fn_1_F4810((void *)lbl_1_bss_77380[1][j].info, (void *)&out14, (void *)&out1c, (void *)&out12, (void *)&out11, (void *)&out10, (void *)&out13, (void *)&out18, (void *)&out20);
-lbl_1_bss_7A39C[1][j].unk_0 = *(u8 *)&out14;
+fn_1_F4810((void *)lbl_1_bss_77380[1][j].info, (void *)out14, (void *)out1c, (void *)&out12, (void *)&out11, (void *)&out10, (void *)&out13, (void *)out18, (void *)&out20);
+lbl_1_bss_7A39C[1][j].unk_0 = out14[0];
 lbl_1_bss_7A39C[1][j].unk_1 = out11;
 lbl_1_bss_7A39C[1][j].unk_2 = out10;
-lbl_1_bss_7A39C[1][j].unk_3 = *(u8 *)&out1c;
-lbl_1_bss_7A39C[1][j].unk_4 = *(u8 *)&out18;
+lbl_1_bss_7A39C[1][j].unk_3 = out1c[0];
+lbl_1_bss_7A39C[1][j].unk_4 = out18[0];
 lbl_1_bss_7A39C[1][j].unk_5 = out20.a;
 lbl_1_bss_7A39C[1][j].unk_6 = out20.b;
 lbl_1_bss_7A39C[1][j].unk_7 = out20.c;

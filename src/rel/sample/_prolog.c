@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "dolphin/os/OSArena.h"
 #include "dolphin/os/OSTime.h"
 #include "msl/string.h"
@@ -49,7 +50,7 @@ u32 _prolog(void) {
     name = (u8 *)(((uintptr_t)&loc_47.a[3] & ~0x3));
     lab_t0 = name;
     t3 = memset(lab_t0, 98, 40);
-    PPC_STWBRX(*(u32 *)magic ^ VERSION_SELECT(11566, 11566, 9508), name, 0);
+    PPC_STWBRX(BE32(*(u32 *)magic) ^ VERSION_SELECT(11566, 11566, 9508), name, 0);
     key = v1 - VERSION_SELECT(0x461CB145, 0x461CB145, 0x75417F34);
     name[2] += VERSION_SELECT(0x10, 0x10, 0x24);
     name[3] += VERSION_SELECT(0x27, 0x27, 0x2B);

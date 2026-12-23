@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "msl/string.h"
 #include "msl/math.h"
 #include "sofdec/adx_basic.h"
@@ -14,10 +15,10 @@ s32 ADX_DecodeFooter(const u8 *buffer, s32 length, s16 *data_length) {
     if (length < 16) {
         return -1;
     }
-    if (*(const u16 *)buffer != 0x8001) {
+    if (BE16(*(const u16 *)buffer) != 0x8001) {
         return -2;
     }
-    *data_length = *(const s16 *)(buffer + 2) + 4;
+    *data_length = BE_S16(*(const s16 *)(buffer + 2)) + 4;
     return 0;
 }
 
@@ -58,9 +59,9 @@ static inline s32 decode_info_header(const AdxHeader *header, s32 length, u32 *v
     s32 result = 0;
     if (length < 0x14) {
         result = -1;
-    } else if (header->magic.value != 0x8000) {
+    } else if (BE16(header->magic.value) != 0x8000) {
         result = -2;
-    } else if (header->copyright_offset.value < 0x10) {
+    } else if (BE_S16(header->copyright_offset.value) < 0x10) {
         result = -1;
     } else {
         *version = header->version;
@@ -87,10 +88,10 @@ s32 ADX_DecodeInfoAinf(const u8 *buffer, s32 length, s32 *ainf_length, u8 *ainf,
     if (length < required_len) {
         return -1;
     }
-    if (*(u16 *)base != 0x8000) {
+    if (BE16(*(u16 *)base) != 0x8000) {
         return -2;
     }
-    if (*(s16 *)(base + 2) < required_len - 4) {
+    if (BE_S16(*(s16 *)(base + 2)) < required_len - 4) {
         return -1;
     }
     ainf_offset = version == 4 ? 0x20 : 0x14;
@@ -101,11 +102,11 @@ s32 ADX_DecodeInfoAinf(const u8 *buffer, s32 length, s32 *ainf_length, u8 *ainf,
     if (tag != 0x41494E46) {
         return -2;
     }
-    *ainf_length = *(u32 *)((((8) + (ainf_offset)) + (base)));
+    *ainf_length = BE32(*(u32 *)((((8) + (ainf_offset)) + (base))));
     memcpy(ainf, ((base) + ((ainf_offset) + (0xc))), 16);
-    *default_out_volume = *(s16 *)(base + (ainf_offset + 0x1c));
-    default_pan[0] = *(s16 *)(base + (ainf_offset + 0x20));
-    default_pan[1] = *(s16 *)(base + (ainf_offset + 0x22));
+    *default_out_volume = BE_S16(*(s16 *)(base + (ainf_offset + 0x1c)));
+    default_pan[0] = BE_S16(*(s16 *)(base + (ainf_offset + 0x20)));
+    default_pan[1] = BE_S16(*(s16 *)(base + (ainf_offset + 0x22)));
     return 0;
 }
 
@@ -124,33 +125,33 @@ s32 ADX_DecodeInfoExLoop(const u8 *buffer, s32 length, s32 *insert_samples, s16 
     if (length < required_len) {
         return -1;
     }
-    if (*(const u16 *)buffer != 0x8000) {
+    if (BE16(*(const u16 *)buffer) != 0x8000) {
         return -2;
     }
-    if (*(const s16 *)(buffer + 2) < required_len - 4) {
+    if (BE_S16(*(const s16 *)(buffer + 2)) < required_len - 4) {
         return -1;
     }
     loop_offset = 0x14;
     if (version == 4) {
         loop_offset = 0x20;
     }
-    *insert_samples = *(const s16 *)(buffer + loop_offset);
+    *insert_samples = BE_S16(*(const s16 *)(buffer + loop_offset));
     loop_offset += 2;
-    *loop_count = *(const s16 *)(buffer + loop_offset);
+    *loop_count = BE_S16(*(const s16 *)(buffer + loop_offset));
     loop_offset += 2;
     if (*loop_count != 1) {
         return -2;
     }
     loop_offset += 2;
-    *loop_type = *(const s16 *)(buffer + loop_offset);
+    *loop_type = BE_S16(*(const s16 *)(buffer + loop_offset));
     loop_offset += 2;
-    *start_sample = *(const s32 *)(buffer + loop_offset);
+    *start_sample = BE_S32(*(const s32 *)(buffer + loop_offset));
     loop_offset += 4;
-    *start_offset = *(const s32 *)(buffer + loop_offset);
+    *start_offset = BE_S32(*(const s32 *)(buffer + loop_offset));
     loop_offset += 4;
-    *end_sample = *(const s32 *)(buffer + loop_offset);
+    *end_sample = BE_S32(*(const s32 *)(buffer + loop_offset));
     loop_offset += 4;
-    *end_offset = *(const s32 *)(buffer + loop_offset);
+    *end_offset = BE_S32(*(const s32 *)(buffer + loop_offset));
     return 0;
 }
 
@@ -162,9 +163,9 @@ s32 ADX_DecodeInfoExIdly(const u8 *buffer, s32 length, s16 *delay_left, s16 *del
 
     if (length < 20) {
         result = -1;
-    } else if (header->magic.value != 0x8000) {
+    } else if (BE16(header->magic.value) != 0x8000) {
         result = -2;
-    } else if (header->copyright_offset.value < 16) {
+    } else if (BE_S16(header->copyright_offset.value) < 16) {
         result = -1;
     } else {
         version = header->version;
@@ -177,16 +178,16 @@ s32 ADX_DecodeInfoExIdly(const u8 *buffer, s32 length, s16 *delay_left, s16 *del
         if (length < 32) {
             return -1;
         }
-        if (*(const u16 *)buffer != 0x8000) {
+        if (BE16(*(const u16 *)buffer) != 0x8000) {
             return -2;
         }
-        if (*(const s16 *)(buffer + 2) < 28) {
+        if (BE_S16(*(const s16 *)(buffer + 2)) < 28) {
             return -1;
         }
-        delay_left[0] = *(const u16 *)(buffer + 0x18);
-        delay_right[0] = *(const u16 *)(buffer + 0x1A);
-        delay_left[1] = *(const u16 *)(buffer + 0x1C);
-        delay_right[1] = *(const u16 *)(buffer + 0x1E);
+        delay_left[0] = BE16(*(const u16 *)(buffer + 0x18));
+        delay_right[0] = BE16(*(const u16 *)(buffer + 0x1A));
+        delay_left[1] = BE16(*(const u16 *)(buffer + 0x1C));
+        delay_right[1] = BE16(*(const u16 *)(buffer + 0x1E));
     } else {
         delay_right[1] = 0;
         delay_left[1] = 0;
@@ -202,10 +203,10 @@ s32 ADX_DecodeInfoExVer(const u8 *buffer, s32 length, u8 *version, u8 *revision)
     if (length < 20) {
         return -1;
     }
-    if (header->magic.value != 0x8000) {
+    if (BE16(header->magic.value) != 0x8000) {
         return -2;
     }
-    if (header->copyright_offset.value < 16) {
+    if (BE_S16(header->copyright_offset.value) < 16) {
         return -1;
     }
     *version = header->version;
@@ -219,13 +220,13 @@ s32 ADX_DecodeInfoExADPCM2(const u8 *buffer, s32 length, s16 *coefficient) {
     if (length < 18) {
         return -1;
     }
-    if (header->magic.value != 0x8000) {
+    if (BE16(header->magic.value) != 0x8000) {
         return -2;
     }
-    if (header->copyright_offset.value < 14) {
+    if (BE_S16(header->copyright_offset.value) < 14) {
         return -1;
     }
-    *coefficient = header->highpass_frequency;
+    *coefficient = BE16(header->highpass_frequency);
     return 0;
 }
 
@@ -261,7 +262,7 @@ s32 ADX_ScanInfoCode(const u8 *buffer, s32 length, s16 *data_length) {
     minimum = 0x7FFFFFFF;
     code = (s16)0x8000;
     for (offset = 0; offset < length - 1; offset += 2) {
-        if (*(const s16 *)&buffer[offset] == code) {
+        if (BE_S16(*(const s16 *)&buffer[offset]) == code) {
             minimum = offset < minimum ? offset : minimum;
             break;
         }

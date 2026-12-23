@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "ppc_intrinsics.h"
 
 /* --- rel/movie_module/MPVMC_Copy16x16HalfHV.c --- */
@@ -60,10 +61,10 @@ void MPVMC_Copy16x16HalfHV(MPVMCContext *context) {
         p7 = (u32)a1 + a2 + b1 + b2 + 2;
         a0 = reference0[9];
         b0 = reference1[9];
-        destination[0] = ((p0 << 22) & 0xFF000000) | ((p1 << 14) & 0x00FF0000) |
-                         ((p2 << 6) & 0x0000FF00) | ((p3 >> 2) & 0x000000FF);
-        destination[1] = ((p4 << 22) & 0xFF000000) | ((p5 << 14) & 0x00FF0000) |
-                         ((p6 << 6) & 0x0000FF00) | ((p7 >> 2) & 0x000000FF);
+        destination[0] = BE32(((p0 << 22) & 0xFF000000) | ((p1 << 14) & 0x00FF0000) |
+                         ((p2 << 6) & 0x0000FF00) | ((p3 >> 2) & 0x000000FF));
+        destination[1] = BE32(((p4 << 22) & 0xFF000000) | ((p5 << 14) & 0x00FF0000) |
+                         ((p6 << 6) & 0x0000FF00) | ((p7 >> 2) & 0x000000FF));
         p0 = (u32)a2 + a0 + b2 + b0 + 2;
         a1 = reference0[10];
         b1 = reference1[10];
@@ -86,10 +87,10 @@ void MPVMC_Copy16x16HalfHV(MPVMCContext *context) {
         a1 = reference0[16];
         b1 = reference1[16];
         p7 = (u32)a0 + a1 + b0 + b1 + 2;
-        destination[16] = ((p0 << 22) & 0xFF000000) | ((p1 << 14) & 0x00FF0000) |
-                          ((p2 << 6) & 0x0000FF00) | ((p3 >> 2) & 0x000000FF);
-        destination[17] = ((p4 << 22) & 0xFF000000) | ((p5 << 14) & 0x00FF0000) |
-                          ((p6 << 6) & 0x0000FF00) | ((p7 >> 2) & 0x000000FF);
+        destination[16] = BE32(((p0 << 22) & 0xFF000000) | ((p1 << 14) & 0x00FF0000) |
+                          ((p2 << 6) & 0x0000FF00) | ((p3 >> 2) & 0x000000FF));
+        destination[17] = BE32(((p4 << 22) & 0xFF000000) | ((p5 << 14) & 0x00FF0000) |
+                          ((p6 << 6) & 0x0000FF00) | ((p7 >> 2) & 0x000000FF));
         reference0 += stride;
         reference1 += stride;
         destination += 2;
@@ -111,19 +112,19 @@ void MPVMC_Copy16x16HalfH(MPVMCContext *context) {
     case 0:
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)s, stride);
-            w0 = ((const u32 *)s)[0];
-            w1 = ((const u32 *)s)[1];
-            w2 = ((const u32 *)s)[2];
-            w3 = ((const u32 *)s)[3];
+            w0 = BE32(((const u32 *)s)[0]);
+            w1 = BE32(((const u32 *)s)[1]);
+            w2 = BE32(((const u32 *)s)[2]);
+            w3 = BE32(((const u32 *)s)[3]);
             a0 = (w0 << 8) | (w1 >> 24);
             a1 = (w1 << 8) | (w2 >> 24);
             a2 = (w2 << 8) | (w3 >> 24);
             a3 = s[16];
             a3 = (w3 << 8) | a3;
-            d[0] = ((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2));
-            d[1] = ((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2));
-            d[16] = ((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2));
-            d[17] = ((w3 & a3) + (((w3 ^ a3) & m1) >> 1) + ((w3 ^ a3) & m2));
+            d[0] = BE32(((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2)));
+            d[1] = BE32(((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2)));
+            d[16] = BE32(((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2)));
+            d[17] = BE32(((w3 & a3) + (((w3 ^ a3) & m1) >> 1) + ((w3 ^ a3) & m2)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -135,23 +136,23 @@ void MPVMC_Copy16x16HalfH(MPVMCContext *context) {
         s -= 1;
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)s, stride);
-            v0 = ((const u32 *)s)[0];
-            v1 = ((const u32 *)s)[1];
-            v3 = ((const u32 *)s)[3];
-            v2 = ((const u32 *)s)[2];
-            v4 = ((const u32 *)s)[4];
+            v0 = BE32(((const u32 *)s)[0]);
+            v1 = BE32(((const u32 *)s)[1]);
+            v3 = BE32(((const u32 *)s)[3]);
+            v2 = BE32(((const u32 *)s)[2]);
+            v4 = BE32(((const u32 *)s)[4]);
             w2 = (v0 << 8) | (v1 >> 24);
             a2 = (v0 << 16) | (v1 >> 16);
-            d[0] = ((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2));
+            d[0] = BE32(((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2)));
             w3 = (v1 << 8) | (v2 >> 24);
             a1 = (v1 << 16) | (v2 >> 16);
-            d[1] = ((w3 & a1) + (((w3 ^ a1) & m1) >> 1) + ((w3 ^ a1) & m2));
+            d[1] = BE32(((w3 & a1) + (((w3 ^ a1) & m1) >> 1) + ((w3 ^ a1) & m2)));
             w0 = (v2 << 8) | (v3 >> 24);
             a0 = (v2 << 16) | (v3 >> 16);
-            d[16] = ((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2));
+            d[16] = BE32(((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2)));
             w1 = (v3 << 8) | (v4 >> 24);
             a1 = (v3 << 16) | (v4 >> 16);
-            d[17] = ((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2));
+            d[17] = BE32(((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -163,23 +164,23 @@ void MPVMC_Copy16x16HalfH(MPVMCContext *context) {
         s -= 2;
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)s, stride);
-            v0 = ((const u32 *)s)[0];
-            v1 = ((const u32 *)s)[1];
-            v2 = ((const u32 *)s)[2];
-            v3 = ((const u32 *)s)[3];
-            v4 = ((const u32 *)s)[4];
+            v0 = BE32(((const u32 *)s)[0]);
+            v1 = BE32(((const u32 *)s)[1]);
+            v2 = BE32(((const u32 *)s)[2]);
+            v3 = BE32(((const u32 *)s)[3]);
+            v4 = BE32(((const u32 *)s)[4]);
             w2 = (v0 << 16) | (v1 >> 16);
             a2 = (v0 << 24) | (v1 >> 8);
-            d[0] = ((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2));
+            d[0] = BE32(((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2)));
             w3 = (v1 << 16) | (v2 >> 16);
             a1 = (v1 << 24) | (v2 >> 8);
-            d[1] = ((w3 & a1) + (((w3 ^ a1) & m1) >> 1) + ((w3 ^ a1) & m2));
+            d[1] = BE32(((w3 & a1) + (((w3 ^ a1) & m1) >> 1) + ((w3 ^ a1) & m2)));
             w0 = (v2 << 16) | (v3 >> 16);
             a0 = (v2 << 24) | (v3 >> 8);
-            d[16] = ((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2));
+            d[16] = BE32(((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2)));
             w1 = (v3 << 16) | (v4 >> 16);
             a1 = (v3 << 24) | (v4 >> 8);
-            d[17] = ((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2));
+            d[17] = BE32(((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -191,19 +192,19 @@ void MPVMC_Copy16x16HalfH(MPVMCContext *context) {
         s -= 3;
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)s, stride);
-            w0 = ((const u32 *)s)[0];
-            a0 = ((const u32 *)s)[1];
-            a1 = ((const u32 *)s)[2];
-            a2 = ((const u32 *)s)[3];
-            a3 = ((const u32 *)s)[4];
+            w0 = BE32(((const u32 *)s)[0]);
+            a0 = BE32(((const u32 *)s)[1]);
+            a1 = BE32(((const u32 *)s)[2]);
+            a2 = BE32(((const u32 *)s)[3]);
+            a3 = BE32(((const u32 *)s)[4]);
             w0 = (w0 << 24) | (a0 >> 8);
             w1 = (a0 << 24) | (a1 >> 8);
             w2 = (a1 << 24) | (a2 >> 8);
             w3 = (a2 << 24) | (a3 >> 8);
-            d[0] = ((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2));
-            d[1] = ((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2));
-            d[16] = ((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2));
-            d[17] = ((w3 & a3) + (((w3 ^ a3) & m1) >> 1) + ((w3 ^ a3) & m2));
+            d[0] = BE32(((w0 & a0) + (((w0 ^ a0) & m1) >> 1) + ((w0 ^ a0) & m2)));
+            d[1] = BE32(((w1 & a1) + (((w1 ^ a1) & m1) >> 1) + ((w1 ^ a1) & m2)));
+            d[16] = BE32(((w2 & a2) + (((w2 ^ a2) & m1) >> 1) + ((w2 ^ a2) & m2)));
+            d[17] = BE32(((w3 & a3) + (((w3 ^ a3) & m1) >> 1) + ((w3 ^ a3) & m2)));
             s += stride;
             d += 2;
             if (i == 7) {
@@ -233,22 +234,22 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
     case 0:
         for (row = 0; row < 16; row++) {
             PPC_DCBT((void *)reference1, stride);
-            left0 = ((const u32 *)reference0)[0];
-            right0 = ((const u32 *)reference1)[0];
-            left1 = ((const u32 *)reference0)[1];
-            right1 = ((const u32 *)reference1)[1];
-            left2 = ((const u32 *)reference0)[2];
-            right2 = ((const u32 *)reference1)[2];
-            left3 = ((const u32 *)reference0)[3];
-            right3 = ((const u32 *)reference1)[3];
-            output[0] = (((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
-                         (((left0) ^ (right0)) & (low_bits)));
-            output[1] = (((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
-                         (((left1) ^ (right1)) & (low_bits)));
-            output[16] = (((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
-                          (((left2) ^ (right2)) & (low_bits)));
-            output[17] = (((left3) & (right3)) + ((((left3) ^ (right3)) & (high_bits)) >> 1) +
-                          (((left3) ^ (right3)) & (low_bits)));
+            left0 = BE32(((const u32 *)reference0)[0]);
+            right0 = BE32(((const u32 *)reference1)[0]);
+            left1 = BE32(((const u32 *)reference0)[1]);
+            right1 = BE32(((const u32 *)reference1)[1]);
+            left2 = BE32(((const u32 *)reference0)[2]);
+            right2 = BE32(((const u32 *)reference1)[2]);
+            left3 = BE32(((const u32 *)reference0)[3]);
+            right3 = BE32(((const u32 *)reference1)[3]);
+            output[0] = BE32((((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
+                         (((left0) ^ (right0)) & (low_bits))));
+            output[1] = BE32((((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
+                         (((left1) ^ (right1)) & (low_bits))));
+            output[16] = BE32((((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
+                          (((left2) ^ (right2)) & (low_bits))));
+            output[17] = BE32((((left3) & (right3)) + ((((left3) ^ (right3)) & (high_bits)) >> 1) +
+                          (((left3) ^ (right3)) & (low_bits))));
             reference0 += stride;
             reference1 += stride;
             output += 2;
@@ -262,17 +263,17 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
         reference1 -= 1;
         for (row = 0; row < 16; row++) {
             PPC_DCBT((void *)reference1, stride);
-            left1 = ((const u32 *)reference0)[1];
-            right1 = ((const u32 *)reference1)[1];
-            left2 = ((const u32 *)reference0)[2];
-            right2 = ((const u32 *)reference1)[2];
-            left3 = ((const u32 *)reference0)[3];
-            right3 = ((const u32 *)reference1)[3];
+            left1 = BE32(((const u32 *)reference0)[1]);
+            right1 = BE32(((const u32 *)reference1)[1]);
+            left2 = BE32(((const u32 *)reference0)[2]);
+            right2 = BE32(((const u32 *)reference1)[2]);
+            left3 = BE32(((const u32 *)reference0)[3]);
+            right3 = BE32(((const u32 *)reference1)[3]);
             tail0 = reference0[16];
             tail1 = reference1[16];
-            left0 = ((const u32 *)reference0)[0];
+            left0 = BE32(((const u32 *)reference0)[0]);
             reference0 += stride;
-            right0 = ((const u32 *)reference1)[0];
+            right0 = BE32(((const u32 *)reference1)[0]);
             reference1 += stride;
             left0 = (left0 << 8) | (left1 >> 24);
             right0 = (right0 << 8) | (right1 >> 24);
@@ -282,14 +283,14 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
             right2 = (right2 << 8) | (right3 >> 24);
             tail0 = (left3 << 8) | tail0;
             tail1 = (right3 << 8) | tail1;
-            output[0] = (((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
-                         (((left0) ^ (right0)) & (low_bits)));
-            output[1] = (((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
-                         (((left1) ^ (right1)) & (low_bits)));
-            output[16] = (((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
-                          (((left2) ^ (right2)) & (low_bits)));
-            output[17] = (((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
-                          (((tail0) ^ (tail1)) & (low_bits)));
+            output[0] = BE32((((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
+                         (((left0) ^ (right0)) & (low_bits))));
+            output[1] = BE32((((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
+                         (((left1) ^ (right1)) & (low_bits))));
+            output[16] = BE32((((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
+                          (((left2) ^ (right2)) & (low_bits))));
+            output[17] = BE32((((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
+                          (((tail0) ^ (tail1)) & (low_bits))));
             output += 2;
             if (row == 7) {
                 output += 16;
@@ -301,17 +302,17 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
         reference1 -= 2;
         for (row = 0; row < 16; row++) {
             PPC_DCBT((void *)reference1, stride);
-            left1 = ((const u32 *)reference0)[1];
-            right1 = ((const u32 *)reference1)[1];
-            left2 = ((const u32 *)reference0)[2];
-            right2 = ((const u32 *)reference1)[2];
-            left3 = ((const u32 *)reference0)[3];
-            right3 = ((const u32 *)reference1)[3];
-            tail0 = ((const u16 *)reference0)[8];
-            tail1 = ((const u16 *)reference1)[8];
-            left0 = ((const u32 *)reference0)[0];
+            left1 = BE32(((const u32 *)reference0)[1]);
+            right1 = BE32(((const u32 *)reference1)[1]);
+            left2 = BE32(((const u32 *)reference0)[2]);
+            right2 = BE32(((const u32 *)reference1)[2]);
+            left3 = BE32(((const u32 *)reference0)[3]);
+            right3 = BE32(((const u32 *)reference1)[3]);
+            tail0 = BE16(((const u16 *)reference0)[8]);
+            tail1 = BE16(((const u16 *)reference1)[8]);
+            left0 = BE32(((const u32 *)reference0)[0]);
             reference0 += stride;
-            right0 = ((const u32 *)reference1)[0];
+            right0 = BE32(((const u32 *)reference1)[0]);
             reference1 += stride;
             left0 = (left0 << 16) | (left1 >> 16);
             right0 = (right0 << 16) | (right1 >> 16);
@@ -321,14 +322,14 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
             right2 = (right2 << 16) | (right3 >> 16);
             tail0 = (left3 << 16) | tail0;
             tail1 = (right3 << 16) | tail1;
-            output[0] = (((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
-                         (((left0) ^ (right0)) & (low_bits)));
-            output[1] = (((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
-                         (((left1) ^ (right1)) & (low_bits)));
-            output[16] = (((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
-                          (((left2) ^ (right2)) & (low_bits)));
-            output[17] = (((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
-                          (((tail0) ^ (tail1)) & (low_bits)));
+            output[0] = BE32((((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
+                         (((left0) ^ (right0)) & (low_bits))));
+            output[1] = BE32((((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
+                         (((left1) ^ (right1)) & (low_bits))));
+            output[16] = BE32((((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
+                          (((left2) ^ (right2)) & (low_bits))));
+            output[17] = BE32((((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
+                          (((tail0) ^ (tail1)) & (low_bits))));
             output += 2;
             if (row == 7) {
                 output += 16;
@@ -340,17 +341,17 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
         reference1 -= 3;
         for (row = 0; row < 16; row++) {
             PPC_DCBT((void *)reference1, stride);
-            left1 = ((const u32 *)reference0)[1];
-            right1 = ((const u32 *)reference1)[1];
-            left2 = ((const u32 *)reference0)[2];
-            right2 = ((const u32 *)reference1)[2];
-            left3 = ((const u32 *)reference0)[3];
-            right3 = ((const u32 *)reference1)[3];
-            tail0 = ((const u32 *)reference0)[4];
-            tail1 = ((const u32 *)reference1)[4];
-            left0 = ((const u32 *)reference0)[0];
+            left1 = BE32(((const u32 *)reference0)[1]);
+            right1 = BE32(((const u32 *)reference1)[1]);
+            left2 = BE32(((const u32 *)reference0)[2]);
+            right2 = BE32(((const u32 *)reference1)[2]);
+            left3 = BE32(((const u32 *)reference0)[3]);
+            right3 = BE32(((const u32 *)reference1)[3]);
+            tail0 = BE32(((const u32 *)reference0)[4]);
+            tail1 = BE32(((const u32 *)reference1)[4]);
+            left0 = BE32(((const u32 *)reference0)[0]);
             reference0 += stride;
-            right0 = ((const u32 *)reference1)[0];
+            right0 = BE32(((const u32 *)reference1)[0]);
             reference1 += stride;
             left0 = (left0 << 24) | (left1 >> 8);
             right0 = (right0 << 24) | (right1 >> 8);
@@ -360,14 +361,14 @@ void MPVMC_Copy16x16HalfV(MPVMCContext *context) {
             right2 = (right2 << 24) | (right3 >> 8);
             tail0 = (left3 << 24) | (tail0 >> 8);
             tail1 = (right3 << 24) | (tail1 >> 8);
-            output[0] = (((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
-                         (((left0) ^ (right0)) & (low_bits)));
-            output[1] = (((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
-                         (((left1) ^ (right1)) & (low_bits)));
-            output[16] = (((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
-                          (((left2) ^ (right2)) & (low_bits)));
-            output[17] = (((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
-                          (((tail0) ^ (tail1)) & (low_bits)));
+            output[0] = BE32((((left0) & (right0)) + ((((left0) ^ (right0)) & (high_bits)) >> 1) +
+                         (((left0) ^ (right0)) & (low_bits))));
+            output[1] = BE32((((left1) & (right1)) + ((((left1) ^ (right1)) & (high_bits)) >> 1) +
+                         (((left1) ^ (right1)) & (low_bits))));
+            output[16] = BE32((((left2) & (right2)) + ((((left2) ^ (right2)) & (high_bits)) >> 1) +
+                          (((left2) ^ (right2)) & (low_bits))));
+            output[17] = BE32((((tail0) & (tail1)) + ((((tail0) ^ (tail1)) & (high_bits)) >> 1) +
+                          (((tail0) ^ (tail1)) & (low_bits))));
             output += 2;
             if (row == 7) {
                 output += 16;
@@ -476,28 +477,28 @@ void MPVMC_Copy16x16Full(MPVMCContext *context) {
         const u8 *p = s;
         u32 w0, w1, w2, w3;
         for (i = 0; i < 8; i++) {
-            w0 = ((const u32 *)p)[0];
-            w1 = ((const u32 *)p)[1];
-            w2 = ((const u32 *)p)[2];
-            w3 = ((const u32 *)p)[3];
+            w0 = BE32(((const u32 *)p)[0]);
+            w1 = BE32(((const u32 *)p)[1]);
+            w2 = BE32(((const u32 *)p)[2]);
+            w3 = BE32(((const u32 *)p)[3]);
             p += pitch;
-            d[0] = w0;
-            d[1] = w1;
-            d[16] = w2;
-            d[17] = w3;
+            d[0] = BE32(w0);
+            d[1] = BE32(w1);
+            d[16] = BE32(w2);
+            d[17] = BE32(w3);
             d += 2;
         }
         d += 16;
         for (i = 0; i < 8; i++) {
-            w0 = ((const u32 *)p)[0];
-            w1 = ((const u32 *)p)[1];
-            w2 = ((const u32 *)p)[2];
-            w3 = ((const u32 *)p)[3];
+            w0 = BE32(((const u32 *)p)[0]);
+            w1 = BE32(((const u32 *)p)[1]);
+            w2 = BE32(((const u32 *)p)[2]);
+            w3 = BE32(((const u32 *)p)[3]);
             p += pitch;
-            d[0] = w0;
-            d[1] = w1;
-            d[16] = w2;
-            d[17] = w3;
+            d[0] = BE32(w0);
+            d[1] = BE32(w1);
+            d[16] = BE32(w2);
+            d[17] = BE32(w3);
             d += 2;
         }
         break;
@@ -510,20 +511,20 @@ void MPVMC_Copy16x16Full(MPVMCContext *context) {
         const u8 *p = s;
         u32 h0, w0, w1, w2, h1;
         for (i = 0; i < 16; i++) {
-            h0 = *(const u16 *)p;
-            w0 = *(const u32 *)(p + 2);
-            w1 = *(const u32 *)(p + 6);
-            w2 = *(const u32 *)(p + 10);
-            h1 = *(const u16 *)(p + 14);
+            h0 = BE16(*(const u16 *)p);
+            w0 = BE32(*(const u32 *)(p + 2));
+            w1 = BE32(*(const u32 *)(p + 6));
+            w2 = BE32(*(const u32 *)(p + 10));
+            h1 = BE16(*(const u16 *)(p + 14));
             p += (u32)stride & ~1;
             h0 = (h0 << 16) | (w0 >> 16);
             w0 = (w0 << 16) | (w1 >> 16);
             w1 = (w1 << 16) | (w2 >> 16);
             w2 = (w2 << 16) | h1;
-            d[0] = h0;
-            d[1] = w0;
-            d[16] = w1;
-            d[17] = w2;
+            d[0] = BE32(h0);
+            d[1] = BE32(w0);
+            d[16] = BE32(w1);
+            d[17] = BE32(w2);
             d += 2;
             if (i == 7) {
                 d += 16;
@@ -542,20 +543,20 @@ void MPVMC_Copy16x16Full(MPVMCContext *context) {
         stride = context->reference_stride;
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)p, stride);
-            w0 = *(const u32 *)(p - 1);
-            w1 = *(const u32 *)(p + 3);
-            w2 = *(const u32 *)(p + 7);
-            w3 = *(const u32 *)(p + 11);
+            w0 = BE32(*(const u32 *)(p - 1));
+            w1 = BE32(*(const u32 *)(p + 3));
+            w2 = BE32(*(const u32 *)(p + 7));
+            w3 = BE32(*(const u32 *)(p + 11));
             b = p[15];
             p += stride;
             w0 = (w0 << 8) | (w1 >> 24);
             w1 = (w1 << 8) | (w2 >> 24);
             w2 = (w2 << 8) | (w3 >> 24);
             w3 = (w3 << 8) | b;
-            d[0] = w0;
-            d[1] = w1;
-            d[16] = w2;
-            d[17] = w3;
+            d[0] = BE32(w0);
+            d[1] = BE32(w1);
+            d[16] = BE32(w2);
+            d[17] = BE32(w3);
             d += 2;
             if (i == 7) {
                 d += 16;
@@ -574,20 +575,20 @@ void MPVMC_Copy16x16Full(MPVMCContext *context) {
         stride = context->reference_stride;
         for (i = 0; i < 16; i++) {
             PPC_DCBT((void *)p, stride);
-            w0 = *(const u32 *)(p - 3);
-            w1 = *(const u32 *)(p + 1);
-            w2 = *(const u32 *)(p + 5);
-            w3 = *(const u32 *)(p + 9);
-            w4 = *(const u32 *)(p + 13);
+            w0 = BE32(*(const u32 *)(p - 3));
+            w1 = BE32(*(const u32 *)(p + 1));
+            w2 = BE32(*(const u32 *)(p + 5));
+            w3 = BE32(*(const u32 *)(p + 9));
+            w4 = BE32(*(const u32 *)(p + 13));
             p += stride;
             w0 = (w0 << 24) | (w1 >> 8);
             w1 = (w1 << 24) | (w2 >> 8);
             w2 = (w2 << 24) | (w3 >> 8);
             w3 = (w3 << 24) | (w4 >> 8);
-            d[0] = w0;
-            d[1] = w1;
-            d[16] = w2;
-            d[17] = w3;
+            d[0] = BE32(w0);
+            d[1] = BE32(w1);
+            d[16] = BE32(w2);
+            d[17] = BE32(w3);
             d += 2;
             if (i == 7) {
                 d += 16;

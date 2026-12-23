@@ -1,3 +1,4 @@
+#include "byte_order.h"
 #include "sofdec/mpvabdec.h"
 
 #define MPV_PEEK_BITS(output_)                                              \
@@ -13,7 +14,7 @@
         if (bit_count >= 32) {                                              \
             bit_count -= 32;                                                \
             bit_buffer = next_buffer << bit_count;                          \
-            next_buffer = *stream++;                                        \
+            next_buffer = BE32(*stream++);                                        \
         } else {                                                            \
             bit_buffer = (input_) << (number_);                             \
         }                                                                   \
@@ -267,7 +268,7 @@ static inline u32 mpvabdec_AdvanceFirst(u32 initial_buffer, u32 consumed_bits,
     if (*bit_count >= 32) {
         *bit_count -= 32;
         bit_buffer = *next_buffer << *bit_count;
-        *next_buffer = *(*stream)++;
+        *next_buffer = BE32(*(*stream)++);
     } else {
         bit_buffer = initial_buffer << consumed_bits;
     }

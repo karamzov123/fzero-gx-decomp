@@ -165,7 +165,10 @@ typedef struct LGEffect {
     u32 unk_8;
     union {
         struct {
-            s16 unk_C;
+            union {
+                s16 unk_C;
+                u8 level; /* the periodic effects (type 2 to 6) keep an 8-bit level here */
+            };
             u16 unk_E;
             u16 unk_10;
             u16 unk_12;
@@ -1024,7 +1027,7 @@ s32 fn_8006C190(LGEffect *arg0, u32 arg1) {
             arg1 = (arg1 << 24) / arg0->unk_10;
             arg0->unk_38 += arg1;
             if (arg0->unk_38 >= 0x1000000) arg0->unk_38 -= arg0->unk_38 & ~0xFFFFFF;
-            v9 = fn_8006C570(arg0, (struct LGEnvelope *)((u8 *)arg0 + 0x18), *(u8 *)&arg0->unk_C);
+            v9 = fn_8006C570(arg0, (struct LGEnvelope *)((u8 *)arg0 + 0x18), arg0->level);
             switch (arg0->unk_0) {
             case 2:
                 v10 = (arg0->unk_38 >> 16) & 0xFF;

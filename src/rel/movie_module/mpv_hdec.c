@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "sofdec/mpv_tables.h"
 #include "msl/string.h"
 #include "sofdec/mpv.h"
@@ -107,14 +108,14 @@ SJ *stream;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
     words = (const u32 *)((uintptr_t)context->header_chunk.data & ~3);
     bit_offset = (context->header_chunk.data - (const u8 *)words) * 8;
-    first_bits = words[0];
-    second_word = words[1];
+    first_bits = BE32(words[0]);
+    second_word = BE32(words[1]);
     words += 2;
     first_bits <<= bit_offset;
     if (bit_offset >= 32) {
         bit_offset -= 32;
         first_bits = second_word << bit_offset;
-        second_word = *words++;
+        second_word = BE32(*words++);
     }
     if (bit_offset != 0) {
         bits = second_word << bit_offset;
@@ -123,7 +124,7 @@ SJ *stream;
         value = first_bits;
         bits = second_word;
     }
-    next_bits = *words++;
+    next_bits = BE32(*words++);
 
     context->macroblock_index = ((value & 0xFF) - 1) * context->condition_state.picture.macroblocks_per_row - 1;
 
@@ -137,7 +138,7 @@ SJ *stream;
             context->quantizer_scale = bits >> 27;
             bits = next_bits;
         }
-        next_bits = *words++;
+        next_bits = BE32(*words++);
     } else {
         context->quantizer_scale = bits >> 27;
         bits <<= 5;
@@ -160,7 +161,7 @@ SJ *stream;
         if (bit_offset >= 32) {
             bit_offset -= 32;
             bits = next_bits << bit_offset;
-            next_bits = *words++;
+            next_bits = BE32(*words++);
         } else {
             bits <<= 9;
         }
@@ -464,7 +465,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
             dst = (u32)current >> (32 - (n));                   \
             current = next;                                     \
         }                                                       \
-        next = *p++;                                            \
+        next = BE32(*p++);                                            \
     } else {                                                    \
         dst = (u32)current >> (32 - (n));                       \
         current <<= (n);                                        \
@@ -474,7 +475,7 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
 #define SKIP_BIT()                                              \
     if (shift == 31) {                                          \
         current = next;                                         \
-        next = *p++;                                            \
+        next = BE32(*p++);                                            \
         shift = 0;                                              \
     } else {                                                    \
         current <<= 1;                                          \
@@ -499,12 +500,12 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
     movie->interface->get_chunk(movie, 1, 0x7fffffff, &ctx->header_chunk);
     p = (u32 *)((uintptr_t)ctx->header_chunk.data & ~3);
     shift = ((u8 *)ctx->header_chunk.data - (u8 *)p) * 8;
-    word = p[1];
+    word = BE32(p[1]);
     p += 2;
-    if (shift >= 32) { word = *p++; shift -= 32; }
+    if (shift >= 32) { word = BE32(*p++); shift -= 32; }
     cur = word;
     if (shift != 0) cur = word << shift;
-    next = *p++;
+    next = BE32(*p++);
     current = cur;
 
     GET_BITS(10, ctx->condition_state.picture.temporal_reference)
@@ -556,7 +557,7 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *movie) {
         if (shift >= 32) {
             shift -= 32;
             current = next << shift;
-            next = *p++;
+            next = BE32(*p++);
         } else {
             current <<= 9;
         }
@@ -587,17 +588,17 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
     context->condition_state.picture.group_count++;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
     words = (const u32 *)((uintptr_t)context->header_chunk.data & ~3);
-    word = words[1];
+    word = BE32(words[1]);
     bit_offset = (context->header_chunk.data - (u8 *)words) << 3;
     words += 2;
     if (bit_offset >= 32) {
-        word = *words++;
+        word = BE32(*words++);
         bit_offset -= 32;
     }
     if (bit_offset != 0) {
         word <<= bit_offset;
     }
-    next_bits = *words++;
+    next_bits = BE32(*words++);
     bits = word;
 
     if (bit_offset >= 7) {
@@ -610,7 +611,7 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
             value = bits >> 7;
             bits = next_bits;
         }
-        next_bits = *words++;
+        next_bits = BE32(*words++);
     } else {
         value = bits >> 7;
         bits <<= 25;
@@ -663,7 +664,7 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
             dst = (u32)current >> (32 - (n));                   \
             current = next;                                     \
         }                                                       \
-        next = *p++;                                            \
+        next = BE32(*p++);                                            \
     } else {                                                    \
         dst = (u32)current >> (32 - (n));                       \
         current <<= (n);                                        \
@@ -674,7 +675,7 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
     dst = (u32)current >> 31;                                   \
     if (shift == 31) {                                          \
         current = next;                                         \
-        next = *p++;                                            \
+        next = BE32(*p++);                                            \
         shift = 0;                                              \
     } else {                                                    \
         current <<= 1;                                          \
@@ -685,7 +686,7 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
     if (shift >= 32) {                                          \
         shift -= 32;                                            \
         current = next << shift;                                \
-        next = *p++;                                            \
+        next = BE32(*p++);                                            \
     } else {                                                    \
         current <<= (n);                                        \
     }
@@ -707,16 +708,16 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->header_chunk);
     p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
     shift = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
-    word = p[1];
+    word = BE32(p[1]);
     p += 2;
     if (shift >= 32) {
-        word = *p++;
+        word = BE32(*p++);
         shift -= 32;
     }
     if (shift != 0) {
         word <<= shift;
     }
-    next = *p++;
+    next = BE32(*p++);
     current = word;
 
     GET_BITS(12, context->condition_state.picture.width)
@@ -841,12 +842,12 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
     stream->interface->get_chunk(
         stream, 1, 0x7FFFFFFF, &context->header_chunk);
     p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
-    initial = p[1];
+    initial = BE32(p[1]);
     bits = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
-        initial = *p++;
+        initial = BE32(*p++);
     }
     if (bits) {
         initial <<= bits;
@@ -870,12 +871,12 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     stream->interface->get_chunk(
         stream, 1, 0x7FFFFFFF, &context->header_chunk);
     p = (u32 *)((uintptr_t)context->header_chunk.data & ~3);
-    initial = p[1];
+    initial = BE32(p[1]);
     bits = ((u8 *)context->header_chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
-        initial = *p++;
+        initial = BE32(*p++);
     }
     if (bits) {
         initial <<= bits;

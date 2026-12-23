@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 
@@ -250,7 +251,7 @@ void adxsjd_decexec_start(AdxSjdHandle *arg0) {
     }
     obj8->interface->get_chunk(obj8, 1, 0x7FFFFFFF, &arg0->input_chunk);
     if (ADXB_GetFormat(obj4) == 0 && arg0->input_chunk.len >= 2 &&
-        (u16)*(s16 *)arg0->input_chunk.data == 0x8001) {
+        (u16)BE_S16(*(s16 *)arg0->input_chunk.data) == 0x8001) {
         arg0->status = 3;
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
         return;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 #include "msl/stdio.h"
@@ -462,7 +463,7 @@ void ADXB_EntryGetWrFunc(AdxBasicDecoder *arg0, AdxGetWriteInfo arg1, void *arg2
 }
 
 s32 ADXB_DecodeHeader(AdxBasicDecoder *decoder, u8 *input, s32 length) {
-    if (*(u16 *)input == 0x8000) {
+    if (BE16(*(u16 *)input) == 0x8000) {
         return ADXB_DecodeHeaderAdx(decoder, input, length);
     }
     if (ADXB_CheckSpsd(input)) {

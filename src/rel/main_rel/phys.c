@@ -2967,7 +2967,7 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
             fn_1_A8EF8(arg1, arg2);
         }
     }
-    v0 = ((u32 *)&arg0->unk_138)[1];
+    v0 = (u32)arg0->unk_138;
     if ((arg0->unk_138 & 0x20000) != 0) {
         arg3("%2d\n", fn_1_E5724(arg0));
         arg3("%2d\n", fn_1_E573C(arg0));
@@ -3022,15 +3022,15 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
         arg3("%5.3f ", arg0->unk_128.y);
         arg3("%5.3f\n", arg0->unk_128.z);
         loc_8[0] = 0;
-        v1 = ((u32 *)&arg0->unk_138)[1];
+        v1 = (u32)arg0->unk_138;
         if ((arg0->unk_138 & 0x80000000) != 0) {
             strcpy(loc_8, "Car ");
         }
-        v2 = ((u32 *)&arg0->unk_138)[1];
+        v2 = (u32)arg0->unk_138;
         if ((arg0->unk_138 & 0x40000000) != 0) {
             strcat(loc_8, "Stg ");
         }
-        v0 = ((u32 *)&arg0->unk_138)[1];
+        v0 = (u32)arg0->unk_138;
         if ((arg0->unk_138 & 0x20000000) != 0) {
             strcat(loc_8, "Phys ");
         }

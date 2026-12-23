@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "sofdec/cft_ycc.h"
 #include "sofdec/cft_y84c44_ppc.h"
 #include "sofdec/cft_yuyv_ppc.h"
@@ -173,13 +174,13 @@ void CFT_Ycc420plnToY84C44(CFTYcc420Planar *src, u8 *dst_y, register u32 *c_outp
     for (tile_y = 0; tile_y < rows; tile_y++) {
         for (tile_x = 0; tile_x < count; tile_x++) {
             CFT_CACHE_ZERO(c_output, next);
-#define STORE_CHROMA_ROW(offset)                                         \
-    cr = cr_row[offset];                                                 \
-    cb = cb_row[offset];                                                 \
-    *++c_output = (cb & 0xff000000) | ((cr >> 8) & 0x00ff0000) |         \
-                  ((cb >> 8) & 0x0000ff00) | ((cr >> 16) & 0x000000ff);  \
-    *++c_output = ((cb << 16) & 0xff000000) | ((cr << 8) & 0x00ff0000) | \
-                  ((cb << 8) & 0x0000ff00) | (cr & 0x000000ff)
+#define STORE_CHROMA_ROW(offset)                                              \
+    cr = BE32(cr_row[offset]);                                                \
+    cb = BE32(cb_row[offset]);                                                \
+    *++c_output = BE32((cb & 0xff000000) | ((cr >> 8) & 0x00ff0000) |         \
+                       ((cb >> 8) & 0x0000ff00) | ((cr >> 16) & 0x000000ff)); \
+    *++c_output = BE32(((cb << 16) & 0xff000000) | ((cr << 8) & 0x00ff0000) | \
+                       ((cb << 8) & 0x0000ff00) | (cr & 0x000000ff))
             STORE_CHROMA_ROW(0);
             STORE_CHROMA_ROW(stride);
             STORE_CHROMA_ROW(stride2);
@@ -299,10 +300,10 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
         row_end = (u32 *)((u8 *)out0 + row_bytes);
         while (row_end > out0) {
             CFT_CACHE_TOUCH(y0, prefetch);
-            u = *++cb;
-            v = *++cr;
-            a = *++y0;
-            b = *++y1;
+            u = BE32(*++cb);
+            v = BE32(*++cr);
+            a = BE32(*++y0);
+            b = BE32(*++y1);
             /* Pair 1: luma bytes 3 and 2 of the first words, chroma byte 3. */
             j = u >> 24;
             i = a >> 24;
@@ -316,10 +317,10 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             d0 |= c;
             d1 |= c;
             d0 |= y_lo[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             i = (b >> 16) & 0xFF;
             d1 |= y_lo[i];
-            *++out1 = d1;
+            *++out1 = BE32(d1);
             /* Pair 2: luma bytes 1 and 0, chroma byte 2: chroma, row 0, row 1 (see above). */
             j = (u >> 16) & 0xFF;
             c = cb_tbl[j];
@@ -334,12 +335,12 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             lo1 = &y_lo[i];
             i = (b >> 8) & 0xFF;
             d1 = y_hi[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             d1 |= c;
             d1 |= *lo1;
-            *++out1 = d1;
-            a = *++y0;
-            b = *++y1;
+            *++out1 = BE32(d1);
+            a = BE32(*++y0);
+            b = BE32(*++y1);
             /* Pair 3: luma bytes 3 and 2 of the second words, chroma byte 1. */
             j = (u >> 8) & 0xFF;
             i = a >> 24;
@@ -353,10 +354,10 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             d0 |= c;
             d1 |= c;
             d0 |= y_lo[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             i = (b >> 16) & 0xFF;
             d1 |= y_lo[i];
-            *++out1 = d1;
+            *++out1 = BE32(d1);
             /* Pair 4: luma bytes 1 and 0, chroma byte 0. */
             j = u & 0xFF;
             i = (a >> 8) & 0xFF;
@@ -370,15 +371,15 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             d0 |= c;
             d1 |= c;
             d0 |= y_lo[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             i = b & 0xFF;
             d1 |= y_lo[i];
-            *++out1 = d1;
+            *++out1 = BE32(d1);
             CFT_CACHE_TOUCH(y1, prefetch);
-            u = *++cb;
-            v = *++cr;
-            a = *++y0;
-            b = *++y1;
+            u = BE32(*++cb);
+            v = BE32(*++cr);
+            a = BE32(*++y0);
+            b = BE32(*++y1);
             /* Pair 5: luma bytes 3 and 2 of the first words, chroma byte 3. */
             j = u >> 24;
             i = a >> 24;
@@ -392,10 +393,10 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             d0 |= c;
             d1 |= c;
             d0 |= y_lo[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             i = (b >> 16) & 0xFF;
             d1 |= y_lo[i];
-            *++out1 = d1;
+            *++out1 = BE32(d1);
             /* Pair 6: luma bytes 1 and 0, chroma byte 2: chroma, row 0, row 1 (see above). */
             j = (u >> 16) & 0xFF;
             c = cb_tbl[j];
@@ -410,12 +411,12 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             lo1 = &y_lo[i];
             i = (b >> 8) & 0xFF;
             d1 = y_hi[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             d1 |= c;
             d1 |= *lo1;
-            *++out1 = d1;
-            a = *++y0;
-            b = *++y1;
+            *++out1 = BE32(d1);
+            a = BE32(*++y0);
+            b = BE32(*++y1);
             /* Pair 7: luma bytes 3 and 2 of the second words, chroma byte 1. */
             j = (u >> 8) & 0xFF;
             i = a >> 24;
@@ -429,10 +430,10 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             d0 |= c;
             d1 |= c;
             d0 |= y_lo[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             i = (b >> 16) & 0xFF;
             d1 |= y_lo[i];
-            *++out1 = d1;
+            *++out1 = BE32(d1);
             /* Pair 8: luma bytes 1 and 0, chroma byte 0. */
             j = u & 0xFF;
             i = (a >> 8) & 0xFF;
@@ -446,10 +447,10 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
             d0 |= c;
             d1 |= c;
             d0 |= y_lo[i];
-            *++out0 = d0;
+            *++out0 = BE32(d0);
             i = b & 0xFF;
             d1 |= y_lo[i];
-            *++out1 = d1;
+            *++out1 = BE32(d1);
         }
         out0 += out_skip;
         out1 += out_skip;
@@ -520,43 +521,43 @@ void CFT_Ycc420plnToYcc422(CFTYcc420Planar *src, CFTYcc422Output *dst) {
         row_end = out0 + width * 2 * sizeof(u16) / 2 / sizeof(u32);
         while (row_end > out0) {
             CFT_CACHE_TOUCH(y0, prefetch);
-            u = *++cb;
-            v = *++cr;
-            a = *++y0;
-            b = *++y1;
+            u = BE32(*++cb);
+            v = BE32(*++cr);
+            a = BE32(*++y0);
+            b = BE32(*++y1);
             CFT_YUYV_PACK_C0_Y01(row0, row1, u, v, a, b);
-            *++out0 = row0;
-            *++out1 = row1;
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_YUYV_PACK_C1_Y23(row0, row1, u, v, a, b);
-            a = *++y0;
-            b = *++y1;
-            *++out0 = row0;
-            *++out1 = row1;
+            a = BE32(*++y0);
+            b = BE32(*++y1);
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_YUYV_PACK_C2_Y01(row0, row1, u, v, a, b);
-            *++out0 = row0;
-            *++out1 = row1;
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_YUYV_PACK_C3_Y23(row0, row1, u, v, a, b);
-            *++out0 = row0;
-            *++out1 = row1;
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_CACHE_TOUCH(y1, prefetch);
-            u = *++cb;
-            v = *++cr;
-            a = *++y0;
-            b = *++y1;
+            u = BE32(*++cb);
+            v = BE32(*++cr);
+            a = BE32(*++y0);
+            b = BE32(*++y1);
             CFT_YUYV_PACK_C0_Y01(row0, row1, u, v, a, b);
-            *++out0 = row0;
-            *++out1 = row1;
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_YUYV_PACK_C1_Y23(row0, row1, u, v, a, b);
-            a = *++y0;
-            b = *++y1;
-            *++out0 = row0;
-            *++out1 = row1;
+            a = BE32(*++y0);
+            b = BE32(*++y1);
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_YUYV_PACK_C2_Y01(row0, row1, u, v, a, b);
-            *++out0 = row0;
-            *++out1 = row1;
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
             CFT_YUYV_PACK_C3_Y23(row0, row1, u, v, a, b);
-            *++out0 = row0;
-            *++out1 = row1;
+            *++out0 = BE32(row0);
+            *++out1 = BE32(row1);
         }
         out0 += out_skip;
         out1 += out_skip;

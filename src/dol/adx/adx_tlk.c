@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "msl/string.h"
 #include "sofdec/adxt.h"
 #include "sofdec/adx_basic.h"
@@ -136,7 +137,7 @@ s32 ADXT_IsEndcode(const u8 *data, s32 size, s32 *end_size) {
     if (size < 2) {
         return 0;
     }
-    if (*(const u16 *)data != 0x8001) {
+    if (BE16(*(const u16 *)data) != 0x8001) {
         return 0;
     }
     *end_size = size;
@@ -156,7 +157,7 @@ s32 ADXT_IsHeader(const u8 *data, s32 size, s32 *header_size) {
     if (size < 2) {
         return 0;
     }
-    if (*(const u16 *)data != 0x8000) {
+    if (BE16(*(const u16 *)data) != 0x8000) {
         return 0;
     }
     if (ADX_DecodeInfo(data, size, &data_length, &encoding, &bits_per_sample, &block_length, &channel_count,

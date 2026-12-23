@@ -57,12 +57,6 @@ typedef struct { u8 a, b, c, d; } Ent;
 
 typedef struct { Ent e[5]; } Tbl;
 
-struct S16 {
-	u32 a;
-	u32 b;
-	u32 c;
-	u16 d;
-};
 
 typedef struct {
     u16 unk_00;
@@ -6707,79 +6701,75 @@ void fn_1_141614(s16 arg0) {
 }
 
 typedef struct {
-    u32 w[3];
+    u16 v[6];
 } Copy9214;
 
 typedef struct {
-    u32 w0;
-    u32 w1;
-    u16 h;
+    u16 v[5];
 } Copy9220;
 
-static const u32 lbl_1_rodata_9214[3] = {
-    0x002C0014U, 0x00140014U, 0x0014002CU
+static const Copy9214 lbl_1_rodata_9214 = {
+    {0x2C, 0x14, 0x14, 0x14, 0x14, 0x2C}
 };
 
 static const Copy9220 lbl_1_rodata_9220 = {
-    0x00600052U, 0x00520052U, 0x0060U
+    {0x60, 0x52, 0x52, 0x52, 0x60}
 };
 
 void fn_1_141754(s32 arg0, s32 arg1) {
     FontDrawPacket packet;
     Copy9214 copy9214;
     Copy9220 copy9220;
-    u8 *var_r29;
-    u8 *var_r28;
+    u16 *var_r29;
+    u16 *var_r28;
     s32 var_r27;
     s32 var_r26;
     u32 i;
     u32 image;
     const FontDrawPacket *src;
 
-    copy9214.w[0] = lbl_1_rodata_9214[0];
-    copy9214.w[1] = lbl_1_rodata_9214[1];
-    copy9214.w[2] = lbl_1_rodata_9214[2];
-    copy9220.w0 = lbl_1_rodata_9220.w0;
-    copy9220.w1 = lbl_1_rodata_9220.w1;
-    copy9220.h = lbl_1_rodata_9220.h;
+    copy9214 = lbl_1_rodata_9214;
+    copy9220 = lbl_1_rodata_9220;
     image = (0x10000 - 0x5EF1);
     var_r27 = 0;
     var_r26 = 0;
-    var_r29 = (u8 *)&copy9214;
-    var_r28 = (u8 *)&copy9220;
+    var_r29 = copy9214.v;
+    var_r28 = copy9220.v;
     i = 0;
     src = &lbl_1_rodata_26F8;
     do {
         packet = *src;
         packet.image = image;
-        fn_1_51678(&packet, packet.image, var_r26, 0, *(u16 *)var_r29,
+        fn_1_51678(&packet, packet.image, var_r26, 0, *var_r29,
                    fn_1_486C4(packet.image));
         packet.x = ((((arg0) + (0x16)) + var_r27));
         packet.y = (arg1 + 0x12);
         packet.z = 7.0e1f;
         packet.flags = 10;
         fn_1_4F734(&packet);
-        var_r27 += *(u16 *)var_r28;
-        var_r26 += *(u16 *)var_r29;
+        var_r27 += *var_r28;
+        var_r26 += *var_r29;
         if (i == 4) {
             var_r26 += 0x14;
         }
         i += 1;
-        var_r29 += 2;
-        var_r28 += 2;
+        var_r29 += 1;
+        var_r28 += 1;
     } while (i < 6);
 }
 
 
-static const struct S16 lbl_1_rodata_922C = {0x2C0014, 0x140014, 0x140014, 0x2C};
+typedef struct {
+    u16 v[7];
+} Copy922C;
 
-static const u32 lbl_1_rodata_923C[3] = {
-    0x00600052U, 0x00520052U, 0x00520060U
-};
+static const Copy922C lbl_1_rodata_922C = {{0x2C, 0x14, 0x14, 0x14, 0x14, 0x14, 0x2C}};
+
+static const Copy9214 lbl_1_rodata_923C = {{0x60, 0x52, 0x52, 0x52, 0x52, 0x60}};
 
 void fn_1_1418EC(s32 arg0, s32 arg1) {
-	struct S16 wid;
-	u32 ln[3];
+	Copy922C wid;
+	Copy9214 ln;
 	FontDrawPacket pkt;
 	u32 xoff = 0;
 	s32 aoff = 0;
@@ -6789,28 +6779,21 @@ void fn_1_1418EC(s32 arg0, s32 arg1) {
 	u32 id = 0xA10F;
 	s16 w;
 
-	wid.a = lbl_1_rodata_922C.a;
-	wid.b = lbl_1_rodata_922C.b;
-	wid.c = lbl_1_rodata_922C.c;
-	wid.d = lbl_1_rodata_922C.d;
-
-	ln[0] = ((lbl_1_rodata_923C)[0]);
-	ln[1] = ((lbl_1_rodata_923C)[1]);
-	ln[2] = ((lbl_1_rodata_923C)[2]);
+	wid = lbl_1_rodata_922C;	ln = lbl_1_rodata_923C;
 
 	for (i = 0; i < 7; i++) {
 		pkt = lbl_1_rodata_26F8;
 		pkt.image = id;
 		w = fn_1_486C4(pkt.image);
 		fn_1_51678(&pkt, pkt.image, aoff, 0,
-			((u16 *)&wid)[i], w);
+			wid.v[i], w);
 		pkt.x = (s32)((((a0) + (0x16)) + xoff));
 		pkt.y = a1 + 0x12;
 		pkt.z = 7.0e1f;
 		pkt.flags = 10;
 		fn_1_4F734(&pkt);
-		xoff += ((u16 *)ln)[i];
-		aoff += ((u16 *)&wid)[i];
+		xoff += ln.v[i];
+		aoff += wid.v[i];
 	}
 }
 

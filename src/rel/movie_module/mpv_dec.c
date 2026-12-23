@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 #include "sofdec/sj.h"
 #include "sofdec/mpv_context.h"
 
@@ -41,14 +42,14 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
 
     ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
     sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-    w0 = ptr[0] << sh;
-    w1 = ptr[1];
+    w0 = BE32(ptr[0]) << sh;
+    w1 = BE32(ptr[1]);
     ptr += 2;
     sh += arg0->header_bit_offset;
     if (sh >= 32) {
         sh -= 32;
         w0 = w1 << sh;
-        w1 = ptr[0];
+        w1 = BE32(ptr[0]);
         ptr++;
     } else {
         w0 <<= arg0->header_bit_offset;
@@ -79,7 +80,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
             if (sh >= 32) {
                 sh -= 32;
                 w0 = w1 << sh;
-                w1 = ptr[0];
+                w1 = BE32(ptr[0]);
                 ptr++;
             } else {
                 w0 <<= v_2;
@@ -128,7 +129,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
         v_2 = w0 >> 31;
         if (sh == 31) {
             w0 = w1;
-            w1 = *ptr++;
+            w1 = BE32(*ptr++);
             sh = 0;
         } else {
             w0 <<= 1;
@@ -152,14 +153,14 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
         ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
         sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-        w0 = ptr[0] << sh;
-        w1 = ptr[1];
+        w0 = BE32(ptr[0]) << sh;
+        w1 = BE32(ptr[1]);
         ptr += 2;
         sh += sh8;
         if (sh >= 32) {
             sh -= 32;
             w0 = w1 << sh;
-            w1 = ptr[0];
+            w1 = BE32(ptr[0]);
             ptr++;
         } else {
             w0 <<= sh8;
@@ -240,7 +241,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 bits <<= code_length;
             }
@@ -290,7 +291,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 bits <<= length;
             }
@@ -306,7 +307,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
                     quantizer = bits >> 27;
                     bits = next_bits;
                 }
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 quantizer = bits >> 27;
                 bits <<= 5;
@@ -376,7 +377,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 bits <<= length;
             }
@@ -487,7 +488,7 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *ba
         if (bit_offset >= 32) {
             bit_offset -= 32;
             bits = next_bits << bit_offset;
-            next_bits = *words++;
+            next_bits = BE32(*words++);
         } else {
             bits <<= code_length;
         }
@@ -507,7 +508,7 @@ s32 mpvdec_MotionSub(MPVBitReader *state, MPVMotionInfo *code, s32 *out, s32 *ba
                         residual = bits >> residual_shift;
                         bits = next_bits;
                     }
-                    next_bits = *words++;
+                    next_bits = BE32(*words++);
                 } else {
                     residual = bits >> residual_shift;
                     bit_offset += r_size;
@@ -604,7 +605,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 bits <<= code_length;
             }
@@ -659,7 +660,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 bits <<= length;
             }
@@ -675,7 +676,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
                     quantizer = bits >> 27;
                     bits = next_bits;
                 }
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 quantizer = bits >> 27;
                 bits <<= 5;
@@ -727,7 +728,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
-                next_bits = *words++;
+                next_bits = BE32(*words++);
             } else {
                 bits <<= length;
             }
@@ -810,14 +811,14 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
 
     ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
     sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-    w0 = ptr[0] << sh;
-    w1 = ptr[1];
+    w0 = BE32(ptr[0]) << sh;
+    w1 = BE32(ptr[1]);
     ptr += 2;
     sh += arg0->header_bit_offset;
     if (sh >= 32) {
         sh -= 32;
         w0 = w1 << sh;
-        w1 = ptr[0];
+        w1 = BE32(ptr[0]);
         ptr++;
     } else {
         w0 <<= arg0->header_bit_offset;
@@ -848,7 +849,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
             if (sh >= 32) {
                 sh -= 32;
                 w0 = w1 << sh;
-                w1 = ptr[0];
+                w1 = BE32(ptr[0]);
                 ptr++;
             } else {
                 w0 <<= v_2;
@@ -890,7 +891,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
                     v_2 = w0 >> 27;
                     w0 = w1;
                 }
-                w1 = ptr[0];
+                w1 = BE32(ptr[0]);
                 ptr++;
             } else {
                 v_2 = w0 >> 27;
@@ -928,14 +929,14 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
         ptr = (const u32 *)((uintptr_t)arg0->header_chunk.data & ~3);
         sh = ((u8 *)arg0->header_chunk.data - (u8 *)ptr) * 8;
-        w0 = ptr[0] << sh;
-        w1 = ptr[1];
+        w0 = BE32(ptr[0]) << sh;
+        w1 = BE32(ptr[1]);
         ptr += 2;
         sh += sh8;
         if (sh >= 32) {
             sh -= 32;
             w0 = w1 << sh;
-            w1 = ptr[0];
+            w1 = BE32(ptr[0]);
             ptr++;
         } else {
             w0 <<= sh8;

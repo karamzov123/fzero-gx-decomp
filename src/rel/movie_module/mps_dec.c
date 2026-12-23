@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 
 typedef struct MovieValues {
     s32 value_00;
@@ -56,7 +57,7 @@ extern void mps_parse_packet_header();
             (dst) = v10 >> (32 - (n)); \
             v10 = v7; \
         } \
-        v7 = *(u32 *)v8; \
+        v7 = BE32(*(u32 *)v8); \
         v8 += 4; \
     } else { \
         (dst) = v10 >> (32 - (n)); \
@@ -69,7 +70,7 @@ extern void mps_parse_packet_header();
     if ((intptr_t)v5 >= 32) { \
         v5 -= 32; \
         v10 = v7 << v5; \
-        v7 = *(u32 *)v8; \
+        v7 = BE32(*(u32 *)v8); \
         v8 += 4; \
     } else { \
         v10 <<= (n); \
@@ -114,9 +115,9 @@ int arg3;
     v0 = (u8 *)arg1 + 3;
     v1 = (u32 *)((uintptr_t)v0 & ~3);
     v2 = ((u8 *)v0 - (u8 *)v1) << 3;
-    v10 = *v1;
+    v10 = BE32(*v1);
     v5 = v2;
-    v7 = v1[1];
+    v7 = BE32(v1[1]);
     v8 = (uintptr_t)(v1 + 2);
     v10 <<= v5;
     READ_BITS(8, v6);
@@ -153,7 +154,7 @@ int arg3;
             arg0->unk_C = v10;
             v10 = v7;
         }
-        v7 = *(u32 *)v8;
+        v7 = BE32(*(u32 *)v8);
         v14 = 8;
         v8 += 4;
     }
@@ -172,7 +173,7 @@ int arg3;
             v12 = v10 >> 31;
             if (v5 == 31) {
                 v10 = v7;
-                v7 = *(u32 *)v8;
+                v7 = BE32(*(u32 *)v8);
                 v5 = 0;
                 v8 += 4;
             } else {
@@ -236,7 +237,7 @@ int arg3;
             value = current >> (32-(n)); \
             current = next; \
         } \
-        next = *words++; \
+        next = BE32(*words++); \
     } else { \
         value = current >> (32-(n)); \
         current <<= (n); \
@@ -247,7 +248,7 @@ int arg3;
     value = current >> 31; \
     if (bits == 31) { \
         current = next; \
-        next = *words++; \
+        next = BE32(*words++); \
         bits = 0; \
     } else { \
         current <<= 1; \
@@ -259,7 +260,7 @@ int arg3;
     if (bits >= 32) { \
         bits -= 32; \
         current = next << bits; \
-        next = *words++; \
+        next = BE32(*words++); \
     } else { \
         current <<= (n); \
     }
@@ -277,8 +278,8 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     address = (uintptr_t)data + 4;
     words = (const u32 *)(address & ~3);
     bits = (int)((address - (uintptr_t)words) * 8);
-    current = *words++;
-    next = *words++;
+    current = BE32(*words++);
+    next = BE32(*words++);
     current <<= bits;
     READ_BITS(out[0], 16);
     SKIP_BITS(1);
@@ -318,7 +319,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
             result = word >> (32 - (n)); \
             word = next; \
         } \
-        next = *p++; \
+        next = BE32(*p++); \
     } else { \
         result = word >> (32 - (n)); \
         word <<= (n); \
@@ -330,7 +331,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     if (bits >= 32) { \
         bits -= 32; \
         word = next << bits; \
-        next = *p++; \
+        next = BE32(*p++); \
     } else { \
         word <<= (n); \
     }
@@ -340,8 +341,8 @@ void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
     const u8 *start = data + 4;
     const u32 *p = (const u32 *)((uintptr_t)start & ~3);
     int bits = ((u8 *)start - (u8 *)p) * 8;
-    u32 word = *p++;
-    u32 next = *p++;
+    u32 word = BE32(*p++);
+    u32 next = BE32(*p++);
     u32 a, c, e, g, j;
     word <<= bits;
     if (bits >= 30) {
@@ -354,7 +355,7 @@ void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind)
             a = word >> 30;
             word = next;
         }
-        next = *p++;
+        next = BE32(*p++);
     } else {
         a = word >> 30;
         word <<= 2;

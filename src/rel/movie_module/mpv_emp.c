@@ -1,4 +1,5 @@
 #include "types.h"
+#include "byte_order.h"
 
 u8 lbl_12_data_68[72] = {
     0x00U, 0x00U, 0x01U, 0x01U, 0x03U, 0x03U, 0x02U, 0x03U, 0x03U, 0x04U, 0x02U, 0x04U, 0x03U, 0x05U, 0x02U, 0x05U, 0x07U, 0x07U, 0x06U, 0x07U, 0x0BU, 0x08U, 0x0AU, 0x08U, 0x09U, 0x08U, 0x08U, 0x08U, 0x07U, 0x08U, 0x06U, 0x08U, 0x17U, 0x0AU, 0x16U, 0x0AU, 0x15U, 0x0AU, 0x14U, 0x0AU, 0x13U, 0x0AU, 0x12U, 0x0AU, 0x23U, 0x0BU, 0x22U, 0x0BU, 0x21U, 0x0BU, 0x20U, 0x0BU, 0x1FU, 0x0BU, 0x1EU, 0x0BU, 0x1DU, 0x0BU, 0x1CU, 0x0BU, 0x1BU, 0x0BU, 0x1AU, 0x0BU, 0x19U, 0x0BU, 0x18U, 0x0BU, 0x0FU, 0x0BU, 0x08U, 0x0BU
@@ -19,7 +20,7 @@ u8 lbl_12_data_68[72] = {
         if (bit_offset >= 32) {                                                \
             bit_offset -= 32;                                                  \
             bits = next_bits << bit_offset;                                    \
-            next_bits = *words++;                                              \
+            next_bits = BE32(*words++);                                              \
         } else {                                                               \
             bits <<= (count);                                                  \
         }                                                                      \
@@ -40,7 +41,7 @@ u8 lbl_12_data_68[72] = {
             (value) = bits;                                                    \
             bits = next_bits;                                                  \
         }                                                                      \
-        next_bits = *words++;                                                  \
+        next_bits = BE32(*words++);                                                  \
     } while (0)
 
 #define READ_CODE(value, count)                                                \
@@ -56,7 +57,7 @@ u8 lbl_12_data_68[72] = {
                 (value) = bits >> split;                                       \
                 bits = next_bits;                                              \
             }                                                                  \
-            next_bits = *words++;                                              \
+            next_bits = BE32(*words++);                                              \
         } else {                                                               \
             (value) = bits >> split;                                           \
             bit_offset += (count);                                             \
@@ -72,7 +73,7 @@ u8 lbl_12_data_68[72] = {
             if (bit_offset != 0) {                                             \
                 bits <<= bit_offset;                                           \
             }                                                                  \
-            next_bits = *words++;                                              \
+            next_bits = BE32(*words++);                                              \
         } else {                                                               \
             bits <<= 5;                                                        \
             bit_offset += 5;                                                   \
@@ -84,7 +85,7 @@ u8 lbl_12_data_68[72] = {
         (value) = bits >> 31;                                                  \
         if (bit_offset == 31) {                                                \
             bits = next_bits;                                                  \
-            next_bits = *words++;                                              \
+            next_bits = BE32(*words++);                                              \
             bit_offset = 0;                                                    \
         } else {                                                               \
             bits <<= 1;                                                        \
@@ -104,9 +105,9 @@ s32 MPV_CheckEmptyMacroblocks(const u8 *data, intptr_t length, s32 macroblock_co
 
     words = (const u32 *)((uintptr_t)data & ~3);
     bit_offset = (data - (const u8 *)words) * 8;
-    bits = *words++;
+    bits = BE32(*words++);
     bits <<= bit_offset;
-    next_bits = *words++;
+    next_bits = BE32(*words++);
     READ_WORD(value);
     if (value != 0x101) {
         return 0;

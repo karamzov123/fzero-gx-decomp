@@ -1,5 +1,6 @@
 /* Built with -inline on,noauto,deferred: retail calls the small queue push fn_80065A7C, and functions and .bss
  * are in reverse source order. */
+#include "byte_order.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -474,7 +475,7 @@ void fn_80068EB4(void) {
                 continue;
             }
             for (;;) {
-                w = *(u32 *)p;
+                w = BE32(*(u32 *)p);
                 p += 4;
                 cmd = w >> 24;
                 arg = w & 0xFFFFFF;

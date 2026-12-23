@@ -4862,9 +4862,9 @@ void fn_10_924C(SelCarEntry *arg0) {
 
             fn_80008BEC(buf, 0, 0x20);
             i = lbl_10_data_45A;
-            ((s16 *)buf)[1] = 6;
-            ((u8 *)buf)[8] = (one << i);
-            (buf)[1] = one << lbl_10_data_458;
+            ((SelEnt *)buf)->f2 = 6;
+            ((SelEnt *)buf)->f8 = (one << i);
+            ((SelEnt *)buf)->f4 = one << lbl_10_data_458;
             sprintf(out, "vehicle/%s_e.arc.lz", fn_1_7F518(6, str, 0));
             lbl_10_data_564[0] = fn_1_12A32C(out);
             if (lbl_1_bss_6D82C == 0) {

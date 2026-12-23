@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "byte_order.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
 #include "dolphin/dvd.h"
@@ -457,7 +458,7 @@ static inline void CacheText(u8 *text) {
     while (*text != 0) {
         start = text;
         if (fn_80006334(text)) {
-            code = *(u16 *)text;
+            code = BE16(*(u16 *)text);
             text += 2;
         } else {
             code = *text;
@@ -579,7 +580,7 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
     nz = -z;
     while (*str != 0) {
         if (fn_80006334(str)) {
-            code = *(u16 *)str;
+            code = BE16(*(u16 *)str);
             str += 2;
         } else {
             code = *str;
@@ -689,7 +690,7 @@ s32 get_text_width(u8 *str) {
             break;
         }
         if (fn_80006334(str)) {
-            code = *(u16 *)str;
+            code = BE16(*(u16 *)str);
             str += 2;
         } else {
             code = *str;
@@ -728,7 +729,7 @@ static inline s32 get_text_width(u8 *str) {
             break;
         }
         if (is_wide(str)) {
-            code = *(u16 *)str;
+            code = BE16(*(u16 *)str);
             str += 2;
         } else {
             code = *str;
@@ -806,7 +807,7 @@ static inline void InitFontCache(void) {
             while ((code = *text) != 0) {
                 start = text;
                 if (code & 0x80) {
-                    code = *(u16 *)text;
+                    code = BE16(*(u16 *)text);
                     text += 2;
                 } else {
                     text++;
