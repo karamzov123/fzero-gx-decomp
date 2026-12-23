@@ -502,7 +502,7 @@ extern void fn_1_81778(void);
 extern void fn_1_817C0(void);
 extern void fn_1_81808(s8 *);
 extern void fn_1_81834(s8, s8, s8);
-extern u32 fn_1_82724(TaskManager *, TaskManager *, void *, u32, u32);
+extern void fn_1_82724(void *arg0, void *arg1, void *input, u32 count, u32 arg4);
 extern void *fn_1_82EDC(s16, s16, void *);
 extern CarBody *fn_1_83070(TaskManager *, TaskManager *, GameEntry *, u8);
 extern void fn_1_835E0(void *, TaskManager *, void *);

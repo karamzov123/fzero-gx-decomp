@@ -53,7 +53,7 @@ extern f32 fn_1_20258(LineEntry *, f32 *);
 extern u8 *enemy_ctrl_get_line_data(void);
 extern u8 *fn_1_14F04(void);
 extern void fn_1_17920(s32 index, f32 t, void *arg1);
-extern u32 fn_1_214C4(void *, u32, f32);
+extern s32 fn_1_214C4(f32 *, s32, f32);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);

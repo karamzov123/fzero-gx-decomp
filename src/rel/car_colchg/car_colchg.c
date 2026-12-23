@@ -86,7 +86,7 @@ extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
 extern void fn_1_7FA04(void *);
-extern void LightMain(void);
+extern void LightMain(u8 *buf);
 extern void fn_8006CE1C(f32);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_A8EB0(int, int);

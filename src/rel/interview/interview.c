@@ -93895,7 +93895,7 @@ void fn_17_2D24(void) {
 extern void sound_scene_begin(void);
 extern void game_b_init_effect_archive(void);
 extern u32 light_calc_buf_size(u32,u32,u32);
-extern u32 light_init_buf(void *);
+extern void light_init_buf(u8 *buf);
 extern void LightMain(u8 *buf);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s32 angle);

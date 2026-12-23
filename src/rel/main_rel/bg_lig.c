@@ -102,14 +102,14 @@ s32 bg_lig_select_light(u32 arg0, CourseObject *arg1) {
 
 #include "dolphin/GXVert.h"
 extern s32 *fn_8000961C(s32);
-extern u32 GXSetTevColor(u32, void *);
+typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
+extern void GXSetTevColor(s32 id, HeapColor color);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
 u32 size;
 } HeapBlock;
 typedef struct HeapView { f32 x, y, z; } HeapView;
-typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
 void bg_lig_draw_quad(s32 heap, HeapView *pos, f32 width, f32 height) {
 HeapBlock *head;
@@ -141,7 +141,7 @@ fn_80072864(2);
 fn_8007245C(512);
 {
 HeapColor color = { 0x00, 0x00, 0x00, 0xFF };
-GXSetTevColor(1, &color);
+GXSetTevColor(1, color);
 }
 GXBegin(128, 7, 4);
 VERT(pos->x, pos->y, pos->z);
@@ -154,7 +154,7 @@ pos->x += 1.0f;
 pos->y += 1.0f;
 {
 HeapColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
-GXSetTevColor(1, &color);
+GXSetTevColor(1, color);
 }
 GXBegin(128, 7, 4);
 VERT(pos->x, pos->y, pos->z-0.001f);
@@ -163,7 +163,7 @@ VERT(pos->x+width, pos->y+height, pos->z-0.001f);
 VERT(pos->x, pos->y+height, pos->z-0.001f);
 {
 HeapColor color = { 0x00, 0xFF, 0x00, 0xFF };
-GXSetTevColor(1, &color);
+GXSetTevColor(1, color);
 }
 GXBegin(128, 7, 4);
 depth = 0.002f;
@@ -175,7 +175,7 @@ if (head) {
 block = (HeapBlock *)head->size;
 while (block) {
 HeapColor color = { 0xFF, 0x00, 0x00, 0xFF };
-GXSetTevColor(1, &color);
+GXSetTevColor(1, color);
 GXBegin(128, 7, 4);
 VERT(pos->x+(((u32)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+width*((((u32)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
@@ -195,11 +195,11 @@ count++;
 index = 0;
 while (head) {
 HeapColor color = { 0x00, 0x00, 0xFF, 0xFF };
-GXSetTevColor(1, &color);
+GXSetTevColor(1, color);
 if (head->next) {
 if (index == (lbl_801A66C8 >> 7) % count) {
 HeapColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
-GXSetTevColor(1, &blink);
+GXSetTevColor(1, blink);
 }
 index++;
 }

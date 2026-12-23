@@ -58,7 +58,7 @@ extern void lbl_8006D5A4(CamVec *a, CamVec *b, CamVec *out, f32 t);
 extern void lbl_8006DF44(void);
 extern void fn_8006EDBC(CamVec *, CamVec *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);
-extern void fn_8006FB20(void *, f32);
+extern void fn_8006FB20(f32 arg0, void *arg1);
 extern void fn_80008C20(void *arg0, void *arg1, void *arg2);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
@@ -260,7 +260,7 @@ void camera_c_update_orbit_cam(void) {
     }
     mathutil_mtxA_rotate_x(lbl_1_data_4068);
     track_follow(&t, &a);
-    fn_8006FB20(lbl_1_bss_105C, 0.9f);
+    fn_8006FB20(0.9f, lbl_1_bss_105C);
     lbl_8006DB74(lbl_1_bss_105C);
     fn_8006F3E4(&rotX, &rotY, &camera_state.roll);
     lbl_8006DF44();

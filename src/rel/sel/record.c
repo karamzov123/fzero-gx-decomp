@@ -41,10 +41,8 @@ extern int fn_1_B7E98(int);
 extern void sync_game_progress_save(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(int, int, MemcardRequest *);
-extern void GXSetTevColor(s32, void *);
-
-
 typedef struct { u8 r, g, b, a; } Color;
+extern void GXSetTevColor(s32 id, Color color);
 extern Color fn_800081C8(Color, Color, f32);
 extern void fn_1_49514(Color);
 extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
@@ -392,7 +390,7 @@ void record_draw(void) {
         fn_80072864(2);
         fn_8007245C(512);
         color = (Color){0x00, 0x00, 0x00, 0xA0};
-        GXSetTevColor(1, &color);
+        GXSetTevColor(1, color);
         GXBegin(128, 7, 4);
         GXPosition3f32(0.0f, 0.0f, -1.0f);
         GXPosition3f32(640.0f, 0.0f, -1.0f);
