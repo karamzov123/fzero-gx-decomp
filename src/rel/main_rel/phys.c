@@ -1360,15 +1360,15 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
 
     if ((obj->unk_138 & 0x400) == 0) {
         if ((obj->unk_138 & 0x40000) != 0) {
-            push_apart(&obj->unk_54, &car->pos, obj->unk_138, 0x80000, &d, radius);
+            push_apart(&obj->unk_54, &car->pos, (u32)obj->unk_138, 0x80000, &d, radius);
             fn_80008BA8(&d, &d, sizeof(Vec3));
         } else if ((obj->unk_138 & 0x80000) != 0) {
-            push_apart(&obj->unk_54, &car->pos, obj->unk_138, 0x40000, &d, radius);
+            push_apart(&obj->unk_54, &car->pos, (u32)obj->unk_138, 0x40000, &d, radius);
             psvec_sub(&car->pos, &obj->unk_54, &d);
         } else {
             fn_80008BA8(&obj->unk_54, &obj_hit, sizeof(Vec3));
             fn_80008BA8(&car->pos, &car_hit, sizeof(Vec3));
-            push_apart(&obj->unk_54, &car->pos, obj->unk_138, 0, &d, radius);
+            push_apart(&obj->unk_54, &car->pos, (u32)obj->unk_138, 0, &d, radius);
         }
     }
 
@@ -1565,7 +1565,7 @@ s32 fn_1_E1408(PhysObj *a, PhysObj *b) {
     lbl_8006D5A4( (Vec3 *)(void *)(&b->unk_60), (Vec3 *)(void *)(&b->unk_54), (Vec3 *)(void *)(&b->unk_54), t);
     psvec_sub(&b->unk_54, &a->unk_54, &n);
 
-    push_apart(&a->unk_54, &b->unk_54, a->unk_138, b->unk_138, &n, r);
+    push_apart(&a->unk_54, &b->unk_54, (u32)a->unk_138, (u32)b->unk_138, &n, r);
 
     if ((a->unk_138 & 0x800000) != 0 || (b->unk_138 & 0x800000) != 0) {
         return 0;
