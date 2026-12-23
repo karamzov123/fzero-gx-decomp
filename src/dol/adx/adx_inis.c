@@ -28,7 +28,7 @@ extern void SJMEM_Finish(void);
 extern void SJUNI_Finish(void);
 
 extern void SJRBF_Init(void);
-extern void SVM_Init(void);
+extern void SVM_Init();
 extern int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object);
 extern void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object);
 extern void ADXCRS_Init(void);

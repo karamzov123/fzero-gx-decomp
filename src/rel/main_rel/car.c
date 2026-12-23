@@ -432,7 +432,7 @@ extern void *fn_1_14F04(void);
 extern MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1502BC(void *, void *, s16);
-extern void fn_1_150464(uintptr_t);
+extern void fn_1_150464(void *emblems);
 extern void fn_1_151BDC(MachineRecord *);
 extern s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, TrackQuery *arg7, CurveCache *arg8, CarBody *racer);
 /* float first: fn_1_8A1B4 loads t before index */
@@ -1540,7 +1540,7 @@ void fn_1_7F3AC(Car *car) {
         flags = car->unk_390;
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if ((PPC_RLWNM(flags, shift, 31, 31) != 0)) {
-            fn_1_150464((uintptr_t)car->unk_3A4);
+            fn_1_150464(car->unk_3A4);
         } else {
             fn_1_810E4((uintptr_t)car->unk_3A4);
         }

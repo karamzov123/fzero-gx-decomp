@@ -307,7 +307,7 @@ void *TRKGetBuffer(s32 arg0) {
     return v0;
 }
 
-u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer) {
+int TRKGetFreeBuffer(int *id, TRKBuffer **buffer) {
     TRKBuffer *v2;
     s32 v0;
     s32 v1;

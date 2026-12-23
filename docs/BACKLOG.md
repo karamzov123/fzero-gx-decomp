@@ -32,8 +32,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R5 (Portable game C)**:
   - **64-bit host compile+link smoke test (2026-12-23)**: **330/330 non-SDK game & middleware `.c` files compile to `.o` with 0 errors** under host 64-bit GCC `-std=c11 -ffreestanding -fno-common`; **all 16 modules (`dol` + 15 RELs) pass `ld -r` with `rc=0` and 0 duplicate strong definitions** (after removing duplicate `__OSBusClock` defs in `lg.c`/`sasnd_core.c` and wrapping `AT_ADDRESS` globals in `perfdraw.c`); **all 330 TUs pass GCC `-flto -r` merge with `rc=0`, 0 errors, 0 `float<->int/ptr`, 0 `argc`, 0 `void`-param, 0 `void`-return, 0 `uintptr_t`/`intptr_t`/`long`-vs-32-bit, 0 `array_bounds`, 0 narrow-vs-wide return-width, and 0 narrow-vs-wide parameter-width mismatches** (down from 401 to 132 total `-Wlto-type-mismatch` warnings: 13 `ret_other`, 68 `param_other`, 10 `struct_alias`, 41 `other`; also fixed `lg.c:237` `pow(f64,f64)`, 4× `fn_800081C8` struct-vs-`u32` return wrappers, and 6× `size_t` libc prototypes).
   - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-23)**: all **506** C files, SDK included, compile and every module
-    links with 0 duplicate definitions. **62** symbols are left undefined: what a port supplies (hardware registers, OS low memory, linker
-    symbols, GQR and vector assembly, `sqrtf`/`fmaf`). **36** symbols are declared with different types in different files (`--types`;
+    links with 0 duplicate definitions. **58** symbols are left undefined: what a port supplies, by group in [PLATFORM_BOUNDARY.md](PLATFORM_BOUNDARY.md). **12** symbols are declared with different types in different files (`--types`;
     201 before): the next work list for shared headers. The entry above excluded the SDK. Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
   - **One type per symbol (2026-12-23)**. Rules from the 201 -> 127 -> 36 batches:
     - *Small structs go by value.* `GXColor` is the only colour type. MWCC passes a 4-byte struct through a hidden copy, so
@@ -45,8 +44,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     - *Never index a struct with pointers by byte or word offset.* `gx[0x204 / 4]` (`avdisp.c`) and `(u8 *)&progress + 0x1FC * i`
       read the wrong field on a 64-bit host; include the real type (`GXData`, `CarProgress`).
     - *A definition may take parameters it ignores*: the code is the same, so declare the ones callers pass.
-    - Left: customize's shared `.bss` types, `fn_1_4D784`/`fn_1_14FEAC`/`fn_1_7F49C` text output, AHX decoder handles, `SVM_Init`
-      (one caller passes an argument), `__open_file` (`FileMode` by hidden reference), `OSReport` in `usr_put.c` (retail call has no varargs setup).
+    - *Collapse prototype pairs* (`#ifdef __MWERKS__` / `#else`, `proto_pairs.py`: 287 -> 116). Try the host form alone first; then give the
+      definition the type its callers were compiled with (`s16` angles, `u8` flags) and check every file that names the function.
+    - Left, 12: narrowing the callers do not show (`fn_1_14FEAC`, `fn_1_7F49C`, `fn_8003A3D4`, `fn_80074438`, `__CARDGetFontEncode`), handles
+      as integers (`fn_1_46B44`), structs by hidden reference (`CARDSetDiskID`, `__open_file`), `OSReport` in `usr_put.c` (retail call has
+      no varargs setup), and entries whose declarations read the same (`mbtowc`, `wcstombs`, `lbl_12_bss_7C64`); rerun `--types` for the list.
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
   - **Byte order (`tools/consolidate/byteorder.py`, 2026-12-23)**. Three cases, three rules:

@@ -26,7 +26,7 @@ extern void TRKConstructEvent(void *event, u32 type);
 extern void TRKPostEvent(InitData *data);
 extern void *TRKGetBuffer(s32 arg0);
 extern s32 TRKPollUART(void);
-extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
+extern int TRKGetFreeBuffer(int *id, TRKBuffer **buffer);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);
 extern s32 TRKReadUARTN(void *data, u32 size);
 extern s32 TRKAppendBuffer_ui8(void *buffer, const void *data, u32 length);
@@ -95,7 +95,7 @@ void TRKGetInput(void) {
 s32 TRKTestForPacket(void) {
     u8 local_50[0x888];
     s32 local_10[0x10];
-    u32 local_C;
+    int local_C;
     s32 diff;
     TRKBuffer *local_8;
     s32 result;

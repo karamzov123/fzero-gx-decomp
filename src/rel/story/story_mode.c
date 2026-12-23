@@ -89,12 +89,7 @@ typedef struct Vec {
 
 
 
-typedef struct StoryClock {
-    u8 pad_0[0x1e0];
-    u8 min;
-    u8 sec;
-    u16 ms;
-} StoryClock;
+#include "game/main_rel/car_progress.h"
 
 #include "game/race_result.h"
 
@@ -162,7 +157,7 @@ extern void fn_1_3EF8C(u8);
 extern void fn_1_3EFF0(void (*)(RaceState *), u8);
 extern s32 fn_1_3F038(void);
 extern s16 fn_1_3F0C8(void);
-extern StoryClock *fn_1_3F0D8(u8 index, f32 *value, u8 *flag);
+extern CarProgress *fn_1_3F0D8(u8 index, f32 *value, u8 *flag);
 extern void fn_1_3FDA8(TaskManager *, TaskManager *);
 extern u8 *fn_1_40B14(void);
 extern void game_b_load_stage_by_index(s32);
@@ -5113,20 +5108,20 @@ void fn_7_15B8(void) {
 void fn_7_15BC(void) {
     f32 value;
     u8 flag;
-    StoryClock *clock;
+    CarProgress *clock;
     s8 course;
 
     clock = fn_1_3F0D8(fn_1_8623C(), &value, &flag);
     course = lbl_7_bss_10->chapter;
 #define REC lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[course]
     if (REC.min || REC.sec || REC.ms) {
-        if (clock->sec * 1000 + clock->min * 60000 + clock->ms >= REC.sec * 1000 + REC.min * 60000 + REC.ms) {
+        if (clock->unk_1D8.sec * 1000 + clock->unk_1D8.min * 60000 + clock->unk_1D8.ms >= REC.sec * 1000 + REC.min * 60000 + REC.ms) {
             return;
         }
     }
-    REC.min = clock->min;
-    REC.sec = clock->sec;
-    REC.ms = clock->ms;
+    REC.min = clock->unk_1D8.min;
+    REC.sec = clock->unk_1D8.sec;
+    REC.ms = clock->unk_1D8.ms;
 #undef REC
     lbl_1_bss_9C.cleared = 1;
 }

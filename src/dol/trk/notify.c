@@ -2,7 +2,7 @@
 
 typedef struct TRKBuffer TRKBuffer;
 
-extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
+extern int TRKGetFreeBuffer(int *id, TRKBuffer **buffer);
 extern void TRKTargetAddStopInfo(TRKBuffer *buffer);
 extern void TRKTargetAddExceptionInfo(TRKBuffer *buffer);
 extern u32 TRKRequestSend(void *request, void *reply_id, int timeout, int retries, BOOL useTimeout);
@@ -11,7 +11,7 @@ extern uintptr_t TRKReleaseBuffer(u32 arg0);
 s32 TRKDoNotifyStopped(s32 arg) {
     s32 result;
     u32 reply_id;
-    u32 id;
+    int id;
     TRKBuffer *buffer;
 
     result = TRKGetFreeBuffer(&id, &buffer);

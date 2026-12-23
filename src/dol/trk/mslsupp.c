@@ -66,7 +66,7 @@ int __close_file(u32 arg0) {
     return v0;
 }
 
-s32 __open_file(const char *arg0, FileMode *arg1, FILE *arg2) {
+int __open_file(const char *arg0, FileMode *arg1, FILE *arg2) {
     u32 v0;
     u8 v1;
     u32 v2;

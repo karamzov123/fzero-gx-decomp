@@ -53,7 +53,7 @@ extern volatile u32 lbl_1_bss_8B5F4[8]; /* fzgx-allow: S2 see above */
 #include "game/system_cursor.h"
 #include "game/story_progress.h"
 extern s16 lbl_1_bss_8CA26;
-extern u8 lbl_1_bss_8CA28;
+extern u8 lbl_1_bss_8CA28[0x18];
 #include "game/sound_streams.h"
 
 extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
@@ -1100,7 +1100,7 @@ void fn_10_834(void) {
     s16 i;
 
     fn_10_CFDC();
-    lbl_1_bss_8CA28 = 0;
+    lbl_1_bss_8CA28[0] = 0;
     if (lbl_1_bss_8B3A0.unk_124 != 0xFFFFFFFF && lbl_1_bss_8B3A0.unk_128 == 0) {
         lbl_1_bss_8B3A0.unk_124 -= 1;
     }

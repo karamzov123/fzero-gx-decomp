@@ -19,6 +19,7 @@ Run from the repository root; dry-run first.
 | `padded_tables.py [--all]` | objects defined with data inside `u8 pad_X[N]`: numbers stored as big-endian bytes, which a little-endian host reads wrong (12 found and typed on 2026-12-23, 0 left) |
 | `type_table.py FILE SYMBOL "TYPE[N]" LAYOUT` | rewrites such an object with a typed initializer, from bytes that must agree in the three gated regional builds |
 | `hostlink.py [--types] [--undefined]` | compiles every file for the host, links each module, and counts symbols that files declare with different types and symbols a port must supply |
+| `proto_pairs.py [FILE...]` | lists prototypes written once for MWCC and once for other compilers; `hostlink.py` sees only the second form |
 | `host64.py [--census] [--list] [--why] [--apply]` | finds 32-bit integers that hold addresses, over the whole program, and widens every declaration of each to `uintptr_t` (the same type as `u32` under CodeWarrior); `--census` counts what a 64-bit host still truncates |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |
 | `devprobe_tokens.py` | the same for `volatile` and one-member-carrier devices |

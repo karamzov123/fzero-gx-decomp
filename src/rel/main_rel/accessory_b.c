@@ -29,9 +29,7 @@ typedef struct {
 
 
 
-struct E30 {
-    u8 pad[0x30];
-};
+#include "game/marker_matrix.h"
 
 typedef struct {
     f32 value0, value1, value2;
@@ -81,7 +79,7 @@ extern s32 fn_1_F1D60(void);
 extern s32 fn_1_F2F34(void);
 extern void fn_8006F78C(void *, void *, f32);
 extern void fn_800737E4(void *, s32);
-extern struct E30 lbl_1_bss_7CA58[5];
+
 #include "game/story_progress.h"
 
 extern s32 lbl_8006D24C(f32, f32);

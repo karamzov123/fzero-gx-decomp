@@ -731,7 +731,7 @@ extern void fn_10_111E8(void);
 extern void fn_1_133DE0(void* arg0);
 extern void fn_10_139E4(void);
 extern void fn_1_508C4(FontDrawPacket *, f32, f32);
-extern u8 lbl_1_bss_8CA28;
+extern u8 lbl_1_bss_8CA28[0x18];
 extern s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1);
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
@@ -3158,7 +3158,7 @@ void fn_10_12C14(void) {
     packet.z = 0.4f;
     packet.scale_x = lbl_10_bss_55690.unk_0;
     packet.scale_y = lbl_10_bss_55690.unk_4;
-    if (lbl_1_bss_8CA28 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         packet.scale_x *= 2.0f;
         packet.scale_y *= 2.0f;
     }
@@ -5157,7 +5157,7 @@ void fn_10_18DD0(void) {
     desc.z = 60.0f;
     desc.flags = 0x400000A;
     desc.vertex_callback = fn_10_19290;
-    if (lbl_1_bss_8CA28 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         desc.scale_x *= 2.0f;
         desc.scale_y *= 2.0f;
     }
@@ -5197,7 +5197,7 @@ void fn_10_19040(void) {
     init.flags = 0x400000A;
     init.vertex_callback = fn_10_19290;
     init.z = 89.0f;
-    if (lbl_1_bss_8CA28 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         init.scale_x *= 2.0f;
         init.scale_y *= 2.0f;
     }
@@ -5292,7 +5292,7 @@ void fn_10_19308(void) {
             view->fov_y = 30.0f;
             fn_1_8D1C8(view, (RenderViewCallback)fn_10_19924, &sel);
         }
-        if (lbl_1_bss_8CA28) {
+        if (lbl_1_bss_8CA28[0]) {
             pkt3.scale_x *= 2.0f;
             pkt3.scale_y *= 2.0f;
         }
@@ -5335,7 +5335,7 @@ void fn_10_1973C(void) {
         fn_1_8D1C8(p, (RenderViewCallback)fn_10_19C90, (void *)&idx);
     }
 
-    if (lbl_1_bss_8CA28) {
+    if (lbl_1_bss_8CA28[0]) {
         car.scale_x *= 2.0f;
         car.scale_y *= 2.0f;
     }
@@ -5615,7 +5615,7 @@ void fn_10_1A458(void) {
                 pkt2.y = 397.0f;
                 pkt2.z = 90.0f;
                 pkt2.flags = 10;
-                if (lbl_1_bss_8CA28 != 0) {
+                if (lbl_1_bss_8CA28[0] != 0) {
                     pkt2.scale_x *= 2.0f;
                     pkt2.scale_y *= 2.0f;
                 }
@@ -5793,7 +5793,7 @@ void SelMagCardDataDisp(void) {
     desc.y = 205.0f;
     desc.z = 256.0f;
     desc.flags = 10;
-    if (lbl_1_bss_8CA28) {
+    if (lbl_1_bss_8CA28[0]) {
         desc.scale_x *= 2.0f;
         desc.scale_y *= 2.0f;
     }
@@ -5810,7 +5810,7 @@ void SelMagCardDataDisp(void) {
     desc.y = 200.0f;
     desc.z = 10.0f;
     desc.flags = 10;
-    if (lbl_1_bss_8CA28) {
+    if (lbl_1_bss_8CA28[0]) {
         desc.scale_x *= 2.0f;
         desc.scale_y *= 2.0f;
     }

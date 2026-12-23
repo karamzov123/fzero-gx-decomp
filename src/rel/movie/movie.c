@@ -124,7 +124,8 @@ typedef struct ARQRequest {
 #include "game/pad.h"
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
-extern u32 lbl_1_bss_8B614[2];
+#include "rel/profile/profile_state.h"
+extern struct ProfileState lbl_1_bss_8B614;
 
 
 extern void mode_submode_error_init(void);
@@ -310,7 +311,7 @@ void _prolog(void) {
         fn_8006CE1C(0.0f);
     } else {
         fn_1_4A00(1, 0xF, sHeap1);
-        lbl_1_bss_8B614[1] |= 0x20000000;
+        lbl_1_bss_8B614.unk_4 |= 0x20000000;
     }
     sPlayer = 0;
     sPrevMain = fn_800068F4(fn_5_3F94);

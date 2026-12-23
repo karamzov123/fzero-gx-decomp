@@ -528,7 +528,7 @@ extern f32 fn_1_15E1D0(u32 arg0);
 extern void *fn_1_15F618(s32 index);
 extern void fn_1_3EF14(void *arg1);
 extern s16 fn_1_3F0C8(void);
-extern u8 *fn_1_3F0D8(u32 index, f32 *value, u8 *flag);
+extern u8 *fn_1_3F0D8(u8 index, f32 *value, u8 *flag);
 extern u8 fn_1_3F114(void);
 extern s32 fn_1_3F1D4(void);
 extern u32 fn_1_3F7D0(void);
@@ -3150,7 +3150,7 @@ void fn_1_CEB38(void) {
 
 #if VERSION != VERSION_JPN
     if ((lbl_1_data_3D544[fn_1_5910()] >> 1) & 1) {
-        rec = ((ClearRecord *)fn_1_3F0D8( (u8)(fn_1_8623C()), &out1, &out2));
+        rec = ((ClearRecord *)fn_1_3F0D8(fn_1_8623C(), &out1, &out2));
         fn_1_49410();
         fn_1_494DC(5);
         fn_1_495B0(0x80000000);

@@ -146,7 +146,7 @@ extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 #include "game/pad_state.h"
 #include "game/pad.h"
-extern u8 lbl_1_bss_25E98;
+extern u8 lbl_1_bss_25E98[4];
 #include "game/sound_streams.h"
 #include "game/mode.h"
 
@@ -1179,13 +1179,13 @@ void fn_15_1DF4(void) {
     if (lbl_15_bss_14 & 1) {
         fn_15_11DC();
     }
-    if ((((lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 12) & 1)) &&
+    if ((((lbl_1_bss_9F8[lbl_1_bss_25E98[0]].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[lbl_1_bss_25E98[0]].pressed.buttons >> 12) & 1)) &&
         fn_1_B7C00() == 0 && lbl_15_bss_20 != 0 || lbl_15_bss_22 != 0) {
         fn_15_DD8();
     }
     skip = lbl_1_bss_5138.active;
     if (skip != 0) {
-        pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1;
+        pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98[0]].pressed.buttons >> 8) & 1;
         if (lbl_1_bss_5138.active != 0 && pressed != 0 &&
             lbl_1_bss_5138.timer >= 15 && lbl_1_bss_5138.timer <= 120) {
             lbl_1_bss_5138.timer = 120;

@@ -167,7 +167,7 @@ typedef struct {
     u16 pad_1A;
     u32 w1C[3];       /* 0x1C */
 } GhostRecord;
-typedef struct { f32 m[3][4]; } GMtx;
+#include "game/marker_matrix.h"
 typedef struct {
     void **model;
     u32 a, b;
@@ -312,7 +312,7 @@ void fn_1_F1A24(void);
 extern void fn_1_12A734(s32);
 extern void fn_1_7F934(void *);
 extern void fn_80071718(void *);
-extern void *fn_1_3F0D8(u32, f32 *, u8 *);
+extern void *fn_1_3F0D8(u8, f32 *, u8 *);
 void fn_1_F18C0(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 fn_1_F1650(const u32 *value);
 extern MachineRecord *fn_1_36AD0(void);

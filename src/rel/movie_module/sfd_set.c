@@ -111,7 +111,7 @@ int SFD_GetTrHn(SfdHandle *handle, int transport, void **output) {
 }
 
 /* Takes the raw bytes of the Sofdec header. */
-int SFD_GetRawHeader(SfdHandle *handle, u8 **data, int *size) {
+int SFD_GetRawHeader(SfdHandle *handle, void **data, u32 *size) {
     if (sflib_CheckHandle(handle) != 0) {
         return sflib_RecordError(0, 0xFF00011C);
     }

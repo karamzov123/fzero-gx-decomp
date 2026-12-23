@@ -252,7 +252,7 @@ f32 fn_1_521B8(s32 value);
 void fn_1_52250(const FontDrawPacket *packet, FontVertex *vertex);
 void fn_1_52270(const FontDrawPacket *packet);
 void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1);
-void fn_1_52690(const FontDrawPacket *packet);
+void fn_1_52690(const FontDrawPacket *packet, FontVertex *vertices);
 void fn_1_52718(const FontDrawPacket *packet);
 void fn_1_527B4(void);
 void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...);
@@ -1867,7 +1867,7 @@ void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
 /* fzgx:end fn_1_5233C */
 
 /* fzgx:begin fn_1_52690 */
-void fn_1_52690(const FontDrawPacket *packet) {
+void fn_1_52690(const FontDrawPacket *packet, FontVertex *vertices) {
     u32 width = packet->width, height = packet->height;
 
     GXInitTexObj(&lbl_1_bss_646E8, packet->pixels, width, height, packet->format, 0, 0, 0);

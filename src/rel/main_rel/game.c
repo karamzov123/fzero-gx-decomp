@@ -840,7 +840,7 @@ void fn_1_3EFF0(void (*arg1)(RaceState *), u8 arg2);
 void fn_1_3F02C(void (*arg1)(RaceState *gs));
 int fn_1_3F038(void);
 s16 fn_1_3F0C8(void);
-CarProgress *fn_1_3F0D8(u32 index, f32 *value, u8 *flag);
+CarProgress *fn_1_3F0D8(u8 index, f32 *value, u8 *flag);
 u8 fn_1_3F114(void);
 u32 fn_1_3F13C(void);
 s32 fn_1_3F164(void);
@@ -7917,7 +7917,7 @@ s16 fn_1_3F0C8(void) {
 /* fzgx:end fn_1_3F0C8 */
 
 /* fzgx:begin fn_1_3F0D8 */
-CarProgress *fn_1_3F0D8(u32 index, f32 *value, u8 *flag) {
+CarProgress *fn_1_3F0D8(u8 index, f32 *value, u8 *flag) {
     u8 idx = index;
     *value = lbl_1_bss_26304[idx];
     *flag = lbl_1_bss_26B04[idx];
