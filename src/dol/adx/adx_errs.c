@@ -59,76 +59,12 @@ int ADX_DecodeInfoExLoop(signed char *buffer, int buffer_len, int *inserted_samp
 /* --- dol/ADX_DecodeInfoExIdly.c --- */
 /* --- dol/ADX_DecodeInfoExIdly.c --- */
 /* --- dol/ADX_DecodeInfoExIdly.c --- */
-struct fn_80046AC0_Arg0 {
-    u16 unk_0;
-    s16 unk_2;
-    u8 unk_4[0xE];
-    u8 unk_12;
-};
-
-s32 ADX_DecodeInfoExIdly(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3);
 
 /* --- dol/ADX_DecodeInfoExVer.c --- */
-struct fn_80046B90_Arg2 {
-    u8 unk_0;
-};
-struct fn_80046B90_Arg3 {
-    u8 unk_0;
-};
-
-
-s32 ADX_DecodeInfoExVer(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_80046B90_Arg3 *arg3);
 
 /* --- dol/ADX_DecodeInfoExADPCM2.c --- */
-struct fn_80046BE0_Arg2 {
-    u16 unk_0;
-};
-
-
-s32 ADX_DecodeInfoExADPCM2(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2);
 
 /* --- dol/ADX_DecodeInfo.c --- */
-struct fn_80046C28_Arg1 {
-    u32 unk_0;
-};
-struct fn_80046C28_Arg2 {
-    u16 unk_0;
-};
-struct fn_80046C28_Arg3 {
-    u8 unk_0;
-};
-struct fn_80046C28_Arg4 {
-    s8 unk_0;
-};
-struct fn_80046C28_Arg5 {
-    s8 unk_0;
-};
-struct fn_80046C28_Arg6 {
-    u8 unk_0;
-};
-struct fn_80046C28_Arg7 {
-    u32 unk_0;
-};
-struct fn_80046C28_Data {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-    u8 b6;
-    u8 b7;
-    u8 b8;
-    u8 b9;
-    u8 b10;
-    u8 b11;
-    u8 b12;
-    u8 b13;
-    u8 b14;
-    u8 b15;
-};
-
-s32 ADX_DecodeInfo(struct fn_80046C28_Data *arg0, u32 arg1, struct fn_80046C28_Arg2 *arg2, struct fn_80046C28_Arg3 *arg3, struct fn_80046C28_Arg4 *arg4, struct fn_80046C28_Arg5 *arg5, struct fn_80046C28_Arg6 *arg6, struct fn_80046C28_Arg7 *arg7, struct fn_80046C28_Arg1 *arg8, struct fn_80046C28_Arg1 *arg9);
 
 /* --- dol/ADX_ScanInfoCode.c --- */
 int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len);

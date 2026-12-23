@@ -69,13 +69,6 @@ typedef struct ShadowQuad {
     u32 mode; /* 0x40 */
 } ShadowQuad;
 
-
-
-
-
-
-typedef f32 ShadowMtx[3][4];
-
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 

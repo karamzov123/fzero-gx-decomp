@@ -660,18 +660,6 @@ void fn_1_988DC(BurnerObj *obj) {
     }
 }
 
-
-typedef struct fn_1_984F0_BurnerNode fn_1_984F0_BurnerNode;
-
-struct fn_1_984F0_BurnerNode {
-    u8 pad_0[0x4];
-    fn_1_984F0_BurnerNode *next;
-    u32 index;
-    u8 pad_C[0x3C];
-    u32 key;
-};
-
-
 typedef struct {
     f32 x, y, z;
 } fn_1_98E18_Vec;
@@ -689,31 +677,6 @@ typedef struct {
     void (*callback)(void);
     fn_1_98E18_Burner *entry;
 } fn_1_98E18_Event;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_9CCE8_Vec3;
-
-typedef struct {
-    u8 pad[0x1e];
-    u8 count;
-} Burner;
-
-struct FormatTable {
-    const char *fmt[44][6];
-};
-
-struct FormatEntry {
-    s16 f[5];
-};
-
-struct EntryTable {
-    struct FormatEntry e[44];
-};
-
-
 
 extern void *ord_tbl_get_entry_for_pos(fn_1_98E18_Vec *pos);
 

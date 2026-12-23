@@ -30,11 +30,6 @@
 #include "fpscr_trunc.h"
 #include "psvec.h"
 
-typedef struct {
-    f32 x, y, z;
-} StatVec;
-
-
 typedef struct Sig_fn_8006F038_Vec3 {
     f32 x;
     f32 y;

@@ -40,8 +40,6 @@ typedef struct {
     f32 unk_8;
 } Obj_1_data_1CC74_Target;
 
-typedef s32 (*fn_1_8D210_callback)(u32);
-typedef void (*AvlineCallback)(void *);
 /* _prologue */
 
 /* _prologue */
@@ -90,18 +88,7 @@ typedef struct {
 
 /* Effect */
 
-/* Effect */
-typedef void (*AvlineHandler)(EffectObject *);
-
-
 /* fn_1_58854 */
-
-/* EffectDisp */
-typedef void (*AvlineHandler_58994)(EffectObject *);
-
-
-
-
 
 /* EffectDispBefore */
 
@@ -113,13 +100,6 @@ typedef void (*AvlineHandler_58994)(EffectObject *);
 /* fn_1_58F50 */
 
 /* fn_1_591A0 */
-
-/* fn_1_5962C */
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3i;
 
 /* fn_1_5962C */
 
@@ -358,95 +338,10 @@ struct Fn15D718Work {
 
 /* fn_1_5D91C */
 
-
-
-
-/* fn_1_5DFA4 */
-typedef struct camera_reset_transition_Camera {
-    u8 pad_00[0xA4];
-    s16 unk_A4;
-} camera_reset_transition_Camera;
-
-/* fn_1_5DFA4 */
-typedef struct camera_update_transition_Camera {
-    u8 pad_00[0x78];
-    s16 unk_78;
-    u8 pad_7A[0x2A];
-    s16 unk_A4;
-} camera_update_transition_Camera;
-
-
-
-/* fn_1_5DFA4 */
-typedef struct { u8 pad_0[0x4]; f32 unk_4; u32 unk_8; f32 unk_C; } Bss_104C;
-
-
-/* fn_1_5DFA4 */
-typedef struct { u8 pad_0[0x20]; u32 unk_20; } Inner;
-
-/* fn_1_5DFA4 */
-typedef struct { u8 pad_0[0x8]; Inner *unk_8; } Outer;
-
 /* fn_1_5DFA4 */
 typedef struct {
     u8 data[0x10];
 } CamEntry;
-
-/* fn_1_5DFA4 */
-typedef struct {
-    u8 pad_0[0x14c];
-    Vec3 pos;
-    u8 pad_158[0x200 - 0x158];
-    f32 unk_200;
-} Fn183D28Body;
-
-/* fn_1_5DFA4 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 dir;
-    f32 radius;
-} Fn183D28Target;
-
-/* fn_1_5DFA4 */
-typedef struct {
-    s16 limit;
-    s16 pad_2;
-    Fn183D28Target **target;
-    u8 pad_8[4];
-} Fn183D28Entry;
-
-/* fn_1_5DFA4 */
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Target **target;
-} Fn183D28Slot;
-
-/* fn_1_5DFA4 */
-typedef struct {
-    u8 pad_0[0x344];
-    Fn183D28Slot *slots[1];
-} Fn183D28Alt;
-
-/* fn_1_5DFA4 */
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0xa];
-    Fn183D28Body *body;
-    Fn183D28Entry entries[6];
-    u8 pad_378[0x18];
-    u32 flags;
-    u8 pad_394[0xc];
-    Fn183D28Alt *alt;
-} Fn183D28Car;
-
-
-/* fn_1_5DFA4 */
-typedef struct {
-    u8 pad_0[0x3ba];
-    s16 state;
-    u8 pad_3BC[0x84];
-} CarTestCar;
 
 /* fn_1_5DFA4 */
 
@@ -590,30 +485,10 @@ typedef struct {
 /* fn_1_60880 */
 
 /* fn_1_60B80 */
-typedef struct {
-    u8 unk_00[8];
-    u32 unk_08;
-    u32 unk_0C;
-    u32 unk_10;
-    f32 unk_14;
-} Sig_fn_1_5557C_Fn1_5557CObject;
-
-/* fn_1_60B80 */
-typedef Sig_fn_1_5557C_Fn1_5557CObject Sig_fn_1_555D0_Fn1_555D0Object;
-
-/* fn_1_60B80 */
 
 /* fn_1_60C74 */
 
 /* fn_1_60C88 */
-
-/* fn_1_60C88 */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4_f;
 
 /* fn_1_60C88 */
 
@@ -801,239 +676,6 @@ typedef struct Effect_63518_63518 {
 } Effect_63518_63518;
 
 /* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x1c];
-    void *field_1c;
-} CarObject;
-
-/* fn_1_635BC */
-typedef struct {
-    u8 pad0[0x12];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    void *field_28;
-    u8 pad2c[0x8];
-    void *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} EventNode;
-
-
-
-
-
-
-
-/* fn_1_635BC */
-
-
-/* fn_1_635BC */
-typedef struct Fn195158Object_635BC Fn195158Object_635BC;
-
-/* fn_1_635BC */
-struct Fn195158Object_635BC {
-    u8 unk_00[0x0C];
-    f32 unk_0C;
-    u8 unk_10[0x1C];
-    f32 unk_2C;
-    u8 unk_30[0x58];
-    u8 unk_88[0x04];
-};
-
-
-
-
-
-
-/* fn_1_635BC */
-typedef struct {
-    s32 active;
-    s32 entries[5];
-} Fn1_8F494_Object;
-
-/* fn_1_635BC */
-typedef struct {
-    u8 pad_0[0x148];
-    u8 pad_148[0x20];
-    u8 pad_168[0x40];
-    u8 pad_1a8[0x20];
-    u8 pad_1c8[0x20];
-    u8 pad_1e8[0x20];
-    u8 entries[0x14][0x20];
-} Fn1_8F5A4_Object;
-
-/* fn_1_635BC */
-typedef struct Fn195158Data_635BC Fn195158Data_635BC;
-
-/* fn_1_635BC */
-struct Fn195158Data_635BC {
-    u8 unk_00[0x08];
-    Fn195158Object_635BC *unk_08;
-};
-
-/* fn_1_635BC */
-typedef struct Fn195158Car_635BC Fn195158Car_635BC;
-
-/* fn_1_635BC */
-struct Fn195158Car_635BC {
-    u8 unk_00[0xA0];
-    s16 unk_A0;
-    s16 unk_A2;
-    s16 unk_A4;
-    u8 unk_A6[0x02];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    u8 unk_BC[0x94];
-    Fn195158Data_635BC *unk_150;
-};
-
-/* fn_1_635BC */
-typedef struct Fn935E4Slot {
-    u8 pad0[0xa];
-    u16 field_a;
-} Fn935E4Slot;
-
-/* fn_1_635BC */
-typedef struct Fn935E4Node {
-    u8 pad0[0xa];
-    u16 field_a;
-    u8 pad_c[6];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    u8 pad27[1];
-    Fn935E4Slot *field_28;
-    u8 pad2c[8];
-    Fn935E4Slot *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Fn935E4Node;
-
-
-/* fn_1_635BC */
-typedef struct Fn935E4Car {
-    u8 pad0[0x1c];
-    Fn935E4Node *field_1c;
-} Fn935E4Car;
-
-
-
-/* fn_1_635BC */
-typedef struct Fn1967A8Resource_635BC Fn1967A8Resource_635BC;
-
-/* fn_1_635BC */
-struct Fn1967A8Resource_635BC {
-    u8 unk_00;
-    u8 unk_01[0x07];
-    u32 unk_08;
-    u8 unk_0C[0x10];
-    u32 unk_1C;
-};
-
-/* fn_1_635BC */
-typedef struct Fn196968Object_635BC Fn196968Object_635BC;
-
-/* fn_1_635BC */
-struct Fn196968Object_635BC {
-    u8 unk_00[0x28];
-    u32 unk_28;
-    u8 unk_2C[0x144];
-    void *unk_170;
-    void *unk_174;
-};
-
-/* fn_1_635BC */
-typedef struct Fn1969E8Owner_635BC Fn1969E8Owner_635BC;
-
-/* fn_1_635BC */
-struct Fn1969E8Owner_635BC {
-    u8 unk_00[0x2C];
-    u32 unk_2c;
-    u8 unk_30[0x180];
-    u32 unk_1b0;
-    void *unk_1b4;
-};
-
-/* fn_1_635BC */
-typedef struct Fn196BC0Object_635BC Fn196BC0Object_635BC;
-
-/* fn_1_635BC */
-struct Fn196BC0Object_635BC {
-    u8 unk_00[0x30];
-    void *value_30;
-    u8 unk_34[0x19C];
-    void *resource_1D0;
-    void *resource_1D4;
-};
-
-/* fn_1_635BC */
-typedef struct Fn196A68Object_635BC Fn196A68Object_635BC;
-
-/* fn_1_635BC */
-struct Fn196A68Object_635BC {
-    u8 unk_00[0x34];
-    u32 unk_34;
-    u8 unk_38[0x1B8];
-    void *unk_1F0;
-    void *unk_1F4;
-};
-
-/* fn_1_635BC */
-typedef struct CarR29 {
-    u8 unk_00[0x14];
-    f32 unk_14;
-} CarR29;
-
-/* fn_1_635BC */
-typedef struct fn_1_8D210_car {
-    f32 position[6];
-    f32 scale_z;
-    f32 scale_y;
-    f32 scale_x;
-    f32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
-    u16 field_2e;
-    u16 field_30;
-    u16 field_32;
-    u32 field_34;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3a;
-    u8 pad_3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 pad_41[3];
-    f32 field_44;
-    f32 field_48;
-    f32 field_4c;
-    f32 field_50;
-    s16 field_54;
-    u8 pad_56[2];
-    s32 field_58;
-    u8 field_5c[4];
-    u32 field_60;
-} fn_1_8D210_car;
-
-/* fn_1_635BC */
-typedef struct {
-    u8 pad[0x15];
-    u8 code;
-} State;
-
-/* fn_1_635BC */
-typedef struct {
-    u8 pad[4];
-    State *state;
-} fn_1_8E3A4_Object;
-
-
-
 
 /* fn_1_635BC */
 
@@ -1079,11 +721,6 @@ struct fn_1_638E8_Arg0 { u8 pad_0[8]; u32 unk_8; };
 
 
 /* fn_1_64098 */
-
-/* fn_1_642E8 */
-typedef struct fn_1_642E8_EffectState {
-    char bytes[0x14];
-} fn_1_642E8_EffectState;
 
 /* fn_1_642E8 */
 
@@ -1328,7 +965,6 @@ extern s16 fn_1_3F0C8(void);
 extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
 extern u32 fn_1_3FC8C(void);
-extern void motasglist_for_each_type(Fn1967A8Resource_635BC *arg0, s32 arg1, void (*arg2)(void), void *arg3);
 extern void fn_1_4730(u32 value, uintptr_t count, u32 size, const char *file, int line);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);

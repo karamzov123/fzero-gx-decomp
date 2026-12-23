@@ -1338,8 +1338,6 @@ typedef struct {
     void *texture;
 } PartEmblem;
 
-typedef PartEmblem PartEmblems[PART_KINDS][6];
-
 /* REVIEW NOTE: inferred helpers, this one and free_emblems. Each call site passes one part's row and the code of the
  * row has registers and a name table of its own. */
 static void load_emblems(PartEmblem *emblems, s16 part, s16 mask) {

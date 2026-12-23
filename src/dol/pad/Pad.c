@@ -18,9 +18,6 @@ extern u32 SIGetStatus(s32 chan);
 /* SDK assertions: checked in the debug library, empty statements in this release one. */
 #define ASSERTMSG(cond, msg) ((void)0)
 
-typedef unsigned int uint;
-
-
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 

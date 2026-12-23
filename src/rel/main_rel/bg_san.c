@@ -1448,8 +1448,6 @@ void fn_1_DA3A0(CourseFlag *flag) {
     }
 }
 
-
-struct FzgxCopy_12 { u32 words[3]; };
 void fn_1_DA6A8(CourseFlag *flag, void *model) {
     u32 *count;
     struct VertexLocal *vertex;

@@ -267,15 +267,10 @@ struct fn_10_D044_lbl_801A66A8 {
     u32 unk_0;
 };
 /* fn_10_D5D4 */
-typedef struct AdxSjdHandle AdxSjdHandle;
 /* fn_10_D5D4 */
-typedef struct ADXStream ADXStream;
 /* fn_10_D5D4 */
-typedef struct AXRNAHandle AXRNAHandle;
 /* fn_10_D5D4 */
-typedef struct LSCObject LSCObject;
 /* fn_10_D5D4 */
-typedef struct ADX_AMP ADX_AMP;
 /* fn_10_D5D4 */
 typedef struct {
     f64 unk_0;
@@ -316,19 +311,12 @@ typedef struct {
 /* fn_10_D5D4 */
 /* fn_10_DAF8 */
 /* fn_10_E034 */
-typedef struct { s16 values[8]; } Options;
 /* fn_10_E034 */
-typedef u32 Color;
 /* fn_10_E600 */
-typedef struct fn_10_E600_AdxSjdHandle fn_10_E600_AdxSjdHandle;
 /* fn_10_E600 */
-typedef struct fn_10_E600_ADXStream fn_10_E600_ADXStream;
 /* fn_10_E600 */
-typedef struct fn_10_E600_AXRNAHandle fn_10_E600_AXRNAHandle;
 /* fn_10_E600 */
-typedef struct fn_10_E600_LSCObject fn_10_E600_LSCObject;
 /* fn_10_E600 */
-typedef struct fn_10_E600_ADX_AMP fn_10_E600_ADX_AMP;
 /* sel_debug_course_select */
 typedef struct CourseSelectPanel {
     u8 pad_0[0x8C];
@@ -339,28 +327,6 @@ typedef struct CourseSelectPanel {
     u8 *items;
 } CourseSelectPanel;
 /* fn_10_F57C */
-struct Pool {
-    u8 pad_00[0x4c];
-    f32 f_4c;
-    u8 pad_50[8];
-    f32 f_58;
-    u8 pad_5c[0x34];
-    f64 f_90;
-    u8 pad_98[0x80];
-    f32 f_118;
-    u8 pad_11c[0x114];
-    f64 f_230;
-    f64 f_238;
-    f64 f_240;
-    f32 f_248;
-    f32 f_24c;
-    f32 f_250;
-    f32 f_254;
-    f32 f_258;
-    f32 f_25c;
-    f32 f_260;
-    f32 f_264;
-};
 /* fn_10_FBEC */
 typedef struct fn_10_FBEC_SelCell {
     s16 id;
@@ -368,15 +334,10 @@ typedef struct fn_10_FBEC_SelCell {
     u32 flags;
 } fn_10_FBEC_SelCell;
 /* fn_10_10168 */
-typedef struct fn_10_10168_AdxSjdHandle fn_10_10168_AdxSjdHandle;
 /* fn_10_10168 */
-typedef struct fn_10_10168_ADXStream fn_10_10168_ADXStream;
 /* fn_10_10168 */
-typedef struct fn_10_10168_AXRNAHandle fn_10_10168_AXRNAHandle;
 /* fn_10_10168 */
-typedef struct fn_10_10168_LSCObject fn_10_10168_LSCObject;
 /* fn_10_10168 */
-typedef struct fn_10_10168_ADX_AMP fn_10_10168_ADX_AMP;
 /* fn_10_10168 */
 struct fn_10_10168_SelEntry { s16 unk_0; u8 pad_2[2]; u32 unk_4; };
 /* fn_10_10168 */
@@ -561,19 +522,8 @@ struct fn_10_1BFC4_arg2 {
 };
 typedef struct fn_10_1BFC4_arg2 Text;
 /* fn_10_1BFC4 */
-enum Sig_parse_format_justification_options { Sig_parse_format_left_justification, Sig_parse_format_right_justification, Sig_parse_format_zero_fill };
 /* fn_10_1BFC4 */
-enum Sig_parse_format_sign_options { Sig_parse_format_only_minus, Sig_parse_format_sign_always, Sig_parse_format_space_holder };
 /* fn_10_1BFC4 */
-enum Sig_parse_format_argument_options {
-    Sig_parse_format_normal_argument,
-    Sig_parse_format_char_argument,
-    Sig_parse_format_short_argument,
-    Sig_parse_format_long_argument,
-    Sig_parse_format_long_long_argument,
-    Sig_parse_format_long_double_argument,
-    Sig_parse_format_wchar_argument
-};
 /* fn_10_1BFC4 */
 /* fn_10_1C2D8 */
 /* fn_10_1E6F4 */
@@ -5369,8 +5319,7 @@ void fn_10_19308(void) {
 /* fzgx:end fn_10_19308 */
 
 /* fzgx:begin fn_10_1973C */
-/* FILE-SCOPE */ typedef s32 (*cb_t)(u32);
-
+/* FILE-SCOPE */
 void fn_10_1973C(void) {
     s8 *tab;
     RenderView *p;

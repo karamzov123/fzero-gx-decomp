@@ -23,18 +23,6 @@
 #include "rel/main_rel/car.h"
 
 typedef struct {
-    u8 kind;
-    u8 callback;
-    u8 flags;
-    u8 pad3;
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 padA;
-    void *data;
-} Fn1A9250Entry;
-
-typedef struct {
     signed char gpr;
     signed char fpr;
     unsigned short reserved;
@@ -52,96 +40,6 @@ struct fn_1_A8270_Rec {
 	u32 unk_4;
 	u8 pad_8[0x16];
 	u8 count;
-};
-
-
-typedef s32 (*fn_1_8D210_callback)(u32);
-
-typedef struct Fn195158Object Fn195158Object;
-
-struct Fn195158Object {
-    u8 unk_00[0x0C];
-    f32 unk_0C;
-    u8 unk_10[0x1C];
-    f32 unk_2C;
-    u8 unk_30[0x58];
-    u8 unk_88[0x04];
-};
-
-typedef struct Fn195158Data Fn195158Data;
-
-struct Fn195158Data {
-    u8 unk_00[0x08];
-    Fn195158Object *unk_08;
-};
-
-typedef struct Fn195158Car Fn195158Car;
-
-struct Fn195158Car {
-    u8 unk_00[0xA0];
-    s16 unk_A0;
-    s16 unk_A2;
-    s16 unk_A4;
-    u8 unk_A6[0x02];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    u8 unk_BC[0x94];
-    Fn195158Data *unk_150;
-};
-
-typedef f32 fzgx_Mtx[3][4];
-
-typedef struct Fn1967A8Resource Fn1967A8Resource;
-
-struct Fn1967A8Resource {
-    u8 unk_00;
-    u8 unk_01[0x07];
-    u32 unk_08;
-    u8 unk_0C[0x10];
-    u32 unk_1C;
-};
-
-typedef struct Fn196968Object Fn196968Object;
-
-struct Fn196968Object {
-    u8 unk_00[0x28];
-    u32 unk_28;
-    u8 unk_2C[0x144];
-    void *unk_170;
-    void *unk_174;
-};
-
-typedef struct Fn1969E8Owner Fn1969E8Owner;
-
-struct Fn1969E8Owner {
-    u8 unk_00[0x2C];
-    u32 unk_2c;
-    u8 unk_30[0x180];
-    u32 unk_1b0;
-    void *unk_1b4;
-};
-
-typedef struct Fn196BC0Object Fn196BC0Object;
-
-struct Fn196BC0Object {
-    u8 unk_00[0x30];
-    void *value_30;
-    u8 unk_34[0x19C];
-    void *resource_1D0;
-    void *resource_1D4;
-};
-
-typedef struct Fn196A68Object Fn196A68Object;
-
-struct Fn196A68Object {
-    u8 unk_00[0x34];
-    u32 unk_34;
-    u8 unk_38[0x1B8];
-    void *unk_1F0;
-    void *unk_1F4;
 };
 
 typedef struct CarR29 {
@@ -167,22 +65,9 @@ typedef struct DriverSkeleton {
     DriverBone *bones;
 } DriverSkeleton;
 
-typedef struct {
-    u8 pad_0[4];
-    u8 unk_4;
-    u8 unk_5;
-    u8 pad_6[0x32];
-} fn_1_A948C_Font;
-
-
 typedef Sig_parse_format_MkVaListState Sig_parse_format_va_list;
 
 typedef void (*VIRetraceCallback)(u32 retraceCount);
-
-typedef struct RelModule {
-    void *module;
-    void *bss;
-} RelModule;
 
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
@@ -543,34 +428,6 @@ lbl_8006DFC4(obj->joints[2]);
 lbl_8006DB74(obj->mtx[3]);
 lbl_8006DB30();
 }
-
-typedef struct Fn195158Object Fn195158Object;
-
-typedef struct Fn195158Data Fn195158Data;
-
-
-typedef struct Fn195158Car Fn195158Car;
-
-typedef struct Fn1967A8Resource Fn1967A8Resource;
-
-
-typedef struct Fn196968Object Fn196968Object;
-
-
-typedef struct Fn1969E8Owner Fn1969E8Owner;
-
-
-typedef struct Fn196BC0Object Fn196BC0Object;
-
-
-typedef struct Fn196A68Object Fn196A68Object;
-
-typedef struct Sig_fn_1_97174_Fn197174Owner Sig_fn_1_97174_Fn197174Owner;
-
-struct Sig_fn_1_97174_Fn197174Owner {
-    u8 unk_00[0x14];
-    u8 *base;
-};
 
 // Initialize the selected car data and build its localized display values.
 void fn_1_A7E60(s8 arg0, s8 arg1, Driver *driver, s32 arg3, Vec3 *seat) {

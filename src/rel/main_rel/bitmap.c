@@ -259,12 +259,6 @@ void fn_1_481E8(int arg0) {
     fn_1_4F724();
 }
 
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    s32 unk_8;
-} BitmapEntry;
-
 // Iterates texture records in a range, tearing down bitmap references and
 // releasing dependent texture state.
 void fn_1_48214(s32 index, s32 enabled) {

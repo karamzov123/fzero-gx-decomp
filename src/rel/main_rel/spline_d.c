@@ -14,7 +14,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
-struct fn_1_F65A0_Arg0;
 extern void fn_1_F9CD0(u8, u8);
 extern s32 fn_1_F9CA0(u8, u8);
 extern void fn_1_F8918(u8 *, u8 *);

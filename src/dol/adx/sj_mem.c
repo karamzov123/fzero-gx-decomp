@@ -52,11 +52,6 @@ typedef struct SJMemory {
     void *error_object;
 } SJMemory;
 
-
-#ifdef __MWERKS__
-typedef char SJMemorySizeCheck[sizeof(SJMemory) == 0x24 ? 1 : -1];
-#endif
-
 /* A memory stream joint (CRI SJ, version 6.14): a fixed buffer read once from the start. Channel 1 is the data,
  * channel 0 (free space) is always empty. */
 extern SJMemory lbl_8018AE1C[32];

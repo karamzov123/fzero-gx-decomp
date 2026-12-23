@@ -63,10 +63,6 @@ typedef struct {
     s16 unk_6;
 } fn_1_77C5C_Size;
 
-struct Sig_fn_8004E278_fn_8004E278_Arg0 {
-    u32 unk_0;
-};
-
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
 
 
@@ -1511,7 +1507,6 @@ void fn_1_76650(ScreenEffect *effect) {
     effect->image_borrowed[4] = 0;
 }
 
-struct fn_1_76704_Copy16 { u32 a[4]; };
 u8 lbl_1_data_1DC80[] = "Error!: ScrefcSetModeLocsize   Copy size is zero.\n";
 f32 fn_1_76704(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     s32 a;

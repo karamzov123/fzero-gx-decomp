@@ -36,11 +36,6 @@
 #include "font.h"
 #include "game/rand.h"
 
-
-/* fn_1_107900 */
-typedef u32 (*fn_1_107930_Fn0)(u32);
-
-
 /* fn_1_107900 */
 typedef struct { void *unk_0; const char *unk_4; } fn_1_107930_Entry;
 
@@ -98,9 +93,6 @@ struct BgEntry {
 
 /* fn_1_107C74 */
 typedef struct BgEntry BgEntry;
-
-/* fn_1_107C74 */
-typedef void (*BgEntryFn)(struct BgEntry *);
 
 /* fn_1_107E90 */
 typedef struct {
@@ -167,12 +159,6 @@ typedef struct {
     u8 pad_1C[0x8];
     Fn108128Entry *entries;
 } Fn108128Context;
-
-/* fn_1_10846C */
-struct Sig_fn_80077B64_fn_80077B64_Arg0 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
 
 /* fn_1_10846C */
 typedef struct {
@@ -1192,14 +1178,6 @@ typedef struct {
     u16 field_18;
 } FnData;
 
-/* CheckDisp */
-typedef struct {
-    u8 unk_00[8];
-    u8 unk_08[0x30];
-    f32 unk_38;
-    char unk_3C[1];
-} DisplayData;
-
 extern const char *fn_1_950E8(void *);
 extern void fn_1_A8EB0(int, int);
 extern void CalcSingleLight(void *);
@@ -1322,7 +1300,6 @@ void CheckDisp(void);
 void accessory_b_draw_overhead_tags(void);
 void accessory_b_draw_marker_tag(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4, u8 arg5, u8 arg6, u8 arg7, f32 arg3);
 void accessory_b_setup_tag_ortho(void);
-void accessory_b_draw_tag_text(DisplayData *arg0);
 s8 accessory_b_filter_car_index(s8 arg);
 
 /* TU A (retail accessory.c 107900..128DD8): .data 3F510..405C0 and .bss 86ED0..8975C. The string literals used by the
@@ -2021,17 +1998,6 @@ void fn_1_1088B8(void *arg) {
         }
     }
 }
-
-typedef struct {
-    u8 pad_0[0x10];
-    void *resource;
-    u8 pad_14[0x10];
-    void *entries;
-    void *indices;
-    void *extra_data;
-    u8 pad_30[0x34];
-    u8 *positions;
-} Accessory108920;
 
 void fn_1_108920(BgEntry *acc) {
     void *resource;

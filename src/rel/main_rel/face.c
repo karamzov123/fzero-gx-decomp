@@ -214,10 +214,6 @@ void fn_1_D17E8(void) {
 /* fzgx:begin fn_1_D1848 */
 extern u8 fn_1_86624(void);
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
-typedef union {
-    u32 w;
-    struct { u32 lo : 2; u32 rest : 30; } f;
-} FlagU;
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 
 void fn_1_D1848(void) {

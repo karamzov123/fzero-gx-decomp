@@ -26,123 +26,9 @@ typedef float f32;
 /* _prologue */
 typedef double f64;
 
-
-/* _prologue */
-typedef struct Sprite {
-    s32 used;
-    u8 pad_4[2];
-    s16 state;
-    FontDrawPacket packet;
-    u8 pad_60[0x18];
-    void (*func)(void *);
-    u32 unk_7C;
-} Sprite;
-
-
-
-/* _prologue */
-typedef struct {
-    u32 flags;
-    f32 steer;
-    f32 unk_8;
-    f32 throttle;
-    f32 unk_10;
-    f32 unk_14;
-    f32 target;
-    f32 lateral;
-    f32 prev_lateral;
-    f32 unk_24;
-    u8 state;
-    u8 next_state;
-    u8 rival;
-    u8 zone;
-    u8 state_timer;
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 timer;
-    u8 blink;
-    u8 lane;
-    u8 pad_32[2];
-    u8 unk_34;
-    u8 spin_timer;
-    u8 zone_type;
-    u8 start_delay;
-    u8 param;
-    u8 cooldown;
-    u8 unk_3A;
-    u8 pad_3B;
-    u32 unk_3C;
-    u8 pad_40[4];
-    f32 last_pos;
-} CpuBlock;
-
-/* _prologue */
-typedef struct {
-    u32 flags;
-    s16 id;
-    u8 pad_6[0x16];
-    f32 unk_1C;
-    u8 pad_20[0x5C];
-    f32 pos[3];
-    u8 pad_88[0x64];
-    f32 mtx[3][4];
-    u8 pad_11C[0x60];
-    f32 unk_17C;
-    u8 pad_180[4];
-    f32 speed;
-    u8 pad_188[2];
-    u8 unk_18A;
-    u8 pad_18B[0x31];
-    f32 unk_1BC[3];
-    u8 pad_1C8[0x2BC];
-    CpuBlock *ai;
-    u8 pad_488[0x620 - 0x488];
-} Machine;
-
-/* _prologue */
-typedef struct {
-    u8 pad_0[0x7C];
-    u32 unk_7C;
-    u8 pad_80[4];
-    f32 unk_84;
-    s32 unk_88;
-    s32 unk_8C;
-    u8 pad_90[0x68];
-    f32 unk_F8;
-    u8 pad_FC[4];
-    f32 unk_100;
-    u16 unk_104;
-    u8 pad_106[2];
-    f32 unk_108;
-    u8 pad_10C[9];
-    u8 unk_115;
-    u8 pad_116[2];
-    s32 unk_118;
-} Progress;
-
-
-
-
-
-
 /* _prologue */
 
 /* _prologue */
-
-/* _prologue */
-
-
-
-/* _prologue */
-typedef struct EnemyCtrlEntry {
-    s16 x;
-    s16 y;
-    f32 scale;
-    s16 ofs_x;
-    s16 ofs_y;
-} EnemyCtrlEntry;
-
-
 
 /* _prologue */
 
@@ -163,90 +49,6 @@ typedef struct EnemyCtrlEntry {
 /* _prologue */
 
 /* _prologue */
-typedef void (*fn_1_C742C_DrawFunc)(s32, s32, s32);
-
-
-
-
-
-
-
-
-
-/* _prologue */
-typedef struct EnemyCtrlFace {
-    u32 unk_0;
-    u32 unk_4;
-    u8 pad_8[0x10];
-    s32 unk_18;
-    u8 pad_1C[0x1C];
-    u32 unk_38;
-    u32 unk_3C;
-    u8 pad_40[0x20];
-    u32 unk_60;
-} EnemyCtrlFace;
-
-
-/* _prologue */
-typedef struct EnemyCtrl_CA218 {
-    u32 value;
-    u8 pad4[2];
-    s16 state;
-    u32 action;
-} EnemyCtrl_CA218;
-
-
-
-
-
-
-
-/* _prologue */
-typedef struct fn_1_CD6C0_object {
-    s32 flags;
-    u16 pad4;
-    s16 state;
-    u8 pad8[0x2c];
-    f32 value;
-    u8 pad38[0x28];
-    void *controller;
-} fn_1_CD6C0_object;
-
-
-
-
-
-
-
-
-/* _prologue */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u16 unk_2;
-    u8 pad_4[0x14];
-    u16 unk_18;
-} fn_1_D0428_Record;
-
-
-/* _prologue */
-typedef struct {
-f32 x;
-f32 y;
-f32 z;
-} Fn183D28Vec3;
-
-/* _prologue */
-typedef struct {
-f32 value0;
-f32 value1;
-f32 value2;
-} Sig_fn_8006F78C_Fn8006F78CData;
-
-/* _prologue */
-struct fn_1_D0E74_lbl_1_rodata_6080 {
-    f64 unk_0;
-};
 
 /* _prologue */
 struct Sig_fn_8003432C_fn_8003432C_Arg2 {
@@ -260,82 +62,8 @@ struct Sig_GXPeekZ_GXPeekZ_Arg2 {
 
 /* _prologue */
 
-
-
-
-
-
-
-
-
-
-/* enemy_ctrl_apply_ai_output */
-typedef struct Fn1C6ED4Data {
-    u32 flags;
-    f32 value_4;
-    f32 value_8;
-    f32 value_c;
-    f32 value_10;
-    f32 value_14;
-} Fn1C6ED4Data;
-
-/* enemy_ctrl_apply_ai_output */
-typedef struct Fn1C6ED4Enemy {
-    u32 flags;
-    u8 pad_4[0x1f0];
-    f32 output_1f4;
-    f32 output_1f8;
-    f32 output_1fc;
-    f32 output_200;
-    f32 output_204;
-    u8 pad_208[0x27c];
-    Fn1C6ED4Data *data;
-} Fn1C6ED4Enemy;
-
-
-
 /* fn_1_C742C */
 typedef signed char s8;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* fn_1_CB424 */
-union Cb424_col {
-	u32 w;
-	struct {
-		u8 r;
-		u8 g;
-		u8 b;
-		u8 a;
-	} c;
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* fn_1_D0E74 */
 struct fn_1_D0E74_lbl_1_data_3D648 {
@@ -365,14 +93,11 @@ extern void debug_draw_end(void);
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 void enemy_ctrl_cleanup(void);
 void enemy_ctrl_reset_ai_wrapper(void *arg0);
-void enemy_ctrl_update_ai(Machine *car);
-void enemy_ctrl_apply_ai_output(Fn1C6ED4Enemy *self);
 uintptr_t enemy_ctrl_get_line_data(void);
 void enemy_ctrl_set_mode_flag(u8 value);
 void fn_1_C6F8C(void);
 void fn_1_C7224(void);
 extern void fn_1_C742C(void);
-extern s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag);
 void fn_1_C96A4(s32 arg0, s32 x, s32 y);
 extern void fn_1_CA2A4(int);
 void fn_1_CA440(s32 arg0, s32 arg1, s32 arg2);

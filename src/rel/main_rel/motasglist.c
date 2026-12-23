@@ -63,10 +63,6 @@ typedef struct Ent8 {
 
 typedef MotaList Out;
 
-struct Pool {
-    u32 unk_0;
-};
-
 u8 lbl_1_data_6710[0x10] = {0};
 
 Out *motasglist_eval_node(In *p) {
@@ -325,14 +321,6 @@ void *motasglist_get_entry(fn_1_41BDC_MotasglistData *data, s32 index) {
 #include "types.h"
 #include "rel/main_rel/motasglist.h"
 
-typedef struct Sig_fn_1_41C18_Fn1967A8Resource Sig_fn_1_41C18_Fn1967A8Resource;
-struct Sig_fn_1_41C18_Fn1967A8Resource {
-    u8 unk_00;
-    u8 unk_01[0x07];
-    u32 unk_08;
-    u8 unk_0C[0x10];
-    u32 unk_1C;
-};
 typedef struct Sig_fn_1_41328_RelocData {
     u32 count;
     u32 values[1];

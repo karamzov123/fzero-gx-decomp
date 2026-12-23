@@ -835,24 +835,6 @@ void fn_14_900(void) {
 }
 /* fzgx:end fn_14_900 */
 
-typedef struct fn_14_904_Player {
-    u8 pad_00[0x0E];
-    u8 unk_0E;          /* 0x0E */
-    u8 pad_0F[0x75];
-    s16 unk_84;         /* 0x84 */
-    s16 unk_86;         /* 0x86 */
-    s16 unk_88;         /* 0x88 */
-    u8 pad_8A[0x2];
-    s16 unk_8C;         /* 0x8C */
-    s16 unk_8E;         /* 0x8E */
-    s32 unk_90;         /* 0x90 */
-    s32 unk_94;         /* 0x94 */
-    s16 unk_98;         /* 0x98 */
-    u8 pad_9A[0x2];
-    s16 unk_9C;         /* 0x9C */
-    u8 pad_9E[0x2];
-} fn_14_904_Player;
-
 /* fzgx:begin fn_14_904 */
 void fn_14_904(void) {
     RaceState race;

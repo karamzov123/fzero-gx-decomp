@@ -31,63 +31,6 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 
-/* stcoli_bind_groups */
-typedef struct Fn1_1384C_Found Fn1_1384C_Found;
-
-/* stcoli_bind_groups */
-struct Fn1_1384C_Found {
-    u8 pad_00[0x1A];
-    u16 unk_1A;
-    u16 unk_1C;
-    u32 unk_20;
-    u8 pad_24[0x1C];
-};
-
-
-/* stcoli_bind_groups */
-typedef struct {
-    Fn1_1384C_Found *unk_0;
-    u8 *unk_4;
-} Fn1_1384C_Ent;
-
-/* stcoli_bind_groups */
-typedef struct {
-    s32 unk_0;
-    u32 unk_4;
-    Fn1_1384C_Ent *unk_8;
-} Fn1_1384C_Sub;
-
-/* stcoli_bind_groups */
-typedef struct {
-    Fn1_1384C_Sub *unk_0;
-    u32 unk_4;
-} Fn1_1384C_List;
-
-
-/* stcoli_bind_groups */
-typedef struct Fn1_13A28 Fn1_13A28;
-
-/* stcoli_bind_groups */
-struct Fn1_13A28 {
-    u8 unk_00[4];
-    Fn1_13A28 *unk_04;
-    Fn1_13A28 *unk_08;
-    s32 unk_0c;
-    Fn1_13A28 *unk_10;
-    u8 unk_14[0x10];
-    Fn1_13A28 *unk_24;
-    Fn1_13A28 *unk_28;
-    Fn1_13A28 *unk_2c;
-    Fn1_13A28 *unk_30;
-    Fn1_13A28 *unk_34;
-    Fn1_13A28 *unk_38;
-    Fn1_13A28 *unk_3c;
-    Fn1_13A28 *unk_40;
-    Fn1_13A28 *unk_44;
-    u8 unk_48[8];
-};
-
-
 /* stcoli_unload */
 typedef struct Node {
     u32 unk_0;
@@ -139,14 +82,6 @@ typedef struct {
     f32 szv;
 } Entity;
 
-
-/* stcoli_unload */
-typedef struct {
-    f32 m[10];
-    f64 d;
-} Mtx;
-
-
 /* stcoli_unload */
 typedef struct {
     s32 f00;
@@ -197,38 +132,6 @@ typedef struct {
 } Motion;
 
 /* stcoli_unload */
-struct fn_1_2D524_Copy200 { char *a[10][5]; };
-
-/* stcoli_unload */
-struct fn_1_2D524_Copy8 { char *a[2]; };
-
-/* stcoli_unload */
-struct fn_1_2D524_lbl_1_rodata_BD8 {
-    u8 pad_0[0x24];
-    f32 unk_24;
-    u8 pad_28[0x30];
-    struct fn_1_2D524_Copy200 unk_58;
-    struct fn_1_2D524_Copy8 unk_120;
-    f32 unk_128;
-    f32 unk_12C;
-    f32 unk_130;
-};
-
-
-/* stcoli_unload */
-typedef struct StcoliNode_fn_1_14F18 StcoliNode_fn_1_14F18;
-
-/* stcoli_unload */
-struct StcoliNode_fn_1_14F18 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_14F18 *items;
-    u8 rest[0x3c];
-};
-
-
-/* stcoli_unload */
 typedef struct {
     f32 d;
     Vec3 n;
@@ -237,91 +140,10 @@ typedef struct {
 
 /* fn_1_15248 */
 typedef struct {
-    u8 pad_0[0x14c];
-    Vec3 pos;
-    u8 pad_158[0x200 - 0x158];
-    f32 unk_200;
-} Fn183D28Body;
-
-/* fn_1_15248 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 dir;
-    f32 radius;
-} Fn183D28Target;
-
-/* fn_1_15248 */
-typedef struct {
-    s16 limit;
-    s16 pad_2;
-    Fn183D28Target **target;
-    u8 pad_8[4];
-} Fn183D28Entry;
-
-/* fn_1_15248 */
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Target **target;
-} Fn183D28Slot;
-
-/* fn_1_15248 */
-typedef struct {
-    u8 pad_0[0x344];
-    Fn183D28Slot *slots[1];
-} Fn183D28Alt;
-
-/* fn_1_15248 */
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0xa];
-    Fn183D28Body *body;
-    Fn183D28Entry entries[6];
-    u8 pad_378[0x18];
-    u32 flags;
-    u8 pad_394[0xc];
-    Fn183D28Alt *alt;
-} Fn183D28Car;
-
-
-/* fn_1_15248 */
-typedef struct {
-    u8 pad_0[0x3ba];
-    s16 state;
-    u8 pad_3BC[0x84];
-} CarTestCar;
-
-/* fn_1_15248 */
-typedef struct {
     u8 pad_0[0x4];
     Vec3 normal;
     Vec3 verts[1];
 } fn_1_15248_Poly;
-
-
-/* fn_1_17098 */
-typedef struct Fn_1_2A638 {
-    unsigned char pad00[0x08];
-    f32 field08;
-    f32 field0c;
-    f32 field10;
-    unsigned char pad14[0x30];
-    f32 field44;
-    f32 field48;
-} Fn_1_2A638;
-
-/* fn_1_17098 */
-typedef struct Fn_1_2A678_Values {
-    int x;
-    int y;
-    int z;
-} Fn_1_2A678_Values;
-
-/* fn_1_17098 */
-typedef struct Fn_1_2A678_Dest {
-    unsigned char pad00[0xc];
-    Fn_1_2A678_Values values;
-} Fn_1_2A678_Dest;
 
 /* fn_1_17098 */
 struct Sig_fn_1_18B40_fn_1_18B40_Obj {
@@ -335,14 +157,6 @@ struct Sig_fn_1_18B40_fn_1_18B40_Obj {
 
 /* fn_1_17098 */
 struct Sig_fn_1_18B40_fn_1_18B40_Vec { u32 x, y, z; };
-
-
-/* fn_1_17B5C */
-typedef struct Entry {
-    char pad[0x4d];
-    s8 active;
-} Entry;
-
 
 /* fn_1_18B40 */
 struct fn_1_18B40_Obj {
@@ -386,13 +200,6 @@ typedef struct {
     f32 unk_3C;
     f32 unk_40;
 } Seg;
-
-/* fn_1_19AE0 */
-typedef struct {
-    u8 pad_0[0x18];
-    Vec3 unk_18;
-} Plane;
-
 
 /* fn_1_1ACC0 */
 typedef struct {
@@ -484,20 +291,6 @@ struct fn_1_1FDB0_Arg2 { u8 pad_0[8]; f32 unk_8; };
 /* fn_1_1FDB0 */
 struct fn_1_1FDB0_Arg3 { u32 unk_0; u32 unk_4; u32 unk_8; };
 
-
-/* fn_1_1FFA0 */
-typedef struct StcoliNode_fn_1_1FFA0 StcoliNode_fn_1_1FFA0;
-
-/* fn_1_1FFA0 */
-struct StcoliNode_fn_1_1FFA0 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_1FFA0 *items;
-    u8 rest[0x3c];
-};
-
-
 /* fn_1_1FFA0 */
 typedef struct Fn_1_20258 {
     unsigned char pad00[0x30];
@@ -538,20 +331,6 @@ struct fn_1_207DC_obj {
     u8 pad_70[0xC];
     u32 unk_7C;
 };
-
-
-/* fn_1_214C4 */
-typedef struct StcoliNode_fn_1_214C4 StcoliNode_fn_1_214C4;
-
-/* fn_1_214C4 */
-struct StcoliNode_fn_1_214C4 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_214C4 *items;
-    u8 rest[0x3c];
-};
-
 
 /* fn_1_2192C */
 typedef struct Fn_1_21BE4 {
@@ -606,177 +385,6 @@ typedef struct {
     f32 unk_2C;
 } fn_1_2221C_Obj;
 
-
-/* fn_1_22B10 */
-typedef struct StcoliNode_fn_1_22B10 StcoliNode_fn_1_22B10;
-
-/* fn_1_22B10 */
-struct StcoliNode_fn_1_22B10 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_22B10 *items;
-    u8 rest[0x3c];
-};
-
-
-/* fn_1_22F90 */
-typedef struct { u8 pad_0[0x254]; f32 unk_254; u8 pad_258[0xB4]; f32 unk_30C; u8 pad_310[0x2D0]; Mtx unk_5E0; } Sig_fn_1_29968_Owner;
-
-/* fn_1_22F90 */
-typedef struct { unsigned char *field00; unsigned char *field04; unsigned char data[0xb8]; } Sig_fn_1_235C8_Fn_1_235C8;
-
-/* fn_1_253A4 */
-typedef struct {
-    u32 flag;                   // 0x0
-    u8 _4[0x5c - 0x4];
-} Corner;
-
-/* fn_1_253A4 */
-typedef struct {
-    u32 state;                  // 0x0
-    u8 _4[0x14 - 0x4];
-    f32 f14;                    // 0x14
-    f32 f18;                    // 0x18
-    u8 _1c[0xa4 - 0x1c];
-    f32 fa4;                    // 0xa4
-    u8 _a8[0x1f8 - 0xa8];
-    f32 f1f8;                   // 0x1f8
-    f32 f1fc;                   // 0x1fc
-    u8 _200[0x20c - 0x200];
-    f32 f20c;                   // 0x20c
-    u8 _210[0x244 - 0x210];
-    Corner corner[4];           // 0x244
-} ColObj;
-
-
-/* fn_1_25480 */
-typedef struct StcoliNode_fn_1_25480 StcoliNode_fn_1_25480;
-
-/* fn_1_25480 */
-struct StcoliNode_fn_1_25480 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_25480 *items;
-    u8 rest[0x3c];
-};
-
-
-/* fn_1_278B8 */
-struct fn_1_AA54_lbl_1_rodata_388 {
-    f64 unk_0;
-};
-
-/* fn_1_278B8 */
-typedef struct camera_reset_transition_Camera {
-    u8 pad_00[0xA4];
-    s16 unk_A4;
-} camera_reset_transition_Camera;
-
-/* fn_1_278B8 */
-typedef struct camera_update_transition_Camera {
-    u8 pad_00[0x78];
-    s16 unk_78;
-    u8 pad_7A[0x2A];
-    s16 unk_A4;
-} camera_update_transition_Camera;
-
-
-/* fn_1_278B8 */
-typedef struct { u8 pad_0[0x4]; f32 unk_4; u32 unk_8; f32 unk_C; } Bss_104C;
-
-
-/* fn_1_278B8 */
-typedef struct { u8 pad_0[0x20]; u32 unk_20; } Inner;
-
-/* fn_1_278B8 */
-typedef struct { u8 pad_0[0x8]; Inner *unk_8; } Outer;
-
-/* fn_1_278B8 */
-typedef struct {
-    u8 data[0x10];
-} CamEntry;
-
-
-/* fn_1_28F08 */
-typedef struct {
-    f32 pad[43];
-    f32 inv_x;
-    f32 inv_y;
-    f32 inv_z;
-} ScaleInfo;
-
-/* fn_1_294D0 */
-typedef struct StcoliNode_fn_1_294D0 StcoliNode_fn_1_294D0;
-
-/* fn_1_294D0 */
-struct StcoliNode_fn_1_294D0 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_294D0 *items;
-    u8 rest[0x3c];
-};
-
-
-/* fn_1_294D0 */
-typedef struct StcoliNode_fn_1_29800 StcoliNode_fn_1_29800;
-
-/* fn_1_294D0 */
-struct StcoliNode_fn_1_29800 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_29800 *items;
-    u8 rest[0x3c];
-};
-
-
-/* fn_1_29A0C */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Quat_29A0C;
-
-/* fn_1_29A0C */
-typedef struct {
-    f32 unk_0[3][4];
-} Mtx34;
-
-/* fn_1_2B478 */
-typedef struct StcoliNode_fn_1_2B524 StcoliNode_fn_1_2B524;
-
-/* fn_1_2B478 */
-struct StcoliNode_fn_1_2B524 {
-    u32 flags;
-    u8 pad[8];
-    s32 count;
-    StcoliNode_fn_1_2B524 *items;
-    u8 rest[0x3c];
-};
-
-
-/* fn_1_2BA48 */
-typedef struct {
-	u32 a;
-	u32 b;
-	u32 c;
-} U24;
-
-/* fn_1_2BD30 */
-typedef struct StcoliOut2BD30 {
-    u8 pad0[0xC];
-    Vec3 dir;           /* 0x0C */
-    Vec3 axis;          /* 0x18 */
-    u8 pad24[0x30 - 0x24];
-    f32 speed;          /* 0x30 */
-    f32 depth;          /* 0x34 */
-} StcoliOut2BD30;
-
-
 extern s16 fn_1_7B054(void);
 extern u32 fn_1_9D260(void);
 extern void fn_8006E2B0(void *, Vec3 *);
@@ -815,8 +423,6 @@ extern void mathutil_mtxA_rotate_z(s16);
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 
-void stcoli_bind_groups(Fn1_1384C_List **arg0);
-void adjust_model_tree_ptrs(Fn1_13A28 *arg0, intptr_t arg1);
 void stcoli_load(s32 course, s32 initModels);
 void stcoli_unload(void);
 void stcoli_preload(char *arg0, int arg1);
@@ -883,7 +489,6 @@ void fn_1_22B10(MachineParameterRecord *p, f32 speed);
 void fn_1_22E8C(CarBody *self, MachineParameterRecord *source);
 void fn_1_22F90(u8 *arg0, int arg1);
 void fn_1_23500(CarBody *self, f32 value);
-void fn_1_235C8(Sig_fn_1_235C8_Fn_1_235C8 *self);
 void fn_1_23610(void *self);
 void fn_1_23640(CarProgress *self, int value);
 void fn_1_236CC(CarBody *b);
@@ -894,7 +499,6 @@ int fn_1_24F10(CarBody *self, f32 value);
 void fn_1_25004(CarBody *self);
 void fn_1_250F8(CarBody *self);
 s32 fn_1_251F8(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *flag, f32 p, f32 q);
-f32 fn_1_253A4(ColObj *p);
 void fn_1_25480(CarBody *p);
 void fn_1_25870(CarBody *self);
 s32 fn_1_25A14(CarBody *m);
@@ -907,12 +511,10 @@ void fn_1_28184(CarBody *r);
 void fn_1_28660(CarBody *self);
 void fn_1_287E8(CarBody *self);
 void fn_1_289B4(CarBody *p, u32 *out, void *arg2);
-void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias);
 void fn_1_29044(CarBody *self, Vec3 *vec, void *arg2);
 void fn_1_290E8(CarBody *p);
 void fn_1_294D0(CarBody *p);
 void fn_1_29800(CarBody *p);
-void fn_1_29968(Sig_fn_1_29968_Owner *self);
 void fn_1_29A0C(CarBody *m);
 void fn_1_2A214(CarBody *obj);
 void fn_1_2A2A4(CarBody *self);
@@ -920,8 +522,6 @@ void fn_1_2A318(CarBody *self);
 void fn_1_2A3E4(CarBody *self);
 f32 fn_1_2A41C(CarBody *self, int arg);
 s32 fn_1_2A500(void *self, Vec3 *out, Vec3 *pos, void *a, u32 b, f32 *outF);
-void fn_1_2A638(void *arg0, Fn_1_2A638 *self);
-void fn_1_2A678(CarBody *self, Fn_1_2A678_Dest *dest);
 int fn_1_2A694(CarBody *self, void *arg1, TrackQuery *swap, u32 mask, Vec3 *out0, Vec3 *out1);
 int fn_1_2A8D0(CarBody *arg0, u8 *arg1, TrackQuery *arg2, u32 arg3, Vec3 *arg4, u32 **arg5, u32 *arg6, u32 arg7);
 void fn_1_2ABD4(CarBody *body, CarCorner *wheel);
@@ -931,7 +531,6 @@ void fn_1_2B524(CarBody *self);
 void fn_1_2B684(CarBody *obj);
 void fn_1_2BA48(CarBody *p);
 void fn_1_2BBD0(CarBody *self, CarBody *other, f32 threshold);
-f32 fn_1_2BD30(CarBody *obj, StcoliOut2BD30 *out, Vec3 *src);
 s32 fn_1_2BF8C(uintptr_t arg0, f32 arg1);
 uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
 
@@ -2051,8 +1650,7 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
 
 /* fzgx:begin fn_1_17098 */
 
-/* FILE-SCOPE */ typedef void (*ColiDispatch)(void *, u32, u32, struct Sig_fn_1_18B40_fn_1_18B40_Obj *, f32, struct Sig_fn_1_18B40_fn_1_18B40_Vec *, TrackQuery *, void *, s32);
-
+/* FILE-SCOPE */
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). A macro like
  * coli_b.c's BIT: a constant bit folds in the front end, as fn_1_17098's coli_bit(v1, 0) needs; as an
  * inline function the folded amount is created after inlining and takes r0 (7 words). */

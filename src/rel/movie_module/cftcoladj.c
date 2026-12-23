@@ -7,21 +7,6 @@
 void CFTFX_NoopB(void);
 
 /* --- rel/movie_module/CFTFX_Ycc420ToRgba8Tile.c --- */
-typedef struct MovieSrc {
-    u32 *data;
-    u8 pad4[8];
-    s32 stride;
-} MovieSrc;
-
-typedef struct MovieDst {
-    u32 pad0;
-    u32 *data;
-    s32 pitch;
-    s32 height;
-    s32 width;
-} MovieDst;
-
-void CFTFX_Ycc420ToRgba8Tile(MovieSrc *source, MovieDst *dest, u32 *palette);
 
 /* --- rel/movie_module/CFTFX_NoopA.c --- */
 // CFTFX_NoopA: empty in retail (single blr).
@@ -31,51 +16,18 @@ void CFTFX_NoopA(void);
 /* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
 /* CFTFX_Ycc420ToArgb8888Tbl, from the CC0 MK Deception decomp (cftfx.c) */
 
-typedef struct CFTYcc420Planar {
-    const u8 *y;
-    const u8 *cb;
-    const u8 *cr;
-    s32 y_stride;
-    s32 cb_stride;
-    s32 cr_stride;
-} CFTYcc420Planar;
-typedef struct CFTArgb8888Output {
-    u8 *data;
-    s32 width;
-    s32 height;
-    s32 stride;
-} CFTArgb8888Output;
-typedef float CFTArgbTable[3][256][4];
 void CFT_MakeArgb8888ColAdjTbl(void *table);
 void CFT_MakeYcc422ColAdjTbl(void *table);
-typedef struct MwsYccPlane {
-    void *y;
-    void *cb;
-    void *cr;
-    int y_pitch;
-    int cb_pitch;
-    int cr_pitch;
-} MwsYccPlane;
-void mwPlyCalcYccPlane(void *buffer, int width, int height, MwsYccPlane *output);
 typedef float CFTMtx3D[3][3];
 typedef unsigned char CFTConvTable[256];
 extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
                                        CFTConvTable chroma_v);
-extern void cnvStaticYcc420plnToA256V(const CFTYcc420Planar *source,
-                                      const CFTArgb8888Output *destination);
-
-u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table);
 
 /* --- rel/movie_module/CFTFX_Ycc420ToArgb8888.c --- */
 /* CFTFX_Ycc420ToArgb8888, from the CC0 MK Deception decomp (cftfx.c) */
 
-
-void CFTFX_Ycc420ToArgb8888(CFTYcc420Planar *source, CFTArgb8888Output *destination);
-
 /* --- rel/movie_module/CFTFX_Ycc420ToYuyv.c --- */
 void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
-
-void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output);
 
 static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
     return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |

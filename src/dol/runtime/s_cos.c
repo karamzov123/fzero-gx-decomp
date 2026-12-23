@@ -18,13 +18,6 @@ double __kernel_tan(double x, double y, int iy);
 
 /* --- dol/copysign.c --- */
 /* --- dol/copysign.c --- */
-typedef union {
-    f64 value;
-    struct {
-        u32 hi;
-        u32 lo;
-    } words;
-} DoubleBits;
 
 f64 copysign(f64 a, f64 b);
 

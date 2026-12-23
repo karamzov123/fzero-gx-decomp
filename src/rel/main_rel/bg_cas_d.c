@@ -22,30 +22,6 @@
 #include "dolphin/GXVert.h"
 #include "lc_mtx.h"
 
-
-typedef struct SplineMain {
-    u8 pad0[4];
-    u8 unk_4;
-    u8 pad5[0x163];
-    f32 unk_168;
-} SplineMain;
-
-
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} CasObj;
-
-typedef struct {
-    f32 x, y, z;
-} CasVec;
-
-typedef struct {
-    CasVec v;
-    u8 pad_C[0x34];
-} CasMtx;
-
-
 typedef struct {
     f32 x;
     f32 y;
@@ -55,34 +31,6 @@ typedef struct {
 
 typedef struct F65Color { u8 r, g, b, a; } F65Color;
 
-
-typedef struct {
-    u8 pad_0[0x20];
-    void *unk_20;
-} fn_1_1018BC_Models;
-
-typedef struct {
-    u8 pad_0[0x8];
-    fn_1_1018BC_Models *unk_8;
-} fn_1_1018BC_Library;
-
-typedef struct {
-    u8 pad_0[0x10];
-    u8 unk_10[0x30];
-} fn_1_1018BC_Camera;
-
-typedef struct {
-    f32 x, y, z;
-} fn_1_1018BC_Vec;
-
-typedef struct {
-    u8 r, g, b, a;
-} fn_1_1018BC_Color;
-
-typedef struct {
-    fn_1_1018BC_Vec unk_0;
-    fn_1_1018BC_Color unk_C;
-} fn_1_1018BC_Vertex;
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void fn_1_1011CC(int, int);
@@ -522,63 +470,6 @@ void fn_1_FF038(void *owner_raw) {
         }
     }
 }
-
-
-typedef enum Sig_GXInitTexObj__GXTexFmt {
-    Sig_GXInitTexObj_GX_TF_I4 = 0x0,
-    Sig_GXInitTexObj_GX_TF_I8 = 0x1,
-    Sig_GXInitTexObj_GX_TF_IA4 = 0x2,
-    Sig_GXInitTexObj_GX_TF_IA8 = 0x3,
-    Sig_GXInitTexObj_GX_TF_RGB565 = 0x4,
-    Sig_GXInitTexObj_GX_TF_RGB5A3 = 0x5,
-    Sig_GXInitTexObj_GX_TF_RGBA8 = 0x6,
-    Sig_GXInitTexObj_GX_TF_CMPR = 0xE,
-    Sig_GXInitTexObj_GX_CTF_R4 = 0x0 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_RA4 = 0x2 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_RA8 = 0x3 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_YUVA8 = 0x6 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_A8 = 0x7 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_R8 = 0x8 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_G8 = 0x9 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_B8 = 0xA | 0x20,
-    Sig_GXInitTexObj_GX_CTF_RG8 = 0xB | 0x20,
-    Sig_GXInitTexObj_GX_CTF_GB8 = 0xC | 0x20,
-    Sig_GXInitTexObj_GX_TF_Z8 = 0x1 | 0x10,
-    Sig_GXInitTexObj_GX_TF_Z16 = 0x3 | 0x10,
-    Sig_GXInitTexObj_GX_TF_Z24X8 = 0x6 | 0x10,
-    Sig_GXInitTexObj_GX_CTF_Z4 = 0x0 | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_Z8M = 0x9 | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_Z8L = 0xA | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_Z16L = 0xC | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_TF_A8 = Sig_GXInitTexObj_GX_CTF_A8,
-} Sig_GXInitTexObj_GXTexFmt;
-
-typedef enum Sig_GXInitTexObj__GXTexWrapMode {
-    Sig_GXInitTexObj_GX_CLAMP,
-    Sig_GXInitTexObj_GX_REPEAT,
-    Sig_GXInitTexObj_GX_MIRROR,
-    Sig_GXInitTexObj_GX_MAX_TEXWRAPMODE,
-} Sig_GXInitTexObj_GXTexWrapMode;
-
-
-typedef enum Sig_GXInitTexObjLOD__GXTexFilter {
-    Sig_GXInitTexObjLOD_GX_NEAR,
-    Sig_GXInitTexObjLOD_GX_LINEAR,
-    Sig_GXInitTexObjLOD_GX_NEAR_MIP_NEAR,
-    Sig_GXInitTexObjLOD_GX_LIN_MIP_NEAR,
-    Sig_GXInitTexObjLOD_GX_NEAR_MIP_LIN,
-    Sig_GXInitTexObjLOD_GX_LIN_MIP_LIN,
-} Sig_GXInitTexObjLOD_GXTexFilter;
-
-typedef u8 Sig_GXInitTexObjLOD_GXBool;
-
-typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
-    Sig_GXInitTexObjLOD_GX_ANISO_1,
-    Sig_GXInitTexObjLOD_GX_ANISO_2,
-    Sig_GXInitTexObjLOD_GX_ANISO_4,
-    Sig_GXInitTexObjLOD_GX_MAX_ANISOTROPY,
-} Sig_GXInitTexObjLOD_GXAnisotropy;
-
 
 /* Literal pool of the retail TU (lbl_1_rodata_76A8): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */

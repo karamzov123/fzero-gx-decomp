@@ -679,24 +679,6 @@ s32 fn_1_1555B0(s32 value) {
 
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern void fn_1_3EF14(RaceState *);
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    char name[0x10];
-    u16 unk_18;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 pad_21[0x17];
-} RankRecord;
-
-
-
-
 
 static inline s32 clamp10(s32 n) {
     return n < 0 ? 0 : (n > 10 ? 10 : n);
