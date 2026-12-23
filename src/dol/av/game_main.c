@@ -84,7 +84,7 @@ void fn_80005A08(void);
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32);
 extern u32 GXSetDispCopyYScale(f32);
-extern void GXCopyDisp(void* dest, GXBool clear);
+extern void GXCopyDisp(void* dest, u8 clear);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);
 
