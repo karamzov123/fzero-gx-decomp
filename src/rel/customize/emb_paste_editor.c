@@ -37,8 +37,8 @@ typedef struct { f32 v[3][4]; } Matrix34;
 
 /* lbl_3_bss_7EDD8: the editor state (0x68 bytes). */
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
+    void *unk_0;
+    void *unk_4;
     u16 unk_8;
     s16 unk_A;
     u32 unk_C;  /* state: one bit, cntlzw indexes lbl_3_data_3234 */
@@ -193,7 +193,7 @@ extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern s32 fn_1_1310E0(void);
 extern s32 fn_1_B7F08(void);
 extern void fn_3_12D4(void);
-extern void fn_1_130EE8(uintptr_t, uintptr_t);
+extern void fn_1_130EE8(void *, void *);
 extern void CustomMemcardMain(void);
 extern void fn_1_131004(void);
 extern void fn_1_131050(MachineRecord *, u32);
@@ -1916,11 +1916,11 @@ void fn_3_113AC(void) {
 
 void fn_3_1180C(void) {
     if (lbl_3_bss_7EDD8.unk_24 == 0xf) {
-        fn_1_4A00(0, 0xf, (void *)lbl_3_bss_7EDD8.unk_4);
+        fn_1_4A00(0, 0xf, lbl_3_bss_7EDD8.unk_4);
     } else if (lbl_3_bss_7EDD8.unk_24 == 0) {
         fn_1_FDFF4();
         if (lbl_3_data_1A40 != -1) {
-            fn_1_435C(lbl_3_bss_7EDD8.unk_4);
+            fn_1_435C((uintptr_t)lbl_3_bss_7EDD8.unk_4);
             fn_1_426C(lbl_3_bss_7EDD8.unk_A);
             lbl_3_bss_7EDD8.unk_A = -1;
             lbl_1_bss_96A = lbl_3_data_1A40;
@@ -2088,7 +2088,7 @@ void fn_3_11A38(void) {
     vec_set_xyz(&VIEW.view.eye, pos.x, pos.y, 5.0f);
 }
 
-void fn_3_11F60(u32 value0, u32 value1) {
+void fn_3_11F60(void *value0, void *value1) {
     lbl_3_bss_7EDD8.unk_4 = value1;
     lbl_3_bss_7EDD8.unk_0 = value0;
     fn_1_FC414(&lbl_3_bss_8F200, (1));
@@ -2099,9 +2099,9 @@ void fn_3_11FA0(void) {
     lbl_3_bss_7EDD8.unk_4 = 0;
 }
 
-void fn_3_11FB4(u8 value_47, u8 value_46, u32 value_7EDC0) {
+void fn_3_11FB4(u8 value_47, u8 value_46, MachineRecord *value_7EDC0) {
     lbl_3_bss_7EDD8.unk_47 = value_47;
-    lbl_3_bss_7EDC0 = (MachineRecord *)value_7EDC0;
+    lbl_3_bss_7EDC0 = value_7EDC0;
     lbl_3_bss_7EDD8.unk_46 = value_46;
 }
 
@@ -2130,7 +2130,7 @@ void fn_3_11FF0(void) {
     s32 count;
     u32 packed;
 
-    fn_1_4A00(1, 15, (void *)lbl_3_bss_7EDD8.unk_4);
+    fn_1_4A00(1, 15, lbl_3_bss_7EDD8.unk_4);
     sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 8);
     fn_80008BA8(&lbl_3_bss_7EE40, &CUR, sizeof(MachineRecord));
     fn_80008BA8(&lbl_3_bss_87040, &CUR, sizeof(MachineRecord));
@@ -2170,7 +2170,7 @@ void fn_3_11FF0(void) {
     lbl_3_bss_7EDD8.unk_2C[1] = 0;
     lbl_3_bss_7EDD8.unk_2C[2] = 0;
     lbl_3_bss_7EDD8.unk_2C[3] = 0;
-    fn_1_435C(lbl_3_bss_7EDD8.unk_4);
+    fn_1_435C((uintptr_t)lbl_3_bss_7EDD8.unk_4);
     lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", emblem_paste_disp, 0, 6);
     lbl_3_bss_7EDCC = fn_1_45D0(__OSCurrHeap, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     fn_80008BEC(lbl_3_bss_7EDCC, 0, 0x440);
@@ -2349,7 +2349,7 @@ void fn_3_12B14(void) {
     }
 
     if (lbl_3_bss_7EDD8.unk_A != -1) {
-        fn_1_435C(lbl_3_bss_7EDD8.unk_4);
+        fn_1_435C((uintptr_t)lbl_3_bss_7EDD8.unk_4);
         fn_1_426C(lbl_3_bss_7EDD8.unk_A);
         lbl_3_bss_7EDD8.unk_A = -1;
     }

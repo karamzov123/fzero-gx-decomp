@@ -59,8 +59,8 @@ typedef struct {
 } BgAurMote;
 
 typedef struct {
-    u32 texture;
-    u32 texture2;
+    void *texture;
+    void *texture2;
     f32 camera_speed;
     f32 rate;
     s32 active;
@@ -350,11 +350,11 @@ void fn_1_150D3C(BgAurWork *work, void *arg) {
 static void bg_aur_motes_start(BgAurMotes *motes) {
     struct BgAurMoteModel {
         u8 pad_00[0x24];
-        u32 texture;
+        void *texture;
     };
     s32 i;
     BgAurMote *mote;
-    u32 texture;
+    void *texture;
 
     if (fn_1_58C4() < 2) {
         motes->active = 1;
@@ -511,7 +511,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     fade = 1.0f - (motes->camera_speed - 1.0f) * 0.049999997f;
     fade = BG_AUR_CLAMP(fade, 0.8f, 1.0f);
 
-    fn_80073778((void *)motes->texture, 0);
+    fn_80073778(motes->texture, 0);
     fn_800728A8(1, 1, 1, 0);
     fn_80074918(1, 3, 0);
     fn_800720B0(0);

@@ -1217,8 +1217,8 @@ typedef struct Fn165F18Obj {
     s16 rot_x_28;
 } Fn165F18Obj;
 
-s32 profile_render_turntable_machine(u32 arg0) {
-    Fn165F18Obj *obj = (Fn165F18Obj *)arg0;
+s32 profile_render_turntable_machine(void *arg0) {
+    Fn165F18Obj *obj = arg0;
     void *model;
 
     fn_8006F038(obj->vec_10, obj->vec_1C, 0);
@@ -1236,8 +1236,8 @@ s32 profile_render_turntable_machine(u32 arg0) {
     return 0;
 }
 
-s32 profile_render_pilot_model(u32 arg0) {
-    struct ProfileState *obj = (struct ProfileState *)arg0;
+s32 profile_render_pilot_model(void *arg0) {
+    struct ProfileState *obj = arg0;
     s16 i;
 
     fn_8006F038(&obj->unk_34, &obj->unk_40, 0);
@@ -1476,8 +1476,8 @@ typedef struct Fn1669B8Obj {
     s16 rot_y_2A;
 } Fn1669B8Obj;
 
-s32 profile_render_machine_preview(u32 arg0) {
-    Fn1669B8Obj *obj = (Fn1669B8Obj *)arg0;
+s32 profile_render_machine_preview(void *arg0) {
+    Fn1669B8Obj *obj = arg0;
     ProfileVec offset = { 0.0f, 0.0f, 0.0f };
     void *model;
 

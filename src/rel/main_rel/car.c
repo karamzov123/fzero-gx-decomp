@@ -1397,7 +1397,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
         fn_1_7ECB8_light(fn_1_7ECB8_fade(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         fn_80072558();
         fn_80072558();
-        fn_1_556B8((void *)models[(s16)part][car->lod].set->entries[0].unk_0);
+        fn_1_556B8(models[(s16)part][car->lod].set->entries[0].model);
     } else if (car->kind == 4) {
         if (flags & 0x80000000) {
             Vec3 pos;
@@ -1418,7 +1418,7 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
         fn_1_7ECB8_light(fn_1_7ECB8_fade(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         fn_80072558();
         fn_80072558();
-        fn_1_556B8((void *)models[0][car->lod].set->entries[0].unk_0);
+        fn_1_556B8((void *)models[0][car->lod].set->entries[0].model);
     } else if (car->kind == 40) {
         if (flags & 0xC0000000) {  /* fzgx-allow: A1 flag bits, not an address */
             Vec3 pos;
@@ -1445,11 +1445,11 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
         }
         if (car->lod == 0) {
             z = mathutilData->mtxA[2][3];
-            model = (void *)models[0][car->lod].set->entries[(s16)part].unk_0;
+            model = models[0][car->lod].set->entries[(s16)part].model;
             fn_1_7ECB8_light(fn_1_7ECB8_fade(z, 0.12999999932944775, 0.029999999329447746f));
             fn_80072558();
         } else {
-            model = (void *)car->lods[car->lod].info->entries[(s16)part].unk_0;
+            model = car->lods[car->lod].info->entries[(s16)part].model;
         }
         fn_80072558();
         fn_1_556B8(model);
@@ -2122,7 +2122,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
     void *texture;
     s32 common;
     CarModelInfo *model;
-    u32 *list;
+    CarModel **list;
     s8 count;
     s8 m;
 
@@ -2221,12 +2221,12 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
         count = model->count;
         list = fn_1_45D0(__OSCurrHeap, count * 4, (const char *)lbl_1_data_1FFF0, 0x49B);
         for (m = 0; m < count; m++) {
-            list[m] = model->entries[m].unk_0;
+            list[m] = model->entries[m].model;
         }
         fn_1_80294_table(model);
         car->kind = id;
         car->lods[i].info = model;
-        car->lods[i].models = (CarModel **)list;
+        car->lods[i].models = list;
     }
     if (!(car->unk_390 & 0x400000)) {
         fn_1_7F518(id, fmi, common);

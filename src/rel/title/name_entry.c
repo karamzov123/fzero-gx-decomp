@@ -1302,8 +1302,8 @@ void title_name_entry_cleanup(void) {
 }
 /* fzgx:end title_name_entry_cleanup */
 
-void title_name_entry_get_name(u32 arg0) {
-    strcpy((char *)arg0, (const char *)lbl_8_bss_550->name);
+void title_name_entry_get_name(char *arg0) {
+    strcpy(arg0, (const char *)lbl_8_bss_550->name);
 }
 
 void title_name_entry_cancel(void) {

@@ -139,7 +139,7 @@ typedef struct {
 extern Obj_10_bss_55670 lbl_10_bss_55670;
 
 // lbl_10_bss_49384: .bss size 0x4, 2 refs from sel.c
-extern uintptr_t lbl_10_bss_49384;
+extern void *lbl_10_bss_49384;
 
 extern u16 lbl_10_bss_51752;
 
@@ -156,7 +156,7 @@ extern s16 lbl_10_data_55C[0x4];
 extern s16 lbl_10_data_45A;
 
 // lbl_10_bss_5565C: .bss size 0x8, 2 refs from sel.c
-extern u32 lbl_10_bss_5565C;
+extern void *lbl_10_bss_5565C;
 
 // lbl_10_bss_5566C: .bss size 0x1, 2 refs from sel.c
 extern u8 lbl_10_bss_5566C;

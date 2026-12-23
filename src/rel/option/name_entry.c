@@ -1338,8 +1338,8 @@ void option_name_entry_finish(void) {
 
 /* fzgx:begin option_name_entry_get_name */
 // Copies the name-entry data into the active name-entry buffer.
-void option_name_entry_get_name(u32 arg0) {
-    strcpy((char *)arg0, (const char *)lbl_4_bss_5680->name);
+void option_name_entry_get_name(char *arg0) {
+    strcpy(arg0, (const char *)lbl_4_bss_5680->name);
 }
 /* fzgx:end option_name_entry_get_name */
 

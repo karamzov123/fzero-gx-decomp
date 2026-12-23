@@ -127,7 +127,7 @@ void * fn_1_7F254(void *, s16); /* rel/main_rel/car.c */
 void fn_1_FD27C(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
 void fn_1_7F3AC(void *); /* rel/main_rel/car.c */
-void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c (defined with a u32) */
+void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c */
 f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void bg_for_init_camera(void *camera, f32 aspect);
 void fn_1_80F1C(s32, void *); /* rel/main_rel/car.c */

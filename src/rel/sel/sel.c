@@ -62,7 +62,7 @@ extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
-extern void fn_1_5124(uintptr_t, uintptr_t);
+extern void fn_1_5124(void *, void *);
 extern void game_b_load_extra_by_index(u32);
 extern void fn_1_48418(int);
 extern void fn_1_479F0(s16);
@@ -210,8 +210,8 @@ SelCell lbl_10_bss_1C[6][19];
    (0x3C0, after the 0x390-byte grid). */
 MachineRecord lbl_10_bss_3C0[9] __attribute__((aligned(32)));
 SelCarEntry *lbl_10_bss_49380;
-uintptr_t lbl_10_bss_49384;
-uintptr_t lbl_10_bss_49388;
+TaskManager *lbl_10_bss_49384;
+TaskManager *lbl_10_bss_49388;
 s16 lbl_10_bss_4938C;
 s8 lbl_10_bss_4938E;
 u8 lbl_10_bss_4938F;
@@ -688,7 +688,7 @@ extern void fn_1_3F810(u8, u32);
 extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
 
-extern void fn_1_4A00(s32, u8, uintptr_t);
+extern void fn_1_4A00(s32, u8, void *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
 extern void fn_1_12F1E8(s32);
@@ -770,7 +770,7 @@ extern u32 SelComDisp(u32 arg0, f32 arg1);
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
-extern void fn_1_12B120(u8 *, uintptr_t, uintptr_t, s32 *, void *, s32 *);
+extern void fn_1_12B120(u8 *, void *, void *, s32 *, void *, s32 *);
 extern void fn_1_7B084(s32 stage, int value);
 extern void fn_1_9A958(int, int);
 extern void fn_1_46EA8(u32);
@@ -795,7 +795,7 @@ extern void fn_1_9AA2C(s32);
 extern void fn_1_12E0B8(s16, s16, void *, void *, s32, const char * *, u32);
 extern void fn_800713E0(uintptr_t, uintptr_t);
 extern void fn_1_8019C(uintptr_t);
-extern void fn_1_12B3F8(void *, uintptr_t, uintptr_t, void *, void *, void *);
+extern void fn_1_12B3F8(void *, void *, void *, void *, void *, void *);
 extern void fn_1_12C6BC(uintptr_t);
 extern void fn_10_1B658(void);
 #include "game/scene_models.h"
@@ -810,7 +810,7 @@ extern u32 fn_1_12F258(void);
 extern void fn_80071718(void *);
 extern void fn_10_1B65C(void);
 extern void SelMagNameInputDisp(void);
-extern void name_entry_init(uintptr_t arg0, uintptr_t arg1, u8 arg2);
+extern void name_entry_init(void *arg0, void *arg1, u8 arg2);
 extern void name_entry_confirm_default(void);
 extern s32 name_entry_update(void);
 extern void name_entry_finish(void);
@@ -855,9 +855,9 @@ extern char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void fn_1_36A94(u8, MachineRecord *);
 u32 lbl_10_bss_55604;
 s16 lbl_10_bss_55608;
-extern void fn_1_130EE8(uintptr_t, uintptr_t);
+extern void fn_1_130EE8(void *, void *);
 extern s32 fn_1_1310E0(void);
-extern void fn_1_131084(uintptr_t, s32);
+extern void fn_1_131084(void *, s32);
 fn_10_B2C8_Slot lbl_10_bss_5560C[4];
 extern int fn_1_1317B4(void);
 extern int fn_1_B7C5C(void);
@@ -868,7 +868,7 @@ extern void reset_exec(void);
 extern s32 som_is_thread_running(void);
 extern void fn_8006FDEC(void);
 extern u32 fn_1_46C60(void);
-u32 lbl_10_bss_5565C;
+void *lbl_10_bss_5565C;
 s32 lbl_10_bss_55660;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
@@ -936,10 +936,10 @@ void _prolog(void) {
     }
     lbl_10_bss_0 = (void *)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), lbl_10_data_57C, 0x2AC);
     light_init_buf(lbl_10_bss_0);
-    lbl_10_bss_49384 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), lbl_10_data_57C, 0x2AD);
-    fn_1_3CF0((TaskManager *)lbl_10_bss_49384, 0x80);
-    lbl_10_bss_49388 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), lbl_10_data_57C, 0x2AE);
-    fn_1_3CF0((TaskManager *)lbl_10_bss_49388, 0x80);
+    lbl_10_bss_49384 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), lbl_10_data_57C, 0x2AD);
+    fn_1_3CF0(lbl_10_bss_49384, 0x80);
+    lbl_10_bss_49388 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), lbl_10_data_57C, 0x2AE);
+    fn_1_3CF0(lbl_10_bss_49388, 0x80);
     fn_1_5124(lbl_10_bss_49384, lbl_10_bss_49388);
     game_b_load_extra_by_index(1);
     if (state->flags & 0x40000000) {
@@ -993,7 +993,7 @@ void _prolog(void) {
     lbl_1_bss_970.unk_0 = 0;
     lbl_1_bss_970.unk_4 = 13;
     fn_8006CE1C(0.0f);
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_10_bss_0, 2);
     lbl_1_bss_8B3A0.unk_129 = 1;
     lbl_1_bss_8B3A0.courses = lbl_10_bss_4;
@@ -1156,10 +1156,10 @@ void fn_10_834(void) {
 
 /* fzgx:begin fn_10_AB8 */
 void fn_10_AB8(void) {
-    fn_1_435C((void *)(lbl_10_bss_49384));
+    fn_1_435C(lbl_10_bss_49384);
     fn_1_407C();
     timer_set_flag_da6();
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     fn_1_407C();
 }
 /* fzgx:end fn_10_AB8 */
@@ -1182,9 +1182,9 @@ void _epilog(void) {
     fn_1_46B4(__OSCurrHeap, lbl_10_bss_49380, lbl_10_data_57C, 0x425);
     fn_1_46B4(__OSCurrHeap, lbl_10_bss_0, lbl_10_data_57C, 0x426);
 
-    fn_1_435C((void *)(lbl_10_bss_49384));
+    fn_1_435C(lbl_10_bss_49384);
     fn_1_41A8();
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     fn_1_41A8();
     fn_1_6400();
     fn_1_46BFC();
@@ -1413,7 +1413,7 @@ void fn_10_12D8(void) {
     s16 value;
     s16 previous;
 
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = (fn_1_3F8C("SelModeDisp", (TaskCallback)SelModeDisp, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     audio = ((u8 *)lbl_1_bss_6EAD0);
@@ -1652,7 +1652,7 @@ void fn_10_1F28(void) {
     RaceSelect *state;
 
     if (lbl_10_bss_51740 != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -1675,7 +1675,7 @@ void fn_10_1F9C(void) {
     RaceSelect *st2;
     s32 v;
 
-    fn_1_435C((void *)( lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C( ("SelCourseDisp"), (TaskCallback)fn_10_F57C, (0), 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -2213,7 +2213,7 @@ void fn_10_3268(void) {
     fn_10_C594();
     fn_1_EC910();
     if (lbl_10_bss_51740 != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -2331,11 +2331,11 @@ fn_1_47F74(160);
 }
 fn_10_948C(lbl_10_bss_493A0, lbl_10_bss_4EEC0);
 }
-fn_1_435C((void *)( (lbl_10_bss_49388)));
+fn_1_435C(lbl_10_bss_49388);
 if (lbl_10_bss_51740 == -1) {
 lbl_10_bss_51740 = fn_1_3F8C("SelCarMapDisp", (TaskCallback)SelCarMapDisp, 0, 8);
 }
-fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
+fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
 lbl_10_bss_51744 = 0;
 lbl_10_bss_14 = (-1);
 lbl_10_bss_51B0C = -1;
@@ -2644,7 +2644,7 @@ next = 34;
 }
 selector = lbl_10_bss_4938C ;
 lbl_10_bss_14 = next;
-fn_1_4A00(0, selector, (lbl_10_bss_49388));
+fn_1_4A00(0, selector, lbl_10_bss_49388);
 lbl_10_bss_51744 = (0);
 fn_1_12F17C();
 if (lbl_1_bss_8B3A0.mode == 1) {
@@ -2656,14 +2656,14 @@ lbl_1_bss_8B3A0.flags |= 0x4000000;
 }
 lbl_10_bss_14 = (15);
 selector = lbl_10_bss_4938C ;
-fn_1_4A00(0, selector, (lbl_10_bss_49388));
+fn_1_4A00(0, selector, lbl_10_bss_49388);
 lbl_10_bss_51744 = (0);
 fn_1_12F17C();
 } else if (status == 2) {
 if (90.0 == lbl_10_bss_51B10) {
 lbl_10_bss_14 = (16);
 final_selector = lbl_10_bss_4938C ;
-fn_1_4A00(0, final_selector, (lbl_10_bss_49388));
+fn_1_4A00(0, final_selector, lbl_10_bss_49388);
 lbl_10_bss_51744 = (0);
 fn_1_12F17C();
 lbl_10_bss_51B0C = 1;
@@ -2696,7 +2696,7 @@ void fn_10_436C(void) {
     }
 
     if (lbl_1_bss_96A != 0x14 && lbl_10_bss_51740 != -1) {
-        fn_1_435C((void *)lbl_10_bss_49388);
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -2750,9 +2750,9 @@ void fn_10_436C(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void fn_10_4568(void) {
-    fn_1_435C((void *)( (lbl_10_bss_49388)));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelStartYourEngineDisp", (TaskCallback)fn_10_21E30, 0, 8);
-    fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
+    fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
     fn_1_47F74(0x8b);
@@ -2803,7 +2803,7 @@ void fn_10_472C(void) {
     fn_10_C594();
     fn_1_48140(0x8b);
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = (-1);
     }
@@ -2814,7 +2814,7 @@ void fn_10_472C(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void fn_10_4790(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = (fn_1_3F8C("SelRecordDisp", (TaskCallback)SelRecordDisp, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -2895,7 +2895,7 @@ void fn_10_4838(void) {
 /* fzgx:begin fn_10_4A84 */
 void fn_10_4A84(void) {
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -3071,7 +3071,7 @@ void fn_10_4D78(void) {
 
 /* fzgx:begin fn_10_5148 */
 void fn_10_5148(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelComDisp", (TaskCallback)SelComDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -3087,7 +3087,7 @@ void fn_10_51BC(void) {
 /* fzgx:begin fn_10_51CC */
 void fn_10_51CC(void) {
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -3165,7 +3165,7 @@ void fn_10_5230(void) {
                 &lbl_10_bss_51740);
     selector = lbl_10_bss_4938C;
     lbl_10_bss_14 = (-1);
-    fn_1_4A00(1, selector, (lbl_10_bss_49388));
+    fn_1_4A00(1, selector, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     gs2->courses->unk_19 = 0;
     if (gs->flags & 0x40000000) {
@@ -3649,7 +3649,7 @@ void fn_10_6518(void) {
     if (!(gs->flags & 0x40000000) && lbl_1_bss_8B3A0.mode == 0) {
         switch (fn_10_C258( &lbl_1_bss_8B3A0, lbl_1_bss_962)) {
         case 0:
-            result = fn_1_12B3BC( (fn_10_6518_Desc *)(&(*((fn_10_6518_Desc *)&lbl_10_bss_51B14))), ((void *)lbl_10_bss_49384), ((void *)lbl_10_bss_49388),
+            result = fn_1_12B3BC( (fn_10_6518_Desc *)(&(*((fn_10_6518_Desc *)&lbl_10_bss_51B14))), lbl_10_bss_49384, lbl_10_bss_49388,
                                  (*(s32 (*)[4])&lbl_10_bss_51758), (*(u8 (*)[0x20])&lbl_10_bss_51768),
                                  &lbl_10_bss_51740, 1);
             if (result == 1) {
@@ -3675,7 +3675,7 @@ void fn_10_6518(void) {
                 } else {
                     lbl_10_bss_14 = (0x10);
                 }
-                fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+                fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
                 lbl_10_bss_51744 = 0;
                 fn_1_12F17C();
                 fn_1_469BC();
@@ -3696,7 +3696,7 @@ void fn_10_6518(void) {
                     gs->flags = flags | 0x08000000;
                 }
                 lbl_1_bss_6EAB4 |= 0x24;
-                fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+                fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
                 lbl_10_bss_51744 = 0;
                 fn_1_12F17C();
             }
@@ -3724,7 +3724,7 @@ void fn_10_6518(void) {
     } else if (!(gs->flags & 0x40000000) && lbl_1_bss_8B3A0.mode == 3) {
         switch (fn_10_C258( &lbl_1_bss_8B3A0, lbl_1_bss_962)) {
         case 0:
-            result = fn_1_12B3BC( (fn_10_6518_Desc *)(&(*((fn_10_6518_Desc *)&lbl_10_bss_51B14))), ((void *)lbl_10_bss_49384), ((void *)lbl_10_bss_49388),
+            result = fn_1_12B3BC( (fn_10_6518_Desc *)(&(*((fn_10_6518_Desc *)&lbl_10_bss_51B14))), lbl_10_bss_49384, lbl_10_bss_49388,
                                  (*(s32 (*)[4])&lbl_10_bss_51758), (*(u8 (*)[0x20])&lbl_10_bss_51768),
                                  &lbl_10_bss_51740, 1);
             if (result == 1) {
@@ -3750,7 +3750,7 @@ void fn_10_6518(void) {
                 } else {
                     lbl_10_bss_14 = (0x10);
                 }
-                fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+                fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
                 lbl_10_bss_51744 = 0;
                 fn_1_12F17C();
                 fn_1_469BC();
@@ -3771,7 +3771,7 @@ void fn_10_6518(void) {
                     gs->flags = flags | 0x08000000;
                 }
                 lbl_1_bss_6EAB4 |= 0x24;
-                fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+                fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
                 lbl_10_bss_51744 = 0;
                 fn_1_12F17C();
             }
@@ -3797,7 +3797,7 @@ void fn_10_6518(void) {
             break;
         }
     } else {
-        result = fn_1_12B3BC( (fn_10_6518_Desc *)(&(*((fn_10_6518_Desc *)&lbl_10_bss_51B14))), ((void *)lbl_10_bss_49384), ((void *)lbl_10_bss_49388),
+        result = fn_1_12B3BC( (fn_10_6518_Desc *)(&(*((fn_10_6518_Desc *)&lbl_10_bss_51B14))), lbl_10_bss_49384, lbl_10_bss_49388,
                              (*(s32 (*)[4])&lbl_10_bss_51758), (*(u8 (*)[0x20])&lbl_10_bss_51768),
                              &lbl_10_bss_51740, 0);
         if (result == 1) {
@@ -3808,7 +3808,7 @@ void fn_10_6518(void) {
                 gs->flags = flags | 0x08000000;
             }
             lbl_1_bss_6EAB4 |= 0x24;
-            fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+            fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
             lbl_10_bss_51744 = 0;
             fn_1_12F17C();
         } else if (result == -1) {
@@ -3821,7 +3821,7 @@ void fn_10_6518(void) {
             } else {
                 lbl_10_bss_14 = (0x10);
             }
-            fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+            fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
             lbl_10_bss_51744 = 0;
             fn_1_12F17C();
             fn_1_469BC();
@@ -3902,9 +3902,9 @@ void fn_10_7130(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void fn_10_7320(void) {
-    fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
+    fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
-    fn_1_435C((void *)( (lbl_10_bss_49388)));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelMagCardCheckDisp", (TaskCallback)fn_10_1B658, 0, 8);
     fn_1_12F1E8(480);
     lbl_10_bss_14 = (-1);
@@ -3965,7 +3965,7 @@ void fn_10_73AC(void) {
 /* fzgx:begin fn_10_757C */
 void fn_10_757C(void) {
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = (-1);
     }
@@ -4074,7 +4074,7 @@ void fn_10_75D4(void) {
         fn_1_12E0B8(index, 0x31, &lbl_10_bss_51B7C[player], lbl_10_bss_52EFC[player], 0,
                     names, 1);
     }
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelMagCardDataDisp", (TaskCallback)SelMagCardDataDisp, 0, 8);
     if (lbl_10_bss_555FC == 1) {
         fn_1_12F1E8(0x1E0);
@@ -4208,7 +4208,7 @@ void fn_10_7A10(void) {
     if (done == 1) {
         lbl_10_bss_14 = ((gs->flags & 0x2000) ? 0x15 : 0xE);
         fn_1_12F1E8(0);
-        fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+        fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         lbl_1_bss_6EAB4 |= 0x24;
         lbl_1_bss_8B3A0.unk_129 = 0;
@@ -4256,7 +4256,7 @@ void fn_10_7E84(void) {
     }
 
     if (lbl_10_bss_51740 != -1) {
-        fn_1_435C((void *)lbl_10_bss_49388);
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -4278,10 +4278,10 @@ void fn_10_7E84(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void fn_10_7FC0(void) {
-    fn_1_435C((void *)( (lbl_10_bss_49388)));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelMagCardBuyDisp", (TaskCallback)fn_10_1B65C, 0, 8);
     fn_1_12F1E8(480);
-    fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
+    fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
 }
@@ -4335,7 +4335,7 @@ void fn_10_82BC(void) {
     s32 state = lbl_10_bss_51740;
 
     if (state != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -4344,7 +4344,7 @@ void fn_10_82BC(void) {
 
 /* fzgx:begin fn_10_8314 */
 void fn_10_8314(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelMagNameInputDisp", (TaskCallback)SelMagNameInputDisp, 0, 8);
     fn_1_12F1E8(3600);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
@@ -4399,7 +4399,7 @@ void fn_10_83C0(void) {
 void fn_10_84DC(void) {
     name_entry_finish();
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = ((u32)-1);
     }
@@ -4408,7 +4408,7 @@ void fn_10_84DC(void) {
 
 /* fzgx:begin fn_10_8538 */
 void fn_10_8538(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelChallengerStandbyDisp", (TaskCallback)SelChallengerStandbyDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -4498,7 +4498,7 @@ u8 fn_10_8780(void) {
 /* fzgx:begin fn_10_8800 */
 void fn_10_8800(void) {
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -4512,9 +4512,9 @@ void fn_10_8800(void) {
 void fn_10_8870(void) {
     s32 lab_t0;
 
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelChallengerWaitDisp", (TaskCallback)SelChallengerWaitDisp, 0, 8);
-    fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
+    fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = (0);
     lab_t0 = 0x384;
     fn_1_12F1E8(lab_t0);
@@ -4572,7 +4572,7 @@ void fn_10_8930(void) {
 void fn_10_8AAC(void) {
     fn_1_48140(2);
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -4583,7 +4583,7 @@ void fn_10_8AAC(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void fn_10_8B0C(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = (fn_1_3F8C("SelCautionDisp", (TaskCallback)SelCautionDisp, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -4637,7 +4637,7 @@ void fn_10_8BB8(void) {
     }
     if ((v4 != 0 && fn_1_12F258() < 300) || fn_1_12F228() != 0) {
         fn_1_12F1E8(0);
-        fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+        fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         (*(struct S14 *)(&lbl_10_bss_14)).f = 31;
     }
@@ -4648,7 +4648,7 @@ void fn_10_8BB8(void) {
 /* fzgx:begin fn_10_8D90 */
 void fn_10_8D90(void) {
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -4660,7 +4660,7 @@ void fn_10_8D90(void) {
 s32 lbl_10_data_7B0 = -1;
 
 void fn_10_8DFC(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelCardAllDisp", (TaskCallback)SelCardAllDisp, NULL, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -4670,7 +4670,7 @@ void fn_10_8DFC(void) {
     lbl_1_bss_8B3A0.courses->unk_17 = 0;
     if (lbl_1_bss_7180C != 0) {
         fn_1_B7F24();
-        fn_1_435C((void *)(lbl_10_bss_49384));
+        fn_1_435C(lbl_10_bss_49384);
         lbl_10_data_7B0 = fn_1_3F8C("memcard_load_calc", (TaskCallback)memcard_load_calc, &lbl_10_bss_55604, 8);
     }
     sound_bgm_play_new(lbl_1_bss_6EAD0->bgm, 3);
@@ -4735,7 +4735,7 @@ void fn_10_8F0C(void) {
                 fn_1_12F1E8(0);
                 flag = (((fn_10_8F0C_SelSub *)st->courses))->unk_17;
                 lbl_10_bss_14 = (0x19 + ((-flag | flag) >> 31));
-                fn_1_4A00(0, lbl_10_bss_4938C, (lbl_10_bss_49388));
+                fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
                 lbl_10_bss_51744 = 0;
             }
         }
@@ -4748,12 +4748,12 @@ void fn_10_8F0C(void) {
 /* fzgx:begin fn_10_9154 */
 void fn_10_9154(void) {
     if (lbl_10_bss_51740 != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
     if (lbl_10_data_7B0 != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49384));
+        fn_1_435C(lbl_10_bss_49384);
         fn_1_426C(lbl_10_data_7B0);
         lbl_10_data_7B0 = -1;
     }
@@ -6132,10 +6132,10 @@ void fn_10_C298(RaceSelect *self, int index) {
 
 /* fzgx:begin fn_10_C2BC */
 void fn_10_C2BC(void) {
-    uintptr_t value;
+    void *value;
 
-    value = ((uintptr_t)fn_1_4630(__OSCurrHeap, 0x20700, lbl_10_data_57C, SEL_LATE_LINE(0x1766)));
-    (*(u32 (*)[2])&lbl_10_bss_5565C)[0] = value;
+    value = fn_1_4630(__OSCurrHeap, 0x20700, lbl_10_data_57C, SEL_LATE_LINE(0x1766));
+    lbl_10_bss_5565C = value;
     fn_1_130EE8(lbl_10_bss_49384, lbl_10_bss_49388);
     lbl_10_bss_14 = (-1);
 }
@@ -6211,7 +6211,7 @@ void fn_10_C328(void) {
 void fn_10_C49C(void) {
     if (fn_1_1317B4() == 0) {
         if (fn_1_B7C5C() == 0) {
-            fn_80008BA8(lbl_10_bss_3C0, (void *)((*(u32 (*)[2])&lbl_10_bss_5565C)[0]), 0x20700);
+            fn_80008BA8(lbl_10_bss_3C0, lbl_10_bss_5565C, 0x20700);
             lbl_10_bss_4938F = 1;
         } else {
             lbl_10_bss_4938F = 0;
@@ -6219,14 +6219,14 @@ void fn_10_C49C(void) {
     }
     if (fn_1_1317B4() == 1) {
         if (fn_1_B7C5C() == 0) {
-            fn_80008BA8(&lbl_10_bss_3C0[4], (void *)((*(u32 (*)[2])&lbl_10_bss_5565C)[0]), 0x20700);
+            fn_80008BA8(&lbl_10_bss_3C0[4], lbl_10_bss_5565C, 0x20700);
             lbl_10_bss_49390[0] = 1;
         } else {
             lbl_10_bss_49390[0] = 0;
         }
     }
     fn_1_131004();
-    fn_1_46B4(__OSCurrHeap, (void *)((*(u32 (*)[2])&lbl_10_bss_5565C)[0]), lbl_10_data_57C, SEL_LATE_LINE(0x17a0));
+    fn_1_46B4(__OSCurrHeap, lbl_10_bss_5565C, lbl_10_data_57C, SEL_LATE_LINE(0x17a0));
 }
 /* fzgx:end fn_10_C49C */
 
@@ -6412,10 +6412,10 @@ void fn_10_CA90(void) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 void fn_10_CA94(void) {
-    fn_1_435C((void *)( (lbl_10_bss_49388)));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelMagCardSucceedDisp", (TaskCallback)fn_10_1B660, 0, 8);
     fn_1_12F1E8(480);
-    fn_1_4A00(1, lbl_10_bss_4938C, (lbl_10_bss_49388));
+    fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
     lbl_10_bss_14 = (-1);
 }
@@ -6478,7 +6478,7 @@ void fn_10_CB20(void) {
 /* fzgx:begin fn_10_CD90 */
 void fn_10_CD90(void) {
     if (lbl_10_bss_51740 != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = -1;
     }
@@ -6487,7 +6487,7 @@ void fn_10_CD90(void) {
 
 /* fzgx:begin fn_10_CDE8 */
 void fn_10_CDE8(void) {
-    fn_1_435C((void *)(lbl_10_bss_49388));
+    fn_1_435C(lbl_10_bss_49388);
     lbl_10_bss_51740 = fn_1_3F8C("SelSinglecheckDisp", (TaskCallback)SelSinglecheckDisp, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
@@ -6503,7 +6503,7 @@ void fn_10_CE5C(void) {
 /* fzgx:begin fn_10_CE6C */
 void fn_10_CE6C(void) {
     if ((lbl_10_bss_51740) != -1) {
-        fn_1_435C((void *)(lbl_10_bss_49388));
+        fn_1_435C(lbl_10_bss_49388);
         fn_1_426C(lbl_10_bss_51740);
         lbl_10_bss_51740 = (-1);
     }

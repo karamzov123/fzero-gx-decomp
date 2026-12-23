@@ -29,7 +29,7 @@ typedef struct CarModel {
 } CarModel;
 
 typedef struct CarModelEntry {
-    u32 unk_0;
+    CarModel *model;
     char *name;
 } CarModelEntry;
 

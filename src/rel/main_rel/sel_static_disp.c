@@ -1141,7 +1141,7 @@ char lbl_1_data_41928[] = "NULL\n";
 char lbl_1_data_41930[] = "%dP \x83\x4A\x83\x89\x81\x5B[%d]\n";
 
 u32 lbl_1_bss_8E424;
-u8 lbl_1_bss_8E404[0x20];
+void *lbl_1_bss_8E404[8];
 Sig_fn_1_FCFA4_CasObj *lbl_1_bss_8E3E4[8];
 f32 lbl_1_bss_8E3E0;
 s32 lbl_1_bss_8E3D0[4];
@@ -1265,8 +1265,8 @@ typedef struct Obj Obj;
 struct Obj {
     s16 index;
     u8 pad_2[2];
-    u32 field_4;
-    u32 field_8;
+    Rob *field_4;
+    Rob *field_8;
     u8 pad_c[0x2c];
     Vec3 field_38;
     Vec3 field_44;
@@ -1282,7 +1282,7 @@ s32 fn_1_131B90(Obj* obj) {
     local_b = obj->field_44;
     local_a = obj->field_38;
     index = obj->index;
-    fn_1_13198C(index, &local_a, &local_b, (void *)obj->field_4, (void *)obj->field_8,
+    fn_1_13198C(index, &local_a, &local_b, obj->field_4, obj->field_8,
                 obj->field_50[index]);
     return 0;
 }
@@ -5867,29 +5867,29 @@ void fn_1_13F8C4(void) {
 
 // Clear the cached static-display handles before rebuilding the resource set.
 void fn_1_13F948(void) {
-    ((u32 *)lbl_1_bss_8E404)[0] = 0;
-    ((u32 *)lbl_1_bss_8E404)[1] = 0;
-    ((u32 *)lbl_1_bss_8E404)[2] = 0;
-    ((u32 *)lbl_1_bss_8E404)[3] = 0;
-    ((u32 *)lbl_1_bss_8E404)[4] = 0;
-    ((u32 *)lbl_1_bss_8E404)[5] = 0;
-    ((u32 *)lbl_1_bss_8E404)[6] = 0;
-    ((u32 *)lbl_1_bss_8E404)[7] = 0;
+    lbl_1_bss_8E404[0] = 0;
+    lbl_1_bss_8E404[1] = 0;
+    lbl_1_bss_8E404[2] = 0;
+    lbl_1_bss_8E404[3] = 0;
+    lbl_1_bss_8E404[4] = 0;
+    lbl_1_bss_8E404[5] = 0;
+    lbl_1_bss_8E404[6] = 0;
+    lbl_1_bss_8E404[7] = 0;
 }
 
 // Allocate and initialize the static-display resource for a byte-sized slot.
 void fn_1_13F974(u32 slot_arg) {
     u32 slot = slot_arg & 0xFF;
-    u32* resource_slots = (u32*)lbl_1_bss_8E404;
+    void **resource_slots = lbl_1_bss_8E404;
 
     resource_slots[slot] =
-        (u32)fn_1_45D0(__OSCurrHeap, 0x440, lbl_1_data_419E0, VERSION_SELECT(5416, 5459, 5390));
-    fn_80008BEC((void *)resource_slots[slot], 0, 0x440);
+        fn_1_45D0(__OSCurrHeap, 0x440, lbl_1_data_419E0, VERSION_SELECT(5416, 5459, 5390));
+    fn_80008BEC(resource_slots[slot], 0, 0x440);
 }
 
 // Look up the static-display object stored in the caller-selected byte slot.
-u32 fn_1_13F9DC(u32 slot) {
-    return ((u32*)lbl_1_bss_8E404)[slot & 0xFF];
+void *fn_1_13F9DC(u32 slot) {
+    return lbl_1_bss_8E404[slot & 0xFF];
 }
 
 typedef struct {
@@ -5902,13 +5902,13 @@ void fn_1_13F9F0(void) {
     u8 slot;
 
     for (slot = 0; slot < 8; slot++) {
-        if (((u32 *)lbl_1_bss_8E404)[slot] != 0) {
-            if (((FnObject *)((u32 *)lbl_1_bss_8E404)[slot])->unk_3A4 != 0) {
-                fn_1_7F3AC((void *)((u32 *)lbl_1_bss_8E404)[slot]);
+        if (lbl_1_bss_8E404[slot] != 0) {
+            if (((FnObject *)lbl_1_bss_8E404[slot])->unk_3A4 != 0) {
+                fn_1_7F3AC((void *)lbl_1_bss_8E404[slot]);
             }
-            fn_1_46B4(__OSCurrHeap, (void *)((((u32 *)lbl_1_bss_8E404)[slot])), (const char *)(lbl_1_data_419E0), VERSION_SELECT(5438, 5481, 5412));
+            fn_1_46B4(__OSCurrHeap, (void *)((lbl_1_bss_8E404[slot])), (const char *)(lbl_1_data_419E0), VERSION_SELECT(5438, 5481, 5412));
         }
-        ((u32 *)lbl_1_bss_8E404)[slot] = 0;
+        lbl_1_bss_8E404[slot] = 0;
     }
 }
 
