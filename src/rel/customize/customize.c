@@ -111,7 +111,11 @@ void CD_SaveNoSel(void); /* rel/customize/toolkit_b.c */
 void CD_ShopTopDisp(void); /* rel/customize/toolkit_b.c */
 void sound_bgm_play_new(void *, s32); /* rel/main_rel/sound.c */
 void CustomizeTopDisp(void); /* rel/customize/toolkit_b.c */
+#ifdef __MWERKS__
 s16 fn_1_152CB4(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
+#else
+s32 fn_1_152CB4(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
+#endif
 u32 fn_1_8D5F0(s16); /* rel/main_rel/car.c */
 s32 fn_1_F7BE4(s16); /* rel/main_rel/spline_d.c */
 s32 fn_1_152970(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
@@ -147,12 +151,20 @@ void fn_1_F8A58(u32); /* rel/main_rel/spline_d.c */
 void fn_1_F83F0(s16); /* rel/main_rel/spline_d.c */
 void fn_1_F8C74(s32); /* rel/main_rel/spline_d.c */
 void fn_1_F8C00(s32); /* rel/main_rel/spline_d.c */
+#ifdef __MWERKS__
 u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
+#else
+u16 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
+#endif
 void fn_1_FDFF4(void); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FC4E0(void *, int); /* rel/main_rel/bg_cas_c.c */
 u8 fn_1_B7C00(void); /* rel/main_rel/memcard.c */
 u32 fn_1_B7C5C(void); /* rel/main_rel/memcard.c */
+#ifdef __MWERKS__
 s16 fn_1_14F014(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
+#else
+int fn_1_14F014(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
+#endif
 void FixCameraExec(void *); /* rel/main_rel/bg_for.c */
 void fn_1_F8580(void); /* rel/main_rel/spline_d.c */
 void fn_1_4AE0C(const char*, ...); /* rel/main_rel/font.c */

@@ -316,7 +316,11 @@ typedef struct F65Color { u8 r, g, b, a; } F65Color;
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
 extern void fn_800736C0(s32 index, F65Color color);
+#ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32, f32);
+#else
+extern s32 lbl_8006D24C(f32, f32);
+#endif
 extern void mathutil_mtxA_rotate_z(s16);
 
 

@@ -467,7 +467,11 @@ extern void fn_1_250F8(CarBody *);
 extern void fn_1_266A8(CarBody *);
 extern MachineRecord *fn_1_36AD0(void);
 extern void timer_slot_start(s32);
+#ifdef __MWERKS__
 extern s16 timer_slot_elapsed_us(s32);
+#else
+extern u32 timer_slot_elapsed_us(s32);
+#endif
 extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
@@ -508,7 +512,7 @@ extern s16 fn_1_7B054(void);
 void car_test_init_cars(Car *cars);
 static void fn_1_96C40_grid(s32 cx, s32 cz);
 extern void fn_1_983CC(void *, void *);
-extern s32 fn_1_A5DC4(void);
+extern s8 fn_1_A5DC4(void);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
 extern s32 prog_is_disabled(u8);
@@ -534,7 +538,11 @@ extern int fn_1_F7BE4(s16 arg0);
 extern void fn_1_FC414(void *, u32);
 extern void fn_1_FCF74(void);
 extern void fn_1_FCFA4(void *);
+#ifdef __MWERKS__
 extern u8 fn_1_FD844(MachineRecord *record, Fn1_82C70_Work *work);
+#else
+extern int fn_1_FD844(MachineRecord *record, Fn1_82C70_Work *work);
+#endif
 extern s32 fn_1_FDB40(void **);
 extern void fn_1_FDC00(void *, void *, f32);
 extern void fn_1_FDD7C(void *, void *);

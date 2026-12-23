@@ -156,8 +156,12 @@ extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void fn_1_A5AA0(const char *, void *);
 extern void rel_unlink_module(void *);
+#ifdef __MWERKS__
 extern s32 fn_1_A5DC4(void);
-extern u32 fn_1_FA638(void);
+#else
+extern s8 fn_1_A5DC4(void);
+#endif
+extern u8 fn_1_FA638(void);
 extern void fn_1_FA650(void);
 extern void fn_1_49514(GXColor value);
 #if VERSION == VERSION_PAL

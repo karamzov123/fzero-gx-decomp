@@ -226,7 +226,11 @@ extern s32 lbl_1_data_34628[16];
 extern u32 ARFree(u32 *arg0);
 extern void ADXT_SetOutVol(ADXTHandle *arg0, s32 arg1);
 extern void ADXT_Stop(ADXTHandle *handle);
+#ifdef __MWERKS__
 extern s32 reset_is_requested(void);
+#else
+extern u8 reset_is_requested(void);
+#endif
 extern void ADXT_Destroy(ADXTHandle *arg0);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);

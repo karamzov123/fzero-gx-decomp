@@ -36,7 +36,11 @@ extern void ord_tbl_insert_node(void *, void *);
 #include "rel/main_rel/bg_lig.h"
 
 #include "dol/boot_picture.h"
+#ifdef __MWERKS__
 extern u32 fn_1_76504(s32, void *, s32);
+#else
+extern u8 fn_1_76504(s32, void *, s32);
+#endif
 extern void fn_1_7269C(u32, s32, void *);
 extern void fn_1_D8388(void *obj, s32 unused);
 extern void fn_1_627C(s32 index);
@@ -128,7 +132,11 @@ void fn_1_D7274(void) {
 }
 
 #include "dol/boot_picture.h"
+#ifdef __MWERKS__
 extern u32 fn_1_76504(s32, void *, s32);
+#else
+extern u8 fn_1_76504(s32, void *, s32);
+#endif
 extern void fn_1_7269C(u32, s32, void *);
 extern void fn_1_D8388(void *obj, s32 unused);
 extern void fn_1_627C(s32 index);

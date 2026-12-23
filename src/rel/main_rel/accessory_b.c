@@ -72,7 +72,11 @@ extern void fn_1_862A8(s32, struct Vec3 *);
 extern void fn_1_862D4(s32, Vec3 *);
 extern u32 fn_1_864E8(s32);
 extern s8 fn_1_86624(void);
+#ifdef __MWERKS__
 extern s32 fn_1_86678(s32 arg);
+#else
+extern u8 fn_1_86678(s32 arg);
+#endif
 #ifdef __MWERKS__
 extern u32 fn_1_86810(s32);
 #else
@@ -82,7 +86,11 @@ extern f32 fn_1_8CAF4(u32, s32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 extern f32 get_perspective_inv_tan(void);
+#ifdef __MWERKS__
 extern u8 bg_lig_callback_a(u8, void *);
+#else
+extern int bg_lig_callback_a(u8, void *);
+#endif
 extern u32 fn_1_EB0B0(void);
 extern u8 *fn_1_F1C54(u32);
 extern s32 fn_1_F1D60(void);

@@ -209,9 +209,17 @@ extern u32 lbl_801A63C0;
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(fn_1_77384_Work *work);
+#ifdef __MWERKS__
 extern s32 lbl_8006D2AC(f32);
+#else
+extern s16 lbl_8006D2AC(f32);
+#endif
 extern f32 lbl_8006D188(s32);
+#ifdef __MWERKS__
 extern s32 lbl_8006D3D0(f32 x);
+#else
+extern s16 lbl_8006D3D0(f32 x);
+#endif
 extern u32 GXGetTexObjFmt(void *arg0);
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);

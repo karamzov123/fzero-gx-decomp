@@ -33,10 +33,18 @@ extern GamePad lbl_1_bss_9F8[4];
 extern void sound_bgm_play_new(void *, u32);
 extern void fn_1_4CC0(void);
 extern int fn_1_B7E98(int);
+#ifdef __MWERKS__
 extern u8 fn_1_B8338(int);
+#else
+extern s32 fn_1_B8338(int);
+#endif
 extern s32 fn_1_B8EDC(u32);
 extern void fn_1_1317C4(void);
+#ifdef __MWERKS__
 extern s32 fn_1_1318B8(void);
+#else
+extern u8 fn_1_1318B8(void);
+#endif
 extern s32 fn_1_1318D4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);

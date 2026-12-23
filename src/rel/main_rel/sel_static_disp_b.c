@@ -446,8 +446,13 @@ extern void *fn_1_8472C(Sig_fn_1_8472C_Fn18472CObject *);
 extern void *fn_1_868C0(s8);
 extern void *fn_1_86900(s32 arg0);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
+#ifdef __MWERKS__
 extern u32 fn_1_A5D88(void);
 extern u32 fn_1_A5DB0(void);
+#else
+extern u16 fn_1_A5D88(void);
+extern u16 fn_1_A5DB0(void);
+#endif
 extern s16 fn_1_C8294(struct fn_1_144254_Bounds *, u8, s32);
 extern s32 fn_1_D2D38(void);
 extern u8 fn_1_D2D48(void);

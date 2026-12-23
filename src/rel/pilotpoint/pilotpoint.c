@@ -118,7 +118,11 @@ extern s32 fn_1_B7F58(fn_14_1090_Result *);
 
 extern s32 fn_1_155F8C(void);
 extern s32 fn_1_F1B94(void);
+#ifdef __MWERKS__
 extern s32 fn_1_F1B84(void);
+#else
+extern u8 fn_1_F1B84(void);
+#endif
 extern u8 fn_14_DC2C(void);
 extern void fn_14_DC28(void);
 

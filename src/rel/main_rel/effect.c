@@ -887,7 +887,11 @@ extern void fn_80074300(u16, u16, u16, u16);
 extern void fn_80074438(u16, u16, u32, u32);
 extern f32 lbl_8006D188(s32);
 extern void lbl_8006D1B8(s16,void *);
+#ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32, f32);
+#else
+extern s32 lbl_8006D24C(f32, f32);
+#endif
 extern void lbl_8006D5A4(void *, void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern void lbl_8006D7B0(void);

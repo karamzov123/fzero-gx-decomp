@@ -45,7 +45,11 @@ int ADXT_InsertSilence(ADXTHandle *adxt, int channels, int samples);
 void ADXT_SetTranspose(ADXTHandle *adxt, int semitones, int cents);             /* ADXT_SetTranspose */
 int ADXT_GetOutVol(ADXTHandle *adxt);                                        /* ADXT_GetOutVol */
 void ADXT_SetOutVol(ADXTHandle *adxt, int volume);                           /* ADXT_SetOutVol */
+#ifdef __MWERKS__
 int ADXT_GetOutPan(ADXTHandle *adxt, int channel);                           /* ADXT_GetOutPan */
+#else
+s16 ADXT_GetOutPan(ADXTHandle *adxt, int channel);                           /* ADXT_GetOutPan */
+#endif
 void ADXT_SetOutPan(ADXTHandle *adxt, int channel, int pan);
 void SFA_Init(void);                                                   /* SFA_Init */
 void SFA_Finish(void);                                                   /* SFA_Finish */

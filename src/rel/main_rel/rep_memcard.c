@@ -68,7 +68,11 @@ extern void fn_1_C0510(void *arg0);
 #define fn_1_C0510(arg0, arg1, arg2) (fn_1_C0510)(arg0)
 #endif
 extern void fn_1_C1394(RepMemcardReplay *replay);
+#ifdef __MWERKS__
 extern s32 fn_1_FA638(void);
+#else
+extern u8 fn_1_FA638(void);
+#endif
 extern void fn_1_159440(s32 arg0, s32 arg1);
 extern void fn_1_1596DC(s32 arg0);
 

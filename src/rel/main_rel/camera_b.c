@@ -265,7 +265,7 @@ extern void fn_8006EDBC(void *,void *,s16 *,s16 *);
 extern void lbl_8006D1BC(s16,f32 *,f32 *);
 extern void lbl_8006D8E4(f32,f32);
 extern void mathutil_mtxA_rotate_x_s_c(f32,f32);
-extern s16 lbl_8006D24C(f32,f32);
+extern s32 lbl_8006D24C(f32,f32);
 extern void fn_8006F1F0(void *,void *,void *);
 extern void fn_8006F4E0(s16 *arg0);
 extern int fn_1_20A5C(void *, void *);

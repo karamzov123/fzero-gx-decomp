@@ -583,7 +583,7 @@ extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
 
-extern u32 fn_1_584AC(void);
+extern u16 fn_1_584AC(void);
 extern void fn_80073A58(int, void *, s8);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);

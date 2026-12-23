@@ -538,7 +538,11 @@ extern s32 fn_1_3F1D4(void);
 extern u32 fn_1_3F7D0(void);
 /* The result is an int for its callers: fn_1_CA2A4 and fn_1_CA690 use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
+#ifdef __MWERKS__
 extern u32 fn_1_3F7E0(void);
+#else
+extern u8 fn_1_3F7E0(void);
+#endif
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32 index);
 extern u16 fn_1_486C4(u32 value);
@@ -567,7 +571,11 @@ extern void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...);
 #endif
 extern u8 fn_1_5348(void);
 extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
+#ifdef __MWERKS__
 extern u32 fn_1_584AC(void);
+#else
+extern u16 fn_1_584AC(void);
+#endif
 extern s16 fn_1_7B054(void);
 extern int fn_1_8623C(void);
 extern Progress *fn_1_8627C(s32 index);

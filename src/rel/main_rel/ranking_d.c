@@ -126,7 +126,11 @@ int fn_1_159588(int arg) {
 #include "game/rand.h"
 
 #include "game/game_main.h"
+#ifdef __MWERKS__
 extern s8 fn_1_46DC4(void *object);
+#else
+extern s32 fn_1_46DC4(void *object);
+#endif
 
 void fn_1_1596DC(int index) {
     RankingArchive *entry;

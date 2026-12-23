@@ -44,8 +44,13 @@ extern s32 ADXSJD_GetTotalNumSmpl(void *);
 extern s32 ADXSJD_GetOutBps(void *);
 extern s32 ADXSJD_GetFormat(void *);
 extern void *ADXSJD_GetSpsdInfo(void *);
+#ifdef __MWERKS__
 extern s16 ADXSJD_GetDefPan(void *, s32);
 extern s16 ADXSJD_GetDefOutVol(void *);
+#else
+extern s32 ADXSJD_GetDefPan(void *, s32);
+extern s32 ADXSJD_GetDefOutVol(void *);
+#endif
 extern void ADXSJD_RestoreSnapshot(void *);
 extern void ADXSJD_TakeSnapshot(AdxSjdHandle *arg0);
 extern void ADXSJD_SetTrapNumSmpl(void *, s32);

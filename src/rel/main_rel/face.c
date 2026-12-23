@@ -537,7 +537,11 @@ typedef struct {
     u32 state;     /* 0x3C */
 } FaceObj;
 
+#ifdef __MWERKS__
 extern u32 fn_1_584AC(void);
+#else
+extern u16 fn_1_584AC(void);
+#endif
 
 void fn_1_D2110(FaceObj *o) {
     FaceVec d = { 0.0f, 0.0f, 0.0f };

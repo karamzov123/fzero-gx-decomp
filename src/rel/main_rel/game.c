@@ -541,7 +541,11 @@ extern s16 fn_1_8D7C8(void);
 extern void fn_1_8D894(CarBody *);
 extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
+#ifdef __MWERKS__
 extern s32 fn_1_8DB94(void);
+#else
+extern u8 fn_1_8DB94(void);
+#endif
 extern void fn_1_8DBA4(s32);
 extern void fn_1_8DBB0(void);
 extern void SetAllCarLOD(void);
@@ -739,7 +743,11 @@ extern const u16 lbl_1_rodata_DCDC[4][5][2];
 extern const u16 lbl_1_rodata_DD2C[4];
 extern const u16 lbl_1_rodata_DD34[6][3];
 extern f32 lbl_8006D188(s16 angle);
+#ifdef __MWERKS__
 extern u32 lbl_8006D24C(f32, f32);
+#else
+extern s32 lbl_8006D24C(f32, f32);
+#endif
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it

@@ -107,7 +107,11 @@ extern void fn_1_4FFC(void);
 extern void fn_1_451E4(void);
 extern void mode_update(void);
 extern void DrawOrdSys(void);
+#ifdef __MWERKS__
 extern u32 fn_8006FFDC(void);
+#else
+extern u16 fn_8006FFDC(void);
+#endif
 extern void sound_system_update(void);
 extern void fn_1_76218(s32);
 extern void fn_1_728B0(void);

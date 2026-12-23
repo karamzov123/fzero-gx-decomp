@@ -1152,7 +1152,7 @@ f32 lbl_1_bss_8E3E0;
 s32 lbl_1_bss_8E3D0[4];
 
 
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 
 const s16 lbl_1_rodata_8558[42] = {
     -10, -10, -15, 0, 0, 0, 0, 0, 0, 0,

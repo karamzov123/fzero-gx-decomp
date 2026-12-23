@@ -202,7 +202,11 @@ extern void fn_1_86194(f32);
 extern void fn_1_861B4(void);
 extern void *fn_1_86254(u32);
 extern RaceCar *fn_1_868C0(s8);
+#ifdef __MWERKS__
 extern s32 fn_1_8DB94(void);
+#else
+extern u8 fn_1_8DB94(void);
+#endif
 extern void fn_1_981C4(void);
 extern void fn_1_982C4(void);
 extern void fn_1_98230(void);

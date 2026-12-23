@@ -163,7 +163,7 @@ extern u16 fn_1_486C4(u32);
 extern s32 fn_1_486F8(u32);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
-extern s32 fn_1_A5DC4();
+extern s8 fn_1_A5DC4();
 extern s32 fn_1_A6F1C(void);
 extern f32 get_aspect_ratio(void);
 extern void save_perspective(void);

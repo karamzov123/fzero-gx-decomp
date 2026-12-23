@@ -32,12 +32,20 @@ extern s32 fn_1_B7CD4(void);
 extern void fn_1_B9BE0(void);
 extern void fn_1_B9C0C(void);
 extern void fn_1_B9DE8(MemcardWork *);
+#ifdef __MWERKS__
 extern s8 fn_1_BA144(MemcardWork *);
+#else
+extern s32 fn_1_BA144(MemcardWork *);
+#endif
 extern void fn_1_BC29C(MemcardWork *);
 extern void fn_1_BC310(MemcardWork *);
 extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
+#ifdef __MWERKS__
 extern u32 fn_3_1307C(void);
+#else
+extern u8 fn_3_1307C(void);
+#endif
 extern void GXSetTevColor(s32, GXColor);
 void emb_memcard_wait_ready(void);
 void emb_memcard_prepare_buffer(void);

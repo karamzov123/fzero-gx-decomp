@@ -106,7 +106,11 @@ extern void fn_1_627C();
 extern void *fn_1_8627C(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
+#ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32 y, f32 x);
+#else
+extern s32 lbl_8006D24C(f32 y, f32 x);
+#endif
 extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void fn_800736C0(s32 index, BgAurColor color);

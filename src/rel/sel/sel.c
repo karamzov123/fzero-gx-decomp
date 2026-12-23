@@ -701,8 +701,13 @@ extern int fn_1_F89E4(u8);
 u16 lbl_10_bss_5174E;
 u8 lbl_10_bss_51750;
 u16 lbl_10_bss_51752;
+#ifdef __MWERKS__
 extern u8 bg_lig_const_zero_b(void);
 extern u8 bg_lig_const_zero_c(void);
+#else
+extern int bg_lig_const_zero_b(void);
+extern int bg_lig_const_zero_c(void);
+#endif
 extern s32 fn_1_12F228(void);
 extern u32 fn_1_EB4BC(void);
 extern u8 fn_1_B7C00(void);
@@ -756,7 +761,11 @@ extern void SelRecordDisp(void);
 extern void record_init(void);
 extern void cmd_code_init(void *value);
 extern u8 lbl_10_bss_55CE0;
+#ifdef __MWERKS__
 extern u32 cmd_code_update(void);
+#else
+extern u16 cmd_code_update(void);
+#endif
 extern u8 record_update(void);
 extern void fn_1_14BD44(u8 *sel, s16 port);
 extern void record_cleanup(void);
@@ -780,7 +789,11 @@ extern int fn_1_13FB24(u32);
 extern u32 fn_1_F9FEC(void);
 extern void fn_1_12F128(s16);
 extern u32 fn_1_13FA88(s16);
+#ifdef __MWERKS__
 extern u8 bg_lig_const_one_b(u8);
+#else
+extern int bg_lig_const_one_b(u8);
+#endif
 #ifdef __MWERKS__
 extern u8 bg_lig_const_zero_f(void);
 #else
@@ -803,7 +816,11 @@ extern void fn_1_12AB38(void *);
 extern void *fn_1_D3884(void *);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12CCB0(s16, s16);
+#ifdef __MWERKS__
 extern s32 fn_1_12CB04(s16);
+#else
+extern s16 fn_1_12CB04(s16);
+#endif
 extern void SelMagCardDataDisp(void);
 Rob lbl_10_bss_51B7C[4];    /* the character of each player */
 extern u32 fn_1_12F258(void);

@@ -60,7 +60,11 @@ extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
 #include "game/scene_work.h"
 extern u8 lbl_1_bss_6EAC6;
 extern u8 lbl_1_bss_6F244[128];
+#ifdef __MWERKS__
 extern s32 fn_1_3F864(void);
+#else
+extern u8 fn_1_3F864(void);
+#endif
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_739C(Vec *pos, u8 count, u8 max);
 extern void fn_1_862D4(s32, Vec *);
@@ -494,7 +498,7 @@ struct Sig_fn_1_549F4_fn_1_549F4_Arg1 { u32 unk_0; u16 unk_4; };
 extern void frustum_set_camera(struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 *, struct Sig_fn_1_549F4_fn_1_549F4_Arg1 *, f32, f32, f32, f32);
 extern void fn_8006F4E0(s16 *);
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
-extern s32 fn_1_A5DC4(void);
+extern s8 fn_1_A5DC4(void);
 extern void frustum_set(void *);
 extern s32 fn_80007CDC(f32 *);
 extern s32 fn_80007D58(f32 *);

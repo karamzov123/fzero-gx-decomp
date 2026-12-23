@@ -86,7 +86,7 @@ extern u32 AXFXReverbStdShutdown(void *);
 extern u32 AXFXReverbHiShutdownDpl2(void *);
 #endif
 extern s32 AXFXChorusShutdown(void *);
-extern s16 AXFXDelayShutdown(void *);
+extern int AXFXDelayShutdown(void *);
 extern void MIXSetInput(void *, s32);
 extern s32 MIXGetInput(void *);
 extern void fn_8005CBF4(u32);

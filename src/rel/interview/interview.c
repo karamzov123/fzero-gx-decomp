@@ -95081,7 +95081,11 @@ typedef struct GXColors {
 GXColor c[3];
 } GXColors;
 
+#ifdef __MWERKS__
 extern int camera_get_state_flag(void);
+#else
+extern u8 camera_get_state_flag(void);
+#endif
 extern void fn_1_49514(GXColor);
 extern char *game_b_strtable_get(StringTable *table, u32 index);
 
@@ -96235,7 +96239,11 @@ void fn_17_849C(f32 value) {
 }
 
 
+#ifdef __MWERKS__
 extern int fn_1_FA638(void);
+#else
+extern u8 fn_1_FA638(void);
+#endif
 extern void fn_1_50190(void*, f32, f32, f32, f32, f32, f32);
 
 

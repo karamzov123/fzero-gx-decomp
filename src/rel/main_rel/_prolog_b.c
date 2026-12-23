@@ -54,7 +54,11 @@ extern s32 fn_1_3FC28(void);
 extern void pad_update_axes(PadAxes *axes);
 extern void fn_1_F2820(PadControl *controls, u8 *newly, u8 *previous);
 extern void pad_update_all(void);
+#ifdef __MWERKS__
 extern s32 reset_is_requested(void);
+#else
+extern u8 reset_is_requested(void);
+#endif
 
 
 /* Owned .rodata, .data, .bss for _prolog_b.c */

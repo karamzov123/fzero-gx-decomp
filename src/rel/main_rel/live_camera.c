@@ -452,7 +452,11 @@ extern void sound_bgm_play(void *h, u8 track);
 extern void fn_1_A1964(u8 arg);
 extern void fn_1_A1CE8(u32 arg0);
 extern s32 fn_1_F2F34(void);
+#ifdef __MWERKS__
 extern s32 fn_1_40BB4(void);
+#else
+extern u8 fn_1_40BB4(void);
+#endif
 extern void fn_1_49514(GXColor value);
 extern u16 fn_1_486C4(u32 value);
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
@@ -471,7 +475,11 @@ extern void fn_1_FCB0();
 extern void fn_1_A5858(u8 value);
 extern s32 camera_get_state(void);
 extern CarProgress *fn_1_8627C(s32 index);
+#ifdef __MWERKS__
 extern u32 fn_1_584AC(void);
+#else
+extern u16 fn_1_584AC(void);
+#endif
 extern void fn_1_FB50(fn_1_FB50_LiveCamera *camera);
 extern void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);

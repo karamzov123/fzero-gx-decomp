@@ -58,7 +58,11 @@ extern s32 ADXRNA_GetNumData(AXRNAHandle *rna);
 extern AXRNAHandle *ADXRNA_Create(SJ **, s32, void *);
 extern s32 ADXSJD_GetDefOutVol(AdxSjdHandle *decoder);
 extern void ADXRNA_SetOutVol(AXRNAHandle *rna, s32 vol);
+#ifdef __MWERKS__
 extern s16 ADXSJD_GetDefPan(AdxSjdHandle *decoder, s32 channel);
+#else
+extern s32 ADXSJD_GetDefPan(AdxSjdHandle *decoder, s32 channel);
+#endif
 extern void ADXRNA_SetOutPan(AXRNAHandle *rna, s32 channel, s32 pan);
 extern s32 ADXSJD_GetNumChan(AdxSjdHandle *decoder);
 extern s32 ADXSJD_GetSfreq(AdxSjdHandle *decoder);

@@ -531,7 +531,11 @@ extern void fn_1_DB9B0();
 
 extern f32 lbl_8006D188(s32);
 extern f32 lbl_8006D534(Vec3 *, Vec3 *);
+#ifdef __MWERKS__
 extern u32 lbl_8006D46C(f32);
+#else
+extern s16 lbl_8006D46C(f32);
+#endif
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
 
 typedef struct Sig_fn_1_DB9B0_DB53CVec {
