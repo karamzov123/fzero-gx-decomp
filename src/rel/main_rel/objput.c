@@ -106,7 +106,12 @@ extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
 extern void (*fn_80074A7C(void (*)(void)))(void);
 extern uintptr_t fn_80077BAC(uintptr_t callback);
+#ifdef __MWERKS__
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
+#else
+extern void fn_80071ED4(f32 start, f32 end, s32 type); /* fog parameters (avdisp) */
+#define fn_80071ED4(type, start, end) (fn_80071ED4)((start), (end), (s32)(type))
+#endif
 extern void fn_80072014(ObjPutColor color);
 
 void fn_1_55210(ObjPutObject *obj);

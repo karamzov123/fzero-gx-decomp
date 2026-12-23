@@ -204,7 +204,12 @@ extern void fn_1_17920(s32 index, f32 t, void *arg1);
 extern void *stcoli_get_unk14(void);
 extern void *fn_1_14F04(void);
 extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
+#ifdef __MWERKS__
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
+#else
+extern s32 fn_1_214C4(f32 *out, s32 start, f32 x);
+#define fn_1_214C4(out, pos, prev) (fn_1_214C4)((out), (s32)(prev), (pos))
+#endif
 extern s32 fn_1_3F164(void);
 extern u8 fn_1_3F1F8(void);
 extern Machine *fn_1_86254(s32 index);

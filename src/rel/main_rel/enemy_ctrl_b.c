@@ -559,7 +559,12 @@ extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
 extern void fn_1_527B4(void);
+#ifdef __MWERKS__
 extern u32 fn_1_52968(u32, u32, const char *, f32, ...);
+#else
+extern void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...);
+#define fn_1_52968(x, y, fmt, depth) (fn_1_52968)((s32)(x), (s32)(y), (depth), (fmt))
+#endif
 extern u8 fn_1_5348(void);
 extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u32 fn_1_584AC(void);

@@ -436,7 +436,12 @@ extern void fn_1_150464(uintptr_t);
 extern void fn_1_151BDC(MachineRecord *);
 extern s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, TrackQuery *arg7, CurveCache *arg8, CarBody *racer);
 /* float first: fn_1_8A1B4 loads t before index */
+#ifdef __MWERKS__
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
+#else
+extern void fn_1_17920(s32 index, f32 t, void *arg1);
+#define fn_1_17920(t, index, arg1) (fn_1_17920)((index), (t), (arg1))
+#endif
 extern s32 fn_1_17A9C(Vec3 *);
 extern s32 fn_1_17C6C(s32, s32, s32);
 extern s32 fn_1_17FCC(s32, s32, s32);

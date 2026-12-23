@@ -91,7 +91,12 @@ extern void fn_1_6F288(EffectObject *arg0);
 extern void fn_1_106EA4(f32 arg0);
 extern void *fn_1_86254(int index);
 extern void fn_1_8658C(int, void *);
+#ifdef __MWERKS__
 extern void lbl_8006D5F0(f32, void *, void *);
+#else
+extern void lbl_8006D5F0(const f32 *src, f32 *dst, f32 length);
+#define lbl_8006D5F0(scale, src, dst) (lbl_8006D5F0)((const f32 *)(src), (f32 *)(dst), (scale))
+#endif
 extern void fn_1_A33F0(s32 arg0, f32 arg1);
 extern void fn_1_6CF3C(EffectObject *arg0, Vec3 *arg1, f32 arg2, f32 arg3);
 extern s16 fn_1_58F50(const void *source);

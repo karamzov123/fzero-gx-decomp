@@ -565,8 +565,33 @@ extern s32 is_game_progress_dirty(void);
 extern s32 sync_game_progress_save(void);
 extern void load_game_progress_from_save(void);
 extern s32 fn_80006354(void *, void *, u32, u32);
+#ifdef __MWERKS__
 extern Color fn_80007F70(Color, Color, f32, u32);
 extern Color fn_800081C8(Color, Color, f32);
+#else
+extern u32 fn_80007F70(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3);
+extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
+static inline Color fn_80007F70_host(Color from, Color to, f32 speed, u32 counter) {
+    union {
+        Color c;
+        u32 word;
+    } out;
+    out.word = (fn_80007F70)((u8 *)&from, (u8 *)&to, (s32)counter, speed);
+    return out.c;
+}
+static inline Color fn_800081C8_host(Color from, Color to, f32 speed) {
+    GXColor gfrom = {from.r, from.g, from.b, from.a};
+    GXColor gto = {to.r, to.g, to.b, to.a};
+    union {
+        Color c;
+        u32 word;
+    } out;
+    out.word = (fn_800081C8)(gfrom, gto, speed);
+    return out.c;
+}
+#define fn_80007F70 fn_80007F70_host
+#define fn_800081C8 fn_800081C8_host
+#endif
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 extern void VISetPostRetraceCallback(void (*func)(void));

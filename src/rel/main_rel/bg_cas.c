@@ -433,7 +433,12 @@ extern void fn_1_E594C(SplineObj *, u64);
 extern s16 fn_1_E5568(s16);
 extern void fn_1_DE180(SplineObj *, SplineVec *, f32);
 /* retail evaluates the float argument before the object at both call sites */
+#ifdef __MWERKS__
 extern void fn_1_E57F4(f32, SplineObj *);
+#else
+extern void fn_1_E57F4(void *base, f32 value);
+#define fn_1_E57F4(value, obj) (fn_1_E57F4)((obj), (value))
+#endif
 extern void fn_1_E5988(SplineObj *, SplineVec *);
 extern void fn_1_E5A94(SplineObj *, SplineVec *);
 extern void fn_1_E57FC(SplineObj *, SplineVec *);

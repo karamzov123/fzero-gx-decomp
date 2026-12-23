@@ -263,7 +263,12 @@ extern void fn_1_4FD64(void);
 void fn_1_51678(FontDrawPacket* packet, u32 image, s16 x, s16 y, s16 width, s16 height);
 void fn_1_517EC(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
+#ifdef __MWERKS__
 extern void fn_1_53E40(void *, f32, f32, f32, f32, f32, char *);
+#else
+extern void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
+#define fn_1_53E40(color, x, y, z, w, h, name) (fn_1_53E40)((u8 *)(color), (name), (x), (y), (z), (w), (h))
+#endif
 void sound_bgm_play_new(void *h, s32 track);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A6840(u32);

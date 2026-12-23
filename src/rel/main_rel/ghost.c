@@ -345,7 +345,12 @@ extern int fn_1_B7CD4(void);
 void fn_1_EC910(void);
 s32 fn_1_F21B8(s32 arg);
 extern void fn_1_53B14(u8 *, f32, f32, f32, f32, f32);
+#ifdef __MWERKS__
 void fn_1_53C9C(u8 *color, f32 x, f32 y, f32 z, f32 s, f32 t, const char *id);
+#else
+void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
+#define fn_1_53C9C(color, x, y, z, s, t, id) (fn_1_53C9C)((color), (id), (x), (y), (z), (s), (t))
+#endif
 extern void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 s32 ghost_test_flag(s32 index);
 void fn_1_F1E30(s32 index);
@@ -410,7 +415,12 @@ extern f64 pow(f64, f64);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
 extern void spline_init(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);
+#ifdef __MWERKS__
 extern f32 spline_eval(f32, intptr_t, f32 *, f32 *, f32 *);
+#else
+extern f32 spline_eval(s32 count, f32 *x, f32 *z, f32 *y, f32 value);
+#define spline_eval(value, count, x, z, y) (spline_eval)((s32)(count), (x), (z), (y), (value))
+#endif
 extern void mathutil_mtxA_rotate_z(s16 value);
 extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_x(s16 value);

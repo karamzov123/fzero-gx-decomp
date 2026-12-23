@@ -98,7 +98,12 @@ extern void fn_1_E50F0(void *base, Cb arg);
 extern void fn_1_E5164(void *arg0, Cb arg1);
 extern void fn_1_E52F8(PhysObj *, void (*)(const char *, ...));
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
+#ifdef __MWERKS__
 extern void lbl_8006D5F0(f32 scale, Vec3 *a, Vec3 *out);
+#else
+extern void lbl_8006D5F0(const f32 *src, f32 *dst, f32 length);
+#define lbl_8006D5F0(scale, src, dst) (lbl_8006D5F0)((const f32 *)(src), (f32 *)(dst), (scale))
+#endif
 extern u32 lbl_801A63C0;
 extern void fn_1_E5840(void *base, const void *value);
 extern void fn_8006E978(f32 *arg0, Vec3 *arg1, Vec3 *arg2);
@@ -169,7 +174,12 @@ extern struct AvModelArchive *fn_1_7B064(void);
 extern AvModelArchive *lbl_1_bss_384B4;
 extern struct AvModel *fn_1_E86FC(AvModelArchive *table, const char* string);
 extern void fn_1_E1E9C(PhysObj *obj);
+#ifdef __MWERKS__
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
+#else
+extern void fn_1_17920(s32 index, f32 t, void *arg1);
+#define fn_1_17920(t, index, arg1) (fn_1_17920)((index), (t), (arg1))
+#endif
 extern s16 fn_1_E5724(void *base);
 extern s16 fn_1_E572C(void *base);
 extern s16 fn_1_E573C(PhysObj *self);
