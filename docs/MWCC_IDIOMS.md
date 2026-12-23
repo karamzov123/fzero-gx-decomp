@@ -1659,3 +1659,17 @@ Read from the CC0 compiler source (doldecomp/mweppc) and checked with `irolog.py
 - A store followed by a reload of the same slot loses the reload unless the access is volatile.
 - GC/1.2.5n gives a frame home to an inlined call's result that is assigned to a local, even when it is never read.
 - In `(a << 16) | (b & 0xFFFF)` the load of `b` comes first; building the word in `b` before the store reverses it.
+
+### Search small spelling axes together (2026-12-23)
+
+Five wrapper devices fell in one session to products of ordinary choices, after single changes had failed on each:
+
+- pilotpoint.c `fn_14_6758`: the zeros of three out-parameters written as one chain after the first load, and the last
+  part of the drawing in a helper that owns its colour constant. The out-of-line function and three inlined copies agree.
+- bg_san_d.c `fn_1_DC764`: an `s16` for a value the callee returns as `s16`, **and** `if/else` for a sign instead of `?:`.
+  Each alone leaves 13 to 15 words.
+- car.c `fn_1_7FAA8`: a late `extsb` of an `s32` parameter is the `s8` parameter of an inlined helper.
+- mmu.c `fn_800075AC`: flags computed after the page count, and a base variable besides the running address.
+- mpv_cdec.c `read_block`: every row read the same way; folding the last step into `s + st` changed the schedule.
+
+`tools/consolidate/fastscore.py` ranks such products (about 7,000 candidates a minute).

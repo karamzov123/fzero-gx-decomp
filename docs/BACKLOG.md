@@ -74,7 +74,12 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **22** (18 in `src/rel/main_rel/effect_car.c` where retail `fn_1_6E62C` emits `lwz`/`stw` before `lfs`, 3 in `src/rel/main_rel/coli_b.c` `unk_4A0..4A8` where `car.c:fn_1_867CC` switches `lwz` to `lfs`, and 1 in `src/rel/main_rel/memcard.c` `fn_1_B40C0`).
-- **R6 (Natural C, no devices)**: `devices: 46`, `lost_code: 39`, `pragma_setters: 17` (all audited on shipped MWCC compilers).
+- **R6 (Natural C, no devices)**: `devices: 9`, `lost_code: 45`, `cri_behaviour: 12`, `pragma_setters: 14` (2026-12-23).
+  The nine: `adx_dcd5.c` (4), `mpvabdec.c` (`always_inline`), and four with a measured floor. `enemy_ctrl_d.c`: 29 words
+  over 25,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed in a local, both flag sets);
+  the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or address passed to an inline
+  function spills the parameter (880 forms). `rep_memcard.c`: 24 words over 3,100 helper and loop forms. `spline.c`: 2
+  words; only an f64 step in the last argument closes it (240 forms with natural sources of one).
 - **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).
 
 ### History & blocker notes
