@@ -9,7 +9,7 @@
 
 typedef void (*OSResetCallback)(void);
 
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 
 OSTime lbl_801A67F0;
@@ -43,7 +43,7 @@ extern OSTime __OSStartTime;
 /* The PAL SDK reads one bit less of the game choice as the reset delay in minutes. */
 #define GAME_CHOICE_MASK VERSION_SELECT(0x3F, 0x1F, 0x3F)
 
-u8 GameChoice AT_ADDRESS(FZGX_ADDR_GameChoice);
+AT_EXTERN u8 GameChoice AT_ADDRESS(FZGX_ADDR_GameChoice);
 
 
 BOOL OSGetResetButtonState(void) {

@@ -34,7 +34,7 @@ BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 off
 
 void __DVDPrepareResetAsync(DVDCBCallback callback);
 
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 extern BOOL __OSIsGcam;
 

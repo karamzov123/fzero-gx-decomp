@@ -128,7 +128,7 @@ extern u8 __ArenaLo[];
 
 extern char _stack_addr[];
 
-extern char *__OSResetSWInterruptHandler[];
+extern void __OSResetSWInterruptHandler();
 
 extern u32 __DVDLongFileNameFlag;
 
@@ -138,7 +138,7 @@ extern uintptr_t BOOT_REGION_START AT_ADDRESS(FZGX_ADDR_BOOT_REGION_START);
 
 extern uintptr_t BOOT_REGION_END AT_ADDRESS(FZGX_ADDR_BOOT_REGION_END);
 
-vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
+AT_EXTERN vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
 static DVDDriveInfo DriveInfo __attribute__((aligned(32)));
 

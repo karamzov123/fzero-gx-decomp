@@ -45,9 +45,9 @@ s32 OSEnableScheduler();
 
 
 
-OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(FZGX_ADDR___OSActiveThreadQueue);
+AT_EXTERN OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(FZGX_ADDR___OSActiveThreadQueue);
 
-volatile OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext); // fzgx-allow: S2 SDK asynchronous state
+AT_EXTERN volatile OSContext *__OSFPUContext AT_ADDRESS(FZGX_ADDR___OSFPUContext); // fzgx-allow: S2 SDK asynchronous state
 
 extern volatile __OSInterrupt __OSLastInterrupt; // fzgx-allow: S2 SDK asynchronous state
 

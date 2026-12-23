@@ -211,11 +211,11 @@ typedef struct Unk {
 } Unk;
 
 // Hardware or OS state can change asynchronously.
-volatile u8
+AT_EXTERN volatile u8
     DAT_800030e2 AT_ADDRESS(FZGX_ADDR_DAT_800030e2); // fzgx-allow: S2 SDK asynchronous state
 
 // Hardware or OS state can change asynchronously.
-volatile Unk
+AT_EXTERN volatile Unk
     DAT_cc003000 AT_ADDRESS(FZGX_ADDR_DAT_cc003000); // fzgx-allow: S2 SDK asynchronous state
 
 u32 OSGetResetCode(void) {

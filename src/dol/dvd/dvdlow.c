@@ -30,7 +30,7 @@ typedef struct DVDCommand {
     DVDLowCallback callback;
 } DVDCommand;
 
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 vu32 NextCommandNumber;
 volatile BOOL lbl_801A6898; /* fzgx-allow: S2 SDK asynchronous state */

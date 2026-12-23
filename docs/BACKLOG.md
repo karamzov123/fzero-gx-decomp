@@ -31,6 +31,18 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R4 (Platform boundary)**: `hw_literals: 0`, `intrinsics: 0`; **505/505 `src/**/*.c` files (219/219 REL + 286/286 DOL) compile cleanly under host 64-bit GCC `-std=c11 -fsyntax-only`** (portable `#ifdef __MWERKS__` fallbacks in `ppc_intrinsics.h`, `runtime/va_list.h`, `types.h` `AT_ADDRESS`/`FZGX_SECTION`/`FZGX_WEAK`, Sofdec/math/OS/TRK units).
 - **R5 (Portable game C)**:
   - **64-bit host compile+link smoke test (2026-12-23)**: **330/330 non-SDK game & middleware `.c` files compile to `.o` with 0 errors** under host 64-bit GCC `-std=c11 -ffreestanding -fno-common`; **all 16 modules (`dol` + 15 RELs) pass `ld -r` with `rc=0` and 0 duplicate strong definitions** (after removing duplicate `__OSBusClock` defs in `lg.c`/`sasnd_core.c` and wrapping `AT_ADDRESS` globals in `perfdraw.c`); **all 330 TUs pass GCC `-flto -r` merge with `rc=0`, 0 errors, 0 `float<->int/ptr`, 0 `argc`, 0 `void`-param, 0 `void`-return, 0 `uintptr_t`/`intptr_t`/`long`-vs-32-bit, 0 `array_bounds`, 0 narrow-vs-wide return-width, and 0 narrow-vs-wide parameter-width mismatches** (down from 401 to 132 total `-Wlto-type-mismatch` warnings: 13 `ret_other`, 68 `param_other`, 10 `struct_alias`, 41 `other`; also fixed `lg.c:237` `pow(f64,f64)`, 4× `fn_800081C8` struct-vs-`u32` return wrappers, and 6× `size_t` libc prototypes).
+  - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-23)**: all **506** C files, SDK included, compile and every module
+    links with 0 duplicate definitions. **62** symbols are left undefined: what a port supplies (hardware registers, OS low memory, linker
+    symbols, GQR and vector assembly, `sqrtf`/`fmaf`). **201** symbols are declared with different types in different files (`--types`):
+    the next work list for shared headers. The entry above excluded the SDK. Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
+  - **Byte order (`tools/consolidate/byteorder.py`, 2026-12-23)**. Three cases, three rules:
+    - *Byte streams* (MPEG, ADX, WAV, SFD, sound sequences, Shift-JIS) go through `BE16`/`BE32`/`LE_SWAPPED` of `include/byte_order.h`.
+    - *In-memory puns and constant tables* get their real type; no byte-order macro.
+    - *Typed asset structures loaded once* (models, course collision, motions, archives, bitmaps, sound banks) stay plain C: a
+      port's asset loader swaps them when it loads the file. Do not add `BE32` there.
+
+    Left: `narrow` 3, `wide` 193, `blob` 23 (word copies and colours), `union` 804, `bits` 8. Most unions are whole-word colour moves and fixed-type records, which are safe;
+    `AXVPB` address halves read as `u32` (`ax_rna.c`) are not. The census cannot see a plain `u32 *` reading a file.
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **24** (2026-12-23; down from 2,719; 0 active clusters in `views_census.py --skip state/r5_deferred.md`, 1 deferred cluster `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full` with 13 unaligned MC loads).

@@ -3,8 +3,8 @@
 #include <dolphin/os/OSModule.h>
 #include "sdk_addresses.h"
 
-void *__OSStringTable AT_ADDRESS(FZGX_ADDR___OSStringTable);
-OSModuleQueue __OSModuleInfoList AT_ADDRESS(FZGX_ADDR___OSModuleInfoList);
+AT_EXTERN void *__OSStringTable AT_ADDRESS(FZGX_ADDR___OSStringTable);
+AT_EXTERN OSModuleQueue __OSModuleInfoList AT_ADDRESS(FZGX_ADDR___OSModuleInfoList);
 
 void OSReport(const char *msg, ...);
 void *memset(void *dest, int val, size_t count);

@@ -95,7 +95,7 @@ void GetDates(s32 days, OSCalendarTime *cal) {
     cal->mday = days - p_days[month] + 1;
 }
 
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td) {
     int days;

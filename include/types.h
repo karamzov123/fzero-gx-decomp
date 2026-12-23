@@ -41,11 +41,15 @@ typedef __INTPTR_TYPE__ intptr_t;
 #define TRUE 1
 #define FALSE 0
 
+/* AT_EXTERN T x AT_ADDRESS(a);  a variable at a fixed GameCube address. On a port it is an ordinary extern that the
+   platform layer defines once. */
 #ifdef __MWERKS__
+#define AT_EXTERN
 #define AT_ADDRESS(addr) : (addr)
 #define FZGX_SECTION(s) __declspec(section s)
 #define FZGX_WEAK __declspec(weak)
 #else
+#define AT_EXTERN extern
 #define AT_ADDRESS(addr)
 #define FZGX_SECTION(s)
 #define FZGX_WEAK

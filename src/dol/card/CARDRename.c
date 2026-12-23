@@ -5,7 +5,7 @@
 OSTime OSGetTime(void);
 CARDDir *fn_8002C4BC(CARDControl *card);
 
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 s32 CARDRenameAsync(s32 chan, const char *old, const char *new, CARDCallback callback) {
     CARDControl *card;

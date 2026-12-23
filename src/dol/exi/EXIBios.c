@@ -145,7 +145,7 @@ static inline void CompleteTransfer(s32 chan) {
 
 extern u32 __OSGetDIConfig(void);
 
-vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
+AT_EXTERN vu16 __OSDeviceCode AT_ADDRESS(FZGX_ADDR___OSDeviceCode);
 
 BOOL EXISync(s32 chan) {
     EXIControl *exi = &Ecb[chan];
@@ -209,11 +209,11 @@ EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback) {
 }
 
 /* --- dol/__EXIProbe.c --- */
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 OSTime OSGetTime(void);
 
-s32 __EXIProbeStartTime[2] AT_ADDRESS(FZGX_ADDR___EXIProbeStartTime);
+AT_EXTERN s32 __EXIProbeStartTime[2] AT_ADDRESS(FZGX_ADDR___EXIProbeStartTime);
 
 BOOL __EXIProbe(s32 chan) {
     EXIControl *exi = &Ecb[chan];

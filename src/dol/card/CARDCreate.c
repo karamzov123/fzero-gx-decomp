@@ -3,7 +3,7 @@
 
 
 /* --- dol/CARDCreate.c --- */
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
+AT_EXTERN u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 OSTime OSGetTime(void);
 

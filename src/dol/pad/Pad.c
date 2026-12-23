@@ -26,8 +26,8 @@ extern u32 lbl_801A699C;
 extern u32 lbl_801A69A0;
 extern void (*lbl_801A69A4)(void);
 
-u8 __gUnknown800030E3 AT_ADDRESS(FZGX_ADDR___gUnknown800030E3);
-u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);
+AT_EXTERN u8 __gUnknown800030E3 AT_ADDRESS(FZGX_ADDR___gUnknown800030E3);
+AT_EXTERN u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);
 
 static BOOL Initialized;
 static u32 EnabledBits;

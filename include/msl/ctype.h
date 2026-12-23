@@ -18,6 +18,16 @@ extern unsigned char __upper_map[];
 #define __letter (__lower_case | __upper_case)
 #define __whitespace (__motion_char | __space_char)
 
+#if VERSION != VERSION_JPN && !defined(MSL_INLINE)
+#ifdef __MWERKS__
+#define MSL_INLINE inline
+#else
+#define MSL_INLINE static inline /* C99: a plain inline after a prototype is a definition in every file */
+#endif
+#define MSL_CTYPE_INLINE
+#endif
+
+#if defined(__MWERKS__) || !defined(MSL_CTYPE_INLINE)
 int isalpha(int c);
 int isdigit(int c);
 int isspace(int c);
@@ -25,9 +35,6 @@ int isupper(int c);
 int isxdigit(int c);
 int tolower(int c);
 int toupper(int c);
-
-#if VERSION != VERSION_JPN && !defined(MSL_INLINE)
-#define MSL_INLINE inline
 #endif
 
 #ifdef MSL_INLINE
