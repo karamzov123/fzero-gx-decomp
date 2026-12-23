@@ -577,7 +577,11 @@ extern s32 CARDRename(s32 chan, void *oldName, void *newName);
 extern s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback);
 #include "game/name_tables.h"
 
+#ifdef __MWERKS__
+extern f32 lbl_8006D188(s16);
+#else
 extern f32 lbl_8006D188(s32);
+#endif
 #include "game/game_main.h"
 
 extern char *strncat(char *, const char *, unsigned long);
@@ -10339,7 +10343,7 @@ void fn_1_BC29C(void *unused) {
 
 /* |sin| of the frame timer, scaled to a 16-bit angle */
 
-#define WAVE(shift) PPC_FABS(lbl_8006D188((s16)(lbl_1_bss_718BC << (shift))))
+#define WAVE(shift) PPC_FABS(lbl_8006D188(lbl_1_bss_718BC << (shift)))
 
 /* top of list row i: rows are 19 units apart */
 

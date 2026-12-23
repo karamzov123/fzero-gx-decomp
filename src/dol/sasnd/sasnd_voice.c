@@ -596,7 +596,7 @@ void fn_80061FB4(void) {
     case 10:
     case 11:
         id = event + 0xb000;
-        fn_800643F4(id);
+        fn_800643F4((u16)id);
         fn_80064A30(id, 0x0f00000f);
         break;
     case 13:
@@ -610,7 +610,7 @@ void fn_80061FB4(void) {
     case 0x27:
     case 0x2a:
     case 0x2b:
-        fn_800643F4(event - 0x20 + 0xb000);
+        fn_800643F4((u16)(event - 0x20 + 0xb000));
         break;
     case 0x2d:
         fn_800643F4(0xb00d);
