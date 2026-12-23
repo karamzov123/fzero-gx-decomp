@@ -179,7 +179,7 @@ extern s32 fn_1_4E92C(FontDrawPacket *, u32, s16, s16, void *);
 extern u8 fn_1_40ED4(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, void *, u32, void (*)(u32));
+extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, void (*)(u32));
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
@@ -1195,7 +1195,7 @@ void movie_mpeg_play_main(void) {
             aram = 0xF24000;
             aram += command->arg * sCaptureSize;
             DCInvalidateRange(sCapture, sCaptureSize);
-            ARQPostRequest(&sArq, 0, 1, 1, aram, sCapture, sCaptureSize, 0);
+            ARQPostRequest(&sArq, 0, 1, 1, aram, (uintptr_t)sCapture, sCaptureSize, 0);
             GXInvalidateTexAll();
             break;
         case 5:

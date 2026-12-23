@@ -721,7 +721,7 @@ void fn_1_B9CCC(s32 index, s32 flags);
 void fn_1_B9DE8(MemcardArg_B9DE8 *arg0);
 s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0);
 void fn_1_BB974(void *unused);
-void fn_1_BC29C(void);
+void fn_1_BC29C(void *unused);
 void fn_1_BC310(McMenu *menu);
 void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color);
 void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
@@ -10342,7 +10342,8 @@ void fn_1_BB974(void *unused) {
 
 // Completes the pending memory-card operation and resets the card state when needed.
 
-void fn_1_BC29C(void) {
+void fn_1_BC29C(void *unused) {
+    (void)unused;
     if (lbl_1_bss_7A380 != 0) {
         fn_1_46B4(__OSCurrHeap, lbl_1_bss_7A380, "memcard.c", MC_LINE(0x2ad4));
         lbl_1_bss_7A380 = 0;

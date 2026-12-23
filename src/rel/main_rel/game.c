@@ -353,7 +353,8 @@ typedef struct {
 
 extern void ADXT_Pause(void *, s32);
 extern void ADXT_Stop(void *);
-extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, uintptr_t arg4, uintptr_t arg5, u32 arg6, uintptr_t arg7);
+struct ARQRequest;
+extern void ARQPostRequest(struct ARQRequest *arg0, u32 arg1, u32 arg2, u32 arg3, uintptr_t arg4, uintptr_t arg5, u32 arg6, void (*arg7)(u32));
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern s16 camera_get_entry_field_0x2(u32 index);
 extern s32 camera_get_flags(void);
@@ -8951,7 +8952,7 @@ void fn_1_40D44(void) {
         arg = state;
     }
 
-    ARQPostRequest(lbl_1_bss_38218, 0, 0, 1, (uintptr_t)arg, result,
+    ARQPostRequest((struct ARQRequest *)lbl_1_bss_38218, 0, 0, 1, (uintptr_t)arg, result,
                 lbl_1_bss_26C34, 0);
 
     lbl_1_bss_3820C = lbl_1_bss_3820C + 1;

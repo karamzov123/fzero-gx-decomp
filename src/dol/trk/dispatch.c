@@ -32,7 +32,7 @@ static const char lbl_80095850[] __attribute__((aligned(16))) = "Dispatch comman
 static const char lbl_8009586C[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
 
 extern void MWTRACE(u32, ...);
-extern uintptr_t TRKGetBuffer(s32 arg0);
+extern void *TRKGetBuffer(s32 arg0);
 extern s32 TRKPollUART(void);
 extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);

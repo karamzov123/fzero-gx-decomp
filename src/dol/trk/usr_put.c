@@ -15,7 +15,7 @@ extern char lbl_80095850[];
 extern char lbl_8009586C[];
 
 extern void MWTRACE(u32, ...);
-extern uintptr_t TRKGetBuffer(s32 arg0);
+extern void *TRKGetBuffer(s32 arg0);
 extern s32 TRKPollUART(void);
 extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);

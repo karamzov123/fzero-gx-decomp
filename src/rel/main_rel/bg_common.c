@@ -200,7 +200,7 @@ void fn_1_1030A4(SpotLight *light) {
 }
 
 
-void fn_1_1030D4(SpotLight *light, void *arg) {
+void fn_1_1030D4(SpotLight *light, u32 arg) {
     CourseObject *obj;
     CourseObjectAnim *anim;
     f32 t;
@@ -355,7 +355,7 @@ static inline f32 bg_common_vec_sq_len(const void *v)
 }
 
 
-void fn_1_103264(SpotLight *light, void *arg) {
+void fn_1_103264(SpotLight *light, u32 arg) {
     struct AvModel *v2;
     CourseObject *object;
     struct AvModel *v3;

@@ -16,7 +16,7 @@ extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
 extern void fn_1_DAF94();
-extern void *fn_1_9D260();
+extern u32 fn_1_9D260(void);
 extern s16 fn_1_7B054();
 extern s16 fn_1_3F0C8(void);
 extern void *ord_tbl_alloc_node(s32);
@@ -90,7 +90,7 @@ void fn_1_DAEFC(void) {
 
     slot = fn_1_5910();
     work = (BgSanRainWork *)lbl_1_data_2A7E0.unk_3C;
-    fn_1_DB198(work, fn_1_9D260(&lbl_1_data_2A7E0));
+    fn_1_DB198(work, fn_1_9D260());
     fn_1_9AD88();
     if (fn_1_7B054() == 42) {
         if (fn_1_3F0C8() != 39) {
@@ -200,14 +200,14 @@ typedef struct BgSanPosition {
 typedef struct BgSanAllocation {
     u8 unk_00[0x4];
     void (*unk_04)(void);
-    void *unk_08;
+    u32 unk_08;
 } BgSanAllocation;
 
 extern void *ord_tbl_get_entry_for_pos(BgSanPosition *position);
 extern void fn_1_DB53C(void *, f32);
 
 // Builds a scaled position event when the object is active.
-void fn_1_DB198(BgSanObject *object, void *arg1) {
+void fn_1_DB198(BgSanObject *object, u32 arg1) {
     BgSanPosition position;
     void *result;
     BgSanAllocation *allocation;
@@ -409,7 +409,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
     DB53CVec pos;
     DB53CItem *item;
     s32 count;
-    void *ctx;
+    u32 ctx;
     s32 mode;
     u32 flags;
     void *tex;

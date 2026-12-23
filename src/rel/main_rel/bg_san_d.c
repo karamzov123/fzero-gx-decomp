@@ -12,11 +12,11 @@
 #include "rel/main_rel/bg_san.h"
 
 extern void fn_1_DC6FC(void *context);
-extern void fn_1_DC5E8(BgForWork *, intptr_t);
+extern void fn_1_DC5E8(BgForWork *, u32);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern void *fn_1_9D260();
+extern u32 fn_1_9D260(void);
 extern void fn_1_72648(void);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
@@ -59,7 +59,7 @@ void fn_1_DC268(void) {
 
     scene_data = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
-    entry_count = (intptr_t)fn_1_9D260();
+    entry_count = fn_1_9D260();
     fn_1_DCB10();
     fn_1_DC454(scene_data, entry_count);
 
@@ -87,10 +87,10 @@ void fn_1_DC2F8(void) {
 // Builds the active background scene and publishes it to the renderer.
 void fn_1_DC33C(void) {
     BgForWork *background;
-    intptr_t scene_data;
+    u32 scene_data;
 
     background = (BgForWork *)lbl_1_data_2A7E0.unk_3C;
-    scene_data = (intptr_t)fn_1_9D260(&lbl_1_data_2A7E0);
+    scene_data = fn_1_9D260();
     fn_1_103F58(&background->flare);
     fn_1_DC6FC(background);
     fn_1_DC5E8(background, scene_data);
@@ -139,8 +139,8 @@ extern f32 lbl_8006D188(s32);
 
 
 
-void fn_1_DC454(BgForWork *container, void *arg) {
-    void *saved_arg;
+void fn_1_DC454(BgForWork *container, u32 arg) {
+    u32 saved_arg;
     s32 count;
     SpotLight *entry;
 
@@ -173,14 +173,14 @@ void fn_1_DC454(BgForWork *container, void *arg) {
 
 
 // Apply the supplied argument to each active entry in the container.
-void fn_1_DC5E8(BgForWork *container, intptr_t arg) {
+void fn_1_DC5E8(BgForWork *container, u32 arg) {
     s32 count;
     SpotLight *entry;
 
     entry = container->spots.lights;
     count = container->spots.count;
     while (count > 0) {
-        fn_1_103264(entry, (void *)arg);
+        fn_1_103264(entry, arg);
         count--;
         entry++;
     }

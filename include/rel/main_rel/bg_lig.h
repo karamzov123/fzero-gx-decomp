@@ -27,11 +27,11 @@ void fn_1_D8CA8(BgSanWork *work);
 
 
 void fn_1_D8D08(BgSanWork *work);
-void fn_1_D8EEC(BgSanWork *work, void *arg);
+void fn_1_D8EEC(BgSanWork *work, u32 arg);
 
 
 
-void fn_1_D8D58(BgSanWork *work, void *arg);
+void fn_1_D8D58(BgSanWork *work, u32 arg);
 
 typedef struct {
     u8 pad_000[0x6c0];

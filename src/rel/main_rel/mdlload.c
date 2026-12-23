@@ -56,7 +56,7 @@ extern void fn_1_9A508(void);
 extern void fn_1_9A7A8(GXColor *color);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(Obj_1_data_2A7E0 *obj);
-extern void *fn_1_9D260(void);
+extern u32 fn_1_9D260(void);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 extern void bg_lig_spawn_line_particle(Vec3 *a, Vec3 *b, s16 kind);
@@ -66,7 +66,7 @@ void fn_1_D3BE8(void *resource);
 void fn_1_D3F24(BgLigWork *work);
 void fn_1_D3F88(BgLigWork *work);
 s32 fn_1_D3E90(void);
-void fn_1_D4174(BgLigWork *work, void *arg);
+void fn_1_D4174(BgLigWork *work, u32 arg);
 void fn_1_D47D8(BgLigWork *work, s32 view);
 void fn_1_D4360(BgLigWork *work);
 void fn_1_D4964(BgLigWork *work);
@@ -77,7 +77,7 @@ void fn_1_D47F0(BgLigWork *work, u32 view);
 void fn_1_D59A8(BgLigWork *work);
 void fn_1_D4370(BgLigWork *work);
 void fn_1_D41D8(void);
-void fn_1_D3FDC(BgLigWork *work, void *arg);
+void fn_1_D3FDC(BgLigWork *work, u32 arg);
 void fn_1_D523C(void *state);
 void fn_1_D550C(MdlSpark *e);
 
@@ -310,7 +310,7 @@ void fn_1_D3CF4(void) {
     int count;
     int view;
     BgLigWork *work;
-    void *arg;
+    u32 arg;
 
     work = (BgLigWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
@@ -340,7 +340,7 @@ void fn_1_D3DDC(void) {
 void fn_1_D3E08(void) {
     u32 view;
     BgLigWork *work;
-    void *arg;
+    u32 arg;
 
     view = fn_1_5910();
     work = (BgLigWork *)lbl_1_data_2A7E0.unk_3C;
@@ -407,7 +407,7 @@ void fn_1_D3F88(BgLigWork *work) {
 }
 
 
-void fn_1_D3FDC(BgLigWork *work, void *arg) {
+void fn_1_D3FDC(BgLigWork *work, u32 arg) {
     s32 count;
     SpotLight *light = work->spots.lights;
     count = work->spots.count;
@@ -432,7 +432,7 @@ void fn_1_D3FDC(BgLigWork *work, void *arg) {
 }
 
 /* Process each model-load entry in the caller-provided table. */
-void fn_1_D4174(BgLigWork *work, void *arg) {
+void fn_1_D4174(BgLigWork *work, u32 arg) {
     s32 count;
     SpotLight *light;
 

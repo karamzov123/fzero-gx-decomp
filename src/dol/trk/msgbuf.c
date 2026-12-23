@@ -297,12 +297,12 @@ uintptr_t TRKReleaseBuffer(u32 arg0) {
     return v0;
 }
 
-uintptr_t TRKGetBuffer(s32 arg0) {
-    uintptr_t v0;
+void *TRKGetBuffer(s32 arg0) {
+    void *v0;
 
     v0 = 0;
     if (arg0 >= 0 && arg0 < 3) {
-        v0 = (uintptr_t)((u8 *)&lbl_801A36E8 + arg0 * 0x890);
+        v0 = (void *)((u8 *)&lbl_801A36E8 + arg0 * 0x890);
     }
     return v0;
 }

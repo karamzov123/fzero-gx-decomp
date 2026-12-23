@@ -99,7 +99,7 @@ extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *state);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
-extern void *fn_1_9D260(void);
+extern u32 fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
 extern f32 get_perspective_tan(void);
 extern void fn_1_627C();
@@ -112,8 +112,8 @@ extern void mathutil_mtxA_rotate_z(s16 angle);
 extern void fn_800736C0(s32 index, BgAurColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
-void fn_1_150D3C(BgAurWork *work, void *arg);
-void fn_1_150ED0(BgAurWork *work, void *arg);
+void fn_1_150D3C(BgAurWork *work, u32 arg);
+void fn_1_150ED0(BgAurWork *work, u32 arg);
 void fn_1_150F30(BgAurWork *work);
 void fn_1_150F74(BgAurWork *work);
 void fn_1_151054(BgAurWork *work);
@@ -148,7 +148,7 @@ void fn_1_150574(void) {
 
 void fn_1_1505B4(void) {
     BgAurWork *work;
-    void *result;
+    u32 result;
 
     work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
@@ -160,7 +160,7 @@ void fn_1_1505B4(void) {
 
 void fn_1_150608(void) {
     BgAurWork *work;
-    void *result;
+    u32 result;
 
     work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD88();
@@ -308,7 +308,7 @@ void fn_1_150CEC(BgAurWork *work) {
     }
 }
 
-void fn_1_150D3C(BgAurWork *work, void *arg) {
+void fn_1_150D3C(BgAurWork *work, u32 arg) {
     s32 count;
     SpotLight *light;
 
@@ -642,7 +642,7 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     }
 }
 
-void fn_1_150ED0(BgAurWork *work, void *arg) {
+void fn_1_150ED0(BgAurWork *work, u32 arg) {
     s32 count;
     SpotLight *light;
 

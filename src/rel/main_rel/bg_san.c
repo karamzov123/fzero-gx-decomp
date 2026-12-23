@@ -27,7 +27,7 @@ void fn_1_DA6A8(CourseFlag *flag, void *model);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern void *fn_1_9D260();
+extern u32 fn_1_9D260(void);
 extern void fn_1_72648(void);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
@@ -156,12 +156,12 @@ void fn_1_D744C(void) {
 void fn_1_D74C4(void) {
     CourseFlag *tmp;
     Obj_1_data_2A7E0_At3C *obj;
-    Obj_1_data_2A7E0_At3C *arg;
+    u32 arg;
     s32 count;
     s32 i;
 
     obj = lbl_1_data_2A7E0.unk_3C;
-    arg = (Obj_1_data_2A7E0_At3C *)fn_1_9D260(&lbl_1_data_2A7E0);
+    arg = fn_1_9D260();
     fn_1_9AD54();
     count = fn_1_58C4();
     for (i = 0; i < count; i++) {
@@ -214,7 +214,7 @@ void fn_1_D75CC(void) {
 
 void fn_1_D7688(void) {
     Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
-    void *value = fn_1_9D260(&lbl_1_data_2A7E0);
+    u32 value = fn_1_9D260();
     fn_1_D8784((fn_1_D8784_LigObject *)obj);
     fn_1_D7B7C((struct LigDrawEntry *)obj);
     fn_1_D8EEC((BgSanWork *)obj, value);
@@ -901,7 +901,7 @@ void fn_1_D8D08(BgSanWork *work) {
 
 extern f32 lbl_8006D188(s32 value);
 
-void fn_1_D8D58(BgSanWork *work, void *arg) {
+void fn_1_D8D58(BgSanWork *work, u32 arg) {
     s32 count = work->spots.count;
     SpotLight *light = work->spots.lights;
 
@@ -936,7 +936,7 @@ void fn_1_D8D58(BgSanWork *work, void *arg) {
 }
 
 // Applies the operation to each entry in the object.
-void fn_1_D8EEC(BgSanWork *work, void *arg) {
+void fn_1_D8EEC(BgSanWork *work, u32 arg) {
     s32 count = work->spots.count;
     SpotLight *light = work->spots.lights;
 
