@@ -253,7 +253,7 @@ u8 bg_lig_noop_a(u8 value) {
     return value;
 }
 
-int bg_lig_callback_a(void *unused, void *arg)
+int bg_lig_callback_a(u8 unused, void *arg)
 {
     /* Shift-JIS: アミューズメント. The caller gets the 16 encoded bytes. */
     static char label[] __attribute__((aligned(8))) =

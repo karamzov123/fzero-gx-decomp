@@ -2,17 +2,11 @@
 #include "dolphin/os/OSInterrupt.h"
 
 /* --- dol/SIReadSteering.c --- */
-extern u8 lbl_8015CC10[160];
+#include "dolphin/SISteering.h"
 extern s32 SIIsChanBusy(u32);
 extern u32 SIGetStatus(u32);
 extern s32 SIGetResponse(u32, void *);
 extern u32 SIDisablePolling(u32);
-
-struct SIEntry {
-    u8 pad0[0x18];
-    s32 status;
-    u8 pad1[0xc];
-};
 
 struct SIResponse {
     u32 word0;
@@ -31,28 +25,28 @@ uintptr_t lbl_801A6830;
 u32 SIReadSteering(u32 channel, struct SIOutput *response) {
     u32 interrupts;
     u32 mask;
-    struct SIEntry *entry;
+    SISteeringControl *entry;
     struct SIResponse si_response;
     s32 status;
 
     interrupts = OSDisableInterrupts();
-    entry = (struct SIEntry *)lbl_8015CC10 + channel;
+    entry = &lbl_8015CC10[channel];
     mask = 0x80000000 >> channel;
 
     if (SIIsChanBusy(channel) != 0) {
-        entry->status = -2;
+        entry->ret = -2;
     } else if ((lbl_801A6834 & mask) == 0) {
-        entry->status = -1;
+        entry->ret = -1;
     } else if ((SIGetStatus(channel) & 8) != 0) {
         SIGetResponse(channel, &si_response);
         SIDisablePolling(mask);
         lbl_801A6834 &= ~mask;
-        entry->status = -1;
+        entry->ret = -1;
     } else if (SIGetResponse(channel, &si_response) == 0 ||
                (si_response.word0 & 0x80000000) != 0) {
-        entry->status = -3;
+        entry->ret = -3;
     } else {
-        entry->status = 0;
+        entry->ret = 0;
         if (response != 0) {
             response->buttons = (si_response.word0 >> 16);
             response->data[0] = (si_response.word0 >> 8);
@@ -65,9 +59,9 @@ u32 SIReadSteering(u32 channel, struct SIOutput *response) {
     }
 
     if (response != 0) {
-        response->status = entry->status;
+        response->status = entry->ret;
     }
-    status = entry->status;
+    status = entry->ret;
     OSRestoreInterrupts(interrupts);
     return status;
 }

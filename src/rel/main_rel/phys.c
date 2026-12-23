@@ -183,11 +183,11 @@ extern s16 fn_1_E5724(void *base);
 extern s16 fn_1_E572C(void *base);
 extern s16 fn_1_E573C(PhysObj *self);
 extern u32 fn_1_E57C4(void *base);
-extern u8 *fn_1_E5748(u8 *self);
-extern u8 *fn_1_E5750(u8 *self);
-extern f32 fn_1_E5758(u8 *self);
-extern u8 *fn_1_E5760(u8 *self);
-extern u8 *fn_1_E5768(u8 *self);
+extern Vec3 *fn_1_E5748(PhysObj *self);
+extern Vec3 *fn_1_E5750(PhysObj *self);
+extern f32 fn_1_E5758(PhysObj *self);
+extern Vec3 *fn_1_E5760(PhysObj *self);
+extern Vec3 *fn_1_E5768(PhysObj *self);
 extern f32 fn_1_E57A4(void *base);
 extern f32 fn_1_E57AC(void *base);
 extern f32 fn_1_E57B4(void *base);
@@ -2988,13 +2988,13 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
         arg3("%5.3f ", fv[0]);
         arg3("%5.3f ", fv[1]);
         arg3("%5.3f\n", fv[2]);
-        fv = ((void *)fn_1_E5750( (u8 *)(arg0)));
+        fv = (f32 *)fn_1_E5750(arg0);
         arg3("v   : ");
         arg3("%5.3f ", fv[0]);
         arg3("%5.3f ", fv[1]);
         arg3("%5.3f\n", fv[2]);
-        arg3("magv: %5.3f\n", fn_1_E5758( (u8 *)(arg0)));
-        fv = ((void *)fn_1_E5748( (u8 *)(arg0)));
+        arg3("magv: %5.3f\n", fn_1_E5758(arg0));
+        fv = (f32 *)fn_1_E5748(arg0);
         arg3("pos : ");
         arg3("%5.3f ", fv[0]);
         arg3("%5.3f ", fv[1]);
@@ -3004,13 +3004,13 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
         arg3("%5.3f ", fv[0]);
         arg3("%5.3f ", fv[1]);
         arg3("%5.3f\n", fv[2]);
-        fv = ((void *)fn_1_E5760( (u8 *)(arg0)));
+        fv = (f32 *)fn_1_E5760(arg0);
         arg3("rot : ");
         arg3("%5.3f ", fv[0]);
         arg3("%5.3f ", ((1)[fv]));
         arg3("%5.3f\n", ((2)[fv]));
         arg3("r   : %5.3f\n", fn_1_E57E4(arg0));
-        fv = ((void *)fn_1_E5768( (u8 *)(arg0)));
+        fv = (f32 *)fn_1_E5768(arg0);
         arg3("scl : ");
         arg3("%5.3f ", fv[0]);
         arg3("%5.3f ", fv[1]);
@@ -3236,29 +3236,29 @@ s16 fn_1_E573C(PhysObj *self) {
 
 /* fzgx-tu: fn_1_E5748 */
 // Returns a pointer to the member at offset 0x54.
-u8 *fn_1_E5748(u8 *self) {
-    return self + 0x54;
+Vec3 *fn_1_E5748(PhysObj *self) {
+    return &self->unk_54;
 }
 
 /* fzgx-tu: fn_1_E5750 */
 // Returns a pointer to the member at offset 0x44.
-u8 *fn_1_E5750(u8 *self) {
-    return self + 0x44;
+Vec3 *fn_1_E5750(PhysObj *self) {
+    return &self->unk_44;
 }
 
 /* fzgx-tu: fn_1_E5758 */
-f32 fn_1_E5758(u8 *self) {
-    return ((PhysObj *)self)->unk_50;
+f32 fn_1_E5758(PhysObj *self) {
+    return self->unk_50;
 }
 
 /* fzgx-tu: fn_1_E5760 */
-u8 *fn_1_E5760(u8 *self) {
-    return self + 0x78;
+Vec3 *fn_1_E5760(PhysObj *self) {
+    return &self->unk_78;
 }
 
 /* fzgx-tu: fn_1_E5768 */
-u8 *fn_1_E5768(u8 *self) {
-    return self + 0xF4;
+Vec3 *fn_1_E5768(PhysObj *self) {
+    return &self->unk_F4;
 }
 
 /* fzgx-tu: fn_1_E5770 */

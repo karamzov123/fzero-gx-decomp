@@ -3,6 +3,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
+#include "game/main_rel/phys_types.h"
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_vec_distance_sq.h"
@@ -65,9 +66,9 @@ extern void *fn_1_86254(int index);
 extern void enemy_ctrl_d_update_steering(CpuBlock *ai, Progress *progress);
 extern void enemy_ctrl_update_ai(Machine *car);
 extern void * fn_1_E54A8(s16 type, s16 index);
-extern u8 *fn_1_E5750(u8 *self);
-extern u8 *fn_1_E5748(u8 *self);
-extern f32 *fn_1_E5768(void *);
+extern Vec3 *fn_1_E5750(PhysObj *self);
+extern Vec3 *fn_1_E5748(PhysObj *self);
+extern Vec3 *fn_1_E5768(PhysObj *self);
 extern f32 fn_1_E57E4(void *base);
 extern s16 fn_1_E5430(s16 index);
 extern u32 fn_1_864E8(int index);
@@ -244,11 +245,11 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->lateral = -0.1f;
         for (i = 0; i < fn_1_E5430(2); i++) {
             obj = fn_1_E54A8(2, i);
-            psvec_scale(((Vec3 *)fn_1_E5750( (u8 *)(void *)(obj))), 2.0f, &ofs);
-            psvec_add(((Vec3 *)fn_1_E5748( (u8 *)(void *)(obj))), &ofs, &pt);
+            psvec_scale(fn_1_E5750(obj), 2.0f, &ofs);
+            psvec_add(fn_1_E5748(obj), &ofs, &pt);
             pt.y = 0.00001f + base.y;
             lensq = mathutil_vec_distance_sq(&pt, &base);
-            r = 10.0f + fn_1_E57E4(obj) * *fn_1_E5768(obj);
+            r = 10.0f + fn_1_E57E4(obj) * fn_1_E5768(obj)->x;
             if (lensq < r * r) {
                 psvec_sub(&pt, &base, &diff);
                 mathutil_vec_cross_prod(&self->up, &self->front, &cross);

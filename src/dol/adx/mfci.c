@@ -33,10 +33,8 @@ static char sMfCiErrorMessage[300];
 static MfCiObject sMfCiHandles[MFCI_MAX_HANDLES];
 
 int sprintf(char *s, const char *format, ...);
-unsigned long strlen(const char *s);
+#include "msl/string.h"
 unsigned long strtoul(const char *str, char **endptr, int base);
-void *memcpy(void *dst, const void *src, unsigned long n);
-void *memset(void *dst, int c, unsigned long n);
 char *strcpy(char *dst, const char *src);
 void SVM_Lock(void);
 void fn_80059AE0(void);

@@ -35,7 +35,7 @@ extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
 extern u8 fn_1_86810(u32);
-extern void qsort(void*, u32, u32, void*);
+#include "msl/stdlib.h"
 extern s32 fn_1_D2E18(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *lbl_1_data_3D870[45] = {
@@ -522,7 +522,6 @@ extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
 extern u8 fn_1_86810(u32);
-extern void qsort(void*, u32, u32, void*);
 extern s32 fn_1_D2E18(u8*, u8*);
 typedef struct {
     f32 x;
@@ -1035,7 +1034,7 @@ u8 fn_1_D2E44(u32 index) {
         for (i = 0; (u8)i < lbl_1_bss_7ACE5; i++) {
             values[(u8)i] = fn_1_86810((u8)i);
         }
-        qsort(values, lbl_1_bss_7ACE5, 1, fn_1_D2E18);
+        qsort(values, lbl_1_bss_7ACE5, 1, (int (*)(const void *, const void *))fn_1_D2E18);
         for (j = 0; j < lbl_1_bss_7ACE5; j++) {
             if (values[j] == fn_1_86810(index)) {
                 return j;

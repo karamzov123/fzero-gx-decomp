@@ -50,9 +50,9 @@ typedef struct TRKEventQueue {
 TRKEventQueue lbl_801A36B8 __attribute__((aligned(8)));
 
 extern uintptr_t TRKReleaseBuffer(u32);
-DSError TRKInitializeMutex(void *);
-DSError TRKAcquireMutex(void *);
-DSError TRKReleaseMutex(void *);
+int TRKInitializeMutex(void *mutex);
+int TRKAcquireMutex(void *mutex);
+int TRKReleaseMutex(void *mutex);
 
 static inline void TRKCopyEvent(TRKEvent *dstEvent, const TRKEvent *srcEvent) {
     TRK_memcpy(dstEvent, srcEvent, sizeof(TRKEvent));

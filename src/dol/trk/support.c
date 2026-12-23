@@ -91,7 +91,7 @@ extern void TRKProcessInput(u32);
 DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int timeout, int retries,
                     BOOL useTimeout);
 
-u32 HandlePositionFileSupportRequest(u32 arg0, u32 *arg1, u8 arg2, u32 *arg3) {
+u32 HandlePositionFileSupportRequest(u32 arg0, s32 *arg1, u8 arg2, s32 *arg3) {
     MessageBufferID local_10;
     MessageBufferID local_c;
     MessageBuffer *local_8;
@@ -157,7 +157,7 @@ s32 HandleCloseFileSupportRequest(void *arg0, u32 *arg1) {
     return result;
 }
 
-u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, u32 *length) {
+u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *status, s32 *length) {
     MessageBufferID local_10;
     MessageBufferID local_c;
     MessageBuffer *local_8;

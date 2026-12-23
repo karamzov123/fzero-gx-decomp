@@ -295,7 +295,7 @@ u8 fn_1_154E24(void) {
     return lbl_1_bss_8EDA0;
 }
 
-void *fn_1_154E34(u32 *size) {
+void *fn_1_154E34(s32 *size) {
     *size = lbl_1_bss_8ED94;
     return lbl_1_bss_8ED90;
 }

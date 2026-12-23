@@ -90,7 +90,7 @@ static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
     (!classify(ptr) ? FixSubBlock_size(FixSubBlock_from_pointer(ptr))                              \
                     : SubBlock_size(SubBlock_from_pointer(ptr)) - 8)
 
-void *memset(void *dst, int value, u32 size);
+#include "msl/string.h"
 void __begin_critical_region(s32 region);
 void __end_critical_region(s32 region);
 Block *__sys_alloc(u32 size);

@@ -7,9 +7,7 @@
 extern volatile uintptr_t lbl_800922C0[];
 extern s32 lbl_8018AE14[];
 
-extern void LSC_LockCrs(void);
 extern void LSC_Destroy(void *);
-extern void LSC_UnlockCrs();
 extern void LSC_CallErrFunc(const char *format, ...);
 extern void LSC_CallStatFunc(void);
 extern s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);

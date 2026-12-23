@@ -24,5 +24,5 @@ void MWEnterCriticalSection(void *arg0) {
 
 /* --- dol/MWInitializeCriticalSection.c --- */
 // MWInitializeCriticalSection: empty in retail (single blr).
-void MWInitializeCriticalSection(void) {
+void MWInitializeCriticalSection(void *section) {
 }

@@ -11,4 +11,6 @@ typedef struct div_t {
 
 div_t div(s32 numer, s32 denom);
 
+void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *)); /* qsort.c */
+
 #endif

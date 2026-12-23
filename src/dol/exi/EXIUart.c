@@ -79,7 +79,7 @@ void __OSEnableBarnacle(s32 chan, u32 dev) {
     }
 }
 
-int InitializeUART(void) {
+int InitializeUART(u32 baud_rate) {
     if (lbl_801A684C == 0xA5FF005A) {
         return 0;
     }
@@ -108,7 +108,7 @@ static inline int QueueLength(void) {
     return 16 - (int)((cmd >> 24) & 0xff);
 }
 
-u32 WriteUARTN(const void *buf, unsigned long len) {
+s32 WriteUARTN(const void *buf, unsigned long len) {
     BOOL enabled;
     u32 cmd;
     int qLen;

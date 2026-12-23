@@ -12,8 +12,8 @@ extern void __OSReschedule(void);
 void PPCMtdec(u32 val);
 s32 OSDisableScheduler();
 s32 OSEnableScheduler();
-extern void *__OSGetExceptionHandler(u32 exception);
-extern void __OSSetExceptionHandler(u32 exception, void *handler);
+extern void *__OSGetExceptionHandler(u8 exception);
+extern void *__OSSetExceptionHandler(u8 exception, void *handler);
 static void DecrementerExceptionHandler(register __OSException exception, register OSContext *context);
 
 struct OSAlarmQueue {

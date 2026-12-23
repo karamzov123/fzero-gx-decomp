@@ -171,7 +171,7 @@ extern void fn_1_3EF8C(s32);
 #else
 extern void fn_1_3EF8C(u8);
 #endif
-extern void fn_1_3EFF0(void *, s32);
+extern void fn_1_3EFF0(void (*)(RaceState *), u8);
 extern s32 fn_1_3F038(void);
 extern s16 fn_1_3F0C8(void);
 extern StoryClock *fn_1_3F0D8(u8 index, f32 *value, u8 *flag);

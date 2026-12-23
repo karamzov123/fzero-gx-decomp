@@ -298,11 +298,11 @@ void fn_80050BD4(AhxBits *ctx, AhxStreamInfo *info,
 }
 
 
-int fn_80050F64(void) {
+int fn_80050F64(AhxDecoder *decoder) {
     return 96;
 }
 
-int fn_80050F6C(void) {
+int fn_80050F6C(AhxDecoder *decoder) {
     return 16;
 }
 
@@ -313,7 +313,7 @@ s32 fn_80050F74(AhxDecoder *decoder) {
     return decoder->unk_388;
 }
 
-int fn_80050F90(AhxDecoder *obj, char *left, char *right) {
+int fn_80050F90(AhxDecoder *obj, char *left, char *right, int count) {
     int channels = obj->unk_388;
     int i;
 
@@ -607,7 +607,7 @@ void fn_8005190C(void) {
     }
 }
 
-u32 fn_80051958(void) {
+u32 fn_80051958(const char *version) {
     u32 count;
 
     if (lbl_80187110 == 0) {

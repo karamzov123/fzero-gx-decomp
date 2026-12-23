@@ -4,9 +4,8 @@
 /* sfd_tst.c (CRI SFD): adjusts the audio time to the time of the system. The library is compiled with
  * deferred inlining, so this file is in the opposite order of the retail code. */
 
-void *memset(void *destination, int value, u32 size);
+#include "msl/string.h"
 char *strcpy(char *destination, const char *source);
-u32 strlen(const char *string);
 int sprintf(char *destination, const char *format, ...);
 
 extern int lbl_12_bss_6988; /* sfadxt_stat */

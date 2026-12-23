@@ -7,7 +7,7 @@
  * (HID0 access and rfi, no compiler frame); __OSInitSystemCall copies it to the system call
  * exception vector between its two entry labels. */
 
-void *memcpy(void *dest, const void *src, size_t n);
+#include "msl/string.h"
 
 void __OSSystemCallVectorStart(void);
 void __OSSystemCallVectorEnd(void);

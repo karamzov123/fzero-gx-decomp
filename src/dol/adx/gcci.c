@@ -66,18 +66,9 @@ s32 DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, 
 s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
 s32 DVDClose(DVDFileInfo *fileInfo);
 s32 DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
-#ifdef __MWERKS__
-void *memset(void *dst, int c, u32 n);
-#else
-void *memset(void *dst, int c, unsigned long n);
-#endif
+#include "msl/string.h"
 char *strcpy(char *dst, const char *src);
 char *strcat(char *dst, const char *src);
-#ifdef __MWERKS__
-u32 strlen(const char *str);
-#else
-unsigned long strlen(const char *str);
-#endif
 
 /* Diagnostic strings in retail order; each array includes its terminator and alignment tail. */
 static const char sGcCiBuild[44] = "\nGCCI Ver.1.09 Build:May  9 2003 17:09:53\n";

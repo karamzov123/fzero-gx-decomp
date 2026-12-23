@@ -18,7 +18,6 @@ extern int atoi(const char *str);
 extern s32 MPVABDEC_IntraBlock(MPVContext *context, MPVCodingBlock *block);
 extern s32 MPVABDEC_IntraBlockDc11(MPVContext *context, MPVCodingBlock *block);
 extern s32 MPVABDEC_NintraBlock(MPVContext *context, MPVCodingBlock *block);
-void *memcpy(void *destination, const void *source, unsigned long size);
 extern int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length);
 extern s32 MPVCDEC_IntraBlocks(MPVContext *context);
 extern s32 fn_12_72F4(MPVContext *context);

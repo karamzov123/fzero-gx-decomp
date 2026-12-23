@@ -8,18 +8,10 @@
 #include "ppc_ops.h"
 #endif
 
-struct gTRKState_t {
-    u8 pad_0[0x8C];
-    u32 unk_8C;
-    u8 pad_90[0x8];
-    u32 unk_98;
-};
-
 struct lbl_801A5638_t {
     u32 unk_0;
 };
 
-extern struct gTRKState_t gTRKState;
 struct lbl_801A5638_t lbl_801A5638[2];
 /* MetroTRK's TRK_ISR_OFFSETS: the exception vectors TRK installs, zero-terminated. */
 u32 lbl_8015B898[16] = {
@@ -191,9 +183,9 @@ void __TRK_copy_vectors(void) {
 
 s32 TRKInitializeTarget(void) {
     u32 t0;
-    gTRKState.unk_98 = 1;
+    gTRKState.isStopped = 1;
     t0 = __TRK_get_MSR();
-    gTRKState.unk_8C = t0;
+    gTRKState.msr = t0;
     lbl_801A5638[0].unk_0 = 0xE0000000;
     return 0;
 }

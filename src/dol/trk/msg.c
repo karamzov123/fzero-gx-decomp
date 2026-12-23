@@ -12,8 +12,8 @@ extern BOOL gTRKBigEndian;
 extern char lbl_800956A0[];
 extern void MWTRACE(u32 arg0, ...);
 extern s32 TRKWriteUARTN(const void *data, u32 size);
-extern int TRKReleaseMutex(void);
-extern int TRKAcquireMutex(void);
+extern int TRKReleaseMutex(void *mutex);
+extern int TRKAcquireMutex(void *mutex);
 extern void usr_puts_serial(const char *);
 
 s32 TRKMessageSend(TRKBuffer *arg0) {

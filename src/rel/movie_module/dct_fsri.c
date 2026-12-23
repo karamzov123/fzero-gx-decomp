@@ -12,7 +12,7 @@ typedef struct DctFsriParams {
     u8 pad_4C[8];
 } DctFsriParams;
 
-void *memset(void *dst, int value, u32 size);
+#include "msl/string.h"
 const char *DCT_GetVersion(void);
 void DCT_AcInit(void);
 void DCT_AcIdctDouble(const double *input, double *output);

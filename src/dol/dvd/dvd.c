@@ -93,7 +93,6 @@ BOOL __DVDDequeueWaitingQueue(DVDCommandBlock *block);
 void __DVDStoreErrorCode(u32 error);
 BOOL DVDCompareDiskID(const DVDDiskID *id1, const DVDDiskID *id2);
 void DCInvalidateRange(void *addr, u32 nBytes);
-void *memcpy(void *dst, const void *src, unsigned long n);
 void OSReport(const char *msg, ...);
 void OSCreateAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);

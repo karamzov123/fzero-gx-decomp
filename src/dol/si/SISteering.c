@@ -3,16 +3,7 @@
 #include "dolphin/os/OSTime.h"
 #include "dolphin/si.h"
 
-typedef struct SISteeringControl {
-    u8 output[3];
-    u8 input[9];
-    u32 outputBytes;
-    u32 inputBytes;
-    void (*callback)(s32, s32);
-    s32 ret;
-    u8 pad1C[8];
-    void (*proc)(s32);
-} SISteeringControl;
+#include "dolphin/SISteering.h"
 
 SISteeringControl lbl_8015CC10[4];
 extern u32 lbl_801A6834;

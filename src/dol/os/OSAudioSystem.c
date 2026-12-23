@@ -7,7 +7,7 @@
 
 
 /* --- dol/OSAudioSystem.c --- */
-void *memcpy(void *dest, const void *src, size_t n);
+#include "msl/string.h"
 
 
 /* DSP startup program copied to the audio initialization buffer. */

@@ -121,7 +121,7 @@ extern void camera_c_set_view(Vec3 *, Vec3 *, s16);
 #endif
 extern void fn_80007AB4(GXColor color);
 extern void fn_80009CAC(void *, u32);
-extern u32 fn_80009FB4(void *);
+extern long fn_80009FB4(void *);
 extern void ADXT_StartFname(struct ADXTHandle *, const char *);
 extern void fn_800711A8(AvModelArchive *archive);
 extern AvModel *fn_80071268(AvModelArchive *archive, const char *name);

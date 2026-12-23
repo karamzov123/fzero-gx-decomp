@@ -42,7 +42,7 @@
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 /* ---- other TUs (prototypes from their definitions) ---- */
-void fn_3_1308C(u32 *, void *, void *); /* rel/customize/emblem.c */
+void fn_3_1308C(u8 **, TaskManager *, TaskManager *); /* rel/customize/emblem.c */
 void fn_3_11F60(void *, void *); /* rel/customize/emb_paste_editor.c */
 void sound_scene_begin(void); /* rel/main_rel/sound.c */
 void fn_80074CF4(f32, f32, f32); /* dol/av/avmaterial.c */
@@ -93,7 +93,6 @@ void fn_8006CE1C(f32); /* dol/lg/lg_view.c */
 void fn_1_48140(int); /* rel/main_rel/bitmap.c */
 char * strcpy(char *, const char *); /* dol/runtime/string.c */
 char *strstr(const char *, const char *); /* dol/runtime/string.c */
-size_t strlen(const char *); /* dol/runtime/string.c */
 char * strncpy(char *, const char *, size_t); /* dol/runtime/string.c */
 char * strcat(char *, const char *); /* dol/runtime/string.c */
 u32 fn_1_4AEC0(u32); /* rel/main_rel/font.c */
@@ -296,7 +295,7 @@ typedef struct {
 extern CustomizePanel lbl_3_bss_20;
 extern s32 lbl_3_bss_120;
 extern MachineRecord lbl_3_bss_140[4];
-extern u32 *lbl_3_bss_20840;
+extern u8 **lbl_3_bss_20840;
 extern s16 lbl_3_bss_20844;
 extern u32 lbl_3_bss_20848;
 extern TaskManager *lbl_3_bss_2084C;
@@ -962,7 +961,7 @@ void fn_3_0(s16 arg0, s32 arg1) {
  * leftover in both games. GX has no trace of the freeing code.
  * REVIEW NOTE: the place of the definition is inferred. Retail has the variable in .bss between the last one used
  * before _prolog and the first one _prolog uses, where a definition with an initializer here puts it. */
-u32 *lbl_3_bss_20840 = NULL;
+u8 **lbl_3_bss_20840 = NULL;
 
 /* ==== _prolog ==== */
 

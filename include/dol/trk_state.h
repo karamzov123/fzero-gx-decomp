@@ -109,6 +109,20 @@ typedef struct ProcessorState_PPC {
     u32 transport_handler_saved_ra;
 } ProcessorState_PPC;
 
+typedef struct TRKState {
+    u32 gpr[32];
+    u32 lr;
+    u32 ctr;
+    u32 xer;
+    u32 msr;
+    u32 dar;
+    u32 dsisr;
+    BOOL isStopped;
+    BOOL inputActivated;
+    void *inputPendingPtr;
+} TRKState;
+
 extern ProcessorState_PPC gTRKCPUState;
+extern TRKState gTRKState;
 
 #endif

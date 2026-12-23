@@ -237,7 +237,7 @@ extern void mathutil_mtxA_rotate_z(s16);
 #else
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
-extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
+#include "msl/stdlib.h"
 void fn_1_487EC(void);
 int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad);
 void fn_1_48C28(int index);

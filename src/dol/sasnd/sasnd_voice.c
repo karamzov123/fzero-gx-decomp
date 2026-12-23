@@ -116,7 +116,7 @@ extern void MIXAuxAPreFader(void *);
 extern void MIXAuxAPostFader(void *);
 extern void MIXAuxBPreFader(void *);
 extern void MIXAuxBPostFader(void *);
-extern void MIXSetFader(void *, s16);
+extern uintptr_t MIXSetFader(void *voice, u32 fader);
 extern void AXSetVoiceState(void *, u16);
 extern void AXSetVoicePriority(void *, u32);
 extern void MIXReleaseChannel(void *);

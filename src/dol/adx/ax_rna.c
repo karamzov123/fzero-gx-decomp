@@ -695,7 +695,6 @@ void AXRNA_SetPlaySw(AXRNAHandle *handle, int enabled) {
 }
 
 /* --- dol/AXRNA_SetTransSw.c --- */
-void *memset(void *dst, int c, unsigned long n);
 
 
 static inline int axrna_get_transfer_switch_u2(AXRNAHandle *handle) {
@@ -817,7 +816,6 @@ void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int p
 void MIXReleaseChannel(void *);
 void MIXSetPan(AXVPB *voice, int pan);
 void axrna_voice_drop(void *voice);
-void *memset(void *dst, int c, unsigned long n);
 
 
 static inline void axrna_set_source_type(AXRNAHandle *handle, int source_type) {
@@ -1038,7 +1036,6 @@ void AXFreeVoice(void *);
 
 void MIXReleaseChannel(void *);
 
-void *memset(void *destination, int value, unsigned long size);
 
 void GCRNA_LockCs(void);
 

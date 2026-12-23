@@ -12,7 +12,7 @@ extern s32 lbl_8018AE14[];
 extern void LSC_LockCrs(void *);
 extern void LSC_Destroy(void *);
 extern void LSC_EntryErrFunc(void (*)(void *, const char *), void *);
-extern void LSC_UnlockCrs();
+extern void LSC_UnlockCrs(void *);
 extern void LSC_CallErrFunc(const char *format, ...);
 extern void LSC_CallStatFunc(void);
 extern s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
@@ -49,12 +49,12 @@ void LSC_Init(void) {
     u32 value;
 
     (void)lbl_800922C0;
-    LSC_LockCrs((u32 *)&loc_8);
+    LSC_LockCrs(&loc_8);
     if ((s32)lsc_init_cnt == 0) {
         memset(lsc_obj, 0, sizeof(lsc_obj));
         LSC_EntryErrFunc(0, 0);
     }
     value = lsc_init_cnt;
     lsc_init_cnt = value + 1;
-    LSC_UnlockCrs((u32 *)&loc_8, value, &lsc_init_cnt);
+    LSC_UnlockCrs(&loc_8);
 }

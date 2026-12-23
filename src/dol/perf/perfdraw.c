@@ -63,12 +63,7 @@ typedef struct PerfRecord {
     u32 rasClocks[2];
 } PerfRecord;
 
-typedef struct PerfDescriptor {
-    u32 unk0;
-    s32 type;
-    u32 unk8;
-    GXColor color;
-} PerfDescriptor;
+#include "dolphin/perf_event.h"
 
 typedef struct PerfFrame {
     PerfRecord *records;
@@ -124,7 +119,6 @@ s32 lbl_801A65F8 = 1;
 s32 lbl_801A65FC = 1;
 s32 lbl_801A6600[2] = {1, 0};
 extern u32 lbl_801A6C44;
-extern PerfDescriptor *lbl_801A6C48;
 extern PerfFrame *lbl_801A6C4C;
 extern u32 lbl_801A6C54;
 void (*lbl_801A6C74)(void);
@@ -494,7 +488,7 @@ void PERFDumpScreen(void) {
     u8 *p_lbl_8012B658;
     PerfRecord *records;
     PerfRecord *record;
-    PerfDescriptor *desc;
+    PerfEvent *desc;
     u32 i;
     u32 j;
     u32 id;
@@ -598,9 +592,9 @@ void PERFDumpScreen(void) {
                 DrawBWBar(record);
             } else {
                 desc = &lbl_801A6C48[id];
-                switch (desc->type) {
+                switch (desc->unk04) {
                 case 1:
-                    GXSetChanMatColor(4, desc->color);
+                    GXSetChanMatColor(4, desc->unk0C);
                     GXSetLineWidth(32, 0);
                     GXBegin(0xA8, 0, 2);
                     y = (id + 1) * 7;
@@ -648,7 +642,7 @@ void PERFDumpScreen(void) {
                     }
                     break;
                 case 0:
-                    GXSetChanMatColor(4, desc->color);
+                    GXSetChanMatColor(4, desc->unk0C);
                     GXSetLineWidth(32, 0);
                     GXBegin(0xA8, 0, 2);
                     y = (id + 1) * 7;

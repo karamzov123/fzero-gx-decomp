@@ -36,8 +36,8 @@ const char lbl_800956A0[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
 extern void MWTRACE(u32 arg0, ...);
 extern s32 TRKWriteUARTN(const void *data, u32 size);
-extern u32 TRKReleaseMutex(void *);
-extern u32 TRKAcquireMutex(void *);
+extern int TRKReleaseMutex(void *);
+extern int TRKAcquireMutex(void *);
 extern void usr_puts_serial(const char *);
 
 DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length);
@@ -339,7 +339,7 @@ u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer) {
     return v0;
 }
 
-extern DSError TRKInitializeMutex(void *mutex);
+extern int TRKInitializeMutex(void *mutex);
 
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state) { msg->isInUse = state; }
 

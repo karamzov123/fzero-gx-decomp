@@ -7,7 +7,7 @@ AT_EXTERN void *__OSStringTable AT_ADDRESS(FZGX_ADDR___OSStringTable);
 AT_EXTERN OSModuleQueue __OSModuleInfoList AT_ADDRESS(FZGX_ADDR___OSModuleInfoList);
 
 void OSReport(const char *msg, ...);
-void *memset(void *dest, int val, size_t count);
+#include "msl/string.h"
 void DCFlushRange(void *addr, u32 nBytes);
 void ICInvalidateRange(void *addr, u32 nBytes);
 

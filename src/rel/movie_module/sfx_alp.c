@@ -6,7 +6,7 @@ typedef struct SFXAWork {
     SFXAObject objects[8];
 } SFXAWork;
 
-void *memset(void *dst, int value, u32 size);
+#include "msl/string.h"
 
 SFXAWork lbl_12_bss_4C0;
 

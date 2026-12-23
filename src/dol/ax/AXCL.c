@@ -111,7 +111,7 @@ static u32 __AXCommandListPosition;
 static unsigned short *__AXClWrite;
 static unsigned long __AXCommandListCycles;
 static unsigned long __AXCompressor;
-unsigned long __AXClMode;
+u32 __AXClMode;
 
 u32 __AXGetCommandListCycles(void) {
     return __AXCommandListCycles;

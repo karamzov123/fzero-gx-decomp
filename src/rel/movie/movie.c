@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game/movie_display.h"
+#include "game/movie_player_table.h"
 #include "game/rel_module.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -124,14 +125,6 @@ typedef struct ARQRequest {
 #include "game/pad_state.h"
 #include "game/sound_streams.h"
 extern u32 lbl_1_bss_8B614[2];
-extern void (*lbl_1_bss_194)(MovieInit *);
-extern u32 (*lbl_1_bss_18C)(MovieConfig *);
-extern MoviePlayer *(*lbl_1_bss_188)(MovieConfig *);
-extern void (*lbl_1_bss_190)(void);
-extern void (*lbl_1_bss_184)(MoviePlayer *, MovieFrame *);
-extern void (*lbl_1_bss_E4)(MoviePlayer *, MovieFrame *, void *, void *);
-extern void (*lbl_1_bss_180)(MoviePlayer *);
-extern s32 (*lbl_1_bss_170)(MoviePlayer *);
 
 
 extern void mode_submode_error_init(void);
@@ -193,8 +186,8 @@ extern u32 OSGetEuRgb60Mode(void);
 extern u32 VIGetNextField(void);
 extern char *strchr(const char *, int);
 extern s32 sscanf(const char *, const char *, ...);
-extern uintptr_t fn_800068F4(void (*)(void));
-extern uintptr_t fn_80006904(void (*)(void));
+extern void (*fn_800068F4(void (*callback)(void)))(void);
+extern void (*fn_80006904(void (*callback)(void)))(void);
 extern void fn_8006CE1C(f32);
 extern f32 fn_8006CD40(f32);
 extern void fn_8006CD50(void);
@@ -328,8 +321,8 @@ void _prolog(void) {
         lbl_1_bss_8B614[1] |= 0x20000000;
     }
     sPlayer = 0;
-    sPrevMain = (void (*)(void))fn_800068F4(fn_5_3F94);
-    sPrevDisp = (void (*)(void))fn_80006904(fn_5_3FF0);
+    sPrevMain = fn_800068F4(fn_5_3F94);
+    sPrevDisp = fn_80006904(fn_5_3FF0);
     sound_scene_begin();
 }
 /* fzgx:end _prolog */

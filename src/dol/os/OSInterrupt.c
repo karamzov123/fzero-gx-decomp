@@ -65,7 +65,7 @@ BOOL OSRestoreInterrupts(BOOL level) { (void)level; return 0; }
 #endif
 
 /* --- dol/__OSInterruptInit.c --- */
-void *memset(void *dest, int value, size_t n);
+#include "msl/string.h"
 
 
 volatile OSTime __OSLastInterruptTime; /* fzgx-allow: S2 SDK asynchronous state */

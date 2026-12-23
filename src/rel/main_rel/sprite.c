@@ -188,7 +188,7 @@ extern void mathutil_mtxA_rotate_z(s16);
 #else
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
-extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
+#include "msl/stdlib.h"
 
 void fn_1_48D80(FontDrawPacket *packet);
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);

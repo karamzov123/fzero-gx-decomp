@@ -170,7 +170,7 @@ extern void sound_ax_frame_callback(void);
 extern void fn_1_A04AC(void);
 extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
 extern void fn_80020724(void);
-extern void AXRegisterCallback(uintptr_t arg0);
+extern void AXRegisterCallback(void (*callback)(void));
 extern void AXInitProfile(uintptr_t buffer, u32 count);
 extern void AXFXSetHooks(void *(*alloc)(u32), void (*free)(void *));
 extern void AXARTInit(void);
@@ -1577,7 +1577,7 @@ void sound_system_init(void) {
     AXInit();
     AXARTInit();
     MIXInit();
-    AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
+    AXRegisterCallback(sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     ADXT_Init();
@@ -1632,7 +1632,7 @@ void sound_system_update(void) {
     u32 count;
 
 #if VERSION == VERSION_JPN
-    AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
+    AXRegisterCallback(sound_ax_frame_callback);
 #else
     if (lbl_1_bss_6EAA5 != 0) {
         return;
@@ -1737,7 +1737,7 @@ void sound_system_restart(void) {
     u32 t17, t18, t19, t20;
     lbl_1_bss_6EAA6 = 0;
     AXFXSetHooks(sound_axfx_alloc, sound_axfx_free);
-    AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
+    AXRegisterCallback(sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     fn_8004BBA4((void (*)(void *, const char *))fn_1_9FF50, NULL);

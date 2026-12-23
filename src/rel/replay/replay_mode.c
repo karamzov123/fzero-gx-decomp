@@ -55,7 +55,7 @@ extern void fn_1_3EC88(int, void *);
 extern void fn_1_3EB78(u8, u8 *, u8 *, u32 *);
 extern void fn_1_3EC88(u8, void *);
 #endif
-extern void fn_1_3EFF0(void *, int);
+extern void fn_1_3EFF0(void (*)(RaceState *), u8);
 extern void fn_1_3FCB0(s32);
 extern void fn_1_3FCD4(s32);
 extern void fn_1_3EF14(RaceState *);

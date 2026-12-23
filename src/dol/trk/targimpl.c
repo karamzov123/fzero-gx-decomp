@@ -54,19 +54,6 @@ typedef struct TRKBuffer {
     u8 data[0x880];
 } TRKBuffer;
 
-typedef struct TRKState {
-    u32 gpr[32];
-    u32 lr;
-    u32 ctr;
-    u32 xer;
-    u32 msr;
-    u32 dar;
-    u32 dsisr;
-    BOOL isStopped;
-    BOOL inputActivated;
-    void *inputPendingPtr;
-} TRKState;
-
 typedef struct StopInfo_PPC {
     u32 PC;
     u32 PCInstruction;
@@ -113,11 +100,11 @@ const ASMTemplate lbl_80095B80 = {0x60000000, 0x60000000, 0x60000000, 0x60000000
 
 extern void TRKConstructEvent(TRKEvent *, NubEventType);
 extern DSError TRKPostEvent(TRKEvent *);
-extern u32 HandleOpenFileSupportRequest(uintptr_t, u32, uintptr_t, s32 *);
+extern u32 HandleOpenFileSupportRequest(const char *name, u8 type, u32 *handle, s32 *io_result);
 extern s32 HandleCloseFileSupportRequest(void *arg0, u32 *arg1);
-extern u32 HandlePositionFileSupportRequest(u32, s32 *, u32, s32 *);
+extern u32 HandlePositionFileSupportRequest(u32 handle, s32 *offset, u8 origin, s32 *io_result);
 extern DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, void *io_result, BOOL need_reply, BOOL read);
-extern void TRK_flush_cache(uintptr_t, u32);
+extern void TRK_flush_cache(void *address, u32 size);
 extern u32 MWTRACE(u32, ...);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
 extern s32 TRKDoNotifyStopped(s32);
@@ -529,7 +516,7 @@ s32 TRKTargetSupportRequest(void) {
     }
 
     if (state == 0xD2) {
-        result = HandleOpenFileSupportRequest(gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5] & 0xFF, gTRKCPUState.Default.GPR[6], &local_c);
+        result = HandleOpenFileSupportRequest((const char *)gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5], (u32 *)gTRKCPUState.Default.GPR[6], &local_c);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
@@ -542,7 +529,7 @@ s32 TRKTargetSupportRequest(void) {
         gTRKCPUState.Default.GPR[3] = local_c;
     } else if (state == 0xD4) {
         local_8 = *(s32 *)gTRKCPUState.Default.GPR[5];
-        result = HandlePositionFileSupportRequest(gTRKCPUState.Default.GPR[4], &local_8, gTRKCPUState.Default.GPR[6] & 0xFF, &local_c);
+        result = HandlePositionFileSupportRequest(gTRKCPUState.Default.GPR[4], &local_8, gTRKCPUState.Default.GPR[6], &local_c);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
@@ -556,7 +543,7 @@ s32 TRKTargetSupportRequest(void) {
         }
         gTRKCPUState.Default.GPR[3] = local_c;
         if (state == 0xD1) {
-            TRK_flush_cache(gTRKCPUState.Default.GPR[6], *p14);
+            TRK_flush_cache((void *)gTRKCPUState.Default.GPR[6], *p14);
         }
     }
 
@@ -593,7 +580,7 @@ s32 TRKTargetStepOutOfRange(u32 arg0, u32 arg1, u32 arg2) {
             v0 = p2->unk_8;
             p2->unk_8 = v0 - 1;
         }
-        ((struct { u8 pad[0x98]; u32 unk_98; } *)&gTRKState)->unk_98 = 0;
+        gTRKState.isStopped = 0;
         v0 = 0;
     }
     return v0;
@@ -778,7 +765,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     buf1.code[0] = 0x7C98E2A6;
     buf1.code[1] = 0x90830000;
     buf1.code[9] = 0x4E800020;
-    TRK_flush_cache((uintptr_t)&buf1, 0x28);
+    TRK_flush_cache((void *)(uintptr_t)&buf1, 0x28);
     ((void (*)(void *, void *))&buf1)(&sprVal, lbl_801A5624);
 
     sprVal |= 0xA0000000;
@@ -787,7 +774,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     buf2.code[0] = (0x8083U << 16);
     buf2.code[1] = 0x7C98E3A6;
     buf2.code[9] = 0x4E800020;
-    TRK_flush_cache((uintptr_t)&buf2, 0x28);
+    TRK_flush_cache((void *)(uintptr_t)&buf2, 0x28);
     ((void (*)(void *, void *))&buf2)(&sprVal, lbl_801A5624);
 
     sprVal = 0;
@@ -796,7 +783,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
     buf3.code[0] = (0x8083U << 16);
     buf3.code[1] = 0x7C90E3A6;
     buf3.code[9] = 0x4E800020;
-    TRK_flush_cache((uintptr_t)&buf3, 0x28);
+    TRK_flush_cache((void *)(uintptr_t)&buf3, 0x28);
     ((void (*)(void *, void *))&buf3)(&sprVal, lbl_801A5624);
 
     *bytesReadOrWritten = 0;
@@ -806,7 +793,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
             buf_write = lbl_80095B58;
             buf_write.code[0] = readRegisters ? ((reg << 21) | 0xF0030000) : ((reg << 21) | 0xE0030000);
             buf_write.code[9] = 0x4E800020;
-            TRK_flush_cache((uintptr_t)&buf_write, 0x28);
+            TRK_flush_cache((void *)(uintptr_t)&buf_write, 0x28);
             ((void (*)(void *, void *))&buf_write)(val, lbl_801A5624);
             err = TRKAppendBuffer1_ui64(buffer, *(u64 *)val);
         } else {
@@ -814,7 +801,7 @@ s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buf
             buf_read = lbl_80095B58;
             buf_read.code[0] = readRegisters ? ((reg << 21) | 0xF0030000) : ((reg << 21) | 0xE0030000);
             buf_read.code[9] = 0x4E800020;
-            TRK_flush_cache((uintptr_t)&buf_read, 0x28);
+            TRK_flush_cache((void *)(uintptr_t)&buf_read, 0x28);
             ((void (*)(void *, void *))&buf_read)(val, lbl_801A5624);
             err = 0;
         }
@@ -869,7 +856,7 @@ DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, TRKBuffer 
 
 static inline s32 ExecuteInstructions(u64 *value, ASMTemplate *instructions) {
     instructions->code[9] = 0x4E800020;
-    TRK_flush_cache((uintptr_t)instructions, 40);
+    TRK_flush_cache((void *)(uintptr_t)instructions, 40);
     ((void (*)(u64 *, void *))instructions)(value, lbl_801A5624);
     return 0;
 }
@@ -1009,9 +996,9 @@ s32 TRKTargetAccessMemory(uintptr_t arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg
             TRK_ppc_memcpy(arg0, v0, *arg2, v2, f);
         } else {
             TRK_ppc_memcpy(v0, arg0, *arg2, f, v2);
-            TRK_flush_cache(v0, *arg2);
+            TRK_flush_cache((void *)v0, *arg2);
             if (arg1 != v0) {
-                TRK_flush_cache(arg1, *arg2);
+                TRK_flush_cache((void *)arg1, *arg2);
             }
         }
     }

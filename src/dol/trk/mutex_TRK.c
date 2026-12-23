@@ -3,23 +3,23 @@
 /* --- dol/TRKSuppAccessFile.c --- */
 /*types*/
 
-void *memset(void *destination, int value, unsigned int size);
+#include "msl/string.h"
 
 /* --- dol/TRKReleaseMutex.c --- */
 /* --- dol/TRKReleaseMutex.c --- */
 // TRKReleaseMutex: returns a constant.
-int TRKReleaseMutex(void) {
+int TRKReleaseMutex(void *mutex) {
     return 0;
 }
 
 /* --- dol/TRKAcquireMutex.c --- */
 // TRKAcquireMutex: returns a constant.
-int TRKAcquireMutex(void) {
+int TRKAcquireMutex(void *mutex) {
     return 0;
 }
 
 /* --- dol/TRKInitializeMutex.c --- */
 // TRKInitializeMutex: returns a constant.
-int TRKInitializeMutex(void) {
+int TRKInitializeMutex(void *mutex) {
     return 0;
 }

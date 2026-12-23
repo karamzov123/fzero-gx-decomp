@@ -8,12 +8,7 @@
 #include "dolphin/hw_regs.h"
 
 
-typedef struct PerfEvent {
-    u32 unk00;
-    s32 unk04;
-    s32 unk08;
-    GXColor unk0C;
-} PerfEvent;
+#include "dolphin/perf_event.h"
 
 typedef struct PerfEntry {
     u8 unk00;
@@ -327,7 +322,7 @@ void PERFEndFrame(void) {
     count = 0;
     lbl_801A6C44 = (lbl_801A6C44 + 1) % lbl_801A6C58[0];
     while (count < lbl_801A6C54) {
-        *(u32 *)((u8 *)lbl_801A6C48 + offset + 8) = -1;
+        ((PerfEvent *)((u8 *)lbl_801A6C48 + offset))->unk08 = -1;
         offset += 16;
         count++;
     }

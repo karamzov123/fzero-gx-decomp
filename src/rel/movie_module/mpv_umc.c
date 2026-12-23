@@ -509,7 +509,7 @@ void fn_12_12564(void) {
 
 /* fzgx:begin MPVUMC_Noop */
 // MPVUMC_Noop: empty in retail (single blr).
-void MPVUMC_Noop(void) {
+void MPVUMC_Noop(MPVContext *context) {
 }
 /* fzgx:end MPVUMC_Noop */
 

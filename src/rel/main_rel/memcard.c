@@ -725,7 +725,7 @@ void fn_1_B80F0(s32 index);
 u32 fn_1_B8170(s32 card);
 s32 fn_1_B8338(s32 chan);
 int fn_1_B88C4(void);
-void fn_1_B8E84(s32 card, u8 *out_flags, u32 *out_a, u32 *out_b);
+void fn_1_B8E84(s32 card, u8 *out_flags, s32 *out_a, s32 *out_b);
 s32 fn_1_B8EDC(s32 index);
 void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3);
 void fn_1_B9BE0(void);
@@ -9399,7 +9399,7 @@ int fn_1_B88C4(void) {
 
 
 /* VIEWS */
-void fn_1_B8E84(s32 card, u8 *out_flags, u32 *out_a, u32 *out_b) {
+void fn_1_B8E84(s32 card, u8 *out_flags, s32 *out_a, s32 *out_b) {
     *out_flags = (1 << card) & lbl_1_bss_7733C[lbl_1_bss_77339];
     *out_a = lbl_1_bss_716C8[lbl_1_bss_77339].freeBlocks;
     *out_b = lbl_1_bss_716C8[lbl_1_bss_77339].freeFiles;

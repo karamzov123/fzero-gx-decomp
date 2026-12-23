@@ -2,6 +2,7 @@
 #include "game/accessory.h"
 #include "game/hud_source.h"
 #include "game/movie_display.h"
+#include "game/movie_player_table.h"
 #include "game/race_select.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
@@ -63,8 +64,8 @@ extern void fn_8006F774(f32, f32);
 extern void fn_1_A8D84(void);
 extern void fn_80006914(void (*)(void));
 extern void fn_80006AEC(void (*)(void));
-extern void fn_800068F4(void (*)(void));
-extern void fn_80006904(void (*)(void));
+extern void (*fn_800068F4(void (*callback)(void)))(void);
+extern void (*fn_80006904(void (*callback)(void)))(void);
 extern void reset_exec(void);
 extern void fn_1_B7E48(void);
 extern void fn_1_AA590(void);
@@ -191,16 +192,66 @@ MovieDisplay lbl_1_bss_58;
    movie_module's prolog fills. */
 uintptr_t lbl_1_bss_958[2];
 char lbl_1_bss_198[31][64];
-uintptr_t lbl_1_bss_194, lbl_1_bss_190, lbl_1_bss_18C, lbl_1_bss_188, lbl_1_bss_184, lbl_1_bss_180;
-uintptr_t lbl_1_bss_17C, lbl_1_bss_178, lbl_1_bss_174, lbl_1_bss_170, lbl_1_bss_16C, lbl_1_bss_168;
-uintptr_t lbl_1_bss_164, lbl_1_bss_160, lbl_1_bss_15C, lbl_1_bss_158, lbl_1_bss_154, lbl_1_bss_150;
-uintptr_t lbl_1_bss_14C, lbl_1_bss_148, lbl_1_bss_144, lbl_1_bss_140, lbl_1_bss_13C, lbl_1_bss_138;
-uintptr_t lbl_1_bss_134, lbl_1_bss_130, lbl_1_bss_12C, lbl_1_bss_128, lbl_1_bss_124, lbl_1_bss_120;
-uintptr_t lbl_1_bss_11C, lbl_1_bss_118, lbl_1_bss_114, lbl_1_bss_110, lbl_1_bss_10C, lbl_1_bss_108;
-uintptr_t lbl_1_bss_104, lbl_1_bss_100, lbl_1_bss_FC, lbl_1_bss_F8, lbl_1_bss_F4, lbl_1_bss_F0;
-uintptr_t lbl_1_bss_EC, lbl_1_bss_E8, lbl_1_bss_E4, lbl_1_bss_E0, lbl_1_bss_DC, lbl_1_bss_D8;
-uintptr_t lbl_1_bss_D4, lbl_1_bss_D0, lbl_1_bss_CC, lbl_1_bss_C8, lbl_1_bss_C4, lbl_1_bss_C0;
-uintptr_t lbl_1_bss_BC, lbl_1_bss_B8, lbl_1_bss_B4, lbl_1_bss_B0, lbl_1_bss_AC, lbl_1_bss_A8;
+void (*lbl_1_bss_194)(void *parameter);
+void (*lbl_1_bss_190)(void);
+int (*lbl_1_bss_18C)(void *params);
+void *(*lbl_1_bss_188)(void *params);
+void (*lbl_1_bss_184)(void *object, void *frame_output);
+void (*lbl_1_bss_180)(void *player);
+void (*lbl_1_bss_17C)(void);
+void (*lbl_1_bss_178)(void *player, int channel);
+void (*lbl_1_bss_174)(void *player, int enabled);
+int (*lbl_1_bss_170)(void *player);
+int (*lbl_1_bss_16C)(void *player);
+int (*lbl_1_bss_168)(void *player);
+int (*lbl_1_bss_164)(void *player);
+int (*lbl_1_bss_160)(void *player);
+void (*lbl_1_bss_15C)(void *player, void *inf);
+int (*lbl_1_bss_158)(void *player);
+int (*lbl_1_bss_154)(void *player);
+int (*lbl_1_bss_150)(void *player);
+int (*lbl_1_bss_14C)(void *player);
+int (*lbl_1_bss_148)(void *player);
+int (*lbl_1_bss_144)(void *player);
+int (*lbl_1_bss_140)(void);
+void (*lbl_1_bss_13C)(const void *data, int size, void *output);
+int (*lbl_1_bss_138)(void *player);
+int (*lbl_1_bss_134)(void *player);
+void (*lbl_1_bss_130)(void *player, int mode);
+void (*lbl_1_bss_12C)(void *player, int sync);
+void (*lbl_1_bss_128)(void *player, int enabled);
+void (*lbl_1_bss_124)(void *player, int enabled);
+void (*lbl_1_bss_120)(void *player, int seconds);
+void (*lbl_1_bss_11C)(void *player, int channel);
+void (*lbl_1_bss_118)(void *player, const char *filename);
+void (*lbl_1_bss_114)(void *player);
+void (*lbl_1_bss_110)(void *player, int partition, int file);
+void (*lbl_1_bss_10C)(void *player, const char *filename);
+void (*lbl_1_bss_108)(void *player);
+void (*lbl_1_bss_104)(void *player);
+void (*lbl_1_bss_100)(void *player, int loop);
+void (*lbl_1_bss_FC)(void *player, int partition, int file);
+int (*lbl_1_bss_F8)(void *player);
+const char *(*lbl_1_bss_F4)(void *player, int index);
+void (*lbl_1_bss_F0)(void *player, int partition, int file);
+void (*lbl_1_bss_EC)(void *player, void *frame, void *output);
+void (*lbl_1_bss_E8)(void *player, void *frame, void *output);
+void (*lbl_1_bss_E4)(void *player, void *frame, void *luma, void *chroma);
+void (*lbl_1_bss_E0)(void *player, int width, int height);
+void (*lbl_1_bss_DC)(void *player, s32 *width, s32 *height);
+void (*lbl_1_bss_D8)(void *player, int mode);
+int (*lbl_1_bss_D4)(void *player);
+void (*lbl_1_bss_D0)(void *player, int value_a, int value_b, int flag);
+void (*lbl_1_bss_CC)(void *player, int *value_a, int *value_b, int *flag);
+void (*lbl_1_bss_C8)(void *player, void *frame, void *output);
+void (*lbl_1_bss_C4)(void *player, void *frame, void *output);
+void (*lbl_1_bss_C0)(void *player, f32 near_clip, f32 far_clip);
+void (*lbl_1_bss_BC)(void *player, f32 *near_clip, f32 *far_clip);
+void (*lbl_1_bss_B8)(void *buffer, int width, int height, void *output);
+void *(*lbl_1_bss_B4)(void *player);
+void *(*lbl_1_bss_B0)(void *player);
+void *(*lbl_1_bss_AC)(void *player);
+void (*lbl_1_bss_A8)(void *(*malloc_fn)(void *, int), void (*free_fn)(void *, void *), void *object);
 static u32 s_bss_78;
 static u32 s_bss_7C;
 StoryProgress lbl_1_bss_9C;

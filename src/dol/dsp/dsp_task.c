@@ -24,7 +24,7 @@ void __DSP_exec_task(DSPTaskInfo *curr, DSPTaskInfo *next);
 DSPTaskInfo *lbl_801A6BBC;
 DSPTaskInfo *lbl_801A6BB8;
 DSPTaskInfo *lbl_801A6BB4;
-u32 lbl_801A6BB0;
+DSPTaskInfo *lbl_801A6BB0;
 DSPTaskInfo *lbl_801A6BAC;
 BOOL lbl_801A6BA8;
 

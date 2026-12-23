@@ -46,7 +46,7 @@ static u32 CmdProbeDevice[4];
 
 u32 __PADSpec;
 
-void *memset(void *dst, int val, unsigned long size);
+#include "msl/string.h"
 void OSRegisterVersion(const char *id);
 void OSRegisterResetFunction(OSResetFunctionInfo *info);
 void OSClearContext(OSContext *context);

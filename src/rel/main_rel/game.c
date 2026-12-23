@@ -722,7 +722,7 @@ extern int fn_1_FA180(u8, u8);
 extern void fn_1_FA67C(s32);
 extern void fn_1_FCF74(void);
 extern void fn_80006E10(const char *path);
-extern void fn_800075AC(u32, u32, u32);
+extern void fn_800075AC(uintptr_t, u32, u32);
 extern u32 fn_80008F88(void *start, void *end);
 extern s32 ADXT_IsReadyPlayStart(void *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);

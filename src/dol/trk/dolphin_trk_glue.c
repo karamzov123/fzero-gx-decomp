@@ -56,7 +56,7 @@ extern s32 gdev_cc_initinterrupts(void);
 extern s32 ddh_cc_initialize(u32, u32);
 extern s32 ddh_cc_open(u32);
 extern int ddh_cc_close(void);
-extern s32 ddh_cc_read(u32, s32);
+extern s32 ddh_cc_read(uintptr_t, s32);
 extern s32 ddh_cc_write(u8 *, s32);
 extern int ddh_cc_shutdown(void);
 extern s32 ddh_cc_peek(void);

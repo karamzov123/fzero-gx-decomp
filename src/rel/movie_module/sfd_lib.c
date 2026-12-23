@@ -72,11 +72,11 @@ SfdHandle *lbl_12_bss_7C5C = 0;
 const char *lbl_12_bss_7C60 = 0;
 SfdLibraryWork lbl_12_bss_7C64;
 
-void sflib_Lock(void) {
+void sflib_Lock(int *token) {
     fn_8004EBB4();
 }
 
-void sflib_Unlock(void) {
+void sflib_Unlock(int *token) {
     fn_8004EBD4();
 }
 

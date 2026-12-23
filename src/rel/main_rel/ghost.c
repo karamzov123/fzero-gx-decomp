@@ -412,7 +412,7 @@ extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern f64 pow(f64, f64);
-extern void fn_1_14F46C(PartSelection *selection, u8 *unused); /* retail also passes a buffer, which the callee does not take */
+extern void fn_1_14F46C(PartSelection *selection, u8 *unused);
 extern void spline_init(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);
 #ifdef __MWERKS__

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "sofdec/sfx.h"
 
-void *memset(void *dst, int value, u32 size);
+#include "msl/string.h"
 SFXZObject *SFXZ_Create(void);
 void SFXZ_Destroy(SFXZObject *object);
 void SFXZ_StubA(void);

@@ -429,7 +429,7 @@ extern void fn_1_12AB38(void *);
 extern void *fn_1_12AC00(void *arg0);
 extern void *fn_1_12AC28(const char *path, void **arg1, u32 *arg2);
 extern void *fn_1_14F04(void);
-extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
+extern MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineParameterRecord *out);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1502BC(void *, void *, s16);
 extern void fn_1_150464(uintptr_t);
@@ -567,9 +567,9 @@ extern void fn_80072270(void *);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
 #ifdef __MWERKS__
-extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap);
 #else
-extern void fn_80074438(u16 arg0, u16 arg1, u32 arg2, u32 arg3);
+extern void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap);
 #endif
 extern void (*fn_80074A7C(void (*)(void)))(void);
 extern u32 fn_80077BD4(void *);
@@ -594,12 +594,7 @@ extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
-#ifdef __MWERKS__
-extern void qsort(void *, u32, u32, void *);
-#else
-extern void qsort(void *, unsigned long, unsigned long, int (*)(const void *, const void *));
-#define qsort(base, nmemb, size, cmp) (qsort)((base), (nmemb), (size), (int (*)(const void *, const void *))(cmp))
-#endif
+#include "msl/stdlib.h"
 void fn_1_7EB8C(Car *arg0);
 void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3);
 void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);
@@ -2629,7 +2624,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
 
     if (mode == 0) {
         fn_80008BA8((void *)sorted, (void *)entries, count << 5);
-        qsort(sorted, count, 0x20, fn_1_81860);
+        qsort(sorted, count, 0x20, (int (*)(const void *, const void *))fn_1_81860);
         list = sorted;
         for (i = 0, n = 0; i < count; i++) {
             if (list[i].unk_C & 0x04000000) {
@@ -2654,8 +2649,8 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
         }
     }
     racing = count - parts;
-    qsort(sorted, count, 0x20, fn_1_81860);
-    qsort(work, count, 0x20, fn_1_81860);
+    qsort(sorted, count, 0x20, (int (*)(const void *, const void *))fn_1_81860);
+    qsort(work, count, 0x20, (int (*)(const void *, const void *))fn_1_81860);
     for (i = 0, n = 0; i < count; i++) {
         if (work[i].unk_C & 0x04000000) {
             lbl_1_bss_6D83C[i].unk_3A0 = lbl_1_bss_6D840[n++];
@@ -2799,7 +2794,7 @@ void fn_1_82724(TaskManager *arg0, TaskManager *arg1, CarInitInput *input, u32 c
         lbl_1_bss_6D840 = fn_1_4630(__OSCurrHeap, lbl_1_bss_6D848 * sizeof(MachineParts), (const char *)(data + 0xe18), 0x7aa);
     }
     fn_1_818BC((void *)input, count, arg4);
-    qsort(lbl_1_bss_6D83C, count, 0x440, fn_1_818AC);
+    qsort(lbl_1_bss_6D83C, count, 0x440, (int (*)(const void *, const void *))fn_1_818AC);
     runtime = lbl_1_bss_6D838;
     object = lbl_1_bss_6D83C;
     for (i = 0; i < count; i++, runtime++, object++) {
@@ -4079,7 +4074,7 @@ void fn_1_85934(f32 arg) {
         for (i = 0; i < lbl_1_bss_6D84A; i++) {
             order[i] = i;
         }
-        qsort(order, lbl_1_bss_6D84A, 2, fn_1_858A8);
+        qsort(order, lbl_1_bss_6D84A, 2, (int (*)(const void *, const void *))fn_1_858A8);
     }
 
     if (lbl_1_bss_3BE0 != 0) {

@@ -13,7 +13,7 @@ typedef struct CircleBuffer {
 
 extern void MWEnterCriticalSection(void *);
 extern void MWExitCriticalSection(void *);
-extern u32 MWInitializeCriticalSection(void *, uintptr_t, u32);
+extern void MWInitializeCriticalSection(void *section);
 
 s32 CircleBufferReadBytes(CircleBuffer *arg0, uintptr_t arg1, u32 arg2) {
     uintptr_t v2;
@@ -79,7 +79,7 @@ void CircleBufferInitialize(CircleBuffer *arg0, uintptr_t arg1, u32 arg2) {
     arg0->write_ptr = v0;
     arg0->bytes_to_read = 0;
     arg0->bytes_to_write = arg0->size;
-    MWInitializeCriticalSection(&arg0->cs, v0, arg2);
+    MWInitializeCriticalSection(&arg0->cs);
 }
 
 u32 CBGetBytesAvailableForRead(CircleBuffer *arg0) {

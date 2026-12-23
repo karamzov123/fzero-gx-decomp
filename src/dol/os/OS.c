@@ -51,7 +51,6 @@ typedef struct BI2Debug {
     u32 padSpec;
 } BI2Debug;
 
-void *memcpy(void *dest, const void *src, size_t n);
 
 void OSReport(const char *msg, ...);
 

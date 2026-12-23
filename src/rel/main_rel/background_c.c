@@ -5,9 +5,9 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-extern void GXPeekZ(u32, u32, void *);
+extern void GXPeekZ(u16 x, u16 y, u32 *z);
 extern void GXPokeAlphaRead(u32 mode);
-extern void GXPeekARGB(u32, u32, u32 *);
+extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 
 PeekZNode *lbl_1_bss_6EA80;
 PeekZNode **lbl_1_bss_6EA84;

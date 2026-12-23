@@ -72,7 +72,7 @@ DSError TRKDoSetOption(TRKBuffer *message) {
     return 0;
 }
 
-s32 TRKDoStop(void) {
+s32 TRKDoStop(TRKBuffer *message) {
     TRKReplyBuffer buffer;
     s32 type;
 
@@ -178,7 +178,7 @@ s32 TRKDoStep(TRKBuffer *arg0) {
     return v5;
 }
 
-s32 TRKDoContinue(void) {
+s32 TRKDoContinue(TRKBuffer *message) {
     TRKReplyBuffer buffer0;
     TRKReplyBuffer buffer1;
 
@@ -536,11 +536,11 @@ extern void TRKPostEvent(void *value);
 
 static u32 trkConnected;
 
-int TRKDoSupportMask(void) {
+s32 TRKDoSupportMask(TRKBuffer *message) {
     return 0;
 }
 
-int TRKDoVersions(void) {
+s32 TRKDoVersions(TRKBuffer *message) {
     return 0;
 }
 
@@ -554,19 +554,19 @@ static inline void TRKReplyOK(void) {
     TRKWriteUARTN(&reply, sizeof(reply));
 }
 
-int TRKDoOverride(void) {
+s32 TRKDoOverride(TRKBuffer *message) {
     TRKReplyOK();
     __TRK_copy_vectors();
     return 0;
 }
 
-int TRKDoReset(void) {
+s32 TRKDoReset(TRKBuffer *message) {
     TRKReplyOK();
     __TRK_reset();
     return 0;
 }
 
-s32 TRKDoDisconnect(void) {
+s32 TRKDoDisconnect(TRKBuffer *message) {
     u32 event[3];
 
     trkConnected = 0;
@@ -576,7 +576,7 @@ s32 TRKDoDisconnect(void) {
     return 0;
 }
 
-s32 TRKDoConnect(void) {
+s32 TRKDoConnect(TRKBuffer *message) {
     trkConnected = 1;
     TRKReplyOK();
     return 0;

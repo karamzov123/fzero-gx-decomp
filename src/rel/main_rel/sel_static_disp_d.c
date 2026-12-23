@@ -24,11 +24,7 @@ extern u32 lbl_801A63C0;
 #include "game/scene_models.h"
 extern u8 __lower_map[];
 extern char *strtok(char *string, const char *delimiters);
-#ifdef __MWERKS__
-extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
-#else
-extern void qsort(void *arg0, unsigned long arg1, unsigned long arg2, int (*callback)(const void *, const void *));
-#endif
+#include "msl/stdlib.h"
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
@@ -1061,7 +1057,7 @@ void fn_1_14F38C(fn_1_14F38C_StaticDisp *disp, MachineRecord *record) {
 /* fzgx:end fn_1_14F38C */
 
 /* fzgx:begin fn_1_14F46C */
-void fn_1_14F46C(PartSelection *selection) {
+void fn_1_14F46C(PartSelection *selection, u8 *unused) {
     char *names[75] = PART_FILES;
     s16 i;
     s16 k;

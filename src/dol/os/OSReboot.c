@@ -97,7 +97,7 @@ void Callback_OSReboot(s32 result, DVDCommandBlock *block) {
     lbl_801A67C8 = 1;
 }
 
-void __OSReboot(u16 resetCode, u32 bootDol) {
+void __OSReboot(u32 resetCode, u32 bootDol) {
     OSContext exceptionContext;
     OSTime time;
     DVDCommandBlock dvdCmd;

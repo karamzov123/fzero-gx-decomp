@@ -9,9 +9,6 @@
 
 /* --- dol/__write_console.c --- */
 extern u32 OSGetConsoleType();
-extern int InitializeUART(void);
-extern s32 WriteUARTN(void *arg0, u32 arg1);
-extern s32 __TRK_write_console(void *arg0, void *arg1, u32 *arg2);
 
 
 /* --- dol/wchar_io.c --- */

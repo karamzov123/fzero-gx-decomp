@@ -135,7 +135,7 @@ void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
     OSSetCurrentContext(context);
 }
 
-void *memset(void *dest, int value, size_t n);
+#include "msl/string.h"
 extern void PPCSync(void);
 
 #if VERSION == VERSION_PAL
