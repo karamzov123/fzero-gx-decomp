@@ -4967,7 +4967,7 @@ void fn_1_1177C4(Accessory *rope) {
     AccessoryNode *p;
 
     if (rope != NULL) {
-        left = ((int)strstr(lbl_1_data_3FCAC[rope->part], "PLISIA_HAIR_R_vtx")) == 0;
+        left = ((intptr_t)strstr(lbl_1_data_3FCAC[rope->part], "PLISIA_HAIR_R_vtx")) == 0;
         fn_1_10846C(rope);
         dst = rope->nodes;
         list = rope->owner->models[rope->owner->lod];

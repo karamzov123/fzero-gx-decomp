@@ -1573,7 +1573,7 @@ void sound_system_init(void) {
     fn_80068BFC(1, 0x28000, 0x6be000, lbl_1_bss_6EAC8, lbl_1_bss_6EACC);
 #if VERSION == VERSION_PAL
     fn_800678E4(lbl_1_data_345E8, lbl_1_data_34628);
-    fn_80065890((u32)fn_1_A04AC);
+    fn_80065890((uintptr_t)fn_1_A04AC);
 #else
     fn_800658A8((uintptr_t)fn_1_A04AC);
     fn_8006589C((uintptr_t)fn_1_9FF54);
@@ -1721,7 +1721,7 @@ void sound_system_restart(void) {
     lbl_1_bss_6EAC5 = 0;
     fn_80008BEC((void *)lbl_1_bss_6EAC8, 0, (0x30000 + -32768));
 #if VERSION == VERSION_PAL
-    fn_80065890((u32)fn_1_A04AC);
+    fn_80065890((uintptr_t)fn_1_A04AC);
 #else
     fn_800658A8((uintptr_t)fn_1_A04AC);
     fn_8006589C((uintptr_t)fn_1_9FF54);
@@ -4020,7 +4020,7 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
         if (flag != 0) {
             s = (Fn1A5AA0Section *)arg1->unk0;
             link = ((((0x1f) + ((uintptr_t)s)) + s->unk48)) & ~0x1f;
-            sz = (link + s->unk20) - (uintptr_t)s;
+            sz = (u32)((link + s->unk20) - (uintptr_t)s);
 
             if (sz > avail) {
                 flag = ((s32)fn_80009CD4(s, sz, (const char *)(p + 0x150), 0x55));

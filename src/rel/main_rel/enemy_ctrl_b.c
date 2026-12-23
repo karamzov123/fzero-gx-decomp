@@ -929,7 +929,7 @@ pos++;
 val++;
 fn++;
 }
-fn_1_CD51C( (int)((void *)mode));
+fn_1_CD51C(mode);
 switch ((s8)camera_get_state()) {
 case 1:
 fn_1_C7AA0();

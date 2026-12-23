@@ -131,7 +131,7 @@ void cloth_init(TaskManager *arg0, TaskManager *arg1) {
     d = *(u32 *)(((u8 *)lbl_1_data_3EFB8) + lbl_1_bss_85258 * 0x104);
     idx = (lbl_1_bss_85254 + d) % d;
     lbl_1_bss_85254 = idx;
-    obj = *(u32 **)(((u8 *)lbl_1_bss_85260) + 8) ;
+    obj = (u32 *)((CasTable *)lbl_1_bss_85260)->unk_8;
     obj = *(u32 **)((u8 *)obj + idx * 8);
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
@@ -551,18 +551,16 @@ void cloth_build_mesh(void *arg0) {
                 v50 = ((CasNode *)v4)->unk_10.y;
                 if (PPC_FABS((v50 - ((CasNode *)v4)[1].unk_10.y)) < 0.00009999999747378752) {
                     v51 = v4 + 68;
-                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24) = v4;
-                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 4) = v51;
+                    lbl_1_bss_85270[v6_2].unk_0 = (CasNode *)v4;
+                    lbl_1_bss_85270[v6_2].unk_4 = (CasNode *)v51;
                     v15 = cloth_point_distance_sq( (Point1024C4 *)v4, (Point1024C4 *)v51);
-                    v0 = (uintptr_t)lbl_1_bss_85270;
                     v53 = 1.0f;
-                    *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
+                    lbl_1_bss_85270[v6_2].unk_8 = v15;
                     v16 = 1.1f;
-                    v52 = (uintptr_t)lbl_1_bss_85270;
                     v28 = 0.95f;
-                    *(f32 *)(v52 + v6_2 * 24 + 12) = v53;
-                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 16) = v16;
-                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 20) = v28;
+                    lbl_1_bss_85270[v6_2].unk_C = v53;
+                    lbl_1_bss_85270[v6_2].unk_10 = v16;
+                    lbl_1_bss_85270[v6_2].unk_14 = v28;
                     v6_2++;
                 }
             }
@@ -578,18 +576,16 @@ void cloth_build_mesh(void *arg0) {
             for (; v60 < lbl_1_bss_8526C; v60++, v59 += 68) {
                 if (((CasNode *)v4)->unk_1 == 1 && ((CasNode *)v59)->unk_1 == 1 &&
                     PPC_FABS((((CasNode *)v4)->unk_10.z - ((CasNode *)v59)->unk_10.z)) < v3) {
-                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24) = v4;
-                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 4) = v59;
+                    lbl_1_bss_85270[v6_2].unk_0 = (CasNode *)v4;
+                    lbl_1_bss_85270[v6_2].unk_4 = (CasNode *)v59;
                     v15 = cloth_point_distance_sq( (Point1024C4 *)v4, (Point1024C4 *)v59);
-                    v0 = (uintptr_t)lbl_1_bss_85270;
                     v62 = 1.0f;
-                    *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
+                    lbl_1_bss_85270[v6_2].unk_8 = v15;
                     v16 = 1.1f;
-                    v52 = (uintptr_t)lbl_1_bss_85270;
                     v28 = 0.95f;
-                    *(f32 *)(v52 + v6_2 * 24 + 12) = v62;
-                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 16) = v16;
-                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 20) = v28;
+                    lbl_1_bss_85270[v6_2].unk_C = v62;
+                    lbl_1_bss_85270[v6_2].unk_10 = v16;
+                    lbl_1_bss_85270[v6_2].unk_14 = v28;
                     v6_2++;
                     break;
                 }

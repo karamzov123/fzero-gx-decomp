@@ -4313,9 +4313,9 @@ void fn_1_AD264(CardTask *a)
         case -1:
             break;
         case 0:
-            a->work->stat.commentAddr = (uintptr_t)a->work->buffer->title - (uintptr_t)a->work->buffer;
+            a->work->stat.commentAddr = (u32)((uintptr_t)a->work->buffer->title - (uintptr_t)a->work->buffer);
             a->work->stat.bannerFormat = (a->work->stat.bannerFormat & ~3) | 2;
-            a->work->stat.iconAddr = (uintptr_t)a->work->buffer->banner - (uintptr_t)a->work->buffer;
+            a->work->stat.iconAddr = (u32)((uintptr_t)a->work->buffer->banner - (uintptr_t)a->work->buffer);
             a->work->stat.iconFormat = (a->work->stat.iconFormat & ~3) | 2;
             a->work->stat.iconSpeed = (a->work->stat.iconSpeed & ~3) | 3;
             a->work->stat.iconSpeed &= ~0xC;
@@ -5248,10 +5248,10 @@ void fn_1_AECCC(CardTask *arg0) {
                     break;
                 case 0: {
                     u8 *p = (u8 *)arg0->work->buffer;
-                    arg0->work->stat.commentAddr = (uintptr_t)(p + 4) - (uintptr_t)p;
+                    arg0->work->stat.commentAddr = (u32)((uintptr_t)(p + 4) - (uintptr_t)p);
                 }
                     arg0->work->stat.bannerFormat = (arg0->work->stat.bannerFormat & ~3) | 2;
-                    arg0->work->stat.iconAddr = (uintptr_t)arg0->work->buffer->banner - (uintptr_t)arg0->work->buffer;
+                    arg0->work->stat.iconAddr = (u32)((uintptr_t)arg0->work->buffer->banner - (uintptr_t)arg0->work->buffer);
                     arg0->work->stat.iconFormat = (arg0->work->stat.iconFormat & ~3) | 2;
                     arg0->work->stat.iconSpeed = (arg0->work->stat.iconSpeed & ~3) | 3;
                     arg0->work->stat.iconSpeed &= ~0xC;

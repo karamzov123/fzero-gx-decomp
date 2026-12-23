@@ -1272,7 +1272,7 @@ char *fn_1_14FEAC(s16 body, s16 cockpit, s16 booster, char *out, s16 language) {
     if (found == NULL) {
         index = -1;
     } else {
-        index = ((s32)found - (s32)lbl_1_bss_8E6B0) / 4;
+        index = (s32)((const u8 *)found - (const u8 *)lbl_1_bss_8E6B0) / 4;
     }
     if (index != -1) {
         strcpy(out, lbl_1_data_44818[index][language]);

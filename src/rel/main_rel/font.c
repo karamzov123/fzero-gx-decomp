@@ -212,7 +212,7 @@ typedef struct FontViewer {
 } FontViewer;
 
 extern u32 ARGetDMAStatus(void);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, uintptr_t, u32, ARQCallback);
+extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void *OSAllocFromArenaHi(u32 size, u32 align);
 extern uintptr_t OSAllocFromArenaLo(u32, u32);
@@ -2673,7 +2673,7 @@ void fn_1_4B8DC(void)
     ARQSetChunkSize(size);
     lbl_1_bss_4BA58 = 1;
     DCFlushRange(p, size);
-    ARQPostRequest((ARQRequest *)&lbl_1_bss_4BA60[0], 1, 0, 1, p, 0xF96000,
+    ARQPostRequest((ARQRequest *)&lbl_1_bss_4BA60[0], 1, 0, 1, (uintptr_t)p, 0xF96000,
         size, (ARQCallback)fn_1_4B8BC);
 
     while (flag == 1 && lbl_1_bss_4BA58 != 0) {
@@ -2706,7 +2706,7 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
     }
 
     DCInvalidateRange(arg2, len);
-    ARQPostRequest((ARQRequest *)lbl_1_bss_4BA60, 1, 1, 1, (void *)dest, (uintptr_t)arg2,
+    ARQPostRequest((ARQRequest *)lbl_1_bss_4BA60, 1, 1, 1, (uintptr_t)dest, (uintptr_t)arg2,
         len, (ARQCallback)fn_1_4B8CC);
 
     while (lbl_1_bss_4BA5C != 0) {

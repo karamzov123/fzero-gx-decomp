@@ -1035,7 +1035,7 @@ void fn_1_14BE30(void) {
 void fn_1_14BED0(void) {
     GamePad *obj_9f8;
 
-    fn_1_14BFD8( (s16)(void *)(0), (u8 *)(void *)(0), 1);
+    fn_1_14BFD8(0, NULL, 1);
     fn_1_14A9D0(10, 1, 30, 180, 1, 0);
 
     if ((s32)lbl_1_bss_25BA0.unk_0 == 0) {
