@@ -120,14 +120,7 @@ typedef struct {
     f32 y;
     f32 z;
 } GhostVec;
-typedef struct {
-    u16 r;        /* 0x0 */
-    u16 g;        /* 0x2 */
-    u16 b;        /* 0x4 */
-    u16 pad;
-    u32 flags;    /* 0x8 */
-    u32 pad2;
-} GhostDisplayState;
+#include "game/main_rel/parts.h"
 typedef struct GhostVec4 {
     f32 x;
     f32 y;
@@ -420,7 +413,7 @@ extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern f64 pow(f64, f64);
-extern void fn_1_14F46C(GhostDisplayState *, void *);
+extern void fn_1_14F46C(PartSelection *selection, u8 *unused); /* retail also passes a buffer, which the callee does not take */
 extern void spline_init(u32, void *, f32 *, void *);
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes, const s16 *values, const u8 *zbytes);
 #ifdef __MWERKS__
@@ -4600,7 +4593,7 @@ void fn_1_F0168(void)
     u16 *flags;
     u32 i;
     u8 count;
-    GhostDisplayState state;
+    PartSelection state;
     char name[0x20];
     char text[0x30];
     u8 buf[0xa20] __attribute__((aligned(32)));
@@ -4636,15 +4629,15 @@ void fn_1_F0168(void)
             entry++;
         } else {
             if (lbl_1_bss_7C8CE <= 1) {
-                state.flags = 1;
+                state.lod_mask = 1;
             } else if (lbl_1_bss_7C8CE <= 3) {
-                state.flags = 2;
+                state.lod_mask = 2;
             } else {
-                state.flags = 4;
+                state.lod_mask = 4;
             }
-            state.r = (*colors)[0];
-            state.g = (*colors)[1];
-            state.b = (*colors)[2];
+            state.indices[0] = (*colors)[0];
+            state.indices[1] = (*colors)[1];
+            state.indices[2] = (*colors)[2];
             fn_80006E10("vehicle_parts/");
             fn_1_14F46C(&state, buf);
             fn_80006E10("..");

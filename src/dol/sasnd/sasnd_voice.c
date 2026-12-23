@@ -1,14 +1,12 @@
 /* Built with -inline auto,deferred, like sasnd_ctrl.c: functions are in reverse source order, and callers inline
  * functions that come after them in .text (fn_8005CBF4 inlines fn_8005FCD8). */
+#include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
 
-/* MSL __float_nan / __float_huge */
-extern unsigned long __float_nan[];
-extern unsigned long __float_huge[];
 
-#define NAN (*(float *)__float_nan)
-#define INFINITY (*(float *)__float_huge)
+#define NAN MSL_FLOAT_NAN
+#define INFINITY MSL_FLOAT_HUGE
 static inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = PPC_FRSQRTE(x);
@@ -80,12 +78,12 @@ void fn_8005EE5C(void);
 #endif
 void fn_8005FBDC(u32 index);
 void fn_8005FCD8(u32 arg0);
-extern u32 AXARTSine[];
-extern u32 AXARTSquare[];
-extern u32 AXARTSaw[];
-extern u32 AXARTReverseSaw[];
-extern u32 AXARTTriangle[];
-extern u32 AXARTNoise[];
+extern f32 AXARTSine[];
+extern f32 AXARTSquare[];
+extern f32 AXARTSaw[];
+extern f32 AXARTReverseSaw[];
+extern f32 AXARTTriangle[];
+extern f32 AXARTNoise[];
 
 extern u32 rand(void);
 extern s32 fn_80063EF4(u8, u8, u8);
@@ -111,7 +109,7 @@ extern void AXARTInitArtAuxBVolume(void *);
 extern void AXARTInitArtVolumeEnv(void *);
 extern void AXARTInitArtPitchMod(void *);
 extern void AXARTInitArtVolumeMod(void *);
-extern void AXARTInitLfo(void *, u32 *, u32, f32);
+extern void AXARTInitLfo(void *, f32 *, u32, f32);
 extern void AXARTAddArticulator(void *, void *);
 extern void AXARTAddSound(void *);
 extern void MIXAuxAPreFader(void *);

@@ -60,12 +60,12 @@ void bg_cas_reset_slot_flags(u8 index);
 void bg_cas_init_slot_textures(u8 index);
 void bg_cas_init_slot_parts(u8 index);
 
-u8 lbl_1_bss_84450;
+s32 lbl_1_bss_84450;
 CasEntry lbl_1_bss_84454[5];
 u8 lbl_1_bss_85084;
 void *lbl_1_bss_85088[14];
 
-u8 *bg_cas_get_flag(void) {
+s32 *bg_cas_get_flag(void) {
     return &lbl_1_bss_84450;
 }
 

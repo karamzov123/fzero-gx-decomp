@@ -9,12 +9,12 @@
  * ====================================================
  *
  * The Japan and PAL math libraries have sqrt as a function; the USA build inlines it (e_pow.c). */
+#include "msl/float_limits.h"
 #include "types.h"
 #include "msl/errno.h"
 
-extern unsigned long __float_nan[]; /* MSL */
 
-#define NAN (*(float *)__float_nan)
+#define NAN MSL_FLOAT_NAN
 #define __HI(x) *(int *)&x
 #define __LO(x) *(1 + (int *)&x)
 

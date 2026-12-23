@@ -145,12 +145,8 @@ extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern void fn_80006E10(const char *);
 extern void fn_8006CE1C(f32);
 extern f32 lbl_8006D188(s32);
-#ifdef __MWERKS__
-extern void fn_1_12F28C(TaskManager *, u8 *, s32, const char *);
-#else
-extern void fn_1_12F28C(TaskManager *, u8 *, u32, const char *);
-#endif
-extern void fn_1_12F30C(TaskManager *, u8 *);
+extern void fn_1_12F28C(TaskManager *manager, s32 *task, u32 priority, u8 *course);
+extern void fn_1_12F30C(TaskManager *manager, s32 *task);
 extern void fn_1_12F10C(MachineRecord *value);
 #ifdef __MWERKS__
 extern char *fn_1_12D254(s16, u32);
@@ -178,11 +174,7 @@ extern void fn_1_3EF8C(u8);
 extern void fn_1_3EFF0(void *, s32);
 extern s32 fn_1_3F038(void);
 extern s16 fn_1_3F0C8(void);
-#ifdef __MWERKS__
-extern StoryClock *fn_1_3F0D8(u8, u8 *, f32 *);
-#else
-extern StoryClock *fn_1_3F0D8(u32, u8 *, f32 *);
-#endif
+extern StoryClock *fn_1_3F0D8(u8 index, f32 *value, u8 *flag);
 extern void fn_1_3FDA8(TaskManager *, TaskManager *);
 extern u8 *fn_1_40B14(void);
 extern void game_b_load_stage_by_index(s32);
@@ -4479,7 +4471,7 @@ s32 lbl_7_bss_30;
 s32 lbl_7_bss_34[2];
 s32 lbl_7_bss_3C;
 s32 lbl_7_bss_40;
-u8 lbl_7_bss_44[4];
+s32 lbl_7_bss_44;
 StoryContext lbl_7_bss_48;
 s32 lbl_7_bss_298;
 s32 lbl_7_bss_29C;
@@ -4956,7 +4948,7 @@ void fn_7_FB4(void) {
     fn_1_47F74(lbl_7_data_13A14[index]);
     fn_1_465D0("vehicle/vehicle_sel.arc.lz", 1);
     game_b_load_extra_by_index(1);
-    fn_1_12F28C(lbl_7_bss_1C, lbl_7_bss_44, 7, (const char *)&lbl_7_bss_14->course);
+    fn_1_12F28C(lbl_7_bss_1C, &lbl_7_bss_44, 7, (u8 *)&lbl_7_bss_14->course);
     fn_1_4A00(1, 0x1E, lbl_7_bss_1C);
     arg.unk_2 = lbl_7_bss_10->unk_4;
     arg.unk_4 = 2;
@@ -5031,7 +5023,7 @@ void fn_7_12FC(void) {
     u32 index;
 
     fn_7_4050();
-    fn_1_12F30C(lbl_7_bss_1C, lbl_7_bss_44);
+    fn_1_12F30C(lbl_7_bss_1C, &lbl_7_bss_44);
     game_b_free_extra(1);
     n = lbl_7_bss_14->course - 0x24;
     index = n < 0 ? 0 : (n > 9 ? 9 : n);
@@ -5139,12 +5131,12 @@ void fn_7_15B8(void) {
 
 /* fzgx:begin fn_7_15BC */
 void fn_7_15BC(void) {
-    f32 scale;
-    u8 name[12];
+    f32 value;
+    u8 flag;
     StoryClock *clock;
     s8 course;
 
-    clock = fn_1_3F0D8(fn_1_8623C(), name, &scale);
+    clock = fn_1_3F0D8(fn_1_8623C(), &value, &flag);
     course = lbl_7_bss_10->chapter;
 #define REC lbl_1_bss_7F0C0.story[lbl_7_bss_10->difficulty].times[course]
     if (REC.min || REC.sec || REC.ms) {

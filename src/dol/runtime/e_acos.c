@@ -1,3 +1,4 @@
+#include "msl/float_limits.h"
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -24,12 +25,9 @@ extern s32 __TRK_write_console(void *arg0, void *arg1, u32 *arg2);
 #endif
 
 /* --- dol/__ieee754_acos.c --- */
-/* MSL __float_nan / __float_huge */
-extern unsigned long __float_nan[];
-extern unsigned long __float_huge[];
 
-#define NAN (*(float *)__float_nan)
-#define INFINITY (*(float *)__float_huge)
+#define NAN MSL_FLOAT_NAN
+#define INFINITY MSL_FLOAT_HUGE
 
 static const double one = 1.00000000000000000000e+00;
 static const double pi = 3.14159265358979311600e+00;

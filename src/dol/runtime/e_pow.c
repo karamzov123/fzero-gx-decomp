@@ -8,18 +8,16 @@
  * is preserved.
  * ====================================================
  */
+#include "msl/float_limits.h"
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 
-/* MSL __float_nan / __float_huge */
-extern unsigned long __float_nan[];
-extern unsigned long __float_huge[];
 #include "msl/errno.h"
 extern double ldexp(double, int);
 
-#define NAN (*(float *)__float_nan)
-#define INFINITY (*(float *)__float_huge)
+#define NAN MSL_FLOAT_NAN
+#define INFINITY MSL_FLOAT_HUGE
 #define __HI(x) *(int *)&x
 #define __LO(x) *(1 + (int *)&x)
 

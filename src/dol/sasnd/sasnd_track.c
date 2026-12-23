@@ -1,5 +1,6 @@
 /* Built with the sasnd set and -inline auto: retail inlines the four Get helpers at some sites and calls them at
  * others. */
+#include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
 
@@ -14,12 +15,9 @@ extern void fn_8005FBDC(u32 value);
 #endif
 void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index);
 void fn_80062360(u32 slot, u32 sel);
-/* MSL __float_nan / __float_huge */
-extern unsigned long __float_nan[];
-extern unsigned long __float_huge[];
 
-#define NAN (*(float *)__float_nan)
-#define INFINITY (*(float *)__float_huge)
+#define NAN MSL_FLOAT_NAN
+#define INFINITY MSL_FLOAT_HUGE
 static inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = PPC_FRSQRTE(x);

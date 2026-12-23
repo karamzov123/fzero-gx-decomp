@@ -1,4 +1,5 @@
 /* MSL ansi_fp.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
+#include "msl/float_limits.h"
 #include "types.h"
 #include "msl/ctype.h"
 #include "version.h"
@@ -16,9 +17,7 @@ extern double pow(double, double);
 
 extern double copysign(double, double);
 
-extern int __double_max[];
 
-extern int __float_huge[];
 void __num2dec_internal(decimal *d, f64 x);
 
 void __minus_dec(decimal *z, const decimal *x, const decimal *y);
@@ -601,7 +600,7 @@ f64 __dec2num(const decimal *d) {
     case '0':
         return copysign(0.0, d->sign == 0 ? 1.0 : -1.0);
     case 'I':
-        return copysign((*(f32 *)__float_huge), d->sign == 0 ? 1.0 : -1.0);
+        return copysign(MSL_FLOAT_HUGE, d->sign == 0 ? 1.0 : -1.0);
     case 'N': {
         f64 result;
         u64 *ll = (u64 *)&result;
@@ -686,7 +685,7 @@ f64 __dec2num(const decimal *d) {
                 __str2dec(&max, "179769313486231580793729011405303420", 308);
                 if (__less_dec(&max, &dec))
                     break;
-                first_guess = (*(f64 *)__double_max);
+                first_guess = MSL_DOUBLE_MAX;
             }
             __num2dec_internal(&feedback1, first_guess);
             if (__equals_dec(&feedback1, &dec))
