@@ -224,7 +224,7 @@ extern void enemy_ctrl_d_update_mode(Machine *m);
 extern void enemy_ctrl_d_update_formation(Machine *car);
 extern void fn_80006E10(uintptr_t arg0);
 extern s16 lbl_8006D24C(f32 x, f32 y);
-extern uintptr_t fn_800793D4(void *arg0, u32 arg1, u32 arg2);
+extern void *fn_800793D4(void *arg0, u32 arg1, u32 arg2);
 extern u32 fread(void *dst, u32 size, u32 count, intptr_t fp);
 extern EnemyFile *fopen(const char *name, const char *mode);
 extern u32 fwrite(const void *data, u32 size, u32 count, void *file);

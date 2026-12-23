@@ -14,7 +14,7 @@
 
 extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
 u32 lbl_1_bss_F60[2];
-extern uintptr_t fn_800793D4(void *dst, u32 value, u32 size);
+extern void *fn_800793D4(void *dst, u32 value, u32 size);
 s32 fn_1_3FC28(void);
 void fn_1_3EF14(RaceState *);
 extern void fn_8006CE1C(f32);

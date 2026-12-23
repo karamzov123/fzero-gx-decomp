@@ -237,7 +237,7 @@ extern void fn_1_F9DA4(void);
 extern void fn_1_FA1D8(u32, u32, CourseRecords *);
 extern void fn_1_FA4D4(void);
 extern void fn_1_FA61C(void);
-extern uintptr_t fn_800793D4(u8 *, u32, u32);
+extern void *fn_800793D4(u8 *, u32, u32);
 
 void fn_1_F7A20(void) {
     s32 i;

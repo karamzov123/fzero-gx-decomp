@@ -96,7 +96,7 @@ extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 extern f32 lbl_8006D188(s32 angle);
 extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
-extern void fn_1_9A508(Obj_1_data_2A7E0 *state);
+extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
@@ -130,7 +130,7 @@ void fn_1_150518(void) {
 
     work->spots.count = 0;
     work->elev_count = 0;
-    fn_1_9A508(&lbl_1_data_2A7E0);
+    fn_1_9A508();
     fn_1_150C8C(work);
     fn_1_150F30(work);
     work->setup = 1;

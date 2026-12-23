@@ -104,7 +104,7 @@ extern void fn_80074C74(ObjPutColor *color);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
-extern uintptr_t fn_80074A7C(uintptr_t callback);
+extern void (*fn_80074A7C(void (*)(void)))(void);
 extern uintptr_t fn_80077BAC(uintptr_t callback);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 extern void fn_80072014(ObjPutColor color);
@@ -627,7 +627,7 @@ void fn_1_56374(u8 r, u8 g, u8 b) {
 /* Sets the material callback, here and for the models drawn later; gives the one the library had. */
 uintptr_t fn_1_5638C(uintptr_t callback) {
     lbl_1_bss_6C7A4.unk_20 = callback;
-    return fn_80074A7C(callback);
+    return (uintptr_t)fn_80074A7C((void (*)(void))callback);
 }
 
 /* Likewise the draw callback. */
@@ -664,7 +664,7 @@ void fn_1_56470(ObjPutState *state) {
     fn_80074918(state->zCompareEnable, state->zCompareFunc, state->zUpdateEnable);
     fn_80077BBC(state->unk_F);
     GXSetDstAlpha(state->dstAlphaEnable, state->dstAlpha);
-    fn_80074A7C(state->unk_20);
+    fn_80074A7C((void (*)(void))state->unk_20);
     fn_80077BAC(state->unk_24);
     if (state->unk_24 == 0) {
         if (state->fogEnable != 0) {
@@ -691,7 +691,7 @@ void fn_1_56554(void) {
     fn_80074918(lbl_1_bss_6C7A4.zCompareEnable, lbl_1_bss_6C7A4.zCompareFunc, lbl_1_bss_6C7A4.zUpdateEnable);
     fn_80077BBC(lbl_1_bss_6C7A4.unk_F);
     GXSetDstAlpha(lbl_1_bss_6C7A4.dstAlphaEnable, lbl_1_bss_6C7A4.dstAlpha);
-    fn_80074A7C(lbl_1_bss_6C7A4.unk_20);
+    fn_80074A7C((void (*)(void))lbl_1_bss_6C7A4.unk_20);
     fn_80077BAC(lbl_1_bss_6C7A4.unk_24);
 }
 

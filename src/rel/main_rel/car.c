@@ -545,10 +545,10 @@ extern void fn_80072270(void *);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern uintptr_t fn_80074A7C(uintptr_t arg0);
+extern void (*fn_80074A7C(void (*)(void)))(void);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
-extern uintptr_t fn_800793D4(void *, u32, u32);
+extern void *fn_800793D4(void *, u32, u32);
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 #include "game/pad_state.h"
@@ -8616,7 +8616,7 @@ void fn_1_8E448(Car *obj, u32 value) {
 /* fzgx:begin fn_1_8E450 */
 void fn_1_8E450(uintptr_t value) {
     lbl_1_bss_6D824 = (Car *)value;
-    fn_80074A7C((uintptr_t)fn_1_8E3A4);
+    fn_80074A7C((void (*)(void))fn_1_8E3A4);
 }
 /* fzgx:end fn_1_8E450 */
 

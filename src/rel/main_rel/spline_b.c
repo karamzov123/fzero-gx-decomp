@@ -20,7 +20,7 @@
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
 
-extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
+extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 
@@ -37,7 +37,7 @@ void spline_b_noop_a(void) {
 
 void spline_b_stage_a(void) {
     Obj_1_data_2A7E0_At3C *arg0 = lbl_1_data_2A7E0.unk_3C;
-    fn_1_9A508(&lbl_1_data_2A7E0);
+    fn_1_9A508();
     spline_b_init_state(arg0);
 }
 

@@ -142,7 +142,7 @@ extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f32, f32);
 #include "game/story_progress.h"
 extern f32 get_perspective_tan(void);
-extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
+extern void C_MTXLightFrustum(f32 (*out)[4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern f32 get_aspect_ratio(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
@@ -4119,7 +4119,7 @@ void fn_1_E87FC(E87FCObj *obj) {
     fn_80073778(lbl_1_bss_7AEB8.block.unk_270, obj->unk_18);
     i = 0;
     while (i < lbl_1_bss_7AEB8.block.count) {
-        C_MTXLightFrustum((f32 *)work, lbl_1_bss_7AEB8.block.unk_1E8, lbl_1_bss_7AEB8.block.unk_1EC,
+        C_MTXLightFrustum((f32 (*)[4])work, lbl_1_bss_7AEB8.block.unk_1E8, lbl_1_bss_7AEB8.block.unk_1EC,
                     lbl_1_bss_7AEB8.block.unk_1F0, lbl_1_bss_7AEB8.block.unk_1F4, lbl_1_bss_7AEB8.block.unk_1F8,
                     lbl_1_bss_7AEB8.block.unk_1FC, lbl_1_bss_7AEB8.block.unk_200, lbl_1_bss_7AEB8.block.unk_204, lbl_1_bss_7AEB8.block.unk_208);
         lbl_8006DFFC(work, lbl_1_bss_7AEB8.block.mtx[i], work);
