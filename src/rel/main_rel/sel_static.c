@@ -195,7 +195,7 @@ u8 lbl_1_bss_8B5F1;
 
 /* Shared with the selection and profile RELs, which load independently. */
 struct ProfileState lbl_1_bss_8B614;
-u32 lbl_1_bss_8B5F4[8];
+volatile u32 lbl_1_bss_8B5F4[8]; /* fzgx-allow: S2 handle slots written by queued callbacks (note in game.c) */
 
 #define LD (fn_1_36AD0()[i].parts[k].colors[l])
 
@@ -1362,80 +1362,21 @@ typedef struct SelectionCar {
 } SelectionCar;
 typedef struct Cars { SelectionCar *first; SelectionCar *extra; } Cars;
 
-static inline s16 resolve(s16 id) {
-    MachineRecord *data;
-    s16 i;
-    if (id < 41) return id;
-    data = fn_1_12F118();
-    if (!data) return 6;
-    if (data != fn_1_36AD0()) {
-        for (i=0; i<9; i++) {
-            if (id == data[i].entrant.car) return data[i].car;
-        }
-    } else {
-        if (id >= 50 && id <= 53) return data[id-50].car;
-        if (id >= 54 && id <= 57) return data[id-54].car;
-        for (i=0; i<4; i++) {
-            if (id == data[i].entrant.car) return data[i].car;
-        }
-    }
-    return 6;
-}
-static inline s16 map_type(s16 id) {
-    MachineMapping table = lbl_1_rodata_8180;
-    if (id < 0) return 1;
-    return table.values[resolve(id)];
-}
-static inline s16 reverse_type(s32 type) {
-    s16 i;
-    switch (type) {
-    case 21: case 41: return 21;
-    case 33: case 42: case 43: return 33;
-    default:
-        for (i=0; i<41; i++) {
-            if (type == map_type(i)) return i;
-        }
-        return -1;
-    }
-}
-static inline s16 count_extra(s32 type) {
-    switch (resolve(reverse_type(type))) {
-    case 21: return 1;
-    case 33: return 2;
-    default: return 0;
-    }
-}
 int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
-    SelectionCar *v0;
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    SelectionCar *v6;
-    u32 v7;
     Cars *cars = arg1;
     s16 i;
     int name;
     if ((lbl_1_bss_8B3A0.flags & ~0x7FFFFFFF) == 0) {
         arg0->unk_0 = 2;
         if (lbl_1_bss_960 == 2) {
-            v0 = cars->first;
-            v0->unk_18 = (v0->unk_18 | 0x80000000);
-            v1 = 0;
-            v2 = 0;
-            v3 = 0;
-            v4 = 0;
-            v5 = 0;
-            v6 = v0;
-            v7 = 0;
-            for (i=0; i<count_extra(cars->first->unk_88); i++) {
+            cars->first->unk_18 |= 0x80000000;
+            for (i=0; i<fn_1_12CB04(fn_1_12C710(cars->first->unk_88)); i++) {
                 cars->extra[i].unk_18 |= 0x80000000;
             }
         } else {
             name = game_b_strtable_find(cars->first->unk_150->unk_24, lbl_1_data_40BB0);
             fn_1_933D8( (Fn12E0B8_Car *)((Sig_fn_1_933D8_Fn933D8Car *)cars->first), (void *)((Sig_fn_1_933D8_Fn933D8Slot *)&cars->first->unk_148), name);
-            for (i=0; i<count_extra(cars->first->unk_88); i++) {
+            for (i=0; i<fn_1_12CB04(fn_1_12C710(cars->first->unk_88)); i++) {
                 fn_1_933D8( (Fn12E0B8_Car *)((Sig_fn_1_933D8_Fn933D8Car *)&cars->extra[i]), (void *)((Sig_fn_1_933D8_Fn933D8Slot *)&cars->extra[i].unk_148), name);
             }
         }
@@ -1446,51 +1387,6 @@ int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
 
 /* fzgx:begin fn_1_12ECA8 */
 struct fn_1_12E468_Arg0;
-
-static inline s16 fn_1_12ECA8_lookup(s16 arg) {
-    MachineRecord *table;
-    s16 i;
-
-    if (arg < 0x29) {
-        return arg;
-    }
-
-    table = fn_1_12F118();
-    if (table == 0) {
-        return 6;
-    }
-
-    if (table != fn_1_36AD0()) {
-        for (i = 0; i < 9; i++) {
-            if (table[i].entrant.car == arg) {
-                return table[i].car;
-            }
-        }
-    } else if (arg >= 0x32 && arg <= 0x35) {
-        return table[arg - 0x32].car;
-    } else if (arg >= 0x36 && arg <= 0x39) {
-        return table[arg - 0x36].car;
-    } else {
-        for (i = 0; i < 4; i++) {
-            if (table[i].entrant.car == arg) {
-                return table[i].car;
-            }
-        }
-    }
-
-    return 6;
-}
-
-static inline s16 fn_1_12ECA8_map(s16 arg) {
-    switch (fn_1_12ECA8_lookup(arg)) {
-    case 0x15:
-        return 1;
-    case 0x21:
-        return 2;
-    }
-
-    return 0;
-}
 
 typedef struct Fn12ECA8Part {
     u8 pad_00[0x40];
@@ -1536,7 +1432,7 @@ void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
         index = arg1;
         p = ((Fn12ECA8Obj *)arg2)->part_150;
         ((Fn12ECA8Part *)p)->flags_40 |= 1;
-        for (count = 0; count < fn_1_12ECA8_map(index); count++) {
+        for (count = 0; count < fn_1_12CB04(index); count++) {
             Fn12ECA8Obj *scan = (Fn12ECA8Obj *)arg3 + count;
 
             fn_1_934CC(scan, scan->sub_148, table);

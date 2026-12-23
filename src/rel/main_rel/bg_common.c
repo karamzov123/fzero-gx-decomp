@@ -1303,6 +1303,14 @@ typedef struct StarterState {
     u8 pad_82[6];
 } StarterState;
 
+/* StarterDisp's draw passes: the race.gma NULL1-NULL6 parts, the same mirrored in x, then NULL7 and CENTER (not with
+ * four players). */
+enum {
+    STARTER_PASS_NORMAL,
+    STARTER_PASS_MIRRORED,
+    STARTER_PASS_CENTER
+};
+
 void StarterDisp(void) {
     Vec *p_lbl_1_data_3F2EC;
     ClothBoxFace *p_lbl_1_data_3F28C;
@@ -1350,20 +1358,18 @@ void StarterDisp(void) {
     fn_80072864(0);
     fn_1_56000(1, 1, 1);
     p_lbl_1_bss_38460 = lbl_1_bss_38460;
-    v19 = 0;
-    goto loop_test; /* Test the pass limit before the first iteration. */
-    do {
+    for (v19 = STARTER_PASS_NORMAL; v19 <= (v3 ? STARTER_PASS_MIRRORED : STARTER_PASS_CENTER); v19++) {
         lbl_8006DCA4();
         lbl_8006E0A4(&state->pos);
         mathutil_mtxA_rotate_y(state->rot_y);
         lbl_8006DFC4(state->mtx);
-        if (v19 == 1) {
+        if (v19 == STARTER_PASS_MIRRORED) {
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
             fn_80077BBC(1);
         }
         lbl_8006DAEC();
-        if (v19 != 2) {
-            if (v3 == 0 || v19 != 0) {
+        if (v19 != STARTER_PASS_CENTER) {
+            if (v3 == 0 || v19 != STARTER_PASS_NORMAL) {
                 lbl_8006DBE4();
                 mathutil_mtxA_rotate_x((s16)(((lbl_801A66A0 % 300) << 16) / 300));
                 if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
@@ -1390,7 +1396,7 @@ void StarterDisp(void) {
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[5].model);
         }
-        if (v19 == 0) {
+        if (v19 == STARTER_PASS_NORMAL) {
             lbl_8006D758();
             fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
@@ -1398,7 +1404,7 @@ void StarterDisp(void) {
             if (v3) lbl_8006E0B4(2.3f, 0.0f, 0.0f);
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
-        } else if (v19 == 2) {
+        } else if (v19 == STARTER_PASS_CENTER) {
             lbl_8006D758();
             fn_1_560F0(0, lbl_801A6D00->mtxA);
             lbl_8006DBE4();
@@ -1409,7 +1415,7 @@ void StarterDisp(void) {
             mathutil_mtxA_rotate_x((182.04445f * state->angle));
             fn_80072558();
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[7].model);
-        } else if (v19 == 1) {
+        } else if (v19 == STARTER_PASS_MIRRORED) {
             lbl_8006D7F4(1.0f, 0.0f, 0.0f);
             lbl_8006E15C(-1.0f, 1.0f, 1.0f);
             fn_1_560F0(0, lbl_801A6D00->mtxA);
@@ -1420,12 +1426,8 @@ void StarterDisp(void) {
             fn_1_556B8(p_lbl_1_bss_38460[SCENE_MODELS_RACE]->entries[6].model);
         }
         lbl_8006DB30();
-        if (v19 == 1) fn_80077BBC(0);
-        v19++;
-loop_test:
-        i = 2;
-        if (v3 != 0) i = 1;
-    } while (v19 <= i);
+        if (v19 == STARTER_PASS_MIRRORED) fn_80077BBC(0);
+    }
     fn_1_56000(1, 3, 1);
     }
     }

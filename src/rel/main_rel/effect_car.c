@@ -30,10 +30,6 @@
 #include "game/main_rel/car_types.h"
 
 
-struct fn_1_6AF70_lbl_801A66A0 {
-    u32 unk_0;
-};
-
 typedef struct EffectCarObj {
     u8 pad_00[0x18];
     s16 unk_18;
@@ -353,7 +349,7 @@ extern s16 fn_1_72318();
 extern void fn_1_71D0C();
 extern void fn_1_71024(Fn1_71024Car *car, Vec3 *vel, u32 count, f32 scale);
 extern void fn_1_71768(EffectCarObj *arg0, Vec3 *arg1);
-extern void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3);
+extern void fn_1_702A0(void *arg0, void *arg1, s32 count, u8 arg3);
 extern u32 fn_80008C20(void *, void *, void *);
 extern void fn_1_6FD58(Struct_1_6FD58 *arg0, Sig_fn_80008C20_fn_80008C20_Vec *arg1, f32 arg2, f32 arg3);
 extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta);
@@ -434,9 +430,6 @@ static inline f32 effect_nearest_player_distance(const Vec3 *pos) {
     return min;
 }
 
-static inline void fn_1_68284_cross(const Vec3f *a, const Vec3f *b, f32 *out) {
-    mathutil_vec_cross_prod((Vec3 *)a, (Vec3 *)b, (Vec3 *)out);
-}
 void fn_1_68284(u32 arg0) {
     typedef struct {
         u8 pad_00[0x3C];
@@ -485,7 +478,7 @@ void fn_1_68284(u32 arg0) {
     lbl_8006DBAC((Vec3 *)(arg0+0xb8));
     lbl_8006E1F0(&loc_2C,0.0f,0.0f,-1.0f);
     fn_1_862A8(S16_AT(arg0,0x18),(Vec3 *)&loc_38);
-    fn_1_68284_cross(&loc_2C, &loc_38, loc_20);
+    mathutil_vec_cross_prod((Vec3 *)&loc_2C, (Vec3 *)&loc_38, (Vec3 *)loc_20);
     lbl_8006D668(loc_20);
     car->pos.triple = loc_5C;
     car->vel = loc_44;
@@ -780,10 +773,6 @@ void fn_1_68B6C(s8 a, s8 b) {
 }
 #undef CLAMP
 
-static inline f32 clamp694A4(f32 x, f32 lo, f32 hi) {
-    return x < lo ? lo : x > hi ? hi : x;
-}
-
 void fn_1_694A4(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     static const Vec3 zero = { 0.0f, 0.0f, 0.0f };
     EffectObject effect;
@@ -888,7 +877,7 @@ void fn_1_694A4(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
         return;
     }
     {
-        f32 k = clamp694A4(scale, 0.1f, 1.0f);
+        f32 k = fn_1_68284_clampf(0.1f, 1.0f, scale);
         if (camera_get_entry_field_0xa4(((Player694A4 *)fn_1_86254(id))->camera) != 0) {
             fn_1_6E140((Vec3 *)&carPos, (Vec3 *)&vel, k);
         }
@@ -926,20 +915,6 @@ static inline f32 camDist69BCC(Vec3 *pos) {
         d = d < dist69BCC(pos, &cam) ? d : dist69BCC(pos, &cam);
     }
     return d;
-}
-
-static inline void reject69BCC(Vec3 *t, Vec3 *n) {
-    f32 d = -mathutil_vec_dot_prod((Vec3 *)t, (Vec3 *)n);
-    t->x = t->x + d * n->x;
-    t->y = t->y + d * n->y;
-    t->z = t->z + d * n->z;
-}
-
-static inline void rejectl69BCC(Vec3 *t, Vec3 *n) {
-    f32 d = -mathutil_vec_dot_prod((Vec3 *)t, (Vec3 *)n);
-    t->x = t->x + d * n->x;
-    t->y = t->y + d * n->y;
-    t->z = t->z + d * n->z;
 }
 
 void fn_1_69BCC(EffectObject *effect) {
@@ -1051,7 +1026,7 @@ void fn_1_69BCC(EffectObject *effect) {
             spark.vel.x += 0.1f * speed * (fn_1_584AC() / 32767.0f - 0.5f);
             spark.vel.y += 0.1f * speed * (fn_1_584AC() / 32767.0f - 0.5f);
             spark.vel.z += 0.1f * speed * (fn_1_584AC() / 32767.0f - 0.5f);
-            rejectl69BCC(&spark.vel, &normal);
+            project68B6C(&spark.vel, &normal);
             spark.unk_94.x = 0.5f * (spark.pos.x + carPos.x);
             spark.unk_94.y = 0.5f * (spark.pos.y + carPos.y);
             spark.unk_94.z = 0.5f * (spark.pos.z + carPos.z);
@@ -1090,7 +1065,7 @@ void fn_1_69BCC(EffectObject *effect) {
         k = 0.03f * (power * speed);
         glow.pos = effect->pos;
         glow.vel = delta;
-        reject69BCC(&glow.vel, &normal);
+        project68B6C(&glow.vel, &normal);
         push = k < 0.0f ? 0.0f : k > 0.5f ? 0.5f : k;
         glow.vel.x = glow.vel.x + push * normal.x;
         glow.vel.y = glow.vel.y + push * normal.y;
@@ -1281,321 +1256,158 @@ void fn_1_6A7A4(u32 arg0, void *arg1) {
 }
 #undef CARF
 #undef CARF
-static inline f32 fn_1_6AF70_random(void) {
-    return fn_1_584AC() / (32767.0f);
-}
-
-typedef struct fn_1_6AF70_Vec { f32 x, y, z; } fn_1_6AF70_Vec;
-static inline void fn_1_6AF70_scale(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
-    dst->x = scale * src->x;
-    dst->y = scale * src->y;
-    dst->z = scale * src->z;
-}
-static inline f32 fn_1_6AF70_dot(const fn_1_6AF70_Vec *a, const fn_1_6AF70_Vec *b) {
-    register f32 r;
-    register f32 x = a->x;
-    register f32 y = a->y;
-    register f32 z = a->z;
-    register f32 bx = b->x;
-    register f32 by = b->y;
-    register f32 bz = b->z;
-    MATHUTIL_DOT_3(r, x, y, z, bx, by, bz);
-    return r;
-}
-static inline void fn_1_6AF70_add_scaled(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
-    dst->x = dst->x + (src->x * scale);
-    dst->y = dst->y + (src->y * scale);
-    dst->z = dst->z + (src->z * scale);
-}
-static inline void fn_1_6AF70_sub_scaled(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
-    dst->x = dst->x - (src->x * scale);
-    dst->y = dst->y - (src->y * scale);
-    dst->z = dst->z - (src->z * scale);
-}
-static inline void fn_1_6AF70_project_sub(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *src, f32 scale) {
-    dst->x = dst->x - (f32)(scale * src->x);
-    dst->y = dst->y - (f32)(scale * src->y);
-    dst->z = dst->z - (f32)(scale * src->z);
-}
-static inline f32 fn_1_6AF70_distance(const fn_1_6AF70_Vec *a, const fn_1_6AF70_Vec *b) {
-    f32 x = a->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    return lbl_8006D0B4(mathutil_sum_of_sq_3(x, y, z));
-}
-
-/* keeps most of the side's movement and removes the part along its contact normal */
-static void fn_1_6AF70_slide(fn_1_6AF70_Vec *dst, const fn_1_6AF70_Vec *move, const fn_1_6AF70_Vec *normal) {
-    f32 dot;
-
-    fn_1_6AF70_scale(dst, move, 0.93f);
-    dot = fn_1_6AF70_dot(dst, normal);
-    fn_1_6AF70_project_sub(dst, normal, dot);
-}
-
-/* distance of two points, at most 5 */
-static f32 fn_1_6AF70_trail_length(const fn_1_6AF70_Vec *a, const fn_1_6AF70_Vec *b) {
-    return fn_1_6AF70_distance(a, b) < 0.0f ? 0.0f : fn_1_6AF70_distance(a, b) > 5.0f ? 5.0f : fn_1_6AF70_distance(a, b);
-}
-
-/* number of particles along a trail */
-static void fn_1_6AF70_trail_count(f32 length, s32 *count) {
-    if (length > 4.0f) {
-        *count = 3;
-    } else if (length > 2.0f) {
-        *count = 2;
-    } else {
-        *count = 1;
-    }
-}
-
-/* particle life time in frames */
-static s32 fn_1_6AF70_life(f32 power) {
-    return 60.0f * (0.05f + 0.08f * (power * (fn_1_584AC() / 32767.0f)));
-}
-
-void fn_1_6AF70(EffectCarObj *arg0, Vec3 *arg1) {
-    s32 v7;
-    CarBody *v0;
-    CarCorner *v1;
-    s32 v75;
-    s32 v11;
-    s32 v10;
-    f32 v8;
-    f32 v6;
-    f32 v9;
-    f32 v64;
-    f32 v65;
-    f32 v4;
-    u32 v5;
-    /* side delta and direction */
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+/* Sparks along the side walls a machine scrapes: one burst per frame, spread along each corner's last movement.
+ * F-Zero AX has the same function (main.dol 80043260, read as evidence only), statement for statement. */
+void fn_1_6AF70(EffectCarObj *arg0, Vec3 *normal) {
+    s32 flip;
+    CarBody *body;
+    CarCorner *corner;
+    s32 n;
+    s32 i;
+    s32 count;
+    f32 length;
+    f32 power;
+    f32 rest;
+    f32 t;
+    f32 u;
+    f32 k;
+    u32 flags;
     register f32 dz;
     register f32 dy;
     register f32 dx;
     register f32 nx;
     register f32 nz;
     register f32 ny;
-    register f32 v32;
-    s16 v33;
-    u32 v34;
-    u32 v43;
-    f32 v44;
-    f32 v45;
-    f64 v46;
-    u32 v47;
-    f32 v48;
-    f32 v49;
-    f64 v50;
-    f32 v51;
-    f32 v53;
-    f32 v54;
-    f32 v55;
-    u32 v56;
-    f32 v57;
-    f32 v71;
-    f32 v73;
-    f32 v74;
+    register f32 dot;
+    f32 color;
+    f32 size;
+    f32 spread = 0.8f;
+    f32 step = 1.0f;
     f32 total;
-    f32 loc_5C[58];
-    u32 loc_2C[12];
+    EffectObject effect;
+    f32 mtx[3][4];
     Vec3 delta;
-    f32 damping = 0.800000012f;
-#define loc_20 delta.x
-#define loc_24 delta.y
-#define loc_28 delta.z
-    struct { u32 x, y, z; } end, start;
-#define loc_14 end.x
-#define loc_18 end.y
-#define loc_1C end.z
-#define loc_8 start.x
-#define loc_C start.y
-#define loc_10 start.z
-    /* frame */
-    u16 t3;
-    u16 t4;
-    u16 t5;
-    u16 t10;
-    u16 t11;
-    u16 t12;
-    u16 t13;
-    u16 t14;
-    u16 t15;
-    /* 3 instruction(s) not lifted: see the ??? markers */
-    total = (0.0f);
-    lbl_8006DD14( (void *)arg0->unk_B8, &loc_2C);
-    v0 = arg0->unk_38;
-    *(u16 *)((u8 *)&loc_5C + 26) = 0;
-    v1 = &v0->unk_244[0];
-    if (fn_1_58C4() >= 2 || (s8)v0->unk_475 == -1) {
-        if ((*((struct fn_1_6AF70_lbl_801A66A0 *)&lbl_801A66A0)).unk_0 % 5 != 0) goto done; /* Keep the verified branch to done. */
+    Vec3 end;
+    Vec3 start;
+    Vec3 *d = &delta;
+
+    total = 0.0f;
+    lbl_8006DD14(arg0->unk_B8, mtx);
+    body = arg0->unk_38;
+    effect.view_mask = 0;
+    corner = &body->unk_244[0];
+    if (fn_1_58C4() >= 2 || (s8)body->unk_475 == -1) {
+        if (lbl_801A66A0 % 5 != 0) return;
     }
-    v75 = 4;
-outer_loop:
-    v5 = v1->unk_0;
-    v7 = 0;
-    if ((v5 & 0x2) == 0 && (v5 & 0x4) != 0) {
-    /* side delta first, then its components as the dot operands (the stores forward to the registers) */
-    delta.x = v1->unk_20.x - v1->unk_14.x;
-    delta.y = v1->unk_20.y - v1->unk_14.y;
-    delta.z = v1->unk_20.z - v1->unk_14.z;
-    dx = delta.x;
-    dy = delta.y;
-    dz = delta.z;
-    nx = arg1->x;
-    ny = arg1->y;
-    nz = arg1->z;
-    MATHUTIL_DOT_3(v32, dx, dy, dz, nx, ny, nz);
-    v6 = v32;
-    if (v32 > (0.0f)) {
-        if (v75 == 3 || v75 == 1) goto next_side; /* Keep the verified branch to next_side. */
-    } else {
-        if (v75 == 4 || v75 == 2) goto next_side; /* Keep the verified branch to next_side. */
-        v7 = 1;
-        v6 *= (-1.0f);
+    for (n = 4; n > 0; n--, corner++) {
+        flags = corner->unk_0;
+        flip = 0;
+        if ((flags & 2) != 0 || (flags & 4) == 0) continue;
+        d->x = corner->unk_20.x - corner->unk_14.x;
+        d->y = corner->unk_20.y - corner->unk_14.y;
+        d->z = corner->unk_20.z - corner->unk_14.z;
+        dx = d->x;
+        dy = d->y;
+        dz = d->z;
+        nx = normal->x;
+        ny = normal->y;
+        nz = normal->z;
+        MATHUTIL_DOT_3(dot, dx, dy, dz, nx, ny, nz);
+        power = dot;
+        if (dot > 0.0f) {
+            if (n == 3 || n == 1) continue;
+        } else {
+            if (n == 4 || n == 2) continue;
+            flip = 1;
+            power *= -1.0f;
+        }
+        power -= 1.0f;
+        if (power < 0.0f) continue;
+        if (power > 1.0f) power = 1.0f;
+        total = total + power;
+        if (effect.view_mask == 0) {
+            memset(&effect, 0, sizeof(effect));
+            effect.id = arg0->unk_18;
+            effect.type = 2;
+            effect.view_mask = 3;
+            effect.model = lbl_1_bss_38458->entries[EFFECT_MODEL_29].model;
+        }
+        /* the corner's movement, slowed and without its part along the corner's own normal */
+        effect.vel.x = 0.93f * d->x;
+        effect.vel.y = 0.93f * d->y;
+        effect.vel.z = 0.93f * d->z;
+        dot = effect.vel.x * corner->unk_38.x;
+        dot = __fmadds(effect.vel.y, corner->unk_38.y, dot);
+        dot = __fmadds(effect.vel.z, corner->unk_38.z, dot);
+        effect.vel.x = effect.vel.x - dot * corner->unk_38.x;
+        effect.vel.y = effect.vel.y - dot * corner->unk_38.y;
+        effect.vel.z = effect.vel.z - dot * corner->unk_38.z;
+        effect.vel.x += spread * (fn_1_584AC() / 32767.0f - 0.5);
+        effect.vel.y += spread * (fn_1_584AC() / 32767.0f - 0.5);
+        effect.vel.z += spread * (fn_1_584AC() / 32767.0f - 0.5);
+        k = spread * CLAMP(power, 0.3f, 1.0f);
+        effect.vel.x = effect.vel.x + corner->unk_38.x * k;
+        effect.vel.y = effect.vel.y + corner->unk_38.y * k;
+        effect.vel.z = effect.vel.z + corner->unk_38.z * k;
+        if (flip) {
+            k = -CLAMP(power, 0.3f, 1.0f);
+            effect.vel.x = effect.vel.x + normal->x * k;
+            effect.vel.y = effect.vel.y + normal->y * k;
+            effect.vel.z = effect.vel.z + normal->z * k;
+        } else {
+            k = CLAMP(power, 0.3f, 1.0f);
+            effect.vel.x = effect.vel.x + normal->x * k;
+            effect.vel.y = effect.vel.y + normal->y * k;
+            effect.vel.z = effect.vel.z + normal->z * k;
+        }
+        if (n == 3 || n == 4) {
+            effect.flags |= 0x4000;
+        }
+        end = corner->unk_20;
+        start = corner->unk_14;
+        length = CLAMP(lbl_8006D0B4(mathutil_vec_distance_sq(&end, &start)), 0.0f, 5.0f);
+        rest = length;
+        if (length > 4.0f) {
+            count = 3;
+        } else if (length > 2.0f) {
+            count = 2;
+        } else {
+            count = 1;
+        }
+        for (i = 0; i < count; i++) {
+            t = rest / length;
+            u = 1.0f - t;
+            effect.timer = 60.0f * (0.05f + 0.08f * (power * (fn_1_584AC() / 32767.0f)));
+            /* The interpolated position is overwritten by the copy of `end` right after it; retail (and AX) store
+             * both. */
+            effect.pos.x = end.x * t + start.x * u;
+            effect.pos.y = end.y * t + start.y * u;
+            effect.pos.z = end.z * t + start.z * u;
+            effect.pos = end;
+            effect.pos.x = effect.pos.x + 0.8f * (fn_1_584AC() / 32767.0f - 0.5f);
+            effect.pos.y = effect.pos.y + 0.8f * (fn_1_584AC() / 32767.0f - 0.5f);
+            effect.pos.z = effect.pos.z + 0.8f * (fn_1_584AC() / 32767.0f - 0.5f);
+            effect.pos.x = effect.pos.x - effect.vel.x * step;
+            effect.pos.y = effect.pos.y - effect.vel.y * step;
+            effect.pos.z = effect.pos.z - effect.vel.z * step;
+            size = 0.5f + 0.3f * (fn_1_584AC() / 32767.0f);
+            size *= 0.5f;
+            effect.scale_target = size;
+            size = 0.4f + 0.2f * (power * (fn_1_584AC() / 32767.0f));
+            size *= 0.5f;
+            effect.scale = size;
+            color = 0.5f + 0.3f * (fn_1_584AC() / 32767.0f);
+            effect.color.x = 0.8f * color;
+            effect.color.y = 0.5f * color;
+            effect.color.z = 0.5f * color;
+            fn_1_58F50(&effect);
+            rest = rest - 2.0f;
+        }
     }
-    v4 = (1.0f);
-    v6 = v6 - v4;
-    if (v6 < (0.0f)) goto next_side; /* Keep the verified branch to next_side. */
-    {
-    {
-    {
-    if (v6 > v4) {
-    v6 = v4;
-    }
-    total = total + v6;
-    if (*(u16 *)((u8 *)&loc_5C + 26) == 0) {
-        memset( &loc_5C, 0, 232);
-        v33 = arg0->unk_18;
-        *(u16 *)((u8 *)&loc_5C + 24) = v33;
-        *(u16 *)((u8 *)&loc_5C + 12) = 2;
-        *(u16 *)((u8 *)&loc_5C + 26) = 3;
-        *(u32 *)((u8 *)&loc_5C + 52) = (u32)lbl_1_bss_38458->entries[EFFECT_MODEL_29].model;
-    }
-    fn_1_6AF70_slide((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&delta, (const fn_1_6AF70_Vec *)&v1->unk_38);
-    t3 = fn_1_584AC();
-    v43 = t3;
-    v44 = v43;
-    v45 = v44 / (32767.0f);
-    v46 = v45 - (0.5);
-    v46 = (f64)damping * v46;
-    loc_5C[18] = (loc_5C[18] + v46);
-    t4 = fn_1_584AC();
-    v47 = t4;
-    v48 = v47;
-    v49 = v48 / (32767.0f);
-    v50 = v49 - (0.5);
-    v50 = (f64)damping * v50;
-    loc_5C[19] = (loc_5C[19] + v50);
-    t5 = fn_1_584AC();
-    v51 = t5;
-    v57 = v51 / (32767.0f);
-    v50 = v57;
-    v50 = (f64)damping * (v50 - (0.5));
-    loc_5C[20] = (loc_5C[20] + v50);
-    v4 = v6 < (0.300000012f) ? (0.300000012f) : v6 > (1.0f) ? (1.0f) : v6;
-    v53 = damping * v4;
-    fn_1_6AF70_add_scaled((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)&v1->unk_38, v53);
-    if (v7 != 0) {
-        v4 = v6 < (0.300000012f) ? (0.300000012f) : v6 > (1.0f) ? (1.0f) : v6;
-        v54 = -v4;
-        fn_1_6AF70_add_scaled((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)arg1, v54);
-    } else {
-        v55 = v6 < (0.300000012f) ? (0.300000012f) : v6 > (1.0f) ? (1.0f) : v6;
-        fn_1_6AF70_add_scaled((fn_1_6AF70_Vec *)&loc_5C[18], (const fn_1_6AF70_Vec *)arg1, v55);
-    }
-    if (v75 == 3 || v75 == 4) {
-    *(u32 *)((u8 *)&loc_5C + 8) = (*(u32 *)((u8 *)&loc_5C + 8) | 16384);
-    }
-    loc_14 = *(u32 *)&v1->unk_20.x;
-    loc_8 = *(u32 *)&v1->unk_14.x;
-    loc_18 = *(u32 *)&v1->unk_20.y;
-    v56 = *(u32 *)&v1->unk_20.z;
-    loc_C = *(u32 *)&v1->unk_14.y;
-    loc_1C = v56;
-    loc_10 = *(u32 *)&v1->unk_14.z;
-    v8 = fn_1_6AF70_trail_length((const fn_1_6AF70_Vec *)&loc_14, (const fn_1_6AF70_Vec *)&loc_8);
-    v9 = v8;
-    fn_1_6AF70_trail_count(v8, &v10);
-    v11 = 0;
-    goto inner_test; /* Bottom-tested particle-count loop. */
-inner_loop:
-    v64 = v9 / v8;
-    v65 = ((1.0f)) - v64;
-    *(u32 *)((u8 *)&loc_5C + 16) = fn_1_6AF70_life(v6);
-    loc_5C[15] = (*(f32 *)&loc_14 * v64) + (*(f32 *)&loc_8 * v65);
-    loc_5C[16] = (*(f32 *)&loc_18 * v64) + (*(f32 *)&loc_C * v65);
-    *(u32 *)((u8 *)&loc_5C + 60) = loc_14;
-    *(u32 *)((u8 *)&loc_5C + 64) = loc_18;
-    loc_5C[17] = (*(f32 *)&loc_1C * v64) + (*(f32 *)&loc_10 * v65);
-    *(u32 *)((u8 *)&loc_5C + 68) = loc_1C;
-    t10 = fn_1_584AC();
-    v4 = t10;
-    v4 = v4 / ((32767.0f));
-    v4 = v4 - ((0.5f));
-    v4 = ((0.800000012f)) * v4;
-    loc_5C[15] = loc_5C[15] + v4;
-    t11 = fn_1_584AC();
-    v4 = t11;
-    v4 = v4 / ((32767.0f));
-    v4 = v4 - ((0.5f));
-    v4 = ((0.800000012f)) * v4;
-    loc_5C[16] = loc_5C[16] + v4;
-    t12 = fn_1_584AC();
-    v71 = t12;
-    v73 = v71 / ((32767.0f));
-    loc_5C[17] = loc_5C[17] + (((0.800000012f)) * (v73 - ((0.5f))));
-    fn_1_6AF70_sub_scaled((fn_1_6AF70_Vec *)&loc_5C[15], (const fn_1_6AF70_Vec *)&loc_5C[18], (1.0f));
-    t13 = fn_1_584AC();
-    {
-        f32 product = ((((0.5f)) + (((0.300000012f)) * (t13 / ((32767.0f))))));
-        product *= ((0.5f));
-        loc_5C[11] = product;
-    }
-    t14 = fn_1_584AC();
-    v4 = v6 * (t14 / ((32767.0f)));
-    v4 = ((0.200000003f)) * v4;
-    {
-        f32 product = ((((0.400000006f)) + v4));
-        product *= ((0.5f));
-        loc_5C[10] = product;
-    }
-    t15 = fn_1_584AC();
-    v74 = ((0.5f)) + (((0.300000012f)) * (t15 / ((32767.0f))));
-    v4 = ((0.5f)) * v74;
-    loc_5C[8] = v4;
-    loc_5C[7] = ((0.800000012f)) * v74;
-    loc_5C[9] = v4;
-    fn_1_58F50(&loc_5C);
-    v11++;
-    v9 = v9 - ((2.0f));
-inner_test:
-    if (v11 < v10) goto inner_loop; /* Particle-count loop back edge. */
-    }
-    }
-    }
-    }
-next_side:
-    v75--;
-    v1++;
-    if (v75 > 0) goto outer_loop; /* Iterate four car sides. */
-    v4 = (0.5f);
-    lbl_1_bss_6F3A4.unk_0[v0->index] = v4 * total;
-done:
-    return;
+    lbl_1_bss_6F3A4.unk_0[body->index] = 0.5f * total;
 }
-#undef loc_20
-#undef loc_24
-#undef loc_28
-#undef loc_14
-#undef loc_18
-#undef loc_1C
-#undef loc_8
-#undef loc_C
-#undef loc_10
-#undef SIDE_DISTANCE
+#undef CLAMP
 /* a power of at most 0.9 */
 static void fn_1_6B8A4_limit(f32 *power) {
     if (*power > 0.9f) {
@@ -2271,11 +2083,7 @@ void fn_1_6D7BC(Source_6D7BC *src, void *arg1, f32 strength) {
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         mathutil_mtxA_rotate_y(work.rot.y);
         mathutil_mtxA_rotate_x(work.rot.x);
-        {
-            Vec3 d = {0.0f, 0.0f, 0.0f};
-            d.z = -work.scale;
-            dir = d;
-        }
+        dir = (Vec3){0.0f, 0.0f, -work.scale};
         lbl_8006E1B0( (Vec3 *)(&dir), (Vec3 *)(&work.pos));
         work.unk_94.x = 0.5f * (work.pos.x + pos.x);
         work.unk_94.y = 0.5f * (work.pos.y + pos.y);
@@ -2355,11 +2163,7 @@ void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count) {
     work.view_mask = 3;
     work.model = (void *)obj->unk_1584;
     ratio = fn_1_584AC() / 32767.0f;
-    {
-        Vec3 ofs = {0.0f, 0.1f, 0.0f};
-        ofs.x = ratio - 0.5;
-        pos = ofs;
-    }
+    pos = (Vec3){ratio - 0.5, 0.1f, 0.0f};
     lbl_8006DC6C(car->unk_b8);
     mathutil_mtxA_set_translate((Vec3 *)&car->unk_3c);
     lbl_8006E1B0(&pos, &pos);
@@ -2535,11 +2339,7 @@ static void effect_car_throw_debris(Fn1_6DD68Car *car, void *unused, u32 count) 
     work.timer = 10.0f + speed / 100.0f * (fn_1_584AC() / 32767.0f);
     side = fn_1_584AC() % 2 ? -1.2f : 1.2f;
     side += fn_1_6DD68_jitter(0.5f);
-    {
-        Vec3 ofs = {0.0f, -0.5f, 1.3f};
-        ofs.x = side;
-        pos = ofs;
-    }
+    pos = (Vec3){side, -0.5f, 1.3f};
     lbl_8006DC6C(car->unk_b8);
     mathutil_mtxA_set_translate((Vec3 *)&car->unk_3c);
     lbl_8006E1B0(&pos, &pos);
@@ -3175,11 +2975,7 @@ void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2) {
     Vec3 pos;
     Vec3 dir;
     EffectObject work;
-    Vec3 tmp;
-    f32 *matrix;
-    Vec3 *velocity;
     u16 n;
-    u32 random;
 
     fn_1_867CC(car->unk_18, &pos);
     memset(&work, 0, sizeof(work));
@@ -3192,13 +2988,9 @@ void fn_1_6FFA0(Fn6FFA0Car *car, void *arg1, u32 arg2) {
     } else {
         n = 3;
     }
-    goto setup; /* fzgx-allow: S1 shared loop-entry setup is laid out after the loop in retail */
-loop:
     for (; n != 0; n--) {
         work.scale = 0.2f;
-        random = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-        lbl_801A63C0 = random;
-        work.scale_target = 1.2f * (0.5f + (f32)(0.5f * ((s32)((random >> 16) & 0x7fff) / 32767.0f)));
+        work.scale_target = 1.2f * (0.5f + (f32)(0.5f * (rand15() / 32767.0f)));
         work.rot.x = fn_1_584AC();
         work.rot.y = fn_1_584AC();
         work.rot_vel.x = 256.0f + (f32)(1024.0f * (fn_1_584AC() / 32767.0f));
@@ -3210,21 +3002,11 @@ loop:
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         mathutil_mtxA_rotate_y(work.rot.y);
         mathutil_mtxA_rotate_x(work.rot.x);
-        {
-            Vec3 tmp = {0.0f, 0.0f, 0.0f};
-
-            tmp.z = 3.0f * -(rand15() / 32767.0f);
-            dir = tmp;
-        }
-        lbl_8006E1B0(&dir, velocity);
+        dir = (Vec3){0.0f, 0.0f, 3.0f * -(rand15() / 32767.0f)};
+        lbl_8006E1B0(&dir, &work.pos);
         fn_1_59078(&work);
     }
-    return;
-setup:
-    velocity = &work.pos;
-    goto loop; /* fzgx-allow: S1 return from shared loop-entry setup */
 }
-#undef FN6FFA0_RAND
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30CC..0x30D8 in retail order (strip_allow.txt).
  * Measured: an unused initialised vector in fn_1_702A0 leaves the same image; see effect_car_stripped_3. */
@@ -3240,73 +3022,33 @@ struct Car702A0 {
     struct CarData702A0 *unk38;
     Vec3 unk3c, unk48;
 };
-static inline s32 rand702A0(u32 *unused) {
-    u32 *p = &lbl_801A63C0;
-    *p = *p * 0x676A4B6B + 0x33CB;
-    return (*p >> 16) & 0x7fff;
-}
-#define u702(x,bias) ((f32)(u32)(x))
-#define s702(x,bias) ((f32)(s32)(x))
-void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
-    u32 *p_lbl_801A63C0;
+void fn_1_702A0(void *arg0, void *arg1, s32 count, u8 arg3) {
     struct Car702A0 *self = arg0;
     struct CarData702A0 *v0 = self->unk38;
-    u8 arg2 = count_arg;
     EffectObject loc_8;
-    f32 v21;
-    f32 v20;
-    f32 v19;
-    f32 v18;
-    f32 v17;
-    f32 v16;
-    f64 v15;
-    f32 v14;
-    f64 v13;
-    f32 v12;
-    f64 v11;
-    f32 v10;
-    f32 v8;
-    f32 v6;
-    f32 v4;
-    f64 v40;
-    f32 v22;
-    f32 f0;
+    f32 shade;
+    u8 i;
+
     if ((v0->flags & 1) == 0) {
-        memset(&loc_8, 0, 232);
+        memset(&loc_8, 0, sizeof(loc_8));
         loc_8.id = self->unk18;
         loc_8.type = 31;
         loc_8.view_mask = 0xffff;
-        switch (rand702A0(&lbl_801A63C0) % 5) {
+        switch (rand15() % 5) {
         case 0: loc_8.model = lbl_1_bss_38458->entries[EFFECT_MODEL_57].model; break;
         case 1: loc_8.model = lbl_1_bss_38458->entries[EFFECT_MODEL_58].model; break;
         case 2: loc_8.model = lbl_1_bss_38458->entries[EFFECT_MODEL_59].model; break;
         case 3: loc_8.model = lbl_1_bss_38458->entries[EFFECT_MODEL_60].model; break;
         case 4: loc_8.model = lbl_1_bss_38458->entries[EFFECT_MODEL_61].model; break;
         }
-        arg2 = (u8)arg2;
-        v4 = 32767.0f;
-        p_lbl_801A63C0 = &lbl_801A63C0;
-        v6 = 0.5f;
-        v8 = 2.0f;
-        v10 = 60.0f;
-        v11 = 0.5;
-        v12 = 0.4f;
-        v14 = 0.06f;
-        v15 = 0.03;
-        v16 = 0.2f;
-        v17 = 0.8f;
-        v18 = 51.0f;
-        v19 = 1.0f;
-        v20 = 255.0f;
-        v21 = 0.0005f;
-        v22 = 0.003f;
-        while (arg2) {
+        for (i = count; i > 0; i--) {
+            f32 spread = 0.4f;
             loc_8.pos = self->unk3c;
             loc_8.vel = self->unk48;
-            loc_8.timer = (v10 * (v8 + (f32)(v6 * (u702((fn_1_584AC()), v40) / v4))));
-            loc_8.vel.x += (f64)(v12 * (u702((fn_1_584AC()), v40) / v4 - v11));
-            loc_8.vel.y += (f64)(v12 * (u702((fn_1_584AC()), v40) / v4 - v11));
-            loc_8.vel.z += (f64)(v12 * (u702((fn_1_584AC()), v40) / v4 - v11));
+            loc_8.timer = 60.0f * (2.0f + (f32)(0.5f * (fn_1_584AC() / 32767.0f)));
+            loc_8.vel.x += (f64)(spread * (fn_1_584AC() / 32767.0f - 0.5));
+            loc_8.vel.y += (f64)(spread * (fn_1_584AC() / 32767.0f - 0.5));
+            loc_8.vel.z += (f64)(spread * (fn_1_584AC() / 32767.0f - 0.5));
             lbl_8006D5F0(0.7f, arg1, arg1);
             loc_8.vel.x += ((Vec3 *)arg1)->x;
             loc_8.vel.y += ((Vec3 *)arg1)->y;
@@ -3314,25 +3056,21 @@ void fn_1_702A0(void *arg0, void *arg1, u8 count_arg, u8 arg3) {
             loc_8.pos.x -= self->unk48.x;
             loc_8.pos.y -= self->unk48.y;
             loc_8.pos.z -= self->unk48.z;
-            loc_8.rot_vel.x = (v6 * (s702(rand702A0(p_lbl_801A63C0), v13) * (s702(rand702A0(p_lbl_801A63C0), v13) / v4)));
-            loc_8.rot_vel.y = (v6 * (s702(rand702A0(p_lbl_801A63C0), v13) * (s702(rand702A0(p_lbl_801A63C0), v13) / v4)));
-            loc_8.rot_vel.z = (v6 * (s702(rand702A0(p_lbl_801A63C0), v13) * (s702(rand702A0(p_lbl_801A63C0), v13) / v4)));
-            f0 = v14 * (s702(rand702A0(p_lbl_801A63C0), v13) / v4);
-            loc_8.scale = f0 < v15 ? v15 : v14 * (s702(rand702A0(p_lbl_801A63C0), v13) / v4) > v14 ? v14 : v14 * (s702(rand702A0(p_lbl_801A63C0), v13) / v4);
-            f0 = v17 + (f32)(v16 * (u702((fn_1_584AC()), v40) / v4));
-            loc_8.color.x = (v6 * (v19 + f0)) * v18 / v20;
-            loc_8.color.y = v18 * f0 / v20;
-            loc_8.color.z = v20 * f0 / v20;
-            loc_8.drag = v21 * (u702((fn_1_584AC()), v40) / v4);
-            loc_8.drag_target = v22;
+            loc_8.rot_vel.x = 0.5f * (rand15() * (rand15() / 32767.0f));
+            loc_8.rot_vel.y = 0.5f * (rand15() * (rand15() / 32767.0f));
+            loc_8.rot_vel.z = 0.5f * (rand15() * (rand15() / 32767.0f));
+            loc_8.scale = CLAMP(0.06f * (rand15() / 32767.0f), 0.03, 0.06f);
+            shade = 0.8f + (f32)(0.2f * (fn_1_584AC() / 32767.0f));
+            loc_8.color.x = (51.0f * (0.5f * (1.0f + shade))) / 255.0f;
+            loc_8.color.y = (51.0f * shade) / 255.0f;
+            loc_8.color.z = (255.0f * shade) / 255.0f;
+            loc_8.drag = 0.0005f * (fn_1_584AC() / 32767.0f);
+            loc_8.drag_target = 0.003f;
             if (v0->unk475 != -1 && arg3) fn_1_59078(&loc_8);
             else fn_1_58F50(&loc_8);
-            arg2--;
         }
     }
 }
-#undef u702
-#undef s702
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x30EC..0x30FC in retail order (strip_allow.txt). */
 static void effect_car_stripped_6(f32 *f) {
@@ -3716,11 +3454,7 @@ void fn_1_71D0C(Fn1_71D0CCar *car) {
         work.scale_target = 1.5f;
         mathutil_mtxA_rotate_y(work.rot.y);
         mathutil_mtxA_rotate_x(work.rot.x);
-        {
-            Vec3 d = {0.0f, 0.0f, 0.0f};
-            d.z = -work.scale;
-            dir = d;
-        }
+        dir = (Vec3){0.0f, 0.0f, -work.scale};
         lbl_8006E1B0( (Vec3 *)(&dir), (Vec3 *)(&work.pos));
         work.unk_94.x = 0.5f * (work.pos.x + pos.x);
         work.unk_94.y = 0.5f * (work.pos.y + pos.y);

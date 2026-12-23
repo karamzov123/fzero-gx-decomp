@@ -364,8 +364,7 @@ typedef struct Car {
     u8 lod_mask;
     u8 pad_38D[0x3];
     u32 unk_390;
-    u8 *unk_394;
-    u8 pad_398[0x8];
+    void *unk_394[3];
     CarPart *unk_3A0;
     void *unk_3A4;
     u32 unk_3A8;

@@ -284,6 +284,8 @@ static inline void san_cross(const SanVec *a, const SanVec *b, SanVec *out) {
 }
 
 /* the viewport's own pad port (fn_1_5910) and its camera mode */
+/* WARNING: compiler-diff device, not original code: a wrapper with one caller that only changes
+ * registers. */
 static inline s32 view_mode(s32 *port) {
     *port = fn_1_5910();
     return camera_get_mode();

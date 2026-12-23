@@ -11,6 +11,7 @@
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/task.h"
 #include "rel/main_rel/heap.h"
+#include "game/flag_bit.h"
 
 
 
@@ -49,7 +50,7 @@ extern s8 pad_update_repeat(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8
 extern void fn_1_15659C();
 extern void pad_poll_raw(Sig_fn_8001CF80_PADStatus *pads);
 extern void PADClamp(PADStatus *pads);
-extern void pad_update_analog_bits(const u8 *values, u32 flags, u16 *result);
+extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);
 extern s32 fn_1_3FC28(void);
 extern void pad_update_axes(PadAxes *axes);
 extern void fn_1_F2820(PadControl *controls, u8 *newly, u8 *previous);
@@ -368,7 +369,7 @@ s8 pad_clamp_axis(s8 arg0, u8 *arg1, u8 *arg2) {
     return res;
 }
 
-void pad_update_analog_bits(const u8 *values, u32 flags, u16 *result) {
+void pad_update_analog_bits(u8 *values, u32 flags, u16 *result) {
     u8 value0;
     u8 value1;
     s32 value2;
@@ -554,8 +555,8 @@ s8 pad_update_repeat(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3) 
         v3 = PPC_CNTLZW(v6);
         while (v6 != 0) {
             v7 = (u8 *)&lbl_1_rodata_C4[(31-v3)*2];
-            if (PPC_RLWNM(v2, (v7[0]+1)&31, 31, 31)) v5 -= 25;
-            if (PPC_RLWNM(v2, (v7[1]+1)&31, 31, 31)) v5 += 25;
+            if (BIT_TEST_MSB(v2, v7[0])) v5 -= 25;
+            if (BIT_TEST_MSB(v2, v7[1])) v5 += 25;
             v6 &= ~(0x80000000U >> v3);
             v3 = PPC_CNTLZW(v6);
         }
@@ -610,7 +611,7 @@ static void input_update_buttons(void) {
         buttons->held.buttons = pad->button;
         buttons->pressed.buttons = buttons->held.buttons & ~buttons->prev.buttons;
         buttons->released.buttons = buttons->prev.buttons & ~buttons->held.buttons;
-        pad_update_analog_bits((const u8 *)pad, buttons->prev.analog, &buttons->held.analog);
+        pad_update_analog_bits((u8 *)pad, buttons->prev.analog, &buttons->held.analog);
         stick->prev = stick->held;
         buttons->pressed.analog = buttons->held.analog & ~buttons->prev.analog;
         buttons->released.analog = buttons->prev.analog & ~buttons->held.analog;
@@ -749,10 +750,10 @@ static inline s32 button_direction(u16 *state, u16 flags) {
         } else {
             v = state[0];
         }
-        if (PPC_RLWNM(v, (e[1] + 1) & 31, 31, 31)) {
+        if (BIT_TEST_MSB(v, e[1])) {
             dir--;
         }
-        if (PPC_RLWNM(v, (e[2] + 1) & 31, 31, 31)) {
+        if (BIT_TEST_MSB(v, e[2])) {
             dir++;
         }
         bits &= ~(0x80000000 >> n);
@@ -786,7 +787,7 @@ static inline BOOL button_combo(u16 *state, PadAxes *axes, u16 flags) {
         n = PPC_CNTLZW(bits);
         while (bits != 0) {
             e = &lbl_1_rodata_C4[(31 - n) * 2];
-            if (PPC_RLWNM(v, (e[0] + 1) & 31, 31, 31) && PPC_RLWNM(v, (e[1] + 1) & 31, 31, 31)) {
+            if (BIT_TEST_MSB(v, e[0]) && BIT_TEST_MSB(v, e[1])) {
                 return TRUE;
             }
             bits &= ~(0x80000000 >> n);
@@ -989,7 +990,7 @@ sh = 31 - j;
 if (sh == 24) {
 continue;
 }
-if (PPC_RLWNM(bits->held0, (32 - j) & 31, 31, 31) ) {
+if (BIT_TEST(bits->held0, j) ) {
 *t = 0;
 held = 1;
 } else {
@@ -998,7 +999,7 @@ if (*t != 0) {
 (*t)--;
 }
 }
-if (*t != 0 || !PPC_RLWNM(bits->enable0, (32 - j) & 31, 31, 31) ) {
+if (*t != 0 || !BIT_TEST(bits->enable0, j) ) {
 bits->out0 &= ~(0x80000000 >> sh);
 } else {
 if (held) {
@@ -1012,7 +1013,7 @@ bits->out0 |= 0x80000000 >> sh;
 t2 = lbl_1_bss_CF8[i];
 lv = lbl_1_bss_D28[i];
 for (k = 0; k < 12; t2++, lv++, k++) {
-if (PPC_RLWNM(bits->held1, (32 - k) & 31, 31, 31) ) {
+if (BIT_TEST(bits->held1, k) ) {
 *t2 = 0;
 held2 = 1;
 } else {
@@ -1025,7 +1026,7 @@ sh2 = 31 - k;
 mask = 0x80000000 >> sh2;
 bits->out1 &= ~mask;
 cur = *t2;
-if (cur == 0 && PPC_RLWNM(bits->enable1, (32 - k) & 31, 31, 31) ) {
+if (cur == 0 && BIT_TEST(bits->enable1, k) ) {
 old = *lv;
 switch (sh2) {
 case 31:

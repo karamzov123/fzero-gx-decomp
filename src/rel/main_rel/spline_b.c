@@ -175,9 +175,6 @@ static inline f32 spline_vec_sq_len(const void *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-static inline f32 fn_1_F5D94_reciprocal(f32 value) {
-    return 1.0f / (1.0f + 2.5f * value);
-}
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
 typedef struct Fn1_F5D94Entry {
@@ -226,7 +223,7 @@ void spline_b_process_node(void *arg0) {
         }
         if (I(48) > 0) {
             v36 = lbl_8006D0B4(spline_vec_sq_len(&F(24)));
-            v5 = fn_1_F5D94_reciprocal(v36);
+            v5 = 1.0f / (1.0f + 2.5f * v36);
             F(40) = (1.0f - v5 * RND()) * F(44);
             v0 = RND();
             F(24) = F(24) + 0.025f * (v36 * (v0 - 0.5f));
@@ -321,10 +318,6 @@ typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 extern void fn_800736C0(u32, F65Color);
 extern s16 lbl_8006D24C(f32, f32);
 extern u32 mathutil_mtxA_rotate_z(s16);
-static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
-    *dst = src;
-    return src;
-}
 
 
 
@@ -532,7 +525,8 @@ void spline_b_draw_obj(struct fn_1_F65A0_Arg0 *obj) {
                     newColor.b = 25.5f * alpha;
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
-                        fn_800736C0(0, F65AssignColor(&cur, newColor));
+                        cur = newColor;
+                        fn_800736C0(0, cur);
                         GXBegin(0x90, 0, 8);
                         F65_DUMMY_QUADS();
                     }

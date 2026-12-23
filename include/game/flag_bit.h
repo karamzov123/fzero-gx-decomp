@@ -25,14 +25,14 @@
  * one-bit rlwinm. It tests a bit; FLAG_CLEAR below clears one. */
 #define FLAG_BIT(word, n) PPC_RLWINM((word), (32 - (n)) & 31, 31, 31)
 
-/* Clears bit n of a flag word.
- *
- * REVIEW NOTE: inferred, name and text are ours. F-Zero AX supports it but does not prove it. Its debug modules clear
- * bits 30, 29 and 28 in three statements (fzD.title.rel 90015c84, fzD.sel.rel 900353d0), each one read, one rlwinm
- * with a wrapped mask and one store, with no local in between; `&= ~MASK` gives the same code there. Its optimized
- * modules (fz.title.rel 9000e7c4, fz.sel.rel 9002867c) load the pointer again between the read and the store of bit
- * 30, as GX does, and `&= ~MASK` does not: the compiler keeps no global in a register across the intrinsic. Other
- * source could reload the pointer as well. Use it only where `&= ~MASK` does not match. */
+/* The same one-bit test with a variable bit number, through MWCC's __rlwnm: no C form emits retail's rlwnm
+ * (measured; owner 2026-12-04). The code numbers bits two ways, and both appear beside `31 - j` shifts:
+ * BIT_TEST(word, n) tests bit 1 << n, BIT_TEST_MSB(word, n) tests bit 0x80000000 >> n. */
+#define BIT_TEST(word, n) PPC_RLWNM((word), (32 - (n)) & 31, 31, 31)
+#define BIT_TEST_MSB(word, n) PPC_RLWNM((word), ((n) + 1) & 31, 31, 31)
+
+/* Clears bit n of a flag word through the intrinsic. Used where retail shows it: a pointer reload before the store
+ * (the name_entry.c files) or an unfolded constant mask (coli.c fn_1_1D0CC). */
 #define FLAG_CLEAR(word, n) ((word) = PPC_RLWINM((word), 0, (32 - (n)) & 31, (30 - (n)) & 31))
 
 #endif

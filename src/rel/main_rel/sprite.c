@@ -1,7 +1,4 @@
-/* Compile settings (units.json): GC/2.5 with -fp_contract off. The flag is this TU's measured setting, not
- * per-function steering: with contraction on, fn_1_530C8 and fn_1_539CC fuse multiply-adds that retail does
- * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
- * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
+/* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -755,10 +752,7 @@ static inline u32 draw_perspective(FontDrawPacket *packet) {
     return result;
 }
 
-static inline u8 draw_min255(s32 value) {
-    u8 result = value < 255 ? value : 255;
-    return result;
-}
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
     MathutilData *v0;
@@ -905,17 +899,13 @@ void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
     }
     if (!(arg0->flags & 0x800000) && !(arg0->flags & 0x10000000) &&
         (fn_1_486F8(packet->id) == 0 || fn_1_486F8(packet->id) == 1)) {
-        u32 sum;
         color.r = 0;
         color.g = 0;
         color.b = 0;
         color.a = (255.0f * packet->alpha);
-        sum = packet->color.r + packet->add_color.r;
-        add_color.r = (s32)sum < 255 ? sum : 255;
-        sum = packet->color.g + packet->add_color.g;
-        add_color.g = (s32)sum < 255 ? sum : 255;
-        sum = packet->color.b + packet->add_color.b;
-        add_color.b = draw_min255(sum);
+        add_color.r = MIN(packet->color.r + packet->add_color.r, 255);
+        add_color.g = MIN(packet->color.g + packet->add_color.g, 255);
+        add_color.b = MIN(packet->color.b + packet->add_color.b, 255);
         add_color.a = 0;
         GXSetTevColor(1, color);
         GXSetTevColor(2, add_color);
@@ -1221,8 +1211,6 @@ void fn_1_50190(FontDrawPacket *packet, f32 farg0, f32 farg1, f32 farg2, f32 far
 /* fzgx:end fn_1_50190 */
 
 /* fzgx:begin fn_1_508C4 */
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-
 void fn_1_508C4(FontDrawPacket *obj, f32 dx, f32 dy) {
     FontDrawPacket work;
     s32 x;

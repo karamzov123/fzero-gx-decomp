@@ -1940,22 +1940,12 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
 /* fzgx:end fn_1_144F40 */
 
 /* fzgx:begin fn_1_145B58 */
-static inline s32 fn_1_145B58_test(s32 arg0, s32 range, s32 one) {
-    s32 d, c, b, a;
-    b = one; c = one; d = one; a = one;
-    if (range == 0) a = 0;
-    if (a == 0 && arg0 != 9) d = 0;
-    if (d == 0 && arg0 != 10) c = 0;
-    if (c == 0 && arg0 != 6) b = 0;
-    return b;
-}
-
 BOOL fn_1_145B58(s32 arg0, s32 *arg1) {
     u32 r;
     if (arg0 == 10 || arg0 == 6) {
         return arg1[8] == 0;
     }
-    if (fn_1_145B58_test(arg0, (u32)(arg0 - 4) <= 1, 1) != 0) {
+    if (in_4_5_6_9_10(arg0)) {
         r = 0;
         if ((s32)((u32)fn_1_155F7C()) != 0) {
             if (arg1[8] == (s32)((u32)fn_1_155F8C())) {
@@ -2288,54 +2278,6 @@ void fn_1_146B5C(s32 unused, u8 *arg1) {
 /* fzgx:begin fn_1_146C88 */
 /* sel_static_disp.c's .rodata, laid out as retail (base lbl_1_rodata_92C0) */
 
-static inline BOOL fn_1_146C88_in8(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 8) <= 1)) {
-        r = FALSE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_146C88_isA(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_146C88_in8(mode) && mode != 10) {
-        r = FALSE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_146C88_in4(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 4) <= 1)) {
-        r = FALSE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_146C88_isB1(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_146C88_in4(mode) && mode != 9) {
-        r = FALSE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_146C88_isB2(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_146C88_isB1(mode) && mode != 10) {
-        r = FALSE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_146C88_isB(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_146C88_isB2(mode) && mode != 6) {
-        r = FALSE;
-    }
-    return r;
-}
-
 void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
     s32 x;
     s32 y;
@@ -2347,7 +2289,7 @@ void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
     x = (obj->unk_68 + 0x78) + obj->unk_6C;
     y = obj->unk_64 + 0x17;
 
-    if (fn_1_146C88_isA(mode) || fn_1_146C88_isB(mode)) {
+    if (in_8_9_10(mode) || in_4_5_6_9_10(mode)) {
         packet = obj->unk_12C;
         packet.image = SEL_IMAGE(0x9718);
         packet.x = x;
@@ -2377,7 +2319,7 @@ void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
         fn_1_146C88_Tbl tblA = {{SEL_IMAGE(0x9736), SEL_IMAGE(0x9737), SEL_IMAGE(0x9738), SEL_IMAGE(0x9739)}};
         fn_1_146C88_Tbl tblB = {{SEL_IMAGE(0x973A), SEL_IMAGE(0x973B), SEL_IMAGE(0x973C), SEL_IMAGE(0x973D)}};
 
-        if (fn_1_146C88_isB(mode)) {
+        if (in_4_5_6_9_10(mode)) {
             idx = 0;
         } else {
             p = fn_1_868C0(obj->unk_4C);
@@ -2416,42 +2358,6 @@ void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
 
 /* retail tests the mode as this chain of flags, each set to TRUE then cleared (as in fn_1_148738) */
 
-static inline BOOL fn_1_147188_mode_8_9(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 8) <= 1)) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147188_mode_8_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_147188_mode_8_9(mode) && mode != 10) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147188_mode_4_5(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 4) <= 1)) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147188_mode_4_5_9(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_147188_mode_4_5(mode) && mode != 9) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147188_mode_4_5_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_147188_mode_4_5_9(mode) && mode != 10) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147188_mode_4_5_6_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_147188_mode_4_5_9_10(mode) && mode != 6) r = FALSE;
-    return r;
-}
-
 void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
     FontDrawPacket packet;
     s32 show;
@@ -2462,7 +2368,7 @@ void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
     if (!show) {
         return;
     }
-    if (fn_1_147188_mode_8_9_10(mode)) {
+    if (in_8_9_10(mode)) {
         return;
     }
     packet = row->unk_12C;
@@ -2475,7 +2381,7 @@ void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
     packet = lbl_1_rodata_9370;
     if (mode == 10 || mode == 6) {
         show = row->unk_20 == 0;
-    } else if (fn_1_147188_mode_4_5_6_9_10(mode)) {
+    } else if (in_4_5_6_9_10(mode)) {
         show = 0;
         if (fn_1_155F7C() != 0 && row->unk_20 == fn_1_155F8C()) {
             show = 1;
@@ -2518,29 +2424,13 @@ static inline BOOL fn_1_147508_inRange(s32 m, s32 lo, s32 hi) {
     return m == lo || m == hi;
 }
 
-static inline BOOL fn_1_147508_isModeA(s32 m) {
-    return fn_1_147508_inRange(m, 8, 9) || m == 10;
-}
-
-static inline BOOL fn_1_147508_isModeB2(s32 m) {
-    return fn_1_147508_inRange(m, 4, 5) || m == 9;
-}
-
-static inline BOOL fn_1_147508_isModeB1(s32 m) {
-    return fn_1_147508_isModeB2(m) || m == 10;
-}
-
-static inline BOOL fn_1_147508_isModeB(s32 m) {
-    return fn_1_147508_isModeB1(m) || m == 6;
-}
-
 static inline BOOL fn_1_147508_isValidChar(u32 c) {
     return c <= 74 ? TRUE : FALSE;
 }
 
-#define IS_MODE_A(m) fn_1_147508_isModeA(m)
+#define IS_MODE_A(m) in_8_9_10(m)
 
-#define IS_MODE_B(m) fn_1_147508_isModeB(m)
+#define IS_MODE_B(m) in_4_5_6_9_10(m)
 
 #define IS_VALID_CHAR(c) fn_1_147508_isValidChar(c)
 
@@ -2549,10 +2439,6 @@ static inline void fn_1_147508_setPacket(FontDrawPacket *p, u32 image, f32 x, f3
     p->x = x;
     p->y = y;
     p->z = 48.0f;
-}
-
-static inline void set_color_144F40(GXColor color) {
-    fn_1_49514((u32 *)&color);
 }
 
 void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
@@ -2603,7 +2489,7 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         color.b = 255;
         color.r = 255;
         color.g = 255.0f * ((1.0f - lbl_8006D188((s32)(65536.0f * ((s32)lbl_801A66A4 % 60) / 60.0f))) / 2.0f);
-        set_color_144F40(color);
+        set_color(color);
     }
     if (lbl_1_bss_8E52C != 0) {
         if (fn_8006FC1C((void *)(lbl_1_data_212A8[fn_1_12C930(entry->unk_24)]), "GOMAR & SHIOH")) {
@@ -2623,36 +2509,6 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
 /* fzgx:end fn_1_147508 */
 
 /* fzgx:begin fn_1_147A04 */
-static inline BOOL fn_1_147A04_range49A(s32 mode) {
-    BOOL r = TRUE;
-    if (!in_4_5_9(mode) && mode != 10) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147A04_special(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_147A04_range49A(mode) && mode != 6) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147A04_range8(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 8) <= 1)) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147A04_range89A(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_147A04_range8(mode) && mode != 10) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_147A04_range0(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)mode <= 1)) r = FALSE;
-    return r;
-}
-
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
@@ -2669,7 +2525,7 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
     char loc_34[17];
     GXColor loc_18;
 
-    if (fn_1_147A04_special(arg0)) {
+    if (in_4_5_6_9_10(arg0)) {
         fn_1_49410();
         fn_1_49738((FontVertexCallback)fn_1_149B64);
         fn_1_49748(0.0f);
@@ -2801,9 +2657,9 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
         fn_1_494DC(21);
         fn_1_495B0(0x80000000);
         fn_1_49738((FontVertexCallback)fn_1_149B24);
-        if (fn_1_147A04_range89A(arg0) || fn_1_147A04_special(arg0)) {
+        if (in_8_9_10(arg0) || in_4_5_6_9_10(arg0)) {
             fn_1_496FC((arg1->unk_68 + 166 + arg1->unk_74), (arg1->unk_64 + 11));
-        } else if (fn_1_147A04_range0(arg0)) {
+        } else if (in_0_1(arg0)) {
             fn_1_496FC((arg1->unk_68 + 150 + arg1->unk_74), (arg1->unk_64 + 13));
         } else {
             fn_1_496FC((arg1->unk_74 + 196), (arg1->unk_64 + 13));
@@ -2814,7 +2670,7 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
         fn_1_4966C(-1.0f, 0.0f);
         if (arg0 == 10 || arg0 == 6) {
             arg0 = arg1->unk_20 == 0;
-        } else if (fn_1_147A04_special(arg0)) {
+        } else if (in_4_5_6_9_10(arg0)) {
             arg0 = 0;
             if ((s32)((u32)fn_1_155F7C()) != 0 && arg1->unk_20 == (s32)((u32)fn_1_155F8C())) arg0 = 1;
         } else {
@@ -2853,22 +2709,6 @@ static inline BOOL fn_1_148444_isA(s32 mode) {
     return r;
 }
 
-static inline BOOL fn_1_148444_isB(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)mode <= 1)) {
-        r = FALSE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_148444_isC(s32 mode) {
-    BOOL r = FALSE;
-    if (mode == 1 || mode == 3) {
-        r = TRUE;
-    }
-    return r;
-}
-
 void fn_1_148444(s32 mode, fn_1_148444_Obj *obj) {
     s32 x;
     s32 y;
@@ -2877,10 +2717,10 @@ void fn_1_148444(s32 mode, fn_1_148444_Obj *obj) {
     FontDrawPacket packet;
     char buf[0x100];
 
-    if (!fn_1_148444_isA(mode) && !fn_1_148444_isB(mode)) {
+    if (!fn_1_148444_isA(mode) && !in_0_1(mode)) {
         return;
     }
-    if (!fn_1_148444_isC(mode)) {
+    if (!fn_1_146550_isC(mode)) {
         return;
     }
     if (obj->unk_5C == 0xFF) {
@@ -2898,7 +2738,7 @@ void fn_1_148444(s32 mode, fn_1_148444_Obj *obj) {
     fn_1_496FC(x, y);
     fn_1_4954C(47.0f);
     fn_1_495C8(2);
-    if (fn_1_148444_isB(mode)) {
+    if (in_0_1(mode)) {
         value = obj->unk_56[lbl_1_bss_3C30.unk_A7];
     } else {
         value = obj->unk_56[0];
@@ -2924,30 +2764,6 @@ void fn_1_148444(s32 mode, fn_1_148444_Obj *obj) {
 /* fzgx:begin fn_1_148738 */
 /* retail tests the mode as this chain of flags, each set to TRUE then cleared (the same chain as fn_1_148950) */
 
-static inline BOOL fn_1_148738_mode_4_5(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 4) <= 1)) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_148738_mode_4_5_9(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_148738_mode_4_5(mode) && mode != 9) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_148738_mode_4_5_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_148738_mode_4_5_9(mode) && mode != 10) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_148738_mode_4_5_6_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_148738_mode_4_5_9_10(mode) && mode != 6) r = FALSE;
-    return r;
-}
-
 /* GC/2.5 (2.0 also matches): 1.3.2 schedules the three row loads after the mode test's first steps; the row
  * must be const for 2.x to keep retail's order */
 
@@ -2956,7 +2772,7 @@ void fn_1_148738(s32 mode, const fn_1_148738_Row *row) {
     s32 y = row->unk_64 + 0x10;
     FontDrawPacket packet;
 
-    if (fn_1_148738_mode_4_5_6_9_10(mode)) {
+    if (in_4_5_6_9_10(mode)) {
         packet = lbl_1_rodata_9318;
         packet.image = SEL_IMAGE(0x971D);
         packet.x = x;
@@ -2974,38 +2790,6 @@ void fn_1_148738(s32 mode, const fn_1_148738_Row *row) {
 /* fzgx:end fn_1_148738 */
 
 /* fzgx:begin fn_1_148950 */
-static inline BOOL fn_1_148950_mode_0_2_7_8(s32 mode) {
-    BOOL r = FALSE;
-    if (mode == 0 || mode == 2 || mode == 8 || mode == 7) {
-        r = TRUE;
-    }
-    return r;
-}
-
-static inline BOOL fn_1_148950_mode_4_5(s32 mode) {
-    BOOL r = TRUE;
-    if (!((u32)(mode - 4) <= 1)) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_148950_mode_4_5_9(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_148950_mode_4_5(mode) && mode != 9) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_148950_mode_4_5_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_148950_mode_4_5_9(mode) && mode != 10) r = FALSE;
-    return r;
-}
-
-static inline BOOL fn_1_148950_mode_4_5_6_9_10(s32 mode) {
-    BOOL r = TRUE;
-    if (!fn_1_148950_mode_4_5_9_10(mode) && mode != 6) r = FALSE;
-    return r;
-}
-
 void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
     FontDrawPacket packet;
     char buf[0x100];
@@ -3044,8 +2828,8 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
         fn_1_4955C(0.8f, 1.0f);
         fn_1_4966C(-1.0f, 0.0f);
         fn_1_4A0D8("DISQUALIFIED");
-    } else if (fn_1_148950_mode_0_2_7_8(mode) || fn_1_148950_mode_4_5_6_9_10(mode)) {
-        if (fn_1_148950_mode_4_5_6_9_10(mode)) {
+    } else if (in_0_2_7_8(mode) || in_4_5_6_9_10(mode)) {
+        if (in_4_5_6_9_10(mode)) {
             switch (lbl_1_bss_8E559) {
             case 0:
             default:
@@ -3161,30 +2945,6 @@ void fn_1_1490FC(s32 mode, const fn_1_1490FC_Row *row) {
     fn_1_49590(0.5f);            \
     fn_1_4955C(0.8f, 0.8f)
 
-static inline s32 fn_1_1492E0_range(s32 mode) {
-    s32 result = 1;
-    if (!((u32)(mode - 4) <= 1)) result = 0;
-    return result;
-}
-
-static inline s32 fn_1_1492E0_mode9(s32 mode) {
-    s32 result = 1;
-    if (!fn_1_1492E0_range(mode) && mode != 9) result = 0;
-    return result;
-}
-
-static inline s32 fn_1_1492E0_mode10(s32 mode) {
-    s32 result = 1;
-    if (!fn_1_1492E0_mode9(mode) && mode != 10) result = 0;
-    return result;
-}
-
-static inline s32 fn_1_1492E0_visible(s32 mode) {
-    s32 result = 1;
-    if (!fn_1_1492E0_mode10(mode) && mode != 6) result = 0;
-    return result;
-}
-
 void fn_1_1492E0(s32 arg0, void *arg1) {
 
     char buf[256];
@@ -3198,7 +2958,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
     s32 z;
     s32 i;
 
-    if (fn_1_1492E0_visible(arg0)) {
+    if (in_4_5_6_9_10(arg0)) {
         packet = lbl_1_rodata_26F8;
         packet.image = SEL_IMAGE(0x9726);
         fn_1_51678(&packet, SEL_IMAGE(0x9726), 0, 0, 87, 40);
