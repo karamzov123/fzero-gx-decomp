@@ -80,6 +80,11 @@ Original-assembly additions, migrations and header kernels are reviewed changes
 made through a PR or an owner-directed manual session. Preserve attribution and
 follow [the source-import policy](SOURCE_IMPORT_POLICY.md).
 
+### Exception: the cftyp422_ppc.c converters
+
+`fn_12_3CB74` and `fn_12_3D144` are whole-function asm, although retail compiled them as C with asm statements. No C
+form matches yet. They are a recorded exception, not evidence that the original was assembly.
+
 ## 3. Compiler-diff devices
 
 A device is a construct whose sole purpose is to steer compiler output and that
