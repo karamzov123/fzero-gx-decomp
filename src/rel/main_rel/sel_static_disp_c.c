@@ -1077,28 +1077,13 @@ void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2) {
     s32 changed;
     s32 toggled;
     u32 sound;
-    GamePadWord *pressed;
+    s32 next;
 
     blocked = PAD_BIT(lbl_1_bss_9F8[port].held.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[port].held.analog, 3) || PAD_BIT(lbl_1_bss_9F8[port].held.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[port].held.analog, 2);
-    /* WARNING: compiler-diff device, not original code: 18 rows without it. Read as an array of pads that
-     * starts at the first pad's pressed word, the pointer is worked out before the repeat word is read, as in
-     * retail. The address is the same as &lbl_1_bss_9F8[port].pressed, but that plain spelling leaves 166 rows
-     * (GC/2.5), a GamePad pointer for all the reads 266, and one pointer each for the repeat and pressed words
-     * 274. What retail does: `blocked` reads the held words through the array index (lhzx), then the base is
-     * materialised again and one add gives the pad's address, which serves the first repeat.buttons read (offset
-     * 16), a pointer to the repeat word (add 16, used for the `right` read of repeat.buttons) and the pressed
-     * pointer (add 8), while both repeat.analog reads go through the index again. So the original mixed pointer
-     * reads of the buttons halves with indexed reads of the analog halves; the form that does that is not known.
-     * Round 5, GC/2.5: with the pointers left unused the `blocked` part already matches (34 rows), so only a live
-     * pointer makes the compiler form the pad address once in the first block. 54 combinations of pad, repeat and
-     * pressed pointers with index, pad-> and pointer read sites, an inline accessor taking the port, pointers declared
-     * or defined at five other places, `(u8 *)lbl + port * 20` (151), `&lbl[0].pressed + port * 5` (153) and a local
-     * `pads = lbl` (142) all fail; a separate `s32 idx = port` for the pointers reaches 22 (two mulli). Only a base of
-     * lbl + 8 folded into the symbol and indexed with the GamePad stride gives retail's tree. */
-    pressed = &((GamePad *)&lbl_1_bss_9F8[0].pressed)[port].held;
+    next = PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 11);
     left = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 0)) && !blocked;
     right = (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 1)) && !blocked;
-    confirm = PAD_BIT(pressed->buttons, 10);
+    confirm = PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 10);
 
     if (sel != NULL) {
         row = 0;
@@ -1465,7 +1450,7 @@ void fn_1_14CAC8(void) {
     u16 bits10;  /* lbl_1_bss_9F8[0].repeat.buttons */
     u32 buttons;
 
-    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 12)) {  /* fzgx-allow: S2 retail reloads the buttons after this test */
+    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 12)) {  /* retail reloads the buttons after this test */
         lbl_1_bss_8E574 = lbl_1_bss_8E56C - 1;
     }
     buttons = lbl_1_bss_9F8[0].pressed.buttons;

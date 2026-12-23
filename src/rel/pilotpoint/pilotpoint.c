@@ -2658,24 +2658,6 @@ void fn_14_600C(void) {
 /* fzgx:begin fn_14_6044 */
 /* A pilot entry is highlighted unless its time limit (15000/20000 frames) is exceeded. */
 
-static inline s32 fn_14_6044_visible(u32 flags) {
-    s16 t;
-    if (flags & 4) {
-        return 1;
-    }
-    if (flags & 8) {
-        t = 15000;
-    } else if (flags & 0x10) {
-        t = 20000;
-    } else {
-        t = -1;
-    }
-    if (t > 99900) {
-        return 0;
-    }
-    return 1;
-}
-
 void fn_14_6044(s16 arg0, s16 arg1) {
     s16 cnt0;
     s16 cnt1;
@@ -2708,7 +2690,7 @@ void fn_14_6044(s16 arg0, s16 arg1) {
             GXColor white = {255, 255, 255, 255};
             spr.color = white;
         }
-        if ((flags & 1) || !fn_14_6044_visible(flags)) {
+        if ((flags & 1) || !available34(flags)) {
             GXColor gray = {63, 63, 63, 63};
             spr.color = gray;
         }
@@ -2853,45 +2835,6 @@ void fn_14_6494(void) {
 
 /* fzgx:begin fn_14_6758 */
 #include "rel/main_rel/selection_text.h"
-static inline void fn_14_6758_GetSelected(s16 *pa, s16 *pb, s16 *pc) {
-    s16 quot;
-    s16 slot;
-    s32 div;
-    u32 flags;
-    s16 i;
-    s16 count;
-    s16 selected;
-
-    *pa = *pb = *pc = 0;
-    count = 0;
-    selected = lbl_14_bss_110.unk_4;
-    i = 0;
-
-    while ((u32)i < 8) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
-        if ((flags & 0x8) != 0) {
-            if ((flags & 0x40) != 0 || i == selected) {
-                div = count / lbl_14_bss_160;
-                quot = div;
-                slot = count % lbl_14_bss_160 + 1;
-                switch (quot) {
-                case 0:
-                    *pa = slot;
-                    break;
-                case 1:
-                    *pb = slot;
-                    break;
-                case 2:
-                    *pc = slot;
-                    break;
-                }
-            }
-            count++;
-        }
-        i++;
-    }
-}
-
 static inline void fn_14_6758_GetActive(s16 *pa, s16 *pb, s16 *pc) {
     s16 quot;
     s16 slot;
@@ -2929,6 +2872,8 @@ static inline void fn_14_6758_GetActive(s16 *pa, s16 *pb, s16 *pc) {
     }
 }
 
+/* WARNING: compiler-diff device, not original code: a copy of fn_14_316C; calling the real function
+ * changes only registers. */
 static inline void fn_14_6758_GetSelectedLate(s16 *pa, s16 *pb, s16 *pc) {
     s16 quot;
     s16 slot;
@@ -2987,7 +2932,7 @@ void fn_14_6758(s16 x, s16 y) {
     s16 a0, b0, c0;
     s16 a1, b1, c1;
 
-    fn_14_6758_GetSelected(&a0, &b0, &c0);
+    fn_14_316C(&a0, &b0, &c0);
     a0 = pilotpoint_records()[a0].part[0].id;
     b0 = pilotpoint_records()[b0].part[1].id;
     c0 = pilotpoint_records()[c0].part[2].id;
@@ -4375,13 +4320,13 @@ extern u8 fn_1_15B408(void);
 extern s16 fn_1_14F090(s16, s16);
 /* sel_static_disp.c defines the 5th to 8th parameters as int and void *; retail passes them sign-extended */
 
-struct { s32 unk_0; } lbl_14_bss_9460;
+s32 lbl_14_bss_9460;
 PPRecord lbl_14_bss_9464;
 
 void fn_14_B484(void);
 
 void fn_14_B398(void) {
-    lbl_14_bss_9460.unk_0 = 0;
+    lbl_14_bss_9460 = 0;
     lbl_14_bss_0 = 480;
     fn_1_128E8C(fn_1_128DD8(lbl_1_bss_8B3A0.unk_90), &lbl_14_bss_9464);
     fn_1_159AE0();
@@ -4585,7 +4530,7 @@ void fn_14_B484(void) {
 
 /* fzgx:begin fn_14_BCDC */
 void fn_14_BCDC(void) {
-    lbl_14_bss_9460.unk_0 = 0;
+    lbl_14_bss_9460 = 0;
     lbl_14_bss_0 = 366;
 }
 /* fzgx:end fn_14_BCDC */
@@ -5280,7 +5225,7 @@ void fn_14_DC90(f32 alpha) {
     fn_1_49590(0.5f);
     fn_1_4954C(0.07f);
     if (fn_1_B7E98(1) != 0) {
-        if (lbl_14_bss_9460.unk_0 != 0) {
+        if (lbl_14_bss_9460 != 0) {
             fn_1_496FC(320.0f, 364.0f);
             fn_1_4955C(0.5416667f, 0.5416667f);
             {
@@ -5304,7 +5249,7 @@ void fn_14_DC90(f32 alpha) {
             fn_14_1090_Color unread_524 = {0xFF, 0xFF, 0xFF, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
             fn_14_1090_Color unread_528 = {0x19, 0xFF, 0x19, 0xFF}; /* Not read by any code. Kept as in the retail data order. */
         }
-    } else if (lbl_14_bss_9460.unk_0 != 0) {
+    } else if (lbl_14_bss_9460 != 0) {
         fn_1_496FC(320.0f, 364.0f);
         fn_1_4955C(0.5416667f, 0.5416667f);
         {
@@ -5315,7 +5260,7 @@ void fn_14_DC90(f32 alpha) {
         fn_1_4AE0C(lbl_14_data_3370[lbl_801A66B4]);
         fn_1_4AE0C(lbl_14_data_33F0[lbl_801A66B4]);
     }
-    if ((lbl_14_bss_9460.unk_0 != 0 || fn_1_B7E98(1) != 0) && lbl_1_bss_962 != SCENE_ID(0xAF)) {
+    if ((lbl_14_bss_9460 != 0 || fn_1_B7E98(1) != 0) && lbl_1_bss_962 != SCENE_ID(0xAF)) {
         fn_14_1090_Color out;
         fn_14_1090_Color c = {0xFF, 0xFF, 0xFF, 0x00};
 

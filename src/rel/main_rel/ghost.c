@@ -319,7 +319,7 @@ typedef void (*fn_1_EC910_F_fn_1_F1960)(u32, void *, u32);
 typedef void (*fn_1_ECF68_F_fn_1_F0B5C)(u32, void *);
 typedef void (*fn_1_ECF68_F_fn_1_F0D10)(u32, void *);
 typedef void (*fn_1_ECF68_F_fn_1_F0E00)(u32, void *);
-typedef void (*fn_1_ED540_F_fn_1_F143C)(void *, s32, const void *, const void *, void *);
+typedef void (*fn_1_ED540_F_fn_1_F143C)(void *, s32, void *, void *, void *);
 typedef void (*fn_1_ED540_F_fn_1_681C)(u32, void *);
 typedef void (*fn_1_ED540_F_fn_1_494DC)(s32);
 typedef u32 (*fn_1_ED540_F_fn_1_58C4)(void);
@@ -434,7 +434,7 @@ extern void fn_1_7F934(void *);
 extern void fn_80071718(void *);
 extern void fn_1_426C(u32 arg0);
 extern void *fn_1_3F0D8(u32, f32 *, u8 *);
-void fn_1_F18C0(const u32 *in, u32 *x, u32 *y, u32 *z);
+void fn_1_F18C0(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 fn_1_F1650(const u32 *value);
 extern MachineRecord *fn_1_36AD0(void);
 void fn_1_F0168(void);
@@ -488,7 +488,7 @@ void fn_1_ECF88(void);
 extern void fn_1_98634(f32);
 extern void fn_1_983CC(void *, void *);
 void StoryGhostStartDisp(void);
-void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
+void fn_1_F143C(FnObject *obj, s32 index, f32 *a, f32 *b, void *arg5);
 extern s32 fn_1_3F164(void);
 s32 fn_1_F17B4(const void *value);
 u32 fn_1_F1588(void);
@@ -498,7 +498,7 @@ s32 fn_1_F0B5C(s32 i, V3 *out);
 s32 fn_1_F0D10(s32 i, void *mtx);
 s32 fn_1_F0E00(s32 idx, s32 *out);
 extern void fn_8006F5C4(s16 *, s16 *, s16 *);
-void ghost_pack_bits(u32 *out, const u32 *x, const u32 *y, const u32 *z);
+void ghost_pack_bits(u32 *out, u32 *x, u32 *y, u32 *z);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56000(u8, u8, u8);
@@ -2618,7 +2618,7 @@ packed_flag:
                 fn_1_F0D10(v28, lbl_1_bss_7EB84[v28]);
                 fn_1_F0B5C(v28, (V3 *)lbl_1_bss_7EC74[v28]);
                 if (lbl_1_bss_7C948 != 0) {
-                    fn_1_F143C((FnObject *)&lbl_1_bss_7CB48[v28], v28, (const f32 *)lbl_1_bss_7EC74[v28], (const f32 *)&lbl_1_bss_7EB34[v28], lbl_1_bss_7EB84[v28]);
+                    fn_1_F143C((FnObject *)&lbl_1_bss_7CB48[v28], v28, (f32 *)lbl_1_bss_7EC74[v28], (f32 *)&lbl_1_bss_7EB34[v28], lbl_1_bss_7EB84[v28]);
                 } else {
                     fn_80008BEC(&lbl_1_bss_7CB48[v28], 0, 1568);
                 }
@@ -2626,8 +2626,7 @@ packed_flag:
             if ((*(u32 *)v3 & 0x40000) != 0) {
                 /* Keep the current-lap snapshot for the following comparisons. */
                 s32 currentLap;
-                /* Volatile: retain this lap snapshot for both comparisons below. */
-                if ((s8)lbl_1_bss_7EA25 != (currentLap = *(s8 *)&lbl_1_bss_7EA24)) {
+                if ((s8)lbl_1_bss_7EA25 != (currentLap = lbl_1_bss_7EA24)) {
                     v42 = lbl_1_bss_7EA26;
                     if (currentLap > (s8)v42 && (s8)v42 < 3) {
                         lbl_1_bss_7EA26 = v42 + 1;
@@ -2737,7 +2736,7 @@ void fn_1_ED540(void) {
                 GVec up = {0.0f, 0.34f, 0.0f};
                 lbl_8006D758();
                 lbl_8006DB74(&mtx2);
-                fn_1_F143C((FnObject *)&lbl_1_bss_7CB48[1], 0, (const f32 *)&up, (const f32 *)&up, &mtx2);
+                fn_1_F143C((FnObject *)&lbl_1_bss_7CB48[1], 0, (f32 *)&up, (f32 *)&up, &mtx2);
                 StoryGhostStartDisp();
                 fn_1_98634(0.3f);
                 fn_1_983CC(&lbl_1_bss_7CB48[1], lbl_1_bss_7C914[0]);
@@ -3105,7 +3104,7 @@ void fn_1_EE3F4(void) {
         }
         fn_1_F0D10(i, unk_3a04);
         fn_1_F0B5C(i, (V3 *)(void *)((V3 *)(void *)(unk_3af4)));
-        fn_1_F143C( (FnObject *)(void *)(unk_19c8), i, (const f32 *)(void *)(unk_3af4), (const f32 *)(void *)(unk_39b4), unk_3a04);
+        fn_1_F143C( (FnObject *)(void *)(unk_19c8), i, (f32 *)(void *)(unk_3af4), (f32 *)(void *)(unk_39b4), unk_3a04);
         unk_38c4 = (u8 *)unk_38c4 + 0x30;
         unk_39b4 = (u8 *)unk_39b4 + 0xc;
         unk_39f0 = (u8 *)unk_39f0 + 4;
@@ -3627,7 +3626,7 @@ void fn_1_EF0A8(void) {
         }
         fn_1_F0D10(i, lbl_1_bss_7EB84[i]);
         fn_1_F0B5C(i, (V3 *)(void *)((V3 *)(void *)(lbl_1_bss_7EC74[i])));
-        fn_1_F143C( (FnObject *)(void *)(&lbl_1_bss_7CB48[i]), i, (const f32 *)(void *)(lbl_1_bss_7EC74[i]), (const f32 *)&lbl_1_bss_7EB34[i], lbl_1_bss_7EB84[i]);
+        fn_1_F143C( (FnObject *)(void *)(&lbl_1_bss_7CB48[i]), i, (f32 *)(void *)(lbl_1_bss_7EC74[i]), (f32 *)&lbl_1_bss_7EB34[i], lbl_1_bss_7EB84[i]);
     }
     fn_1_EE530();
 
@@ -5403,7 +5402,7 @@ void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes,
 #endif
 
 
-void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5) {
+void fn_1_F143C(FnObject *obj, s32 index, f32 *a, f32 *b, void *arg5) {
     u32 *entry;
     f32 d2;
     f32 t;
@@ -5414,7 +5413,7 @@ void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5
         obj->field_6 = *((s8 *)entry + 0x328);
     }
 
-    obj->field_7c = *(const Vec3 *)a;
+    obj->field_7c = *(Vec3 *)a;
     obj->field_0 = 0x400;
     lbl_8006DD14(arg5, obj->_pad_ec);
     obj->field_475 = 0;
@@ -5533,7 +5532,7 @@ s32 fn_1_F17B4(const void *value) {
 
 /* fzgx-tu: ghost_pack_bits */
 
-void ghost_pack_bits(u32 *out, const u32 *x, const u32 *y, const u32 *z) {
+void ghost_pack_bits(u32 *out, u32 *x, u32 *y, u32 *z) {
     out[0] = 0;
     out[1] = 0;
     out[0] += x[0] << 10;
@@ -5544,7 +5543,7 @@ void ghost_pack_bits(u32 *out, const u32 *x, const u32 *y, const u32 *z) {
 
 /* fzgx-tu: fn_1_F18C0 */
 
-void fn_1_F18C0(const u32 *in, u32 *x, u32 *y, u32 *z) {
+void fn_1_F18C0(u32 *in, u32 *x, u32 *y, u32 *z) {
     x[0] = (in[0] >> 10) & 0x1fffff;
     y[0] = 0;
     y[0] += (in[0] & 0x3ff) << 11;
@@ -6064,7 +6063,6 @@ u32 fn_1_F2338(s32 value, u32 target) {
     u32 minute;
     u32 low;
 
-    value = value;
     fn_1_12EF80(value, &group, &entry);
     packed = lbl_1_data_3E5B4[(group - 1) * 6 + entry];
     minute = (packed >> 12) & 0xff;

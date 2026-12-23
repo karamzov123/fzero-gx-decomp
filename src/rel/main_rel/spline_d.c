@@ -552,7 +552,7 @@ void fn_1_F85A0(GameProgress *save, u8 *dst) {
     u32 tick;
     u32 key;
     u32 i;
-    u32 tmp;  /* u32, not u8: a u8 swaps tmp's and a's registers */
+    s32 tmp;
     u8 a;
     u8 b;
 
@@ -817,10 +817,6 @@ static inline s16 fn_1_F9028_get_element_index_in_unk2_group(s16 index) {
     }
 }
 
-static inline s32 check_case2(s16 arg) {
-    return fn_1_F21B8(arg) != 0;
-}
-
 s32 fn_1_F9028(s16 arg0) {
     s32 ret = 0;
     fn_1_F9028_Element elem;
@@ -838,7 +834,7 @@ s32 fn_1_F9028(s16 arg0) {
         ret = PPC_RLWNM(lbl_1_bss_7F0C0.courses_owned, ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
         break;
     case 2:
-        ret = check_case2(elem.unk_8);
+ret = fn_1_F21B8(elem.unk_8) ? 1 : 0;
         break;
     case 3:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */

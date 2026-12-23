@@ -103,16 +103,6 @@ typedef struct {
     void *field_c;
 } EventObject;
 
-/* fn_1_7F3AC */
-struct fn_1_7F954_lbl_801A6410 {
-    u32 unk_0;
-};
-
-/* fn_1_7F3AC */
-struct fn_1_7FA04_lbl_801A6410 {
-    u32 unk_0;
-};
-
 
 /* fn_1_7F3AC */
 typedef struct Fn195158Object Fn195158Object;
@@ -355,10 +345,6 @@ typedef struct {
 } Fn1_87448_Arg1;
 
 
-/* fn_1_7F658 */
-struct fn_1_7F658_lbl_801A6410 {
-    u32 unk_0;
-};
 
 
 /* fn_1_7FAA8 */
@@ -495,11 +481,6 @@ typedef struct F83070Setup {
 typedef u32 (*fn_1_83858_Fn0)(u32);
 
 
-/* fn_1_83858 */
-struct fn_1_83858_lbl_1_bss_9F8 {
-    u8 pad_0[0x1C];
-    u16 unk_1C;
-};
 
 
 /* fn_1_84038 */
@@ -2089,7 +2070,7 @@ void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
 void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize);
 void fn_1_7F658(Car *arg0);
 void fn_1_7F934(void *arg0);
-void fn_1_7F954(Car *arg0, u32 arg1);
+void fn_1_7F954(Car *cars, s8 count);
 void fn_1_7FA04(Car *arg0);
 s32 fn_1_7FAA8(CarListEntry *list, s32 count);
 void fn_1_7FD7C(Fn7FD7CArg *arg0);
@@ -2109,7 +2090,7 @@ void fn_1_80F80(u32 *p, s16 idx, s16 mask);
 void fn_1_810E4(uintptr_t arg0);
 void fn_1_81164(Car *car, s16 from, s16 to);
 void fn_1_81408(Car *car, u8 fromMask, u8 toMask);
-s8 fn_1_816E8(u32 base, s8 index);
+s8 fn_1_816E8(Car *car, s8 lod);
 s32 fn_1_8171C(s32 value);
 void fn_1_8176C(u32 value);
 void fn_1_81778(void);
@@ -2130,7 +2111,7 @@ void fn_1_83858(CarBody *arg0);
 void fn_1_83CB0(CarBody *obj);
 s8 fn_1_83D28(Car *car, f32 scale);
 f32 fn_1_84038(Car *obj, s16 index, u8 use_table, f32 value);
-s8 fn_1_84124(Car *obj, s8 direction, s8 index, u8 *count);
+s8 fn_1_84124(Car *obj, s8 direction, s8 index, s8 *count);
 s8 fn_1_8421C(Car *arg0, s8 arg1);
 f32 fn_1_843BC(Car *obj);
 s8 fn_1_84408(Car *arg0);
@@ -2155,7 +2136,7 @@ void fn_1_861B4(void);
 int fn_1_8623C(void);
 uintptr_t fn_1_86244(void);
 void *fn_1_86254(int index);
-uintptr_t fn_1_8627C(s32 index);
+CarProgress *fn_1_8627C(s32 index);
 u32 fn_1_862A8(u32 arg0, struct fn_1_862A8_Arg1 *arg1);
 void fn_1_862D4(int index, Vec3 *out);
 void fn_1_8636C(int index, void *arg);
@@ -2182,7 +2163,7 @@ u8 fn_1_86810(int index);
 u8 fn_1_8682C(int index);
 s16 fn_1_8683C(int index);
 Car *fn_1_86854(int id);
-void *fn_1_868C0(s8 index);
+Car *fn_1_868C0(s8 index);
 void *fn_1_86900(s32 arg0);
 void fn_1_869B0(int index, u32 *out);
 void fn_1_869E0(int index, u32 *out);
@@ -2788,7 +2769,6 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
     return 1.0f - result;
 }
 
-/* VIEWS */
  
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
@@ -3014,13 +2994,13 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
 
 /* fzgx:begin fn_1_7F1E8 */
 void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2) {
-    fn_1_7ECB8((void *)arg0, arg1, 0x80000000, arg2); // fzgx-allow: A1 retail sentinel
+    fn_1_7ECB8((void *)arg0, arg1, 0x80000000, arg2); // retail sentinel
 }
 /* fzgx:end fn_1_7F1E8 */
 
 /* fzgx:begin fn_1_7F20C */
 void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2) {
-    fn_1_7ECB8((void *)arg0, arg1, 0x40000000, arg2); // fzgx-allow: A1 retail sentinel
+    fn_1_7ECB8((void *)arg0, arg1, 0x40000000, arg2); // retail sentinel
 }
 /* fzgx:end fn_1_7F20C */
 
@@ -3176,10 +3156,10 @@ char *fn_1_7F49C(s16 arg0, s16 arg1, char *arg2) {
 /* fzgx:begin fn_1_7F518 */
 // Initializes the car test entry and optionally performs its follow-up setup.
 
-void* fn_1_7F518(s16 car_type, void* car, s32 initialize) {
-    strcpy((void *)car, (void *)(((u32 *)lbl_1_data_1F4FC)[car_type]));
+void *fn_1_7F518(s16 car_type, void *car, s32 initialize) {
+    strcpy(car, lbl_1_data_1F4FC[car_type]);
     if (initialize == 1) {
-        fn_1_801F8(car_type, (void *)car);
+        fn_1_801F8(car_type, car);
     }
     return car;
 }
@@ -3187,19 +3167,18 @@ void* fn_1_7F518(s16 car_type, void* car, s32 initialize) {
 
 /* fzgx:begin fn_1_7F58C */
 void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize) {
-
-    strcpy((void *)((char *)car), (void *)(((const char **)(((u8 *)lbl_1_data_1F4FC)))[car_type]));
+    strcpy(car, lbl_1_data_1F4FC[car_type]);
     if (initialize == 1) {
         fn_1_801F8(car_type, car);
     }
     if (suffix) {
         if (suffix >= 4) {
-            sprintf((char *)car, (char *)(((u8 *)lbl_1_data_20530)), car, suffix - 4);
+            sprintf(car, lbl_1_data_20530, car, suffix - 4);
         } else {
-            sprintf((char *)car, (char *)(((u8 *)lbl_1_data_2053C)), car, suffix);
+            sprintf(car, lbl_1_data_2053C, car, suffix);
         }
     } else {
-        sprintf((char *)car, (char *)(((u8 *)lbl_1_data_20548)), car);
+        sprintf(car, lbl_1_data_20548, car);
     }
     return car;
 }
@@ -3207,9 +3186,6 @@ void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize) {
 /* fzgx:end fn_1_7F58C */
 
 /* fzgx:begin fn_1_7F658 */
-/* VIEWS2 */
-/* VIEWS */
-#define __OSCurrHeap (*(struct fn_1_7F658_lbl_801A6410 *)&__OSCurrHeap)
 static inline s8 fn_1_7F658_busy(Car *car) {
     s32 i;
 
@@ -3256,7 +3232,7 @@ static inline void fn_1_7F658_freeE2(Car *car) {
         }
         v0 = (uintptr_t)car->lods[i].models;
         if (v0 != 0) {
-            fn_1_46B4(__OSCurrHeap.unk_0, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x290);
+            fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x290);
             car->lods[i].models = 0;
         }
         i++;
@@ -3264,7 +3240,6 @@ static inline void fn_1_7F658_freeE2(Car *car) {
 }
 
 void fn_1_7F658(Car *arg0) {
-    struct fn_1_7F658_lbl_801A6410 *p_lbl_801A6410;
     uintptr_t v0;
     s8 flag;
     s16 v1;
@@ -3272,23 +3247,21 @@ void fn_1_7F658(Car *arg0) {
     if (arg0 != 0) {
         flag = fn_1_7F658_busy(arg0);
         if (flag) {
-            p_lbl_801A6410 = &__OSCurrHeap;
             v1 = 0;
             while (v1 < 8) {
                 v0 = arg0->unk_3C0[v1];
                 if (v0 != 0) {
-                    fn_1_46B4(p_lbl_801A6410->unk_0, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x27D);
+                    fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x27D);
                     arg0->unk_3C0[v1] = 0;
                     arg0->unk_3E0[v1] = 0;
                 }
                 v1++;
             }
-            p_lbl_801A6410 = &__OSCurrHeap;
             v1 = 0;
             while (v1 < 5) {
                 v0 = arg0->unk_400[v1];
                 if (v0 != 0) {
-                    fn_1_46B4(p_lbl_801A6410->unk_0, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x284);
+                    fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x284);
                     arg0->unk_400[v1] = 0;
                     arg0->unk_414[v1] = 0;
                 }
@@ -3298,10 +3271,11 @@ void fn_1_7F658(Car *arg0) {
             fn_1_7F658_freeE2(arg0);
             v0 = (uintptr_t)arg0->parts;
             if (v0 != 0) {
-                fn_1_46B4(__OSCurrHeap.unk_0, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x292);
+                fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x292);
                 arg0->parts = 0;
             }
-            if (&arg0->unk_394 != 0) {
+            /* always true: unk_394 is an array, so this tests its address (retail addic.), not unk_394[0] */
+            if (arg0->unk_394 != 0) {
                 fn_1_A7728(arg0);
             }
             if ((arg0->unk_390 & 0x4000000) != 0) {
@@ -3309,23 +3283,13 @@ void fn_1_7F658(Car *arg0) {
                     fn_1_14DBCC(arg0->unk_3A0);
                 }
             }
-            if (arg0 != 0 && arg0 != 0) {
-                if (arg0->unk_3A4 != 0) {
-                    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-                    if (PPC_RLWNM(arg0->unk_390, 6, 31, 31)) {
-                        fn_1_150464((uintptr_t)arg0->unk_3A4);
-                    } else {
-                        fn_1_810E4((uintptr_t)arg0->unk_3A4);
-                    }
-                    fn_1_46B4(__OSCurrHeap.unk_0, arg0->unk_3A4, (const char *)lbl_1_data_1FFF0, 0x1F7);
-                    arg0->unk_3A4 = 0;
-                }
+            if (arg0 != 0) {
+                fn_1_7F3AC(arg0);
             }
             arg0->unk_390 &= ~0x400000;
         }
     }
 }
-#undef __OSCurrHeap
 /* fzgx:end fn_1_7F658 */
 
 /* fzgx:begin fn_1_7F934 */
@@ -3337,28 +3301,16 @@ void fn_1_7F934(void *arg0) {
 /* fzgx:end fn_1_7F934 */
 
 /* fzgx:begin fn_1_7F954 */
-void fn_1_7F954(Car *arg0, u32 arg1) {
-    s8 v0;
-    Car *v2;
-    void *v3;
-    void *v4;
-    v0 = arg1;
-{
-    s32 v1;
-    v1 = 0;
-    v2 = arg0;
-    while ((s8)v1 < v0) {
-    fn_1_7F658(v2);
-    v2++;
-    v1++;
-}
+void fn_1_7F954(Car *cars, s8 count) {
+    s8 i;
+
+    for (i = 0; i < count; i++) {
+        fn_1_7F658(&cars[i]);
     }
-    fn_1_46B4((*((struct fn_1_7F954_lbl_801A6410 *)&__OSCurrHeap)).unk_0, arg0, (const char *)&lbl_1_data_1FFF0, 691);
-    v3 = lbl_1_bss_6D82C;
-    v4 = v3;
-    if (v3 != 0) {
-    fn_80071718(v4);
-    lbl_1_bss_6D82C = 0;
+    fn_1_46B4(__OSCurrHeap, cars, (const char *)&lbl_1_data_1FFF0, 691);
+    if (lbl_1_bss_6D82C != 0) {
+        fn_80071718(lbl_1_bss_6D82C);
+        lbl_1_bss_6D82C = 0;
     }
 }
 /* fzgx:end fn_1_7F954 */
@@ -3376,7 +3328,7 @@ void fn_1_7FA04(Car *arg0) {
     v1++;
     v0++;
     }
-    fn_1_46B4((*((struct fn_1_7FA04_lbl_801A6410 *)&__OSCurrHeap)).unk_0, arg0, (const char *)&lbl_1_data_1FFF0, 709);
+    fn_1_46B4(__OSCurrHeap, arg0, (const char *)&lbl_1_data_1FFF0, 709);
     v2 = lbl_1_bss_6D82C;
     v3 = v2;
     if (v2 != 0) {
@@ -3387,7 +3339,8 @@ void fn_1_7FA04(Car *arg0) {
 /* fzgx:end fn_1_7FA04 */
 
 /* fzgx:begin fn_1_7FAA8 */
-/* VIEWS2 */
+/* WARNING: compiler-diff device, not original code: the wrapper with a zero parameter only makes the
+ * compiler copy one zero from another register. */
 static inline s32 fn_1_7FAA8_impl(CarListEntry *list, s32 count, s32 initial) {
     u8 *base = (u8 *)lbl_1_data_1F1D8;
     s32 total;
@@ -3497,17 +3450,11 @@ void fn_1_7FD7C(Fn7FD7CArg *entry)
     if (entry->unk_0C & 0x100000) {
         common = 1;
     }
-    strcpy(buf, lbl_1_data_1F4FC[id]);
-    if (common == 1) {
-        fn_1_801F8(id, buf);
-    }
+    fn_1_7F518(id, buf, common);
     fn_80006E10(buf);
     for (n = 0; n < 8; n++) {
         if (entry->unk_08 & (1 << n)) {
-            strcpy(buf, lbl_1_data_1F4FC[id]);
-            if (common == 1) {
-                fn_1_801F8(id, buf);
-            }
+            fn_1_7F518(id, buf, common);
             if (n != 0) {
                 if (n >= 4) {
                     sprintf(buf, lbl_1_data_20530, buf, n - 4);
@@ -3524,10 +3471,7 @@ void fn_1_7FD7C(Fn7FD7CArg *entry)
     }
     for (i = 0; i < 5; i++) {
         if (entry->unk_04 & (1 << i)) {
-            strcpy(buf, lbl_1_data_1F4FC[id]);
-            if (common == 1) {
-                fn_1_801F8(id, buf);
-            }
+            fn_1_7F518(id, buf, common);
             if (i == 0) {
                 sprintf(buf, lbl_1_data_20550, buf);
             } else if (i == 4) {
@@ -3540,10 +3484,7 @@ void fn_1_7FD7C(Fn7FD7CArg *entry)
             }
         }
     }
-    strcpy(buf, lbl_1_data_1F4FC[id]);
-    if (common == 1) {
-        fn_1_801F8(id, buf);
-    }
+    fn_1_7F518(id, buf, common);
     sprintf(buf, lbl_1_data_20574, buf);
     if (fn_1_46C70(buf) == 0xFFFFFFFF) {
         fn_1_465D0(buf, 1);
@@ -3634,17 +3575,15 @@ void fn_1_8019C(void *arg0) {
 
 /* fzgx:begin fn_1_801F8 */
 void fn_1_801F8(s16 arg0, void *arg1) {
-    u8 *base = (u8 *)&lbl_1_data_1F1D8;
-
     switch (arg0) {
     case 6:
-        strcpy( (void *)arg1, (void *)((const char *)(base + 0x13e4)));
+        strcpy(arg1, lbl_1_data_205BC);
         break;
     case 0:
-        strcpy( (void *)arg1, (void *)((const char *)(base + 0x13ec)));
+        strcpy(arg1, lbl_1_data_205C4);
         break;
     case 1:
-        strcpy( (void *)arg1, (void *)((const char *)(base + 0x13f4)));
+        strcpy(arg1, lbl_1_data_205CC);
         break;
     }
 }
@@ -3669,23 +3608,6 @@ static inline void fn_1_80294_table(CarModelInfo *model) {
     CarTexRemapTable table = car_tex_remap;
 
     fn_800712E4((void *)model, lbl_1_bss_6D82C, table.entries);
-}
-
-static inline void fn_1_80294_name(char *buf, s16 id, s32 common) {
-    strcpy((void *)buf, (void *)lbl_1_data_1F4FC[id]);
-    if (common == 1) {
-        switch (id) {
-        case 6:
-            strcpy((void *)buf, (void *)lbl_1_data_205BC);
-            break;
-        case 0:
-            strcpy((void *)buf, (void *)lbl_1_data_205C4);
-            break;
-        case 1:
-            strcpy((void *)buf, (void *)lbl_1_data_205CC);
-            break;
-        }
-    }
 }
 
 static inline void fn_1_80294_parts(Fn80294Entry *entry, Car *car) {
@@ -3772,7 +3694,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
         car->unk_390 |= 0x100000;
         common = 1;
     }
-    fn_1_80294_name(name, id, common);
+    fn_1_7F518(id, name, common);
     fn_1_12AB38((void *)name);
     for (n = 0; n < 8; n++) {
         slot = n % 4;
@@ -3784,7 +3706,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
             if (!(car->unk_390 & 0x400000)) {
                 car->cv = n;
             }
-            fn_1_80294_name(buf, id, common);
+            fn_1_7F518(id, buf, common);
             if (n != 0) {
                 if (n >= 4) {
                     sprintf((void *)buf, (void *)lbl_1_data_20530, buf, n - 4);
@@ -3813,7 +3735,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
         if (car->lods[i].info != NULL) {
             continue;
         }
-        fn_1_80294_name(buf, id, common);
+        fn_1_7F518(id, buf, common);
         if (i == 0) {
             sprintf((void *)buf, (void *)lbl_1_data_20550, buf);
         } else if (i == 4) {
@@ -3841,7 +3763,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2) {
         car->lods[i].models = (CarModel **)list;
     }
     if (!(car->unk_390 & 0x400000)) {
-        fn_1_80294_name(fmi, id, common);
+        fn_1_7F518(id, fmi, common);
         sprintf((void *)fmi, (void *)lbl_1_data_20574, fmi);
         fn_1_12A7C4(fmi, car, 0x320);
     }
@@ -3901,20 +3823,7 @@ s32 fn_1_80CC4(s32 id, s32 mode, s32 suffix, void *arg3)
         tmp.unk_8 = 0x10;
         fn_80008BA8(&info, &tmp, 0x20);
         info.unk_2 = id;
-        strcpy((void *)name, (void *)(((char **)(((u8 *)lbl_1_data_1F4FC)))[(s16)id]));
-        if (suffix == 1) {
-            switch ((s16)id) {
-            case 6:
-                strcpy((void *)name, (void *)((char *)(((u8 *)lbl_1_data_205BC))));
-                break;
-            case 0:
-                strcpy((void *)name, (void *)((char *)(((u8 *)lbl_1_data_205C4))));
-                break;
-            case 1:
-                strcpy((void *)name, (void *)((char *)(((u8 *)lbl_1_data_205CC))));
-                break;
-            }
-        }
+        fn_1_7F518(id, name, suffix);
         sprintf((void *)path, (void *)((char *)(((u8 *)lbl_1_data_205F4))), name);
     } else {
         Fn80CC4Info tmp;
@@ -3923,20 +3832,7 @@ s32 fn_1_80CC4(s32 id, s32 mode, s32 suffix, void *arg3)
         tmp.unk_8 = 1;
         fn_80008BA8(&info, &tmp, 0x20);
         info.unk_2 = id;
-        strcpy((void *)name, (void *)(((char **)(((u8 *)lbl_1_data_1F4FC)))[(s16)id]));
-        if (suffix == 1) {
-            switch ((s16)id) {
-            case 6:
-                strcpy((void *)name, (void *)((char *)(((u8 *)lbl_1_data_205BC))));
-                break;
-            case 0:
-                strcpy((void *)name, (void *)((char *)(((u8 *)lbl_1_data_205C4))));
-                break;
-            case 1:
-                strcpy((void *)name, (void *)((char *)(((u8 *)lbl_1_data_205CC))));
-                break;
-            }
-        }
+        fn_1_7F518(id, name, suffix);
         sprintf((void *)path, (void *)((char *)(((u8 *)lbl_1_data_20608))), name);
     }
     result = fn_1_12A32C(path);
@@ -4040,11 +3936,9 @@ void fn_1_810E4(uintptr_t arg0) {
 
 /* fzgx:begin fn_1_81164 */
 void fn_1_81164(Car *car, s16 from, s16 to) {
-    char buf[0x28];
+    char buf[0x20];
     s16 fromSlot;
     s16 toSlot;
-    s32 kindFrom;
-    s32 kindTo;
     s32 flag;
     uintptr_t a;
     CarTexList *model;
@@ -4070,47 +3964,8 @@ void fn_1_81164(Car *car, s16 from, s16 to) {
     if (car->unk_390 & 0x100000) {
         flag = 1;
     }
-    kindFrom = car->kind;
-    strcpy(buf, ((char **)(((u8 *)lbl_1_data_1F4FC)))[kindFrom]);
-    if (flag == 1) {
-        switch (kindFrom) {
-        case 6:
-            strcpy(buf, (char *)(((u8 *)lbl_1_data_205BC)));
-            break;
-        case 0:
-            strcpy(buf, (char *)(((u8 *)lbl_1_data_205C4)));
-            break;
-        case 1:
-            strcpy(buf, (char *)(((u8 *)lbl_1_data_205CC)));
-            break;
-        }
-    }
-    fn_80006E10(buf);
-    kindTo = car->kind;
-    strcpy(buf, ((char **)(((u8 *)lbl_1_data_1F4FC)))[kindTo]);
-    if (flag == 1) {
-        switch (kindTo) {
-        case 6:
-            strcpy(buf, (char *)(((u8 *)lbl_1_data_205BC)));
-            break;
-        case 0:
-            strcpy(buf, (char *)(((u8 *)lbl_1_data_205C4)));
-            break;
-        case 1:
-            strcpy(buf, (char *)(((u8 *)lbl_1_data_205CC)));
-            break;
-        }
-    }
-    if ((u8)to != 0) {
-        if ((u8)to >= 4) {
-            sprintf(buf, (char *)(((u8 *)lbl_1_data_20530)), buf, (u8)to - 4);
-        } else {
-            sprintf(buf, (char *)(((u8 *)lbl_1_data_2053C)), buf);
-        }
-    } else {
-        sprintf(buf, (char *)(((u8 *)lbl_1_data_20548)), buf);
-    }
-    model = fn_1_D3884(buf);
+    fn_80006E10(fn_1_7F518(car->kind, buf, flag));
+    model = fn_1_D3884(fn_1_7F58C(car->kind, buf, to, flag));
     fn_80006E10((char *)(((u8 *)lbl_1_data_20654)));
     car->unk_3A8 = fn_80077D40((void *)model);
     a = fn_80071470(model->unk_8, 0);
@@ -4123,27 +3978,10 @@ void fn_1_81164(Car *car, s16 from, s16 to) {
 /* fzgx:end fn_1_81164 */
 
 /* fzgx:begin fn_1_81408 */
-static inline void fn81408Finish(Car *car, s16 from, s16 toSlot, s16 to, char *buf) {
-    CarTexList *model;
-    uintptr_t a;
-        model = fn_1_D3884(buf);
-        fn_80006E10((char *)(((u8 *)lbl_1_data_20654)));
-        car->unk_3A8 = fn_80077D40((void *)model);
-        a = fn_80071470(model->unk_8, 0);
-        fn_80008BA8((void *)(fn_80071470(car->tex[from]->unk_8, 0)), (void *)a, car->unk_3A8);
-        fn_80071718(model);
-        car->tex[toSlot] = car->tex[from];
-        car->tex[from] = NULL;
-        car->cv = to;
-}
-
 void fn_1_81408(Car *car, u8 fromMask, u8 toMask) {
     s16 i;
     s16 from;
     s16 to;
-    char buf[0x28];
-    s32 flag;
-    s16 toSlot;
 
     for (i = 0; i < 8; i++) {
         u8 bit = 1 << i;
@@ -4154,78 +3992,7 @@ void fn_1_81408(Car *car, u8 fromMask, u8 toMask) {
             to = i;
         }
     }
-
-    if (car->unk_390 & 0x04000000) {
-        car->cv = to;
-        return;
-    }
-    if (from == to) {
-        return;
-    }
-    {
-        s16 fromSlot = from % 4;
-        toSlot = to % 4;
-        if (from / 4 != to / 4) {
-            return;
-        }
-        from = fromSlot;
-        if (car->tex[from] == NULL) {
-            return;
-        }
-        if (car->tex[toSlot] != NULL) {
-            return;
-        }
-        flag = 0;
-        fn_80006E10((char *)(((u8 *)lbl_1_data_1FFE4)));
-        if (car->unk_390 & 0x100000) {
-            flag = 1;
-        }
-        {
-        s32 kindFrom = car->kind;
-        strcpy(buf, ((char **)(((u8 *)lbl_1_data_1F4FC)))[kindFrom]);
-        if (flag == 1) {
-            switch (kindFrom) {
-            case 6:
-                strcpy(buf, (char *)(((u8 *)lbl_1_data_205BC)));
-                break;
-            case 0:
-                strcpy(buf, (char *)(((u8 *)lbl_1_data_205C4)));
-                break;
-            case 1:
-                strcpy(buf, (char *)(((u8 *)lbl_1_data_205CC)));
-                break;
-            }
-        }
-        }
-        fn_80006E10(buf);
-        {
-        s32 kindTo = car->kind;
-        strcpy(buf, ((char **)(((u8 *)lbl_1_data_1F4FC)))[kindTo]);
-        if (flag == 1) {
-            switch (kindTo) {
-            case 6:
-                strcpy(buf, (char *)(((u8 *)lbl_1_data_205BC)));
-                break;
-            case 0:
-                strcpy(buf, (char *)(((u8 *)lbl_1_data_205C4)));
-                break;
-            case 1:
-                strcpy(buf, (char *)(((u8 *)lbl_1_data_205CC)));
-                break;
-            }
-        }
-        }
-        if ((u8)to != 0) {
-            if ((u8)to >= 4) {
-                sprintf(buf, (char *)(((u8 *)lbl_1_data_20530)), buf, (u8)to - 4);
-            } else {
-                sprintf(buf, (char *)(((u8 *)lbl_1_data_2053C)), buf);
-            }
-        } else {
-            sprintf(buf, (char *)(((u8 *)lbl_1_data_20548)), buf);
-        }
-        fn81408Finish(car, from, toSlot, to, buf);
-    }
+    fn_1_81164(car, from, to);
 }
 /* fzgx:end fn_1_81408 */
 
@@ -4240,26 +4007,11 @@ static s8 lbl_1_bss_6D84A = 0;
 static u8 lbl_1_bss_6D84B = 0;
 static u8 lbl_1_bss_6D84C = 0;
 
-typedef struct {
-    u8 pad_0[0x338];
-    u32 unk_338;
-} Fn1816E8Entry;
-
-s8 fn_1_816E8(u32 base, s8 index) {
-    if (base == 0) {
-        /* shared failure block is required by the retail control flow */
-        goto fail;
+s8 fn_1_816E8(Car *car, s8 lod) {
+    if (car == 0 || car->lods[lod].info == 0) {
+        return -1;
     }
-    base += index * 12;
-    base = ((Fn1816E8Entry *)base)->unk_338;
-    if (base != 0) {
-        /* shared success block preserves the retail branch layout */
-        goto success;
-    }
-fail: /* shared failure block is required by the retail control flow */
-    return -1;
-success: /* success is reached only after the non-null entry check */
-    return (s8)*(u32 *)base;
+    return car->lods[lod].info->count;
 }
 /* fzgx:end fn_1_816E8 */
 
@@ -4348,21 +4100,6 @@ s32 fn_1_818AC(Car *a, Car *b) {
 /* fzgx:begin fn_1_818BC */
 /* fn_1_801F8: the part-name suffix */
 
-static inline void fn_1_818BC_suffix(s16 kind, char *name) {
-
-    switch (kind) {
-    case 6:
-        strcpy(name, (const char *)(lbl_1_data_205BC));
-        break;
-    case 0:
-        strcpy(name, (const char *)(lbl_1_data_205C4));
-        break;
-    case 1:
-        strcpy(name, (const char *)(lbl_1_data_205CC));
-        break;
-    }
-}
-
 
 static inline void fn_1_818BC_load(Car *car, Entry818BC **entry, s8 count) {
     s8 i;
@@ -4383,115 +4120,20 @@ static inline void fn_1_818BC_load(Car *car, Entry818BC **entry, s8 count) {
 }
 
 
-static inline void fn_1_818BC_move(Car *car, s16 from, s16 to) {
-    char buf[0x20];
-    s16 fromSlot;
-    s16 toSlot;
-    s32 kindFrom;
-    s32 kindTo;
-    s32 flag;
-    uintptr_t a;
-    CarTexList *model;
-    CarTexList *resource;
-
-    if (car->unk_390 & 0x04000000) {
-        car->cv = to;
-        return;
-    }
-    if (from == to) {
-        return;
-    }
-    fromSlot = from % 4;
-    toSlot = to % 4;
-    if (from / 4 != to / 4) {
-        return;
-    }
-    from = fromSlot;
-    if (car->tex[from] == NULL || car->tex[toSlot] != NULL) {
-        return;
-    }
-    flag = 0;
-    fn_80006E10((char *)(lbl_1_data_1FFE4));
-    if (car->unk_390 & 0x100000) {
-        flag = 1;
-    }
-    kindFrom = car->kind;
-    strcpy(buf, lbl_1_data_1F4FC[kindFrom]);
-    if (flag == 1) {
-        fn_1_818BC_suffix(kindFrom, buf);
-    }
-    fn_80006E10(buf);
-    kindTo = car->kind;
-    strcpy(buf, lbl_1_data_1F4FC[kindTo]);
-    if (flag == 1) {
-        fn_1_818BC_suffix(kindTo, buf);
-    }
-    if ((u8)to != 0) {
-        if ((u8)to >= 4) {
-            sprintf(buf, (char *)(lbl_1_data_20530), buf, (u8)to - 4);
-        } else {
-            sprintf(buf, (char *)(lbl_1_data_2053C), buf);
-        }
-    } else {
-        sprintf(buf, (char *)(lbl_1_data_20548), buf);
-    }
-    model = resource = fn_1_D3884(buf);
-    fn_80006E10((char *)(lbl_1_data_20654));
-    car->unk_3A8 = fn_80077D40((void *)model);
-    a = fn_80071470(model->unk_8, 0);
-    fn_80008BA8((void *)fn_80071470(car->tex[from]->unk_8, 0), (void *)a, car->unk_3A8);
-    fn_80071718(resource);
-    car->tex[toSlot] = car->tex[from];
-    car->tex[from] = NULL;
-    car->cv = to;
-}
-
 /* the part name of a seat entry, with its suffix */
-
-static inline void fn_1_818BC_name(s16 kind, char *name, s32 flag) {
-    strcpy(name, lbl_1_data_1F4FC[kind]);
-    if (flag == 1) {
-        fn_1_818BC_suffix(kind, name);
-    }
-}
 
 /* the slot numbers of the first bit and of the selected bit */
 
-static inline void fn_1_818BC_slots(u32 sel, u32 first, s16 *from, s16 *to) {
-    s16 b;
-
-    for (b = 0; b < 8; b++) {
-        u32 bit = (u8)(1 << b);
-        if (bit == first) {
-            *from = b;
-        }
-        if (bit == sel) {
-            *to = b;
-        }
-    }
-}
-
 /* moves a car's part from its first slot to the selected one */
 
-static inline void fn_1_818BC_place(Car *car, u32 sel, u32 first, s16 *from, s16 *to) {
-    fn_1_818BC_slots(sel, first, from, to);
-    fn_1_818BC_move(car, *from, *to);
-}
-
 void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
-    s16 from1;
     Entry818BC sorted[41];
     Entry818BC *list;
-    s16 to;
-    s16 to2;
-    s16 from2;
     Entry818BC work[41];
     s16 parts = 0;
     s16 racing;
     s16 i;
     s16 n;
-    s16 from;
-    s16 to3;
     s32 flag;
     char path[0x20];
     char name[0x20];
@@ -4546,7 +4188,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
             if (work[i].unk_C & 0x100000) {
                 flag = 1;
             }
-            fn_1_818BC_name(work[i].unk_2, name, flag);
+            fn_1_7F518(work[i].unk_2, name, flag);
             sprintf(path, (char *)(lbl_1_data_205F4), name);
             lbl_1_bss_6D83C[i].unk_324 = fn_1_12A32C(path);
         }
@@ -4575,7 +4217,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
     for (i = 0; i < racing; i++) {
         u8 sel = sorted[i].unk_8;
         if (sel != 0x10) {
-            fn_1_818BC_place(&lbl_1_bss_6D83C[i], sel, 0x10, &from, &to);
+            fn_1_81408(&lbl_1_bss_6D83C[i], 0x10, sel);
         }
     }
 
@@ -4585,7 +4227,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
             if (work[i].unk_C & 0x100000) {
                 flag = 1;
             }
-            fn_1_818BC_name(work[i].unk_2, name2, flag);
+            fn_1_7F518(work[i].unk_2, name2, flag);
             sprintf(path2, (char *)(lbl_1_data_20608), name2);
             lbl_1_bss_6D83C[i].unk_324 = fn_1_12A32C(path2);
         }
@@ -4614,16 +4256,15 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
     for (i = racing; i < count; i++) {
         u32 sel = sorted[i].unk_8;
         if (sel & 0xE) {
-            fn_1_818BC_place(&lbl_1_bss_6D83C[i], sel, 1, &from1, &to2);
+            fn_1_81408(&lbl_1_bss_6D83C[i], 1, sel);
         } else if (sel & 0xE0) {
-            fn_1_818BC_place(&lbl_1_bss_6D83C[i], sel, 0x10, &from2, &to3);
+            fn_1_81408(&lbl_1_bss_6D83C[i], 0x10, sel);
         }
     }
 }
 /* fzgx:end fn_1_818BC */
 
 /* fzgx:begin fn_1_82724 */
-/* VIEWS */
 
 // functions or living in its .data block), layouts recovered from every access in the module.
 
@@ -4725,18 +4366,11 @@ void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4
             continue;
         if (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 14 || lbl_1_bss_960 == 12) {
             if (lbl_1_bss_960 == 14) {
-                /* The selected car and the single-car fallback share setup. */
-                if (i == lbl_1_bss_525C.player.rank)
-                    goto setupEffects; /* fzgx-allow: S1 shared setup tail; retail keeps this exact branch chain */
-                if (lbl_1_bss_525C.player.rank < 3)
+                if (i != lbl_1_bss_525C.player.rank && (lbl_1_bss_525C.player.rank < 3 || count != 1))
                     continue;
-                if (count == 1)
-                    goto setupEffects; /* fzgx-allow: S1 single-car fallback joins the shared setup tail */
-                continue;
             } else if (lbl_1_bss_960 != 12 && i >= 4) {
                 continue;
             }
-setupEffects:
             fn_1_82C70((void *)arg1, i, (void *)objectBase, (void *)lbl_1_bss_6D828, driverCount);
         }
     }
@@ -4749,8 +4383,6 @@ setupEffects:
 /* fzgx:end fn_1_82724 */
 
 /* fzgx:begin fn_1_82C70 */
-/* VIEWS2 */
-/* VIEWS */
 /* the racer block (0x620 bytes); +0x474 is the controller port, -1 when none */
 
 /* the car object (0x440 bytes a machine) */
@@ -4984,7 +4616,7 @@ static u32 lbl_1_bss_6D97C = 0;
 // Registers the car callbacks and publishes the supplied car context.
 
 void fn_1_835E0(void *car_context, void *initial_state, void *callback_context) {
-    ((uintptr_t)fn_1_435C( (void *)initial_state));
+    fn_1_435C((void *)initial_state);
     lbl_1_bss_6D970 = (uintptr_t)callback_context;
     fn_1_43E8(1);
     fn_1_3F8C(lbl_1_data_20714, fn_1_850C4, car_context, 9);
@@ -5088,11 +4720,6 @@ void fn_1_83694(CarBody *car)
 /* fzgx:begin fn_1_83858 */
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
-/* VIEWS2 */
-/* fzgx-allow: S2 pool primer sink */
-
-
-#define lbl_1_bss_9F8 (*(struct fn_1_83858_lbl_1_bss_9F8 *)&lbl_1_bss_9F8)
 
 static inline void fn_1_83858_clear(CarBody *car) {
     car->unk_1FC = 0.0f;
@@ -5120,7 +4747,7 @@ void fn_1_83858(CarBody *car) {
         fn_1_83858_clear(car);
     } else if (car->unk_0 & 0x4000000) {
         enemy_ctrl_apply_ai_output(car);
-        if (lbl_1_bss_6D820 != 0 && ((lbl_1_bss_9F8.unk_1C >> 10) & 1)) {
+        if (lbl_1_bss_6D820 != 0 && ((lbl_1_bss_9F8[1].pressed.buttons >> 10) & 1)) {
             fn_1_8DAB4();
         }
     } else {
@@ -5128,7 +4755,7 @@ void fn_1_83858(CarBody *car) {
         if (port == -1) {
             fn_1_83858_clear(car);
         } else {
-            if (lbl_1_bss_6D820 != 0 && ((lbl_1_bss_9F8.unk_1C >> 10) & 1)) {
+            if (lbl_1_bss_6D820 != 0 && ((lbl_1_bss_9F8[1].pressed.buttons >> 10) & 1)) {
                 fn_1_8D894(car);
             }
             car->unk_1FC = lbl_1_bss_C70[port].steer;
@@ -5194,7 +4821,6 @@ void fn_1_83858(CarBody *car) {
     }
 }
 
-#undef lbl_1_bss_9F8
 /* fzgx:end fn_1_83858 */
 
 /* fzgx:begin fn_1_83CB0 */
@@ -5220,7 +4846,7 @@ s8 fn_1_83D28(Car *car, f32 scale)
     s8 level;
     CarModel *object;
     s8 mode;
-    u8 value;
+    s8 value;
     f32 camera_a;
     f32 camera_b;
     struct { f32 x, y, z; } vector;
@@ -5229,7 +4855,7 @@ s8 fn_1_83D28(Car *car, f32 scale)
     f32 distance;
     f32 threshold;
 
-    level = fn_1_84124(car, 1, 0, (void *)&value);
+    level = fn_1_84124(car, 1, 0, &value);
     if (car->unk_390 & 0x04000000) {
         object = *car->unk_3A0->unk_344[level]->unk_8;
     } else {
@@ -5328,7 +4954,9 @@ f32 fn_1_84038(Car *obj, s16 index, u8 use_table, f32 value) {
 /* fzgx:end fn_1_84038 */
 
 /* fzgx:begin fn_1_84124 */
-s8 fn_1_84124(Car *obj, s8 direction, s8 index, u8 *count) {
+s8 fn_1_84124(Car *obj, s8 direction, s8 index, s8 *count) {
+    s8 i;
+
     *count = 0;
 
     if (index == 5) {
@@ -5340,20 +4968,16 @@ s8 fn_1_84124(Car *obj, s8 direction, s8 index, u8 *count) {
     }
 
     if (direction == 1) {
-        while (index < 5) {
-            if (obj->lod_mask & (1 << index)) {
-                return index;
+        for (i = index; i < 5; i++, (*count)++) {
+            if (obj->lod_mask & (1 << i)) {
+                return i;
             }
-            index++;
-            (*count)++;
         }
     } else if (direction == -1) {
-        while (index > -1) {
-            if (obj->lod_mask & (1 << index)) {
-                return index;
+        for (i = index; i > -1; i--, (*count)++) {
+            if (obj->lod_mask & (1 << i)) {
+                return i;
             }
-            index--;
-            (*count)++;
         }
     }
 
@@ -5362,53 +4986,31 @@ s8 fn_1_84124(Car *obj, s8 direction, s8 index, u8 *count) {
 /* fzgx:end fn_1_84124 */
 
 /* fzgx:begin fn_1_8421C */
-static inline s8 clamp_selection(s8 value) {
-    return value < 0 ? 0 : value > 5 ? 5 : value;
-}
+s8 fn_1_8421C(Car *car, s8 level) {
+    s8 downCount;
+    s8 upCount;
+    s8 down;
+    s8 up;
 
-static inline s8 forward_selection(Car *arg0, s8 arg1, s8 *distance) {
-    s8 v0;
-    if (arg1 == 5) return arg1;
-    if (arg1 < 0 || arg1 > 5) return clamp_selection(arg1);
-    v0 = arg1;
-    while (v0 < 5) {
-        if (arg0->lod_mask & (1 << v0)) return v0;
-        v0++;
-        (*distance)++;
+    up = fn_1_84124(car, 1, level, &upCount);
+    down = fn_1_84124(car, -1, level, &downCount);
+    if (up == -1 && down == -1) {
+        return 3;
     }
-    return -1;
-}
-
-static inline s8 backward_selection(Car *arg0, s8 arg1, s8 *distance) {
-    if (arg1 == 5) return arg1;
-    if (arg1 < 0 || arg1 > 5) return clamp_selection(arg1);
-    while (arg1 > -1) {
-        if (arg0->lod_mask & (1 << arg1)) return arg1;
-        arg1--;
-        (*distance)++;
+    if (up == -1) {
+        level = down;
+    } else if (down == -1) {
+        level = up;
+    } else if (upCount > downCount) {
+        level = up;
+    } else if (upCount < downCount) {
+        level = down;
+    } else if (lbl_1_bss_6D9A0[car->index] == 1) {
+        level = up;
+    } else {
+        level = down;
     }
-    return -1;
-}
-
-static inline s8 select_result(Car *arg0, s8 v0, s8 v3, s8 v1, s8 v4) {
-    if (v0 == -1) return v3;
-    if (v3 == -1) return v0;
-    if (v1 > v4) return v0;
-    if (v1 < v4) return v3;
-    if (lbl_1_bss_6D9A0[arg0->index] == 1) return v0;
-    return v3;
-}
-
-s8 fn_1_8421C(Car *arg0, s8 arg1) {
-    s8 v0;
-    s8 v1 = 0;
-    s8 v3;
-    s8 v4;
-    v0 = forward_selection(arg0, arg1, &v1);
-    v4 = 0;
-    v3 = backward_selection(arg0, arg1, &v4);
-    if (v0 == -1 && v3 == -1) return 3;
-    return select_result(arg0, v0, v3, v1, v4);
+    return level;
 }
 /* fzgx:end fn_1_8421C */
 
@@ -5428,84 +5030,11 @@ f32 fn_1_843BC(Car *obj) {
 
 /* fzgx:begin fn_1_84408 */
 
-#define fn_1_84408 fn_1_84408_header_decl
-
-#undef fn_1_84408
-
-static inline s8 fn_1_84408_findUp(Car *car, s8 start, s8 *result)
-{
-    s8 count;
-
-    count = 0;
-    if (start == 5) {
-        *result = start;
-    } else if (start < 0 || start > 5) {
-        *result = start < 0 ? 0 : (start > 5 ? 5 : start);
-    } else {
-        for (*result = start; *result < 5; (*result)++, count++) {
-            if (car->lod_mask & (1 << *result)) {
-                return count;
-            }
-        }
-        *result = -1;
-    }
-    return count;
-}
-
-static inline s8 fn_1_84408_findDown(Car *car, s8 start, s8 *count)
-{
-    s8 i;
-
-    *count = 0;
-    if (start == 5) {
-        return start;
-    }
-    if (start < 0 || start > 5) {
-        return start < 0 ? 0 : (start > 5 ? 5 : start);
-    }
-    for (i = start; i > -1; i--, (*count)++) {
-        if (car->lod_mask & (1 << i)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-s8 fn_1_84408(Car *car)
-{
-    s8 cur;
-    s8 upCount;
-    s8 down;
-    s8 up;
-    s8 downCount;
-
+s8 fn_1_84408(Car *car) {
     if (car->body == NULL) {
-        cur = 3;
-        fn_1_84408_findUp(car, cur, &up);
-        fn_1_84408_findDown(car, cur, &downCount);
+        fn_1_8421C(car, 3);
     }
-    cur = fn_1_83D28(car, 0.5f);
-    upCount = fn_1_84408_findUp(car, cur, &up);
-    down = fn_1_84408_findDown(car, cur, &downCount);
-    if (up == -1 && down == -1) {
-        return 3;
-    }
-    if (up == -1) {
-        return down;
-    }
-    if (down == -1) {
-        return up;
-    }
-    if (upCount > downCount) {
-        return up;
-    }
-    if (upCount < downCount) {
-        return down;
-    }
-    if (lbl_1_bss_6D9A0[car->index] == 1) {
-        return up;
-    }
-    return down;
+    return fn_1_8421C(car, fn_1_83D28(car, 0.5f));
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end fn_1_84408 */
@@ -5662,72 +5191,16 @@ static char *const lbl_1_rodata_3B30[14] = {
     lbl_1_data_20790, lbl_1_data_207A0,
 };
 
-/* .rodata 3B68 / 3B6C: the two black tints fn_1_84860 copies before its fn_1_5631C calls */
-static const GXColor burner_tint_clear = {0, 0, 0, 0};
-static const GXColor burner_tint_reset = {0, 0, 0, 0};
 
-static f64 clamp_01(f32 x) {
+static inline f64 clamp_01(f32 x) {
     if (x < 0.0) {
         return 0.0;
     }
     return x > 1.0 ? 1.0 : x;
 }
-/* VIEWS2 */
-/* VIEWS */
 /* The TU's .bss objects starting at lbl_1_bss_6D820, addressed off one section base. */
 
 /* Nearest set bit of car->lod_mask above (2..4) and at/below (2..0) slot 2. */
-
-static inline s8 burner_scan_up(Car *car, s8 *count) {
-    s8 i;
-
-    *count = 0;
-    for (i = 2; i < 5; i++, (*count)++) {
-        if (car->lod_mask & (1 << i)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline s8 burner_scan_down(Car *car, s8 *count) {
-    s8 i;
-
-    *count = 0;
-    for (i = 2; i > -1; i--, (*count)++) {
-        if (car->lod_mask & (1 << i)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline s8 burner_pick_slot(Car *car) {
-    s8 nlo;
-    s8 nhi;
-    s8 hi = burner_scan_up(car, &nhi);
-    s8 lo = burner_scan_down(car, &nlo);
-
-    if (hi == -1 && lo == -1) {
-        return 3;
-    }
-    if (hi == -1) {
-        return lo;
-    }
-    if (lo == -1) {
-        return hi;
-    }
-    if (nhi > nlo) {
-        return hi;
-    }
-    if (nhi < nlo) {
-        return lo;
-    }
-    if (lbl_1_bss_6D9A0[car->index] == 1) {
-        return hi;
-    }
-    return lo;
-}
 
 void fn_1_84860(Car *car) {
     GXColor color;
@@ -5824,7 +5297,7 @@ void fn_1_84860(Car *car) {
             fn_1_151BDC(model == -1 ? NULL : &fn_1_36AD0()[model]);
             fn_1_86E08(car->body);
             if (car->unk_390 & 0x40000) {
-                GXColor c1 = burner_tint_clear;
+                GXColor c1 = {0, 0, 0, 0};
                 fn_1_5631C(&c1);
             }
             if (car->unk_390 & 0x200000) {
@@ -5832,12 +5305,12 @@ void fn_1_84860(Car *car) {
                 fn_1_55210(((BurnerList *)lbl_1_bss_6D85C.unk_0)->items[fn_1_847A8(car->kind, ((BurnerList *)lbl_1_bss_6D85C.unk_0)->count) * 2]);
             } else {
                 if (prog_is_disabled(body->index)) {
-                    idx = burner_pick_slot(car);
+                    idx = fn_1_8421C(car, 2);
                 }
                 fn_1_870BC((void *)car, idx, (intptr_t)car, 1, car->cv, scale);
             }
             {
-                GXColor c2 = burner_tint_reset;
+                GXColor c2 = {0, 0, 0, 0};
                 fn_1_5631C(&c2);
             }
             fn_1_566EC(0, 0);
@@ -6021,40 +5494,21 @@ void fn_1_854D4(void) {
 
 /* fzgx:begin fn_1_85688 */
 void fn_1_85688(void) {
-    Fn80294Item *q;
-    s8 j;
     s16 i;
-    u8 *cars;
     uintptr_t t_2;
-    s32 cnt;
     uintptr_t t;
 
     shadowmap_free((void *)lbl_1_bss_6D844, lbl_1_bss_6D84A);
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6D844, lbl_1_data_1FFF0, 0xdfa);
 
-    i = 0;
-    goto loop1_test; /* Keep the verified branch to loop1_test. */
-loop1_body:
-    if ((*((lbl_1_bss_6D83C) + i)).unk_324 != -1) {
-        fn_1_12A734((*((lbl_1_bss_6D83C) + i)).unk_324);
-        (*((lbl_1_bss_6D83C) + i)).unk_324 = -1;
+    for (i = 0; i < lbl_1_bss_6D84A; i++) {
+        if (lbl_1_bss_6D83C[i].unk_324 != -1) {
+            fn_1_12A734(lbl_1_bss_6D83C[i].unk_324);
+            lbl_1_bss_6D83C[i].unk_324 = -1;
+        }
     }
-    i++;
-loop1_test:
-    cnt = (s8)lbl_1_bss_6D84A;
-    if (i < cnt) goto loop1_body; /* Keep the verified branch to loop1_body. */
+    fn_1_7F954(lbl_1_bss_6D83C, lbl_1_bss_6D84A);
 
-    cars = (u8 *)lbl_1_bss_6D83C;
-    for (j = 0; j < cnt; j++) {
-        fn_1_7F658((void *)(cars + j * 0x440));
-    }
-    fn_1_46B4(__OSCurrHeap, cars, lbl_1_data_1FFF0, 0x2b3);
-
-    t = (uintptr_t)lbl_1_bss_6D82C;
-    if (t) {
-        fn_80071718((void *)t);
-        lbl_1_bss_6D82C = 0;
-    }
     t = (uintptr_t)lbl_1_bss_6D840;
     if (t) {
         fn_1_46B4(__OSCurrHeap, (void *)t, lbl_1_data_1FFF0, 0xdff);
@@ -6062,13 +5516,12 @@ loop1_test:
     }
     lbl_1_bss_6D848 = 0;
     fn_1_591A0(1);
-    q = &lbl_1_bss_6D85C;
     lbl_1_bss_6D844 = 0;
     lbl_1_bss_6D83C = 0;
-    if (q->unk_4) {
-        fn_80071718((void *)q->unk_4);
+    if (lbl_1_bss_6D85C.unk_4) {
+        fn_80071718((void *)lbl_1_bss_6D85C.unk_4);
         fn_800711A8((void *)lbl_1_bss_6D85C.unk_0);
-        q->unk_4 = 0;
+        lbl_1_bss_6D85C.unk_4 = 0;
         lbl_1_bss_6D85C.unk_0 = 0;
     }
     if (lbl_1_bss_6D858 != 0) {
@@ -6361,14 +5814,8 @@ void *fn_1_86254(int index) {
 /* fzgx:end fn_1_86254 */
 
 /* fzgx:begin fn_1_8627C */
-uintptr_t fn_1_8627C(s32 index) {
-    CarBody *cars;
-
-    cars = lbl_1_bss_6D838;
-    if (cars != 0) {
-        return (uintptr_t)cars[index].unk_49C;
-    }
-    return 0;
+CarProgress *fn_1_8627C(s32 index) {
+    return (lbl_1_bss_6D838 != NULL) ? lbl_1_bss_6D838[index].unk_49C : NULL;
 }
 /* fzgx:end fn_1_8627C */
 
@@ -6639,7 +6086,7 @@ Car *fn_1_86854(int id) {
 /* fzgx:end fn_1_86854 */
 
 /* fzgx:begin fn_1_868C0 */
-void *fn_1_868C0(s8 index) {
+Car *fn_1_868C0(s8 index) {
     if (index < lbl_1_bss_6D84A) {
         if (lbl_1_bss_6D83C != 0) {
             return &lbl_1_bss_6D83C[index];
@@ -6743,7 +6190,7 @@ f32 fn_1_86A2C(CarBody *car) {
                 } else {
                     entry = NULL;
                 }
-                obj = (Fn1_86A2CObj *)entry->unk_394;
+                obj = (Fn1_86A2CObj *)entry->unk_394[0];
                 if (obj == NULL) {
                     fn_1_681C(car->unk_475, (void *)((u32 *)target));
                     dx = target[0] - car->pos.x;
@@ -8271,8 +7718,8 @@ static s32 fn_1_8A1B4_clear(CarBody *car, s32 *cp, s32 count) {
 
 /* exponent all ones (inf or NaN); the negated != keeps a value-context result in its own register (retail r20) */
 
-static inline s32 fn_1_892FC_nonfinite(f32 x) {
-    return !((*(s32 *)&x & 0x7F800000) != 0x7F800000);
+static inline s32 is_finite(f32 x) {
+    return (*(s32 *)&x & 0x7F800000) != 0x7F800000;
 }
 
 void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
@@ -8529,14 +7976,15 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
                     psvec_sub(&v[q[2]], &v[q[3]], &e2);
                     mathutil_vec_cross_prod(&nrm, &e2, &nrm);
                     len = lbl_8006D668(&nrm);
-                    if (!fn_1_892FC_nonfinite(len)) {
+                    if (is_finite(len)) {
                         u.x = lbl_801A6D00->mtxA[0][2];
                         u.y = lbl_801A6D00->mtxA[1][2];
                         u.z = lbl_801A6D00->mtxA[2][2];
                         mathutil_vec_cross_prod(&nrm, &u, &w);
-                        bad = fn_1_892FC_nonfinite(lbl_8006D668(&w));
+                        bad = !is_finite(lbl_8006D668(&w));
                         mathutil_vec_cross_prod(&w, &nrm, &u);
-                        if (!(bad | fn_1_892FC_nonfinite(lbl_8006D668(&u)))) {
+                        bad |= !is_finite(lbl_8006D668(&u));
+                        if (!bad) {
                             m = lbl_801A6D00->mtxA[0];
                             m[0] = w.x;
                             m[1] = nrm.x;
@@ -8635,29 +8083,6 @@ void fn_1_8A190(void *arg0, void *arg1) {
 
 /* exponent all ones (inf or NaN) */
 
-static inline s32 fn_1_8A1B4_nonfinite(f32 x) {
-    return (*(s32 *)&x & 0x7F800000) == 0x7F800000;
-}
-
-static inline f32 fn_1_8A1B4_dist2(Vec3 *a, Vec3 *b) {
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 t;
-
-    dx = a->x;
-    dx -= b->x;
-    dy = a->y;
-    dy -= b->y;
-    dz = a->z;
-    t = b->z;
-    dz -= t;
-    t = dx * dx;
-    t += dy * dy;
-    t += dz * dz;
-    return t;
-}
-
 static inline s32 fn_1_8A1B4_changed(CarProgress *p) {
     s32 changed;
 
@@ -8738,22 +8163,14 @@ static inline void fn_1_8A1B4_add(CarTime *dst, CarTime *a, CarTime *b) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: the pragma and the unread `d = 0.0f` of the first distance below.
- * Without them two instructions of that distance swap (the load of pt.z and the y subtraction); the registers are right.
- * Measured cause: MWCC schedules a block a second time, after register colouring, only if an instruction of the block
- * was deleted or inserted since the first schedule. Retail's order is the second schedule's (in the first, both pt.y and
- * pt.z are loaded before the y subtraction, which is why they have different registers). The unread load of 0.0f is
- * such an instruction: it survives to the back end only with the pragma and is deleted at colouring. Which statement
- * of the original left a deleted instruction in this block is not known; the block of the second loop gives the same
- * code scheduled once or twice, so it says nothing. See docs/MWCC_IDIOMS.md, "A block is scheduled twice only if".
- * Also measured without effect (2 rows, or worse): the distance as an f64 local, with the compare written the other way
- * round, `d` declared at function scope, a pointer local for &car->pos, a register local, and the compare folded.
- * Round 4 (all 2 rows, or worse; the only block that matters has no narrow store, so a narrowing conversion cannot be
- * the deleted instruction): `r`, `i` or `best` as s16/u8; `bestDist` or the compare operand as f64 (no `frsp` appears);
- * the C helper fn_1_8A1B4_dist2 instead of the asm kernel (same 2 rows); a jump-to-join form of the if/else, the
- * other arm order (22 rows), a `while` for the `for`, nested ifs for the `||` (467); a local copy of `r` or of pt;
- * the stores and the distance in another statement order (10 to 30 rows; the current order is the closest). */
-#pragma opt_dead_assignments off
+/* distance (squared) to the point fn_1_210A8 reports; the point is optional there */
+
+static inline f32 fn_1_8A1B4_point_dist_sq(Vec3 *pos, Vec3 *out_pos) {
+    if (!out_pos) {
+        return 0.0f;
+    }
+    return mathutil_vec_distance_sq(pos, out_pos);
+}
 
 void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
     f32 w;
@@ -8848,7 +8265,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 sb = lbl_1_bss_3BE0->segments[p->unk_D8[0]].checkpoints;
                 a = sa->track_start + (f32)(p->unk_C8[0] * (sa->track_end - sa->track_start));
                 b = sb->track_start + (f32)(p->unk_E8[0] * (sb->track_end - sb->track_start));
-                diff = b - a - lbl_8006D0B4(fn_1_8A1B4_dist2(&p->unk_AC, &car->pos));
+                diff = b - a - lbl_8006D0B4(mathutil_vec_distance_sq(&p->unk_AC, &car->pos));
                 if (fn_1_7B054() == 3) {
                     if (diff > 1500.0f) {
                         warp = 1;
@@ -8900,9 +8317,8 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 p->unk_90[i] = r;
                 p->unk_94[i] = frac;
                 {
-                    f32 d = 0.0f;
+                    f32 d = fn_1_8A1B4_point_dist_sq(&car->pos, &pt);
 
-                    d = mathutil_vec_distance_sq(&car->pos, &pt);
                     if (best <= 0 || bestDist >= d) {
                         best = i;
                         bestDist = d;
@@ -8929,7 +8345,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                 p->unk_B8[i] = r;
                 p->unk_C8[i] = frac2;
                 {
-                    f32 d = mathutil_vec_distance_sq(&car->pos, &pt2);
+                    f32 d = fn_1_8A1B4_point_dist_sq(&car->pos, &pt2);
 
                     if (best <= 0 || bestDist2 >= d) {
                         best = i;
@@ -9100,7 +8516,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
                     fa = PPC_FABS(za);
                     fb = PPC_FABS(zb);
                     t = fb / (fa + fb);
-                    if (fn_1_8A1B4_nonfinite(t)) {
+                    if (!is_finite(t)) {
                         t = 0.0f;
                     } else if (t < 0.0f) {
                         t = 0.0f;
@@ -9180,7 +8596,6 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
     }
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_8A1B4 */
 
 /* fzgx:begin fn_1_8B880 */
@@ -9235,10 +8650,6 @@ static f64 sign_of(f32 x) {
 
 /* mathutilData: matrix A in the locked cache (LC_BASE, mathutil_lc.h) */
 
-
-static inline CarProgress *fn_1_8B9B8_progress(s32 seat) {
-    return (lbl_1_bss_6D838 != NULL) ? lbl_1_bss_6D838[seat].unk_49C : NULL;
-}
 
 static inline void fn_1_8B9B8_ports(CarBody *racers) {
     s32 i;
@@ -9477,10 +8888,10 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
             u32 j;
             u32 pair;
 
-            lap = fn_1_8B9B8_progress(0)->unk_FC;
+            lap = fn_1_8627C(0)->unk_FC;
             wrap = 0.5 * lap;
             for (i = 0; i < lbl_1_bss_6D84A; i++) {
-                CarProgress *a = fn_1_8B9B8_progress(i);
+                CarProgress *a = fn_1_8627C(i);
                 f32 dist0;
                 f32 lat0;
                 dist0 = a->unk_100;
@@ -9489,7 +8900,7 @@ void fn_1_8B9B8(struct Race8B9B8 *race) {
                 j = i + 1;
                 pair += j;
                 for (; j < lbl_1_bss_6D84A; j++, pair++) {
-                    CarProgress *b = fn_1_8B9B8_progress(j);
+                    CarProgress *b = fn_1_8627C(j);
                     f32 d = b->unk_100 - dist0;
                     if (d > wrap) {
                         d -= lap;
@@ -10232,17 +9643,11 @@ void fn_1_8CED0(RenderView *view, u16 arg1, u16 arg2) {
 /* fzgx:end fn_1_8CED0 */
 
 /* fzgx:begin fn_1_8D0A4 */
-static inline u32 abs_value(u32 value) {
-    u32 sign = value >> 31;
-    u32 low = value & 1;
-    return (low ^ sign) - sign;
-}
-
 void fn_1_8D0A4(RenderView *view) {
     if (view->copy_width == 0 && view->copy_height == 0) {
         view->image = NULL;
     } else {
-        if (abs_value(view->copy_width) != 0 || abs_value(view->copy_height) != 0) {
+        if (view->copy_width % 2 != 0 || view->copy_height % 2 != 0) {
             view->copy_width = 0x280;
             view->copy_height = 0x1e0;
         }
@@ -10559,30 +9964,6 @@ void fn_1_8DBA4(u8 value) {
 /* fzgx:end fn_1_8DBA4 */
 
 /* fzgx:begin fn_1_8DBB0 */
-static inline Car *get_car(s8 index) {
-    if (index < lbl_1_bss_6D84A && lbl_1_bss_6D83C != NULL) {
-        return &lbl_1_bss_6D83C[index];
-    }
-    return NULL;
-}
-
-static inline s8 next_lod(Car *car, s8 lod) {
-    s8 i = lod;
-
-    if (i == 5) {
-        return i;
-    }
-    if (lod < 0 || i > 5) {
-        return (lod < 0) ? 0 : ((lod > 5) ? 5 : lod);
-    }
-    for (; i < 5; i++) {
-        if (car->lod_mask & (1 << i)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 void fn_1_8DBB0(void) {
     s16 *row;
     RaceState setup;
@@ -10590,6 +9971,7 @@ void fn_1_8DBB0(void) {
     Car *car;
     s32 lod;
     s8 got;
+    s8 count;
     s16 level;
 
     fn_1_3EF14(&setup);
@@ -10598,12 +9980,12 @@ void fn_1_8DBB0(void) {
     row = (s16 *)lbl_1_bss_6E82C[0];
     for (i = 0; i < setup.unk_9; i++) {
         for (lod = 0; lod < 5; lod++) {
-            car = get_car(i);
+            car = fn_1_868C0(i);
             lbl_8006DCA4();
             lbl_8006DD7C();
             lbl_8006E0B4(0.0f, 0.0f, -10.0f);
             lbl_8006DB74(car->body->mtx);
-            got = next_lod(car, lod);
+            got = fn_1_84124(car, 1, lod, &count);
             if (got == -1) {
                 break;
             }
@@ -10626,13 +10008,6 @@ void fn_1_8DBB0(void) {
 /* fzgx:end fn_1_8DBB0 */
 
 /* fzgx:begin SetAllCarLOD */
-static inline Car *get_car_8DD54(s32 index) {
-if ((s8)index < lbl_1_bss_6D84A && lbl_1_bss_6D83C != NULL) {
-return &lbl_1_bss_6D83C[(s8)index];
-}
-return NULL;
-}
-
 void SetAllCarLOD(void) {
 s32 i;
 u32 limit;
@@ -10670,7 +10045,7 @@ lbl_1_data_1FFE0 = 8.0f;
 lbl_1_data_1FFE0 = 5.0f;
 }
 for (i = 0; i < info.unk_9; i++) {
-car = get_car_8DD54(i);
+car = fn_1_868C0(i);
 car->lod = fn_1_84408((void *)car);
 state = car->lod;
 if (state != 5 && lbl_1_bss_6D838[i].unk_50D >= 0xf0) {
@@ -10682,7 +10057,7 @@ total += lbl_1_bss_6E82C[i][state];
 }
 if (total > limit || lbl_1_bss_6D854) {
 for (i = 0; i < info.unk_9; i++) {
-car = get_car_8DD54(i);
+car = fn_1_868C0(i);
 if (lbl_1_bss_6D980[i]) {
 total -= lbl_1_bss_6E82C[i][car->lod];
 car->lod = 5;
@@ -10690,14 +10065,14 @@ car->lod = 5;
 }
 if (total > limit) {
 for (i = 0; i < info.unk_9; i++) {
-car = get_car_8DD54(i);
+car = fn_1_868C0(i);
 if (car->lod > 0 && car->lod < 3) {
 fn_1_8E084((void *)car, (void *)&total, i);
 }
 }
 if (total > limit) {
 for (i = 0; i < info.unk_9; i++) {
-car = get_car_8DD54(i);
+car = fn_1_868C0(i);
 if (car->lod == 0) {
 fn_1_8E084((void *)car, (void *)&total, i);
 }
@@ -10709,34 +10084,12 @@ fn_1_8E084((void *)car, (void *)&total, i);
 /* fzgx:end SetAllCarLOD */
 
 /* fzgx:begin fn_1_8E084 */
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
-// Slot to move to from `n` (the slot after the current one): 5 stays 5, out of
-
-// range clamps, otherwise the first usable slot at or after n, -1 when none.
-
-static inline s8 advance_slot(Car *car, s32 n) {
-    s8 next;
-
-    if ((s8)n == 5) {
-        return n;
-    }
-    if ((s8)n < 0 || (s8)n > 5) {
-        return CLAMP((s8)n, 0, 5);
-    }
-    for (next = n; next < 5; next++) {
-        if (car->lod_mask & (1 << next)) {
-            return next;
-        }
-    }
-    return -1;
-}
-
 void fn_1_8E084(Car *car, s32 *value, s32 row) {
     s8 cur = car->lod;
     s32 slot;
+    s8 count;
 
-    car->lod = advance_slot(car, cur + 1);
+    car->lod = fn_1_84124(car, 1, cur + 1, &count);
 
     slot = car->lod;
     if (slot == -1) {

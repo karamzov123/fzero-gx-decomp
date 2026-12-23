@@ -116,9 +116,15 @@ dol/adx/adx_inis.c:
 	.data       start:0x8012B6E8 end:0x8012B6F0 align:4
 	.bss        start:0x80178CA8 end:0x801798C0 align:8
 
-dol/trk/UDP_Stubs.c:
-	.text       start:0x8008D7B0 end:0x8008DDD0 align:4
+dol/trk/target_options.c:
+	.text       start:0x8008D7B0 end:0x8008D7CC align:4
 	.bss        start:0x801A5650 end:0x801A5658 align:8
+
+dol/trk/mslsupp.c:
+	.text       start:0x8008D7CC end:0x8008DD88 align:4
+
+dol/trk/UDP_Stubs.c:
+	.text       start:0x8008DD88 end:0x8008DDD0 align:4
 
 dol/trk/ddh/main.c:
 	.text       start:0x8008DDD0 end:0x8008E114 align:4

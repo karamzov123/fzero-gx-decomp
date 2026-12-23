@@ -22,7 +22,7 @@ extern Obj_1_data_1DFA4 lbl_1_data_1DFA4;
 // lbl_1_data_1D960: .data size 0x58, 9 refs from screen_effect.c
 typedef struct {
     u8 pad_0[0x4];
-    u32 unk_4;  // 1 loads, 0 stores
+    u32 unk_4;  // 2 loads, 2 stores
     u8 pad_8[0x50];
 } Obj_1_data_1D960;
 extern Obj_1_data_1D960 lbl_1_data_1D960;
@@ -70,7 +70,7 @@ extern Obj_1_data_1D9B8 lbl_1_data_1D9B8;
 
 // lbl_1_bss_6D14C: .bss size 0x5C, 5 refs from screen_effect.c
 typedef struct {
-    u8 unk_0;  // 2 loads, 3 stores
+    u8 unk_0;  // 1 loads, 0 stores
     u8 pad_1[0x5B];
 } Obj_1_bss_6D14C;
 extern Obj_1_bss_6D14C lbl_1_bss_6D14C;
@@ -116,7 +116,7 @@ extern u8 jumptable_1_data_1DBC0[0x94];
 
 // lbl_1_data_1DFB0: .data size 0x508, 1 refs from screen_effect.c (own data block)
 typedef struct {
-    f32 unk_0;  // 1 loads, 0 stores
+    f32 unk_0;  // 2 loads, 1 stores
     u8 pad_4[0x504];
 } Obj_1_data_1DFB0;
 extern Obj_1_data_1DFB0 lbl_1_data_1DFB0;

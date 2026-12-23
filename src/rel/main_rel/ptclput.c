@@ -74,11 +74,11 @@ struct fn_1_9F9A4_Blk {
     u32 w5;
 };
 
-s32 ptclput_add_entry(const void *entry) {
+s32 ptclput_add_entry(void *entry) {
     if (lbl_1_bss_6EA96 == 256) {
         return 0;
     }
-    *(struct fn_1_9F9A4_Blk *)(lbl_1_bss_6EA90 + lbl_1_bss_6EA96 * 24) = *(const struct fn_1_9F9A4_Blk *)entry;
+    *(struct fn_1_9F9A4_Blk *)(lbl_1_bss_6EA90 + lbl_1_bss_6EA96 * 24) = *(struct fn_1_9F9A4_Blk *)entry;
     lbl_1_bss_6EA96++;
     return 1;
 }

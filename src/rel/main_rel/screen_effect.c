@@ -1981,15 +1981,6 @@ void fn_1_77B80(Sig_GXInitTexObjLOD_GXTexObj *obj) {
                     Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
 
-static inline BOOL fn_1_77C5C_in_unit(f32 v) {
-    if (v > 1.0f) {
-        return FALSE;
-    }
-    if (v < 0.0f) {
-        return FALSE;
-    }
-    return TRUE;
-}
 void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size) {
     f32 s[4];
     f32 t[4];
@@ -2025,7 +2016,7 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
     t[2] = t[3] = ((s32)((rect->unk_2 * fn_1_A5DB0()) / 480.0f) + (s32)((rect->unk_6 * fn_1_A5DB0()) / 480.0f) - size->unk_2) / (f32)size->unk_6;
 
     for (i = 0; i < 4; i++) {
-        if (!fn_1_77C5C_in_unit(s[i]) || !fn_1_77C5C_in_unit(t[i])) {
+        if (!fn_1_75D84_in_unit(s[i]) || !fn_1_75D84_in_unit(t[i])) {
             OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(3108), (const char *)lbl_1_data_1DB9C);
         }
     }

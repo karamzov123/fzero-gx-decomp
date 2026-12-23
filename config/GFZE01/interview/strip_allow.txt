@@ -1,5 +1,5 @@
 # Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
-# Layout stubs of interview.c (marked compiler-diff devices): their code is stripped, their literals
+# Layout stubs of interview.c (lost-code stand-ins, docs/LOST_CODE.md): their code is stripped, their literals
 # fix the retail .rodata order. The other names are real static helpers whose every call is inlined.
 interview_layout_rodata_200  # interview.c, literals at .rodata 0x200
 fn_17_2938_reset             # interview.c, real helper: inlined in fn_17_2938

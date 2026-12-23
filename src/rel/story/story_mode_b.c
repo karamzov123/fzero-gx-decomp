@@ -366,13 +366,6 @@ void Scenario_Disp(void) {
 }
 #endif
 
-static inline s32 storyButtonEither(u16 buttons) {
-    switch (PAD_BIT(buttons, 8) | PAD_BIT(buttons, 9)) {
-    default: return 1;
-    case 0: return 0;
-    }
-}
-
 static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     f32 x = a->x;
     f32 y = a->y;
@@ -597,11 +590,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
     case 14:
         switch (trigger->unk_4) {
         case 0: {
-            u16 *p = &lbl_1_bss_9F8[0].pressed.buttons;
-            u16 buttons;
-            p += lbl_7_bss_1995 * (sizeof(lbl_1_bss_9F8[0]) / sizeof(u16));
-            buttons = *p;
-            v1 = storyButtonEither(buttons);
+            v1 = (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 8) | PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 9)) ? 1 : 0;
             break;
         }
         case 1: {

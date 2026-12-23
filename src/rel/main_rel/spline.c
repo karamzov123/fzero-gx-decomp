@@ -15,7 +15,7 @@ void spline_quat_squad_tangent(f32 *out, f32 *arg1, f32 *in, f32 *arg3);
 void spline_quat_log(f32 *out, f32 *in);
 void spline_quat_exp(f32 *out, f32 *in);
 void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t);
-void spline_quat_nlerp(void *dst_p, const void *a_p, const void *b_p, f32 t);
+void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t);
 
 f32 spline_eval(s32 count, f32 *x, f32 *z, f32 *y, f32 value) {
     s32 lo;
@@ -131,18 +131,10 @@ void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *tab
     u8 work2[16];
     u8 work1[16];
     u8 work0[16];
-    /* WARNING: compiler-diff device, not original code: f64 argument carrier; with the expression as the argument the
-     * entry block has `li r8, 0` before `mr r3, r5` (2 lines). Measured cause: narrowing the f64 gives an frsp of a value
-     * that is already single; MWCC's constant propagation turns it into a copy, and any such change makes the optimizer
-     * run copy propagation once more. Only that extra pass forwards `count` from r4 before the first schedule. A (f64)
-     * cast on the argument does the same. Which statement of the original caused the extra pass is not known. See
-     * docs/MWCC_IDIOMS.md, "One more copy propagation". Also without effect (2 rows or worse): an f32 local, reading the
-     * samples through the unused `offset`, a signed index, a second loop variable copied into `index`.
-     * Measured 2026-12-15: f64 `ratio` 25 rows, f64 `lower`/`upper`/`value` 27-29 rows (they change the arithmetic to
-     * double); `ratio = (f64)(...)` into the f32 local closes it like the carrier does (another redundant widening,
-     * not more natural); a typed 16-byte table (`table[index + 1]`, `p[1]`) changes the register allocation (82-91
-     * rows). */
-    f64 lab_t3;
+    /* WARNING: compiler-diff device, not original code: f64 argument carrier. The honest form passes the expression
+     * itself and is 2 rows off (`li r8, 0` before `mr r3, r5`). The redundant narrowing only triggers one more copy
+     * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation". */
+    f64 weight;
 
     index = 0;
     while (index < count) {
@@ -172,8 +164,8 @@ void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *tab
                    (f32 *)((u8 *)table + (index << 4) + 16));
         spline_quat_slerp((f32 *)work1, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16), ratio);
         spline_quat_slerp((f32 *)work0, (f32 *)work3, (f32 *)work2, ratio);
-        lab_t3 = (2.0f * ratio) * (1.0f - ratio);
-        spline_quat_slerp(arg0, (f32 *)work1, (f32 *)work0, lab_t3);
+        weight = (2.0f * ratio) * (1.0f - ratio);
+        spline_quat_slerp(arg0, (f32 *)work1, (f32 *)work0, weight);
     }
 }
 
@@ -269,10 +261,10 @@ typedef struct Vec4 {
     f32 w;
 } Vec4;
 
-void spline_quat_nlerp(void *dst_p, const void *a_p, const void *b_p, f32 t) {
+void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t) {
     Vec4 *dst = (Vec4 *)dst_p;
-    const Vec4 *a = (const Vec4 *)a_p;
-    const Vec4 *b = (const Vec4 *)b_p;
+    Vec4 *a = (Vec4 *)a_p;
+    Vec4 *b = (Vec4 *)b_p;
     f32 delta;
     f32 product;
     f32 start;

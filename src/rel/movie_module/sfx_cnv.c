@@ -1,6 +1,5 @@
 #include "sofdec/sfx.h"
 #include "types.h"
-
 typedef struct Sig_fn_12_748_MovieModule {
     u8 pad_00[0x4];
     s32 mode;           /* 0x04 */
@@ -225,14 +224,14 @@ extern void CFTFX_NoopF();
 extern void CFTFX_NoopE();
 extern void CFTFX_NoopC();
 extern u32 SFX_GetCcirFx(void);
-extern u32 CFTFX_Ycc420ToArgb8888Tbl(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table);
-extern void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Output *destination);
+extern u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table);
+extern void CFTFX_Ycc420ToArgb8888(CFTYcc420Planar *source, CFTArgb8888Output *destination);
 extern void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 height);
 extern void sfxcnv_CnvNormalYcc420ToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 extern void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output);
 extern void sfxcnv_CnvToArgb8888Legacy(MovieState *state, MovieData *data, int arg);
 extern void CFTFX_NoopD();
-extern void fn_12_2F04();
+extern void fn_12_2F04(MovieState *state, MovieData *data, int arg);
 
 /* Dead-stripped CRI Sofdec SFX library functions whose literals remain in retail .rodata 0x60..0x194 */
 void SFX_CnvFrmRgb888(void) {
@@ -727,11 +726,7 @@ void sfxcnv_CnvFrmYUV422Field(uintptr_t arg0, struct fn_12_13D0_Arg1 *arg1, uint
     sfxcnv_CnvFrmYUV422( (void *)(uintptr_t)(arg0), (void *)arg1, (void *)(uintptr_t)((arg2 + (loc_C[0] << 1))));
 }
 
-/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
- * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
- * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
- * under this flag). In this file: 8 stmw functions (5-7 registers) and 5 four-or-fewer register functions with stw.
- * So the CRI Sofdec objects were built with lmw/stmw on. */
+/* Built with -use_lmw_stmw on, like every CRI unit of movie_module: retail saves 5 or more GPRs with stmw/lmw only. */
 
 /* --- rel/movie_module/sfxcnv_CnvFrmYUV422Dispatch.c --- */
 struct Sig_fn_12_13D0_fn_12_13D0_Arg1 {
@@ -1156,115 +1151,6 @@ case 257:
     }
 }
 
-// 0x00001F84..0x000023CC
-
-
-
-
-
-
-void sfxcnv_CnvNormalYcc420ToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
-{
-    s32 guard;
-    CFTYcc420Planar second_source;
-    CFTArgb8888Output second_destination;
-    CFTArgb8888Output destination;
-    CFTYcc420Planar source;
-    s32 flag;
-    s32 half;
-    s32 quarter;
-
-    source.y = frame->y.pixels;
-    source.cb = frame->cb.pixels;
-    source.cr = frame->cr.pixels;
-    source.y_stride = frame->y.width;
-    source.cb_stride = frame->cb.width;
-    source.cr_stride = frame->cr.width;
-
-    destination.plane.pixels = output;
-    destination.plane.width = frame->field_44;
-
-    switch (handle->composition_mode) {
-    case 0x11:
-    case 0x31:
-    case 0x41:
-    case 0xF1:
-    case 0x1001:
-        flag = 0;
-        break;
-    case 0x21:
-    case 0x101:
-        flag = 1;
-        break;
-    default:
-        SFX_ReportError(0, 0, "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.");
-        flag = 0;
-        break;
-    }
-
-    if (flag == 1) {
-        destination.plane.height = frame->field_48 / 2;
-    }
-    else {
-        destination.plane.height = frame->field_48;
-    }
-
-    if (handle->output_pitch == 0) {
-        destination.plane.pitch = frame->y.width * 4;
-    }
-    else {
-        destination.plane.pitch = handle->output_pitch;
-    }
-
-    guard = 0;
-    (void) guard;  /* fzgx: keeps the web at its definition */
-    if (frame->field_74 == 1) {
-        if (guard != 1) {
-            fn_12_3D144(&source, &destination);
-        }
-    }
-    else {
-        if (guard != 1) {
-            fn_12_3D144(&source, &destination);
-        }
-    }
-
-    half = (frame->y.width * frame->y.height) / 2;
-    quarter = half;
-    quarter /= 2;
-    second_source.y = (const u8 *)frame->y.pixels + half;
-    second_source.cb = (const u8 *)frame->cb.pixels + quarter;
-    second_source.cr = (const u8 *)frame->cr.pixels + quarter;
-    second_source.y_stride = frame->y.width;
-    second_source.cb_stride = frame->cb.width;
-    second_source.cr_stride = frame->cr.width;
-
-    second_destination.plane.pixels = output;
-    second_destination.plane.width = frame->field_44;
-    second_destination.plane.height = frame->field_48 / 2;
-    if (!(handle->output_pitch)) {
-        second_destination.plane.pitch = frame->y.width * 4;
-    }
-    else {
-        second_destination.plane.pitch = handle->output_pitch;
-    }
-
-    if (((s32)SFX_GetCcirFx()) == 1) {
-        CFTFX_Ycc420ToArgb8888Tbl(&second_source, &second_destination, handle->work_buffers[0]);
-    }
-    else {
-        CFTFX_Ycc420ToArgb8888(&second_source, &second_destination);
-    }
-}
-
-
-
-
-
-
-
-
-
 static inline s32 sfxcnv_IsCnvUpHalf(SFXHandle *handle)
 {
     switch (handle->composition_mode) {
@@ -1280,58 +1166,6 @@ static inline s32 sfxcnv_IsCnvUpHalf(SFXHandle *handle)
     default:
         SFX_ReportError( 0, 0, ("E201312: sfxcnv_IsCnvUpHalf : compo is invalid."));
         return 0;
-    }
-}
-
-static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 compo)
-{
-    s32 cur = handle->table_type;
-    s32 make_table = 1;
-    s32 i;
-    u8 *table;
-
-    if (cur == 100) {
-        make_table = 0;
-    } else if (cur == compo) {
-        switch (compo) {
-        case 2:
-            if (SFXA_NeedLuminanceUpdate(handle->alpha) != 1) {
-                make_table = 0;
-            }
-            break;
-        default:
-            make_table = 0;
-            break;
-        }
-    }
-
-    if (make_table != 1) {
-        return;
-    }
-
-    handle->table_type = compo;
-    switch (compo) {
-    case 2:
-        SFXA_UpdateLuminanceTable(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
-        break;
-    case 3:
-        SFXA_ApplyDefaultTable(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
-        break;
-    case 0x15:
-        CFT_MakeYcc422DefaultTbl(handle->work_buffers[0]);
-        break;
-    case 1:
-        table = handle->work_buffers[0];
-        for (i = 0; i <= 15; i++) {
-            table[i] = 0;
-        }
-        for (i = 16; i <= 235; i++) {
-            table[i] = 1.164f * (i - 16);
-        }
-        for (i = 236; i <= 255; i++) {
-            table[i] = 255;
-        }
-        break;
     }
 }
 
@@ -1393,6 +1227,106 @@ static inline void sfxcnv_CnvNormalYcc420plnToArgb8888(SFXHandle *handle, SFXFra
     }
 }
 
+// 0x00001F84..0x000023CC
+
+/* The first half is the normal conversion without a table, the second half converts the alpha plane. */
+void sfxcnv_CnvNormalYcc420ToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
+{
+    CFTYcc420Planar second_source;
+    CFTArgb8888Output second_destination;
+    s32 half;
+    s32 quarter;
+
+    sfxcnv_CnvNormalYcc420plnToArgb8888(handle, frame, output, 0);
+
+    half = (frame->y.width * frame->y.height) / 2;
+    quarter = half;
+    quarter /= 2;
+    second_source.y = (const u8 *)frame->y.pixels + half;
+    second_source.cb = (const u8 *)frame->cb.pixels + quarter;
+    second_source.cr = (const u8 *)frame->cr.pixels + quarter;
+    second_source.y_stride = frame->y.width;
+    second_source.cb_stride = frame->cb.width;
+    second_source.cr_stride = frame->cr.width;
+
+    second_destination.plane.pixels = output;
+    second_destination.plane.width = frame->field_44;
+    second_destination.plane.height = frame->field_48 / 2;
+    if (!(handle->output_pitch)) {
+        second_destination.plane.pitch = frame->y.width * 4;
+    }
+    else {
+        second_destination.plane.pitch = handle->output_pitch;
+    }
+
+    if (((s32)SFX_GetCcirFx()) == 1) {
+        CFTFX_Ycc420ToArgb8888Tbl(&second_source, &second_destination, handle->work_buffers[0]);
+    }
+    else {
+        CFTFX_Ycc420ToArgb8888(&second_source, &second_destination);
+    }
+}
+
+
+
+
+
+
+
+
+
+static inline void SFX_MakeTable(SFXHandle *handle, SFXFrameInfo *frame, s32 compo)
+{
+    s32 cur = handle->table_type;
+    s32 make_table = 1;
+    s32 i;
+    u8 *table;
+
+    if (cur == 100) {
+        make_table = 0;
+    } else if (cur == compo) {
+        switch (compo) {
+        case 2:
+            if (SFXA_NeedLuminanceUpdate(handle->alpha) != 1) {
+                make_table = 0;
+            }
+            break;
+        default:
+            make_table = 0;
+            break;
+        }
+    }
+
+    if (make_table != 1) {
+        return;
+    }
+
+    handle->table_type = compo;
+    switch (compo) {
+    case 2:
+        SFXA_UpdateLuminanceTable(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
+        break;
+    case 3:
+        SFXA_ApplyDefaultTable(handle->alpha, frame->color_adjustment, (CFTArgbTable *)handle->work_buffers[0]);
+        break;
+    case 0x15:
+        CFT_MakeYcc422DefaultTbl(handle->work_buffers[0]);
+        break;
+    case 1:
+        table = handle->work_buffers[0];
+        for (i = 0; i <= 15; i++) {
+            table[i] = 0;
+        }
+        for (i = 16; i <= 235; i++) {
+            table[i] = 1.164f * (i - 16);
+        }
+        for (i = 236; i <= 255; i++) {
+            table[i] = 255;
+        }
+        break;
+    }
+}
+
 void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
 {
     switch (handle->composition_mode) {
@@ -1432,11 +1366,7 @@ void sfxcnv_CnvToArgb8888(SFXHandle *handle, SFXFrameInfo *frame, void *output)
     }
 }
 
-void fn_12_2F04(state, data, arg)
-MovieState *state;
-MovieData *data;
-int arg;
-{
+void fn_12_2F04(MovieState *state, MovieData *data, int arg) {
     int value;
     MovieArgs local1;
     MovieArgs local0;

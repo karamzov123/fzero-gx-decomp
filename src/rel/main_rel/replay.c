@@ -579,50 +579,37 @@ typedef struct ReplayRacer {
     u8 pad_0[0x474];
     s8 unk_474;
 } ReplayRacer;
-static inline void fn_1_F38C0_finish(ReplayState *state, u8 z0, u8 z1) {
-    s32 i;
-    ReplayState *bytes;
-    ReplayState *words;
-
-    words = &lbl_1_bss_7EFD8;
-    bytes = words;
-    for (i = 0; i < 4; i++) {
-        if (words->active[0] != 0) {
-            s8 v = state->buffer->index;
-            ((ReplayRacer *)fn_1_86254(i))->unk_474 = v;
-            state->buffer->index++;
-        }
-        bytes->repeat[0] = z0;
-        bytes->buttons[0] = z1;
-        words = (ReplayState *)((u8 *)words + sizeof(words->active[0]));
-        bytes = (ReplayState *)((u8 *)bytes + 1);
-    }
-    state->buffer->index--;
-    lbl_1_bss_7EFD8.record_all = 0;
-    lbl_1_bss_7EFD8.desynced = 0;
-}
-
 void fn_1_F38C0(void) {
     ReplayState *state;
     ReplayInput *start;
     ReplayInput *end;
     ReplayInput *input;
-    s32 n;
+    s32 i;
 
     state = &lbl_1_bss_7EFD8;
     start = state->buffer->inputs;
     state->capacity = REPLAY_INPUT_MAX;
     state->unk_14 = REPLAY_INPUT_MAX * 6;
     fn_80008BEC(state->active, 0, sizeof(state->active));
-    n = fn_1_86624();
+    i = fn_1_86624();
     if (fn_1_86624() > 4) {
-        n = 4;
+        i = 4;
     }
-    end = start + n;
+    end = start + i;
     for (input = start; input < end; input++) {
         lbl_1_bss_7EFD8.active[input->requests & 3] = 1;
     }
-    fn_1_F38C0_finish(state, 0, 0);
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_7EFD8.active[i] != 0) {
+            ((ReplayRacer *)fn_1_86254(i))->unk_474 = state->buffer->index;
+            state->buffer->index++;
+        }
+        lbl_1_bss_7EFD8.repeat[i] = 0;
+        lbl_1_bss_7EFD8.buttons[i] = 0;
+    }
+    state->buffer->index--;
+    lbl_1_bss_7EFD8.record_all = 0;
+    lbl_1_bss_7EFD8.desynced = 0;
 }
 
 extern s32 fn_1_F45CC(u32 key, ReplayEventInfo *out);
@@ -679,10 +666,6 @@ extern void fn_1_78950(void);
 extern void fn_1_7899C(void);
 extern void fn_1_F43F0(u8 *, u32 *, u32, u32, u32);
 extern void fn_1_F444C(u8 *, u32 *, u32, f32);
-static inline void ReplayWriteGhostByte_F3BC0(u32 value, u8 *buffer, u32 *bits) {
-    fn_1_F43F0(buffer, bits, value, 8, 0x8C000);
-}
-
 void fn_1_F3BC0(void) {
     u32 v2;
     u32 v3;
@@ -735,7 +718,7 @@ void fn_1_F3BC0(void) {
     do {
     t20 = (u8 *)fn_1_36AD0();
     ghostOffset = v12 + v9;
-    ReplayWriteGhostByte_F3BC0(t20[ghostOffset], v0, loc_8);
+    fn_1_F43F0(v0, loc_8, t20[ghostOffset], 8, 0x8C000);
     } while (++v9 < sizeof(MachineRecord));
     }
     v3++;

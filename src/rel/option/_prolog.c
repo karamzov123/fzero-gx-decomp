@@ -954,8 +954,6 @@ void fn_4_250(void) {
     fn_1_4F734(&loc_8);
 }
 
-static inline f64 fn_4_2D4_operand(f64 right, f64 left) { return left + right; }
-
 static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
     static const GXColor color = {0x00, 0xD0, 0xD0, 0x00};
     FontDrawPacket packet;

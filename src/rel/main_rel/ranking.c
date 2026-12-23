@@ -650,37 +650,28 @@ void fn_1_15555C(void) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0x40];
-    u32 course_id;
-} Fn1555B0State;
-
 s32 fn_1_1555B0(s32 value) {
-    u8 *state = (u8 *)&lbl_1_bss_8EF20;
     s16 index_0;
     s16 index_1;
     s32 index;
     u32 i;
     s32 j;
-    u8 *dst;
 
-    if (*(u32 *)state == 0) {
+    if (lbl_1_bss_8EF20[0] == 0) {
         return 0;
     }
 
-    ((Fn1555B0State *)state)->course_id = value;
+    s_ranking_course_id = value;
     fn_1_12EF80(value, &index_0, &index_1);
     index = index_1 + index_0 * 6;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
+        fn_80008BA8(&lbl_1_bss_8EF20[0][i], &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
     }
 
-    fn_80008BEC(state + 0x48, 0, 0x230);
-    dst = state + 0x48;
-
-    for (j = 0; j < 10; j++, dst += 0x38) {
-        fn_80008BA8(dst, (void *)(*(u32 *)state + j * 0x38), 0x38);
+    fn_80008BEC(lbl_1_bss_8EF68.entries, 0, 0x230);
+    for (j = 0; j < 10; j++) {
+        fn_80008BA8(&lbl_1_bss_8EF68.entries[j], &lbl_1_bss_8EF20[0][j], 0x38);
     }
 
     return 1;
@@ -706,34 +697,6 @@ typedef struct {
 
 
 
-
-/* fn_1_1555B0, inlined into its caller */
-static inline s32 fn_1_1555B0_local(s32 value) {
-    s16 index_0;
-    s16 index_1;
-    s32 index;
-    u32 i;
-    s32 j;
-
-    if (lbl_1_bss_8EF20[0] == 0) {
-        return 0;
-    }
-
-    s_ranking_course_id = value;
-    fn_1_12EF80(value, &index_0, &index_1);
-    index = index_1 + index_0 * 6;
-
-    for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)((uintptr_t)lbl_1_bss_8EF20[0] + i * 0x38), &lbl_1_bss_7F0C0.courses[0][index].ranking[i], sizeof(TimeRecord));
-    }
-
-    fn_80008BEC(lbl_1_bss_8EF68.entries, 0, 0x230);
-    for (j = 0; j < 10; j++) {
-        fn_80008BA8(&lbl_1_bss_8EF68.entries[j], (void *)((uintptr_t)lbl_1_bss_8EF20[0] + j * 0x38), 0x38);
-    }
-
-    return 112;
-}
 
 static inline s32 clamp10(s32 n) {
     return n < 0 ? 0 : (n > 10 ? 10 : n);
@@ -782,7 +745,7 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
         return;
     }
 
-    fn_1_1555B0_local(s_ranking_course_id);
+    fn_1_1555B0(s_ranking_course_id);
 
     e = lbl_1_bss_8EF20[0];
     count = 0;
@@ -1540,9 +1503,7 @@ void fn_1_156C08(void *arg0_p) {
     Sig_fn_1_156C08_Entry *arg0 = (Sig_fn_1_156C08_Entry *)arg0_p;
     f32 v1; f32 v3; s32 v13_2; f32 v7; s32 negative;
     Request_6C08 loc_8;
-    v1 = -1.899999976158142f;
-    (void)v1; (void)v1;
-    v1 = (f32)(v1 * arg0->delta);
+    v1 = -1.9f * arg0->delta;
     if (v1 > 25.0f) v1 = 25.0f;
     else if (v1 < -25.0f) v1 = -25.0f;
     v1 += arg0->value;

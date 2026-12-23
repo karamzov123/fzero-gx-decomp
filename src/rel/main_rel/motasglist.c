@@ -1,7 +1,7 @@
 #include "types.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/motasglist.h"
-
+#include "msl/math.h"
 typedef MotaSignal SigData;
 
 struct fn_1_41BDC_MotasglistData;
@@ -13,7 +13,7 @@ struct Fn42254Key;
 void *motasglist_get_entry(struct fn_1_41BDC_MotasglistData *data, s32 index);
 struct Fn42044Key *motasglist_find_key_a(struct Fn42044Data *data, s32 track);
 struct Fn42254Key *motasglist_find_key_b(struct Fn42254Data *data, s32 track);
-void motasglist_copy_sig(SigData *dst, const SigData *src);
+void motasglist_copy_sig(SigData *dst, SigData *src);
 extern void fn_1_42E74(void *object);
 
 typedef MotaEntry Elem;
@@ -67,16 +67,11 @@ struct Pool {
     u32 unk_0;
 };
 
-struct SigPtr {
-    const SigData *value;
-};
-
 u8 lbl_1_data_6710[0x10] = {0};
 
 Out *motasglist_eval_node(In *p) {
     Out *out = (Out *)fn_1_45D0(__OSCurrHeap, 0x60, "motasglist.c", 0x63);
     In *arg0 = p;
-    struct SigPtr sig;
     s32 i;
 
     out->unk_00 = arg0->unk_20;
@@ -109,10 +104,9 @@ Out *motasglist_eval_node(In *p) {
     }
     out->unk_2C = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x82);
     out->unk_30 = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x83);
-    sig.value = (const SigData *)lbl_1_data_6710;
     for (i = 0; i < arg0->unk_21; i++) {
-        motasglist_copy_sig((SigData *)((u8 *)out->unk_2C + i * 16), sig.value);
-        motasglist_copy_sig((SigData *)((u8 *)out->unk_30 + i * 16), sig.value);
+        motasglist_copy_sig((SigData *)((u8 *)out->unk_2C + i * 16), (SigData *)lbl_1_data_6710);
+        motasglist_copy_sig((SigData *)((u8 *)out->unk_30 + i * 16), (SigData *)lbl_1_data_6710);
     }
     {
         s32 k;
@@ -850,7 +844,7 @@ Fn42254Key *motasglist_find_key_b(Fn42254Data *data, s32 track) {
     return NULL;
 }
 
-void motasglist_copy_sig(SigData *dst, const SigData *src) {
+void motasglist_copy_sig(SigData *dst, SigData *src) {
     dst->value0 = src->value0;
     dst->value8 = src->value8;
     dst->value2 = src->value2;

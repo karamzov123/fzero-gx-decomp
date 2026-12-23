@@ -226,7 +226,7 @@ void fn_1_D76EC(void) {
 }
 
 // Copies a three-component float vector into the indexed light buffer entry.
-void fn_1_D76F0(const f32 *src, s16 index) {
+void fn_1_D76F0(f32 *src, s16 index) {
     f32 *dst = (f32 *)lbl_1_data_2A7E0.unk_3C;
 
     dst[index * 3] = src[0];
@@ -428,18 +428,17 @@ extern void mathutil_mtxA_rotate_z(s16 angle);
 /* Retail emits this conversion inline at each of its three call sites: fn_1_D7C44's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
-   which is what failed the 16-target link. Matches fn_1_D7C44_array_read below. */
+   which is what failed the 16-target link. */
 static inline u8 scale_to_byte(f32 value, f32 scale) {
 	return (value * scale);
 }
 
-static inline uintptr_t fn_1_D7C44_array_read(s32 index, u32 *array) { return array[index]; }
 void fn_1_D7C44(LigEvt *arg0) {
 	BackgroundQuad obj;
 	u32 stackbuf[3];
+	uintptr_t handle;
 	LigSrc *src;
 	u32 *unk;
-	uintptr_t handle;
 
 	src = arg0->unk_8;
 	unk = (u32 *)lbl_1_bss_38458->entries[EFFECT_MODEL_46].model;
@@ -456,7 +455,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	obj.color.bytes[3] = 0xFF;
 	obj.flags |= 2;
 	obj.height = 2.0 * obj.width;
-	handle = fn_1_D7C44_array_read(9, unk);
+	handle = unk[9];
 	fn_80074788(0);
 	fn_80072864(1);
 	fn_80073778((void *)handle, 0);

@@ -17,7 +17,6 @@
 #include "rel/sel/globals.h"
 #include "rel/sel/name_entry.h"
 #include "font.h"
-
 extern u8 fn_1_B7C00(void);
 extern void fn_1_14BD94(void *);
 #include "game/pad.h"
@@ -124,9 +123,9 @@ static const char *sEraseNo[6] = {
     "\x82\xa2\x82\xa2\x82\xa6",
 };
 
-u8 lbl_10_bss_55CE0 __attribute__((aligned(32)));
+u8 lbl_10_bss_55CE0;
 u8 lbl_10_bss_55CE1;
-u8 lbl_10_bss_55CE2 __attribute__((aligned(2)));
+u8 lbl_10_bss_55CE2;
 
 void record_init(void) {
     RaceSelect *state = &lbl_1_bss_8B3A0;
@@ -136,20 +135,9 @@ void record_init(void) {
     for (i = 0; i < 6; i++) {
         result = fn_1_12EF24(state->group, i);
         if (state->group == 5) {
-            if (i == 5) {
-                if (fn_1_F89E4(0) == 0) {
-                    goto set_neg; // shared tail: retail merges both -1 arms
-                }
+            if ((i == 5 && fn_1_F89E4(0) == 0) || (i != 5 && fn_1_F89E4(i + 1) == 0)) {
+                result = -1;
             }
-            if (i != 5) {
-                if (fn_1_F89E4(i + 1) == 0) {
-                    goto set_neg; // shared tail: retail merges both -1 arms
-                }
-            }
-            goto after_neg; // skip the merged -1 arm
-        set_neg:
-            result = -1;
-        after_neg:;
         }
         if (result != -1) {
             break;
@@ -207,7 +195,6 @@ u8 record_update(void) {
 
     flags = lbl_1_bss_9F8[0].pressed.buttons;
     if (((flags >> 11) & 1) != 0) {
-        // fzgx-allow: A1 target hardware address
         sound_se_play(0xA9011100);
         record_dialog_init();
         lbl_10_bss_55CE1 = 1;
@@ -270,13 +257,14 @@ static void record_draw_dialog_box(const char *str, s32 y) {
     fn_1_4AEB4(0.0f);
 }
 
-/* GFZJ01 draws the dialog without the centring calls, which makes this helper small enough for the
- * compiler to inline into record_draw; its out-of-line copy is then stripped by the link (strip_allow.txt). */
+/* GFZJ01 has no centring calls, so MWCC inlines this into record_draw and the link strips the copy (strip_allow.txt). */
 #if VERSION == VERSION_JPN
 static
 #endif
 void record_draw_yes_no(s32 arg0, u8 arg1) {
-    Color col = fn_800081C8((Color){0xA0, 0x50, 0x50, 0x00}, (Color){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
+    Color from = {0xA0, 0x50, 0x50, 0x00};
+    Color to = {0xA0, 0xA0, 0xA0, 0x00};
+    Color col = fn_800081C8(from, to, 1.0f);
 
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);

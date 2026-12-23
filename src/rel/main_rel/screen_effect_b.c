@@ -495,7 +495,7 @@ void StageCalc(void) {
 void StageDisp(void) {
     CourseFile **v0;
     u32 v4;
-    u32 v3;
+    CourseCellState *v3;
     CourseCell *v1;
     u32 v11;
     CourseModelSet **v10;
@@ -507,12 +507,12 @@ void StageDisp(void) {
         v0=&lbl_1_bss_3BE0;
         if(*v0) {
             v1=(*v0)->cells;
-            v3=*(u32 *)&lbl_1_bss_3BE4;
+            v3=lbl_1_bss_3BE4;
             v2=&lbl_1_data_2A7E0;
             v4=0;
             while(v4 < (*v0)->cell_count) {
                 if(v4==0) lbl_8006DCA4();
-                else lbl_8006DFE8((void *)(v3+44));
+                else lbl_8006DFE8(v3->matrix);
                 fn_80072558();
                 v10=v1->models;
                 v11=0;
@@ -557,7 +557,7 @@ void StageDisp(void) {
                     v11++; v18++;
                 }
                 lbl_8006DC20();
-                v4++; v3+=160; v1++;
+                v4++; v3++; v1++;
             }
         }
     }
@@ -830,24 +830,6 @@ static inline void fx_reset(FogChannel *e) {
     e->key.b = 0;
 }
 
-static inline void fx_lookup(FogChannel *e, s32 key) {
-    const ScreenFxEntry *ent;
-
-    fx_reset(e);
-    for (ent = lbl_1_rodata_3278; ent->key != -1; ent++) {
-        if (ent->key == lbl_1_data_2A7E0.unk_0) {
-            e->key.enabled = 1;
-            e->key.type = ent->type;
-            e->key.start = ent->unk_4;
-            e->key.end = ent->unk_8;
-            e->key.r = ent->unk_C;
-            e->key.g = ent->unk_D;
-            e->key.b = ent->unk_E;
-        }
-    }
-}
-
-
 void fn_1_79948(void) {
     FogChannel *e;
     const ScreenFxEntry *ent;
@@ -894,7 +876,6 @@ typedef struct {
 
 
 
-static inline f32 fn_1_79C88_operand(f32 left, f32 right) { return left * right; }
 intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value) {
     AvModel *data;
     f32 *rodata = (((f32 *)&lbl_1_rodata_3278));
@@ -902,7 +883,6 @@ intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value) {
     EffectResult result;
     f32 phase;
     f32 limit;
-    f32 inv;
     f32 factor;
     f32 tmp;
     s32 index;
@@ -937,10 +917,9 @@ intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value) {
             tmp = 2.0f * data->radius;
             value = tmp * value;
             factor = phase * get_perspective_tan();
-            inv = 240.0f;
             index = 0;
             while (index < manager->count) {
-                if (value > fn_1_79C88_operand((node->threshold / inv), factor)) {
+                if (value > node->threshold / 240.0f * factor) {
                     break;
                 }
                 index++;
@@ -1464,7 +1443,6 @@ typedef struct {
 // lbl_1_data_1DAC0: .data size 0x44, 6 refs from screen_effect.c (own data block)
 
 // lbl_1_data_1DCF0: .data size 0x4, 5 refs from screen_effect.c (own data block)
-
 
 // lbl_1_bss_6D7A8: .bss size 0x18, 5 refs from screen_effect.c
 

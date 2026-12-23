@@ -2614,8 +2614,7 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
             fn_1_4F734(&packet);
             packet = lbl_1_rodata_26F8;
             packet.image = 0x9B01;
-            arg0 = (s16)((fn_1_48690(packet.image) >> 1) & 0x7FFF);
-            fn_1_51678(&packet, packet.image, (fn_1_48690(packet.image) >> 1) & 0x7FFF, sp20[var_r26], arg0, sp8[var_r26]);
+            fn_1_51678(&packet, packet.image, (fn_1_48690(packet.image) >> 1) & 0x7FFF, sp20[var_r26], ((fn_1_48690(packet.image) >> 1) & 0x7FFF), sp8[var_r26]);
             packet.x = 747.0f;
             packet.y = var_r25;
             packet.z = 2.2e2f;
@@ -2637,6 +2636,21 @@ static const SelImageTable lbl_1_rodata_88BC = {
 };
 
 
+/* The text alignment that goes with a sprite format (the packet flags), so that a label is anchored like the image
+ * it stands beside. */
+#define SET_TEXT_ALIGN(format)            \
+    switch (format) {                     \
+    case 5: fn_1_495C8(0); break;         \
+    case 9: fn_1_495C8(8); break;         \
+    case 13: fn_1_495C8(0x10); break;     \
+    case 6: fn_1_495C8(1); break;         \
+    case 10: fn_1_495C8(9); break;        \
+    case 14: fn_1_495C8(0x11); break;     \
+    case 7: fn_1_495C8(2); break;         \
+    case 11: fn_1_495C8(0xA); break;      \
+    case 15: fn_1_495C8(0x12); break;     \
+    }
+
 void fn_1_1358BC(s16 x, s16 y, int format, s16 index, f32 scale_x, f32 scale_y,
                  s16 unused, s16 body, s16 cockpit, s16 booster, f32 z) {
     char buf[32];
@@ -2648,17 +2662,7 @@ void fn_1_1358BC(s16 x, s16 y, int format, s16 index, f32 scale_x, f32 scale_y,
 
     if (index >= 41 || index < 0) {
         fn_1_49410();
-        switch (format) {
-        case 5: fn_1_495C8(0); break;
-        case 9: fn_1_495C8(8); break;
-        case 13: fn_1_495C8(0x10); break;
-        case 6: fn_1_495C8(1); break;
-        case 10: fn_1_495C8(9); break;
-        case 14: fn_1_495C8(0x11); break;
-        case 7: fn_1_495C8(2); break;
-        case 11: fn_1_495C8(0xa); break;
-        case 15: fn_1_495C8(0x12); break;
-        }
+        SET_TEXT_ALIGN(format);
         fn_1_494DC(0x23);
         fn_1_496FC(x, y);
         fn_1_4954C(z);
@@ -2693,35 +2697,7 @@ void fn_1_135B80(f32 scale, f32 arg7, f32 arg8, s16 x, s16 y, u32 mode, s16 inde
     char* str;
 
     fn_1_49410();
-    switch (mode) {
-    case 5:
-        fn_1_495C8(0);
-        break;
-    case 9:
-        fn_1_495C8(8);
-        break;
-    case 13:
-        fn_1_495C8(0x10);
-        break;
-    case 6:
-        fn_1_495C8(1);
-        break;
-    case 10:
-        fn_1_495C8(9);
-        break;
-    case 14:
-        fn_1_495C8(0x11);
-        break;
-    case 7:
-        fn_1_495C8(2);
-        break;
-    case 11:
-        fn_1_495C8(0xa);
-        break;
-    case 15:
-        fn_1_495C8(0x12);
-        break;
-    }
+    SET_TEXT_ALIGN(mode);
     fn_1_494DC(0x1c);
     fn_1_496FC(x, y);
     fn_1_4954C(arg8);
@@ -2774,17 +2750,7 @@ void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
             fn_1_4F734(&packet);
         } else {
             fn_1_49410();
-            switch (format) {
-            case 5: fn_1_495C8(0); break;
-            case 9: fn_1_495C8(8); break;
-            case 13: fn_1_495C8(0x10); break;
-            case 6: fn_1_495C8(1); break;
-            case 10: fn_1_495C8(9); break;
-            case 14: fn_1_495C8(0x11); break;
-            case 7: fn_1_495C8(2); break;
-            case 11: fn_1_495C8(0xA); break;
-            case 15: fn_1_495C8(0x12); break;
-            }
+            SET_TEXT_ALIGN(format);
             fn_1_494DC(0x23);
             fn_1_496FC(x, y);
             fn_1_4954C(z);
@@ -5051,7 +5017,7 @@ void fn_1_13D02C(void) {
             v13 = (v0 / 10) & 0xFF;
             v14 = (v0 % 10) & 0xFF;
         }
-        switch (*(s16 *)&(*((u16 *)&lbl_1_bss_962))) {
+        switch (lbl_1_bss_962) {
         case 16: case 24:
             if (v0 < 10) v20 = 1;
             break;
@@ -5559,23 +5525,7 @@ void fn_1_13E080(s32 x, s32 y, u32 image, s32 height) {
     fn_1_4F734(&packet);
 }
 
-/* WARNING: compiler-diff device, not original code: the pragma and the two pointer locals. Retail works out the
- * addresses of the two strings on the stack once, at the start, and keeps them in r30 and r29 until their one use
- * each, twelve and twenty-one calls later. MWCC otherwise forms such an address where it is used (`addi r3,r1,40`
- * at the call): 94 diff lines. The passes behind this pragma replace a pointer variable that holds the address of
- * a local by that address; pointer analysis off alone does not stop them. Measured (GC/2.5, the file's compiler):
- * the same 94 lines with the arrays passed directly, and with the drawing of a label or the whole body as an inline
- * function that takes the strings; 94 lines also under GC/1.3.2, 2.0, 2.6 and 2.7.
- * Round 5 also measured, all 94 lines: `register`, const and u8 pointers, casts of `&name`, assigning the pointers after
- * the first call, an array of the two pointers, init through a pointer, and block boundaries (`if (1)`, `switch (0)`,
- * a jump label) between assignment and use; `-opt nopropagation` for the whole file changes 28 other functions.
- * The one-member structs and the two named constants are not needed for the code: `char name[] = "..."` with the
- * same pointers and pragma gives the same instructions. They stay because the constants would lose their names.
- * Compiler log (tools/capture/irolog.py, GC 2.5 build identical to the shipped one, 2026-12-16): the forward is
- * IRO_ExpressionPropagation (`Found expression propagation at 162 from 16` and `228 from 20`). Copy propagation
- * treats only integer and float literals as constants; this pass forwards any expression within one basic block,
- * so only a branch between definition and use keeps the pointer, and retail has none there. */
-#pragma opt_propagation off
+/* Labels aligned like the player icon beside them. */
 static const fn_1_13EA9C_Str17 lbl_1_rodata_8E38 = {"\202\262\202\335\202\250\202\251\202\275\202\334\202\253\201\232"};
 
 static const fn_1_13EA9C_Str29 lbl_1_rodata_8E4C = {"\202\261\202\320\202\302\202\266\202\314\202Q\202P\213\211\203\211\203C\203Z\203\223\203X\201\232"};
@@ -5585,6 +5535,7 @@ void fn_1_13EA9C(void *arg0) {
     fn_1_13EA9C_Str29 text = lbl_1_rodata_8E4C;
     FontDrawPacket packet;
     int n;
+    u32 format = 9;
     char *namep = name.s;
     char *textp = text.s;
 
@@ -5607,12 +5558,12 @@ void fn_1_13EA9C(void *arg0) {
     packet.z = 0.08f;
     packet.scale_x *= 0.75f;
     packet.scale_y *= 0.75f;
-    packet.flags = 9;
+    packet.flags = format;
     fn_1_4F734(&packet);
 
     fn_1_49410();
     fn_1_496FC(388.0f, 83.0f);
-    fn_1_495C8(8);
+    SET_TEXT_ALIGN(format);
     fn_1_4955C(0.5833333f, 0.5833333f);
     fn_1_4965C(2);
     fn_1_495B0(0x40000000);
@@ -5629,14 +5580,13 @@ void fn_1_13EA9C(void *arg0) {
 
     fn_1_49410();
     fn_1_496FC(488.0f, 83.0f);
-    fn_1_495C8(8);
+    SET_TEXT_ALIGN(format);
     fn_1_4955C(0.5833333f, 0.5833333f);
     fn_1_4965C(2);
     fn_1_495B0(0x40000000);
     fn_1_49590(0.5f);
     fn_1_4CE48(124.0f, textp);
 }
-#pragma opt_propagation reset
 
 extern void fn_1_13EE60(s16, s16, void *);
 extern void fn_1_13EF64(s16, s16, s16, MachineParameterRecord *, s32, GXColor *, FontVertexCallback, f32);

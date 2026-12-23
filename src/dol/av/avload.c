@@ -448,11 +448,8 @@ struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list) {
     return list;
 }
 
-/* Builds the texture objects of a whole list. Nothing in this game calls it and the linker strips it.
- * REVIEW NOTE: inferred. Super Monkey Ball's version of this library (avdisp.c) has such a function here, between
- * its texture list loaders and the release routine, and it passes 0.0f and the byte LOD limit to GXInitTexObjLOD.
- * This file's literal pool opens with 0.0f and the unsigned conversion constant, ahead of fn_800718BC's 10.0f,
- * and no function left in it uses them in that order. The body is written from this file's own routines. */
+/* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. It keeps 0.0f and the unsigned
+ * conversion constant first in the literal pool. */
 GXTexObj *AvTextureListCreateTexObjs(struct AvTextureList *list) {
     TexHeader *tex = list->entries;
     GXTexObj *objs = lbl_801A6D0C(list->count * sizeof(GXTexObj));

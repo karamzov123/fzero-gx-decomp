@@ -464,7 +464,7 @@ void fn_1_56B8(void) {
 }
 
 
-u8 fn_1_58C4(void) {
+u32 fn_1_58C4(void) {
     Obj_1_bss_F68_Target *obj = lbl_1_bss_F68;
 
     if (obj == 0) {
@@ -800,19 +800,12 @@ extern void fn_1_E174(void);
 extern void fn_1_F3D0(LiveCamera *);
 s32 fn_1_3FC28(void);
 
-// Camera mode byte, read as the signed mode number.
-static inline s8 camera_mode(Obj_1_bss_F68_Target *camera) {
-    return camera->unk_48;
-}
-
 void fn_1_627C(void) {
     f32 width;
     f32 height;
-    s8 signedMode;
-    Obj_1_bss_F68_Target *obj = lbl_1_bss_F68;
-    u8 mode = obj->unk_48;
-    signedMode = camera_mode(obj);
-    if (signedMode == 11 || (obj->unk_0 & 0x80000000) || (s8)mode == 0 || signedMode == 9) {
+    s8 mode = CAM_MODE;
+
+    if (mode == 11 || (lbl_1_bss_F68->unk_0 & 0x80000000) || mode == 0 || mode == 9) {
         return;
     }
     width = fn_1_A5D88();
@@ -1219,19 +1212,8 @@ void fn_1_6A0C(u32 value, void *output) {
 
 // Return the normalized camera status, treating inactive states as zero.
 s16 camera_get_mode(void) {
-    Obj_1_bss_F68_Target *state = lbl_1_bss_F68;
-    s32 value;
-    s16 result;
+    s16 result = fn_1_6B48(fn_1_5910());
 
-    if (state == 0) {
-        value = 0;
-    } else if ((state->unk_0 & ((s32)1 << 31)) != 0) {
-        value = 0;
-    } else {
-        value = state->unk_4A;
-    }
-
-    result = fn_1_6B48(value);
     if (result == 0xff) {
         result = -1;
     }
@@ -1241,19 +1223,10 @@ s16 camera_get_mode(void) {
 
 s16 camera_get_output(void) {
     Obj_1_bss_F68_Target *state = lbl_1_bss_F68;
-    u32 result;
 
     // Return the camera output only when the state is active and ready.
     if ((s8)state->unk_48 == 6) {
-        if (state == 0) {
-            result = 0;
-        } else if ((state->unk_0 & ((s32)1 << 31)) != 0) {
-            result = 0;
-        } else {
-            result = state->unk_4A;
-        }
-
-        if (result == 3) {
+        if (fn_1_5910() == 3) {
             return live_camera->unk_6;
         }
     }
@@ -1611,10 +1584,8 @@ void fn_1_727C(void) {
             case 0x25:
                 return;
             default:
-                goto ok; /* Keep the verified branch to ok. */
+                break;
         }
-        return;
-    ok:
         status = lbl_1_bss_F68->unk_48;
         switch (status) {
         case 0: case 1: case 2: case 3: case 4:
@@ -1661,66 +1632,6 @@ extern u8 lbl_1_bss_6F520[4];
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-
-static inline s16 camera_get_id(s32 index) {
-    Obj_1_bss_F68_Target *state = lbl_1_bss_F68;
-
-    if (state == 0) {
-        return -1;
-    }
-    if ((state->unk_0 & 0x80000000) != 0) {
-        return -1;
-    }
-    switch ((s8)state->unk_48) {
-    case 9:
-    case 10:
-        return live_camera->unk_6;
-    case 11:
-        return -1;
-    default:
-        return game_camera_entries[index].unk_2;
-    }
-}
-
-static inline u32 camera_get_index(void) {
-    Obj_1_bss_F68_Target *state = lbl_1_bss_F68;
-    u32 status;
-
-    if (state == 0) {
-        status = 0;
-    } else if ((state->unk_0 & 0x80000000) != 0) {
-        status = 0;
-    } else {
-        status = state->unk_4A;
-    }
-    return status;
-}
-
-static inline s16 fn_1_739C_camera_get_mode(void) {
-    s16 value = camera_get_id(camera_get_index());
-
-    if (value == 0xff) {
-        value = -1;
-    }
-    return value;
-}
-
-static inline u32 camera_get_count(void) {
-    Obj_1_bss_F68_Target *state = lbl_1_bss_F68;
-    s32 kind;
-
-    if (state == 0) {
-        return 0;
-    }
-    kind = state->unk_48;
-    if (kind == 11) {
-        return 1;
-    }
-    if ((state->unk_0 & 0x80000000) != 0) {
-        return 1;
-    }
-    return state->unk_49;
-}
 
 static inline f32 dist_sq(Vec *a, Vec *b) {
     f32 dx;
@@ -1790,11 +1701,11 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         return;
     }
 
-    id = fn_1_739C_camera_get_mode();
+    id = camera_get_mode();
     for (kk = 0; kk < 4; kk++) {
         prev[kk] = ((SoundSlot *)&lbl_1_bss_6F1E4)[kk].unk_1;
     }
-    numCams = camera_get_count();
+    numCams = fn_1_58C4();
     me = lbl_1_bss_F68->unk_4A;
     if (max > count) {
         max = count;

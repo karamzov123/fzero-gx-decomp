@@ -34,7 +34,7 @@
       "symbol": "__OSPSInit",
       "form": "inline-block",
       "sha256": "2e54946aa513327469fd5ba1820f6593e9fea51cf29a164fbe70035d56b7cbcb",
-      "evidence": "Original SDK mixed C/assembly: retail 0x8000AB74..0x8000AB98 resets GQR0-GQR7; C prologue, calls, sync and epilogue remain compiled. Melee and SMS use this form; see pinned survey."
+      "evidence": "Original SDK mixed C/assembly: retail 0x8000AB74..0x8000AB98 resets GQR0-GQR7; C prologue, calls, sync and epilogue remain compiled. mtspr to GQR0-GQR7 is an SPR write C cannot express. The CC0 MKDD decomp's SDK OS.c writes __OSPSInit in this same form (C calls, __sync(), then an inline asm block zeroing GQR0-GQR7) and SMS's uses the same mixed form."
     }
   ],
   "src/dol/os/OSTime.c": [

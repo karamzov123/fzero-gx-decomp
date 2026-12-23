@@ -254,12 +254,6 @@ typedef struct UnkOut16_1_B277C {
 } UnkOut16_1_B277C;
 
 /* fn_1_B3900 */
-typedef union B40InputBits {
-    struct { u16 pad : 7; u16 value : 9; } a;
-    struct { u16 pad : 4; u16 value : 12; } b;
-    struct { u16 pad : 5; u16 value : 11; } c;
-} B40InputBits;
-
 /* fn_1_B5310 */
 typedef struct {
     u8 r, g, b, a;
@@ -646,7 +640,7 @@ void fn_1_ACF30(CardTask* obj);
 void fn_1_AD098(void);
 void fn_1_AD09C(void);
 void fn_1_AD0A0(void *arg0);
-void fn_1_AD140(const u8 *status_byte);
+void fn_1_AD140(u8 *status_byte);
 void fn_1_AD164(void);
 void fn_1_AD168(CardTask *obj);
 void fn_1_AD1AC(CardTask *object);
@@ -676,12 +670,12 @@ void fn_1_B6B28(void);
 u8 fn_1_B7C00(void);
 u32 fn_1_B7C5C(void);
 s32 fn_1_B7C6C(u32 arg0);
-u8 fn_1_B7CD4(void);
+s32 fn_1_B7CD4(void);
 void fn_1_B7CE4(s32 arg0, char *arg1);
 void fn_1_B7E14(void *memory_card_state);
 int fn_1_B7E48(void);
 int fn_1_B7E98(int index);
-int fn_1_B7EC4(int index);
+s32 fn_1_B7EC4(s32 index);
 s32 fn_1_B7EF8(void);
 u32 fn_1_B7F08(void);
 void fn_1_B7F24(void);
@@ -699,7 +693,7 @@ void fn_1_B9904(s32 idx, u8 state, s32 type, u32 arg3);
 void fn_1_B9BE0(void);
 void fn_1_B9C0C(void);
 void fn_1_B9C38(s32 index);
-void fn_1_B9CCC(s32 index, u32 flags);
+void fn_1_B9CCC(s32 index, s32 flags);
 void fn_1_B9DE8(MemcardArg_B9DE8 *arg0);
 s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0);
 void fn_1_BB974(void *unused);
@@ -2722,11 +2716,7 @@ void fn_1_AB61C(CardTask *arg) {
 #endif
 }
 
-/* fzgx-allow: A1 absolute retail data address */
-
 #define DATA_A9011300 0xA9011300
-
-/* fzgx-allow: A1 absolute retail data address */
 
 #define DATA_A9011100 0xA9011100
 
@@ -2888,10 +2878,6 @@ void fn_1_ABB24(CardTask *arg) {
 
 /* VIEWS */
 /* lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 301} */
-
-/* fzgx-allow: A1 absolute retail data address */
-
-/* fzgx-allow: A1 absolute retail data address */
 
 void fn_1_ABB4C(CardTask *arg) {
 CardWork *state;
@@ -3608,7 +3594,7 @@ void fn_1_AD0A0(void *arg0) {
 
 // Dispatches the memory-card status byte to the shared status handler.
 
-void fn_1_AD140(const u8 *status_byte) {
+void fn_1_AD140(u8 *status_byte) {
     fn_1_B7FDC(*status_byte);
 }
 
@@ -6182,8 +6168,8 @@ void fn_1_B171C(void *arg0) {
  if (flags & 0x8000) p->unk_3 = 27;
  else {
  input = &lbl_1_bss_9F8[0];
- if ((input->pressed.buttons >> 8) & 1) p->unk_3 = 27;
- else if (((input->pressed.buttons >> 11) & 1) && !(flags & 2)) {
+ if (PAD_BIT(input->pressed.buttons, 8)) p->unk_3 = 27;
+ else if (PAD_BIT(input->pressed.buttons, 11) && !(flags & 2)) {
  if (p->unk_5 == 3 && p->workArea != 0) {
  do {} while (CARDUnmount(p->chan) == -1);
  fn_1_46B4(__OSCurrHeap, p->workArea, "memcard.c", MC_LINE(0x152E));
@@ -6193,10 +6179,8 @@ void fn_1_B171C(void *arg0) {
  if (p->unk_6 != 255) { p->unk_3 = p->unk_6; p->unk_6 = 255; }
  else p->unk_3 = p->unk_5;
  p->unk_8 = -1; p->unk_A = -1; p->flags &= ~4;
- /* The alternate action resamples the live input rather than using the earlier snapshot. */
- } else if ((((GamePad *)input)->pressed.buttons >> 10) & 1) {
- /* Fetch the current card-state pointer when processing the newly sampled action. */
- if (((CardTask *)p)->work->flags & 0x400) {
+ } else if (PAD_BIT(input->pressed.buttons, 10)) {
+ if (p->work->flags & 0x400) {
  p->unk_3 = 5; p->work->flags &= ~0x400; p->work->flags |= 0x200;
  p->flags &= ~4; p->flags |= 0x10;
  }
@@ -7165,7 +7149,6 @@ void fn_1_B38F4(MemcardRequest *request, CardTask *task) {
 
 /* VIEWS */
 void fn_1_B3900(CardTask *arg0) {
-    GamePad *global;
     CardWork *state;
     u32 f;
 
@@ -7187,10 +7170,9 @@ void fn_1_B3900(CardTask *arg0) {
         if (f & 0x8000) {
             arg0->unk_3 = 0x1E;
         } else {
-            global = (GamePad *)(uintptr_t)&lbl_1_bss_9F8[0];
-            if (((u16)global->pressed.buttons >> 8) & 1) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                 arg0->unk_3 = 0x1E;
-        } else if ((((u16)global->pressed.buttons >> 11) & 1) && !(f & 2)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !(f & 2)) {
             if (arg0->unk_5 == 3 && arg0->workArea != 0) {
                 while (CARDUnmount(arg0->chan) == -1) {
                 }
@@ -7217,9 +7199,7 @@ void fn_1_B3900(CardTask *arg0) {
                 lbl_1_bss_718B1 = 1;
             }
             }
-        /* Retail reloads arg0->work here; the natural `(state = arg0->work)->unk_8` spelling misses. */
-        /* WARNING: compiler-diff device, not original code: the volatile view forces that reload. */
-        } else if (((((GamePad *)(uintptr_t)&lbl_1_bss_9F8[0])->pressed.buttons >> 10) & 1) && (((volatile CardTask *)arg0)->work->flags & 0x400)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (arg0->work->flags & 0x400)) {
             arg0->unk_3 = 5;
             arg0->work->flags &= ~0x400;
             arg0->work->flags |= 0x200;
@@ -7495,10 +7475,9 @@ void fn_1_B40C0(void *arg0)
             s->work->flags &= ~0x200;
             if ((done = s->work->flags) & 0x8000) {
                 s->unk_3 = 27;
-            /* Sample controller input independently of work-state writes. */
-            } else if (((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->a.value >> 8) & 1)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                 s->unk_3 = 27;
-            } else if (((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->b.value >> 11) & 1) && !(done & 2)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !(done & 2)) {
                 if (s->unk_5 == 3 && s->workArea != 0) {
                     while (CARDUnmount(s->chan) == -1) {}
                     fn_1_46B4(__OSCurrHeap, s->workArea, "memcard.c", MC_LINE(0x1bd0));
@@ -7515,8 +7494,7 @@ void fn_1_B40C0(void *arg0)
                 s->unk_8 = -1;
                 s->unk_A = -1;
                 s->flags &= ~4;
-            /* Sample the input and work pointer again for the format action. */
-            } else if ((((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->c.value >> 10) & 1)) && ((*(CardWork **)&s->work)->flags & 0x400)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (s->work->flags & 0x400)) {
                 s->unk_3 = 5;
                 s->work->flags &= ~0x400;
                 s->work->flags |= 0x200;
@@ -7770,32 +7748,6 @@ typedef void (*MemcardChannelFunc)(CardTask *);
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 #define MC_ALL_PADS lbl_1_bss_D58 /* every port's buttons ORed */
 
-/* Puts `val`, rotated left by `rot`, into bits mb..me of `reg`.
- * WARNING: compiler-diff device, not original code. Super Monkey Ball's game code uses no such intrinsic. Retail inserts each field into a
- * fresh zero that plain masks fold away and that bit-field stores share between the two arms; GXTev.c's register
- * field macro is built on the same intrinsic. No retail name proves it.
- * F-Zero AX (disc GFZJ8P Rev C, main.dol, 8007b5c4) also inserts each field into a fresh zero and narrows the result.
- * Compiled the way AX seems to be, only the intrinsic does that: masks fold, and bit-fields narrow the value instead.
- * Measured on GC/1.3.2 (the last variant, all four insert sites and `stick` as u8): a destination byte declared as
- * `struct { u8 hi : 4; u8 lo : 4; }` and written as `d.lo = (u32)buttons; d.hi = (u32)buttons >> 8;` and `d.lo = stick;`
- * gives the retail insert shapes (rlwimi rot 0 mask 28..31, then clrlwi 24 + rlwimi rot 28 mask 24..27, stb after each
- * field), 50 differing lines instead of the macro's 8 (relocation names only). What is left is register choice: retail
- * keeps the stored zero (li r0) and the field base (li r4, fresh in each arm) apart, the bit-field form reuses one zero.
- * It needs the (u32) casts: a u16 source is narrowed with clrlwi/srawi before the insert. A struct local starting from
- * {0, 0} and copied out per field grows the frame (488 lines). The field layout is a view over the u8 global, so this
- * is not adopted.
- * Round 4 (measured on GC/1.3.2, fn_1_B4AC0 only): no other retail function inserts a pad word into a fresh zero (a scan of every
- * retail object for `rlwimi` whose base was just set by `li 0` finds only this function and SDK code), so the macro is not
- * the pad API's sibling of PAD_BIT. The other game rlwimi sites (game.c fn_1_327F8, replay.c, font.c) are compiler output for
- * shift/or compositions and bit-field stores. Also no closer: a source-side bit-field view of the u16 buttons (181 lines), the
- * destination as a real union of u8 and bit-field struct instead of a view (177), a named zero local for the first store (50,
- * unchanged), a second `= 0` per arm (170). A `stick` wider than u8 or u16 adds a `clrlwi` before the last insert, which only
- * shifts every later branch offset (169 lines). What remains is the allocator: retail's per-arm base `li r4,0` is a copy of the
- * stored zero that was not coalesced, here it shares the stored zero's register. */
-#define PAD_FIELD_INSERT(reg, val, rot, mb, me) ((reg) = PPC_RLWIMI((reg), (val), (rot), (mb), (me)))
-#define SET_DIRS_LOW(val) PAD_FIELD_INSERT(lbl_1_bss_77309, (val), 0, 28, 31)
-#define SET_DIRS_HIGH(buttons) PAD_FIELD_INSERT(lbl_1_bss_77309, (buttons), 28, 24, 27)
-
 static inline void fn_1_B4AC0_closeChannel(CardTask *c) {
     s32 r;
     if (c->workArea != 0) {
@@ -7897,16 +7849,16 @@ void fn_1_B4AC0(void) {
     /* low nibble: d-pad or stick direction, high nibble: A B X Y */
     lbl_1_bss_77309 = 0;
     if (lbl_1_bss_718B0 == 255) {
-        SET_DIRS_LOW(MC_ALL_PADS.pressed.buttons);
-        SET_DIRS_HIGH(MC_ALL_PADS.pressed.buttons);
+        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, MC_ALL_PADS.pressed.buttons, 0, 28, 31);
+        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, MC_ALL_PADS.pressed.buttons, 28, 24, 27);
         stick = MC_ALL_PADS.pressed.analog & 0xF;
     } else {
-        SET_DIRS_LOW(lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.buttons);
-        SET_DIRS_HIGH(lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.buttons);
+        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.buttons, 0, 28, 31);
+        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.buttons, 28, 24, 27);
         stick = lbl_1_bss_9F8[lbl_1_bss_718B0].pressed.analog & 0xF;
     }
     if (stick != 0) {
-        SET_DIRS_LOW(stick);
+        lbl_1_bss_77309 = PPC_RLWIMI(lbl_1_bss_77309, stick, 0, 28, 31);
     }
 
     if (lbl_1_bss_718B2 != 255) {
@@ -8029,8 +7981,6 @@ void fn_1_B5258(char *destination, void *unused, const char *source, const char 
 
 /* FILE-SCOPE */ typedef const char *MsgRow[6];
 
-/* fzgx-allow: S2 pool primer sink */
-
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
@@ -8134,8 +8084,6 @@ void fn_1_B5310(void) {
 
 /* FILE-SCOPE */ typedef const char *MsgRow[6];
 
-/* fzgx-allow: S2 pool primer sink */
-
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
@@ -8236,8 +8184,6 @@ void fn_1_B5654(void) {
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */ typedef const char *MsgRow[6];
-
-/* fzgx-allow: S2 pool primer sink */
 
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
@@ -8365,8 +8311,6 @@ void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex) {
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */ typedef const char *MsgRow[6];
-
-/* fzgx-allow: S2 pool primer sink */
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -8707,8 +8651,6 @@ void fn_1_B5F20(void) {
 #define lbl_1_bss_71810 (*(u8 (*)[0xA1])&lbl_1_bss_71810)
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 /* FILE-SCOPE */ typedef char *StrRow_1_B6B28[6];
-
-/* fzgx-allow: A1 absolute retail data address */
 
 /* Tint colour for the overlay text: pool colour with full alpha. */
 
@@ -9079,7 +9021,7 @@ s32 fn_1_B7C6C(u32 arg0) {
 }
 
 /* VIEWS */
-u8 fn_1_B7CD4(void) {
+s32 fn_1_B7CD4(void) {
     return lbl_1_bss_718B8;
 }
 
@@ -9144,11 +9086,10 @@ int fn_1_B7E98(int index) {
     return lbl_1_bss_716C8[index].unk_1 != -3;
 }
 
-int fn_1_B7EC4(int index) {
-    int result = 0;
-    s8 value = lbl_1_bss_716C8[index].unk_1;
+s32 fn_1_B7EC4(s32 index) {
+    s32 result = 0;
 
-    if (value != -1 && value != -3) {
+    if (lbl_1_bss_716C8[index].unk_1 != -1 && lbl_1_bss_716C8[index].unk_1 != -3) {
         result = 1;
     }
     return result;
@@ -9336,15 +9277,6 @@ static inline s32 fileBlocks(CardTask *c, s32 i)
     return -n;
 }
 
-static inline BOOL card_ready(s32 chan) {
-    BOOL ok = FALSE;
-
-    if (lbl_1_bss_716C8[chan].unk_1 != -1 && lbl_1_bss_716C8[chan].unk_1 != -3) {
-        ok = TRUE;
-    }
-    return ok;
-}
-
 s32 fn_1_B8338(s32 chan)
 {
     CardTask *c;
@@ -9353,7 +9285,7 @@ s32 fn_1_B8338(s32 chan)
     lbl_1_bss_77334 = 0;
     lbl_1_bss_77338 = 1;
     lbl_1_bss_77339 = chan;
-    if (!card_ready(chan)) {
+    if (!fn_1_B7EC4(chan)) {
         return 0;
     }
     c = &lbl_1_bss_716C8[chan];
@@ -9407,7 +9339,7 @@ int fn_1_B88C4(void) {
 
     lbl_1_bss_77334 = 0;
     lbl_1_bss_77338 = 1;
-    if (!card_ready(0) && !card_ready(1)) {
+    if (!fn_1_B7EC4(0) && !fn_1_B7EC4(1)) {
         return 0;
     }
     chan = card_active_chan();
@@ -9460,220 +9392,209 @@ void fn_1_B8E84(s32 card, u8 *out_flags, u32 *out_a, u32 *out_b) {
 }
 
 /* VIEWS */
-#define lbl_1_bss_77344 (*(u8 *)&lbl_1_bss_77344)
 /* Overlay for the per-slot flag words inside lbl_1_bss_716C0. */
 
 s32 fn_1_B8EDC(s32 index)
 {
-    static const u32 color_header[1] = {0xFF402000};
-    static const u32 color_fade[1] = {0xFFFFFF00};
+    static const Color header_color = {0xFF, 0x40, 0x20, 0x00};
+    static const Color fade_color = {0xFF, 0xFF, 0xFF, 0x00};
 
-s32 *a;
-s32 *b;
-s32 *c;
-s32 *d;
-s32 *e;
-s32 y;
-s32 slide;
-u32 fade;
-f32 t;
-f32 alpha;
-u32 color;
-s32 count;
-s32 old;
-t = (*(s32 *)(&lbl_1_bss_77334)) / 15.0f ;
-alpha = t * t;
-if (lbl_1_bss_77338) {
-slide = (320.0f * (1.0f - alpha));
-} else {
-slide = (320.0f * -(1.0f - alpha));
-}
-fn_1_4D0A0();
-fn_1_4AEC0(1);
-fn_1_4AEB4(1.5f );
-fn_1_49410();
+    s32 y;
+    s32 slide;
+    Color fade;
+    f32 t;
+    f32 alpha;
+    Color color;
+    s32 count;
+    s32 old;
+    t = lbl_1_bss_77334 / 15.0f;
+    alpha = t * t;
+    if (lbl_1_bss_77338) {
+        slide = (320.0f * (1.0f - alpha));
+    } else {
+        slide = (320.0f * -(1.0f - alpha));
+    }
+    fn_1_4D0A0();
+    fn_1_4AEC0(1);
+    fn_1_4AEB4(1.5f);
+    fn_1_49410();
 #if VERSION != VERSION_JPN
-if (lbl_801A66B4 != 5) {
-fn_1_49590(0.5f );
-fn_1_495B0(0x80000000);
-}
+    if (lbl_801A66B4 != 5) {
+        fn_1_49590(0.5f);
+        fn_1_495B0(0x80000000);
+    }
 #endif
-fn_1_49614();
-fn_1_494DC(5);
-fn_1_495B0(0x80000000);
-fn_1_49738(fn_1_B5F00);
-fn_1_49748(5.0f );
-fn_1_49590(0.5f );
-fn_1_495C8(9);
-fn_1_496FC((slide + 320), 100.0f );
-fn_1_4954C(0.09f );
-color = ((0x3d4)==0x3d4 ? color_header[0] : color_fade[0]) ;
-fn_1_49514(&color);
-fn_1_4955C(1.1111111640930176f , 1.1111111640930176f );
-if ((lbl_801A66C8 & 63) < 48) {
-fn_1_495A0(alpha);
-} else {
-fn_1_495A0(0.01f * alpha);
-}
+    fn_1_49614();
+    fn_1_494DC(5);
+    fn_1_495B0(0x80000000);
+    fn_1_49738(fn_1_B5F00);
+    fn_1_49748(5.0f);
+    fn_1_49590(0.5f);
+    fn_1_495C8(9);
+    fn_1_496FC((slide + 320), 100.0f);
+    fn_1_4954C(0.09f);
+    color = header_color;
+    fn_1_49514(&color);
+    fn_1_4955C(1.1111111640930176f , 1.1111111640930176f);
+    if ((lbl_801A66C8 & 63) < 48) {
+        fn_1_495A0(alpha);
+    } else {
+        fn_1_495A0(0.01f * alpha);
+    }
 #if VERSION == VERSION_PAL
-fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(119)][lbl_801A66B4]);
+    fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(119)][lbl_801A66B4]);
 #else
-fn_1_4AE0C((const char *)(((u8 *)((u32 *)"WARNING"))));
+    fn_1_4AE0C("WARNING");
 #endif
-fn_1_49410();
+    fn_1_49410();
 #if VERSION == VERSION_JPN
-fn_1_495FC();
+    fn_1_495FC();
 #endif
-fn_1_4966C(0.0f , 8.0f );
+    fn_1_4966C(0.0f , 8.0f);
 #if VERSION != VERSION_JPN
-if (lbl_801A66B4 != 5) {
-fn_1_49590(0.5f );
-fn_1_495B0(0x80000000);
-fn_1_4966C(0.0f , 3.0f );
-}
+    if (lbl_801A66B4 != 5) {
+        fn_1_49590(0.5f);
+        fn_1_495B0(0x80000000);
+        fn_1_4966C(0.0f , 3.0f);
+    }
 #endif
 #if VERSION == VERSION_USA
-fn_1_495FC();
+    fn_1_495FC();
 #endif
-fn_1_4955C(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
-fn_1_495C8(9);
-fn_1_495A0(alpha);
-fn_1_496FC((slide + 320), 185.0f );
-if (index == 0) {
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(86)][lbl_801A66B4],
-           lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]);
-} else {
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(86)][lbl_801A66B4],
-           lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]);
-}
-count = 0;
-a = (s32 *)(&lbl_1_bss_77344 + 8) + index * 6;
-if (*(a -= 1) < 0 && !(((u32 *)(&lbl_1_bss_7733C))[index] & 2)) count = 1;
-b = (s32 *)(&lbl_1_bss_77344 + 16) + index * 6;
-if (*(b -= 1) < 0 && !(((u32 *)(&lbl_1_bss_7733C))[index] & 8)) count++;
-c = (s32 *)(&lbl_1_bss_77344 + 12) + index * 6;
-if (*(c -= 1) < 0 && !(((u32 *)(&lbl_1_bss_7733C))[index] & 4)) count++;
-d = (s32 *)(&lbl_1_bss_77344 + 20) + index * 6;
-if (*(d -= 1) < 0 && !(((u32 *)(&lbl_1_bss_7733C))[index] & 16)) count++;
-e = (s32 *)(&lbl_1_bss_77344 + 24) + index * 6;
-if (*(e -= 1) < 0 && !(((u32 *)(&lbl_1_bss_7733C))[index] & 32)) count++;
-y = 330 - (count - 1) * 25 / 2;
-fn_1_495C8(8);
-fn_1_4955C(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
-if (*a < 0 && !((((u32 *)(&lbl_1_bss_7733C))[index]) & 2) && lbl_1_bss_962 != 100) {
-fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+    fn_1_4955C(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
+    fn_1_495C8(9);
+    fn_1_495A0(alpha);
+    fn_1_496FC((slide + 320), 185.0f);
+    if (index == 0) {
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(86)][lbl_801A66B4],
+                   lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]);
+    } else {
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(86)][lbl_801A66B4],
+                   lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]);
+    }
+    count = 0;
+    if (lbl_1_bss_77344[index][1] < 0 && !(lbl_1_bss_7733C[index] & 2)) count = 1;
+    if (lbl_1_bss_77344[index][3] < 0 && !(lbl_1_bss_7733C[index] & 8)) count++;
+    if (lbl_1_bss_77344[index][2] < 0 && !(lbl_1_bss_7733C[index] & 4)) count++;
+    if (lbl_1_bss_77344[index][4] < 0 && !(lbl_1_bss_7733C[index] & 16)) count++;
+    if (lbl_1_bss_77344[index][5] < 0 && !(lbl_1_bss_7733C[index] & 32)) count++;
+    y = 330 - (count - 1) * 25 / 2;
+    fn_1_495C8(8);
+    fn_1_4955C(VERSION_SELECT(0.7f, 0.6f, 0.7f), VERSION_SELECT(0.7f, 0.6f, 0.7f));
+    if (lbl_1_bss_77344[index][1] < 0 && !((lbl_1_bss_7733C[index]) & 2) && lbl_1_bss_962 != 100) {
+        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(88)][lbl_801A66B4]);
+        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(88)][lbl_801A66B4]);
 #else
-fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
-fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*a));
+        fn_1_496FC((slide + 255), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][1]));
 #else
-fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-fn_1_4AE0C((const char *)((u32 *)"/bcffa0a0/      \202S/bcffffff/"));
+        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
+        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
+        fn_1_4AE0C("/bcffa0a0/      \202S/bcffffff/");
 #endif
-y += 25;
-}
-if (*b < 0 && !((((u32 *)(&lbl_1_bss_7733C))[index]) & 8) && lbl_1_bss_962 != 100) {
-fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+        y += 25;
+    }
+    if (lbl_1_bss_77344[index][3] < 0 && !((lbl_1_bss_7733C[index]) & 8) && lbl_1_bss_962 != 100) {
+        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(87)][lbl_801A66B4]);
+        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(87)][lbl_801A66B4]);
 #else
-fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
-fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*b));
+        fn_1_496FC((slide + 255), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][3]));
 #else
-fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-fn_1_4AE0C((const char *)((u32 *)"/bcffa0a0/    \202P\202W/bcffffff/"));
+        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
+        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
+        fn_1_4AE0C("/bcffa0a0/    \202P\202W/bcffffff/");
 #endif
-y += 25;
-}
-if (*c < 0 && !((((u32 *)(&lbl_1_bss_7733C))[index]) & 4) && lbl_1_bss_962 != 100) {
-fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+        y += 25;
+    }
+    if (lbl_1_bss_77344[index][2] < 0 && !((lbl_1_bss_7733C[index]) & 4) && lbl_1_bss_962 != 100) {
+        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(86)][lbl_801A66B4]);
+        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(86)][lbl_801A66B4]);
 #else
-fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(83)][lbl_801A66B4]);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(83)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
-fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*c));
+        fn_1_496FC((slide + 255), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][2]));
 #else
-fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-fn_1_4AE0C((const char *)((u32 *)"/bcffa0a0/      \202R/bcffffff/"));
+        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
+        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
+        fn_1_4AE0C("/bcffa0a0/      \202R/bcffffff/");
 #endif
-y += 25;
-}
-if (*d < 0 && !((((u32 *)(&lbl_1_bss_7733C))[index]) & 16)) {
-fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+        y += 25;
+    }
+    if (lbl_1_bss_77344[index][4] < 0 && !((lbl_1_bss_7733C[index]) & 16)) {
+        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
+        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
 #else
-fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(82)][lbl_801A66B4]);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(82)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
-fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*d));
+        fn_1_496FC((slide + 255), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][4]));
 #else
-fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
-fn_1_4AE0C((const char *)((u32 *)"/bcffa0a0/      \202R/bcffffff/"));
+        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
+        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
+        fn_1_4AE0C("/bcffa0a0/      \202R/bcffffff/");
 #endif
-y += 25;
-}
-if (*e < 0 && !((((u32 *)(&lbl_1_bss_7733C))[index]) & 32) && lbl_1_bss_962 != 100) {
-fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
+        y += 25;
+    }
+    if (lbl_1_bss_77344[index][5] < 0 && !((lbl_1_bss_7733C[index]) & 32) && lbl_1_bss_962 != 100) {
+        fn_1_496FC((slide + VERSION_SELECT(130, 100, 130)), y);
 #if VERSION == VERSION_PAL
-fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
+        fn_1_4CF3C(160.0f, lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
 #else
-fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(81)][lbl_801A66B4]);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(81)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
-fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[84][lbl_801A66B4], PPC_ABS(*e));
+        fn_1_496FC((slide + 255), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[84][lbl_801A66B4], PPC_ABS(lbl_1_bss_77344[index][5]));
 #else
-fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
-fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
-fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
+        fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
+        fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
+        fn_1_496FC((slide + VERSION_SELECT(360, 390, 360)), y);
 #if VERSION == VERSION_PAL
-if (lbl_801A66B4 == 4) {
-fn_1_4CF3C(80.0f, "/bcffa0a0/da \202R a \202P\202R/bcffffff/");
-} else {
-fn_1_4AE0C((const char *)((u32 *)"/bcffa0a0/\202R\201`\202P\202R/bcffffff/"));
-}
+        if (lbl_801A66B4 == 4) {
+            fn_1_4CF3C(80.0f, "/bcffa0a0/da \202R a \202P\202R/bcffffff/");
+        } else {
+            fn_1_4AE0C("/bcffa0a0/\202R\201`\202P\202R/bcffffff/");
+        }
 #else
-fn_1_4AE0C((const char *)((u32 *)"/bcffa0a0/\202R\201`\202P\202R/bcffffff/"));
+        fn_1_4AE0C("/bcffa0a0/\202R\201`\202P\202R/bcffffff/");
 #endif
 #endif
-}
-fade = ((0x3d8)==0x3d4 ? color_header[0] : color_fade[0]) ;
-((u8 *)&fade)[3] = (255.0f * alpha);
-fn_1_4D274(*(Color *)&fade, 40.0f );
-fn_1_4AEC0(0);
-fn_1_4AEB4(0.0f );
-if (lbl_1_bss_77338) {
-old = (*(s32 *)(&lbl_1_bss_77334)) ;
-(*(s32 *)(&lbl_1_bss_77334)) = old + 1;
-if (old >= 15) (*(s32 *)(&lbl_1_bss_77334)) = 15;
-if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) && (*(s32 *)(&lbl_1_bss_77334)) >= 15)
-lbl_1_bss_77338 = 0;
-} else {
-old = (*(s32 *)(&lbl_1_bss_77334)) ;
-(*(s32 *)(&lbl_1_bss_77334)) = old - 1;
-if (old < 0) return 1;
-}
-return 0;
+    }
+    fade = fade_color;
+    fade.a = 255.0f * alpha;
+    fn_1_4D274(fade, 40.0f);
+    fn_1_4AEC0(0);
+    fn_1_4AEB4(0.0f);
+    if (lbl_1_bss_77338) {
+        old = lbl_1_bss_77334;
+        lbl_1_bss_77334 = old + 1;
+        if (old >= 15) lbl_1_bss_77334 = 15;
+        if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) && lbl_1_bss_77334 >= 15)
+            lbl_1_bss_77338 = 0;
+    } else {
+        old = lbl_1_bss_77334;
+        lbl_1_bss_77334 = old - 1;
+        if (old < 0) return 1;
+    }
+    return 0;
 }
 #undef lbl_1_bss_77344
 
@@ -9758,75 +9679,55 @@ void fn_1_B9C0C(void) {
 // Saves populated slots before resetting each slot for reuse.
 
 void fn_1_B9C38(s32 index) {
-    McFile *slot;
-    s32 slot_index;
+    s32 i;
 
-    slot = lbl_1_bss_77380[index];
-    for (slot_index = 0; slot_index < 0x7f; slot_index++) {
-        if (slot->info != 0) {
-            fn_1_46B4(__OSCurrHeap, slot->info, "memcard.c", MC_LINE(0x2776));
+    for (i = 0; i < 127; i++) {
+        if (lbl_1_bss_77380[index][i].info != 0) {
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_77380[index][i].info, "memcard.c", MC_LINE(0x2776));
         }
-
-        slot->type = 0;
-        slot->name[0] = 0;
-        slot->size = 0;
-        slot->time = 0;
-        slot->info = 0;
-        slot++;
+        lbl_1_bss_77380[index][i].type = 0;
+        lbl_1_bss_77380[index][i].name[0] = 0;
+        lbl_1_bss_77380[index][i].size = 0;
+        lbl_1_bss_77380[index][i].time = 0;
+        lbl_1_bss_77380[index][i].info = 0;
     }
 }
 
-void fn_1_B9CCC(s32 index, u32 flags) {
-    u8 *table;
+void fn_1_B9CCC(s32 index, s32 flags) {
     MemcardRequest request;
-    s32 valid;
-    s32 bit_27;
-    s32 bit_29;
-    s32 bit_26;
+#if VERSION != VERSION_JPN
     s32 count;
-    u32 offset;
-    CardTask *entry;
+#endif
 
-    valid = 0;
-    offset = index * VERSION_SELECT(0xA0, 0xA0, 0x98);
-    entry = (CardTask *)&lbl_1_bss_716C8;
-    entry = (CardTask *)((u8 *)entry + offset);
-    if (entry->unk_1 != -1 && entry->unk_1 != -3) {
-        valid = 1;
-    }
-    if (valid) {
+    if (fn_1_B7EC4(index)) {
 #if VERSION != VERSION_JPN
         count = 0;
-        bit_27 = flags & 0x10;
-        if (bit_27) {
+        if (flags & 0x10) {
             count = 1;
         }
-        bit_26 = flags & 0x20;
-        if (bit_26) {
-            count += 1;
+        if (flags & 0x20) {
+            count++;
         }
-        bit_29 = flags & 0x04;
-        if (bit_29) {
-            count += 1;
+        if (flags & 4) {
+            count++;
         }
 #endif
         fn_80008BEC(&request, 0, sizeof(MemcardRequest));
-        table = (u8 *)lbl_1_bss_77380[index];
-        fn_80008BEC(table, 0, sizeof(McFile));
-        request.buffer = table;
+        fn_80008BEC(&lbl_1_bss_77380[index][0], 0, sizeof(McFile));
+        request.buffer = &lbl_1_bss_77380[index][0];
         request.unk_20 = flags;
 #if VERSION != VERSION_JPN
         if (count == 1) {
-            if (bit_27) {
+            if (flags & 0x10) {
                 request.file = 4;
-            } else if (bit_29) {
+            } else if (flags & 4) {
                 request.file = 2;
-            } else if (bit_26) {
+            } else if (flags & 0x20) {
                 request.file = 5;
             }
         }
 #endif
-        fn_1_AA6D8(4, (u8)index, &request);
+        fn_1_AA6D8(4, index, &request);
     }
 }
 
@@ -9844,42 +9745,10 @@ static inline void card_read_serial(s32 chan, u64 *serial) {
 
 #endif
 
-static inline s32 fn_1_B9DE8_mount(void *data, s32 chan) {
-    s32 result;
-    CardTask *slot = &lbl_1_bss_716C8[chan];
-    slot->workArea = fn_1_45D0(__OSCurrHeap, 0xA000, FILE_STR, 0x256D);
-    do {
-        result = CARDMount(chan, slot->workArea, 0);
-    } while (result == -1);
-    if (result != 0 && result != -6) {
-        if (slot->workArea != 0) {
-            fn_1_46B4(__OSCurrHeap, slot->workArea, FILE_STR, 0x2573);
-            slot->workArea = 0;
-        }
-    } else {
-        s32 tmp;
-        do {
-            tmp = CARDCheck(chan);
-        } while (tmp == -1);
-        result = tmp;
-    }
-    return result;
-}
-
-static inline void fn_1_B9DE8_unmount(void *data, s32 chan) {
-    CardTask *slot = &lbl_1_bss_716C8[chan];
-    do {
-    } while (CARDUnmount(chan) == -1);
-    if ((slot->workArea) != 0) {
-        fn_1_46B4(__OSCurrHeap, slot->workArea, FILE_STR, 0x258C);
-        slot->workArea = 0;
-    }
-}
-
 /* expanded in place: both slots share the caller's serial pointer */
 
-#define fn_1_B9DE8_slot(data, chan) do { \
-    if (fn_1_B9DE8_mount(data, chan) == 0) { \
+#define fn_1_B9DE8_slot(chan) do { \
+    if (fn_1_B800C(chan) == 0) { \
         serial = &lbl_1_bss_716C8[chan].serial; \
         if (CARDGetSerialNo(chan, (u64 *)serial) != 0) { \
             *serial = 0; \
@@ -9888,19 +9757,16 @@ static inline void fn_1_B9DE8_unmount(void *data, s32 chan) {
     } else { \
         ((u64 *)lbl_1_bss_7A388)[chan] = 0; \
     } \
-    fn_1_B9DE8_unmount(data, chan); \
+    fn_1_B80F0(chan); \
 } while (0)
 
 void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
-    void *data = &lbl_1_data_35AC8;
-    s32 *lang = &lbl_801A66B4;
-    void **flag = &lbl_1_bss_7A380;
     u64 *serial;
     fn_80008BEC((void *)arg0, 0, 0x48);
     arg0->unk_22 = 3;
     arg0->unk_1A = -1;
     arg0->unk_1C = -1;
-    *flag = 0;
+    lbl_1_bss_7A380 = 0;
     fn_1_465D0(((const char **)lbl_1_data_35B5C)[lbl_801A66B4], 1);
     fn_1_465D0(((const char **)lbl_1_data_35B9C)[lbl_801A66B4], 1);
     fn_1_465D0(((const char **)lbl_1_data_35BDC)[lbl_801A66B4], 1);
@@ -9935,8 +9801,8 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
         ((u64 *)lbl_1_bss_7A388)[1] = *serial;
     }
 #elif VERSION == VERSION_USA
-    fn_1_B9DE8_slot(data, 0);
-    fn_1_B9DE8_slot(data, 1);
+    fn_1_B9DE8_slot(0);
+    fn_1_B9DE8_slot(1);
 #endif
 }
 #undef FILE_STR
@@ -9945,66 +9811,8 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
 /* VIEWS */
 
 
-static inline u8 BA_pending(void) {
-u8 bits = 0;
-if (lbl_1_bss_716C8[0].unk_2 != 255) bits |= 1;
-if (lbl_1_bss_716C8[1].unk_2 != 255) bits |= 2;
-if (lbl_1_bss_71810.unk_2 != 255) bits |= 4;
-return bits;
-}
-
 static inline s8 BA_status(s32 chan) {
 return lbl_1_bss_716C8[chan].unk_1;
-}
-
-static inline s32 BA_busy(void) {
-return lbl_1_bss_718B8;
-}
-
-static inline s32 BA_available(s32 chan) {
-s32 result = 0;
-if ((s8)lbl_1_bss_716C8[chan].unk_1 != -1 && (s8)lbl_1_bss_716C8[chan].unk_1 != -3) result = 1;
-return result;
-}
-
-static inline void BA_clear(s32 chan) {
-s32 i;
-for (i = 0; i < 127; i++) {
-if (lbl_1_bss_77380[chan][i].info)
-fn_1_46B4(__OSCurrHeap, lbl_1_bss_77380[chan][i].info, "memcard.c", MC_LINE(0x2776));
-lbl_1_bss_77380[chan][i].type = 0;
-lbl_1_bss_77380[chan][i].name[0] = 0;
-lbl_1_bss_77380[chan][i].size = 0;
-lbl_1_bss_77380[chan][i].time = 0;
-lbl_1_bss_77380[chan][i].info = 0;
-}
-}
-
-static inline s32 BA_start_mount(s32 chan) {
-s32 result;
-CardTask *port = &lbl_1_bss_716C8[chan];
-port->workArea = fn_1_45D0(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x256D));
-do { result = CARDMount(chan, port->workArea, 0); } while (result == -1);
-if (result != 0 && result != -6) {
-if (port->workArea) {
-fn_1_46B4(__OSCurrHeap, port->workArea, "memcard.c", MC_LINE(0x2573));
-port->workArea = 0;
-}
-} else {
-s32 check;
-do { check = ((s32)CARDCheck(chan)); } while (check == -1);
-result = check;
-}
-return result;
-}
-
-static inline void BA_finish_mount(s32 chan) {
-CardTask *port = &lbl_1_bss_716C8[chan];
-while (CARDUnmount(chan) == -1) {}
-if (port->workArea) {
-fn_1_46B4(__OSCurrHeap, port->workArea, "memcard.c", MC_LINE(0x258C));
-port->workArea = 0;
-}
 }
 
 #if VERSION == VERSION_PAL
@@ -10019,50 +9827,19 @@ do { result = CARDUnmount(chan); } while (result == -1);
 fn_1_46B4(__OSCurrHeap, lbl_1_bss_716C8[chan].workArea, "memcard.c", line_b);
 lbl_1_bss_716C8[chan].workArea = 0;
 lbl_1_bss_7A388[chan] = *s;
-BA_finish_mount(chan);
+fn_1_B80F0(chan);
 }
 #elif VERSION == VERSION_USA
 static inline void BA_mount_into(u64_L **serialp, s32 chan) {
-s32 result = BA_start_mount(chan);
+s32 result = fn_1_B800C(chan);
 if (result == 0) {
 *serialp = (u64_L *)((u8 *)lbl_1_bss_716C8 + (0x98 + chan * sizeof(CardTask)));
 if (((s32)CARDGetSerialNo(chan, (u64 *)((void *)(*serialp)))) != 0) **serialp = 0;
 lbl_1_bss_7A388[chan] = **serialp;
 } else lbl_1_bss_7A388[chan] = 0;
-BA_finish_mount(chan);
+fn_1_B80F0(chan);
 }
 #endif
-
-static inline void BA_request_flags(s32 chan, u32 *flagsp) {
-s32 flags = *flagsp;
-s32 count;
-MemcardRequest request;
-if (BA_available(chan)) {
-#if VERSION != VERSION_JPN
-count = 0;
-if (flags & 0x10) count = 1;
-if (flags & 0x20) count++;
-if (flags & 4) count++;
-#endif
-fn_80008BEC(&request, 0, sizeof(MemcardRequest));
-fn_80008BEC(&lbl_1_bss_77380[chan][0], 0, sizeof(McFile));
-request.buffer = &lbl_1_bss_77380[chan][0];
-request.unk_20 = flags;
-#if VERSION != VERSION_JPN
-if (count == 1) {
-if (flags & 0x10) request.file = 4;
-else if (flags & 4) request.file = 2;
-else if (flags & 0x20) request.file = 5;
-}
-#endif
-fn_1_AA6D8(4, chan, &request);
-}
-}
-
-static inline s32 BA_enabled_state(s32 chan, s32 flags) {
-return flags & (1 << chan);
-}
-
 
 s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0) {
 BAState *st = (BAState *)arg0;
@@ -10075,9 +9852,9 @@ u8 out13, out12, out11, out10;
 s16 n;
 u64_L *serial;
 #if VERSION == VERSION_PAL
-if (BA_pending()) {
+if (fn_1_B7C00()) {
 if ((s8)lbl_1_bss_716C8[0].unk_1 == -3) {
-BA_clear(0);
+fn_1_B9C38(0);
 st->unk_5 &= ~1;
 st->unk_40[0] = 0;
 st->unk_1E[0] = 0;
@@ -10085,9 +9862,9 @@ st->unk_20[0] = 0;
 lbl_1_bss_7A388[0] = 0;
 }
 }
-if (BA_pending()) {
+if (fn_1_B7C00()) {
 if ((s8)lbl_1_bss_716C8[1].unk_1 == -3) {
-BA_clear(1);
+fn_1_B9C38(1);
 st->unk_5 &= ~2;
 st->unk_40[1] = 0;
 st->unk_1E[1] = 0;
@@ -10096,18 +9873,18 @@ lbl_1_bss_7A388[1] = 0;
 }
 }
 #else
-if (BA_pending()) {
+if (fn_1_B7C00()) {
 if ((s8)lbl_1_bss_716C8[st->unk_16].unk_1 == -3) {
 if (st->unk_16 == 0) st->unk_1E[0] = 0;
 else st->unk_1E[1] = 0;
 }
 }
 #endif
-if (BA_pending()) return 2;
+if (fn_1_B7C00()) return 2;
 #if VERSION != VERSION_JPN
-if (BA_available(0) && lbl_1_bss_716C8[0].serial != lbl_1_bss_7A388[0]) {
+if (fn_1_B7EC4(0) && lbl_1_bss_716C8[0].serial != lbl_1_bss_7A388[0]) {
 lbl_1_bss_7A388[0] = lbl_1_bss_716C8[0].serial;
-BA_clear(0);
+fn_1_B9C38(0);
 st->unk_5 &= ~1;
 st->unk_40[0] = 0;
 st->unk_1E[0] = 0;
@@ -10118,9 +9895,9 @@ return 2;
 }
 #endif
 #if VERSION != VERSION_JPN
-if (BA_available(1) && lbl_1_bss_716C8[1].serial != lbl_1_bss_7A388[1]) {
+if (fn_1_B7EC4(1) && lbl_1_bss_716C8[1].serial != lbl_1_bss_7A388[1]) {
 lbl_1_bss_7A388[1] = lbl_1_bss_716C8[1].serial;
-BA_clear(1);
+fn_1_B9C38(1);
 st->unk_5 &= ~2;
 st->unk_40[1] = 0;
 st->unk_1E[1] = 0;
@@ -10130,17 +9907,17 @@ st->unk_3E &= ~1;
 return 2;
 }
 #endif
-if (BA_available(st->unk_16) &&
+if (fn_1_B7EC4(st->unk_16) &&
 lbl_1_bss_716C8[st->unk_16].freeBlocks == -1 &&
 lbl_1_bss_716C8[st->unk_16].freeFiles == -1) fn_1_B8338(st->unk_16);
 if (st->unk_3E & 1) {
-if (BA_busy() && (st->unk_3E & 1)) {
+if (fn_1_B7CD4() && (st->unk_3E & 1)) {
 if (st->unk_16 == 0) st->unk_1E[0] = 1;
 else st->unk_1E[1] = 1;
 }
 st->unk_40[st->unk_16] = lbl_1_bss_718B4;
 if (lbl_1_bss_718B4 == -123) {
-BA_clear(st->unk_16);
+fn_1_B9C38(st->unk_16);
 st->unk_5 &= ~(1 << st->unk_16);
 if (st->unk_16 == 0) st->unk_1E[0] = 0;
 if (st->unk_16 == 1) st->unk_1E[1] = 0;
@@ -10149,9 +9926,9 @@ return 2;
 }
 }
 #if VERSION == VERSION_PAL
-if (!BA_busy() && (st->unk_3E & 1)) {
+if (!fn_1_B7CD4() && (st->unk_3E & 1)) {
 if (st->unk_5 & (1 << st->unk_16)) {
-BA_clear(st->unk_16);
+fn_1_B9C38(st->unk_16);
 st->unk_5 &= ~(1 << st->unk_16);
 st->unk_3E &= ~1;
 if (lbl_1_bss_718B4 == -121) {
@@ -10163,9 +9940,9 @@ return 2;
 st->unk_3E &= ~1;
 }
 #else
-if (!BA_busy() && (st->unk_3E & 1) &&
+if (!fn_1_B7CD4() && (st->unk_3E & 1) &&
 (st->unk_5 & (1 << st->unk_16))) {
-BA_clear(st->unk_16);
+fn_1_B9C38(st->unk_16);
 st->unk_5 &= ~(1 << st->unk_16);
 st->unk_3E &= ~1;
 if (lbl_1_bss_718B4 == -121) {
@@ -10177,17 +9954,17 @@ return 2;
 #endif
 if ((s8)st->unk_22 != 1 && (s8)st->unk_22 != 2) {
 st->unk_20[0] = st->unk_1E[0];
-if (BA_available(0)) st->unk_1E[0] = 1;
+if (fn_1_B7EC4(0)) st->unk_1E[0] = 1;
 else st->unk_1E[0] = 0;
 if (st->unk_20[0] != 0 || st->unk_1E[0] != 0) {
 if (st->unk_20[0] == 0 && st->unk_1E[0] == 1) {
-BA_clear(0);
+fn_1_B9C38(0);
 #if VERSION == VERSION_PAL
 BA_mount_into(&serial, 0, 10470, 10474);
 #elif VERSION == VERSION_USA
 BA_mount_into(&serial, 0) ;
 #endif
-BA_request_flags(0, &st->unk_0) ;
+fn_1_B9CCC(0, st->unk_0);
 st->unk_5 |= 1;
 st->unk_16 = 0;
 st->unk_3C = 255;
@@ -10196,7 +9973,7 @@ st->unk_22 = 1;
 st->unk_3E |= 1;
 return 2;
 } else if (st->unk_20[0] == 1 && st->unk_1E[0] == 0) {
-BA_clear(0);
+fn_1_B9C38(0);
 st->unk_5 &= ~1;
 st->unk_40[0] = 0;
 st->unk_20[0] = 0;
@@ -10205,7 +9982,7 @@ return 2;
 } else if (st->unk_20[0] == 1 && st->unk_1E[0] == 1) st->unk_3E &= ~1;
 }
 } else if (st->unk_1E[0] == 1 && BA_status(0) == -3) {
-BA_clear(0);
+fn_1_B9C38(0);
 st->unk_5 &= ~1;
 st->unk_40[0] = 0;
 st->unk_1E[0] = 0;
@@ -10216,17 +9993,17 @@ return 2;
 }
 if ((s8)st->unk_22 != 1 && (s8)st->unk_22 != 2) {
 st->unk_20[1] = st->unk_1E[1];
-if (BA_available(1)) st->unk_1E[1] = 1;
+if (fn_1_B7EC4(1)) st->unk_1E[1] = 1;
 else st->unk_1E[1] = 0;
 if (st->unk_20[1] != 0 || st->unk_1E[1] != 0) {
 if (st->unk_20[1] == 0 && st->unk_1E[1] == 1) {
-BA_clear(1);
+fn_1_B9C38(1);
 #if VERSION == VERSION_PAL
 BA_mount_into(&serial, 1, 10536, 10540);
 #elif VERSION == VERSION_USA
 BA_mount_into(&serial, 1) ;
 #endif
-BA_request_flags(1, &st->unk_0) ;
+fn_1_B9CCC(1, st->unk_0);
 st->unk_5 |= 2;
 st->unk_16 = 1;
 st->unk_3C = 255;
@@ -10235,7 +10012,7 @@ st->unk_22 = 1;
 st->unk_3E |= 1;
 return 2;
 } else if (st->unk_20[1] == 1 && st->unk_1E[1] == 0) {
-BA_clear(1);
+fn_1_B9C38(1);
 st->unk_5 &= ~2;
 st->unk_40[1] = 0;
 st->unk_20[1] = 0;
@@ -10244,7 +10021,7 @@ return 2;
 } else if (st->unk_20[1] == 1 && st->unk_1E[1] == 1) st->unk_3E &= ~1;
 }
 } else if (st->unk_1E[1] == 1 && BA_status(1) == -3) {
-BA_clear(1);
+fn_1_B9C38(1);
 st->unk_5 &= ~2;
 st->unk_40[1] = 0;
 st->unk_1E[1] = 0;
@@ -10320,7 +10097,7 @@ n = st->unk_30[st->unk_16];
 st->unk_18 = (st->unk_18 + n) % n;
 count = lbl_1_bss_9F8[0].pressed.buttons;
 if (PAD_BIT(count, 9)) { sound_se_play_always(0xA9011000); return 1; }
-if (BA_enabled_state(st->unk_16, st->unk_5) && PAD_BIT(count, 8)) {
+if ((st->unk_5 & (1 << st->unk_16)) && PAD_BIT(count, 8)) {
 if (st->unk_30[st->unk_16] - 1 != st->unk_18 || (st->unk_4 & 1)) {
 sound_se_play_always(0xA9011100);
 st->unk_22 = 6;
@@ -11949,8 +11726,6 @@ void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 sc
 }
 
 
-/* fzgx-allow: S2 pool primer sink */
-
 static const f32 C_1C8 = 0.0f;
 
 static const f32 C_1E0 = 1.0f;
@@ -11976,13 +11751,13 @@ void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
 #if VERSION != VERSION_JPN
     if (lbl_801A66B4 != 5) {
         fn_1_49590(C_23C);
-        fn_1_495B0(0x80000000); // fzgx-allow: A1 bitmask
+        fn_1_495B0(0x80000000);
     }
 #endif
     fn_1_494DC(8);
     fn_1_49738(fn_1_5233C);
     fn_1_49748(C_1C8);
-    fn_1_495B0(0x80000000); // fzgx-allow: A1 bitmask
+    fn_1_495B0(0x80000000);
     fn_1_495C8(1);
     temp = size / C_5D8;
     fn_1_4955C(temp, temp);
@@ -11996,12 +11771,12 @@ void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
 #if VERSION != VERSION_JPN
     if (lbl_801A66B4 != 5) {
         fn_1_49590(C_23C);
-        fn_1_495B0(0x80000000); // fzgx-allow: A1 bitmask
+        fn_1_495B0(0x80000000);
     }
 #endif
     fn_1_49738(fn_1_5233C);
     fn_1_49748(C_1E0);
-    fn_1_495B0(0x80000000); // fzgx-allow: A1 bitmask
+    fn_1_495B0(0x80000000);
     fn_1_495C8(1);
     fn_1_4966C(C_5DC, C_1C8);
     temp = size / C_5D8;
@@ -12013,14 +11788,13 @@ void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
 }
 
 /* VIEWS */
-/* fzgx-allow: S2 pool primer sink */
 
 /* parameter order from the callers (BC310 passes the two ints in r4/r5 and the floats in f1/f2) */
 void fn_1_BFBF4(s32 arg0, s32 arg3, s32 arg4, f32 arg1, f32 arg2)
 {
-    static const u32 color_word[1] = {0xB0FFB000};
-    u32 pool_word = color_word[0];
-    fn_1_49514(&pool_word);
+    Color color = {0xB0, 0xFF, 0xB0, 0x00};
+
+    fn_1_49514(&color);
 
     fn_1_4955C(16.0f * arg1 / 24.0f, 16.0f * arg1 / 24.0f);
 
@@ -12039,13 +11813,11 @@ void fn_1_BFCF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, f32 
 #if VERSION != VERSION_JPN
     if (lbl_801A66B4 != 5) {
         fn_1_49590(0.5f);
-        // fzgx-allow: A1 target uses the absolute sentinel address.
         fn_1_495B0((s32)0x80000000);
     }
 #endif
 
     fn_1_494DC(6);
-    // fzgx-allow: A1 target uses the absolute sentinel address.
     fn_1_495B0((s32)0x80000000);
     fn_1_495C8(1);
     fn_1_4955C(0.9f * arg5, (1.2 * arg5));
@@ -12167,15 +11939,11 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
 #undef CLAMP01
 #undef X
 
-/* fzgx-allow: S2 pool primer sink */
-
 void fn_1_C023C(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused) {
-    static const u32 color_t29[1] = {0xFFFFA0FF};
+    Color color = {0xFF, 0xFF, 0xA0, 0xFF};
     Fn1C023CBuf local_b;
-    u32 local_a;
 
-    local_a = color_t29[0];
-    fn_1_49514(&local_a);
+    fn_1_49514(&color);
     fn_1_495C8(8);
     fn_1_496FC(a, b);
     fn_1_4955C(value, value);
@@ -12191,11 +11959,8 @@ void fn_1_C023C(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 
 }
 
 /* VIEWS */
-/* fzgx-allow: S2 pool primer sink */
 
 void fn_1_C0374(s32 arg0, s32 arg1, f32 value, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, f32 unused) {
-    static const u32 color_t30[1] = {0xFFFFA0FF};
-    u32 local;
     u8 buffer[0x40];
 
     fn_1_49410();
@@ -12210,8 +11975,10 @@ void fn_1_C0374(s32 arg0, s32 arg1, f32 value, u32 arg2, u32 arg3, u32 arg4, u32
     fn_1_49614();
     fn_1_49738(fn_1_5233C);
     fn_1_49748((1.0f));
-    local = color_t30[0];
-    fn_1_49514(&local);
+    {
+        Color color = {0xFF, 0xFF, 0xA0, 0xFF};
+        fn_1_49514(&color);
+    }
     fn_1_495C8(9);
     fn_1_496FC(arg0, arg1);
     fn_1_4955C(value, value);
@@ -12359,26 +12126,6 @@ void fn_1_C062C(SaveReq *req, McFile *first, McFile *second) {
 }
 
 /* VIEWS */
-// Reads `len` uppercase hexadecimal digits, most significant first.
-
-static inline u32 parse_hex(u8 *text, s32 len) {
-    s32 i;
-    u32 c;
-    u32 value;
-
-    value = 0;
-    for (i = 0; i < len; i++, text++) {
-        c = *text;
-        if (c >= 'A' && c <= 'F') {
-            c -= 'A' - 10;
-        } else {
-            c -= '0';
-        }
-        value += c << ((len - 1 - i) << 2);
-    }
-    return value;
-}
-
 // Parses the entry's hexadecimal size field and reallocates the request buffer.
 
 void fn_1_C0B0C(MemcardRequest_C0B0C *req, void *unused1, void *unused2) {
@@ -12390,9 +12137,9 @@ void fn_1_C0B0C(MemcardRequest_C0B0C *req, void *unused1, void *unused2) {
     if (entry->type == 2) {
         req->unk_C = 0x3ea8;
     } else if (entry->type == 4) {
-        req->unk_C = parse_hex((u8 *)entry->name, 5);
+        req->unk_C = parseHex((u8 *)entry->name, 5);
     } else if (entry->type == 5) {
-        req->unk_C = parse_hex((u8 *)entry->name, 8);
+        req->unk_C = parseHex((u8 *)entry->name, 8);
     }
 
     if (req->unk_8 != 0) {
@@ -12523,21 +12270,6 @@ static inline void SortEntries(McFile *entries, McName *names) {
     }
 }
 
-static inline void ClearEntries(McFile *entries) {
-    s32 i;
-
-    for (i = 0; i < 127; i++) {
-        if (entries[i].info != 0) {
-            fn_1_46B4(__OSCurrHeap, entries[i].info, "memcard.c", MC_LINE(0x2776));
-        }
-        entries[i].type = 0;
-        entries[i].name[0] = 0;
-        entries[i].size = 0;
-        entries[i].time = 0;
-        entries[i].info = 0;
-    }
-}
-
 void fn_1_C1394(McState *state) {
     McFile *src;
     McFile *dst;
@@ -12567,7 +12299,7 @@ void fn_1_C1394(McState *state) {
     if ((s32)lbl_1_bss_718B8 == 0) {
         OSReport("result_code: %d\n", lbl_1_bss_718B4);
         if (lbl_1_bss_718B4 == -123) {
-            ClearEntries(lbl_1_bss_77380[state->unk_16]);
+            fn_1_B9C38(state->unk_16);
             state->unk_5 &= ~(1 << state->unk_16);
             if (state->unk_16 == 0) {
                 state->unk_1E = 0;
@@ -12611,43 +12343,6 @@ void fn_1_C1394(McState *state) {
 void fn_1_C17CC(void *unused0, void *unused1, void *unused2) {
 }
 
-static inline u32 fn_1_hexnum(u8 *s, u32 len) {
-	u32 i;
-	u32 c;
-	u32 v;
-
-	v = 0;
-	for (i = 0; i < len; i++) {
-		c = s[i];
-		if (c >= 0x41 && c <= 0x46) {
-			c -= 0x37;
-		} else {
-			c -= 0x30;
-		}
-		v += c << ((len - 1 - i) * 4);
-	}
-	return v;
-}
-
-static inline u32 fn_1_hexnum2(u8 *s, u32 len) {
-	u8 *p;
-	u32 i;
-	u32 c;
-	u32 v;
-
-	v = 0;
-	for (i = 0, p = s; i < len; i++, p++) {
-		c = *p;
-		if (c >= 0x41 && c <= 0x46) {
-			c -= 0x37;
-		} else {
-			c -= 0x30;
-		}
-		v += c << ((len - 1 - i) * 4);
-	}
-	return v;
-}
-
 void fn_1_C17D0(void *arg0, McFile *file, McFile *prev) {
 	u32 val;
 
@@ -12659,9 +12354,9 @@ void fn_1_C17D0(void *arg0, McFile *file, McFile *prev) {
 	if (file->type == 2) {
 		val = 0x3EA8;
 	} else if (4 == file->type) {
-		val = fn_1_hexnum((u8 *)file->name, 5);
+		val = parseHex((u8 *)file->name, 5);
 	} else if (file->type == 5) {
-		val = fn_1_hexnum2((u8 *)file->name, 8);
+		val = parseHex((u8 *)file->name, 8);
 	}
 
 	if ((file->info) != 0) {
@@ -12872,39 +12567,6 @@ static inline const char *fn_1_C24A4_string(u32 off) {
 
 #define STR(off) fn_1_C24A4_string(VERSION_SELECT(off, (off) + 0x78, MC_ROW_JPN((off) / 0x18) * 0x18))
 
-/* nonzero when a card that is not busy can take a write (the per-card check of the save prompt) */
-static inline s32 card_writable(void) {
-    u8 slot1;
-    u8 slot0;
-    u8 mask;
-    s32 present;
-
-    slot0 = lbl_1_bss_716C8[0].unk_2;
-    present = 0;
-    mask = present;
-    if (slot0 != 0xFF) mask |= 1;
-    slot1 = lbl_1_bss_716C8[1].unk_2;
-    if (slot1 != 0xFF) mask |= 2;
-    if (lbl_1_bss_71810.unk_2 != 0xFF) mask |= 4;
-    if (mask & 1) {
-        if (slot0 == 2) {
-            if (!(lbl_1_bss_716C8[0].flags & 8) &&
-                !(lbl_1_bss_716C8[0].flags & 4)) present |= 1;
-        } else {
-            if (!(lbl_1_bss_716C8[0].flags & 4)) present |= 1;
-        }
-    }
-    if (mask & 2) {
-        if (slot1 == 2) {
-            if (!(lbl_1_bss_716C8[1].flags & 8) &&
-                !(lbl_1_bss_716C8[1].flags & 4)) present |= 1;
-        } else {
-            if (!(lbl_1_bss_716C8[1].flags & 4)) present |= 1;
-        }
-    }
-    return present;
-}
-
 s32 fn_1_C24A4(void) {
     static const GXColor color_608 = {0xFF, 0xFF, 0xFF, 0xFF};
     static const GXColor color_60C = {0x00, 0x00, 0xFF, 0x00};
@@ -13011,7 +12673,7 @@ s32 fn_1_C24A4(void) {
         lbl_1_bss_7ABBC[0] = 1;
         return 1;
     }
-    present = card_writable();
+    present = memcard_ready(lbl_1_bss_716C8);
     if (!present) {
         lbl_1_bss_7ABC8 = 3;
         return 0;

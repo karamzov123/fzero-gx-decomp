@@ -371,8 +371,7 @@ typedef struct Car {
     u8 lod_mask;
     u8 pad_38D[0x3];
     u32 unk_390;
-    void *unk_394;  /* the driver who sits in it */
-    u8 pad_398[0x8];
+    void *unk_394[3];  /* the driver who sits in it comes first */
     CarPart *unk_3A0;
     void *unk_3A4;
     u32 unk_3A8;

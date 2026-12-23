@@ -73,11 +73,11 @@ extern int SFCON_ReadTotSmplQue(SfdHandle *handle, int *samples, int *sample_rat
 extern void SFCON_UpdateConcatTime(SfdHandle *handle, int concat_time);
 extern void SFPLY_AddDecPic(SfdHandle *handle, int count, int picture_type);
 extern void SFPLY_AddSkipPic(SfdHandle *handle, int count, int picture_type);
-extern void SFTIM_InitTtu(SfdTimeUnit *unit, int value);
-extern void SFTIM_UpdateItime(SfdTimerState *state, int time);
-extern int SFTIM_GetNextItime(SfdTimerState *state, int time);
-extern int SFTIM_GetTime(SfdHandle *handle, int *value, int *scale);
-extern int SFTIM_GetSpeed(SfdHandle *handle);
+extern void SFTIM_InitTtu(SfdTimeUnit *unit, s32 value);
+extern void SFTIM_UpdateItime(SfdTimerState *state, s32 time);
+extern s32 SFTIM_GetNextItime(SfdTimerState *state, s32 time);
+extern s32 SFTIM_GetTime(SfdHandle *handle, s32 *value, s32 *scale);
+extern s32 SFTIM_GetSpeed(SfdHandle *handle);
 extern void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed);
 extern s32 sfhds_GetVideoInfoStatus(SfdHandle *handle);
 extern const SfdTransportInterface lbl_12_rodata_A18; /* SFD_tr_ad_adxt */
@@ -650,8 +650,8 @@ static inline int sfmpv_GetAudioConcatTime(SfdHandle *handle) {
 
 static inline int sfmpv_CalcConcatTime(SfdTimeUnit *maximum, SfdTimeUnit *initial) {
     SfdTimeCode timecode;
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
 
     if (maximum->active == 0) {
         return 0;
@@ -931,9 +931,9 @@ static inline int sfmpv_GetPts(SfdHandle *handle, MPVPictureAttributes *picture,
 
 static inline int sfmpv_IsPastMaximum(SfdHandle *handle, MPVPictureAttributes *picture) {
     SfdTimeCode timecode;
-    int value;
-    int maximum;
-    int scale;
+    s32 value;
+    s32 maximum;
+    s32 scale;
     int count;
 
     if (handle->timer_state.maximum_time.active == 0) {
@@ -1048,8 +1048,8 @@ static inline void sfmpv_UpdateTtu(SfdHandle *handle, MPVPictureAttributes *pict
     SfdTimeUnit *maximum;
     SfdTimeUnit *current;
     SfdTimeCode timecode;
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
 
     timer = &handle->timer_state;
     maximum = &timer->maximum_time;
@@ -1074,8 +1074,8 @@ int fn_12_284F8(SfdHandle *handle, SJCK *chunk, SJ *stream, int flag) {
     int consumed;
     int error;
     int pts;
-    int start_scale;
-    int start_value;
+    s32 start_scale;
+    s32 start_value;
 
     work = SFMPV_WORK(handle);
     decoder = work->decoder;
@@ -1424,9 +1424,7 @@ static inline int sfmpv_IsEmptyBpic(SfdHandle *handle, SJCK *chunk, int picture_
 }
 
 static inline int sfmpv_GetLinkState(SfdHandle *handle) {
-    SfdMpvFrameWork *work = SFMPV_WORK(handle);
-
-    return work->link_state;
+    return SFMPV_WORK(handle)->link_state;
 }
 
 /* A picture that this one refers to was skipped. */
@@ -1461,8 +1459,8 @@ static inline int sfmpv_IsLate(SfdHandle *handle, int picture_type) {
     int duration;
     SfdTimerState *timer = &handle->timer_state;
     SfdUserIsSkipFn is_skip;
-    int now;
-    int now_scale;
+    s32 now;
+    s32 now_scale;
 
     if (timer->elapsed_time.active == 0) {
         time = 0;
@@ -1498,7 +1496,7 @@ static inline int sfmpv_IsLate(SfdHandle *handle, int picture_type) {
 static inline void sfmpv_UpdateLinkState(SfdHandle *handle, SfdMpvFrameWork *current, int skip) {
     SfdMpvFrameWork *work = SFMPV_WORK(handle);
     MPVContext *decoder = work->decoder;
-    int state = work->link_state;
+    int state = sfmpv_GetLinkState(handle);
 
     if (work->group_changed != 0) {
         s32 closed;
@@ -1570,8 +1568,8 @@ static inline void sfmpv_SetVofst(SfdHandle *handle) {
     if (output_start->active == 0) {
         SfdTimeCode timecode = current->timecode;
         SfdMpvFrameWork *work = SFMPV_WORK(handle);
-        int value;
-        int scale;
+        s32 value;
+        s32 scale;
 
         mode = 0;
         switch (work->link_state) {

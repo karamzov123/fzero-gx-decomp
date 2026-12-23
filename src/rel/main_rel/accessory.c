@@ -85,7 +85,7 @@ struct BgEntry {
     s32 unk_4;
     u32 unk_8;
     BgOwner *unk_C;       /* the machine or driver that wears it; NULL when the entry is free */
-    void *resource;
+    struct BgObjUnk10 *resource;
     u8 pad_14[0x10];
     void *entries;
     void *indices;
@@ -101,8 +101,6 @@ typedef struct BgEntry BgEntry;
 
 /* fn_1_107C74 */
 typedef void (*BgEntryFn)(struct BgEntry *);
-
-
 
 /* fn_1_107E90 */
 typedef struct {
@@ -126,12 +124,11 @@ typedef struct {
 } Fn107E90Context;
 
 /* fn_1_107F74 */
-typedef struct {
+typedef struct BgObjUnk10 {
     u8 pad_0[0x8];
     u8 unk_8[0xC];
     f32 unk_14;
 } BgObjUnk10;
-
 
 /* fn_1_107F74 */
 typedef struct {
@@ -150,8 +147,6 @@ typedef struct {
     u8 pad_bc[0x150 - 0xbc];
     BgObjModel *unk_150;
 } BgObj;
-
-
 
 /* fn_1_108128 */
 typedef struct {
@@ -355,27 +350,6 @@ typedef struct {
     fn_1_108EEC_Node *unk_24;
 } fn_1_108EEC_Arg;
 
-/* fn_1_108A90 */
-typedef struct {
-    u8 pad_0[0x150];
-    struct {
-        u8 pad_0[8];
-        u8 *unk_8;
-    } *unk_150;
-} fn_1_109114_AccessoryData;
-
-/* fn_1_108A90 */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    fn_1_109114_AccessoryData *unk_C;
-    void *unk_10;
-    u8 pad_14[4];
-    u32 unk_18;
-    u8 pad_1C[8];
-    u8 *unk_24;
-} fn_1_109114_AccessoryObject;
-
 
 /* fn_1_1091D4 */
 typedef struct Point1024C4 {
@@ -402,30 +376,45 @@ typedef struct {
 
 
 /* fn_1_10976C */
-typedef Vec3 RopeVec;
-
-/* fn_1_10976C */
-typedef struct RopeNode {
-    u8 flags, pad1, count, pad3;
-    u16 links[6];
-    RopeVec pos, prev, local, vel;
-    f32 weight;
-} RopeNode;
-
-/* fn_1_10976C */
-typedef struct { RopeNode *a, *b; f32 length; } RopeLink;
-
-/* fn_1_10976C */
 typedef struct { u8 pad[8]; u8 *base; u8 pad0C[0x40]; f32 unk4C; } RopeModel;
 
 /* fn_1_10976C */
-typedef struct { u8 pad[0x150]; RopeModel *model; } RopeOwner;
-
-/* fn_1_10976C */
 typedef struct {
-    u8 flags; u8 pad[7]; u32 index; RopeOwner *owner; void *obj;
-    u32 pad14, count, linkCount, pad20; RopeNode *nodes; RopeLink *links;
-} RopeWork;
+    u8 pad_0[0x88];
+    s32 unk_88;
+    s32 kind;
+    u8 pad_90[0x148 - 0x90];
+    u8 unk148[8];
+    RopeModel *model;
+} RopeOwner;
+
+/* one point of a rope or cloth */
+typedef struct Node {
+    u8 flags, kind, count, pad3;
+    u16 links[6];
+    Vec3 pos, prev, local, vel;
+    f32 weight;
+} Node;
+
+/* two points held at a distance; `length` is the square of it */
+typedef struct {
+    Node *a, *b;
+    f32 length;
+} Link;
+
+/* a rope or cloth: the BgEntry of an accessory */
+typedef struct {
+    u8 flags;
+    u8 pad[7];
+    u32 index;
+    RopeOwner *owner;
+    struct Sig_fn_80077B14_fn_80077B14_Arg0 *obj;
+    s32 timer;
+    u32 count, linkCount, count2;
+    Node *nodes;
+    Link *links;
+    Node *nodes2;
+} Work;
 
 /* fn_1_10A43C */
 typedef struct AccessoryEntry {
@@ -444,43 +433,6 @@ typedef struct AccessoryObject {
     u8 pad_1C[8];
     u8 *unk_24;
 } AccessoryObject;
-
-/* fn_1_10A6A0 */
-typedef union fn_1_10A6A0_Vec {
-    u32 w[3];
-    struct {
-        f32 x;
-        f32 y;
-        f32 z;
-    };
-} fn_1_10A6A0_Vec;
-
-/* fn_1_10A6A0 */
-typedef struct fn_1_10A6A0_Part {
-    s8 unk_0;
-    u8 pad_1;
-    u8 unk_2;
-    u8 pad_3;
-    u16 unk_4[6];
-    fn_1_10A6A0_Vec unk_10;
-    fn_1_10A6A0_Vec unk_1C;
-    fn_1_10A6A0_Vec unk_28;
-    fn_1_10A6A0_Vec unk_34;
-    u32 unk_40;
-} fn_1_10A6A0_Part;
-
-/* fn_1_10A6A0 */
-typedef struct fn_1_10A6A0_Object {
-    u8 unk_0;
-    u8 pad_1[7];
-    u32 unk_8;
-    fn_1_108EEC_L0 *unk_C;
-    void *unk_10;
-    u32 pad_14;
-    u32 unk_18;
-    u8 pad_1C[8];
-    fn_1_10A6A0_Part *unk_24;
-} fn_1_10A6A0_Object;
 
 /* fn_1_10A8D0 */
 typedef struct Node_10A8D0 {
@@ -511,28 +463,7 @@ typedef struct Graph_10A8D0 {
 
 
 /* fn_1_10AD18 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_10AD18 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_10AD18 */
 typedef struct { f32 x,y,z; } Sig_fn_1_1286F4_Vec3f;
-
-/* fn_1_10AD18 */
-typedef struct Node {
- u8 flags, pad1, count, pad3;
- u16 links[6];
- Vec3 pos,prev,local,vel;
- f32 weight;
-} Node;
-
-/* fn_1_10AD18 */
-typedef struct { Node *a,*b; f32 length; } Link;
-
-/* fn_1_10AD18 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_10AD18 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work;
 
 /* fn_1_10B344 */
 typedef struct {
@@ -551,43 +482,6 @@ typedef struct {
     u8 _pad1c[8];
     Entry *entries;
 } Doc;
-
-/* fn_1_10B344 */
-typedef union fn_1_10B5A8_Vec {
-    u32 w[3];
-    struct {
-        f32 x;
-        f32 y;
-        f32 z;
-    };
-} fn_1_10B5A8_Vec;
-
-/* fn_1_10B344 */
-typedef struct fn_1_10B5A8_Part {
-    s8 unk_0;
-    u8 pad_1;
-    u8 unk_2;
-    u8 pad_3;
-    u16 unk_4[6];
-    fn_1_10B5A8_Vec unk_10;
-    fn_1_10B5A8_Vec unk_1C;
-    fn_1_10B5A8_Vec unk_28;
-    fn_1_10B5A8_Vec unk_34;
-    u32 unk_40;
-} fn_1_10B5A8_Part;
-
-/* fn_1_10B344 */
-typedef struct fn_1_10B5A8_Object {
-    u8 unk_0;
-    u8 pad_1[7];
-    u32 unk_8;
-    fn_1_108EEC_L0 *unk_C;
-    void *unk_10;
-    u32 pad_14;
-    u32 unk_18;
-    u8 pad_1C[8];
-    fn_1_10B5A8_Part *unk_24;
-} fn_1_10B5A8_Object;
 
 
 /* fn_1_10B344 */
@@ -629,9 +523,6 @@ struct Accessory {
     u32 pad_2[2];
     struct Rec *recs;
 };
-
-
-
 
 /* fn_1_10BA00 */
 typedef struct Edge10C4E4 {
@@ -679,13 +570,6 @@ typedef struct fn_1_10D2F0_Obj {
     fn_1_10D2F0_Link *unk_28;
 } fn_1_10D2F0_Obj;
 
-
-
-
-
-
-
-
 /* fn_1_10BA00 */
 typedef struct {
     u8 flags;
@@ -719,16 +603,6 @@ typedef struct {
     Group10BA00 *groups;
     Edge10BA00 *edges;
 } Obj10BA00;
-
-/* fn_1_10BE3C */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_10BE3C {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_10BE3C */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_10BE3C *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_10BE3C;
 
 /* fn_1_10C7B4 */
 typedef struct {
@@ -795,9 +669,6 @@ typedef struct Fn10C9B0List {
     Fn10C9B0Entry *entries;
 } Fn10C9B0List;
 
-/* fn_1_10CC38 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_10CC38 { u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
-
 
 /* fn_1_10CC38 */
 typedef struct Particle {
@@ -813,7 +684,7 @@ typedef struct Owner_10CC38 { u8 pad[0x150]; ModelData *model; } Owner_10CC38;
 
 /* fn_1_10CC38 */
 typedef struct Rope {
- u8 flags; u8 pad[7]; u32 index; Owner_10CC38 *owner; struct Sig_fn_80077B14_fn_80077B14_Arg0_10CC38 *handle;
+ u8 flags; u8 pad[7]; u32 index; Owner_10CC38 *owner; struct Sig_fn_80077B14_fn_80077B14_Arg0 *handle;
  u32 unk14, count, unk1c, unk20; Particle *particles;
 } Rope;
 
@@ -854,16 +725,6 @@ typedef struct {
 } Ctx;
 
 
-/* fn_1_10D7D4 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_10D7D4 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_10D7D4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_10D7D4 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_10D7D4;
-
 /* fn_1_10DDE4 */
 typedef struct RopeNode_10DDE4 {
     u8 unk_0;
@@ -880,20 +741,10 @@ typedef struct Link_10DDE4 {
     f32 unk_8;
 } Link_10DDE4;
 
-/* the owner of a rope or cloth: fn_1_10DDE4, fn_1_10E3B4, fn_1_1137E4, fn_1_1201E4, fn_1_120804, fn_1_122348 */
-typedef struct AccOwner {
-    u8 pad_0[0x88];
-    s32 unk_88;
-    s32 kind;
-    u8 pad_90[0x148 - 0x90];
-    u8 unk148[8];
-    RopeModel *model;
-} AccOwner;
-
 /* fn_1_10DDE4 */
 typedef struct Rope_10DDE4 {
     u8 pad_0[0xC];
-    AccOwner *unk_C;
+    RopeOwner *unk_C;
     u8 pad_10[0x8];
     u32 unk_18;
     u32 unk_1C;
@@ -901,202 +752,6 @@ typedef struct Rope_10DDE4 {
     RopeNode_10DDE4 *unk_24;
     Link_10DDE4 *unk_28;
 } Rope_10DDE4;
-
-/* fn_1_10E3B4 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_10E3B4 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_10E3B4 */
-typedef struct Node_10E3B4 {
- u8 flags, pad1, count, pad3;
- u16 links[6];
- Vec3 pos, prev, local, vel;
- f32 weight;
-} Node_10E3B4;
-
-/* fn_1_10E3B4 */
-typedef struct { Node_10E3B4 *a, *b; f32 length; } Link_10E3B4;
-
-/* fn_1_10E3B4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; AccOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_10E3B4 *obj;
- u32 pad14, count, linkCount, pad20; Node_10E3B4 *nodes; Link_10E3B4 *links; } Work_10E3B4;
-
-/* fn_1_110478 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_110478 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_110478 */
-typedef struct { u8 pad[0x88]; s32 kind; u8 pad8c[0x148 - 0x8c]; u8 unk148[8]; RopeModel *model; } Owner_110478;
-
-/* fn_1_110478 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_110478 *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_110478 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_110478;
-
-/* fn_1_111980 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_111980 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_111980 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_110478 *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_111980 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_111980;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* fn_1_1132E4 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_1132E4 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_1132E4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_1132E4 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_1132E4;
-
-/* fn_1_1137E4 */
-typedef struct RopeNode_1137E4 {
-    u8 flags;
-    u8 pad_1;
-    u8 linkCount;
-    u8 pad_3;
-    u16 links[6];
-    Vec3 pos;
-    Vec3 prev;
-    Vec3 local;
-    Vec3 vel;
-    f32 mass;
-} RopeNode_1137E4;
-
-/* fn_1_1137E4 */
-typedef struct Link_1137E4 {
-    RopeNode_1137E4 *a;
-    RopeNode_1137E4 *b;
-    f32 length;
-} Link_1137E4;
-
-/* fn_1_1137E4 */
-typedef struct Rope_1137E4 {
-    u8 flags;
-    u8 pad_1[0x7];
-    u32 kind;
-    AccOwner *owner;
-    void *skin;
-    u8 pad_14[0x4];
-    u32 count;
-    u32 linkCount;
-    u8 pad_20[0x4];
-    RopeNode_1137E4 *nodes;
-    Link_1137E4 *links;
-} Rope_1137E4;
-
-/* fn_1_113C58 */
-typedef struct AccessoryPoint {
-    u8 unk_0;
-    u8 pad_1[15];
-    Vec3 unk_10;
-    Vec3 unk_1C;
-    Vec3 unk_28;
-    Vec3 unk_34;
-    f32 unk_40;
-} AccessoryPoint;
-
-/* fn_1_113C58 */
-typedef struct AccessoryLink {
-    AccessoryPoint *unk_0;
-    AccessoryPoint *unk_4;
-    f32 unk_8;
-} AccessoryLink;
-
-/* fn_1_113C58 */
-typedef struct {
-    u8 pad_0[8];
-    u8 *unk_8;
-} AccessoryModel;
-
-/* fn_1_113C58 */
-typedef struct {
-    u8 pad_0[0x8C];
-    s32 unk_8C;
-    u8 pad_90[0xC0];
-    AccessoryModel *unk_150;
-} AccessoryDataLocal;
-
-/* fn_1_113C58 */
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[7];
-    u32 unk_8;
-    AccessoryDataLocal *unk_C;
-    void *unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    AccessoryPoint *unk_24;
-    AccessoryLink *unk_28;
-} AccessoryObjectLocal;
 
 /* fn_1_1145C8 */
 typedef struct Accessory1145C8Node {
@@ -1135,19 +790,6 @@ typedef struct Accessory1145C8 {
 } Accessory1145C8;
 
 /* fn_1_11492C */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11492C {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11492C */
-typedef struct { u8 pad[0x88]; s32 kind; u8 pad8c[0x150 - 0x8c]; RopeModel *model; } Owner_11492C;
-
-/* fn_1_11492C */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_11492C *obj;
- u32 pad14, count, linkCount, pad20; Node_10E3B4 *nodes; Link_10E3B4 *links; } Work_11492C;
-
-/* fn_1_11492C */
 typedef struct {
     u8 active;
     u8 _pad01[0x33];
@@ -1183,54 +825,11 @@ typedef struct {u8 pad[8]; u32 index; Model_115560 *model; void *mesh; u32 pad14
 /* fn_1_115B58 */
 typedef struct { f32 x, y, z, w; } Quat_115B58;
 
-/* fn_1_115B58 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_115B58 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_115B58 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_115B58 *obj;
- u32 pad14, count, linkCount, pad20; Node_10E3B4 *nodes; } Work_115B58;
-
-/* fn_1_115B58 */
-typedef struct {
-    u8 pad_0[0x150];
-    struct {
-        u8 pad_0[8];
-        u8 *unk_8;
-    } *unk_150;
-} fn_1_115BE8_AccessoryData;
-
-/* fn_1_115B58 */
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    fn_1_115BE8_AccessoryData *unk_C;
-    void *unk_10;
-    u8 pad_14[4];
-    u32 unk_18;
-    u8 pad_1C[8];
-    u8 *unk_24;
-} fn_1_115BE8_AccessoryObject;
-
-/* fn_1_11677C */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C {
-    u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
 /* fn_1_11677C */
 struct Sig_fn_1_129D9C_fn_1_129D9C_vec { f32 unk_0, unk_4, unk_8; };
 
 /* fn_1_11677C */
 struct fn_1_11677C_Copy12 { u32 a[3]; };
-
-
-
-
-
-
-
 
 /* fn_1_1171B8 */
 typedef struct {
@@ -1250,44 +849,6 @@ typedef struct {
     u8 pad_1C[8];
     Elem_1171B8 *unk_24;
 } Obj_1171B8;
-
-/* fn_1_117424 */
-typedef struct RopeModel_117424 {
-    u8 pad_0[0x88];
-    Vec3 mtx;
-    u8 pad_94[0x18C - 0x94];
-} RopeModel_117424;
-
-/* fn_1_117424 */
-typedef struct RopeModelList {
-    u8 pad_0[0x8];
-    RopeModel_117424 *models;
-} RopeModelList;
-
-/* fn_1_117424 */
-typedef struct RopeOwner_117424 {
-    u8 pad_0[0x150];
-    RopeModelList *list;
-} RopeOwner_117424;
-
-/* fn_1_117424 */
-typedef struct Rope_117424 {
-    u8 flags;
-    u8 pad_1[0x7];
-    u32 kind;
-    RopeOwner_117424 *owner;
-    void *skin;
-    u8 pad_14[0x4];
-    u32 count;
-    u8 pad_1C[0x8];
-    RopeNode_1137E4 *nodes;
-} Rope_117424;
-
-/* fn_1_117424 */
-typedef struct SkinMtx {
-    Vec3 v;
-    u8 pad_C[0x34];
-} SkinMtx;
 
 /* fn_1_1177C4 */
 typedef struct HairVtx {
@@ -1334,26 +895,10 @@ typedef struct Rope_1177C4 {
     u32 count;
     u32 linkCount;
     u32 count2;
-    RopeNode_1137E4 *nodes;
-    Link_1137E4 *links;
-    RopeNode_1137E4 *nodes2;
+    Node *nodes;
+    Link *links;
+    Node *nodes2;
 } Rope_1177C4;
-
-/* fn_1_117D5C */
-typedef struct Rope_117D5C {
-    u8 flags;
-    u8 pad_1[0x7];
-    u32 kind;
-    RopeOwner_117424 *owner;
-    void *skin;
-    u8 pad_14[0x4];
-    u32 count;
-    u32 linkCount;
-    u32 count2;
-    RopeNode_1137E4 *nodes;
-    Link_1137E4 *links;
-    RopeNode_1137E4 *nodes2;
-} Rope_117D5C;
 
 /* fn_1_1185B4 */
 typedef struct {
@@ -1374,44 +919,8 @@ typedef struct {
     Elem1185B4 *unk_24;
 } Obj1185B4;
 
-
-/* fn_1_1188CC */
-typedef struct Rope_1188CC {
-    u8 flags;
-    u8 pad_1[0x7];
-    u32 kind;
-    RopeOwner_117424 *owner;
-    struct Sig_fn_80077B14_fn_80077B14_Arg0 *skin;
-    u8 pad_14[0x4];
-    u32 count;
-    u8 pad_1C[0x8];
-    RopeNode_1137E4 *nodes;
-} Rope_1188CC;
-
-
-
-/* fn_1_1192D0 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_1192D0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_1192D0 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_1192D0 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_1192D0;
-
 /* fn_1_11A158 */
 typedef fn_1_10D2F0_Entry Entry_11A158;
-
-/* fn_1_11A774 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11A774 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11A774 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_11A774 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11A774;
 
 /* fn_1_11B4E4 */
 typedef struct Node11B4E4 {
@@ -1440,16 +949,6 @@ typedef struct Obj11B4E4 {
     Node11B4E4 *unk_24;
     Link11B4E4 *unk_28;
 } Obj11B4E4;
-
-/* fn_1_11B958 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11B958 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11B958 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_11B958 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11B958;
 
 /* fn_1_11BFCC */
 typedef struct Node11BFCC {
@@ -1484,16 +983,6 @@ typedef struct Row11BFCC {
     Node11BFCC n[8];
 } Row11BFCC;
 
-/* fn_1_11C440 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11C440 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11C440 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_11C440 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11C440;
-
 /* fn_1_11CAB4 */
 typedef struct {
     u8 flags;
@@ -1510,16 +999,6 @@ typedef struct {
     u8 pad1C[0x8];
     Node_11CAB4 *nodes;
 } NodeSet;
-
-/* fn_1_11CD3C */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11CD3C {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11CD3C */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_11CD3C *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11CD3C;
 
 /* fn_1_11D1FC */
 typedef struct Node_11D1FC {
@@ -1554,55 +1033,6 @@ typedef struct {
     Node_11D1FC *nodes;
 } Obj_11D1FC;
 
-/* fn_1_11DE2C */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11DE2C {
-    u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11DE2C */
-typedef struct Node_11DE2C {
-    u8 flags, kind, count, pad3;
-    u16 links[6];
-    Vec3 pos, prev, local, vel;
-    f32 weight;
-} Node_11DE2C;
-
-/* fn_1_11DE2C */
-typedef struct { Node_11DE2C *a, *b; f32 length; } Link_11DE2C;
-
-/* fn_1_11DE2C */
-typedef struct {
-    u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
-    struct Sig_fn_80077B14_fn_80077B14_Arg0_11DE2C *obj;
-    u32 pad14, count, linkCount, count2;
-    Node_11DE2C *nodes; Link_11DE2C *links; Node_11DE2C *nodes2;
-} Work_11DE2C;
-
-/* fn_1_11F250 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_11F250 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_11F250 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_11F250 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_11F250;
-
-/* fn_1_120804 */
-typedef struct AccWork {
-    u8 flags;
-    u8 pad[7];
-    u32 index;
-    AccOwner *owner;
-    void *obj;
-    s32 timer;
-    u32 count;
-    u32 linkCount;
-    u32 pad20;
-    Node_10E3B4 *nodes;
-    Link_10E3B4 *links;
-} AccWork;
-
 /* fn_1_122348 */
 typedef struct {
     u8 flags;
@@ -1617,77 +1047,12 @@ typedef struct {
 /* fn_1_122348 */
 typedef struct {
     u8 pad_0[0xC];
-    AccOwner *owner;
+    RopeOwner *owner;
     u8 pad_10[8];
     u32 count;
     u8 pad_1C[8];
     Group122348 *groups;
 } Obj122348;
-
-/* fn_1_12277C */
-typedef union fn_1_12277C_Vec {
-    u32 w[3];
-    struct {
-        f32 x;
-        f32 y;
-        f32 z;
-    };
-} fn_1_12277C_Vec;
-
-/* fn_1_12277C */
-typedef struct fn_1_12277C_Part {
-    s8 unk_0;
-    u8 pad_1;
-    u8 unk_2;
-    u8 pad_3;
-    u16 unk_4[6];
-    fn_1_12277C_Vec unk_10;
-    fn_1_12277C_Vec unk_1C;
-    fn_1_12277C_Vec unk_28;
-    fn_1_12277C_Vec unk_34;
-    u32 unk_40;
-} fn_1_12277C_Part;
-
-/* fn_1_12277C */
-typedef struct fn_1_12277C_Object {
-    u8 unk_0;
-    u8 pad_1[7];
-    u32 unk_8;
-    fn_1_108EEC_L0 *unk_C;
-    void *unk_10;
-    u32 pad_14;
-    u32 unk_18;
-    u8 pad_1C[8];
-    fn_1_12277C_Part *unk_24;
-} fn_1_12277C_Object;
-
-/* fn_1_123050 */
-typedef struct SimNode {
-    u8 flags, pad1, count, pad3;
-    u16 links[6];
-    Vec3 pos, prev, local, vel;
-    f32 mass;
-} SimNode;
-
-/* fn_1_123050 */
-typedef struct SimLink { SimNode *a, *b; f32 length; } SimLink;
-
-/* fn_1_123050 */
-typedef struct SimBones { u8 pad0[8]; u8 *data; } SimBones;
-
-/* fn_1_123050 */
-typedef struct SimModel {
-    u8 pad0[0x8c]; s32 kind;
-    u8 pad90[0xc0]; SimBones *bones;
-} SimModel;
-
-/* fn_1_123050 */
-typedef struct SimRope {
-    u8 flags; u8 pad1[7]; u32 id;
-    SimModel *model; void *mesh;
-    s32 timer; u32 count, link_count, pad20;
-    SimNode *nodes; SimLink *links;
-} SimRope;
 
 /* fn_1_1244F0 */
 typedef struct {
@@ -1717,28 +1082,8 @@ typedef struct {
     Link1244F0 *links;
 } Obj1244F0;
 
-/* fn_1_124AD4 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_124AD4 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_124AD4 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_124AD4 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_124AD4;
-
 /* fn_1_1250D0 */
 typedef fn_1_10D2F0_Entry Entry_1250D0;
-
-/* fn_1_1256EC */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_1256EC {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_1256EC */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_1256EC *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_1256EC;
 
 /* fn_1_125CE8 */
 typedef struct {
@@ -1756,16 +1101,6 @@ typedef struct {
     u8 pad_1c[0x08];
     fn_1_125CE8_AccessoryEntry *entries;
 } fn_1_125CE8_AccessoryData;
-
-/* fn_1_125DF0 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_125DF0 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_125DF0 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_125DF0 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_125DF0;
 
 /* fn_1_1262A4 */
 typedef struct ClothNode1262A4 {
@@ -1794,56 +1129,6 @@ typedef struct ClothObj1262A4 {
     ClothNode1262A4 *nodes;
     ClothLink1262A4 *links;
 } ClothObj1262A4;
-
-/* fn_1_126774 */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_126774 {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_126774 */
-typedef struct { u8 flags; u8 pad[7]; u32 index; RopeOwner *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_126774 *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_126774;
-
-/* fn_1_126DE8 */
-typedef struct {
- u8 flags, unk_1, count, pad_3;
- u16 idx[4]; u8 pad_C[4];
- Sig_fn_1_1286F4_Vec3f p10,p1C,p28;
- Word3_10846C c34;
- f32 weight;
-} Sig_fn_1_10846C_Group10846C_126DE8;
-
-/* fn_1_126DE8 */
-typedef struct {
- u8 pad_0[0x88];
- s32 kind;
-} Sig_fn_1_10846C_Config_126DE8;
-
-/* fn_1_126DE8 */
-typedef struct {
- u8 pad_0[12]; Sig_fn_1_10846C_Config_126DE8 *config; void *model;
- u8 pad_14[4]; u32 groupCount,unk_1C;
- u8 pad_20[4]; Sig_fn_1_10846C_Group10846C_126DE8 *groups;
- void *unk_28; u8 pad_2C[4]; void *srcModel; u8 pad_34[0x30];
- Sig_fn_1_1286F4_Vec3f *positions;
-} Sig_fn_1_10846C_Obj10846C_126DE8;
-
-/* fn_1_126DE8 */
-typedef Sig_fn_1_10846C_Group10846C_126DE8 Group;
-
-/* fn_1_126DE8 */
-typedef struct { Group *a,*b; f32 distance; } Edge;
-
-/* fn_1_12744C */
-struct Sig_fn_80077B14_fn_80077B14_Arg0_12744C {
- u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20;
-};
-
-/* fn_1_12744C */
-typedef struct { u8 flags; u8 pad[7]; u32 index; Owner_11492C *owner;
- struct Sig_fn_80077B14_fn_80077B14_Arg0_12744C *obj;
- u32 pad14,count,linkCount,pad20; Node *nodes; Link *links; } Work_12744C;
 
 /* fn_1_127FB8 */
 typedef struct {
@@ -1907,15 +1192,6 @@ typedef struct {
     u16 field_18;
 } FnData;
 
-
-
-
-
-
-
-
-
-
 /* CheckDisp */
 typedef struct {
     u8 unk_00[8];
@@ -1956,79 +1232,79 @@ void fn_1_108920(BgEntry *acc);
 void fn_1_108A90(fn_1_108A90_Self *self, s32 idx, f32 radius, f32 cx, f32 cy, f32 cz);
 void fn_1_108BD0(Fn1108BD0_Object *object, s32 joint_index, f32 margin, f32 x, f32 y, f32 z);
 void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, f32 arg3, f32 arg4);
-void fn_1_109114(fn_1_109114_AccessoryObject *self);
+void fn_1_109114(Work *self);
 void fn_1_1091D4(u32 arg0);
-void fn_1_10976C(RopeWork *arg0);
+void fn_1_10976C(Work *arg0);
 void fn_1_10A43C(AccessoryObject *self);
-void fn_1_10A6A0(fn_1_10A6A0_Object *self);
+void fn_1_10A6A0(Work *self);
 void fn_1_10A8D0(Graph_10A8D0 *g);
 void fn_1_10AD18(Work *arg0);
 void fn_1_10B344(Doc *obj);
-void fn_1_10B5A8(fn_1_10B5A8_Object *self);
+void fn_1_10B5A8(Work *self);
 void fn_1_10B7D8(void *accessory);
 void fn_1_10B800(struct Accessory *acc);
 void fn_1_10BA00(Obj10BA00 *obj);
-void fn_1_10BE3C(Work_10BE3C *arg0);
+void fn_1_10BE3C(Work *arg0);
 void fn_1_10C4E4(Graph10C4E4 *g);
 void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self);
 void fn_1_10C9B0(Fn10C9B0List *list);
 void fn_1_10CC38(Rope *arg0);
 void fn_1_10D2F0(Ctx *arg0);
-void fn_1_10D7D4(Work_10D7D4 *arg0);
+void fn_1_10D7D4(Work *arg0);
 void fn_1_10DDE4(Rope_10DDE4 *rope);
-void fn_1_10E3B4(Work_10E3B4 *arg0);
+void fn_1_10E3B4(Work *arg0);
 void fn_1_110008(fn_1_10D2F0_Obj *obj);
-void fn_1_110478(Work_110478 *arg0);
+void fn_1_110478(Work *arg0);
 void fn_1_111510(fn_1_10D2F0_Obj *obj);
-void fn_1_111980(Work_111980 *arg0);
+void fn_1_111980(Work *arg0);
 void fn_1_112F40(fn_1_10D2F0_Obj *obj);
-void fn_1_1132E4(Work_1132E4 *arg0);
-void fn_1_1137E4(Rope_1137E4 *rope);
-void fn_1_113C58(AccessoryObjectLocal *arg0);
+void fn_1_1132E4(Work *arg0);
+void fn_1_1137E4(Work *rope);
+void fn_1_113C58(Work *arg0);
 void fn_1_1145C8(Accessory1145C8 *obj);
-void fn_1_11492C(Work_11492C *arg0);
+void fn_1_11492C(Work *arg0);
 void fn_1_1154D0(Fn1154D0Object *obj);
 void fn_1_115560(Rope_115560 *arg0);
 void fn_1_115B58(Fn1154D0Object *obj);
-void fn_1_115BE8(Work_115B58 *arg0);
+void fn_1_115BE8(Work *arg0);
 void fn_1_1166EC(Fn1154D0Object *obj);
 void fn_1_11677C(void *arg0);
 void fn_1_1171B8(Obj_1171B8 *obj);
-void fn_1_117424(Rope_117424 *rope);
+void fn_1_117424(Work *rope);
 void fn_1_1177C4(Rope_1177C4 *rope);
-void fn_1_117D5C(Rope_117D5C *rope);
+void fn_1_117D5C(Work *rope);
 void fn_1_1185B4(Obj1185B4 *obj);
-void fn_1_1188CC(Rope_1188CC *rope);
+void fn_1_1188CC(Work *rope);
 void fn_1_118D90(Rope_10DDE4 *rope);
-void fn_1_1192D0(Work_1192D0 *arg0);
+void fn_1_1192D0(Work *arg0);
 void fn_1_11A158(fn_1_10D2F0_Obj *obj);
-void fn_1_11A774(Work_11A774 *arg0);
+void fn_1_11A774(Work *arg0);
 void fn_1_11B4E4(Obj11B4E4 *obj);
-void fn_1_11B958(Work_11B958 *arg0);
+void fn_1_11B958(Work *arg0);
 void fn_1_11BFCC(Obj11BFCC *obj);
-void fn_1_11C440(Work_11C440 *arg0);
+void fn_1_11C440(Work *arg0);
 void fn_1_11CAB4(NodeSet *set);
-void fn_1_11CD3C(Work_11CD3C *arg0);
+void fn_1_11CD3C(Work *arg0);
 void fn_1_11D1FC(Obj_11D1FC *obj);
-void fn_1_11DE2C(Work_11DE2C *arg0);
+void fn_1_11DE2C(Work *arg0);
 void fn_1_11ED0C(fn_1_10D2F0_Obj *obj);
-void fn_1_11F250(Work_11F250 *arg0);
+void fn_1_11F250(Work *arg0);
 void fn_1_1201E4(Rope_10DDE4 *rope);
-void fn_1_120804(AccWork *arg0);
+void fn_1_120804(Work *arg0);
 void fn_1_122348(Obj122348 *obj);
-void fn_1_12277C(fn_1_12277C_Object *self);
+void fn_1_12277C(Work *self);
 void fn_1_12295C(Rope_10DDE4 *rope);
-void fn_1_123050(SimRope *r);
+void fn_1_123050(Work *r);
 void fn_1_1244F0(Obj1244F0 *obj);
-void fn_1_124AD4(Work_124AD4 *arg0);
+void fn_1_124AD4(Work *arg0);
 void fn_1_1250D0(fn_1_10D2F0_Obj *obj);
-void fn_1_1256EC(Work_1256EC *arg0);
+void fn_1_1256EC(Work *arg0);
 void fn_1_125CE8(fn_1_125CE8_AccessoryData *data);
-void fn_1_125DF0(Work_125DF0 *arg0);
+void fn_1_125DF0(Work *arg0);
 void fn_1_1262A4(ClothObj1262A4 *obj);
-void fn_1_126774(Work_126774 *arg0);
-void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj);
-void fn_1_12744C(Work_12744C *arg0);
+void fn_1_126774(Work *arg0);
+void fn_1_126DE8(Work *obj);
+void fn_1_12744C(Work *arg0);
 void fn_1_127FB8(Fn127FB8Object *obj);
 void fn_1_128038(fn_1_128038_AccessoryObject *self);
 void fn_1_1286F4(Vec3 *out);
@@ -2481,7 +1757,6 @@ void fn_1_107F50(void *arg0) {
     fn_1_107F74((void *)arg0, 1);
 }
 
-/* VIEWS */
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
 // lbl_1_bss_960: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
@@ -2510,7 +1785,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
     BgObjModel *model;
     if (obj == NULL) return;
     e = lbl_1_bss_86ED0;
-    for (i = 0; i < 0x46; i++, e++) {
+    for (i = 0; i < 70; i++, e++) {
         if (e == NULL || e->unk_C != (BgOwner *)obj) continue;
         ids = lbl_1_data_3FFBC;
         model = obj->unk_150;
@@ -2551,10 +1826,6 @@ void fn_1_107F74(BgObj *obj, int flag) {
 #undef REL_MAIN_REL_BG_COMMON_H
 #undef FZGX_TYPES_LBL_1_BSS_86ED0
 
-static inline void fn_1_108128_cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
-    mathutil_vec_cross_prod(a, b, axb);
-}
-
 // Compute a face normal for every (alternating) strip entry and copy it to its vertices.
 
 void fn_1_108128(Fn108128Context *context, u32 stride) {
@@ -2573,7 +1844,7 @@ void fn_1_108128(Fn108128Context *context, u32 stride) {
     psvec_sub(p1, center, &b);                                      \
     lbl_8006D668((void *)&a);                                               \
     lbl_8006D668((void *)&b);                                               \
-    fn_1_108128_cross(&a, &b, &n)
+    mathutil_vec_cross_prod(&a, &b, &n)
 
     if (context != NULL && context->model != NULL) {
         base = ((intptr_t)fn_80077B14(context->model));
@@ -2607,7 +1878,6 @@ void fn_1_108128(Fn108128Context *context, u32 stride) {
 #undef FACE_NORMAL
 }
 
-/* VIEWS */
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_ACCESSORY_H
@@ -2752,7 +2022,16 @@ void fn_1_1088B8(void *arg) {
     }
 }
 
-/* VIEWS */
+typedef struct {
+    u8 pad_0[0x10];
+    void *resource;
+    u8 pad_14[0x10];
+    void *entries;
+    void *indices;
+    void *extra_data;
+    u8 pad_30[0x34];
+    u8 *positions;
+} Accessory108920;
 
 void fn_1_108920(BgEntry *acc) {
     void *resource;
@@ -2991,28 +2270,184 @@ void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, 
     }
 }
 
-void fn_1_109114(fn_1_109114_AccessoryObject *self) {
-    void *base;
-    u16 *item;
-    int entry_index;
-    int item_index;
-    u8 *entry;
+/* the bone that accessory `w` hangs on */
+#define ROPE_BASE(w) ((w)->owner->model->base + lbl_1_data_3FFBC[(w)->index] * 0x18c)
 
-    base = fn_80077B14(self->unk_10);
-    lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                 lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-    entry = self->unk_24;
-    entry_index = 0;
-    while (entry_index < self->unk_18) {
-        item = (u16 *)entry;
-        item_index = 0;
-        while (item_index < entry[2]) {
-            fn_8006E250(entry + 0x10, (u8 *)base + item[2] * 0x40);
-            item++;
-            item_index++;
+void fn_1_109114(Work *self) {
+    u8 *base;
+    u16 *link;
+    s32 i;
+    s32 j;
+    Node *n;
+
+    base = fn_80077B14(self->obj);
+    lbl_8006DBAC(ROPE_BASE(self) + 0x88);
+    n = self->nodes;
+    i = 0;
+    while (i < self->count) {
+        link = (u16 *)n;
+        j = 0;
+        while (j < n->count) {
+            fn_8006E250(&n->pos, base + link[2] * 0x40);
+            link++;
+            j++;
         }
-        entry_index++;
-        entry += 0x44;
+        i++;
+        n++;
+    }
+}
+
+/* Push the free nodes out of a sphere in the space of a bone; `radius_sq` is the square of `radius`.
+ * The vec_set_xyz call is inferred: AX (GFZJ8P main.dol 80137ef8) has the three stores in a row, which fits plain stores too. */
+static inline void fn_1_10E3B4_sphere(Work *w, u32 bone, f32 x, f32 y, f32 z, f32 radius_sq, f32 radius) {
+    Vec3 center;
+    Vec3 diff;
+    u32 i;
+    Node *n;
+
+    vec_set_xyz(&center, x, y, z);
+    lbl_8006DBAC(w->owner->model->base + bone);
+    lbl_8006E1B0(&center, &center);
+    for (i = 0, n = w->nodes; i < w->count; i++, n++) {
+        if (!(n->flags & 1)) {
+            f32 dist_sq;
+            f32 scale;
+
+            dist_sq = mathutil_vec_distance_sq(&n->pos, &center);
+            if (dist_sq < radius_sq) {
+                scale = radius * lbl_8006D0E8(dist_sq);
+                psvec_sub_scale_add(&n->pos, &center, scale, &diff, &n->pos);
+            }
+        }
+    }
+}
+
+/* fn_1_10E3B4_sphere without the first quarter of the nodes. */
+static inline void fn_1_10E3B4_sphere4(Work *w, u32 bone, f32 x, f32 y, f32 z, f32 radius_sq, f32 radius) {
+    u32 count = w->count;
+    Vec3 center;
+    Vec3 diff;
+    u32 i;
+    Node *n;
+
+    vec_set_xyz(&center, x, y, z);
+    lbl_8006DBAC(w->owner->model->base + bone);
+    lbl_8006E1B0(&center, &center);
+    for (i = count / 4, n = w->nodes; i < count; i++, n++) {
+        if (!(n->flags & 1)) {
+            f32 dist_sq;
+            f32 scale;
+
+            dist_sq = mathutil_vec_distance_sq(&n->pos, &center);
+            if (dist_sq < radius_sq) {
+                scale = radius * lbl_8006D0E8(dist_sq);
+                psvec_sub_scale_add(&n->pos, &center, scale, &diff, &n->pos);
+            }
+        }
+    }
+}
+
+/* dif = a - b; returns its squared length. */
+static inline f32 fn_1_110478_measure(Vec3 *a, Vec3 *b, Vec3 *dif) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    x = a->x - b->x;
+    y = a->y - b->y;
+    z = a->z - b->z;
+    vec_set_xyz(dif, x, y, z);
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
+/* Bring the link back to its length: both ends move along `delta`, each by its weight. */
+static inline void fn_1_110478_constrain(Node *a, Node *b, Link *l, f32 *len, Vec3 *delta) {
+    f32 wb;
+    f32 inv;
+    f32 s;
+    f32 wa;
+    f32 fb;
+    f32 r;
+    f32 fa;
+    f32 cx;
+    f32 cy;
+    f32 cz;
+    f32 x;
+    inv = lbl_8006D118(*len,len);
+    r = lbl_8006D0B4(l->length);
+    s = inv * (*len - r);
+    *len = s;
+    cx = delta->x * s; cy = delta->y * s; cz = delta->z * s;
+    wa = a->weight; wb = b->weight;
+    x = a->pos.x;
+    vec_set_xyz(delta, cx, cy, cz);
+    r = 1.0f / (wa + wb);
+    fa = wa * r; fb = wb * r;
+    a->pos.x = x - cx * fa;
+    a->pos.y -= cy * fa;
+    a->pos.z -= cz * fa;
+    b->pos.x += cx * fb;
+    b->pos.y += cy * fb;
+    b->pos.z += cz * fb;
+}
+
+/* Copy the position of every free node into lbl_1_bss_88B50. */
+static inline void rope_save_pos(Work *w) {
+    Node *n;
+    u32 i;
+    Vec3 *dst;
+
+    for (i = 0, n = w->nodes, dst = lbl_1_bss_88B50; i < w->count; i++, n++) {
+        if (!(n->flags & 1)) {
+            *dst = n->pos;
+            dst++;
+        }
+    }
+}
+
+/* Place every node at its rest position in the space of its bone. */
+static inline void rope_reset_nodes(Work *w) {
+    u32 i;
+    Node *n;
+
+    lbl_8006DBAC(ROPE_BASE(w) + 0x88);
+    lbl_8006DAEC();
+    for (i = 0, n = w->nodes; i < w->count; i++, n++) {
+        lbl_8006DBE4();
+        lbl_8006E1B0(&n->local, &n->pos);
+    }
+    lbl_8006DC20();
+}
+
+/* Put the fixed (flag 1) nodes back at their rest positions. */
+static inline void rope_pin_fixed_nodes(Work *w) {
+    u32 i;
+    u8 *model;
+    Node *n;
+
+    n = w->nodes;
+    model = ROPE_BASE(w);
+    for (i = 0; i < w->count; i++, n++) {
+        lbl_8006DBAC(model + 0x88);
+        lbl_8006DAEC();
+        if (n->flags & 1) {
+            lbl_8006DBE4();
+            lbl_8006E1B0(&n->local, &n->pos);
+        }
+        lbl_8006DC20();
+    }
+}
+
+/* Write each node's position to the vertices it drives. */
+static inline void rope_skin(Work *w, u8 *vertices) {
+    u32 i;
+    s32 k;
+    Node *n;
+
+    for (i = 0, n = w->nodes; i < w->count; i++, n++) {
+        for (k = 0; k < n->count; k++) {
+            fn_8006E250(&n->pos, vertices + n->links[k] * 0x40);
+        }
     }
 }
 
@@ -3214,76 +2649,46 @@ void fn_1_1091D4(u32 arg0) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-#define ROPE_BASE(w) ((w)->owner->model->base + lbl_1_data_3FFBC[(w)->index] * 0x18c)
-
-static inline void rope_save_pos(RopeWork *w) {
-    RopeNode *n;
-    u32 i;
-    RopeVec *dst;
-    for (i = 0, n = w->nodes, dst = (RopeVec *)&lbl_1_bss_88B50; i < w->count; i++, n++) {
-        if (!(n->flags & 1)) {
-            *dst = n->pos;
-            dst++;
-        }
-    }
-}
-
-void fn_1_10976C(RopeWork *arg0) {
-    RopeLink *l5;
-    RopeNode *n1;
+void fn_1_10976C(Work *arg0) {
+    u32 i4;
+    u8 *fmodel;
     u32 i5;
-    RopeNode *q5;
-    RopeLink *l;
-    u32 i1;
-    RopeNode *n3;
-    u32 vi;
-    u32 fj;
+    Vec3 v;
     u8 *model4;
-    u8 *model3;
-    RopeNode *a;
-    u32 fi;
-    u32 i3;
-    RopeLink *l6;
-    RopeNode *fn;
-    RopeNode *q6;
+    f32 inv;
+    u32 i2;
+    Link *l6;
     u32 i6;
     u32 j6;
+    Link *l5;
+    Node *n6;
     u32 li;
-    u8 *fmodel;
-    RopeNode *n6;
-    u16 *lp;
-    u32 i4;
-    u32 i2;
+    Link *l;
+    Node *a;
+    u32 vi;
+    Node *q5;
+    Node *n2;
+    Node *b;
+    Node *n5;
+    Node *p5;
+    Node *p6;
+    Vec3 g;
     u32 j5;
-    RopeNode *b;
-    RopeNode *n2;
-    RopeNode *n5;
-    RopeNode *p5;
-    RopeNode *n4;
-    RopeNode *p6;
-    RopeNode *vn;
-    RopeVec v;
-    RopeVec dif;
-    RopeVec t;
-    RopeVec g;
+    Node *n4;
     f32 len;
-    u8 *mb;
-    f32 inv;
+    Node *vn;
+    Vec3 dif;
+    Vec3 t;
     f32 r;
+    Node *q6;
     f32 fa;
+    u8 *mb;
     f32 fb;
-
     if (arg0 && arg0->obj) {
         fn_80077B14(arg0->obj);
         if (arg0->flags & 2) {
             arg0->flags &= ~2;
-            lbl_8006DBAC(ROPE_BASE(arg0) + 0x88);
-            lbl_8006DAEC();
-            for (i1 = 0, n1 = arg0->nodes; i1 < arg0->count; i1++, n1++) {
-                lbl_8006DBE4();
-                lbl_8006E1B0(&n1->local, &n1->pos);
-            }
-            lbl_8006DC20();
+            rope_reset_nodes(arg0);
         }
         g.x = 0.0f;
         g.y = -9.8f / 3600.0f;
@@ -3298,17 +2703,7 @@ void fn_1_10976C(RopeWork *arg0) {
                 n2->vel.y += g.y;
                 n2->vel.z += g.z;
             }
-        }
-        model3 = ROPE_BASE(arg0);
-        for (i3 = 0, n3 = arg0->nodes; i3 < arg0->count; i3++, n3++) {
-            lbl_8006DBAC(model3 + 0x88);
-            lbl_8006DAEC();
-            if (n3->flags & 1) {
-                lbl_8006DBE4();
-                lbl_8006E1B0(&n3->local, &n3->pos);
-            }
-            lbl_8006DC20();
-        }
+        }rope_pin_fixed_nodes(arg0);
         for (li = 0, l = arg0->links; li < arg0->linkCount; li++, l++) {
             a = l->a;
             b = l->b;
@@ -3374,7 +2769,7 @@ void fn_1_10976C(RopeWork *arg0) {
         }
         mb = arg0->owner->model->base;
         {
-            RopeVec center = {0.0f, 0.0f, 0.0f};
+            Vec3 center = {0.0f, 0.0f, 0.0f};
             v = center;
         }
         lbl_8006DBAC(mb + 0x844);
@@ -3395,7 +2790,7 @@ void fn_1_10976C(RopeWork *arg0) {
                 d = mathutil_sum_of_sq_3(x, y, z);
                 len = d;
                 if (len < 0.065f * 0.065f) {
-                    RopeVec c;
+                    Vec3 c;
                     for (j5 = 0, l5 = arg0->links; j5 < arg0->linkCount; j5++, l5++) {
                         p5 = l5->a;
                         q5 = l5->b;
@@ -3449,7 +2844,7 @@ void fn_1_10976C(RopeWork *arg0) {
         }
         mb = arg0->owner->model->base;
         {
-            RopeVec center = {0.0f, 0.0f, 0.0f};
+            Vec3 center = {0.0f, 0.0f, 0.0f};
             v = center;
         }
         lbl_8006DBAC(mb + 0x844);
@@ -3471,7 +2866,7 @@ void fn_1_10976C(RopeWork *arg0) {
                 d = mathutil_sum_of_sq_3(x, y, z);
                 len = d;
                 if (len < 0.031f * 0.031f) {
-                    RopeVec c;
+                    Vec3 c;
                     for (j6 = 0, l6 = arg0->links; j6 < arg0->linkCount; j6++, l6++) {
                         p6 = l6->a;
                         q6 = l6->b;
@@ -3531,14 +2926,9 @@ void fn_1_10976C(RopeWork *arg0) {
         rope_save_pos(arg0);
         fmodel = fn_80077B14(arg0->obj);
         lbl_8006DBAC(ROPE_BASE(arg0) + 0x88);
-        for (fi = 0, fn = arg0->nodes; fi < arg0->count; fi++, fn++) {
-            for (fj = 0, lp = (u16 *)fn; (s32)fj < fn->count; lp++, fj++) {
-                fn_8006E250(&fn->pos, fmodel + (lp[2] << 6));
-            }
-        }
+        rope_skin(arg0, fmodel);
     }
 }
-#undef ROPE_BASE
 
 void fn_1_10A43C(AccessoryObject *self) {
     int i;
@@ -3593,88 +2983,57 @@ void fn_1_10A43C(AccessoryObject *self) {
     }
 }
 
-static inline void fn_1_10A6A0_reset_parts(fn_1_10A6A0_Object *self)
-{
-    s32 i;
-    fn_1_10A6A0_Part *p;
-
-    p = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, p++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0(&p->unk_28, &p->unk_10);
-    }
-}
-
-static inline void fn_1_10A6A0_attach_parts(fn_1_10A6A0_Object *self, u8 *tbl)
-{
-    s32 i;
-    s32 j;
-    fn_1_10A6A0_Part *p;
-
-    p = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, p++) {
-        for (j = 0; j < p->unk_2; j++) {
-            fn_8006E250(&p->unk_10, tbl + p->unk_4[j] * 64);
-        }
-    }
-}
-
-void fn_1_10A6A0(fn_1_10A6A0_Object *self)
+void fn_1_10A6A0(Work *self)
 {
     s32 i;
     s32 n;
-    fn_1_10A6A0_Part *part;
+    Node *part;
     u8 *pool;
     u8 *tbl;
     s32 j;
-    fn_1_10A6A0_Part *delta;
+    Node *delta;
 
     if (self == 0) {
         return;
     }
-    if (self->unk_10 == 0) {
+    if (self->obj == 0) {
         return;
     }
-    fn_80077B14(self->unk_10);
+    fn_80077B14(self->obj);
 
-    if (self->unk_0 & 2) {
-        self->unk_0 &= ~2;
-        lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                    lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-        lbl_8006DAEC();
-        fn_1_10A6A0_reset_parts(self);
-        lbl_8006DC20();
+    if (self->flags & 2) {
+        self->flags &= ~2;
+        rope_reset_nodes(self);
     }
 
-    pool = self->unk_C->unk_150->unk_8 +
-           lbl_1_data_3FFBC[self->unk_8] * 0x18c;
+    pool = self->owner->model->base +
+           lbl_1_data_3FFBC[self->index] * 0x18c;
     n = 0;
-    part = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, part++) {
-        if (part->unk_0 & 1) {
+    part = self->nodes;
+    for (i = 0; i < self->count; i++, part++) {
+        if (part->flags & 1) {
             lbl_8006DBAC(pool + 0x88);
-            lbl_8006E1B0(&part->unk_28, &part->unk_10);
+            lbl_8006E1B0(&part->local, &part->pos);
         }
         else {
-            part->unk_10 = ((fn_1_10A6A0_Vec *)&lbl_1_bss_88B50)[n];
+            part->pos = lbl_1_bss_88B50[n];
             n++;
         }
     }
 
-    delta = self->unk_24;
-    for (j = 0; j < self->unk_18; j++, delta++) {
-        delta->unk_34.x = delta->unk_10.x - delta->unk_1C.x;
-        delta->unk_34.y = delta->unk_10.y - delta->unk_1C.y;
-        delta->unk_34.z = delta->unk_10.z - delta->unk_1C.z;
+    delta = self->nodes;
+    for (j = 0; j < self->count; j++, delta++) {
+        delta->vel.x = delta->pos.x - delta->prev.x;
+        delta->vel.y = delta->pos.y - delta->prev.y;
+        delta->vel.z = delta->pos.z - delta->prev.z;
     }
 
-    tbl = fn_80077B14(self->unk_10);
-    lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-    fn_1_10A6A0_attach_parts(self, tbl);
+    tbl = fn_80077B14(self->obj);
+    lbl_8006DBAC(self->owner->model->base +
+                lbl_1_data_3FFBC[self->index] * 0x18c + 0x88);
+    rope_skin(self, tbl);
 }
 
-/* VIEWS */
 void fn_1_10A8D0(Graph_10A8D0 *g) {
     u32 k;
     Node_10A8D0 *b;
@@ -3776,75 +3135,39 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
     }
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* Copy the position of every free node into the shared vertex scratch lbl_1_bss_88B50. */
-static inline void accessory_copy_free_positions(Work *arg0) {
- Node *cn;
- u32 ci;
- Vec3 *dst;
- for(ci=0,cn=arg0->nodes,dst=lbl_1_bss_88B50;ci<arg0->count;ci++,cn++) {
- if(!(cn->flags&1)) {
- *dst=cn->pos;
- dst++;
- }
- }
-}
-
 void fn_1_10AD18(Work *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
- Link *l;
- Node *fn;
- u16 *lp;
+ u32 i2;
  u32 i5;
- Node *n5;
- u32 li;
  u32 vi;
  Node *vn;
- Node *b;
- u32 i2;
- Node *n2;
+ Vec3 delta;
  u32 i6;
+ Node *n5;
+ u8 *model5;
+ u32 li;
  Node *n6;
+ Link *l;
+ Node *a;
+ Vec3 dif;
  u8 *model6;
- Vec3 deltav;
- Vec3 diff;
- Vec3 target;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
+ u8 *fmodel;
  f32 len;
+ Node *n2;
+ Node *b;
+ Vec3 target;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -3852,43 +3175,13 @@ void fn_1_10AD18(Work *arg0) {
  n2->pos.y+=n2->vel.y-0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x, d;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  model6=arg0->owner->model->base+INDEX(arg0->index)*396;
@@ -3909,10 +3202,7 @@ void fn_1_10AD18(Work *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z); len=d;
+ len = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(len>0.0004f) {
  len=lbl_8006D0B4(0.0004f/len);
  n5->pos.x=target.x+dif.x*len;
@@ -3928,12 +3218,8 @@ void fn_1_10AD18(Work *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
- accessory_copy_free_positions(arg0);
+ rope_skin(arg0, fmodel);
+ rope_save_pos(arg0);
  }
 }
 
@@ -3943,8 +3229,6 @@ void fn_1_10AD18(Work *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
 
 void fn_1_10B344(Doc *obj) {
     u32 i;
@@ -4009,85 +3293,55 @@ void fn_1_10B344(Doc *obj) {
     }
 }
 
-static inline void fn_1_10B5A8_reset_parts(fn_1_10B5A8_Object *self)
-{
-    s32 i;
-    fn_1_10B5A8_Part *p;
-
-    p = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, p++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0(&p->unk_28, &p->unk_10);
-    }
-}
-
-static inline void fn_1_10B5A8_attach_parts(fn_1_10B5A8_Object *self, u8 *tbl)
-{
-    s32 i;
-    s32 j;
-    fn_1_10B5A8_Part *p;
-
-    p = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, p++) {
-        for (j = 0; j < p->unk_2; j++) {
-            fn_8006E250(&p->unk_10, tbl + p->unk_4[j] * 64);
-        }
-    }
-}
-
-void fn_1_10B5A8(fn_1_10B5A8_Object *self)
+void fn_1_10B5A8(Work *self)
 {
     s32 i;
     s32 n;
-    fn_1_10B5A8_Part *part;
+    Node *part;
     u8 *pool;
     u8 *tbl;
     s32 j;
-    fn_1_10B5A8_Part *delta;
+    Node *delta;
 
     if (self == 0) {
         return;
     }
-    if (self->unk_10 == 0) {
+    if (self->obj == 0) {
         return;
     }
-    fn_80077B14(self->unk_10);
+    fn_80077B14(self->obj);
 
-    if (self->unk_0 & 2) {
-        self->unk_0 &= ~2;
-        lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                    lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-        lbl_8006DAEC();
-        fn_1_10B5A8_reset_parts(self);
-        lbl_8006DC20();
+    if (self->flags & 2) {
+        self->flags &= ~2;
+        rope_reset_nodes(self);
     }
 
-    pool = self->unk_C->unk_150->unk_8 +
-           lbl_1_data_3FFBC[self->unk_8] * 0x18c;
+    pool = self->owner->model->base +
+           lbl_1_data_3FFBC[self->index] * 0x18c;
     n = 0;
-    part = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, part++) {
-        if (part->unk_0 & 1) {
+    part = self->nodes;
+    for (i = 0; i < self->count; i++, part++) {
+        if (part->flags & 1) {
             lbl_8006DBAC(pool + 0x88);
-            lbl_8006E1B0(&part->unk_28, &part->unk_10);
+            lbl_8006E1B0(&part->local, &part->pos);
         }
         else {
-            part->unk_10 = ((fn_1_10B5A8_Vec *)&lbl_1_bss_88B50)[n];
+            part->pos = lbl_1_bss_88B50[n];
             n++;
         }
     }
 
-    delta = self->unk_24;
-    for (j = 0; j < self->unk_18; j++, delta++) {
-        delta->unk_34.x = delta->unk_10.x - delta->unk_1C.x;
-        delta->unk_34.y = delta->unk_10.y - delta->unk_1C.y;
-        delta->unk_34.z = delta->unk_10.z - delta->unk_1C.z;
+    delta = self->nodes;
+    for (j = 0; j < self->count; j++, delta++) {
+        delta->vel.x = delta->pos.x - delta->prev.x;
+        delta->vel.y = delta->pos.y - delta->prev.y;
+        delta->vel.z = delta->pos.z - delta->prev.z;
     }
 
-    tbl = fn_80077B14(self->unk_10);
-    lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-    fn_1_10B5A8_attach_parts(self, tbl);
+    tbl = fn_80077B14(self->obj);
+    lbl_8006DBAC(self->owner->model->base +
+                lbl_1_data_3FFBC[self->index] * 0x18c + 0x88);
+    rope_skin(self, tbl);
 }
 
 // Initializes accessory data only when an accessory object is present.
@@ -4157,8 +3411,6 @@ void fn_1_10B800(struct Accessory *acc) {
         }
     }
 }
-
-/* fzgx-allow: S2 pool primer sink */
 
 #define LINK(e, p, q)                                                              \
     obj->edges[e].a = p;                                                         \
@@ -4249,65 +3501,42 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 #undef LINK
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_10BE3C(Work_10BE3C *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
+void fn_1_10BE3C(Work *arg0) {
+ Vec3 delta;
+ u32 i2;
+ u32 li;
  Link *l;
- Node *fn;
- u16 *lp;
+ Node *a;
  u32 i5;
  Node *n5;
- u32 li;
- u32 vi;
- Node *vn;
  Node *b;
- u32 i2;
- Node *n2;
+ u32 vi;
+ u8 *fmodel;
  u32 i6;
  Node *n6;
- u8 *model6;
- u32 ci;
- Node *cn;
- Vec3 *dst;
- Vec3 deltav;
- Vec3 diff;
- Vec3 target;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
  f32 len;
+ Vec3 *dst;
+ Vec3 dif;
+ u8 *model5;
+ Vec3 target;
+ u32 ci;
+ Node *vn;
+ Node *n2;
+ u8 *model6;
+ Node *cn;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -4318,43 +3547,13 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
  n2->pos.y-=0.0013611111376020642*(0.05/-n2->weight);
  n2->vel.y-=0.0027222223579883575*(0.05/-n2->weight);
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  model6=arg0->owner->model->base+INDEX(arg0->index)*396;
@@ -4373,13 +3572,9 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
  }
  model5=arg0->owner->model->base+INDEX(arg0->index)*396;
  for(i5=0,n5=arg0->nodes;i5<arg0->count;i5++,n5++) {
- f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z); len=d;
+ len = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(len>0.0004f) {
  len=lbl_8006D0B4(0.0004f/len);
  n5->pos.x=target.x+dif.x*len;
@@ -4399,11 +3594,7 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -4412,10 +3603,6 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
-
-/* fzgx-allow: S2 pool primer sink */
 
 void fn_1_10C4E4(Graph10C4E4 *g) {
     u32 a;
@@ -4648,15 +3835,11 @@ void fn_1_10C9B0(Fn10C9B0List *list) {
     list->entries[groups * 3].unk_40 = -1.0f;
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
-
-
-
 
 #define BASE(r) ((r)->owner->model->data + lbl_1_data_3FFBC[(r)->index] * 0x18c)
 
@@ -4685,7 +3868,7 @@ void fn_1_10CC38(Rope *arg0) {
  f32 dx,dy,dz;
  f32 limit;
  if (arg0 && arg0->handle) {
- ((intptr_t)fn_80077B14((void *)arg0->handle));
+ fn_80077B14((void *)arg0->handle);
  if (arg0->flags & 2) {
  arg0->flags &= ~2;
  SETMAT(BASE(arg0));
@@ -4796,7 +3979,6 @@ void fn_1_10CC38(Rope *arg0) {
 #undef SETMAT
 #undef TRANS
 
-/* VIEWS */
 void fn_1_10D2F0(Ctx *arg0) {
     u32 i, j, k, pairs, q;
     Elem *p, *e, *a, *b, *c, *last;
@@ -4926,60 +4108,37 @@ void fn_1_10D2F0(Ctx *arg0) {
     }
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_10D7D4(Work_10D7D4 *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
- Link *l;
- Node *vn;
- Node *fn;
- u16 *lp;
+void fn_1_10D7D4(Work *arg0) {
  u32 i5;
- Node *n5;
  u32 li;
- u32 vi;
- Node *b;
+ Vec3 delta;
  u32 i2;
- Node *n2;
- Vec3 deltav;
- Vec3 diff;
+ Vec3 dif;
+ u32 vi;
+ Node *vn;
+ Link *l;
+ u8 *fmodel;
  Vec3 target;
+ Node *n5;
  Vec3 random;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
+ u8 *model5;
+ Node *a;
+ Node *n2;
+ Node *b;
  f32 len;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -4989,43 +4148,13 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
  n2->pos.z+=n2->vel.z;
  accessory_node_fall(&n2->pos, &n2->vel);
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x, d;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  model5=arg0->owner->model->base+INDEX(arg0->index)*396;
@@ -5033,10 +4162,7 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z); len=d;
+ len = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(len>0.000225f) {
  len=lbl_8006D0B4(0.000225f/len);
  n5->pos.x=target.x+dif.x*len;
@@ -5055,11 +4181,7 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -5069,14 +4191,12 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
 
 /* How many columns of nodes a rope or cloth has: 13, or fewer for an owner of kind 2.
  * REVIEW NOTE: inferred, no retail name shows it, but six functions make this choice (fn_1_10DDE4, fn_1_10E3B4,
  * fn_1_1137E4, fn_1_1201E4, fn_1_120804 and fn_1_122348), and all six match through this one helper. In fn_1_1137E4
  * and fn_1_10DDE4 the count takes the register of a returned value, which the choice written in place does not. */
-static inline u32 rope_columns(AccOwner *owner, s32 few) {
+static inline u32 rope_columns(RopeOwner *owner, s32 few) {
     return owner->kind == 2 ? few : 13;
 }
 
@@ -5194,66 +4314,6 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz calls of these helpers are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80137ef8, and its siblings
- * 80134b98 and 801367ec) has the three stores in a row before each sphere, but the values are in registers already, so
- * its code fits plain stores as well. With plain stores the registers of the constants change here. */
-static inline void fn_1_10E3B4_sphere(Work_10E3B4 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- vec_set_xyz(&center, cx, cy, cz);
- lbl_8006DBAC(arg0->owner->model->base + base);
- lbl_8006E1B0(&center, &center);
- for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius) {
-    psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
-static inline void fn_1_10E3B4_spherec(Work_10E3B4 *arg0, u32 *count, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- vec_set_xyz(&center, cx, cy, cz);
- lbl_8006DBAC(arg0->owner->model->base + base);
- lbl_8006E1B0(&center, &center);
- for (ki = 0, kn = arg0->nodes; ki < (*count = arg0->count); ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius) {
-    psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
-static inline void fn_1_10E3B4_sphere4(Work_10E3B4 *arg0, u32 count, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- vec_set_xyz(&center, cx, cy, cz);
- lbl_8006DBAC(arg0->owner->model->base + base);
- lbl_8006E1B0(&center, &center);
- for (ki = count / 4, kn = arg0->nodes; ki < count; ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius) {
-    psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
 #define LINKFIX { \
  f32 inv; \
  f32 r; \
@@ -5277,61 +4337,40 @@ static inline f32 fn_1_10E3B4_rand(void) {
 }
 
 
-static inline void fn_1_10E3B4_loop0(Work_10E3B4 *arg0) {
- u32 i1;
- Node_10E3B4 *n1;
- for (i1 = 0, n1 = arg0->nodes; i1 < arg0->count; i1++, n1++) {
-  lbl_8006DBE4();
-  lbl_8006E1B0(&n1->local, &n1->pos);
- }
-}
-
-void fn_1_10E3B4(Work_10E3B4 *arg0) {
+void fn_1_10E3B4(Work *arg0) {
  u32 li;
  f32 w1;
  u32 i6;
- s32 lim;
  Vec3 delta;
- Node_10E3B4 *fn;
  u32 vi;
- Node_10E3B4 *n3;
  f32 len;
- u8 *model3;
- Link_10E3B4 *l;
- u32 fj;
- u32 fi;
- u32 count;
- Node_10E3B4 *vn;
+ Link *l;
+ Node *vn;
  s32 kmax;
  u8 *fmodel;
- Node_10E3B4 *a;
+ Node *a;
  Vec3 random;
- Node_10E3B4 *b;
- u32 i3;
+ Node *b;
  u32 i2;
  s32 wi;
  Vec3 d;
- Node_10E3B4 *n2;
+ Node *n2;
  f32 g;
  Vec3 push;
- AccOwner *owner;
+ RopeOwner *owner;
  f32 w2;
- Node_10E3B4 *wn;
- u16 *lp;
+ Node *wn;
  Vec3 target;
  s32 n;
  s32 k;
- Node_10E3B4 *n6;
+ Node *n6;
  if (arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
   n = rope_columns(arg0->owner, 7);
   if (arg0->flags & 2) {
    arg0->flags &= ~2;
    owner = arg0->owner;
-   lbl_8006DBAC(owner->model->base + INDEX(arg0->index) * 396 + 136);
-   lbl_8006DAEC();
-   fn_1_10E3B4_loop0(arg0);
-   lbl_8006DC20();
+   rope_reset_nodes(arg0);
   }
   for (i2 = 0, n2 = arg0->nodes; i2 < arg0->count; i2++, n2++) {
    if (!(n2->flags & 1)) {
@@ -5348,18 +4387,8 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
    }
   }
   owner = arg0->owner;
-  model3 = owner->model->base + INDEX(arg0->index) * 396;
-  for (i3 = 0, n3 = arg0->nodes; i3 < arg0->count; i3++, n3++) {
-   lbl_8006DBAC(model3 + 136);
-   lbl_8006DAEC();
-   if (n3->flags & 1) {
-    lbl_8006DBE4();
-    lbl_8006E1B0(&n3->local, &n3->pos);
-   }
-   lbl_8006DC20();
-  }
+  rope_pin_fixed_nodes(arg0);
   kmax = (arg0->owner->kind == 2) ? 2 : 4;
-  lim = (n - 1) * 2;
   for (k = 0; k < kmax; k++) {
    for (li = 0, l = arg0->links; li < arg0->linkCount; li++, l++) {
     a = l->a; b = l->b;
@@ -5368,7 +4397,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
      psvec_sub(&a->pos, &b->pos, &delta);
      len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
      if (len - 0.0001f > l->length) LINKFIX
-     if (len + 0.001f < l->length && (s32)li < lim) LINKFIX
+     if (len + 0.001f < l->length && (s32)li < (n - 1) * 2) LINKFIX
      if ((y = a->pos.y) < 0.01f || b->pos.y < 0.01f) {
       if (y < 0.01f) a->pos.y = 0.01f;
       if (b->pos.y < 0.01f) b->pos.y = 0.01f;
@@ -5379,14 +4408,14 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
     }
    }
    fn_1_10E3B4_sphere(arg0, 0x214, 0.115f, 0.0f, 0.0f, 0.020164002f, 0.142f);
-   fn_1_10E3B4_spherec(arg0, &count, 0x1948, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
+   fn_1_10E3B4_sphere(arg0, 0x1948, 0.0f, 0.0f, 0.0f, 0.017160999f, 0.131f);
    if (arg0->owner->kind == 2) {
-    fn_1_10E3B4_sphere4(arg0, count, 0x1c60, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_sphere4(arg0, arg0->count, 0x241c, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_sphere4(arg0, arg0->count, 0x1dec, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_sphere4(arg0, arg0->count, 0x1dec, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
-    fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
-    fn_1_10E3B4_sphere4(arg0, arg0->count, 0x25a8, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
+    fn_1_10E3B4_sphere4(arg0, 0x1c60, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere4(arg0, 0x241c, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere4(arg0, 0x1dec, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere4(arg0, 0x1dec, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
+    fn_1_10E3B4_sphere4(arg0, 0x25a8, 0.08f, 0.0f, 0.0f, 0.0225f, 0.15f);
+    fn_1_10E3B4_sphere4(arg0, 0x25a8, 0.2f, 0.0f, 0.0f, 0.040000003f, 0.2f);
    } else {
     fn_1_10E3B4_sphere(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384002f, 0.128f);
     fn_1_10E3B4_sphere(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
@@ -5453,11 +4482,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
   fmodel = fn_80077B14(arg0->obj);
   owner = arg0->owner;
   lbl_8006DBAC(owner->model->base + INDEX(arg0->index) * 396 + 136);
-  for (fi = 0, fn = arg0->nodes; fi < arg0->count; fi++, fn++) {
-   for (fj = 0, lp = (u16 *)fn; (s32)fj < fn->count; lp++, fj++) {
-    fn_8006E250(&fn->pos, (Vec3 *)(fmodel + (lp[2] << 6)));
-   }
-  }
+  rope_skin(arg0, fmodel);
  }
 }
 
@@ -5577,113 +4602,17 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 801367ec) has the three stores in a row before
- * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
- * registers of the constants change here. */
-static inline void fn_1_110478_sphere(Work_110478 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node *kn;
- vec_set_xyz(&center, cx, cy, cz);
- lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
- lbl_8006E1B0(&center,&center);
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
- if(!(kn->flags&1)) {
- f32 r; f32 scale;
- r = mathutil_vec_distance_sq(&kn->pos, &center);
- if(r<radius) {
- scale=strength*lbl_8006D0E8(r);
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
- }
- }
- }
-}
 
-#define SPHERE(BASE, CX, CY, CZ, RADIUS, STRENGTH) fn_1_110478_sphere(arg0, BASE, CX, CY, CZ, RADIUS, STRENGTH);
-
-static inline f32 fn_1_110478_measure(Node *a, Node *b, Vec3 *dp) {
- f32 x;
- f32 y;
- f32 z;
- x=a->pos.x-b->pos.x;
- y=a->pos.y-b->pos.y;
- z=a->pos.z-b->pos.z;
- (*dp).x=x; (*dp).y=y; (*dp).z=z;
- return mathutil_sum_of_sq_3(x, y, z);
-}
-
-#define delta (*dp)
-
-static inline void fn_1_110478_constrain(Node *a, Node *b, Link *l, f32 *len, Vec3 *dp) {
- f32 wb;
- f32 inv;
- f32 s;
- f32 wa;
- f32 fb;
- f32 r;
- f32 fa;
- f32 cx;
- f32 cy;
- f32 cz;
- f32 x;
- inv=lbl_8006D118(*len,len);
- r=lbl_8006D0B4(l->length);
- s=inv*(*len-r);
- *len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=(1.0f)/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
-}
-
-#define LINKFIX { fn_1_110478_constrain(a,b,l,&len,dp); }
-
-#undef delta
-
-static inline f32 fn_1_110478_randf(f32 scale) {
- return scale*(rand15()/(32767.0f));
-}
-
-static inline void fn_1_110478_loop0(Work_110478 *arg0) {
- u32 i1;
- Node *n1;
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0(&n1->local,&n1->pos);
- }
-}
-
-void fn_1_110478(Work_110478 *arg0) {
+void fn_1_110478(Work *arg0) {
  u32 wi;
  u8 *fmodel;
  u32 li;
  u32 k;
  Link *l;
- Node *kn;
- Node *fn;
- Node *n3;
  Node *a;
- u32 fj;
- u8 *model3;
- u32 ki;
- u32 fi;
- u32 i3;
  u32 vi;
- u16 *lp;
  Node *n2;
  u32 i2;
  Node *vn;
@@ -5692,23 +4621,18 @@ void fn_1_110478(Work_110478 *arg0) {
  u8 *model6;
  Node *b;
  Node *wn;
- Owner_110478 *owner;
- Vec3 deltav;
+ RopeOwner *owner;
+ Vec3 delta;
  Vec3 random;
  Vec3 push;
  Vec3 target;
- Vec3 *dp = &deltav;
-#define delta (*dp)
  f32 len;
  if(arg0 && arg0->obj) {
  fn_80077B14(arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
  owner=arg0->owner;
- lbl_8006DBAC((Vec3 *)(owner->model->base+INDEX(arg0->index)*396+136));
- lbl_8006DAEC();
- fn_1_110478_loop0(arg0);
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -5721,50 +4645,28 @@ void fn_1_110478(Work_110478 *arg0) {
  }
  }
  owner=arg0->owner;
- model3=owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((Vec3 *)(model3+136));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0(&n3->local,&n3->pos);
- }
- lbl_8006DC20();
- }
+ rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
  f32 y;
- f32 wa;
- f32 inv;
- f32 s;
- f32 cz;
- f32 cy;
- f32 r;
- f32 cx;
- f32 fa;
- f32 wb;
- f32 fb;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- if(len-(0.0001f)>l->length) LINKFIX
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-(0.0001f)>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  if((y=a->pos.y)<(0.0f) || b->pos.y<(0.0f)) {
  if(y<(0.0f)) a->pos.y=(1e-05f);
  if(b->pos.y<(0.0f)) b->pos.y=(1e-05f);
- len=fn_1_110478_measure(a,b,dp);
- LINKFIX
+ len=fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  }
- SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
- SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
- SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
- SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
- SPHERE(0x241c,0.027f,0.0f,0.0f,(0.016384002f),(0.128f))
- SPHERE(0x241c,0.141f,0.0f,0.0f,(0.0169f),(0.13f))
+ fn_1_10E3B4_sphere(arg0, 532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f));
+ fn_1_10E3B4_sphere(arg0, 0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f));
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.027f,0.0f,0.0f,(0.016384002f),(0.128f));
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.141f,0.0f,0.0f,(0.0169f),(0.13f));
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.027f,0.0f,0.0f,(0.016384002f),(0.128f));
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.141f,0.0f,0.0f,(0.0169f),(0.13f));
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_DEC")!=0 && strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"WIN_1ST")!=0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -5777,11 +4679,11 @@ void fn_1_110478(Work_110478 *arg0) {
  wn->vel.x+=(0.2)*(wn->pos.x-wn->prev.x);
  wn->vel.y+=(0.2)*(wn->pos.y-wn->prev.y);
  wn->vel.z+=(0.2)*(wn->pos.z-wn->prev.z);
- wn->vel.x-=w1*fn_1_110478_randf(0.0012f);
- wn->vel.y+=w1*fn_1_110478_randf(0.0028f);
+ wn->vel.x-=w1*fn_1_10E3B4_randf(0.0012f);
+ wn->vel.y+=w1*fn_1_10E3B4_randf(0.0028f);
  wn->vel.z+=w1*((0.0006f)*lbl_8006D188(((-32768.0f)+((65536.0f)*((wi+lbl_801A66A0)%39))/(39.0f))));
- wn->vel.z+=w2*fn_1_110478_randf(0.0012f);
- wn->vel.y+=w2*fn_1_110478_randf(0.0023f);
+ wn->vel.z+=w2*fn_1_10E3B4_randf(0.0012f);
+ wn->vel.y+=w2*fn_1_10E3B4_randf(0.0023f);
  wn->vel.x+=w2*((0.0006f)*lbl_8006D188(((-32768.0f)+((65536.0f)*((wi+lbl_801A66A0)%29))/(29.0f))));
  }
  } else {
@@ -5813,11 +4715,7 @@ void fn_1_110478(Work_110478 *arg0) {
  fmodel=fn_80077B14(arg0->obj);
  owner=arg0->owner;
  lbl_8006DBAC((Vec3 *)(owner->model->base+INDEX(arg0->index)*396+136));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((Vec3 *)&fn->pos,(Vec3 *)(fmodel+(lp[2]<<6)));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -5827,9 +4725,6 @@ void fn_1_110478(Work_110478 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef SPHERE
-#undef LINKFIX
-#undef delta
 
 
 void fn_1_111510(fn_1_10D2F0_Obj *obj) {
@@ -5943,113 +4838,17 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-/* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80134b98) has the three stores in a row before
- * each sphere, but the values are in registers already, so its code fits plain stores as well. With plain stores the
- * registers of the constants change here. */
-static inline void fn_1_111980_sphere(Work_111980 *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node *kn;
- vec_set_xyz(&center, cx, cy, cz);
- lbl_8006DBAC((Vec3 *)(arg0->owner->model->base+base));
- lbl_8006E1B0(&center,&center);
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
- if(!(kn->flags&1)) {
- f32 r; f32 scale;
- r = mathutil_vec_distance_sq(&kn->pos, &center);
- if(r<radius) {
- scale=strength*lbl_8006D0E8(r);
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
- }
- }
- }
-}
 
-#define SPHERE(BASE, CX, CY, CZ, RADIUS, STRENGTH) fn_1_111980_sphere(arg0, BASE, CX, CY, CZ, RADIUS, STRENGTH);
-
-static inline f32 fn_1_111980_measure(Node *a, Node *b, Vec3 *dp) {
- f32 x;
- f32 y;
- f32 z;
- x=a->pos.x-b->pos.x;
- y=a->pos.y-b->pos.y;
- z=a->pos.z-b->pos.z;
- (*dp).x=x; (*dp).y=y; (*dp).z=z;
- return mathutil_sum_of_sq_3(x, y, z);
-}
-
-#define delta (*dp)
-
-static inline void fn_1_111980_constrain(Node *a, Node *b, Link *l, f32 *len, Vec3 *dp) {
- f32 wb;
- f32 inv;
- f32 s;
- f32 wa;
- f32 fb;
- f32 r;
- f32 fa;
- f32 cx;
- f32 cy;
- f32 cz;
- f32 x;
- inv=lbl_8006D118(*len,len);
- r=lbl_8006D0B4(l->length);
- s=inv*(*len-r);
- *len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=(1.0f)/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
-}
-
-#define LINKFIX { fn_1_111980_constrain(a,b,l,&len,dp); }
-
-#undef delta
-
-static inline f32 fn_1_111980_randf(f32 scale) {
- return scale*(rand15()/(32767.0f));
-}
-
-static inline void fn_1_111980_loop0(Work_111980 *arg0) {
- u32 i1;
- Node *n1;
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0(&n1->local,&n1->pos);
- }
-}
-
-void fn_1_111980(Work_111980 *arg0) {
+void fn_1_111980(Work *arg0) {
  u32 wi;
  u8 *fmodel;
  u32 li;
  u32 k;
  Link *l;
- Node *kn;
- Node *fn;
- Node *n3;
  Node *a;
- u32 fj;
- u8 *model3;
- u32 ki;
- u32 fi;
- u32 i3;
  u32 vi;
- u16 *lp;
  Node *n2;
  u32 i2;
  Node *vn;
@@ -6058,23 +4857,18 @@ void fn_1_111980(Work_111980 *arg0) {
  u8 *model6;
  Node *b;
  Node *wn;
- Owner_110478 *owner;
- Vec3 deltav;
+ RopeOwner *owner;
+ Vec3 delta;
  Vec3 random;
  Vec3 push;
  Vec3 target;
- Vec3 *dp = &deltav;
-#define delta (*dp)
  f32 len;
  if(arg0 && arg0->obj) {
  fn_80077B14(arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
  owner=arg0->owner;
- lbl_8006DBAC((Vec3 *)(owner->model->base+INDEX(arg0->index)*396+136));
- lbl_8006DAEC();
- fn_1_111980_loop0(arg0);
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -6087,56 +4881,34 @@ void fn_1_111980(Work_111980 *arg0) {
  }
  }
  owner=arg0->owner;
- model3=owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((Vec3 *)(model3+136));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0(&n3->local,&n3->pos);
- }
- lbl_8006DC20();
- }
+ rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
  f32 y;
- f32 wa;
- f32 inv;
- f32 s;
- f32 cz;
- f32 cy;
- f32 r;
- f32 cx;
- f32 fa;
- f32 wb;
- f32 fb;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- if(len-(0.0001f)>l->length) LINKFIX
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-(0.0001f)>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  if((y=a->pos.y)<(0.0f) || b->pos.y<(0.0f)) {
  if(y<(0.0f)) a->pos.y=(1e-05f);
  if(b->pos.y<(0.0f)) b->pos.y=(1e-05f);
- len=fn_1_111980_measure(a,b,dp);
- LINKFIX
+ len=fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  }
- SPHERE(532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f))
- SPHERE(0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f))
- SPHERE(0x1c60,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
- SPHERE(0x1c60,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
- SPHERE(0x241c,0.027f,0.0f,0.0f,(0.021904001f),(0.148f))
- SPHERE(0x241c,0.141f,0.0f,0.0f,(0.028900001f),(0.17f))
- SPHERE(0x1dec,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
- SPHERE(0x1dec,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
- SPHERE(0x1dec,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
- SPHERE(0x25a8,0.051f,0.0f,0.0f,(0.014161001f),(0.119f))
- SPHERE(0x25a8,0.183f,0.0f,0.0f,(0.013225f),(0.115f))
- SPHERE(0x25a8,0.298f,0.0f,0.0f,(0.010000001f),(0.1f))
+ fn_1_10E3B4_sphere(arg0, 532,0.115f,0.0f,0.0f,(0.020164002f),(0.142f));
+ fn_1_10E3B4_sphere(arg0, 0x1948,0.0f,0.0f,0.0f,(0.017160999f),(0.131f));
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.027f,0.0f,0.0f,(0.021904001f),(0.148f));
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.141f,0.0f,0.0f,(0.028900001f),(0.17f));
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.027f,0.0f,0.0f,(0.021904001f),(0.148f));
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.141f,0.0f,0.0f,(0.028900001f),(0.17f));
+ fn_1_10E3B4_sphere(arg0, 0x1dec,0.051f,0.0f,0.0f,(0.014161001f),(0.119f));
+ fn_1_10E3B4_sphere(arg0, 0x1dec,0.183f,0.0f,0.0f,(0.013225f),(0.115f));
+ fn_1_10E3B4_sphere(arg0, 0x1dec,0.298f,0.0f,0.0f,(0.010000001f),(0.1f));
+ fn_1_10E3B4_sphere(arg0, 0x25a8,0.051f,0.0f,0.0f,(0.014161001f),(0.119f));
+ fn_1_10E3B4_sphere(arg0, 0x25a8,0.183f,0.0f,0.0f,(0.013225f),(0.115f));
+ fn_1_10E3B4_sphere(arg0, 0x25a8,0.298f,0.0f,0.0f,(0.010000001f),(0.1f));
  }
  if(strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"CAR_SEL")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT_01")==0 || strcmp((void *)(fn_1_950E8(&arg0->owner->unk148)),"SEL_WAIT")==0) {
  for(wi=0,wn=arg0->nodes;wi<arg0->count;wi++,wn++) {
@@ -6149,11 +4921,11 @@ void fn_1_111980(Work_111980 *arg0) {
  wn->vel.x+=(0.2)*(wn->pos.x-wn->prev.x);
  wn->vel.y+=(0.2)*(wn->pos.y-wn->prev.y);
  wn->vel.z+=(0.2)*(wn->pos.z-wn->prev.z);
- wn->vel.x-=w1*fn_1_111980_randf(0.0012f);
- wn->vel.y+=w1*fn_1_111980_randf(0.0028f);
+ wn->vel.x-=w1*fn_1_10E3B4_randf(0.0012f);
+ wn->vel.y+=w1*fn_1_10E3B4_randf(0.0028f);
  wn->vel.z+=w1*((0.0006f)*lbl_8006D188(((-32768.0f)+((65536.0f)*((wi+lbl_801A66A0)%39))/(39.0f))));
- wn->vel.z+=w2*fn_1_111980_randf(0.0012f);
- wn->vel.y+=w2*fn_1_111980_randf(0.0023f);
+ wn->vel.z+=w2*fn_1_10E3B4_randf(0.0012f);
+ wn->vel.y+=w2*fn_1_10E3B4_randf(0.0023f);
  wn->vel.x+=w2*((0.0006f)*lbl_8006D188(((-32768.0f)+((65536.0f)*((wi+lbl_801A66A0)%29))/(29.0f))));
  }
  } else {
@@ -6185,11 +4957,7 @@ void fn_1_111980(Work_111980 *arg0) {
  fmodel=fn_80077B14(arg0->obj);
  owner=arg0->owner;
  lbl_8006DBAC((Vec3 *)(owner->model->base+INDEX(arg0->index)*396+136));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((Vec3 *)&fn->pos,(Vec3 *)(fmodel+(lp[2]<<6)));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -6199,11 +4967,7 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef SPHERE
-#undef LINKFIX
-#undef delta
 
-/* VIEWS */
 #define lbl_1_bss_3C00 ((u8 *)&lbl_1_bss_3C00)
 
 
@@ -6310,59 +5074,36 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_CAR_TEST_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_1132E4(Work_1132E4 *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
- Link *l;
- Node *fn;
- u16 *lp;
- u32 i5;
- Node *n5;
+void fn_1_1132E4(Work *arg0) {
  u32 li;
+ f32 len;
+ Vec3 delta;
+ u32 i5;
+ Link *l;
+ Node *n5;
  u32 vi;
- Node *vn;
- Node *b;
+ Node *a;
+ u8 *model5;
  u32 i2;
  Node *n2;
- Vec3 deltav;
- Vec3 diff;
+ Node *vn;
+ Vec3 dif;
  Vec3 target;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
- f32 len;
+ u8 *fmodel;
+ Node *b;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -6370,43 +5111,13 @@ void fn_1_1132E4(Work_1132E4 *arg0) {
  n2->pos.y+=n2->vel.y-0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x, d;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  model5=arg0->owner->model->base+INDEX(arg0->index)*396;
@@ -6414,10 +5125,7 @@ void fn_1_1132E4(Work_1132E4 *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z); len=d;
+ len = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(len>0.0004f) {
  len=lbl_8006D0B4(0.0004f/len);
  n5->pos.x=target.x+dif.x*len;
@@ -6433,11 +5141,7 @@ void fn_1_1132E4(Work_1132E4 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -6447,18 +5151,15 @@ void fn_1_1132E4(Work_1132E4 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
 
-/* VIEWS */
-void fn_1_1137E4(Rope_1137E4 *rope) {
+void fn_1_1137E4(Work *rope) {
     u32 i;
     u32 c;
-    RopeNode_1137E4 *a;
-    RopeNode_1137E4 *n;
+    Node *a;
+    Node *n;
     u32 m;
     u32 j;
-    RopeNode_1137E4 *b;
+    Node *b;
     u32 k;
     u32 rows;
     s32 cols;
@@ -6472,17 +5173,17 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
     for (i = 0, a = rope->nodes; i < rope->count; i++, a++) {
         if (a->flags & 1) {
             a->flags = 0;
-            a->mass = -1.0f;
+            a->weight = -1.0f;
         } else {
             a->flags = 1;
-            a->mass = 0.0f;
+            a->weight = 0.0f;
         }
     }
 
     for (i = 0, a = rope->nodes; i < rope->count; i++, a++) {
         for (m = i + 1, b = &rope->nodes[i] + 1; m < rope->count; m++, b++) {
             if (a->pos.x < b->pos.x) {
-                fn_1_128884((void *)a, (void *)b, sizeof(RopeNode_1137E4));
+                fn_1_128884((void *)a, (void *)b, sizeof(Node));
             }
         }
     }
@@ -6492,7 +5193,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
         for (m = 0, b = a; m < cols; m++, b++) {
             for (c = m + 1, n = b + 1; c < cols; c++, n++) {
                 if (b->pos.z > n->pos.z) {
-                    fn_1_128884((void *)b, (void *)n, sizeof(RopeNode_1137E4));
+                    fn_1_128884((void *)b, (void *)n, sizeof(Node));
                 }
             }
         }
@@ -6502,9 +5203,9 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
         for (m = 0, b = a; m < cols; m++, b++) {
             for (c = m + 1, n = b + 1; c < cols; c++, n++) {
                 if (b->pos.z > 0.0f && n->pos.z > 0.0f && b->pos.y < n->pos.y) {
-                    fn_1_128884((void *)b, (void *)n, sizeof(RopeNode_1137E4));
+                    fn_1_128884((void *)b, (void *)n, sizeof(Node));
                 } else if (b->pos.z <= 0.0f && n->pos.z <= 0.0f && b->pos.y > n->pos.y) {
-                    fn_1_128884((void *)b, (void *)n, sizeof(RopeNode_1137E4));
+                    fn_1_128884((void *)b, (void *)n, sizeof(Node));
                 }
             }
         }
@@ -6514,17 +5215,17 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
     for (i = 0, a = rope->nodes; i < rows; i++, a += cols) {
         for (m = 0, b = a; m < cols; m++, b++) {
             if (b->flags & 1) {
-                b->mass = 0.0f;
+                b->weight = 0.0f;
             } else {
-                b->mass = (i + 1) / (f32)rows;
-                b->mass *= -(1.0 - 0.8 * lbl_8006D188(32768.0f * m / 12.0f));
+                b->weight = (i + 1) / (f32)rows;
+                b->weight *= -(1.0 - 0.8 * lbl_8006D188(32768.0f * m / 12.0f));
             }
         }
     }
 
     rows = rope->count / cols;
     rope->linkCount = rows * (cols - 1) + (rows - 1) * cols;
-    rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x143E);
+    rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link), "accessory.c", 0x143E);
 
     for (i = 0, k = 0, a = rope->nodes; i < rope->count - 1; i++, a++) {
         if ((i + 1) % cols != 0) {
@@ -6542,7 +5243,6 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
     }
 }
 
-/* VIEWS */
 #define REL_MAIN_REL_ACCESSORY_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -6622,89 +5322,77 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
 
 #define LIMIT(n,a,b,c,d) fn_1_108A90((void *)obj,n,F(a),F(b),F(c),F(d))
 
-static inline void reset_points(AccessoryObjectLocal *obj) {
-    u32 n;
-    AccessoryPoint *p = obj->unk_24;
-    for (n = 0; n < obj->unk_18; n++, p++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0(&p->unk_28, &p->unk_10);
-    }
-}
-
-void fn_1_113C58(AccessoryObjectLocal *arg0) {
+void fn_1_113C58(Work *arg0) {
     Vec3 delta;
     Vec3 noise;
     f32 distance;
     u32 k;
-    AccessoryPoint *points;
+    Node *points;
     u8 *matrix;
-    AccessoryLink **sorted;
+    Link **sorted;
     f32 *weights;
-    AccessoryObjectLocal *obj = arg0;
-    AccessoryPoint *integrationPoint;
+    Work *obj = arg0;
+    Node *integrationPoint;
     u32 i;
-    AccessoryLink *link;
+    Link *link;
     u32 pass;
-    AccessoryPoint *finalPoint;
-    AccessoryLink **cursor;
+    Node *finalPoint;
+    Link **cursor;
     u32 iterations;
-    AccessoryPoint *a;
-    AccessoryPoint *b;
+    Node *a;
+    Node *b;
     u32 j;
     if (obj != 0) {
-    if (obj->unk_10 != 0) {
-    ((intptr_t)fn_80077B14(obj->unk_10));
-    if (obj->unk_0 & 2) {
-        obj->unk_0 &= ~2;
-        lbl_8006DBAC(((u8 (*)[0x18C])obj->unk_C->unk_150->unk_8)[lbl_1_data_3FFBC[obj->unk_8]] + 0x88);
-        lbl_8006DAEC();
-        reset_points(obj);
-        lbl_8006DC20();
+    if (obj->obj != 0) {
+    fn_80077B14(obj->obj);
+    if (obj->flags & 2) {
+        obj->flags &= ~2;
+        rope_reset_nodes(obj);
     }
-    integrationPoint = obj->unk_24;
-    for (i = 0; i < obj->unk_18; i++, integrationPoint++) {
-        AccessoryPoint *p = integrationPoint;
-        if (!(p->unk_0 & 1)) {
-             p->unk_1C = p->unk_10;
-            p->unk_10.x += p->unk_34.x;
-            p->unk_10.y += p->unk_34.y;
-            p->unk_10.z += p->unk_34.z;
-            p->unk_10.y -= D(0x58);
-            p->unk_34.y -= F(0x60);
+    integrationPoint = obj->nodes;
+    for (i = 0; i < obj->count; i++, integrationPoint++) {
+        Node *p = integrationPoint;
+        if (!(p->flags & 1)) {
+             p->prev = p->pos;
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y;
+            p->pos.z += p->vel.z;
+            p->pos.y -= D(0x58);
+            p->vel.y -= F(0x60);
         }
     }
-    matrix = obj->unk_C->unk_150->unk_8 + lbl_1_data_3FFBC[obj->unk_8] * 0x18C;
-    points = obj->unk_24;
-    for (i = 0; i < obj->unk_18; i++, points++) {
+    matrix = obj->owner->model->base + lbl_1_data_3FFBC[obj->index] * 0x18C;
+    points = obj->nodes;
+    for (i = 0; i < obj->count; i++, points++) {
         lbl_8006DBAC(matrix + 0x88);
         lbl_8006DAEC();
-        if (points->unk_0 & 1) {
+        if (points->flags & 1) {
             lbl_8006DBE4();
-            lbl_8006E1B0(&points->unk_28, &points->unk_10);
+            lbl_8006E1B0(&points->local, &points->pos);
         }
         lbl_8006DC20();
     }
-    sorted = fn_1_4630(__OSCurrHeap, obj->unk_1C * 4, "accessory.c", 0x147C);
-    weights = fn_1_4630(__OSCurrHeap, obj->unk_1C * 4, "accessory.c", 0x147D);
+    sorted = fn_1_4630(__OSCurrHeap, obj->linkCount * 4, "accessory.c", 0x147C);
+    weights = fn_1_4630(__OSCurrHeap, obj->linkCount * 4, "accessory.c", 0x147D);
     {
         f32 *weightcur;
-        AccessoryLink **sortcur;
+        Link **sortcur;
         u32 count;
-        AccessoryLink *item;
-        item = obj->unk_28;
+        Link *item;
+        item = obj->links;
         sortcur = sorted;
         count = 0;
         weightcur = weights;
-        for (; count < obj->unk_1C; count++, weightcur++, sortcur++, item++) {
-            *weightcur = item->unk_0->unk_40 + item->unk_4->unk_40;
+        for (; count < obj->linkCount; count++, weightcur++, sortcur++, item++) {
+            *weightcur = item->a->weight + item->b->weight;
             *sortcur = item;
         }
     }
-    for (i = 0; i < obj->unk_1C; i++) {
-        for (j = i; j < obj->unk_1C; j++) {
+    for (i = 0; i < obj->linkCount; i++) {
+        for (j = i; j < obj->linkCount; j++) {
             if (weights[i] < weights[j]) {
                 f32 tmp = weights[i];
-                AccessoryLink *tmpLink;
+                Link *tmpLink;
                 weights[i] = weights[j];
                 weights[j] = tmp;
                 tmpLink = sorted[i];
@@ -6713,37 +5401,37 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
             }
         }
     }
-    if (obj->unk_C->unk_8C == 2 || obj->unk_C->unk_8C == 3) iterations = 2;
+    if (obj->owner->kind == 2 || obj->owner->kind == 3) iterations = 2;
     else iterations = 4;
     for (pass = 0; pass < iterations; pass++) {
         cursor = sorted;
-        for (i = 0; i < obj->unk_1C; i++, cursor++) {
+        for (i = 0; i < obj->linkCount; i++, cursor++) {
             link = *cursor;
-            a = link->unk_0;
-            b = link->unk_4;
+            a = link->a;
+            b = link->b;
             if (a && b) {
                 f32 stretched;
-                psvec_sub(&a->unk_10, &b->unk_10, &delta);
+                psvec_sub(&a->pos, &b->pos, &delta);
                 distance = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
                 stretched = distance - F(0x9C);
-                if (stretched > link->unk_8) {
+                if (stretched > link->length) {
                     f32 reciprocal = lbl_8006D118(distance, &distance);
-                    f32 f1 = lbl_8006D0B4(link->unk_8);
+                    f32 f1 = lbl_8006D0B4(link->length);
                     f32 massB, massA;
                     f32 factor, wa, wb;
                     distance = reciprocal * (distance - f1);
                     psvec_scale(&delta, distance, &delta);
-                    massA = a->unk_40;
-                    massB = b->unk_40;
+                    massA = a->weight;
+                    massB = b->weight;
                     factor = F(0xA0) / (massA + massB);
                     wa = -(massA * factor);
                     wb = massB * factor;
-                    psvec_scale_add(&a->unk_10, &delta, wa, &a->unk_10);
-                    psvec_scale_add(&b->unk_10, &delta, wb, &b->unk_10);
+                    psvec_scale_add(&a->pos, &delta, wa, &a->pos);
+                    psvec_scale_add(&b->pos, &delta, wb, &b->pos);
                 }
             }
         }
-        if (obj->unk_C->unk_8C == 2 || obj->unk_C->unk_8C == 3) {
+        if (obj->owner->kind == 2 || obj->owner->kind == 3) {
             LIMIT(1,0x278,0x1A8,0x68,0x68);
             LIMIT(0x10,0x278,0x68,0x68,0x68);
             LIMIT(0x12,0x27C,0x280,0x68,0x68);
@@ -6781,24 +5469,24 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
     }
     if (sorted) fn_1_46B4(__OSCurrHeap, sorted, "accessory.c", 0x14F8);
     if (weights) fn_1_46B4(__OSCurrHeap, weights, "accessory.c", 0x14F9);
-    finalPoint = obj->unk_24;
+    finalPoint = obj->nodes;
     {
     f64 damping = D(0x190);
     f64 response = D(0x188);
     f64 noiseScale = D(0x198);
-    for (k = 0; k < obj->unk_18; k++, finalPoint++) {
-        AccessoryPoint *p = finalPoint;
+    for (k = 0; k < obj->count; k++, finalPoint++) {
+        Node *p = finalPoint;
         f64 tmp;
         fn_1_1286F4((void *)&noise);
-        p->unk_34.x *= damping;
-        p->unk_34.y *= damping;
-        p->unk_34.z *= damping;
-        p->unk_34.x += response * (p->unk_10.x - p->unk_1C.x);
-        p->unk_34.y += response * (p->unk_10.y - p->unk_1C.y);
-        p->unk_34.z += response * (p->unk_10.z - p->unk_1C.z);
-        p->unk_34.x += noiseScale * noise.x;
-        p->unk_34.y += noiseScale * noise.y;
-        p->unk_34.z += noiseScale * noise.z;
+        p->vel.x *= damping;
+        p->vel.y *= damping;
+        p->vel.z *= damping;
+        p->vel.x += response * (p->pos.x - p->prev.x);
+        p->vel.y += response * (p->pos.y - p->prev.y);
+        p->vel.z += response * (p->pos.z - p->prev.z);
+        p->vel.x += noiseScale * noise.x;
+        p->vel.y += noiseScale * noise.y;
+        p->vel.z += noiseScale * noise.z;
     }
     }
     fn_1_109114((void *)obj);
@@ -6931,55 +5619,38 @@ void fn_1_1145C8(Accessory1145C8 *obj) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-static inline f32 fn_1_11492C_rand01(void) {
- return rand15() / 32767.0f;
-}
-
-static inline f32 fn_1_11492C_randf(f32 scale) {
- return scale * fn_1_11492C_rand01();
-}
-
-void fn_1_11492C(Work_11492C *arg0) {
+void fn_1_11492C(Work *arg0) {
  u8 *model5;
  u8 *model4;
- Node_10E3B4 *a;
+ Node *a;
  Vec3 delta;
- Vec3 *d = &delta;
  Vec3 random;
  Vec3 target1;
  Vec3 target2;
  f32 len;
  f32 dy, dx, dz;
- Node_10E3B4 *n1;
- u32 i1;
- Node_10E3B4 *n2;
+ Node *n2;
  u32 i2;
- Node_10E3B4 *n3;
+ Node *n3;
  u8 *model3;
  u32 i3;
- Link_10E3B4 *l;
+ Link *l;
  s32 kind;
  u32 i4;
  u32 i5;
- Node_10E3B4 *n5;
- Node_10E3B4 *n4;
+ Node *n5;
+ Node *n4;
  u32 li;
- Node_10E3B4 *b;
+ Node *b;
  u32 i6;
- Node_10E3B4 *n6;
+ Node *n6;
  u32 k;
  s32 kind6;
  if (arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
   if (arg0->flags & 2) {
    arg0->flags &= ~2;
-   lbl_8006DBAC(arg0->owner->model->base + lbl_1_data_3FFBC[arg0->index] * 396 + 136);
-   lbl_8006DAEC();
-   for (i1 = 0, n1 = arg0->nodes; i1 < arg0->count; i1++, n1++) {
-    lbl_8006DBE4();
-    lbl_8006E1B0(&n1->local, &n1->pos);
-   }
-   lbl_8006DC20();
+   rope_reset_nodes(arg0);
   }
   for (i2 = 0, n2 = arg0->nodes; i2 < arg0->count; i2++, n2++) {
    if (!(n2->flags & 1)) {
@@ -7006,10 +5677,7 @@ void fn_1_11492C(Work_11492C *arg0) {
     a = l->a;
     b = l->b;
     if (a && b) {
-     d->x = a->pos.x - b->pos.x;
-     d->y = a->pos.y - b->pos.y;
-     d->z = a->pos.z - b->pos.z;
-     len = mathutil_sum_of_sq_3(d->x, d->y, d->z);
+     len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
      if (len - 0.0001f > l->length) {
       f32 inv;
       f32 r;
@@ -7020,24 +5688,24 @@ void fn_1_11492C(Work_11492C *arg0) {
       inv = lbl_8006D118(len, &len);
       r = lbl_8006D0B4(l->length);
       len = inv * (len - r);
-      d->x *= len;
-      d->y *= len;
-      d->z *= len;
+      delta.x *= len;
+      delta.y *= len;
+      delta.z *= len;
       wa = a->weight;
       wb = b->weight;
       r = 1.0f / (wa + wb);
       ra = wa * r;
       rb = wb * r;
-      a->pos.x -= d->x * ra;
-      a->pos.y -= d->y * ra;
-      a->pos.z -= d->z * ra;
-      b->pos.x += d->x * rb;
-      b->pos.y += d->y * rb;
-      b->pos.z += d->z * rb;
+      a->pos.x -= delta.x * ra;
+      a->pos.y -= delta.y * ra;
+      a->pos.z -= delta.z * ra;
+      b->pos.x += delta.x * rb;
+      b->pos.y += delta.y * rb;
+      b->pos.z += delta.z * rb;
      }
     }
    }
-   kind = arg0->owner->kind;
+   kind = arg0->owner->unk_88;
    if (kind == 2) {
     fn_1_108A90((void *)arg0, 1, 0.09f, 0.115f, 0.0f, 0.0f);
     fn_1_108A90((void *)arg0, 1, 0.074f, 0.117f, 0.0f, -0.048f);
@@ -7115,15 +5783,15 @@ void fn_1_11492C(Work_11492C *arg0) {
    n6->vel.x += 0.2 * (n6->pos.x - n6->prev.x);
    n6->vel.y += 0.2 * (n6->pos.y - n6->prev.y);
    n6->vel.z += 0.2 * (n6->pos.z - n6->prev.z);
-   kind6 = arg0->owner->kind;
+   kind6 = arg0->owner->unk_88;
    if (kind6 == 4 || kind6 == 35) {
-    n6->vel.x += PPC_FABS(random.x) * fn_1_11492C_rand01();
-    n6->vel.y += fn_1_11492C_randf(0.0035f);
-    n6->vel.z += PPC_FABS(random.z) * fn_1_11492C_rand01();
+    n6->vel.x += PPC_FABS(random.x) * fn_1_10E3B4_rand();
+    n6->vel.y += fn_1_10E3B4_randf(0.0035f);
+    n6->vel.z += PPC_FABS(random.z) * fn_1_10E3B4_rand();
    } else if (kind6 == 21 || kind6 == 33 || kind6 == 41 || kind6 == 42 || kind6 == 43 || kind6 == 36) {
-    n6->vel.x += fn_1_11492C_randf(0.001f);
-    n6->vel.y += fn_1_11492C_randf(0.0041f);
-    n6->vel.z += 0.0f * fn_1_11492C_rand01();
+    n6->vel.x += fn_1_10E3B4_randf(0.001f);
+    n6->vel.y += fn_1_10E3B4_randf(0.0041f);
+    n6->vel.z += 0.0f * fn_1_10E3B4_rand();
    } else {
     n6->vel.x += 0.5 * random.x;
     n6->vel.y += 0.5 * random.y;
@@ -7159,7 +5827,6 @@ void fn_1_1154D0(Fn1154D0Object *obj) {
     }
 }
 
-/* VIEWS */
 static inline void integrate(Particle_115560 *p) {
 p->old=p->pos;
 p->pos.x+=p->vel.x;
@@ -7272,63 +5939,17 @@ void fn_1_115B58(Fn1154D0Object *obj) {
 
 /* FILE-SCOPE */ typedef f32 Mtx_115B58[3][4];
 
-/* fn_1_109114 (accessory.c), which retail inlines here. */
-
-static inline void fn_1_115BE8_skin(fn_1_115BE8_AccessoryObject *self) {
-    void *base;
-    u16 *item;
-    int entry_index;
-    int item_index;
-    u8 *entry;
-
-    base = fn_80077B14(self->unk_10);
-    lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                 lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-    entry = self->unk_24;
-    entry_index = 0;
-    while (entry_index < self->unk_18) {
-        item = (u16 *)entry;
-        item_index = 0;
-        while (item_index < entry[2]) {
-            fn_8006E250((Vec3 *)(entry + 0x10), (Vec3 *)((u8 *)base + item[2] * 0x40));
-            item++;
-            item_index++;
-        }
-        entry_index++;
-        entry += 0x44;
-    }
-}
-
-static inline void fn_1_115BE8_sphere(Work_115B58 *arg0, f32 cx, f32 radius) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node_10E3B4 *kn;
- center.y = 0.0f; center.x = cx; center.z = 0.0f;
- lbl_8006DBAC(arg0->owner->model->base + 0x214);
- lbl_8006E1B0(&center, &center);
- for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
-  if (!(kn->flags & 1)) {
-   f32 r;
-   r = mathutil_vec_distance_sq(&kn->pos, &center);
-   if (r < radius * radius) {
-    psvec_sub_scale_add(&kn->pos, &center, radius * lbl_8006D0E8(r), &diff, &kn->pos);
-   }
-  }
- }
-}
-
 #if VERSION == VERSION_PAL
 #define ACCESSORY_IDLE_MODE 185
 #else
 #define ACCESSORY_IDLE_MODE 184
 #endif
 
-void fn_1_115BE8(Work_115B58 *arg0) {
+void fn_1_115BE8(Work *arg0) {
  u32 i;
  u8 *model;
- Node_10E3B4 *n;
- Node_10E3B4 *root;
+ Node *n;
+ Node *root;
  u32 cnt;
  f32 len;
  if ((lbl_1_bss_962) != ACCESSORY_IDLE_MODE && arg0 && arg0->obj) {
@@ -7358,7 +5979,6 @@ void fn_1_115BE8(Work_115B58 *arg0) {
   Quat_115B58 q;
   Vec3 tmp;
   Vec3 delta;
-  Vec3 *d = &delta;
   Vec3 target;
   sum = lsum;
   cnt = 0;
@@ -7425,21 +6045,18 @@ void fn_1_115BE8(Work_115B58 *arg0) {
   for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
    lbl_8006DBAC(model + 136);
    lbl_8006E1B0(&n->local, &target);
-   d->x = n->pos.x - target.x;
-   d->y = n->pos.y - target.y;
-   d->z = n->pos.z - target.z;
-   len = mathutil_sum_of_sq_3(d->x, d->y, d->z);
+   len = fn_1_110478_measure(&n->pos, &target, &delta);
    if (len > 0.0036f) {
     f32 s = lbl_8006D0B4(0.0036f / len);
-    n->pos.x = target.x + d->x * s;
-    n->pos.y = target.y + d->y * s;
-    n->pos.z = target.z + d->z * s;
+    n->pos.x = target.x + delta.x * s;
+    n->pos.y = target.y + delta.y * s;
+    n->pos.z = target.z + delta.z * s;
     n->prev = n->pos;
    }
   }
-  fn_1_115BE8_sphere(arg0, 0.124f, 0.088f);
-  fn_1_115BE8_sphere(arg0, 0.064f, 0.083f);
-  fn_1_115BE8_sphere(arg0, 0.016f, 0.078f);
+  fn_1_10E3B4_sphere(arg0, 0x214, 0.124f, 0.0f, 0.0f, 0.088f * 0.088f, 0.088f);
+  fn_1_10E3B4_sphere(arg0, 0x214, 0.064f, 0.0f, 0.0f, 0.083f * 0.083f, 0.083f);
+  fn_1_10E3B4_sphere(arg0, 0x214, 0.016f, 0.0f, 0.0f, 0.078f * 0.078f, 0.078f);
   fn_1_108BD0((void *)arg0, 7, 0.045f, 0.0f, 0.0f, 0.0f);
   fn_1_108BD0((void *)arg0, 7, 0.037f, 0.03f, 0.0f, 0.0f);
   fn_1_108BD0((void *)arg0, 7, 0.037f, 0.06f, 0.0f, 0.0f);
@@ -7457,7 +6074,7 @@ void fn_1_115BE8(Work_115B58 *arg0) {
    n->vel.z += 0.2 * (n->pos.z - n->prev.z);
   }
   }
-  fn_1_115BE8_skin((fn_1_115BE8_AccessoryObject *)arg0);
+  fn_1_109114(arg0);
  }
 }
 
@@ -7486,7 +6103,6 @@ void fn_1_1166EC(Fn1154D0Object *obj) {
     }
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -7499,12 +6115,13 @@ void fn_1_1166EC(Fn1154D0Object *obj) {
 void fn_1_11677C(void *arg0) {
     struct fn_1_11677C_Part { u8 pad_0[0x88]; Vec3 matrix; u8 pad_94[0xF8]; };
     struct fn_1_11677C_Rig { u8 pad_0[0x150]; RopeModel *model; };
+    u32 i;
     u32 v16;
-    RopeNode *v2;
-    RopeNode *v3;
-    RopeNode *v4;
-    RopeNode *v5;
-    RopeNode *v6;
+    Node *v2;
+    Node *v3;
+    Node *v4;
+    Node *v5;
+    Node *v6;
     u32 v7, v8, v9;
     f32 v1, v10, v11;
     struct fn_1_11677C_Rig *v13;
@@ -7516,9 +6133,8 @@ void fn_1_11677C(void *arg0) {
     struct fn_1_11677C_Rig *v43;
     u32 v44;
     f32 v45, v50, v52;
-    f32 v61, v62, v63, v64, v65, v66, v67, v68;
-    RopeNode *v69;
-    RopeNode *v72;
+    Node *v69;
+    Node *v72;
     struct fn_1_11677C_Rig *v74;
     RopeModel *v75;
     uintptr_t v76;
@@ -7530,8 +6146,8 @@ void fn_1_11677C(void *arg0) {
     if (lbl_1_bss_962 != ACCESSORY_IDLE_MODE && ((Obj1091D4 *)arg0) != 0) {
     v0 = ((Obj1091D4 *)arg0)->obj_10;
     if (v0 != 0) {
-    ((intptr_t)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C *)v0)));
-    v5 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0 *)v0));
+    v5 = (Node *)((Obj1091D4 *)arg0)->groups;
     v6 = v5;
     v7 = 0;
     while (v7 < (v8 = ((Obj1091D4 *)arg0)->group_count)) {
@@ -7547,7 +6163,7 @@ void fn_1_11677C(void *arg0) {
     v6++;
     }
     v13 = (struct fn_1_11677C_Rig *)((Obj1091D4 *)arg0)->rig;
-    v2 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    v2 = (Node *)((Obj1091D4 *)arg0)->groups;
     v14 = lbl_1_data_3FFBC[((Obj1091D4 *)arg0)->bone_idx];
     v0 = (uintptr_t)v13->model;
     v0 = (uintptr_t)((RopeModel *)v0)->base;
@@ -7572,24 +6188,16 @@ void fn_1_11677C(void *arg0) {
     Vec3 loc_84 = {0.0f, 0.0f, 0.0f};
     f32 loc_74[4];
     Vec3 loc_68;
-    /* Keep the displacement in memory across the math-library call. */
-    struct { f32 a[3]; } loc_5C;
-    void *displacement_ref = &loc_5C;
+    Vec3 loc_5C;
     struct { f32 a[3]; } loc_50;
-    struct { f32 a[3]; } loc_44;
-    struct { f32 a[3]; } loc_38;
-    struct { f32 a[3]; } loc_2C;
-    struct { f32 a[3]; } loc_20;
-    struct { f32 a[3]; } loc_14;
-    struct { f32 a[3]; } loc_8;
-    v2 = (RopeNode *)0;
+    i = 0;
     loc_90 = loc_84;
     lbl_8006DBAC((void *)(Vec3 *)&loc_9C);
-    v4 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    v4 = (Node *)((Obj1091D4 *)arg0)->groups;
     v20 = 0;
     while (v20 < ((Obj1091D4 *)arg0)->group_count) {
     if ((v4->flags & 1) == 0) {
-    v2 = (RopeNode *)((uintptr_t)v2 + 1);
+    i++;
     loc_90.x += v4->pos.x;
     loc_90.y += v4->pos.y;
     loc_90.z += v4->pos.z;
@@ -7601,15 +6209,15 @@ void fn_1_11677C(void *arg0) {
     v20++;
     v4++;
     }
-    loc_90.x /= (u32)v2;
-    loc_90.y /= (u32)v2;
-    loc_90.z /= (u32)v2;
+    loc_90.x /= i;
+    loc_90.y /= i;
+    loc_90.z /= i;
     loc_90.x -= v3->pos.x;
     loc_90.y -= v3->pos.y;
     loc_90.z -= v3->pos.z;
-    loc_84.x /= (u32)v2;
-    loc_84.y /= (u32)v2;
-    loc_84.z /= (u32)v2;
+    loc_84.x /= i;
+    loc_84.y /= i;
+    loc_84.z /= i;
     loc_84.x -= v3->pos.x;
     loc_84.y -= v3->pos.y;
     loc_84.z -= v3->pos.z;
@@ -7623,8 +6231,8 @@ void fn_1_11677C(void *arg0) {
     u8 *v46;
     u32 idx;
     {
-    RopeNode *v4;
-    v4 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    Node *v4;
+    v4 = (Node *)((Obj1091D4 *)arg0)->groups;
     v41 = 0;
     while (v41 < ((Obj1091D4 *)arg0)->group_count) {
     if ((v4->flags & 1) == 0) {
@@ -7639,8 +6247,8 @@ void fn_1_11677C(void *arg0) {
     lbl_8006E0B4(-v3->pos.x, -v3->pos.y, -v3->pos.z);
     }
     {
-    RopeNode *v4;
-    v4 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    Node *v4;
+    v4 = (Node *)((Obj1091D4 *)arg0)->groups;
     v42 = 0;
     while (v42 < ((Obj1091D4 *)arg0)->group_count) {
     if ((v4->flags & 1) == 0) {
@@ -7651,7 +6259,7 @@ void fn_1_11677C(void *arg0) {
     }
     }
     v43 = (struct fn_1_11677C_Rig *)((Obj1091D4 *)arg0)->rig;
-    v3 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    v3 = (Node *)((Obj1091D4 *)arg0)->groups;
     v9 = 0;
     v44 = lbl_1_data_3FFBC[((Obj1091D4 *)arg0)->bone_idx];
     v0 = (uintptr_t)v43->model;
@@ -7662,98 +6270,30 @@ void fn_1_11677C(void *arg0) {
     while (v9 < ((Obj1091D4 *)arg0)->group_count) {
     lbl_8006DBAC((void *)((Vec3 *)(v46 + 136)));
     lbl_8006E1B0((void *)&v3->local, (void *)((Vec3 *)&loc_50));
-    loc_5C.a[0] = v3->pos.x - loc_50.a[0];
-    loc_5C.a[1] = v3->pos.y - loc_50.a[1];
-    loc_5C.a[2] = v3->pos.z - loc_50.a[2];
-    v50 = mathutil_sum_of_sq_3(loc_5C.a[0], loc_5C.a[1], loc_5C.a[2]);
+    v50 = fn_1_110478_measure(&v3->pos, (Vec3 *)&loc_50, &loc_5C);
     if (v50 > v45) {
     v1 = lbl_8006D0B4(v45 / v50);
-    v3->pos.x = loc_50.a[0] + loc_5C.a[0] * v1;
-    v3->pos.y = loc_50.a[1] + loc_5C.a[1] * v1;
-    v3->pos.z = loc_5C.a[2] * v1 + loc_50.a[2];
+    v3->pos.x = loc_50.a[0] + loc_5C.x * v1;
+    v3->pos.y = loc_50.a[1] + loc_5C.y * v1;
+    v3->pos.z = loc_5C.z * v1 + loc_50.a[2];
     v3->prev = v3->pos;
     }
     v9++;
     v3++;
     }
     }
-    v1 = 0.0f;
-    loc_38.a[1] = v1;
-    loc_38.a[0] = 0.12399999797344208f;
-    loc_38.a[2] = v1;
-    v0 = (uintptr_t)((struct fn_1_11677C_Rig *)((Obj1091D4 *)arg0)->rig)->model->base;
-    lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
-    lbl_8006E1B0((void *)((Vec3 *)&loc_38), (void *)((Vec3 *)&loc_38));
-    v2 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
-    v3 = (RopeNode *)0;
-    while ((uintptr_t)v3 < ((Obj1091D4 *)arg0)->group_count) {
-    if ((v2->flags & 1) == 0) {
-    v1 = mathutil_vec_distance_sq(&v2->pos, (Vec3 *)&loc_38);
-    if (v1 < 0.00774399982765317f) {
-    v1 = lbl_8006D0E8(v1);
-    psvec_sub_scale_add(&v2->pos, &loc_38, 0.08799999952316284f * v1, &loc_44, &v2->pos);
-    }
-    }
-    v3 = (RopeNode *)((uintptr_t)v3 + 1);
-    v2++;
-    }
-    v1 = 0.0f;
-    loc_20.a[1] = v1;
-    loc_20.a[0] = 0.06400000303983688f;
-    loc_20.a[2] = v1;
-    v0 = (uintptr_t)((struct fn_1_11677C_Rig *)((Obj1091D4 *)arg0)->rig)->model->base;
-    lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
-    lbl_8006E1B0((void *)((Vec3 *)&loc_20), (void *)((Vec3 *)&loc_20));
-    v2 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
-    v4 = (RopeNode *)0;
-    while ((uintptr_t)v4 < ((Obj1091D4 *)arg0)->group_count) {
-    if ((v2->flags & 1) == 0) {
-    v1 = mathutil_vec_distance_sq(&v2->pos, (Vec3 *)&loc_20);
-    if (v1 < 0.006888999603688717f) {
-    v1 = lbl_8006D0E8(v1);
-    psvec_sub_scale_add(&v2->pos, &loc_20, 0.08299999684095383f * v1, &loc_2C, &v2->pos);
-    }
-    }
-    v4 = (RopeNode *)((uintptr_t)v4 + 1);
-    v2++;
-    }
-    v1 = 0.0f;
-    loc_8.a[1] = v1;
-    loc_8.a[0] = 0.01600000075995922f;
-    loc_8.a[2] = v1;
-    v0 = (uintptr_t)((struct fn_1_11677C_Rig *)((Obj1091D4 *)arg0)->rig)->model->base;
-    lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
-    lbl_8006E1B0((void *)((Vec3 *)&loc_8), (void *)((Vec3 *)&loc_8));
-    v2 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
-    v3 = (RopeNode *)0;
-    while ((uintptr_t)v3 < ((Obj1091D4 *)arg0)->group_count) {
-    if ((v2->flags & 1) == 0) {
-    v1 = mathutil_vec_distance_sq(&v2->pos, (Vec3 *)&loc_8);
-    if (v1 < 0.00608400022611022f) {
-    v1 = lbl_8006D0E8(v1);
-    psvec_sub_scale_add(&v2->pos, &loc_8, 0.07800000160932541f * v1, &loc_14, &v2->pos);
-    }
-    }
-    v3 = (RopeNode *)((uintptr_t)v3 + 1);
-    v2++;
-    }
-    v61 = 0.0f;
-    fn_1_108BD0((void *)arg0, 7, 0.04500000178813934f, v61, v61, v61);
-    v62 = 0.0f;
-    fn_1_108BD0((void *)arg0, 7, 0.03700000047683716f, 0.029999999329447746f, v62, v62);
-    v63 = 0.0f;
-    fn_1_108BD0((void *)arg0, 7, 0.03700000047683716f, 0.05999999865889549f, v63, v63);
-    v64 = 0.0f;
-    fn_1_108BD0((void *)arg0, 7, 0.03700000047683716f, 0.09000000357627869f, v64, v64);
-    v65 = 0.0f;
-    fn_1_108BD0((void *)arg0, 12, 0.04500000178813934f, v65, v65, v65);
-    v66 = 0.0f;
-    fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.029999999329447746f, v66, v66);
-    v67 = 0.0f;
-    fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.05999999865889549f, v67, v67);
-    v68 = 0.0f;
-    fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.09000000357627869f, v68, v68);
-    v69 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    fn_1_10E3B4_sphere(arg0, 532, 0.12399999797344208f, 0.0f, 0.0f, 0.00774399982765317f, 0.08799999952316284f);
+    fn_1_10E3B4_sphere(arg0, 532, 0.06400000303983688f, 0.0f, 0.0f, 0.006888999603688717f, 0.08299999684095383f);
+    fn_1_10E3B4_sphere(arg0, 532, 0.01600000075995922f, 0.0f, 0.0f, 0.00608400022611022f, 0.07800000160932541f);
+    fn_1_108BD0((void *)arg0, 7, 0.04500000178813934f, 0.0f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 7, 0.03700000047683716f, 0.029999999329447746f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 7, 0.03700000047683716f, 0.05999999865889549f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 7, 0.03700000047683716f, 0.09000000357627869f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 12, 0.04500000178813934f, 0.0f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.029999999329447746f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.05999999865889549f, 0.0f, 0.0f);
+    fn_1_108BD0((void *)arg0, 12, 0.03700000047683716f, 0.09000000357627869f, 0.0f, 0.0f);
+    v69 = (Node *)((Obj1091D4 *)arg0)->groups;
     v0 = 0;
     v70 = 0.8;
     v71 = 0.2;
@@ -7769,19 +6309,19 @@ void fn_1_11677C(void *arg0) {
     v72++;
     }
     v0 = ((Obj1091D4 *)arg0)->obj_10;
-    v3 = (RopeNode *)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C *)v0));
+    v3 = (Node *)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0 *)v0));
     v74 = (struct fn_1_11677C_Rig *)((Obj1091D4 *)arg0)->rig;
     v75 = v74->model;
     lbl_8006DBAC((void *)((&((struct fn_1_11677C_Part *)v75->base)[lbl_1_data_3FFBC[((Obj1091D4 *)arg0)->bone_idx]].matrix)));
-    v2 = (RopeNode *)((Obj1091D4 *)arg0)->groups;
+    v2 = (Node *)((Obj1091D4 *)arg0)->groups;
     v77 = 0;
     while (v77 < ((Obj1091D4 *)arg0)->group_count) {
     v76 = (uintptr_t)v2;
-    v4 = (RopeNode *)0;
-    while ((intptr_t)v4 < (s32)v2->count) {
-    fn_8006E250((void *)&v2->pos, (void *)((Vec3f *)((uintptr_t)v3 + (((RopeNode *)v76)->links[0] << 6))));
+    i = 0;
+    while ((s32)i < (s32)v2->count) {
+    fn_8006E250((void *)&v2->pos, (void *)((Vec3f *)((uintptr_t)v3 + (((Node *)v76)->links[0] << 6))));
     v76 += 2;
-    v4 = (RopeNode *)((uintptr_t)v4 + 1);
+    i++;
     }
     v77++;
     v2++;
@@ -7857,50 +6397,11 @@ void fn_1_1171B8(Obj_1171B8 *obj) {
 
 /* the node and rope layouts of fn_1_1188CC, which runs the same node loops */
 
-#define ROPE_MODELS(r) ((r)->owner->list->models)
-
-#define ROPE_INDEX(r) (lbl_1_data_3FFBC[(r)->kind])
-
-/* Place every node at its model-space rest position. */
-
-static inline void rope_reset_nodes(Rope_117424 *rope) {
-    u32 i;
-    RopeNode_1137E4 *n;
-
-    lbl_8006DBAC(&ROPE_MODELS(rope)[ROPE_INDEX(rope)].mtx);
-    lbl_8006DAEC();
-    for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0(&n->local, &n->pos);
-    }
-    lbl_8006DC20();
-}
-
-/* Snap fixed (flag 1) nodes back to their model-space positions. */
-
-static inline void rope_pin_fixed_nodes(Rope_117424 *rope) {
-    u32 i;
-    RopeModel_117424 *model;
-    RopeNode_1137E4 *n;
-
-    n = rope->nodes;
-    model = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
-    for (i = 0; i < rope->count; i++, n++) {
-        lbl_8006DBAC(&model->mtx);
-        lbl_8006DAEC();
-        if (n->flags & 1) {
-            lbl_8006DBE4();
-            lbl_8006E1B0(&n->local, &n->pos);
-        }
-        lbl_8006DC20();
-    }
-}
-
 /* Move each free node by its velocity, then step it and its velocity down by constants. */
 
-static inline void rope_step_free_nodes(Rope_117424 *rope) {
+static inline void rope_step_free_nodes(Work *rope) {
     u32 i;
-    RopeNode_1137E4 *n;
+    Node *n;
 
     for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
         if (!(n->flags & 1)) {
@@ -7916,8 +6417,8 @@ static inline void rope_step_free_nodes(Rope_117424 *rope) {
 
 /* Set each node's velocity to 0.8 times its move since the stored previous position. */
 
-static inline void rope_set_velocity(Rope_117424 *rope) {
-    RopeNode_1137E4 *n;
+static inline void rope_set_velocity(Work *rope) {
+    Node *n;
     u32 i;
 
     for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
@@ -7927,32 +6428,18 @@ static inline void rope_set_velocity(Rope_117424 *rope) {
     }
 }
 
-/* Hand each node's position to fn_8006E250 once per linked skin entry. */
-
-static inline void rope_skin(Rope_117424 *rope, SkinMtx *skin) {
+void fn_1_117424(Work *rope) {
     u32 i;
-    s32 k;
-    RopeNode_1137E4 *n;
-
-    for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
-        for (k = 0; k < n->linkCount; k++) {
-            fn_8006E250(&n->pos, &skin[n->links[k]].v);
-        }
-    }
-}
-
-void fn_1_117424(Rope_117424 *rope) {
-    u32 i;
-    RopeNode_1137E4 *n;
-    RopeModel_117424 *model;
-    SkinMtx *skin;
+    Node *n;
+    u8 *model;
+    u8 *skin;
     f32 scale;
     Vec3 delta;
     Vec3 tmp;
 
-    if (rope != NULL && rope->skin != NULL) {
-        fn_80077B14(rope->skin);
-        strstr(lbl_1_data_3FCAC[rope->kind], "JACK__HAIR_MID_vtx");
+    if (rope != NULL && rope->obj != NULL) {
+        fn_80077B14(rope->obj);
+        strstr(lbl_1_data_3FCAC[rope->index], "JACK__HAIR_MID_vtx");
         if (rope->flags & 2) {
             rope->flags &= ~2;
             rope_reset_nodes(rope);
@@ -7963,12 +6450,12 @@ void fn_1_117424(Rope_117424 *rope) {
         rope_pin_fixed_nodes(rope);
 
         n = rope->nodes;
-        model = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
+        model = ROPE_BASE(rope);
         for (i = 0; i < rope->count; i++, n++) {
             if (!(n->flags & 1)) {
-                lbl_8006DBAC(&model->mtx);
+                lbl_8006DBAC(model + 0x88);
                 lbl_8006E1B0(&n->local, &tmp);
-                scale = -0.12f / n->mass;
+                scale = -0.12f / n->weight;
                 delta.x = scale * (tmp.x - n->pos.x);
                 delta.y = 0.76 * (tmp.y - n->pos.y);
                 delta.z = scale * (tmp.z - n->pos.z);
@@ -7980,28 +6467,24 @@ void fn_1_117424(Rope_117424 *rope) {
 
         rope_set_velocity(rope);
 
-        skin = fn_80077B14(rope->skin);
-        lbl_8006DBAC(&ROPE_MODELS(rope)[ROPE_INDEX(rope)].mtx);
+        skin = fn_80077B14(rope->obj);
+        lbl_8006DBAC(ROPE_BASE(rope) + 0x88);
         rope_skin(rope, skin);
     }
 }
-#undef ROPE_MODELS
-#undef ROPE_INDEX
 
-/* VIEWS */
-/* fzgx-allow: S2 pool primer sink */
 
 /* (a - b) . (a - b): Super Monkey Ball's mathutil_vec_distance kernel without the sqrt. */
 
-static inline f32 link_length(Link_1137E4 *l) {
+static inline f32 link_length(Link *l) {
     return fn_1_1289BC((void *)l->a, (void *)l->b);
 }
 
 void fn_1_1177C4(Rope_1177C4 *rope) {
-    RopeNode_1137E4 tmp;
+    Node tmp;
     char name[32];
     u32 i;
-    RopeNode_1137E4 *dst;
+    Node *dst;
     int left;
     u32 j;
     u32 k;
@@ -8010,8 +6493,8 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
     ModelEntry *e;
     HairVtxCount *info;
     HairVtx *v;
-    RopeNode_1137E4 *n;
-    RopeNode_1137E4 *p;
+    Node *n;
+    Node *p;
 
     if (rope != NULL) {
         left = ((int)strstr(lbl_1_data_3FCAC[rope->kind], "PLISIA_HAIR_R_vtx")) == 0;
@@ -8056,21 +6539,21 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
 
         for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
             if (i < 12) {
-                n->mass = -0.5f;
+                n->weight = -0.5f;
                 n->flags = 1;
             } else {
                 f32 t = (i / 6) / 17.0f;
-                n->mass = -t * t;
+                n->weight = -t * t;
                 n->flags = 0;
             }
         }
 
         rope->count2 = 15;
-        rope->nodes2 = fn_1_4630(__OSCurrHeap, rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
+        rope->nodes2 = fn_1_4630(__OSCurrHeap, rope->count2 * sizeof(Node), "accessory.c", 0x1A0C);
         {
             u32 seg;
-            RopeNode_1137E4 *src;
-            RopeNode_1137E4 *out;
+            Node *src;
+            Node *out;
             u32 idx;
             idx = 0;
             out = rope->nodes2;
@@ -8088,10 +6571,10 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
                 out->pos = sum;
                 out->local = out->pos;
                 if (idx == 0) {
-                    out->mass = 0.0f;
+                    out->weight = 0.0f;
                     out->flags = 1;
                 } else {
-                    out->mass = -0.7f * idx / rope->count2;
+                    out->weight = -0.7f * idx / rope->count2;
                     out->flags = 0;
                 }
             }
@@ -8101,7 +6584,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->linkCount = 14;
-        rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
+        rope->links = fn_1_4630(__OSCurrHeap, rope->linkCount * sizeof(Link), "accessory.c", 0x1A37);
         for (i = 0; i < 14; i++) {
             rope->links[i].a = &rope->nodes2[i];
             rope->links[i].b = &rope->nodes2[i + 1];
@@ -8110,83 +6593,55 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
     }
 }
 
-#define ROPE_MODELS(r) ((r)->owner->list->models)
-
-#define ROPE_INDEX(r) (lbl_1_data_3FFBC[(r)->kind])
-
-/* Hand each node's position to fn_8006E250 once per linked skin entry. */
-
-static inline void rope_skin_117D5C(Rope_117D5C *rope, SkinMtx *skin) {
-    u32 i;
-    s32 k;
-    RopeNode_1137E4 *n;
-
-    for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
-        for (k = 0; k < n->linkCount; k++) {
-            fn_8006E250(&n->pos, &skin[n->links[k]].v);
-        }
-    }
-}
-
-void fn_1_117D5C(Rope_117D5C *rope) {
+void fn_1_117D5C(Work *rope) {
     Vec3 d;
-    Vec3 *dp = &d;
     Vec3 b2;
     Vec3 tmp;
     f32 len;
-    RopeModel_117424 *model4;
+    u8 *model4;
     u32 i5;
     u32 i4;
     u32 i2;
     u32 i3;
     u32 i9;
-    RopeNode_1137E4 *n4;
-    RopeModel_117424 *model8;
-    SkinMtx *skin;
+    Node *n4;
+    u8 *model8;
+    u8 *skin;
     u32 i7;
-    RopeModel_117424 *model7;
-    RopeNode_1137E4 *p;
-    RopeNode_1137E4 *n5;
-    RopeNode_1137E4 *n2;
+    u8 *model7;
+    Node *p;
+    Node *n5;
+    Node *n2;
     u32 j6;
-    RopeNode_1137E4 *first;
+    Node *first;
     u32 i8;
     u32 k8;
-    RopeNode_1137E4 *n7;
+    Node *n7;
     u32 k6;
-    RopeNode_1137E4 *n9;
-    RopeNode_1137E4 *b;
+    Node *n9;
+    Node *b;
     u32 j8;
-    RopeNode_1137E4 *a;
-    RopeNode_1137E4 *n3;
-    RopeNode_1137E4 *n1;
-    RopeNode_1137E4 *n8;
-    RopeModel_117424 *model1;
-    Link_1137E4 *l;
+    Node *a;
+    Node *n3;
+    Node *n1;
+    Node *n8;
+    u8 *model1;
+    Link *l;
     u32 i1;
-    f32 inv;
-    f32 r;
-    f32 wa;
-    f32 wb;
-    f32 sa;
-    f32 sb;
     f32 scale;
-    f32 dy;
-    f32 dx;
-    f32 dz;
 
-    if (rope != NULL && rope->skin != NULL) {
-        fn_80077B14(rope->skin);
-        strstr(lbl_1_data_3FCAC[rope->kind], "JACK__HAIR_MID_vtx");
+    if (rope != NULL && rope->obj != NULL) {
+        fn_80077B14(rope->obj);
+        strstr(lbl_1_data_3FCAC[rope->index], "JACK__HAIR_MID_vtx");
         if (rope->flags & 2) {
             rope->flags &= ~2;
-            model1 = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
+            model1 = ROPE_BASE(rope);
             for (i1 = 0, n1 = rope->nodes; i1 < rope->count; i1++, n1++) {
-                lbl_8006DBAC(&model1->mtx);
+                lbl_8006DBAC(model1 + 0x88);
                 lbl_8006E1B0(&n1->local, &n1->pos);
             }
             for (i2 = 0, n2 = rope->nodes2; i2 < rope->count2; i2++, n2++) {
-                lbl_8006DBAC(&model1->mtx);
+                lbl_8006DBAC(model1 + 0x88);
                 lbl_8006E1B0(&n2->local, &n2->pos);
             }
         }
@@ -8202,16 +6657,16 @@ void fn_1_117D5C(Rope_117D5C *rope) {
             }
         }
 
-        model4 = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
+        model4 = ROPE_BASE(rope);
         for (i4 = 0, n4 = rope->nodes; i4 < rope->count; i4++, n4++) {
             if (n4->flags & 1) {
-                lbl_8006DBAC(&model4->mtx);
+                lbl_8006DBAC(model4 + 0x88);
                 lbl_8006E1B0(&n4->local, &n4->pos);
             }
         }
         for (i5 = 0, n5 = rope->nodes2; i5 < rope->count2; i5++, n5++) {
             if (n5->flags & 1) {
-                lbl_8006DBAC(&model4->mtx);
+                lbl_8006DBAC(model4 + 0x88);
                 lbl_8006E1B0(&n5->local, &n5->pos);
             }
         }
@@ -8221,88 +6676,41 @@ void fn_1_117D5C(Rope_117D5C *rope) {
                 a = l->a;
                 b = l->b;
                 if (a != NULL && b != NULL) {
-                    dx = a->pos.x - b->pos.x;
-                    dy = a->pos.y - b->pos.y;
-                    dz = a->pos.z - b->pos.z;
-                    len = mathutil_sum_of_sq_3(dx, dy, dz);
-                    dp->x = dx;
-                    dp->y = dy;
-                    dp->z = dz;
+                    len = fn_1_110478_measure(&a->pos, &b->pos, &d);
                     if (len - 0.0001f > l->length) {
-                        inv = lbl_8006D118(len, &len);
-                        r = lbl_8006D0B4(l->length);
-                        len = inv * (len - r);
-                        dp->x *= len;
-                        dp->y *= len;
-                        dp->z *= len;
-                        wa = a->mass;
-                        wb = b->mass;
-                        r = 1.0f / (wa + wb);
-                        sa = wa * r;
-                        sb = wb * r;
-                        a->pos.x -= dp->x * sa;
-                        a->pos.y -= dp->y * sa;
-                        a->pos.z -= dp->z * sa;
-                        b->pos.x += dp->x * sb;
-                        b->pos.y += dp->y * sb;
-                        b->pos.z += dp->z * sb;
+                        fn_1_110478_constrain(a, b, l, &len, &d);
                     }
                     if (len - 0.001f < l->length) {
-                        f32 dy;
-                        f32 dx;
-                        f32 dz;
                         if (a->pos.y < 0.0f) {
                             a->pos.y = 1e-05f;
                         }
                         if (b->pos.y < 0.0f) {
                             b->pos.y = 1e-05f;
                         }
-                        dx = a->pos.x - b->pos.x;
-                        dy = a->pos.y - b->pos.y;
-                        dz = a->pos.z - b->pos.z;
-                        len = mathutil_sum_of_sq_3(dx, dy, dz);
-                        dp->x = dx;
-                        dp->y = dy;
-                        dp->z = dz;
-                        inv = lbl_8006D118(len, &len);
-                        r = lbl_8006D0B4(l->length);
-                        len = inv * (len - r);
-                        dp->x *= len;
-                        dp->y *= len;
-                        dp->z *= len;
-                        wa = a->mass;
-                        wb = b->mass;
-                        r = 1.0f / (wa + wb);
-                        sa = wa * r;
-                        sb = wb * r;
-                        a->pos.x -= dp->x * sa;
-                        a->pos.y -= dp->y * sa;
-                        a->pos.z -= dp->z * sa;
-                        b->pos.x += dp->x * sb;
-                        b->pos.y += dp->y * sb;
-                        b->pos.z += dp->z * sb;
+                        len = fn_1_110478_measure(&a->pos, &b->pos, &d);
+                        fn_1_110478_constrain(a, b, l, &len, &d);
                     }
                 }
             }
         }
 
-        model7 = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
+        model7 = ROPE_BASE(rope);
         for (i7 = 0, n7 = rope->nodes2; i7 < rope->count2; i7++, n7++) {
             if (!(n7->flags & 1)) {
-                lbl_8006DBAC(&model7->mtx);
+                lbl_8006DBAC(model7 + 0x88);
                 lbl_8006E1B0(&n7->local, &tmp);
                 scale = (f32)i7 / rope->count2;
                 scale = 1.0f - scale;
-                b2.x = (tmp.x - n7->pos.x) * (0.2f * scale * (1.0f + n7->mass));
-                b2.y = (tmp.y - n7->pos.y) * (0.2f * scale * (1.0f + n7->mass));
-                b2.z = (tmp.z - n7->pos.z) * (0.2f * scale * (1.0f + n7->mass));
+                b2.x = (tmp.x - n7->pos.x) * (0.2f * scale * (1.0f + n7->weight));
+                b2.y = (tmp.y - n7->pos.y) * (0.2f * scale * (1.0f + n7->weight));
+                b2.z = (tmp.z - n7->pos.z) * (0.2f * scale * (1.0f + n7->weight));
                 n7->pos.x += b2.x;
                 n7->pos.y += b2.y;
                 n7->pos.z += b2.z;
             }
         }
 
-        model8 = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
+        model8 = ROPE_BASE(rope);
         first = rope->nodes;
         for (i8 = 0; i8 < rope->count; i8++, first++) {
             if (!(first->flags & 1)) {
@@ -8312,17 +6720,17 @@ void fn_1_117D5C(Rope_117D5C *rope) {
         n8 = rope->nodes2;
         n8++;
         for (k8 = 0; k8 < 14; k8++, first += 6, n8++) {
-            lbl_8006DBAC(&model8->mtx);
+            lbl_8006DBAC(model8 + 0x88);
             lbl_8006E1B0(&n8->local, &b2);
-            dp->x = n8->pos.x - b2.x;
-            dp->y = n8->pos.y - b2.y;
-            dp->z = n8->pos.z - b2.z;
+            d.x = n8->pos.x - b2.x;
+            d.y = n8->pos.y - b2.y;
+            d.z = n8->pos.z - b2.z;
             for (j8 = 0, p = first; j8 < 6; j8++, p++) {
-                lbl_8006DBAC(&model8->mtx);
+                lbl_8006DBAC(model8 + 0x88);
                 lbl_8006E1B0(&p->local, &b2);
-                p->pos.x = b2.x + dp->x;
-                p->pos.y = b2.y + dp->y;
-                p->pos.z = b2.z + dp->z;
+                p->pos.x = b2.x + d.x;
+                p->pos.y = b2.y + d.y;
+                p->pos.z = b2.z + d.z;
             }
         }
 
@@ -8337,13 +6745,11 @@ void fn_1_117D5C(Rope_117D5C *rope) {
             }
         }
 
-        skin = fn_80077B14(rope->skin);
-        lbl_8006DBAC(&ROPE_MODELS(rope)[ROPE_INDEX(rope)].mtx);
-        rope_skin_117D5C(rope, skin);
+        skin = fn_80077B14(rope->obj);
+        lbl_8006DBAC(ROPE_BASE(rope) + 0x88);
+        rope_skin(rope, skin);
     }
 }
-#undef ROPE_MODELS
-#undef ROPE_INDEX
 
 void fn_1_1185B4(Obj1185B4 *obj) {
 
@@ -8413,75 +6819,32 @@ void fn_1_1185B4(Obj1185B4 *obj) {
     }
 }
 
-/* VIEWS */
 
 #define REL_MAIN_REL_ACCESSORY_H
 
 
-#define ROPE_MODELS(r) ((r)->owner->list->models)
+void fn_1_1188CC(Work *rope) {
 
-#define ROPE_INDEX(r) (lbl_1_data_3FFBC[(r)->kind])
-
-/* Place every node at its model-space rest position. */
-
-static inline void rope_reset_nodes_1188CC(Rope_1188CC *rope) {
+    u8 *skin;
     u32 i;
-    RopeNode_1137E4 *n;
-
-    lbl_8006DBAC((void *)(&ROPE_MODELS(rope)[ROPE_INDEX(rope)].mtx));
-    lbl_8006DAEC();
-    for (i = 0, n = rope->nodes; i < rope->count; i++, n++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0((void *)((Vec3 *)&n->local), (void *)((Vec3 *)&n->pos));
-    }
-    lbl_8006DC20();
-}
-
-/* Snap fixed (flag 1) nodes back to their model-space positions. */
-
-static inline void rope_pin_fixed_nodes_1188CC(Rope_1188CC *rope) {
-    u32 i;
-    RopeModel_117424 *model;
-    RopeNode_1137E4 *n;
-
-    n = rope->nodes;
-    model = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
-    for (i = 0; i < rope->count; i++, n++) {
-        lbl_8006DBAC((void *)&model->mtx);
-        lbl_8006DAEC();
-        if (n->flags & 1) {
-            lbl_8006DBE4();
-            lbl_8006E1B0((void *)((Vec3 *)&n->local), (void *)((Vec3 *)&n->pos));
-        }
-        lbl_8006DC20();
-    }
-}
-
-void fn_1_1188CC(Rope_1188CC *rope) {
-
-    RopeNode_1137E4 *n7;
-    s32 k7;
-    u32 i7;
-    SkinMtx *skin;
-    u32 i;
-    RopeNode_1137E4 *node;
-    RopeModel_117424 *model;
+    Node *node;
+    u8 *model;
     u32 j;
-    RopeNode_1137E4 *n4;
+    Node *n4;
     u32 i4;
-    RopeNode_1137E4 *n2;
+    Node *n2;
     u32 i2;
-    RopeNode_1137E4 *n6;
+    Node *n6;
     u32 i6;
     f32 scale;
     Vec3 delta;
     Vec3 tmp;
 
-    if (rope != NULL && rope->skin != NULL) {
-    ((intptr_t)fn_80077B14((void *)rope->skin));
+    if (rope != NULL && rope->obj != NULL) {
+    fn_80077B14((void *)rope->obj);
     if (rope->flags & 2) {
         rope->flags &= ~2;
-        rope_reset_nodes_1188CC(rope);
+        rope_reset_nodes(rope);
     }
 
     for (i2 = 0, n2 = rope->nodes; i2 < rope->count; i2++, n2++) {
@@ -8495,15 +6858,15 @@ void fn_1_1188CC(Rope_1188CC *rope) {
         }
     }
 
-    rope_pin_fixed_nodes_1188CC(rope);
+    rope_pin_fixed_nodes(rope);
 
     n4 = rope->nodes;
-    model = &ROPE_MODELS(rope)[ROPE_INDEX(rope)];
+    model = ROPE_BASE(rope);
     for (i4 = 0; i4 < rope->count; i4++, n4++) {
         if (!(n4->flags & 1)) {
-            lbl_8006DBAC((void *)&model->mtx);
+            lbl_8006DBAC(model + 0x88);
             lbl_8006E1B0((void *)((Vec3 *)&n4->local), (void *)((Vec3 *)&tmp));
-            scale = -0.25f / n4->mass;
+            scale = -0.25f / n4->weight;
             delta.x = scale * (tmp.x - n4->pos.x);
             delta.y = scale * (tmp.y - n4->pos.y);
             delta.z = scale * (tmp.z - n4->pos.z);
@@ -8515,7 +6878,7 @@ void fn_1_1188CC(Rope_1188CC *rope) {
 
     node = rope->nodes;
     for (i = 0; i < (rope->count - 1) / 4; i++, node += 4) {
-        lbl_8006DBAC((void *)&model->mtx);
+        lbl_8006DBAC(model + 0x88);
         lbl_8006E1B0((void *)((Vec3 *)&node->local), (void *)((Vec3 *)&delta));
         node->prev = delta;
         delta.x = node->pos.x - delta.x;
@@ -8523,7 +6886,7 @@ void fn_1_1188CC(Rope_1188CC *rope) {
         delta.z = node->pos.z - delta.z;
         node->prev = node->pos;
         for (j = 1; j < 4; j++) {
-            lbl_8006DBAC((void *)&model->mtx);
+            lbl_8006DBAC(model + 0x88);
             lbl_8006E1B0((void *)((Vec3 *)&node[j].local), (void *)((Vec3 *)&node[j].pos));
             node[j].pos.x += delta.x;
             node[j].pos.y += delta.y;
@@ -8539,13 +6902,9 @@ void fn_1_1188CC(Rope_1188CC *rope) {
         n6->vel.z = 1.2f * (n6->pos.z - n6->prev.z);
     }
 
-    skin = (SkinMtx *)fn_80077B14((void *)rope->skin);
-    lbl_8006DBAC((void *)(&ROPE_MODELS(rope)[ROPE_INDEX(rope)].mtx));
-    for (i7 = 0, n7 = rope->nodes; i7 < rope->count; i7++, n7++) {
-        for (k7 = 0; k7 < n7->linkCount; k7++) {
-            fn_8006E250((void *)((Vec3 *)&n7->pos), (void *)&skin[n7->links[k7]].v);
-        }
-    }
+    skin = (u8 *)fn_80077B14((void *)rope->obj);
+    lbl_8006DBAC(ROPE_BASE(rope) + 0x88);
+    rope_skin(rope, skin);
     }
 }
 #undef GAME_VEC3_H
@@ -8553,8 +6912,6 @@ void fn_1_1188CC(Rope_1188CC *rope) {
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
 #undef REL_MAIN_REL_ACCESSORY_H
-#undef ROPE_MODELS
-#undef ROPE_INDEX
 
 
 void fn_1_118D90(Rope_10DDE4 *rope) {
@@ -8654,119 +7011,20 @@ void fn_1_118D90(Rope_10DDE4 *rope) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-static inline void fn_1_1192D0_sphere(Work_1192D0 *arg0, s32 base, f32 cx, f32 cy, f32 cz, f32 ro, f32 so) {
- Vec3 center;
- Vec3 diff;
- u32 ki;
- Node *kn;
- f32 scale;
- center.y = cy; center.x = cx; center.z = cz;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+base)));
- lbl_8006E1B0((void *)&center,(void *)&center);
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
- if(!(kn->flags&1)) {
- f32 r;
- r = mathutil_vec_distance_sq(&kn->pos, &center);
- if(r<ro) {
- scale=so*lbl_8006D0E8(r);
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
- }
- }
- }
-}
 
-#define SPHERE(BASE, CX, CY, CZ, RO, SO) fn_1_1192D0_sphere(arg0, BASE, CX, CY, CZ, RO, SO);
-
-static inline void fn_1_1192D0_loop0(Work_1192D0 *arg0) {
- u32 i1;
- Node *n1;
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
-}
-
-#define delta (*dp)
-
-static inline void fn_1_1192D0_constrain(Node *a, Node *b, Link *l, f32 *len, Vec3 *dp) {
- f32 wb;
- f32 inv;
- f32 s;
- f32 wa;
- f32 fb;
- f32 r;
- f32 fa;
- f32 cx;
- f32 cy;
- f32 cz;
- f32 x;
- inv=lbl_8006D118(*len,len);
- r=lbl_8006D0B4(l->length);
- s=inv*(*len-r);
- *len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
-}
-
-#undef delta
-
-static inline void fn_1_1192D0_loop6(u8 *fmodel, Work_1192D0 *arg0) {
- u16 *lp;
- u32 fi;
- u32 fj;
- Node *fn;
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
-}
-
-static inline void fn_1_1192D0_loop1(Work_1192D0 *arg0) {
- u32 i3;
- u8 *model3;
- Node *n3;
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
-}
-
-void fn_1_1192D0(Work_1192D0 *arg0) {
- u32 ki;
+void fn_1_1192D0(Work *arg0) {
  u8 *fmodel;
  u32 li;
  u32 vi;
  u32 k;
- Node *kn;
  Node *vn;
  Link *l;
  Node *a;
@@ -8776,20 +7034,15 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
  Node *n6;
  u8 *model6;
  Node *b;
- Vec3 deltav;
+ Vec3 delta;
  Vec3 random;
  Vec3 target;
- Vec3 *dp = &deltav;
-#define delta (*dp)
  f32 len;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- fn_1_1192D0_loop0(arg0);
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -8801,17 +7054,13 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
  n2->vel.y-=0.0027222224f;
  }
  }
- fn_1_1192D0_loop1(arg0);
+ rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) fn_1_1192D0_constrain(a,b,l,&len,dp);
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a,b,l,&len,&delta);
  }
  }
  }
@@ -8833,18 +7082,18 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
  n6->pos.z+=z;
  }
  }
- if(arg0->owner->kind==0x29) {
- SPHERE(0x1c60,0.045f,0.0f,0.0f,0.004356f,0.066f)
- SPHERE(0x1c60,0.057f,0.0f,0.0f,0.0037210002f,0.061f)
- SPHERE(0x241c,0.045f,0.0f,0.0f,0.004356f,0.066f)
- SPHERE(0x241c,0.057f,0.0f,0.0f,0.0037210002f,0.061f)
- } else if(arg0->owner->kind==0x15) {
- SPHERE(0x1c60,0.037f,0.0f,0.0f,0.0050410004f,0.071f)
- SPHERE(0x1c60,0.07f,0.0f,0.0f,0.010000001f,0.1f)
- SPHERE(0x1c60,0.1f,0.0f,0.0f,0.010000001f,0.1f)
- SPHERE(0x241c,0.037f,0.0f,0.0f,0.0050410004f,0.071f)
- SPHERE(0x241c,0.07f,0.0f,0.0f,0.010000001f,0.1f)
- SPHERE(0x241c,0.1f,0.0f,0.0f,0.010000001f,0.1f)
+ if(arg0->owner->unk_88==0x29) {
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.045f,0.0f,0.0f,0.004356f,0.066f);
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.057f,0.0f,0.0f,0.0037210002f,0.061f);
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.045f,0.0f,0.0f,0.004356f,0.066f);
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.057f,0.0f,0.0f,0.0037210002f,0.061f);
+ } else if(arg0->owner->unk_88==0x15) {
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.037f,0.0f,0.0f,0.0050410004f,0.071f);
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.07f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 0x1c60,0.1f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.037f,0.0f,0.0f,0.0050410004f,0.071f);
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.07f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 0x241c,0.1f,0.0f,0.0f,0.010000001f,0.1f);
  }
  for(vi=0,vn=arg0->nodes;vi<arg0->count;vi++,vn++) {
  fn_1_1286F4((void *)((Sig_fn_1_1286F4_Vec3f *)&random));
@@ -8856,7 +7105,7 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- fn_1_1192D0_loop6(fmodel, arg0);
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -8866,10 +7115,7 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef SPHERE
-#undef delta
 
-/* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -9005,119 +7251,34 @@ void fn_1_11A158(fn_1_10D2F0_Obj *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-#define SPHERE(BASE, CX, CY, CZ, RADIUS, STRENGTH) { \
- Vec3 diff; \
- Vec3 center; \
- f32 scale; \
- f32 cx,cy,cz; \
- cz=CZ; cy=CY; cx=CX; \
- vec_set_xyz(&center,cx,cy,cz); \
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+BASE))); \
- lbl_8006E1B0((void *)&center,(void *)&center); \
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) { \
- if(!(kn->flags&1)) { \
- f32 x,z,y,r; \
- x=kn->pos.x; y=kn->pos.y; z=kn->pos.z; \
- x-=center.x; y-=center.y; z-=center.z; \
- r=mathutil_sum_of_sq_3(x, y, z); \
- if(r<RADIUS) { \
- scale=STRENGTH*lbl_8006D0E8(r); \
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos); \
- } \
- } \
- } \
-}
 
-#define delta (*dp)
-
-static inline void fn_1_11A774_constrain(Node *a, Node *b, Link *l, f32 *len, Vec3 *dp) {
- f32 wb;
- f32 inv;
- f32 s;
- f32 wa;
- f32 fb;
- f32 r;
- f32 fa;
- f32 cx;
- f32 cy;
- f32 cz;
- f32 x;
- inv=lbl_8006D118(*len,len);
- r=lbl_8006D0B4(l->length);
- s=inv*(*len-r);
- *len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
-}
-
-#undef delta
-
-#define LINKFIX { fn_1_11A774_constrain(a,b,l,&len,dp); }
-
-static inline void fn_1_11A774_loop0(Work_11A774 *arg0) {
- u32 i1;
- Node *n1;
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
-}
-
-void fn_1_11A774(Work_11A774 *arg0) {
- u8 *fmodel;
- u32 i3;
- u32 k;
- Link *l;
- Node *kn;
- Node *fn;
- Node *n3;
- Node *a;
- u32 fj;
- u8 *model3;
- u32 ki;
- Node *vn;
- u32 fi;
+void fn_1_11A774(Work *arg0) {
  u32 li;
- u32 vi;
- u16 *lp;
- Node *b;
- Node *n2;
- u32 i2;
- Vec3 deltav;
- Vec3 random;
- Vec3 *dp = &deltav;
-#define delta (*dp)
+ Link *l;
+ u32 k;
  f32 len;
+ u32 vi;
+ Node *n2;
+ Node *vn;
+ Node *a;
+ u32 i2;
+ u8 *fmodel;
+ Node *b;
+ Vec3 delta;
+ Vec3 random;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- fn_1_11A774_loop0(arg0);
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -9128,47 +7289,24 @@ void fn_1_11A774(Work_11A774 *arg0) {
  n2->pos.y-=0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k=0;k<8;k++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 wa;
- f32 inv;
- f32 s;
- f32 cz;
- f32 cy;
- f32 r;
- f32 cx;
- f32 fa;
- f32 wb;
- f32 fb;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- if(len-0.0001f>l->length) LINKFIX
- if(0.001f+len<l->length) LINKFIX
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
+ if(0.001f+len<l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
- SPHERE(532,0.591f,0.0f,0.0f,0.254016f,0.504f)
- SPHERE(532,0.092f,-0.014f,-0.018f,0.0036f,0.06f)
- SPHERE(532,0.092f,-0.014f,0.0f,0.0036f,0.06f)
- SPHERE(532,0.092f,-0.014f,0.018f,0.0036f,0.06f)
- SPHERE(532,0.062f,-0.014f,-0.018f,0.003249f,0.057f)
- SPHERE(532,0.062f,-0.014f,0.0f,0.003249f,0.057f)
- SPHERE(532,0.062f,-0.014f,0.018f,0.003249f,0.057f)
- SPHERE(0x1948,-0.024f,0.016f,0.0f,0.0037210002f,0.061f)
+ fn_1_10E3B4_sphere(arg0, 532,0.591f,0.0f,0.0f,0.254016f,0.504f);
+ fn_1_10E3B4_sphere(arg0, 532,0.092f,-0.014f,-0.018f,0.0036f,0.06f);
+ fn_1_10E3B4_sphere(arg0, 532,0.092f,-0.014f,0.0f,0.0036f,0.06f);
+ fn_1_10E3B4_sphere(arg0, 532,0.092f,-0.014f,0.018f,0.0036f,0.06f);
+ fn_1_10E3B4_sphere(arg0, 532,0.062f,-0.014f,-0.018f,0.003249f,0.057f);
+ fn_1_10E3B4_sphere(arg0, 532,0.062f,-0.014f,0.0f,0.003249f,0.057f);
+ fn_1_10E3B4_sphere(arg0, 532,0.062f,-0.014f,0.018f,0.003249f,0.057f);
+ fn_1_10E3B4_sphere(arg0, 0x1948,-0.024f,0.016f,0.0f,0.0037210002f,0.061f);
  }
  for(vi=0,vn=arg0->nodes;vi<arg0->count;vi++,vn++) {
  fn_1_1286F4((void *)((Sig_fn_1_1286F4_Vec3f *)&random));
@@ -9180,11 +7318,7 @@ void fn_1_11A774(Work_11A774 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -9194,11 +7328,7 @@ void fn_1_11A774(Work_11A774 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef SPHERE
-#undef LINKFIX
-#undef delta
 
-/* VIEWS */
 void fn_1_11B4E4(Obj11B4E4 *obj) {
     u32 c0;
     Node11B4E4 *e4;
@@ -9319,65 +7449,42 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
     }
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_11B958(Work_11B958 *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- Link *l;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
- Node *fn;
- u16 *lp;
- u32 i5;
- Node *n5;
+void fn_1_11B958(Work *arg0) {
  u32 li;
- u32 vi;
- Node *vn;
- u32 i2;
- Node *n2;
- u32 i6;
- Node *n6;
- u8 *model6;
- Vec3 deltav;
- Vec3 random;
- Vec3 target2;
- Vec3 diff;
- Vec3 target;
+ Vec3 delta;
  u32 k2;
- Node *b;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
+ u32 vi;
+ u32 i2;
+ Vec3 random;
+ Link *l;
+ u32 i5;
+ Vec3 target2;
+ u32 i6;
+ Node *n5;
+ Node *n2;
+ u8 *fmodel;
+ Vec3 dif;
+ Node *a;
+ Node *n6;
  f32 len;
+ u8 *model5;
+ u8 *model6;
+ Node *b;
+ Vec3 target;
+ Node *vn;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -9392,44 +7499,14 @@ void fn_1_11B958(Work_11B958 *arg0) {
  n2->vel.z+=random.z;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k2=0;k2<2;k2++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x, d;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  }
@@ -9453,10 +7530,7 @@ void fn_1_11B958(Work_11B958 *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z);
+ d = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(d>0.0004f) {
  d=lbl_8006D0B4(0.0004f/d);
  n5->pos.x=target.x+dif.x*d;
@@ -9472,11 +7546,7 @@ void fn_1_11B958(Work_11B958 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -9486,11 +7556,8 @@ void fn_1_11B958(Work_11B958 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
 #undef SS
 
-/* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -9505,11 +7572,9 @@ void fn_1_11B958(Work_11B958 *arg0) {
 /* rel/main_rel/accessory.h: inlined above */
 
 void fn_1_11BFCC(Obj11BFCC *obj) {
-    s32 i1;
-    Node11BFCC *a1;
-    struct { u32 v; } g;
+    u32 g;
+    Node11BFCC *front;
     Node11BFCC *back;
-    struct { Node11BFCC *v; } front;
     Row11BFCC tmp;
     Node11BFCC *b1;
     u32 i4;
@@ -9555,8 +7620,7 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
         }
     }
 
-    row = obj->nodes;
-    for (g.v = 0; g.v < (obj->count >> 3); g.v++, row += 8) {
+    for (g = 0, row = obj->nodes; g < (obj->count >> 3); g++, row += 8) {
         for (i2 = 0, a2 = row; i2 < 8; i2++, a2++) {
             for (j2 = i2 + 1, b2 = a2 + 1; j2 < 8; j2++, b2++) {
                 if (a2->unk_14 < b2->unk_14) {
@@ -9564,15 +7628,15 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
                 }
             }
         }
-        front.v = tmp.n;
-        back = front.v;
+        front = tmp.n;
+        back = front;
         *back = row[0];
         scan = row + 1;
-        front.v = (back += 7) - 6;
+        front = (back += 7) - 6;
         for (part_i = 1; part_i < 8; part_i++, scan++) {
             if (scan->unk_18 > 0.0f) {
-                *front.v = *scan;
-                front.v++;
+                *front = *scan;
+                front++;
             } else {
                 *back = *scan;
                 back--;
@@ -9580,10 +7644,10 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
         }
         for (copy_i = 0, dest = row, src = tmp.n; copy_i < 8; copy_i++, src++, dest++) {
             *dest = *src;
-            if (g.v == (obj->count >> 3) - 1) {
+            if (g == (obj->count >> 3) - 1) {
                 dest->unk_40 = 0.0f;
             } else {
-                dest->unk_40 = -(f32)g.v / ((obj->count >> 3) - 1);
+                dest->unk_40 = -(f32)g / ((obj->count >> 3) - 1);
             }
         }
     }
@@ -9592,8 +7656,7 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
     obj->edges = fn_1_4630(__OSCurrHeap, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
 
     e = 0;
-    row = obj->nodes;
-    for (g.v = 0; g.v < (obj->count >> 3) - 1; g.v++, row += 8) {
+    for (g = 0, row = obj->nodes; g < (obj->count >> 3) - 1; g++, row += 8) {
         for (i4 = 0, a4 = row; i4 < 7; i4++, a4++) {
             obj->edges[e].a = a4;
             obj->edges[e].b = a4 + 1;
@@ -9622,65 +7685,42 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_11C440(Work_11C440 *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- Link *l;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
- Node *fn;
- u16 *lp;
- u32 i5;
- Node *n5;
+void fn_1_11C440(Work *arg0) {
  u32 li;
- u32 vi;
- Node *vn;
- u32 i2;
- Node *n2;
- u32 i6;
- Node *n6;
- u8 *model6;
- Vec3 deltav;
- Vec3 random;
- Vec3 target2;
- Vec3 diff;
- Vec3 target;
+ Vec3 delta;
  u32 k2;
- Node *b;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
+ u32 vi;
+ u32 i2;
+ Vec3 random;
+ Link *l;
+ u32 i5;
+ Vec3 target2;
+ u32 i6;
+ Node *n5;
+ Node *n2;
+ u8 *fmodel;
+ Vec3 dif;
+ Node *a;
+ Node *n6;
  f32 len;
+ u8 *model5;
+ u8 *model6;
+ Node *b;
+ Vec3 target;
+ Node *vn;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -9695,44 +7735,14 @@ void fn_1_11C440(Work_11C440 *arg0) {
  n2->vel.z+=random.z;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k2=0;k2<2;k2++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x, d;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  }
@@ -9756,10 +7766,7 @@ void fn_1_11C440(Work_11C440 *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z);
+ d = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(d>0.0004f) {
  d=lbl_8006D0B4(0.0004f/d);
  n5->pos.x=target.x+dif.x*d;
@@ -9775,11 +7782,7 @@ void fn_1_11C440(Work_11C440 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -9789,8 +7792,6 @@ void fn_1_11C440(Work_11C440 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
 #undef SS
 
 static inline void nodeset_vec_sub(Vec3 *a, Vec3 *b, Vec3 *out) {
@@ -9871,29 +7872,16 @@ void fn_1_11CAB4(NodeSet *set) {
     }
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_11CD3C(Work_11CD3C *arg0) {
+void fn_1_11CD3C(Work *arg0) {
  u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- Node *n3;
- u32 fj;
- u32 i3;
- Node *fn;
- u16 *lp;
  u8 *model5;
  u32 i5;
  Node *n5;
@@ -9904,21 +7892,13 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
  u32 i6;
  Node *n6;
  u8 *model6;
- Vec3 diff;
+ Vec3 dif;
  Vec3 target;
- Vec3 *qp = &diff;
-#define dif (*qp)
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -9929,17 +7909,7 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
  n2->pos.y-=0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  model6=arg0->owner->model->base+INDEX(arg0->index)*396;
  for(i6=0,n6=arg0->nodes;i6<arg0->count;i6++,n6++) {
  if(!(n6->flags&1)) {
@@ -9959,10 +7929,7 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z);
+ d = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(d>0.0004f) {
  d=lbl_8006D0B4(0.0004f/d);
  n5->pos.x=target.x+dif.x*d;
@@ -9978,11 +7945,7 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -9991,10 +7954,8 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
 #undef KK
 
-/* VIEWS */
 void fn_1_11D1FC(Obj_11D1FC *obj) {
     u32 i;
     u32 j;
@@ -10246,84 +8207,32 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     obj->links[15].length = fn_1_1289BC((void *)&nodes[11], (void *)&nodes[12]);
 }
 
-/* VIEWS */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
-
-static inline f32 link_measure(Node_11DE2C *a, Node_11DE2C *b, Vec3 *dp) {
-    f32 x;
-    f32 y;
-    f32 z;
-    x = a->pos.x - b->pos.x;
-    y = a->pos.y - b->pos.y;
-    z = a->pos.z - b->pos.z;
-    (*dp).x = x; (*dp).y = y; (*dp).z = z;
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
-#define delta (*dp)
-
-static inline void link_constrain(Node_11DE2C *a, Node_11DE2C *b, Link_11DE2C *l, f32 *len, Vec3 *dp) {
-    f32 wb;
-    f32 inv;
-    f32 s;
-    f32 wa;
-    f32 fb;
-    f32 r;
-    f32 fa;
-    f32 cx;
-    f32 cy;
-    f32 cz;
-    f32 x;
-    inv = lbl_8006D118(*len, len);
-    r = lbl_8006D0B4(l->length);
-    s = inv * (*len - r);
-    *len = s;
-    cx = delta.x * s; cy = delta.y * s; cz = delta.z * s;
-    wa = a->weight; wb = b->weight;
-    x = a->pos.x;
-    delta.x = cx; delta.y = cy; delta.z = cz;
-    r = 1.0f / (wa + wb);
-    fa = wa * r; fb = wb * r;
-    a->pos.x = x - cx * fa;
-    a->pos.y -= cy * fa;
-    a->pos.z -= cz * fa;
-    b->pos.x += cx * fb;
-    b->pos.y += cy * fb;
-    b->pos.z += cz * fb;
-}
-
-#undef delta
-
-#define LINKFIX { link_constrain(a, b, l, &len, dp); }
 
 #define SPHERE(CX, CY, CZ, RADIUS, STRENGTH) { \
     Vec3 diffv; \
     Vec3 center; \
-    Vec3 *qp = &diffv; \
     u8 *mb = arg0->owner->model->base; \
     center.x = CX; center.y = CY; center.z = CZ; \
     lbl_8006DBAC(mb + 532); \
     lbl_8006E1B0((void *)&center, (void *)&center); \
     for (ki = 0, kn = arg0->nodes2; ki < arg0->count2; ki++, kn++) { \
         if (!(kn->flags & 1)) { \
-            f32 y, x, z, r, s; \
-            qp->x = kn->pos.x - center.x; \
-            qp->y = kn->pos.y - center.y; \
-            qp->z = kn->pos.z - center.z; \
-            r = mathutil_sum_of_sq_3(qp->x, qp->y, qp->z); \
+            f32 r, s; \
+            r = fn_1_110478_measure(&kn->pos, &center, &diffv); \
             if (r < RADIUS) { \
                 s = STRENGTH / lbl_8006D0B4(r); \
-                kn->pos.x = center.x + qp->x * s; \
-                kn->pos.y = center.y + qp->y * s; \
-                kn->pos.z = center.z + qp->z * s; \
+                kn->pos.x = center.x + diffv.x * s; \
+                kn->pos.y = center.y + diffv.y * s; \
+                kn->pos.z = center.z + diffv.z * s; \
             } \
         } \
     } \
 }
 
 #define OFFSET(T, IDX) { \
-    Node_11DE2C *src = &arg0->nodes2[IDX]; \
+    Node *src = &arg0->nodes2[IDX]; \
     delta.x = src->pos.x - src->local.x; \
     delta.y = src->pos.y - src->local.y; \
     delta.z = src->pos.z - src->local.z; \
@@ -10336,47 +8245,45 @@ static inline void link_constrain(Node_11DE2C *a, Node_11DE2C *b, Link_11DE2C *l
     } \
 }
 
-void fn_1_11DE2C(Work_11DE2C *arg0) {
+void fn_1_11DE2C(Work *arg0) {
     u8 *fmodel;
-    Node_11DE2C *fn;
-    Node_11DE2C *b;
-    Node_11DE2C *na;
+    Node *fn;
+    Node *b;
+    Node *na;
     u32 ki;
-    Node_11DE2C *kn;
+    Node *kn;
     s32 fj;
     u32 vi;
     u32 i4;
     u32 fi;
     u32 k;
     u32 i3;
-    Node_11DE2C *n3;
+    Node *n3;
     u16 *lp;
     u32 i2;
     u8 *model4;
-    Node_11DE2C *n2;
+    Node *n2;
     u32 oi;
     u8 *model3;
-    Node_11DE2C *jn;
+    Node *jn;
     u32 i1b;
-    Node_11DE2C *on;
+    Node *on;
     u32 li;
-    Node_11DE2C *n1b;
-    Node_11DE2C *vn;
+    Node *n1b;
+    Node *vn;
     u32 j;
-    Node_11DE2C *a;
-    Node_11DE2C *n1;
+    Node *a;
+    Node *n1;
     u32 i1;
-    Node_11DE2C *nb;
-    Link_11DE2C *l;
+    Node *nb;
+    Link *l;
     u8 *model1;
-    Vec3 deltav;
-    Vec3 *dp = &deltav;
-#define delta (*dp)
+    Vec3 delta;
     Vec3 tmp;
     f32 len;
 
     if (arg0 && arg0->obj) {
-        ((intptr_t)fn_80077B14((void *)arg0->obj));
+        fn_80077B14((void *)arg0->obj);
         if (arg0->flags & 2) {
             arg0->flags &= ~2;
             model1 = arg0->owner->model->base + INDEX(arg0->index) * 396;
@@ -10410,16 +8317,13 @@ void fn_1_11DE2C(Work_11DE2C *arg0) {
             for (li = 0, l = arg0->links; li < arg0->linkCount; li++, l++) {
                 a = l->a; b = l->b;
                 if (a && b) {
-                    delta.x = a->pos.x - b->pos.x;
-                    delta.y = a->pos.y - b->pos.y;
-                    delta.z = a->pos.z - b->pos.z;
-                    len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
-                    if (len - 0.0001f > l->length) LINKFIX
+                    len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+                    if (len - 0.0001f > l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
                     if (len - 0.001f < l->length && li >= 10) {
                         if (a->pos.y < 0.0f) a->pos.y = 0.00001f;
                         if (b->pos.y < 0.0f) b->pos.y = 0.00001f;
-                        len = link_measure(a, b, dp);
-                        LINKFIX
+                        len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+                        fn_1_110478_constrain(a, b, l, &len, &delta);
                     }
                 }
             }
@@ -10469,10 +8373,8 @@ void fn_1_11DE2C(Work_11DE2C *arg0) {
     }
 }
 #undef INDEX
-#undef LINKFIX
 #undef SPHERE
 #undef OFFSET
-#undef delta
 
 
 void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
@@ -10593,142 +8495,39 @@ void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-#define SPHERE(BASE, CX, CY, CZ, RADIUS, STRENGTH) { \
- Vec3 diff; \
- Vec3 center; \
- f32 scale; \
- f32 cx,cy,cz; \
- cz=CZ; cy=CY; cx=CX; \
- vec_set_xyz(&center,cx,cy,cz); \
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+BASE))); \
- lbl_8006E1B0((void *)&center,(void *)&center); \
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) { \
- if(!(kn->flags&1)) { \
- f32 x,z,y,r; \
- x=kn->pos.x; y=kn->pos.y; z=kn->pos.z; \
- x-=center.x; y-=center.y; z-=center.z; \
- r=mathutil_sum_of_sq_3(x, y, z); \
- if(r<RADIUS) { \
- scale=STRENGTH*lbl_8006D0E8(r); \
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos); \
- } \
- } \
- } \
-}
 
-static inline f32 fn_1_11F250_measure(Node *a, Node *b, Vec3 *dp) {
- f32 x;
- f32 y;
- f32 z;
- x=a->pos.x-b->pos.x;
- y=a->pos.y-b->pos.y;
- z=a->pos.z-b->pos.z;
- (*dp).x=x; (*dp).y=y; (*dp).z=z;
- return mathutil_sum_of_sq_3(x, y, z);
-}
-
-#define delta (*dp)
-
-static inline void fn_1_11F250_constrain(Node *a, Node *b, Link *l, f32 *len, Vec3 *dp) {
- f32 wb;
- f32 inv;
- f32 s;
- f32 wa;
- f32 fb;
- f32 r;
- f32 fa;
- f32 cx;
- f32 cy;
- f32 cz;
- f32 x;
- inv=lbl_8006D118(*len,len);
- r=lbl_8006D0B4(l->length);
- s=inv*(*len-r);
- *len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
-}
-
-#define LINKFIX { fn_1_11F250_constrain(a,b,l,&len,dp); }
-
-#undef delta
-
-
-static inline void fn_1_11F250_loop0(Work_11F250 *arg0) {
- u32 i1;
- Node *n1;
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
-}
-
-void fn_1_11F250(Work_11F250 *arg0) {
- u8 *fmodel;
- u32 i3;
- u32 k;
- Link *l;
- Node *kn;
- Node *fn;
- Node *n3;
- Node *a;
- u32 fj;
- u8 *model3;
- u32 ki;
- Node *vn;
- u32 fi;
+void fn_1_11F250(Work *arg0) {
  u32 li;
- u32 vi;
- u16 *lp;
  Node *n2;
- u32 i2;
- f32 c68;
- f32 c2d4;
- f32 c238;
- f32 c1c8;
- f32 c4b0;
- f32 c4ac;
  u32 i6;
+ u32 k;
+ u32 vi;
+ u32 i2;
  Node *n6;
+ Link *l;
+ Vec3 delta;
+ Node *vn;
+ Vec3 random;
+ Node *a;
+ u8 *fmodel;
  u8 *model6;
  Node *b;
- Vec3 deltav;
- Vec3 random;
  Vec3 push;
  Vec3 target;
- Vec3 *dp = &deltav;
-#define delta (*dp)
  f32 len;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- fn_1_11F250_loop0(arg0);
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -10739,55 +8538,31 @@ void fn_1_11F250(Work_11F250 *arg0) {
  n2->pos.y-=0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
- c68=0.0f; c2d4=0.066f; c238=0.1f; c1c8=0.2f; c4ac=-0.642f; c4b0=0.549f;
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
  f32 y;
- f32 wa;
- f32 inv;
- f32 s;
- f32 cz;
- f32 cy;
- f32 r;
- f32 cx;
- f32 fa;
- f32 wb;
- f32 fb;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- len = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- if(len-0.0001f>l->length) LINKFIX
- if(0.001f+len<(l->length) && li<20) LINKFIX
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
+ if(0.001f+len<(l->length) && li<20) fn_1_110478_constrain(a, b, l, &len, &delta);
  if((y=a->pos.y)<0.0f || b->pos.y<0.0f) {
  if(y<0.0f) a->pos.y=0.00001f;
  if(b->pos.y<0.0f) b->pos.y=0.00001f;
- len=fn_1_11F250_measure(a,b,dp);
- LINKFIX
+ len=fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  }
- SPHERE(532,c2d4,c68,c68,0.122499995f,0.35f)
- SPHERE(0xb5c,c68,c68,c68,0.010201001f,0.101f)
- SPHERE(0xb5c,c238,c68,c68,0.010000001f,0.1f)
- SPHERE(0xb5c,c1c8,c68,c68,0.010000001f,0.1f)
- SPHERE(0x1318,c68,c68,c68,0.010201001f,0.101f)
- SPHERE(0x1318,c238,c68,c68,0.010000001f,0.1f)
- SPHERE(0x1318,c1c8,c68,c68,0.010000001f,0.1f)
- SPHERE(532,c4b0,c4ac,c68,0.50552106f,0.711f)
+ fn_1_10E3B4_sphere(arg0, 532,0.066f,0.0f,0.0f,0.122499995f,0.35f);
+ fn_1_10E3B4_sphere(arg0, 0xb5c,0.0f,0.0f,0.0f,0.010201001f,0.101f);
+ fn_1_10E3B4_sphere(arg0, 0xb5c,0.1f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 0xb5c,0.2f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 0x1318,0.0f,0.0f,0.0f,0.010201001f,0.101f);
+ fn_1_10E3B4_sphere(arg0, 0x1318,0.1f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 0x1318,0.2f,0.0f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 532,0.549f,-0.642f,0.0f,0.50552106f,0.711f);
  }
  if(lbl_801A66A0%90<20) {
  model6=arg0->owner->model->base+INDEX(arg0->index)*396;
@@ -10813,11 +8588,7 @@ void fn_1_11F250(Work_11F250 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -10827,9 +8598,6 @@ void fn_1_11F250(Work_11F250 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef SPHERE
-#undef LINKFIX
-#undef delta
 
 void fn_1_1201E4(Rope_10DDE4 *rope) {
     u32 i;
@@ -10953,10 +8721,6 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-static inline f32 fn_1_120804_rand(void) {
-    return rand15() / 32767.0f;
-}
-
 #define LINKFIX                                                   \
     {                                                             \
         f32 inv, r, wb, wa, fa, fb;                               \
@@ -10973,70 +8737,15 @@ static inline f32 fn_1_120804_rand(void) {
         psvec_scale_add(&b->pos, &delta, fb, &b->pos);           \
     }
 
-static inline void fn_1_120804_sphere(AccWork *arg0, u32 base, f32 cx, f32 cy, f32 cz, f32 radius, f32 strength) {
-    Vec3 center;
-    Vec3 diff;
-    u32 ki;
-    Node_10E3B4 *kn;
-    center.y = cy;
-    center.x = cx;
-    center.z = cz;
-    lbl_8006DBAC(arg0->owner->model->base + base);
-    lbl_8006E1B0(&center, &center);
-    for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
-        if (!(kn->flags & 1)) {
-            f32 r;
-            r = mathutil_vec_distance_sq(&kn->pos, &center);
-            if (r < radius) {
-                psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-            }
-        }
-    }
-}
-
-static inline void fn_1_120804_sphere0(AccWork *arg0, u32 base, f32 radius, f32 strength) {
-    Vec3 center;
-    Vec3 diff;
-    u32 ki;
-    Node_10E3B4 *kn;
-    center.z = center.y = center.x = 0.0f;
-    lbl_8006DBAC(arg0->owner->model->base + base);
-    lbl_8006E1B0(&center, &center);
-    for (ki = 0, kn = arg0->nodes; ki < arg0->count; ki++, kn++) {
-        if (!(kn->flags & 1)) {
-            f32 r;
-            r = mathutil_vec_distance_sq(&kn->pos, &center);
-            if (r < radius) {
-                psvec_sub_scale_add(&kn->pos, &center, strength * lbl_8006D0E8(r), &diff, &kn->pos);
-            }
-        }
-    }
-}
-
-static inline void fn_1_120804_drift(Node_10E3B4 *n, Vec3 *d, Vec3 *random) {
+static inline void fn_1_120804_drift(Node *n, Vec3 *d, Vec3 *random) {
     psvec_scale(&n->vel, 0.8f, &n->vel);
     psvec_sub(&n->pos, &n->prev, d);
     psvec_scale_add(&n->vel, d, 0.2f, &n->vel);
     psvec_scale_add(&n->vel, random, 0.5f, &n->vel);
 }
 
-static inline void fn_1_120804_attach(AccWork *arg0, u8 *model) {
-    u32 i;
-    Node_10E3B4 *n;
-    for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
-        lbl_8006DBAC(model + 136);
-        lbl_8006DAEC();
-        if (n->flags & 1) {
-            lbl_8006DBE4();
-            lbl_8006E1B0(&n->local, &n->pos);
-        }
-        lbl_8006DC20();
-    }
-}
 
-#define SPHERE(BASE, CX, CY, CZ, RADIUS, STRENGTH) fn_1_120804_sphere(arg0, BASE, CX, CY, CZ, RADIUS, STRENGTH);
-
-void fn_1_120804(AccWork *arg0) {
+void fn_1_120804(Work *arg0) {
 
     u8 *fmodel;
     s32 cols;
@@ -11045,16 +8754,14 @@ void fn_1_120804(AccWork *arg0) {
     u32 passes;
     u32 i;
     s32 li;
-    Link_10E3B4 *l;
-    Node_10E3B4 *a;
-    Node_10E3B4 *b;
-    Node_10E3B4 *n;
+    Link *l;
+    Node *a;
+    Node *b;
+    Node *n;
     u8 *model;
     Vec3 delta;
     Vec3 random;
     f32 len;
-    Node_10E3B4 *n0;
-    u32 i0;
 
     fn_1_A8EB0(20, 20);
     if (arg0 && arg0->obj) {
@@ -11062,13 +8769,7 @@ void fn_1_120804(AccWork *arg0) {
     cols = rope_columns(arg0->owner, 9);
     if (arg0->flags & 2) {
         arg0->flags &= ~2;
-        lbl_8006DBAC(arg0->owner->model->base + INDEX(arg0->index) * 396 + 136);
-        lbl_8006DAEC();
-        for (i0 = 0, n0 = arg0->nodes; i0 < arg0->count; i0++, n0++) {
-            lbl_8006DBE4();
-            lbl_8006E1B0(&n0->local, &n0->pos);
-        }
-        lbl_8006DC20();
+        rope_reset_nodes(arg0);
     }
     for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
         if (!(n->flags & 1)) {
@@ -11078,7 +8779,7 @@ void fn_1_120804(AccWork *arg0) {
             n->vel.y -= 0.0027222224f;
         }
     }
-    fn_1_120804_attach(arg0, arg0->owner->model->base + INDEX(arg0->index) * 396);
+    rope_pin_fixed_nodes(arg0);
     if (strcmp((void *)(fn_1_950E8(arg0->owner->unk148)), (void *)("CAR_SEL")) == 0 ||
         strcmp((void *)(fn_1_950E8(arg0->owner->unk148)), (void *)("SEL_WAIT")) == 0 ||
         strcmp((void *)(fn_1_950E8(arg0->owner->unk148)), (void *)("SEL_WAIT_02")) == 0) {
@@ -11108,22 +8809,22 @@ void fn_1_120804(AccWork *arg0) {
             }
         }
         if (mode == 0) {
-            SPHERE(0x214, 0.115f, 0.0f, 0.0f, 0.02016400173306465f, 0.142f)
-            fn_1_120804_sphere0(arg0, 0x1948, 0.017160998657345772f, 0.131f);
-            SPHERE(0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f)
-            SPHERE(0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f)
+            fn_1_10E3B4_sphere(arg0, 0x214, 0.115f, 0.0f, 0.0f, 0.02016400173306465f, 0.142f);
+            fn_1_10E3B4_sphere(arg0, 0x1948, 0.0f, 0.0f, 0.0f, 0.017160998657345772f, 0.131f);
+            fn_1_10E3B4_sphere(arg0, 0x1c60, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
+            fn_1_10E3B4_sphere(arg0, 0x241c, 0.141f, 0.0f, 0.0f, 0.0169f, 0.13f);
             if (strcmp((void *)(fn_1_950E8(arg0->owner->unk148)), (void *)("SEL_DEC")) == 0) {
-                SPHERE(0x1c60, 0.027f, 0.0f, 0.0f, 0.016384001821279526f, 0.128f)
-                SPHERE(0x241c, 0.027f, 0.0f, 0.0f, 0.016384001821279526f, 0.128f)
+                fn_1_10E3B4_sphere(arg0, 0x1c60, 0.027f, 0.0f, 0.0f, 0.016384001821279526f, 0.128f);
+                fn_1_10E3B4_sphere(arg0, 0x241c, 0.027f, 0.0f, 0.0f, 0.016384001821279526f, 0.128f);
             }
-            SPHERE(0x1dec, 0.051f, 0.0f, 0.0f, 0.014161000959575176f, 0.119f)
-            SPHERE(0x25a8, 0.051f, 0.0f, 0.0f, 0.014161000959575176f, 0.119f)
-            SPHERE(0x1dec, 0.183f, 0.0f, 0.0f, 0.013225000351667404f, 0.115f)
-            SPHERE(0x25a8, 0.183f, 0.0f, 0.0f, 0.013225000351667404f, 0.115f)
+            fn_1_10E3B4_sphere(arg0, 0x1dec, 0.051f, 0.0f, 0.0f, 0.014161000959575176f, 0.119f);
+            fn_1_10E3B4_sphere(arg0, 0x25a8, 0.051f, 0.0f, 0.0f, 0.014161000959575176f, 0.119f);
+            fn_1_10E3B4_sphere(arg0, 0x1dec, 0.183f, 0.0f, 0.0f, 0.013225000351667404f, 0.115f);
+            fn_1_10E3B4_sphere(arg0, 0x25a8, 0.183f, 0.0f, 0.0f, 0.013225000351667404f, 0.115f);
         }
     }
     if (mode != 0) {
-        Node_10E3B4 *wn;
+        Node *wn;
         s32 wi;
         if (mode == 2) {
             for (wi = 0, wn = arg0->nodes; wi < arg0->count; wi++, wn++) {
@@ -11137,19 +8838,19 @@ void fn_1_120804(AccWork *arg0) {
                 psvec_scale(&wn->vel, 0.8f, &wn->vel);
                 psvec_sub(&wn->pos, &wn->prev, &d);
                 psvec_scale_add(&wn->vel, &d, 0.2f, &wn->vel);
-                wn->vel.z += w1 * (0.0012f * fn_1_120804_rand());
+                wn->vel.z += w1 * (0.0012f * fn_1_10E3B4_rand());
                 if (wi < arg0->count / 2) {
-                    wn->vel.y += w1 * ((0.0038f + (0.001f * wi) / (arg0->count / 2)) * fn_1_120804_rand() - 0.001f);
+                    wn->vel.y += w1 * ((0.0038f + (0.001f * wi) / (arg0->count / 2)) * fn_1_10E3B4_rand() - 0.001f);
                 } else {
-                    wn->vel.y += w1 * ((0.0038f + (0.001f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_120804_rand() - 0.001f);
+                    wn->vel.y += w1 * ((0.0038f + (0.001f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_10E3B4_rand() - 0.001f);
                 }
                 q = wi / 4;
                 wn->vel.x += w1 * (0.0006f * lbl_8006D188((-32768.0f + (65536.0f * ((q + lbl_801A66A0) % 39)) / 39.0f)));
-                wn->vel.x += w2 * (0.0012f * fn_1_120804_rand());
+                wn->vel.x += w2 * (0.0012f * fn_1_10E3B4_rand());
                 if (wi < arg0->count / 2) {
-                    wn->vel.y += w2 * ((0.0015f + (0.0005f * wi) / (arg0->count / 2)) * fn_1_120804_rand());
+                    wn->vel.y += w2 * ((0.0015f + (0.0005f * wi) / (arg0->count / 2)) * fn_1_10E3B4_rand());
                 } else {
-                    wn->vel.y += w2 * ((0.0015f + (0.0005f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_120804_rand());
+                    wn->vel.y += w2 * ((0.0015f + (0.0005f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_10E3B4_rand());
                 }
                 wn->vel.z -= w2 * (0.0006f * lbl_8006D188((-32768.0f + (65536.0f * ((q + lbl_801A66A0) % 29)) / 29.0f)));
             }
@@ -11165,19 +8866,19 @@ void fn_1_120804(AccWork *arg0) {
                 psvec_scale(&wn->vel, 0.8f, &wn->vel);
                 psvec_sub(&wn->pos, &wn->prev, &d);
                 psvec_scale_add(&wn->vel, &d, 0.2f, &wn->vel);
-                wn->vel.x -= w1 * (0.0012f * fn_1_120804_rand());
+                wn->vel.x -= w1 * (0.0012f * fn_1_10E3B4_rand());
                 if (wi < arg0->count / 2) {
-                    wn->vel.y += w1 * ((0.0038f + (0.001f * wi) / (arg0->count / 2)) * fn_1_120804_rand() - 0.001f);
+                    wn->vel.y += w1 * ((0.0038f + (0.001f * wi) / (arg0->count / 2)) * fn_1_10E3B4_rand() - 0.001f);
                 } else {
-                    wn->vel.y += w1 * ((0.0038f + (0.001f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_120804_rand() - 0.001f);
+                    wn->vel.y += w1 * ((0.0038f + (0.001f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_10E3B4_rand() - 0.001f);
                 }
                 q = wi / 4;
                 wn->vel.z += w1 * (0.0006f * lbl_8006D188((-32768.0f + (65536.0f * ((q + lbl_801A66A0) % 39)) / 39.0f)));
-                wn->vel.z += w2 * (0.0012f * fn_1_120804_rand());
+                wn->vel.z += w2 * (0.0012f * fn_1_10E3B4_rand());
                 if (wi < arg0->count / 2) {
-                    wn->vel.y += w2 * ((0.0015f + (0.0005f * wi) / (arg0->count / 2)) * fn_1_120804_rand());
+                    wn->vel.y += w2 * ((0.0015f + (0.0005f * wi) / (arg0->count / 2)) * fn_1_10E3B4_rand());
                 } else {
-                    wn->vel.y += w2 * ((0.0015f + (0.0005f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_120804_rand());
+                    wn->vel.y += w2 * ((0.0015f + (0.0005f * (arg0->count - wi)) / (arg0->count / 2)) * fn_1_10E3B4_rand());
                 }
                 wn->vel.x += w2 * (0.0006f * lbl_8006D188((-32768.0f + (65536.0f * ((q + lbl_801A66A0) % 29)) / 29.0f)));
             }
@@ -11234,7 +8935,6 @@ void fn_1_120804(AccWork *arg0) {
 }
 #undef INDEX
 #undef LINKFIX
-#undef SPHERE
 
 void fn_1_122348(Obj122348 *obj) {
     Group122348 *h;
@@ -11331,76 +9031,46 @@ void fn_1_122348(Obj122348 *obj) {
     }
 }
 
-static inline void fn_1_12277C_reset_parts(fn_1_12277C_Object *self)
-{
-    s32 i;
-    fn_1_12277C_Part *p;
-
-    p = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, p++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0(&p->unk_28, &p->unk_10);
-    }
-}
-
-static inline void fn_1_12277C_attach_parts(fn_1_12277C_Object *self, u8 *tbl)
-{
-    s32 i;
-    s32 j;
-    fn_1_12277C_Part *p;
-
-    p = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, p++) {
-        for (j = 0; j < p->unk_2; j++) {
-            fn_8006E250(&p->unk_10, tbl + p->unk_4[j] * 64);
-        }
-    }
-}
-
-void fn_1_12277C(fn_1_12277C_Object *self)
+void fn_1_12277C(Work *self)
 {
     s32 i;
     s32 n;
-    fn_1_12277C_Part *part;
+    Node *part;
     u8 *pool;
     u8 *tbl;
 
     if (self == 0) {
         return;
     }
-    if (self->unk_10 == 0) {
+    if (self->obj == 0) {
         return;
     }
-    fn_80077B14(self->unk_10);
+    fn_80077B14(self->obj);
 
-    if (self->unk_0 & 2) {
-        self->unk_0 &= ~2;
-        lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                    lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-        lbl_8006DAEC();
-        fn_1_12277C_reset_parts(self);
-        lbl_8006DC20();
+    if (self->flags & 2) {
+        self->flags &= ~2;
+        rope_reset_nodes(self);
     }
 
-    pool = self->unk_C->unk_150->unk_8 +
-           lbl_1_data_3FFBC[self->unk_8] * 0x18c;
+    pool = self->owner->model->base +
+           lbl_1_data_3FFBC[self->index] * 0x18c;
     n = 0;
-    part = self->unk_24;
-    for (i = 0; i < self->unk_18; i++, part++) {
-        if (part->unk_0 & 1) {
+    part = self->nodes;
+    for (i = 0; i < self->count; i++, part++) {
+        if (part->flags & 1) {
             lbl_8006DBAC(pool + 0x88);
-            lbl_8006E1B0(&part->unk_28, &part->unk_10);
+            lbl_8006E1B0(&part->local, &part->pos);
         }
         else {
-            part->unk_10 = ((fn_1_12277C_Vec *)&lbl_1_bss_88B50)[n];
+            part->pos = lbl_1_bss_88B50[n];
             n++;
         }
     }
 
-    tbl = fn_80077B14(self->unk_10);
-    lbl_8006DBAC(self->unk_C->unk_150->unk_8 +
-                lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
-    fn_1_12277C_attach_parts(self, tbl);
+    tbl = fn_80077B14(self->obj);
+    lbl_8006DBAC(self->owner->model->base +
+                lbl_1_data_3FFBC[self->index] * 0x18c + 0x88);
+    rope_skin(self, tbl);
 }
 
 void fn_1_12295C(Rope_10DDE4 *rope) {
@@ -11534,7 +9204,6 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
     }
 }
 
-/* VIEWS */
 #define REL_MAIN_REL_ACCESSORY_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -11542,11 +9211,11 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
 
 #define lbl_8006D118(p) (lbl_8006D118)(*(p), (p))
 
-#define BONE(r, n) ((r)->model->bones->data + (n) * 0x18c + 0x88)
+#define BONE(r, n) ((r)->owner->model->base + (n) * 0x18c + 0x88)
 
-#define MODELROOT(r) ((r)->model->bones->data)
+#define MODELROOT(r) ((r)->owner->model->base)
 
-#define BONEID(r) (lbl_1_data_3FFBC[(r)->id])
+#define BONEID(r) (lbl_1_data_3FFBC[(r)->index])
 
 static inline f32 sim_dot(const Vec3 *v) {
     f32 x = v->x;
@@ -11556,68 +9225,9 @@ static inline f32 sim_dot(const Vec3 *v) {
     return result;
 }
 
-static inline void sim_sphere(SimRope *r, s32 bone, f32 x, f32 y, f32 z,
-                             f32 radius2, f32 radius) {
-    Vec3 center, delta;
-    u32 i;
-    SimNode *n;
-    vec_set_xyz(&center, x, y, z);
-    lbl_8006DBAC(BONE(r, bone));
-    lbl_8006E1B0(&center, &center);
-    n = r->nodes;
-    for (i = 0; i < r->count; i++, n++) {
-        if (!(n->flags & 1)) {
-            f32 len;
-            len = mathutil_vec_distance_sq(&n->pos, &center);
-            if (len < radius2) {
-                f32 s = radius * lbl_8006D0E8(len);
-                psvec_sub_scale_add(&n->pos, &center, s, &delta, &n->pos);
-            }
-        }
-    }
-}
-
-
-
-static inline void sim_upload(SimRope *r, u8 *vertices) {
-    u32 pass;
-    s32 j;
-    SimNode *n;
-    n = r->nodes;
-    for (pass = 0; pass < r->count; pass++, n++) {
-        for (j = 0; j < n->count; j++)
-            fn_8006E250(&n->pos, vertices + n->links[j] * 0x40);
-    }
-}
-
-static inline void sim_reset_args(SimRope *r, SimNode *node, u32 index) {
-    for (; index < r->count; index++, node++) {
-        lbl_8006DBE4();
-        lbl_8006E1B0(&node->local, &node->pos);
-    }
-}
-
-static inline void sim_pin(SimRope *r) {
-    u32 index;
+static inline void sim_pull(Work *r, Vec3 *anchor, Vec3 *diff) {
     u8 *bone;
-    SimNode *n;
-    bone = MODELROOT(r) + BONEID(r) * 0x18c;
-    n = r->nodes;
-    for (index = 0; index < r->count; index++, n++) {
-        lbl_8006DBAC(bone + 0x88);
-        lbl_8006DAEC();
-        if (n->flags & 1) {
-            lbl_8006DBE4();
-            lbl_8006E1B0(&n->local, &n->pos);
-        }
-        lbl_8006DC20();
-    }
-}
-
-static inline void sim_pull(SimRope *r, u8 *unused_bone, SimNode *unused_node, u32 unused_index,
-                            Vec3 *anchor, Vec3 *diff) {
-    u8 *bone;
-    SimNode *n;
+    Node *n;
     u32 i;
     bone = MODELROOT(r) + BONEID(r) * 0x18c;
     n = r->nodes;
@@ -11636,34 +9246,27 @@ static inline void sim_pull(SimRope *r, u8 *unused_bone, SimNode *unused_node, u
     }
 }
 
-void fn_1_123050(SimRope *r) {
+void fn_1_123050(Work *r) {
     Vec3 delta, noise, diff, anchor;
     f32 length;
-    SimLink *link;
-    SimNode *a, *b, *n;
+    Link *link;
+    Node *a, *b, *n;
     u32 i;
     u8 *bone, *vertices;
-    s32 j;
     u32 solve_iterations;
     u32 compress_count, pass, ndiv;
     f32 headx, heady, zero, leftx, rightx, chesty, arm_x, arm_y, outerx, lowx, lowy;
     f64 noise_scale, inherit, damping;
 
     solve_iterations = 4;
-    if (r && r->mesh) {
-    ((intptr_t)fn_80077B14(r->mesh));
+    if (r && r->obj) {
+    fn_80077B14(r->obj);
     if (r->flags & 2) {
         r->flags &= ~2;
-        lbl_8006DBAC(BONE(r, BONEID(r)));
-        lbl_8006DAEC();
-        i = 0;
-        n = r->nodes;
-        sim_reset_args(r, n, i);
-        lbl_8006DC20();
+        rope_reset_nodes(r);
     }
-    ndiv = (r->model->kind == 2) ? 8 : 12;
-    n = r->nodes;
-    for (i = 0; i < r->count; i++, n++) {
+    ndiv = (r->owner->kind == 2) ? 8 : 12;
+    for (i = 0, n = r->nodes; i < r->count; i++, n++) {
         if (!(n->flags & 1)) {
             n->prev = n->pos;
             n->pos.x += n->vel.x;
@@ -11673,8 +9276,8 @@ void fn_1_123050(SimRope *r) {
             n->vel.y -= 0.0027222224f;
         }
     }
-    sim_pin(r);
-    solve_iterations = (r->model->kind == 2) ? 2 : 4;
+    rope_pin_fixed_nodes(r);
+    solve_iterations = (r->owner->kind == 2) ? 2 : 4;
     zero = 0.0f;
     heady = 0.082f;
     headx = 0.047f;
@@ -11684,14 +9287,10 @@ void fn_1_123050(SimRope *r) {
     compress_count = (ndiv - 1) * 4;
     for (pass = 0; pass < solve_iterations; pass++) {
         link = r->links;
-        for (i = 0; i < r->link_count; i++, link++) {
+        for (i = 0; i < r->linkCount; i++, link++) {
             a = link->a; b = link->b;
             if (a && b) {
-                f32 epsilon;
-                delta.x = a->pos.x - b->pos.x;
-                delta.y = a->pos.y - b->pos.y;
-                delta.z = a->pos.z - b->pos.z;
-                length = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
+                length = fn_1_110478_measure(&a->pos, &b->pos, &delta);
                 if (length - 0.0001f > link->length) {
                     f32 inv = lbl_8006D118(&length);
                     f32 rest = lbl_8006D0B4(link->length);
@@ -11700,8 +9299,8 @@ void fn_1_123050(SimRope *r) {
                     one = 1.0f;
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
-                    mass_a = a->mass;
-                    mass_b = b->mass;
+                    mass_a = a->weight;
+                    mass_b = b->weight;
                     sum = 1.0f / (mass_a + mass_b);
                     ma = mass_a * sum;
                     mb = mass_b * sum;
@@ -11715,8 +9314,8 @@ void fn_1_123050(SimRope *r) {
                     sum = 1.0f;
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
-                    mass_a = a->mass;
-                    mass_b = b->mass;
+                    mass_a = a->weight;
+                    mass_b = b->weight;
                     sum = 1.0f / (mass_a + mass_b);
                     ma = mass_a * sum;
                     mb = mass_b * sum;
@@ -11736,8 +9335,8 @@ void fn_1_123050(SimRope *r) {
                     sum = 1.0f;
                     length = inv * (length - rest);
                     psvec_scale(&delta, length, &delta);
-                    mass_a = a->mass;
-                    mass_b = b->mass;
+                    mass_a = a->weight;
+                    mass_b = b->weight;
                     sum = 1.0f / (mass_a + mass_b);
                     ma = mass_a * sum;
                     mb = mass_b * sum;
@@ -11746,30 +9345,27 @@ void fn_1_123050(SimRope *r) {
                 }
             }
         }
-        sim_sphere(r, 16, headx, heady, zero, 0.010404f, 0.102f);
-        sim_sphere(r, 18, leftx, zero, zero, 0.0036f, 0.06f);
-        sim_sphere(r, 18, rightx, zero, zero, 0.005625f, 0.075f);
-        sim_sphere(r, 19, zero, chesty, zero, 0.005625f, 0.075f);
+        fn_1_10E3B4_sphere(r, 16 * 0x18c + 0x88, headx, heady, zero, 0.010404f, 0.102f);
+        fn_1_10E3B4_sphere(r, 18 * 0x18c + 0x88, leftx, zero, zero, 0.0036f, 0.06f);
+        fn_1_10E3B4_sphere(r, 18 * 0x18c + 0x88, rightx, zero, zero, 0.005625f, 0.075f);
+        fn_1_10E3B4_sphere(r, 19 * 0x18c + 0x88, zero, chesty, zero, 0.005625f, 0.075f);
         arm_y = -0.028f;
         arm_x = 0.265f;
-        sim_sphere(r, 19, arm_x, arm_y, zero, 0.0121f, 0.11f);
-        sim_sphere(r, 23, leftx, zero, zero, 0.0036f, 0.06f);
-        sim_sphere(r, 23, rightx, zero, zero, 0.005625f, 0.075f);
-        sim_sphere(r, 24, zero, chesty, zero, 0.005625f, 0.075f);
-        sim_sphere(r, 24, arm_x, arm_y, zero, 0.0121f, 0.11f);
+        fn_1_10E3B4_sphere(r, 19 * 0x18c + 0x88, arm_x, arm_y, zero, 0.0121f, 0.11f);
+        fn_1_10E3B4_sphere(r, 23 * 0x18c + 0x88, leftx, zero, zero, 0.0036f, 0.06f);
+        fn_1_10E3B4_sphere(r, 23 * 0x18c + 0x88, rightx, zero, zero, 0.005625f, 0.075f);
+        fn_1_10E3B4_sphere(r, 24 * 0x18c + 0x88, zero, chesty, zero, 0.005625f, 0.075f);
+        fn_1_10E3B4_sphere(r, 24 * 0x18c + 0x88, arm_x, arm_y, zero, 0.0121f, 0.11f);
         outerx = 0.08f;
-        sim_sphere(r, 18, outerx, zero, zero, 0.0064f, 0.08f);
+        fn_1_10E3B4_sphere(r, 18 * 0x18c + 0x88, outerx, zero, zero, 0.0064f, 0.08f);
         lowy = -0.025f;
         lowx = 0.138f;
-        sim_sphere(r, 19, lowx, lowy, zero, 0.011024999f, 0.105f);
-        sim_sphere(r, 23, outerx, zero, zero, 0.0064f, 0.08f);
-        sim_sphere(r, 24, lowx, lowy, zero, 0.011024999f, 0.105f);
+        fn_1_10E3B4_sphere(r, 19 * 0x18c + 0x88, lowx, lowy, zero, 0.011024999f, 0.105f);
+        fn_1_10E3B4_sphere(r, 23 * 0x18c + 0x88, outerx, zero, zero, 0.0064f, 0.08f);
+        fn_1_10E3B4_sphere(r, 24 * 0x18c + 0x88, lowx, lowy, zero, 0.011024999f, 0.105f);
     }
     if (r->timer < 35) {
-        bone = MODELROOT(r) + BONEID(r) * 0x18c;
-        n = r->nodes;
-        i = 0;
-        sim_pull(r, bone, n, i, &anchor, &diff);
+        sim_pull(r, &anchor, &diff);
     }
     r->timer--;
     if (r->timer < 0) {
@@ -11777,8 +9373,7 @@ void fn_1_123050(SimRope *r) {
         random = rand15();
         r->timer = random % 20 + 40;
     }
-    n = r->nodes;
-    for (i = 0; i < r->count; i++, n++) {
+    for (i = 0, n = r->nodes; i < r->count; i++, n++) {
         fn_1_1286F4((void *)&noise);
         n->vel.x *= 0.59;
         n->vel.y *= 0.59;
@@ -11791,9 +9386,9 @@ void fn_1_123050(SimRope *r) {
         n->vel.z += 0.5 * noise.z;
     }
     fn_1_108128((void *)r, ndiv);
-    vertices = (u8 *)fn_80077B14(r->mesh);
+    vertices = (u8 *)fn_80077B14(r->obj);
     lbl_8006DBAC(BONE(r, BONEID(r)));
-    sim_upload(r, vertices);
+    rope_skin(r, vertices);
     }
 }
 
@@ -11805,7 +9400,6 @@ void fn_1_123050(SimRope *r) {
 #undef MODELROOT
 #undef BONEID
 
-/* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -11952,59 +9546,34 @@ void fn_1_1244F0(Obj1244F0 *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
 
-void fn_1_124AD4(Work_124AD4 *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 k;
- u32 fi;
- u32 i1;
- Node *n3;
- Node *a;
- u32 ki;
- u32 fj;
- u32 i3;
- Link *l;
- Node *kn;
- Node *vn;
- Node *fn;
+void fn_1_124AD4(Work *arg0) {
  u32 li;
  u32 vi;
- u16 *lp;
- Node *b;
+ f32 len;
+ Link *l;
+ Vec3 delta;
+ Node *vn;
+ u32 k;
+ Node *a;
  Node *n2;
  u32 i2;
- Vec3 deltav;
+ u8 *fmodel;
+ Node *b;
  Vec3 random;
- Vec3 diff;
- Vec3 center;
- Vec3 *dp = &deltav;
-#define delta (*dp)
- f32 len;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -12015,63 +9584,16 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
  n2->pos.y-=0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
- f32 scale,centerX,centerY,centerZ;
- centerZ=0.0f; centerY=-0.016f; centerX=0.049f;
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, dist2;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- dist2 = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- len=dist2;
- if(dist2-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- /* Read the original position before updating the correction vector. */
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
- }
- vec_set_xyz(&center,centerX,centerY,centerZ);
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+532)));
- lbl_8006E1B0((void *)&center,(void *)&center);
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
- if(!(kn->flags&1)) {
- f32 r;
- r = mathutil_vec_distance_sq(&kn->pos, &center);
- if(r<0.006561f) {
- scale=0.081f*lbl_8006D0E8(r);
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
- }
- }
- }
+ fn_1_10E3B4_sphere(arg0, 532, 0.049f, -0.016f, 0.0f, 0.006561f, 0.081f);
  }
  for(vi=0,vn=arg0->nodes;vi<arg0->count;vi++,vn++) {
  fn_1_1286F4((void *)((Sig_fn_1_1286F4_Vec3f *)&random));
@@ -12083,11 +9605,7 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -12098,9 +9616,7 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef delta
 
-/* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -12236,59 +9752,34 @@ void fn_1_1250D0(fn_1_10D2F0_Obj *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
 
-void fn_1_1256EC(Work_1256EC *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 k;
- u32 fi;
- u32 i1;
- Node *n3;
- Node *a;
- u32 ki;
- u32 fj;
- u32 i3;
- Link *l;
- Node *kn;
- Node *vn;
- Node *fn;
+void fn_1_1256EC(Work *arg0) {
  u32 li;
  u32 vi;
- u16 *lp;
- Node *b;
+ f32 len;
+ Link *l;
+ Vec3 delta;
+ Node *vn;
+ u32 k;
+ Node *a;
  Node *n2;
  u32 i2;
- Vec3 deltav;
+ u8 *fmodel;
+ Node *b;
  Vec3 random;
- Vec3 diff;
- Vec3 center;
- Vec3 *dp = &deltav;
-#define delta (*dp)
- f32 len;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -12299,63 +9790,16 @@ void fn_1_1256EC(Work_1256EC *arg0) {
  n2->pos.y-=0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
- f32 scale,centerX,centerY,centerZ;
- centerZ=0.0f; centerY=-0.008f; centerX=0.038f;
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, dist2;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- dist2 = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
- len=dist2;
- if(dist2-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- /* Read the original position before updating the correction vector. */
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
- }
- vec_set_xyz(&center,centerX,centerY,centerZ);
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+532)));
- lbl_8006E1B0((void *)&center,(void *)&center);
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) {
- if(!(kn->flags&1)) {
- f32 r;
- r = mathutil_vec_distance_sq(&kn->pos, &center);
- if(r<0.0047609997f) {
- scale=0.069f*lbl_8006D0E8(r);
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos);
- }
- }
- }
+ fn_1_10E3B4_sphere(arg0, 532, 0.038f, -0.008f, 0.0f, 0.0047609997f, 0.069f);
  }
  for(vi=0,vn=arg0->nodes;vi<arg0->count;vi++,vn++) {
  fn_1_1286F4((void *)((Sig_fn_1_1286F4_Vec3f *)&random));
@@ -12367,11 +9811,7 @@ void fn_1_1256EC(Work_1256EC *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -12382,7 +9822,6 @@ void fn_1_1256EC(Work_1256EC *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef delta
 
 void fn_1_125CE8(fn_1_125CE8_AccessoryData *data) {
     u32 i;
@@ -12440,53 +9879,35 @@ void fn_1_125CE8(fn_1_125CE8_AccessoryData *data) {
     }
 }
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_125DF0(Work_125DF0 *arg0) {
- u8 *fmodel;
- Node *n1;
- u32 i1;
- Node *fn;
- u32 fj;
- u8 *model5;
- u32 fi;
- Node *n5;
- u32 vi;
- Node *vn;
- Node *n2;
- u16 *lp;
- u32 i5;
- u32 i2;
+void fn_1_125DF0(Work *arg0) {
  u32 i6;
+ u32 vi;
+ u32 i5;
+ Node *vn;
+ Node *n5;
+ u32 i2;
+ u8 *model5;
  Node *n6;
- u8 *model6;
+ Node *n2;
  Vec3 random;
+ u8 *model6;
  Vec3 target2;
- Vec3 diff;
+ Vec3 dif;
+ u8 *fmodel;
  Vec3 target;
- Vec3 *qp = &diff;
-#define dif (*qp)
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  fn_1_1286F4((void *)((Sig_fn_1_1286F4_Vec3f *)&random));
@@ -12520,10 +9941,7 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z);
+ d = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(d>0.0004f) {
  d=lbl_8006D0B4(0.0004f/d);
  n5->pos.x=target.x+dif.x*d;
@@ -12539,11 +9957,7 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -12553,9 +9967,7 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
 
-/* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -12704,65 +10116,42 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-void fn_1_126774(Work_126774 *arg0) {
- u8 *fmodel;
- Node *n1;
- u8 *model3;
- u32 fi;
- u32 i1;
- Link *l;
- u8 *model5;
- Node *n3;
- Node *a;
- u32 fj;
- u32 i3;
- Node *fn;
- u16 *lp;
- u32 i5;
- Node *n5;
+void fn_1_126774(Work *arg0) {
  u32 li;
- u32 vi;
- Node *vn;
- u32 i2;
- Node *n2;
- u32 i6;
- Node *n6;
- u8 *model6;
- Vec3 deltav;
- Vec3 random;
- Vec3 target2;
- Vec3 diff;
- Vec3 target;
+ Vec3 delta;
  u32 k2;
- Node *b;
- Vec3 *dp = &deltav;
- Vec3 *qp = &diff;
-#define dif (*qp)
-#define delta (*dp)
+ u32 vi;
+ u32 i2;
+ Vec3 random;
+ Link *l;
+ u32 i5;
+ Vec3 target2;
+ u32 i6;
+ Node *n5;
+ Node *n2;
+ u8 *fmodel;
+ Vec3 dif;
+ Node *a;
+ Node *n6;
  f32 len;
+ u8 *model5;
+ u8 *model6;
+ Node *b;
+ Vec3 target;
+ Node *vn;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -12777,44 +10166,14 @@ void fn_1_126774(Work_126774 *arg0) {
  n2->vel.z+=random.z;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k2=0;k2<2;k2++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, d;
- delta.x = a->pos.x-b->pos.x;
- delta.y = a->pos.y-b->pos.y;
- delta.z = a->pos.z-b->pos.z;
- d = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z); len=d;
- if(len-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
- }
+ f32 x, d;
+ len = fn_1_110478_measure(&a->pos, &b->pos, &delta);
+ if(len-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
  }
@@ -12838,10 +10197,7 @@ void fn_1_126774(Work_126774 *arg0) {
  f32 d;
  lbl_8006DBAC((void *)((Vec3 *)(model5+136)));
  lbl_8006E1B0((void *)&n5->local,(void *)&target);
- dif.x = n5->pos.x-target.x;
- dif.y = n5->pos.y-target.y;
- dif.z = n5->pos.z-target.z;
- d = mathutil_sum_of_sq_3(dif.x, dif.y, dif.z);
+ d = fn_1_110478_measure(&n5->pos, &target, &dif);
  if(d>0.0004f) {
  d=lbl_8006D0B4(0.0004f/d);
  n5->pos.x=target.x+dif.x*d;
@@ -12857,11 +10213,7 @@ void fn_1_126774(Work_126774 *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -12871,11 +10223,8 @@ void fn_1_126774(Work_126774 *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef dif
-#undef delta
 #undef SS
 
-/* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -12889,189 +10238,151 @@ void fn_1_126774(Work_126774 *arg0) {
 
 /* rel/main_rel/accessory.h: inlined above */
 
-void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
- u32 h[1];
- u32 i,k,j,edgeCount,offset;
- Group *p;
- u32 width;
- Group *q,*row;
- u32 n;
- u32 j2;
- if (!obj) return;
- if (obj->config->kind==27) width=13;
- else if (obj->config->kind==4) width=15;
- else if (obj->config->kind==22) width=11;
- fn_1_10846C((void *)obj);
- for (i=0,p=obj->groups;i<obj->groupCount;i++,p++) {
-  if (p->flags&1) { p->flags=0; p->weight=-1.0f; }
-  else { p->flags=1; p->weight=0.0f; }
- }
- {
- u32 firstOff[1], firstI[1];
- Group *firstRow[1];
- firstOff[0]=0;
- for(firstI[0]=0,firstRow[0]=obj->groups,firstOff[0]=firstI[0];firstI[0]<obj->groupCount;firstOff[0]+=0x44,firstI[0]++,firstRow[0]++) {
-  row=firstRow[0];
-  for(j=firstI[0]+1,q=(Group *)((u8 *)obj->groups+firstOff[0]+0x44);j<obj->groupCount;j++,q++)
-   if(row->flags==0 && q->flags!=0) fn_1_128884((void *)row,(void *)q,0x44);
- }
- }
- {
- u32 secondOff[1], secondI[1];
- Group *secondRow[1];
- u32 secondJ[1];
- secondOff[0]=0;
- for(secondI[0]=0,secondRow[0]=obj->groups,secondOff[0]=secondI[0];secondI[0]<obj->groupCount;secondOff[0]+=0x44,secondI[0]++,secondRow[0]++) {
-  for(secondJ[0]=secondI[0]+1,p=(Group *)((u8 *)obj->groups+secondOff[0]+0x44);secondJ[0]<obj->groupCount;secondJ[0]++,p++)
-   if(secondRow[0]->flags==p->flags && secondRow[0]->p10.x<p->p10.x) fn_1_128884((void *)secondRow[0],(void *)p,0x44);
- }
- }
- {
- u32 kk[1];
- Group *bb[1];
- for(kk[0]=0,bb[0]=obj->groups;kk[0]<obj->groupCount/width;kk[0]++,bb[0]+=width) {
-  for(i=0,p=bb[0];i<width;i++,p++) {
-   Group *zQ;
-   for(j2=i+1,zQ=p+1;j2<width;j2++,zQ++)
-    if(p->p10.z<zQ->p10.z) fn_1_128884((void *)p,(void *)zQ,0x44);
-  }
- }
- }
- {
-#define nn (&n)
- u32 yzI[1];
- Group *yzRow[1];
- u32 yzJ[1];
- for(yzI[0]=0,yzRow[0]=obj->groups;yzI[0]<width;yzI[0]++,yzRow[0]++) {
-  for(yzJ[0]=yzI[0]+1,p=yzRow[0]+1;yzJ[0]<width;yzJ[0]++,p++) {
-   if(yzRow[0]->p10.z>0.0f && p->p10.z>0.0f && yzRow[0]->p10.y>p->p10.y)
-    fn_1_128884((void *)yzRow[0],(void *)p,0x44);
-   else if(yzRow[0]->p10.z<=0.0f && p->p10.z<=0.0f && yzRow[0]->p10.y<p->p10.y)
-    fn_1_128884((void *)yzRow[0],(void *)p,0x44);
-  }
- }
+void fn_1_126DE8(Work *obj) {
+    Node *r;
+    u32 k;
+    u32 edge;
+    u32 i;
+    u32 j;
+    u32 width;
+    Node *p;
+    u32 n;
+    Node *q;
+    Node *row;
 
- for(i=0,yzRow[0]=obj->groups;i<obj->groupCount;i++,yzRow[0]++)
-  if(yzRow[0]->flags!=0 && yzRow[0][1].flags==0) break;
- yzRow[0]++;
- nn[0]=(obj->groupCount-(yzRow[0]-obj->groups))/width;
- for(k=0;k<nn[0];k++,yzRow[0]+=width) {
-  for(i=0;i<width;i++) yzRow[0][i].weight=-(f32)(k+1)/(nn[0]+1);
-  for(h[0]=0,p=yzRow[0];h[0]<width;h[0]++,p++) {
-   for(j=h[0]+1,q=p+1;j<width;j++,q++) {
-    if(p->p10.z>0.0f && q->p10.z>0.0f && p->p10.y>q->p10.y)
-     fn_1_128884((void *)p,(void *)q,0x44);
-    else if(p->p10.z<=0.0f && q->p10.z<=0.0f && p->p10.y<q->p10.y)
-     fn_1_128884((void *)p,(void *)q,0x44);
-   }
-  }
- }
- nn[0]=obj->groupCount/width;
- obj->unk_1C=nn[0]*(width-1)+(nn[0]-1)*width;
- obj->unk_28=(void *)fn_1_4630(__OSCurrHeap,obj->unk_1C*12,"accessory.c",0x2f44);
- edgeCount=0;
- for(i=0,p=obj->groups;i<obj->groupCount-1;i++,p++) {
-  if((i+1)%width) {
-   ((Edge *)obj->unk_28)[edgeCount].a=p;
-   ((Edge *)obj->unk_28)[edgeCount].b=p+1;
-   ((Edge *)obj->unk_28)[edgeCount].distance=fn_1_1289BC((void *)((Point1024C4 *)p),(void *)((Point1024C4 *)(p+1)));
-   edgeCount++;
-  }
- }
- edgeCount*=12;
- for(i=0,p=obj->groups;i<obj->groupCount-width;i++,p++) {
-  ((Edge *)((u8 *)obj->unk_28+edgeCount))->a=p;
-  ((Edge *)((u8 *)obj->unk_28+edgeCount))->b=p+width;
-  ((Edge *)((u8 *)obj->unk_28+edgeCount))->distance=fn_1_1289BC((void *)((Point1024C4 *)p),(void *)((Point1024C4 *)(p+width)));
-  edgeCount+=12;
- }
- }
+    if (obj == NULL) {
+        return;
+    }
+    if (obj->owner->unk_88 == 27) {
+        width = 13;
+    } else if (obj->owner->unk_88 == 4) {
+        width = 15;
+    } else if (obj->owner->unk_88 == 22) {
+        width = 11;
+    }
+    fn_1_10846C((void *)obj);
+
+    for (i = 0, row = obj->nodes; i < obj->count; i++, row++) {
+        if (row->flags & 1) {
+            row->flags = 0;
+            row->weight = -1.0f;
+        } else {
+            row->flags = 1;
+            row->weight = 0.0f;
+        }
+    }
+
+    for (i = 0, row = obj->nodes; i < obj->count; i++, row++) {
+        for (j = i + 1, q = &obj->nodes[i] + 1; j < obj->count; j++, q++) {
+            if (row->flags == 0 && q->flags != 0) {
+                fn_1_128884(row, q, sizeof(Node));
+            }
+        }
+    }
+
+    for (i = 0, row = obj->nodes; i < obj->count; i++, row++) {
+        for (j = i + 1, q = &obj->nodes[i] + 1; j < obj->count; j++, q++) {
+            if (row->flags == q->flags && row->pos.x < q->pos.x) {
+                fn_1_128884(row, q, sizeof(Node));
+            }
+        }
+    }
+
+    for (i = 0, row = obj->nodes; i < obj->count / width; i++, row += width) {
+        for (j = 0, q = row; j < width; j++, q++) {
+            for (k = j + 1, p = q + 1; k < width; k++, p++) {
+                if (q->pos.z < p->pos.z) {
+                    fn_1_128884(q, p, sizeof(Node));
+                }
+            }
+        }
+    }
+
+    for (i = 0, row = obj->nodes; i < width; i++, row++) {
+        for (j = i + 1, q = row + 1; j < width; j++, q++) {
+            if (row->pos.z > 0.0f && q->pos.z > 0.0f && row->pos.y > q->pos.y) {
+                fn_1_128884(row, q, sizeof(Node));
+            } else if (row->pos.z <= 0.0f && q->pos.z <= 0.0f && row->pos.y < q->pos.y) {
+                fn_1_128884(row, q, sizeof(Node));
+            }
+        }
+    }
+
+    for (i = 0, p = obj->nodes; i < obj->count; i++, p++) {
+        if (p->flags != 0 && p[1].flags == 0) {
+            break;
+        }
+    }
+    p++;
+    n = (obj->count - (p - obj->nodes)) / width;
+    for (i = 0; i < n; i++, p += width) {
+        for (k = 0; k < width; k++) {
+            p[k].weight = -(f32)(i + 1) / (n + 1);
+        }
+        for (j = 0, q = p; j < width; j++, q++) {
+            for (k = j + 1, r = q + 1; k < width; k++, r++) {
+                if (q->pos.z > 0.0f && r->pos.z > 0.0f && q->pos.y > r->pos.y) {
+                    fn_1_128884(q, r, sizeof(Node));
+                } else if (q->pos.z <= 0.0f && r->pos.z <= 0.0f && q->pos.y < r->pos.y) {
+                    fn_1_128884(q, r, sizeof(Node));
+                }
+            }
+        }
+    }
+
+    k = obj->count / width;
+    obj->linkCount = k * (width - 1) + (k - 1) * width;
+    obj->links = fn_1_4630(__OSCurrHeap, obj->linkCount * sizeof(Link), "accessory.c", 0x2F44);
+
+    edge = 0;
+    for (i = 0, row = obj->nodes; i < obj->count - 1; i++, row++) {
+        if ((i + 1) % width != 0) {
+            obj->links[edge].a = row;
+            obj->links[edge].b = row + 1;
+            obj->links[edge].length = fn_1_1289BC((void *)row, (void *)(row + 1));
+            edge++;
+        }
+    }
+    for (i = 0, q = obj->nodes; i < obj->count - width; i++, q++) {
+        obj->links[edge].a = q;
+        obj->links[edge].b = q + width;
+        obj->links[edge].length = fn_1_1289BC((void *)q, (void *)(q + width));
+        edge++;
+    }
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-#undef nn
 
-/* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_CAR_TEST_H
 
-
-
-
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-#define SPHERE(CX, CY, CZ, RADIUS, STRENGTH) { \
- Vec3 diff; \
- Vec3 center; \
- f32 scale; \
- f32 cx,cy,cz; \
- cz=CZ; cy=CY; cx=CX; \
- vec_set_xyz(&center,cx,cy,cz); \
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+532))); \
- lbl_8006E1B0((void *)&center,(void *)&center); \
- for(ki=0,kn=arg0->nodes;ki<arg0->count;ki++,kn++) { \
- if(!(kn->flags&1)) { \
- f32 x,z,y,r; \
- x=kn->pos.x; y=kn->pos.y; z=kn->pos.z; \
- x-=center.x; y-=center.y; z-=center.z; \
- r=mathutil_sum_of_sq_3(x, y, z); \
- if(r<RADIUS) { \
- scale=STRENGTH*lbl_8006D0E8(r); \
- psvec_sub_scale_add(&kn->pos,&center,scale,&diff,&kn->pos); \
- } \
- } \
- } \
-}
-
-
-static inline void fn_1_12744C_loop0(Work_12744C *arg0) {
- u32 i1;
- Node *n1;
- for(i1=0,n1=arg0->nodes;i1<arg0->count;i1++,n1++) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n1->local,(void *)&n1->pos);
- }
-}
-
-void fn_1_12744C(Work_12744C *arg0) {
- u8 *fmodel;
- u32 i3;
- u32 k;
- Link *l;
- Node *kn;
- Node *fn;
- Node *n3;
- Node *a;
- u32 fj;
- u8 *model3;
- u32 ki;
- Node *vn;
- u32 fi;
+void fn_1_12744C(Work *arg0) {
  u32 li;
- u32 vi;
- u16 *lp;
- Node *b;
- Node *n2;
- u32 i2;
- Vec3 deltav;
- Vec3 random;
- Vec3 *dp = &deltav;
-#define delta (*dp)
+ Link *l;
+ u32 k;
  f32 len;
+ u32 vi;
+ Node *n2;
+ Node *vn;
+ Node *a;
+ u32 i2;
+ u8 *fmodel;
+ Node *b;
+ Vec3 delta;
+ Vec3 random;
  if(arg0 && arg0->obj) {
- ((intptr_t)fn_80077B14((void *)arg0->obj));
+ fn_80077B14((void *)arg0->obj);
  if(arg0->flags & 2) {
  arg0->flags &= ~2;
- lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- lbl_8006DAEC();
- fn_1_12744C_loop0(arg0);
- lbl_8006DC20();
+ rope_reset_nodes(arg0);
  }
  for(i2=0,n2=arg0->nodes;i2<arg0->count;i2++,n2++) {
  if(!(n2->flags&1)) {
@@ -13082,57 +10393,30 @@ void fn_1_12744C(Work_12744C *arg0) {
  n2->pos.y-=0.0013611111376020642;
  n2->vel.y-=0.0027222224f;
  }
- }
- model3=arg0->owner->model->base+INDEX(arg0->index)*396;
- for(i3=0,n3=arg0->nodes;i3<arg0->count;i3++,n3++) {
- lbl_8006DBAC((void *)((Vec3 *)(model3+136)));
- lbl_8006DAEC();
- if(n3->flags&1) {
- lbl_8006DBE4();
- lbl_8006E1B0((void *)&n3->local,(void *)&n3->pos);
- }
- lbl_8006DC20();
- }
+ }rope_pin_fixed_nodes(arg0);
  for(k=0;k<4;k++) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 x, inv, s, wa, wb, r, fa, cz, cy, cx, fb, dist2;
+ f32 x, dist2;
  delta.x = a->pos.x-b->pos.x;
  delta.y = a->pos.y-b->pos.y;
  delta.z = a->pos.z-b->pos.z;
  dist2 = mathutil_sum_of_sq_3(delta.x, delta.y, delta.z);
  len=dist2;
- if(dist2-0.0001f>l->length) {
- inv=lbl_8006D118(len,&len);
- r=lbl_8006D0B4(l->length);
- s=inv*(len-r);
- len=s;
- cx=delta.x*s; cy=delta.y*s; cz=delta.z*s;
- wa=a->weight; wb=b->weight;
- x=a->pos.x;
- delta.x=cx; delta.y=cy; delta.z=cz;
- r=1.0f/(wa+wb);
- fa=wa*r; fb=wb*r;
- a->pos.x=x-cx*fa;
- a->pos.y-=cy*fa;
- a->pos.z-=cz*fa;
- b->pos.x+=cx*fb;
- b->pos.y+=cy*fb;
- b->pos.z+=cz*fb;
+ if(dist2-0.0001f>l->length) fn_1_110478_constrain(a, b, l, &len, &delta);
  }
  }
- }
- if(arg0->owner->kind==0x1b) {
- SPHERE(0.057f,-0.021f,0.0f,0.010000001f,0.1f)
- SPHERE(0.127f,-0.021f,0.0f,0.010000001f,0.1f)
- } else if(arg0->owner->kind==4) {
- SPHERE(0.057f,-0.02f,0.0f,0.021904001f,0.148f)
- SPHERE(0.127f,-0.02f,0.0f,0.021024998f,0.145f)
- } else if(arg0->owner->kind==0x16) {
- SPHERE(0.057f,-0.008f,0.0f,0.0072250003f,0.085f)
- SPHERE(0.127f,-0.008f,0.0f,0.0057759997f,0.076f)
- SPHERE(2.225f,0.0f,0.0f,4.5967364f,2.144f)
+ if(arg0->owner->unk_88==0x1b) {
+ fn_1_10E3B4_sphere(arg0, 532, 0.057f,-0.021f,0.0f,0.010000001f,0.1f);
+ fn_1_10E3B4_sphere(arg0, 532, 0.127f,-0.021f,0.0f,0.010000001f,0.1f);
+ } else if(arg0->owner->unk_88==4) {
+ fn_1_10E3B4_sphere(arg0, 532, 0.057f,-0.02f,0.0f,0.021904001f,0.148f);
+ fn_1_10E3B4_sphere(arg0, 532, 0.127f,-0.02f,0.0f,0.021024998f,0.145f);
+ } else if(arg0->owner->unk_88==0x16) {
+ fn_1_10E3B4_sphere(arg0, 532, 0.057f,-0.008f,0.0f,0.0072250003f,0.085f);
+ fn_1_10E3B4_sphere(arg0, 532, 0.127f,-0.008f,0.0f,0.0057759997f,0.076f);
+ fn_1_10E3B4_sphere(arg0, 532, 2.225f,0.0f,0.0f,4.5967364f,2.144f);
  }
  }
  for(vi=0,vn=arg0->nodes;vi<arg0->count;vi++,vn++) {
@@ -13145,11 +10429,7 @@ void fn_1_12744C(Work_12744C *arg0) {
  }
  fmodel=(u8 *)fn_80077B14((void *)arg0->obj);
  lbl_8006DBAC((void *)((Vec3 *)(arg0->owner->model->base+INDEX(arg0->index)*396+136)));
- for(fi=0,fn=arg0->nodes;fi<arg0->count;fi++,fn++) {
- for(fj=0,lp=(u16 *)fn;(s32)fj<fn->count;lp++,fj++) {
- fn_8006E250((void *)((Vec3 *)&fn->pos),(void *)((Vec3 *)(fmodel+(lp[2]<<6))));
- }
- }
+ rope_skin(arg0, fmodel);
  }
 }
 
@@ -13160,10 +10440,7 @@ void fn_1_12744C(Work_12744C *arg0) {
 #undef GAME_VEC3_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
-#undef SPHERE
-#undef delta
 
-/* VIEWS */
 void fn_1_127FB8(Fn127FB8Object *obj) {
     f32 value;
     u32 i;
@@ -13361,7 +10638,6 @@ void fn_1_1286F4(Vec3 *out) {
     *out = lbl_1_bss_88B40;
 }
 
-/* VIEWS */
 void fn_1_128884(void *arg0, void *arg1, int type) {
     u8 tmp1[0x44];
     u8 tmp2[0x0c];

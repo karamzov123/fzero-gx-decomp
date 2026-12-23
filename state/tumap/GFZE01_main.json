@@ -5823,21 +5823,47 @@
       "lib": "dolphin"
     },
     {
-      "file": "UDP_Stubs.c",
+      "file": "target_options.c",
       "text": [
         "8008D7B0",
-        "8008DDD0"
+        "8008D7CC"
       ],
       "functions": [
         "GetUseSerialIO",
-        "SetUseSerialIO",
+        "SetUseSerialIO"
+      ],
+      "how": {
+        "sdk-order": 2
+      },
+      "lib": "trk_minnow_dolphin"
+    },
+    {
+      "file": "mslsupp.c",
+      "text": [
+        "8008D7CC",
+        "8008DD88"
+      ],
+      "functions": [
         "__position_file",
         "__close_file",
         "__open_file",
         "__write_file",
         "__read_file",
         "__TRK_write_console",
-        "__read_console",
+        "__read_console"
+      ],
+      "how": {
+        "sdk-order": 7
+      },
+      "lib": "trk_minnow_dolphin"
+    },
+    {
+      "file": "UDP_Stubs.c",
+      "text": [
+        "8008DD88",
+        "8008DDD0"
+      ],
+      "functions": [
         "udp_cc_post_stop",
         "udp_cc_pre_continue",
         "udp_cc_peek",
@@ -5849,7 +5875,7 @@
         "udp_cc_initialize"
       ],
       "how": {
-        "sdk-order": 18
+        "sdk-order": 9
       },
       "lib": "trk_minnow_dolphin"
     },

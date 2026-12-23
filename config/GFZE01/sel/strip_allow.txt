@@ -9,9 +9,9 @@ sel_draw_wide_bar            # sel.c, inlined in fn_10_19F70
 sel_draw_narrow_bar          # sel.c, inlined in fn_10_19F70
 sel_draw_panel               # sel_b.c, inlined in fn_10_13ECC
 record_draw_dialog_box      # record.c, the unreferenced erase-dialog function (its literals precede record_draw_yes_no's). Retail has no copy
-sel_stripped_rodata_4       # sel.c, WARNING: compiler-diff device. Layout stub for .rodata 0x4..0x30 ahead of fn_10_D2C. Retail has no copy
+sel_stripped_rodata_4       # sel.c, Lost-code stand-in (docs/LOST_CODE.md). Layout stub for .rodata 0x4..0x30 ahead of fn_10_D2C. Retail has no copy
 record_draw_yes_no                  # record.c, GFZJ01 only: inlined in record_draw (its out-of-line copy is stripped, as record_draw_dialog_box is)
 sel_debug_course_select      # sel_b.c, no GX caller: course select debug text, reconstructed from its strings, row table, colours and sizes. Retail has no copy
-sel_b_stripped_pulse         # sel_b.c, WARNING: compiler-diff device. Lost-code stand-in for 0.07f at .rodata 0x1D4 (docs/LOST_CODE.md). Retail has no copy
-sel_b_stripped_card_report   # sel_b.c, WARNING: compiler-diff device. Lost-code stand-in for the .data 0x5E6C..0x5EBA debug strings. Retail has no copy
-sel_b_stripped_report_sizes  # sel_b.c, WARNING: compiler-diff device. Lost-code stand-in for 0.75f/250.0f at .rodata 0x26C. Retail has no copy
+sel_b_stripped_pulse         # sel_b.c, Lost-code stand-in for 0.07f at .rodata 0x1D4 (docs/LOST_CODE.md). Retail has no copy
+sel_b_stripped_card_report   # sel_b.c, Lost-code stand-in for the .data 0x5E6C..0x5EBA debug strings. Retail has no copy
+sel_b_stripped_report_sizes  # sel_b.c, Lost-code stand-in for 0.75f/250.0f at .rodata 0x26C. Retail has no copy

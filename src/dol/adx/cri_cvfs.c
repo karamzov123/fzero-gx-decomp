@@ -438,9 +438,8 @@ void cvFsEntryErrFunc(CvFsErrorCallback callback, void *object) {
     }
 }
 
-/* REVIEW NOTE: this game does not call cvFsGetFileSize, so the link dropped it, but its messages stay in .rodata
- * and its first references to the work areas give retail's .bss order. The body is from the MK Deception
- * decomp (CC0), which has it at this place in the file. */
+/* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. It keeps the messages in .rodata and
+ * the .bss order. Name and body follow the MK Deception decomp (CC0; provenance: state/sdkimports/stripped.json). */
 int cvFsGetFileSize(const char* filename)
 {
     CvFsInterface* interface;

@@ -414,30 +414,6 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off (about 25 instructions of fn_1_4247C
- * differ without it). What the pragma stands for, measured with GC/1.3.2:
- * - The cursor advances at the top of the loop. MWCC folds `p += constant` into the reads that follow it (here
- *   into one `p += 48`) unless the value of the advance is itself used. With `quat = p += 4; quat2 = p += 0x10;`
- *   and no pragma, only the last three instructions of the loop still differ.
- * - The end of the loop. Retail adds 1 to the padded length in a register of its own and then adds that to p
- *   (addi, add). Inside one expression the code generator keeps `x + 1` as register plus offset and adds the 1
- *   last (add, addi), whatever the grouping in the source. So the original had the sum in a variable of its own
- *   that the optimizer did not forward into `p += ...`; a local with one use is always forwarded, and no form
- *   that stops this without the pragma was found. The 3 and the 1 are also not folded into 4, so they were not
- *   in one expression.
- * - Reader forms were measured too (no second caller exists: nothing else in the file advances a byte cursor, so none
- *   of them can be justified as a shared helper). `p += 4` as a plain statement folds whatever the form; a macro or an
- *   inline taking `u8 **` that returns the advanced cursor (`quat = SKIP(p, 4); quat2 = SKIP(p, 0x10);`) closes the
- *   top of the loop (6 lines left, the same as the plain `quat = p += 4`); a take-and-return-old reader, a call
- *   argument `from_quat(p += 4)`, a cursor kept in a struct (90 lines) and an integer cursor (50 lines) do not. The
- *   three-instruction tail does not change under any reader, macro, cast, `-~length` or type form.
- * - Compiler-log evidence (tools/capture/irolog.py; its GC 2.6 build gives this function's GC/1.3.2 bytes): the
- *   forward is IRO_ExpressionPropagation (`Found expression propagation`), and the code generator's combine
- *   (Operands.c) keeps `x + 1` as register plus offset, so the 1 is added last. The pass skips a definition
- *   whose value is used, a local that is not a register candidate, a second use, or a use in another basic block;
- *   each of those changes other code here. `-opt nopropagation` for the whole file changes fn_1_4270C,
- *   fn_1_42AD0, fn_1_42E74 and fn_1_442D8. */
-#pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
     v->y = 1.0f;
@@ -462,9 +438,9 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
     u8 *p;
     u32 i;
     u32 length;
-    u32 adv;
-    u32 next;
+    u32 size;
     u8 *quat;
+    u8 *quat2;
 
     object->value4 = 1.0f;
     object->count = *(u16 *)data;
@@ -491,13 +467,11 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
     while (i < object->count) {
         *(u16 *)(object->entries + offset + 6) = ((MotJointHeader *)p)->unk_0;
         *(u16 *)(object->entries + offset + 4) = ((MotJointHeader *)p)->unk_2;
-        p += 4;
-        quat = p;
-        p += 0x10;
+        quat = p += 4;
+        quat2 = p += 0x10;
         mathutil_mtxA_from_quat(quat);
         lbl_8006DB74(object->entries + offset + 0x28);
-        quat = p;
-        mathutil_mtxA_from_quat(quat);
+        mathutil_mtxA_from_quat(quat2);
         lbl_8006DB74(object->entries + offset + 0x58);
         *(f32 *)(object->entries + offset + 8) = ((MotJointTail *)p)->unk_10;
         *(f32 *)(object->entries + offset + 0xC) = ((MotJointTail *)p)->unk_14;
@@ -511,15 +485,16 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
         *(u32 *)(object->entries + offset + 0xD0) = 0;
         fn_1_4247C_set((MotVec3 *)(object->entries + offset + 0xB8));
         lbl_8006D784(object->entries + offset + 0x88);
+        /* Record size: 1 for the NUL plus the name padded to 4. */
         length = strlen((char *)p);
-        adv = length + (3 - (length & 3));
-        next = adv + 1;
-        p += next;
+        length += 3 - (length & 3);
+        size = 1;
+        size += length;
+        p += size;
         offset += 0x18C;
         i++;
     }
 }
-#pragma opt_propagation reset
 
 void fn_1_426AC(Fn1426ACObject *object, void *value) {
     u32 offset;

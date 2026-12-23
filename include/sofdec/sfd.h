@@ -31,7 +31,7 @@ typedef struct SfdTimerSummary {
 } SfdTimerSummary;
 
 int SFD_IsSvrWait(void);
-void SFTIM_GetTimeOneFrmVideo(SfdHandle* handle, int* value, int* scale);
+void SFTIM_GetTimeOneFrmVideo(SfdHandle* handle, s32* value, s32* scale);
 void SFTMR_AddTsum(SfdTimerSummary* summary, long long elapsed);
 
 #endif

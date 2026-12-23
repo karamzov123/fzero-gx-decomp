@@ -819,10 +819,6 @@ static inline f32 fn_1_FFE7C_clamp(f32 value, f32 minimum, f32 maximum) {
     return value;
 }
 
-static inline s32 fn_1_FFE7C_less_equal(s32 quota, s32 index) {
-    return quota <= index;
-}
-
 /* squared length of a vector */
 static inline f32 cas_vec_sq_len(const void *v) {
     f32 x = ((const Vec3 *)v)->x;
@@ -865,7 +861,6 @@ void fn_1_FFE7C(void *arg0) {
     /* frame */
     f32 t4;
     u32 t6;
-    /* 13 instruction(s) not lifted: see the ??? markers */
 
     lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
     fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_14);
@@ -898,11 +893,8 @@ void fn_1_FFE7C(void *arg0) {
         v8 = (v6 * v12);
     }
     particle = field->particles;
-    v13 = 20;
-    do {
-        /* Skip spawning when the active-particle quota is exhausted. */
-        if (fn_1_FFE7C_less_equal(v8, v13)) goto active;
-        if (particle->life == 0) {
+    for (v13 = 20; v13 > 0; v13--) {
+        if (v8 > v13 && particle->life == 0) {
             particle->pos.x = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
             particle->pos.y = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
             particle->pos.z = 6.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
@@ -917,7 +909,6 @@ void fn_1_FFE7C(void *arg0) {
             particle->size = particle->base_size;
             particle->life = (s32)(30.0f + 180.0f * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
         }
-    active:
         if (particle->life > 0) {
             v43 = lbl_8006D0B4(cas_vec_sq_len(&particle->vel));
             particle->size = particle->base_size * (1.0f - (1.0f / (1.0f + 2.5f * v43)) * ((f32)(fn_1_584AC() & 0xFFFF) / 32767.0f));
@@ -967,7 +958,7 @@ void fn_1_FFE7C(void *arg0) {
             }
         }
         particle++;
-    } while (--v13 > 0);
+    }
     return;
 }
 
@@ -1010,10 +1001,6 @@ struct fn_1_10069C_Arg0 {
 };
 
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
-static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
-    *dst = src;
-    return src;
-}
 
 /* Eight dummy vertices that flush the previous draw state. */
 #define F65_DUMMY_QUADS()                                                   \
@@ -1025,11 +1012,14 @@ static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
     GXPosition3f32(0.0f, 0.0f, -10.0f);                                     \
     GXTexCoord2f32(0.0f, 0.0f)
 
+#define F65_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
+
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
 
-static inline f32 F65Scale(f32 factor, f32 age) {
-    return 1.0f - (age - 1.0f) * factor;
+/* fades from 1 by `rate` a frame once `age` passes 1, down to `low` */
+static inline f32 F65Fade(f32 age, f32 rate, f32 low) {
+    return F65_CLAMP(1.0f - (age - 1.0f) * rate, low, 1.0f);
 }
 
 void fn_1_10069C(void *obj_raw) {
@@ -1064,8 +1054,7 @@ void fn_1_10069C(void *obj_raw) {
     s32 i;
 
     effect = obj;
-    scale = F65Scale(0.049999997f, arg0->unk_8);
-    scale = scale < 0.8f ? 0.8f : scale > 1.0f ? 1.0f : scale;
+    scale = F65Fade(arg0->unk_8, 0.049999997f, 0.8f);
 
     fn_80073778(arg0->unk_0, 0);
     fn_800728A8(1, 1, 1, 0);
@@ -1131,28 +1120,25 @@ void fn_1_10069C(void *obj_raw) {
                 lbl_8006E0A4(offset);
                 lbl_8006DB74(&mtxD);
 
-                node = arg0->nodes;
-                n = 20;
-                do {
+                for (node = arg0->nodes, n = 20; n > 0; n--, node++) {
                     alpha = node->alpha * scale;
-                    /* goto: shared loop-step exit for every rejected node */
                     if (alpha <= 0.0f) {
-                        goto next; /* Keep the verified branch to next. */
+                        continue;
                     }
                     size = 2.0f * node->size;
                     ratio = 3.8f * arg0->unk_8 + 1.0f;
                     grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
                     lbl_8006DBAC((Vec3 *)&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     lbl_8006E1B0((Fn183D28Vec3 *)node, (Fn183D28Vec3 *)&pos);
                     if (pos.z >= -0.1) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     dist = lbl_8006D0B4(mathutil_sum_of_sq_3(pos.x, pos.y, pos.z));
                     if (dist > 10.0f) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     if (dist > 9.0f) {
                         alpha *= 10.0f - dist;
@@ -1165,10 +1151,10 @@ void fn_1_10069C(void *obj_raw) {
                     dir.z = node->pos.z - node->prev.z;
                     lbl_8006E1B0((Fn183D28Vec3 *)&dir, (Fn183D28Vec3 *)&dir);
                     if (dir.z >= -0.1) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     if (dir.z >= -0.1) {
-                        goto next; /* goto: loop step */
+                        continue;
                     }
                     {
                         f32 left = pos.x - size;
@@ -1218,7 +1204,8 @@ void fn_1_10069C(void *obj_raw) {
                     newColor.b = 25.5f * alpha;
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
-                        fn_800736C0(0, F65AssignColor(&cur, newColor));
+                        cur = newColor;
+                        fn_800736C0(0, cur);
                         GXBegin(0x90, 0, 8);
                         F65_DUMMY_QUADS();
                     }
@@ -1231,9 +1218,7 @@ void fn_1_10069C(void *obj_raw) {
                     GXTexCoord2f32(1.0f, 1.0f);
                     GXPosition3f32(quad[3].x, quad[3].y, quad[3].z);
                     GXTexCoord2f32(0.0f, 1.0f);
-                next:
-                    node++;
-                } while (--n > 0);
+                }
             }
         }
     }
@@ -1359,9 +1344,8 @@ int fn_1_101454(int arg0, CourseObject *arg1) {
         arg1->flags |= 1u << 31;
         break;
     default:
-        goto done; /* The default case skips the zero-argument body. */
+        break;
     }
-done:
     return 1;
 }
 

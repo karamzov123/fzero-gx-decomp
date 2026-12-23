@@ -1,6 +1,7 @@
+/* Built with the sasnd set and -inline auto: retail inlines the four Get helpers at some sites and calls them at
+ * others. */
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
-#pragma use_lmw_stmw on
 
 SndTrack lbl_80192D68[16];
 
