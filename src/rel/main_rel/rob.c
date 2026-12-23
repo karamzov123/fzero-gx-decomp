@@ -25,274 +25,9 @@
 #include "fpscr_floorf.h"
 #include "sofdec/sj.h"
 #include "game/rand.h"
+#include "game/rob.h"
 
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x1c];
-    void *field_1c;
-} CarObject;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0xA];
-    u16 field_A;
-} EventNodeTarget;
-
-typedef struct {
-    u8 pad0[0x12];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    void *field_28;
-    u8 pad2c[0x8];
-    void *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} EventNode;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x2];
-    u16 field_2;
-    u8 pad4[0x20];
-    void *field_24;
-} EventData;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x8];
-    EventData *field_8;
-    void *field_c;
-} EventObject;
-
-/* fn_1_7F3AC */
-typedef struct Fn195158Object Fn195158Object;
-
-/* fn_1_7F3AC */
-struct Fn195158Object {
-    u8 unk_00[0x0C];
-    f32 unk_0C;
-    u8 unk_10[0x1C];
-    f32 unk_2C;
-    u8 unk_30[0x58];
-    u8 unk_88[0x04];
-};
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad_0[0x4];
-    s32 field_4;
-    s32 field_8;
-    s32 field_c;
-    s32 field_10;
-    s32 field_14;
-} Fn1_8F45C_Object;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad_0[0x148];
-    u8 pad_148[0x20];
-    u8 pad_168[0x40];
-    u8 pad_1a8[0x20];
-    u8 pad_1c8[0x20];
-    u8 pad_1e8[0x20];
-    u8 entries[0x14][0x20];
-} Fn1_8F5A4_Object;
-
-/* fn_1_7F3AC */
-typedef struct Fn195158Data Fn195158Data;
-
-/* fn_1_7F3AC */
-struct Fn195158Data {
-    u8 unk_00[0x08];
-    struct Fn195158Object *unk_08;
-};
-
-/* fn_1_7F3AC */
-typedef struct Fn195158Car Fn195158Car;
-
-/* fn_1_7F3AC */
-struct Fn195158Car {
-    u8 unk_00[0xA0];
-    s16 unk_A0;
-    s16 unk_A2;
-    s16 unk_A4;
-    u8 unk_A6[0x02];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    u8 unk_BC[0x94];
-    struct Fn195158Data *unk_150;
-};
-
-/* fn_1_7F3AC */
-typedef struct Fn935E4Slot {
-    u8 pad0[0xa];
-    u16 field_a;
-} Fn935E4Slot;
-
-/* fn_1_7F3AC */
-typedef struct Fn935E4Node {
-    u8 pad0[0xa];
-    u16 field_a;
-    u8 pad_c[6];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    u8 pad27[1];
-    Fn935E4Slot *field_28;
-    u8 pad2c[8];
-    Fn935E4Slot *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Fn935E4Node;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x12];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    void *field_28;
-    u8 pad2c[8];
-    void *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Node;
-
-/* fn_1_7F3AC */
-typedef struct Fn935E4Car {
-    u8 pad0[0x1c];
-    Fn935E4Node *field_1c;
-} Fn935E4Car;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x24];
-    void *field_24;
-    f32 field_28;
-    f32 field_2c;
-} OutData;
-
-/* fn_1_7F3AC */
-typedef struct {
-    u8 pad0[0x1c];
-    Node *field_1c;
-    u8 pad20[0x128];
-    u16 field_148;
-    u8 pad14a[6];
-    OutData *field_150;
-    void *field_154;
-} Owner;
-
-/* fn_1_7F3AC */
-typedef struct Fn1967A8Resource Fn1967A8Resource;
-
-/* fn_1_7F3AC */
-struct Fn1967A8Resource {
-    u8 unk_00;
-    u8 unk_01[0x07];
-    u32 unk_08;
-    u8 unk_0C[0x10];
-    u32 unk_1C;
-};
-
-/* fn_1_7F3AC */
-typedef struct Fn196968Object Fn196968Object;
-
-/* fn_1_7F3AC */
-struct Fn196968Object {
-    u8 unk_00[0x28];
-    u32 unk_28;
-    u8 unk_2C[0x144];
-    void *unk_170;
-    void *unk_174;
-};
-
-/* fn_1_7F3AC */
-typedef struct Fn1969E8Owner Fn1969E8Owner;
-
-/* fn_1_7F3AC */
-struct Fn1969E8Owner {
-    u8 unk_00[0x2C];
-    u32 unk_2c;
-    u8 unk_30[0x180];
-    u32 unk_1b0;
-    void *unk_1b4;
-};
-
-/* fn_1_7F3AC */
-typedef struct Fn196BC0Object Fn196BC0Object;
-
-/* fn_1_7F3AC */
-struct Fn196BC0Object {
-    u8 unk_00[0x30];
-    void *value_30;
-    u8 unk_34[0x19C];
-    void *resource_1D0;
-    void *resource_1D4;
-};
-
-/* fn_1_7F3AC */
-typedef struct Fn196A68Object Fn196A68Object;
-
-/* fn_1_7F3AC */
-struct Fn196A68Object {
-    u8 unk_00[0x34];
-    u32 unk_34;
-    u8 unk_38[0x1B8];
-    void *unk_1F0;
-    void *unk_1F4;
-};
-
-/* fn_1_7F3AC */
-typedef struct CarR29 {
-    u8 unk_00[0x14];
-    f32 unk_14;
-} CarR29;
-
-/* fn_1_7F3AC */
-
-/* fn_1_7F3AC */
-
-/* fn_1_7F3AC */
-typedef struct Sig_fn_1_41418_Fn41418Data {
-    u32 count;
-    char *strings;
-} Sig_fn_1_41418_Fn41418Data;
-
-
-
-/* fn_1_7F3AC */
-struct Sig_fn_800713E0_fn_800713E0_Entry {
-    u8 pad_0[0x18];
-    u16 count;
-};
-
-/* fn_1_7F3AC */
-struct Sig_fn_800713E0_fn_800713E0_Arg0 {
-    s32 count;
-    u8 pad_4[0x4];
-    struct Sig_fn_800713E0_fn_800713E0_Entry **entries;
-};
-
-/* fn_1_80294 */
-typedef struct Fn80294Item {
-    u32 unk_0;
-    u32 unk_4;
-} Fn80294Item;
-
-/* fn_1_8CC04 */
-
-/* fn_1_8CC04 */
-
-/* fn_1_8CC04 */
-
-/* fn_1_8D210 */
-
-/* fn_1_8E4A4 */
+/* A model file a character wears or carries besides its own models. */
 typedef struct {
     u16 id;
     u16 index;
@@ -300,808 +35,87 @@ typedef struct {
     char *node;
 } PartEntry;
 
-/* fn_1_8E4A4 */
-struct Unk_1_8E728 {
-    u8 pad_0[0x98];
-    u8 field_98;
-    u8 pad_1[0x3];
-    s32 field_9c;
-    u8 pad_2[0x44];
-    u32 field_e4[5];
-    u32 field_f8[5][4];
-};
+/* The motions the debug viewer plays one after another. */
+typedef struct RobMotionQueue {
+    u8 count;
+    u8 current;
+    u16 motions[10];
+    f32 blend[10];  /* frames over which the next motion blends in */
+    f32 length[10];
+    f32 frame;
+    f32 total;
+} RobMotionQueue;
+CHECK_SIZE(RobMotionQueue, 0x70);
 
-/* fn_1_8E7D0 */
-typedef struct Fn8E7D0Part {
-    u8 pad_0[0x8];
-    void *unk_8;
-    void *unk_C;
-    u8 pad_10[0x10];
-} Fn8E7D0Part;
-
-/* fn_1_8E7D0 */
-typedef struct Fn8E7D0Car {
-    s32 unk_0;
-    s32 unk_4[5];
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u8 pad_2C[0x5C];
-    u32 unk_88;
-    s32 unk_8C;
-    s32 unk_90;
-    u32 unk_94;
-    u8 unk_98;
-    u8 pad_99[0x3];
-    u32 unk_9C;
-    s16 unk_A0;
-    s16 unk_A2;
-    s16 unk_A4;
-    u8 pad_A6[0x2];
-    Vec3 unk_A8;
-    f32 unk_B4;
-    f32 unk_B8;
-    void *unk_BC[5];
-    u32 unk_D0[5];
-    void *unk_E4[5];     /* models, by level of detail group */
-    void *unk_F8[5][4];  /* texture files */
-    Fn8E7D0Part unk_148;
-    Fn8E7D0Part unk_168;
-    Fn8E7D0Part unk_188;
-    Fn8E7D0Part unk_1A8;
-    Fn8E7D0Part unk_1C8;
-    Fn8E7D0Part unk_1E8;
-    Fn8E7D0Part unk_208[20];
-    u8 unk_488[0x30];
-    u32 unk_4B8;
-    u32 unk_4BC;
-    u32 unk_4C0;
-    u8 unk_4C4;
-} Fn8E7D0Car;
-
-
-/* fn_1_8F198 */
-typedef struct {
-    u8 pad_0[0x4];
-    s32 handles[5];
-} Fn1_8F198_Object;
-
-/* RobExec */
-typedef struct Fn8F62CModel {
-    u8 pad_0[0x28];
-    f32 unk_28;
-    f32 unk_2C;
-    u8 pad_30[0x10];
-    u16 unk_40;
-    u16 unk_42;
-    u16 unk_44;
-    u8 pad_46[0x6];
-    f32 unk_4C;
-    f32 unk_50;
-} Fn8F62CModel;
-
-/* RobExec */
-typedef struct Fn8F62CResult {
-    u16 unk_0;
-    u16 unk_2;
-    f32 unk_4;
-    u16 unk_8;
-    u16 unk_A;
-} Fn8F62CResult;
-
-/* RobExec */
-typedef struct Fn8F62CPart {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    Fn8F62CModel *unk_8;
-    void *unk_C;
-    Fn8F62CResult unk_10;
-    s32 unk_1C;
-} Fn8F62CPart;
-
-/* RobExec */
-typedef struct Fn8F62CMotion {
-    u8 pad_0[0x8];
-    void *unk_8;
-} Fn8F62CMotion;
-
-/* RobExec */
-typedef struct Fn8F62CCar {
-    u8 pad_0[0x18];
-    u32 unk_18;
-    Fn8F62CMotion *unk_1C;
-    u8 pad_20[0x6C];
-    s32 unk_8C;
-    s32 unk_90;
-    u8 pad_94[0xC];
-    s16 unk_A0;
-    s16 unk_A2;
-    s16 unk_A4;
-    u8 pad_A6[0x2];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    f32 unk_B4;
-    f32 unk_B8;
-    u8 pad_BC[0x8C];
-    Fn8F62CPart unk_148;
-    Fn8F62CPart unk_168;
-    Fn8F62CPart unk_188;
-    Fn8F62CPart unk_1A8;
-    Fn8F62CPart unk_1C8;
-    Fn8F62CPart unk_1E8;
-    Fn8F62CPart unk_208[20];
-    s8 unk_488;
-    u8 pad_489[0xB];
-    f32 unk_494;
-    u8 pad_498[0x8];
-    s32 unk_4A0;
-    u8 pad_4A4[0x8];
-    s32 unk_4AC;
-    u8 pad_4B0[0x8];
-    u32 unk_4B8;
-    u8 pad_4BC[0x18];
-    Vec3 unk_4D4;
-} Fn8F62CCar;
-
-/* fn_1_8FE74 */
-typedef struct Fn8FE74Sub {
-    u8 pad[0x4C];
-    f32 unk_4C;
-    f32 unk_50;
-} Fn8FE74Sub;
-
-/* fn_1_8FE74 */
-typedef struct Fn8FE74Entry {
-    u16 unk_0;
-    u8 pad2[6];
-    Fn8FE74Sub *unk_8;
-    Sig_fn_1_41418_Fn41418Data *unk_C;
-    u8 pad10[0x10];
-} Fn8FE74Entry;
-
-/* fn_1_8FE74 */
-typedef struct Fn8FE74Obj {
-    u8 pad[0x148];
-    Fn8FE74Entry unk_148;
-    Fn8FE74Entry unk_168;
-    Fn8FE74Entry unk_188;
-    Fn8FE74Entry unk_1A8;
-    Fn8FE74Entry unk_1C8;
-    Fn8FE74Entry unk_1E8;
-    Fn8FE74Entry unk_208[20];
-} Fn8FE74Obj;
-
-
-
-/* fn_1_9012C, fn_1_913FC */
-typedef struct {
-    s32 unk_0;
-} Fn9012CResource;
-
-/* fn_1_9012C, fn_1_913FC */
-typedef struct Fn9012CPart {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    void *unk_8;
-    Fn9012CResource *unk_C;
-    u8 pad_10[0xC];
-    s32 unk_1C;
-} Fn9012CPart;
-
-/* fn_1_9012C */
-typedef struct Fn9012CCar {
-    s32 unk_0;
-    s32 unk_4[5];
-    u8 pad_18[0x4];
-    void *unk_1C;
-    u8 pad_20[0x68];
-    s32 unk_88;
-    s32 unk_8C;
-    u8 pad_90[0x8];
-    u8 unk_98;
-    u8 pad_99[0x3];
-    s32 unk_9C;
-    u8 pad_A0[0x8];
-    Vec3 unk_A8;
-    u8 pad_B4[0x30];
-    void *unk_E4[5];     /* models, by level of detail group */
-    void *unk_F8[5][4];  /* texture files */
-    Fn9012CPart unk_148[6];
-    Fn9012CPart unk_208[20];
-} Fn9012CCar;
-
-/* fn_1_9012C */
 typedef struct Fn9012CCamera {
     u8 pad_0[0x1C];
     f32 unk_1C;
 } Fn9012CCamera;
 
-/* fn_1_9012C */
-
-
-/* fn_1_913FC */
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u16 unk_2[10];
-    u8 pad_16[0x2];
-    f32 unk_18[10];
-    f32 unk_40[10];
-    f32 unk_68;
-    f32 unk_6C;
-} EventList;
-
-/* fn_1_913FC */
-typedef struct {
+/* Which frames of a motion to play (fn_1_4270C, fn_1_42AD0). */
+typedef struct MotionStart {
     u16 unk_0;
-    u16 unk_2;
-    f32 unk_4;
-    u16 unk_8;
-} Fn1913FCMotion;
-
-/* fn_1_92554 */
-typedef struct {
-    u8 pad_0[0x8];
-    u8 *unk_8;
-    u8 pad_C[0x40];
-    f32 unk_4C;
-} Model92554;
-
-/* fn_1_92554 */
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    Model92554 *unk_8;
-    void *unk_C;
-    u8 pad_10[0x10];
-} Slot92554;
-
-/* fn_1_92554 */
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    char *unk_4;
-    u8 *unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    Vec3 unk_18;
-} Part92554;
-
-/* fn_1_92554 */
-
-/* fn_1_92554 */
-
-/* fn_1_92554 */
-typedef struct {
-    u8 pad_0[0x18];
-    u32 unk_18;
-    u8 pad_1C[0x6C];
-    s32 unk_88;
-    s32 unk_8C;
-    u8 pad_90[0x10];
-    s16 unk_A0;
-    s16 unk_A2;
-    s16 unk_A4;
-    u8 pad_A6[0x2];
-    Vec3 unk_A8;
-    f32 unk_B4;
-    f32 unk_B8;
-    Part92554 *unk_BC[5];
-    s32 unk_D0[5];
-    void *unk_E4[5];
-    u8 pad_F8[0x50];
-    Slot92554 unk_148[6];
-    Slot92554 unk_208[20];
-    s8 unk_488;
-    u8 pad_489[0x33];
-    u32 unk_4BC[4];
-} Car92554;
-
-/* fn_1_934CC */
-typedef struct Fn935E4Obj {
-    u8 pad0[8];
-    EventData *field_8;
-    void *field_c;
-} Fn935E4Obj;
-
-/* fn_1_93734 */
-typedef struct {
-    u16 id;
-    u8 pad2[2];
-    u16 *skeleton;
-    EventData *data;
-    void *strs;
-    u8 pad10[0xc];
-    s32 flag;
-} Slot;
-
-/* fn_1_93734 */
-typedef struct {
-    u8 pad0[0x1c];
-    EventNode *node;
-    u8 pad20[0x88 - 0x20];
-    union {
-        s32 driver_id;
-        u32 driver_index;
-    };
-    s32 field_8c;
-    u8 pad90[4];
-    u32 flags;
-    u8 pad98[0x148 - 0x98];
-    Slot slots[26];
-} CarObject_93734;
-
-/* The first six slots are body, hands, face, lip and eye. */
-enum { PART_SLOT_OFFSET = sizeof(CarObject_93734) - 20 * sizeof(Slot) };
-
-CHECK_SIZE(Slot, 0x20);
-CHECK_OFFSET(CarObject_93734, slots[6], PART_SLOT_OFFSET);
-
-
-/* fn_1_950E8 */
-typedef struct Fn1950E8Data Fn1950E8Data;
-
-/* fn_1_950E8 */
-struct Fn1950E8Data {
-    u16 id;
-    u8 unk_02[0x0A];
-    void *resource;
-};
-
-/* fn_1_95120 */
-typedef struct Fn195120Data Fn195120Data;
-
-/* fn_1_95120 */
-typedef struct Fn195120Owner Fn195120Owner;
-
-/* fn_1_95120 */
-struct Fn195120Data {
-    u8 unk_00[0x4C];
-    f32 value_50;
-    f32 value_4C;
-};
-
-/* fn_1_95120 */
-struct Fn195120Owner {
-    u8 unk_00[0x08];
-    struct Fn195120Data *data;
-};
-
-/* fn_1_95158 */
-typedef struct {
-    u8 count;
-    u8 field_1;
-    u16 field_2;
-    u8 pad04[0x3c];
-    f32 field_40;
-    u8 pad44[0x24];
-    f32 field_68;
-    f32 field_6c;
-} EventList_95158;
-
-/* fn_1_95158 */
-typedef struct {
-    u8 count;
-    u8 current;
-    u16 ids[9];
-    f32 field_14[11];
-    f32 field_40[10];
-    f32 value;
-} Config;
-
-/* fn_1_95158 */
-typedef struct Fn1956B8Data Fn1956B8Data;
-
-/* fn_1_95158 */
-struct Fn1956B8Data {
-    u8 unk_00[0x68];
-    f32 value;
-    f32 limit;
-};
-
-/* fn_1_95950 */
-typedef struct Sig_fn_1_426AC_Fn1426ACObject {
-    u16 count;
-    u8 pad2[6];
-    u8 *entries;
-    u8 padC[0x30];
-    void *value;
-} Sig_fn_1_426AC_Fn1426ACObject;
-
-
-
-/* fn_1_95EF0 */
-/* fn_1_9617C */
-typedef struct CarResourceState CarResourceState;
-
-/* fn_1_9617C */
-struct CarResourceState {
-    u8 unk_00[0x08];
-    void *unk_08;
-    void *unk_0C;
-};
-
-/* fn_1_961F0 */
-typedef struct Fn1961F0Owner Fn1961F0Owner;
-
-/* fn_1_961F0 */
-struct Fn1961F0Owner {
-    u8 unk_00[0x0C];
-    void *resource;
-};
-
-/* fn_1_96230 */
-typedef struct Fn196230Obj {
-    u8 unk_00[0x4];
-    s32 ids[5];
-    u8 unk_18[0xE4 - 0x18];
-    void *handles[5];
-    void *files[5][4];
-} Fn196230Obj;
-
-
-/* fn_1_96630 */
-typedef struct Fn196630Object Fn196630Object;
-
-/* fn_1_96630 */
-struct Fn196630Object {
-    u8 unk_00[0x88];
-    void *value_88;
-};
-
-/* fn_1_96630 */
-typedef struct Fn1966A0Object Fn1966A0Object;
-
-/* fn_1_96630 */
-struct Fn1966A0Object {
-    u32 entries[0x39];
-    u32 resource_e4;
-    u8 unk_E8[0x10];
-    u32 resource_f8;
-};
-
-/* fn_1_967A8 */
-typedef struct Fn1967A8Object Fn1967A8Object;
-
-/* fn_1_967A8 */
-struct Fn1967A8Object {
-    u8 unk_00[0x1C];
-    struct Fn1967A8Resource *unk_1C;
-    void *unk_20;
-    u8 unk_24[0x64];
-    u32 unk_88;
-    u8 unk_8C[0xC0];
-    u32 unk_14C;
-    u32 unk_150;
-    void *unk_154;
-};
-
-/* fn_1_968FC */
-typedef struct Fn1968FCChild Fn1968FCChild;
-
-/* fn_1_968FC */
-typedef struct Fn1968FCObject Fn1968FCObject;
-
-/* fn_1_968FC */
-struct Fn1968FCChild {
-    u8 unk_00[0x08];
-    u32 unk_08;
-    u8 unk_0c[0x10];
-    u32 unk_1c;
-};
-
-/* fn_1_968FC */
-struct Fn1968FCObject {
-    u8 unk_00[0x1c];
-    struct Fn1968FCChild *unk_1c;
-    void *unk_20;
-};
-
-/* fn_1_96B14 */
-typedef struct Fn196B14Entry Fn196B14Entry;
-
-/* fn_1_96B14 */
-struct Fn196B14Entry {
-    u8 unk_00[0x210];
-    void *unk_210;
-    void *unk_214;
-};
-
-/* fn_1_96F20 */
-typedef struct CarSub2 {
-    u8 unk_00[0x88];
-    u8 unk_88[1];
-} CarSub2;
-
-/* fn_1_96F20 */
-typedef struct CarSub {
-    u8 unk_00[0x8];
-    CarSub2 *unk_8;
-} CarSub;
-
-/* fn_1_96F20 */
-typedef struct CarData_96F20 {
-    u8 unk_00[0x8c];
-    s32 unk_8c;
-    u8 unk_90[0x10];
-    s16 unk_a0;
-    s16 unk_a2;
-    s16 unk_a4;
-    u8 unk_a6[2];
-    f32 unk_a8;
-    f32 unk_ac;
-    f32 unk_b0;
-    f32 unk_b4;
-    f32 unk_b8;
-    u8 unk_bc[0x28];
-    void *unk_e4[1];
-    u8 unk_e8[0x150 - 0xe8];
-    CarSub *unk_150;
-} CarData_96F20;
-
-/* fn_1_97174 */
-typedef struct Fn197174Owner Fn197174Owner;
-
-/* fn_1_97174 */
-typedef struct Fn197174Root Fn197174Root;
-
-/* fn_1_97174 */
-typedef struct Fn197174Entry Fn197174Entry;
-
-/* fn_1_97174 */
-struct Fn197174Owner {
-    u8 unk_00[0x14];
-    u8 *base;
-};
-
-/* fn_1_97174 */
-struct Fn197174Root {
-    u8 unk_00[0x08];
-    u16 count;
-};
-
-/* fn_1_97174 */
-struct Fn197174Entry {
-    u8 unk_00[0x1C];
-    u32 offset;
-};
-
-
-
-
-
-
-
-/* fn_1_97288 */
-typedef struct AdxSjdHandle AdxSjdHandle;
-
-/* fn_1_97288 */
-typedef struct ADXStream ADXStream;
-
-/* fn_1_97288 */
-typedef struct AXRNAHandle AXRNAHandle;
-
-/* fn_1_97288 */
-typedef struct LSCObject LSCObject;
-
-/* fn_1_97288 */
-typedef struct ADX_AMP ADX_AMP;
-
-/* fn_1_97288 */
-typedef struct ADXTHandle {
-    s8 used;
-    s8 status;
-    s8 stream_type;
-    s8 maximum_channels;
-    AdxSjdHandle *decoder;
-    ADXStream *stream;
-    AXRNAHandle *rna;
-    SJ *stream_sj;
-    SJ *input_sj;
-    SJ *output_sj[2];
-    u8 *input_buffer;
-    s32 input_buffer_size;
-    s32 input_extra_size;
-    u8 *output_buffer;
-    s32 output_buffer_size;
-    s32 output_buffer_distance;
-    s32 server_frequency;
-    s16 stream_buffer_sectors;
-    s16 minimum_buffer_sectors;
-    s16 output_volume;
-    s16 output_pan[2];
-    s16 field_46;
-    s32 maximum_decode_samples;
-    s32 loop_count;
-    s32 link_data_length;
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    s16 error_code;
-    u8 reserved_62[2];
-    s32 field_64;
-    s16 field_68;
-    s16 field_6A;
-    s8 stream_loop_enabled;
-    s8 auto_receiver;
-    u8 reserved_6E[2];
-    s8 suppress_playback;
-    s8 decoder_ready;
-    s8 paused;
-    u8 reserved_73;
-    ADX_AMP *amplifier;
-    SJ *amplifier_input[2];
-    SJ *amplifier_output[2];
-    s32 time_offset;
-    s32 eos_sector;
-    s32 loop_sample_count;
-    LSCObject *linked_stream_controller;
-    s8 link_enabled;
-    u8 reserved_99[3];
-    u32 playback_time;
-    s32 playback_start_vsync;
-    s32 linked_decoded_samples;
-    s8 pending_stream_start;
-    u8 reserved_A9[3];
-    u8 *work_end;
-    const char *pending_filename;
-    void *pending_directory;
-    s32 pending_file_offset;
-    s32 pending_file_sectors;
-} ADXTHandle;
-
-/* fn_1_97288 */
-typedef struct {
-    u16 a[12];
-} MotionParam97288;
-
-typedef struct {
-    u32 kind : 3;
-    u32 volume : 29;
-} Track97288;
-
-typedef struct {
-    u8 pad_0[0x24];
-    void *names;
-} MotionObj97288;
-
-struct fn_1_97288_Arg0 {
-    u8 pad_0[0x1A8];
-    u16 unk_1A8;
-    u8 pad_1AA[0x6];
-    void *unk_1B0;
-    void *unk_1B4;
-    u8 pad_1B8[0x10];
-    u16 motion;
-    u8 pad_1CA[0x6];
-    MotionObj97288 *obj;
-    u8 pad_1D4[0x10];
-    u32 unk_1E4;
-    u8 pad_1E8[0x2A1];
-    s8 start;
-    s8 kind;
-    s8 prevKind;
+    u16 start;
+    u16 end;
+    u16 restart;
+    u8 pad_8[0x10];
+} MotionStart;
+
+/* A .ltt file. */
+typedef struct RobLipFile {
     s32 count;
-    s32 length;
-    f32 blend;
-    f32 volume;
-    f32 prevVolume;
-    s32 index;
-    u8 pad_4A4[0x8];
-    s32 trackCount;
-    Track97288 *track;
-    char *name;
-};
+    RobLipFrame frames[1];
+} RobLipFile;
 
+/* One of the flames of TANAKA's rocket. */
+typedef struct RobFlame {
+    Vec3 pos;
+    const char *name;
+} RobFlame;
 
-
-/* fn_1_977BC */
-typedef struct { u8 pad[0x4C]; f32 frame; } RobMotion;
-
-/* fn_1_977BC */
-typedef struct { u16 id; u8 pad[6]; RobMotion *motion; Sig_fn_1_41418_Fn41418Data *names; } RobAnim;
-
-/* fn_1_977BC */
-typedef struct {
-    u8 pad0[0x8C]; u32 active;
-    u8 pad90[0x10]; s16 rot_y, rot_x, rot_z; u8 padA6[2];
-    Vec3 pos; f32 height; f32 scale;
-    u8 padBC[0x28]; void *models[5];
-    u8 padF8[0x50]; RobAnim anim;
-} Rob;
-
-/* fn_1_977BC */
-typedef struct { u8 pad[0x88]; f32 matrix[3][4]; u8 padB8[0x18C - 0xB8]; } RobJoint;
-
-/* fn_1_977BC */
-typedef struct { u8 pad[8]; RobJoint *joints; } RobView;
-
-/* fn_1_977BC */
-typedef struct { Vec3 pos; const char *name; } RobPart;
-
-
-/* fn_1_977BC */
-typedef struct { u32 flags; u8 pad[0x1C]; } RobMaterial;
-
-/* fn_1_977BC */
-typedef struct { u8 pad[0x18]; u16 count; u8 pad1A[0x26]; RobMaterial materials[1]; } RobModel;
-
-/* fn_1_977BC */
-typedef struct {
-    u8 unk_000[0x4A4];
-    s32 unk_4A4;
-} Fn197F1CObject;
-
-/* fn_1_97F80 */
-typedef struct Fn197F80Object Fn197F80Object;
-
-/* fn_1_97F80 */
-struct Fn197F80Object {
-    u8 unk_000[0x488];
-    u8 unk_488;
-    u8 unk_489;
-    u8 unk_48A[0x1A];
-    void *unk_4A4;
-    void *unk_4A8;
-    void *unk_4AC;
-    void *unk_4B0;
-    void *unk_4B4;
-};
-
-/* fn_1_98104 */
-typedef struct Fn198104Obj {
-    u8 unk_00[0x1C];
-    u32 value_1C;
-    u8 unk_20[0x0C];
-    u32 value_2C;
-} Fn198104Obj;
-
+struct ADXTHandle;
 extern void ADXT_Stop(struct ADXTHandle *);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
 extern u8 fn_15_5864(void);
-extern void fn_1_107930(Fn8E7D0Car *car);
-extern void fn_1_107C4C(void *arg);
-extern void fn_1_107C74(Fn8F62CCar *car);
-extern void fn_1_107F2C(Car92554 *);
-extern void fn_1_107F50(Car92554 *);
+extern void fn_1_107930(Rob *rob);
+extern void fn_1_107C4C(Rob *rob);
+extern void fn_1_107C74(Rob *rob);
+extern void fn_1_107F2C(Rob *rob);
+extern void fn_1_107F50(Rob *rob);
 extern void *fn_1_12A290(s32);
 extern void fn_1_12A2B8(u32 value);
-extern void fn_1_12A2D0(intptr_t);
-extern s32 fn_1_12A32C(char *);
-extern uintptr_t fn_1_12A6D8(char *);
+extern void fn_1_12A2D0(s32 archive);
+extern s32 fn_1_12A32C(const char *path);
+extern u8 *fn_1_12A6D8(const char *path);
 extern void fn_1_12A734(s32 value);
-extern s32 fn_1_12A8A4(void *, void *);
-extern s32 fn_1_12A9BC(void *, void *);
-extern u32 fn_1_12AAC8(char *);
-extern void fn_1_12AB38(void *);
+extern s32 fn_1_12A8A4(const char *path, void *file);
+extern s32 fn_1_12A9BC(const char *path, void *file);
+extern u32 fn_1_12AAC8(const char *path);
+extern void fn_1_12AB38(const char *directory);
 extern void fn_1_12ABB4(void *);
-extern uintptr_t fn_1_12AC00(unsigned char *value);
-extern void game_b_reloc_table(void *arg0);
-extern intptr_t game_b_strtable_get(void *resource, u16 id);
-extern s32 game_b_strtable_find(void *arg0, void *arg1);
-extern struct Fn1967A8Resource *motasglist_eval_node(void *arg0);
-extern void motasglist_apply_track(void *arg0);
-extern struct Fn197174Entry *motasglist_get_track_item(struct Fn197174Owner *owner, void *arg1, s32 index);
-extern struct Fn197174Root *motasglist_get_entry(void *list, s32 index);
-extern void motasglist_bind_data(struct Fn1967A8Resource *arg0, void *arg1);
-extern void motasglist_reloc_entries(Fn8F62CMotion *data);
-extern void motasglist_interp_entry(void *, u32, void *);
-typedef u16 (*Fn41F58Callback)(void *arg, void *entry);
-extern void motasglist_for_each_type(void *data, s32 type, Fn41F58Callback callback, void *arg);
-extern void fn_1_4247C(void *, u8 *, void *);
-extern void fn_1_426AC(Sig_fn_1_426AC_Fn1426ACObject *, void *);
-extern void fn_1_426E4(void *arg0, void *arg1);
-extern void fn_1_4270C(void *arg0, const void *arg1, u32 arg2);
-extern void fn_1_42AD0(void *, const void *, u16, s32, u16);
-extern void fn_1_42E74(void *);
-extern void fn_1_43058(Fn8F62CModel *model, u32 arg1, u32 arg2, f32 value);
-extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
-extern void *ord_tbl_get_entry_for_pos(void *);
+extern struct AvTextureList *fn_1_12AC00(const char *path);
+extern void game_b_reloc_table(MotionArchive *archive);
+extern char *game_b_strtable_get(StringTable *table, u16 index);
+extern s32 game_b_strtable_find(StringTable *table, const char *name);
+extern MotaList *motasglist_eval_node(void *file);
+extern void motasglist_apply_track(MotaList *list);
+extern MotaEntry *motasglist_get_track_item(MotaList *list, s32 track, s32 index);
+extern MotaTrack *motasglist_get_entry(MotaList *list, s32 index);
+extern void motasglist_bind_data(MotaList *list, MotionArchive *motions);
+extern void motasglist_reloc_entries(MotaList *list);
+extern void motasglist_interp_entry(MotaList *list, u32 index, RobMotionKey *key);
+typedef u16 (*MotaNameCallback)(void *arg, const char *name);
+extern void motasglist_for_each_type(MotaList *list, s32 type, MotaNameCallback callback, void *arg);
+extern void fn_1_4247C(Skeleton *skeleton, SkeletonJoint *joints, u16 *file);
+extern void fn_1_426AC(Skeleton *skeleton, const JointMirror *mirror);
+extern void fn_1_426E4(Skeleton *skeleton, MotionArchive *motions);
+extern void fn_1_4270C(Skeleton *skeleton, const MotionStart *start, u32 motion);
+extern void fn_1_42AD0(Skeleton *skeleton, const MotionStart *start, u16 motion, s32 blend, u16 flags);
+extern void fn_1_42E74(Skeleton *skeleton);
+extern void fn_1_43058(Skeleton *skeleton, u32 start, u32 end, f32 value);
+extern void fn_1_43120(Skeleton *skeleton, u32 joint, Vec3 *target);
+extern void *ord_tbl_get_entry_for_pos(Vec3 *);
 extern s32 ord_tbl_get_entry_index(void *arg0);
 extern void fn_1_557C4(AvModel *);
 extern void fn_1_55924(AvModel *, s32);
@@ -1118,14 +132,14 @@ extern void camera_c_set_view(Vec3 *, Vec3 *, s32);
 extern void fn_80007AB4(u8 *arg0);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
-extern void ADXT_StartFname(ADXTHandle *, uintptr_t);
-extern void fn_800711A8(uintptr_t);
-extern void *fn_80071268(void *, void *);
-extern void fn_800713E0(uintptr_t, uintptr_t);
-extern u32 fn_80071718(uintptr_t);
+extern void ADXT_StartFname(struct ADXTHandle *, const char *);
+extern void fn_800711A8(AvModelArchive *archive);
+extern AvModel *fn_80071268(AvModelArchive *archive, const char *name);
+extern void fn_800713E0(AvModelArchive *archive, struct AvTextureList *textures);
+extern void fn_80071718(struct AvTextureList *textures);
 extern void fn_800725DC(GXColor *);
 extern void fn_80072614(GXColor *);
-extern u32 *fn_80077A18(void);
+extern f32 (**fn_80077A18(void))[4];
 extern void fn_80077A20(AvModel *, intptr_t);
 #include "game/pad_state.h"
 extern void lbl_8006D7B0(void);
@@ -1285,63 +299,63 @@ void fn_1_8E1E8(void);
 void fn_1_8E244(void *arg0);
 void fn_1_8E450(uintptr_t value);
 void fn_1_8E480(void);
-void fn_1_8E4A4(s32 id, u32 flags, void *arg);
-void fn_1_8E728(struct Unk_1_8E728 *p, u8 arg1);
-void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F494(Fn9012CCar *obj);
-void fn_1_8F5A4(Fn1_8F5A4_Object *obj);
+void fn_1_8E4A4(s32 id, u32 flags, u32 color_mask);
+void fn_1_8E728(Rob *rob, u8 idx);
+void fn_1_8E7D0(Rob *rob, s32 idx, u32 mask, u32 mask2);
+void fn_1_8F198(Rob *rob, s32 idx, u32 mask, u32 mask2);
+void fn_1_8F45C(Rob *rob, s32 idx, u32 mask, u32 mask2);
+void fn_1_8F494(Rob *rob);
+void fn_1_8F5A4(Rob *rob);
 void RobExec(void *context);
-void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2);
+void fn_1_8FE74(Rob *rob, RobSlot *slot, s32 arg2);
 u32 fn_1_900B4(void);
 void fn_1_900C4(void);
-void fn_1_9012C(Fn9012CCar *car);
-void fn_1_913FC(Fn9012CCar *car);
+void fn_1_9012C(Rob *rob);
+void fn_1_913FC(Rob *rob);
 void fn_1_924CC(void);
 void fn_1_9250C(void *arg0);
 void RobDispClip(void *arg0);
-void fn_1_92554(Car92554 *car, s32 arg1);
-void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2);
-void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name);
-void fn_1_935E4(Fn935E4Car *arg0, void *arg1, void *arg2, f32 arg3);
-void fn_1_93734(CarObject_93734 *car, void *name);
-void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend);
-intptr_t fn_1_950E8(struct Fn1950E8Data *data);
-s32 fn_1_95120(struct Fn195120Owner *owner);
-void fn_1_95158(struct Fn195158Car *car);
-void fn_1_95210(void *arg0);
-void fn_1_95238(uintptr_t arg0, EventList_95158 *arg1);
-void fn_1_9550C(Owner *owner, Config *config);
-void fn_1_956B8(struct Fn1956B8Data *data);
+void fn_1_92554(Rob *rob, s32 arg1);
+void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion);
+void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name);
+void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend);
+void fn_1_93734(Rob *rob, const char *name);
+void fn_1_943F8(Rob *rob, const char *name, f32 blend);
+char *fn_1_950E8(RobSlot *slot);
+s32 fn_1_95120(RobSlot *slot);
+void fn_1_95158(Rob *rob);
+void fn_1_95210(RobMotionQueue *queue);
+void fn_1_95238(Rob *rob, RobMotionQueue *queue);
+void fn_1_9550C(Rob *rob, RobMotionQueue *queue);
+void fn_1_956B8(RobMotionQueue *queue);
 void fn_1_956EC(s32 id, u32 mask);
-void fn_1_95950(void *arg0);
-void fn_1_95EF0(void *arg0);
-void fn_1_96130(void *arg0);
-void fn_1_9617C(struct CarResourceState *car, void *resource);
-void fn_1_961F0(struct Fn1961F0Owner *owner);
-void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag);
-void fn_1_96630(struct Fn196630Object *object, void *arg1, void *arg2);
-void fn_1_96664(void *arg0, void *arg1, void *arg2);
-void fn_1_966A0(struct Fn1966A0Object *object);
-void fn_1_967A8(struct Fn1967A8Object *arg0, void *arg1);
-void fn_1_968FC(struct Fn1968FCObject *object);
-u16 fn_1_96968(void *arg, void *arg1);
-u16 fn_1_969E8(void *arg, void *arg1);
-u16 fn_1_96A68(void *arg, void *arg1);
-u16 fn_1_96AE8(void *base, void *arg1);
-u16 fn_1_96B14(void *base, void *arg1, s32 index);
-u16 fn_1_96BC0(void *arg, void *arg1);
+void fn_1_95950(Rob *rob);
+void fn_1_95EF0(Rob *rob);
+void fn_1_96130(const char *path);
+void fn_1_9617C(RobSlot *slot, const char *path);
+void fn_1_961F0(RobSlot *slot);
+void fn_1_96230(Rob *rob, s32 idx, u32 mask1, u32 mask2, s32 flag);
+void fn_1_96630(Rob *rob, u32 lod_mask, u32 color_mask);
+void fn_1_96664(s32 character, u32 lod_mask, u32 color_mask);
+void fn_1_966A0(Rob *rob);
+void fn_1_967A8(Rob *rob, const char *path);
+void fn_1_968FC(Rob *rob);
+u16 fn_1_96968(void *arg, const char *name);
+u16 fn_1_969E8(void *arg, const char *name);
+u16 fn_1_96A68(void *arg, const char *name);
+u16 fn_1_96AE8(void *arg, const char *name);
+u16 fn_1_96B14(Rob *rob, const char *name, s32 index);
+u16 fn_1_96BC0(void *arg, const char *name);
 void fn_1_96C40(void *arg0);
-void fn_1_96F20(CarData_96F20 *car);
-s32 fn_1_97174(struct Fn197174Owner *owner, void *arg1, void *arg2);
-void fn_1_97204(void *arg0, void *arg1);
-void fn_1_9724C(void *rob);
-void fn_1_97288(struct fn_1_97288_Arg0 *arg0);
-void fn_1_977BC(Rob *rob, RobView *arg1);
-s16 fn_1_97F1C(Fn197F1CObject *object, s16 index);
-u8 fn_1_97F80(struct Fn197F80Object *rob, const char *name);
-s16 fn_1_98104(Fn198104Obj *obj);
+void fn_1_96F20(Rob *rob);
+s32 fn_1_97174(MotaList *list, s32 track_index, const char *name);
+void fn_1_97204(Rob *rob, const char *name);
+void fn_1_9724C(Rob *rob);
+void fn_1_97288(Rob *rob);
+void fn_1_977BC(Rob *rob, Skeleton *skeleton);
+s16 fn_1_97F1C(Rob *rob, s16 index);
+u8 fn_1_97F80(Rob *rob, const char *name);
+s16 fn_1_98104(Rob *rob);
 s32 fn_1_9818C(u32 arg0);
 
 /* lbl_1_bss_6EAD0 (sound/stcoli object, rel/main_rel/stcoli.h layout) */
@@ -1360,7 +374,7 @@ s32 lbl_1_bss_6E980 = 0;
 s32 lbl_1_bss_6E984 = 0;
 s16 lbl_1_bss_6E988 = 0;
 u32 lbl_1_bss_6E98C = 0;
-EventList lbl_1_bss_6E990;
+RobMotionQueue lbl_1_bss_6E990;
 /* TU B (retail rob.c) .data 209C0..27DE0, phase 1: every object in retail order (generated by gdata.py) */
 char lbl_1_data_209C0[] = "GAZELLE";
 char lbl_1_data_209C8[] = "JODY";
@@ -1531,369 +545,369 @@ char lbl_1_data_21290[] = "PRINCIA";
 char lbl_1_data_21298[] = "PHOENIX";
 char lbl_1_data_212A0[] = "GOMAR";
 char *lbl_1_data_212A8[45] = { lbl_1_data_2112C, lbl_1_data_2113C, lbl_1_data_21148, lbl_1_data_209D8, lbl_1_data_21154, lbl_1_data_209E8, lbl_1_data_21164, lbl_1_data_21174, lbl_1_data_2117C, lbl_1_data_21184, lbl_1_data_20A0C, lbl_1_data_21194, lbl_1_data_20A1C, lbl_1_data_211A0, lbl_1_data_211AC, lbl_1_data_211B4, lbl_1_data_211C0, lbl_1_data_20A40, lbl_1_data_20A4C, lbl_1_data_211D0, lbl_1_data_211DC, lbl_1_data_211E8, lbl_1_data_211F8, lbl_1_data_21208, lbl_1_data_21218, lbl_1_data_21228, lbl_1_data_20A88, lbl_1_data_21234, lbl_1_data_21244, lbl_1_data_21250, lbl_1_data_21260, lbl_1_data_2126C, lbl_1_data_21278, lbl_1_data_21284, lbl_1_data_20AC0, lbl_1_data_20AC8, lbl_1_data_21290, lbl_1_data_20ADC, lbl_1_data_20AE4, lbl_1_data_20AE8, lbl_1_data_21298, lbl_1_data_212A0, lbl_1_data_20B00, lbl_1_data_20B04, lbl_1_data_20B08 };
-u32 lbl_1_data_2135C[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21384[5] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E1D, 0x1E1F2021 };
+u8 lbl_1_data_2135C[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21384[20] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 29, 30, 31, 32, 33 };
 char lbl_1_data_21398[] = "\"#$'(+,";
-u32 lbl_1_data_213A0[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_213B0[5] = { 0x205080B, 0xE0F1113, 0x14161B1E, 0x22232425, 0x292A2B2C };
-u32 lbl_1_data_213C4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_213D4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_213E4[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_213EC[10] = { 0x1030506, 0x7080B0C, 0xD101718, 0x1A1B1213, 0x15160000, 0x1030506, 0x7080B0C, 0xD101718, 0x1A1B1213, 0x15160000 };
-u32 lbl_1_data_21414[5] = { 0x10304, 0x5070809, 0xA0C0D0E, 0x1011121D, 0x1E1F2021 };
+u8 lbl_1_data_213A0[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_213B0[20] = { 2, 5, 8, 11, 14, 15, 17, 19, 20, 22, 27, 30, 34, 35, 36, 37, 41, 42, 43, 44 };
+u8 lbl_1_data_213C4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_213D4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_213E4[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_213EC[40] = { 1, 3, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 1, 3, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0 };
+u8 lbl_1_data_21414[20] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33 };
 char lbl_1_data_21428[] = "\"#$&'()*+,-";
-u32 lbl_1_data_21434[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21444[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21454[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21464[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_2146C[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21494[5] = { 0x10304, 0x5070809, 0xA101112, 0xC0D0E1D, 0x1E1F2021 };
+u8 lbl_1_data_21434[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21444[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21454[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21464[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_2146C[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21494[20] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 29, 30, 31, 32, 33 };
 char lbl_1_data_214A8[] = "\"#$&'()*+,-";
-u32 lbl_1_data_214B4[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_214C4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_214D4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_214E4[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_214EC[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21514[10] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x1011121D, 0x1E1F2021, 0x22232426, 0x2728292A, 0x2B2C2D19, 0x1A1B1516, 0x17000000 };
-u32 lbl_1_data_2153C[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_2154C[4] = { 0x1050708, 0xA0C0D0F, 0x1017181A, 0x12131500 };
-u32 lbl_1_data_2155C[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_2156C[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21574[10] = { 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000, 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_2159C[7] = { 0x10304, 0x5070809, 0xA101112, 0xC0D0E2B, 0x2C272822, 0x23241E1F, 0x20000000 };
-u32 lbl_1_data_215B8[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_215C8[4] = { 0x1030507, 0x80A0C0D, 0xF101213, 0x1517181A };
-u32 lbl_1_data_215D8[4] = { 0x10121315, 0x17181A01, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_215E8[2] = { 0x1030507, 0x80C0D10 };
-u32 lbl_1_data_215F0[10] = { 0x10B0C0D, 0x6070805, 0x10121315, 0x1617181A, 0x1B000000, 0x10B0C0D, 0x6070805, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_21618[4] = { 0x1E1F20, 0x2223242C, 0x2813191A, 0x1B151617 };
-u32 lbl_1_data_21628[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21638[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0305 };
-u32 lbl_1_data_21648[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0305 };
-u32 lbl_1_data_21658[2] = { 0x10010C0D, 0x7080305 };
-u32 lbl_1_data_21660[18] = { 0x10B0C0D, 0x5060708, 0x1D1E2025, 0x26212223, 0x2428292B, 0x2E2F2C2D, 0x30311012, 0x13151617, 0x181A1B00, 0x10B0C0D, 0x5060708, 0x1D1E2025, 0x26212223, 0x2428292B, 0x2E2F2C2D, 0x30311012, 0x13151617, 0x181A1B00 };
-u32 lbl_1_data_216A8[6] = { 0x10304, 0x5070809, 0xA0C0D0E, 0x10111219, 0x1A1B1516, 0x17000000 };
-u32 lbl_1_data_216C0[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_216D0[5] = { 0x10121315, 0x17181A01, 0xC0D0F05, 0x7080A1D, 0x1E282900 };
-u32 lbl_1_data_216E4[5] = { 0x10121315, 0x17181A01, 0xC0D0F05, 0x7080A1D, 0x1E282900 };
-u32 lbl_1_data_216F8[2] = { 0x10010C0D, 0x5070800 };
-u32 lbl_1_data_21700[10] = { 0x103050B, 0xC0D0607, 0x8101213, 0x15161718, 0x1A1B0000, 0x103050B, 0xC0D0607, 0x8101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_21728[9] = { 0x10304, 0x5070809, 0x1011120C, 0xD0E1319, 0x1A1B1516, 0x172B2C2D, 0x27282922, 0x23241E1F, 0x20000000 };
-u32 lbl_1_data_2174C[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_2175C[4] = { 0x10121315, 0x17181A01, 0x3050C0D, 0x7080000 };
-u32 lbl_1_data_2176C[4] = { 0xF1001, 0x2030405, 0x6070809, 0xA0B0C00 };
-u32 lbl_1_data_2177C[4] = { 0x103050C, 0xD0F0708, 0xA101213, 0x1517181A };
-u32 lbl_1_data_2178C[3] = { 0x1050C0D, 0x7081012, 0x17000000 };
-u32 lbl_1_data_21798[10] = { 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000, 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_217C0[6] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111219, 0x1A1B1516, 0x171D1E1F };
+u8 lbl_1_data_214B4[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_214C4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_214D4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_214E4[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_214EC[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21514[40] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 25, 26, 27, 21, 22, 23, 0, 0, 0 };
+u8 lbl_1_data_2153C[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_2154C[16] = { 1, 5, 7, 8, 10, 12, 13, 15, 16, 23, 24, 26, 18, 19, 21, 0 };
+u8 lbl_1_data_2155C[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_2156C[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21574[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_2159C[28] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 43, 44, 39, 40, 34, 35, 36, 30, 31, 32, 0, 0, 0 };
+u8 lbl_1_data_215B8[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_215C8[16] = { 1, 3, 5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 21, 23, 24, 26 };
+u8 lbl_1_data_215D8[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_215E8[8] = { 1, 3, 5, 7, 8, 12, 13, 16 };
+u8 lbl_1_data_215F0[40] = { 1, 11, 12, 13, 6, 7, 8, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 11, 12, 13, 6, 7, 8, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21618[16] = { 0, 30, 31, 32, 34, 35, 36, 44, 40, 19, 25, 26, 27, 21, 22, 23 };
+u8 lbl_1_data_21628[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21638[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 3, 5 };
+u8 lbl_1_data_21648[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 3, 5 };
+u8 lbl_1_data_21658[8] = { 16, 1, 12, 13, 7, 8, 3, 5 };
+u8 lbl_1_data_21660[72] = { 1, 11, 12, 13, 5, 6, 7, 8, 29, 30, 32, 37, 38, 33, 34, 35, 36, 40, 41, 43, 46, 47, 44, 45, 48, 49, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 1, 11, 12, 13, 5, 6, 7, 8, 29, 30, 32, 37, 38, 33, 34, 35, 36, 40, 41, 43, 46, 47, 44, 45, 48, 49, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0 };
+u8 lbl_1_data_216A8[24] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 0, 0, 0 };
+u8 lbl_1_data_216C0[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_216D0[20] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 5, 7, 8, 10, 29, 30, 40, 41, 0 };
+u8 lbl_1_data_216E4[20] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 5, 7, 8, 10, 29, 30, 40, 41, 0 };
+u8 lbl_1_data_216F8[8] = { 16, 1, 12, 13, 5, 7, 8, 0 };
+u8 lbl_1_data_21700[40] = { 1, 3, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 3, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_21728[36] = { 0, 1, 3, 4, 5, 7, 8, 9, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 43, 44, 45, 39, 40, 41, 34, 35, 36, 30, 31, 32, 0, 0, 0 };
+u8 lbl_1_data_2174C[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_2175C[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 7, 8, 0, 0 };
+u8 lbl_1_data_2176C[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0 };
+u8 lbl_1_data_2177C[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26 };
+u8 lbl_1_data_2178C[12] = { 1, 5, 12, 13, 7, 8, 16, 18, 23, 0, 0, 0 };
+u8 lbl_1_data_21798[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_217C0[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 29, 30, 31 };
 char lbl_1_data_217D8[] = " !\"#$&'()*+,-/0";
-u32 lbl_1_data_217E8[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_217F8[1] = { 0x1000000 };
-u32 lbl_1_data_217FC[5] = { 0x10121315, 0x1617181A, 0x1B01050C, 0xD0F0708, 0xA000000 };
-u32 lbl_1_data_21810[5] = { 0x10121315, 0x1617181A, 0x1B01050C, 0xD0E0708, 0x9000000 };
-u32 lbl_1_data_21824[3] = { 0x10121701, 0x50C0D07, 0x8000000 };
-u32 lbl_1_data_21830[12] = { 0x1060708, 0xB0C0D03, 0x5101213, 0x15161D1E, 0x2017181A, 0x1B000000, 0x1060708, 0xB0C0D03, 0x5101213, 0x15161D1E, 0x2017181A, 0x1B000000 };
-u32 lbl_1_data_21860[6] = { 0x10304, 0x5070809, 0xA101112, 0xC0D0E15, 0x1617191A, 0x1B000000 };
-u32 lbl_1_data_21878[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21888[5] = { 0x107080A, 0xC0D0F05, 0x10121315, 0x1D1E1F17, 0x181A0000 };
-u32 lbl_1_data_2189C[5] = { 0x107080A, 0xC0D0F05, 0x10121315, 0x1D1E1F17, 0x181A0000 };
-u32 lbl_1_data_218B0[2] = { 0x107080C, 0xD051000 };
-u32 lbl_1_data_218B8[8] = { 0x1060708, 0xB0C0D10, 0x12131516, 0x17181A1B, 0x1060708, 0xB0C0D10, 0x12131516, 0x17181A1B };
-u32 lbl_1_data_218D8[10] = { 0x10304, 0x5070809, 0xA0C0D0E, 0x1011121D, 0x1E1F2021, 0x2223242A, 0x2B2C2D26, 0x27282919, 0x1A1B1516, 0x17000000 };
-u32 lbl_1_data_21900[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21910[1] = { 0x1000000 };
-u32 lbl_1_data_21914[4] = { 0x1050708, 0xA0C0D0F, 0x10121315, 0x17181A00 };
-u32 lbl_1_data_21924[4] = { 0x1050708, 0xA0C0D0F, 0x10121315, 0x17181A00 };
-u32 lbl_1_data_21934[2] = { 0x1050708, 0xC0D1000 };
-u32 lbl_1_data_2193C[4] = { 0x1050708, 0xC0D1017, 0x181A1B12, 0x1315161D };
-u32 lbl_1_data_2194C[5] = { 0x20210000, 0x1050708, 0xC0D1017, 0x181A1B12, 0x1315161D };
+u8 lbl_1_data_217E8[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_217F8[4] = { 1, 0, 0, 0 };
+u8 lbl_1_data_217FC[20] = { 16, 18, 19, 21, 22, 23, 24, 26, 27, 1, 5, 12, 13, 15, 7, 8, 10, 0, 0, 0 };
+u8 lbl_1_data_21810[20] = { 16, 18, 19, 21, 22, 23, 24, 26, 27, 1, 5, 12, 13, 14, 7, 8, 9, 0, 0, 0 };
+u8 lbl_1_data_21824[12] = { 16, 18, 23, 1, 5, 12, 13, 7, 8, 0, 0, 0 };
+u8 lbl_1_data_21830[48] = { 1, 6, 7, 8, 11, 12, 13, 3, 5, 16, 18, 19, 21, 22, 29, 30, 32, 23, 24, 26, 27, 0, 0, 0, 1, 6, 7, 8, 11, 12, 13, 3, 5, 16, 18, 19, 21, 22, 29, 30, 32, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21860[24] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 21, 22, 23, 25, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21878[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21888[20] = { 1, 7, 8, 10, 12, 13, 15, 5, 16, 18, 19, 21, 29, 30, 31, 23, 24, 26, 0, 0 };
+u8 lbl_1_data_2189C[20] = { 1, 7, 8, 10, 12, 13, 15, 5, 16, 18, 19, 21, 29, 30, 31, 23, 24, 26, 0, 0 };
+u8 lbl_1_data_218B0[8] = { 1, 7, 8, 12, 13, 5, 16, 0 };
+u8 lbl_1_data_218B8[32] = { 1, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 1, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27 };
+u8 lbl_1_data_218D8[40] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33, 34, 35, 36, 42, 43, 44, 45, 38, 39, 40, 41, 25, 26, 27, 21, 22, 23, 0, 0, 0 };
+u8 lbl_1_data_21900[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21910[4] = { 1, 0, 0, 0 };
+u8 lbl_1_data_21914[16] = { 1, 5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 21, 23, 24, 26, 0 };
+u8 lbl_1_data_21924[16] = { 1, 5, 7, 8, 10, 12, 13, 15, 16, 18, 19, 21, 23, 24, 26, 0 };
+u8 lbl_1_data_21934[8] = { 1, 5, 7, 8, 12, 13, 16, 0 };
+u8 lbl_1_data_2193C[16] = { 1, 5, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29 };
+u8 lbl_1_data_2194C[20] = { 32, 33, 0, 0, 1, 5, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29 };
 char lbl_1_data_21960[] = " !";
-u32 lbl_1_data_21964[5] = { 0x10304, 0x5070809, 0xC0D0E10, 0x11121D1E, 0x1F202122 };
-u32 lbl_1_data_21978[2] = { 0x23242728, 0x292B2C2D };
-u32 lbl_1_data_21980[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21990[5] = { 0x1017181A, 0x1213151D, 0x20010305, 0x7080A0C, 0xD0F0000 };
-u32 lbl_1_data_219A4[5] = { 0x1017181A, 0x1213151D, 0x20010305, 0x7080A0C, 0xD0F0000 };
-u32 lbl_1_data_219B8[2] = { 0x10010507, 0x80A0C0D };
-u32 lbl_1_data_219C0[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_219E8[6] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111215, 0x1617191A, 0x1B1E1F20 };
+u8 lbl_1_data_21964[20] = { 0, 1, 3, 4, 5, 7, 8, 9, 12, 13, 14, 16, 17, 18, 29, 30, 31, 32, 33, 34 };
+u8 lbl_1_data_21978[8] = { 35, 36, 39, 40, 41, 43, 44, 45 };
+u8 lbl_1_data_21980[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21990[20] = { 16, 23, 24, 26, 18, 19, 21, 29, 32, 1, 3, 5, 7, 8, 10, 12, 13, 15, 0, 0 };
+u8 lbl_1_data_219A4[20] = { 16, 23, 24, 26, 18, 19, 21, 29, 32, 1, 3, 5, 7, 8, 10, 12, 13, 15, 0, 0 };
+u8 lbl_1_data_219B8[8] = { 16, 1, 5, 7, 8, 10, 12, 13 };
+u8 lbl_1_data_219C0[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_219E8[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 30, 31, 32 };
 char lbl_1_data_21A00[] = "\"#$";
-u32 lbl_1_data_21A04[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21A14[4] = { 0x1017181A, 0x12131501, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_21A24[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21A34[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21A3C[10] = { 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000, 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_21A64[7] = { 0x10304, 0x5070809, 0xA101112, 0xC0D0E2B, 0x2C2D2728, 0x29222324, 0x1E1F2000 };
-u32 lbl_1_data_21A80[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21A90[4] = { 0x10121315, 0x17181A01, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_21AA0[4] = { 0x10121315, 0x17181A01, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_21AB0[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21AB8[8] = { 0x1060708, 0xB0C0D10, 0x17181A1B, 0x12131516, 0x1060708, 0xB0C0D10, 0x17181A1B, 0x12131516 };
-u32 lbl_1_data_21AD8[1] = { 0x2F3000 };
-u32 lbl_1_data_21ADC[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21AEC[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21AFC[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21B0C[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21B14[10] = { 0x103050B, 0xC0D0607, 0x8101213, 0x15161718, 0x1A1B0000, 0x103050B, 0xC0D0607, 0x8101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_21B3C[9] = { 0x10304, 0x5070809, 0x1011120C, 0xD0E1319, 0x1A1B1516, 0x172B2C2D, 0x27282922, 0x23241E1F, 0x20000000 };
-u32 lbl_1_data_21B60[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21B70[4] = { 0x10121315, 0x17181A01, 0x3050C0D, 0x7080000 };
-u32 lbl_1_data_21B80[4] = { 0xF1001, 0x2030405, 0x6070809, 0xA0B0C00 };
-u32 lbl_1_data_21B90[4] = { 0x103050C, 0xD0F0708, 0xA101213, 0x1517181A };
-u32 lbl_1_data_21BA0[3] = { 0x1050C0D, 0x7081012, 0x17000000 };
-u32 lbl_1_data_21BAC[10] = { 0x1050B0C, 0xD060708, 0x1017181A, 0x1B121315, 0x16000000, 0x1050B0C, 0xD060708, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21BD4[7] = { 0x101112, 0xC0D0E01, 0x3040507, 0x8092B2C, 0x2D272829, 0x2223241E, 0x1F200000 };
-u32 lbl_1_data_21BF0[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21C00[4] = { 0x103050C, 0xD070810, 0x17181A12, 0x13150000 };
-u32 lbl_1_data_21C10[4] = { 0xF1001, 0x2030405, 0x6070809, 0xA0B0C00 };
-u32 lbl_1_data_21C20[4] = { 0x103050C, 0xD0F0708, 0xA101718, 0x1A121315 };
-u32 lbl_1_data_21C30[2] = { 0x1050C0D, 0x7081000 };
-u32 lbl_1_data_21C38[10] = { 0x1030507, 0x80A0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1030507, 0x80A0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21C60[6] = { 0x10708, 0x9030405, 0xA0F1011, 0x120B0C0D, 0xE13191A, 0x1B151617 };
+u8 lbl_1_data_21A04[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21A14[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_21A24[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21A34[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21A3C[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21A64[28] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 43, 44, 45, 39, 40, 41, 34, 35, 36, 30, 31, 32, 0 };
+u8 lbl_1_data_21A80[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21A90[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_21AA0[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_21AB0[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21AB8[32] = { 1, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 1, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22 };
+u8 lbl_1_data_21AD8[4] = { 0, 47, 48, 0 };
+u8 lbl_1_data_21ADC[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21AEC[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21AFC[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21B0C[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21B14[40] = { 1, 3, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 3, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_21B3C[36] = { 0, 1, 3, 4, 5, 7, 8, 9, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 43, 44, 45, 39, 40, 41, 34, 35, 36, 30, 31, 32, 0, 0, 0 };
+u8 lbl_1_data_21B60[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21B70[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 7, 8, 0, 0 };
+u8 lbl_1_data_21B80[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0 };
+u8 lbl_1_data_21B90[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26 };
+u8 lbl_1_data_21BA0[12] = { 1, 5, 12, 13, 7, 8, 16, 18, 23, 0, 0, 0 };
+u8 lbl_1_data_21BAC[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21BD4[28] = { 0, 16, 17, 18, 12, 13, 14, 1, 3, 4, 5, 7, 8, 9, 43, 44, 45, 39, 40, 41, 34, 35, 36, 30, 31, 32, 0, 0 };
+u8 lbl_1_data_21BF0[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21C00[16] = { 1, 3, 5, 12, 13, 7, 8, 16, 23, 24, 26, 18, 19, 21, 0, 0 };
+u8 lbl_1_data_21C10[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0 };
+u8 lbl_1_data_21C20[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 23, 24, 26, 18, 19, 21 };
+u8 lbl_1_data_21C30[8] = { 1, 5, 12, 13, 7, 8, 16, 0 };
+u8 lbl_1_data_21C38[40] = { 1, 3, 5, 7, 8, 10, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 3, 5, 7, 8, 10, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21C60[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 15, 16, 17, 18, 11, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23 };
 char lbl_1_data_21C78[] = "/0";
-u32 lbl_1_data_21C7C[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21C8C[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21C9C[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21CAC[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21CB4[10] = { 0x10B0C0D, 0x6070803, 0x5101213, 0x15161718, 0x1A1B0000, 0x10B0C0D, 0x6070803, 0x5101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_21CDC[6] = { 0x10304, 0x5070809, 0xA0C0D0E, 0x10111213, 0x15161719, 0x1A1B0000 };
-u32 lbl_1_data_21CF4[5] = { 0xD0E0F, 0x10010203, 0x4050607, 0x8090A0B, 0xC000000 };
-u32 lbl_1_data_21D08[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0305 };
-u32 lbl_1_data_21D18[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0305 };
-u32 lbl_1_data_21D28[2] = { 0x10010C0D, 0x7080500 };
-u32 lbl_1_data_21D30[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21D58[6] = { 0x10304, 0x5070809, 0xA101112, 0xC0D0E19, 0x1A1B1516, 0x17000000 };
-u32 lbl_1_data_21D70[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21D80[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21D90[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21DA0[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21DA8[5] = { 0x1030506, 0x7080B0C, 0xD101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_21DBC[5] = { 0x10708, 0x9030405, 0xA0F1011, 0x120B0C0D, 0xE000000 };
-u32 lbl_1_data_21DD0[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21DE0[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21DF0[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21E00[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21E08[10] = { 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000, 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_21E30[7] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111219, 0x1A1B1516, 0x172F3022, 0x23241E1F };
+u8 lbl_1_data_21C7C[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21C8C[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21C9C[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21CAC[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21CB4[40] = { 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_21CDC[24] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 0, 0 };
+u8 lbl_1_data_21CF4[20] = { 0, 13, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0 };
+u8 lbl_1_data_21D08[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 3, 5 };
+u8 lbl_1_data_21D18[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 3, 5 };
+u8 lbl_1_data_21D28[8] = { 16, 1, 12, 13, 7, 8, 5, 0 };
+u8 lbl_1_data_21D30[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21D58[24] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 25, 26, 27, 21, 22, 23, 0, 0, 0 };
+u8 lbl_1_data_21D70[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21D80[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21D90[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21DA0[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21DA8[20] = { 1, 3, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_21DBC[20] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 15, 16, 17, 18, 11, 12, 13, 14, 0, 0, 0 };
+u8 lbl_1_data_21DD0[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21DE0[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21DF0[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21E00[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21E08[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21E30[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 47, 48, 34, 35, 36, 30, 31 };
 char lbl_1_data_21E4C[] = " +,-'()";
-u32 lbl_1_data_21E54[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21E64[4] = { 0x10121315, 0x17181A01, 0x3050C0D, 0xF07080A };
-u32 lbl_1_data_21E74[4] = { 0x10121315, 0x17181A01, 0x3050C0D, 0xF07080A };
-u32 lbl_1_data_21E84[2] = { 0x10010305, 0xC0D0708 };
-u32 lbl_1_data_21E8C[10] = { 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000, 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_21EB4[6] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E15, 0x1617191A, 0x1B000000 };
-u32 lbl_1_data_21ECC[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21EDC[4] = { 0x10121315, 0x17181A01, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_21EEC[4] = { 0x10121315, 0x17181A01, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_21EFC[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_21F04[10] = { 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000, 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_21F2C[6] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111219, 0x1A1B1516, 0x171E1F20 };
+u8 lbl_1_data_21E54[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21E64[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 15, 7, 8, 10 };
+u8 lbl_1_data_21E74[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 15, 7, 8, 10 };
+u8 lbl_1_data_21E84[8] = { 16, 1, 3, 5, 12, 13, 7, 8 };
+u8 lbl_1_data_21E8C[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21EB4[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 21, 22, 23, 25, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21ECC[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21EDC[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_21EEC[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_21EFC[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_21F04[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_21F2C[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 25, 26, 27, 21, 22, 23, 30, 31, 32 };
 char lbl_1_data_21F44[] = "\"#$'()+,-0/";
-u32 lbl_1_data_21F50[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21F60[4] = { 0x10121315, 0x17181A01, 0x50C0D0F, 0x7080A00 };
-u32 lbl_1_data_21F70[4] = { 0x10121315, 0x17181A01, 0x50C0D0F, 0x7080A00 };
-u32 lbl_1_data_21F80[2] = { 0x1001050C, 0xD070800 };
-u32 lbl_1_data_21F88[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_21FB0[7] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111213, 0x15161719, 0x1A1B2F30, 0x1E1F2022 };
-u32 lbl_1_data_21FCC[2] = { 0x23242728, 0x292B2C2D };
-u32 lbl_1_data_21FD4[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_21FE4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_21FF4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22004[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_2200C[12] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x161D2023, 0x24000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x161D2023, 0x24000000 };
-u32 lbl_1_data_2203C[6] = { 0x10809, 0x304050A, 0xC0D0E10, 0x11122F30, 0x2223241E, 0x1F202B2C };
+u8 lbl_1_data_21F50[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21F60[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 12, 13, 15, 7, 8, 10, 0 };
+u8 lbl_1_data_21F70[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 12, 13, 15, 7, 8, 10, 0 };
+u8 lbl_1_data_21F80[8] = { 16, 1, 5, 12, 13, 7, 8, 0 };
+u8 lbl_1_data_21F88[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_21FB0[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 47, 48, 30, 31, 32, 34 };
+u8 lbl_1_data_21FCC[8] = { 35, 36, 39, 40, 41, 43, 44, 45 };
+u8 lbl_1_data_21FD4[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_21FE4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_21FF4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22004[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_2200C[48] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 35, 36, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 35, 36, 0, 0, 0 };
+u8 lbl_1_data_2203C[24] = { 0, 1, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 47, 48, 34, 35, 36, 30, 31, 32, 43, 44 };
 char lbl_1_data_22054[] = "-'(";
-u32 lbl_1_data_22058[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_22068[5] = { 0x1017181A, 0x1D202324, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_2207C[5] = { 0x1017181A, 0x1D202324, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22090[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_22098[10] = { 0x1060708, 0xB0C0D03, 0x5101213, 0x15161718, 0x1A1B0000, 0x1060708, 0xB0C0D03, 0x5101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_220C0[10] = { 0x10708, 0x9030405, 0x2F302B2C, 0x2D272829, 0x15161719, 0x1A1B0A0F, 0x1011120B, 0xC0D0E21, 0x2223241D, 0x1E1F2000 };
-u32 lbl_1_data_220E8[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_220F8[4] = { 0x10121315, 0x17181A01, 0x7080A0C, 0xD0F0500 };
-u32 lbl_1_data_22108[4] = { 0x10121315, 0x17181A01, 0x7080A0C, 0xD0F0500 };
-u32 lbl_1_data_22118[2] = { 0x10010708, 0xC0D0500 };
-u32 lbl_1_data_22120[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_22148[6] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111215, 0x1617191A, 0x1B000000 };
-u32 lbl_1_data_22160[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_22170[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22180[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22190[2] = { 0x1050708, 0xC0D1000 };
-u32 lbl_1_data_22198[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_221C0[7] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111215, 0x1617191A, 0x1B2F301E, 0x1F202223 };
+u8 lbl_1_data_22058[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_22068[20] = { 16, 23, 24, 26, 29, 32, 35, 36, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_2207C[20] = { 16, 23, 24, 26, 29, 32, 35, 36, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22090[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_22098[40] = { 1, 6, 7, 8, 11, 12, 13, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 6, 7, 8, 11, 12, 13, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_220C0[40] = { 0, 1, 7, 8, 9, 3, 4, 5, 47, 48, 43, 44, 45, 39, 40, 41, 21, 22, 23, 25, 26, 27, 10, 15, 16, 17, 18, 11, 12, 13, 14, 33, 34, 35, 36, 29, 30, 31, 32, 0 };
+u8 lbl_1_data_220E8[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_220F8[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 7, 8, 10, 12, 13, 15, 5, 0 };
+u8 lbl_1_data_22108[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 7, 8, 10, 12, 13, 15, 5, 0 };
+u8 lbl_1_data_22118[8] = { 16, 1, 7, 8, 12, 13, 5, 0 };
+u8 lbl_1_data_22120[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_22148[24] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_22160[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_22170[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22180[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22190[8] = { 1, 5, 7, 8, 12, 13, 16, 0 };
+u8 lbl_1_data_22198[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_221C0[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 47, 48, 30, 31, 32, 34, 35 };
 char lbl_1_data_221DC[] = "$'()+,-";
-u32 lbl_1_data_221E4[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_221F4[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22204[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22214[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_2221C[10] = { 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000, 0x1050607, 0x80B0C0D, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_22244[8] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E13, 0x191A1B15, 0x16172122, 0x23241D1E, 0x1F200000 };
-u32 lbl_1_data_22264[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_22274[1] = { 0x1000000 };
-u32 lbl_1_data_22278[4] = { 0x10121315, 0x17181A01, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22288[4] = { 0x10121315, 0x17181A01, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22298[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_222A0[13] = { 0x1017181A, 0x1B121315, 0x162B2E2F, 0x26292A01, 0xC0D0F07, 0x80A1C1F, 0x20212425, 0x1017181A, 0x1B121315, 0x162B2E2F, 0x26292A01, 0xC0D0F07, 0x80A1C1F };
-u32 lbl_1_data_222D4[1] = { 0x20212425 };
-u32 lbl_1_data_222D8[4] = { 0x30405, 0x708090C, 0xD0E1011, 0x121E1F20 };
+u8 lbl_1_data_221E4[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_221F4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22204[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22214[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_2221C[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_22244[32] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 33, 34, 35, 36, 29, 30, 31, 32, 0, 0 };
+u8 lbl_1_data_22264[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_22274[4] = { 1, 0, 0, 0 };
+u8 lbl_1_data_22278[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22288[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22298[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_222A0[52] = { 16, 23, 24, 26, 27, 18, 19, 21, 22, 43, 46, 47, 38, 41, 42, 1, 12, 13, 15, 7, 8, 10, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 27, 18, 19, 21, 22, 43, 46, 47, 38, 41, 42, 1, 12, 13, 15, 7, 8, 10, 28, 31 };
+u8 lbl_1_data_222D4[4] = { 32, 33, 36, 37 };
+u8 lbl_1_data_222D8[16] = { 0, 3, 4, 5, 7, 8, 9, 12, 13, 14, 16, 17, 18, 30, 31, 32 };
 char lbl_1_data_222E8[] = "\"#$+,-'()";
-u32 lbl_1_data_222F4[6] = { 0x10C0D0F, 0x7080A05, 0x1C1F2021, 0x24251017, 0x181A1213, 0x152B2E2F };
+u8 lbl_1_data_222F4[24] = { 1, 12, 13, 15, 7, 8, 10, 5, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 18, 19, 21, 43, 46, 47 };
 char lbl_1_data_2230C[] = "&)*";
-u32 lbl_1_data_22310[6] = { 0x10C0D0F, 0x7080A05, 0x1C1F2021, 0x24251017, 0x181A1213, 0x152B2E2F };
+u8 lbl_1_data_22310[24] = { 1, 12, 13, 15, 7, 8, 10, 5, 28, 31, 32, 33, 36, 37, 16, 23, 24, 26, 18, 19, 21, 43, 46, 47 };
 char lbl_1_data_22328[] = "&)*";
-u32 lbl_1_data_2232C[2] = { 0x10C0D07, 0x8051000 };
-u32 lbl_1_data_22334[10] = { 0x10B0C0D, 0x6070803, 0x5101213, 0x15161718, 0x1A1B0000, 0x10B0C0D, 0x6070803, 0x5101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_2235C[1] = { 0x10A00 };
-u32 lbl_1_data_22360[5] = { 0xD0E0F, 0x10010203, 0x4050607, 0x8090A0B, 0xC000000 };
-u32 lbl_1_data_22374[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0500 };
-u32 lbl_1_data_22384[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0500 };
-u32 lbl_1_data_22394[3] = { 0x10121701, 0xC0D0708, 0x5000000 };
-u32 lbl_1_data_223A0[5] = { 0x1060708, 0xB0C0D05, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_223B4[6] = { 0x1000000, 0x1060708, 0xB0C0D05, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_223CC[1] = { 0x10A00 };
-u32 lbl_1_data_223D0[3] = { 0xE0F10, 0x405060A, 0xB0C0000 };
-u32 lbl_1_data_223DC[4] = { 0x107080A, 0xC0D0F05, 0x10121315, 0x17181A00 };
-u32 lbl_1_data_223EC[4] = { 0x107080A, 0xC0D0F05, 0x10121315, 0x17181A00 };
-u32 lbl_1_data_223FC[2] = { 0x107080C, 0xD051000 };
-u32 lbl_1_data_22404[10] = { 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000, 0x1050B0C, 0xD060708, 0x10121315, 0x1617181A, 0x1B000000 };
-u32 lbl_1_data_2242C[7] = { 0x10304, 0x5070809, 0xA101112, 0xC0D0E15, 0x1617191A, 0x1B222324, 0x1D1E1F20 };
+u8 lbl_1_data_2232C[8] = { 1, 12, 13, 7, 8, 5, 16, 0 };
+u8 lbl_1_data_22334[40] = { 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_2235C[4] = { 0, 1, 10, 0 };
+u8 lbl_1_data_22360[20] = { 0, 13, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0 };
+u8 lbl_1_data_22374[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
+u8 lbl_1_data_22384[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
+u8 lbl_1_data_22394[12] = { 16, 18, 23, 1, 12, 13, 7, 8, 5, 0, 0, 0 };
+u8 lbl_1_data_223A0[20] = { 1, 6, 7, 8, 11, 12, 13, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_223B4[24] = { 1, 0, 0, 0, 1, 6, 7, 8, 11, 12, 13, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_223CC[4] = { 0, 1, 10, 0 };
+u8 lbl_1_data_223D0[12] = { 0, 14, 15, 16, 4, 5, 6, 10, 11, 12, 0, 0 };
+u8 lbl_1_data_223DC[16] = { 1, 7, 8, 10, 12, 13, 15, 5, 16, 18, 19, 21, 23, 24, 26, 0 };
+u8 lbl_1_data_223EC[16] = { 1, 7, 8, 10, 12, 13, 15, 5, 16, 18, 19, 21, 23, 24, 26, 0 };
+u8 lbl_1_data_223FC[8] = { 1, 7, 8, 12, 13, 5, 16, 0 };
+u8 lbl_1_data_22404[40] = { 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0, 1, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 0 };
+u8 lbl_1_data_2242C[28] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 16, 17, 18, 12, 13, 14, 21, 22, 23, 25, 26, 27, 34, 35, 36, 29, 30, 31, 32 };
 char lbl_1_data_22448[] = "*+,-&'()0/";
-u32 lbl_1_data_22454[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_22464[4] = { 0x1050C0D, 0xF07080A, 0x10121315, 0x17181A00 };
-u32 lbl_1_data_22474[4] = { 0x1050C0D, 0xF07080A, 0x10121315, 0x17181A00 };
-u32 lbl_1_data_22484[2] = { 0x1001050C, 0xD070800 };
-u32 lbl_1_data_2248C[8] = { 0x1030708, 0xC0D1017, 0x181A1B12, 0x13151600, 0x1030708, 0xC0D1017, 0x181A1B12, 0x13151600 };
-u32 lbl_1_data_224AC[2] = { 0x1120E, 0x2E000000 };
-u32 lbl_1_data_224B4[1] = { 0xE0A00 };
-u32 lbl_1_data_224B8[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_224C8[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_224D8[3] = { 0x10171201, 0x5070809, 0xC0D0E00 };
-u32 lbl_1_data_224E4[12] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x161D2023, 0x26000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x161D2023, 0x26000000 };
-u32 lbl_1_data_22514[3] = { 0x10A0C, 0xD0E1011, 0x12000000 };
-u32 lbl_1_data_22520[2] = { 0xE0F04, 0x50A0B0C };
-u32 lbl_1_data_22528[5] = { 0x1017181A, 0x1213151D, 0x20232601, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_2253C[5] = { 0x1017181A, 0x1213151D, 0x20232601, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22550[3] = { 0x101D2023, 0x1050708, 0xC0D0000 };
-u32 lbl_1_data_2255C[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_22584[10] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E2F, 0x301D1E1F, 0x20212223, 0x24262728, 0x292A2B2C, 0x2D191A1B, 0x15161700 };
-u32 lbl_1_data_225AC[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_225BC[4] = { 0x1050708, 0xA0C0D0F, 0x1017181A, 0x12131500 };
-u32 lbl_1_data_225CC[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_225DC[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_225E4[10] = { 0x103050B, 0xC0D0607, 0x8101213, 0x15161718, 0x1A1B0000, 0x103050B, 0xC0D0607, 0x8101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_2260C[9] = { 0x10304, 0x5070809, 0x1011120C, 0xD0E1319, 0x1A1B1516, 0x172B2C2D, 0x27282922, 0x23241E1F, 0x20000000 };
-u32 lbl_1_data_22630[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_22640[4] = { 0x10121315, 0x17181A01, 0x3050C0D, 0x7080000 };
-u32 lbl_1_data_22650[4] = { 0xF1001, 0x2030405, 0x6070809, 0xA0B0C00 };
-u32 lbl_1_data_22660[4] = { 0x103050C, 0xD0F0708, 0xA101213, 0x1517181A };
-u32 lbl_1_data_22670[3] = { 0x1050C0D, 0x7081012, 0x17000000 };
-u32 lbl_1_data_2267C[10] = { 0x10B0C0D, 0x6070805, 0x1017181A, 0x1B121315, 0x16000000, 0x10B0C0D, 0x6070805, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_226A4[5] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E22, 0x23241E1F };
+u8 lbl_1_data_22454[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_22464[16] = { 1, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26, 0 };
+u8 lbl_1_data_22474[16] = { 1, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26, 0 };
+u8 lbl_1_data_22484[8] = { 16, 1, 5, 12, 13, 7, 8, 0 };
+u8 lbl_1_data_2248C[32] = { 1, 3, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 1, 3, 7, 8, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0 };
+u8 lbl_1_data_224AC[8] = { 0, 1, 18, 14, 46, 0, 0, 0 };
+u8 lbl_1_data_224B4[4] = { 0, 14, 10, 0 };
+u8 lbl_1_data_224B8[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_224C8[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_224D8[12] = { 16, 23, 18, 1, 5, 7, 8, 9, 12, 13, 14, 0 };
+u8 lbl_1_data_224E4[48] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 35, 38, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 29, 32, 35, 38, 0, 0, 0 };
+u8 lbl_1_data_22514[12] = { 0, 1, 10, 12, 13, 14, 16, 17, 18, 0, 0, 0 };
+u8 lbl_1_data_22520[8] = { 0, 14, 15, 4, 5, 10, 11, 12 };
+u8 lbl_1_data_22528[20] = { 16, 23, 24, 26, 18, 19, 21, 29, 32, 35, 38, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_2253C[20] = { 16, 23, 24, 26, 18, 19, 21, 29, 32, 35, 38, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22550[12] = { 16, 29, 32, 35, 1, 5, 7, 8, 12, 13, 0, 0 };
+u8 lbl_1_data_2255C[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_22584[40] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 47, 48, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 25, 26, 27, 21, 22, 23, 0 };
+u8 lbl_1_data_225AC[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_225BC[16] = { 1, 5, 7, 8, 10, 12, 13, 15, 16, 23, 24, 26, 18, 19, 21, 0 };
+u8 lbl_1_data_225CC[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_225DC[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_225E4[40] = { 1, 3, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 3, 5, 11, 12, 13, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_2260C[36] = { 0, 1, 3, 4, 5, 7, 8, 9, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 43, 44, 45, 39, 40, 41, 34, 35, 36, 30, 31, 32, 0, 0, 0 };
+u8 lbl_1_data_22630[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_22640[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 3, 5, 12, 13, 7, 8, 0, 0 };
+u8 lbl_1_data_22650[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0 };
+u8 lbl_1_data_22660[16] = { 1, 3, 5, 12, 13, 15, 7, 8, 10, 16, 18, 19, 21, 23, 24, 26 };
+u8 lbl_1_data_22670[12] = { 1, 5, 12, 13, 7, 8, 16, 18, 23, 0, 0, 0 };
+u8 lbl_1_data_2267C[40] = { 1, 11, 12, 13, 6, 7, 8, 5, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 11, 12, 13, 6, 7, 8, 5, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_226A4[20] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 34, 35, 36, 30, 31 };
 char lbl_1_data_226B8[] = " '()+,-";
-u32 lbl_1_data_226C0[5] = { 0xD0E0F, 0x10010203, 0x4050607, 0x8090A0B, 0xC000000 };
-u32 lbl_1_data_226D4[4] = { 0x1017181A, 0x12131501, 0xC0D0F07, 0x80A0500 };
-u32 lbl_1_data_226E4[4] = { 0x10C0D0F, 0x7080A05, 0x1017181A, 0x12131500 };
-u32 lbl_1_data_226F4[2] = { 0x10C0D07, 0x8051000 };
-u32 lbl_1_data_226FC[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_22724[7] = { 0x10708, 0x9030405, 0xA0C0D0E, 0x10111226, 0x2728292A, 0x2B2C2D1D, 0x1E1F2021 };
+u8 lbl_1_data_226C0[20] = { 0, 13, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 0, 0 };
+u8 lbl_1_data_226D4[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
+u8 lbl_1_data_226E4[16] = { 1, 12, 13, 15, 7, 8, 10, 5, 16, 23, 24, 26, 18, 19, 21, 0 };
+u8 lbl_1_data_226F4[8] = { 1, 12, 13, 7, 8, 5, 16, 0 };
+u8 lbl_1_data_226FC[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_22724[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 12, 13, 14, 16, 17, 18, 38, 39, 40, 41, 42, 43, 44, 45, 29, 30, 31, 32, 33 };
 char lbl_1_data_22740[] = "\"#$";
-u32 lbl_1_data_22744[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_22754[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22764[4] = { 0x1017181A, 0x12131501, 0x507080A, 0xC0D0F00 };
-u32 lbl_1_data_22774[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_2277C[10] = { 0x1060708, 0x50B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1060708, 0x50B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_227A4[6] = { 0xF1011, 0x120B0C0D, 0xE010304, 0x5070809, 0x2223241E, 0x1F202B2C };
-u32 lbl_1_data_227BC[1] = { 0x2D272829 };
-u32 lbl_1_data_227C0[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_227D0[4] = { 0x1070803, 0x50C0D10, 0x17181A12, 0x13150000 };
-u32 lbl_1_data_227E0[4] = { 0xF1001, 0x2030405, 0x6070809, 0xA0B0C00 };
-u32 lbl_1_data_227F0[4] = { 0x107080A, 0x3050C0D, 0xF101718, 0x1A121315 };
-u32 lbl_1_data_22800[2] = { 0x1070803, 0x50C0D10 };
-u32 lbl_1_data_22808[5] = { 0x10B0C0D, 0x3050607, 0x8101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_2281C[6] = { 0x1000000, 0x10B0C0D, 0x3050607, 0x8101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_22834[4] = { 0x191A1B, 0x15161727, 0x28292B2C, 0x2D1E1F20 };
+u8 lbl_1_data_22744[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_22754[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22764[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 5, 7, 8, 10, 12, 13, 15, 0 };
+u8 lbl_1_data_22774[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_2277C[40] = { 1, 6, 7, 8, 5, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 6, 7, 8, 5, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_227A4[24] = { 0, 15, 16, 17, 18, 11, 12, 13, 14, 1, 3, 4, 5, 7, 8, 9, 34, 35, 36, 30, 31, 32, 43, 44 };
+u8 lbl_1_data_227BC[4] = { 45, 39, 40, 41 };
+u8 lbl_1_data_227C0[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_227D0[16] = { 1, 7, 8, 3, 5, 12, 13, 16, 23, 24, 26, 18, 19, 21, 0, 0 };
+u8 lbl_1_data_227E0[16] = { 0, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0 };
+u8 lbl_1_data_227F0[16] = { 1, 7, 8, 10, 3, 5, 12, 13, 15, 16, 23, 24, 26, 18, 19, 21 };
+u8 lbl_1_data_22800[8] = { 1, 7, 8, 3, 5, 12, 13, 16 };
+u8 lbl_1_data_22808[20] = { 1, 11, 12, 13, 3, 5, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_2281C[24] = { 1, 0, 0, 0, 1, 11, 12, 13, 3, 5, 6, 7, 8, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_22834[16] = { 0, 25, 26, 27, 21, 22, 23, 39, 40, 41, 43, 44, 45, 30, 31, 32 };
 char lbl_1_data_22844[] = "\"#$.0/";
-u32 lbl_1_data_2284C[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_2285C[4] = { 0x10121315, 0x17181A01, 0xC0D0F03, 0x507080A };
-u32 lbl_1_data_2286C[4] = { 0x10121315, 0x17181A01, 0xC0D0F03, 0x507080A };
-u32 lbl_1_data_2287C[2] = { 0x10010C0D, 0x5070800 };
-u32 lbl_1_data_22884[10] = { 0x10B0C0D, 0x6070803, 0x5101213, 0x15161718, 0x1A1B0000, 0x10B0C0D, 0x6070803, 0x5101213, 0x15161718, 0x1A1B0000 };
-u32 lbl_1_data_228AC[8] = { 0x10304, 0x5070809, 0xA0C0D0E, 0x10111214, 0x15161718, 0x191A1B21, 0x2223241D, 0x1E1F2000 };
-u32 lbl_1_data_228CC[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_228DC[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0500 };
-u32 lbl_1_data_228EC[4] = { 0x10121315, 0x17181A01, 0xC0D0F07, 0x80A0500 };
-u32 lbl_1_data_228FC[2] = { 0x10010C0D, 0x7080500 };
-u32 lbl_1_data_22904[10] = { 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000, 0x1050607, 0x80B0C0D, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_2292C[7] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E13, 0x191A1B15, 0x16171D1E, 0x1F202122 };
+u8 lbl_1_data_2284C[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_2285C[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 3, 5, 7, 8, 10 };
+u8 lbl_1_data_2286C[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 3, 5, 7, 8, 10 };
+u8 lbl_1_data_2287C[8] = { 16, 1, 12, 13, 5, 7, 8, 0 };
+u8 lbl_1_data_22884[40] = { 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0, 1, 11, 12, 13, 6, 7, 8, 3, 5, 16, 18, 19, 21, 22, 23, 24, 26, 27, 0, 0 };
+u8 lbl_1_data_228AC[32] = { 0, 1, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 33, 34, 35, 36, 29, 30, 31, 32, 0 };
+u8 lbl_1_data_228CC[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_228DC[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
+u8 lbl_1_data_228EC[16] = { 16, 18, 19, 21, 23, 24, 26, 1, 12, 13, 15, 7, 8, 10, 5, 0 };
+u8 lbl_1_data_228FC[8] = { 16, 1, 12, 13, 7, 8, 5, 0 };
+u8 lbl_1_data_22904[40] = { 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 5, 6, 7, 8, 11, 12, 13, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_2292C[28] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 29, 30, 31, 32, 33, 34 };
 char lbl_1_data_22948[] = "#$";
-u32 lbl_1_data_2294C[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_2295C[2] = { 0x20B0C06, 0x7000000 };
-u32 lbl_1_data_22964[4] = { 0x1017181A, 0x12131501, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_22974[4] = { 0x1017181A, 0x12131501, 0x3050708, 0xA0C0D0F };
-u32 lbl_1_data_22984[2] = { 0x10010507, 0x80C0D00 };
-u32 lbl_1_data_2298C[10] = { 0x10B0C0D, 0x6070805, 0x1017181A, 0x1B121315, 0x16000000, 0x10B0C0D, 0x6070805, 0x1017181A, 0x1B121315, 0x16000000 };
-u32 lbl_1_data_229B4[9] = { 0x10708, 0x9030405, 0xA101112, 0xC0D0E13, 0x191A1B15, 0x16172B2C, 0x2D272829, 0x2223241E, 0x1F20302F };
-u32 lbl_1_data_229D8[4] = { 0xE0F10, 0x1020304, 0x5060708, 0x90A0B0C };
-u32 lbl_1_data_229E8[4] = { 0x1017181A, 0x12131501, 0xC0D0F07, 0x80A0305 };
-u32 lbl_1_data_229F8[4] = { 0x1017181A, 0x12131501, 0xC0D0F07, 0x80A0305 };
-u32 lbl_1_data_22A08[2] = { 0x10010C0D, 0x7080500 };
-u32 lbl_1_data_22A10[1] = { 0x1000000 };
-u32 lbl_1_data_22A14[1] = { 0xC000000 };
-u32 lbl_1_data_22A18[1] = { 0x7000000 };
+u8 lbl_1_data_2294C[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_2295C[8] = { 2, 11, 12, 6, 7, 0, 0, 0 };
+u8 lbl_1_data_22964[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_22974[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 3, 5, 7, 8, 10, 12, 13, 15 };
+u8 lbl_1_data_22984[8] = { 16, 1, 5, 7, 8, 12, 13, 0 };
+u8 lbl_1_data_2298C[40] = { 1, 11, 12, 13, 6, 7, 8, 5, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0, 1, 11, 12, 13, 6, 7, 8, 5, 16, 23, 24, 26, 27, 18, 19, 21, 22, 0, 0, 0 };
+u8 lbl_1_data_229B4[36] = { 0, 1, 7, 8, 9, 3, 4, 5, 10, 16, 17, 18, 12, 13, 14, 19, 25, 26, 27, 21, 22, 23, 43, 44, 45, 39, 40, 41, 34, 35, 36, 30, 31, 32, 48, 47 };
+u8 lbl_1_data_229D8[16] = { 0, 14, 15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+u8 lbl_1_data_229E8[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 12, 13, 15, 7, 8, 10, 3, 5 };
+u8 lbl_1_data_229F8[16] = { 16, 23, 24, 26, 18, 19, 21, 1, 12, 13, 15, 7, 8, 10, 3, 5 };
+u8 lbl_1_data_22A08[8] = { 16, 1, 12, 13, 7, 8, 5, 0 };
+u8 lbl_1_data_22A10[4] = { 1, 0, 0, 0 };
+u8 lbl_1_data_22A14[4] = { 12, 0, 0, 0 };
+u8 lbl_1_data_22A18[4] = { 7, 0, 0, 0 };
 char lbl_1_data_22A1C[] = "BODY";
 char lbl_1_data_22A24[] = "FACE";
 char lbl_1_data_22A2C[] = "HANDL";
 char lbl_1_data_22A34[] = "HANDR";
 char lbl_1_data_22A3C[] = "KATAATE";
 char lbl_1_data_22A44[] = "_BOARD";
-void *lbl_1_data_22A4C[54] = { 0, lbl_1_data_22A1C, lbl_1_data_21A3C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21A64, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21A80, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21A80, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A3C, lbl_1_data_22A14, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_22B24[45] = { 0, lbl_1_data_22A1C, lbl_1_data_215F0, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21618, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21628, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21628, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_22BD8[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21CB4, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21CDC, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21CF4, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21CF4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_22C8C[45] = { 0, lbl_1_data_22A1C, lbl_1_data_22334, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_2235C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22360, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22360, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_22D40[45] = { 0, lbl_1_data_22A1C, lbl_1_data_22884, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_228AC, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_228CC, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_228CC, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22A4C[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21A3C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21A64 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21A80 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21A80 }, { 0, 0, lbl_1_data_22A3C, lbl_1_data_22A14 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22B24[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_215F0 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21618 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21628 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21628 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22BD8[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21CB4 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21CDC }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21CF4 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21CF4 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22C8C[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22334 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_2235C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22360 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22360 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22D40[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22884 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_228AC }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_228CC }, { 0, 15, lbl_1_data_22A34, lbl_1_data_228CC }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_22DF4[] = "KATAATE_R";
 char lbl_1_data_22E00[] = "KATAATE_L";
-void *lbl_1_data_22E0C[63] = { 0, lbl_1_data_22A1C, lbl_1_data_21F04, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21F2C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21F50, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21F50, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22E00, lbl_1_data_22A18, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_22F08[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21E08, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21E30, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21E54, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21E54, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_22FBC[27] = { 0, lbl_1_data_22A1C, lbl_1_data_222A0, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_222D8, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23028[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21660, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_216A8, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_216C0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_216C0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_230DC[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2193C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21964, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21980, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21980, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22E0C[7] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21F04 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21F2C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21F50 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21F50 }, { 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14 }, { 0, 0, lbl_1_data_22E00, lbl_1_data_22A18 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22F08[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21E08 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21E30 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21E54 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21E54 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_22FBC[3] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_222A0 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_222D8 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23028[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21660 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_216A8 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_216C0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_216C0 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_230DC[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2193C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21964 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21980 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21980 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_23190[] = "_STICK";
-void *lbl_1_data_23198[54] = { 0, lbl_1_data_22A1C, lbl_1_data_2221C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_22244, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22264, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22264, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_23190, lbl_1_data_22274, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23270[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2255C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_22584, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_225AC, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_225AC, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23324[63] = { 0, lbl_1_data_22A1C, lbl_1_data_2146C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21494, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_214B4, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_214B4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22E00, lbl_1_data_22A18, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23198[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2221C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_22244 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22264 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22264 }, { 0, 0, lbl_1_data_23190, lbl_1_data_22274 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23270[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2255C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_22584 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_225AC }, { 0, 15, lbl_1_data_22A34, lbl_1_data_225AC }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23324[7] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2146C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21494 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_214B4 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_214B4 }, { 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14 }, { 0, 0, lbl_1_data_22E00, lbl_1_data_22A18 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_23420[] = "_MEKA";
-void *lbl_1_data_23428[54] = { 0, lbl_1_data_22A1C, lbl_1_data_22904, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_2292C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_2294C, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_2294C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_23420, lbl_1_data_2295C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23500[63] = { 0, lbl_1_data_22A1C, lbl_1_data_213EC, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21414, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21434, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21434, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22E00, lbl_1_data_22A18, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_235FC[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21F88, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21FB0, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21FD4, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21FD4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23428[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22904 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_2292C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_2294C }, { 0, 15, lbl_1_data_22A34, lbl_1_data_2294C }, { 0, 0, lbl_1_data_23420, lbl_1_data_2295C }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23500[7] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_213EC }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21414 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21434 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21434 }, { 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14 }, { 0, 0, lbl_1_data_22E00, lbl_1_data_22A18 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_235FC[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21F88 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21FB0 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21FD4 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21FD4 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_236B0[] = "_OWL";
-void *lbl_1_data_236B8[54] = { 0, lbl_1_data_22A1C, lbl_1_data_2135C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21384, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_213A0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_213A0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_236B0, lbl_1_data_213B0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23790[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2200C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_2203C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22058, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22058, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23844[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21C38, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21C60, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21C7C, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21C7C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_238F8[45] = { 0, lbl_1_data_22A1C, lbl_1_data_22120, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_22148, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22160, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22160, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_239AC[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21D30, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21D58, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21D70, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21D70, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23A60[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21E8C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21EB4, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21ECC, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21ECC, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23B14[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21574, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_2159C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_215B8, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_215B8, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23BC8[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2267C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_226A4, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_226C0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_226C0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23C7C[45] = { 0, lbl_1_data_22A1C, lbl_1_data_22198, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_221C0, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_221E4, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_221E4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23D30[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21BAC, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21BD4, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21BF0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21BF0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23DE4[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2277C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_227A4, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_227C0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_227C0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23E98[45] = { 0, lbl_1_data_22A1C, lbl_1_data_219C0, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_219E8, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21A04, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21A04, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_23F4C[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2298C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_229B4, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_229D8, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_229D8, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24000[45] = { 0, lbl_1_data_22A1C, lbl_1_data_214EC, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21514, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_2153C, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_2153C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_240B4[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21AB8, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21AD8, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21ADC, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21ADC, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24168[45] = { 0, lbl_1_data_22A1C, lbl_1_data_224E4, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_22514, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22520, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22520, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_2421C[63] = { 0, lbl_1_data_22A1C, lbl_1_data_22404, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_2242C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22454, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22454, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22E00, lbl_1_data_22A18, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_236B8[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2135C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21384 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_213A0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_213A0 }, { 0, 0, lbl_1_data_236B0, lbl_1_data_213B0 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23790[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2200C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_2203C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22058 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22058 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23844[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21C38 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21C60 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21C7C }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21C7C }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_238F8[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22120 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_22148 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22160 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22160 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_239AC[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21D30 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21D58 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21D70 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21D70 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23A60[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21E8C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21EB4 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21ECC }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21ECC }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23B14[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21574 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_2159C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_215B8 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_215B8 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23BC8[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2267C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_226A4 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_226C0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_226C0 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23C7C[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22198 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_221C0 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_221E4 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_221E4 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23D30[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21BAC }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21BD4 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21BF0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21BF0 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23DE4[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2277C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_227A4 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_227C0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_227C0 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23E98[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_219C0 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_219E8 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21A04 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21A04 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_23F4C[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2298C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_229B4 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_229D8 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_229D8 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24000[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_214EC }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21514 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_2153C }, { 0, 15, lbl_1_data_22A34, lbl_1_data_2153C }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_240B4[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21AB8 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21AD8 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21ADC }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21ADC }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24168[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_224E4 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_22514 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22520 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22520 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_2421C[7] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22404 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_2242C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22454 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22454 }, { 0, 0, lbl_1_data_22DF4, lbl_1_data_22A14 }, { 0, 0, lbl_1_data_22E00, lbl_1_data_22A18 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_24318[] = "_KATANA";
-void *lbl_1_data_24320[54] = { 0, lbl_1_data_22A1C, lbl_1_data_21798, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_217C0, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_217E8, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_217E8, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24318, lbl_1_data_217F8, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_243F8[45] = { 0, lbl_1_data_22A1C, lbl_1_data_2248C, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_224AC, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_224B4, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_224B4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_244AC[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21830, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21860, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21878, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21878, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24560[54] = { 0, lbl_1_data_22A1C, lbl_1_data_218B8, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_218D8, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21900, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21900, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_23190, lbl_1_data_21910, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24320[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21798 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_217C0 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_217E8 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_217E8 }, { 0, 0, lbl_1_data_24318, lbl_1_data_217F8 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_243F8[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_2248C }, { 0, 5, lbl_1_data_22A24, lbl_1_data_224AC }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_224B4 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_224B4 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_244AC[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21830 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21860 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21878 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21878 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24560[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_218B8 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_218D8 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21900 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21900 }, { 0, 0, lbl_1_data_23190, lbl_1_data_21910 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_24638[] = "_OP";
-void *lbl_1_data_2463C[54] = { 0, lbl_1_data_22A1C, lbl_1_data_223A0, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_223CC, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_223D0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_223D0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24638, lbl_1_data_223B4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24714[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21700, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21728, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_2174C, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_2174C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_247C8[45] = { 0, lbl_1_data_22A1C, lbl_1_data_225E4, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_2260C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22630, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22630, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_2487C[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21B14, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21B3C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21B60, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21B60, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24930[45] = { 0, lbl_1_data_22A1C, lbl_1_data_22098, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_220C0, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_220E8, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_220E8, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_2463C[6] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_223A0 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_223CC }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_223D0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_223D0 }, { 0, 0, lbl_1_data_24638, lbl_1_data_223B4 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24714[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21700 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21728 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_2174C }, { 0, 15, lbl_1_data_22A34, lbl_1_data_2174C }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_247C8[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_225E4 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_2260C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22630 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22630 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_2487C[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21B14 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21B3C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21B60 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21B60 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24930[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22098 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_220C0 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_220E8 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_220E8 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_249E4[] = "_CARD_JOKER01";
 char lbl_1_data_249F4[] = "_CARD_JOKER02";
 char lbl_1_data_24A04[] = "_CARD_JOKER03";
@@ -1910,155 +924,155 @@ char lbl_1_data_24A74[] = "_BALL05";
 char lbl_1_data_24A7C[] = "_BALL06";
 char lbl_1_data_24A84[] = "_BALL07";
 char lbl_1_data_24A8C[] = "_BALL08";
-void *lbl_1_data_24A94[189] = { 0, lbl_1_data_22A1C, lbl_1_data_22808, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_22834, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_2284C, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_2284C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_249E4, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_249F4, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A04, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A14, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A24, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A30, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A3C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A48, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A54, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A5C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A64, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A6C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A74, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A7C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A84, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A8C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24D88[45] = { 0, lbl_1_data_22A1C, lbl_1_data_226FC, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_22724, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22744, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22744, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_24E3C[45] = { 0, lbl_1_data_22A1C, lbl_1_data_21DA8, 0, 0, 0, 0, 0, 0, (void *)0x5, lbl_1_data_22A24, lbl_1_data_21DBC, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21DD0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21DD0, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24A94[21] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_22808 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_22834 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_2284C }, { 0, 15, lbl_1_data_22A34, lbl_1_data_2284C }, { 0, 0, lbl_1_data_249E4, lbl_1_data_2281C }, { 0, 0, lbl_1_data_249F4, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A04, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A14, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A24, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A30, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A3C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A48, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A54, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A5C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A64, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A6C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A74, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A7C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A84, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A8C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24D88[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_226FC }, { 0, 5, lbl_1_data_22A24, lbl_1_data_22724 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22744 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22744 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_24E3C[5] = { { 0, 0, lbl_1_data_22A1C, lbl_1_data_21DA8 }, { 0, 5, lbl_1_data_22A24, lbl_1_data_21DBC }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21DD0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21DD0 }, { 0, 0, lbl_1_data_22A44, lbl_1_data_22A10 } };  /* fzgx-allow: A2 retail table words, not addresses */
 char lbl_1_data_24EF0[] = "c_hara";
-void *lbl_1_data_24EF8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21A90 };
-void *lbl_1_data_24F1C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21638 };
-void *lbl_1_data_24F40[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21D08 };
-void *lbl_1_data_24F64[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22374 };
-void *lbl_1_data_24F88[9] = { 0, lbl_1_data_24EF0, lbl_1_data_228DC };
-void *lbl_1_data_24FAC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21F60 };
-void *lbl_1_data_24FD0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_222F4 };
-void *lbl_1_data_24FF4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_216D0 };
-void *lbl_1_data_25018[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21990 };
-void *lbl_1_data_2503C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21E64 };
-void *lbl_1_data_25060[18] = { 0, lbl_1_data_24EF0, lbl_1_data_22278, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_23190, lbl_1_data_22274 };
-void *lbl_1_data_250A8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_225BC };
-void *lbl_1_data_250CC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_214C4 };
-void *lbl_1_data_250F0[18] = { 0, lbl_1_data_24EF0, lbl_1_data_22964, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_23420, lbl_1_data_2295C };
-void *lbl_1_data_25138[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21444 };
-void *lbl_1_data_2515C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21FE4 };
-void *lbl_1_data_25180[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22068 };
-void *lbl_1_data_251A4[18] = { 0, lbl_1_data_24EF0, lbl_1_data_213C4, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_236B0, lbl_1_data_213B0 };
-void *lbl_1_data_251EC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21C8C };
-void *lbl_1_data_25210[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22170 };
-void *lbl_1_data_25234[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21D80 };
-void *lbl_1_data_25258[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21EDC };
-void *lbl_1_data_2527C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_215C8 };
-void *lbl_1_data_252A0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_226D4 };
-void *lbl_1_data_252C4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_221F4 };
-void *lbl_1_data_252E8[27] = { 0, lbl_1_data_24EF0, lbl_1_data_21C00, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21C10, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21C10 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_25354[27] = { 0, lbl_1_data_24EF0, lbl_1_data_227D0, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_227E0, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_227E0 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_253C0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21A14 };
-void *lbl_1_data_253E4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_229E8 };
-void *lbl_1_data_25408[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21AEC };
-void *lbl_1_data_2542C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2154C };
-void *lbl_1_data_25450[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22528 };
-void *lbl_1_data_25474[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22464 };
-void *lbl_1_data_25498[18] = { 0, lbl_1_data_24EF0, lbl_1_data_217FC, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24318, lbl_1_data_217F8 };
-void *lbl_1_data_254E0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_224B8 };
-void *lbl_1_data_25504[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21888 };
-void *lbl_1_data_25528[18] = { 0, lbl_1_data_24EF0, lbl_1_data_21914, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_23190, lbl_1_data_21910 };
-void *lbl_1_data_25570[18] = { 0, lbl_1_data_24EF0, lbl_1_data_223DC, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24638, lbl_1_data_223B4 };
-void *lbl_1_data_255B8[27] = { 0, lbl_1_data_24EF0, lbl_1_data_2175C, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_2176C, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_2176C };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_25624[27] = { 0, lbl_1_data_24EF0, lbl_1_data_22640, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_22650, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_22650 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_25690[27] = { 0, lbl_1_data_24EF0, lbl_1_data_21B70, 0, 0, 0, 0, 0, 0, (void *)0xA, lbl_1_data_22A2C, lbl_1_data_21B80, 0, 0, 0, 0, 0, 0, (void *)0xF, lbl_1_data_22A34, lbl_1_data_21B80 };  /* fzgx-allow: A2 retail table words, not addresses */
-void *lbl_1_data_256FC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_220F8 };
-void *lbl_1_data_25720[153] = { 0, lbl_1_data_24EF0, lbl_1_data_2285C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_249E4, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_249F4, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A04, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A14, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A24, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A30, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A3C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A48, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A54, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A5C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A64, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A6C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A74, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A7C, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A84, lbl_1_data_2281C, 0, 0, 0, 0, 0, 0, 0, lbl_1_data_24A8C, lbl_1_data_2281C };
-void *lbl_1_data_25984[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22754 };
-void *lbl_1_data_259A8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21DE0 };
-void *lbl_1_data_259CC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21AA0 };
-void *lbl_1_data_259F0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21648 };
-void *lbl_1_data_25A14[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21D18 };
-void *lbl_1_data_25A38[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22384 };
-void *lbl_1_data_25A5C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_228EC };
-void *lbl_1_data_25A80[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21F70 };
-void *lbl_1_data_25AA4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22310 };
-void *lbl_1_data_25AC8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_216E4 };
-void *lbl_1_data_25AEC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_219A4 };
-void *lbl_1_data_25B10[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21E74 };
-void *lbl_1_data_25B34[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22288 };
-void *lbl_1_data_25B58[9] = { 0, lbl_1_data_24EF0, lbl_1_data_225CC };
-void *lbl_1_data_25B7C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_214D4 };
-void *lbl_1_data_25BA0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22974 };
-void *lbl_1_data_25BC4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21454 };
-void *lbl_1_data_25BE8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21FF4 };
-void *lbl_1_data_25C0C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2207C };
-void *lbl_1_data_25C30[9] = { 0, lbl_1_data_24EF0, lbl_1_data_213D4 };
-void *lbl_1_data_25C54[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21C9C };
-void *lbl_1_data_25C78[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22180 };
-void *lbl_1_data_25C9C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21D90 };
-void *lbl_1_data_25CC0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21EEC };
-void *lbl_1_data_25CE4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_215D8 };
-void *lbl_1_data_25D08[9] = { 0, lbl_1_data_24EF0, lbl_1_data_226E4 };
-void *lbl_1_data_25D2C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22204 };
-void *lbl_1_data_25D50[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21C20 };
-void *lbl_1_data_25D74[9] = { 0, lbl_1_data_24EF0, lbl_1_data_227F0 };
-void *lbl_1_data_25D98[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21A24 };
-void *lbl_1_data_25DBC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_229F8 };
-void *lbl_1_data_25DE0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21AFC };
-void *lbl_1_data_25E04[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2155C };
-void *lbl_1_data_25E28[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2253C };
-void *lbl_1_data_25E4C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22474 };
-void *lbl_1_data_25E70[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21810 };
-void *lbl_1_data_25E94[9] = { 0, lbl_1_data_24EF0, lbl_1_data_224C8 };
-void *lbl_1_data_25EB8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2189C };
-void *lbl_1_data_25EDC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21924 };
-void *lbl_1_data_25F00[9] = { 0, lbl_1_data_24EF0, lbl_1_data_223EC };
-void *lbl_1_data_25F24[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2177C };
-void *lbl_1_data_25F48[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22660 };
-void *lbl_1_data_25F6C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21B90 };
-void *lbl_1_data_25F90[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22108 };
-void *lbl_1_data_25FB4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2286C };
-void *lbl_1_data_25FD8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22764 };
-void *lbl_1_data_25FFC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21DF0 };
-void *lbl_1_data_26020[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21AB0 };
-void *lbl_1_data_26044[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21658 };
-void *lbl_1_data_26068[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21D28 };
-void *lbl_1_data_2608C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22394 };
-void *lbl_1_data_260B0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_228FC };
-void *lbl_1_data_260D4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21F80 };
-void *lbl_1_data_260F8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2232C };
-void *lbl_1_data_2611C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_216F8 };
-void *lbl_1_data_26140[9] = { 0, lbl_1_data_24EF0, lbl_1_data_219B8 };
-void *lbl_1_data_26164[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21E84 };
-void *lbl_1_data_26188[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22298 };
-void *lbl_1_data_261AC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_225DC };
-void *lbl_1_data_261D0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_214E4 };
-void *lbl_1_data_261F4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22984 };
-void *lbl_1_data_26218[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21464 };
-void *lbl_1_data_2623C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22004 };
-void *lbl_1_data_26260[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22090 };
-void *lbl_1_data_26284[9] = { 0, lbl_1_data_24EF0, lbl_1_data_213E4 };
-void *lbl_1_data_262A8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21CAC };
-void *lbl_1_data_262CC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22190 };
-void *lbl_1_data_262F0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21DA0 };
-void *lbl_1_data_26314[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21EFC };
-void *lbl_1_data_26338[9] = { 0, lbl_1_data_24EF0, lbl_1_data_215E8 };
-void *lbl_1_data_2635C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_226F4 };
-void *lbl_1_data_26380[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22214 };
-void *lbl_1_data_263A4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21C30 };
-void *lbl_1_data_263C8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22800 };
-void *lbl_1_data_263EC[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21A34 };
-void *lbl_1_data_26410[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22A08 };
-void *lbl_1_data_26434[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21B0C };
-void *lbl_1_data_26458[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2156C };
-void *lbl_1_data_2647C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22550 };
-void *lbl_1_data_264A0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22484 };
-void *lbl_1_data_264C4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21824 };
-void *lbl_1_data_264E8[9] = { 0, lbl_1_data_24EF0, lbl_1_data_224D8 };
-void *lbl_1_data_2650C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_218B0 };
-void *lbl_1_data_26530[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21934 };
-void *lbl_1_data_26554[9] = { 0, lbl_1_data_24EF0, lbl_1_data_223FC };
-void *lbl_1_data_26578[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2178C };
-void *lbl_1_data_2659C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22670 };
-void *lbl_1_data_265C0[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21BA0 };
-void *lbl_1_data_265E4[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22118 };
-void *lbl_1_data_26608[9] = { 0, lbl_1_data_24EF0, lbl_1_data_2287C };
-void *lbl_1_data_2662C[9] = { 0, lbl_1_data_24EF0, lbl_1_data_22774 };
-void *lbl_1_data_26650[9] = { 0, lbl_1_data_24EF0, lbl_1_data_21E00 };
+RobPart lbl_1_data_24EF8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21A90 } };
+RobPart lbl_1_data_24F1C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21638 } };
+RobPart lbl_1_data_24F40[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21D08 } };
+RobPart lbl_1_data_24F64[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22374 } };
+RobPart lbl_1_data_24F88[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_228DC } };
+RobPart lbl_1_data_24FAC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21F60 } };
+RobPart lbl_1_data_24FD0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_222F4 } };
+RobPart lbl_1_data_24FF4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_216D0 } };
+RobPart lbl_1_data_25018[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21990 } };
+RobPart lbl_1_data_2503C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21E64 } };
+RobPart lbl_1_data_25060[2] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22278 }, { 0, 0, lbl_1_data_23190, lbl_1_data_22274 } };
+RobPart lbl_1_data_250A8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_225BC } };
+RobPart lbl_1_data_250CC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_214C4 } };
+RobPart lbl_1_data_250F0[2] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22964 }, { 0, 0, lbl_1_data_23420, lbl_1_data_2295C } };
+RobPart lbl_1_data_25138[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21444 } };
+RobPart lbl_1_data_2515C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21FE4 } };
+RobPart lbl_1_data_25180[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22068 } };
+RobPart lbl_1_data_251A4[2] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_213C4 }, { 0, 0, lbl_1_data_236B0, lbl_1_data_213B0 } };
+RobPart lbl_1_data_251EC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21C8C } };
+RobPart lbl_1_data_25210[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22170 } };
+RobPart lbl_1_data_25234[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21D80 } };
+RobPart lbl_1_data_25258[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21EDC } };
+RobPart lbl_1_data_2527C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_215C8 } };
+RobPart lbl_1_data_252A0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_226D4 } };
+RobPart lbl_1_data_252C4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_221F4 } };
+RobPart lbl_1_data_252E8[3] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21C00 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21C10 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21C10 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_25354[3] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_227D0 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_227E0 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_227E0 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_253C0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21A14 } };
+RobPart lbl_1_data_253E4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_229E8 } };
+RobPart lbl_1_data_25408[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21AEC } };
+RobPart lbl_1_data_2542C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2154C } };
+RobPart lbl_1_data_25450[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22528 } };
+RobPart lbl_1_data_25474[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22464 } };
+RobPart lbl_1_data_25498[2] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_217FC }, { 0, 0, lbl_1_data_24318, lbl_1_data_217F8 } };
+RobPart lbl_1_data_254E0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_224B8 } };
+RobPart lbl_1_data_25504[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21888 } };
+RobPart lbl_1_data_25528[2] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21914 }, { 0, 0, lbl_1_data_23190, lbl_1_data_21910 } };
+RobPart lbl_1_data_25570[2] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_223DC }, { 0, 0, lbl_1_data_24638, lbl_1_data_223B4 } };
+RobPart lbl_1_data_255B8[3] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2175C }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_2176C }, { 0, 15, lbl_1_data_22A34, lbl_1_data_2176C } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_25624[3] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22640 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_22650 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_22650 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_25690[3] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21B70 }, { 0, 10, lbl_1_data_22A2C, lbl_1_data_21B80 }, { 0, 15, lbl_1_data_22A34, lbl_1_data_21B80 } };  /* fzgx-allow: A2 retail table words, not addresses */
+RobPart lbl_1_data_256FC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_220F8 } };
+RobPart lbl_1_data_25720[17] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2285C }, { 0, 0, lbl_1_data_249E4, lbl_1_data_2281C }, { 0, 0, lbl_1_data_249F4, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A04, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A14, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A24, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A30, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A3C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A48, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A54, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A5C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A64, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A6C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A74, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A7C, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A84, lbl_1_data_2281C }, { 0, 0, lbl_1_data_24A8C, lbl_1_data_2281C } };
+RobPart lbl_1_data_25984[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22754 } };
+RobPart lbl_1_data_259A8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21DE0 } };
+RobPart lbl_1_data_259CC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21AA0 } };
+RobPart lbl_1_data_259F0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21648 } };
+RobPart lbl_1_data_25A14[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21D18 } };
+RobPart lbl_1_data_25A38[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22384 } };
+RobPart lbl_1_data_25A5C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_228EC } };
+RobPart lbl_1_data_25A80[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21F70 } };
+RobPart lbl_1_data_25AA4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22310 } };
+RobPart lbl_1_data_25AC8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_216E4 } };
+RobPart lbl_1_data_25AEC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_219A4 } };
+RobPart lbl_1_data_25B10[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21E74 } };
+RobPart lbl_1_data_25B34[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22288 } };
+RobPart lbl_1_data_25B58[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_225CC } };
+RobPart lbl_1_data_25B7C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_214D4 } };
+RobPart lbl_1_data_25BA0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22974 } };
+RobPart lbl_1_data_25BC4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21454 } };
+RobPart lbl_1_data_25BE8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21FF4 } };
+RobPart lbl_1_data_25C0C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2207C } };
+RobPart lbl_1_data_25C30[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_213D4 } };
+RobPart lbl_1_data_25C54[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21C9C } };
+RobPart lbl_1_data_25C78[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22180 } };
+RobPart lbl_1_data_25C9C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21D90 } };
+RobPart lbl_1_data_25CC0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21EEC } };
+RobPart lbl_1_data_25CE4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_215D8 } };
+RobPart lbl_1_data_25D08[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_226E4 } };
+RobPart lbl_1_data_25D2C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22204 } };
+RobPart lbl_1_data_25D50[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21C20 } };
+RobPart lbl_1_data_25D74[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_227F0 } };
+RobPart lbl_1_data_25D98[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21A24 } };
+RobPart lbl_1_data_25DBC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_229F8 } };
+RobPart lbl_1_data_25DE0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21AFC } };
+RobPart lbl_1_data_25E04[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2155C } };
+RobPart lbl_1_data_25E28[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2253C } };
+RobPart lbl_1_data_25E4C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22474 } };
+RobPart lbl_1_data_25E70[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21810 } };
+RobPart lbl_1_data_25E94[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_224C8 } };
+RobPart lbl_1_data_25EB8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2189C } };
+RobPart lbl_1_data_25EDC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21924 } };
+RobPart lbl_1_data_25F00[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_223EC } };
+RobPart lbl_1_data_25F24[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2177C } };
+RobPart lbl_1_data_25F48[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22660 } };
+RobPart lbl_1_data_25F6C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21B90 } };
+RobPart lbl_1_data_25F90[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22108 } };
+RobPart lbl_1_data_25FB4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2286C } };
+RobPart lbl_1_data_25FD8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22764 } };
+RobPart lbl_1_data_25FFC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21DF0 } };
+RobPart lbl_1_data_26020[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21AB0 } };
+RobPart lbl_1_data_26044[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21658 } };
+RobPart lbl_1_data_26068[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21D28 } };
+RobPart lbl_1_data_2608C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22394 } };
+RobPart lbl_1_data_260B0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_228FC } };
+RobPart lbl_1_data_260D4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21F80 } };
+RobPart lbl_1_data_260F8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2232C } };
+RobPart lbl_1_data_2611C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_216F8 } };
+RobPart lbl_1_data_26140[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_219B8 } };
+RobPart lbl_1_data_26164[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21E84 } };
+RobPart lbl_1_data_26188[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22298 } };
+RobPart lbl_1_data_261AC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_225DC } };
+RobPart lbl_1_data_261D0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_214E4 } };
+RobPart lbl_1_data_261F4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22984 } };
+RobPart lbl_1_data_26218[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21464 } };
+RobPart lbl_1_data_2623C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22004 } };
+RobPart lbl_1_data_26260[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22090 } };
+RobPart lbl_1_data_26284[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_213E4 } };
+RobPart lbl_1_data_262A8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21CAC } };
+RobPart lbl_1_data_262CC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22190 } };
+RobPart lbl_1_data_262F0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21DA0 } };
+RobPart lbl_1_data_26314[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21EFC } };
+RobPart lbl_1_data_26338[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_215E8 } };
+RobPart lbl_1_data_2635C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_226F4 } };
+RobPart lbl_1_data_26380[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22214 } };
+RobPart lbl_1_data_263A4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21C30 } };
+RobPart lbl_1_data_263C8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22800 } };
+RobPart lbl_1_data_263EC[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21A34 } };
+RobPart lbl_1_data_26410[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22A08 } };
+RobPart lbl_1_data_26434[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21B0C } };
+RobPart lbl_1_data_26458[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2156C } };
+RobPart lbl_1_data_2647C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22550 } };
+RobPart lbl_1_data_264A0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22484 } };
+RobPart lbl_1_data_264C4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21824 } };
+RobPart lbl_1_data_264E8[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_224D8 } };
+RobPart lbl_1_data_2650C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_218B0 } };
+RobPart lbl_1_data_26530[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21934 } };
+RobPart lbl_1_data_26554[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_223FC } };
+RobPart lbl_1_data_26578[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2178C } };
+RobPart lbl_1_data_2659C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22670 } };
+RobPart lbl_1_data_265C0[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21BA0 } };
+RobPart lbl_1_data_265E4[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22118 } };
+RobPart lbl_1_data_26608[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_2287C } };
+RobPart lbl_1_data_2662C[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_22774 } };
+RobPart lbl_1_data_26650[1] = { { 0, 0, lbl_1_data_24EF0, lbl_1_data_21E00 } };
 u32 lbl_1_data_26674[45] = { 0xF4000000, 0xFC000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xB4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xFC000000, 0xF4000000, 0xFC000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xFC000000, 0xF4000000, 0xFC000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xFC000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xFC000000, 0xFC000000, 0xFC000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF4000000, 0xF0000000 };
-void *lbl_1_data_26728[45] = { lbl_1_data_240B4, lbl_1_data_22E0C, lbl_1_data_22D40, lbl_1_data_23500, lbl_1_data_22BD8, lbl_1_data_22C8C, lbl_1_data_22A4C, lbl_1_data_22FBC, lbl_1_data_23E98, lbl_1_data_23A60, lbl_1_data_24000, lbl_1_data_235FC, lbl_1_data_23F4C, lbl_1_data_22F08, lbl_1_data_24168, lbl_1_data_23844, lbl_1_data_239AC, lbl_1_data_23324, lbl_1_data_23790, lbl_1_data_236B8, lbl_1_data_23C7C, lbl_1_data_23DE4, lbl_1_data_23198, lbl_1_data_238F8, lbl_1_data_23B14, lbl_1_data_23428, lbl_1_data_230DC, lbl_1_data_23270, lbl_1_data_23028, lbl_1_data_23BC8, lbl_1_data_22B24, lbl_1_data_24560, lbl_1_data_244AC, lbl_1_data_24714, lbl_1_data_24A94, lbl_1_data_24320, lbl_1_data_2421C, lbl_1_data_24930, lbl_1_data_2463C, lbl_1_data_243F8, lbl_1_data_24D88, lbl_1_data_23D30, lbl_1_data_247C8, lbl_1_data_2487C, lbl_1_data_24E3C };
-u32 lbl_1_data_267DC[45] = { 0x5, 0x7, 0x5, 0x7, 0x5, 0x5, 0x6, 0x3, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x7, 0x5, 0x6, 0x5, 0x5, 0x6, 0x5, 0x5, 0x6, 0x5, 0x5, 0x5, 0x5, 0x5, 0x6, 0x5, 0x5, 0x15, 0x6, 0x7, 0x5, 0x6, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5 };
-void *lbl_1_data_26890[45] = { lbl_1_data_25408, lbl_1_data_24FAC, lbl_1_data_24F88, lbl_1_data_25138, lbl_1_data_24F40, lbl_1_data_24F64, lbl_1_data_24EF8, lbl_1_data_24FD0, lbl_1_data_253C0, lbl_1_data_25258, lbl_1_data_2542C, lbl_1_data_2515C, lbl_1_data_253E4, lbl_1_data_2503C, lbl_1_data_25450, lbl_1_data_251EC, lbl_1_data_25234, lbl_1_data_250CC, lbl_1_data_25180, lbl_1_data_251A4, lbl_1_data_252C4, lbl_1_data_25354, lbl_1_data_25060, lbl_1_data_25210, lbl_1_data_2527C, lbl_1_data_250F0, lbl_1_data_25018, lbl_1_data_250A8, lbl_1_data_24FF4, lbl_1_data_252A0, lbl_1_data_24F1C, lbl_1_data_25528, lbl_1_data_25504, lbl_1_data_255B8, lbl_1_data_25720, lbl_1_data_25498, lbl_1_data_25474, lbl_1_data_256FC, lbl_1_data_25570, lbl_1_data_254E0, lbl_1_data_25984, lbl_1_data_252E8, lbl_1_data_25624, lbl_1_data_25690, lbl_1_data_259A8 };
-u32 lbl_1_data_26944[45] = { 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x1, 0x3, 0x2, 0x1, 0x1, 0x2, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x1, 0x3, 0x11, 0x2, 0x1, 0x1, 0x2, 0x1, 0x1, 0x3, 0x3, 0x3, 0x1 };
-void *lbl_1_data_269F8[45] = { lbl_1_data_25DE0, lbl_1_data_25A80, lbl_1_data_25A5C, lbl_1_data_25BC4, lbl_1_data_25A14, lbl_1_data_25A38, lbl_1_data_259CC, lbl_1_data_25AA4, lbl_1_data_25D98, lbl_1_data_25CC0, lbl_1_data_25E04, lbl_1_data_25BE8, lbl_1_data_25DBC, lbl_1_data_25B10, lbl_1_data_25E28, lbl_1_data_25C54, lbl_1_data_25C9C, lbl_1_data_25B7C, lbl_1_data_25C0C, lbl_1_data_25C30, lbl_1_data_25D2C, lbl_1_data_25D74, lbl_1_data_25B34, lbl_1_data_25C78, lbl_1_data_25CE4, lbl_1_data_25BA0, lbl_1_data_25AEC, lbl_1_data_25B58, lbl_1_data_25AC8, lbl_1_data_25D08, lbl_1_data_259F0, lbl_1_data_25EDC, lbl_1_data_25EB8, lbl_1_data_25F24, lbl_1_data_25FB4, lbl_1_data_25E70, lbl_1_data_25E4C, lbl_1_data_25F90, lbl_1_data_25F00, lbl_1_data_25E94, lbl_1_data_25FD8, lbl_1_data_25D50, lbl_1_data_25F48, lbl_1_data_25F6C, lbl_1_data_25FFC };
-u32 lbl_1_data_26AAC[45] = { 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1 };
-void *lbl_1_data_26B60[45] = { lbl_1_data_26434, lbl_1_data_260D4, lbl_1_data_260B0, lbl_1_data_26218, lbl_1_data_26068, lbl_1_data_2608C, lbl_1_data_26020, lbl_1_data_260F8, lbl_1_data_263EC, lbl_1_data_26314, lbl_1_data_26458, lbl_1_data_2623C, lbl_1_data_26410, lbl_1_data_26164, lbl_1_data_2647C, lbl_1_data_262A8, lbl_1_data_262F0, lbl_1_data_261D0, lbl_1_data_26260, lbl_1_data_26284, lbl_1_data_26380, lbl_1_data_263C8, lbl_1_data_26188, lbl_1_data_262CC, lbl_1_data_26338, lbl_1_data_261F4, lbl_1_data_26140, lbl_1_data_261AC, lbl_1_data_2611C, lbl_1_data_2635C, lbl_1_data_26044, lbl_1_data_26530, lbl_1_data_2650C, lbl_1_data_26578, lbl_1_data_26608, lbl_1_data_264C4, lbl_1_data_264A0, lbl_1_data_265E4, lbl_1_data_26554, lbl_1_data_264E8, lbl_1_data_2662C, lbl_1_data_263A4, lbl_1_data_2659C, lbl_1_data_265C0, lbl_1_data_26650 };
-u32 lbl_1_data_26C14[45] = { 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1 };
-u32 lbl_1_data_26CC8[34] = { 0x18000000, 0x0, 0x18000000, 0x10000, 0x18000000, 0x20000, 0x18000000, 0x30000, 0x18000000, 0x40000, 0x18000000, 0x50000, 0x18000000, 0x60000, 0x18000000, 0x70000, 0x18000000, 0x80000, 0x18000000, 0x90000, 0x18000000, 0xA0000, 0x18000000, 0xB0000, 0x18000000, 0xC0000, 0x18000000, 0xD0000, 0x18000000, 0xE0000, 0x18000000, 0xF0000, 0x18000000, 0x100000 };
+RobPart *lbl_1_data_26728[45] = { lbl_1_data_240B4, lbl_1_data_22E0C, lbl_1_data_22D40, lbl_1_data_23500, lbl_1_data_22BD8, lbl_1_data_22C8C, lbl_1_data_22A4C, lbl_1_data_22FBC, lbl_1_data_23E98, lbl_1_data_23A60, lbl_1_data_24000, lbl_1_data_235FC, lbl_1_data_23F4C, lbl_1_data_22F08, lbl_1_data_24168, lbl_1_data_23844, lbl_1_data_239AC, lbl_1_data_23324, lbl_1_data_23790, lbl_1_data_236B8, lbl_1_data_23C7C, lbl_1_data_23DE4, lbl_1_data_23198, lbl_1_data_238F8, lbl_1_data_23B14, lbl_1_data_23428, lbl_1_data_230DC, lbl_1_data_23270, lbl_1_data_23028, lbl_1_data_23BC8, lbl_1_data_22B24, lbl_1_data_24560, lbl_1_data_244AC, lbl_1_data_24714, lbl_1_data_24A94, lbl_1_data_24320, lbl_1_data_2421C, lbl_1_data_24930, lbl_1_data_2463C, lbl_1_data_243F8, lbl_1_data_24D88, lbl_1_data_23D30, lbl_1_data_247C8, lbl_1_data_2487C, lbl_1_data_24E3C };
+s32 lbl_1_data_267DC[45] = { 0x5, 0x7, 0x5, 0x7, 0x5, 0x5, 0x6, 0x3, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5, 0x7, 0x5, 0x6, 0x5, 0x5, 0x6, 0x5, 0x5, 0x6, 0x5, 0x5, 0x5, 0x5, 0x5, 0x6, 0x5, 0x5, 0x15, 0x6, 0x7, 0x5, 0x6, 0x5, 0x5, 0x5, 0x5, 0x5, 0x5 };
+RobPart *lbl_1_data_26890[45] = { lbl_1_data_25408, lbl_1_data_24FAC, lbl_1_data_24F88, lbl_1_data_25138, lbl_1_data_24F40, lbl_1_data_24F64, lbl_1_data_24EF8, lbl_1_data_24FD0, lbl_1_data_253C0, lbl_1_data_25258, lbl_1_data_2542C, lbl_1_data_2515C, lbl_1_data_253E4, lbl_1_data_2503C, lbl_1_data_25450, lbl_1_data_251EC, lbl_1_data_25234, lbl_1_data_250CC, lbl_1_data_25180, lbl_1_data_251A4, lbl_1_data_252C4, lbl_1_data_25354, lbl_1_data_25060, lbl_1_data_25210, lbl_1_data_2527C, lbl_1_data_250F0, lbl_1_data_25018, lbl_1_data_250A8, lbl_1_data_24FF4, lbl_1_data_252A0, lbl_1_data_24F1C, lbl_1_data_25528, lbl_1_data_25504, lbl_1_data_255B8, lbl_1_data_25720, lbl_1_data_25498, lbl_1_data_25474, lbl_1_data_256FC, lbl_1_data_25570, lbl_1_data_254E0, lbl_1_data_25984, lbl_1_data_252E8, lbl_1_data_25624, lbl_1_data_25690, lbl_1_data_259A8 };
+s32 lbl_1_data_26944[45] = { 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x1, 0x3, 0x2, 0x1, 0x1, 0x2, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x1, 0x3, 0x11, 0x2, 0x1, 0x1, 0x2, 0x1, 0x1, 0x3, 0x3, 0x3, 0x1 };
+RobPart *lbl_1_data_269F8[45] = { lbl_1_data_25DE0, lbl_1_data_25A80, lbl_1_data_25A5C, lbl_1_data_25BC4, lbl_1_data_25A14, lbl_1_data_25A38, lbl_1_data_259CC, lbl_1_data_25AA4, lbl_1_data_25D98, lbl_1_data_25CC0, lbl_1_data_25E04, lbl_1_data_25BE8, lbl_1_data_25DBC, lbl_1_data_25B10, lbl_1_data_25E28, lbl_1_data_25C54, lbl_1_data_25C9C, lbl_1_data_25B7C, lbl_1_data_25C0C, lbl_1_data_25C30, lbl_1_data_25D2C, lbl_1_data_25D74, lbl_1_data_25B34, lbl_1_data_25C78, lbl_1_data_25CE4, lbl_1_data_25BA0, lbl_1_data_25AEC, lbl_1_data_25B58, lbl_1_data_25AC8, lbl_1_data_25D08, lbl_1_data_259F0, lbl_1_data_25EDC, lbl_1_data_25EB8, lbl_1_data_25F24, lbl_1_data_25FB4, lbl_1_data_25E70, lbl_1_data_25E4C, lbl_1_data_25F90, lbl_1_data_25F00, lbl_1_data_25E94, lbl_1_data_25FD8, lbl_1_data_25D50, lbl_1_data_25F48, lbl_1_data_25F6C, lbl_1_data_25FFC };
+s32 lbl_1_data_26AAC[45] = { 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1 };
+RobPart *lbl_1_data_26B60[45] = { lbl_1_data_26434, lbl_1_data_260D4, lbl_1_data_260B0, lbl_1_data_26218, lbl_1_data_26068, lbl_1_data_2608C, lbl_1_data_26020, lbl_1_data_260F8, lbl_1_data_263EC, lbl_1_data_26314, lbl_1_data_26458, lbl_1_data_2623C, lbl_1_data_26410, lbl_1_data_26164, lbl_1_data_2647C, lbl_1_data_262A8, lbl_1_data_262F0, lbl_1_data_261D0, lbl_1_data_26260, lbl_1_data_26284, lbl_1_data_26380, lbl_1_data_263C8, lbl_1_data_26188, lbl_1_data_262CC, lbl_1_data_26338, lbl_1_data_261F4, lbl_1_data_26140, lbl_1_data_261AC, lbl_1_data_2611C, lbl_1_data_2635C, lbl_1_data_26044, lbl_1_data_26530, lbl_1_data_2650C, lbl_1_data_26578, lbl_1_data_26608, lbl_1_data_264C4, lbl_1_data_264A0, lbl_1_data_265E4, lbl_1_data_26554, lbl_1_data_264E8, lbl_1_data_2662C, lbl_1_data_263A4, lbl_1_data_2659C, lbl_1_data_265C0, lbl_1_data_26650 };
+s32 lbl_1_data_26C14[45] = { 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1 };
+JointMirror lbl_1_data_26CC8[17] = { { 0x18, 0, 0, 0, 0 }, { 0x18, 0, 0, 0, 1 }, { 0x18, 0, 0, 0, 2 }, { 0x18, 0, 0, 0, 3 }, { 0x18, 0, 0, 0, 4 }, { 0x18, 0, 0, 0, 5 }, { 0x18, 0, 0, 0, 6 }, { 0x18, 0, 0, 0, 7 }, { 0x18, 0, 0, 0, 8 }, { 0x18, 0, 0, 0, 9 }, { 0x18, 0, 0, 0, 10 }, { 0x18, 0, 0, 0, 11 }, { 0x18, 0, 0, 0, 12 }, { 0x18, 0, 0, 0, 13 }, { 0x18, 0, 0, 0, 14 }, { 0x18, 0, 0, 0, 15 }, { 0x18, 0, 0, 0, 16 } };
 char lbl_1_data_26D50[] = "";
 char lbl_1_data_26D54[] = "_1000";
 char lbl_1_data_26D5C[] = "_500";
@@ -2238,7 +1252,7 @@ static inline int isSpecial(s32 id) {
     return id == 0x15 || id == 0x29 || id == 0x21 || id == 0x2a || id == 0x2b;
 }
 
-void fn_1_8E4A4(s32 id, u32 flags, void *arg) {
+void fn_1_8E4A4(s32 id, u32 flags, u32 color_mask) {
     char buf[64];
 
     char *name = lbl_1_data_20D1C[id];
@@ -2246,64 +1260,64 @@ void fn_1_8E4A4(s32 id, u32 flags, void *arg) {
     u32 i;
     int special;
 
-    fn_1_96664((void *)id, (void *)flags, (void *)arg);
+    fn_1_96664(id, flags, color_mask);
     fn_1_956EC(id, flags);
 
     if (lbl_1_bss_960 == 14 && flags == 0x10000000) {
         sprintf(buf, "%s_win.mta", name);
-        fn_1_96130((void *)buf);
+        fn_1_96130(buf);
     } else {
         sprintf(buf, "%s_test.mta", name);
-        fn_1_96130((void *)buf);
+        fn_1_96130(buf);
         special = isSpecial(id);
         if ((flags & (special ? FLAGS_HI3 : FLAGS_HI2)) &&
             (lbl_1_data_26674[id] & 0x40000000)) {
             sprintf(buf, "%s_hand.mta", name);
-            fn_1_96130((void *)buf);
+            fn_1_96130(buf);
         }
         hi = flags & FLAGS_HI2;
         if (hi && (lbl_1_data_26674[id] & 0x20000000)) {
             sprintf(buf, "%s_face.mta", name);
-            fn_1_96130((void *)buf);
+            fn_1_96130(buf);
         }
         if (hi && (lbl_1_data_26674[id] & 0x10000000)) {
             sprintf(buf, "%s_lip.mta", name);
-            fn_1_96130((void *)buf);
+            fn_1_96130(buf);
         }
         if (hi && (lbl_1_data_26674[id] & 0x08000000)) {
             sprintf(buf, "%s_eye.mta", name);
-            fn_1_96130((void *)buf);
+            fn_1_96130(buf);
         }
         if ((flags & FLAGS_HI3) && (lbl_1_data_26674[id] & 0x04000000)) {
             for (i = 0; i < 20; i++) {
                 sprintf(buf, "%s.mta", findPart(id, i));
                 if (strcmp(buf, ".mta")) {
-                    fn_1_96130((void *)buf);
+                    fn_1_96130(buf);
                 }
             }
         }
     }
     sprintf(buf, "%s_common.mal", name);
-    fn_1_96130((void *)buf);
+    fn_1_96130(buf);
 }
 /* fzgx:end fn_1_8E4A4 */
 
 /* fzgx:begin fn_1_8E728 */
-void fn_1_8E728(struct Unk_1_8E728 *p, u8 idx) {
+void fn_1_8E728(Rob *rob, u8 idx) {
     s32 i;
 
-    if (p != 0) {
+    if (rob != 0) {
         idx %= 4;
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        if ((PPC_RLWNM(p->field_9c, ((idx + 1) & 31), 31, 31) != 0)) {
+        if ((PPC_RLWNM(rob->color_mask, ((idx + 1) & 31), 31, 31) != 0)) {
             for (i = 0; i < 5; i++) {
-                u32 v0 = p->field_e4[i];
-                u32 v1 = p->field_f8[i][idx];
+                AvModelArchive *v0 = rob->models[i];
+                struct AvTextureList *v1 = rob->textures[i][idx];
                 if (v0 != 0 && v1 != 0) {
-                    fn_800713E0((uintptr_t)((struct Sig_fn_800713E0_fn_800713E0_Arg0 *)v0), v1);
+                    fn_800713E0(v0, v1);
                 }
             }
-            p->field_98 = idx;
+            rob->color = idx;
         }
     }
 }
@@ -2327,7 +1341,7 @@ static inline s32 rob_first_slot(s32 *slots) {
     return value;
 }
 
-void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2) {
+void fn_1_8E7D0(Rob *rob, s32 idx, u32 mask, u32 mask2) {
     char *name;
     s32 i;
     u32 face;
@@ -2338,8 +1352,8 @@ void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2) {
     s32 special;
 
     name = lbl_1_data_20D1C[idx];
-    car->unk_0 = 1;
-    handle = rob_first_slot(car->unk_4);
+    rob->loaded = 1;
+    handle = rob_first_slot(rob->archives);
     if (handle != -1) {
         fn_1_12A2B8(1);
         fn_1_12A2D0(handle);
@@ -2349,183 +1363,183 @@ void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2) {
     if (mask == 0) {
         mask = 0x80000000;
     }
-    car->unk_1C = 0;
-    car->unk_20 = 0;
-    car->unk_24 = 0;
-    car->unk_28 = 0;
-    car->unk_18 = 0;
-    car->unk_88 = idx;
+    rob->motion_list = 0;
+    rob->motion_list_file = 0;
+    rob->unk_24 = 0;
+    rob->hand_motion = 0;
+    rob->flags = 0;
+    rob->character = idx;
     if (mask >> 31) {
-        car->unk_8C = 0;
+        rob->lod = 0;
     } else if ((mask >> 30) & 1) {
-        car->unk_8C = 1;
+        rob->lod = 1;
     } else if ((mask >> 29) & 1) {
-        car->unk_8C = 2;
+        rob->lod = 2;
     } else if ((mask >> 28) & 1) {
-        car->unk_8C = 3;
+        rob->lod = 3;
     } else if ((mask >> 27) & 1) {
-        car->unk_8C = 4;
+        rob->lod = 4;
     } else {
-        car->unk_8C = 0;
+        rob->lod = 0;
         mask = 0x80000000;
     }
-    car->unk_94 = mask;
+    rob->lod_mask = mask;
     if (mask2 >> 31) {
-        car->unk_98 = 0;
+        rob->color = 0;
     } else if ((mask2 >> 30) & 1) {
-        car->unk_98 = 1;
+        rob->color = 1;
     } else if ((mask2 >> 29) & 1) {
-        car->unk_98 = 2;
+        rob->color = 2;
     } else if ((mask2 >> 28) & 1) {
-        car->unk_98 = 3;
+        rob->color = 3;
     } else {
-        car->unk_98 = 0;
+        rob->color = 0;
         mask2 = 0x80000000;
     }
-    car->unk_9C = mask2;
-    car->unk_90 = car->unk_8C;
-    car->unk_A4 = 0;
-    car->unk_A2 = 0;
-    car->unk_A0 = 0;
+    rob->color_mask = mask2;
+    rob->prev_lod = rob->lod;
+    rob->rot_z = 0;
+    rob->rot_x = 0;
+    rob->rot_y = 0;
     {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
 
-        car->unk_A8 = zero;
+        rob->pos = zero;
     }
-    car->unk_B4 = 0.0f;
-    car->unk_B8 = 1.0f;
+    rob->height = 0.0f;
+    rob->scale = 1.0f;
     for (k = 0; k < 5; k++) {
         if (k == 0) {
-            car->unk_BC[k] = lbl_1_data_26728[idx];
-            car->unk_D0[k] = lbl_1_data_267DC[idx];
+            rob->parts[k] = lbl_1_data_26728[idx];
+            rob->part_count[k] = lbl_1_data_267DC[idx];
         } else if (k == 1) {
-            car->unk_BC[k] = lbl_1_data_26728[idx];
-            car->unk_D0[k] = lbl_1_data_267DC[idx];
+            rob->parts[k] = lbl_1_data_26728[idx];
+            rob->part_count[k] = lbl_1_data_267DC[idx];
         } else if (k == 2) {
-            car->unk_BC[k] = lbl_1_data_26890[idx];
-            car->unk_D0[k] = lbl_1_data_26944[idx];
+            rob->parts[k] = lbl_1_data_26890[idx];
+            rob->part_count[k] = lbl_1_data_26944[idx];
         } else if (k == 3) {
-            car->unk_BC[k] = lbl_1_data_269F8[idx];
-            car->unk_D0[k] = lbl_1_data_26AAC[idx];
+            rob->parts[k] = lbl_1_data_269F8[idx];
+            rob->part_count[k] = lbl_1_data_26AAC[idx];
         } else if (k == 4) {
-            car->unk_BC[k] = lbl_1_data_26B60[idx];
-            car->unk_D0[k] = lbl_1_data_26C14[idx];
+            rob->parts[k] = lbl_1_data_26B60[idx];
+            rob->part_count[k] = lbl_1_data_26C14[idx];
         } else {
-            car->unk_BC[k] = 0;
-            car->unk_D0[k] = 0;
+            rob->parts[k] = 0;
+            rob->part_count[k] = 0;
         }
-        car->unk_E4[k] = 0;
-        car->unk_F8[k][0] = 0;
-        car->unk_F8[k][1] = 0;
-        car->unk_F8[k][2] = 0;
-        car->unk_F8[k][3] = 0;
+        rob->models[k] = 0;
+        rob->textures[k][0] = 0;
+        rob->textures[k][1] = 0;
+        rob->textures[k][2] = 0;
+        rob->textures[k][3] = 0;
     }
-    fn_1_96630((void *)car, (void *)mask, (void *)mask2);
+    fn_1_96630(rob, mask, mask2);
     {
-        Fn8E7D0Part part = {0};
+        RobSlot slot = {0};
 
-        car->unk_148 = part;
-    }
-    {
-        Fn8E7D0Part part = {0};
-
-        car->unk_168 = part;
+        rob->slots[ROB_BODY] = slot;
     }
     {
-        Fn8E7D0Part part = {0};
+        RobSlot slot = {0};
 
-        car->unk_188 = part;
+        rob->slots[ROB_HAND_R] = slot;
     }
     {
-        Fn8E7D0Part part = {0};
+        RobSlot slot = {0};
 
-        car->unk_1A8 = part;
+        rob->slots[ROB_HAND_L] = slot;
     }
     {
-        Fn8E7D0Part part = {0};
+        RobSlot slot = {0};
 
-        car->unk_1C8 = part;
+        rob->slots[ROB_FACE] = slot;
     }
     {
-        Fn8E7D0Part part = {0};
+        RobSlot slot = {0};
 
-        car->unk_1E8 = part;
+        rob->slots[ROB_LIP] = slot;
+    }
+    {
+        RobSlot slot = {0};
+
+        rob->slots[ROB_EYE] = slot;
     }
     for (k = 0; k < 20; k++) {
-        Fn8E7D0Part part = {0};
+        RobSlot slot = {0};
 
-        car->unk_208[k] = part;
+        rob->accessories[k] = slot;
     }
-    fn_1_95950(car);
+    fn_1_95950(rob);
     if (lbl_1_bss_960 == 14 && mask == 0x10000000) {
         sprintf(buf, "%s_win.mta", name);
     } else {
         sprintf(buf, "%s_test.mta", name);
     }
-    fn_1_9617C((void *)&car->unk_148, (void *)buf);
+    fn_1_9617C(&rob->slots[ROB_BODY], buf);
     special = idx == 0x15 || idx == 0x29 || idx == 0x21 || idx == 0x2A || idx == 0x2B;
     if ((mask & (special ? (1U << 31) | (1U << 30) | (1U << 29) : (1U << 31) | (1U << 30))) && (lbl_1_data_26674[idx] & 0x40000000)) {
         sprintf(buf, "%s_hand.mta", name);
-        fn_1_9617C((void *)&car->unk_168, (void *)buf);
-        car->unk_188.unk_C = car->unk_168.unk_C;
-        if (car->unk_188.unk_8 != NULL && car->unk_188.unk_C != NULL) {
-            fn_1_426E4(car->unk_188.unk_8, car->unk_188.unk_C);
+        fn_1_9617C(&rob->slots[ROB_HAND_R], buf);
+        rob->slots[ROB_HAND_L].motions = rob->slots[ROB_HAND_R].motions;
+        if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+            fn_1_426E4(rob->slots[ROB_HAND_L].skeleton, rob->slots[ROB_HAND_L].motions);
         }
     }
     face = mask & ((1U << 31) | (1U << 30));
     if (face && (lbl_1_data_26674[idx] & 0x20000000)) {
         sprintf(buf, "%s_face.mta", name);
-        fn_1_9617C((void *)&car->unk_1A8, (void *)buf);
+        fn_1_9617C(&rob->slots[ROB_FACE], buf);
     }
     if (face && (lbl_1_data_26674[idx] & 0x10000000)) {
         sprintf(buf, "%s_lip.mta", name);
-        fn_1_9617C((void *)&car->unk_1C8, (void *)buf);
+        fn_1_9617C(&rob->slots[ROB_LIP], buf);
     }
     if (face && (lbl_1_data_26674[idx] & 0x08000000)) {
         sprintf(buf, "%s_eye.mta", name);
-        fn_1_9617C((void *)&car->unk_1E8, (void *)buf);
+        fn_1_9617C(&rob->slots[ROB_EYE], buf);
     }
     if ((mask & ((1U << 31) | (1U << 30) | (1U << 29))) && (lbl_1_data_26674[idx] & 0x04000000)) {
         for (j = 0; j < 20; j++) {
-            if (car->unk_208[j].unk_8 != NULL) {
-                sprintf(buf, "%s.mta", findPart(car->unk_88, j));
+            if (rob->accessories[j].skeleton != NULL) {
+                sprintf(buf, "%s.mta", findPart(rob->character, j));
                 if (strcmp(buf, ".mta")) {
-                    fn_1_9617C((void *)&car->unk_208[j], (void *)buf);
+                    fn_1_9617C(&rob->accessories[j], buf);
                 }
             }
         }
     }
     sprintf(buf, "%s_common.mal", name);
-    fn_1_967A8((void *)car, (void *)buf);
-    if (car->unk_148.unk_8 != NULL && car->unk_148.unk_C != NULL) {
-        fn_1_933D8((void *)car, (void *)&car->unk_148, 0);
+    fn_1_967A8(rob, buf);
+    if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
+        fn_1_933D8(rob, &rob->slots[ROB_BODY], 0);
     }
-    if (car->unk_168.unk_8 != NULL && car->unk_168.unk_C != NULL) {
-        fn_1_934CC((void *)car, (void *)&car->unk_168, "TE_R");
+    if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
+        fn_1_934CC(rob, &rob->slots[ROB_HAND_R], "TE_R");
     }
-    if (car->unk_188.unk_8 != NULL && car->unk_188.unk_C != NULL) {
-        fn_1_934CC((void *)car, (void *)&car->unk_188, "TE_RM");
+    if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+        fn_1_934CC(rob, &rob->slots[ROB_HAND_L], "TE_RM");
     }
-    if (car->unk_1A8.unk_8 != NULL && car->unk_1A8.unk_C != NULL) {
-        fn_1_934CC((void *)car, (void *)&car->unk_1A8, lbl_1_data_22A24);
+    if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+        fn_1_934CC(rob, &rob->slots[ROB_FACE], lbl_1_data_22A24);
     }
-    if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL) {
-        fn_1_934CC((void *)car, (void *)&car->unk_1C8, "LIP");
+    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
+        fn_1_934CC(rob, &rob->slots[ROB_LIP], "LIP");
     }
-    if (car->unk_1E8.unk_8 != NULL && car->unk_1E8.unk_C != NULL) {
-        fn_1_934CC((void *)car, (void *)&car->unk_1E8, "EYE");
+    if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
+        fn_1_934CC(rob, &rob->slots[ROB_EYE], "EYE");
     }
     for (i = 0; i < 20; i++) {
-        if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-            fn_1_934CC((void *)car, (void *)&car->unk_208[i], "ACCE");
+        if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+            fn_1_934CC(rob, &rob->accessories[i], "ACCE");
         }
     }
-    fn_1_107930(car);
-    fn_80008BEC(car->unk_488, 0, 0x30);
-    car->unk_4B8 = 0;
-    car->unk_4BC = 0;
-    car->unk_4C0 = 0;
-    car->unk_4C4 = 0;
+    fn_1_107930(rob);
+    fn_80008BEC(&rob->speech, 0, sizeof(RobSpeech));
+    rob->blink_wait = 0;
+    rob->texture_scroll[0] = 0;
+    rob->texture_scroll[1] = 0;
+    rob->unk_4C4 = 0;
     if (handle != -1) {
         fn_1_12A2B8(0);
     }
@@ -2533,14 +1547,14 @@ void fn_1_8E7D0(Fn8E7D0Car *car, s32 idx, u32 mask, u32 mask2) {
 /* fzgx:end fn_1_8E7D0 */
 
 /* fzgx:begin fn_1_8F198 */
-void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
+void fn_1_8F198(Rob *rob, s32 idx, u32 mask, u32 mask2) {
     char buf[0x40];
     s32 i;
     s32 j;
     u32 size;
     char *name;
-    uintptr_t src;
-    uintptr_t dst;
+    u8 *src;
+    u8 *dst;
     u32 orig;
     u32 total;
 
@@ -2551,11 +1565,11 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
     if (mask2 == 0) {
         mask2 = 0x80000000;
     }
-    obj->handles[0] = -1;
-    obj->handles[1] = -1;
-    obj->handles[2] = -1;
-    obj->handles[3] = -1;
-    obj->handles[4] = -1;
+    rob->archives[0] = -1;
+    rob->archives[1] = -1;
+    rob->archives[2] = -1;
+    rob->archives[3] = -1;
+    rob->archives[4] = -1;
 
     for (i = 0; i < 5; i++) {
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
@@ -2570,28 +1584,28 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
         strcat(buf, "_sel");
         switch (i) {
         case 1:
-            strcat(buf, (char *)(((u8 *)lbl_1_data_26D6C)));
+            strcat(buf, lbl_1_data_26D6C);
             break;
         case 2:
-            strcat(buf, (char *)(((u8 *)lbl_1_data_26D54)));
+            strcat(buf, lbl_1_data_26D54);
             break;
         case 3:
-            strcat(buf, (char *)(((u8 *)lbl_1_data_26D5C)));
+            strcat(buf, lbl_1_data_26D5C);
             break;
         case 4:
-            strcat(buf, (char *)(((u8 *)lbl_1_data_26D64)));
+            strcat(buf, lbl_1_data_26D64);
             break;
         }
         strcat(buf, ".arc.lz");
-        obj->handles[i] = fn_1_12A32C(buf);
-        if (obj->handles[i] == -1) {
+        rob->archives[i] = fn_1_12A32C(buf);
+        if (rob->archives[i] == -1) {
             continue;
         }
         if (mask2 == 0x80000000 || mask2 == 0x40000000 || mask2 == 0x20000000 || mask2 == 0x10000000) {
             fn_1_12A2B8(1);
-            fn_1_12A2D0(obj->handles[i]);
-            fn_1_12AB38((void *)("chara"));
-            total = fn_80009FB4(fn_1_12A290(obj->handles[i]));
+            fn_1_12A2D0(rob->archives[i]);
+            fn_1_12AB38("chara");
+            total = fn_80009FB4(fn_1_12A290(rob->archives[i]));
             orig = total;
             sprintf(buf, "%s%s%s.tpl", name, sDirs[i], sExts[0]);
             dst = fn_1_12A6D8(buf);
@@ -2604,31 +1618,31 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
                     total -= size;
                 } else {
                     if (dst != src) {
-                        fn_80008BA8((void *)dst, (void *)src, size);
-                        DCFlushRange((void *)dst, size);
+                        fn_80008BA8(dst, src, size);
+                        DCFlushRange(dst, size);
                     }
                     dst += size;
                 }
             }
             if (orig != total) {
-                fn_80009CAC(fn_1_12A290(obj->handles[i]), total);
+                fn_80009CAC(fn_1_12A290(rob->archives[i]), total);
             }
-            fn_1_12AB38((void *)(".."));
+            fn_1_12AB38("..");
             fn_1_12A2B8(0);
         }
     }
-    fn_1_8E7D0((void *)obj, idx, mask, mask2);
+    fn_1_8E7D0(rob, idx, mask, mask2);
 }
 /* fzgx:end fn_1_8F198 */
 
 /* fzgx:begin fn_1_8F45C */
-void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2) {
-    obj->field_4 = -1;
-    obj->field_8 = -1;
-    obj->field_c = -1;
-    obj->field_10 = -1;
-    obj->field_14 = -1;
-    fn_1_8E7D0((void *)obj, idx, mask, mask2);
+void fn_1_8F45C(Rob *rob, s32 idx, u32 mask, u32 mask2) {
+    rob->archives[0] = -1;
+    rob->archives[1] = -1;
+    rob->archives[2] = -1;
+    rob->archives[3] = -1;
+    rob->archives[4] = -1;
+    fn_1_8E7D0(rob, idx, mask, mask2);
 }
 /* fzgx:end fn_1_8F45C */
 
@@ -2645,222 +1659,222 @@ static inline void rob_free_slot(s32 *slot) {
  * keeps it on its own. MWCC does both unasked only if the function is small before its own inlines are expanded; with
  * the two loop bodies as helpers it is, and all three match. F-Zero AX (disc GFZJ8P Rev C, main.dol, 800a2a4c) has the
  * same two loops and calls the function from its counterparts of both callers. */
-void fn_1_8F494(Fn9012CCar *obj) {
+void fn_1_8F494(Rob *rob) {
     s32 value;
     s32 k;
 
-    if (obj->unk_0 != 0) {
-        value = rob_first_slot(obj->unk_4);
+    if (rob->loaded != 0) {
+        value = rob_first_slot(rob->archives);
         if (value != -1) {
             fn_1_12A2B8(1);
             fn_1_12A2D0(value);
         } else {
             fn_1_12A2B8(0);
         }
-        fn_1_9724C(obj);
-        fn_1_107C4C(obj);
-        fn_1_966A0((void *)obj);
-        fn_1_95EF0((void *)obj);
-        fn_1_8F5A4((Fn1_8F5A4_Object *)obj);
+        fn_1_9724C(rob);
+        fn_1_107C4C(rob);
+        fn_1_966A0(rob);
+        fn_1_95EF0(rob);
+        fn_1_8F5A4(rob);
         GXInvalidateTexAll();
         for (k = 0; k < 5; k++) {
-            rob_free_slot(&obj->unk_4[k]);
+            rob_free_slot(&rob->archives[k]);
         }
         if (value != -1) {
             fn_1_12A2B8(0);
         }
-        obj->unk_0 = 0;
+        rob->loaded = 0;
     }
 }
 /* fzgx:end fn_1_8F494 */
 
 /* fzgx:begin fn_1_8F5A4 */
-void fn_1_8F5A4(Fn1_8F5A4_Object *obj) {
+void fn_1_8F5A4(Rob *rob) {
     u32 i;
 
-    fn_1_961F0((void *)obj->pad_148);
-    fn_1_961F0((void *)obj->pad_168);
-    fn_1_961F0((void *)obj->pad_1a8);
-    fn_1_961F0((void *)obj->pad_1c8);
-    fn_1_961F0((void *)obj->pad_1e8);
-    for (i = 0; i < 0x14; i++) {
-        fn_1_961F0((void *)obj->entries[i]);
+    fn_1_961F0(&rob->slots[ROB_BODY]);
+    fn_1_961F0(&rob->slots[ROB_HAND_R]);
+    fn_1_961F0(&rob->slots[ROB_FACE]);
+    fn_1_961F0(&rob->slots[ROB_LIP]);
+    fn_1_961F0(&rob->slots[ROB_EYE]);
+    for (i = 0; i < ROB_ACCESSORY_COUNT; i++) {
+        fn_1_961F0(&rob->accessories[i]);
     }
-    fn_1_968FC((void *)obj);
+    fn_1_968FC(rob);
 }
 /* fzgx:end fn_1_8F5A4 */
 
 /* fzgx:begin RobExec */
 /* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
-static void rob_open_lip(Fn8F62CCar *car) {
-    f32 saved = car->unk_1C8.unk_8->unk_28;
+static void rob_open_lip(Rob *rob) {
+    f32 saved = rob->slots[ROB_LIP].skeleton->blend_frame;
 
-    car->unk_1C8.unk_8->unk_28 = 100.0f * (1.0f - car->unk_494);
-    fn_1_42E74((void *)car->unk_1C8.unk_8);
-    car->unk_1C8.unk_8->unk_28 = 1.0f + saved;
+    rob->slots[ROB_LIP].skeleton->blend_frame = 100.0f * (1.0f - rob->speech.blend);
+    fn_1_42E74(rob->slots[ROB_LIP].skeleton);
+    rob->slots[ROB_LIP].skeleton->blend_frame = 1.0f + saved;
 }
 
 /* Static helper. MWCC inlines it into RobExec. The retail link removed its out-of-line copy (strip_allow.txt). */
-static void rob_set_blink_wait(Fn8F62CCar *car) {
-    car->unk_4B8 = (s32)(180.0f * (rand15() / 32767.0f));
+static void rob_set_blink_wait(Rob *rob) {
+    rob->blink_wait = (s32)(180.0f * (rand15() / 32767.0f));
 }
 
-static inline void fn_1_8F62C_part(Fn8F62CCar *car, Fn8F62CPart *part, u32 index) {
-    Fn8F62CResult result;
+static inline void fn_1_8F62C_part(Rob *rob, RobSlot *slot, u32 index) {
+    RobMotionKey result;
 
-    if (part->unk_1C != 0) {
-        fn_1_42E74((void *)part->unk_8);
+    if (slot->own_motion != 0) {
+        fn_1_42E74(slot->skeleton);
         {
-            Fn8F62CResult init = {0xFFFF, 0xFFFF, -1.0f, 0xFFFF, 0xFFFF};
+            RobMotionKey init = {0xFFFF, 0xFFFF, -1.0f, 0xFFFF, 0xFFFF};
 
-            part->unk_10 = init;
+            slot->key = init;
         }
         return;
     }
-    motasglist_interp_entry((void *)car->unk_1C, index, (void *)&result);
-    if (part->unk_10.unk_2 != result.unk_2 || part->unk_10.unk_8 != result.unk_8 || part->unk_10.unk_4 != result.unk_4) {
-        fn_1_933D8((void *)car, (void *)part, result.unk_2 != 0 ? (u16)(result.unk_2 - 1) : 0);
-        part->unk_10 = result;
+    motasglist_interp_entry(rob->motion_list, index, &result);
+    if (slot->key.next_motion != result.next_motion || slot->key.flags != result.flags || slot->key.value != result.value) {
+        fn_1_933D8(rob, slot, result.next_motion != 0 ? (u16)(result.next_motion - 1) : 0);
+        slot->key = result;
     }
-    if (part->unk_10.unk_8 & 2) {
-        fn_1_42E74((void *)part->unk_8);
+    if (slot->key.flags & 2) {
+        fn_1_42E74(slot->skeleton);
     } else {
-        fn_1_43058(part->unk_8, 0, 100, result.unk_4);
+        fn_1_43058(slot->skeleton, 0, 100, result.value);
     }
 }
 
 void RobExec(void *context) {
-    Fn8F62CCar *car = context;
+    Rob *rob = context;
     u8 match[20];
     Vec3 vec;
     u32 i;
-    void *object;
+    Skeleton *object;
 
-    if (car == NULL) {
+    if (rob == NULL) {
         return;
     }
-    if (car->unk_18 & (1U << 31)) {
+    if (rob->flags & (1U << 31)) {
         return;
     }
-    if (car->unk_148.unk_8->unk_40 & 4) {
-        fn_1_95158((void *)car);
+    if (rob->slots[ROB_BODY].skeleton->motion.flags & 4) {
+        fn_1_95158(rob);
     }
     for (i = 0; i < 20; i++) {
-        if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL
-            && ((char *)strstr((void *)(((char *)game_b_strtable_get((void *)car->unk_208[i].unk_C, car->unk_208[i].unk_0))),
-                           (void *)(((char *)game_b_strtable_get((void *)car->unk_148.unk_C, car->unk_148.unk_0))))) != NULL) {
+        if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL
+            && ((char *)strstr(game_b_strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion),
+                           game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion))) != NULL) {
             match[i] = 1;
         } else {
             match[i] = 0;
         }
     }
     for (i = 0; i < 20; i++) {
-        if (match[i] && car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-            car->unk_208[i].unk_8->unk_4C = car->unk_148.unk_8->unk_4C;
+        if (match[i] && rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+            rob->accessories[i].skeleton->motion.frame = rob->slots[ROB_BODY].skeleton->motion.frame;
         }
     }
-    if (car->unk_148.unk_8 != NULL && car->unk_148.unk_C != NULL) {
-        motasglist_reloc_entries(car->unk_1C);
-        if (car->unk_18 & 0x10000000) {
-            object = car->unk_1C->unk_8;
+    if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
+        motasglist_reloc_entries(rob->motion_list);
+        if (rob->flags & 0x10000000) {
+            object = rob->motion_list->skeleton;
             lbl_8006DAEC();
             lbl_8006D758();
-            lbl_8006E0B4(car->unk_A8, car->unk_AC + car->unk_B4, car->unk_B0);
-            mathutil_mtxA_rotate_z(car->unk_A4);
-            mathutil_mtxA_rotate_y(car->unk_A0);
-            mathutil_mtxA_rotate_x(car->unk_A2);
-            lbl_8006E14C(car->unk_B8);
-            fn_8006E250((void *)&car->unk_4D4, (void *)&vec);
+            lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
+            mathutil_mtxA_rotate_z(rob->rot_z);
+            mathutil_mtxA_rotate_y(rob->rot_y);
+            mathutil_mtxA_rotate_x(rob->rot_x);
+            lbl_8006E14C(rob->scale);
+            fn_8006E250(&rob->look_at, &vec);
             fn_1_43120(object, 5, &vec);
             lbl_8006DB30();
         }
     }
-    if (car->unk_168.unk_8 != NULL && car->unk_168.unk_C != NULL) {
-        fn_1_8F62C_part(car, &car->unk_168, 1);
+    if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
+        fn_1_8F62C_part(rob, &rob->slots[ROB_HAND_R], 1);
     }
-    if (car->unk_188.unk_8 != NULL && car->unk_188.unk_C != NULL) {
-        fn_1_8F62C_part(car, &car->unk_188, 0);
+    if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+        fn_1_8F62C_part(rob, &rob->slots[ROB_HAND_L], 0);
     }
-    if (car->unk_1A8.unk_8 != NULL && car->unk_1A8.unk_C != NULL) {
-        if (strcmp((void *)(((char *)game_b_strtable_get((void *)car->unk_1A8.unk_C, car->unk_1A8.unk_0))), (void *)((char *)"FACE_LAUGH")) == 0) {
-            Fn8F62CModel *model = car->unk_1A8.unk_8;
+    if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+        if (strcmp(game_b_strtable_get(&rob->slots[ROB_FACE].motions->names, rob->slots[ROB_FACE].motion), "FACE_LAUGH") == 0) {
+            Skeleton *skeleton = rob->slots[ROB_FACE].skeleton;
 
-            if (model->unk_4C >= model->unk_50 - 1.0f) {
-                model->unk_4C = model->unk_50 - 1.0f;
+            if (skeleton->motion.frame >= skeleton->motion.length - 1.0f) {
+                skeleton->motion.frame = skeleton->motion.length - 1.0f;
             }
         }
-        fn_1_8F62C_part(car, &car->unk_1A8, 2);
+        fn_1_8F62C_part(rob, &rob->slots[ROB_FACE], 2);
     }
     for (i = 0; i < 20; i++) {
-        if (match[i] && car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-            fn_1_42E74((void *)car->unk_208[i].unk_8);
+        if (match[i] && rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+            fn_1_42E74(rob->accessories[i].skeleton);
         }
     }
-    if (car->unk_488 != 0
-        && (car->unk_1C8.unk_8 == NULL || car->unk_1C8.unk_C == NULL
-            || (car->unk_488 != 0 && car->unk_4A0 >= car->unk_4AC - 1))) {
-        fn_1_9724C(car);
+    if (rob->speech.active != 0
+        && (rob->slots[ROB_LIP].skeleton == NULL || rob->slots[ROB_LIP].motions == NULL
+            || (rob->speech.active != 0 && rob->speech.index >= rob->speech.frame_count - 1))) {
+        fn_1_9724C(rob);
     }
-    if (car->unk_488 != 0) {
-        fn_1_97288((void *)car);
+    if (rob->speech.active != 0) {
+        fn_1_97288(rob);
     }
-    if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL) {
-        if (car->unk_488 != 0) {
-            if (car->unk_494 > 0.0f) {
-                rob_open_lip(car);
+    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
+        if (rob->speech.active != 0) {
+            if (rob->speech.blend > 0.0f) {
+                rob_open_lip(rob);
             } else {
-                car->unk_1C8.unk_8->unk_28 = car->unk_1C8.unk_8->unk_2C;
-                fn_1_42E74((void *)car->unk_1C8.unk_8);
+                rob->slots[ROB_LIP].skeleton->blend_frame = rob->slots[ROB_LIP].skeleton->blend_length;
+                fn_1_42E74(rob->slots[ROB_LIP].skeleton);
             }
         } else {
-            fn_1_8F62C_part(car, &car->unk_1C8, 3);
+            fn_1_8F62C_part(rob, &rob->slots[ROB_LIP], 3);
         }
     }
-    if (car->unk_1E8.unk_8 != NULL && car->unk_1E8.unk_C != NULL) {
-        if (car->unk_4B8 != 0) {
-            car->unk_4B8--;
+    if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
+        if (rob->blink_wait != 0) {
+            rob->blink_wait--;
         } else {
-            if (car->unk_488 != 0 || lbl_1_bss_960 == 1) {
-                fn_1_42E74((void *)car->unk_1E8.unk_8);
+            if (rob->speech.active != 0 || lbl_1_bss_960 == 1) {
+                fn_1_42E74(rob->slots[ROB_EYE].skeleton);
             } else {
-                fn_1_43058(car->unk_1E8.unk_8, car->unk_1E8.unk_8->unk_42, car->unk_1E8.unk_8->unk_44, 0.0f);
+                fn_1_43058(rob->slots[ROB_EYE].skeleton, rob->slots[ROB_EYE].skeleton->motion.start, rob->slots[ROB_EYE].skeleton->motion.end, 0.0f);
             }
-            if (car->unk_1E8.unk_8->unk_40 & 4) {
-                rob_set_blink_wait(car);
+            if (rob->slots[ROB_EYE].skeleton->motion.flags & 4) {
+                rob_set_blink_wait(rob);
             }
         }
     }
-    if (!(car->unk_18 & 0x20000000)) {
-        fn_1_107C74(car);
+    if (!(rob->flags & 0x20000000)) {
+        fn_1_107C74(rob);
     }
-    car->unk_90 = car->unk_8C;
+    rob->prev_lod = rob->lod;
 }
 /* fzgx:end RobExec */
 
 /* fzgx:begin fn_1_8FE74 */
-void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2) {
+void fn_1_8FE74(Rob *rob, RobSlot *slot, s32 arg2) {
     char *name;
     char *fmt;
     s32 i;
 
-    if (arg1->unk_8 == NULL || arg1->unk_C == NULL) {
+    if (slot->skeleton == NULL || slot->motions == NULL) {
         return;
     }
-    if (arg1 == &arg0->unk_148) {
+    if (slot == &rob->slots[ROB_BODY]) {
         name = "body ";
-    } else if (arg1 == &arg0->unk_168) {
+    } else if (slot == &rob->slots[ROB_HAND_R]) {
         name = "handr";
-    } else if (arg1 == &arg0->unk_188) {
+    } else if (slot == &rob->slots[ROB_HAND_L]) {
         name = "handl";
-    } else if (arg1 == &arg0->unk_1A8) {
+    } else if (slot == &rob->slots[ROB_FACE]) {
         name = "face ";
-    } else if (arg1 == &arg0->unk_1C8) {
+    } else if (slot == &rob->slots[ROB_LIP]) {
         name = "lip  ";
-    } else if (arg1 == &arg0->unk_1E8) {
+    } else if (slot == &rob->slots[ROB_EYE]) {
         name = "eye  ";
     } else {
         for (i = 0; i < 20; i++) {
-            if (arg1 == &arg0->unk_208[i]) {
+            if (slot == &rob->accessories[i]) {
                 name = "acce ";
                 break;
             }
@@ -2875,11 +1889,11 @@ void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2) {
     fn_1_A8F40(0x33);
     fn_1_A8DD4("%s", name);
     fn_1_A8F40(0xFF);
-    fn_1_A8DD4(":[%03d]", arg1->unk_0);
+    fn_1_A8DD4(":[%03d]", slot->motion);
     fn_1_A8F40(0xF3);
-    fn_1_A8DD4("[%5.1f/%5.1f]", arg1->unk_8->unk_4C, arg1->unk_8->unk_50);
+    fn_1_A8DD4("[%5.1f/%5.1f]", slot->skeleton->motion.frame, slot->skeleton->motion.length);
     fn_1_A8F40(0xFF);
-    fn_1_A8DD4("%s \n", game_b_strtable_get( (Sig_fn_1_41418_Fn41418Data *)(arg1->unk_C), arg1->unk_0));
+    fn_1_A8DD4("%s \n", game_b_strtable_get(&slot->motions->names, slot->motion));
 }
 /* fzgx:end fn_1_8FE74 */
 
@@ -2890,7 +1904,7 @@ u32 fn_1_900B4(void) {
 /* fzgx:end fn_1_900B4 */
 
 /* fzgx:begin fn_1_900C4 */
-EventList *lbl_1_data_27920 = &lbl_1_bss_6E990;
+RobMotionQueue *lbl_1_data_27920 = &lbl_1_bss_6E990;
 s32 lbl_1_data_27924 = 1;
 void fn_1_900C4(void) {
     lbl_1_bss_6E97C = 1;
@@ -2908,29 +1922,29 @@ void fn_1_900C4(void) {
 /* fzgx:end fn_1_900C4 */
 
 /* fzgx:begin fn_1_9012C */
-static inline int fn_1_9012C_cycle(Fn9012CCar *car, Fn9012CPart *part, s32 step) {
+static inline int fn_1_9012C_cycle(Rob *rob, RobSlot *slot, s32 step) {
     s32 count;
     s32 id;
 
-    count = (u16)part->unk_C->unk_0;
-    id = part->unk_0 + step;
+    count = (u16)slot->motions->names.count;
+    id = slot->motion + step;
     id = (id + count) % count;
-    if (part->unk_0 != id) {
-        fn_1_933D8((void *)car, (void *)part, id & 0xFFFF);
+    if (slot->motion != id) {
+        fn_1_933D8(rob, slot, id & 0xFFFF);
         return 1;
     }
     return 0;
 }
 
-void fn_1_9012C(Fn9012CCar *car) {
-    Fn8F62CResult result0;
+void fn_1_9012C(Rob *rob) {
+    RobMotionKey result0;
     s32 step;
     s32 id148;
     s32 id168;
     u32 i;
-    Fn8F62CResult result1;
+    RobMotionKey result1;
     char buf[0x40];
-    Fn9012CPart *part;
+    RobSlot *slot;
     u16 ids[20];
     s32 id188;
     s32 lines;
@@ -2942,9 +1956,9 @@ void fn_1_9012C(Fn9012CCar *car) {
     s32 id1C8;
     s32 same;
 
-    cam = ((Fn9012CCamera *)camera_get_state_object());
+    cam = camera_get_state_object();
     if (lbl_1_bss_6E978 != 0 && lbl_1_bss_6E980 != 0) {
-        fn_1_913FC((void *)car);
+        fn_1_913FC(rob);
         return;
     }
     if (lbl_1_bss_6E97C != 0) {
@@ -2954,14 +1968,14 @@ void fn_1_9012C(Fn9012CCar *car) {
     if (lbl_1_data_27924 != 0) {
         lines = 0x22;
     }
-    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1)) {
-        strcpy((void *)buf, (void *)lbl_1_data_26D50);
-        if (car->unk_88 != 0x2C) {
+    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1)) {
+        strcpy(buf, lbl_1_data_26D50);
+        if (rob->character != 0x2C) {
             sprintf(buf, "%s_%d", lbl_1_data_20D1C[lbl_1_bss_6E964 % 45], lbl_1_bss_6E974 % 16 + 1);
         } else {
-            strcpy((void *)buf, (void *)lbl_1_data_26F94[lbl_1_bss_6E974]);
+            strcpy(buf, lbl_1_data_26F94[lbl_1_bss_6E974]);
         }
-        fn_1_97204((void *)car, (void *)buf);
+        fn_1_97204(rob, buf);
     }
     if (lbl_1_bss_6E978 != 0 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9)) {
         lbl_1_bss_6E960 = 0;
@@ -2993,35 +2007,35 @@ void fn_1_9012C(Fn9012CCar *car) {
             dir = 0;
             break;
         case 7:
-            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
+            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
                 dir = 0;
             }
             break;
         case 8:
-            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
+            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
                 dir = 0;
             }
             break;
         case 9:
-            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
+            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
                 dir = 0;
             }
             break;
         case 10:
-            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
+            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
                 dir = 0;
             }
             break;
         case 11:
         case 12:
         case 13:
-            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
+            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
                 dir = 0;
             }
             break;
         default:
-            part = &car->unk_208[lbl_1_bss_6E960 - 14];
-            if (part->unk_8 != NULL && part->unk_C != NULL) {
+            slot = &rob->accessories[lbl_1_bss_6E960 - 14];
+            if (slot->skeleton != NULL && slot->motions != NULL) {
                 dir = 0;
             }
             break;
@@ -3072,49 +2086,49 @@ void fn_1_9012C(Fn9012CCar *car) {
             break;
         case 6:
             {
-                s32 count = (u16)car->unk_148[0].unk_C->unk_0;
+                s32 count = (u16)rob->slots[ROB_BODY].motions->names.count;
                 s32 id;
 
-                part = &car->unk_148[0];
-                id = part->unk_0 + step;
+                slot = &rob->slots[ROB_BODY];
+                id = slot->motion + step;
                 id = (id + count) % count;
-                if (part->unk_0 != id) {
-                    fn_1_933D8((void *)car, (void *)part, id & 0xFFFF);
+                if (slot->motion != id) {
+                    fn_1_933D8(rob, slot, id & 0xFFFF);
                 }
             }
             break;
         case 7:
-            part = &car->unk_148[1];
-            if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
-                part->unk_1C = 1;
+            slot = &rob->slots[ROB_HAND_R];
+            if (slot->skeleton != NULL && slot->motions != NULL && fn_1_9012C_cycle(rob, slot, step)) {
+                slot->own_motion = 1;
             }
             break;
         case 8:
-            part = &car->unk_148[2];
-            if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
-                part->unk_1C = 1;
+            slot = &rob->slots[ROB_HAND_L];
+            if (slot->skeleton != NULL && slot->motions != NULL && fn_1_9012C_cycle(rob, slot, step)) {
+                slot->own_motion = 1;
             }
             break;
         case 9:
-            part = &car->unk_148[3];
-            if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
-                part->unk_1C = 1;
+            slot = &rob->slots[ROB_FACE];
+            if (slot->skeleton != NULL && slot->motions != NULL && fn_1_9012C_cycle(rob, slot, step)) {
+                slot->own_motion = 1;
             }
             break;
         case 10:
-            part = &car->unk_148[5];
-            if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
-                part->unk_1C = 1;
+            slot = &rob->slots[ROB_EYE];
+            if (slot->skeleton != NULL && slot->motions != NULL && fn_1_9012C_cycle(rob, slot, step)) {
+                slot->own_motion = 1;
             }
             break;
         case 11:
-            part = &car->unk_148[4];
-            if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
-                part->unk_1C = 1;
+            slot = &rob->slots[ROB_LIP];
+            if (slot->skeleton != NULL && slot->motions != NULL && fn_1_9012C_cycle(rob, slot, step)) {
+                slot->own_motion = 1;
             }
             break;
         case 12:
-            if (car->unk_88 == 0x2C) {
+            if (rob->character == 0x2C) {
                 lbl_1_bss_6E974 = (lbl_1_bss_6E974 + step + 45) % 45;
             } else {
                 lbl_1_bss_6E974 = (lbl_1_bss_6E974 + step + 16) % 16;
@@ -3124,9 +2138,9 @@ void fn_1_9012C(Fn9012CCar *car) {
             lbl_1_data_26DD8 = (((lbl_1_data_26DD8 + step) < (1.0f)) ? (1.0f) : (((lbl_1_data_26DD8 + step) > (100.0f)) ? (100.0f) : (lbl_1_data_26DD8 + step)));
             break;
         default:
-            part = &car->unk_208[lbl_1_bss_6E960 - 14];
-            if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
-                part->unk_1C = 1;
+            slot = &rob->accessories[lbl_1_bss_6E960 - 14];
+            if (slot->skeleton != NULL && slot->motions != NULL && fn_1_9012C_cycle(rob, slot, step)) {
+                slot->own_motion = 1;
             }
             break;
         }
@@ -3152,8 +2166,8 @@ void fn_1_9012C(Fn9012CCar *car) {
     }
     cur = lbl_1_bss_6E964;
     lbl_1_bss_6E984 = lbl_1_bss_6E970 != 0;
-    if (cur != car->unk_88) {
-        same = cur == car->unk_88;
+    if (cur != rob->character) {
+        same = cur == rob->character;
         id1C8 = 0;
         id1E8 = 0;
         id1A8 = 0;
@@ -3164,70 +2178,70 @@ void fn_1_9012C(Fn9012CCar *car) {
             ids[i] = 0;
         }
         if (same) {
-            if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
-                id148 = car->unk_148[0].unk_0;
+            if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
+                id148 = rob->slots[ROB_BODY].motion;
             }
-            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
-                id168 = car->unk_148[1].unk_0;
+            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
+                id168 = rob->slots[ROB_HAND_R].motion;
             }
-            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
-                id188 = car->unk_148[2].unk_0;
+            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+                id188 = rob->slots[ROB_HAND_L].motion;
             }
-            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
-                id1A8 = car->unk_148[3].unk_0;
+            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+                id1A8 = rob->slots[ROB_FACE].motion;
             }
-            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
-                id1C8 = car->unk_148[4].unk_0;
+            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
+                id1C8 = rob->slots[ROB_LIP].motion;
             }
-            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
-                id1E8 = car->unk_148[5].unk_0;
+            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
+                id1E8 = rob->slots[ROB_EYE].motion;
             }
             for (i = 0; i < 20; i++) {
-                if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-                    ids[i] = car->unk_208[i].unk_0;
+                if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+                    ids[i] = rob->accessories[i].motion;
                 }
             }
         }
-        fn_1_8F494(car);
-        fn_1_8F198((void *)car, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
+        fn_1_8F494(rob);
+        fn_1_8F198(rob, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
         if (same) {
-            if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[0], id148);
+            if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_BODY], id148);
             }
-            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[1], id168);
+            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_HAND_R], id168);
             }
-            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[2], id188);
+            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_HAND_L], id188);
             }
-            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[3], id1A8);
+            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_FACE], id1A8);
             }
-            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[4], id1C8);
+            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_LIP], id1C8);
             }
-            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[5], id1E8);
+            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_EYE], id1E8);
             }
             for (i = 0; i < 20; i++) {
-                if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-                    fn_1_933D8((void *)car, (void *)&car->unk_208[i], ids[i]);
+                if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+                    fn_1_933D8(rob, &rob->accessories[i], ids[i]);
                 }
             }
         }
     }
-    if (lbl_1_bss_6E968 != car->unk_8C) {
-        car->unk_8C = lbl_1_bss_6E968;
+    if (lbl_1_bss_6E968 != rob->lod) {
+        rob->lod = lbl_1_bss_6E968;
     }
-    if (lbl_1_bss_6E96C != car->unk_98) {
-        fn_1_8E728((struct Unk_1_8E728 *)car, lbl_1_bss_6E96C);
+    if (lbl_1_bss_6E96C != rob->color) {
+        fn_1_8E728(rob, lbl_1_bss_6E96C);
     }
-    motasglist_interp_entry((void *)car->unk_1C, 0, (void *)&result0);
-    motasglist_interp_entry((void *)car->unk_1C, 1, (void *)&result1);
-    motasglist_interp_entry((void *)car->unk_1C, 2, (void *)&result1);
-    motasglist_interp_entry((void *)car->unk_1C, 3, (void *)&result1);
-    motasglist_interp_entry((void *)car->unk_1C, 4, (void *)&result1);
-    motasglist_interp_entry((void *)car->unk_1C, 5, (void *)&result1);
+    motasglist_interp_entry(rob->motion_list, 0, &result0);
+    motasglist_interp_entry(rob->motion_list, 1, &result1);
+    motasglist_interp_entry(rob->motion_list, 2, &result1);
+    motasglist_interp_entry(rob->motion_list, 3, &result1);
+    motasglist_interp_entry(rob->motion_list, 4, &result1);
+    motasglist_interp_entry(rob->motion_list, 5, &result1);
     fn_1_A8EB0(1, 3);
     fn_1_A8DD4(lbl_1_bss_6E960 == 0 ? ">" : " ");
     fn_1_A8F40(0xC3);
@@ -3249,15 +2263,15 @@ void fn_1_9012C(Fn9012CCar *car) {
     fn_1_A8DD4(lbl_1_bss_6E960 == 5 ? ">" : " ");
     fn_1_A8DD4("perspect  : [%4.1f]\n", cam->unk_1C);
     if (lbl_1_data_27924 != 0) {
-        fn_1_8FE74((void *)car, (void *)&car->unk_148[0], lbl_1_bss_6E960 == 6);
-        fn_1_8FE74((void *)car, (void *)&car->unk_148[1], lbl_1_bss_6E960 == 7);
-        fn_1_8FE74((void *)car, (void *)&car->unk_148[2], lbl_1_bss_6E960 == 8);
-        fn_1_8FE74((void *)car, (void *)&car->unk_148[3], lbl_1_bss_6E960 == 9);
-        fn_1_8FE74((void *)car, (void *)&car->unk_148[5], lbl_1_bss_6E960 == 10);
-        fn_1_8FE74((void *)car, (void *)&car->unk_148[4], lbl_1_bss_6E960 == 11);
-        if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
+        fn_1_8FE74(rob, &rob->slots[ROB_BODY], lbl_1_bss_6E960 == 6);
+        fn_1_8FE74(rob, &rob->slots[ROB_HAND_R], lbl_1_bss_6E960 == 7);
+        fn_1_8FE74(rob, &rob->slots[ROB_HAND_L], lbl_1_bss_6E960 == 8);
+        fn_1_8FE74(rob, &rob->slots[ROB_FACE], lbl_1_bss_6E960 == 9);
+        fn_1_8FE74(rob, &rob->slots[ROB_EYE], lbl_1_bss_6E960 == 10);
+        fn_1_8FE74(rob, &rob->slots[ROB_LIP], lbl_1_bss_6E960 == 11);
+        if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
             fn_1_A8DD4(lbl_1_bss_6E960 == 12 ? ">" : " ");
-            if (car->unk_88 == 0x2C) {
+            if (rob->character == 0x2C) {
                 fn_1_A8DD4("[%s] \n", lbl_1_data_26F94[lbl_1_bss_6E974]);
             } else {
                 fn_1_A8DD4("[%s_%d] \n", lbl_1_data_20D1C[lbl_1_bss_6E964], lbl_1_bss_6E974 % 16 + 1);
@@ -3266,27 +2280,27 @@ void fn_1_9012C(Fn9012CCar *car) {
             fn_1_A8DD4("VOL : %4.2f \n", lbl_1_data_26DD8);
         }
         for (i = 0; i < 20; i++) {
-            if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-                fn_1_8FE74((void *)car, (void *)&car->unk_208[i], lbl_1_bss_6E960 == i + 14);
+            if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+                fn_1_8FE74(rob, &rob->accessories[i], lbl_1_bss_6E960 == i + 14);
             }
         }
     }
-    RobExec((void *)car);
-    car->unk_A8.x = 0.0f;
-    car->unk_A8.y = 0.0f;
-    car->unk_A8.z = 0.0f;
+    RobExec(rob);
+    rob->pos.x = 0.0f;
+    rob->pos.y = 0.0f;
+    rob->pos.z = 0.0f;
     if (PAD_BIT(lbl_1_bss_D58.held.buttons, 11)) {
-        fn_1_96F20((void *)car);
+        fn_1_96F20(rob);
     }
 }
 /* fzgx:end fn_1_9012C */
 
 /* fzgx:begin fn_1_913FC */
-void fn_1_913FC(Fn9012CCar *car) {
+void fn_1_913FC(Rob *rob) {
     char buf[0x40];
     u16 ids[20];
-    Fn1913FCMotion motion0;
-    Fn1913FCMotion motion;
+    RobMotionKey motion0;
+    RobMotionKey motion;
     Fn9012CCamera *cam;
     s32 count;
     s32 move;
@@ -3307,30 +2321,30 @@ void fn_1_913FC(Fn9012CCar *car) {
         lbl_1_bss_6E97C = 0;
     }
     if (lbl_1_data_27924 != 0) {
-        count = lbl_1_data_27920->unk_0 * 2 + 7;
+        count = lbl_1_data_27920->count * 2 + 7;
     } else {
         count = 6;
     }
 
-    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1)) {
-        strcpy((void *)buf, (void *)lbl_1_data_26D50);
-        if (car->unk_88 != 0x2C) {
-            sprintf((void *)buf, (void *)"%s_%d", lbl_1_data_20D1C[lbl_1_bss_6E964 % 45],
+    if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL && ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1)) {
+        strcpy(buf, lbl_1_data_26D50);
+        if (rob->character != 0x2C) {
+            sprintf(buf, "%s_%d", lbl_1_data_20D1C[lbl_1_bss_6E964 % 45],
                     lbl_1_bss_6E974 % 16 + 1);
         } else {
-            strcpy((void *)buf, (void *)lbl_1_data_26F94[lbl_1_bss_6E974]);
+            strcpy(buf, lbl_1_data_26F94[lbl_1_bss_6E974]);
         }
-        fn_1_97204(car, buf);
+        fn_1_97204(rob, buf);
     }
 
-    if (lbl_1_bss_6E978 != 0 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9) && lbl_1_data_27920->unk_0 == 0) {
+    if (lbl_1_bss_6E978 != 0 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9) && lbl_1_data_27920->count == 0) {
         lbl_1_bss_6E960 = 0;
         lbl_1_bss_6E978 = 0;
-    } else if (lbl_1_bss_6E978 != 0 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9) && lbl_1_data_27920->unk_0 != 0) {
-        lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0 - 1] = 0;
-        lbl_1_data_27920->unk_18[lbl_1_data_27920->unk_0 - 1] = 0.0f;
-        lbl_1_data_27920->unk_40[lbl_1_data_27920->unk_0 - 1] = 0.0f;
-        lbl_1_data_27920->unk_0--;
+    } else if (lbl_1_bss_6E978 != 0 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 9) && lbl_1_data_27920->count != 0) {
+        lbl_1_data_27920->motions[lbl_1_data_27920->count - 1] = 0;
+        lbl_1_data_27920->blend[lbl_1_data_27920->count - 1] = 0.0f;
+        lbl_1_data_27920->length[lbl_1_data_27920->count - 1] = 0.0f;
+        lbl_1_data_27920->count--;
     }
     if (lbl_1_bss_6E978 == 0 && PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
         lbl_1_bss_6E960 = 0;
@@ -3408,8 +2422,8 @@ void fn_1_913FC(Fn9012CCar *car) {
     }
 
     lbl_1_bss_6E984 = lbl_1_bss_6E970 != 0;
-    if (lbl_1_bss_6E964 != car->unk_88) {
-        keep = lbl_1_bss_6E964 == car->unk_88;
+    if (lbl_1_bss_6E964 != rob->character) {
+        keep = lbl_1_bss_6E964 == rob->character;
         for (i = 0; i < 20; i++) {
             ids[i] = 0;
         }
@@ -3420,72 +2434,72 @@ void fn_1_913FC(Fn9012CCar *car) {
         id168 = 0;
         id148 = 0;
         if (keep) {
-            if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
-                id148 = car->unk_148[0].unk_0;
+            if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
+                id148 = rob->slots[ROB_BODY].motion;
             }
-            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
-                id168 = car->unk_148[1].unk_0;
+            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
+                id168 = rob->slots[ROB_HAND_R].motion;
             }
-            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
-                id188 = car->unk_148[2].unk_0;
+            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+                id188 = rob->slots[ROB_HAND_L].motion;
             }
-            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
-                id1A8 = car->unk_148[3].unk_0;
+            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+                id1A8 = rob->slots[ROB_FACE].motion;
             }
-            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
-                id1C8 = car->unk_148[4].unk_0;
+            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
+                id1C8 = rob->slots[ROB_LIP].motion;
             }
-            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
-                id1E8 = car->unk_148[5].unk_0;
+            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
+                id1E8 = rob->slots[ROB_EYE].motion;
             }
             for (i = 0; i < 20; i++) {
-                if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-                    ids[i] = car->unk_208[i].unk_0;
+                if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+                    ids[i] = rob->accessories[i].motion;
                 }
             }
         }
-        fn_1_8F494(car);
-        fn_1_8F198((void *)car, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
+        fn_1_8F494(rob);
+        fn_1_8F198(rob, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
         if (keep) {
-            if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[0], id148);
+            if (rob->slots[ROB_BODY].skeleton != NULL && rob->slots[ROB_BODY].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_BODY], id148);
             }
-            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[1], id168);
+            if (rob->slots[ROB_HAND_R].skeleton != NULL && rob->slots[ROB_HAND_R].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_HAND_R], id168);
             }
-            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[2], id188);
+            if (rob->slots[ROB_HAND_L].skeleton != NULL && rob->slots[ROB_HAND_L].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_HAND_L], id188);
             }
-            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[3], id1A8);
+            if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_FACE], id1A8);
             }
-            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[4], id1C8);
+            if (rob->slots[ROB_LIP].skeleton != NULL && rob->slots[ROB_LIP].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_LIP], id1C8);
             }
-            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[5], id1E8);
+            if (rob->slots[ROB_EYE].skeleton != NULL && rob->slots[ROB_EYE].motions != NULL) {
+                fn_1_933D8(rob, &rob->slots[ROB_EYE], id1E8);
             }
             for (i = 0; i < 20; i++) {
-                if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
-                    fn_1_933D8((void *)car, (void *)&car->unk_208[i], ids[i]);
+                if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL) {
+                    fn_1_933D8(rob, &rob->accessories[i], ids[i]);
                 }
             }
         }
     }
 
-    if (lbl_1_bss_6E968 != car->unk_8C) {
-        car->unk_8C = lbl_1_bss_6E968;
+    if (lbl_1_bss_6E968 != rob->lod) {
+        rob->lod = lbl_1_bss_6E968;
     }
-    if (lbl_1_bss_6E96C != car->unk_98) {
-        fn_1_8E728((struct Unk_1_8E728 *)car, lbl_1_bss_6E96C);
+    if (lbl_1_bss_6E96C != rob->color) {
+        fn_1_8E728(rob, lbl_1_bss_6E96C);
     }
 
-    motasglist_interp_entry((void *)car->unk_1C, 0, (void *)&motion0);
-    motasglist_interp_entry((void *)car->unk_1C, 1, (void *)&motion);
-    motasglist_interp_entry((void *)car->unk_1C, 2, (void *)&motion);
-    motasglist_interp_entry((void *)car->unk_1C, 3, (void *)&motion);
-    motasglist_interp_entry((void *)car->unk_1C, 4, (void *)&motion);
-    motasglist_interp_entry((void *)car->unk_1C, 5, (void *)&motion);
+    motasglist_interp_entry(rob->motion_list, 0, &motion0);
+    motasglist_interp_entry(rob->motion_list, 1, &motion);
+    motasglist_interp_entry(rob->motion_list, 2, &motion);
+    motasglist_interp_entry(rob->motion_list, 3, &motion);
+    motasglist_interp_entry(rob->motion_list, 4, &motion);
+    motasglist_interp_entry(rob->motion_list, 5, &motion);
 
     fn_1_A8EB0(1, 3);
     fn_1_A8DD4(lbl_1_bss_6E960 == 0 ? ">" : " ");
@@ -3508,99 +2522,99 @@ void fn_1_913FC(Fn9012CCar *car) {
     fn_1_A8DD4("perspect  : [%4.1f]\n", cam->unk_1C);
     fn_1_A8EB0(1, 0xB);
 
-    for (i = 0; i < lbl_1_data_27920->unk_0; i++) {
+    for (i = 0; i < lbl_1_data_27920->count; i++) {
         if (lbl_1_bss_6E960 == i * 2 + 6) {
             if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0)) {
-                total = car->unk_148[0].unk_C->unk_0 & 0x7FFFFFFF;
-                lbl_1_data_27920->unk_2[i] = (lbl_1_data_27920->unk_2[i] - 1 + total) % total;
+                total = rob->slots[ROB_BODY].motions->names.count & 0x7FFFFFFF;
+                lbl_1_data_27920->motions[i] = (lbl_1_data_27920->motions[i] - 1 + total) % total;
             } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1)) {
-                total = car->unk_148[0].unk_C->unk_0 & 0x7FFFFFFF;
-                lbl_1_data_27920->unk_2[i] = (lbl_1_data_27920->unk_2[i] + 1 + total) % total;
+                total = rob->slots[ROB_BODY].motions->names.count & 0x7FFFFFFF;
+                lbl_1_data_27920->motions[i] = (lbl_1_data_27920->motions[i] + 1 + total) % total;
             }
             if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1)) {
-                lbl_1_data_27920->unk_68 = 0.0f;
-                lbl_1_data_27920->unk_6C = 0.0f;
-                fn_1_933D8((void *)car, (void *)&car->unk_148[0], lbl_1_data_27920->unk_2[i]);
+                lbl_1_data_27920->frame = 0.0f;
+                lbl_1_data_27920->total = 0.0f;
+                fn_1_933D8(rob, &rob->slots[ROB_BODY], lbl_1_data_27920->motions[i]);
             }
         } else if (lbl_1_bss_6E960 == i * 2 + 7) {
             if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0)) {
-                if (lbl_1_data_27920->unk_18[i] > 0.0f) {
-                    lbl_1_data_27920->unk_18[i] -= 1.0f;
+                if (lbl_1_data_27920->blend[i] > 0.0f) {
+                    lbl_1_data_27920->blend[i] -= 1.0f;
                 }
             } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1)) {
-                if (lbl_1_data_27920->unk_18[i] < 1000.0f) {
-                    lbl_1_data_27920->unk_18[i] += 1.0f;
+                if (lbl_1_data_27920->blend[i] < 1000.0f) {
+                    lbl_1_data_27920->blend[i] += 1.0f;
                 }
             }
         }
         fn_1_A8DD4(lbl_1_bss_6E960 == i * 2 + 6 ? ">" : " ");
-        if (i == lbl_1_data_27920->unk_1) {
+        if (i == lbl_1_data_27920->current) {
             fn_1_A8F40(0xF3);
         }
-        fn_1_A8DD4("[%s]\n", game_b_strtable_get(car->unk_148[0].unk_C, lbl_1_data_27920->unk_2[i]));
+        fn_1_A8DD4("[%s]\n", game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, lbl_1_data_27920->motions[i]));
         fn_1_A8F40(0xFF);
         fn_1_A8DD4(lbl_1_bss_6E960 == i * 2 + 7 ? ">" : " ");
-        fn_1_A8DD4("   \037 %4.1lf\n", lbl_1_data_27920->unk_18[i]);
+        fn_1_A8DD4("   \037 %4.1lf\n", lbl_1_data_27920->blend[i]);
     }
 
-    if (lbl_1_bss_6E960 == lbl_1_data_27920->unk_0 * 2 + 6) {
+    if (lbl_1_bss_6E960 == lbl_1_data_27920->count * 2 + 6) {
         max = 0xFFFF;
         if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 8)) {
-            max = car->unk_148[0].unk_C->unk_0;
-            if (lbl_1_data_27920->unk_0 < 10 &&
-                max != lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]) {
-                lbl_1_data_27920->unk_0++;
+            max = rob->slots[ROB_BODY].motions->names.count;
+            if (lbl_1_data_27920->count < 10 &&
+                max != lbl_1_data_27920->motions[lbl_1_data_27920->count]) {
+                lbl_1_data_27920->count++;
             }
         } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0)) {
-            max = car->unk_148[0].unk_C->unk_0;
-            lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0] =
-                (lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0] - 1 + (max + 1)) % (max + 1);
+            max = rob->slots[ROB_BODY].motions->names.count;
+            lbl_1_data_27920->motions[lbl_1_data_27920->count] =
+                (lbl_1_data_27920->motions[lbl_1_data_27920->count] - 1 + (max + 1)) % (max + 1);
         } else if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1)) {
-            max = car->unk_148[0].unk_C->unk_0;
-            lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0] =
-                (lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0] + 1 + (max + 1)) % (max + 1);
+            max = rob->slots[ROB_BODY].motions->names.count;
+            lbl_1_data_27920->motions[lbl_1_data_27920->count] =
+                (lbl_1_data_27920->motions[lbl_1_data_27920->count] + 1 + (max + 1)) % (max + 1);
         }
         if (PAD_BIT(lbl_1_bss_D58.repeat.buttons, 0) || PAD_BIT(lbl_1_bss_D58.repeat.buttons, 1)) {
-            if (max != lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148[0], lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]);
+            if (max != lbl_1_data_27920->motions[lbl_1_data_27920->count]) {
+                fn_1_933D8(rob, &rob->slots[ROB_BODY], lbl_1_data_27920->motions[lbl_1_data_27920->count]);
             }
         }
     }
-    fn_1_A8DD4(lbl_1_bss_6E960 == lbl_1_data_27920->unk_0 * 2 + 6 ? ">"
+    fn_1_A8DD4(lbl_1_bss_6E960 == lbl_1_data_27920->count * 2 + 6 ? ">"
                                                                                              : " ");
-    if ((car->unk_148[0].unk_C->unk_0 & 0x7FFFFFFF) != lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]) {
+    if ((s32)(rob->slots[ROB_BODY].motions->names.count & 0x7FFFFFFF) != lbl_1_data_27920->motions[lbl_1_data_27920->count]) {
         if (lbl_801A66A0 % 60 > 20) {
             fn_1_A8DD4("[%s]\n",
-                       game_b_strtable_get(car->unk_148[0].unk_C, lbl_1_data_27920->unk_2[lbl_1_data_27920->unk_0]));
+                       game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, lbl_1_data_27920->motions[lbl_1_data_27920->count]));
         }
         keep = 0;
     } else {
         fn_1_A8DD4("[END]\n");
         keep = 1;
     }
-    if (lbl_1_data_27920->unk_0 == 0) {
+    if (lbl_1_data_27920->count == 0) {
         keep = 0;
     }
     fn_1_A8EB0(1, 0xA);
     if (keep) {
-        if (0.0f == lbl_1_data_27920->unk_6C) {
-            fn_1_95238((uintptr_t)car, (void *)lbl_1_data_27920);
+        if (0.0f == lbl_1_data_27920->total) {
+            fn_1_95238(rob, lbl_1_data_27920);
         } else {
-            fn_1_9550C((void *)car, (void *)lbl_1_data_27920);
+            fn_1_9550C(rob, lbl_1_data_27920);
         }
-        fn_1_A8DD4("TOTAL[%5.1lf/%5.1lf]", lbl_1_data_27920->unk_68, lbl_1_data_27920->unk_6C);
+        fn_1_A8DD4("TOTAL[%5.1lf/%5.1lf]", lbl_1_data_27920->frame, lbl_1_data_27920->total);
     } else {
-        lbl_1_data_27920->unk_68 = 0.0f;
-        lbl_1_data_27920->unk_6C = 0.0f;
+        lbl_1_data_27920->frame = 0.0f;
+        lbl_1_data_27920->total = 0.0f;
         fn_1_A8DD4("TOTAL[-----/-----]");
     }
-    RobExec((void *)car);
-    fn_1_956B8((void *)lbl_1_data_27920);
-    car->unk_A8.x = 0.0f;
-    car->unk_A8.y = 0.0f;
-    car->unk_A8.z = 0.0f;
+    RobExec(rob);
+    fn_1_956B8(lbl_1_data_27920);
+    rob->pos.x = 0.0f;
+    rob->pos.y = 0.0f;
+    rob->pos.z = 0.0f;
     if (PAD_BIT(lbl_1_bss_D58.held.buttons, 11)) {
-        fn_1_96F20((void *)car);
+        fn_1_96F20(rob);
     }
 }
 /* fzgx:end fn_1_913FC */
@@ -3616,13 +2630,13 @@ void fn_1_924CC(void) {
 
 /* fzgx:begin fn_1_9250C */
 void fn_1_9250C(void *arg0) {
-    fn_1_92554((void *)arg0, 0);
+    fn_1_92554(arg0, 0);
 }
 /* fzgx:end fn_1_9250C */
 
 /* fzgx:begin RobDispClip */
 void RobDispClip(void *arg0) {
-    fn_1_92554((void *)arg0, 1);
+    fn_1_92554(arg0, 1);
 }
 /* fzgx:end RobDispClip */
 
@@ -3632,24 +2646,24 @@ void RobDispClip(void *arg0) {
 f32 lbl_1_data_27AB0[2] = {0};
 f32 lbl_1_data_27AB8[2] = {0};
 
-/* the model a slot points at: its data block at unk_8 */
+/* the skeleton a slot points at: its data block at unk_8 */
 
-/* one 0x20-byte model slot of the car object */
+/* one 0x20-byte skeleton slot of the rob object */
 
 /* one 0x24-byte part record */
 
 /* one 0x20-byte item of a node */
 
-static inline void fn_1_92554_place(Car92554 *car) {
+static inline void fn_1_92554_place(Rob *rob) {
     lbl_8006DCA4();
-    lbl_8006E0B4(car->unk_A8.x, car->unk_A8.y + car->unk_B4, car->unk_A8.z);
-    mathutil_mtxA_rotate_z(car->unk_A4);
-    mathutil_mtxA_rotate_y(car->unk_A0);
-    mathutil_mtxA_rotate_x(car->unk_A2);
-    lbl_8006E14C(car->unk_B8);
+    lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
+    mathutil_mtxA_rotate_z(rob->rot_z);
+    mathutil_mtxA_rotate_y(rob->rot_y);
+    mathutil_mtxA_rotate_x(rob->rot_x);
+    lbl_8006E14C(rob->scale);
 }
 
-static inline void fn_1_92554_items(AvModel *node, Car92554 *car) {
+static inline void fn_1_92554_items(AvModel *node, Rob *rob) {
     AvTexture *item;
     u32 e;
     f32 t;
@@ -3659,33 +2673,33 @@ static inline void fn_1_92554_items(AvModel *node, Car92554 *car) {
             u16 w = item->blend;
             u32 m = (w >> 8) & 3;
 
-            t = (car->unk_4BC[m] % 1000) / 1000.0f;
+            t = (rob->texture_scroll[m] % 1000) / 1000.0f;
             if (e == 1) {
-                car->unk_4BC[m] += rand15() % 2 + 18;
+                rob->texture_scroll[m] += rand15() % 2 + 18;
             } else {
-                car->unk_4BC[m] += rand15() % 2 + 30;
+                rob->texture_scroll[m] += rand15() % 2 + 30;
             }
             fn_1_5616C(m, 0.0f, t);
         }
     }
 }
 
-void fn_1_92554(Car92554 *car, s32 arg1) {
-    u32 *o;
+void fn_1_92554(Rob *rob, s32 arg1) {
+    f32 (**o)[4];
     s32 i;
     s32 j;
     s32 k;
     s32 n;
-    void *nodes;
-    Part92554 *part;
+    AvModelArchive *nodes;
+    RobPart *part;
     AvModel *node;
-    Model92554 *model;
-    Model92554 *a;
-    Model92554 *b;
-    u32 *out;
-    u8 *p;
+    Skeleton *skeleton;
+    Skeleton *lip;
+    Skeleton *eye;
+    f32 (**out)[4];
+    SkeletonJoint *p;
     f32 *mtx;
-    u8 *base;
+    SkeletonJoint *base;
     s32 slot_part;
     s32 found;
     s32 active;
@@ -3693,46 +2707,46 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
     f32 zero;
     f32 t;
     AvModel *node2;
-    void *nodes2;
+    AvModelArchive *nodes2;
     char buf[0x100];
     char buf2[0x100];
     char buf3[0x100];
 
     zero = 0.0f;
     fn_1_56298(zero, zero, zero, zero);
-    if (car->unk_18 & 0x40000000) {
+    if (rob->flags & 0x40000000) {
         return;
     }
     out = fn_80077A18();
-    nodes = car->unk_E4[car->unk_8C];
-    for (i = 0; i < car->unk_D0[car->unk_8C]; i++) {
-        part = &car->unk_BC[car->unk_8C][i];
+    nodes = rob->models[rob->lod];
+    for (i = 0; i < rob->part_count[rob->lod]; i++) {
+        part = &rob->parts[rob->lod][i];
         slot_part = 1;
         active = 0;
-        if (strcmp(part->unk_4, lbl_1_data_23190) == 0 ||
-            strcmp(part->unk_4, lbl_1_data_23420) == 0 ||
-            strcmp(part->unk_4, lbl_1_data_236B0) == 0 ||
-            strcmp(part->unk_4, lbl_1_data_24318) == 0 ||
-            strcmp(part->unk_4, lbl_1_data_24638) == 0 || ((char *)strstr((void *)part->unk_4, (void *)("_CARD_JOKER"))) != NULL ||
-            ((char *)strstr((void *)part->unk_4, (void *)("_CARD_ACE"))) != NULL || ((char *)strstr((void *)part->unk_4, (void *)("_BALL"))) != NULL) {
+        if (strcmp(part->model_name, lbl_1_data_23190) == 0 ||
+            strcmp(part->model_name, lbl_1_data_23420) == 0 ||
+            strcmp(part->model_name, lbl_1_data_236B0) == 0 ||
+            strcmp(part->model_name, lbl_1_data_24318) == 0 ||
+            strcmp(part->model_name, lbl_1_data_24638) == 0 || strstr(part->model_name, "_CARD_JOKER") != NULL ||
+            strstr(part->model_name, "_CARD_ACE") != NULL || strstr(part->model_name, "_BALL") != NULL) {
             active = 1;
         }
-        if (active == 0 && ((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A44)) == NULL) {
+        if (active == 0 && strstr(part->model_name, lbl_1_data_22A44) == NULL) {
             slot_part = 0;
         }
         found = 0;
         for (j = 0; j < 20; j++) {
-            if (car->unk_208[j].unk_8 != NULL && car->unk_208[j].unk_C != NULL && slot_part != 0) {
-                if (strcmp(part->unk_4, lbl_1_data_23190) == 0) {
-                    sprintf(buf, "%s_TUE", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)));
+            if (rob->accessories[j].skeleton != NULL && rob->accessories[j].motions != NULL && slot_part != 0) {
+                if (strcmp(part->model_name, lbl_1_data_23190) == 0) {
+                    sprintf(buf, "%s_TUE", game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion));
                 } else {
-                    sprintf(buf, "%s%s", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), part->unk_4);
+                    sprintf(buf, "%s%s", game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), part->model_name);
                 }
-                if (strcmp(((char *)game_b_strtable_get((void *)car->unk_208[j].unk_C, car->unk_208[j].unk_0)), buf) == 0) {
+                if (strcmp(game_b_strtable_get(&rob->accessories[j].motions->names, rob->accessories[j].motion), buf) == 0) {
                     found = 1;
                 }
-                if (strncmp(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_", 4) == 0 &&
-                    ((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_24318)) != NULL) {
+                if (strncmp(game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_", 4) == 0 &&
+                    strstr(part->model_name, lbl_1_data_24318) != NULL) {
                     found = 1;
                 }
             }
@@ -3740,152 +2754,152 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         if (found == 0 && slot_part != 0) {
             continue;
         }
-        if (((char *)strstr((void *)part->unk_4, (void *)("_CARD_JOKER"))) != NULL || ((char *)strstr((void *)part->unk_4, (void *)("_CARD_ACE"))) != NULL ||
-            ((char *)strstr((void *)part->unk_4, (void *)("_BALL"))) != NULL) {
-            strncpy(buf2, part->unk_4, strlen(part->unk_4) - 2);
+        if (strstr(part->model_name, "_CARD_JOKER") != NULL || strstr(part->model_name, "_CARD_ACE") != NULL ||
+            strstr(part->model_name, "_BALL") != NULL) {
+            strncpy(buf2, part->model_name, strlen(part->model_name) - 2);
             active = 0;
-            buf2[strlen(part->unk_4) - 2] = active;
-            node = ((AvModel *)fn_80071268(nodes, (void *)buf2));
+            buf2[strlen(part->model_name) - 2] = active;
+            node = fn_80071268(nodes, buf2);
         } else {
-            node = ((AvModel *)fn_80071268(nodes, (void *)part->unk_4));
+            node = fn_80071268(nodes, part->model_name);
         }
         if (node == NULL) {
             continue;
         }
-        fn_1_92554_place(car);
+        fn_1_92554_place(rob);
         lbl_8006DAEC();
         active = 0;
         if (slot_part != 0) {
             active = 1;
         } else {
-            lbl_8006DFC4(car->unk_148[0].unk_8->unk_8 + part->unk_2 * 0x18C + 0x88);
+            lbl_8006DFC4(rob->slots[ROB_BODY].skeleton->joints[part->joint].mtx);
         }
         if (test_sphere_in_frustum(&node->center, node->radius) != 0 || active != 0) {
             active = 1;
         } else {
             active = 0;
         }
-        if (part->unk_2 != 0) {
+        if (part->joint != 0) {
             lbl_8006DC20();
         } else {
             lbl_8006DB30();
         }
-        lbl_8006E0A4((void *)&part->unk_18);
-        mathutil_mtxA_rotate_z(182.04445f * part->unk_14);
-        mathutil_mtxA_rotate_y(182.04445f * part->unk_10);
-        mathutil_mtxA_rotate_x(182.04445f * part->unk_C);
-        if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_272E4)) != NULL &&
-            ((char *)strstr((void *)(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0))), (void *)("INT_"))) != NULL) {
+        lbl_8006E0A4(&part->pos);
+        mathutil_mtxA_rotate_z(182.04445f * part->rot_z);
+        mathutil_mtxA_rotate_y(182.04445f * part->rot_y);
+        mathutil_mtxA_rotate_x(182.04445f * part->rot_x);
+        if (strstr(part->model_name, lbl_1_data_272E4) != NULL &&
+            ((char *)strstr(game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
             fn_80077A20(node, 0);
-            lbl_8006DFC4(car->unk_148[0].unk_8->unk_8 + 0x214);
+            lbl_8006DFC4(rob->slots[ROB_BODY].skeleton->joints[1].mtx);
             lbl_8006E0B4(0.2025f, 0.065f, 0.085f);
             mathutil_mtxA_rotate_z(-0x8000);
             mathutil_mtxA_rotate_y(0x560B);
             mathutil_mtxA_rotate_x(0x8000);
-        } else if ((node->flags & 0xC) && part->unk_8 != NULL) {
-            if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A1C)) != NULL ||
-                ((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_24EF0)) != NULL) {
-                model = car->unk_148[0].unk_8;
-            } else if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A2C)) != NULL) {
-                model = car->unk_148[2].unk_8;
-            } else if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A34)) != NULL) {
-                model = car->unk_148[1].unk_8;
+        } else if ((node->flags & 0xC) && part->joints != NULL) {
+            if (strstr(part->model_name, lbl_1_data_22A1C) != NULL ||
+                strstr(part->model_name, lbl_1_data_24EF0) != NULL) {
+                skeleton = rob->slots[ROB_BODY].skeleton;
+            } else if (strstr(part->model_name, lbl_1_data_22A2C) != NULL) {
+                skeleton = rob->slots[ROB_HAND_L].skeleton;
+            } else if (strstr(part->model_name, lbl_1_data_22A34) != NULL) {
+                skeleton = rob->slots[ROB_HAND_R].skeleton;
             } else if (slot_part != 0) {
-                if (strcmp(part->unk_4, lbl_1_data_23190) == 0) {
-                    sprintf(buf3, "%s_TUE", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)));
+                if (strcmp(part->model_name, lbl_1_data_23190) == 0) {
+                    sprintf(buf3, "%s_TUE", game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion));
                 } else {
-                    sprintf(buf3, "%s%s", ((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), part->unk_4);
+                    sprintf(buf3, "%s%s", game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), part->model_name);
                 }
                 for (j = 0; j < 20; j++) {
-                    if (car->unk_208[j].unk_8 != NULL && car->unk_208[j].unk_C != NULL &&
-                        strcmp(((char *)game_b_strtable_get((void *)car->unk_208[j].unk_C, car->unk_208[j].unk_0)), buf3) == 0) {
-                        model = car->unk_208[j].unk_8;
+                    if (rob->accessories[j].skeleton != NULL && rob->accessories[j].motions != NULL &&
+                        strcmp(game_b_strtable_get(&rob->accessories[j].motions->names, rob->accessories[j].motion), buf3) == 0) {
+                        skeleton = rob->accessories[j].skeleton;
                         break;
                     }
                 }
             } else {
-                model = car->unk_148[3].unk_8;
+                skeleton = rob->slots[ROB_FACE].skeleton;
             }
             if (lbl_1_bss_960 == 1) {
-                b = car->unk_148[5].unk_8;
-                a = NULL;
-            } else if (car->unk_488 != 0) {
-                a = car->unk_148[4].unk_8;
-                b = car->unk_148[5].unk_8;
+                eye = rob->slots[ROB_EYE].skeleton;
+                lip = NULL;
+            } else if (rob->speech.active != 0) {
+                lip = rob->slots[ROB_LIP].skeleton;
+                eye = rob->slots[ROB_EYE].skeleton;
             } else {
-                a = NULL;
-                b = NULL;
+                lip = NULL;
+                eye = NULL;
             }
             for (k = 0, o = out; k < node->matrixCount; k++, o++) {
-                if (a != NULL && model == car->unk_148[3].unk_8 && part->unk_8[k] >= 1 && part->unk_8[k] <= 18) {
-                    p = a->unk_8 + part->unk_8[k] * 0x18C;
-                } else if (b != NULL && model == car->unk_148[3].unk_8 && part->unk_8[k] >= 28 &&
-                           part->unk_8[k] <= 48) {
-                    p = b->unk_8 + part->unk_8[k] * 0x18C - 27 * 0x18C;
+                if (lip != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 1 && part->joints[k] <= 18) {
+                    p = &lip->joints[part->joints[k]];
+                } else if (eye != NULL && skeleton == rob->slots[ROB_FACE].skeleton && part->joints[k] >= 28 &&
+                           part->joints[k] <= 48) {
+                    p = &eye->joints[part->joints[k]] - 27;
                 } else {
-                    p = model->unk_8 + part->unk_8[k] * 0x18C;
+                    p = &skeleton->joints[part->joints[k]];
                 }
-                *o = (u32)(p + 0x88);
+                *o = p->mtx;
             }
         } else if (node->flags & 0xC) {
             fn_80077A20(node, 0);
         }
-        if (((char *)strstr((void *)part->unk_4, (void *)lbl_1_data_22A3C)) != NULL) {
+        if (strstr(part->model_name, lbl_1_data_22A3C) != NULL) {
             continue;
         }
         if (arg1 != 0 && active == 0) {
             continue;
         }
         fn_80072558();
-        if (strcmp(part->unk_4, lbl_1_data_22A44) == 0 && !(car->unk_18 & 0x08000000)) {
+        if (strcmp(part->model_name, lbl_1_data_22A44) == 0 && !(rob->flags & 0x08000000)) {
             lbl_1_data_277F0 = lbl_1_data_277F0 * 0x676A4B6B + 0x33CB;
             fn_1_56018(0);
-            fn_1_92554_items(node, car);
+            fn_1_92554_items(node, rob);
             fn_1_56018(1);
             fn_1_557C4(node);
             fn_1_56018(0);
         } else {
-            fn_1_556B8((void *)node);
+            fn_1_556B8(node);
         }
-        if (car->unk_18 & 0x08000000) {
+        if (rob->flags & 0x08000000) {
             fn_80077A20(node, 0);
         }
-        if (car->unk_88 == 25 && strcmp(part->unk_4, lbl_1_data_23420) == 0) {
-            fn_1_977BC((void *)car, (void *)model);
+        if (rob->character == 25 && strcmp(part->model_name, lbl_1_data_23420) == 0) {
+            fn_1_977BC(rob, skeleton);
         }
     }
     if (arg1 != 0) {
-        fn_1_107F50(car);
+        fn_1_107F50(rob);
     } else {
-        fn_1_107F2C(car);
+        fn_1_107F2C(rob);
     }
-    if (car->unk_88 == 16 && (car->unk_8C == 0 || car->unk_8C == 1)) {
+    if (rob->character == 16 && (rob->lod == 0 || rob->lod == 1)) {
         flag = 1;
-        if (strncmp(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_14", 6) == 0) {
-            n = car->unk_148[0].unk_8->unk_4C;
+        if (strncmp(game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_14", 6) == 0) {
+            n = rob->slots[ROB_BODY].skeleton->motion.frame;
             if (n >= 0 && n < 72) {
-                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
+                node2 = fn_80071268(rob->models[rob->lod], "GUSTER_HELMET");
             } else if (n >= 72 && n < 164) {
-                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_MOHI")));
+                node2 = fn_80071268(rob->models[rob->lod], "GUSTER_MOHI");
                 flag = 0;
             } else if (n >= 164 && n < 234) {
-                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_AFRO")));
+                node2 = fn_80071268(rob->models[rob->lod], "GUSTER_AFRO");
                 flag = 0;
             } else if (n >= 234 && n < 330) {
                 node2 = NULL;
             } else if (n >= 330 && n < 460) {
-                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
+                node2 = fn_80071268(rob->models[rob->lod], "GUSTER_HELMET");
             } else {
-                node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_MOHI_D")));
+                node2 = fn_80071268(rob->models[rob->lod], "GUSTER_MOHI_D");
                 flag = 0;
             }
         } else {
-            node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GUSTER_HELMET")));
+            node2 = fn_80071268(rob->models[rob->lod], "GUSTER_HELMET");
         }
         if (node2 != NULL) {
-            base = car->unk_148[0].unk_8->unk_8;
-            fn_1_92554_place(car);
-            lbl_8006DFC4(base + 0x844);
+            base = rob->slots[ROB_BODY].skeleton->joints;
+            fn_1_92554_place(rob);
+            lbl_8006DFC4(base[5].mtx);
             lbl_8006E0B4(0.05 * zero, 0.05 * zero, 0.05 * zero);
             mathutil_mtxA_rotate_z(0);
             mathutil_mtxA_rotate_y(0);
@@ -3893,36 +2907,36 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
             fn_80072558();
             n = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&node2->center));
             if (flag) {
-                fn_1_556B8((void *)node2);
+                fn_1_556B8(node2);
             } else {
                 fn_1_55924(node2, n + j);
             }
         }
     }
-    if (car->unk_88 == 35 && car->unk_8C == 0 &&
-        strncmp(((char *)game_b_strtable_get((void *)car->unk_148[0].unk_C, car->unk_148[0].unk_0)), "INT_15", 6) == 0) {
-        n = car->unk_148[0].unk_8->unk_4C;
-        node2 = ((AvModel *)fn_80071268(car->unk_E4[car->unk_8C], (void *)("GOROH_FIGURE")));
+    if (rob->character == 35 && rob->lod == 0 &&
+        strncmp(game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_15", 6) == 0) {
+        n = rob->slots[ROB_BODY].skeleton->motion.frame;
+        node2 = fn_80071268(rob->models[rob->lod], "GOROH_FIGURE");
         if (node2 != NULL && n >= 86 && n <= 357) {
-            base = car->unk_148[0].unk_8->unk_8;
-            fn_1_92554_place(car);
-            lbl_8006DFC4(base + 0x17BC);
+            base = rob->slots[ROB_BODY].skeleton->joints;
+            fn_1_92554_place(rob);
+            lbl_8006DFC4(base[15].mtx);
             lbl_8006E0B4(0.05f, 0.005f, -0.0175f);
             mathutil_mtxA_rotate_z(-0x2000);
             mathutil_mtxA_rotate_y(-0x293E);
             mathutil_mtxA_rotate_x(0xB60);
             fn_80072558();
-            fn_1_556B8((void *)node2);
+            fn_1_556B8(node2);
         }
     }
-    if (car != NULL && car->unk_88 == 32) {
+    if (rob != NULL && rob->character == 32) {
         Vec3 v = {0.0f, 0.0f, 0.0f};
         Vec3 ra[2] = {{0.004585f, -0.05806f, -0.072865f}, {0.004585f, -0.05806f, 0.02932f}};
         Vec3 rb[2] = {{-0.004585f, -0.05806f, -0.072865f}, {-0.004585f, -0.05806f, 0.02932f}};
 
-        if (car->unk_8C == 0 || car->unk_8C == 1) {
-            p = car->unk_148[0].unk_8->unk_8;
-            nodes2 = car->unk_E4[car->unk_8C];
+        if (rob->lod == 0 || rob->lod == 1) {
+            p = rob->slots[ROB_BODY].skeleton->joints;
+            nodes2 = rob->models[rob->lod];
             {
                 Vec3 *r;
                 f32 *prev;
@@ -3930,19 +2944,19 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
 
                 for (r = ra, prev = lbl_1_data_27AB0, w = 0, mtx = &mathutilData->mtxA[0][0];
                      w < 2; w++, r++, prev++) {
-                    lbl_8006D9D8(&car->unk_A8);
-                    lbl_8006DFC4(p + 0x2104);
+                    lbl_8006D9D8(&rob->pos);
+                    lbl_8006DFC4(p[21].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
-                    lbl_8006E0A4((void *)r);
+                    lbl_8006E0A4(r);
                     mathutil_mtxA_rotate_x(lbl_1_bss_6E988);
                     fn_80072558();
                     t = v.z - *prev;
                     *prev = v.z;
                     lbl_1_bss_6E988 -= (s16)(65535.0f * t);
-                    fn_1_556B8((void *)(((AvModel *)fn_80071268(nodes2, (void *)("SYARIN_R_F")))));
+                    fn_1_556B8(fn_80071268(nodes2, "SYARIN_R_F"));
                 }
             }
-            p = car->unk_148[0].unk_8->unk_8;
+            p = rob->slots[ROB_BODY].skeleton->joints;
             {
                 Vec3 *r;
                 f32 *prev;
@@ -3950,16 +2964,16 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
 
                 for (r = rb, prev = lbl_1_data_27AB8, w = 0, mtx = &mathutilData->mtxA[0][0];
                      w < 2; w++, r++, prev++) {
-                    lbl_8006D9D8(&car->unk_A8);
-                    lbl_8006DFC4(p + 0x28C0);
+                    lbl_8006D9D8(&rob->pos);
+                    lbl_8006DFC4(p[26].mtx);
                     mathutil_mtxA_get_translate_vec(mtx, &v);
-                    lbl_8006E0A4((void *)r);
+                    lbl_8006E0A4(r);
                     mathutil_mtxA_rotate_x(lbl_1_bss_6E988);
                     fn_80072558();
                     t = v.z - *prev;
                     *prev = v.z;
                     lbl_1_bss_6E988 -= (s16)(65535.0f * t);
-                    fn_1_556B8((void *)(((AvModel *)fn_80071268(nodes2, (void *)("SYARIN_R_F")))));
+                    fn_1_556B8(fn_80071268(nodes2, "SYARIN_R_F"));
                 }
             }
         }
@@ -3968,119 +2982,114 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
 /* fzgx:end fn_1_92554 */
 
 /* fzgx:begin fn_1_933D8 */
-void fn_1_933D8(CarObject *arg0, EventObject *arg1, s32 arg2) {
-    EventNode *node;
+void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion) {
+    MotaList *list;
     s32 value;
-    EventNodeTarget *target;
+    MotaTrack *track;
 
-    if (arg1 == (EventObject *)((u8 *)arg0 + 0x148)) {
-        node = (EventNode *)arg0->field_1c;
-        fn_1_95158((void *)arg0);
-        if (node != 0) {
-            value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)arg1->field_8->field_24, arg2)));
+    if (slot == &rob->slots[ROB_BODY]) {
+        list = rob->motion_list;
+        fn_1_95158(rob);
+        if (list != 0) {
+            value = fn_1_97174(list, 0, game_b_strtable_get(&slot->skeleton->motions->names, motion));
             if (value < 0) {
                 value = 0;
             }
-            node->field_12 = 0;
-            if ((s32)node->field_26 > 0) {
-                target = (EventNodeTarget *)node->field_28;
+            list->unk_12 = 0;
+            if ((s32)list->unk_26 > 0) {
+                track = list->unk_28;
             } else {
-                target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc);
+                track = list->unk_34 + -list->unk_4C;
             }
-            target->field_A = (u16)value;
+            track->unk_0A = (u16)value;
         }
-        fn_1_93734((void *)arg0, (void *)(((void *)game_b_strtable_get((void *)arg1->field_c, arg2))));
+        fn_1_93734(rob, game_b_strtable_get(&slot->motions->names, motion));
     }
-    fn_1_4270C(arg1->field_8, 0, arg2);
-    *(u16 *)arg1 = (u16)arg2;
+    fn_1_4270C(slot->skeleton, 0, motion);
+    slot->motion = (u16)motion;
 }
 /* fzgx:end fn_1_933D8 */
 
 /* fzgx:begin fn_1_934CC */
-void fn_1_934CC(CarObject *arg0, EventObject *arg1, char *name) {
+void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name) {
     s32 value;
-    EventNode *node;
+    MotaList *list;
     s32 result;
-    EventNodeTarget *target;
+    MotaTrack *track;
 
-    result = game_b_strtable_find(arg1->field_8->field_24, name);
+    result = game_b_strtable_find(&slot->skeleton->motions->names, name);
     if (result + 0x10000u == 0xffff) {
         result = 0;
     }
-    if (arg1 == (EventObject *)((u8 *)arg0 + 0x148)) {
-        node = (EventNode *)arg0->field_1c;
-        fn_1_95158( (struct Fn195158Car *)(CarObject *)(arg0));
-        if (node != 0) {
-            value = fn_1_97174((void *)node, (void *)0, (void *)game_b_strtable_get(arg1->field_8->field_24, result & 0xffff));
+    if (slot == &rob->slots[ROB_BODY]) {
+        list = rob->motion_list;
+        fn_1_95158(rob);
+        if (list != 0) {
+            value = fn_1_97174(list, 0, game_b_strtable_get(&slot->skeleton->motions->names, result & 0xffff));
             if (value < 0) {
                 value = 0;
             }
-            node->field_12 = 0;
-            if ((s32)node->field_26 > 0) {
-                target = (EventNodeTarget *)node->field_28;
+            list->unk_12 = 0;
+            if ((s32)list->unk_26 > 0) {
+                track = list->unk_28;
             } else {
-                target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc);
+                track = list->unk_34 + -list->unk_4C;
             }
-            target->field_A = (u16)value;
+            track->unk_0A = (u16)value;
         }
-        fn_1_93734( (void *)((CarObject *)(arg0)), (void *)((game_b_strtable_get(arg1->field_c, result & 0xffff))));
+        fn_1_93734(rob, game_b_strtable_get(&slot->motions->names, result & 0xffff));
     }
-    fn_1_4270C(arg1->field_8, 0, result & 0xffff);
-    *(u16 *)arg1 = (u16)result;
+    fn_1_4270C(slot->skeleton, 0, result & 0xffff);
+    slot->motion = (u16)result;
 }
 /* fzgx:end fn_1_934CC */
 
 /* fzgx:begin fn_1_935E4 */
-// Updates the selected car resource and applies the corresponding handling flags.
+// Starts the named motion on a slot, blending from the current one over the given number of frames.
 
-void fn_1_935E4(Fn935E4Car *arg0, void *arg1, void *arg2, f32 arg3) {
+void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend) {
     u16 flags;
     u32 id;
     u16 short_value;
-    Fn935E4Node *node;
-    Fn935E4Slot *slot;
+    MotaList *list;
+    MotaTrack *track;
     s32 value;
 
-    id = game_b_strtable_find(((Fn935E4Obj *)arg1)->field_8->field_24, arg2);
+    id = game_b_strtable_find(&slot->skeleton->motions->names, name);
     if (id + 0x10000 == 0xffff) {
         id = 0;
     }
 
     flags = 0;
-    if (arg1 == ((u8 *)arg0 + 0x148)) {
-        node = arg0->field_1c;
-        if (node != 0) {
-            value = fn_1_97174( (void *)((EventNode *)(Fn935E4Node *)(node)), (void *)0,
-                (void *)game_b_strtable_get(((Fn935E4Obj *)arg1)->field_8->field_24, id));
+    if (slot == &rob->slots[ROB_BODY]) {
+        list = rob->motion_list;
+        if (list != 0) {
+            value = fn_1_97174(list, 0, game_b_strtable_get(&slot->skeleton->motions->names, id));
             if (value < 0) {
                 value = 0;
             }
 
             short_value = value;
-            node->field_12 = 0;
-            if ((s32)node->field_26 > 0) {
-                slot = node->field_28;
+            list->unk_12 = 0;
+            if ((s32)list->unk_26 > 0) {
+                track = list->unk_28;
             } else {
-                slot = (Fn935E4Slot *)((u8 *)node->field_34
-                    + (-node->field_4c) * 0xc);
+                track = list->unk_34 + -list->unk_4C;
             }
-            slot->field_a = short_value;
+            track->unk_0A = short_value;
         }
 
-        fn_1_943F8(
-            (void *)arg0,
-            (void *)game_b_strtable_get(((Fn935E4Obj *)arg1)->field_c, id), arg3);
+        fn_1_943F8(rob, game_b_strtable_get(&slot->motions->names, id), blend);
     }
 
-    if (arg3 > 50.0f) {
+    if (blend > 50.0f) {
         flags |= 0xc0;
     } else {
         flags |= 0x60;
     }
 
-    fn_1_42AD0(
-        ((Fn935E4Obj *)arg1)->field_8, 0, id, arg3, flags);
-    ((u16 *)arg1)[0] = id;
+    fn_1_42AD0(slot->skeleton, 0, id, blend, flags);
+    slot->motion = id;
 }
 /* fzgx:end fn_1_935E4 */
 
@@ -4099,49 +3108,49 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
 
 #define APPLY(S, ID, F) \
     do { \
-        if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
-            fn_1_95158((void *)car); \
-            if (node != 0) { \
-                value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)((S)->data->field_24), (ID) & 0xffff))); \
+        if (S == &rob->slots[ROB_BODY]) { \
+            MotaList *list = rob->motion_list; s32 value; MotaTrack *track; \
+            fn_1_95158(rob); \
+            if (list != 0) { \
+                value = fn_1_97174(list, 0, game_b_strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
-                node->field_12 = 0; \
-                if ((s32)node->field_26 > 0) { \
-                    target = (EventNodeTarget *)node->field_28; \
+                list->unk_12 = 0; \
+                if ((s32)list->unk_26 > 0) { \
+                    track = list->unk_28; \
                 } else { \
-                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    track = list->unk_34 + -list->unk_4C; \
                 } \
-                target->field_A = (u16)value; \
+                track->unk_0A = (u16)value; \
             } \
-            fn_1_93734((void *)car, (void *)(((void *)game_b_strtable_get((void *)((S)->strs), (ID) & 0xffff)))); \
+            fn_1_93734(rob, game_b_strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
         } \
-        fn_1_4270C((S)->data, 0, (ID) & 0xffff); \
-        (S)->id = ID; \
-        (S)->flag = F; \
+        fn_1_4270C((S)->skeleton, 0, (ID) & 0xffff); \
+        (S)->motion = ID; \
+        (S)->own_motion = F; \
     } while (0)
 
-void fn_1_93734(CarObject_93734 *car, void *name) {
+void fn_1_93734(Rob *rob, const char *name) {
     char buf[0x40];
     u8 buf2[0x40];
     u32 id;
-    Slot *sa;
-    Slot *sc;
-    Slot *sd;
-    Slot *se;
-    Slot *slot;
-    Slot *sb;
+    RobSlot *sa;
+    RobSlot *sc;
+    RobSlot *sd;
+    RobSlot *se;
+    RobSlot *slot;
+    RobSlot *sb;
     u32 i;
-    sa = &car->slots[2];
-    if (sa->data != 0 && sa->strs != 0) {
+    sa = &rob->slots[ROB_HAND_L];
+    if (sa->skeleton != 0 && sa->motions != 0) {
         sprintf(buf, "%s_TE_RM", name);
-        id = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sa->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(sa, id, 1);
         } else {
             strcpy(buf, "TE_RM");
-            id = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
+            id = game_b_strtable_find(&sa->skeleton->motions->names, buf);
             if (id == -1) {
                 APPLY(sa, 0, 0);
             } else {
@@ -4150,15 +3159,15 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
         }
     }
 
-    sb = &car->slots[1];
-    if (sb->data != 0 && sb->strs != 0) {
+    sb = &rob->slots[ROB_HAND_R];
+    if (sb->skeleton != 0 && sb->motions != 0) {
         sprintf(buf, "%s_TE_R", name);
-        id = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sb->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(sb, id, 1);
         } else {
             strcpy(buf, "TE_R");
-            id = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
+            id = game_b_strtable_find(&sb->skeleton->motions->names, buf);
             if (id == -1) {
                 id = 0;
             }
@@ -4166,15 +3175,15 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
         }
     }
 
-    sc = &car->slots[3];
-    if (sc->data != 0 && sc->strs != 0) {
+    sc = &rob->slots[ROB_FACE];
+    if (sc->skeleton != 0 && sc->motions != 0) {
         sprintf(buf, "%s_FACE", name);
-        if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->driver_id != 0x2c) {
-            if ((u32)((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf)) == -1) {
+        if (strstr(name, "INT") != 0 && rob->character != 0x2c) {
+            if ((u32)game_b_strtable_find(&sc->skeleton->motions->names, buf) == -1) {
                 sprintf(buf, "INT_FACE_TEST", lbl_1_data_26D50);
             }
         }
-        id = ((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sc->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(sc, id, 1);
         } else {
@@ -4182,10 +3191,10 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
         }
     }
 
-    sd = &car->slots[4];
-    if (sd->data != 0 && sd->strs != 0) {
+    sd = &rob->slots[ROB_LIP];
+    if (sd->skeleton != 0 && sd->motions != 0) {
         sprintf(buf, "%s_LIP", name);
-        id = ((int)game_b_strtable_find((void *)sd->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sd->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(sd, id, 1);
         } else {
@@ -4193,10 +3202,10 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
         }
     }
 
-    se = &car->slots[5];
-    if (se->data != 0 && se->strs != 0) {
+    se = &rob->slots[ROB_EYE];
+    if (se->skeleton != 0 && se->motions != 0) {
         sprintf(buf, "%s_EYE", name);
-        id = ((int)game_b_strtable_find((void *)se->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&se->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(se, id, 1);
         } else {
@@ -4205,12 +3214,12 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
     }
 
     for (i = 0; i < 20; i++) {
-        slot = &(car->slots + 6)[i];
-        if (slot->data != 0 && slot->strs != 0) {
-            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->driver_id, i));
+        slot = &rob->accessories[i];
+        if (slot->skeleton != 0 && slot->motions != 0) {
+            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, rob->character, i));
             if (buf2[0] != 0) {
                 sprintf(buf, "%s_%s", name, buf2);
-                id = ((int)game_b_strtable_find((void *)slot->data->field_24, (void *)buf));
+                id = game_b_strtable_find(&slot->skeleton->motions->names, buf);
                 if (id != -1) {
                     APPLY(slot, id, 1);
                 } else {
@@ -4228,91 +3237,91 @@ void fn_1_93734(CarObject_93734 *car, void *name) {
 
 #define APPLY(S, ID, F) \
     do { \
-        if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
-            fn_1_95158((void *)car); \
-            if (node != 0) { \
-                value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)((S)->data->field_24), (ID) & 0xffff))); \
+        if (S == &rob->slots[ROB_BODY]) { \
+            MotaList *list = rob->motion_list; s32 value; MotaTrack *track; \
+            fn_1_95158(rob); \
+            if (list != 0) { \
+                value = fn_1_97174(list, 0, game_b_strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
-                node->field_12 = 0; \
-                if ((s32)node->field_26 > 0) { \
-                    target = (EventNodeTarget *)node->field_28; \
+                list->unk_12 = 0; \
+                if ((s32)list->unk_26 > 0) { \
+                    track = list->unk_28; \
                 } else { \
-                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    track = list->unk_34 + -list->unk_4C; \
                 } \
-                target->field_A = (u16)value; \
+                track->unk_0A = (u16)value; \
             } \
-            fn_1_93734((void *)car, (void *)(((void *)game_b_strtable_get((void *)((S)->strs), (ID) & 0xffff)))); \
+            fn_1_93734(rob, game_b_strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
         } \
-        fn_1_4270C((S)->data, 0, (ID) & 0xffff); \
-        (S)->id = ID; \
-        (S)->flag = F; \
+        fn_1_4270C((S)->skeleton, 0, (ID) & 0xffff); \
+        (S)->motion = ID; \
+        (S)->own_motion = F; \
     } while (0)
 
 #define APPLYF(S, ID, F) \
     do { flags = 0; \
-        if (S == &car->slots[0]) { \
-            EventNode *node = car->node; s32 value; EventNodeTarget *target; \
-            if (node != 0) { \
-                value = fn_1_97174((void *)node, (void *)0, ((void *)game_b_strtable_get((void *)((S)->data->field_24), (ID) & 0xffff))); \
+        if (S == &rob->slots[ROB_BODY]) { \
+            MotaList *list = rob->motion_list; s32 value; MotaTrack *track; \
+            if (list != 0) { \
+                value = fn_1_97174(list, 0, game_b_strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
-                node->field_12 = 0; \
-                if ((s32)node->field_26 > 0) { \
-                    target = (EventNodeTarget *)node->field_28; \
+                list->unk_12 = 0; \
+                if ((s32)list->unk_26 > 0) { \
+                    track = list->unk_28; \
                 } else { \
-                    target = (EventNodeTarget *)((u8 *)node->field_34 + -node->field_4c * 0xc); \
+                    track = list->unk_34 + -list->unk_4C; \
                 } \
-                target->field_A = (u16)value; \
+                track->unk_0A = (u16)value; \
             } \
-            fn_1_943F8((void *)car, (void *)(((void *)game_b_strtable_get((void *)((S)->strs), (ID) & 0xffff))), blend); \
+            fn_1_943F8(rob, game_b_strtable_get(&(S)->motions->names, (ID) & 0xffff), blend); \
         } \
         if (blend > 50.0f) flags |= 0xc0; else flags |= 0x60; \
-        fn_1_42AD0((S)->data, 0, ID, blend, flags); \
-        (S)->id = ID; \
-        (S)->flag = F; \
+        fn_1_42AD0((S)->skeleton, 0, ID, blend, flags); \
+        (S)->motion = ID; \
+        (S)->own_motion = F; \
     } while (0)
 
-void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
+void fn_1_943F8(Rob *rob, const char *name, f32 blend) {
     char buf[0x40];
     u8 buf2[0x40];
     u16 flags;
     u32 id;
-    Slot *sc;
-    Slot *sd;
-    Slot *se;
-    Slot *slot;
-    Slot *sa;
-    Slot *sb;
+    RobSlot *sc;
+    RobSlot *sd;
+    RobSlot *se;
+    RobSlot *slot;
+    RobSlot *sa;
+    RobSlot *sb;
     u32 i;
-    sa = &car->slots[2];
-    if (sa->data != 0 && sa->strs != 0) {
+    sa = &rob->slots[ROB_HAND_L];
+    if (sa->skeleton != 0 && sa->motions != 0) {
         sprintf(buf, "%s_TE_RM", name);
-        id = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sa->skeleton->motions->names, buf);
         if (id != -1) {
             APPLYF(sa, id, 1);
         } else {
             u32 fallback;
             strcpy(buf, "TE_RM");
-            fallback = ((int)game_b_strtable_find((void *)sa->data->field_24, (void *)buf));
+            fallback = game_b_strtable_find(&sa->skeleton->motions->names, buf);
             if (fallback == -1) fallback = 0;
             APPLYF(sa, fallback, 0);
         }
     }
 
-    sb = &car->slots[1];
-    if (sb->data != 0 && sb->strs != 0) {
+    sb = &rob->slots[ROB_HAND_R];
+    if (sb->skeleton != 0 && sb->motions != 0) {
         sprintf(buf, "%s_TE_R", name);
-        id = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sb->skeleton->motions->names, buf);
         if (id != -1) {
             APPLYF(sb, id, 1);
         } else {
             u32 fallback;
             strcpy(buf, "TE_R");
-            fallback = ((int)game_b_strtable_find((void *)sb->data->field_24, (void *)buf));
+            fallback = game_b_strtable_find(&sb->skeleton->motions->names, buf);
             if (fallback == -1) {
                 fallback = 0;
             }
@@ -4320,15 +3329,15 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
         }
     }
 
-    sc = &car->slots[3];
-    if (sc->data != 0 && sc->strs != 0) {
+    sc = &rob->slots[ROB_FACE];
+    if (sc->skeleton != 0 && sc->motions != 0) {
         sprintf(buf, "%s_FACE", name);
-        if (((char *)strstr((void *)name, (void *)"INT")) != 0 && car->driver_id != 0x2c) {
-            if ((u32)((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf)) == -1) {
+        if (strstr(name, "INT") != 0 && rob->character != 0x2c) {
+            if ((u32)game_b_strtable_find(&sc->skeleton->motions->names, buf) == -1) {
                 sprintf(buf, "INT_FACE_TEST", lbl_1_data_26D50);
             }
         }
-        id = ((int)game_b_strtable_find((void *)sc->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sc->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(sc, id, 1);
         } else {
@@ -4336,10 +3345,10 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
         }
     }
 
-    sd = &car->slots[4];
-    if (sd->data != 0 && sd->strs != 0) {
+    sd = &rob->slots[ROB_LIP];
+    if (sd->skeleton != 0 && sd->motions != 0) {
         sprintf(buf, "%s_LIP", name);
-        id = ((int)game_b_strtable_find((void *)sd->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&sd->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(sd, id, 1);
         } else {
@@ -4347,10 +3356,10 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
         }
     }
 
-    se = &car->slots[5];
-    if (se->data != 0 && se->strs != 0) {
+    se = &rob->slots[ROB_EYE];
+    if (se->skeleton != 0 && se->motions != 0) {
         sprintf(buf, "%s_EYE", name);
-        id = ((int)game_b_strtable_find((void *)se->data->field_24, (void *)buf));
+        id = game_b_strtable_find(&se->skeleton->motions->names, buf);
         if (id != -1) {
             APPLY(se, id, 1);
         } else {
@@ -4359,12 +3368,12 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
     }
 
     for (i = 0; i < 20; i++) {
-        slot = &(car->slots + 6)[i];
-        if (slot->data != 0 && slot->strs != 0) {
-            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, car->driver_id, i));
+        slot = &rob->accessories[i];
+        if (slot->skeleton != 0 && slot->motions != 0) {
+            strcpy((char *)buf2, lookup(lbl_1_data_274D4, lbl_1_data_277EC, rob->character, i));
             if (buf2[0] != 0) {
                 sprintf(buf, "%s_%s", name, buf2);
-                id = ((int)game_b_strtable_find((void *)slot->data->field_24, (void *)buf));
+                id = game_b_strtable_find(&slot->skeleton->motions->names, buf);
                 if (id != -1) {
                     APPLY(slot, id, 1);
                 } else {
@@ -4379,22 +3388,24 @@ void fn_1_943F8(CarObject_93734 *car, void *name, f32 blend) {
 /* fzgx:end fn_1_943F8 */
 
 /* fzgx:begin fn_1_950E8 */
-intptr_t fn_1_950E8(struct Fn1950E8Data *data) {
-    if (data == 0) {
+/* The name of the motion a slot plays. */
+char *fn_1_950E8(RobSlot *slot) {
+    if (slot == 0) {
         return 0;
     }
-    return game_b_strtable_get(data->resource, data->id);
+    return game_b_strtable_get(&slot->motions->names, slot->motion);
 }
 /* fzgx:end fn_1_950E8 */
 
 /* fzgx:begin fn_1_95120 */
-s32 fn_1_95120(struct Fn195120Owner *owner) {
+/* Has the motion of a slot ended? */
+s32 fn_1_95120(RobSlot *slot) {
     s32 result;
 
-    if (owner == 0) {
+    if (slot == 0) {
         return 0;
     }
-    if (owner->data->value_50 >= owner->data->value_4C) {
+    if (slot->skeleton->motion.frame >= slot->skeleton->motion.length) {
         result = 1;
     } else {
         result = 0;
@@ -4404,200 +3415,147 @@ s32 fn_1_95120(struct Fn195120Owner *owner) {
 /* fzgx:end fn_1_95120 */
 
 /* fzgx:begin fn_1_95158 */
-void fn_1_95158(struct Fn195158Car *car) {
+void fn_1_95158(Rob *rob) {
     f32 value0;
     f32 value1;
 
     lbl_8006DAEC();
     lbl_8006D758();
-    lbl_8006E0B4(car->unk_A8, car->unk_AC + car->unk_B4, car->unk_B0);
-    mathutil_mtxA_rotate_z(car->unk_A4);
-    mathutil_mtxA_rotate_y(car->unk_A0);
-    mathutil_mtxA_rotate_x(car->unk_A2);
-    lbl_8006E14C(car->unk_B8);
-    lbl_8006DFC4((void *)&car->unk_150->unk_08->unk_88);
+    lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
+    mathutil_mtxA_rotate_z(rob->rot_z);
+    mathutil_mtxA_rotate_y(rob->rot_y);
+    mathutil_mtxA_rotate_x(rob->rot_x);
+    lbl_8006E14C(rob->scale);
+    lbl_8006DFC4(rob->slots[ROB_BODY].skeleton->joints->mtx);
     value0 = lbl_801A6D00->mtxA[0][3];
     value1 = lbl_801A6D00->mtxA[2][3];
     lbl_8006DB30();
-    car->unk_A8 = value0;
-    car->unk_B0 = value1;
+    rob->pos.x = value0;
+    rob->pos.z = value1;
 }
 /* fzgx:end fn_1_95158 */
 
 /* fzgx:begin fn_1_95210 */
-void fn_1_95210(void *arg0) {
-    fn_80008BEC((void *)arg0, 0, 0x70);
+void fn_1_95210(RobMotionQueue *queue) {
+    fn_80008BEC(queue, 0, sizeof(RobMotionQueue));
 }
 /* fzgx:end fn_1_95210 */
 
 /* fzgx:begin fn_1_95238 */
-typedef struct {
-    u8 pad_0[0xA];
-    u16 unk_A;
-} RobPartNodeFrame;
-
-typedef struct {
-    u8 pad_0[0x12];
-    u16 unk_12;
-    u8 pad_14[0x12];
-    u8 unk_26;
-    u8 pad_27;
-    RobPartNodeFrame *unk_28;
-    u8 pad_2C[8];
-    u32 unk_34;
-    u8 pad_38[0x14];
-    u8 unk_4C;
-} RobPartNode;
-
-typedef struct {
-    u8 pad_0[0x8];
-    u32 unk_8;
-    u8 pad_C[0x18];
-    Sig_fn_1_41418_Fn41418Data *unk_24;
-    u8 pad_28[0x28];
-    f32 unk_50;
-} RobPartAnim;
-
-typedef struct {
-    u8 pad_0[0x1C];
-    RobPartNode *node;
-    u8 pad_20[0x80];
-    s16 rot_y;
-    s16 rot_x;
-    s16 rot_z;
-    u8 pad_A6[2];
-    f32 pos_x;
-    f32 pos_y;
-    f32 pos_z;
-    f32 y_off;
-    f32 scale;
-    u8 pad_BC[0x8C];
-    u16 part_id;
-    u8 pad_14A[6];
-    RobPartAnim *anim;
-    Sig_fn_1_41418_Fn41418Data *parts;
-} RobPartCtx;
-
-static inline void fn_1_95238_setPart(RobPartCtx *arg0, u16 id) {
-    s32 v7;
-    RobPartNodeFrame *v9;
+static inline void rob_set_body_motion(Rob *rob, u16 id) {
+    s32 value;
+    MotaTrack *track;
     f32 (*mtx)[4];
     f32 z;
     f32 x;
-    RobPartNode *node;
+    MotaList *list;
 
-    node = arg0->node;
+    list = rob->motion_list;
     lbl_8006DAEC();
     lbl_8006D758();
-    lbl_8006E0B4(arg0->pos_x, arg0->pos_y + arg0->y_off, arg0->pos_z);
-    mathutil_mtxA_rotate_z(arg0->rot_z);
-    mathutil_mtxA_rotate_y(arg0->rot_y);
-    mathutil_mtxA_rotate_x(arg0->rot_x);
-    lbl_8006E14C(arg0->scale);
-    lbl_8006DFC4((void *)(arg0->anim->unk_8 + 0x88));
+    lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
+    mathutil_mtxA_rotate_z(rob->rot_z);
+    mathutil_mtxA_rotate_y(rob->rot_y);
+    mathutil_mtxA_rotate_x(rob->rot_x);
+    lbl_8006E14C(rob->scale);
+    lbl_8006DFC4(rob->slots[ROB_BODY].skeleton->joints->mtx);
     mtx = lbl_801A6D00->mtxA;
     x = mtx[0][3];
     z = mtx[2][3];
     lbl_8006DB30();
-    arg0->pos_x = x;
-    arg0->pos_z = z;
-    if (node) {
-        v7 = fn_1_97174((void *)node, (void *)0, (char *)game_b_strtable_get(arg0->anim->unk_24, id));
-        if (v7 < 0) {
-            v7 = 0;
+    rob->pos.x = x;
+    rob->pos.z = z;
+    if (list) {
+        value = fn_1_97174(list, 0, game_b_strtable_get(&rob->slots[ROB_BODY].skeleton->motions->names, id));
+        if (value < 0) {
+            value = 0;
         }
-        node->unk_12 = 0;
-        if ((s32)node->unk_26 > 0) {
-            v9 = node->unk_28;
+        list->unk_12 = 0;
+        if ((s32)list->unk_26 > 0) {
+            track = list->unk_28;
         } else {
-            v9 = (RobPartNodeFrame *)(node->unk_34 + (-(s32)node->unk_4C) * 12);
+            track = list->unk_34 + -list->unk_4C;
         }
-        v9->unk_A = (u16)v7;
+        track->unk_0A = (u16)value;
     }
-    fn_1_93734((void *)arg0, (void *)game_b_strtable_get(arg0->parts, id));
-    fn_1_4270C((void *)arg0->anim, 0, id);
-    arg0->part_id = id;
+    fn_1_93734(rob, game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, id));
+    fn_1_4270C(rob->slots[ROB_BODY].skeleton, 0, id);
+    rob->slots[ROB_BODY].motion = id;
 }
 
-void fn_1_95238(uintptr_t arg0, EventList_95158 *arg1) {
-    EventList_95158 *v2;
-    EventList_95158 *v1;
-    u32 v0;
+/* Starts a motion queue: measures every motion in it and goes back to the first. */
+void fn_1_95238(Rob *rob, RobMotionQueue *queue) {
+    u32 i;
 
-    arg1->field_1 = 0;
-    arg1->field_68 = 0.0f;
-    arg1->field_6c = 0.0f;
-    v2 = arg1;
-    v1 = arg1;
-    v0 = 0;
-    while (v0 < arg1->count) {
-        fn_1_95238_setPart((RobPartCtx *)arg0, v2->field_2);
-        arg1->field_6c = arg1->field_6c + ((RobPartCtx *)arg0)->anim->unk_50;
-        v1->field_40 = ((RobPartCtx *)arg0)->anim->unk_50;
-        v2 = (EventList_95158 *)((u8 *)v2 + 2);
-        v1 = (EventList_95158 *)((u8 *)v1 + 4);
-        v0++;
+    queue->current = 0;
+    queue->frame = 0.0f;
+    queue->total = 0.0f;
+    for (i = 0; i < queue->count; i++) {
+        rob_set_body_motion(rob, queue->motions[i]);
+        queue->total = queue->total + rob->slots[ROB_BODY].skeleton->motion.length;
+        queue->length[i] = rob->slots[ROB_BODY].skeleton->motion.length;
     }
-    fn_1_95238_setPart((RobPartCtx *)arg0, arg1->field_2);
+    rob_set_body_motion(rob, queue->motions[0]);
 }
 /* fzgx:end fn_1_95238 */
 
 /* fzgx:begin fn_1_9550C */
-void fn_1_9550C(Owner *owner, Config *config) {
+/* Moves on to the motion that the queue's clock points at, blending over the previous entry's time. */
+void fn_1_9550C(Rob *rob, RobMotionQueue *queue) {
     s32 tmp_ra2;
     f32 value;
     s32 tmp_ra1;
     u16 flags;
     u16 id;
 
-    value = config->value;
+    value = queue->frame;
     {
         u32 i;
-        for (i = 0; i < config->count; i++) {
-            Node *state;
-            f32 current_value;
+        for (i = 0; i < queue->count; i++) {
+            MotaList *list;
+            f32 blend;
 
-            value -= config->field_40[i];
+            value -= queue->length[i];
             if (value < (0.0f)) {
-                tmp_ra1 = config->current;
+                tmp_ra1 = queue->current;
 
                 if (tmp_ra1 == i) {
                     break;
                 }
                 if (i != 0) {
-                    owner->field_150->field_28 = (0.0f);
-                    owner->field_150->field_2c = config->field_14[i];
+                    rob->slots[ROB_BODY].skeleton->blend_frame = (0.0f);
+                    rob->slots[ROB_BODY].skeleton->blend_length = queue->blend[i - 1];
                 }
-                state = owner->field_1c;
-                current_value = owner->field_150->field_2c;
-                id = config->ids[i];
+                list = rob->motion_list;
+                blend = rob->slots[ROB_BODY].skeleton->blend_length;
+                id = queue->motions[i];
                 flags = 0;
-                if (state != 0) {
-                    EventNodeTarget *target;
+                if (list != 0) {
+                    MotaTrack *track;
                     s32 result;
 
-                    result = fn_1_97174( (void *)((EventNode *)(Node *)(state)), (void *)0, (void *)game_b_strtable_get(owner->field_150->field_24, id));
+                    result = fn_1_97174(list, 0, game_b_strtable_get(&rob->slots[ROB_BODY].skeleton->motions->names, id));
                     if (result < 0) {
                         result = 0;
                     }
-                    state->field_12 = 0;
-                    tmp_ra2 = state->field_26;
+                    list->unk_12 = 0;
+                    tmp_ra2 = list->unk_26;
                     if (tmp_ra2 > 0) {
-                        target = (EventNodeTarget *)state->field_28;
+                        track = list->unk_28;
                     } else {
-                        target = (EventNodeTarget *)((u8 *)state->field_34 + -state->field_4c * 0xc);
+                        track = list->unk_34 + -list->unk_4C;
                     }
-                    target->field_A = (u16)result;
+                    track->unk_0A = (u16)result;
                 }
-                fn_1_943F8((void *)((Fn935E4Car *)(owner)), (void *)game_b_strtable_get(owner->field_154, id), current_value);
-                if (current_value > (50.0f)) {
+                fn_1_943F8(rob, game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
+                if (blend > (50.0f)) {
                     flags |= 0xc0;
                 } else {
                     flags |= 0x60;
                 }
-                fn_1_42AD0( (OutData *)(owner->field_150), 0, id, current_value, flags);
-                owner->field_148 = id;
-                config->current = i;
+                fn_1_42AD0(rob->slots[ROB_BODY].skeleton, 0, id, blend, flags);
+                rob->slots[ROB_BODY].motion = id;
+                queue->current = i;
                 break;
             }
         }
@@ -4606,10 +3564,10 @@ void fn_1_9550C(Owner *owner, Config *config) {
 /* fzgx:end fn_1_9550C */
 
 /* fzgx:begin fn_1_956B8 */
-void fn_1_956B8(struct Fn1956B8Data *data) {
-    data->value += 1.0f;
-    if (data->value >= data->limit) {
-        data->value -= data->limit;
+void fn_1_956B8(RobMotionQueue *queue) {
+    queue->frame += 1.0f;
+    if (queue->frame >= queue->total) {
+        queue->frame -= queue->total;
     }
 }
 /* fzgx:end fn_1_956B8 */
@@ -4618,41 +3576,39 @@ void fn_1_956B8(struct Fn1956B8Data *data) {
 /* Retail layout of the car.c .data section (lbl_1_data_209C0). */
 
 void fn_1_956EC(s32 id, u32 mask) {
-    u32 off;
     char *name;
     u32 hi;
     u32 i;
     s32 special;
     char buf[64];
 
-    off = id * 4;
-    name = *(char **)((u8 *)lbl_1_data_20D1C + off);
-    fn_1_12AB38((void *)"motion");
+    name = lbl_1_data_20D1C[id];
+    fn_1_12AB38("motion");
     sprintf(buf, "%s.skl", name);
     fn_1_465D0(buf, 1);
 
     special = isSpecial(id);
     if ((mask & (special ? (7u << 29) : (3u << 30))) &&
-        (*(u32 *)((u8 *)lbl_1_data_26674 + off) & 0x40000000)) {
+        (lbl_1_data_26674[id] & 0x40000000)) {
         sprintf(buf, "%s_handr.skl", name);
         fn_1_465D0(buf, 1);
         sprintf(buf, "%s_handl.skl", name);
         fn_1_465D0(buf, 1);
     }
     hi = mask & (3u << 30);
-    if (hi && (*(u32 *)((u8 *)lbl_1_data_26674 + off) & 0x20000000)) {
+    if (hi && (lbl_1_data_26674[id] & 0x20000000)) {
         sprintf(buf, "%s_face.skl", name);
         fn_1_465D0(buf, 1);
     }
-    if (hi && (*(u32 *)((u8 *)lbl_1_data_26674 + off) & 0x10000000)) {
+    if (hi && (lbl_1_data_26674[id] & 0x10000000)) {
         sprintf(buf, "%s_lip.skl", name);
         fn_1_465D0(buf, 1);
     }
-    if (hi && (*(u32 *)((u8 *)lbl_1_data_26674 + off) & 0x08000000)) {
+    if (hi && (lbl_1_data_26674[id] & 0x08000000)) {
         sprintf(buf, "%s_eye.skl", name);
         fn_1_465D0(buf, 1);
     }
-    if ((mask & (7u << 29)) && (*(u32 *)((u8 *)lbl_1_data_26674 + off) & 0x04000000)) {
+    if ((mask & (7u << 29)) && (lbl_1_data_26674[id] & 0x04000000)) {
         for (i = 0; i < 20; i++) {
             sprintf(buf, "%s.skl", findPart(id, i));
             if (strcmp(buf, ".skl")) {
@@ -4660,99 +3616,95 @@ void fn_1_956EC(s32 id, u32 mask) {
             }
         }
     }
-    fn_1_12AB38((void *)"..");
+    fn_1_12AB38("..");
 }
 /* fzgx:end fn_1_956EC */
 
 /* fzgx:begin fn_1_95950 */
-void fn_1_95950(void *arg0) {
-    CarObject_93734 *car = arg0;
+void fn_1_95950(Rob *rob) {
+    u32 v9;
     RaceSelect *p_lbl_1_bss_8B3A0;
     char **v0;
     char *v2;
-    u32 v9;
-    u8 *cursor;
     u32 v1;
     u32 v18;
-    EventData *v3;
+    Skeleton *skeleton;
     s32 special;
     s32 v4;
     u32 mask;
     char *name;
     char path[64];
     v0 = lbl_1_data_20D1C;
-    v1 = car->flags;
-    v2 = v0[car->driver_id];
+    v1 = rob->lod_mask;
+    v2 = v0[rob->character];
     fn_1_12AB38("motion");
     sprintf(path, "%s.skl", v2);
-    fn_1_12A8A4(path, &car->slots[0].skeleton);
-    car->slots[0].data = (fn_1_4630(__OSCurrHeap, *car->slots[0].skeleton * 0x18c + 0x70, "rob.c", 0xae0));
-    v3 = car->slots[0].data;
-    fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[0].skeleton);
-    v4 = car->driver_id;
-    special = isSpecial(v4);
+    fn_1_12A8A4(path, &rob->slots[ROB_BODY].skeleton_file);
+    rob->slots[ROB_BODY].skeleton = fn_1_4630(__OSCurrHeap, *rob->slots[ROB_BODY].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xae0);
+    skeleton = rob->slots[ROB_BODY].skeleton;
+    fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), rob->slots[ROB_BODY].skeleton_file);
+    special = rob->character == 0x15 || rob->character == 0x29 || rob->character == 0x21 || rob->character == 0x2a || rob->character == 0x2b;
     mask = special ? ~0x1fffffffU : ~0x3fffffffU;
-    if ((v1 & mask) && (lbl_1_data_26674[car->driver_index] & 0x40000000)) {
+    if ((v1 & mask) && (lbl_1_data_26674[rob->character] & 0x40000000)) {
         sprintf(path, "%s_handr.skl", v2);
-        if (fn_1_12A8A4(path, &car->slots[1].skeleton)) {
-            car->slots[1].data = (fn_1_4630(__OSCurrHeap, *car->slots[1].skeleton * 0x18c + 0x70, "rob.c", 0xaef));
-            v3 = car->slots[1].data;
-            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[1].skeleton);
+        if (fn_1_12A8A4(path, &rob->slots[ROB_HAND_R].skeleton_file)) {
+            rob->slots[ROB_HAND_R].skeleton = fn_1_4630(__OSCurrHeap, *rob->slots[ROB_HAND_R].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xaef);
+            skeleton = rob->slots[ROB_HAND_R].skeleton;
+            fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), rob->slots[ROB_HAND_R].skeleton_file);
         }
         sprintf(path, "%s_handl.skl", v2);
-        if (fn_1_12A8A4(path, &car->slots[2].skeleton)) {
-            car->slots[2].data = (fn_1_4630(__OSCurrHeap, *car->slots[2].skeleton * 0x18c + 0x70, "rob.c", 0xaf6));
-            v3 = car->slots[2].data;
-            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[2].skeleton);
-            fn_1_426AC((Sig_fn_1_426AC_Fn1426ACObject *)car->slots[2].data, lbl_1_data_26CC8);
-            v3 = car->slots[2].data;
-            v3->field_2 |= 2;
+        if (fn_1_12A8A4(path, &rob->slots[ROB_HAND_L].skeleton_file)) {
+            rob->slots[ROB_HAND_L].skeleton = fn_1_4630(__OSCurrHeap, *rob->slots[ROB_HAND_L].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xaf6);
+            skeleton = rob->slots[ROB_HAND_L].skeleton;
+            fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), rob->slots[ROB_HAND_L].skeleton_file);
+            fn_1_426AC(rob->slots[ROB_HAND_L].skeleton, lbl_1_data_26CC8);
+            skeleton = rob->slots[ROB_HAND_L].skeleton;
+            skeleton->flags |= 2;
         }
     }
     v9 = v1 & ~0x3fffffffU;
-    if (v9 && (lbl_1_data_26674[car->driver_index] & 0x20000000)) {
+    if (v9 && (lbl_1_data_26674[rob->character] & 0x20000000)) {
         sprintf(path, "%s_face.skl", v2);
-        if (fn_1_12A8A4(path, &car->slots[3].skeleton)) {
-            car->slots[3].data = (fn_1_4630(__OSCurrHeap, *car->slots[3].skeleton * 0x18c + 0x70, "rob.c", 0xb03));
-            v3 = car->slots[3].data;
-            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[3].skeleton);
+        if (fn_1_12A8A4(path, &rob->slots[ROB_FACE].skeleton_file)) {
+            rob->slots[ROB_FACE].skeleton = fn_1_4630(__OSCurrHeap, *rob->slots[ROB_FACE].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb03);
+            skeleton = rob->slots[ROB_FACE].skeleton;
+            fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), rob->slots[ROB_FACE].skeleton_file);
         }
     }
-    if (v9 && (lbl_1_data_26674[car->driver_index] & 0x10000000)) {
+    if (v9 && (lbl_1_data_26674[rob->character] & 0x10000000)) {
         sprintf(path, "%s_lip.skl", v2);
-        if (fn_1_12A8A4(path, &car->slots[4].skeleton)) {
-            car->slots[4].data = (fn_1_4630(__OSCurrHeap, *car->slots[4].skeleton * 0x18c + 0x70, "rob.c", 0xb0d));
-            v3 = car->slots[4].data;
-            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[4].skeleton);
+        if (fn_1_12A8A4(path, &rob->slots[ROB_LIP].skeleton_file)) {
+            rob->slots[ROB_LIP].skeleton = fn_1_4630(__OSCurrHeap, *rob->slots[ROB_LIP].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb0d);
+            skeleton = rob->slots[ROB_LIP].skeleton;
+            fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), rob->slots[ROB_LIP].skeleton_file);
         }
     }
-    if (v9 && (lbl_1_data_26674[car->driver_index] & 0x8000000)) {
+    if (v9 && (lbl_1_data_26674[rob->character] & 0x8000000)) {
         sprintf(path, "%s_eye.skl", v2);
-        if (fn_1_12A8A4(path, &car->slots[5].skeleton)) {
-            car->slots[5].data = (fn_1_4630(__OSCurrHeap, *car->slots[5].skeleton * 0x18c + 0x70, "rob.c", 0xb17));
-            v3 = car->slots[5].data;
-            fn_1_4247C(v3, (u8 *)v3 + 0x70, car->slots[5].skeleton);
+        if (fn_1_12A8A4(path, &rob->slots[ROB_EYE].skeleton_file)) {
+            rob->slots[ROB_EYE].skeleton = fn_1_4630(__OSCurrHeap, *rob->slots[ROB_EYE].skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb17);
+            skeleton = rob->slots[ROB_EYE].skeleton;
+            fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), rob->slots[ROB_EYE].skeleton_file);
         }
     }
-    if ((v1 & ~0x1fffffffU) && (lbl_1_data_26674[car->driver_index] & 0x4000000)) {
-        cursor = arg0;
+    if ((v1 & ~0x1fffffffU) && (lbl_1_data_26674[rob->character] & 0x4000000)) {
         p_lbl_1_bss_8B3A0 = &lbl_1_bss_8B3A0;
-        for (v18 = 0; v18 < 20; v18++, cursor += sizeof(Slot)) {
-            Slot *slot = (Slot *)(cursor + PART_SLOT_OFFSET);
-            v4 = car->driver_id;
-            if (v4 == 34 && car->field_8c == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) {
+        for (v18 = 0; v18 < 20; v18++) {
+            RobSlot *slot = &rob->accessories[v18];
+            v4 = rob->character;
+            if (v4 == 34 && rob->lod == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) {
                 if (v18 != 1 && v18 != 5 && v18 != 9 && v18 != 11 && v18 != 13 && v18 != 15) continue;
-            } else if (v4 == 34 && car->field_8c == 1 && lbl_1_bss_960 == 14) {
+            } else if (v4 == 34 && rob->lod == 1 && lbl_1_bss_960 == 14) {
                 if (v18 - 1 > 3 && fn_15_5864() == 4) continue;
-            } else if (v4 == 19 && car->field_8c == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
-            name = findPart(car->driver_index, v18);
+            } else if (v4 == 19 && rob->lod == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
+            name = findPart(rob->character, v18);
             sprintf(path, "%s.skl", name);
             if (strcmp(path, "san_board.skl") == 0 || strcmp(path, "gen_board.skl") == 0 || strcmp(path, "goma_board.skl") == 0) {
-                slot->data = 0;
-            } else if (strcmp(path, ".skl") != 0 && fn_1_12A9BC(path, &slot->skeleton)) {
-                slot->data = (fn_1_4630(__OSCurrHeap, *slot->skeleton * 0x18c + 0x70, "rob.c", 0xb30));
-                v3 = slot->data;
-                fn_1_4247C(v3, (u8 *)v3 + 0x70, slot->skeleton);
+                slot->skeleton = 0;
+            } else if (strcmp(path, ".skl") != 0 && fn_1_12A9BC(path, &slot->skeleton_file)) {
+                slot->skeleton = fn_1_4630(__OSCurrHeap, *slot->skeleton_file * sizeof(SkeletonJoint) + sizeof(Skeleton), "rob.c", 0xb30);
+                skeleton = slot->skeleton;
+                fn_1_4247C(skeleton, (SkeletonJoint *)(skeleton + 1), slot->skeleton_file);
             }
         }
     }
@@ -4761,131 +3713,57 @@ void fn_1_95950(void *arg0) {
 /* fzgx:end fn_1_95950 */
 
 /* fzgx:begin fn_1_95EF0 */
-void fn_1_95EF0(void *arg0) {
-    CarObject_93734 *car = arg0;
-    u8 *cursor;
-    void *temp_r3_7;
-    void *temp_r3_6;
-    void *temp_r3_5;
-    void *temp_r3_4;
-    void *temp_r3_3;
-    void *temp_r3_2;
-    void *temp_r3;
-    u32 var_r27;
-    EventData *temp_r4_7;
-    EventData *temp_r4_6;
-    EventData *temp_r4_5;
-    EventData *temp_r4_4;
-    EventData *temp_r4_3;
-    EventData *temp_r4_2;
-    EventData *temp_r4;
+static inline void rob_free_skeleton(RobSlot *slot, s32 line) {
+    if (slot->skeleton_file != NULL) {
+        fn_1_12ABB4(slot->skeleton_file);
+        slot->skeleton_file = NULL;
+    }
+    if (slot->skeleton != NULL) {
+        fn_1_46B4(__OSCurrHeap, slot->skeleton, "rob.c", line);
+        slot->skeleton = NULL;
+    }
+}
 
-    temp_r3 = car->slots[0].skeleton;
-    if (temp_r3 != NULL) {
-        fn_1_12ABB4(temp_r3);
-        car->slots[0].skeleton = NULL;
+void fn_1_95EF0(Rob *rob) {
+    u32 i;
+
+    rob_free_skeleton(&rob->slots[ROB_BODY], 0xB44);
+    rob_free_skeleton(&rob->slots[ROB_HAND_R], 0xB49);
+    rob_free_skeleton(&rob->slots[ROB_HAND_L], 0xB4B);
+    rob_free_skeleton(&rob->slots[ROB_FACE], 0xB4D);
+    rob_free_skeleton(&rob->slots[ROB_LIP], 0xB4F);
+    rob_free_skeleton(&rob->slots[ROB_EYE], 0xB51);
+    for (i = 0; i < ROB_ACCESSORY_COUNT; i++) {
+        rob_free_skeleton(&rob->accessories[i], 0xB54);
     }
-    temp_r4 = car->slots[0].data;
-    if (temp_r4 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)temp_r4, (void *)((const char *)("rob.c")), 0xB44);
-        car->slots[0].data = 0;
-    }
-    temp_r3_2 = car->slots[1].skeleton;
-    if (temp_r3_2 != NULL) {
-        fn_1_12ABB4(temp_r3_2);
-        car->slots[1].skeleton = NULL;
-    }
-    temp_r4_2 = car->slots[1].data;
-    if (temp_r4_2 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_2, (void *)((const char *)("rob.c")), 0xB49);
-        car->slots[1].data = 0;
-    }
-    temp_r3_3 = car->slots[2].skeleton;
-    if (temp_r3_3 != NULL) {
-        fn_1_12ABB4(temp_r3_3);
-        car->slots[2].skeleton = NULL;
-    }
-    temp_r4_3 = car->slots[2].data;
-    if (temp_r4_3 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_3, (void *)((const char *)("rob.c")), 0xB4B);
-        car->slots[2].data = 0;
-    }
-    temp_r3_4 = car->slots[3].skeleton;
-    if (temp_r3_4 != NULL) {
-        fn_1_12ABB4(temp_r3_4);
-        car->slots[3].skeleton = NULL;
-    }
-    temp_r4_4 = car->slots[3].data;
-    if (temp_r4_4 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_4, (void *)((const char *)("rob.c")), 0xB4D);
-        car->slots[3].data = 0;
-    }
-    temp_r3_5 = car->slots[4].skeleton;
-    if (temp_r3_5 != NULL) {
-        fn_1_12ABB4(temp_r3_5);
-        car->slots[4].skeleton = NULL;
-    }
-    temp_r4_5 = car->slots[4].data;
-    if (temp_r4_5 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_5, (void *)((const char *)("rob.c")), 0xB4F);
-        car->slots[4].data = 0;
-    }
-    temp_r3_6 = car->slots[5].skeleton;
-    if (temp_r3_6 != NULL) {
-        fn_1_12ABB4(temp_r3_6);
-        car->slots[5].skeleton = NULL;
-    }
-    temp_r4_6 = car->slots[5].data;
-    if (temp_r4_6 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)temp_r4_6, (void *)((const char *)("rob.c")), 0xB51);
-        car->slots[5].data = 0;
-    }
-    cursor = arg0;
-    var_r27 = 0;
-    do {
-        Slot *slot = (Slot *)(cursor + PART_SLOT_OFFSET);
-        temp_r3_7 = slot->skeleton;
-        if (temp_r3_7 != NULL) {
-            fn_1_12ABB4(temp_r3_7);
-            slot->skeleton = NULL;
-        }
-        temp_r4_7 = slot->data;
-        if (temp_r4_7 != 0) {
-            fn_1_46B4(__OSCurrHeap, (void *)temp_r4_7, (void *)((const char *)("rob.c")), 0xB54);
-            slot->data = 0;
-        }
-        var_r27 += 1;
-        cursor += sizeof(Slot);
-    } while (var_r27 < 0x14U);
 }
 /* fzgx:end fn_1_95EF0 */
 
 /* fzgx:begin fn_1_96130 */
-void fn_1_96130(void *arg0) {
-    fn_1_12AB38((void *)"motion");
-    fn_1_465D0(arg0, 1);
-    fn_1_12AB38((void *)"..");
+void fn_1_96130(const char *path) {
+    fn_1_12AB38("motion");
+    fn_1_465D0(path, 1);
+    fn_1_12AB38("..");
 }
 /* fzgx:end fn_1_96130 */
 
 /* fzgx:begin fn_1_9617C */
-// Loads the car resource, updates its model data, and restores shared state.
-
-void fn_1_9617C(struct CarResourceState *car, void *resource) {
-    fn_1_12AB38((void *)"motion");
-    if (fn_1_12A8A4( (void *)resource, (void *)&car->unk_0C) != 0) {
-        game_b_reloc_table(car->unk_0C);
-        fn_1_426E4(car->unk_08, car->unk_0C);
+/* Loads the motions of a slot. */
+void fn_1_9617C(RobSlot *slot, const char *path) {
+    fn_1_12AB38("motion");
+    if (fn_1_12A8A4(path, &slot->motions) != 0) {
+        game_b_reloc_table(slot->motions);
+        fn_1_426E4(slot->skeleton, slot->motions);
     }
-    fn_1_12AB38((void *)"..");
+    fn_1_12AB38("..");
 }
 /* fzgx:end fn_1_9617C */
 
 /* fzgx:begin fn_1_961F0 */
-void fn_1_961F0(struct Fn1961F0Owner *owner) {
-    if (owner->resource != 0) {
-        fn_1_12ABB4((void *)owner->resource);
-        owner->resource = 0;
+void fn_1_961F0(RobSlot *slot) {
+    if (slot->motions != 0) {
+        fn_1_12ABB4(slot->motions);
+        slot->motions = 0;
     }
 }
 /* fzgx:end fn_1_961F0 */
@@ -4896,7 +3774,7 @@ void fn_1_961F0(struct Fn1961F0Owner *owner) {
 /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define MASK_BIT(mask, n) PPC_RLWNM((mask), ((n) + 1) & 0x1F, 31, 31)
 
-void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
+void fn_1_96230(Rob *rob, s32 idx, u32 mask1, u32 mask2, s32 flag) {
     char buf[0x40];
     s32 ok[5][4];
     const char *name;
@@ -4918,7 +3796,7 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
             if (!MASK_BIT(mask2, j)) {
                 continue;
             }
-            if (flag == 0 && obj->ids[i] != -1 &&
+            if (flag == 0 && rob->archives[i] != -1 &&
                 (mask2 == 0x80000000 || mask2 == 0x40000000 || mask2 == 0x20000000 ||
                  mask2 == 0x10000000)) {
                 sprintf(buf, "%s%s%s.tpl", name, sDirs[i], sExts[0]);
@@ -4930,17 +3808,18 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
                 ok[i][j] = fn_1_465D0(buf, 1) >= 0;
                 fn_1_12AB38("..");
             } else {
-                void *file;
-                if (obj->ids[i] != -1) {
+                struct AvTextureList *file;
+
+                if (rob->archives[i] != -1) {
                     fn_1_12A2B8(1);
-                    fn_1_12A2D0(obj->ids[i]);
+                    fn_1_12A2D0(rob->archives[i]);
                 } else {
                     fn_1_12A2B8(0);
                 }
                 fn_1_12AB38("chara");
-                file = ((void *)fn_1_12AC00((void *)buf));
-                obj->files[i][j] = file;
-                ok[i][j] = ((u32)file | -(uintptr_t)file) >> 31;
+                file = fn_1_12AC00(buf);
+                rob->textures[i][j] = file;
+                ok[i][j] = NULL != file;
                 fn_1_12AB38("..");
             }
             if (ok[i][j] == 0) {
@@ -4950,17 +3829,18 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
                     ok[i][j] = fn_1_465D0(buf, 1) >= 0;
                     fn_1_12AB38("..");
                 } else {
-                    void *file;
-                    if (obj->ids[i] != -1) {
+                    struct AvTextureList *file;
+
+                    if (rob->archives[i] != -1) {
                         fn_1_12A2B8(1);
-                        fn_1_12A2D0(obj->ids[i]);
+                        fn_1_12A2D0(rob->archives[i]);
                     } else {
                         fn_1_12A2B8(0);
                     }
                     fn_1_12AB38("chara");
-                    file = ((void *)fn_1_12AC00((void *)buf));
-                    obj->files[i][j] = file;
-                    ok[i][j] = ((u32)file | -(uintptr_t)file) >> 31;
+                    file = fn_1_12AC00(buf);
+                    rob->textures[i][j] = file;
+                    ok[i][j] = NULL != file;
                     fn_1_12AB38("..");
                 }
             }
@@ -4973,14 +3853,14 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
                     fn_1_465D0(buf, 1);
                     fn_1_12AB38("..");
                 } else {
-                    if (obj->ids[i] != -1) {
+                    if (rob->archives[i] != -1) {
                         fn_1_12A2B8(1);
-                        fn_1_12A2D0(obj->ids[i]);
+                        fn_1_12A2D0(rob->archives[i]);
                     } else {
                         fn_1_12A2B8(0);
                     }
                     fn_1_12AB38("chara");
-                    obj->handles[i] = fn_1_12ADA0(buf, obj->files[i][j]);
+                    rob->models[i] = fn_1_12ADA0(buf, rob->textures[i][j]);
                     fn_1_12AB38("..");
                 }
                 break;
@@ -4988,14 +3868,7 @@ void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
         }
     }
     if (flag == 0) {
-        Fn196230Obj *scan;
-        id = -1;
-        for (j = 0, scan = obj; j < 5; scan = (Fn196230Obj *)((u8 *)scan + 4), j++) {
-            if (scan->ids[0] != -1) {
-                id = obj->ids[j];
-                break;
-            }
-        }
+        id = rob_first_slot(rob->archives);
         if (id != -1) {
             fn_1_12A2B8(1);
             fn_1_12A2D0(id);
@@ -5018,61 +3891,43 @@ static void rob_load_coin_models(char *buf, char *name) {
     sprintf(buf, "%s_3000.gma", name);
     sprintf(buf, "%s.gma", name);
 }
-void fn_1_96630(struct Fn196630Object *object, void *arg1, void *arg2) {
-    fn_1_96230((void *)object, (s32)object->value_88, (u32)arg1, (u32)arg2, 0);
+void fn_1_96630(Rob *rob, u32 lod_mask, u32 color_mask) {
+    fn_1_96230(rob, rob->character, lod_mask, color_mask, 0);
 }
 /* fzgx:end fn_1_96630 */
 
 /* fzgx:begin fn_1_96664 */
-void fn_1_96664(void *arg0, void *arg1, void *arg2) {
-    fn_1_96230((void *)0, (s32)arg0, (u32)arg1, (u32)arg2, 1);
+void fn_1_96664(s32 character, u32 lod_mask, u32 color_mask) {
+    fn_1_96230(NULL, character, lod_mask, color_mask, 1);
 }
 /* fzgx:end fn_1_96664 */
 
 /* fzgx:begin fn_1_966A0 */
-void fn_1_966A0(struct Fn1966A0Object *object) {
-    u8 *slot;
-    u8 *group;
-    u8 *outer;
+void fn_1_966A0(Rob *rob) {
     int i;
     int j;
     s32 value;
-    u8 *walk;
 
-    group = (u8 *)object;
-    outer = (u8 *)object;
     for (i = 0; i < 5; i++) {
-        slot = group;
         for (j = 0; j < 4; j++) {
-            if (((struct Fn1966A0Object *)slot)->resource_f8 != 0) {
-                if ((s32)((struct Fn1966A0Object *)outer)->entries[1] != -1) {
-                    fn_1_12A2D0((s32)((struct Fn1966A0Object *)outer)->entries[1]);
+            if (rob->textures[i][j] != 0) {
+                if (rob->archives[i] != -1) {
+                    fn_1_12A2D0(rob->archives[i]);
                 }
-                fn_80071718(((struct Fn1966A0Object *)slot)->resource_f8);
-                ((struct Fn1966A0Object *)slot)->resource_f8 = 0;
+                fn_80071718(rob->textures[i][j]);
+                rob->textures[i][j] = 0;
             }
-            slot += 4;
         }
-        if (((struct Fn1966A0Object *)outer)->resource_e4 != 0) {
-            if ((s32)((struct Fn1966A0Object *)outer)->entries[1] != -1) {
-                fn_1_12A2D0((s32)((struct Fn1966A0Object *)outer)->entries[1]);
+        if (rob->models[i] != 0) {
+            if (rob->archives[i] != -1) {
+                fn_1_12A2D0(rob->archives[i]);
             }
-            fn_800711A8(((struct Fn1966A0Object *)outer)->resource_e4);
-            ((struct Fn1966A0Object *)outer)->resource_e4 = 0;
+            fn_800711A8(rob->models[i]);
+            rob->models[i] = 0;
         }
-        group += 0x10;
-        outer += 4;
     }
 
-    value = -1;
-    walk = (u8 *)object;
-    for (i = 0; i < 5; i++) {
-        if ((s32)((struct Fn1966A0Object *)walk)->entries[1] != -1) {
-            value = object->entries[i + 1];
-            break;
-        }
-        walk += 4;
-    }
+    value = rob_first_slot(rob->archives);
     if (value != -1) {
         fn_1_12A2D0(value);
     }
@@ -5080,128 +3935,120 @@ void fn_1_966A0(struct Fn1966A0Object *object) {
 /* fzgx:end fn_1_966A0 */
 
 /* fzgx:begin fn_1_967A8 */
-void fn_1_967A8(struct Fn1967A8Object *arg0, void *arg1) {
+/* Loads the motion list and resolves the motion names it uses. */
+void fn_1_967A8(Rob *rob, const char *path) {
     u32 i;
 
-    fn_1_12AB38((void *)"motion");
-    fn_1_12A8A4((void *)arg1, (void *)&arg0->unk_20);
-    arg0->unk_1C = motasglist_eval_node(arg0->unk_20);
-    arg0->unk_1C->unk_1C = arg0->unk_14C;
-    arg0->unk_1C->unk_08 = arg0->unk_150;
-    arg0->unk_1C->unk_00 = arg0->unk_88;
-    motasglist_bind_data(arg0->unk_1C, arg0->unk_154);
-    motasglist_for_each_type(arg0->unk_1C, 0, fn_1_96968, arg0);
-    motasglist_for_each_type(arg0->unk_1C, 1, fn_1_96968, arg0);
-    motasglist_for_each_type(arg0->unk_1C, 2, fn_1_969E8, arg0);
-    motasglist_for_each_type(arg0->unk_1C, 3, fn_1_96BC0, arg0);
-    motasglist_for_each_type(arg0->unk_1C, 4, fn_1_96A68, arg0);
-    for (i = 0; i < 0x14; i++) {
+    fn_1_12AB38("motion");
+    fn_1_12A8A4(path, &rob->motion_list_file);
+    rob->motion_list = motasglist_eval_node(rob->motion_list_file);
+    rob->motion_list->skeleton_file = rob->slots[ROB_BODY].skeleton_file;
+    rob->motion_list->skeleton = rob->slots[ROB_BODY].skeleton;
+    rob->motion_list->unk_00 = rob->character;
+    motasglist_bind_data(rob->motion_list, rob->slots[ROB_BODY].motions);
+    motasglist_for_each_type(rob->motion_list, 0, fn_1_96968, rob);
+    motasglist_for_each_type(rob->motion_list, 1, fn_1_96968, rob);
+    motasglist_for_each_type(rob->motion_list, 2, fn_1_969E8, rob);
+    motasglist_for_each_type(rob->motion_list, 3, fn_1_96BC0, rob);
+    motasglist_for_each_type(rob->motion_list, 4, fn_1_96A68, rob);
+    for (i = 0; i < ROB_ACCESSORY_COUNT; i++) {
         lbl_1_bss_6E98C = i;
-        motasglist_for_each_type(arg0->unk_1C, 5, fn_1_96AE8, arg0);
+        motasglist_for_each_type(rob->motion_list, 5, fn_1_96AE8, rob);
     }
-    fn_1_12AB38((void *)"..");
+    fn_1_12AB38("..");
 }
 /* fzgx:end fn_1_967A8 */
 
 /* fzgx:begin fn_1_968FC */
-void fn_1_968FC(struct Fn1968FCObject *object) {
-    if (object->unk_20 != 0) {
-        fn_1_12ABB4((void *)object->unk_20);
-        object->unk_20 = 0;
+void fn_1_968FC(Rob *rob) {
+    if (rob->motion_list_file != 0) {
+        fn_1_12ABB4(rob->motion_list_file);
+        rob->motion_list_file = 0;
     }
 
-    if (object->unk_1c != 0) {
-        object->unk_1c->unk_1c = 0;
-        object->unk_1c->unk_08 = 0;
-        motasglist_apply_track(object->unk_1c);
-        object->unk_1c = 0;
+    if (rob->motion_list != 0) {
+        rob->motion_list->skeleton_file = 0;
+        rob->motion_list->skeleton = 0;
+        motasglist_apply_track(rob->motion_list);
+        rob->motion_list = 0;
     }
 }
 /* fzgx:end fn_1_968FC */
 
 /* fzgx:begin fn_1_96968 */
-// Cache the resource key and return the requested resource sequence number.
+/* The hand motion of that name, plus one (motasglist_for_each_type callback). */
+u16 fn_1_96968(void *arg, const char *name) {
+    Rob *rob = arg;
 
-u16 fn_1_96968(void *arg, void *arg1) {
-    struct Fn196968Object *object = arg;
-
-    if (object->unk_170 != 0 && object->unk_174 != 0) {
-        object->unk_28 = game_b_strtable_find(object->unk_174, "TE_R");
-        return (game_b_strtable_find(object->unk_174, arg1) + 1);
+    if (rob->slots[ROB_HAND_R].skeleton != 0 && rob->slots[ROB_HAND_R].motions != 0) {
+        rob->hand_motion = game_b_strtable_find(&rob->slots[ROB_HAND_R].motions->names, "TE_R");
+        return (game_b_strtable_find(&rob->slots[ROB_HAND_R].motions->names, name) + 1);
     }
 
-    object->unk_28 = 0;
+    rob->hand_motion = 0;
     return 0;
 }
 /* fzgx:end fn_1_96968 */
 
 /* fzgx:begin fn_1_969E8 */
-// Resolve the owner's resource values and cache the associated lookup result.
+/* The face motion of that name, plus one (motasglist_for_each_type callback). */
+u16 fn_1_969E8(void *arg, const char *name) {
+    Rob *rob = arg;
 
-u16 fn_1_969E8(void *arg, void *arg1) {
-    struct Fn1969E8Owner *owner = arg;
-
-    if (owner->unk_1b0 != 0 && owner->unk_1b4 != 0) {
-        owner->unk_2c = game_b_strtable_find(owner->unk_1b4, &lbl_1_data_22A24);
-        return (game_b_strtable_find(owner->unk_1b4, arg1) + 1);
+    if (rob->slots[ROB_FACE].skeleton != 0 && rob->slots[ROB_FACE].motions != 0) {
+        rob->face_motion = game_b_strtable_find(&rob->slots[ROB_FACE].motions->names, lbl_1_data_22A24);
+        return (game_b_strtable_find(&rob->slots[ROB_FACE].motions->names, name) + 1);
     }
 
-    owner->unk_2c = 0;
+    rob->face_motion = 0;
     return 0;
 }
 /* fzgx:end fn_1_969E8 */
 
 /* fzgx:begin fn_1_96A68 */
-// Updates the car's resource state and returns the next resource index.
+/* The eye motion of that name, plus one (motasglist_for_each_type callback). */
+u16 fn_1_96A68(void *arg, const char *name) {
+    Rob *rob = arg;
 
-u16 fn_1_96A68(void *arg, void *arg1) {
-    struct Fn196A68Object *object = arg;
-
-    if (object->unk_1F0 != 0 && object->unk_1F4 != 0) {
-        object->unk_34 = game_b_strtable_find(object->unk_1F4, "EYE");
-        return (game_b_strtable_find(object->unk_1F4, arg1) + 1);
+    if (rob->slots[ROB_EYE].skeleton != 0 && rob->slots[ROB_EYE].motions != 0) {
+        rob->eye_motion = game_b_strtable_find(&rob->slots[ROB_EYE].motions->names, "EYE");
+        return (game_b_strtable_find(&rob->slots[ROB_EYE].motions->names, name) + 1);
     }
-    object->unk_34 = 0;
+
+    rob->eye_motion = 0;
     return 0;
 }
 /* fzgx:end fn_1_96A68 */
 
 /* fzgx:begin fn_1_96AE8 */
-u16 fn_1_96AE8(void *base, void *arg1) {
-    return fn_1_96B14(base, arg1, lbl_1_bss_6E98C);
+u16 fn_1_96AE8(void *arg, const char *name) {
+    return fn_1_96B14(arg, name, lbl_1_bss_6E98C);
 }
 /* fzgx:end fn_1_96AE8 */
 
 /* fzgx:begin fn_1_96B14 */
-// Computes the indexed entry value when its backing resource is available.
-
-u16 fn_1_96B14(void *base, void *arg1, s32 index) {
-    struct Fn196B14Entry *entry = (struct Fn196B14Entry *)((u8 *)base + (index << 5));
-
-    if (entry->unk_210 != 0 && entry->unk_214 != 0) {
-        ((u32 *)((u8 *)base + 0x38))[index] =
-            game_b_strtable_find(entry->unk_214, "ACCE");
-        return (game_b_strtable_find(entry->unk_214, arg1) + 1);
+u16 fn_1_96B14(Rob *rob, const char *name, s32 index) {
+    if (rob->accessories[index].skeleton != 0 && rob->accessories[index].motions != 0) {
+        rob->accessory_motions[index] = game_b_strtable_find(&rob->accessories[index].motions->names, "ACCE");
+        return (game_b_strtable_find(&rob->accessories[index].motions->names, name) + 1);
     }
 
-    ((u32 *)((u8 *)base + 0x38))[index] = 0;
+    rob->accessory_motions[index] = 0;
     return 0;
 }
 /* fzgx:end fn_1_96B14 */
 
 /* fzgx:begin fn_1_96BC0 */
-// Updates the car's resource-derived value and returns the converted result.
+/* The lip motion of that name, plus one (motasglist_for_each_type callback). */
+u16 fn_1_96BC0(void *arg, const char *name) {
+    Rob *rob = arg;
 
-u16 fn_1_96BC0(void *arg, void *arg1) {
-    struct Fn196BC0Object *object = arg;
-
-    if (object->resource_1D0 != 0 && object->resource_1D4 != 0) {
-        object->value_30 = (void *)game_b_strtable_find(
-            object->resource_1D4, "LIP");
-        return (game_b_strtable_find(object->resource_1D4, arg1) + 1);
+    if (rob->slots[ROB_LIP].skeleton != 0 && rob->slots[ROB_LIP].motions != 0) {
+        rob->lip_motion = game_b_strtable_find(&rob->slots[ROB_LIP].motions->names, "LIP");
+        return (game_b_strtable_find(&rob->slots[ROB_LIP].motions->names, name) + 1);
     }
 
-    object->value_30 = 0;
+    rob->lip_motion = 0;
     return 0;
 }
 /* fzgx:end fn_1_96BC0 */
@@ -5211,15 +4058,8 @@ u16 fn_1_96BC0(void *arg, void *arg1) {
 const f32 lbl_1_rodata_4014 = -1.0f;
 #include "dolphin/GXVert.h"
 
-typedef struct {
-    u8 pad_00[0xA8];
-    f32 x;
-    u8 pad_AC[0x4];
-    f32 z;
-} RobGridArg;
-
 void fn_1_96C40(void *arg0) {
-    RobGridArg *arg = (RobGridArg *)arg0;
+    Rob *rob = arg0;
     GXColor colA = {0x40, 0x40, 0x60, 0x80};
     GXColor colB = {0x00, 0x00, 0x00, 0x00};
     s32 pass;
@@ -5236,8 +4076,8 @@ void fn_1_96C40(void *arg0) {
 
     lbl_8006DCA4();
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
-    cx = (s32)arg->x;
-    cz = (s32)arg->z;
+    cx = (s32)rob->pos.x;
+    cz = (s32)rob->pos.z;
     fn_800724C8();
     fn_8007245C(0x2200);
     fn_80074788(1);
@@ -5292,7 +4132,7 @@ static const Vec3 lbl_1_rodata_4028[7] = {
     {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f},
 };
 /* VIEWS */
-void fn_1_96F20(CarData_96F20 *car) {
+void fn_1_96F20(Rob *rob) {
     Vec3 sp40;
     Vec3 sp34;
     Vec3 sp28;
@@ -5300,18 +4140,18 @@ void fn_1_96F20(CarData_96F20 *car) {
     Vec3 sp10;
     f32 spC;
     f32 sp8;
-    CarR29 *r29;
+    AvModel *head;
     void *cam;
-    CarSub2 *sub2;
+    SkeletonJoint *joint;
     f32 f31_val;
     f32 mtx_x, mtx_y, mtx_z;
 
     cam = camera_get_state_object();
-    r29 = ((CarR29 *)fn_80071268(car->unk_e4[car->unk_8c], &lbl_1_data_22A1C));
-    if (!r29) {
-        r29 = ((CarR29 *)fn_80071268(car->unk_e4[car->unk_8c], &lbl_1_data_24EF0));
+    head = fn_80071268(rob->models[rob->lod], lbl_1_data_22A1C);
+    if (!head) {
+        head = fn_80071268(rob->models[rob->lod], lbl_1_data_24EF0);
     }
-    if (!r29) {
+    if (!head) {
         return;
     }
 
@@ -5322,13 +4162,13 @@ void fn_1_96F20(CarData_96F20 *car) {
     f31_val = lbl_8006D21C((0.5f * spC * 182.04445f));
 
     lbl_8006DAEC();
-    sub2 = car->unk_150->unk_8;
-    lbl_8006E0B4(car->unk_a8, car->unk_ac + car->unk_b4, car->unk_b0);
-    mathutil_mtxA_rotate_z(car->unk_a4);
-    mathutil_mtxA_rotate_y(car->unk_a0);
-    mathutil_mtxA_rotate_x(car->unk_a2);
-    lbl_8006E14C(car->unk_b8);
-    lbl_8006DFC4(&sub2->unk_88);
+    joint = rob->slots[ROB_BODY].skeleton->joints;
+    lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
+    mathutil_mtxA_rotate_z(rob->rot_z);
+    mathutil_mtxA_rotate_y(rob->rot_y);
+    mathutil_mtxA_rotate_x(rob->rot_x);
+    lbl_8006E14C(rob->scale);
+    lbl_8006DFC4(joint->mtx);
 
     mtx_x = lbl_801A6D00->mtxA[0][3];
     mtx_y = lbl_801A6D00->mtxA[1][3];
@@ -5337,12 +4177,12 @@ void fn_1_96F20(CarData_96F20 *car) {
 
     sp28.x = mtx_x;
     sp28.y = mtx_y;
-    sp28.z = mtx_z + (1.25f * r29->unk_14) / f31_val;
+    sp28.z = mtx_z + (1.25f * head->radius) / f31_val;
     sp28.x *= 0.15f;
     sp28.y *= 0.15f;
     sp28.z *= 0.15f;
-    if (sp28.z > sp8 + (mtx_z - r29->unk_14)) {
-        sp28.z = sp8 + (mtx_z - r29->unk_14);
+    if (sp28.z > sp8 + (mtx_z - head->radius)) {
+        sp28.z = sp8 + (mtx_z - head->radius);
     }
 
     lbl_8006E2C0(&sp1C, 0.0f, 0.0f, mtx_z - sp28.z);
@@ -5357,13 +4197,14 @@ void fn_1_96F20(CarData_96F20 *car) {
 /* fzgx:end fn_1_96F20 */
 
 /* fzgx:begin fn_1_97174 */
-s32 fn_1_97174(struct Fn197174Owner *owner, void *arg1, void *arg2) {
-    struct Fn197174Root *root = motasglist_get_entry(owner, (s32)arg1);
+/* The entry of a motion list track that is called name, or -1. */
+s32 fn_1_97174(MotaList *list, s32 track_index, const char *name) {
+    MotaTrack *track = motasglist_get_entry(list, track_index);
     s32 index = 0;
 
-    while (index < root->count) {
-        struct Fn197174Entry *entry = motasglist_get_track_item(owner, arg1, index);
-        if (((s32)strcmp((void *)(owner->base + entry->offset), (void *)arg2)) == 0) {
+    while (index < track->unk_08) {
+        MotaEntry *entry = motasglist_get_track_item(list, track_index, index);
+        if (strcmp((char *)(list->unk_14 + entry->unk_1C), name) == 0) {
             return index;
         }
         index++;
@@ -5373,18 +4214,17 @@ s32 fn_1_97174(struct Fn197174Owner *owner, void *arg1, void *arg2) {
 /* fzgx:end fn_1_97174 */
 
 /* fzgx:begin fn_1_97204 */
-void fn_1_97204(void *arg0, void *arg1) {
-    fn_1_9724C(arg0);
-    if (fn_1_97F80((void *)arg0, (void *)arg1)) {
+/* Says the named line. */
+void fn_1_97204(Rob *rob, const char *name) {
+    fn_1_9724C(rob);
+    if (fn_1_97F80(rob, name)) {
         return;
     }
 }
 /* fzgx:end fn_1_97204 */
 
 /* fzgx:begin fn_1_9724C */
-// Loads the active resource value when the initialization check has not completed.
-
-void fn_1_9724C(void *rob) {
+void fn_1_9724C(Rob *rob) {
     if (fn_1_98104(rob) == 0) {
         ADXT_Stop(lbl_1_bss_6EAD0->voice);
     }
@@ -5392,117 +4232,105 @@ void fn_1_9724C(void *rob) {
 /* fzgx:end fn_1_9724C */
 
 /* fzgx:begin fn_1_97288 */
-#define GAME_MAIN_REL_MOTASGLIST_TYPES_H
-
-
-
-void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
+void fn_1_97288(Rob *rob) {
     char path[64];
-    MotionParam97288 blendIn;
-    MotionParam97288 current;
-    MotionParam97288 sub;
+    MotionStart blendIn;
+    MotionStart current;
+    MotionStart sub;
     u32 id;
     f32 vol;
     s32 i;
     s32 n;
     s32 rate;
 
-    arg0->unk_1E4 = 0;
-    if (arg0->start != 0) {
-        id = game_b_strtable_find(arg0->obj->names, lbl_1_data_26DC0[arg0->track[arg0->index].kind]);
+    rob->slots[ROB_LIP].own_motion = 0;
+    if (rob->speech.start != 0) {
+        id = game_b_strtable_find(&rob->slots[ROB_LIP].skeleton->motions->names, lbl_1_data_26DC0[rob->speech.frames[rob->speech.index].vowel]);
         if (id == -1) {
             id = 0;
         }
-        fn_1_4270C(arg0->obj, 0, arg0->motion = id);
+        fn_1_4270C(rob->slots[ROB_LIP].skeleton, 0, rob->slots[ROB_LIP].motion = id);
         ADXT_Stop(lbl_1_bss_6EAD0->voice);
-        if (strstr(arg0->name, "int_")) {
-            sprintf(path, "snd/ahx/%s.ahx", arg0->name);
-        } else if (strstr(arg0->name, lbl_1_data_20D00) || strstr(arg0->name, lbl_1_data_20C68)) {
-            sprintf(path, "snd/ahx/gomar_shioh_%s.ahx", arg0->name + 5);
-        } else if (strstr(arg0->name, "dai_") || strstr(arg0->name, lbl_1_data_20D08) ||
-                   strstr(arg0->name, lbl_1_data_20D0C)) {
-            sprintf(path, "snd/ahx/daisangen_%s.ahx", arg0->name + 4);
+        if (strstr(rob->speech.name, "int_")) {
+            sprintf(path, "snd/ahx/%s.ahx", rob->speech.name);
+        } else if (strstr(rob->speech.name, lbl_1_data_20D00) || strstr(rob->speech.name, lbl_1_data_20C68)) {
+            sprintf(path, "snd/ahx/gomar_shioh_%s.ahx", rob->speech.name + 5);
+        } else if (strstr(rob->speech.name, "dai_") || strstr(rob->speech.name, lbl_1_data_20D08) ||
+                   strstr(rob->speech.name, lbl_1_data_20D0C)) {
+            sprintf(path, "snd/ahx/daisangen_%s.ahx", rob->speech.name + 4);
         } else {
-            sprintf(path, "snd/ahx/%s.ahx", arg0->name);
+            sprintf(path, "snd/ahx/%s.ahx", rob->speech.name);
         }
-        ADXT_StartFname(lbl_1_bss_6EAD0->voice, (uintptr_t)path);
-        arg0->start = 0;
-        arg0->kind = arg0->prevKind = arg0->track[arg0->index].kind;
-        arg0->count = 0;
-    } else if (arg0->index < arg0->trackCount - 1) {
-        arg0->index++;
-        vol = arg0->track[arg0->index].volume / 65536.0f;
+        ADXT_StartFname(lbl_1_bss_6EAD0->voice, path);
+        rob->speech.start = 0;
+        rob->speech.vowel = rob->speech.prev_vowel = rob->speech.frames[rob->speech.index].vowel;
+        rob->speech.count = 0;
+    } else if (rob->speech.index < rob->speech.frame_count - 1) {
+        rob->speech.index++;
+        vol = rob->speech.frames[rob->speech.index].volume / 65536.0f;
         vol = vol < 0.0f ? 0.0f : vol > lbl_1_data_26DD8 ? lbl_1_data_26DD8 : vol;
-        if (arg0->kind == arg0->track[arg0->index].kind) {
-            arg0->count++;
+        if (rob->speech.vowel == rob->speech.frames[rob->speech.index].vowel) {
+            rob->speech.count++;
         } else {
-            arg0->count = 1;
-            arg0->prevKind = arg0->kind;
-            arg0->prevVolume = arg0->volume;
-            arg0->kind = arg0->track[arg0->index].kind;
-            arg0->blend = 0.0f;
-            for (i = arg0->index; i < arg0->trackCount - 1; i++) {
-                if (arg0->kind != arg0->track[i].kind) {
+            rob->speech.count = 1;
+            rob->speech.prev_vowel = rob->speech.vowel;
+            rob->speech.prev_volume = rob->speech.volume;
+            rob->speech.vowel = rob->speech.frames[rob->speech.index].vowel;
+            rob->speech.blend = 0.0f;
+            for (i = rob->speech.index; i < rob->speech.frame_count - 1; i++) {
+                if (rob->speech.vowel != rob->speech.frames[i].vowel) {
                     break;
                 }
             }
-            n = i - arg0->index;
-            arg0->length = n < 2 ? 2 : n > 8 ? 8 : n;
+            n = i - rob->speech.index;
+            rob->speech.length = n < 2 ? 2 : n > 8 ? 8 : n;
         }
-        arg0->blend = ((f32)arg0->length - (f32)arg0->count) / (f32)arg0->length;
-        if (arg0->blend < 0.0f) {
-            arg0->blend = 0.0f;
+        rob->speech.blend = ((f32)rob->speech.length - (f32)rob->speech.count) / (f32)rob->speech.length;
+        if (rob->speech.blend < 0.0f) {
+            rob->speech.blend = 0.0f;
         }
-        arg0->volume = vol / lbl_1_data_26DD8;
-        if (arg0->volume < 0.0f) {
-            arg0->volume = 0.0f;
+        rob->speech.volume = vol / lbl_1_data_26DD8;
+        if (rob->speech.volume < 0.0f) {
+            rob->speech.volume = 0.0f;
         }
-        if (arg0->blend > 0.0f) {
-            id = game_b_strtable_find(arg0->obj->names, lbl_1_data_26DC0[arg0->prevKind]);
+        if (rob->speech.blend > 0.0f) {
+            id = game_b_strtable_find(&rob->slots[ROB_LIP].skeleton->motions->names, lbl_1_data_26DC0[rob->speech.prev_vowel]);
             if (id == -1) {
                 id = 0;
             }
-            rate = 100.0f * arg0->prevVolume;
-            blendIn.a[2] = 0xFFFF;
-            blendIn.a[3] = rate;
-            blendIn.a[1] = rate;
-            fn_1_4270C(arg0->obj, &blendIn, arg0->motion = id);
-            fn_1_42E74(arg0->obj);
+            rate = 100.0f * rob->speech.prev_volume;
+            blendIn.end = 0xFFFF;
+            blendIn.restart = rate;
+            blendIn.start = rate;
+            fn_1_4270C(rob->slots[ROB_LIP].skeleton, &blendIn, rob->slots[ROB_LIP].motion = id);
+            fn_1_42E74(rob->slots[ROB_LIP].skeleton);
         }
-        id = game_b_strtable_find(arg0->obj->names, lbl_1_data_26DC0[arg0->kind]);
+        id = game_b_strtable_find(&rob->slots[ROB_LIP].skeleton->motions->names, lbl_1_data_26DC0[rob->speech.vowel]);
         if (id == -1) {
             id = 0;
         }
-        rate = 100.0f * arg0->volume;
-        current.a[2] = 0xFFFF;
-        current.a[3] = rate;
-        current.a[1] = rate;
-        if (arg0->blend <= 0.0f) {
-            fn_1_4270C(arg0->obj, &current, arg0->motion = id);
+        rate = 100.0f * rob->speech.volume;
+        current.end = 0xFFFF;
+        current.restart = rate;
+        current.start = rate;
+        if (rob->speech.blend <= 0.0f) {
+            fn_1_4270C(rob->slots[ROB_LIP].skeleton, &current, rob->slots[ROB_LIP].motion = id);
         } else {
-            fn_1_42AD0(arg0->obj, &current, arg0->motion = id, 100, 84);
+            fn_1_42AD0(rob->slots[ROB_LIP].skeleton, &current, rob->slots[ROB_LIP].motion = id, 100, 84);
         }
-        if (arg0->unk_1B0 != NULL && arg0->unk_1B4 != NULL) {
-            rate = 100.0f * arg0->volume;
-            sub.a[2] = 0xFFFF;
-            sub.a[3] = rate;
-            sub.a[1] = rate;
-            fn_1_4270C(arg0->unk_1B0, &sub, arg0->unk_1A8);
+        if (rob->slots[ROB_FACE].skeleton != NULL && rob->slots[ROB_FACE].motions != NULL) {
+            rate = 100.0f * rob->speech.volume;
+            sub.end = 0xFFFF;
+            sub.restart = rate;
+            sub.start = rate;
+            fn_1_4270C(rob->slots[ROB_FACE].skeleton, &sub, rob->slots[ROB_FACE].motion);
         }
     }
 }
-#undef GAME_MAIN_REL_MOTASGLIST_TYPES_H
-#undef GAME_MAIN_REL_SHARED_TYPES_H
-#undef SOFDEC_ADXT_H
-#undef LAYOUT_CHECK_H
-#undef LAYOUT_CHECK_JOIN2
-#undef LAYOUT_CHECK_JOIN
-#undef CHECK_SIZE
-#undef CHECK_OFFSET
 /* fzgx:end fn_1_97288 */
 
 /* fzgx:begin fn_1_977BC */
-RobPart lbl_1_data_27CF0[8] = {
+RobFlame lbl_1_data_27CF0[8] = {
     {{-0.019215f, 0.004005f, 0.0265f}, "FIRE1"},
     {{-0.019215f, 0.004005f, -0.0265f}, "FIRE1"},
     {{-0.019215f, -0.016995f, 0.0265f}, "FIRE2"},
@@ -5512,28 +4340,28 @@ RobPart lbl_1_data_27CF0[8] = {
     {{0.009785f, 0.046005f, 0.0165f}, "FIRE2"},
     {{0.009785f, 0.046005f, -0.0165f}, "FIRE2"},
 };
-static inline char *rob_name(RobAnim *anim) {
-    return anim == 0 ? 0 : ((char *)game_b_strtable_get((void *)anim->names, anim->id));
+static inline char *rob_name(RobSlot *slot) {
+    return slot == 0 ? 0 : game_b_strtable_get(&slot->motions->names, slot->motion);
 }
 
-static inline void rob_transform(Rob *rob, RobJoint *joint) {
+static inline void rob_transform(Rob *rob, SkeletonJoint *joint) {
     lbl_8006DCA4();
     lbl_8006E0B4(rob->pos.x, rob->pos.y + rob->height, rob->pos.z);
     mathutil_mtxA_rotate_z(rob->rot_z);
     mathutil_mtxA_rotate_y(rob->rot_y);
     mathutil_mtxA_rotate_x(rob->rot_x);
     lbl_8006E14C(rob->scale);
-    lbl_8006DFC4(joint->matrix);
+    lbl_8006DFC4(joint->mtx);
 }
 
-static inline void fn_1_977BC_loop4(RobModel *model) {
-    RobMaterial *material;
+static inline void fn_1_977BC_loop4(AvModel *model) {
+    AvTexture *material;
     f32 offset;
     u32 j;
     f32 matrix[3][4];
         offset = 0.5f * (rand15() / 32767.0f);
-        material = model->materials;
-        for (j = 0; j < model->count; material++, j++) {
+        material = (AvTexture *)(model + 1);
+        for (j = 0; j < model->textureCount; material++, j++) {
             if (material->flags & 0x20000) {
                 fn_1_56018(1);
                 lbl_8006D784(matrix);
@@ -5546,38 +4374,38 @@ static inline void fn_1_977BC_loop4(RobModel *model) {
         }
 }
 
-void fn_1_977BC(Rob *rob, RobView *arg1) {
+void fn_1_977BC(Rob *rob, Skeleton *skeleton) {
     f32 depth[8];
     u32 order[8];
     u32 i;
     u32 j;
     u32 draw_i;
     u32 index;
-    void *model_set;
-    RobJoint *joint;
+    AvModelArchive *model_set;
+    SkeletonJoint *joint;
     f32 scale;
-    RobPart *parts;
+    RobFlame *parts;
     scale = 1.0f;
-    joint = &arg1->joints[2];
-    model_set = rob->models[rob->active];
-    if (((s32)strcmp((void *)(rob_name(&rob->anim)), (void *)"WIN_3RD")) == 0) {
-        f32 t = rob->anim.motion->frame;
+    joint = &skeleton->joints[2];
+    model_set = rob->models[rob->lod];
+    if (strcmp(rob_name(&rob->slots[ROB_BODY]), "WIN_3RD") == 0) {
+        f32 t = rob->slots[ROB_BODY].skeleton->motion.frame;
         if (320.0f <= t && t <= 420.0f) return;
         if (315.0f <= t && t <= 320.0f) scale = (320.0f - t) / 5.0f;
         else if (420.0f <= t && t <= 435.0f) scale = (4.0f * (t - 420.0f)) / 15.0f;
         else if (435.0f <= t && t <= 450.0f) scale = 1.0f + (3.0f * (450.0f - t)) / 15.0f;
-    } else if (((s32)strcmp((void *)(rob_name(&rob->anim)), (void *)"SEL_DEC")) == 0) {
-        f32 t = rob->anim.motion->frame;
+    } else if (strcmp(rob_name(&rob->slots[ROB_BODY]), "SEL_DEC") == 0) {
+        f32 t = rob->slots[ROB_BODY].skeleton->motion.frame;
         if (80.0f <= t && t <= 175.0f) return;
         if (175.0f <= t && t <= 195.0f) scale = (4.0f * (t - 175.0f)) / 20.0f;
         else if (195.0f <= t && t <= 215.0f) scale = 1.0f + (3.0f * (215.0f - t)) / 20.0f;
-    } else if (((s32)strcmp((void *)(rob_name(&rob->anim)), (void *)"WIN_1ST")) == 0) {
-        f32 t = rob->anim.motion->frame;
+    } else if (strcmp(rob_name(&rob->slots[ROB_BODY]), "WIN_1ST") == 0) {
+        f32 t = rob->slots[ROB_BODY].skeleton->motion.frame;
         if (330.0f <= t && t <= 355.0f) return;
         if (355.0f <= t && t <= 375.0f) scale = (4.0f * (t - 355.0f)) / 20.0f;
         else if (375.0f <= t && t <= 390.0f) scale = 1.0f + (3.0f * (390.0f - t)) / 15.0f;
-    } else if (((s32)strcmp((void *)(rob_name(&rob->anim)), (void *)"WIN_2ND")) == 0) {
-        f32 t = rob->anim.motion->frame;
+    } else if (strcmp(rob_name(&rob->slots[ROB_BODY]), "WIN_2ND") == 0) {
+        f32 t = rob->slots[ROB_BODY].skeleton->motion.frame;
         if (395.0f <= t && t <= 482.0f) return;
         if (482.0f <= t && t <= 500.0f) scale = (4.0f * (t - 482.0f)) / 18.0f;
         else if (500.0f <= t && t <= 520.0f) scale = 1.0f + (3.0f * (520.0f - t)) / 20.0f;
@@ -5608,20 +4436,20 @@ void fn_1_977BC(Rob *rob, RobView *arg1) {
     }
     for (draw_i = 0; draw_i < 8; draw_i++) {
 {
-    RobModel *model;
-        model = ((RobModel *)fn_80071268(model_set, (void *)lbl_1_data_27CF0[order[draw_i]].name));
+    AvModel *model;
+        model = fn_80071268(model_set, lbl_1_data_27CF0[order[draw_i]].name);
         fn_1_977BC_loop4(model);
         rob_transform(rob, joint);
         {
-            RobPart *p = lbl_1_data_27CF0;
+            RobFlame *p = lbl_1_data_27CF0;
             lbl_8006E0A4(p + order[draw_i]);
         }
         lbl_8006D7B0();
         lbl_8006E15C(scale * (2.5f + (f32)(0.4f * (rand15() / 32767.0f))),
                     scale * (1.4f + (f32)(0.5f * (rand15() / 32767.0f))), 1.0f);
         fn_80072558();
-        if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos((u8 *)model + 8));
-        if (index + draw_i < 0x1000) fn_1_55924((void *)model, index + draw_i);
+        if (draw_i == 0) index = ord_tbl_get_entry_index(ord_tbl_get_entry_for_pos(&model->center));
+        if (index + draw_i < 0x1000) fn_1_55924(model, index + draw_i);
 }
     }
 }
@@ -5633,83 +4461,82 @@ extern u32 OSGetEuRgb60Mode(void);
 #endif
 /* Formats the indexed message and stores its parsed value in the object. */
 
-s16 fn_1_97F1C(Fn197F1CObject *object, s16 index) {
+s16 fn_1_97F1C(Rob *rob, s16 index) {
     char buffer[0x80];
 
 #if VERSION == VERSION_PAL
     /* PAL looks for a 50 Hz variant of the lip archive. */
     if (OSGetEuRgb60Mode()) {
-        sprintf((void *)buffer, (void *)"lip/%s.lip.arc", lbl_1_data_20D1C[index]);
+        sprintf(buffer, "lip/%s.lip.arc", lbl_1_data_20D1C[index]);
     } else {
-        sprintf((void *)buffer, (void *)"lip/%s_p.lip.arc", lbl_1_data_20D1C[index]);
+        sprintf(buffer, "lip/%s_p.lip.arc", lbl_1_data_20D1C[index]);
     }
 #else
-    sprintf((void *)buffer, (void *)"lip/%s.lip.arc", lbl_1_data_20D1C[index]);
+    sprintf(buffer, "lip/%s.lip.arc", lbl_1_data_20D1C[index]);
 #endif
-    object->unk_4A4 = fn_1_12A32C((void *)buffer);
-    return object->unk_4A4;
+    rob->speech.archive = fn_1_12A32C(buffer);
+    return rob->speech.archive;
 }
 /* fzgx:end fn_1_97F1C */
 
 /* fzgx:begin fn_1_97F80 */
-u8 fn_1_97F80(struct Fn197F80Object *rob, const char *name) {
-    void *resource = 0;
+u8 fn_1_97F80(Rob *rob, const char *name) {
+    RobLipFile *file = 0;
     char path[0x40];
-    u8 *data = (u8 *)&lbl_1_data_209C0;
     u32 length;
 
-    if (name == 0 || strstr((void *)name, (void *)((const char *)(lbl_1_data_26D50))) == 0) {
+    if (name == 0 || strstr(name, lbl_1_data_26D50) == 0) {
         return 0;
     }
 
-    sprintf(path, (const char *)("%s.ltt"), name);
-    if (strcmp(path, (const char *)("san_12.ltt")) == 0 ||
-        strcmp(path, (const char *)("dai_9.ltt")) == 0 ||
-        strcmp(path, (const char *)("gen_8.ltt")) == 0 ||
-        strcmp(path, (const char *)("gen_9.ltt")) == 0) {
+    sprintf(path, "%s.ltt", name);
+    if (strcmp(path, "san_12.ltt") == 0 ||
+        strcmp(path, "dai_9.ltt") == 0 ||
+        strcmp(path, "gen_8.ltt") == 0 ||
+        strcmp(path, "gen_9.ltt") == 0) {
         return 1;
     }
 
-    fn_1_12A2D0((intptr_t)rob->unk_4A4);
+    fn_1_12A2D0(rob->speech.archive);
     fn_1_12A2B8(1);
-    fn_1_12AB38((void *)((const char *)("lip/")));
-    if (((int)fn_1_12A8A4((void *)path, (void *)&resource)) == 0) {
+    fn_1_12AB38("lip/");
+    if (fn_1_12A8A4(path, &file) == 0) {
         return 0;
     }
 
-    fn_1_12AB38((void *)((const char *)("..")));
+    fn_1_12AB38("..");
     fn_1_12A2B8(0);
     length = strlen(name);
-    rob->unk_488 = 1;
-    rob->unk_489 = 1;
-    rob->unk_4A8 = resource;
-    rob->unk_4AC = *(void **)resource;
-    rob->unk_4B0 = (u8 *)resource + 4;
-    rob->unk_4B4 = fn_1_4630(__OSCurrHeap,
+    rob->speech.active = 1;
+    rob->speech.start = 1;
+    rob->speech.file = file;
+    rob->speech.frame_count = file->count;
+    rob->speech.frames = file->frames;
+    rob->speech.name = fn_1_4630(__OSCurrHeap,
                             (length + 0x20) & ~0x1f,
-                            (void *)((const char *)("rob.c")), VERSION_SELECT(0xfa9, 0xfb0, 0xfa9));
-    strcpy((void *)rob->unk_4B4, name);
+                            "rob.c", VERSION_SELECT(0xfa9, 0xfb0, 0xfa9));
+    strcpy(rob->speech.name, name);
     return 1;
 }
 /* fzgx:end fn_1_97F80 */
 
 /* fzgx:begin fn_1_98104 */
-s16 fn_1_98104(Fn198104Obj *obj) {
-    Fn198104Obj *ptr = (Fn198104Obj *)((u8 *)obj + 0x488);
-    u32 saved;
+s16 fn_1_98104(Rob *rob) {
+    RobSpeech *speech = &rob->speech;
+    s32 archive;
 
-    if (ptr == 0) {
+    if (speech == 0) {
         return 0;
     }
 
-    saved = ptr->value_1C;
-    if (ptr->value_2C != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
-        ptr->value_2C = 0;
+    archive = speech->archive;
+    if (speech->name != 0) {
+        fn_1_46B4(__OSCurrHeap, speech->name, "rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
+        speech->name = 0;
     }
 
-    fn_80008BEC(ptr, 0, 0x30);
-    ptr->value_1C = saved;
+    fn_80008BEC(speech, 0, sizeof(RobSpeech));
+    speech->archive = archive;
     return 1;
 }
 /* fzgx:end fn_1_98104 */

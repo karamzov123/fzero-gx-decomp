@@ -75,15 +75,15 @@ Out *motasglist_eval_node(In *p) {
     out->unk_0C = (Elem *)fn_1_45D0(__OSCurrHeap, (arg0->unk_04 * 52 + 31) & ~31, "motasglist.c", 0x67);
     out->unk_10 = arg0->unk_04;
     out->unk_12 = 0;
-    out->unk_04 = 0;
+    out->motions = 0;
     out->unk_01 = arg0->unk_21;
     out->unk_24 = arg0->unk_10;
     out->unk_18 = arg0->unk_18;
     out->unk_26 = arg0->unk_06;
     out->unk_28 = (Ent12 *)fn_1_45D0(__OSCurrHeap, (arg0->unk_06 * 12 + 31) & ~31, "motasglist.c", 0x70);
     out->unk_14 = (u8 *)arg0 + arg0->unk_1C;
-    out->unk_1C = 0;
-    out->unk_08 = 0;
+    out->skeleton_file = 0;
+    out->skeleton = 0;
     out->unk_34 = 0;
     out->unk_27 = 0;
     out->unk_38 = 0;
@@ -334,12 +334,12 @@ typedef struct Sig_fn_1_41488_Fn41488Data {
 extern int game_b_strtable_find(Sig_fn_1_41488_Fn41488Data *, const char *);
 extern void game_b_reloc_table(Sig_fn_1_41328_RelocData *);
 
-void motasglist_bind_data(MotaList *arg0, u32 arg1) {
+void motasglist_bind_data(MotaList *arg0, MotionArchive *arg1) {
     s32 i;
     MotaEntry *entry;
     s32 index;
 
-    arg0->unk_04 = arg1;
+    arg0->motions = arg1;
     game_b_reloc_table((Sig_fn_1_41328_RelocData *)arg1);
     if (arg0->unk_02 & 4) {
         for (i = 0; i < arg0->unk_10; i++) {
