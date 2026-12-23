@@ -26,7 +26,7 @@ typedef struct MwsPlyInterface {
     void (*start_fname)(MwsPlayer *player, const char *filename);
     void (*stop)(MwsPlayer *player);
     int (*get_stat)(MwsPlayer *player);
-    void (*get_time)(MwsPlayer *player, int *value, int *scale);
+    void (*get_time)(MwsPlayer *player, s32 *value, s32 *scale);
     void (*pause)(MwsPlayer *player, int paused);
     void (*set_out_vol)(MwsPlayer *player, int volume);
     int (*get_out_vol)(MwsPlayer *player);

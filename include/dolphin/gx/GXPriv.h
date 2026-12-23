@@ -6,6 +6,7 @@
 #include <types.h>
 #include "version.h"
 #include "dolphin/gx/GXStruct.h"
+#include "dolphin/os/OSAssert.h"
 
 typedef u8 GXBool;
 
@@ -1613,11 +1614,17 @@ extern void *__piReg;
 #endif
 #define SET_REG_FIELD_MASK(reg, size, shift, val) \
     ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
+/* Every field write carries the SDK's range assertion (empty in this release library). */
 #if VERSION == VERSION_PAL
-#define SET_REG_FIELD(reg, size, shift, val) SET_REG_FIELD_RLWIMI(reg, size, shift, val)
+#define SET_REG_FIELD(reg, size, shift, val) \
+    do { \
+        ASSERT(((u32)(val) & ~((1 << (size)) - 1)) == 0); \
+        SET_REG_FIELD_RLWIMI(reg, size, shift, val); \
+    } while (0)
 #else
 #define SET_REG_FIELD(reg, size, shift, val) \
     do { \
+        ASSERT(((u32)(val) & ~((1 << (size)) - 1)) == 0); \
         SET_REG_FIELD_MASK(reg, size, shift, val); \
     } while (0)
 #endif

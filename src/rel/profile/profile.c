@@ -4100,7 +4100,10 @@ s32 fn_16_A38(void) {
         (lbl_1_bss_8B614.unk_4 & 0x10000000) == 0) {
         return 1;
     }
-    return fn_1_4C10() != 0;
+    if (fn_1_4C10()) {
+        return 1;
+    }
+    return 0;
 }
 
 /* --- rel/profile/fn_16_AA8.c --- */
@@ -4133,19 +4136,6 @@ void * fn_16_B10(void) {
 }
 
 /* advances a pending mode change or screen transition; nonzero while one is still running */
-static s32 profile_is_busy(void) {
-    if (lbl_16_bss_21C == -1) {
-        fn_1_4C10();
-    }
-    if ((lbl_1_bss_8B614.unk_4C & 0x80000000) && !(lbl_1_bss_8B614.unk_4C & 1) && !(lbl_1_bss_8B614.unk_4 & 0x10000000)) {
-        return 1;
-    }
-    if (fn_1_4C10()) {
-        return 1;
-    }
-    return 0;
-}
-
 struct Params { s16 a, b; u32 c; u8 d; u8 pad[23]; };
 extern s32 fn_1_80CC4(s32,s32,s32,void *);
 extern void fn_1_12AB38(void *);
@@ -4218,7 +4208,7 @@ void fn_16_B24(void) {
 void fn_16_CAC(void) {
     s16 temp_r3;
 
-    if (!profile_is_busy()) {
+    if (!fn_16_A38()) {
         if (lbl_16_bss_21C != -1) {
             lbl_1_bss_96A = lbl_16_bss_21C;
             lbl_16_bss_21C = -1;
@@ -4567,7 +4557,7 @@ void fn_16_14D4(void) {
         lbl_1_bss_8B614.unk_52 = 0;
         lbl_1_bss_8B614.unk_54 = 120;
     }
-    if (profile_is_busy()) {
+    if (fn_16_A38()) {
         return;
     }
     if (lbl_16_bss_21C != -1) {
@@ -4796,7 +4786,7 @@ void fn_16_1D18(void) {
 void fn_16_1F1C(void) {
     s16 v;
 
-    if (!profile_is_busy()) {
+    if (!fn_16_A38()) {
         if (lbl_16_bss_21C != -1) {
             lbl_1_bss_96A = lbl_16_bss_21C;
             lbl_16_bss_21C = -1;
@@ -4911,7 +4901,7 @@ void fn_16_2328(void) {
 void fn_16_23A8(void) {
     s16 r;
 
-    if (!profile_is_busy()) {
+    if (!fn_16_A38()) {
         if (lbl_16_bss_21C != -1) {
             lbl_1_bss_96A = lbl_16_bss_21C;
             lbl_16_bss_21C = -1;

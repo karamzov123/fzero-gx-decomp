@@ -40,7 +40,7 @@
       "ghost_get_region_state_b"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": null,
     "extra_cflags": [
       "-fp_contract",
       "off"

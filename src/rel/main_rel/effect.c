@@ -1777,6 +1777,9 @@ u16 fn_1_584AC(void) {
 }
 /* fzgx:end fn_1_584AC */
 
+/* A random number from 0 to 1. */
+#define effect_random() ((f32)fn_1_584AC() / 32767.0f)
+
 /* fzgx:begin fn_1_584D4 */
 void fn_1_584D4(void) {
     s32 id;
@@ -2082,34 +2085,33 @@ void EffectDispAfter(void) {
 /* fzgx:end EffectDispAfter */
 
 /* fzgx:begin fn_1_58E3C */
+/* Claims a free entry of lbl_1_bss_6C848; returns its index, or -1. */
+static inline s32 allocate_5A8DC(void) {
+    EffectObject *p = lbl_1_bss_6C848;
+    s32 i;
+
+    for (i = 0; i < 190; i++, p++) {
+        if (p->state == 0) {
+            p->state = 1;
+            return i;
+        }
+    }
+    return -1;
+}
+
 s16 fn_1_58E3C(const EffectObject *source) {
+    EffectObject *entry;
     s32 i;
 
     if ((s32)fn_1_3FC58() != 0) {
         return -1;
     }
-
-    {
-        EffectObject *scan;
-        scan = lbl_1_bss_6C848;
-        i = 0;
-        for (; i < 0xbe; i++, scan++) {
-            if (!scan->state) {
-                scan->state = 1;
-                /* The shared exit preserves the counted search result. */
-                goto slot_found;
-            }
-        }
-        i = -1;
-    }
-slot_found:
+    i = allocate_5A8DC();
     if (i < 0) {
         return -1;
     }
-    {
-        EffectObject *entry;
-        entry = lbl_1_bss_6C848 + i;
-    memcpy(entry, source, 0xe8);
+    entry = lbl_1_bss_6C848 + i;
+    memcpy(entry, source, sizeof(*entry));
     entry->state = 1;
     entry->index = i;
     lbl_1_data_1D1D8[entry->type](entry);
@@ -2118,8 +2120,7 @@ slot_found:
     if (lbl_1_bss_6C850 < 0) {
         lbl_1_bss_6C850 = 0;
     }
-        return entry->serial;
-    }
+    return entry->serial;
 }
 /* fzgx:end fn_1_58E3C */
 
@@ -2127,45 +2128,10 @@ slot_found:
 /* Allocate an effect entry, initialize it, and return its sequence number. */
 
 s16 fn_1_58F50(const void *source) {
-    EffectObject *entry;
-    s32 index;
-    u8 *cursor;
-
     if ((int)fn_1_3FC8C() != 0) {
         return -1;
     }
-    if ((int)fn_1_3FC58() != 0) {
-        return -1;
-    }
-
-    cursor = (u8 *)lbl_1_bss_6C848;
-    index = 0;
-    for (; index < 0xbe;) {
-        if (*(s8 *)cursor == 0) {
-            *cursor = 1;
-            goto found; /* irreducible split between allocation and failure */
-        }
-        index++;
-        cursor += 0xe8;
-    }
-    index = -1;
-found:
-    if (index < 0) {
-        return -1;
-    }
-
-    entry = lbl_1_bss_6C848 + index;
-    memcpy(entry, source, 0xe8);
-    entry->state = 1;
-    entry->index = index;
-    lbl_1_data_1D1D8[entry->type](entry);
-
-    entry->serial = lbl_1_bss_6C850;
-    lbl_1_bss_6C850++;
-    if (lbl_1_bss_6C850 < 0) {
-        lbl_1_bss_6C850 = 0;
-    }
-    return entry->serial;
+    return fn_1_58E3C(source);
 }
 /* fzgx:end fn_1_58F50 */
 
@@ -2633,8 +2599,6 @@ void fn_1_59CC4(void) {
 /* fzgx:begin fn_1_59CC8 */
 /* +0x0 = 60.0f */
 
-/* placeholder, replaced below */
-
 void fn_1_59CC8(EffectObject *arg0) {
     if (arg0->timer == 0) {
         u32 seed = (0x41C64E6D * lbl_1_data_1D628) + 0x3039;
@@ -2878,14 +2842,6 @@ void fn_1_5A8D0(EffectObject *data) {
 /* fzgx:end fn_1_5A8D0 */
 
 /* fzgx:begin fn_1_5A8DC */
-static inline s32 allocate_5A8DC(void) {
- EffectObject *p = lbl_1_bss_6C848;
- s32 i;
- for (i=0; i<190; i++,p++) {
-  if(p->state == 0) { p->state=1; return i; }
- }
- return -1;
-}
 
 void fn_1_5A8DC(EffectObject *arg0) {
  Vec3 loc_20;
@@ -2893,8 +2849,6 @@ void fn_1_5A8DC(EffectObject *arg0) {
  Vec3 loc_8;
  EffectObject loc_2C;
  f32 dx,dy,dz;
- s32 i;
- EffectObject *p;
  old = arg0->pos;
  fn_1_8645C(arg0->id, lbl_801A6D00->mtxA);
  lbl_8006E1B0(&arg0->unk_94, &loc_20);
@@ -2921,19 +2875,8 @@ void fn_1_5A8DC(EffectObject *arg0) {
  lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
  loc_2C.scale_target = 0.3f + (0.2f * (((lbl_1_data_1D628 >> 16)&0x7FFF) / 32767.0f));
  loc_2C.color = arg0->color;
- if ((s32)fn_1_3FC58() == 0) {
-  i = allocate_5A8DC();
-  if(i>=0) {
-   arg0 = &lbl_1_bss_6C848[i];
-   memcpy(arg0,&loc_2C,sizeof(loc_2C));
-   ((EffectObject *)arg0)->state=1;
-   ((EffectObject *)arg0)->index=i;
-   lbl_1_data_1D1D8[((EffectObject *)arg0)->type]((EffectObject *)arg0);
-   ((EffectObject *)arg0)->serial=lbl_1_bss_6C850;
-   lbl_1_bss_6C850++;
-   if(lbl_1_bss_6C850<0) lbl_1_bss_6C850=0;
-  }
- }
+ fn_1_58E3C(&loc_2C);
+
 }
 /* fzgx:end fn_1_5A8DC */
 
@@ -2968,45 +2911,6 @@ void fn_1_5ABCC(EffectObject *out) {
 /* fzgx:end fn_1_5ABCC */
 
 /* fzgx:begin fn_1_5AC48 */
-static inline s16 fn_1_5AC48_spawn(void *source) {
-    s32 i;
-
-    if ((s32)fn_1_3FC58() != 0) {
-        return -1;
-    }
-
-    {
-        EffectObject *scan;
-        scan = lbl_1_bss_6C848;
-        i = 0;
-        for (; i < 0xbe; i++, scan++) {
-            if (!scan->state) {
-                scan->state = 1;
-                /* Skip the exhaustion path when a free slot is found. */
-                goto slot_found;
-            }
-        }
-        i = -1;
-    }
-slot_found:
-    if (i < 0) {
-        return -1;
-    }
-    {
-        EffectObject *entry;
-        entry = lbl_1_bss_6C848 + i;
-        memcpy(entry, source, 0xe8);
-        entry->state = 1;
-        entry->index = i;
-        lbl_1_data_1D1D8[entry->type](entry);
-        entry->serial = lbl_1_bss_6C850;
-        lbl_1_bss_6C850++;
-        if (lbl_1_bss_6C850 < 0) {
-            lbl_1_bss_6C850 = 0;
-        }
-        return entry->serial;
-    }
-}
 
 /* Linear congruential random value in [0, 1]. */
 
@@ -3033,7 +2937,7 @@ void fn_1_5AC48(EffectObject *effect) {
     spawn.scale = 0.25f * effect->scale;
     spawn.scale_target = effect->scale_target * (0.016666668f * (fn_1_584AC() / 32767.0f));
     spawn.color = effect->color;
-    fn_1_5AC48_spawn(&spawn);
+    fn_1_58E3C(&spawn);
 
     if (effect->timer < 15.0f) {
         effect->scale *= 1.0f - 1.0f / (effect->timer + 1);
@@ -3288,23 +3192,6 @@ fn_1_5B7F8_Wave lbl_1_data_1D6C0[14] = {
 
 #define FN_1_5B7F8_WAVE lbl_1_data_1D6C0
 
-static inline void fn_1_5B7F8_transform(void *mtx, Vec3 *out, Vec3 *t, Vec3 *in) {
-    f32 x;
-    f32 y;
-    f32 z;
-    Vec3 *dest;
-    Vec3 *source;
-    lbl_8006DC6C(mtx);
-    (dest = out);
-    (source = in);
-    x = dest->x;
-    y = dest->y;
-    z = dest->z;
-    mtx_set_translate((void *)LC_BASE, x, y, z);
-    lbl_8006E1B0(source, dest);
-}
-
-
 void fn_1_5B7F8(EffectObject *e) {
     fn_1_5B7F8_Wave *wave;
     fn_1_5B7F8_Point pts[14];
@@ -3327,16 +3214,13 @@ void fn_1_5B7F8(EffectObject *e) {
     fn_1_862D4(e->id, &origin);
     fn_1_8636C(e->id, mtx);
     {
-    union {
-        Vec3 pos;
-        f32 xyz[3];
-    } position;
-    position.pos = origin;
+    Vec3 position;
+    position = origin;
     {
     Vec3 dir = { 0.0f, 0.1f, -2.4f };
-    {
-        fn_1_5B7F8_transform(mtx, (Vec3 *)position.xyz, &position.pos, &dir);
-    }
+    lbl_8006DC6C(mtx);
+    mathutil_mtxA_set_translate(&position);
+    lbl_8006E1B0(&dir, &position);
 
     t = 0.05f * e->timer;
     if (t > 1.0f) {
@@ -3360,7 +3244,7 @@ void fn_1_5B7F8(EffectObject *e) {
         wave = FN_1_5B7F8_WAVE;
         ++wave;
         /* The table base is kept separate from the current row. */
-        pts[0].pos = position.pos;
+        pts[0].pos = position;
         pts[0].color = color;
         dir.x = e->unk_94.x;
         p = pts;
@@ -3376,7 +3260,7 @@ void fn_1_5B7F8(EffectObject *e) {
                 off.z += (f64)(3.0 * (fn_1_584AC() / 32767.0f));
             }
             lbl_8006DC6C(mtx);
-            mathutil_mtxA_set_translate((Vec3 *)&position.pos);
+            mathutil_mtxA_set_translate((Vec3 *)&position);
             lbl_8006E1B0(&off, &p->pos);
             p->color = color;
             ++wave;
@@ -3468,19 +3352,6 @@ f32 lbl_1_data_1D730[15][2] = {
 
 
 
-static inline void fn5C058TransformVector(Vec3 *out, Vec3 *in) {
-    Vec3 *translated = out;
-    f32 x, y, z;
-    x = translated->x;
-    y = translated->y;
-    z = translated->z;
-    mtx_set_translate((void *)LC_BASE, x, y, z);
-    lbl_8006E1B0(in, translated);
-}
-
-
-#define fn5C058Random() ((f32)fn_1_584AC() / 32767.0f)
-
 void fn_1_5C058(EffectObject *arg0) {
     f32 v13, v14, v16;
     u32 color;
@@ -3505,12 +3376,13 @@ void fn_1_5C058(EffectObject *arg0) {
     loc_24 = *(Vec3 *)&loc_3C;
     loc_18 = lbl_1_rodata_2A50;
     lbl_8006DC6C(&loc_68);
-    fn5C058TransformVector(&loc_24, &loc_18);
+    mathutil_mtxA_set_translate(&loc_24);
+    lbl_8006E1B0(&loc_18, &loc_24);
     v4 = 0.05f * arg0->timer;
     if (v4 > 1.0f) {
-        v13 = (5.0f * (fn5C058Random() - 0.5f)) + (255.0f * arg0->color.x);
-        v14 = (5.0f * (fn5C058Random() - 0.5f)) + (255.0f * arg0->color.y);
-        v16 = (5.0f * (fn5C058Random() - 0.5f)) + (255.0f * arg0->color.z);
+        v13 = (5.0f * (effect_random() - 0.5f)) + (255.0f * arg0->color.x);
+        v14 = (5.0f * (effect_random() - 0.5f)) + (255.0f * arg0->color.y);
+        v16 = (5.0f * (effect_random() - 0.5f)) + (255.0f * arg0->color.z);
     } else {
         v13 = 255.0f * (arg0->color.x * v4);
         v14 = 255.0f * (arg0->color.y * v4);
@@ -3528,20 +3400,20 @@ void fn_1_5C058(EffectObject *arg0) {
         loc_30.y = v25[0] * lbl_8006D188((s32)arg0->unk_94.y);
         loc_30.z = v25[1];
         if (v24 == 14) {
-            loc_30.z = loc_30.z + (f64)(3.0 * fn5C058Random());
+            loc_30.z = loc_30.z + (f64)(3.0 * effect_random());
         }
         lbl_8006DC6C(&loc_68);
         mathutil_mtxA_set_translate((Vec3 *)&loc_24);
         lbl_8006E1B0(&loc_30, &v23->pos);
         v23->color = *(u32 *)loc_14;
         v41 = 0.1 * v24;
-        v23->pos.x += (v41 * (fn5C058Random() - 0.5f));
-        v23->pos.y += (v41 * (fn5C058Random() - 0.5f));
-        v23->pos.z += (v41 * (fn5C058Random() - 0.5f));
+        v23->pos.x += (v41 * (effect_random() - 0.5f));
+        v23->pos.y += (v41 * (effect_random() - 0.5f));
+        v23->pos.z += (v41 * (effect_random() - 0.5f));
         loc_18.x += arg0->unk_94.x;
     }
     if (arg0->timer >= 10) {
-        v42 = (10.0f + (19.0f * (fn5C058Random() - 0.5f)));
+        v42 = (10.0f + (19.0f * (effect_random() - 0.5f)));
     } else {
         v42 = arg0->timer;
     }
@@ -3574,7 +3446,6 @@ void fn_1_5C058(EffectObject *arg0) {
 
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
-#undef fn5C058Random
 /* fzgx:end fn_1_5C058 */
 
 /* fzgx:begin fn_1_5C780 */
@@ -3649,8 +3520,6 @@ static inline void load_car_matrix(EffectObject *car) {
  lbl_8006E0A4(&car->pos);
 }
 
-static inline f32 draw_max(f32 a, f32 b) { a = (a > b) ? a : b; return a; }
-
 #define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
 #define COLORS(R) { d.color[0]=(u8)CLAMP255(1.5*(u32)(R)); d.color[1]=(u8)CLAMP255(1.5*(u32)d.color[1]); d.color[2]=(u8)CLAMP255(1.5*(u32)d.color[2]); }
@@ -3711,7 +3580,7 @@ void fn_1_5CA00(EffectObject *arg0) {
  fn_8006E294(&diff);mathutil_mtxA_rotate_y(lbl_8006D24C(diff.x,diff.z));
  }
  lbl_8006DB74(draw_mtx);
- d.height=draw_max(length*half,d.width);
+ d.height=(length*half>d.width)?length*half:d.width;
  ptclput_add_pair(&d,model);
  }
 }
@@ -3817,25 +3686,14 @@ void fn_1_5D374(void) {
 /* fzgx:end fn_1_5D374 */
 
 /* fzgx:begin fn_1_5D378 */
-static inline f32 rnd_unit(void)
-{
-    u32 r;
-
-    lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41c64e6d + 0x3039;
-    r = (lbl_1_data_1D628 >> 16) & 0x7fff;
-    return r / 32767.0f;
-}
 
 void fn_1_5D378(EffectObject *self)
 {
-    f32 a;
     f32 b;
     u32 v;
 
     if (self->timer == 0) {
-        a = rnd_unit();
-        a = 0.1f * a;
-        self->timer = ((0.4f + a) * 60.0f);
+        self->timer = (0.4f + 0.1f * (effect_rand_step() / 32767.0f)) * 60.0f;
     }
 
     v = fn_1_86634(self->id);
@@ -3845,9 +3703,7 @@ void fn_1_5D378(EffectObject *self)
         self->color.y = 0.0f;
         self->color.z = 0.0f;
     } else {
-        b = rnd_unit();
-        a = 0.2f * b;
-        b = 0.5f + a;
+        b = 0.5f + 0.2f * (effect_rand_step() / 32767.0f);
         self->color.x = (204.0f * (0.5f * (1.0f + b))) / 255.0f;
         self->color.y = (85.0f * b) / 255.0f;
         self->color.z = 0.0f;
@@ -4305,8 +4161,6 @@ static BackgroundCurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2
 
 
 
-static inline f32 Fn5EB98Length(const f32 *v) { return lbl_8006D0B4(effect_len_sq((Vec3 *)v)); }
-
 void fn_1_5EB98(struct fn_1_5EB98_Arg0 *arg0, u32 arg1, u32 arg2) {
 Fn5EB98Obj *v0;
 s32 v44;
@@ -4341,7 +4195,7 @@ loc_30 = v0->unk_3C;
 loc_24[0] = loc_30.x - loc_3C.x;
 loc_24[1] = loc_30.y - loc_3C.y;
 loc_24[2] = loc_30.z - loc_3C.z;
-t2 = Fn5EB98Length(loc_24);
+t2 = length((Vec3 *)loc_24);
 v14=(v0->unk_B4 *(0.45f*v0->unk_B4))*
 (0.2f+(0.8f*(effect_rand_step() / 32767.0f)));
 if(v14>1.0f) {
@@ -4425,7 +4279,7 @@ loc_54.a[20]=__OSf32tou8(colorR); loc_54.a[21]=__OSf32tou8(colorG); loc_54.a[22]
 lbl_8006D9D8((CamEntry *)&loc_30); lbl_8006D7B0();
 if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
-t33=Fn5EB98Length(loc_24);
+t33=length((Vec3 *)loc_24);
 if(t33>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t33-v61)/t33); lbl_8006DFC4(&loc_AC);
 }
@@ -4436,7 +4290,7 @@ bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 lbl_8006D9D8((CamEntry *)&loc_3C); lbl_8006D7B0();
 if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
-t41=Fn5EB98Length(loc_24);
+t41=length((Vec3 *)loc_24);
 if(t41>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
 }
@@ -4808,11 +4662,6 @@ static inline void beam_vec_sub(Vec3 *out, Vec3 *a, Vec3 *b)
     out->z = a->z - b->z;
 }
 
-static inline f32 beam_vec_length(Vec3 *v)
-{
-    return lbl_8006D0B4(effect_len_sq((Vec3 *)v));
-}
-
 /* orient the current matrix along the segment from start to end; returns its length */
 
 static inline f32 beam_orient(EffectObject *effect, Vec3 *startArg, Vec3 *endArg)
@@ -4872,7 +4721,7 @@ void fn_1_6028C(EffectObject *effect)
     end.x = start.x;
     end.z = start.z;
     beam_vec_sub(&delta, &start, &end);
-    beam_vec_length(&delta);
+    length(&delta);
 
     if (effect->unk_14 > 0) {
         if (!(effect->unk_14 & 1)) {
@@ -5936,20 +5785,28 @@ void fn_1_62C84(EffectObject *p) {
 /* fzgx:end fn_1_62C84 */
 
 /* fzgx:begin fn_1_62E9C */
-#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+/* Distance from pos to the nearest camera. */
+static inline f32 nearest_camera(Vec3 *pos) {
+    Vec3 cam;
+    u32 count;
+    u32 i;
+    f32 dist;
 
-static inline f32 eff_dist_to(EffectObject *e, Vec3 *p) {
-    return lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&e->pos, (Vec3 *)p));
+    count = fn_1_58C4();
+    fn_1_681C(0, &cam);
+    dist = lbl_8006D0B4(mathutil_vec_distance_sq(pos, &cam));
+    for (i = 1; i < count; i++) {
+        fn_1_681C(i, &cam);
+        dist = dist < lbl_8006D0B4(mathutil_vec_distance_sq(pos, &cam)) ? dist : lbl_8006D0B4(mathutil_vec_distance_sq(pos, &cam));
+    }
+    return dist;
 }
 
 void fn_1_62E9C(EffectObject *e) {
     struct EffPacket62E9C pkt;
     Vec3 tpos;
-    Vec3 cam;
     f32 alpha;
     f32 dist;
-    u32 count;
-    u32 i;
 
     alpha = 1.0f;
     lbl_8006DCA4();
@@ -5959,18 +5816,7 @@ void fn_1_62E9C(EffectObject *e) {
     mathutil_mtxA_rotate_x(e->rot.x);
     mathutil_mtxA_rotate_z(e->rot.z);
 
-    count = fn_1_58C4();
-    fn_1_681C(0, &cam);
-    dist = eff_dist_to(e, &cam);
-    for (i = 1; i < count; i++) {
-        fn_1_681C(i, &cam);
-        /* the macro evaluates the distance twice, as retail does */
-        if (dist < eff_dist_to(e, &cam)) {
-            dist = dist;
-        } else {
-            dist = eff_dist_to(e, &cam);
-        }
-    }
+    dist = nearest_camera(&e->pos);
 
     if (dist <= 5.0) {
         return;
@@ -6990,18 +6836,13 @@ static inline void advance_particle654B0(EffectObject *p)
 
 }
 
-static inline f32 random_float654B0(f32 bits)
-{
-    return bits / 32767.0f;
-}
-
 void fn_1_654B0(EffectObject *p)
 {
     f32 v;
     f32 fade;
 
     advance_particle654B0(p);
-    v = 0.8f + (0.2f * random_float654B0(effect_rand_step()));
+    v = 0.8f + (0.2f * (effect_rand_step() / 32767.0f));
     p->color.x = 255.0f * (0.5f * (1.0f + v)) / 255.0f;
     p->color.y = 136.0f * v / 255.0f;
     p->color.z = 0.0f;
@@ -7335,8 +7176,6 @@ void fn_1_662D4(void) {
 
 /* fzgx:begin fn_1_662D8 */
 
-#define effect_random() ((f32)fn_1_584AC() / 32767.0f)
-
 #define effect_random2() ((f32)rand15() / 32767.0f)
 
 
@@ -7350,45 +7189,6 @@ static inline void effect_aux_jitter(f32 *v) {
 
 static inline f32 effect_scale(f32 v, f32 k) {
     return v * k;
-}
-
-static inline f32 effect_size_random(u32 sample) {
-    f32 z = sample / 32767.0f;
-    return z;
-}
-
-static inline s32 effect_slot(void) {
-    s32 i;
-    EffectObject *p = lbl_1_bss_6C848;
-    for (i = 0; i < 190; i++, p++) {
-        if (p->state == 0) {
-            p->state = 1;
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline void effect_emit(EffectObject *src) {
-    s32 i;
-    EffectObject *dst;
-    if (fn_1_3FC58() == 0) {
-        i = effect_slot();
-        if (i >= 0) {
-            dst = lbl_1_bss_6C848 + i;
-            memcpy(dst, src, 0xE8);
-            dst->state = 1;
-            dst->index = i;
-            lbl_1_data_1D1D8[dst->type](dst);
-            dst->serial = lbl_1_bss_6C850;
-            if (++lbl_1_bss_6C850 < 0) lbl_1_bss_6C850 = 0;
-        }
-    }
-}
-
-
-static inline f32 effect_sqnorm(const Vec3 *v) {
-    return effect_len_sq((Vec3 *)v);
 }
 
 void fn_1_662D8(EffectObject *arg0) {
@@ -7425,7 +7225,7 @@ void fn_1_662D8(EffectObject *arg0) {
     }
     v8 = arg0->scale;
     arg0->scale = v8 + (0.01f * (arg0->scale_target - v8));
-    t5 = lbl_8006D0B4(effect_sqnorm(&arg0->unk_94));
+    t5 = lbl_8006D0B4(effect_len_sq((Vec3 *)&arg0->unk_94));
     v2 = t5;
     if (v2 < 0.0f) v2 = 0.0f;
     else if (v2 > 0.7f) v2 = 0.7f;
@@ -7485,7 +7285,7 @@ void fn_1_662D8(EffectObject *arg0) {
         effect.drag = 0.0003 * effect_random();
         effect.drag_target = (0.02 + t4 / 1000.0f);
         effect.unk_AC = 364;
-        effect_emit(&effect);
+        fn_1_58E3C(&effect);
         memset(&effect, 0, 0xE8);
         effect.type = 22;
         effect.view_mask = 0xFFFF;
@@ -7507,7 +7307,7 @@ void fn_1_662D8(EffectObject *arg0) {
         effect.rot.z = fn_1_584AC();
         effect.color.x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f;
         effect.color.y = (136.0f * size_factor) / 255.0f;
-        effect_emit(&effect);
+        fn_1_58E3C(&effect);
         v13--;
     }
     memset(&effect, 0, 0xE8);
@@ -7548,7 +7348,7 @@ void fn_1_662D8(EffectObject *arg0) {
     {
         effect_aux_jitter(&effect.unk_A0.x);
         effect.unk_A0.z += (0.25f * (effect_random() - 0.5f));
-        v9 = effect_size_random(fn_1_584AC());
+        v9 = fn_1_584AC() / 32767.0f;
         size_factor = 0.8f + (0.2f * v9);
         effect.color.x = effect_scale((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
         size_factor = (85.0f * size_factor) / 255.0f;
@@ -7564,11 +7364,10 @@ void fn_1_662D8(EffectObject *arg0) {
     }
     lbl_8006D668((Sig_fn_8006FA24_Basis *)&effect.dir);
     effect.unk_AC = 24;
-    effect_emit(&effect);
+    fn_1_58E3C(&effect);
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
-#undef effect_random
 #undef effect_random2
 /* fzgx:end fn_1_662D8 */
 
@@ -7707,40 +7506,6 @@ void fn_1_6767C(void) {
 
 #define V(p,n) (*(Vec3 *)((u8 *)(p)+(n)))
 
-/* LCG random, 15 bits */
-
-#define frand() ((f32)fn_1_584AC() / 32767.0f)
-
-/* claims the first free slot of a 190-entry pool, -1 when full */
-
-static inline s32 alloc_slot(u8 *p) {
-    s32 i;
-    for (i = 0; i < 190; i++, p += 232) {
-        if (B(p,0) == 0) {
-            B(p,0) = 1;
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline void spawn(EffectObject **pool, void *src) {
-    s32 i;
-    u8 *p;
-    if ((s32)fn_1_3FC8C() != 0) return;
-    if ((s32)fn_1_3FC58() != 0) return;
-    i = alloc_slot((u8 *)*pool);
-    if (i >= 0) {
-        p = (u8 *)*pool + i * 232;
-        memcpy(p, src, 232);
-        B(p,0) = 1;
-        S(p,2) = i;
-        ((void (**)(void *))lbl_1_data_1D1D8)[S(p,12)](p);
-        S(p,4) = lbl_1_bss_6C850;
-        if ((s16)++lbl_1_bss_6C850 < 0) lbl_1_bss_6C850 = 0;
-    }
-}
-
 void fn_1_67680(void *arg0) {
 
     u8 loc_8[232];
@@ -7775,24 +7540,24 @@ void fn_1_67680(void *arg0) {
     for(v16=1;v16>0;v16--) {
         V(loc_8,60)=V(arg0,60);
         V(loc_8,72)=V(arg0,72);
-        I(loc_8,16)=(F(arg0,180)*(60.0f*(0.5f+(0.2f*frand()))));
+        I(loc_8,16)=(F(arg0,180)*(60.0f*(0.5f+(0.2f*effect_random()))));
         F(loc_8,72)*=0.9f;
         F(loc_8,76)*=0.9f;
         F(loc_8,80)*=0.9f;
         F(loc_8,60)-=F(loc_8,72);
         F(loc_8,64)-=F(loc_8,76);
         F(loc_8,68)-=F(loc_8,80);
-        F(loc_8,40)=F(arg0,40)*(F(arg0,180)*(0.3f+(0.2f*frand())));
-        F(loc_8,44)=F(arg0,40)*(F(arg0,180)*(10.0+(5.0f*frand())));
-        v42=0.8f+(0.2f*frand());
+        F(loc_8,40)=F(arg0,40)*(F(arg0,180)*(0.3f+(0.2f*effect_random())));
+        F(loc_8,44)=F(arg0,40)*(F(arg0,180)*(10.0+(5.0f*effect_random())));
+        v42=0.8f+(0.2f*effect_random());
         F(loc_8,28)=(255.0f*(0.5f*(1.0f+v42)))/255.0f;
         F(loc_8,32)=(224.0f*v42)/255.0f;
         F(loc_8,36)=(176.0f*v42)/255.0f;
-        F(loc_8,136)=0.003*frand();
+        F(loc_8,136)=0.003*effect_random();
         F(loc_8,140)=0.02f;
         S(loc_8,172)=364;
-        if(B(t0,1141)!=-1) spawn(&lbl_1_bss_6C84C,loc_8);
-        else spawn(&lbl_1_bss_6C848,loc_8);
+        if(B(t0,1141)!=-1) fn_1_59078((EffectObject *)loc_8);
+        else fn_1_58F50(loc_8);
     }
 }
 #undef F
@@ -7801,7 +7566,6 @@ void fn_1_67680(void *arg0) {
 #undef I
 #undef B
 #undef V
-#undef frand
 /* fzgx:end fn_1_67680 */
 
 /* fzgx:begin fn_1_67D0C */
@@ -7842,16 +7606,6 @@ void fn_1_67D0C(EffectObject *arg0)
 /* fzgx:end fn_1_67D0C */
 
 /* fzgx:begin fn_1_67E94 */
-static inline f32 pool_pad(u32 sel) {
-    switch (sel) {
-    case 0: return 1.0f;
-    case 1: return 2.0f;
-    case 2: return 3.0f;
-    case 3: return 4.0f;
-    }
-    return 0.0f;
-}
-
 typedef struct Fn167E94Obj {
     u8 pad_00[0x10];
     s32 timer;
@@ -7868,8 +7622,6 @@ void fn_1_67E94(u8 *object) {
         lbl_1_data_1D628 = value;
         obj->timer = (s32)(60.0f *
             (0.2f + ((value & 0x7fff8000) >> 16) / 32767.0f));
-    } else {
-        pool_pad(value);
     }
     obj->unk_AE = 0;
 }

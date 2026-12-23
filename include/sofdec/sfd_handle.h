@@ -95,14 +95,14 @@ typedef struct SfdPlaybackRuntime {
     int field_28[6];
 } SfdPlaybackRuntime;
 
-typedef int (*SfdTimeSourceFn)(SfdHandle *handle, int *value, int *scale);
-typedef int (*SfdUserIsSkipFn)(SfdHandle *handle, int picture_type, int value, int scale);
+typedef s32 (*SfdTimeSourceFn)(SfdHandle *handle, s32 *value, s32 *scale);
+typedef s32 (*SfdUserIsSkipFn)(SfdHandle *handle, s32 picture_type, s32 value, s32 scale);
 
 typedef struct SfdTimeUnit {
-    int active;
-    int fields_04[7];
-    int value;
-    int scale;
+    s32 active;
+    s32 fields_04[7];
+    s32 value;
+    s32 scale;
 } SfdTimeUnit;
 
 typedef struct SfdTimerState {
@@ -114,41 +114,41 @@ typedef struct SfdTimerState {
     SfdTimeUnit unit_094;
     SfdTimeUnit video_start_time;
     SfdTimeUnit elapsed_time;
-    int start_time_value;
-    int start_time_scale;
-    int field_114;
-    int audio_start_pts;
-    int history_fields[3];
-    int history_samples[32];
-    int window_enabled;
-    int window_fields[3];
-    int window_samples[32];
-    int video_end_value;
-    int video_end_scale;
-    int field_240;
-    int field_244;
-    int current_time_value;
-    int current_time_scale;
-    int interval_last;
-    int interval_estimate;
-    int interval_max;
-    int interval_min;
-    int field_260;
-    int video_clock_sample;
-    int speed;
-    int field_26C;
-    int field_270;
-    int field_274;
-    int frame_time_repeat_count;
+    s32 start_time_value;
+    s32 start_time_scale;
+    s32 field_114;
+    s32 audio_start_pts;
+    s32 history_fields[3];
+    s32 history_samples[32];
+    s32 window_enabled;
+    s32 window_fields[3];
+    s32 window_samples[32];
+    s32 video_end_value;
+    s32 video_end_scale;
+    s32 field_240;
+    s32 field_244;
+    s32 current_time_value;
+    s32 current_time_scale;
+    s32 interval_last;
+    s32 interval_estimate;
+    s32 interval_max;
+    s32 interval_min;
+    s32 field_260;
+    s32 video_clock_sample;
+    s32 speed;
+    s32 field_26C;
+    s32 field_270;
+    s32 field_274;
+    s32 frame_time_repeat_count;
     float previous_frame_time;
-    int previous_frame_ready;
+    s32 previous_frame_ready;
     float last_frame_time;
-    volatile int frame_clock;
-    int previous_clock_sample;
+    volatile s32 frame_clock;
+    s32 previous_clock_sample;
     SfdTimeSourceFn external_clock;
-    volatile int previous_external_sample;
-    volatile int current_clock_sample;
-    volatile int clock_sample_scale;
+    volatile s32 previous_external_sample;
+    volatile s32 current_clock_sample;
+    volatile s32 clock_sample_scale;
     SFTST_Work test_work;
     u8 unknown_460[0x20];
 } SfdTimerState;
@@ -386,9 +386,9 @@ struct SfdHandle {
 };
 
 typedef struct SfdTimerLibraryWork {
-    int vsync_count;
-    int field_04;
-    int source;
+    s32 vsync_count;
+    s32 field_04;
+    s32 source;
 } SfdTimerLibraryWork;
 
 typedef struct SfdLibraryWork {

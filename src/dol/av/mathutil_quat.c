@@ -159,7 +159,10 @@ void fn_8006E978(f32 *arg0, Vec3 *arg1, Vec3 *arg2) {
     }
 }
 
-void fn_8006EB4C(Vec4 *arg0, const Vec4 *arg1, const Vec4 *arg2, f32 arg3) {
+/* Quaternion slerp. The inputs are not const: SMB1's mathutil_quat_slerp (the AV library's earlier copy) takes
+ * plain pointers, and callers pass the output as an input (motasglist_b.c: `fn_8006EB4C(&q1, &q0, &q1, t)`), so
+ * each input component is reloaded after the previous output store. */
+void fn_8006EB4C(Vec4 *arg0, Vec4 *arg1, Vec4 *arg2, f32 arg3) {
     f32 bx;
     f32 by;
     f32 bz;

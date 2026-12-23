@@ -133,6 +133,8 @@ static inline void cpu_pedals(CpuBlock *ai, f32 brake, f32 accel) {
     ai->throttle = accel;
 }
 
+/* WARNING: compiler-diff device, not original code: predict_base, progress_ratio and the local
+ * lookScale together fix the scratch registers f0-f3. */
 static inline void predict_base(Machine *m, Progress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
     psvec_scale(&self->front, factor * m->unk_17C, scaled);
     psvec_add(&m->pos, scaled, out);
@@ -143,11 +145,8 @@ static inline f32 progress_ratio(Progress *self) {
     return position / self->unk_68;
 }
 
-#pragma opt_propagation off
-/* WARNING: compiler-diff device, not original code: keeps the dead pedal compare in the case 5-8 header
- * (see there) until register allocation. Removing this pragma, removing the dead compare, or removing
- * both leaves 27 aligned word errors with the current source and recorded compiler settings. */
-#pragma opt_dead_assignments off
+/* Built with -opt nopropagation,nodeadstore (units.json). The flag only keeps the dead pedal compare below alive
+ * and is part of that stand-in: without the compare, the default flags give the same code. */
 void enemy_ctrl_d_update_mode(Machine *m) {
     CpuBlock *ai;
     Progress *self;
@@ -185,8 +184,8 @@ void enemy_ctrl_d_update_mode(Machine *m) {
     Vec3 pt;
     Vec3 diff;
     Vec3 cross;
-    f32 lookScale; /* compiler-diff device locals, see the case 5-8 header */
-    s32 pedalCmp;
+    f32 lookScale; /* look-ahead constant held in a local, see the case 5-8 header */
+    s32 pedalCmp; /* stand-in, see the note in case 5-8 */
 
     level = lbl_1_bss_9C.difficulty;
     self = fn_1_8627C(m->id);
@@ -210,10 +209,10 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->unk_10 = 0.0f;
         if (near && !(m->flags & 0x2800000)) {
             ai->throttle = 0.3f;
-            ai->lateral = -0.42f + (f32)(0.84f * ((m->id >> 1) & 1));
+            ai->lateral = -0.42f + 0.84f * ((m->id >> 1) & 1);
         } else {
             ai->throttle = 0.3f;
-            ai->lateral = -0.225f + (f32)(0.15f * (m->id % 4));
+            ai->lateral = -0.225f + 0.15f * (m->id % 4);
         }
         enemy_ctrl_d_update_steering(ai, self);
         break;
@@ -231,25 +230,14 @@ void enemy_ctrl_d_update_mode(Machine *m) {
     case 7:
     case 8:
         found = 0;
-        /* WARNING: compiler-diff device, not original code: the look-ahead constant remains in a local
-         * to preserve the early-load register order. The identity helper and speed copy are gone;
-         * prediction and the progress ratio now use real arithmetic helpers. Passing the literal
-         * directly or moving it into predict_base still changes the retail register allocation. A file-level
-         * `static const f32`, a `#define`, or `1.0f / 43.2f` assigned to the local compile the same as the literal
-         * (4 lines of relocation names); the same three passed straight to predict_base leave 46. */
+        /* Held in a local: passing the literal changes the registers. */
         lookScale = 0.023148148f;
         predict_base(m, self, lookScale, &scaled, &base);
         selfRatio = progress_ratio(self);
         leaderRatio = leader->lateralPosition / leader->unk_68;
         ai->unk_10 = 0.0f;
-        /* WARNING: compiler-diff device, not original code: a dead float compare between the two pedal stores.
-         * Kept alive by `#pragma opt_dead_assignments off`, its mfcr is a scheduling barrier during the first
-         * schedule (retail loads the 1.0 for throttle only after the look-ahead point is stored); the compare
-         * is deleted after register allocation, which also forces the second schedule retail shows. Nothing of
-         * it reaches the object code. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`, which without the pragma and
-         * the compare leaves 44 lines (retail stores both pedals later, between the loads of the look-ahead
-         * code); a clamp of the throttle or brake argument inside cpu_pedals folds away or breaks the other
-         * callers (about 600 lines). */
+        /* COMPILER STAND-IN, not original code: a dead float compare between the two pedal stores. It fixes the
+         * schedule and emits nothing. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`. */
         pedalCmp = ai->unk_10 < ai->throttle;
         ai->throttle = 1.0f;
         ai->unk_24 = 0.0f;
@@ -260,7 +248,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
             psvec_add(((Vec3 *)fn_1_E5748( (u8 *)(void *)(obj))), &ofs, &pt);
             pt.y = 0.00001f + base.y;
             lensq = mathutil_vec_distance_sq(&pt, &base);
-            r = 10.0f + (f32)(fn_1_E57E4(obj) * *fn_1_E5768(obj));
+            r = 10.0f + fn_1_E57E4(obj) * *fn_1_E5768(obj);
             if (lensq < r * r) {
                 psvec_sub(&pt, &base, &diff);
                 mathutil_vec_cross_prod(&self->up, &self->front, &cross);
@@ -280,7 +268,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
                     ai->lateral = pos + r / self->unk_68;
                 }
                 found = 1;
-                ai->throttle = 1.0f + (f32)(0.05f * (ai->mode - 5));
+                ai->throttle = 1.0f + 0.05f * (ai->mode - 5);
             }
         }
         switch (ai->mode) {
@@ -300,7 +288,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
                 m->flags |= 8;
             }
             if (ai->mode == 5) {
-                ai->throttle = 0.8f + (f32)(0.05f * level);
+                ai->throttle = 0.8f + 0.05f * level;
             } else if ((!found && PPC_FABS(self->lateralPosition / self->unk_68) < 0.4f) || (pad->flags & 0x20028)) {
                 if (m->unk_17C > 600.0f && leader->distance < self->distance) {
                     ai->throttle = 0.5f;
@@ -466,7 +454,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         break;
     }
     case 20:
-        near = PPC_FABS(leader->distance - self->distance) < 120.0f - (f32)(40.0f * level);
+        near = PPC_FABS(leader->distance - self->distance) < 120.0f - 40.0f * level;
         far = PPC_FABS(leader->distance - self->distance) > 1000.0;
         ai->unk_10 = 0.0f;
         if (near && !(m->flags & 0x2800000)) {
@@ -474,9 +462,9 @@ void enemy_ctrl_d_update_mode(Machine *m) {
                 ai->unk_10 = 0.5f;
             }
             ai->throttle = 0.6f;
-            ai->lateral = -0.38f + (f32)(0.76f * ((m->id >> 1) & 1));
+            ai->lateral = -0.38f + 0.76f * ((m->id >> 1) & 1);
         } else {
-            ai->lateral = -0.225f + (f32)(0.15f * (m->id % 4));
+            ai->lateral = -0.225f + 0.15f * (m->id % 4);
             if (far) {
                 ai->throttle = 0.5f;
             } else {
@@ -504,7 +492,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         } else {
             cpu_pedals(ai, 1.0f, 0.0f);
         }
-        ai->lateral = -0.38f + (f32)(0.76f * ((m->id >> 1) & 1));
+        ai->lateral = -0.38f + 0.76f * ((m->id >> 1) & 1);
         enemy_ctrl_d_update_steering(ai, self);
         break;
     case 25: {
@@ -514,7 +502,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
         enemy_ctrl_update_ai(m);
-        ai->throttle *= 1.0 + (f64)(0.02 * level);
+        ai->throttle *= 1.0 + 0.02 * level;
         ai->throttle = mind(ai->throttle, 1.3);
         ai->unk_24 = prev;
         ai->flags |= 1;
@@ -527,7 +515,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
         enemy_ctrl_update_ai(m);
-        ai->throttle *= 1.01f + (f64)(0.02 * level);
+        ai->throttle *= 1.01f + 0.02 * level;
         ai->throttle = mind(ai->throttle, 1.3);
         ai->unk_24 = prev;
         ai->flags |= 1;
@@ -540,7 +528,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
         enemy_ctrl_update_ai(m);
-        ai->throttle *= 1.02f + (f64)(0.02 * level);
+        ai->throttle *= 1.02f + 0.02 * level;
         if (leader->distance > self->distance - 100.0f) {
             ai->throttle *= 1.05f;
         }
@@ -556,7 +544,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
         ai->flags &= ~0x08000000;
         ai->unk_24 = 0.0f;
         enemy_ctrl_update_ai(m);
-        ai->throttle *= 1.03f + (f64)(0.02 * level);
+        ai->throttle *= 1.03f + 0.02 * level;
         ai->throttle = mind(ai->throttle, 1.3);
         ai->unk_24 = prev;
         ai->flags |= 1;
@@ -573,7 +561,7 @@ void enemy_ctrl_d_update_mode(Machine *m) {
             ai->flags &= ~1;
             ai->unk_24 = 0.0f;
             enemy_ctrl_update_ai(m);
-            ai->throttle *= 1.1f + (f64)(0.05 * level);
+            ai->throttle *= 1.1f + 0.05 * level;
             ai->throttle = mind(ai->throttle, 1.3);
             ai->unk_24 = saved;
             ai->flags |= 1;
@@ -658,8 +646,6 @@ void enemy_ctrl_d_update_mode(Machine *m) {
     }
     }
 }
-#pragma opt_dead_assignments reset
-#pragma opt_propagation reset
 /* fzgx:end enemy_ctrl_d_update_mode */
 
 /* fzgx:begin enemy_ctrl_d_update_steering */
@@ -667,7 +653,7 @@ void enemy_ctrl_d_update_steering(CpuBlock *ai, Progress *progress) {
     f32 v;
     u16 t;
 
-    ai->lateralInput = 10.0f * (ai->lateral - progress_ratio(progress));
+    ai->lateralInput = 10.0f * (ai->lateral - progress->lateralPosition / progress->unk_68);
     ai->lateralInput = CLAMP(ai->lateralInput, -1.0f, 1.0f);
     t = progress->angle;
     if (t <= 0x8000) {
@@ -678,7 +664,7 @@ void enemy_ctrl_d_update_steering(CpuBlock *ai, Progress *progress) {
         v = 0.0f;
     }
     if ((ai->flags >> 1) & 1) {
-        ai->steer = ai->steer + (f32)(0.2f * (v - ai->steer));
+        ai->steer = ai->steer + 0.2f * (v - ai->steer);
     } else {
         ai->steer = v;
     }
@@ -691,7 +677,7 @@ void enemy_ctrl_d_update_formation(Machine *machine) {
     Progress *player;
     CpuBlock *ai;
     f32 offset;
-    f32 spacing = 4.0f;
+    f32 spacing;
 
     racer = fn_1_8627C(machine->id);
     player = fn_1_8627C(0);
@@ -699,8 +685,8 @@ void enemy_ctrl_d_update_formation(Machine *machine) {
     ai->lateral = 0.0f;
     switch (ai->mode) {
     case 0x22: offset = 0.0f; break;
-    case 0x23: offset = spacing / racer->scale; break;
-    case 0x24: offset = -spacing / racer->scale; break;
+    case 0x23: spacing = 4.0f; offset = spacing / racer->scale; break;
+    case 0x24: spacing = 4.0f; offset = -spacing / racer->scale; break;
     }
     ai->lateral += offset;
     cpu_pedals(ai, 0.0f, 0.5f);

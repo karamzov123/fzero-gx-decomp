@@ -127,7 +127,7 @@ int fn_1_FD844(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void * fn_1_7F254(void *, s16); /* rel/main_rel/car.c */
 void fn_1_FD27C(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
-void fn_1_7F3AC(void *); /* rel/main_rel/car.c: defined with four parameters, called with one */
+void fn_1_7F3AC(void *); /* rel/main_rel/car.c */
 void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c (defined with a u32) */
 f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void bg_for_init_camera(void *); /* rel/main_rel/bg_for.c: defined with a second (f32 aspect) parameter; callers pass one */
@@ -3361,13 +3361,6 @@ void fn_3_6D2C(void) {
 
 /* ==== fn_3_6E14 ==== */
 
-static inline void free_machines(void) {
-    s16 i;
-    for (i = 0; i < 41; i++) {
-        fn_1_7F934(&lbl_3_bss_20854[i]);
-    }
-}
-
 void fn_3_6E14(void) {
     if (lbl_3_bss_7E084[lbl_3_bss_20.index].unk_2 == 1) {
         fn_1_7B4C0();
@@ -4015,11 +4008,6 @@ s16 fn_3_83CC(void) {
 
 /* ==== fn_3_8A90 ==== */
 
-/* nonzero when the edited save entry differs from the stored one */
-static inline s32 customize_save_differs(MachineRecord *save) {
-    return memcmp(&lbl_3_bss_243C0, save, sizeof(MachineRecord)) != 0;
-}
-
 void fn_3_8A90(void) {
     s16 idx = lbl_3_bss_F0.index;
     s16 ctrl = lbl_3_bss_F0.controller;
@@ -4128,9 +4116,8 @@ void fn_3_8A90(void) {
             }
         }
         if (result == -1) {
-            MachineRecord *save = &lbl_3_bss_140[idx];
-            if (customize_save_differs(save) == 1) {
-                fn_3_B984(save, &lbl_3_bss_243C0);
+            if (fn_3_837C(idx) == 1) {
+                fn_3_B984(&lbl_3_bss_140[idx], &lbl_3_bss_243C0);
                 lbl_3_bss_0 = 1;
             }
             fn_1_FDFF4();
@@ -4357,13 +4344,13 @@ s32 fn_3_9CA8(void) {
     }
     if (PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 11)) {
         result = 12;
-        if (customize_save_differs(save) == 1) {
+        if (fn_3_837C(slot) == 1) {
             sound_se_play(0xA9010100);
         }
     }
     if (PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 12) || PAD_BIT(lbl_1_bss_9F8[index].pressed.buttons, 8)) {
         result = 11;
-        if (customize_save_differs(save) == 1) {
+        if (fn_3_837C(slot) == 1) {
             sound_se_play(0xA9010100);
         } else {
             sound_se_play(0xA9010200);

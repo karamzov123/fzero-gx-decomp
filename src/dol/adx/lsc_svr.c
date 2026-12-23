@@ -59,7 +59,6 @@ extern s32 ADXSTM_SetBufSize(ADXStream *stream, s32 minimum_size, s32 buffer_siz
 extern void ADXSTM_Seek(ADXStream *stream, s32 position);
 extern void ADXSTM_Start(ADXStream *stream);
 void LSC_Finish(void);
-#pragma use_lmw_stmw on
 
 void LSC_Init(void);
 

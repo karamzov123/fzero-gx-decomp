@@ -438,9 +438,8 @@ void cvFsEntryErrFunc(u32 arg0, u32 arg1) {
     }
 }
 
-/* REVIEW NOTE: this game does not call cvFsGetFileSize, so the link dropped it, but its messages stay in .rodata
- * and its first references to the work areas give retail's .bss order. The body is from the MK Deception
- * decomp (CC0), which has it at this place in the file. */
+/* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. It keeps the messages in .rodata and
+ * the .bss order. Name and body follow the MK Deception decomp (CC0; provenance: state/sdkimports/stripped.json). */
 int cvFsGetFileSize(const char* filename)
 {
     CvFsInterface* interface;
@@ -679,62 +678,24 @@ CvFsObject* cvFsOpen(const char* filename, void* parameter, int mode)
     return handle;
 }
 
-struct fn_800551D0_entry {
-    u32 unk_0;
-    char text[12];
-};
-
-struct fn_800551D0_state {
-    void (*callback)(u32, u32, u32);
-    u32 callback_arg;
-    u8 unk_8[0x130];
-    char buffer[0xc];
-    struct fn_800551D0_entry entries[0x20];
-};
-
-static inline s32 fn_800551D0_find(char *arg0, struct fn_800551D0_entry *entry, u32 len) {
-    s32 i;
-
-    for (i = 0; i < 0x20; i++) {
-        if (strncmp(arg0, entry->text, len) == 0) {
-            return 1;
-        }
-        entry++;
-    }
-    return 0;
-}
-
 void cvFsSetDefDev(char *arg0) {
-    struct fn_800551D0_state *state;
     u32 len;
-    u32 count;
-    s32 i;
 
-    state = ((struct fn_800551D0_state *)&lbl_80187430);
     if (arg0 == 0) {
-        if (state->callback != 0) {
-            state->callback(state->callback_arg, (u32)set_default_bad_device, 0);
-        }
+        cvFsError(set_default_bad_device);
         return;
     }
     len = strlen(arg0);
     if (len == 0) {
-        state->buffer[0] = 0;
+        cvfs_defdev[0] = 0;
         return;
     }
-    count = strlen(arg0) + 1;
-    for (i = 0; i < count; i++) {
-        if (arg0[i] >= 'a' && arg0[i] <= 'z') {
-            arg0[i] -= 0x20;
-        }
-    }
-    if (fn_800551D0_find(arg0, state->entries, len) == 1) {
-        memcpy(state->buffer, arg0, len + 1);
+    toUpperStr(arg0);
+    if (isExistingDevice(arg0, len) == 1) {
+        memcpy(cvfs_defdev, arg0, len + 1);
         return;
     }
-    if (state->callback != 0) {
-        state->callback(state->callback_arg, (u32)set_default_unknown_device, 0);
-    }
+    cvFsError(set_default_unknown_device);
 }
 
 void cvFsAddDev(char* name, CvFsInterfaceFactory factory, void* init_parameter)

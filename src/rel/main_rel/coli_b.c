@@ -1222,30 +1222,6 @@ typedef struct {
 } fn_1_24A4C_Course;
 
 /* fn_1_24A4C */
-struct fn_1_24A4C_lbl_1_rodata_840 {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    u8 pad_10[0x10];
-    f64 unk_20;
-    u8 pad_28[0x28];
-    f64 unk_50;
-    u8 pad_58[0x98];
-    f32 unk_F0;
-    u8 pad_F4[0x28];
-    f32 unk_11C;
-    u8 pad_120[0x28];
-    f32 unk_148;
-    f32 unk_14C;
-    f64 unk_150;
-    f32 unk_158;
-    f32 unk_15C;
-    f32 unk_160;
-    f32 unk_164;
-    f32 unk_168;
-    f32 unk_16C;
-    f32 unk_170;
-    f32 unk_174;
-};
 
 /* fn_1_24F10 */
 typedef struct Fn_1_24F10 {
@@ -1924,11 +1900,6 @@ typedef struct Fn1_2A500Self {
 } Fn1_2A500Self;
 
 /* fn_1_2A694 */
-typedef struct Fn1_2A694Actor {
-    u8 pad_000[0x390];
-    u32 flags_390;
-} Fn1_2A694Actor;
-
 typedef struct O {
     u32 flags;
     s16 id;
@@ -3316,12 +3287,6 @@ static void stcoli_damage_timer(fn_1_24A4C_Car *car, s32 contact)
     }
 }
 
-static inline f32 fn_1_24A4C_speed(f64 scale, f32 magnitude, f32 mass) { return scale * (magnitude / mass); }
-
-static inline f64 fn_1_24A4C_read_pointer(struct fn_1_24A4C_lbl_1_rodata_840 * owner) { return owner->unk_20; }
-
-
-
 void fn_1_24A4C(fn_1_24A4C_Car *car) {
     s32 i;
     s32 contact;
@@ -3568,16 +3533,14 @@ s32 fn_1_251F8(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *flag, f32 p, f
         *out = 0.0f;
         return 1;
     }
-    if (0.0f >= (cterm + (dt + (len2 + dt)))) {
-        goto compute; /* Keep the verified branch to compute. */
+    if (!(0.0f >= (cterm + (dt + (len2 + dt))))) {
+        if (0.0f <= dt) {
+            return 0;
+        }
+        if (-dt >= len2) {
+            return 0;
+        }
     }
-    if (0.0f <= dt) {
-        return 0;
-    }
-    if (-dt >= len2) {
-        return 0;
-    }
-compute:
     *out = -(dt + lbl_8006D0B4(disc)) / len2;
     return 1;
 }
@@ -4324,10 +4287,6 @@ void fn_1_266A8(CollisionObject *obj)
 
 #define K_268 1600.0f
 
-/* squared ratio: the argument is evaluated once and its square taken in place */
-
-static inline f32 sq_f32(f32 x) { return x * x; }
-
 typedef struct Fn_1_26F34Arg0 {
     u8 pad_0[0x474];
     s8 unk_474;
@@ -4461,7 +4420,8 @@ f32 fn_1_26F34(uintptr_t arg0, f32 arg1, f32 arg2, f32 arg3) {
   else if(v2<K(C)) v2=(v2*(K(1C)*v60));
  }
  if(B(0x241)) {
-  F(0x224)=(F(0x224)*(K(14)-(K(38)*sq_f32((B(0x240)/(K(25C)*B(0x241)))))));
+  f32 ratio=B(0x240)/(K(25C)*B(0x241));
+  F(0x224)=(F(0x224)*(K(14)-(K(38)*(ratio*ratio))));
   if(B(0x240)>B(0x241) || F(0x224)<=K(C)) { B(0x240)=0; B(0x241)=0; }
   else B(0x240)++;
  }
@@ -5835,18 +5795,14 @@ void fn_1_2A678(Fn_1_2A678_Source *self, Fn_1_2A678_Dest *dest) {
 
 /* fzgx:begin fn_1_2A694 */
 int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1) {
- Vec3 local; f32 work[4]; ColiState *result; int status; Fn1_2A694Actor *actor;
+ Vec3 local; f32 work[4]; ColiState *result; int status;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]); } lbl_8006DAEC();
  status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(intptr_t)swap,self->field498,(void *)self)); lbl_8006DB30();
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
  if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
   *out0=result->hits[4].correction; *out1=local;
-  if((result->hits[4].flags&0x600)!=0){actor=(Fn1_2A694Actor *)fn_1_868C0(self->id);if((self->field58c&0x10)==0){if((s8)self->v474!=-1)RumbleSetIfEnabled((s8)self->v474,(void *)2,(void *)30);
-   self->flags|=0x800;self->flags|=0x80;self->flags|=0x00800000;self->flags|=0x40000000;self->field58c|=0x10;
-   self->unk_184=0.0f;self->unk_224=0.0f;
-   self->unk_94=0.0f;self->unk_98=0.0f;self->unk_9c=0.0f;self->unk_a0=0.0f;self->unk_a4=0.0f;self->unk_a8=0.0f;self->unk_17c=0.0f;
-   self->field58c&=~0x80;actor->flags_390&=~0x200000;actor->flags_390|=0x01000000;}} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
+  if((result->hits[4].flags&0x600)!=0){fn_1_25004((void *)self);} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
  if(status==0){f32 z=0.0f;out0->x=z;out0->y=z;out0->z=z;out1->x=z;out1->y=z;out1->z=z;} return status;
 }
 /* fzgx:end fn_1_2A694 */
@@ -5860,7 +5816,6 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     u32 v3;
     int v2;
     ColiState *t4;
-    Fn1_2A694Actor *t5;
     Sig_fn_1_2A694_N *v0;
 
     lbl_8006E1B0(arg1, arg1 + 24);
@@ -5909,29 +5864,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                 v2 = 0;
             } else if (v3 & 0x600) {
                 arg4[2] = t4->hits[4].correction;
-                t5 = (Fn1_2A694Actor *)fn_1_868C0(arg0->id);
-                if (!(arg0->field58c & 0x10)) {
-                    if (arg0->v474 != -1) {
-                        RumbleSetIfEnabled(arg0->v474, (void *)(2), (void *)(30));
-                    }
-                    arg0->flags |= 0x800;
-                    arg0->flags |= 0x80;
-                    arg0->flags |= 0x800000;
-                    arg0->flags |= 0x40000000;
-                    arg0->field58c |= 0x10;
-                    arg0->unk_184 = 0.0f;
-                    arg0->unk_224 = 0.0f;
-                    arg0->unk_94 = 0.0f;
-                    arg0->unk_98 = 0.0f;
-                    arg0->unk_9c = 0.0f;
-                    arg0->unk_a0 = 0.0f;
-                    arg0->unk_a4 = 0.0f;
-                    arg0->unk_a8 = 0.0f;
-                    arg0->unk_17c = 0.0f;
-                    arg0->field58c &= ~0x80;
-                    t5->flags_390 &= ~0x200000;
-                    t5->flags_390 |= 0x1000000;
-                }
+                fn_1_25004((void *)arg0);
             } else {
                 arg4[2] = t4->hits[4].correction;
             }
@@ -6200,6 +6133,7 @@ f32 fn_1_2B478(void *arg0) {
 /* fzgx:end fn_1_2B478 */
 
 /* fzgx:begin fn_1_2B524 */
+/* WARNING: compiler-diff device, not original code: an addition in a helper, one instruction off without it. */
 static inline f32 fn_1_2B524_add(f32 a, f32 b) {
     return a + b;
 }
@@ -6259,8 +6193,7 @@ static inline f32 fn_1_2B684_square(f32 t) {
 
 
 void fn_1_2B684(Fn2B684Obj *obj) {
-    f32 dirv[3];
-#define dir (*(Vec3 *)dirv)
+    Vec3 dir;
     Vec3 push;
     Vec3 spin;
     Vec3 torque;
@@ -6335,7 +6268,6 @@ void fn_1_2B684(Fn2B684Obj *obj) {
 
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
 #undef GAME_VEC3_H
-#undef dir
 /* fzgx:end fn_1_2B684 */
 
 /* fzgx:begin fn_1_2BA48 */

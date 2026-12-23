@@ -1,3 +1,5 @@
+/* dol/av is one GC/2.5 library; this file and gxutil.c need it. fn_800747D0's early return keeps it over the
+ * 30-statement automatic-inlining limit. */
 /* GX state cache: setters that skip GX calls which would not change the state. */
 #include "types.h"
 #include "msl/string.h"
@@ -616,16 +618,17 @@ void fn_800747D0(u32 id, u8 enable, s32 ambient, s32 material, u32 lights, s32 d
         channel = &lbl_801A6D38->channel[3];
         break;
     }
-    if (channel->enable != enable || channel->ambient != ambient || channel->material != material ||
-        channel->lights != lights || channel->diffuse != diffuse || channel->attenuation != attenuation) {
-        GXSetChanCtrl(id, enable, ambient, material, lights, diffuse, attenuation);
-        channel->enable = enable;
-        channel->ambient = ambient;
-        channel->material = material;
-        channel->lights = lights;
-        channel->diffuse = diffuse;
-        channel->attenuation = attenuation;
+    if (channel->enable == enable && channel->ambient == ambient && channel->material == material &&
+        channel->lights == lights && channel->diffuse == diffuse && channel->attenuation == attenuation) {
+        return;
     }
+    GXSetChanCtrl(id, enable, ambient, material, lights, diffuse, attenuation);
+    channel->enable = enable;
+    channel->ambient = ambient;
+    channel->material = material;
+    channel->lights = lights;
+    channel->diffuse = diffuse;
+    channel->attenuation = attenuation;
 }
 
 void fn_80074918(u8 enable, s32 func, u8 update) {

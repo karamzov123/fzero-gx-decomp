@@ -41,7 +41,7 @@ extern u32 lbl_1_bss_26C28;
 
 // lbl_1_bss_25B88: .bss size 0x10, 5 refs from game.c
 typedef struct {
-    u32 unk_0;  // 9 loads, 0 stores
+    u32 unk_0;  // 11 loads, 4 stores
     u8 pad_4[0xC];
 } Obj_1_bss_25B88;
 extern Obj_1_bss_25B88 lbl_1_bss_25B88;
@@ -51,7 +51,7 @@ extern u32 lbl_1_bss_7F04C;
 
 // lbl_1_bss_25CA4: .bss size 0x2C, 4 refs from game.c
 typedef struct {
-    u32 unk_0;  // 4 loads, 0 stores
+    u32 unk_0;  // 11 loads, 4 stores
     u8 pad_4[0x28];
 } Obj_1_bss_25CA4;
 extern Obj_1_bss_25CA4 lbl_1_bss_25CA4;
@@ -73,7 +73,7 @@ extern s16 lbl_1_bss_3C2A;
 
 // lbl_1_bss_3C1C: .bss size 0xE, 3 refs from game.c
 typedef struct {
-    u32 unk_0;  // 1 loads, 1 stores
+    u32 unk_0;  // 11 loads, 4 stores
     u8 pad_4[0xA];
 } Obj_1_bss_3C1C;
 extern Obj_1_bss_3C1C lbl_1_bss_3C1C;
@@ -85,11 +85,11 @@ extern GamePad lbl_1_bss_D58;
 extern u32 lbl_1_bss_26C64;
 
 // lbl_1_bss_8B5F4: .bss size 0x20, 2 refs from game.c
-extern u32 lbl_1_bss_8B5F4[8];
+extern volatile u32 lbl_1_bss_8B5F4[8];
 
 // lbl_1_bss_5104: .bss size 0x34, 2 refs from game.c
 typedef struct {
-    u8 unk_0;  // 1 loads, 1 stores
+    u8 unk_0;  // 6 loads, 0 stores
     u8 pad_1[0x33];
 } Obj_1_bss_5104;
 extern Obj_1_bss_5104 lbl_1_bss_5104;
@@ -181,7 +181,7 @@ extern u8 lbl_1_data_6618[0x14];
 
 // lbl_1_bss_2625C: .bss size 0x20, 2 refs from game.c
 typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
+    u8 unk_0;  // 6 loads, 0 stores
     u8 pad_1[0x1F];
 } Obj_1_bss_2625C;
 extern Obj_1_bss_2625C lbl_1_bss_2625C;

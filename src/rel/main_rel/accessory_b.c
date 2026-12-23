@@ -75,7 +75,7 @@ extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32);
 extern void *fn_1_55210(void *);
-extern s32 fn_1_6B48(u32 index);
+extern s16 fn_1_6B48(s32 index);
 extern s32 fn_1_6EC0(u8);
 extern void *fn_1_86254(s32);
 extern Car_12907C *fn_1_8627C(s32);
@@ -85,7 +85,7 @@ extern u32 fn_1_864E8(s32);
 extern s8 fn_1_86624(void);
 extern s32 fn_1_86678(s32 arg);
 extern u32 fn_1_86810(s32);
-extern f32 fn_1_8CAF4(s16, u32);
+extern f32 fn_1_8CAF4(u32, s32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 extern f32 get_perspective_inv_tan(void);
@@ -131,42 +131,31 @@ void accessory_b_reset(void) {
 }
 
 void Check(void) {
-    u32 inner_count;
-    u32 outer_count;
-    struct { s16 value; } item;
+    s16 item;
     u32 i;
     u32 j;
-    int found;
-    f32 limit;
-    u32 spell_call;
+    u32 inner_count;
+    u32 outer_count;
 
-{
-    u32 fzgx_loop_inner_count_553;
-    u32 fzgx_loop_outer_count_553;
-    spell_call = fn_1_86624();
-
-    fzgx_loop_inner_count_553 = spell_call;
-    fzgx_loop_outer_count_553 = fn_1_58C4();
-    i = 0;
-    while (i < fzgx_loop_outer_count_553) {
-        item.value = fn_1_6B48(i);
-        if (item.value == 0xFFFFFFFF) {
+    inner_count = fn_1_86624();
+    outer_count = fn_1_58C4();
+    for (i = 0; i < outer_count; i++) {
+        if ((item = fn_1_6B48(i)) == 0xFFFFFFFF) {
             ((f32 *)&lbl_1_bss_89770)[i] = 0.0f;
             ((u32 *)&lbl_1_bss_89760)[i] = 0;
         } else {
-{
-    int fzgx_loop_found_1003;
-    f32 fzgx_loop_limit_1003;
-            fzgx_loop_found_1003 = 0;
-            fzgx_loop_limit_1003 = -4.8f;
-            j = 0;
-            while (j < fzgx_loop_inner_count_553) {
-                if (item.value != j) {
-                    f32 value = fn_1_8CAF4(item.value, j);
-                    if (!(value > fzgx_loop_limit_1003)) {
-                        if (!fzgx_loop_found_1003) {
+            int found;
+            f32 limit;
+
+            found = 0;
+            limit = -4.8f;
+            for (j = 0; j < inner_count; j++) {
+                if (item != j) {
+                    f32 value = fn_1_8CAF4(item, j);
+                    if (!(value > limit)) {
+                        if (!found) {
                             ((f32 *)&lbl_1_bss_89770)[i] = value;
-                            fzgx_loop_found_1003 = 1;
+                            found = 1;
                             ((u32 *)&lbl_1_bss_89760)[i] = j;
                         }
                         if (value > ((f32 *)&lbl_1_bss_89770)[i]) {
@@ -175,37 +164,28 @@ void Check(void) {
                         }
                     }
                 }
-                j++;
             }
-    found = fzgx_loop_found_1003;
-    limit = fzgx_loop_limit_1003;
-}
             if (!found) {
                 ((u32 *)&lbl_1_bss_89760)[i] = 0;
                 ((f32 *)&lbl_1_bss_89770)[i] = 0.0f;
             }
         }
-        i++;
     }
-    inner_count = fzgx_loop_inner_count_553;
-    outer_count = fzgx_loop_outer_count_553;
-}
 }
 
 #include "mathutil_lc.h"
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
-/* base + x * rate, kept unfused. */
-
-static inline f32 remap(f32 x, f32 base, f32 rate) {
-    return base + x * rate;
+/* The value at x on the line through (x0, y0) and (x1, y1). */
+static inline f32 remap(f32 x, f32 x0, f32 y0, f32 x1, f32 y1) {
+    return (y0 * x1 - y1 * x0) / (x1 - x0) + x * ((y1 - y0) / (x1 - x0));
 }
 
 void CheckDisp(void) {
     s32 player;
     f32 dist;
     u32 target;
-    s16 id;
+    s32 id;
     s16 angle;
     s32 count;
     f32 dh;
@@ -468,7 +448,7 @@ void CheckDisp(void) {
     }
     if ((s32)packet.image != 0) {
         static const GXColor color = {0xFF, 0x88, 0x33, 0x88};
-        size = CLAMP(remap(-dist, 1.0504202f, -0.010504202f), 0.5f, 1.0f);
+        size = CLAMP(remap(-dist, 4.8f, 1.0f, 100.0f, 0.0f), 0.5f, 1.0f);
         size *= scale;
         packet.x = x;
         packet.y = y;

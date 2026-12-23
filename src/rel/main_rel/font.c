@@ -1,7 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-/* Compile settings (units.json): GC/2.5 with -fp_contract off. With contraction on, fn_1_492F0, fn_1_4A0D8,
- * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
- * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
+/* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -26,6 +24,10 @@
 
 #include "font_color.h"
 #include "version.h"
+
+/* Debug switches, named after the table in alloc.c. The release build tests none of them. */
+#define DIP_DISP (1 << 1)
+#define DIP_SWITCH(dip) 0
 
 #if VERSION == VERSION_PAL
 #define FONT_SLOT_COUNT 394
@@ -801,15 +803,9 @@ char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq
  * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */
 void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     /* the font data block also holds the texture table and the assert strings */
-    Vec3 *p2;
-    Vec3 *p3;
-    Vec3 *p1;
     u32 texId;
     u32 mode = sprite->flags;
-    Vec3 v3;
-    Vec3 v2;
-    Vec3 v1;
-    Vec3 v0;
+    Vec3 v[4];
     static const Vec3 initialV0 = {0.0f, 0.0f, 0.0f};
     static const Vec3 initialV1 = {0.0f, 0.0f, 0.0f};
     static const Vec3 initialV2 = {0.0f, 0.0f, 0.0f};
@@ -828,13 +824,10 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     f32 t1;
     f64 half;
 
-    v0 = initialV0;
-    v1 = initialV1;
-    v2 = initialV2;
-    v3 = initialV3;
-    p1 = &v1;
-    p2 = &v2;
-    p3 = &v3;
+    v[0] = initialV0;
+    v[1] = initialV1;
+    v[2] = initialV2;
+    v[3] = initialV3;
     fn_1_4E638(mode & 0x40000);
     id = sprite->id;
     z = -sprite->z;
@@ -851,42 +844,34 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     switch (sprite->flags & 3) {
     case 1:
     default:
-        v3.x = width;
-        v2.x = 0.0f;
-        v0.x = 0.0f;
-        v1.x = width;
+        v[0].x = v[2].x = 0.0f;
+        v[1].x = v[3].x = width;
         break;
     case 2:
         half = 0.5;
-        v0.x = v2.x = -width * half;
-        v1.x = v3.x = width * half;
+        v[0].x = v[2].x = -width * half;
+        v[1].x = v[3].x = width * half;
         break;
     case 3:
-        v3.x = 0.0f;
-        v2.x = -width;
-        v0.x = -width;
-        v1.x = 0.0f;
+        v[0].x = v[2].x = -width;
+        v[1].x = v[3].x = 0.0f;
         break;
     }
 
     switch ((sprite->flags >> 2) & 3) {
     case 1:
     default:
-        v3.y = height;
-        v1.y = 0.0f;
-        v0.y = 0.0f;
-        v2.y = height;
+        v[0].y = v[1].y = 0.0f;
+        v[2].y = v[3].y = height;
         break;
     case 2:
         half = 0.5;
-        v0.y = v1.y = -height * half;
-        v2.y = v3.y = height * half;
+        v[0].y = v[1].y = -height * half;
+        v[2].y = v[3].y = height * half;
         break;
     case 3:
-        v3.y = 0.0f;
-        v1.y = -height;
-        v0.y = -height;
-        v2.y = 0.0f;
+        v[0].y = v[1].y = -height;
+        v[2].y = v[3].y = 0.0f;
         break;
     }
 
@@ -900,11 +885,11 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     }
     mathutil_mtxA_rotate_z(-sprite->rot);
     lbl_8006E15C(sprite->scaleX, sprite->scaleY, 1.0f);
-    lbl_8006E1B0(&v0, &v0);
-    lbl_8006E1B0(p1, p1);
-    lbl_8006E1B0(p2, p2);
-    lbl_8006E1B0(p3, p3);
-    fn_1_492F0((void *)sprite, (void *)&v0);
+    lbl_8006E1B0(&v[0], &v[0]);
+    lbl_8006E1B0(&v[1], &v[1]);
+    lbl_8006E1B0(&v[2], &v[2]);
+    lbl_8006E1B0(&v[3], &v[3]);
+    fn_1_492F0((void *)sprite, (void *)v);
     fn_80073778(&lbl_1_bss_40C6C[texId], 0);
 
     if (sprite->flags & 0x10000000) {
@@ -933,20 +918,20 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     t1 = sprite->v1;
     if (sprite->flags & 0x4000000) {
         if (sprite->draw != NULL) {
-            sprite->draw(sprite, &v0);
+            sprite->draw(sprite, v);
         } else {
             OSPanic("font.c", FONT_LINE(740, 739, 815), "TEXSprPut_Sub : No registration of CALL_BACK.\n");
         }
     }
 
     GXBegin(0x80, 7, 4);
-    GXPosition3f32(v0.x, v0.y, z);
+    GXPosition3f32(v[0].x, v[0].y, z);
     GXTexCoord2f32(u0, t0);
-    GXPosition3f32(v1.x, v1.y, z);
+    GXPosition3f32(v[1].x, v[1].y, z);
     GXTexCoord2f32(u1, t0);
-    GXPosition3f32(v3.x, v3.y, z);
+    GXPosition3f32(v[3].x, v[3].y, z);
     GXTexCoord2f32(u1, t1);
-    GXPosition3f32(v2.x, v2.y, z);
+    GXPosition3f32(v[2].x, v[2].y, z);
     GXTexCoord2f32(u0, t1);
 
     if (sprite->flags & 0x4000000) {
@@ -2122,17 +2107,11 @@ void fn_1_4A0D8(const char *s) {
 #endif
 
         if ((s32)pkt.image < 0) {
-            /* WARNING: compiler-diff device, not original code (owner-approved 2026-11-09, narrowed 2026-12-14).
-             * No glyph drawn: x and y keep the previous glyph's position, which the ruby anchor reads on the next
-             * pass. Retail keeps an empty arm here (bge +8; b); with the arm really empty MWCC emits one branch
-             * (blt) and the function is 87 lines off, and the only difference is that missing `b`. A copy that
-             * coalesces away keeps it: `x = x;` (the earlier form carried the anchor through two extra locals, lastX and lastY, which
-             * are gone). What the original had in this arm is not known.
-             * Measured with the arm empty (all 87 lines off, GFZE01): swapped arms (`if (image >= 0) {..} else {}`), a nested
-             * empty `if` or an `else if` in the else, `!(image < 0)`, a shared inline predicate used as the test, a predicate
-             * call with unused result in the arm, and a jump over the body. `else if (image >= 0)` after the empty arm gives
-             * `blt; blt` (8 lines), not `bge +8; b`. Only a statement that survives the IR and emits nothing keeps the pair. */
-            x = x;
+            /* No glyph drawn: x and y keep the previous glyph's position for the ruby anchor. Retail shows only that
+             * something was compiled out here; this message and its switch are inferred. */
+            if (p != NULL && *p != 0 && DIP_SWITCH(DIP_DISP)) {
+                OSReport("font: no image for %x\n", c);
+            }
         } else {
             if (pkt.flags & 0x400000) {
                 pkt.image &= 0xFFFF;

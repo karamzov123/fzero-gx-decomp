@@ -9,7 +9,7 @@ from collections import defaultdict
 from consolidate import objsig
 
 from . import poolfix
-from .project import ROOT, VERSIONS, load_json_retry, unit_matches
+from .project import ROOT, VERSIONS, default_compiler, load_json_retry, unit_matches
 
 
 def link_signature(path: Path, preserve=()) -> tuple:
@@ -84,7 +84,7 @@ class RegionalVerifier:
                         or not (build / 'ok').is_file()):
                     self.errors[key] = f'{version}: build {u["source"]} with gate.sh before reconciliation'
                     continue
-                mw = u.get('mw_version') or ('GC/1.2.5n' if u['module'] == 'main' else 'GC/1.3.2')
+                mw = u.get('mw_version') or default_compiler(u['module'])
                 pool = u.get('pool_for', {}).get(version, u.get('pool', {})) or {}
                 self.profiles[key] = (base, mw, flags, pool, set(u.get('own') or []), set(u.get('export') or []))
 

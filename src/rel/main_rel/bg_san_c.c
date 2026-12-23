@@ -585,13 +585,6 @@ static inline void DB9B0_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
 
 #include "dolphin/GXVert.h"
 
-static inline void DB9B0_position_yzx(f32 y, f32 z, f32 x) {
-    GXPosition3f32(x, y, z);
-}
-static inline void DB9B0_position(f64 x, f32 y, f32 z) {
-    GXPosition3f32((f32)x, y, z);
-}
-
 typedef struct DB9B0Obj {
     Sig_fn_1_DB9B0_DB53CObj *obj;   /* 0x00 */
     u8 pad_04[0x0C];
@@ -644,12 +637,10 @@ void fn_1_DB9B0(void *arg0) {
                 }
                 alpha *= self->alpha;
                 {
-                f32 positionX = v25->pos.x;
-                f32 offsetX = loc_5C.x;
-                DB9B0_position_yzx(v25->pos.y + loc_5C.y, v25->pos.z + loc_5C.z, positionX + offsetX);
+                GXPosition3f32(v25->pos.x + loc_5C.x, v25->pos.y + loc_5C.y, v25->pos.z + loc_5C.z);
                 GXColor4u8(255, 255, 255, alpha);
                 GXTexCoord2f32(0.0f, v25->t);
-                DB9B0_position_yzx(v25->pos.y - loc_5C.y, v25->pos.z - loc_5C.z, v25->pos.x - offsetX);
+                GXPosition3f32(v25->pos.x - loc_5C.x, v25->pos.y - loc_5C.y, v25->pos.z - loc_5C.z);
                 GXColor4u8(255, 255, 255, alpha);
                 GXTexCoord2f32(1.0f, v25->t);
                 }
@@ -682,13 +673,10 @@ void fn_1_DB9B0(void *arg0) {
                     v63 = ((u8)v63 * ((self->count - 128) / 120.0f));
                 }
                 {
-                    f32 baseX = v52->pos.x;
-                    f32 offsetX = loc_14.x;
-                    f32 positionX = baseX + offsetX;
-                    DB9B0_position(positionX, v52->pos.y + loc_14.y, v52->pos.z + loc_14.z);
+                    GXPosition3f32(v52->pos.x + loc_14.x, v52->pos.y + loc_14.y, v52->pos.z + loc_14.z);
                     GXColor4u8(255, 255, 255, v63);
                     GXTexCoord2f32(0.0f, v52->t);
-                    DB9B0_position(v52->pos.x - offsetX, v52->pos.y - loc_14.y, v52->pos.z - loc_14.z);
+                    GXPosition3f32(v52->pos.x - loc_14.x, v52->pos.y - loc_14.y, v52->pos.z - loc_14.z);
                     GXColor4u8(255, 255, 255, v63);
                     GXTexCoord2f32(1.0f, v52->t);
                 }

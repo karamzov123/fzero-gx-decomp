@@ -608,13 +608,17 @@ return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
 #define CLAMPV90(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMPV90(v * k, lo, hi); }
+/* Courses 0x21 and 0x57 use the special side offsets. */
+static inline s32 special_course90(void) {
+s16 c = fn_1_7B054();
+return c == 0x21 || c == 0x57;
+}
 static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMPV90(v, lo, 0.05); }
 /* eased approach rate: shrinks as `cur` nears 3.0, clamped to [0.08, hi] */
 #define RATE90(cur) (0.2 - 0.04 * (f32)(3.0f - (cur)))
 #define CLAMP90(cur, hi) ((RATE90(cur) < 0.08) ? 0.08 : (RATE90(cur) > (hi)) ? (hi) : RATE90(cur))
 /* speed-dependent fov blend rate, clamped to [0.01, 0.05] */
 #define FOVRATE90(speed) (0.05 - 4e-5f * (speed))
-static inline void fn_1_90E0_call_lbl_8006E0B4(f32 a0, f32 a1, f32 a2) { lbl_8006E0B4(a0, a1, a2); }
 /* The four vec_set_xyz calls in the NaN reset block at the end: F-Zero AX (disc GFZJ8P Rev C, main.dol, 80069720) has all its values in
  * registers before the first store of each vector, as the setter does; where it stores members one by one, earlier in
  * the function, each store follows its own load. With plain stores 30 rows differ here, all register numbers of the
@@ -812,15 +816,7 @@ if (arg0->unk_78 < 5) arg0->unk_78++;
 } else arg0->unk_78 = 0;
 if (arg0->unk_78 > 1) active = 1;
 if (active) {
-s32 special;
-if (v3) goto special_camera90; /* Keep the verified branch to special_camera90. */
-{
-s16 c = fn_1_7B054();
-special = 0;
-if (c == 0x21 || c == 0x57) special = 1;
-}
-if (special) {
-special_camera90:
+if (v3 || special_course90()) {
 switch (arg0->unk_A4) {
 case 4:
 side = 0.5f;
@@ -969,7 +965,7 @@ loc_68 = v;
 }
 fn_80008C20(&loc_D4, &loc_C8, &t4->unk_50);
 if (!(t4->unk_7C & 0x1000000))
-fn_1_90E0_call_lbl_8006E0B4(-t4->unk_108, 0.0f , 0.0f );
+lbl_8006E0B4(-t4->unk_108, 0.0f , 0.0f );
 lbl_8006E1B0(&loc_68, &loc_BC);
 lbl_8006DC6C(&loc_134);
 mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
@@ -1174,22 +1170,20 @@ void camera_update_mode_state(void *arg0) {
             camera_set_entry_field_0xa8(temp_r3, 5);
             return;
         }
-        if (!(fn_1_864E8(obj->unk_02) & 0x80)) {
-            goto block_7; /* Preserves the retail branch. */
-        }
-    } else {
-block_7:
-        if (150.0 == fn_1_8664C(obj->unk_02)) {
-            camera_set_entry_field_0xa8(temp_r3, 3);
+        if (fn_1_864E8(obj->unk_02) & 0x80) {
             return;
         }
-        if (fn_1_8664C(obj->unk_02) == 0x14) {
-            camera_set_entry_field_0xa8(temp_r3, 0);
-            return;
-        }
-        if ((s8) temp_r31 >= 0) {
-            camera_set_entry_field_0xa8(temp_r3, temp_r28);
-        }
+    }
+    if (150.0 == fn_1_8664C(obj->unk_02)) {
+        camera_set_entry_field_0xa8(temp_r3, 3);
+        return;
+    }
+    if (fn_1_8664C(obj->unk_02) == 0x14) {
+        camera_set_entry_field_0xa8(temp_r3, 0);
+        return;
+    }
+    if ((s8) temp_r31 >= 0) {
+        camera_set_entry_field_0xa8(temp_r3, temp_r28);
     }
 }
 
@@ -1520,15 +1514,11 @@ void camera_update_spring_offset(LiveCamera_fn_1_B4D4 *camera) {
                 camera->offset.values[i] =
                     (*((camera->offset.values) + i)) + (*((camera->velocity.values) + i));
             }
-            {
-    u32 fzgx_loop_i_7616;
-for (fzgx_loop_i_7616 = 0; fzgx_loop_i_7616 < 3; fzgx_loop_i_7616++) {
-                product_2 = scale2 * (*((camera->offset2.values) + fzgx_loop_i_7616));
-                camera->velocity2.values[fzgx_loop_i_7616] =
-                    ((*((camera->velocity2.values) + fzgx_loop_i_7616)) - product_2);
+            for (i = 0; i < 3; i++) {
+                product_2 = scale2 * (*((camera->offset2.values) + i));
+                camera->velocity2.values[i] =
+                    ((*((camera->velocity2.values) + i)) - product_2);
             }
-    i = fzgx_loop_i_7616;
-}
             for (i = 0; i < 3; i++) {
                 camera->velocity2.values[i] =
                     ((*((camera->velocity2.values) + i)) * damping);

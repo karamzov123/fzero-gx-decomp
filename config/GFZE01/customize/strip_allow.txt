@@ -9,11 +9,10 @@ customize_change_scene         # customize.c, inlined into the scene functions
 customize_set_confirm          # customize.c, inlined into fn_3_48E0 and the dialog functions
 customize_load_parts           # customize.c, inlined into fn_3_6E14 and fn_3_7CF8
 customize_clear_paint          # customize.c, inlined into fn_3_990C and fn_3_BA74
-# Layout stubs of customize.c (marked compiler-diff devices): their code is stripped, their literals and
+# Layout stubs of customize.c (lost-code stand-ins, docs/LOST_CODE.md): their code is stripped, their literals and
 # first accesses fix the retail .rodata and .bss order.
 customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
 customize_layout_rodata_face   # customize.c, face/message literal order
-toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740
 # toolkit_b.c: static helpers inlined at every call; their out-of-line bodies are stripped.
 fn_3_2AAF4_frame               # toolkit_b.c, inlined into CD_ShopTopDisp
 toolkit_b_turn_light           # toolkit_b.c, inlined into fn_3_1EC2C and seven other scene setups

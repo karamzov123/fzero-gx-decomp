@@ -1621,7 +1621,7 @@ extern s32 fn_1_467F4(void);
 extern void fn_1_469BC(void);
 extern void fn_1_46A60(void);
 extern u32 fn_1_46A8C(u32);
-extern u32 fn_1_46B44(void *, void *);
+extern u32 fn_1_46B44(void *, volatile void *); /* fzgx-allow: S2 the handle slots, see lbl_1_bss_8B5F4 */
 extern u32 fn_1_46C60(void);
 extern void fn_1_46EA8(u32);
 extern void fn_1_46EE8(void);
@@ -1876,7 +1876,8 @@ extern u8 lbl_1_bss_6F317;
 extern u8 lbl_1_bss_6F31A;
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
-extern u32 lbl_1_bss_8B5F4[8];
+/* volatile: the handles are written by callbacks queued through fn_1_46B44 and run by fn_1_451E4. */
+extern volatile u32 lbl_1_bss_8B5F4[8]; /* fzgx-allow: S2 written by callbacks */
 extern u8 lbl_1_bss_8E51D;
 #include "game/mode.h"
 
@@ -1905,7 +1906,6 @@ extern u32 lbl_801A63C0;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
    to -1, OSSetCurrentHeap = OSSetCurrentHeap). The SDK declares its __OSCurrHeap with the same qualifier. Every real use is
    the load `lis; addi; lwz 0(rX)`. */
-/* fzgx-allow: S2 the SDK's OSAlloc.c declares the current heap handle volatile */
 /* REVIEW NOTE: retail loads the current heap handle at 21 places in this file, each after a loading step, and never uses
    the value. The handle is volatile, so each load stands for a real expression in the source: most likely a heap report
    that the release build compiled out. The reads are retail's; only this function and its name are inferred. */
@@ -2420,17 +2420,8 @@ u8 lbl_1_bss_38218[0x238];
 
 /* fzgx:begin dummy_count_up */
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-/* LOST CODE (docs/LOST_CODE.md): a debug print function is gone. Only its four strings and its place at the top of
- * the file are left.
- * STRIPPED-FUNCTION STAND-IN, not original code (NEW, not on main, owner accepted 2026-11-23).
- * A function that no retail code calls. It holds four debug strings and it must be the first function of the file.
- * Retail evidence: (1) .data 0x5F0C..0x5F5B holds these four strings before the first string of fn_1_2C97C, and no
- * retail code reads them. (2) MWCC numbers the pool base registers of a function by the order in which the file first
- * used each pool with base addressing (three or more objects of the section in one function). Retail's order is
- * .data, .bss, .rodata, so a function before replay_exit_gap used the .data pool. Without it fn_1_2D524 is 16 words off
- * and every function with two pool bases has them in the wrong registers.
- * The retail linker removed that function, so its body is not known. An `if (0)` print, an empty inline stub with
- * fixed arguments and a bare string statement emit no string. Only a real call keeps the strings. */
+/* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. A debug print that no code calls. It
+ * keeps four strings in .data and the .data pool first in the file. */
 static void game_debug_scenario(s32 cup) {
     OSReport("Clear Scenario8\n");
     OSReport("Not get Scenario9 yet\n");
@@ -2717,14 +2708,6 @@ static inline void fn_1_2CBAC_unlock(void) {
 #endif
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main): opt_dead_assignments off keeps the two
-   dead stores marked below until allocation (174 words without it). Measured: without the pragma and both dead
-   stores only two real differences remain (the order and registers of the loop set-up, and retail's second compare of
-   found); an empty `if (found)` or one with a second operand (`found && rank == 0`, a nested test) is removed by the
-   optimizer and does not restore the compare; looping with `i` instead of `count`, a pointer walk over the row and a
-   flat index do not change the set-up. */
-#pragma opt_dead_assignments off
-
 void fn_1_2CBAC(void) {
     TicketMessage *p;
     s32 i;
@@ -2756,30 +2739,26 @@ void fn_1_2CBAC(void) {
     }
     row = lbl_1_rodata_DCDC[cup];
     p = &lbl_1_bss_5138;
-    for (count = n; count > 0; count--) {
-        id = row[diff][count - 1];
-        /* WARNING: compiler-diff device, not original code: dead store. i is overwritten before any read. It keeps an unused n * 2
-         * alive until register allocation (opt_dead_assignments off), whose deletion of it
-         * makes MWCC reschedule the loop setup into retail's order (n * 2 before diff * 4). */
-        i = (s16)((u32)n * 2);
-        if (id == 0xFFFE) {
-            found = fn_1_2CBAC_pick(p);
-            if (found) {
-                break;
-            }
-        } else if (id != 0xFFFF) {
-            if (!fn_1_F7EDC(id)) {
-                u8 k = p->car_count++;
-                found = 1;
-                lbl_1_bss_5138.cars[k] = id;
-                break;
+    for (i = 0; i < 1; i++) {
+        for (count = n; count > 0; count--) {
+            id = row[diff + i][count - 1];
+            if (id == 0xFFFE) {
+                found = fn_1_2CBAC_pick(p);
+                if (found) {
+                    break;
+                }
+            } else if (id != 0xFFFF) {
+                if (!fn_1_F7EDC(id)) {
+                    u8 k = p->car_count++;
+                    found = 1;
+                    lbl_1_bss_5138.cars[k] = id;
+                    break;
+                }
             }
         }
-    }
-    /* WARNING: compiler-diff device, not original code: dead store. i = 0 is never read; it survives until register allocation and
-     * its deletion there leaves retail's second compare of found in place. */
-    if (found) {
-        i = 0;
+        if (found) {
+            break;
+        }
     }
     if (!found) {
         fn_1_2CBAC_bonus(p, rank, cup, diff);
@@ -2810,8 +2789,6 @@ void fn_1_2CBAC(void) {
         }
     }
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2CBAC */
 
 /* fzgx:begin disp_fail_record */
@@ -3126,27 +3103,37 @@ void disp_ticket_message(TicketMessage *box) {
 /* fzgx:end disp_ticket_message */
 
 /* fzgx:begin ticket_control */
-static inline void fn_1_2DB50_transition(TicketMessage *obj, s32 zero, u8 *threshold) {
-    s32 condition;
-    *threshold = obj->part_count + obj->car_count + obj->arcade_count + 4;
-    obj->timer = zero;
-    obj->page++;
-    if (obj->page == 1) {
-        if (obj->staff_ghost == 0xff) {
-            condition = zero;
-        } else if (ghost_test_record_flag0(lbl_1_bss_3C30.unk_6) != 0) {
-            condition = 0;
-        } else {
-            condition = 1;
-        }
-        if (condition == 0) {
-            obj->page = 2;
-        }
+static inline s32 ticket_has_new_ghost(TicketMessage *obj) {
+    if (obj->staff_ghost == 0xff) {
+        return 0;
     }
+    if (ghost_test_record_flag0(lbl_1_bss_3C30.unk_6) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline s32 ticket_has_new_chapter(TicketMessage *obj) {
+    if (obj->chapter == 0xff) {
+        return 0;
+    }
+    if (fn_1_F9D44(obj->chapter & 0xf) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline s32 ticket_has_new_music(TicketMessage *obj) {
+    if (obj->music == 0xff) {
+        return 0;
+    }
+    if (fn_1_F8C50(obj->music) != 0) {
+        return 0;
+    }
+    return 1;
 }
 
 void ticket_control(TicketMessage *obj) {
-    s32 condition;
     u8 threshold;
     f32 v;
     f32 t;
@@ -3157,30 +3144,17 @@ void ticket_control(TicketMessage *obj) {
     if (++obj->timer > 0x78) {
         t = (obj->timer - 0x78);
         if (t > 15.0f) {
-            fn_1_2DB50_transition(obj, 0, &threshold);
-            if (obj->page == 2) {
-                if (obj->chapter == 0xff) {
-                    condition = 0;
-                } else if (fn_1_F9D44(obj->chapter & 0xf) != 0) {
-                    condition = 0;
-                } else {
-                    condition = 1;
-                }
-                if (condition == 0) {
-                    obj->page = 3;
-                }
+            threshold = obj->part_count + obj->car_count + obj->arcade_count + 4;
+            obj->timer = 0;
+            obj->page++;
+            if (obj->page == 1 && !ticket_has_new_ghost(obj)) {
+                obj->page = 2;
             }
-            if (obj->page == 3) {
-                if (obj->music == 0xff) {
-                    condition = 0;
-                } else if (fn_1_F8C50(obj->music) != 0) {
-                    condition = 0;
-                } else {
-                    condition = 1;
-                }
-                if (condition == 0) {
-                    obj->page = 4;
-                }
+            if (obj->page == 2 && !ticket_has_new_chapter(obj)) {
+                obj->page = 3;
+            }
+            if (obj->page == 3 && !ticket_has_new_music(obj)) {
+                obj->page = 4;
             }
             if (obj->page >= threshold) {
                 game_message_box_reset();
@@ -4233,12 +4207,6 @@ void fn_1_2FAA0(void) {
 /* fzgx:end fn_1_2FAA0 */
 
 /* fzgx:begin car_status_check */
-#if VERSION != VERSION_JPN
-static inline void fn_1_2FDBC_set(RaceState *f) {
-    f->unk_5 = 6;
-}
-#endif
-
 void car_status_check(struct fn_1_2FDBC_arg *arg0) {
     s32 sum;
     s32 flag;
@@ -4308,7 +4276,7 @@ void car_status_check(struct fn_1_2FDBC_arg *arg0) {
 #if VERSION != VERSION_JPN
     /* the Japanese executable makes the same checks and does nothing with the result */
     if (flag != 0) {
-        fn_1_2FDBC_set(&lbl_1_bss_3C30);
+        lbl_1_bss_3C30.unk_5 = 6;
     }
 #endif
 }
@@ -4334,14 +4302,6 @@ static inline void *fn_1_30054_name(u8 id)
     return lbl_1_data_2A8D8[lbl_1_data_2B0D4[id]];
 }
 
-/* The work block arrives as a void pointer. With a typed `&lbl_1_bss_8B5F4` argument, MWCC keeps the address in r27
-   across the call; retail builds it again. */
-static inline void fn_1_30054_prepare(void *arg)
-{
-    u32 *work = arg;
-    fn_1_46A8C(work[1]);
-}
-
 void fn_1_30054(void)
 {
     s16 a;
@@ -4365,7 +4325,7 @@ void fn_1_30054(void)
     lbl_1_bss_25CC4 = fn_1_3F8C("BackGroundDisp", BackGroundDisp, NULL, 0xa);
 
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        fn_1_30054_prepare(lbl_1_bss_8B5F4);
+        fn_1_46A8C(lbl_1_bss_8B5F4[1]);
         lbl_1_bss_8B5F4[4] = lbl_1_bss_8B5F4[1];
         fn_1_3F75C();
         if (lbl_1_bss_25CC8 != 0 && lbl_1_data_5B7C != 2) {
@@ -7193,6 +7153,11 @@ void fn_1_37E98(void) {
 /* fzgx:end fn_1_37E98 */
 
 /* fzgx:begin fn_1_382C4 */
+static inline s8 game_one_player(void)
+{
+    return lbl_1_bss_3C30.unk_8 == 1;
+}
+
 /* fn_1_382C4: block-private types (p0b) */
 /* Racer: see struct Racer */
 
@@ -7237,7 +7202,7 @@ void fn_1_382C4(void) {
     fn_1_3F75C();
     saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_47F74(0x9A);
-    if (lbl_1_bss_3C30.unk_8 == 1) {
+    if (game_one_player()) {
         fn_1_47F74(0x9B);
     } else {
         fn_1_47F74(0x9D);
@@ -7290,7 +7255,7 @@ void fn_1_385A4(void)
     game_b_free_extra(1);
     fn_1_48140(0xa1);
     fn_1_48140(fn_1_402A4(lbl_1_bss_3C30.unk_6));
-    if (lbl_1_bss_3C30.unk_8 == 1) {
+    if (game_one_player()) {
         fn_1_48140(0x9b);
     } else {
         fn_1_48140(0x9d);
@@ -7724,8 +7689,6 @@ void fn_1_39420(void)
 /* fzgx:begin fn_1_395CC */
 /* fn_1_395CC: block-private types (p0b) */
 /* GamePlayer: see GamePlayer */
-
-/* fzgx-allow: S2 retail reads this word before fn_1_435C and discards it */
 
 void fn_1_395CC(void)
 {
@@ -9361,11 +9324,6 @@ void fn_1_3F4FC(void) {
 /* fzgx:end fn_1_3F4FC */
 
 /* fzgx:begin fn_1_3F5F8 */
-static inline s8 game_one_player(void)
-{
-    return lbl_1_bss_3C30.unk_8 == 1;
-}
-
 static inline s32 game_car_lod_base(void)
 {
     s32 lod = 4;
@@ -9687,8 +9645,6 @@ void fn_1_3FCD4(u32 mask) {
 u32 fn_1_3FCF8(void) {
     u32 v0;
     RaceState *p;
-    u32 v1;
-    u32 t0;
     lbl_1_bss_3C30.unk_1480[0] = 0;
     lbl_1_bss_3C30.unk_1478[0] = 0;
     lbl_1_bss_3C30.unk_1480[1] = 0;
@@ -9719,58 +9675,26 @@ u32 fn_1_3FCF8(void) {
         p->unk_D4[5].unk_4 = 0;
         p = (RaceState *)((u8 *)p + 6 * sizeof(GamePlayer));
     }
-    v1 = 0x80000000;
-    t0 = fn_800075AC(v1, 8192, 1);
-    v1 = t0;
-    return v1;
+    return fn_800075AC(0x80000000, 8192, 1);
 }
 /* fzgx:end fn_1_3FCF8 */
 
 /* fzgx:begin fn_1_3FDA8 */
 void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1) {
-    s32 condition;
     uintptr_t value;
 
     if (lbl_1_bss_5138.tickets != 0) {
         lbl_1_bss_5138.page = 0;
+    } else if (ticket_has_new_ghost(&lbl_1_bss_5138)) {
+        lbl_1_bss_5138.page = 1;
+    } else if (ticket_has_new_chapter(&lbl_1_bss_5138)) {
+        lbl_1_bss_5138.page = 2;
+    } else if (ticket_has_new_music(&lbl_1_bss_5138)) {
+        lbl_1_bss_5138.page = 3;
+    } else if (lbl_1_bss_5138.car_count + lbl_1_bss_5138.part_count + lbl_1_bss_5138.arcade_count == 0) {
+        return;
     } else {
-        if (lbl_1_bss_5138.staff_ghost == 0xff) {
-            condition = 0;
-        } else if (ghost_test_record_flag0(lbl_1_bss_3C30.unk_6) != 0) {
-            condition = 0;
-        } else {
-            condition = 1;
-        }
-        if (condition != 0) {
-            lbl_1_bss_5138.page = 1;
-        } else {
-            if (lbl_1_bss_5138.chapter == 0xff) {
-                condition = 0;
-            } else if (fn_1_F9D44(lbl_1_bss_5138.chapter & 0xf) != 0) {
-                condition = 0;
-            } else {
-                condition = 1;
-            }
-            if (condition != 0) {
-                lbl_1_bss_5138.page = 2;
-            } else {
-                if (lbl_1_bss_5138.music == 0xff) {
-                    condition = 0;
-                } else if (fn_1_F8C50(lbl_1_bss_5138.music) != 0) {
-                    condition = 0;
-                } else {
-                    condition = 1;
-                }
-                if (condition != 0) {
-                    lbl_1_bss_5138.page = 3;
-                } else if (lbl_1_bss_5138.car_count + lbl_1_bss_5138.part_count + lbl_1_bss_5138.arcade_count != 0) {
-                    lbl_1_bss_5138.page = 4;
-                } else {
-                    // Skip setup when no state transition is selected.
-                    goto done;
-                }
-            }
-        }
+        lbl_1_bss_5138.page = 4;
     }
 
     value = fn_1_435C(arg0);
@@ -9780,69 +9704,12 @@ void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1) {
     fn_1_435C(value);
     lbl_1_bss_5138.active = 1;
     fn_1_2D524(&lbl_1_bss_5138);
-
-done:
-    return;
 }
 /* fzgx:end fn_1_3FDA8 */
 
 /* fzgx:begin fn_1_3FF90 */
 void fn_1_3FF90(void) {
-    uintptr_t bss_25b88;
-    uintptr_t bss_25ca4;
-    int flag;
-
-    bss_25ca4 = lbl_1_bss_25CA4;
-    bss_25b88 = lbl_1_bss_25B88;
-    if (lbl_1_bss_5138.tickets != 0) {
-        lbl_1_bss_5138.page = 0;
-    } else {
-        if (lbl_1_bss_5138.staff_ghost == 0xff) {
-            flag = 0;
-        } else if (ghost_test_record_flag0(lbl_1_bss_3C30.unk_6) != 0) {
-            flag = 0;
-        } else {
-            flag = 1;
-        }
-        if (flag != 0) {
-            lbl_1_bss_5138.page = 1;
-        } else {
-            if (lbl_1_bss_5138.chapter == 0xff) {
-                flag = 0;
-            } else if (fn_1_F9D44(lbl_1_bss_5138.chapter & 0xf) != 0) {
-                flag = 0;
-            } else {
-                flag = 1;
-            }
-            if (flag != 0) {
-                lbl_1_bss_5138.page = 2;
-            } else {
-                if (lbl_1_bss_5138.music == 0xff) {
-                    flag = 0;
-                } else if (fn_1_F8C50(lbl_1_bss_5138.music)) {
-                    flag = 0;
-                } else {
-                    flag = 1;
-                }
-                if (flag != 0) {
-                    lbl_1_bss_5138.page = 3;
-                } else if ((lbl_1_bss_5138.car_count + lbl_1_bss_5138.part_count +
-                            lbl_1_bss_5138.arcade_count) == 0) {
-                    return;
-                } else {
-                    lbl_1_bss_5138.page = 4;
-                }
-            }
-        }
-    }
-
-    bss_25b88 = fn_1_435C(bss_25b88);
-    fn_1_3F8C("ticket_control", ticket_control, &lbl_1_bss_5138, 30);
-    fn_1_435C(bss_25ca4);
-    fn_1_3F8C("disp_ticket_message", disp_ticket_message, &lbl_1_bss_5138, 30);
-    bss_25b88 = fn_1_435C(bss_25b88);
-    lbl_1_bss_5138.active = 1;
-    fn_1_2D524(&lbl_1_bss_5138);
+    fn_1_3FDA8(lbl_1_bss_25B88, lbl_1_bss_25CA4);
 }
 /* fzgx:end fn_1_3FF90 */
 

@@ -9,21 +9,24 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 
-volatile u32 lbl_1_data_5180 = 0x10000;  /* fzgx-allow: S2 retail reloads it at every use, with no call or store between the loads */
-volatile u32 lbl_1_data_5184 = 0x8000;  /* fzgx-allow: S2 retail reloads it at every use, with no call or store between the loads */
+volatile u32 lbl_1_data_5180 = 0x10000;  /* fzgx-allow: S2 retail keeps the load order */
+volatile u32 lbl_1_data_5184 = 0x8000;  /* fzgx-allow: S2 retail keeps the load order */
 char lbl_1_data_5188[] = "som.c";
 
-extern u32 lbl_1_bss_3BBC;
 
 
 typedef void (*SomCallback)(u32);
+
+/* The decoder's argument block and thread (OSThread and a 0x2000-byte stack). The stream state is separate objects,
+ * defined here to give retail's .bss addressing. */
+u8 lbl_1_bss_1800[0x10] __attribute__((aligned(32)));
+u8 lbl_1_bss_1810[8984] __attribute__((aligned(16)));
 
 /* A file request of the stream decoder: a file name, where to decode to, and a callback that gets the size. */
 typedef struct SomSource {
     char name[0x80];
     u8 *dst;
     SomCallback callback;
-    u8 pad_88[0x4];
 } SomSource;
 
 // REVIEW NOTE: inferred. The request object is volatile because retail keeps the three stores of som_decode_image_async in source
@@ -34,15 +37,18 @@ typedef struct SomSource {
 // toggle, ready flag) is volatile in retail too. A pointer to volatile inside som_decode_image_async gives the same bytes; they
 // cannot tell which of the two the original had. som_decode_lzss_stream reads through a plain pointer (a volatile one is 2 rows
 // off).
-extern volatile SomSource lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE above */
+volatile SomSource lbl_1_bss_3B30; /* fzgx-allow: S2 see the REVIEW NOTE above */
 
 extern u8 som_read_byte_async(void *file, void **buffers);
-extern u8 lbl_1_bss_1800[];
-/* The stream reader's byte index and file position (som_read_byte_sync) are volatile like the rest of this file's streaming
- * state: retail reloads the index after each access, with no store in between. */
-extern volatile u32 lbl_1_bss_3B28; /* fzgx-allow: S2 retail reloads it at every access */
-extern volatile u32 lbl_1_bss_3B2C; /* fzgx-allow: S2 retail reloads it at every access */
-extern u8 lbl_1_bss_1810[8984];
+/* The stream reader's byte index. volatile: retail stores and reloads it with no call in between. */
+volatile u32 lbl_1_bss_3B28; /* fzgx-allow: S2 retail reloads it after its own store */
+/* The stream reader's file position. */
+volatile u32 lbl_1_bss_3B2C; /* fzgx-allow: S2 retail keeps the load order */
+/* The stream reader's buffer toggle. volatile: retail stores and reloads it with no call in between. */
+volatile u8 lbl_1_bss_3BB8; /* fzgx-allow: S2 retail reloads it after its own store */
+/* The streaming reader's DMA-ready flag: cleared before each read, set by the completion callback som_dma_callback and
+ * polled in som_read_byte_async's wait loop (plain: 64 rows in som_read_byte_async). */
+volatile s32 lbl_1_bss_3BBC; /* fzgx-allow: S2 set by the DMA completion callback */
 extern void fn_8000659C(void);
 extern u32 OSIsThreadTerminated(u8 *);
 
@@ -81,6 +87,10 @@ u32 som_decode_mem(void *src, void *dst) {
     args->callback = NULL;
     return SOM_SIZE(som_decode_lzss_mem(args));
 }
+
+/* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. It keeps the thread object's place in
+ * .bss; the lost function probably started the decoder thread. */
+static void som_probe_1810(void) { lbl_1_bss_1810[0] = 0; }
 
 SomResult som_decode_lzss_mem(SomLzssArgs *args) {
     u8 c;
@@ -274,29 +284,11 @@ u32 som_is_thread_running(void) {
 
 enum { SOM_READ_FAILED = -1, SOM_READ_PENDING = 0, SOM_READ_READY = 1 };
 
-typedef struct {
-    u8 _0[0x2328];
-    volatile u32 w2328;   // 0x2328  read cursor (active buffer)
-    u32 w232c;   // 0x232c  write offset
-    u8 _pad1[0x23b8 - 0x232c - 4];
-    volatile u8 b23b8;    // 0x23b8  buffer toggle
-    u8 _pad2[3];
-    volatile s32 read_status;   // 0x23bc
-} SomRing;
-
-/* Only the retail linker places the cursor and DMA flag at these offsets. */
-#ifdef __MWERKS__
-#define SOM_RING ((SomRing *)lbl_1_bss_1800)
-#else
-static SomRing som_ring;
-#define SOM_RING (&som_ring)
-#endif
-
 extern void pad_update_connections(void);
 extern void reset_exec(void);
 
-static inline void som_wait_for_read(SomRing *s) {
-    while (s->read_status == SOM_READ_PENDING) {
+static inline void som_wait_for_read(void) {
+    while (lbl_1_bss_3BBC == SOM_READ_PENDING) {
         fn_8000659C();
         pad_update_connections();
         reset_exec();
@@ -307,7 +299,7 @@ static inline void som_wait_for_read(SomRing *s) {
 static inline void som_close_stream(void *file, void **buffers) {
 #ifndef __MWERKS__
     /* A resident file close does not drain the next buffer's prefetch. */
-    som_wait_for_read(SOM_RING);
+    som_wait_for_read();
 #endif
     fn_1_45850(file);
     fn_1_46B4(__OSCurrHeap, buffers[1], lbl_1_data_5188, 0x277);
@@ -334,20 +326,19 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *image) {
     long i;
     u8 c;
 
-    SomRing *som_state = SOM_RING;
 
     dst = source->dst;
     callback = source->callback;
-    som_state->w2328 = 0;
-    som_state->w232c = 0;
-    som_state->b23b8 = 0;
+    lbl_1_bss_3B28 = 0;
+    lbl_1_bss_3B2C = 0;
+    lbl_1_bss_3BB8 = 0;
     if (image != 0) {
         fn_80008BA8(file, image, 0x5c);
     } else if (fn_1_45730(source, file) == 0) {
         return 0;
     }
 #ifndef __MWERKS__
-    som_state->read_status = SOM_READ_READY;
+    lbl_1_bss_3BBC = SOM_READ_READY;
     if (fn_1_45B2C(file) < 8) {
         fn_1_45850(file);
         return 0;
@@ -402,7 +393,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *image) {
     flags = 0;
     for (;;) {
 #ifndef __MWERKS__
-        if (som_state->read_status == SOM_READ_FAILED) {
+        if (lbl_1_bss_3BBC == SOM_READ_FAILED) {
             break;
         }
 #endif
@@ -448,7 +439,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *image) {
 
     som_close_stream(file, buffers);
 #ifndef __MWERKS__
-    if (som_state->read_status == SOM_READ_FAILED) {
+    if (lbl_1_bss_3BBC == SOM_READ_FAILED) {
         return 0;
     }
 #endif
@@ -485,77 +476,66 @@ u8 som_read_byte_sync(void *arg0, u8 *arg1) {
 extern uintptr_t fn_1_45964(void *a, void *buf, s32 n, u32 off, void (*cb)(u32));
 extern void som_dma_callback(u32 request);
 
-static inline void som_start_read(SomRing *s, void *file, void **buffers, int n) {
+static inline void som_start_read(void *file, void **buffers, int n) {
     uintptr_t queued;
-    DCInvalidateRange(buffers[s->b23b8], lbl_1_data_5184);
-    s->read_status = SOM_READ_PENDING;
-    queued = fn_1_45964(file, buffers[s->b23b8], n, s->w232c, som_dma_callback);
+    DCInvalidateRange(buffers[lbl_1_bss_3BB8], lbl_1_data_5184);
+    lbl_1_bss_3BBC = SOM_READ_PENDING;
+    queued = fn_1_45964(file, buffers[lbl_1_bss_3BB8], n, lbl_1_bss_3B2C, som_dma_callback);
 #ifndef __MWERKS__
     /* A refused request has no callback. A successful one may already have completed. */
     if (!queued) {
-        s->read_status = SOM_READ_FAILED;
+        lbl_1_bss_3BBC = SOM_READ_FAILED;
     }
 #endif
 }
 
 u8 som_read_byte_async(void *a, void **b) {
-    SomRing *s = SOM_RING;
     int n;
 
-    if (s->w232c == 0) {
+    if (lbl_1_bss_3B2C == 0) {
         n = lbl_1_data_5184;
-        s->b23b8 = 0;
-        if (s->w232c + lbl_1_data_5184 > fn_1_45B2C(a)) {
-            n = ((fn_1_45B2C(a) - s->w232c) + 0x1f) & ~0x1f;
+        lbl_1_bss_3BB8 = 0;
+        if (lbl_1_bss_3B2C + lbl_1_data_5184 > fn_1_45B2C(a)) {
+            n = ((fn_1_45B2C(a) - lbl_1_bss_3B2C) + 0x1f) & ~0x1f;
         }
         if (n > 0) {
-            som_start_read(s, a, b, n);
+            som_start_read(a, b, n);
         }
-        s->w232c += lbl_1_data_5184;
-        s->b23b8 = 1 - s->b23b8;
+        lbl_1_bss_3B2C += lbl_1_data_5184;
+        lbl_1_bss_3BB8 = 1 - lbl_1_bss_3BB8;
     }
 
-    if (s->w2328 == 0) {
+    if (lbl_1_bss_3B28 == 0) {
         n = lbl_1_data_5184;
-        if (s->w232c + lbl_1_data_5184 > fn_1_45B2C(a)) {
-            n = ((fn_1_45B2C(a) - s->w232c) + 0x1f) & ~0x1f;
+        if (lbl_1_bss_3B2C + lbl_1_data_5184 > fn_1_45B2C(a)) {
+            n = ((fn_1_45B2C(a) - lbl_1_bss_3B2C) + 0x1f) & ~0x1f;
         }
-        som_wait_for_read(s);
+        som_wait_for_read();
 #ifndef __MWERKS__
-        if (s->read_status == SOM_READ_FAILED) {
+        if (lbl_1_bss_3BBC == SOM_READ_FAILED) {
             return 0;
         }
 #endif
         if (n > 0) {
-            som_start_read(s, a, b, n);
+            som_start_read(a, b, n);
         }
-        s->w232c += lbl_1_data_5184;
-        s->b23b8 = 1 - s->b23b8;
+        lbl_1_bss_3B2C += lbl_1_data_5184;
+        lbl_1_bss_3BB8 = 1 - lbl_1_bss_3BB8;
     }
 
     {
-        u8 *buf = (u8 *)b[s->b23b8];
-        u8 ret = buf[s->w2328];
-        s->w2328 = s->w2328 + 1;
-        if (s->w2328 >= lbl_1_data_5184) s->w2328 = 0;
+        u8 *buf = (u8 *)b[lbl_1_bss_3BB8];
+        u8 ret = buf[lbl_1_bss_3B28];
+        lbl_1_bss_3B28 = lbl_1_bss_3B28 + 1;
+        if (lbl_1_bss_3B28 >= lbl_1_data_5184) lbl_1_bss_3B28 = 0;
         return ret;
     }
 }
 
 void som_dma_callback(u32 request) {
     (void)request;
-#ifdef __MWERKS__
-    lbl_1_bss_3BBC = 1;
-#else
-    som_ring.read_status = SOM_READ_READY;
-#endif
+    lbl_1_bss_3BBC = SOM_READ_READY;
 }
 
 /* MWCC emits .bss objects defined after code in reverse definition order. */
 u8 lbl_1_bss_3BC0[0x20] __attribute__((aligned(32)));
-u32 lbl_1_bss_3BBC __attribute__((aligned(4)));
-volatile SomSource lbl_1_bss_3B30 __attribute__((aligned(16))); /* fzgx-allow: S2 see its declaration */
-volatile u32 lbl_1_bss_3B2C; /* fzgx-allow: S2 see its declaration */
-volatile u32 lbl_1_bss_3B28; /* fzgx-allow: S2 see its declaration */
-u8 lbl_1_bss_1810[8984] __attribute__((aligned(16)));
-u8 lbl_1_bss_1800[0x10] __attribute__((aligned(32)));

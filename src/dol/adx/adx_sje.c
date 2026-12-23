@@ -121,7 +121,6 @@ typedef struct AdxSjeHandle {
     u8 reserved_2EF;
 } AdxSjeHandle;
 
-static inline void *adxsje_memcpy16(void *d, const void *s, u16 n) { return memcpy(d, s, n); }
 extern void ADXCRS_Unlock(void);
 extern void ADXCRS_Lock(void);
 extern s32 ADX_CalcHdrInfoLen(s32 a, s32 b, s32 c, s32 d);
@@ -603,7 +602,7 @@ static inline void adxsje_put(SJ *output, void *data, s32 size) {
     if (chunk.len < size) {
         output->interface->unget_chunk(output, 0, &chunk);
     } else {
-        adxsje_memcpy16(chunk.data, data, size);
+        memcpy(chunk.data, data, size);
         output->interface->put_chunk(output, 1, &chunk);
     }
 }

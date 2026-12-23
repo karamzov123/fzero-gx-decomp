@@ -2,6 +2,7 @@
 #include "game/scene_models.h"
 #include "rel/main_rel/objput_api.h"
 #include "dol/gxutil.h"
+#include "psvec_set_xyz.h"
 #include "font.h"
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
@@ -27,33 +28,24 @@ typedef Vec3 fn_1_1018BC_Vec;
 typedef struct { u8 r, g, b, a; } fn_1_1018BC_Color;
 typedef struct { fn_1_1018BC_Vec unk_0; fn_1_1018BC_Color unk_C; } fn_1_1018BC_Vertex;
 typedef struct { u8 pad_0[0x10]; fn_1_1018BC_Vec unk_10; } fn_1_1018BC_Camera;
-typedef struct { u8 pad_0[0x4]; u32 unk_4; } fn_1_1018BC_Model;
 typedef struct { u32 unk_0; char unk_4[0x100]; } fn_1_1018BC_Entry;
-typedef struct { u8 unk_0; u8 pad_1[0xF]; fn_1_1018BC_Vec unk_10; } fn_1_1018BC_Node;
-typedef struct { fn_1_1018BC_Node *unk_0; fn_1_1018BC_Node *unk_4; u8 pad_8[0x10]; } fn_1_1018BC_Edge;
-typedef struct { u8 pad_0[0x8]; fn_1_1018BC_Model **unk_8; } fn_1_1018BC_Table;
-typedef struct {
-    s32 unk_0; u32 unk_4; u32 unk_8; u32 unk_C;
-    fn_1_1018BC_Table *unk_10; u32 unk_14; u32 unk_18; u32 unk_1C;
-    fn_1_1018BC_Edge *unk_20; u32 unk_24;
-} fn_1_1018BC_State;
 
-typedef struct { u8 pad_0[0x8]; u32 unk_8; } Obj_1_bss_85250_At10;
+/* The cloth test's state (lbl_1_bss_85250..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
+ * the number of model vertices on the node and their indices, position, previous and rest position, step, inverse
+ * mass) and its edges */
+typedef struct { u8 pad_0[0x8]; CasObj **unk_8; } CasTable;
 typedef struct {
-    u8 unk_0; u8 unk_1; u8 unk_2; u8 pad_3[0x1]; u16 unk_4; u8 pad_6[0x2];
-    u32 unk_8; u8 pad_C[0x4]; f32 unk_10; f32 unk_14; f32 unk_18;
-    u32 unk_1C; u32 unk_20; u32 unk_24; u32 unk_28; u32 unk_2C; u32 unk_30;
-    f32 unk_34; f32 unk_38; f32 unk_3C; f32 unk_40;
-    u8 pad_44[0x1]; u8 unk_45; u8 pad_46[0x12]; f32 unk_58;
-} Obj_1_bss_85250_At18;
-typedef struct { u32 unk_0; u32 unk_4; f32 unk_8; } Obj_1_bss_85250_At20;
-typedef struct {
-    u32 unk_0; u32 unk_4; u32 unk_8; void *unk_C;
-    Obj_1_bss_85250_At10 *unk_10; u32 unk_14;
-    Obj_1_bss_85250_At18 *unk_18; u32 unk_1C;
-    Obj_1_bss_85250_At20 *unk_20; u32 unk_24;
-    u32 unk_28; u32 unk_2C;
-} Obj_1_bss_85250;
+    u8 unk_0;
+    u8 unk_1;
+    u8 unk_2;
+    u16 unk_4[6];
+    CasVec unk_10;
+    CasVec unk_1C;
+    CasVec unk_28;
+    CasVec unk_34;
+    f32 unk_40;
+} CasNode;
+typedef struct { CasNode *unk_0; CasNode *unk_4; f32 unk_8; f32 unk_C; f32 unk_10; f32 unk_14; } CasEdge;
 
 typedef struct Point1024C4 { u8 pad[0x10]; Vec3 pos; } Point1024C4;
 struct fn_1_101BC4_Copy12 { u32 a[3]; };
@@ -92,7 +84,20 @@ char *lbl_1_data_3F110[3] = {
     "\x82\xae\x82\xe9\x82\xae\x82\xe9\x83\x82\x81[\x83h(PAD1)",
 };
 
-Obj_1_bss_85250 lbl_1_bss_85250 __attribute__((aligned(16)));
+/* Twelve separate globals, as in F-Zero AX. The `= 0` definitions give retail's .bss order; the alignment is retail's
+ * section start. */
+s32 lbl_1_bss_85250 __attribute__((aligned(16))) = 0;
+u32 lbl_1_bss_85254 = 0;
+u32 lbl_1_bss_85258 = 0;
+void *lbl_1_bss_8525C = 0;
+CasTable *lbl_1_bss_85260 = 0;
+u32 lbl_1_bss_85264 = 0;
+CasNode *lbl_1_bss_85268 = 0;
+u32 lbl_1_bss_8526C = 0;
+CasEdge *lbl_1_bss_85270 = 0;
+u32 lbl_1_bss_85274 = 0;
+u32 lbl_1_bss_85278 = 0;
+u32 lbl_1_bss_8527C = 0;
 
 void cloth_calc_task(void);
 void cloth_disp_task(void);
@@ -105,87 +110,35 @@ void cloth_update_dangle_mode(void);
 void cloth_update_spin_mode(void);
 
 void cloth_init(u32 arg0, u32 arg1) {
-    Obj_1_bss_85250 *p = (Obj_1_bss_85250 *)&lbl_1_bss_85250;
-    
     char buf[0x108];
     u32 *obj;
     u32 d;
     u32 idx;
 
-    p->unk_4 = 14;
-    p->unk_8 = 0;
-    p->unk_C = 0;
-    p->unk_10 = 0;
+    lbl_1_bss_85254 = 14;
+    lbl_1_bss_85258 = 0;
+    lbl_1_bss_8525C = 0;
+    lbl_1_bss_85260 = 0;
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)lbl_1_data_3EFB8) + 4, ((u8 *)lbl_1_data_3EFB8) + 4);
-    p->unk_C = fn_80071484(buf);
-    sprintf(buf, "test_model/%s/%s.gma", ((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104 + 4, ((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104 + 4);
-    p->unk_10 = (Obj_1_bss_85250_At10 *)fn_80070F44(buf, (void *)p->unk_C);
+    lbl_1_bss_8525C = fn_80071484(buf);
+    sprintf(buf, "test_model/%s/%s.gma", ((u8 *)lbl_1_data_3EFB8) + lbl_1_bss_85258 * 0x104 + 4, ((u8 *)lbl_1_data_3EFB8) + lbl_1_bss_85258 * 0x104 + 4);
+    lbl_1_bss_85260 = (CasTable *)fn_80070F44(buf, (void *)lbl_1_bss_8525C);
     GXInvalidateTexAll();
     fn_1_435C(arg0);
     fn_1_3F8C( "ClothCalc", (void *)(u32 (*)(void))(cloth_calc_task), (void *)(u32)(0), 5);
     fn_1_435C(arg1);
     fn_1_3F8C( "ClothDisp", (void *)(u32 (*)(void))(cloth_disp_task), (void *)(u32)(0), 5);
-    p->unk_14 = 1;
-    d = *(u32 *)(((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104);
-    idx = (p->unk_4 + d) % d;
-    p->unk_4 = idx;
-    obj = *(u32 **)(((u8 *)p->unk_10) + 8) ;
+    lbl_1_bss_85264 = 1;
+    d = *(u32 *)(((u8 *)lbl_1_data_3EFB8) + lbl_1_bss_85258 * 0x104);
+    idx = (lbl_1_bss_85254 + d) % d;
+    lbl_1_bss_85254 = idx;
+    obj = *(u32 **)(((u8 *)lbl_1_bss_85260) + 8) ;
     obj = *(u32 **)((u8 *)obj + idx * 8);
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
     }
 }
 
-typedef struct {
-u8 pad_0[0x8];
-u32 unk_8;
-} fn_1_10161C_Obj_1_bss_85250_At10;
-typedef struct {
-u8 unk_0;
-u8 unk_1;
-u8 unk_2;
-u8 pad_3[0x1];
-u16 unk_4;
-u8 pad_6[0x2];
-u32 unk_8;
-u8 pad_C[0x4];
-u32 unk_10;
-f32 unk_14;
-f32 unk_18;
-u32 unk_1C;
-u32 unk_20;
-u32 unk_24;
-u32 unk_28;
-u32 unk_2C;
-u32 unk_30;
-f32 unk_34;
-f32 unk_38;
-f32 unk_3C;
-f32 unk_40;
-u8 pad_44[0x1];
-u8 unk_45;
-u8 pad_46[0x12];
-f32 unk_58;
-} fn_1_10161C_Obj_1_bss_85250_At18;
-typedef struct {
-u32 unk_0;
-u32 unk_4;
-f32 unk_8;
-} fn_1_10161C_Obj_1_bss_85250_At20;
-typedef struct {
-u32 unk_0;
-u32 unk_4;
-u32 unk_8;
-u32 unk_C;
-fn_1_10161C_Obj_1_bss_85250_At10 *unk_10;
-u32 unk_14;
-fn_1_10161C_Obj_1_bss_85250_At18 *unk_18;
-u32 unk_1C;
-fn_1_10161C_Obj_1_bss_85250_At20 *unk_20;
-u32 unk_24;
-u32 unk_28;
-u32 unk_2C;
-} fn_1_10161C_Obj_1_bss_85250;
 
 
 
@@ -193,74 +146,48 @@ u32 unk_2C;
 
 
 
-
-typedef struct {
-u8 pad_0[0x8];
-CasObj **unk_8;
-} CasTable;
-typedef struct {
-u8 unk_0;
-u8 unk_1;
-u8 unk_2;
-u8 pad_3;
-u16 unk_4[6];
-CasVec unk_10;
-u8 pad_1C[0xC];
-CasVec unk_28;
-CasVec unk_34;
-u8 pad_40[0x4];
-} fn_1_10161C_CasEntry;
-typedef struct {
-u32 unk_0;
-u32 unk_4;
-u32 unk_8;
-u32 unk_C;
-CasTable *unk_10;
-s32 unk_14;
-fn_1_10161C_CasEntry *unk_18;
-u32 unk_1C;
-} CasState;
+/* F-Zero AX's counterpart (main.dol 80109ef0) reads these state words as separate globals too. The pad tests are
+ * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
 void cloth_calc_task(void) {
-CasState *st = &(*((CasState *)&(*((fn_1_10161C_Obj_1_bss_85250 *)&lbl_1_bss_85250))));
 CasObj *obj;
 CasMtx *mtx;
-obj = st->unk_10->unk_8[st->unk_4 * 2];
+obj = lbl_1_bss_85260->unk_8[lbl_1_bss_85254 * 2];
 if (obj == ((void *)0) ) {
 return;
 }
 mtx = (CasMtx *)fn_80077B14(obj);
-if ((lbl_1_bss_D58.pressed.buttons >> 4) & 1) {
-st->unk_0 ^= 1;
+if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 4)) {
+lbl_1_bss_85250 ^= 1;
 }
-if ((lbl_1_bss_D58.pressed.buttons >> 3) & 1) {
-st->unk_14 = ((u32)st->unk_14 + 4) % 3;
+if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 3)) {
+lbl_1_bss_85264 = ((u32)lbl_1_bss_85264 + 4) % 3;
 if (obj->unk_4 & 0x10) {
 u32 i;
 u32 j;
-for (i = 0; i < st->unk_1C; i++) {
-st->unk_18[i].unk_10 = st->unk_18[i].unk_28;
-for (j = 0; j < st->unk_18[i].unk_2; j++) {
-mtx[st->unk_18[i].unk_4[j]].v = st->unk_18[i].unk_10;
+for (i = 0; i < lbl_1_bss_8526C; i++) {
+lbl_1_bss_85268[i].unk_10 = lbl_1_bss_85268[i].unk_28;
+for (j = 0; j < lbl_1_bss_85268[i].unk_2; j++) {
+mtx[lbl_1_bss_85268[i].unk_4[j]].v = lbl_1_bss_85268[i].unk_10;
 }
-{ CasVec z = { 0.0f, 0.0f, 0.0f }; st->unk_18[i].unk_34 = z; }
+{ CasVec z = { 0.0f, 0.0f, 0.0f }; lbl_1_bss_85268[i].unk_34 = z; }
 }
 }
-} else if ((lbl_1_bss_D58.pressed.buttons >> 2) & 1) {
-st->unk_14 = ((u32)st->unk_14 + 2) % 3;
+} else if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 2)) {
+lbl_1_bss_85264 = ((u32)lbl_1_bss_85264 + 2) % 3;
 if (obj->unk_4 & 0x10) {
 u32 i;
 u32 j;
-for (i = 0; i < st->unk_1C; i++) {
-st->unk_18[i].unk_10 = st->unk_18[i].unk_28;
-for (j = 0; j < st->unk_18[i].unk_2; j++) {
-mtx[st->unk_18[i].unk_4[j]].v = st->unk_18[i].unk_10;
+for (i = 0; i < lbl_1_bss_8526C; i++) {
+lbl_1_bss_85268[i].unk_10 = lbl_1_bss_85268[i].unk_28;
+for (j = 0; j < lbl_1_bss_85268[i].unk_2; j++) {
+mtx[lbl_1_bss_85268[i].unk_4[j]].v = lbl_1_bss_85268[i].unk_10;
 }
-{ CasVec z = { 0.0f, 0.0f, 0.0f }; st->unk_18[i].unk_34 = z; }
+{ CasVec z = { 0.0f, 0.0f, 0.0f }; lbl_1_bss_85268[i].unk_34 = z; }
 }
 }
 }
 if (obj->unk_4 & 0x10) {
-switch (st->unk_14) {
+switch (lbl_1_bss_85264) {
 case 0:
 default:
 cloth_update_wave_mode();
@@ -276,31 +203,30 @@ break;
 }
 
 void cloth_disp_task(void) {
-    fn_1_1018BC_State *st = (fn_1_1018BC_State *)&lbl_1_bss_85250;
     fn_1_1018BC_Camera *cam;
-    fn_1_1018BC_Table *table;
-    fn_1_1018BC_Model *model;
+    CasTable *table;
+    CasObj *model;
     fn_1_1018BC_Vertex v[2];
     u32 i;
 
     cam = camera_get_state_object();
-    table = st->unk_10;
+    table = lbl_1_bss_85260;
     if (table == NULL) {
         return;
     }
     if (PAD_BIT(lbl_1_bss_D58.pressed.buttons, 0) || PAD_BIT(lbl_1_bss_D58.pressed.buttons, 1)) {
         return;
     }
-    model = table->unk_8[st->unk_4 * 2];
+    model = table->unk_8[lbl_1_bss_85254 * 2];
     if (model == NULL) {
         return;
     }
-    fn_80077B14( (CasObj *)(fn_1_1018BC_Model *)(model));
+    fn_80077B14( (CasObj *)(CasObj *)(model));
     fn_1_49410();
     fn_1_496FC(20.0f, 50.0f);
-    fn_1_4AE0C("%s", lbl_1_data_3F110[st->unk_14]);
+    fn_1_4AE0C("%s", lbl_1_data_3F110[lbl_1_bss_85264]);
     fn_1_A8EB0(3, 3);
-    fn_1_A8DD4("Cloth Test [%s] %d\n", lbl_1_data_3EFB8[st->unk_8].unk_4, st->unk_4);
+    fn_1_A8DD4("Cloth Test [%s] %d\n", lbl_1_data_3EFB8[lbl_1_bss_85258].unk_4, lbl_1_bss_85254);
     lbl_8006DCA4();
     lbl_8006E0A4(&cam->unk_10);
     lbl_8006E14C(0.5f);
@@ -312,7 +238,7 @@ void cloth_disp_task(void) {
     if (!(model->unk_4 & 0x10)) {
         return;
     }
-    if (st->unk_0 == 0) {
+    if (lbl_1_bss_85250 == 0) {
         return;
     }
     avline_set_zmode(0xC);
@@ -320,15 +246,15 @@ void cloth_disp_task(void) {
     lbl_8006DCA4();
     lbl_8006E14C(0.9999f);
     fn_80072558();
-    for (i = 0; i < st->unk_24; i++) {
-        v[0].unk_0 = st->unk_20[i].unk_0->unk_10;
-        if (st->unk_20[i].unk_0->unk_0 & 1) {
+    for (i = 0; i < lbl_1_bss_85274; i++) {
+        v[0].unk_0 = lbl_1_bss_85270[i].unk_0->unk_10;
+        if (lbl_1_bss_85270[i].unk_0->unk_0 & 1) {
             { static const fn_1_1018BC_Color c = { 0xFF, 0x00, 0x00, 0xFF }; v[0].unk_C = c; }
         } else {
             { static const fn_1_1018BC_Color c = { 0x00, 0xFF, 0x00, 0xFF }; v[0].unk_C = c; }
         }
-        v[1].unk_0 = st->unk_20[i].unk_4->unk_10;
-        if (st->unk_20[i].unk_4->unk_0 & 1) {
+        v[1].unk_0 = lbl_1_bss_85270[i].unk_4->unk_10;
+        if (lbl_1_bss_85270[i].unk_4->unk_0 & 1) {
             { static const fn_1_1018BC_Color c = { 0xFF, 0x00, 0x00, 0xFF }; v[1].unk_C = c; }
         } else {
             { static const fn_1_1018BC_Color c = { 0x00, 0xFF, 0x00, 0xFF }; v[1].unk_C = c; }
@@ -337,47 +263,36 @@ void cloth_disp_task(void) {
     }
 }
 
-struct fn_1_101AE8_lbl_1_bss_85250 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u32 unk_10;
-    u8 pad_14[0x4];
-    u32 unk_18;
-    u8 pad_1C[0x4];
-    u32 unk_20;
-};
 
 
 void cloth_free(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    struct fn_1_101AE8_lbl_1_bss_85250 *p_lbl_1_bss_85250;
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v6;
-    p_lbl_1_bss_85250 = (struct fn_1_101AE8_lbl_1_bss_85250 *)&(*((struct fn_1_101AE8_lbl_1_bss_85250 *)&lbl_1_bss_85250));
+    uintptr_t v0;
+    uintptr_t v1;
+    uintptr_t v2;
+    uintptr_t v6;
     fn_1_435C(arg0);
     fn_1_41A8();
     fn_1_435C(arg1);
     fn_1_41A8();
-    v0 = p_lbl_1_bss_85250->unk_C;
+    v0 = (uintptr_t)lbl_1_bss_8525C;
     if (v0 != 0) {
     fn_80071718((void *)v0);
-    p_lbl_1_bss_85250->unk_C = 0;
+    lbl_1_bss_8525C = 0;
     }
-    v1 = p_lbl_1_bss_85250->unk_10;
+    v1 = (uintptr_t)lbl_1_bss_85260;
     if (v1 != 0) {
     fn_800711A8((void *)v1);
-    p_lbl_1_bss_85250->unk_10 = 0;
+    lbl_1_bss_85260 = 0;
     }
-    v2 = p_lbl_1_bss_85250->unk_18;
+    v2 = (uintptr_t)lbl_1_bss_85268;
     if (v2 != 0) {
     fn_1_46B4(__OSCurrHeap, (void *)v2, "cloth.c", 257);
-    p_lbl_1_bss_85250->unk_18 = 0;
+    lbl_1_bss_85268 = 0;
     }
-    v6 = p_lbl_1_bss_85250->unk_20;
+    v6 = (uintptr_t)lbl_1_bss_85270;
     if (v6 != 0) {
     fn_1_46B4(__OSCurrHeap, (void *)v6, "cloth.c", 258);
-    p_lbl_1_bss_85250->unk_20 = 0;
+    lbl_1_bss_85270 = 0;
     }
 }
 
@@ -398,10 +313,19 @@ static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
     return mathutil_sum_of_sq_3(a->x - b->x, a->y - b->y, a->z - b->z);
 }
 
+/* delta = a - b; returns its squared length */
+static inline f32 cloth_link_delta(const Vec3 *a, const Vec3 *b, Vec3 *delta) {
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+
+    vec_set_xyz(delta, x, y, z);
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
 struct fn_1_101BC4_Vtx { u8 pad_0[0x35]; u8 unk_35; };
 
 void cloth_build_mesh(void *arg0) {
-    Obj_1_bss_85250 *p_lbl_1_bss_85250;
     uintptr_t v0;
     uintptr_t v4;
     uintptr_t v2;
@@ -445,28 +369,27 @@ void cloth_build_mesh(void *arg0) {
     uintptr_t v59;
     uintptr_t v60;
     f32 v62;
-    p_lbl_1_bss_85250 = &lbl_1_bss_85250;
     if (arg0 != 0) {
-        v7 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
+        v7 = (uintptr_t)lbl_1_bss_85268;
         if (v7 != 0) {
             fn_1_46B4(__OSCurrHeap, (void *)v7, "cloth.c", 281);
-            p_lbl_1_bss_85250->unk_18 = 0;
+            lbl_1_bss_85268 = 0;
         }
-        v8 = (uintptr_t)p_lbl_1_bss_85250->unk_20;
+        v8 = (uintptr_t)lbl_1_bss_85270;
         if (v8 != 0) {
             fn_1_46B4(__OSCurrHeap, (void *)v8, "cloth.c", 282);
-            p_lbl_1_bss_85250->unk_20 = 0;
+            lbl_1_bss_85270 = 0;
         }
         count = fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
         v2 = fn_80077B14( (struct Obj1024F8 *)((struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 *)arg0));
-        p_lbl_1_bss_85250->unk_18 = (Obj_1_bss_85250_At18 *)
+        lbl_1_bss_85268 = (CasNode *)
             fn_1_4630(__OSCurrHeap, *count * 68, "cloth.c", 287);
         v3 = 1e-07;
         v4 = 0;
-        p_lbl_1_bss_85250->unk_1C = 0;
+        lbl_1_bss_8526C = 0;
         while (v4 < *count) {
-            v10 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
-            v0 = p_lbl_1_bss_85250->unk_1C;
+            v10 = (uintptr_t)lbl_1_bss_85268;
+            v0 = lbl_1_bss_8526C;
             v14 = -1;
             v13 = v10;
             for (v12 = 0; v12 < v0; v12++, v13 += 68) {
@@ -477,9 +400,9 @@ void cloth_build_mesh(void *arg0) {
             }
             if ((v14 + 0x10000U) != 65535) {
                 v17 = v10 + v14 * 68;
-                v0 = ((Obj_1_bss_85250_At18 *)v17)->unk_2 << 1;
+                v0 = ((CasNode *)v17)->unk_2 << 1;
                 *(u16 *)(v17 + v0 + 4) = v4;
-                ((Obj_1_bss_85250_At18 *)((u8 *)p_lbl_1_bss_85250->unk_18 + v14 * 68))->unk_2++;
+                ((CasNode *)((u8 *)lbl_1_bss_85268 + v14 * 68))->unk_2++;
             } else {
                 v20 = v0 * 68;
                 v6 = v10 + v20;
@@ -487,58 +410,58 @@ void cloth_build_mesh(void *arg0) {
                 fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 28), (struct fn_1_101BC4_Copy12 *)(v6 + 40));
                 fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 16), (struct fn_1_101BC4_Copy12 *)(v6 + 28));
                 { struct fn_1_101BC4_Copy12 z = { 0, 0, 0 }; fn_1_101BC4_copy12((struct fn_1_101BC4_Copy12 *)(v6 + 52), &z); }
-                ((Obj_1_bss_85250_At18 *)v6)->unk_0 = ((struct fn_1_101BC4_Vtx *)v2)->unk_35;
-                ((Obj_1_bss_85250_At18 *)v6)->unk_2 = 1;
+                ((CasNode *)v6)->unk_0 = ((struct fn_1_101BC4_Vtx *)v2)->unk_35;
+                ((CasNode *)v6)->unk_2 = 1;
                 fn_80008BEC((void *)(v6 + 4), 255, 10);
-                ((Obj_1_bss_85250_At18 *)v6)->unk_4 = v4;
-                ((Obj_1_bss_85250_At18 *)v6)->unk_40 = -1.0f;
-                p_lbl_1_bss_85250->unk_1C++;
+                ((CasNode *)v6)->unk_4[0] = v4;
+                ((CasNode *)v6)->unk_40 = -1.0f;
+                lbl_1_bss_8526C++;
             }
             v4++;
             v2 += 64;
         }
-        v26 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
+        v26 = (uintptr_t)lbl_1_bss_85268;
         v27 = 0;
-        while (v27 < p_lbl_1_bss_85250->unk_1C) {
-            if ((((Obj_1_bss_85250_At18 *)v26)->unk_0 & 1) != 0) {
-                ((Obj_1_bss_85250_At18 *)v26)->unk_0 = 1;
+        while (v27 < lbl_1_bss_8526C) {
+            if ((((CasNode *)v26)->unk_0 & 1) != 0) {
+                ((CasNode *)v26)->unk_0 = 1;
                 v28 = 0.0f;
-                ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 0;
-                ((Obj_1_bss_85250_At18 *)v26)->unk_40 = v28;
-            } else if (((Obj_1_bss_85250_At18 *)v26)->unk_10 > 16.95f) {
+                ((CasNode *)v26)->unk_1 = 0;
+                ((CasNode *)v26)->unk_40 = v28;
+            } else if (((CasNode *)v26)->unk_10.x > 16.95f) {
                 v29 = 1.95;
-                ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 1;
-                v5 = ((Obj_1_bss_85250_At18 *)v26)->unk_18;
+                ((CasNode *)v26)->unk_1 = 1;
+                v5 = ((CasNode *)v26)->unk_10.z;
                 if (v5 > v29 || v5 < -1.95) {
                     v28 = 0.0f;
-                    ((Obj_1_bss_85250_At18 *)v26)->unk_0 = 1;
-                    ((Obj_1_bss_85250_At18 *)v26)->unk_40 = v28;
+                    ((CasNode *)v26)->unk_0 = 1;
+                    ((CasNode *)v26)->unk_40 = v28;
                 }
-                if (((Obj_1_bss_85250_At18 *)v26)->unk_14 > 1.5f) {
-                    v5 = PPC_FABS(((Obj_1_bss_85250_At18 *)v26)->unk_18);
+                if (((CasNode *)v26)->unk_10.y > 1.5f) {
+                    v5 = PPC_FABS(((CasNode *)v26)->unk_10.z);
                     if (v5 > 0.5 && v5 < 0.6) {
                         v28 = 0.0f;
-                        ((Obj_1_bss_85250_At18 *)v26)->unk_0 = 1;
-                        ((Obj_1_bss_85250_At18 *)v26)->unk_40 = v28;
+                        ((CasNode *)v26)->unk_0 = 1;
+                        ((CasNode *)v26)->unk_40 = v28;
                     }
                 }
-            } else if (((Obj_1_bss_85250_At18 *)v26)->unk_14 > 1.5f) {
-                ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 2;
-            } else if (((Obj_1_bss_85250_At18 *)v26)->unk_18 > 0.0f) {
-                ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 3;
+            } else if (((CasNode *)v26)->unk_10.y > 1.5f) {
+                ((CasNode *)v26)->unk_1 = 2;
+            } else if (((CasNode *)v26)->unk_10.z > 0.0f) {
+                ((CasNode *)v26)->unk_1 = 3;
             } else {
-                ((Obj_1_bss_85250_At18 *)v26)->unk_1 = 4;
+                ((CasNode *)v26)->unk_1 = 4;
             }
             v27++;
             v26 += 68;
         }
         v2 = 0;
-        v33 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
-        while (v2 < p_lbl_1_bss_85250->unk_1C) {
+        v33 = (uintptr_t)lbl_1_bss_85268;
+        while (v2 < lbl_1_bss_8526C) {
             v12 = v2 + 1;
-            v1 = (uintptr_t)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
-            while (v12 < p_lbl_1_bss_85250->unk_1C) {
-                if (((Obj_1_bss_85250_At18 *)v33)->unk_1 > ((Obj_1_bss_85250_At18 *)v1)->unk_1)
+            v1 = (uintptr_t)lbl_1_bss_85268 + v2 * 68 + 68;
+            while (v12 < lbl_1_bss_8526C) {
+                if (((CasNode *)v33)->unk_1 > ((CasNode *)v1)->unk_1)
                     cloth_swap_records(v33, v1, 68);
                 v12++;
                 v1 += 68;
@@ -547,13 +470,13 @@ void cloth_build_mesh(void *arg0) {
             v33 += 68;
         }
         v2 = 0;
-        v1 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
-        while (v2 < p_lbl_1_bss_85250->unk_1C) {
-            v35 = (uintptr_t)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
+        v1 = (uintptr_t)lbl_1_bss_85268;
+        while (v2 < lbl_1_bss_8526C) {
+            v35 = (uintptr_t)lbl_1_bss_85268 + v2 * 68 + 68;
             v6 = v2 + 1;
-            while (v6 < p_lbl_1_bss_85250->unk_1C) {
-                if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v35)->unk_1 &&
-                    ((Obj_1_bss_85250_At18 *)v1)->unk_14 > ((Obj_1_bss_85250_At18 *)v35)->unk_14)
+            while (v6 < lbl_1_bss_8526C) {
+                if (((CasNode *)v1)->unk_1 == ((CasNode *)v35)->unk_1 &&
+                    ((CasNode *)v1)->unk_10.y > ((CasNode *)v35)->unk_10.y)
                     cloth_swap_records(v1, v35, 68);
                 v6++;
                 v35 += 68;
@@ -562,15 +485,15 @@ void cloth_build_mesh(void *arg0) {
             v1 += 68;
         }
         v2 = 0;
-        v1 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
+        v1 = (uintptr_t)lbl_1_bss_85268;
         v3 = 0.00009999999747378752;
-        while (v2 < p_lbl_1_bss_85250->unk_1C) {
-            v37 = (uintptr_t)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
+        while (v2 < lbl_1_bss_8526C) {
+            v37 = (uintptr_t)lbl_1_bss_85268 + v2 * 68 + 68;
             v6 = v2 + 1;
-            while (v6 < p_lbl_1_bss_85250->unk_1C) {
-                if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v37)->unk_1 &&
-                    PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v37)->unk_14)) < v3 &&
-                    ((Obj_1_bss_85250_At18 *)v1)->unk_18 > ((Obj_1_bss_85250_At18 *)v37)->unk_18)
+            while (v6 < lbl_1_bss_8526C) {
+                if (((CasNode *)v1)->unk_1 == ((CasNode *)v37)->unk_1 &&
+                    PPC_FABS((((CasNode *)v1)->unk_10.y - ((CasNode *)v37)->unk_10.y)) < v3 &&
+                    ((CasNode *)v1)->unk_10.z > ((CasNode *)v37)->unk_10.z)
                     cloth_swap_records(v1, v37, 68);
                 v6++;
                 v37 += 68;
@@ -579,16 +502,16 @@ void cloth_build_mesh(void *arg0) {
             v1 += 68;
         }
         v2 = 0;
-        v1 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
-        while (v2 < p_lbl_1_bss_85250->unk_1C) {
-            v39 = (uintptr_t)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
+        v1 = (uintptr_t)lbl_1_bss_85268;
+        while (v2 < lbl_1_bss_8526C) {
+            v39 = (uintptr_t)lbl_1_bss_85268 + v2 * 68 + 68;
             v6 = v2 + 1;
-            while (v6 < p_lbl_1_bss_85250->unk_1C) {
-                if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v39)->unk_1) {
+            while (v6 < lbl_1_bss_8526C) {
+                if (((CasNode *)v1)->unk_1 == ((CasNode *)v39)->unk_1) {
                     v40 = 0.00009999999747378752;
-                    if (PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v39)->unk_14)) < v40 &&
-                        PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_18 - ((Obj_1_bss_85250_At18 *)v39)->unk_18)) < v40 &&
-                        ((Obj_1_bss_85250_At18 *)v1)->unk_10 > ((Obj_1_bss_85250_At18 *)v39)->unk_10)
+                    if (PPC_FABS((((CasNode *)v1)->unk_10.y - ((CasNode *)v39)->unk_10.y)) < v40 &&
+                        PPC_FABS((((CasNode *)v1)->unk_10.z - ((CasNode *)v39)->unk_10.z)) < v40 &&
+                        ((CasNode *)v1)->unk_10.x > ((CasNode *)v39)->unk_10.x)
                         cloth_swap_records(v1, v39, 68);
                 }
                 v6++;
@@ -597,50 +520,50 @@ void cloth_build_mesh(void *arg0) {
             v2++;
             v1 += 68;
         }
-        v41 = p_lbl_1_bss_85250->unk_1C;
-        p_lbl_1_bss_85250->unk_28 = 0;
-        v44 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
-        p_lbl_1_bss_85250->unk_2C = 0;
+        v41 = lbl_1_bss_8526C;
+        lbl_1_bss_85278 = 0;
+        v44 = (uintptr_t)lbl_1_bss_85268;
+        lbl_1_bss_8527C = 0;
         for (v11 = 0; v11 < v41 - 1; v11++) {
-            if (((Obj_1_bss_85250_At18 *)v44)->unk_1 == 1 && ((Obj_1_bss_85250_At18 *)v44)->unk_45 == 1) {
-                v45 = ((Obj_1_bss_85250_At18 *)v44)->unk_14;
-                v46 = ((Obj_1_bss_85250_At18 *)v44)->unk_58;
+            if (((CasNode *)v44)->unk_1 == 1 && ((CasNode *)v44)[1].unk_1 == 1) {
+                v45 = ((CasNode *)v44)->unk_10.y;
+                v46 = ((CasNode *)v44)[1].unk_10.y;
                 v5 = 0.00009999999747378752;
                 if (PPC_FABS((v45 - v46)) < v5) {
                     if (PPC_FABS(v45) < v5 && PPC_FABS(v46) < v5)
-                        p_lbl_1_bss_85250->unk_28++;
-                    p_lbl_1_bss_85250->unk_2C++;
+                        lbl_1_bss_85278++;
+                    lbl_1_bss_8527C++;
                 }
             }
             v44 += 68;
         }
-        v47 = p_lbl_1_bss_85250->unk_28;
-        v48 = p_lbl_1_bss_85250->unk_2C / v47 - 1;
-        p_lbl_1_bss_85250->unk_2C = v48;
+        v47 = lbl_1_bss_85278;
+        v48 = lbl_1_bss_8527C / v47 - 1;
+        lbl_1_bss_8527C = v48;
         v49 = v47 * (v48 + 1) + v48 * (v47 + 1);
-        p_lbl_1_bss_85250->unk_24 = v49;
-        p_lbl_1_bss_85250->unk_20 = (Obj_1_bss_85250_At20 *)
+        lbl_1_bss_85274 = v49;
+        lbl_1_bss_85270 = (CasEdge *)
             fn_1_4630(__OSCurrHeap, v49 * 24, "cloth.c", 433);
         v2 = 0;
-        v4 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
+        v4 = (uintptr_t)lbl_1_bss_85268;
         v6_2 = 0;
-        while (v2 < p_lbl_1_bss_85250->unk_1C - 1) {
-            if (((Obj_1_bss_85250_At18 *)v4)->unk_1 == 1 && ((Obj_1_bss_85250_At18 *)v4)->unk_45 == 1) {
-                v50 = ((Obj_1_bss_85250_At18 *)v4)->unk_14;
-                if (PPC_FABS((v50 - ((Obj_1_bss_85250_At18 *)v4)->unk_58)) < 0.00009999999747378752) {
+        while (v2 < lbl_1_bss_8526C - 1) {
+            if (((CasNode *)v4)->unk_1 == 1 && ((CasNode *)v4)[1].unk_1 == 1) {
+                v50 = ((CasNode *)v4)->unk_10.y;
+                if (PPC_FABS((v50 - ((CasNode *)v4)[1].unk_10.y)) < 0.00009999999747378752) {
                     v51 = v4 + 68;
-                    *(u32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
-                    *(u32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v51;
+                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24) = v4;
+                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 4) = v51;
                     v15 = cloth_point_distance_sq( (Point1024C4 *)v4, (Point1024C4 *)v51);
-                    v0 = (uintptr_t)p_lbl_1_bss_85250->unk_20;
+                    v0 = (uintptr_t)lbl_1_bss_85270;
                     v53 = 1.0f;
                     *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
                     v16 = 1.1f;
-                    v52 = (uintptr_t)p_lbl_1_bss_85250->unk_20;
+                    v52 = (uintptr_t)lbl_1_bss_85270;
                     v28 = 0.95f;
                     *(f32 *)(v52 + v6_2 * 24 + 12) = v53;
-                    *(f32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 16) = v16;
-                    *(f32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 20) = v28;
+                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 16) = v16;
+                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 20) = v28;
                     v6_2++;
                 }
             }
@@ -648,26 +571,26 @@ void cloth_build_mesh(void *arg0) {
             v4 += 68;
         }
         v2 = 0;
-        v4 = (uintptr_t)p_lbl_1_bss_85250->unk_18;
+        v4 = (uintptr_t)lbl_1_bss_85268;
         v3 = 0.00009999999747378752;
-        while (v2 < p_lbl_1_bss_85250->unk_1C) {
+        while (v2 < lbl_1_bss_8526C) {
             v60 = v2 + 1;
-            v59 = (uintptr_t)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
-            for (; v60 < p_lbl_1_bss_85250->unk_1C; v60++, v59 += 68) {
-                if (((Obj_1_bss_85250_At18 *)v4)->unk_1 == 1 && ((Obj_1_bss_85250_At18 *)v59)->unk_1 == 1 &&
-                    PPC_FABS((((Obj_1_bss_85250_At18 *)v4)->unk_18 - ((Obj_1_bss_85250_At18 *)v59)->unk_18)) < v3) {
-                    *(u32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
-                    *(u32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v59;
+            v59 = (uintptr_t)lbl_1_bss_85268 + v2 * 68 + 68;
+            for (; v60 < lbl_1_bss_8526C; v60++, v59 += 68) {
+                if (((CasNode *)v4)->unk_1 == 1 && ((CasNode *)v59)->unk_1 == 1 &&
+                    PPC_FABS((((CasNode *)v4)->unk_10.z - ((CasNode *)v59)->unk_10.z)) < v3) {
+                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24) = v4;
+                    *(u32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 4) = v59;
                     v15 = cloth_point_distance_sq( (Point1024C4 *)v4, (Point1024C4 *)v59);
-                    v0 = (uintptr_t)p_lbl_1_bss_85250->unk_20;
+                    v0 = (uintptr_t)lbl_1_bss_85270;
                     v62 = 1.0f;
                     *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
                     v16 = 1.1f;
-                    v52 = (uintptr_t)p_lbl_1_bss_85250->unk_20;
+                    v52 = (uintptr_t)lbl_1_bss_85270;
                     v28 = 0.95f;
                     *(f32 *)(v52 + v6_2 * 24 + 12) = v62;
-                    *(f32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 16) = v16;
-                    *(f32 *)((uintptr_t)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 20) = v28;
+                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 16) = v16;
+                    *(f32 *)((uintptr_t)lbl_1_bss_85270 + v6_2 * 24 + 20) = v28;
                     v6_2++;
                     break;
                 }
@@ -732,13 +655,12 @@ typedef struct {
 } NodeF1024F8;
 
 
-#define ARR ((Node1024F8 *)p->unk_18)
+#define ARR ((Node1024F8 *)lbl_1_bss_85268)
 #define N (&ARR[i])
 #define B ((u8 *)N)
 #define NF ((NodeF1024F8 *)B)
 
 void cloth_update_wave_mode(void) {
-    Obj_1_bss_85250 *p = (Obj_1_bss_85250 *)&lbl_1_bss_85250;
     struct Slot8 *tab;
     struct Obj1024F8 *obj;
     Dst1024F8 *out;
@@ -746,14 +668,14 @@ void cloth_update_wave_mode(void) {
     u32 j;
     f64 t;
 
-    tab = (struct Slot8 *)p->unk_10->unk_8;
-    obj = tab[p->unk_4].ptr;
+    tab = (struct Slot8 *)lbl_1_bss_85260->unk_8;
+    obj = tab[lbl_1_bss_85254].ptr;
     if (obj == 0) {
         return;
     }
     out = (Dst1024F8 *)fn_80077B14(obj);
     if (obj->unk_4 & 0x10) {
-        for (i = 0; i < p->unk_1C; i++) {
+        for (i = 0; i < lbl_1_bss_8526C; i++) {
             Node1024F8 *n = (Node1024F8 *)B;
             n->pos = n->vel;
             for (j = 0; j < N->unk_2; j++) {
@@ -761,7 +683,7 @@ void cloth_update_wave_mode(void) {
             }
         }
     }
-    for (i = 0; i < p->unk_1C; i++) {
+    for (i = 0; i < lbl_1_bss_8526C; i++) {
         if (N->unk_1 == 1 && (N->unk_0 & 1) == 0) {
             t = 0.01 * lbl_8006D188((s16)((lbl_801A66A0 + i * i) << 8));
             NF->x += t;
@@ -777,48 +699,15 @@ void cloth_update_wave_mode(void) {
 }
 
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u16 unk_4[6];
-    fn_1_102750_Vec unk_10;
-    fn_1_102750_Vec unk_1C;
-    fn_1_102750_Vec unk_28;
-    fn_1_102750_Vec unk_34;
-    f32 unk_40;
-} fn_1_102750_Node;
 
-typedef struct {
-    fn_1_102750_Node *unk_0;
-    fn_1_102750_Node *unk_4;
-    f32 unk_8;
-    u8 pad_C[0xC];
-} fn_1_102750_Edge;
 
 typedef struct {
     fn_1_102750_Vec unk_0;
     u8 pad_C[0x34];
 } fn_1_102750_Vertex;
 
-typedef struct {
-    u8 pad_0[0x8];
-    struct Sig_fn_80077B14_fn_80077B14_Arg0 **unk_8;
-} fn_1_102750_Table;
 
 /* lbl_1_bss_85250 seen from here: node records of 0x44 bytes at unk_18, edges of 0x18 bytes at unk_20 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    fn_1_102750_Table *unk_10;
-    u32 unk_14;
-    fn_1_102750_Node *unk_18;
-    u32 unk_1C;
-    fn_1_102750_Edge *unk_20;
-    u32 unk_24;
-} fn_1_102750_State;
 
 
 struct Sig_fn_80077B14_fn_80077B14_Arg0;
@@ -831,21 +720,20 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0;
  * two nodes of each edge whose squared length passes unk_8, pushes nodes out to 0.55 from the camera, stores each
  * node's displacement this step in unk_34 and copies the positions into the model's vertices */
 void cloth_update_dangle_mode(void) {
-    fn_1_102750_State *st = (fn_1_102750_State *)&lbl_1_bss_85250;
-    struct Sig_fn_80077B14_fn_80077B14_Arg0 *model;
+    CasObj *model;
     fn_1_102750_Vertex *out;
     fn_1_102750_Camera *cam;
-    fn_1_102750_Edge *e;
+    CasEdge *e;
     u32 i;
     u32 j;
-    fn_1_102750_Node *n;
+    CasNode *n;
 
-    model = st->unk_10->unk_8[st->unk_4 * 2];
+    model = lbl_1_bss_85260->unk_8[lbl_1_bss_85254 * 2];
     if (model == NULL) {
         return;
     }
     out = ((fn_1_102750_Vertex *)fn_80077B14( (struct Obj1024F8 *)(struct Sig_fn_80077B14_fn_80077B14_Arg0 *)(model)));
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         if (n->unk_1 == 1 && (n->unk_0 & 1) == 0) {
             n->unk_1C = n->unk_10;
             n->unk_10.y += n->unk_34.y - 0.0013611111376020642;
@@ -855,42 +743,38 @@ void cloth_update_dangle_mode(void) {
             n->unk_34.y -= 0.0027222223579883575f;
         }
     }
-    for (i = 0, e = st->unk_20; i < st->unk_24; i++, e++) {
-        fn_1_102750_Node *a;
-        fn_1_102750_Node *b;
-        fn_1_102750_Vec delta;
+    for (i = 0, e = lbl_1_bss_85270; i < lbl_1_bss_85274; i++, e++) {
+        CasNode *a;
+        CasNode *b;
+        Vec3 delta;
         f32 len;
-        fn_1_102750_Vec *dp = &delta;
         a = e->unk_0;
         b = e->unk_4;
-        dp->x = a->unk_10.x - b->unk_10.x;
-        dp->y = a->unk_10.y - b->unk_10.y;
-        dp->z = a->unk_10.z - b->unk_10.z;
-        len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
+        len = cloth_link_delta(&a->unk_10, &b->unk_10, &delta);
         if (len - 0.0001f > e->unk_8) {
             f32 inv, r, s, k, wa, wb;
             inv = lbl_8006D118(len, &len);
             r = lbl_8006D0B4(e->unk_8);
             s = inv * (len - r);
             len = s;
-            dp->x *= s;
-            dp->y *= s;
-            dp->z *= s;
+            delta.x *= s;
+            delta.y *= s;
+            delta.z *= s;
             k = 1.0f / (a->unk_40 + b->unk_40);
             wa = a->unk_40 * k;
             wb = b->unk_40 * k;
-            a->unk_10.x -= dp->x * wa;
-            a->unk_10.y -= dp->y * wa;
-            a->unk_10.z -= dp->z * wa;
-            b->unk_10.x += dp->x * wb;
-            b->unk_10.y += dp->y * wb;
-            b->unk_10.z += dp->z * wb;
+            a->unk_10.x -= delta.x * wa;
+            a->unk_10.y -= delta.y * wa;
+            a->unk_10.z -= delta.z * wa;
+            b->unk_10.x += delta.x * wb;
+            b->unk_10.y += delta.y * wb;
+            b->unk_10.z += delta.z * wb;
         }
     }
     cam = camera_get_state_object();
-    for (i = 0, e = st->unk_20; i < st->unk_24; i++, e++) {
-        fn_1_102750_Node *a;
-        fn_1_102750_Node *b;
+    for (i = 0, e = lbl_1_bss_85270; i < lbl_1_bss_85274; i++, e++) {
+        CasNode *a;
+        CasNode *b;
         fn_1_102750_Vec v;
         f32 da, db;
         s32 near;
@@ -929,12 +813,12 @@ void cloth_update_dangle_mode(void) {
             }
         }
     }
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         n->unk_34.x = n->unk_10.x - n->unk_1C.x;
         n->unk_34.y = n->unk_10.y - n->unk_1C.y;
         n->unk_34.z = n->unk_10.z - n->unk_1C.z;
     }
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         if (n->unk_1 == 1 && (n->unk_0 & 1) == 0) {
             for (j = 0; j < n->unk_2; j++) {
                 out[n->unk_4[j]].unk_0 = n->unk_10;
@@ -944,48 +828,15 @@ void cloth_update_dangle_mode(void) {
 }
 
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u16 unk_4[6];
-    fn_1_102C08_Vec unk_10;
-    fn_1_102C08_Vec unk_1C;
-    fn_1_102C08_Vec unk_28;
-    fn_1_102C08_Vec unk_34;
-    f32 unk_40;
-} fn_1_102C08_Node;
 
-typedef struct {
-    fn_1_102C08_Node *unk_0;
-    fn_1_102C08_Node *unk_4;
-    f32 unk_8;
-    u8 pad_C[0xC];
-} fn_1_102C08_Edge;
 
 typedef struct {
     fn_1_102C08_Vec unk_0;
     u8 pad_C[0x34];
 } fn_1_102C08_Vertex;
 
-typedef struct {
-    u8 pad_0[0x8];
-    struct Sig_fn_80077B14_fn_80077B14_Arg0 **unk_8;
-} fn_1_102C08_Table;
 
 /* lbl_1_bss_85250 seen from here: node records of 0x44 bytes at unk_18, edges of 0x18 bytes at unk_20 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    fn_1_102C08_Table *unk_10;
-    u32 unk_14;
-    fn_1_102C08_Node *unk_18;
-    u32 unk_1C;
-    fn_1_102C08_Edge *unk_20;
-    u32 unk_24;
-} fn_1_102C08_State;
 
 struct Sig_fn_80077B14_fn_80077B14_Arg0;
 
@@ -999,13 +850,12 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0;
  * places every other node at its unk_28 point through that matrix, applies the edges, stores each node's
  * displacement this step in unk_34 and copies all positions into the model's vertices */
 void cloth_update_spin_mode(void) {
-    fn_1_102C08_State *st = (fn_1_102C08_State *)&lbl_1_bss_85250;
-    struct Sig_fn_80077B14_fn_80077B14_Arg0 *model;
+    CasObj *model;
     fn_1_102C08_Vertex *out;
-    fn_1_102C08_Edge *e;
+    CasEdge *e;
     u32 i;
     u32 j;
-    fn_1_102C08_Node *n;
+    CasNode *n;
     f32 mtx[3][4];
 
     lbl_8006D758();
@@ -1014,12 +864,12 @@ void cloth_update_spin_mode(void) {
     mathutil_mtxA_rotate_z(32768.0f * lbl_1_bss_BF0[1].substickY);
     lbl_8006E0B4(-16.4f, -0.75f, 0.0f);
     lbl_8006DB74(mtx);
-    model = st->unk_10->unk_8[st->unk_4 * 2];
+    model = lbl_1_bss_85260->unk_8[lbl_1_bss_85254 * 2];
     if (model == NULL) {
         return;
     }
     out = ((fn_1_102C08_Vertex *)fn_80077B14( (struct Obj1024F8 *)(struct Sig_fn_80077B14_fn_80077B14_Arg0 *)(model)));
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         if (n->unk_1 == 1 && (n->unk_0 & 1) == 0) {
             n->unk_1C = n->unk_10;
             n->unk_10.y += n->unk_34.y - 0.0013611111376020642;
@@ -1029,51 +879,47 @@ void cloth_update_spin_mode(void) {
             n->unk_34.y -= 0.0027222223579883575f;
         }
     }
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         if (n->unk_1 != 1 || (n->unk_0 & 1) != 0) {
             lbl_8006D758();
             lbl_8006DFC4(mtx);
             lbl_8006E1B0(&n->unk_28, &n->unk_10);
         }
     }
-    for (i = 0, e = st->unk_20; i < st->unk_24; i++, e++) {
-        fn_1_102C08_Node *a;
-        fn_1_102C08_Node *b;
-        fn_1_102C08_Vec delta;
+    for (i = 0, e = lbl_1_bss_85270; i < lbl_1_bss_85274; i++, e++) {
+        CasNode *a;
+        CasNode *b;
+        Vec3 delta;
         f32 len;
-        fn_1_102C08_Vec *dp = &delta;
         a = e->unk_0;
         b = e->unk_4;
-        dp->x = a->unk_10.x - b->unk_10.x;
-        dp->y = a->unk_10.y - b->unk_10.y;
-        dp->z = a->unk_10.z - b->unk_10.z;
-        len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
+        len = cloth_link_delta(&a->unk_10, &b->unk_10, &delta);
         if (len - 0.0001f > e->unk_8) {
             f32 inv, r, s, k, wa, wb;
             inv = lbl_8006D118(len, &len);
             r = lbl_8006D0B4(e->unk_8);
             s = inv * (len - r);
             len = s;
-            dp->x *= s;
-            dp->y *= s;
-            dp->z *= s;
+            delta.x *= s;
+            delta.y *= s;
+            delta.z *= s;
             k = 1.0f / (a->unk_40 + b->unk_40);
             wa = a->unk_40 * k;
             wb = b->unk_40 * k;
-            a->unk_10.x -= dp->x * wa;
-            a->unk_10.y -= dp->y * wa;
-            a->unk_10.z -= dp->z * wa;
-            b->unk_10.x += dp->x * wb;
-            b->unk_10.y += dp->y * wb;
-            b->unk_10.z += dp->z * wb;
+            a->unk_10.x -= delta.x * wa;
+            a->unk_10.y -= delta.y * wa;
+            a->unk_10.z -= delta.z * wa;
+            b->unk_10.x += delta.x * wb;
+            b->unk_10.y += delta.y * wb;
+            b->unk_10.z += delta.z * wb;
         }
     }
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         n->unk_34.x = n->unk_10.x - n->unk_1C.x;
         n->unk_34.y = n->unk_10.y - n->unk_1C.y;
         n->unk_34.z = n->unk_10.z - n->unk_1C.z;
     }
-    for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
+    for (i = 0, n = lbl_1_bss_85268; i < lbl_1_bss_8526C; i++, n++) {
         for (j = 0; j < n->unk_2; j++) {
             out[n->unk_4[j]].unk_0 = n->unk_10;
         }

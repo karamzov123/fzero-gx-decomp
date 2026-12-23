@@ -124,7 +124,7 @@ sftim_CheckStagnant  # sfd_tim.c
 sftim_IsClockOn  # sfd_tim.c
 sftim_IsFrameClockOn  # sfd_tim.c
 sftim_IsNtscFilm  # sfd_tim.c
-sftim_ToFloat  # sfd_tim.c
+sftim_JudgeFrmTime  # sfd_tim.c
 sftim_VbInHn  # sfd_tim.c
 sftrn_CallFinish  # sfd_trn.c
 sftrn_CallInit  # sfd_trn.c

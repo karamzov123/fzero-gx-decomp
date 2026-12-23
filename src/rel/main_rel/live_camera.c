@@ -2270,13 +2270,10 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
 
 #define ALIGN32(n) (((n) + 0x1F) & ~0x1F)
 
-/* Retail rematerialises the __FILE__ string address (dat + 0x68) at each
- * allocation; keep MWCC from hoisting it into a saved register. */
 /* Load the three live-camera data files into freshly allocated buffers. */
 void fn_1_F6A8(void) {
     s32 size;
     s32 mode;
-    u32 n;
     char path[128];
     Sig_fn_1_45730_LoadResult file;
 
@@ -2328,8 +2325,7 @@ void fn_1_F6A8(void) {
     }
 
     lbl_1_data_44F4 = fn_1_45B2C(&file) / 84;
-    n = ALIGN32(fn_1_45B2C(&file));
-    size = n;
+    size = ALIGN32(fn_1_45B2C(&file));
     lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(__OSCurrHeap, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x58D));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C4, size, 0);
     fn_1_45850(&file);
@@ -2345,8 +2341,7 @@ void fn_1_F6A8(void) {
         fn_1_45730(path, &file);
     }
     lbl_1_data_44F8 = fn_1_45B2C(&file) / 40;
-    n = ALIGN32(fn_1_45B2C(&file));
-    size = n;
+    size = ALIGN32(fn_1_45B2C(&file));
     lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(__OSCurrHeap, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5A5));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C8, size, 0);
     fn_1_45850(&file);
@@ -2357,8 +2352,7 @@ void fn_1_F6A8(void) {
         fn_1_45730(path, &file);
     }
     lbl_1_data_44FC = fn_1_45B2C(&file) / 12;
-    n = ALIGN32(fn_1_45B2C(&file));
-    size = n;
+    size = ALIGN32(fn_1_45B2C(&file));
     lbl_1_bss_17CC = (Vec3 *)fn_1_4630(__OSCurrHeap, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5B6));
     fn_1_458A0(&file, (void *)lbl_1_bss_17CC, size, 0);
     fn_1_45850(&file);
@@ -3038,12 +3032,6 @@ void fn_1_1138C(fn_1_1138C_Cam *c)
     }
 }
 
-static inline void fn_1_11544_approach(Vec3f *cur, Vec3f *target, f32 t) {
-    cur->x = cur->x + t * (0.05f * (target->x - cur->x));
-    cur->y = cur->y + t * (0.05f * (target->y - cur->y));
-    cur->z = cur->z + t * (0.05f * (target->z - cur->z));
-}
-
 void fn_1_11544(LiveCam *cam) {
     Vec3f sp_3c;
     f32 sp_48[3][4];
@@ -3078,7 +3066,7 @@ void fn_1_11544(LiveCam *cam) {
 
     cam->unk_4c = sp_3c;
 
-    fn_1_11544_approach(&cam->unk_70, &sp_30, lbl_1_data_4484);
+    fn_1_1138C_approach((V3 *)&cam->unk_70, (V3 *)&sp_30, lbl_1_data_4484);
 
     lbl_8006DAEC();
     sp_14 = ((void *)fn_1_20A5C( (Vec3 *)(void *)(cam->unk_1c), (f32 *)(void *)(&sp_10)));
@@ -3274,9 +3262,8 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
 
 /* end rel/main_rel/live_camera.h */
 
-typedef void (*Cam11E98Handler)(Cam11E98 *, void *);
-
-static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
+/* Squared distance between two points. */
+static inline f32 Lc1212C_Dist2(Lc1212CVec *a, Lc1212CVec *b) {
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
@@ -3285,6 +3272,8 @@ static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
     z -= b->z;
     return mathutil_sum_of_sq_3(x, y, z);
 }
+
+typedef void (*Cam11E98Handler)(Cam11E98 *, void *);
 
 // Write a translation into the current (locked-cache) matrix.
 
@@ -3309,11 +3298,11 @@ void fn_1_11E98(Cam11E98 *cam) {
         lbl_1_bss_17F8 = (s32)(lbl_1_bss_17F8 + 1) % (s8)fn_1_86624();
     }
     fn_1_862D4(lbl_1_bss_17F8, (Vec3 *)(void *)(&point));
-    best = fn_1_11E98_dist2(&point, &target);
+    best = Lc1212C_Dist2((Lc1212CVec *)&point, (Lc1212CVec *)&target);
     for (i = 0; i < (s8)fn_1_86624(); i++) {
         if (i != cam->unk_6) {
             fn_1_862D4(i, (Vec3 *)(void *)(&point));
-            dist = fn_1_11E98_dist2(&point, &target);
+            dist = Lc1212C_Dist2((Lc1212CVec *)&point, (Lc1212CVec *)&target);
             if (!(best < dist)) {
                 best = dist;
                 lbl_1_bss_17F8 = i;
@@ -3340,24 +3329,6 @@ void fn_1_11E98(Cam11E98 *cam) {
 }
 
 
-
-/* Squared distance between two points. */
-static inline f32 Lc1212C_Dist2(Lc1212CVec *a, Lc1212CVec *b) {
-    f32 x = a->x;
-    f32 y = a->y;
-    f32 z = a->z;
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    return mathutil_sum_of_sq_3(x, y, z);
-}
-
-/* Move dst a frame-scaled step toward src. */
-static inline void Lc1212C_Follow(Lc1212CVec *dst, Lc1212CVec *src, f32 rate) {
-    dst->x = dst->x + (f32)(rate * (0.01f * (src->x - dst->x)));
-    dst->y = dst->y + (f32)(rate * (0.01f * (src->y - dst->y)));
-    dst->z = dst->z + (f32)(rate * (0.01f * (src->z - dst->z)));
-}
 
 /* The point to track, falling back to the camera's own look-at point. */
 static inline Lc1212CVec Lc1212C_Pick(Lc1212C *cam, Lc1212CVec *p) {
@@ -3483,7 +3454,7 @@ void fn_1_1212C(Lc1212C *cam) {
 
     cam->unk_4C = eye;
     fn_1_862A8(lbl_1_bss_17F8, (V3 *)(void *)(&at));
-    Lc1212C_Follow(&cam->target, &at, lbl_1_data_4484);
+    fn_1_10AF0_approach((Vec3 *)&cam->target, (Vec3 *)&at, lbl_1_data_4484);
     cam->unk_5C = -lbl_8006D24C(cam->target.x, cam->target.y);
     lbl_8006DAEC();
     handle = ((u32)fn_1_20A5C( (Vec3 *)(void *)(&cam->pos), (f32 *)(void *)(&info)));
