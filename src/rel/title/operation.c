@@ -113,7 +113,7 @@ extern void fn_1_469BC(void);
 extern void fn_1_46EE8(void);
 extern void fn_1_49514(void *);
 extern void fn_1_4BB0(void);
-extern void fn_1_4CF3C(const char *, f32, ...);
+extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(void *, f32);
 extern u32 fn_1_5370(s8, u32);
@@ -2415,11 +2415,14 @@ void fn_8_BD08(void) {
     fn_1_4954C(0.09f);
     fn_1_4955C(1.1111112f, 1.1111112f);
     if (lbl_8_bss_2C8 < 0x96F) {
-        fn_1_4CF3C("F-ZERO LICENSE CARD", 620.0f);
+        const char *msg = "F-ZERO LICENSE CARD";
+        fn_1_4CF3C(620.0f, msg);
     } else if (lbl_8_bss_2C8 < 0xBE5) {
-        fn_1_4CF3C("INTERNET RANKING", 620.0f);
+        const char *msg = "INTERNET RANKING";
+        fn_1_4CF3C(620.0f, msg);
     } else if (lbl_8_bss_2C8 < 0xFB4) {
-        fn_1_4CF3C("NINTENDO GAMECUBE MEMORY CARD", 620.0f);
+        const char *msg = "NINTENDO GAMECUBE MEMORY CARD";
+        fn_1_4CF3C(620.0f, msg);
     }
     if (fn_1_3F038() != 0) {
         lbl_1_bss_96A = 0xA3;
