@@ -51,7 +51,8 @@ extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F7E0(void);
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32);
-extern void fn_1_49514(void *);
+typedef struct { u8 r, g, b, a; } AccColor;
+extern void fn_1_49514(AccColor);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
@@ -656,8 +657,8 @@ void accessory_b_draw_tag_text(DisplayData *arg0)
     fn_1_49410();
     fn_1_494DC(5);
     if (strcmp((void *)arg0->unk_3C, (void *)("STAFF")) == 0) {
-        u8 color[4] = {0xFF, 0xFF, 0x10, 0xFF};
-        fn_1_49514((void *)color);
+        AccColor color = {0xFF, 0xFF, 0x10, 0xFF};
+        fn_1_49514(color);
     }
     z = mathutilData->mtxA[2][3];
     depth = -90000.1 - 9000.0 / z;

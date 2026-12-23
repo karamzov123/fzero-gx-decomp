@@ -625,22 +625,22 @@ void fn_1_15DFD4(int index, int flags) {
 
     fn_1_496FC(320.0f, 128.0f);
     fn_1_49410();
-    ((fn_1_15DFD4_F_fn_1_49728)fn_1_49728)(1);
+    fn_1_49728(1);
     fn_1_495FC();
-    ((fn_1_15DFD4_F_fn_1_495C8)fn_1_495C8)(9);
+    fn_1_495C8(9);
 
     switch (state) {
     case 1: {
         u16 v = lbl_1_bss_50EC[index];
         if (lbl_1_bss_8FDA8[index].unk_B != 0) {
-            ((fn_1_15DFD4_F_fn_1_15DD7C)fn_1_15DD7C)(v);
+            fn_1_15DD7C(v);
         }
         break;
     }
     case 2: {
         u16 v = lbl_1_bss_50EC[index];
         if (lbl_1_bss_8FDA8[index].unk_B != 0) {
-            ((fn_1_15DFD4_F_fn_1_15DD7C)fn_1_15DD7C)(v);
+            fn_1_15DD7C(v);
         }
         break;
     }
@@ -650,15 +650,15 @@ void fn_1_15DFD4(int index, int flags) {
     case 4: {
         u16 v = lbl_1_bss_50EC[index];
         if (lbl_1_bss_8FDA8[index].unk_B != 0) {
-            ((fn_1_15DFD4_F_fn_1_15DD7C)fn_1_15DD7C)(v);
+            fn_1_15DD7C(v);
         }
         break;
     }
     }
 
     fn_1_49614();
-    ((fn_1_15DFD4_F_fn_1_49728)fn_1_49728)(0);
-    ((fn_1_15DFD4_F_fn_1_A4C9C)fn_1_A4C9C)(index, state);
+    fn_1_49728(0);
+    fn_1_A4C9C(index, state);
 }
 
 f32 fn_1_15E1D0(u32 arg0) {
