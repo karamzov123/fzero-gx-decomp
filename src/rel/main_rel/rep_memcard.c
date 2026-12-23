@@ -62,10 +62,10 @@ extern s32 fn_1_BA144(RepMemcardReplay *replay);
 extern void fn_1_BC29C(RepMemcardReplay *replay);
 extern void fn_1_BC310(RepMemcardReplay *replay);
 #ifdef __MWERKS__
-extern void fn_1_C0510(void *arg0, u32 arg1, uintptr_t arg2);
+extern void fn_1_C0510(void *obj);
 #else
-extern void fn_1_C0510(void *arg0);
-#define fn_1_C0510(arg0, arg1, arg2) (fn_1_C0510)(arg0)
+extern void fn_1_C0510(void *obj);
+#define fn_1_C0510(arg0) (fn_1_C0510)(arg0)
 #endif
 extern void fn_1_C1394(RepMemcardReplay *replay);
 #ifdef __MWERKS__
@@ -191,7 +191,7 @@ void fn_1_1549B8(void) {
     lbl_1_bss_8EDA4.unk_8 = lbl_1_bss_8ED90;
     lbl_1_bss_8EDA4.unk_C = lbl_1_bss_8ED94;
     lbl_1_bss_8EDA4.unk_10 = 5;
-    fn_1_C0510(&lbl_1_bss_8EDA4, lbl_1_bss_8ED94, (uintptr_t)lbl_1_bss_8ED90);
+    fn_1_C0510(&lbl_1_bss_8EDA4);
     lbl_1_data_49AB4 = 3;
 }
 

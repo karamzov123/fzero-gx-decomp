@@ -120,7 +120,7 @@ extern s32 camera_get_state(void);
 extern u32 camera_get_status(void);
 extern u32 fn_1_3F854(void);
 extern void fn_1_55210(void *value);
-extern void *fn_1_563B8(void *);
+extern uintptr_t fn_1_563B8(uintptr_t callback);
 extern void fn_1_566EC(int enable, u8 alpha);
 extern void avline_set_blend(u32 type, u32 src, u32 dst, u32 op);
 #ifdef __MWERKS__
@@ -478,7 +478,7 @@ void fn_1_FD1D4(CasManager *arg0, CasView *arg1) {
     value = arg0->obj;
     lbl_8006DB74(local);
     if (persistent->tex != 0 && (persistent->tex->flags & ~0x7fffffffU) != 0) {
-        result = fn_1_563B8(fn_1_FCF50);
+        result = (void *)fn_1_563B8((uintptr_t)fn_1_FCF50);
         mode = persistent->tex->part;
         if (mode == 0) {
             fn_1_7EB8C(value, 1.0f);
@@ -486,7 +486,7 @@ void fn_1_FD1D4(CasManager *arg0, CasView *arg1) {
             fn_1_7F230(value, mode, 1.0f);
         }
         lbl_8006DBAC(local);
-        fn_1_563B8(result);
+        fn_1_563B8((uintptr_t)result);
     }
 }
 
@@ -501,7 +501,7 @@ void fn_1_FD27C(CasManager *arg0, CasView *arg1) {
     value = arg0->obj;
     lbl_8006DB74(local);
     if (persistent->tex != 0 && (persistent->tex->flags & ~0x7fffffffU) != 0) {
-        result = fn_1_563B8(fn_1_FCF50);
+        result = (void *)fn_1_563B8((uintptr_t)fn_1_FCF50);
         mode = persistent->tex->part;
         if (mode == 0) {
             fn_1_7EB8C(value, 1.0f);
@@ -509,7 +509,7 @@ void fn_1_FD27C(CasManager *arg0, CasView *arg1) {
             fn_1_7F20C(value, mode, 1.0f);
         }
         lbl_8006DBAC(local);
-        fn_1_563B8(result);
+        fn_1_563B8((uintptr_t)result);
     }
 }
 
@@ -864,7 +864,7 @@ void fn_1_FDD7C(BgCasRacer **arg0, BgCasScene *scene) {
             return;
         }
     }
-    saved = fn_1_563B8(fn_1_FCF50);
+    saved = (void *)fn_1_563B8((uintptr_t)fn_1_FCF50);
     mode = index;
     fn_1_566EC(1, 0xFF);
     if (racer->unk_32C != NULL) {
@@ -880,7 +880,7 @@ void fn_1_FDD7C(BgCasRacer **arg0, BgCasScene *scene) {
         fn_1_7F1E8(racer, mode, value);
     }
     fn_1_566EC(0, 0);
-    fn_1_563B8(saved);
+    fn_1_563B8((uintptr_t)saved);
     racer->unk_3BA = state;
 }
 
@@ -921,7 +921,7 @@ void fn_1_FDEC8(fn_1_FDEC8_Racer **arg0, fn_1_FDEC8_Scene *scene) {
         } else {
             value = 1.0f;
         }
-        saved = fn_1_563B8(fn_1_FCF50);
+        saved = (void *)fn_1_563B8((uintptr_t)fn_1_FCF50);
         mode = index;
         fn_1_566EC(1, 0xFF);
         if (index == 0) {
@@ -932,7 +932,7 @@ void fn_1_FDEC8(fn_1_FDEC8_Racer **arg0, fn_1_FDEC8_Scene *scene) {
             fn_1_7F1E8(racer, mode, value);
         }
         fn_1_566EC(0, 0);
-        fn_1_563B8(saved);
+        fn_1_563B8((uintptr_t)saved);
         racer->unk_3BA = state;
     }
     lbl_8006DBAC(mtx);
@@ -972,7 +972,7 @@ s16 mode;
 s16 saved;
 f32 alpha;
 lbl_8006DB74(inner);
-obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->part; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F20C(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
+obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->part; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = (void *)fn_1_563B8((uintptr_t)fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F20C(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8((uintptr_t)prev); obj->unk_3BA = saved; } ;
 lbl_8006DBAC(inner);
 }
 static inline void cas_draw_nested(CasManager *ref, CasView *ctx) {
@@ -989,7 +989,7 @@ void *prev;
 s16 mode;
 s16 saved;
 f32 alpha;
-obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->part; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = fn_1_563B8(fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F230(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8(prev); obj->unk_3BA = saved; } ;
+obj = ref->obj; saved = obj->unk_3BA; if (saved == 3) { obj->unk_3BA = 2; } if (ctx->tex != ((void *)0)) { mode = ctx->tex->part; alpha = (obj->unk_32C == 0) ? 0.5f : 1.0f; prev = (void *)fn_1_563B8((uintptr_t)fn_1_FCF50); fn_1_566EC(1, 0xff); if (mode == 0) { fn_1_7EB8C(obj, alpha); } else if (obj->unk_390 & 0x4000000) { fn_1_7F230(obj, mode, alpha); } else { fn_1_7F1E8(obj, mode, alpha); } fn_1_566EC(0, 0); fn_1_563B8((uintptr_t)prev); obj->unk_3BA = saved; } ;
 }
 static inline void cas_draw_single(CasManager *ref, CasView *ctx) {
 u8 buf[0x30];

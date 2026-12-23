@@ -137,10 +137,10 @@ typedef s32 (*FilterCallback)(u32, void *);
 extern void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset);
 extern void fn_1_9CC6C(void *arg0, s32 arg1);
 #ifdef __MWERKS__
-extern void lbl_8006D7B0(s32);
+extern void lbl_8006D7B0(void);
 #else
 extern void lbl_8006D7B0(void);
-#define lbl_8006D7B0(arg) (lbl_8006D7B0)()
+#define lbl_8006D7B0() (lbl_8006D7B0)()
 #endif
 extern s32 lbl_8006D24C(f32, f32);
 #ifdef __MWERKS__
@@ -2243,7 +2243,7 @@ void fn_1_9CCE8(s32 arg0) {
 
     switch (arg0) {
     case 1:
-        lbl_8006D7B0(arg0);
+        lbl_8006D7B0();
         break;
     case 2:
         fn_8006E294(&value);

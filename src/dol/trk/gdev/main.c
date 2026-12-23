@@ -24,7 +24,7 @@ extern s32 DBWrite(void *, s32);
 extern s32 DBRead(void *buf, u32 count);
 extern s32 DBQueryData(void);
 extern u32 DBInitInterrupts(void);
-extern u32 DBInitComm(uintptr_t, u32);
+extern void DBInitComm(u32 *arg0, u32 arg1);
 
 s32 lbl_801A6E10 __attribute__((aligned(16)));
 extern u8 lbl_801A5E78[0x500];
@@ -139,7 +139,7 @@ int gdev_cc_shutdown(void) {
 
 s32 gdev_cc_initialize(u32 arg0, u32 arg1) {
     MWTRACE(1, "CALLING EXI2_Init\n");
-    DBInitComm(arg0, arg1);
+    DBInitComm((void *)arg0, arg1);
     MWTRACE(1, "DONE CALLING EXI2_Init\n");
     CircleBufferInitialize(&lbl_801A6378, (uintptr_t)lbl_801A5E78, 1280);
     return 0;

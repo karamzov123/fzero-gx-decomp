@@ -33,7 +33,7 @@ struct fn_1_1FE8_Arg1 {
     u8 unk_4; u8 unk_5; u8 unk_6; u8 unk_7;
 };
 
-extern void fn_1_15665C(uintptr_t, s32);
+extern void fn_1_15665C(void *owner, s32 index);
 extern void fn_1_156730(s32 index);
 extern void reset_check(void *);
 extern void PADRead(void *);
@@ -187,7 +187,7 @@ void pad_poll_raw(Sig_fn_8001CF80_PADStatus *pads) {
         case 0x08000000:
             if (gbaIds[i] == -1) {
                 fn_8006B294(i, &gbaIds[i]);
-                fn_1_15665C(gbaIds[i], i);
+                fn_1_15665C((void *)gbaIds[i], i);
                 gbaStates[i] = 0;
             }
             break;

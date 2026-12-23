@@ -178,8 +178,8 @@ extern void ADXT_Init(void);
 extern void fn_8004B7D4();
 extern void fn_8004BBA4(void (*callback)(void *object, const char *message), void *object);
 extern void fn_80065890();
-extern void fn_8006589C(uintptr_t);
-extern void fn_800658A8(uintptr_t);
+extern void fn_8006589C(void (*callback)(s32, u32));
+extern void fn_800658A8(void (*callback)(u32, u32));
 extern void fn_80067974(void);
 extern void AXARTServiceSounds(void);
 extern void MIXUpdateSettings(void);
@@ -1603,8 +1603,8 @@ void sound_system_init(void) {
     fn_800678E4(lbl_1_data_345E8, lbl_1_data_34628);
     fn_80065890((uintptr_t)fn_1_A04AC);
 #else
-    fn_800658A8((uintptr_t)fn_1_A04AC);
-    fn_8006589C((uintptr_t)fn_1_9FF54);
+    fn_800658A8((void *)fn_1_A04AC);
+    fn_8006589C((void *)fn_1_9FF54);
     t17 = fn_1_44A4();
     fn_80065890(t17);
 #endif
@@ -1751,8 +1751,8 @@ void sound_system_restart(void) {
 #if VERSION == VERSION_PAL
     fn_80065890((uintptr_t)fn_1_A04AC);
 #else
-    fn_800658A8((uintptr_t)fn_1_A04AC);
-    fn_8006589C((uintptr_t)fn_1_9FF54);
+    fn_800658A8((void *)fn_1_A04AC);
+    fn_8006589C((void *)fn_1_9FF54);
     fn_80065890(fn_1_44A4());
 #endif
     ADXT_Stop(lbl_1_bss_6EAD0->bgm);

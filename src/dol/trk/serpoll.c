@@ -26,9 +26,9 @@ extern void TRKConstructEvent(void *event, u32 type);
 extern void TRKPostEvent(InitData *data);
 extern void *TRKGetBuffer(s32 arg0);
 extern s32 TRKPollUART(void);
-extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
+extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);
-extern s32 TRKReadUARTN(void *dst, u32 size);
+extern s32 TRKReadUARTN(void *data, u32 size);
 extern s32 TRKAppendBuffer_ui8(void *buffer, const void *data, u32 length);
 extern uintptr_t TRKReleaseBuffer(u32 arg0);
 extern u32 GetTRKConnected(void);
@@ -97,7 +97,7 @@ s32 TRKTestForPacket(void) {
     s32 local_10[0x10];
     u32 local_C;
     s32 diff;
-    u32 local_8;
+    TRKBuffer *local_8;
     s32 result;
 
     if (TRKPollUART() <= 0) {
@@ -105,14 +105,14 @@ s32 TRKTestForPacket(void) {
     }
     result = TRKGetFreeBuffer(&local_C, &local_8);
     MWTRACE(4, "TestForPacket : FreeBuffer is  %ld\n", result);
-    TRKSetBufferPosition((void *)local_8, 0);
+    TRKSetBufferPosition(local_8, 0);
     if (TRKReadUARTN(local_10, 0x40) == 0) {
-        TRKAppendBuffer_ui8((void *)local_8, local_10, 0x40);
+        TRKAppendBuffer_ui8(local_8, local_10, 0x40);
         result = local_C;
         if ((diff = local_10[0] - 0x40) > 0) {
             MWTRACE(1, "Reading payload %ld bytes\n", diff);
             if (TRKReadUARTN(local_50, local_10[0] - 0x40) == 0) {
-                TRKAppendBuffer_ui8((void *)local_8, local_50, local_10[0]);
+                TRKAppendBuffer_ui8(local_8, local_50, local_10[0]);
             } else {
                 MWTRACE(8, "TestForPacket : Invalid size of packet hdr.size\n");
                 TRKReleaseBuffer(result);

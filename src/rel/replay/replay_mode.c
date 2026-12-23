@@ -88,10 +88,10 @@ extern void fn_1_47A60(s16);
 extern void game_b_free_extra(u32);
 extern u32 fn_1_154D84(void *);
 #ifdef __MWERKS__
-extern void fn_1_1547FC(u32);
+extern void fn_1_1547FC(void);
 #else
 extern void fn_1_1547FC(void);
-#define fn_1_1547FC(arg) (fn_1_1547FC)()
+#define fn_1_1547FC() (fn_1_1547FC)()
 #endif
 extern void fn_1_41A8(void);
 
@@ -461,7 +461,7 @@ void fn_13_E8C(void) {
     fn_1_47A60(lbl_1_bss_960);
     game_b_free_extra(1);
     lbl_13_bss_4C = fn_1_154D84(lbl_801A63D0);
-    fn_1_1547FC(lbl_13_bss_4C);
+    fn_1_1547FC();
 }
 /* fzgx:end fn_13_E8C */
 

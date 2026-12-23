@@ -456,8 +456,7 @@ p->unk_1--;
 /* fzgx:end name_entry_fixed_letter_task */
 
 /* fzgx:begin name_entry_line_task */
-typedef GXColor Sig_fn_800081C8_Color;
-extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
+extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 #include "dol/boot_picture.h"
 
 /* One line of letters on the screen (one per character page), created in name_entry_init. */

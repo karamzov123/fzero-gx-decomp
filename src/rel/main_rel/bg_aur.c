@@ -95,7 +95,7 @@ extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
-extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
+extern s16 fn_1_3F0C8(void);
 extern f32 get_perspective_tan(void);
 extern void fn_1_627C();
 extern void *fn_1_8627C(s32 index);
@@ -181,7 +181,7 @@ void fn_1_150654(void) {
     s32 x;
 
     work = (BgAurWork *)lbl_1_data_2A7E0.unk_3C;
-    if (fn_1_3F0C8(&lbl_1_data_2A7E0) == 40) {
+    if (fn_1_3F0C8() == 40) {
         return;
     }
 

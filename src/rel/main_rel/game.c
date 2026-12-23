@@ -685,7 +685,7 @@ extern u32 fn_1_F45B4(void);
 extern void RumbleInit(void);
 extern void RumbleMain(void);
 extern void RumbleEnd(void);
-extern void RumbleSetIfEnabled(s32, intptr_t, intptr_t);
+extern void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2);
 extern void RumbleStopAll(void);
 extern void GameCalcLight(void *);
 extern void CarCalcLight(void *);
@@ -4309,7 +4309,7 @@ void fn_1_32A40(CarBody *racer) {
             if (player != -1) {
                 u8 mask = 1 << player;
                 if (!(lbl_1_bss_50F4 & mask)) {
-                    RumbleSetIfEnabled(player, 5, 0);
+                    RumbleSetIfEnabled(player, (void *)5, 0);
                 }
                 lbl_1_bss_50F4 |= mask;
                 lbl_1_bss_3C30.unk_1468[player] = lbl_1_bss_3C30.unk_4;

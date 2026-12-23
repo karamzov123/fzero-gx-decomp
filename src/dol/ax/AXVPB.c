@@ -7,7 +7,7 @@
 
 /* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
 
-extern AXVPB *__AXGetStackHead(u32 priority);
+extern AXVPB *__AXGetStackHead(u32 index);
 extern u32 __AXGetCommandListCycles(void);
 extern void __AXDepopVoice(AXPB *p);
 extern void __AXPushCallbackStack(AXVPB *p);

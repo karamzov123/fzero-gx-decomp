@@ -1330,7 +1330,7 @@ extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern u8 bg_lig_noop_a(u8);
 extern void fn_1_151BDC(void *);
-extern Sig_fn_1_FCFA4_CasObj *fn_1_7F428(u32);
+extern uintptr_t fn_1_7F428(u32 arg0);
 extern void fn_1_FCFA4(Sig_fn_1_FCFA4_CasObj *);
 extern void fn_1_FD27C(Sig_fn_1_FCFA4_CasObj *, Sig_fn_1_FCFA4_CasEntry *);
 extern void fn_1_FDD7C(Sig_fn_1_FCFA4_CasObj *, Sig_fn_1_FCFA4_CasEntry *);
@@ -1495,7 +1495,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
                 fn_1_FCFA4(fn_1_13F8B0(selected));
             }
         } else if (lbl_1_bss_962 == 0x24) {
-            object = fn_1_7F428((u8)selected);
+            object = (void *)fn_1_7F428((u8)selected);
             if (!object) return 0;
             target = object->unk_0;
             if (selected >= 4) return 0;

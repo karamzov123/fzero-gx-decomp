@@ -231,14 +231,14 @@ extern u8 fn_1_8DB94(void);
 extern u32 fn_1_F47AC(void);
 extern void enemy_ctrl_d_update_mode(Machine *m);
 extern void enemy_ctrl_d_update_formation(Machine *car);
-extern void fn_80006E10(uintptr_t arg0);
+extern void fn_80006E10(const char *path);
 #ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32 x, f32 y);
 #else
 extern s32 lbl_8006D24C(f32 x, f32 y);
 #endif
 extern void *fn_800793D4(void *arg0, u32 arg1, u32 arg2);
-extern u32 fread(void *dst, u32 size, u32 count, intptr_t fp);
+extern size_t fread(void *dst, size_t size, size_t count, void *file);
 extern EnemyFile *fopen(const char *name, const char *mode);
 extern u32 fwrite(const void *data, u32 size, u32 count, void *file);
 extern int fflush(void *file);
@@ -624,13 +624,13 @@ void enemy_ctrl_init(Machine *arg0) {
     sprintf(name, "line%02d.bin", fn_1_3F1F8());
     fp = fopen(name, "rb");
     if (fp != NULL) {
-        fread(lbl_1_bss_7AC54, 0x800, 1, (intptr_t)fp);
+        fread(lbl_1_bss_7AC54, 0x800, 1, (void *)fp);
         fflush(fp);
         fclose(fp);
         loaded = 1;
     }
     if (loaded == 0) {
-        fn_80006E10((uintptr_t)"enemy_line");
+        fn_80006E10("enemy_line");
         if (fn_1_45730(name, &res)) {
             fn_1_458A0(&res, lbl_1_bss_7AC54, 0x800, 0);
             fn_1_45850(&res);
@@ -644,7 +644,7 @@ void enemy_ctrl_init(Machine *arg0) {
                 }
             }
         }
-        fn_80006E10((uintptr_t)"..");
+        fn_80006E10("..");
     }
 
     track = (EnemyTrack *)fn_1_14F04();

@@ -170,7 +170,7 @@ extern void fn_1_133DBC(void *context);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_138120(char *);
-extern u32 camera_update_state(void *);
+extern void camera_update_state(__typeof__(lbl_1_bss_F68) state);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_55210(void *);
@@ -1056,7 +1056,7 @@ void emblem_paste_disp(void) {
     if (STATE.unk_24 <= -15 || (STATE.unk_C & 0x01000000) || (STATE.unk_C & 0x02000000)) {
         rot = (S16Vec3){0, 0, 0};
         if (BIT(SLOT.emblems[STATE.unk_15].flags, 1)) rot.y = SLOT.emblems[STATE.unk_15].rot.y;
-        camera_update_state(&lbl_3_bss_9F640);
+        camera_update_state((void *)&lbl_3_bss_9F640);
         lbl_8006DCA4();
         mathutil_mtxA_rotate_x(STATE.unk_26.x);
         mathutil_mtxA_rotate_y(STATE.unk_26.y);
@@ -1072,7 +1072,7 @@ void emblem_paste_disp(void) {
                     vec_set_xyz(&camera.view.eye, 0.0f, 0.0f, 5.0f);
                     vec_set_xyz(&camera.view.target, 0.0f, 0.0f, 0.0f);
                     camera.unk_20 = 0;
-                    camera_update_state(&camera);
+                    camera_update_state((void *)&camera);
                     fn_80072558();
                     fn_1_FD388(&lbl_3_bss_87040.emblems[STATE.unk_15], 5.0f / lbl_3_bss_9F640.view.eye.z);
                 }
@@ -1764,7 +1764,7 @@ void fn_3_10CB8(void) {
                 STATE.unk_2C[STATE.unk_15] = 0;
                 STATE.unk_C = 0x8000000;
             }
-            camera_update_state(&VIEW);
+            camera_update_state((void *)&VIEW);
         }
     } else {
         s16 dir;
@@ -1799,7 +1799,7 @@ void fn_3_10CB8(void) {
             MachineEmblem *out = &lbl_3_bss_87040.emblems[STATE.unk_15];
             out->rot = STATE.unk_26;
             out->view = VIEW.view;
-            camera_update_state(&CAM);
+            camera_update_state((void *)&CAM);
         }
     }
 }
@@ -2137,7 +2137,7 @@ void fn_3_11FF0(void) {
         lbl_3_bss_9F690.view.eye = eye;
     }
     lbl_3_bss_9F690.unk_20 = 0;
-    camera_update_state(&lbl_3_bss_9F690);
+    camera_update_state((void *)&lbl_3_bss_9F690);
     lbl_3_bss_7EDD8.unk_C = 0;
     lbl_3_bss_7EDD8.unk_10 = 0;
     lbl_3_bss_7EDD8.unk_26 = lbl_3_bss_7EE40.emblems[0].rot;
@@ -2330,7 +2330,7 @@ void fn_3_12B14(void) {
     lbl_3_bss_9F690.view.target = at;
     lbl_3_bss_9F640.view.target = at;
     lbl_3_bss_9F640.unk_20 = 0;
-    camera_update_state(&lbl_3_bss_9F640);
+    camera_update_state((void *)&lbl_3_bss_9F640);
 
     if (lbl_3_bss_7EDCC->unk_390 & 0x04000000) {
         fn_1_14DC68(lbl_3_bss_7EDCC->unk_3A0, 1);

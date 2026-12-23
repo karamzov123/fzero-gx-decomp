@@ -103,6 +103,35 @@ def strip(t,s,dd):
     if P.cls(dd[:n])=='P':
         t=re.sub(r'\((?:u32|s32|int|uintptr_t)\)\s*(?=%s\()'%s,'',t)
     return t
+def cast(t,s,old,dd,drop):
+    """cast the arguments (and the result) whose class the definition's prototype changes; drop arguments it does not have"""
+    t0=t; n,o=dd.index('('),old.index('('); pa=P.split(dd[n+1:-1]); oa=P.split(old[o+1:-1])
+    if pa in ([''],['void']): pa=[]
+    if '...' in dd or '__typeof__' in dd: return t
+    a_,b_=P.cls(dd[:n]),P.cls(old[:o]); cs=[(x,y) for x,y in calls(t,s)]
+    for x,y in reversed(cs):
+        if re.search(r'^[^\n]*\bextern\b|^\w[^\n;=]*$',t[t.rfind('\n',0,x)+1:x]): continue     # a declaration
+        ar=[z for z in P.split(t[x:y])]
+        if drop: ar=ar[:len(pa)]
+        for k,z in enumerate(ar):
+            if k>=len(pa) or not z.strip(): continue
+            c=P.cls(pa[k]); q=P.cls(oa[k]) if k<len(oa) else '?'
+            lead=' ' if z.startswith(' ') else ''; z=z.strip()
+            if c=='P' and (q!='P' or drop>1):
+                z=re.sub(r'^\((?:u32|s32|int|uintptr_t|intptr_t)\)\s*','',z)
+                ar[k]=lead+(z if re.match(r'^(&\w+|"|NULL$|0$)',z) and drop<2 else '(void *)'+(z if re.match(r'^[&\w.\->\[\]]+$',z) else '('+z+')'))
+            elif c in 'iU' and q=='P':
+                if 'ptr_t' not in pa[k]: return t0      # the definition truncates an address: fix the definition
+                ar[k]=lead+'(uintptr_t)'+(z if re.match(r'^[&\w.\->\[\]]+$',z) else '('+z+')')
+        e=y+1; b=t.rfind('\n',0,x)+1; i=x-len(s)-1
+        r=','.join(ar)
+        pre=''
+        stmt=re.search(r'[;{})]\s*$',t[:i])
+        if not stmt and a_=='P' and b_ in 'iU': pre='(uintptr_t)'
+        elif not stmt and a_ in 'iU' and b_=='P': pre='(void *)'
+        elif not stmt and a_=='P' and b_=='P' and drop>1: pre='(void *)'
+        t=t[:i]+pre+t[i:x]+r+t[y:]
+    return t
 def run(f):
     us=[u for u in pp.units_of(f,units) if not u.get('data')]
     if len(us)!=1 or 'src/'+us[0]['source'] not in nu: return f,[],[('skip',len(us))]
@@ -117,12 +146,13 @@ def run(f):
         ms=[m for m in rx.finditer(t) if not re.match(r'\s*(return|else)\b',m[0])]
         if not ms: bad.append((s,'nomatch'));continue
         why=''
-        for c,st in [(c,st) for c in variants(dd,t) for st in (0,1,2,3)]:
+        for c,st in [(c,st) for c in variants(dd,t) for st in (0,1,2,3,4,5,6)]:
             c2=re.sub(r'\b%s?\('%'zzz','(',c); i=c.index('('); 
             # dd is 'ret(args)': put the name in
             new=lambda m:(m[1] or '')+c[:i].rstrip()+('' if c[:i].rstrip().endswith('*') else ' ')+s+c[i:]+';'
             tt=strip(t,s,dd) if st else t
-            if st>=2:
+            if st>=4: tt=cast(t,s,olds[s],dd,st-4)
+            elif st>=2:
                 q=byvalue(reorder(tt,s,olds[s],dd),s,dd)
                 if st==3:
                     if 'S:' not in ''.join(P.cls(a) for a in P.split(dd[dd.index('(')+1:-1])): continue

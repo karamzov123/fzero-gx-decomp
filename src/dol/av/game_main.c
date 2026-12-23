@@ -58,7 +58,7 @@ extern void fn_800791A4(void);
 extern void OSGetSavedRegion(void *, void *);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void *OSAllocFromArenaHi(u32, u32);
-extern void OSSetStringTable(void *);
+extern void OSSetStringTable(const void *table);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern void PADSetAnalogMode(u32 mode);

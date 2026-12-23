@@ -49,7 +49,7 @@ static const char *const volatile adxt_build = "\nADXT/GC Ver.8.84 Build:May  9 
 extern void ADXT_ExecFsSvr(void);
 extern void ADXT_ExecServer(void);
 extern void LSC_ExecServer(void);
-extern void ADXERR_CallErrFunc1(const char *, const char *);
+extern void ADXERR_CallErrFunc1(const char *message);
 
 int adxt_exec_fssvr(void *object);
 int adxt_exec_tsvr(void *object);
@@ -134,9 +134,9 @@ int adxt_exec_main_thrd(void *object) {
 }
 
 void adxini_lscerr_cbfn(void *object, const char *message) {
-    ADXERR_CallErrFunc1(message, message);
+    ADXERR_CallErrFunc1(message);
 }
 
 void adxini_rnaerr_cbfn(void *object, const char *message) {
-    ADXERR_CallErrFunc1(message, message);
+    ADXERR_CallErrFunc1(message);
 }

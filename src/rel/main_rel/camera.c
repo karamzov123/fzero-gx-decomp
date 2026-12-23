@@ -104,7 +104,7 @@ extern s32 fn_1_8708(s32 mode, f32 *value0, f32 *value1);
 extern void fn_1_727C(void);
 extern void CameraExec(void);
 extern void CameraDisp(void);
-extern void *camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
+extern u8 *camera_get_extended_state_storage(void);
 extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
 extern u16 fn_1_A5D88(void);
@@ -942,7 +942,7 @@ void camera_update(void) {
 // Updates the camera state through the active or standard camera path.
 void camera_update_state(__typeof__(lbl_1_bss_F68) state) {
     if ((state->unk_0 >> 30) & 1) {
-        lbl_8006DBAC(camera_get_extended_state_storage(state));
+        lbl_8006DBAC(camera_get_extended_state_storage());
     } else {
         fn_8006F038(&state->unk_4, &state->unk_4 + 6,
                      *((s16 *)&state->unk_4 + 14));

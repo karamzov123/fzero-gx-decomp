@@ -165,7 +165,7 @@ void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     fn_80007664((PTE *)t0, arg0, arg1);
 }
 
-void fn_800074C4(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
+void fn_800074C4(u32 arg0, uintptr_t arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     u32 v5;
     u32 v4;
     u32 v3;
@@ -199,7 +199,7 @@ void fn_800074C4(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     }
 }
 
-void fn_800075AC(u32 arg0, u32 arg1, u32 arg2) {
+void fn_800075AC(uintptr_t arg0, u32 arg1, u32 arg2) {
     u8 flags;
     uintptr_t base;
     uintptr_t ea;
@@ -207,7 +207,7 @@ void fn_800075AC(u32 arg0, u32 arg1, u32 arg2) {
     u32 n;
     Entry *entry;
 
-    base = arg0 & ~0xFFF;
+    base = arg0 & ~(uintptr_t)0xFFF;
     ea = base;
     n = (arg1 + (base & 0xFFF) + 0xFFF) >> 12;
     flags = arg2 ? 3 : 0;

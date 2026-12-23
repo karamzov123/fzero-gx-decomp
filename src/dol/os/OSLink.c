@@ -22,8 +22,8 @@ FZGX_WEAK void OSNotifyUnlink(OSModuleInfo *module) {
 }
 #pragma dont_inline reset
 
-void OSSetStringTable(u32 arg0) {
-    *(u32 *)0x800030D0 = arg0;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+void OSSetStringTable(const void *table) {
+    *(u32 *)0x800030D0 = (uintptr_t)table;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
 }
 
 BOOL Relocate(OSModuleHeader *newModule, OSModuleHeader *module) {

@@ -10,7 +10,7 @@ SFXAObject *SFXA_Create(void);
 void SFXA_Destroy(SFXAObject *object);
 void SFXA_Finish(void);
 void SFXA_Init(void);
-void CFT_Ycc420plnToArgb8888Init(SFXLibraryWork *work);
+void CFT_Ycc420plnToArgb8888Init(void);
 
 const char lbl_12_rodata_448[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
 
@@ -130,7 +130,7 @@ void SFX_Init(void) {
         memset(&lbl_12_bss_10, 0, sizeof(lbl_12_bss_10));
         lbl_12_bss_10.handle_count = 8;
         lbl_12_bss_10.ccir_fx = 1;
-        CFT_Ycc420plnToArgb8888Init(&lbl_12_bss_10);
+        CFT_Ycc420plnToArgb8888Init();
         SFX_SUD_Init();
         SFXZ_StubB();
         SFXA_Init();

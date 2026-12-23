@@ -31,13 +31,13 @@ extern s32 lbl_801873D8;
 extern u32 lbl_801873DC[4];
 extern AhxPlayer *lbl_801873EC[16];
 
-extern s32 fn_80050180(uintptr_t);
+extern s32 fn_80050180(void *bits);
 #ifdef __MWERKS__
-extern u32 fn_800501EC(uintptr_t);
+extern s32 fn_800501EC(void *bits);
 #else
-extern s32 fn_800501EC(uintptr_t);
+extern s32 fn_800501EC(void *bits);
 #endif
-extern void fn_800504BC(uintptr_t);
+extern void fn_800504BC(void *bits);
 extern void *fn_800504EC(SJ *);
 #ifdef __MWERKS__
 extern int fn_80050F64(uintptr_t);
@@ -48,18 +48,18 @@ extern int fn_80050F6C(void);
 #define fn_80050F64(decoder) (fn_80050F64)()
 #define fn_80050F6C(decoder) (fn_80050F6C)()
 #endif
-extern s32 fn_80050F74(uintptr_t);
+extern s32 fn_80050F74(void *decoder);
 extern s32 fn_80050F90(uintptr_t, uintptr_t, uintptr_t, s32);
 #ifdef __MWERKS__
 extern s32 fn_800510C4(uintptr_t);
 #else
 extern u32 fn_800510C4(uintptr_t);
 #endif
-extern s32 fn_800510D8(uintptr_t);
-extern void fn_80051448(uintptr_t);
-extern void fn_80051594(uintptr_t, uintptr_t);
-extern void fn_80051678(uintptr_t);
-extern void fn_8005174C(uintptr_t);
+extern s32 fn_800510D8(void *obj);
+extern void fn_80051448(void *dec);
+extern void fn_80051594(void *decoder, void *bits);
+extern void fn_80051678(void *decoder);
+extern void fn_8005174C(void *arg0);
 extern void *fn_800517C0(u32 *, u32);
 extern void fn_8005190C(void);
 extern u32 fn_80051958(const char *);
@@ -83,8 +83,8 @@ void fn_80053EB0(AhxPlayer *player) {
         SJ *input = player->input;
 
         if (input->interface->get_num_data(input, 1) >= 36) {
-            fn_80051448(player->decoder);
-            fn_800510D8(player->decoder);
+            fn_80051448((void *)player->decoder);
+            fn_800510D8((void *)player->decoder);
             player->flushing = 1;
             player->state = 2;
         }
@@ -102,7 +102,7 @@ static inline s32 ahxply_bits_per_sample(AhxPlayer *player) {
 }
 
 static inline s32 ahxply_channels(AhxPlayer *player) {
-    return fn_80050F74(player->decoder);
+    return fn_80050F74((void *)player->decoder);
 }
 
 void fn_80053F38(AhxPlayer *player) {
@@ -131,7 +131,7 @@ void fn_80053F38(AhxPlayer *player) {
     if (player->flushing == 1) {
         t = obj2->interface->get_num_data(obj2, 1);
         if (!t) {
-            t = fn_80050180(player->bitstream);
+            t = fn_80050180((void *)player->bitstream);
             if (t == 1) {
                 player->state = 3;
                 return;
@@ -147,7 +147,7 @@ void fn_80053F38(AhxPlayer *player) {
     }
     if (fn_800510C4(stream) != 0) {
         lbl_801873DC[2] = fn_80053A30();
-        t = fn_800510D8(stream);
+        t = fn_800510D8((void *)stream);
         if (t == 1) {
             player->state = 3;
             return;
@@ -178,7 +178,7 @@ void fn_80053F38(AhxPlayer *player) {
         list[j]->interface->unget_chunk(list[j], 0, &temps[j]);
     }
     player->decoded += count;
-    player->consumed = ((s32)fn_800501EC(player->bitstream) + 7) / 8;
+    player->consumed = ((s32)fn_800501EC((void *)player->bitstream) + 7) / 8;
     player->total += count;
     player->since_callback += count;
     total_2 = player->limit;
@@ -196,7 +196,7 @@ void fn_80053F38(AhxPlayer *player) {
 }
 
 void fn_800541EC(AhxPlayer *player) {
-    fn_80051678(player->decoder);
+    fn_80051678((void *)player->decoder);
     player->state = 0;
 }
 
@@ -215,10 +215,10 @@ void fn_80054224(AhxPlayer *player) {
     bitstream = player->bitstream;
     if (bitstream != 0) {
         player->bitstream = 0;
-        fn_800504BC(bitstream);
+        fn_800504BC((void *)bitstream);
     }
     player->bitstream = (uintptr_t)fn_800504EC(player->input);
-    fn_80051594(player->decoder, player->bitstream);
+    fn_80051594((void *)player->decoder, (void *)player->bitstream);
     player->state = 1;
 }
 
@@ -239,12 +239,12 @@ void fn_800542C8(AhxPlayer *player) {
         index = player->index;
         if (value != 0) {
             player->bitstream = 0;
-            fn_800504BC(value);
+            fn_800504BC((void *)value);
         }
         value = player->decoder;
         if (value != 0) {
             player->decoder = 0;
-            fn_8005174C(value);
+            fn_8005174C((void *)value);
         }
         memset(player, 0, 0x4C);
         lbl_801873EC[index] = 0;

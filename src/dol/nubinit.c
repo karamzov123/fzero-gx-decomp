@@ -5,7 +5,7 @@ typedef union {
     u8 byte[4];
 } EndianTest;
 
-extern void TRK_board_display(const char *);
+extern void TRK_board_display(const char *message);
 extern u32 TRKTerminateSerialHandler(void);
 BOOL gTRKBigEndian __attribute__((aligned(8)));
 extern void MWTRACE(u32, ...);

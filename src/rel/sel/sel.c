@@ -69,7 +69,7 @@ extern void fn_1_46A60(void);
 extern void fn_1_159440(int, int);
 extern void fn_1_52070(u32);
 extern u32 fn_1_4404(void);
-extern u32 fn_1_46BA0(void *, u32);
+extern u32 fn_1_46BA0(uintptr_t arg0, u32 arg1);
 extern u32 fn_1_46ED8(void);
 extern void fn_1_46A8C(u32);
 extern u32 fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued callback writes its argument later (the two handle slots below) */
@@ -89,7 +89,7 @@ extern void fn_1_12C060(void *);
 extern void sound_stream_fade_update(void);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
-extern s32 fn_1_46DC4(intptr_t);
+extern s32 fn_1_46DC4(const char *path);
 extern void ADXT_SetOutVol(void *, u32);
 extern void ADXT_Stop(void *);
 extern void sound_scene_end(void);
@@ -828,7 +828,7 @@ extern void fn_1_7B184(s32);
 extern void fn_1_9AA2C(s32);
 extern void fn_1_12E0B8(s16, s16, void *, void *, s32, const char * *, u32);
 extern void fn_800713E0(void *, void *);
-extern void fn_1_8019C(uintptr_t);
+extern void fn_1_8019C(void *arg0);
 extern void fn_1_12B3F8(void *, void *, void *, void *, void *, void *);
 extern void fn_1_12C6BC(MachineParts *parts);
 extern void fn_10_1B658(void);
@@ -1040,7 +1040,7 @@ void _prolog(void) {
         heap = fn_1_4404();
         size = OSCheckHeap(__OSCurrHeap) - 0x10000;
         lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, 0x2ED);
-        fn_1_46BA0(lbl_10_data_578, size);
+        fn_1_46BA0((u32)lbl_10_data_578, size);
         fn_1_46A8C((fn_1_46ED8() & ~0x1F) - lbl_10_bss_10);
         fn_1_465D0("vehicle/vehicle_sel.arc.lz", 2);
         fn_1_46B44(fn_10_C654, lbl_1_bss_8B5F4);
@@ -1255,7 +1255,7 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_6400();
     fn_1_46BFC();
-    fn_1_46DC4((intptr_t)"vehicle/vehicle_sel.arc.lz");
+    fn_1_46DC4("vehicle/vehicle_sel.arc.lz");
 
     if (lbl_1_bss_960 != 1 || lbl_1_bss_962 != 0x10) {
         if (lbl_1_bss_6EAD0 != 0) {
@@ -3255,7 +3255,7 @@ void fn_10_5230(void) {
     heap = fn_1_4404();
     size = OSCheckHeap(__OSCurrHeap) - 0x10000;
     lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, VERSION_SELECT(0xC60, 0xC60, 0xC59));
-    fn_1_46BA0(lbl_10_data_578, size);
+    fn_1_46BA0((u32)lbl_10_data_578, size);
     if (gs->flags & 0x02000000) {
         s32 kinds[10] = {0, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D};
 
@@ -3936,8 +3936,8 @@ void fn_10_7130(void) {
                            (lbl_10_data_454) * 0xc + 0x338),
                 *(void **)((u8 *)lbl_10_bss_49380 + off +
                            lbl_10_data_45A % 4 * 4 + 0x37c));
-            fn_1_8019C(*(u32 *)((u8 *)(lbl_10_bss_49380) + off +
-                                (lbl_10_data_454) * 0xc + 0x338));
+            fn_1_8019C((void *)(*(u32 *)((u8 *)(lbl_10_bss_49380) + off +
+                                (lbl_10_data_454) * 0xc + 0x338)));
             *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) =
                 lbl_10_data_45A;
         }
@@ -5929,7 +5929,7 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
                 size = OSCheckHeap(__OSCurrHeap) - 0x10000;
                 lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, SEL_LATE_LINE(0x16AD));
                 if (size > 0x1E000) {
-                    fn_1_46BA0(lbl_10_data_578, size);
+                    fn_1_46BA0((u32)lbl_10_data_578, size);
                     lbl_10_bss_C = 0;
                 }
                 OSSetCurrentHeap(heap);

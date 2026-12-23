@@ -141,12 +141,12 @@ extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s16 value);
-extern void bg_win_load_string_table(uintptr_t);
+extern void bg_win_load_string_table(void *obj);
 extern void fn_80006E10(void *);
 extern void fn_1_48780(void);
 extern void fn_1_37E98(void);
-extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
+extern void fn_800074C4(u32 arg0, uintptr_t arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
+extern void fn_800075AC(uintptr_t arg0, u32 arg1, u32 arg2);
 extern s32 calc_linear_offset(s32 a, s32 b, s32 c, s32 d);
 extern void sound_streams_pause(void);
 extern void RumbleStopAll(void);
@@ -697,7 +697,7 @@ void fn_1_814(void *raw_arg0) {
         OSSetArenaHi((void *)v3);
 #endif
     }
-    bg_win_load_string_table(v3);
+    bg_win_load_string_table((void *)v3);
     fn_80006E10((".."));
 }
 
@@ -792,7 +792,7 @@ void fn_1_95C(void) {
         OSSetArenaHi(data);
         fn_80008BEC(path, 0, 12);
         /* 0x23800000, 0x6000 */
-        fn_800074C4(calc_linear_offset(224, 0x280000, 0xFF953892, 0x153892), data, calc_linear_offset(60, 400, 0, 576), 0, 0, 3);
+        fn_800074C4(calc_linear_offset(224, 0x280000, 0xFF953892, 0x153892), (uintptr_t)data, calc_linear_offset(60, 400, 0, 576), 0, 0, 3);
 
         /* the 41 machines, last id first, each taking the next name from 0x23801CE0 */
         name = (char *)(calc_linear_offset(458, 0x140000, 0x645892, 0x1C5892) + 0x1CE0);
@@ -824,7 +824,7 @@ void fn_1_95C(void) {
         }
 
         DCFlushRange(data, calc_linear_offset(60, 400, 0, 576));
-        fn_800075AC(data, calc_linear_offset(60, 400, 0, 576), 1);
+        fn_800075AC((uintptr_t)data, calc_linear_offset(60, 400, 0, 576), 1);
     }
     fn_80006E10("..");
 }

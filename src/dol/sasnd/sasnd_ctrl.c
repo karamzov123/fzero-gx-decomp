@@ -2,7 +2,7 @@
  * inlines fn_80064E84, which comes after it in .text. */
 #include "sasnd/sasnd.h"
 
-extern void *AXAcquireVoice(u32, s32 (*)(void *), u32);
+extern void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
 #ifdef __MWERKS__
@@ -415,7 +415,7 @@ s32 fn_8006496C(u32 priority) {
     void *result;
 
     result_index = -1;
-    result = AXAcquireVoice(priority & 0xFF, (s32 (*)(void *))fn_800647F0, lbl_801A6C80->unk_44C);
+    result = AXAcquireVoice(priority & 0xFF, (void (*)(void *))fn_800647F0, lbl_801A6C80->unk_44C);
     if (result != 0) {
         for (i = 0; i < 0x40; i++) {
             if (lbl_801A6C80->voice[i].state == 0xFF) {

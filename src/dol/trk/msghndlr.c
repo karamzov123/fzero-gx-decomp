@@ -22,7 +22,7 @@ typedef struct TRKReplyBuffer {
 } TRKReplyBuffer;
 
 extern s32 TRKTargetStop(void);
-extern s32 TRKWriteUARTN(void *, u32);
+extern s32 TRKWriteUARTN(const void *data, u32 size);
 extern s32 TRKSetBufferPosition(TRKBuffer *, u32);
 extern uintptr_t TRKResetBuffer(TRKBuffer *, u32);
 extern s32 TRKMessageSend(TRKBuffer *);
@@ -38,7 +38,7 @@ extern s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuff
 extern DSError TRKAppendBuffer(TRKBuffer *, const void *, size_t);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *, const u8 *, int);
 extern DSError TRKReadBuffer(TRKBuffer *, void *, size_t);
-extern s32 TRKTargetAccessMemory(void *, u32, u32 *, u32, s32);
+extern s32 TRKTargetAccessMemory(uintptr_t arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
 extern void MWTRACE(u32, ...);
 extern s32 usr_puts_serial(const char *message);
 extern void SetUseSerialIO(u32 serialIO);
@@ -413,7 +413,7 @@ s32 TRKDoWriteMemory(TRKBuffer *buffer) {
 #endif
     {
         TRKReadBuffer(buffer, data, transferred);
-        result = TRKTargetAccessMemory(data, start, &transferred, (options & 8) == 0, 0);
+        result = TRKTargetAccessMemory((uintptr_t)data, start, &transferred, (options & 8) == 0, 0);
     }
     TRKResetBuffer(buffer, 0);
 
@@ -480,7 +480,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
     } else
 #endif
     {
-        result = TRKTargetAccessMemory(data, start, &transferred, (options & 8) == 0, 1);
+        result = TRKTargetAccessMemory((uintptr_t)data, start, &transferred, (options & 8) == 0, 1);
     }
     TRKResetBuffer(buffer, 0);
 

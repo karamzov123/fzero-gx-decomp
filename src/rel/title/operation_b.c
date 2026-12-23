@@ -21,7 +21,7 @@ extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3EFF0(void (*arg1)(RaceState *), u8 arg2);
-extern void fn_1_3F02C(uintptr_t);
+extern void fn_1_3F02C(void (*arg1)(RaceState *gs));
 extern s32 fn_1_1555B0(s32);
 extern void fn_1_14A1AC(u8);
 extern void fn_1_14BC40(void);
@@ -101,7 +101,7 @@ void title_operation_update(void) {
         fn_1_3ED8C(0, 3, 1, lbl_8_data_A0C0, 10, 10, 0);
         fn_1_3EB78(0, 0, 0, 0);
         fn_1_3EFF0(title_operation_setup_task, 1);
-        fn_1_3F02C((uintptr_t)title_operation_task_noop);
+        fn_1_3F02C((void *)title_operation_task_noop);
         fn_1_3EF08(0);
         fn_1_14A1AC(lbl_1_bss_8E51D);
         fn_1_14BC40();

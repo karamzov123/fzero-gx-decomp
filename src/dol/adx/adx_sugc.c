@@ -8,7 +8,7 @@ static const char s_gcd[] = "GCD";
 
 extern void cvFsEntryErrFunc(CvFsErrorCallback, void *);
 extern void cvFsSetDefDev(const char *);
-extern void ADXERR_CallErrFunc1(const char *, const char *);
+extern void ADXERR_CallErrFunc1(const char *message);
 
 void adxgc_err_dvd(void *object, const char *message, void *handle);
 
@@ -28,5 +28,5 @@ void ADXGC_SetupDvdFs(u32 *p) {
 }
 
 void adxgc_err_dvd(void *object, const char *message, void *handle) {
-    ADXERR_CallErrFunc1(message, message);
+    ADXERR_CallErrFunc1(message);
 }

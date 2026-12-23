@@ -76,10 +76,10 @@ extern void GXSetProjectionv(const f32 *projection);
 extern void GXBeginDisplayList(void *list, u32 size);
 extern u32 GXEndDisplayList(void);
 #ifdef __MWERKS__
-extern void GXClearVtxDesc(u32 value);
+extern void GXClearVtxDesc(void);
 #else
 extern void GXClearVtxDesc(void);
-#define GXClearVtxDesc(value) (GXClearVtxDesc)()
+#define GXClearVtxDesc() (GXClearVtxDesc)()
 #endif
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
@@ -372,7 +372,7 @@ void fn_8007245C(u32 value) {
     u32 index;
 
     if (value != lbl_801A6D28) {
-        GXClearVtxDesc(value);
+        GXClearVtxDesc();
         lbl_801A6D28 = value;
         index = 0;
         while (index < 0x1a) {

@@ -51,19 +51,7 @@ extern void sync_game_progress_save(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
 extern void GXSetTevColor(s32 id, GXColor color);
-#ifdef __MWERKS__
-extern GXColor fn_800081C8(GXColor, GXColor, f32);
-#else
-extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
-static inline GXColor fn_800081C8_host(GXColor from, GXColor to, f32 speed) {
-    GXColor gfrom = {from.r, from.g, from.b, from.a};
-    GXColor gto = {to.r, to.g, to.b, to.a};
-    union { GXColor c; u32 word; } out;
-    out.word = (fn_800081C8)(gfrom, gto, speed);
-    return out.c;
-}
-#define fn_800081C8 fn_800081C8_host
-#endif
+extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 extern void fn_1_49514(GXColor);
 extern void fn_1_4D4C8(GXColor color, f32 z, f32 ofs);
 extern void fn_1_49528(GXColor);

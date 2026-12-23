@@ -43,7 +43,7 @@ AvAllocFn lbl_801A6D0C;
 AvFreeFn lbl_801A6D08;
 
 extern u32 ARGetDMAStatus(void);
-extern void ARStartDMA(u32, void *, u32, u32);
+extern void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 extern void fn_80071C04(void *, void *);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
@@ -161,7 +161,7 @@ void *fn_80071044(u32 address, u32 size, struct AvTextureList *textures) {
     DCInvalidateRange(data, rounded_size);
     while (ARGetDMAStatus() != 0) {
     }
-    ARStartDMA(1, data, address, size);
+    ARStartDMA(1, (uintptr_t)data, address, size);
     while (ARGetDMAStatus() != 0) {
     }
     fn_80078DA8(buffer, data, textures);
@@ -417,7 +417,7 @@ struct AvTextureList *fn_800715A0(u32 address, u32 size) {
     DCInvalidateRange(file, rounded);
     while (ARGetDMAStatus() != 0) {
     }
-    ARStartDMA(1, file, address, size);
+    ARStartDMA(1, (uintptr_t)file, address, size);
     while (ARGetDMAStatus() != 0) {
     }
     list->count = *file;

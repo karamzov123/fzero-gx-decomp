@@ -59,7 +59,7 @@ extern f32 fn_1_8652C(s32 mode);
 extern void fn_1_9A508(void);
 extern void fn_1_9A7A8(GXColor *color);
 extern void fn_1_9AD54(void);
-extern void fn_1_9AD88(Obj_1_data_2A7E0 *obj);
+extern void fn_1_9AD88(void);
 extern u32 fn_1_9D260(void);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
@@ -348,7 +348,7 @@ void fn_1_D3E08(void) {
 
     view = fn_1_5910();
     work = (BgLigWork *)lbl_1_data_2A7E0.unk_3C;
-    fn_1_9AD88(&lbl_1_data_2A7E0);
+    fn_1_9AD88();
     arg = fn_1_9D260();
 
     if (fn_1_D3E90() == 0) {

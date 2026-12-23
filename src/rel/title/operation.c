@@ -144,7 +144,7 @@ extern void fn_1_F47A0(u32);
 extern void CalcSingleLight(void *);
 extern void camera_init(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void fn_80006E10(uintptr_t);
+extern void fn_80006E10(const char *path);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
@@ -523,10 +523,10 @@ void fn_8_663C(void *arg0) {
     parts0.indices[0] = 7;
     parts0.indices[1] = 27;
     parts0.indices[2] = 59;
-    fn_80006E10((uintptr_t)"vehicle_parts/");
+    fn_80006E10("vehicle_parts/");
     fn_1_14D728(&parts1, lbl_8_bss_2B8);
     fn_1_14D728(&parts0, lbl_8_bss_2BC);
-    fn_80006E10((uintptr_t)"..");
+    fn_80006E10("..");
     OSSetCurrentHeap(t2);
 }
 

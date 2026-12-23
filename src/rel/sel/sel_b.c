@@ -680,7 +680,7 @@ extern void fn_10_13ECC(void);
 extern void fn_10_10C24(void);
 extern char *fn_10_21C20(s16 row, s16 column);
 extern void fn_1_1380F0(void *);
-extern void fn_1_133DBC(s32);
+extern void fn_1_133DBC(void *context);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_13D02C(void);
 extern void fn_1_13B328(u32 arg0, s32 arg1);
@@ -745,7 +745,7 @@ extern s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1);
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_1_53C9C(uintptr_t, uintptr_t, f32, f32, f32, f32, f32);
+extern void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 extern void fn_10_1C2D8(struct Arg0 *arg0);
 extern s16 fn_1_12F028(s16 value);
 extern void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag);
@@ -1750,7 +1750,7 @@ void fn_10_E45C(void) {
     fn_10_13ECC();
     fn_10_10C24();
     fn_1_1380F0(fn_10_21C20(4, (s16)lbl_801A66B4));
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
 
     if ((lbl_1_bss_8B3A0.flags & 0x200) == 0) {
         found = 0;
@@ -1813,7 +1813,7 @@ void fn_10_E600(void) {
     fn_10_10C24();
     fn_1_1380F0(fn_10_21C20(4, (s16)lbl_801A66B4));
     fn_1_134AD4();
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     fn_1_13B328(0x40800000,1);
     packet = lbl_1_rodata_26F8;
     packet.image = 0x9f42;
@@ -2088,7 +2088,7 @@ void fn_10_F57C(void) {
     mode = fn_10_C258( &lbl_1_bss_8B3A0, (s32)lbl_1_bss_962);
     ready = 0;
     fn_1_134AD4();
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     if (mode == 1 || (lbl_1_bss_8B3A0.flags & 0x40000000)) {
         if (!(lbl_1_bss_8B3A0.flags & 0x80000000)) ready = 1;
     }
@@ -2330,7 +2330,7 @@ void fn_10_FF54(void) {
         fn_10_21C44(val);
     }
     fn_10_12024();
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_13DA0C();
     fn_1_13DC54();
@@ -2464,7 +2464,7 @@ end_panel:
         fn_10_12C14();
     }
     if (lbl_10_bss_4938F || lbl_10_bss_49390.unk_0) fn_1_133DE0( (void*)(s32)(1));
-    else fn_1_133DBC(1);
+    else fn_1_133DBC((void *)1);
 }
 #undef XS
 #undef YS
@@ -3564,11 +3564,11 @@ void SelComDisp(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    fn_1_53C9C(v1, (uintptr_t)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    fn_1_53C9C((void *)v1, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    fn_1_53C9C(v1, (uintptr_t)"Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    fn_1_53C9C((void *)v1, "Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     }
 }
 /* fzgx:end SelComDisp */
@@ -3590,11 +3590,11 @@ void SelSinglecheckDisp(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    fn_1_53C9C(v1, (uintptr_t)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    fn_1_53C9C((void *)v1, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    fn_1_53C9C(v1, (uintptr_t)"Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    fn_1_53C9C((void *)v1, "Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     }
 }
 /* fzgx:end SelSinglecheckDisp */
@@ -5867,7 +5867,7 @@ void SelMagCardDataDisp(void) {
     fn_1_1368A0(car, id, 0, 373.0f, 354.0f, 68.0f, 1.0f, 1.0f);
     fn_1_13A848(448, 276, 1, car, 0, 0.64f, 0.66f);
     fn_1_13A994(448, 296, 0.5f, 0.5f, 1, car, (s16)lbl_801A66B4, 0);
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     {
         Text table[13][6] = {
             {{160.0f, "NAME", "%s"}, {160.0f, "NAME", "%s"}, {160.0f, "NAME", "%s"}, {160.0f, "NAME", "%s"}, {160.0f, "NAME", "%s"}, {160.0f, "NAME", "%s"}},
@@ -6000,7 +6000,7 @@ void fn_10_1B6CC(void) {
     s32 i;
     fn_10_1B6CC_SelEntry *e;
 
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_13DC54();
     fn_1_13B328(0, 1);
@@ -6900,7 +6900,7 @@ void SelCardAllDisp(void) {
     }
     timer = lbl_10_bss_55B2C - 1;
     lbl_10_bss_55B2C = timer > 0 ? timer : 0;
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     fn_1_13D02C();
     fn_10_1E67C(lbl_10_data_5C1C[0][lbl_801A66B4]);
     fn_10_1BCD0();
@@ -7850,7 +7850,7 @@ void fn_10_21DA8(void) {
 
     fn_1_49410();
     fn_1_495B0(-2147483648);
-    fn_1_53C9C(0, value,
+    fn_1_53C9C(0, (void *)value,
         (3.2e+02f),
         (2.4e+02f),
         (0.1f),
@@ -7999,7 +7999,7 @@ void fn_10_22330(s32 show) {
             fn_1_49590(0.5f);
             /* min(1, (time - 40) / 5): the argument is written twice, as a MIN macro does */
             t = (1.0f < (time - 40.0f) / 5.0f) ? 1.0f : (time - 40.0f) / 5.0f;
-            fn_1_53C9C(0, (uintptr_t)(char *)buf, 466.0f, 453.0f, 0.00999999978f, 20.0f, (9.0f + 7.0f * t) / 24.0f);
+            fn_1_53C9C(0, (void *)((char *)buf), 466.0f, 453.0f, 0.00999999978f, 20.0f, (9.0f + 7.0f * t) / 24.0f);
         }
     }
 

@@ -191,7 +191,7 @@ extern void game_b_free_extra(s32);
 extern void fn_1_451E4(void);
 extern s32 fn_1_467F4(void);
 extern void fn_1_46A60(void);
-extern u32 fn_1_46B44(void *, uintptr_t *);
+extern u32 fn_1_46B44(uintptr_t arg0, uintptr_t arg1);
 extern void fn_1_46BA0(uintptr_t, s32);
 extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
@@ -4685,7 +4685,7 @@ void fn_7_520(void) {
         game_b_load_stage_by_index(6);
         if (lbl_7_data_12E74 != -1) {
             fn_1_46BFC();
-            fn_1_46B44(fn_7_4094, (uintptr_t *)&lbl_7_data_12E74);
+            fn_1_46B44((uintptr_t)fn_7_4094, (uintptr_t)&lbl_7_data_12E74);
         }
         OSSetCurrentHeap(heap);
     }

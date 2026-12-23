@@ -33,10 +33,10 @@ extern void *bsearch(const void *key, const void *base, u32 count, u32 size, voi
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);
 #ifdef __MWERKS__
-extern MachineRecord *fn_1_36AD0(s16 arg0, uintptr_t arg1);
+extern MachineRecord *fn_1_36AD0(void);
 #else
 extern MachineRecord *fn_1_36AD0(void);
-#define fn_1_36AD0(arg0, arg1) (fn_1_36AD0)()
+#define fn_1_36AD0() (fn_1_36AD0)()
 #endif
 extern void fn_1_55210(void *value);
 extern void fn_1_55FF0(f32 scale);
@@ -1174,7 +1174,7 @@ MachineParameterRecord *fn_1_14F6F8(s16 body, s16 cockpit, s16 booster, MachineP
 
 /* fzgx:begin fn_1_14FC80 */
 void fn_1_14FC80(s16 index, MachineParameterRecord *out) {
-    MachineRecord *record = fn_1_36AD0(index, (uintptr_t)out) + index;
+    MachineRecord *record = fn_1_36AD0() + index;
 
     fn_1_14F6F8(record->parts[0].id, record->parts[1].id, record->parts[2].id, out);
 }

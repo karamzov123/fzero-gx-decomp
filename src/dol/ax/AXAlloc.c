@@ -7,31 +7,12 @@ struct AXVPBNode {
     AXVPBNode *prev;
     u32 unk_8;
     u32 index;
-    u32 unk_10;
+    void (*callback)(void *);
     u32 unk_14;
     u8 pad_18[0x8];
     u32 unk_20;
     u8 pad_24[0x122];
     u16 unk_146;
-};
-
-struct AXAllocBlock {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u32 unk_3C;
 };
 
 static AXVPBNode *__AXStackHead[32];
@@ -43,8 +24,8 @@ uintptr_t __AXPopCallbackStack(void);
 uintptr_t __AXRemoveFromStack(AXVPBNode *arg0);
 void __AXPushFreeStack(AXVPBNode *arg0);
 
-uintptr_t __AXGetStackHead(u32 index) {
-    return (uintptr_t)__AXStackHead[index];
+AXVPBNode *__AXGetStackHead(u32 index) {
+    return __AXStackHead[index];
 }
 
 void __AXServiceCallbackStack(void) {
@@ -53,8 +34,8 @@ void __AXServiceCallbackStack(void) {
     node = (AXVPBNode *)__AXPopCallbackStack();
     while (node != 0) {
         if (node->index != 0) {
-            if (node->unk_10 != 0) {
-                ((void (*)(AXVPBNode *))node->unk_10)(node);
+            if (node->callback != 0) {
+                node->callback(node);
             }
             __AXRemoveFromStack(node);
             __AXPushFreeStack(node);
@@ -64,86 +45,20 @@ void __AXServiceCallbackStack(void) {
 }
 
 void __AXAllocInit(void) {
-    struct AXAllocBlock *tail = (struct AXAllocBlock *)__AXStackTail;
-    struct AXAllocBlock *head = (struct AXAllocBlock *)__AXStackHead;
     u32 i;
 
     lbl_801A6AB8 = 0;
-    for (i = 0; i < 2; i++) {
-        tail[i].unk_0 = 0;
-        head[i].unk_0 = 0;
-        tail[i].unk_4 = 0;
-        head[i].unk_4 = 0;
-        tail[i].unk_8 = 0;
-        head[i].unk_8 = 0;
-        tail[i].unk_C = 0;
-        head[i].unk_C = 0;
-        tail[i].unk_10 = 0;
-        head[i].unk_10 = 0;
-        tail[i].unk_14 = 0;
-        head[i].unk_14 = 0;
-        tail[i].unk_18 = 0;
-        head[i].unk_18 = 0;
-        tail[i].unk_1C = 0;
-        head[i].unk_1C = 0;
-        tail[i].unk_20 = 0;
-        head[i].unk_20 = 0;
-        tail[i].unk_24 = 0;
-        head[i].unk_24 = 0;
-        tail[i].unk_28 = 0;
-        head[i].unk_28 = 0;
-        tail[i].unk_2C = 0;
-        head[i].unk_2C = 0;
-        tail[i].unk_30 = 0;
-        head[i].unk_30 = 0;
-        tail[i].unk_34 = 0;
-        head[i].unk_34 = 0;
-        tail[i].unk_38 = 0;
-        head[i].unk_38 = 0;
-        tail[i].unk_3C = 0;
-        head[i].unk_3C = 0;
+    for (i = 0; i < 32; i++) {
+        __AXStackHead[i] = __AXStackTail[i] = 0;
     }
 }
 
 void __AXAllocQuit(void) {
-    struct AXAllocBlock *tail = (struct AXAllocBlock *)__AXStackTail;
-    struct AXAllocBlock *head = (struct AXAllocBlock *)__AXStackHead;
     u32 i;
 
     lbl_801A6AB8 = 0;
-    for (i = 0; i < 2; i++) {
-        tail[i].unk_0 = 0;
-        head[i].unk_0 = 0;
-        tail[i].unk_4 = 0;
-        head[i].unk_4 = 0;
-        tail[i].unk_8 = 0;
-        head[i].unk_8 = 0;
-        tail[i].unk_C = 0;
-        head[i].unk_C = 0;
-        tail[i].unk_10 = 0;
-        head[i].unk_10 = 0;
-        tail[i].unk_14 = 0;
-        head[i].unk_14 = 0;
-        tail[i].unk_18 = 0;
-        head[i].unk_18 = 0;
-        tail[i].unk_1C = 0;
-        head[i].unk_1C = 0;
-        tail[i].unk_20 = 0;
-        head[i].unk_20 = 0;
-        tail[i].unk_24 = 0;
-        head[i].unk_24 = 0;
-        tail[i].unk_28 = 0;
-        head[i].unk_28 = 0;
-        tail[i].unk_2C = 0;
-        head[i].unk_2C = 0;
-        tail[i].unk_30 = 0;
-        head[i].unk_30 = 0;
-        tail[i].unk_34 = 0;
-        head[i].unk_34 = 0;
-        tail[i].unk_38 = 0;
-        head[i].unk_38 = 0;
-        tail[i].unk_3C = 0;
-        head[i].unk_3C = 0;
+    for (i = 0; i < 32; i++) {
+        __AXStackHead[i] = __AXStackTail[i] = 0;
     }
 }
 
@@ -260,7 +175,7 @@ static inline AXVPBNode *__AXPopStackFromBottom(u32 priority) {
     return voice;
 }
 
-void *AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
+void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context) {
     u32 interrupts;
     AXVPBNode *voice;
     u32 i;
@@ -274,8 +189,8 @@ void *AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
                 if (voice->unk_146 == 1) {
                     voice->unk_20 = 1;
                 }
-                if (voice->unk_10 != 0) {
-                    ((void (*)(AXVPBNode *))voice->unk_10)(voice);
+                if (voice->callback != 0) {
+                    voice->callback(voice);
                 }
                 break;
             }
@@ -283,7 +198,7 @@ void *AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
     }
     if (voice) {
         __AXPushStackHead(voice, priority);
-        voice->unk_10 = callback;
+        voice->callback = callback;
         voice->unk_14 = user_context;
         __AXSetPBDefault(voice);
     }

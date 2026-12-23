@@ -114,12 +114,12 @@ const ASMTemplate lbl_80095B80 = {0x60000000, 0x60000000, 0x60000000, 0x60000000
 extern void TRKConstructEvent(TRKEvent *, NubEventType);
 extern DSError TRKPostEvent(TRKEvent *);
 extern u32 HandleOpenFileSupportRequest(uintptr_t, u32, uintptr_t, s32 *);
-extern s32 HandleCloseFileSupportRequest(uintptr_t, s32 *);
+extern s32 HandleCloseFileSupportRequest(void *arg0, u32 *arg1);
 extern u32 HandlePositionFileSupportRequest(u32, s32 *, u32, s32 *);
-extern u32 TRKSuppAccessFile(u32, uintptr_t, u32 *, s32 *, u32, u32);
+extern DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, void *io_result, BOOL need_reply, BOOL read);
 extern void TRK_flush_cache(uintptr_t, u32);
 extern u32 MWTRACE(u32, ...);
-extern void TRKAppendBuffer_ui8(uintptr_t, void *, u32);
+extern DSError TRKAppendBuffer_ui8(TRKBuffer *buffer, const u8 *data, int count);
 extern s32 TRKDoNotifyStopped(s32);
 extern DSError TRKAppendBuffer1_ui64(TRKBuffer *buffer, const u64 data);
 extern DSError TRKReadBuffer1_ui64(TRKBuffer *buffer, u64 *data);
@@ -535,7 +535,7 @@ s32 TRKTargetSupportRequest(void) {
         }
         gTRKCPUState.Default.GPR[3] = local_c;
     } else if (state == 0xD3) {
-        result = HandleCloseFileSupportRequest(gTRKCPUState.Default.GPR[4], &local_c);
+        result = HandleCloseFileSupportRequest((void *)gTRKCPUState.Default.GPR[4], (void *)&local_c);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
@@ -550,7 +550,7 @@ s32 TRKTargetSupportRequest(void) {
         *(s32 *)gTRKCPUState.Default.GPR[5] = local_8;
     } else {
         p14 = (u32 *)gTRKCPUState.Default.GPR[5];
-        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[6], p14, &local_c, 1, state == 0xD1 ? 1 : 0);
+        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], (void *)gTRKCPUState.Default.GPR[6], p14, &local_c, 1, state == 0xD1 ? 1 : 0);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
@@ -628,7 +628,7 @@ s32 TRKTargetSingleStep(u32 arg0, u32 arg1) {
     return v0;
 }
 
-void TRKTargetAddExceptionInfo(u32 arg0) {
+void TRKTargetAddExceptionInfo(TRKBuffer *buffer) {
     struct { u32 unk_0; } header;
     struct {
         u32 length;
@@ -640,9 +640,9 @@ void TRKTargetAddExceptionInfo(u32 arg0) {
         u8 rest[0x2c];
     } data;
     u32 status;
-    u32 saved_arg;
+    TRKBuffer *saved_arg;
 
-    saved_arg = arg0;
+    saved_arg = buffer;
     memset(&data, 0, 0x40);
     data.length = 0x40;
     data.type = 0x91;
@@ -651,10 +651,10 @@ void TRKTargetAddExceptionInfo(u32 arg0) {
     TRKTargetReadInstruction(&header, status);
     data.header = header.unk_0;
     data.exception = gTRKExceptionStatus.exceptionInfo.exceptionID;
-    TRKAppendBuffer_ui8(saved_arg, &data, 0x40);
+    TRKAppendBuffer_ui8(saved_arg, (void *)&data, 0x40);
 }
 
-void TRKTargetAddStopInfo(u32 arg0) {
+void TRKTargetAddStopInfo(TRKBuffer *buffer) {
     struct {
         u32 length;
         u8 type;
@@ -673,7 +673,7 @@ void TRKTargetAddStopInfo(u32 arg0) {
     TRKTargetReadInstruction(&header, gTRKCPUState.Default.PC);
     data.header = header;
     data.cpu = gTRKCPUState.Extended1.exceptionID & 0xffff;
-    TRKAppendBuffer_ui8(arg0, &data, 0x40);
+    TRKAppendBuffer_ui8(buffer, (void *)&data, 0x40);
 }
 
 s32 TRKTargetInterrupt(TRKEvent *arg0) {

@@ -152,10 +152,10 @@ extern void fn_80062654(void);
 extern void fn_80064F74(void);
 #else
 #ifdef __MWERKS__
-extern void fn_80062654(u8);
+extern void fn_80062654(void);
 #else
 extern void fn_80062654(void);
-#define fn_80062654(ch) (fn_80062654)()
+#define fn_80062654() (fn_80062654)()
 #endif
 #endif
 extern void fn_80064E84(u8, u8);
@@ -472,7 +472,7 @@ void fn_8005FDE0(u32 arg0) {
             case 5:
             case 6:
             case 7:
-                fn_80062654(channel);
+                fn_80062654();
                 break;
             case 8:
             case 9:

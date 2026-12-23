@@ -74,7 +74,7 @@ void fn_1_D720C(void) {
 
 extern void fn_1_D79E4(void *);
 extern u8 fn_1_5300(void);
-extern void fn_1_77B80(uintptr_t);
+extern void fn_1_77B80(void *obj);
 extern void fn_1_76BF8(void);
 
 extern s32 fn_1_4404(void);
@@ -93,7 +93,7 @@ void fn_1_D7274(void) {
 
     if (obj->unk_6CC != 0
         && (mode == 1 || (mode == 2 && fn_1_5300() == 1))) {
-        fn_1_77B80(obj->unk_6CC);
+        fn_1_77B80((void *)obj->unk_6CC);
     } else {
         fn_1_76BF8();
         fn_1_72648();

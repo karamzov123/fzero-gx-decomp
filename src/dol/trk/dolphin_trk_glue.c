@@ -29,7 +29,7 @@ const u32 lbl_80095BCC[65] = {
 };
 
 extern void PPCHalt(void);
-extern u32 OSEnableScheduler(u32, u32);
+extern s32 OSEnableScheduler(void);
 void TRKInterruptHandler(void);
 
 extern int Hu_IsStub(void);
@@ -126,8 +126,8 @@ void InitializeProgramEndTrap(void) {
     DCFlushRange(trap + 4, 4);
 }
 
-void TRK_board_display(u32 arg0) {
-    OSReport((const char *)&lbl_80095BCC, arg0);
+void TRK_board_display(const char *message) {
+    OSReport((const char *)&lbl_80095BCC, message);
 }
 
 void UnreserveEXI2Port(void) {
@@ -138,15 +138,15 @@ void ReserveEXI2Port(void) {
     ((DBCommVoidFn)gDBCommTable.post_stop)();
 }
 
-s32 TRKWriteUARTN(uintptr_t arg0, u32 arg1) {
+s32 TRKWriteUARTN(const void *data, u32 size) {
     u32 t0;
-    t0 = ((DBCommIOFn)gDBCommTable.write)(arg0, arg1);
+    t0 = ((DBCommIOFn)gDBCommTable.write)((uintptr_t)data, size);
     return ((s32)((-t0) | t0) >> 31);
 }
 
-s32 TRKReadUARTN(u32 arg0, u32 arg1) {
+s32 TRKReadUARTN(void *data, u32 size) {
     u32 t0;
-    t0 = ((DBCommIOFn)gDBCommTable.read)(arg0, arg1);
+    t0 = ((DBCommIOFn)gDBCommTable.read)((uintptr_t)data, size);
     return ((s32)((-t0) | t0) >> 31);
 }
 
@@ -222,6 +222,6 @@ s32 InitMetroTRKCommTable(s32 transport) {
 }
 
 void TRKEXICallBack(u32 arg0, u32 arg1) {
-    OSEnableScheduler(arg0, arg1);
+    OSEnableScheduler();
     TRKLoadContext(arg1, 1280);
 }

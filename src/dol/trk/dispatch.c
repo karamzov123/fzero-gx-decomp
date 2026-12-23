@@ -34,9 +34,9 @@ static const char lbl_8009586C[] __attribute__((aligned(4))) = "Dispatch complet
 extern void MWTRACE(u32, ...);
 extern void *TRKGetBuffer(s32 arg0);
 extern s32 TRKPollUART(void);
-extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
+extern u32 TRKGetFreeBuffer(u32 *id, TRKBuffer **buffer);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);
-extern s32 TRKReadUARTN(u32 arg0, u32 arg1);
+extern s32 TRKReadUARTN(void *data, u32 size);
 extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
 extern uintptr_t TRKReleaseBuffer(u32 arg0);
 extern u32 GetTRKConnected(void);
