@@ -11,10 +11,6 @@
 #include "sdk_addresses.h"
 #include "ppc_intrinsics.h"
 
-u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
-#define OS_BUS_CLOCK __OSBusClock
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-
 typedef struct LGFlags {
     u8 flag7 : 1;
     u8 flag6 : 1;

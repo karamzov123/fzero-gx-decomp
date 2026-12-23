@@ -862,7 +862,11 @@ extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 extern s32 CARDProbeEx(s32, s32 *, s32 *);
 extern int fn_1_B7EC4(int);
 extern s32 fn_10_C684(void);
+#ifdef __MWERKS__
 extern s32 fn_10_C694;
+#else
+extern u8 fn_10_C694(void);
+#endif
 extern u8 lbl_1_bss_8E52C;
 extern u32 lbl_1_bss_8E55C;
 extern u32 lbl_1_bss_8E560;
