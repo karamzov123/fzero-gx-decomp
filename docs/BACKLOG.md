@@ -88,7 +88,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
   only an f64 step in the last argument closes it. `coli_b.c:772` (`zero = zero`): keeps the local from being replaced by a hoisted constant (changes `fn_1_22F90` when removed).
-- **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).
+- **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (unpaused per owner 2026-12-23; lower priority than R1–R6).
 
 ### History & blocker notes
 

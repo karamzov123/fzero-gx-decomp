@@ -11,7 +11,7 @@ void *memset(void *dest, int val, size_t count);
 void DCFlushRange(void *addr, u32 nBytes);
 void ICInvalidateRange(void *addr, u32 nBytes);
 
-/* The SDK's own dont_inline pair around the two weak hooks, as in the mkdd, tww, ac, mp4 and tp copies of OSLink.c. */
+/* SDK source has this dont_inline pair around the two weak hooks (mkdd, tww, ac, mp4 and tp copies of OSLink.c). */
 #pragma dont_inline on
 FZGX_WEAK void OSNotifyLink(OSModuleInfo *module) {
     (void)module;

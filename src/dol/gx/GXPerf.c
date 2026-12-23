@@ -324,6 +324,7 @@ void GXInitXfRasMetric(void) {
     gx->bpSentNot = 1;
 }
 
+/* SDK source has the same scheduling off/reset pair here (see line 182). */
 #pragma scheduling off
 
 void GXReadXfRasMetric(u32 *xf_wait_in, u32 *xf_wait_out, u32 *ras_busy, u32 *clocks) {
