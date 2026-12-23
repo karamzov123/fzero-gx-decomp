@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "game/main_rel/car_types.h"
+#include "game/driver.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/camera_view.h"
@@ -283,12 +284,6 @@ extern void fn_1_863E4(int index, void *arg);
 extern u32 lbl_1_bss_F5C;
 extern void fn_1_8840(void);
 extern s8 fn_1_86634(s32 index);
-typedef struct CameraData {
-    u8 pad_000[0x118];
-    f32 x;
-    f32 y;
-} CameraData;
-
 typedef struct fn_1_8B10_CameraEntry {
     f32 x;
     f32 y;
@@ -310,18 +305,18 @@ typedef struct fn_1_8B10_CameraEntry {
 
 void camera_get_view_preset(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
     Car *target;
-    CameraData *data;
+    Driver *driver;
 
     target = ((Car *)fn_1_868C0(camera->kind));
-    if (camera->index == 0 && target != 0 && (data = target->unk_394[0]) != 0) {
-        output->x0 = 0.3f + data->x;
-        output->y0 = data->y;
+    if (camera->index == 0 && target != 0 && (driver = target->drivers[0]) != 0) {
+        output->x0 = 0.3f + driver->seat.y;
+        output->y0 = driver->seat.z;
         output->flags0 = 0;
-        output->x1 = 0.3f + data->x;
-        output->y1 = data->y;
+        output->x1 = 0.3f + driver->seat.y;
+        output->y1 = driver->seat.z;
         output->flags1 = 0;
-        output->x2 = 0.3f + data->x;
-        output->y2 = data->y;
+        output->x2 = 0.3f + driver->seat.y;
+        output->y2 = driver->seat.z;
         output->flags2 = 0x1AAA;
     } else {
         output->x0 = (*(fn_1_8B10_CameraEntry (*)[])&lbl_1_data_36EC)[camera->index].x;

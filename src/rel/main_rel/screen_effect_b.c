@@ -243,7 +243,7 @@ extern void fn_1_7926C(s32 arg0);
 extern void frustum_restore(void);
 extern void fn_80072270(f32 *);
 extern void FogInit(void);
-extern u32 lbl_1_bss_384B4;
+extern AvModelArchive *lbl_1_bss_384B4;
 extern void *fn_1_D3A4C(void *name);
 extern void *fn_1_D3768(void *name, void *user);
 extern u32 fn_80077D40();
@@ -1546,7 +1546,7 @@ void fn_1_7ACDC(u32 course) {
     args.a = &lbl_1_bss_6D774;
     args.b = &lbl_1_bss_38460[SCENE_MODELS_RACE];
     if (!s_bss_6D601) {
-        args.c = (void *)&lbl_1_bss_384B4;
+        args.c = &lbl_1_bss_384B4;
     }
     stcoli_bind_groups(&args);
     lbl_1_data_1DFA4.unk_8 = course;

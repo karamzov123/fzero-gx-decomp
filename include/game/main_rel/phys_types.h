@@ -8,13 +8,14 @@
 #include "game/render_view.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
+#include "dol/av_model_archive.h"
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/background_curve.h"
 
 /* One 0x1A8-byte entry of the six physics tables at lbl_1_bss_7AE88. Every phys.c view of it (the
  * collision, landing, hit and debug blocks) is this record; fields are named by offset. */
 typedef struct PhysObj {
-    u32 unk_0;
+    struct AvModel *model;
     f32 unk_4;
     s16 unk_8;
     s16 unk_A;
@@ -89,17 +90,6 @@ typedef struct {
     f32 value1;
     f32 value2;
 } Sig_fn_8006F828_Fn8006F828Data;
-
-typedef struct StringValueEntry {
-    u32 value;
-    const u8* string;
-} StringValueEntry;
-
-typedef struct StringValueTable {
-    s32 count;
-    u32 unused;
-    StringValueEntry* entries;
-} StringValueTable;
 
 /* Callees whose retail definitions live outside phys.c; one declaration for every block. */
 typedef void (*Cb)(const char *, ...);

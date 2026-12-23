@@ -62,7 +62,7 @@ extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void fn_1_87238(Car *, s8, f32);
 extern void fn_1_87610(Car *, Car *);
 extern void fn_1_A77DC(Car *);
-extern void fn_1_A7854(Car *, void *);
+extern void fn_1_A7854(Car *, s32);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8EF8(u16, u16);
@@ -271,7 +271,7 @@ void car_test_draw_car(Car *car) {
         lbl_8006D7DC(&car->body->pos);
         lbl_8006DB74(car->body->mtx);
         fn_1_A77DC(car);
-        fn_1_A7854(car, NULL);
+        fn_1_A7854(car, 0);
         lbl_8006DB30();
         car->lod = lbl_1_bss_6D7E8->lod;
         timer_slot_start(3);

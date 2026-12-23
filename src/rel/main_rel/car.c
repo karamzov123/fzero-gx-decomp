@@ -31,6 +31,7 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
+#include "game/driver.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/pad_analog.h"
 #include "psvec.h"
@@ -478,7 +479,6 @@ typedef struct F83070Setup {
 } F83070Setup;
 
 /* fn_1_83858 */
-typedef u32 (*fn_1_83858_Fn0)(u32);
 
 
 
@@ -1995,11 +1995,11 @@ extern void fn_1_983CC(void *, void *);
 extern s32 fn_1_A5DC4(void);
 extern f32 get_perspective_tan(void);
 extern s32 prog_is_disabled(u8);
-extern void fn_1_A7294(void *, u32);
-extern void fn_1_A744C(void *, u32);
+extern void fn_1_A7294(Car *, u32);
+extern void fn_1_A744C(Car *, u32);
 extern void fn_1_A7728(Car *);
-extern void fn_1_A77DC(void *);
-extern void fn_1_A7854(void *, void *);
+extern void fn_1_A77DC(Car *);
+extern void fn_1_A7854(Car *, s32);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EF8(s16, s16);
 extern void enemy_ctrl_setup_racers(CarBody *);
@@ -2092,7 +2092,7 @@ void fn_1_81164(Car *car, s16 from, s16 to);
 void fn_1_81408(Car *car, u8 fromMask, u8 toMask);
 s8 fn_1_816E8(Car *car, s8 lod);
 s32 fn_1_8171C(s32 value);
-void fn_1_8176C(u32 value);
+void fn_1_8176C(CarHook hook);
 void fn_1_81778(void);
 void fn_1_817C0(void);
 void fn_1_81808(void *arg0);
@@ -2223,7 +2223,7 @@ void fn_1_892CC(V3 *dst, V3 *src, u32 a, u32 b);
 void fn_1_892E8(u32 *p, u32 val);
 void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c);
 void fn_1_8A168(void *arg0);
-void fn_1_8A190(void *arg0, void *arg1);
+void fn_1_8A190(CarBody *car, s32 reset);
 void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer);
 void fn_1_8B880(void);
 void fn_1_8B8A4(void *arg);
@@ -2365,7 +2365,7 @@ static u8 *lbl_1_bss_6D828;
 void *lbl_1_bss_6D82C;
 static u32 lbl_1_bss_6D830;
 static u32 lbl_1_bss_6D834;
-static u32 lbl_1_bss_6D850;
+static CarHook lbl_1_bss_6D850;
 static u8 lbl_1_bss_6D854;
 static s32 lbl_1_bss_6D858;
 static Fn80294Item lbl_1_bss_6D85C;
@@ -3274,8 +3274,8 @@ void fn_1_7F658(Car *arg0) {
                 fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x292);
                 arg0->parts = 0;
             }
-            /* always true: unk_394 is an array, so this tests its address (retail addic.), not unk_394[0] */
-            if (arg0->unk_394 != 0) {
+            /* always true: drivers is an array, so this tests its address (retail addic.), not drivers[0] */
+            if (arg0->drivers != 0) {
                 fn_1_A7728(arg0);
             }
             if ((arg0->unk_390 & 0x4000000) != 0) {
@@ -4035,8 +4035,8 @@ s32 fn_1_8171C(s32 value) {
 /* fzgx:end fn_1_8171C */
 
 /* fzgx:begin fn_1_8176C */
-void fn_1_8176C(u32 value) {
-    lbl_1_bss_6D850 = value;
+void fn_1_8176C(CarHook hook) {
+    lbl_1_bss_6D850 = hook;
 }
 /* fzgx:end fn_1_8176C */
 
@@ -4599,7 +4599,7 @@ CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count)
         }
     }
     fn_1_8365C(1);
-    fn_1_8176C(0);
+    fn_1_8176C(NULL);
     lbl_1_bss_6D970 = 0;
     DCFlushRange(lbl_1_bss_6D838, lbl_1_bss_6D84A * sizeof(CarBody));
     enemy_ctrl_set_mode_flag(0);
@@ -4812,7 +4812,7 @@ void fn_1_83858(CarBody *car) {
         car->unk_0 |= 1;
     }
     if (lbl_1_bss_6D850 != 0) {
-        ((fn_1_83858_Fn0)lbl_1_bss_6D850)((u32)car);
+        lbl_1_bss_6D850(car);
     }
     fn_1_236CC((uintptr_t)car);
     fn_1_83CB0(car);
@@ -5286,9 +5286,9 @@ void fn_1_84860(Car *car) {
             fn_1_566EC(1, 0xff);
             if (!(car->unk_390 & 0x200000) && 1.0f == scale) {
                 if (fn_1_3EFA8() == 0) {
-                    fn_1_A77DC((void *)car);
+                    fn_1_A77DC(car);
                 }
-                fn_1_A7854((void *)car, NULL);
+                fn_1_A7854(car, 0);
             }
             model = -1;
             if (body->unk_6 >= 41) {
@@ -5388,7 +5388,7 @@ for (car = state->cars, i = 0; i < state->count; i++, car++) {
 fn_1_24A4C(car);
 }
 for (car = state->cars, i = 0; i < state->count; i++, car++) {
-fn_1_8A1B4((void *)car, (s32)(((void *)0)), (void *)racer);
+fn_1_8A1B4(car, 0, (void *)racer);
 }
 if (!forced && state->f158 == 0) {
 for (car = state->cars, i = 0; i < state->count; i++, car++) {
@@ -5734,7 +5734,7 @@ void fn_1_85F90(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
             lbl_8006E0B4(b, (lbl_1_bss_960 == 9 && !(*(u32 *)obj & (1 << 10))) ? 0.1f : 1.0f, d);
             active = 0;
         } else {
-            fn_1_892FC((void *)obj, (void *)((int)(&b)), (void *)((int)(&d)));
+            fn_1_892FC((void *)obj, &b, &d);
             if (0 != lbl_1_bss_3BE0->is_loop) {
                 active = 1;
             } else {
@@ -6151,17 +6151,11 @@ u8 fn_1_86A10(u32 arg0) {
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 
-typedef struct Fn1_86A2CObj {
-    u8 pad_0[0x118];
-    f32 unk_118;
-    f32 unk_11C;
-} Fn1_86A2CObj;
-
 f32 fn_1_86A2C(CarBody *car) {
     f32 result;
     s8 slot;
     Car *entry;
-    Fn1_86A2CObj *obj;
+    Driver *obj;
     f32 dz;
     f32 dy;
     f32 dx;
@@ -6190,7 +6184,7 @@ f32 fn_1_86A2C(CarBody *car) {
                 } else {
                     entry = NULL;
                 }
-                obj = (Fn1_86A2CObj *)entry->unk_394[0];
+                obj = entry->drivers[0];
                 if (obj == NULL) {
                     fn_1_681C(car->unk_475, (void *)((u32 *)target));
                     dx = target[0] - car->pos.x;
@@ -6207,8 +6201,8 @@ f32 fn_1_86A2C(CarBody *car) {
                     f32 dy2;
                     f32 dist2;
                     ofs[0] = 0.0f;
-                    ofs[1] = 0.3f + obj->unk_118;
-                    ofs[2] = obj->unk_11C;
+                    ofs[1] = 0.3f + obj->seat.y;
+                    ofs[2] = obj->seat.z;
                     lbl_8006DC6C(car->unk_EC);
                     x = car->pos.x;
                     y = car->pos.y;
@@ -8063,13 +8057,13 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
 
 /* fzgx:begin fn_1_8A168 */
 void fn_1_8A168(void *arg0) {
-    fn_1_892FC((void *)arg0, (void *)0, (void *)0);
+    fn_1_892FC(arg0, NULL, NULL);
 }
 /* fzgx:end fn_1_8A168 */
 
 /* fzgx:begin fn_1_8A190 */
-void fn_1_8A190(void *arg0, void *arg1) {
-    fn_1_8A1B4((void *)arg0, (s32)arg1, (void *)0);
+void fn_1_8A190(CarBody *car, s32 reset) {
+    fn_1_8A1B4(car, reset, NULL);
 }
 /* fzgx:end fn_1_8A190 */
 
@@ -9925,7 +9919,7 @@ void fn_1_8DAB4(void) {
     u32 i;
     CarBody *object;
     u32 flags;
-    void *value;
+    OSHeapHandle heap;
 
     pending = lbl_1_bss_6D868;
     handles = (s32 *)lbl_1_bss_6D86C;
@@ -9937,10 +9931,10 @@ void fn_1_8DAB4(void) {
             object->unk_0 = flags;
             object->unk_474 = i;
             if (object->unk_484 != 0) {
-                value = (void *)OSSetCurrentHeap(((CarUnk484 *)object->unk_484)->heap);
+                heap = OSSetCurrentHeap(((CarUnk484 *)object->unk_484)->heap);
                 fn_1_46B4(__OSCurrHeap, object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->unk_484 = 0;
-                OSSetCurrentHeap( (u32)(value));
+                OSSetCurrentHeap(heap);
             }
             if (*handles != -1) {
                 fn_1_426C(*handles);

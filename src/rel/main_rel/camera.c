@@ -106,7 +106,7 @@ extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
-extern u8 fn_1_A3D5C(uintptr_t, s8 *, s8 *, u8 *);
+extern u8 fn_1_A3D5C(u32 index, s8 *, s8 *, u8 *);
 extern void fn_1_A4268(u32, u32, u8, u8);
 extern void fn_1_A3654(u32, u32);
 

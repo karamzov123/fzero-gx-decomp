@@ -23,7 +23,7 @@ extern void fn_80071718(void *texture);
 extern s32 DVDConvertPathToEntrynum(char *path);
 extern u32 lbl_801A6CE0;
 
-u8 lbl_1_bss_384B8[8];
+struct AvTextureList *lbl_1_bss_384B8; /* bg/<course>.tpl (background.c) */
 char *lbl_1_data_66A0[8] = {
     "init/ptnfz",
     "init/sel",
@@ -42,7 +42,7 @@ uintptr_t lbl_1_bss_3845C;
 AvModelArchive *lbl_1_bss_38460[SCENE_MODELS_COUNT];
 s32 lbl_1_bss_3847C[7];
 void *lbl_1_bss_38498[7];
-u32 lbl_1_bss_384B4;
+AvModelArchive *lbl_1_bss_384B4; /* bg/<course>.gma (background.c) */
 
 void game_b_load_stage_named(u32 index, char *name);
 void game_b_load_extra_named(u32 index, char *name);

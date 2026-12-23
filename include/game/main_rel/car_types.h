@@ -347,6 +347,9 @@ typedef struct CarBody {
 
 CHECK_SIZE(CarBody, 0x620);
 
+/* run on each machine as it is set up (fn_1_83858) */
+typedef void (*CarHook)(CarBody *car);
+
 /* a 0x14-byte record of a machine; the first 12 bytes are copied out as a vector */
 typedef struct CarJoint {
     Vec3 unk_0;
@@ -371,7 +374,7 @@ typedef struct Car {
     u8 lod_mask;
     u8 pad_38D[0x3];
     u32 unk_390;
-    void *unk_394[3];  /* the driver who sits in it comes first */
+    struct Driver *drivers[3];  /* the driver who sits in it comes first (game/driver.h) */
     CarPart *unk_3A0;
     void *unk_3A4;
     u32 unk_3A8;

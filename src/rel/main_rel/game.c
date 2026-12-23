@@ -1556,7 +1556,7 @@ extern void fn_1_8019C(void *);
 extern void fn_1_81164(struct GameCar *, s16, s16);
 extern void fn_1_81408(struct GameCar *, u8, u8);
 extern u32 fn_1_8171C(s32);
-extern void fn_1_8176C(void *);
+extern void fn_1_8176C(CarHook hook);
 extern void fn_1_81778(void);
 extern void fn_1_817C0(void);
 extern void fn_1_81808(s8 *);

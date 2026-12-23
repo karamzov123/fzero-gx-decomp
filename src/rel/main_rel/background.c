@@ -57,8 +57,8 @@ typedef struct {
 
 
 extern void fn_1_46DC4(char *path);
-extern u32 lbl_1_bss_384B4;
-extern uintptr_t lbl_1_bss_384B8;
+extern AvModelArchive *lbl_1_bss_384B4;
+extern struct AvTextureList *lbl_1_bss_384B8;
 extern void fn_1_17920(s32 index, s32 arg1, f32 t);
 extern void fn_1_4270C(void *skeleton, uintptr_t arg1, u32 motion);
 extern void fn_1_D76F0(const f32 *pos, s32 index);
@@ -149,8 +149,8 @@ extern s16 fn_1_3F0C8(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
 extern s32 fn_8006FDEC(void);
-extern void fn_80071718(uintptr_t);
-extern void fn_800711A8(uintptr_t);
+extern void fn_80071718(void *textures);
+extern void fn_800711A8(void *archive);
 extern void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices);
 #include "game/scene_work.h"
 extern void fn_1_862D4(u32 arg0, void *arg1);
@@ -1362,8 +1362,8 @@ void fn_1_9AABC(int mode) {
     if (index > 0 && (name = lbl_1_data_2AF74[index]) != NULL && !fn_1_7B074()) {
         sprintf(buffer_b, "%s%s.tpl.lz", "bg/", name);
         sprintf(buffer_a, "%s%s.gma.lz", "bg/", name);
-        lbl_1_bss_6EA50 = fn_80077D40((void *)(lbl_1_bss_384B8 = (uintptr_t)fn_1_D3A4C(buffer_b)));
-        lbl_1_bss_6EA54 = fn_80077BD4(lbl_1_bss_384B4 = (u32)fn_1_D3768(buffer_a, (void *)lbl_1_bss_384B8));
+        lbl_1_bss_6EA50 = fn_80077D40(lbl_1_bss_384B8 = fn_1_D3A4C(buffer_b));
+        lbl_1_bss_6EA54 = fn_80077BD4(lbl_1_bss_384B4 = fn_1_D3768(buffer_a, lbl_1_bss_384B8));
         if (lbl_1_bss_384B8 == 0 || lbl_1_bss_384B4 == 0) {
             fn_1_9D2EC();
             index = 0;
@@ -2291,27 +2291,16 @@ void fn_1_9CD6C(void *arg0, f32 arg1) {
     }
 }
 
-typedef struct {
-    u32 unk_00;
-    const char *name;
-} fn_1_9CE1C_BurnerEntry;
-
-typedef struct {
-    s32 count;
-    u32 unk_04;
-    fn_1_9CE1C_BurnerEntry *entries;
-} fn_1_9CE1C_BurnerTable;
-
 intptr_t fn_1_9CE1C(const char *arg0, s32 arg1) {
-    fn_1_9CE1C_BurnerTable *table;
-    fn_1_9CE1C_BurnerEntry *entries;
+    AvModelArchive *table;
+    AvModelEntry *entries;
     s32 found;
     s32 count;
     const char *entry;
     s32 input_length;
     s32 entry_length;
 
-    table = *(fn_1_9CE1C_BurnerTable **)&lbl_1_bss_384B4;
+    table = lbl_1_bss_384B4;
     if (table == 0) {
         return 0;
     }
@@ -2372,28 +2361,22 @@ extern uintptr_t lbl_1_bss_6EA7C;
 typedef struct {
     s32 type;
     const char *str;
-} TblEntry;
-
-typedef struct {
-    s32 count;
-    u32 unk4;
-    TblEntry *entries;
-} TblGroup;
+} NameFilter;
 
 void fn_1_9CF78(void *arg0, FilterCallback arg1) {
-    static u32 *tables[] = {&lbl_1_bss_384B4, NULL};
+    static AvModelArchive **tables[] = {&lbl_1_bss_384B4, NULL};
     s32 n;
     u32 idx;
-    TblEntry *e;
-    TblGroup ***p;
+    AvModelEntry *e;
+    AvModelArchive ***p;
     s32 slen;
-    TblEntry *q;
+    NameFilter *q;
     const char *s;
     s32 ok;
-    TblGroup *g;
+    AvModelArchive *g;
     s32 res;
 
-    p = (TblGroup ***)tables;
+    p = tables;
     ok = 1;
     while (*p != 0) {
         g = **p;
@@ -2404,9 +2387,9 @@ void fn_1_9CF78(void *arg0, FilterCallback arg1) {
         e = g->entries;
         n = g->count;
         for (; n > 0; n--, e++) {
-            s = e->str;
+            s = e->name;
             slen = strlen(s);
-            q = (TblEntry *)arg0;
+            q = (NameFilter *)arg0;
             for (idx = 0; q->str != 0; idx++, q++) {
                 switch (q->type) {
                 case 0:

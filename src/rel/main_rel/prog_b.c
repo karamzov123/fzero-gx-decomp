@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/driver.h"
 #include "dol/mathutil.h"
 
 /* The perspective of the 3D view. */
@@ -19,7 +20,7 @@ extern void fn_80072378(void);
 Perspective lbl_1_bss_6F608;
 Perspective lbl_1_bss_6F620;
 
-u32 lbl_1_bss_6F638;
+Driver **lbl_1_bss_6F638; /* one driver per character (driver.c) */
 
 f32 get_aspect_ratio(void) {
     if (fn_1_A5DC4()) {

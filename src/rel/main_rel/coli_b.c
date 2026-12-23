@@ -800,7 +800,7 @@ extern s16 fn_1_7B054(void);
 extern uintptr_t fn_1_8627C(s32 index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_1_8A168(void *);
-extern void fn_1_8A190(void *, void *);
+extern void fn_1_8A190(CarBody *car, s32 reset);
 extern u32 fn_1_8C66C(u32 index);
 extern s32 fn_1_8C6D4(s16);
 extern s32 fn_1_8C704(s16);
@@ -1076,7 +1076,7 @@ static void stcoli_restart(CarBody *obj)
     } else {
         obj->unk_184 = boost;
     }
-    fn_1_8A190((void *)obj, (void *)1);
+    fn_1_8A190((CarBody *)obj, 1);
     lbl_8006DB30();
 }
 
@@ -1423,7 +1423,7 @@ void fn_1_23500(CarBody *self, f32 value) {
         self->unk_200 = one;
         self->unk_481 = 0x5a;
     }
-    fn_1_8A190((void *)self, (void *)(1));
+    fn_1_8A190((CarBody *)self, 1);
 }
 /* fzgx:end fn_1_23500 */
 

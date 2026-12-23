@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BURNER_H
 
 #include "types.h"
+#include "dol/av_model_archive.h"
 #include "game/light.h"
 #include "game/hud_source.h"
 #include "game/machine_parameters.h"
@@ -32,7 +33,7 @@ typedef struct {
 extern Obj_1_data_27DE0 lbl_1_data_27DE0;
 
 // lbl_1_bss_384B4: .bss size 0x4, 4 refs from burner.c
-extern u32 lbl_1_bss_384B4;
+extern AvModelArchive *lbl_1_bss_384B4;
 
 // lbl_1_bss_6EA08: .bss size 0x4, 3 refs from burner.c
 extern u32 lbl_1_bss_6EA08;
@@ -41,7 +42,7 @@ extern u32 lbl_1_bss_6EA08;
 extern f32 lbl_1_bss_6EA00;
 
 // lbl_1_bss_384B8: .bss size 0x8, 3 refs from burner.c
-extern uintptr_t lbl_1_bss_384B8;
+extern struct AvTextureList *lbl_1_bss_384B8;
 
 // lbl_1_data_27E08: .data size 0x9, 2 refs from burner.c (own data block)
 extern u8 lbl_1_data_27E08[0x9];

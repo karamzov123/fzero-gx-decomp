@@ -386,5 +386,14 @@
  },
  "lbl_1_bss_85250": {
   "type": "s32"
+ },
+ "lbl_1_bss_6F638": {
+  "type": "Driver **"
+ },
+ "lbl_1_bss_384B4": {
+  "type": "AvModelArchive *"
+ },
+ "lbl_1_bss_384B8": {
+  "type": "struct AvTextureList *"
  }
 }

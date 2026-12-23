@@ -238,7 +238,7 @@ extern void AXFXSetHooks(uintptr_t arg0, uintptr_t arg1);
 extern void AXARTInit(void);
 extern void ADXT_Init(void);
 extern void fn_8004B7D4();
-extern void fn_8004BBA4();
+extern void fn_8004BBA4(void (*callback)(void *object, const char *message), void *object);
 extern void fn_80065890();
 extern u32 fn_8006589C(uintptr_t);
 extern u32 fn_800658A8(uintptr_t);
@@ -310,14 +310,14 @@ extern s16 fn_1_3F0C8(void);
 extern void fn_1_3EF14(RaceState *);
 extern u32 fn_1_3F854(void);
 extern u32 fn_1_86514(int index);
-extern f32 fn_1_8652C(void *);
+extern f32 fn_1_8652C(s32 index);
 extern void fn_1_14E9E4(int arg0, void *arg1);
 extern void *fn_1_86254(s32 index);
 extern void fn_1_A4DF4(void);
 extern s32 fn_800672E4(u32 arg0, s32 arg1);
 extern s32 ADXT_GetOutVol(ADXTHandle *arg0);
 extern u32 fn_1_864FC(u32 index);
-extern void fn_1_862D4(void *, SndVec *);
+extern void fn_1_862D4(s32 index, SndVec *out);
 extern void fn_8006EF10(void *arg0, s16 *arg1, s16 *arg2);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_8658C(int index, Vec3 *out);
@@ -1615,7 +1615,7 @@ void sound_system_init(void) {
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     ADXT_Init();
-    fn_8004BBA4((u32)fn_1_9FF50, 0);
+    fn_8004BBA4((void (*)(void *, const char *))fn_1_9FF50, NULL);
     lbl_1_bss_6EAB4 = 0;
     lbl_1_bss_6EAB8 = 0;
     lbl_1_bss_6EAB4 = 0;
@@ -1774,7 +1774,7 @@ void sound_system_restart(void) {
     AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
-    fn_8004BBA4((u32)fn_1_9FF50, 0);
+    fn_8004BBA4((void (*)(void *, const char *))fn_1_9FF50, NULL);
     lbl_1_bss_6EAB4 = 0;
     lbl_1_bss_6EAB8 = 0;
     lbl_1_bss_6EABC = 26.666666f;
@@ -2938,7 +2938,7 @@ void fn_1_A31E4(void) {
                 if ((lbl_1_bss_A88[i].requests >> 3) & 1) {
                     count2++;
                 }
-                f = fn_1_8652C( (void *)(s32)(id));
+                f = fn_1_8652C(id);
                 if (((lbl_1_bss_CC0[i] >> 3) & 1) && f > 100.0f && fn_1_3F0C8() != 0x28) {
                     fn_80067344(1, 0x10, 0xB0270000, tbl[i].unk_2);
                     if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 0x2D) {
@@ -3052,7 +3052,7 @@ void fn_1_A3654(u32 player, u32 id) {
     SoundCar *obj;
     s32 car = player;
 
-    speed = fn_1_8652C((void *)car);
+    speed = fn_1_8652C(car);
     flags = fn_1_864E8(car);
     flags2 = fn_1_864FC(car);
 
@@ -3120,7 +3120,7 @@ void fn_1_A3A1C(void) {
     while (i < lbl_1_bss_6F2C4) {
         id = row[1];
         flags = fn_1_864E8(id);
-        if ((flags & 0x10) && fn_1_8652C((void *)id) > 5.0f) {
+        if ((flags & 0x10) && fn_1_8652C(id) > 5.0f) {
             volume = row[2];
             if (volume != 0) {
                 slot = (u8 *)&lbl_1_bss_6F368[id];
@@ -3210,7 +3210,7 @@ static inline f32 fn_1_A3D5C_CLAMP(f32 x, f32 lo, f32 hi) {
     return x;
 }
 
-u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
+u8 fn_1_A3D5C(u32 index, s8 *pan, s8 *span, u8 *vol) {
     s32 other;
     f32 distSq;
     f32 fade;
@@ -3225,7 +3225,7 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
     s16 yaw;
 
     other = camera_get_mode();
-    fn_1_862D4(obj, &pos);
+    fn_1_862D4(index, &pos);
     fn_1_681C((u8)fn_1_5910(), (u32 *)(SndVec *)(&cam));
     {
         f32 dz, dy, dx;
@@ -3251,9 +3251,9 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
     lbl_8006E1B0( (Fn183D28Vec3 *)(SndVec *)(&pos), (Fn183D28Vec3 *)(SndVec *)(&local));
     fn_8006EF10(&local, &pitch, &yaw);
 
-    balance = fn_1_8652C(obj);
+    balance = fn_1_8652C(index);
     if (other != -1) {
-        t = ((t = 0.001f * (balance - fn_1_8652C((void *)other))) < -1.0f) ? -1.0f : ((t > 1.0f) ? 1.0f : t);
+        t = ((t = 0.001f * (balance - fn_1_8652C(other))) < -1.0f) ? -1.0f : ((t > 1.0f) ? 1.0f : t);
         if (t < 0.0f) {
             balance = 1.0f - lbl_8006D188((s16)(0.5f * (32768.0f * -t)));
         } else {
@@ -3361,7 +3361,7 @@ void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     if ((u32)t0 > 1) {
         for (i = 0; i < t0; i++) {
             v0 = lbl_1_bss_6F1E4[i].id;
-            if ((u32)v0 != 255 && (fn_1_864E8( (s32)((void *)v0)) & 0x2) != 0) {
+            if ((u32)v0 != 255 && (fn_1_864E8(v0) & 0x2) != 0) {
                 v4 = i;
                 break;
             }
@@ -3370,7 +3370,7 @@ void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
             v0 = lbl_1_bss_6F1E4[j].id;
             if ((u32)v0 != 255) {
                 v7 = 0;
-                t2 = fn_1_86254( (int)((void *)v0));
+                t2 = fn_1_86254(v0);
                 for (v31 = 0; v31 < 4; v31++) {
                     if ((((CarBody *)t2)->unk_244[v31].unk_0 & 0x4) != 0) {
                         v7++;
@@ -3391,7 +3391,7 @@ void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     v14 = fn_1_86254(arg0);
     if (v12 != 0) {
-        if (fn_1_8652C((void *)arg0) > 5.0f && fn_1_3F864() != 0 && (arg1 & 0x880) == 0 && (arg1 & 0x2) != 0) {
+        if (fn_1_8652C(arg0) > 5.0f && fn_1_3F864() != 0 && (arg1 & 0x880) == 0 && (arg1 & 0x2) != 0) {
             v15 = ((CarBody *)v14)->unk_180;
             if (v15 < 0.0f) {
                 v1 = 30.0f - (f32)(-0.600000024f * v15);
@@ -3400,10 +3400,10 @@ void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
             }
             loc_C = __OSf32tou8(v1);
             if (lbl_1_bss_6EAC6 != 0) {
-                fn_80063094(6, (s32)((void *)0xA6000000), loc_C); /* fzgx-allow: A2 sound command code */
+                fn_80063094(6, 0xA6000000, loc_C); /* fzgx-allow: A2 sound command code */
             }
             if (lbl_1_bss_6EAC6 != 0) {
-                fn_80063094(6, (s32)((void *)0xA5100000), arg3 & 0xFF); /* fzgx-allow: A2 sound command code */
+                fn_80063094(6, 0xA5100000, arg3 & 0xFF); /* fzgx-allow: A2 sound command code */
             }
             lbl_1_bss_6F1E4[arg2].flags |= 8;
         }
@@ -3411,10 +3411,10 @@ void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
         if ((v0 & 0x2) == 0 || ((arg1 & 0x80) != 0 && (v0 & 0x80) == 0) || ((arg1 & 0x800) != 0 && (v0 & 0x800) == 0)) {
             if ((lbl_1_bss_6F1E4[arg2].flags & 0x8) != 0) {
                 if (lbl_1_bss_6EAC6 != 0) {
-                    fn_80063094(6, (s32)((void *)0xA6000000), 0); /* fzgx-allow: A2 sound command code */
+                    fn_80063094(6, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
                 }
                 if (lbl_1_bss_6EAC6 != 0) {
-                    fn_80063094(6, (s32)((void *)0xA5100000), 0); /* fzgx-allow: A2 sound command code */
+                    fn_80063094(6, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
                 }
                 lbl_1_bss_6F1E4[arg2].flags &= ~8;
             }
@@ -3465,28 +3465,28 @@ void fn_1_A4268(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 #endif
             && (lbl_1_bss_6F1E4[arg2].flags & 0x10) != 0) {
             if (lbl_1_bss_6EAC6 != 0) {
-                fn_80063094(7, (s32)((void *)0xA6000000), 0); /* fzgx-allow: A2 sound command code */
+                fn_80063094(7, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
             }
             if (lbl_1_bss_6EAC6 != 0) {
-                fn_80063094(7, (s32)((void *)0xA5100000), 0); /* fzgx-allow: A2 sound command code */
+                fn_80063094(7, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
             }
             lbl_1_bss_6F1E4[arg2].flags &= ~16;
             return;
         }
         v27 = lbl_1_bss_6F1E4[arg2].vol;
         if (lbl_1_bss_6EAC6 != 0) {
-            fn_80063094(7, (s32)((void *)0xA6000000), v27); /* fzgx-allow: A2 sound command code */
+            fn_80063094(7, 0xA6000000, v27); /* fzgx-allow: A2 sound command code */
         }
         if (lbl_1_bss_6EAC6 != 0) {
-            fn_80063094(7, (s32)((void *)0xA5100000), arg3); /* fzgx-allow: A2 sound command code */
+            fn_80063094(7, 0xA5100000, arg3); /* fzgx-allow: A2 sound command code */
         }
         lbl_1_bss_6F1E4[arg2].flags |= 16;
     } else if ((lbl_1_bss_6F1E4[arg2].flags & 0x10) != 0) {
         if (lbl_1_bss_6EAC6 != 0) {
-            fn_80063094(7, (s32)((void *)0xA6000000), 0); /* fzgx-allow: A2 sound command code */
+            fn_80063094(7, 0xA6000000, 0); /* fzgx-allow: A2 sound command code */
         }
         if (lbl_1_bss_6EAC6 != 0) {
-            fn_80063094(7, (s32)((void *)0xA5100000), 0); /* fzgx-allow: A2 sound command code */
+            fn_80063094(7, 0xA5100000, 0); /* fzgx-allow: A2 sound command code */
         }
         lbl_1_bss_6F1E4[arg2].flags &= ~16;
     }
@@ -3523,9 +3523,9 @@ void fn_1_A47F4(s32 index, u8 vol, u8 player, s8 *pitch, s8 *fine) {
     Vec3 eye;
 
     id = lbl_1_bss_6F1E4[index].id;
-    fn_1_862D4( (void *)(u8)(id), (SndVec *)(Vec3 *)(&pos));
+    fn_1_862D4((u8)id, (SndVec *)&pos);
     fn_1_8658C(id, &next);
-    speed = fn_1_8652C( (void *)(u8)(id));
+    speed = fn_1_8652C((u8)id);
     fn_1_681C(player, (u32 *)(Vec3 *)(&cam));
     fn_1_6898(player, (u32 *)(Vec3 *)(&eye));
 
@@ -4082,7 +4082,7 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
         if (flag != 0) {
             s = (Fn1A5AA0Section *)arg1->unk0;
             link = ((((0x1f) + ((uintptr_t)s)) + s->unk48)) & ~0x1f;
-            sz = (link + s->unk20) - (u32)s;
+            sz = (link + s->unk20) - (uintptr_t)s;
 
             if (sz > avail) {
                 flag = ((s32)fn_80009CD4(s, sz, (const char *)(p + 0x150), 0x55));

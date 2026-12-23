@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_DRIVER_H
 
 #include "types.h"
+#include "game/driver.h"
 #include "game/driver_pose.h"
 #include "rel/main_rel/globals.h"
 
@@ -43,7 +44,7 @@ extern Obj_1_data_34348 lbl_1_data_34348;
 extern u8 lbl_1_data_34354[0x48];
 
 // lbl_1_bss_6F638: .bss size 0x8, 4 refs from driver.c
-extern u32 lbl_1_bss_6F638;
+extern Driver **lbl_1_bss_6F638;
 
 // lbl_1_bss_6F640: .bss size 0x8, 3 refs from driver.c
 extern u32 lbl_1_bss_6F640;

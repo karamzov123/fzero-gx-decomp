@@ -30,6 +30,7 @@
 #include "rel/main_rel/car_test.h"
 #include "game/vec3.h"
 #include "game/main_rel/phys_types.h"
+#include "dol/av_model.h"
 #include "mathutil_vec_dot_prod.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil.h"
@@ -49,17 +50,6 @@ typedef unsigned long long u64;
 
 typedef unsigned short u16;
 
-
-typedef struct Sig_fn_1_E86FC_StringValueEntry {
-    u32 value;
-    const u8* string;
-} Sig_fn_1_E86FC_StringValueEntry;
-
-typedef struct Sig_fn_1_E86FC_StringValueTable {
-    s32 count;
-    u32 unused;
-    Sig_fn_1_E86FC_StringValueEntry* entries;
-} Sig_fn_1_E86FC_StringValueTable;
 
 struct fn_1_E252C_lbl_801A63C0 {
     u32 unk_0;
@@ -99,7 +89,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void fn_1_E57F4(void *base, f32 value);
-extern void fn_1_DCFA4(uintptr_t);
+extern void fn_1_DCFA4(PhysObj *);
 extern void fn_1_55FF0(f32 scale);
 extern f32 fn_1_E5734(PhysObj *self);
 #include "game/game_main.h"
@@ -179,8 +169,8 @@ extern void fn_1_E5CC4(PhysObj *objs, s16 count);
 extern u32 lbl_1_bss_85288[2];
 extern s32 fn_8006FC5C(void *, void *, u32);
 extern struct AvModelArchive *fn_1_7B064(void);
-extern u32 lbl_1_bss_384B4;
-extern u32 fn_1_E86FC(StringValueTable* table, const char* string);
+extern AvModelArchive *lbl_1_bss_384B4;
+extern struct AvModel *fn_1_E86FC(AvModelArchive *table, const char* string);
 extern void fn_1_E1E9C(PhysObj *obj);
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
 extern s16 fn_1_E5724(void *base);
@@ -220,17 +210,17 @@ char *lbl_1_data_3DCC8[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"}
  * one 0x294-byte object (flag word + block: retail addresses the block as 7AEB8 + 0x210 etc.) and the 7B14C
  * counters. Both are tentatives: 7AEB8 is placed at its first use (fn_1_E1C10..E3324); 7B14C is unreferenced in this
  * unit and is emitted at the end. */
-u32 lbl_1_bss_7AE88 = 0;
+PhysObj *lbl_1_bss_7AE88 = NULL;
 s16 lbl_1_bss_7AE8C = 0;
-uintptr_t lbl_1_bss_7AE90 = 0;
+PhysObj *lbl_1_bss_7AE90 = NULL;
 s16 lbl_1_bss_7AE94 = 0;
-uintptr_t lbl_1_bss_7AE98 = 0;
+PhysObj *lbl_1_bss_7AE98 = NULL;
 s16 lbl_1_bss_7AE9C = 0;
-uintptr_t lbl_1_bss_7AEA0 = 0;
+PhysObj *lbl_1_bss_7AEA0 = NULL;
 s16 lbl_1_bss_7AEA4 = 0;
-uintptr_t lbl_1_bss_7AEA8 = 0;
+PhysObj *lbl_1_bss_7AEA8 = NULL;
 s16 lbl_1_bss_7AEAC = 0;
-uintptr_t lbl_1_bss_7AEB0 = 0;
+PhysObj *lbl_1_bss_7AEB0 = NULL;
 s16 lbl_1_bss_7AEB4 = 0;
 s16 lbl_1_bss_7B14E;
 Vec3 lbl_1_bss_7B150;
@@ -333,31 +323,9 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
     }
 }
 
-typedef struct DCFA4Obj {
-    u8 pad_00[0x44];
-    Vec3 unk_44;        /* 0x044 */
-    f32 unk_50;         /* 0x050 */
-    Vec3 unk_54;        /* 0x054 */
-    u8 pad_60[0x64];
-    u8 unk_C4[0x30];    /* 0x0C4 */
-    u8 pad_F4[0x44];
-    u64 unk_138;        /* 0x138 (312) */
-    u8 pad_140[0x4];
-    u32 unk_144;        /* 0x144 (324) */
-} DCFA4Obj;
-
-typedef struct DCFA4Sub {
-    u8 pad_00[0x94];
-    Vec3 unk_94;        /* 0x094 */
-    u8 pad_A0[0xAC];
-    u8 unk_14C[0x30];   /* 0x14C */
-    f32 unk_17C;        /* 0x17C */
-} DCFA4Sub;
-
-void fn_1_DCFA4(uintptr_t arg0) {
-    DCFA4Obj *obj = (DCFA4Obj *)arg0;
+void fn_1_DCFA4(PhysObj *obj) {
     u64 flags;
-    DCFA4Sub *v0;
+    CarBody *car;
     DCFA4Mtx m1;
     DCFA4Mtx m2;
     Vec3 screen2;
@@ -377,9 +345,9 @@ void fn_1_DCFA4(uintptr_t arg0) {
     if (obj->unk_144 != 0) {
         flags = obj->unk_138;
         if ((flags & 0x20000000ULL) != 0) {
-            fn_80008BA8(&loc_74, (void *)(obj->unk_144 + 84), 12);
+            fn_80008BA8(&loc_74, &((PhysObj *)obj->unk_144)->unk_54, 12);
         } else if ((flags & 0x80000000ULL) != 0) {
-            fn_80008BA8(&loc_74, (void *)(obj->unk_144 + 124), 12);
+            fn_80008BA8(&loc_74, &((CarBody *)obj->unk_144)->pos, 12);
         } else {
             return;
         }
@@ -408,13 +376,13 @@ void fn_1_DCFA4(uintptr_t arg0) {
         draw_vec(&out2, angles2);
         fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
         if ((obj->unk_138 & 0x80000000ULL) != 0) {
-            v0 = (DCFA4Sub *)obj->unk_144;
+            car = obj->unk_144;
             psvec_sub(&loc_74, &obj->unk_54, &delta2);
             lbl_8006D784(&m2);
-            lbl_8006DBAC(&v0->unk_14C);
+            lbl_8006DBAC(car->mtx);
             matrix_translation(&m2);
             lbl_8006DFE8(&m2);
-            fn_1_DDF80(&v0->unk_94, ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), v0->unk_17C, v0->unk_17C);
+            fn_1_DDF80(&car->vel, ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), car->unk_17C, car->unk_17C);
             lbl_8006DAEC();
             phys_draw_color(1);
             draw_vec(&out3, angles3);
@@ -474,7 +442,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         fn_1_556B8(lbl_1_bss_38454->entries[7].model);
     }
     fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
-    fn_1_DCFA4((uintptr_t)obj);
+    fn_1_DCFA4((PhysObj *)obj);
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
     mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
@@ -606,7 +574,7 @@ void fn_1_DD890(PhysObj *arg0) {
         }
     } else {
         FLAGS |= 0x400000000ULL;
-        if (test_scaled_sphere_in_frustum((u8 *)*(u32 *)arg0 + 8, *(f32 *)(*(u32 *)arg0 + 0x14), MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
+        if (test_scaled_sphere_in_frustum(&arg0->model->center, arg0->model->radius, MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
             if (fn_1_E5734(arg0) != 0.0f) {
                 FLAGS &= ~0x400000000ULL;
                 fn_80072558();
@@ -1706,21 +1674,15 @@ void fn_1_E1A00(PhysObj *obj, u8 *str) {
 u8 lbl_1_data_3DDA8[0xC] = "FavpwrsnftT";
 
 /* fzgx-tu: fn_1_E1C10 */
-typedef struct {
-    u8 pad_0[0x8];
-    s16 unk_8;
-    s16 unk_A;
-    u8 pad_C[0x19C];
-} Elem1A8;
 
 
 /* Allocates one physics table and numbers its entries. */
-static inline Elem1A8 *phys_new_table(s16 count, s16 kind) {
-    Elem1A8 *objs;
+static inline PhysObj *phys_new_table(s16 count, s16 kind) {
+    PhysObj *objs;
     s16 i;
-    Elem1A8 *cursor;
+    PhysObj *cursor;
 
-    objs = (Elem1A8 *)fn_1_4630(__OSCurrHeap, count * 0x1A8, "phys.c", 0x7b7);
+    objs = fn_1_4630(__OSCurrHeap, count * sizeof(PhysObj), "phys.c", 0x7b7);
     for (cursor = objs, i = 0; i < count; i++, cursor++) {
         cursor->unk_A = kind;
         cursor->unk_8 = i;
@@ -1729,38 +1691,38 @@ static inline Elem1A8 *phys_new_table(s16 count, s16 kind) {
 }
 
 void fn_1_E1C10(void) {
-    Elem1A8 *objs;
+    PhysObj *objs;
 
-    objs = (Elem1A8 *)lbl_1_bss_7AE88;
+    objs = lbl_1_bss_7AE88;
     if (lbl_1_bss_7AE8C != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AE8C, 0);
     }
-    lbl_1_bss_7AE88 = (u32)objs;
-    objs = (Elem1A8 *)lbl_1_bss_7AE90;
+    lbl_1_bss_7AE88 = objs;
+    objs = lbl_1_bss_7AE90;
     if (lbl_1_bss_7AE94 != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AE94, 1);
     }
-    lbl_1_bss_7AE90 = (uintptr_t)objs;
-    objs = (Elem1A8 *)lbl_1_bss_7AE98;
+    lbl_1_bss_7AE90 = objs;
+    objs = lbl_1_bss_7AE98;
     if (lbl_1_bss_7AE9C != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AE9C, 2);
     }
-    lbl_1_bss_7AE98 = (uintptr_t)objs;
-    objs = (Elem1A8 *)lbl_1_bss_7AEA0;
+    lbl_1_bss_7AE98 = objs;
+    objs = lbl_1_bss_7AEA0;
     if (lbl_1_bss_7AEA4 != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AEA4, 3);
     }
-    lbl_1_bss_7AEA0 = (uintptr_t)objs;
-    objs = (Elem1A8 *)lbl_1_bss_7AEA8;
+    lbl_1_bss_7AEA0 = objs;
+    objs = lbl_1_bss_7AEA8;
     if (lbl_1_bss_7AEAC != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AEAC, 4);
     }
-    lbl_1_bss_7AEA8 = (uintptr_t)objs;
-    objs = (Elem1A8 *)lbl_1_bss_7AEB0;
+    lbl_1_bss_7AEA8 = objs;
+    objs = lbl_1_bss_7AEB0;
     if (lbl_1_bss_7AEB4 != 0 && objs == 0) {
         objs = phys_new_table(lbl_1_bss_7AEB4, 5);
     }
-    lbl_1_bss_7AEB0 = (uintptr_t)objs;
+    lbl_1_bss_7AEB0 = objs;
 }
 
 /* fzgx-tu: fn_1_E1E9C */
@@ -2101,12 +2063,12 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     f32 v51;
     struct { u32 a[6]; } loc_8 = {{0x3FE00000, 0x40F00000, 0x3F800000, 0x3F800000, 0x3F800000, 0x40A00000}};
     /* frame */
-    Sig_fn_1_E86FC_StringValueTable * t0;
-    u32 t1;
-    u32 t2;
-    Sig_fn_1_E86FC_StringValueTable * t3;
-    u32 t4;
-    u32 t5;
+    AvModelArchive *t0;
+    struct AvModel *t1;
+    struct AvModel *t2;
+    AvModelArchive *t3;
+    struct AvModel *t4;
+    struct AvModel *t5;
     /* 2 instruction(s) not lifted: see the ??? markers */
     v0 = arg0;
     unk_1 = ((f32 *)loc_8.a)[arg2->unk_A];
@@ -2122,7 +2084,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     arg2->unk_20 = 0.9f;
     arg2->unk_24 = 0.8f;
     arg2->unk_28 = 0.0016666667f;
-    arg2->unk_0 = 0;
+    arg2->model = 0;
     arg2->unk_138 |= 0x10000;
     arg2->unk_138 |= 0x80000;
     arg2->unk_138 |= 64;
@@ -2138,7 +2100,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     arg2->unk_20 = 0.5f;
     arg2->unk_24 = 0.5f;
     arg2->unk_28 = 0.016666668f;
-    arg2->unk_0 = 0;
+    arg2->model = 0;
     arg2->unk_138 |= 1024;
     arg2->unk_138 |= 8;
     arg2->unk_138 |= 64;
@@ -2159,14 +2121,14 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     v25 = 0.0016666667f;
     arg2->unk_24 = v24;
     arg2->unk_28 = v25;
-    t0 = (Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064();
-    t1 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)t0), "IWA");
-    arg2->unk_0 = t1;
+    t0 = fn_1_7B064();
+    t1 = fn_1_E86FC( t0, "IWA");
+    arg2->model = t1;
     if (t1 == 0) {
-    t2 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)lbl_1_bss_384B4), "IWA");
-    arg2->unk_0 = t2;
+    t2 = fn_1_E86FC( lbl_1_bss_384B4, "IWA");
+    arg2->model = t2;
     if (t2 == 0) {
-    arg2->unk_0 = 0;
+    arg2->model = 0;
     }
     }
     psvec_scale(&arg2->unk_F4, 1.0f, &arg2->unk_F4);
@@ -2195,14 +2157,14 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     v33 = 0.0016666667f;
     arg2->unk_24 = v32;
     arg2->unk_28 = v33;
-    t3 = (Sig_fn_1_E86FC_StringValueTable *)fn_1_7B064();
-    t4 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)t3), "IWA");
-    arg2->unk_0 = t4;
+    t3 = fn_1_7B064();
+    t4 = fn_1_E86FC( t3, "IWA");
+    arg2->model = t4;
     if (t4 == 0) {
-    t5 = fn_1_E86FC( (StringValueTable*)((Sig_fn_1_E86FC_StringValueTable *)lbl_1_bss_384B4), "IWA");
-    arg2->unk_0 = t5;
+    t5 = fn_1_E86FC( lbl_1_bss_384B4, "IWA");
+    arg2->model = t5;
     if (t5 == 0) {
-    arg2->unk_0 = 0;
+    arg2->model = 0;
     }
     }
     psvec_scale(&arg2->unk_F4, 1.0f, &arg2->unk_F4);
@@ -2229,7 +2191,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     arg2->unk_20 = 0.9f;
     arg2->unk_24 = 0.8f;
     arg2->unk_28 = 0.0016666667f;
-    arg2->unk_0 = 0;
+    arg2->model = 0;
     arg2->unk_138 |= 524288;
     arg2->unk_138 |= 64;
     arg2->unk_138 |= 32;
@@ -2248,7 +2210,7 @@ void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     arg2->unk_20 = v50;
     arg2->unk_24 = v50;
     arg2->unk_28 = v51;
-    arg2->unk_0 = 0;
+    arg2->model = 0;
     arg2->unk_138 |= 1024;
     arg2->unk_138 |= 8;
     arg2->unk_138 |= 64;
@@ -2593,12 +2555,12 @@ void fn_1_E3324(void) {
 /* fzgx-tu: fn_1_E35F0 */
 /* frees the view of the shadow and all six tables */
 static inline void phys_free_all(void) {
-    uintptr_t v0;
-    uintptr_t v1;
-    uintptr_t v2;
-    uintptr_t v3;
-    uintptr_t v4;
-    uintptr_t v5;
+    PhysObj *v0;
+    PhysObj *v1;
+    PhysObj *v2;
+    PhysObj *v3;
+    PhysObj *v4;
+    PhysObj *v5;
     
     if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
     fn_1_8D168(&lbl_1_bss_7AEB8.block.view);
@@ -2606,37 +2568,37 @@ static inline void phys_free_all(void) {
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
-    fn_1_46B4(__OSCurrHeap, (void *)v0, "phys.c", 2647);
+    fn_1_46B4(__OSCurrHeap, v0, "phys.c", 2647);
     lbl_1_bss_7AE88 = 0;
     lbl_1_bss_7AE8C = 0;
     }
     v1 = lbl_1_bss_7AE90;
     if (v1 != 0) {
-    fn_1_46B4(__OSCurrHeap, (void *)v1, "phys.c", 2648);
+    fn_1_46B4(__OSCurrHeap, v1, "phys.c", 2648);
     lbl_1_bss_7AE90 = 0;
     lbl_1_bss_7AE94 = 0;
     }
     v2 = lbl_1_bss_7AE98;
     if (v2 != 0) {
-    fn_1_46B4(__OSCurrHeap, (void *)v2, "phys.c", 2649);
+    fn_1_46B4(__OSCurrHeap, v2, "phys.c", 2649);
     lbl_1_bss_7AE98 = 0;
     lbl_1_bss_7AE9C = 0;
     }
     v3 = lbl_1_bss_7AEA0;
     if (v3 != 0) {
-    fn_1_46B4(__OSCurrHeap, (void *)v3, "phys.c", 2650);
+    fn_1_46B4(__OSCurrHeap, v3, "phys.c", 2650);
     lbl_1_bss_7AEA0 = 0;
     lbl_1_bss_7AEA4 = 0;
     }
     v4 = lbl_1_bss_7AEA8;
     if (v4 != 0) {
-    fn_1_46B4(__OSCurrHeap, (void *)v4, "phys.c", 2651);
+    fn_1_46B4(__OSCurrHeap, v4, "phys.c", 2651);
     lbl_1_bss_7AEA8 = 0;
     lbl_1_bss_7AEAC = 0;
     }
     v5 = lbl_1_bss_7AEB0;
     if (v5 != 0) {
-    fn_1_46B4(__OSCurrHeap, (void *)v5, "phys.c", 2652);
+    fn_1_46B4(__OSCurrHeap, v5, "phys.c", 2652);
     lbl_1_bss_7AEB0 = 0;
     lbl_1_bss_7AEB4 = 0;
     }
@@ -3211,17 +3173,17 @@ void * fn_1_E54A8(s16 type, s16 index) {
 
     switch (type) {
     case 0:
-        return (void *)(lbl_1_bss_7AE88 + index * 0x1a8);
+        return &lbl_1_bss_7AE88[index];
     case 1:
-        return (void *)(lbl_1_bss_7AE90 + index * 0x1a8);
+        return &lbl_1_bss_7AE90[index];
     case 2:
-        return ((char *)lbl_1_bss_7AE98 + index * 0x1a8);
+        return &lbl_1_bss_7AE98[index];
     case 3:
-        return (void *)(lbl_1_bss_7AEA0 + index * 0x1a8);
+        return &lbl_1_bss_7AEA0[index];
     case 4:
-        return (void *)(lbl_1_bss_7AEA8 + index * 0x1a8);
+        return &lbl_1_bss_7AEA8[index];
     case 5:
-        return (void *)(lbl_1_bss_7AEB0 + index * 0x1a8);
+        return &lbl_1_bss_7AEB0[index];
     default:
         return (void *)0;
     }
@@ -3999,22 +3961,22 @@ void fn_1_E7F88(void) {
     }
     PhysObjDisp();
     if (lbl_1_bss_7AE8C != 0) {
-        obj = (void *)lbl_1_bss_7AE88;
+        obj = lbl_1_bss_7AE88;
     }
     if (lbl_1_bss_7AE94 != 0) {
-        obj = (void *)lbl_1_bss_7AE90;
+        obj = lbl_1_bss_7AE90;
     }
     if (lbl_1_bss_7AE9C != 0) {
-        obj = (void *)lbl_1_bss_7AE98;
+        obj = lbl_1_bss_7AE98;
     }
     if (lbl_1_bss_7AEA4 != 0) {
-        obj = (void *)lbl_1_bss_7AEA0;
+        obj = lbl_1_bss_7AEA0;
     }
     if (lbl_1_bss_7AEAC != 0) {
-        obj = (void *)lbl_1_bss_7AEA8;
+        obj = lbl_1_bss_7AEA8;
     }
     if (lbl_1_bss_7AEB4 != 0) {
-        obj = (void *)lbl_1_bss_7AEB0;
+        obj = lbl_1_bss_7AEB0;
     }
     fn_1_E7524( (PhysDebugObj *)(void *)(obj));
 }
@@ -4099,9 +4061,9 @@ void fn_1_E828C(void) {
 #include "game/main_rel/phys_types.h"
 
 
-u32 fn_1_E86FC(StringValueTable* table, const char* string) {
-    StringValueEntry* entry;
-    u32 best_value;
+struct AvModel *fn_1_E86FC(AvModelArchive *table, const char* string) {
+    AvModelEntry *entry;
+    struct AvModel *best_value;
     s32 best_length;
     s32 count;
 
@@ -4117,13 +4079,13 @@ u32 fn_1_E86FC(StringValueTable* table, const char* string) {
     while (count > 0) {
         u32 length;
 
-        if (strstr((const char *)entry->string, (const char *)string) != 0) {
+        if (strstr(entry->name, (const char *)string) != 0) {
             length = strlen(string);
-            if (entry->string[length] == 0) {
+            if ((u8)entry->name[length] == 0) {
                 length++;
             }
             if ((s32)length > best_length) {
-                best_value = entry->value;
+                best_value = entry->model;
                 best_length = length;
             }
         }
