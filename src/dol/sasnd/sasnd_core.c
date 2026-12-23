@@ -1116,7 +1116,6 @@ s32 fn_800674FC(u16 id, s32 command, s16 value) {
 }
 
 s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u8 *p;
     s32 ret;
     s32 val;
 
@@ -1144,48 +1143,37 @@ s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
         }
     }
     ret = 0;
-    p = (u8 *)lbl_801A6C80;
-    if ((s8)p[0x464] != 0) {
+    if (lbl_801A6C80->busy != 0) {
         ret = -3;
     } else {
-        *(s8 *)(p + 0x464) = -1;
+        lbl_801A6C80->busy = -1;
         if ((val & 0x80000000) == 0) {
             ret = -2;
         } else {
             lbl_801A6C78 = OSDisableInterrupts();
-            p = (u8 *)lbl_801A6C80;
-            if (p[0x441] < 0x40 && ((u32 *)(p + 0x240))[p[0x443]] == 0) {
-                ((u32 *)(p + 0x240))[p[0x443]] = val;
-                p = (u8 *)lbl_801A6C80;
-                p[0x443] = (p[0x443] + 1) & 0x3F;
-                p = (u8 *)lbl_801A6C80;
-                p[0x441] = p[0x441] + 1;
+            if (lbl_801A6C80->inCount < 0x40 && lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] == 0) {
+                lbl_801A6C80->inQueue[lbl_801A6C80->inWrite] = val;
+                lbl_801A6C80->inWrite = (lbl_801A6C80->inWrite + 1) & 0x3F;
+                lbl_801A6C80->inCount++;
             } else {
                 ret = -1;
             }
             OSRestoreInterrupts(lbl_801A6C78);
         }
-        p = (u8 *)lbl_801A6C80;
-        p[0x464] = 0;
+        lbl_801A6C80->busy = 0;
     }
     return ret;
 }
 
 s32 fn_800672E4(u32 arg0, s32 arg1) {
-    u8 *base;
-    u32 offset;
     if (arg0 >= 0x10) {
         return -0x80;
     }
     switch (arg1) {
     case (s32)0xA0040000:
-        base = (u8 *)lbl_801A6C80;
-        offset = arg0 << 4;
-        return base[offset + 0x492];
+        return lbl_801A6C80->mix[arg0].unk_A;
     case (s32)0xA0100000:
-        base = (u8 *)lbl_801A6C80;
-        offset = arg0 << 4;
-        return base[offset + 0x493];
+        return lbl_801A6C80->mix[arg0].unk_B;
     default:
         return -0x80;
     }

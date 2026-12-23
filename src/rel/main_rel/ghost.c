@@ -5284,14 +5284,14 @@ void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes,
 
 
 void fn_1_F143C(FnObject *obj, s32 index, f32 *a, f32 *b, void *arg5) {
-    u32 *entry;
+    Obj440 *entry;
     f32 d2;
     f32 t;
 
     obj->field_4 = -2;
-    entry = (u32 *)lbl_1_bss_7C914[index];
+    entry = lbl_1_bss_7C914[index];
     if (entry != 0) {
-        obj->field_6 = *((s8 *)entry + 0x328);
+        obj->field_6 = entry->unk_328;
     }
 
     obj->field_7c = *(Vec3 *)a;

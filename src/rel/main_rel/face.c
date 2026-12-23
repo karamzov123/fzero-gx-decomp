@@ -977,12 +977,12 @@ u8 fn_1_D2D48(void) {
 /* fzgx:end fn_1_D2D48 */
 
 /* fzgx:begin fn_1_D2D58 */
-Obj_1_bss_7ACD8_Target *fn_1_D2D58(void *obj) {
+Obj_1_bss_7ACD8_Target *fn_1_D2D58(s32 player) {
     s32 i;
 
     for (i = 0; i < lbl_1_bss_7ACE5; i++) {
-        if ((uintptr_t)obj == lbl_1_bss_7ACD8[i].unk_10) {
-            if (fn_1_3F0C8(obj) == 0x29 &&
+        if (player == lbl_1_bss_7ACD8[i].unk_10) {
+            if (fn_1_3F0C8(player) == 0x29 &&
                 (fn_1_864E8(lbl_1_bss_7ACD8[i].unk_4) & 0x20000880) != 0) {
                 return 0;
             }

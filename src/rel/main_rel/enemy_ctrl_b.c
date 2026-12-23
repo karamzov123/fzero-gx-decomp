@@ -577,7 +577,7 @@ extern EnemyCtrlFace *fn_1_D2D24(s32);
 /* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern s32 fn_1_D2D38(void);
 extern u8 fn_1_D2D48(void);
-extern Obj_1_bss_7ACD8_Target *fn_1_D2D58(void *obj);
+extern Obj_1_bss_7ACD8_Target *fn_1_D2D58(s32 player);
 extern s16 fn_1_E5430(s16 index);
 extern s16 fn_1_E5568(s16 id);
 extern int fn_1_EB0B0(void);
@@ -1262,7 +1262,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
     n = count;
     for (i = 0; i < n; i++) {
         active = 0;
-        obj = (void *)fn_1_D2D58((void *)i);
+        obj = (void *)fn_1_D2D58(i);
         if (obj == NULL) {
             continue;
         }
@@ -2198,13 +2198,13 @@ void fn_1_CB6D8(void *arg0) {
                 packet.image = HUD_IMAGE(0x942F);
                 packet.z += 0.01f;
                 packet.color = lbl_1_rodata_5E88;
-                packet.alpha = CB6D8Alpha(*((u8 *)arg0 + 0x23));
+                packet.alpha = CB6D8Alpha(((struct CB6D8Input *)arg0)->color.a);
                 fn_1_51E60(&packet);
             } else {
                 packet.image = HUD_IMAGE(0x9430);
                 packet.z += 0.01f;
                 packet.color = lbl_1_rodata_5E8C;
-                packet.alpha = CB6D8Alpha(*((u8 *)arg0 + 0x23));
+                packet.alpha = CB6D8Alpha(((struct CB6D8Input *)arg0)->color.a);
                 fn_1_51E60(&packet);
             }
         }

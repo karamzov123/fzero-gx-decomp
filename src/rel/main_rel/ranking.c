@@ -1141,13 +1141,13 @@ void fn_1_15659C(void) {
 typedef Obj_1_bss_8F428 RankingEntry;
 
 // Initializes one ranking entry and registers it with the ranking system.
-void fn_1_15665C(void *owner, s32 index) {
+void fn_1_15665C(s32 id, s32 index) {
     RankingEntry *entry;
 
     entry = (RankingEntry *)((u8 *)&lbl_1_bss_8F428 + index * 0x50);
     fn_80008BEC(entry, 0, 0x50);
     entry->unk_0 = 0;
-    entry->unk_4 = (u32)owner;
+    entry->unk_4 = id;
     entry->unk_8 = -1;
     entry->unk_C = -1;
     entry->unk_10 = -1;

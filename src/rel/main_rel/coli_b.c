@@ -943,8 +943,8 @@ void fn_1_236CC(CarBody *b) {
             BODY_VA0(b)->z = zero;
         }
     }
-    if (*((u8 *)b + 0x216) != 0) {
-        (*((u8 *)b + 0x216))--;
+    if (((CarBody *)b)->unk_216 != 0) {
+        ((CarBody *)b)->unk_216--;
     }
     b->unk_0 &= ~0x03803000;
     ((CarBody *)b)->unk_208 = 200.0f;

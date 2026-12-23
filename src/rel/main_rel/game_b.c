@@ -147,7 +147,7 @@ void game_b_reloc_table(RelocData *data) {
     }
 
     for (i = 0; i <= count; i++) {
-        values[i] += (u32)data;
+        values[i] += (uintptr_t)data;
     }
 
     data->count |= ((u32)1 << 31);

@@ -868,9 +868,7 @@ s32 fn_80063094(s32 arg0, s32 arg1, s32 arg2) {
         p += ((arg2 & 0x7F) << 8) + ((arg2 << 13) & 0x100000);
         break;
     case 0xA7200000: {
-        u8 *q = (u8 *)lbl_801A6C80;
-        q += (arg0 & 0xF) << 1;
-        *(u16 *)(q + 0x5AF4) = arg2;
+        lbl_801A6C80->trackLevelInit[arg0 & 0xF] = arg2;
         break;
     }
     default:

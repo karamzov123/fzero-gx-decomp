@@ -331,7 +331,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
     state->unk_0->unk_49 = num + flag;
 
     for (i = 0, item = state->unk_4; i < num;
-         i++, item = (Item *)((u8 *)item + 0x1FC)) {
+         i++, item++) {
         f = get_aspect_ratio();
         kind = (u8)(state->unk_0->unk_48);
         if ((s8)kind == 1 || (i == 0 && (s8)kind == 3) ||

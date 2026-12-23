@@ -647,7 +647,7 @@ extern int fn_1_B7E98(int index);
 extern void *fn_1_13F8B0(u8 slot);
 extern MachineRecord *fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
-extern void SelComDisp(u32 arg0, f32 arg1);
+extern void SelComDisp(void *task, f32 arg1);
 extern u32 fn_1_F9FEC(void);
 extern void SelChallengerStandbyDisp(void);
 extern u32 fn_1_FA070(void);
@@ -3515,9 +3515,9 @@ void fn_10_13B24(s16 arg0, u8 arg1, s32 arg2) {
 /* fzgx:end fn_10_13B24 */
 
 /* fzgx:begin SelComDisp */
-void SelComDisp(u32 arg0, f32 arg1) {
+void SelComDisp(void *task, f32 arg1) {
     f32 v0;
-    u32 v1;
+    void *v1;
     f32 v2;
     u32 t5, t6;
     fn_1_49410();
@@ -3526,16 +3526,16 @@ void SelComDisp(u32 arg0, f32 arg1) {
     v0 = (1.25f);
     fn_1_4955C(v0, v0);
     fn_1_496FC((3.2e+02f), (2.4e+02f));
-    v1 = arg0;
+    v1 = task;
     v2 = arg1;
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    fn_1_53C9C((void *)v1, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    fn_1_53C9C(v1, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    fn_1_53C9C((void *)v1, "Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    fn_1_53C9C(v1, "Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     }
 }
 /* fzgx:end SelComDisp */
@@ -7807,17 +7807,17 @@ void fn_10_21C44(s32 value) {
 
 /* fzgx:begin fn_10_21DA8 */
 void fn_10_21DA8(void) {
-    u32 value;
+    char *value;
 
     if (lbl_801A66B4 == 5) {
-        value = (*(u32 (*)[2])&lbl_10_data_5E24)[0];
+        value = lbl_10_data_5E24[0];
     } else {
-        value = (*(u32 (*)[2])&lbl_10_data_5E24)[1];
+        value = lbl_10_data_5E24[1];
     }
 
     fn_1_49410();
     fn_1_495B0(-2147483648);
-    fn_1_53C9C(0, (void *)value,
+    fn_1_53C9C(0, value,
         (3.2e+02f),
         (2.4e+02f),
         (0.1f),

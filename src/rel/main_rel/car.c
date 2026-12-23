@@ -3159,7 +3159,7 @@ void fn_1_83694(CarBody *car)
         flags |= 0x20;
     }
     if (flags == 0x10 || flags == 0x20) {
-        b = *((u8 *)car + 0x4c3);
+        b = car->unk_4C3;
         if ((b & 0xf0) == flags) {
             if ((b & 0xf) < 9) {
                 car->unk_0|= 0x20000;
@@ -3170,13 +3170,13 @@ void fn_1_83694(CarBody *car)
                 }
                 car->unk_610 = 0.49f * f3;
             } else {
-                *((u8 *)car + 0x4c3) = flags | 0xa;
+                car->unk_4C3 = flags | 0xa;
             }
         } else {
-            *((u8 *)car + 0x4c3) = flags | 0xa;
+            car->unk_4C3 = flags | 0xa;
         }
     }
-    if (car->unk_204 > 0.1f && *((u8 *)car + 0x197) < 0x1e) {
+    if (car->unk_204 > 0.1f && car->unk_197 < 0x1e) {
         car->unk_0|= 0x1000;
     }
     car->unk_58C |= 4;
@@ -8322,14 +8322,14 @@ void fn_1_8D894(CarBody *car) {
         car->unk_0 = value & 0xFBFFFFFF;
     } else {
         ((CarUnk484 *)obj)->heap = __OSCurrHeap;
-        *((u8 *)car + 0x50E) = 1;
+        car->unk_50E = 1;
         enemy_ctrl_reset_ai_wrapper((void *)car);
         fn_1_43E8(1);
         obj = (u32)fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
         lbl_1_bss_6D86C[(s8)car->unk_474] = (s32)obj;
         fn_1_43F4();
         lbl_1_bss_6D868[(s8)car->unk_474] = car->index;
-        *((s8 *)car + 0x474) = -1;
+        car->unk_474 = -1;
     }
 }
 /* fzgx:end fn_1_8D894 */

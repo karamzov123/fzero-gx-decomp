@@ -5,7 +5,7 @@ typedef struct AXVPBNode AXVPBNode;
 struct AXVPBNode {
     AXVPBNode *next;
     AXVPBNode *prev;
-    u32 unk_8;
+    AXVPBNode *next_callback;
     u32 index;
     void (*callback)(void *);
     u32 unk_14;
@@ -17,11 +17,11 @@ struct AXVPBNode {
 
 static AXVPBNode *__AXStackHead[32];
 static AXVPBNode *__AXStackTail[32];
-uintptr_t lbl_801A6AB8;
+AXVPBNode *lbl_801A6AB8;
 extern void __AXSetPBDefault(AXVPBNode *);
 
-uintptr_t __AXPopCallbackStack(void);
-uintptr_t __AXRemoveFromStack(AXVPBNode *arg0);
+AXVPBNode *__AXPopCallbackStack(void);
+void __AXRemoveFromStack(AXVPBNode *voice);
 void __AXPushFreeStack(AXVPBNode *arg0);
 
 AXVPBNode *__AXGetStackHead(u32 index) {
@@ -31,7 +31,7 @@ AXVPBNode *__AXGetStackHead(u32 index) {
 void __AXServiceCallbackStack(void) {
     AXVPBNode *node;
 
-    node = (AXVPBNode *)__AXPopCallbackStack();
+    node = __AXPopCallbackStack();
     while (node != 0) {
         if (node->index != 0) {
             if (node->callback != 0) {
@@ -40,7 +40,7 @@ void __AXServiceCallbackStack(void) {
             __AXRemoveFromStack(node);
             __AXPushFreeStack(node);
         }
-        node = (AXVPBNode *)__AXPopCallbackStack();
+        node = __AXPopCallbackStack();
     }
 }
 
@@ -69,55 +69,38 @@ void __AXPushFreeStack(AXVPBNode *arg0) {
 }
 
 void __AXPushCallbackStack(AXVPBNode *arg0) {
-    arg0->unk_8 = lbl_801A6AB8;
-    lbl_801A6AB8 = (uintptr_t)arg0;
+    arg0->next_callback = lbl_801A6AB8;
+    lbl_801A6AB8 = arg0;
 }
 
-uintptr_t __AXPopCallbackStack(void) {
-    uintptr_t ptr;
+AXVPBNode *__AXPopCallbackStack(void) {
+    AXVPBNode *voice = lbl_801A6AB8;
 
-    ptr = lbl_801A6AB8;
-    if (ptr == 0) {
-        return ptr;
+    if (voice != 0) {
+        lbl_801A6AB8 = voice->next_callback;
     }
-    lbl_801A6AB8 = *(u32 *)(ptr + 8);
-    return ptr;
+    return voice;
 }
 
-uintptr_t __AXRemoveFromStack(AXVPBNode *arg0) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
+void __AXRemoveFromStack(AXVPBNode *voice) {
+    u32 i = voice->index;
+    AXVPBNode *head = __AXStackHead[i];
+    AXVPBNode *tail = __AXStackTail[i];
 
-    v0 = arg0->index;
-    v1 = *(u32 *)(((u8 *)&__AXStackHead + (v0 << 2)));
-    v2 = *(u32 *)(((u8 *)&__AXStackTail + (v0 << 2)));
-    if (v1 == v2) {
-        *(u32 *)((u8 *)((u8 *)&__AXStackTail + (v0 << 2)) + 0) = 0;
-        *(u32 *)((u8 *)((u8 *)&__AXStackHead + (v0 << 2)) + 0) = 0;
-        return (uintptr_t)arg0;
+    if (head == tail) {
+        __AXStackHead[i] = __AXStackTail[i] = 0;
+    } else if (voice == head) {
+        __AXStackHead[i] = voice->next;
+        __AXStackHead[i]->prev = 0;
+    } else if (voice == tail) {
+        __AXStackTail[i] = voice->prev;
+        __AXStackTail[i]->next = 0;
+    } else {
+        head = voice->prev;
+        tail = voice->next;
+        head->next = tail;
+        tail->prev = head;
     }
-    if ((uintptr_t)arg0 == v1) {
-        v3 = *(u32 *)(arg0);
-        *(u32 *)((u8 *)((u8 *)&__AXStackHead + (v0 << 2)) + 0) = v3;
-        v3 = *(u32 *)(((u8 *)&__AXStackHead + (v0 << 2)));
-        *(u32 *)((u8 *)v3 + 4) = 0;
-        return v3;
-    }
-    if ((uintptr_t)arg0 == v2) {
-        v3 = *(u32 *)((u8 *)arg0 + 4);
-        *(u32 *)((u8 *)((u8 *)&__AXStackTail + (v0 << 2)) + 0) = v3;
-        v3 = *(u32 *)(((u8 *)&__AXStackTail + (v0 << 2)));
-        *(u32 *)((u8 *)v3 + 0) = 0;
-        return v3;
-    }
-    v4 = *(u32 *)((u8 *)arg0 + 4);
-    arg0 = (AXVPBNode *)*(u32 *)(arg0);
-    *(u32 *)((u8 *)v4 + 0) = (u32)arg0;
-    *(u32 *)((u8 *)arg0 + 4) = v4;
-    return (uintptr_t)arg0;
 }
 
 void AXFreeVoice(AXVPBNode *arg0) {

@@ -490,26 +490,6 @@ typedef struct {
     u8 pad[0x17];
 } SelEnt;
 
-/* fn_10_95A0 */
-typedef struct {
-    u8 pad[0x324];
-    u32 a;
-    u8 pad0[0x43c];
-    u32 b;
-    u8 pad1[0x43c];
-    u32 c;
-    u8 pad2[0x43c];
-    u32 d;
-    u8 pad3[0x43c];
-    u32 e;
-    u8 pad4[0x43c];
-    u32 f;
-    u8 pad5[0x43c];
-    u32 g;
-    u8 pad6[0x43c];
-    u32 h;
-    u8 tail[0x11c];
-} fn_10_95A0_SelBlock;
 
 /* fn_10_9788 */
 struct NavigationTable { s16 entry[12][8]; };
@@ -533,12 +513,6 @@ typedef struct {
 
 
 /* fn_10_C210 */
-typedef struct fn_10_C210_SelEntry {
-    unsigned char pad_0014[0x14];
-    short value;
-    unsigned char pad_0024[0x0E];
-    unsigned char pad_0032[0x70];
-} fn_10_C210_SelEntry;
 
 /* fn_10_C8E4 */
 typedef struct {
@@ -617,7 +591,7 @@ void fn_10_9154(void);
 int fn_10_91E8(void);
 void fn_10_924C(SelCarEntry *arg0);
 void fn_10_948C(MachineParts *context, MachineParts *arg);
-void fn_10_95A0(fn_10_95A0_SelBlock *data);
+void fn_10_95A0(SelCarEntry *data);
 void fn_10_96F8(MachineParts *first, MachineParts *second);
 void fn_10_9788(RaceSelect *menu);
 s16 fn_10_A0E8(RaceSelect *state);
@@ -761,7 +735,7 @@ extern void fn_1_14BD44(u8 *sel, s16 port);
 extern void record_cleanup(void);
 extern u32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
-extern void SelComDisp(u32 arg0, f32 arg1);
+extern void SelComDisp(void *task, f32 arg1);
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
@@ -977,7 +951,7 @@ void _prolog(void) {
         heap = fn_1_4404();
         size = OSCheckHeap(__OSCurrHeap) - 0x10000;
         lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, 0x2ED);
-        fn_1_46BA0((u32)lbl_10_data_578, size);
+        fn_1_46BA0((uintptr_t)lbl_10_data_578, size);
         fn_1_46A8C((fn_1_46ED8() & ~0x1F) - lbl_10_bss_10);
         fn_1_465D0("vehicle/vehicle_sel.arc.lz", 2);
         fn_1_46B44(fn_10_C654, lbl_1_bss_8B5F4);
@@ -1178,7 +1152,7 @@ void _epilog(void) {
     lbl_1_bss_8B3A0.flags = f & 0xFFFFFFEF;
     lbl_1_bss_8B3A0.flags = f & 0xFFFFFFCF;
     if (!(f & 0x80000000)) {
-        fn_10_95A0((fn_10_95A0_SelBlock *)lbl_10_bss_49380);
+        fn_10_95A0(lbl_10_bss_49380);
         fn_10_96F8(lbl_10_bss_493A0, lbl_10_bss_4EEC0);
     }
 
@@ -2525,7 +2499,7 @@ void fn_10_3DE0(u8 index, MachineRecord *entries, s16 slot) {
     } else {
         entry->entrant.car = value;
         *(CopyData *)object =
-            *(CopyData *)((u8 *)lbl_10_bss_49380 + value * 0x440);
+            *(CopyData *)&lbl_10_bss_49380[value];
     }
 
     object->slot3ba = slot;
@@ -3192,7 +3166,7 @@ void fn_10_5230(void) {
     heap = fn_1_4404();
     size = OSCheckHeap(__OSCurrHeap) - 0x10000;
     lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, VERSION_SELECT(0xC60, 0xC60, 0xC59));
-    fn_1_46BA0((u32)lbl_10_data_578, size);
+    fn_1_46BA0((uintptr_t)lbl_10_data_578, size);
     if (gs->flags & 0x02000000) {
         s32 kinds[10] = {0, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D};
 
@@ -3845,7 +3819,6 @@ void fn_10_6518(void) {
 
 void fn_10_7130(void) {
     s16 value;
-    s32 off;
     u32 flags;
     s16 i;
 
@@ -3864,19 +3837,10 @@ void fn_10_7130(void) {
                 continue;
             value = p->car;
         }
-        off = value * 0x440;
-        if ((lbl_10_data_45A) !=
-            (s16)((lbl_10_data_45A) +
-                  *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) % 4)) {
-            fn_800713E0(
-                *(void **)((u8 *)lbl_10_bss_49380 + off +
-                           (lbl_10_data_454) * 0xc + 0x338),
-                *(void **)((u8 *)lbl_10_bss_49380 + off +
-                           lbl_10_data_45A % 4 * 4 + 0x37c));
-            fn_1_8019C((void *)(*(u32 *)((u8 *)(lbl_10_bss_49380) + off +
-                                (lbl_10_data_454) * 0xc + 0x338)));
-            *(s16 *)((u8 *)lbl_10_bss_49380 + off + 0x3b8) =
-                lbl_10_data_45A;
+        if (lbl_10_data_45A != (s16)(lbl_10_data_45A + lbl_10_bss_49380[value].light_param % 4)) {
+            fn_800713E0(lbl_10_bss_49380[value].models[lbl_10_data_454].unk_4, lbl_10_bss_49380[value].unk_37C[lbl_10_data_45A % 4]);
+            fn_1_8019C(lbl_10_bss_49380[value].models[lbl_10_data_454].unk_4);
+            lbl_10_bss_49380[value].light_param = lbl_10_data_45A;
         }
     }
     fn_1_12B3F8((*(u8 (*)[0x14])&lbl_10_bss_51B14),
@@ -4882,9 +4846,8 @@ void fn_10_948C(MachineParts *context, MachineParts *arg) {
 /* fzgx:end fn_10_948C */
 
 /* fzgx:begin fn_10_95A0 */
-void fn_10_95A0(fn_10_95A0_SelBlock *data) {
+void fn_10_95A0(SelCarEntry *data) {
     s16 i;
-    fn_10_95A0_SelBlock *block;
     s32 value = lbl_10_data_564[0];
 
     if ((lbl_1_bss_8B3A0.flags & ((u32)1 << 31)) == 0) {
@@ -4908,26 +4871,8 @@ void fn_10_95A0(fn_10_95A0_SelBlock *data) {
             lbl_10_data_564[0] = -1;
         }
 
-        block = data;
-        i = 0;
-        while (i < 0x21) {
-            block->a = lbl_10_data_564[0];
-            block->b = lbl_10_data_564[0];
-            block->c = lbl_10_data_564[0];
-            block->d = lbl_10_data_564[0];
-            block->e = lbl_10_data_564[0];
-            block->f = lbl_10_data_564[0];
-            block->g = lbl_10_data_564[0];
-            block->h = lbl_10_data_564[0];
-            i += 8;
-            block = (fn_10_95A0_SelBlock *)((u8 *)block + 0x2200);
-        }
-
-        block = (fn_10_95A0_SelBlock *)((u8 *)data + i * 0x440);
-        while (i < 0x29) {
-            block->a = lbl_10_data_564[0];
-            i++;
-            block = (fn_10_95A0_SelBlock *)((u8 *)block + 0x440);
+        for (i = 0; i < 41; i++) {
+            data[i].unk_324 = lbl_10_data_564[0];
         }
     }
 }
@@ -5866,7 +5811,7 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
                 size = OSCheckHeap(__OSCurrHeap) - 0x10000;
                 lbl_10_data_578 = (void *)fn_1_45D0(__OSCurrHeap, size, lbl_10_data_57C, SEL_LATE_LINE(0x16AD));
                 if (size > 0x1E000) {
-                    fn_1_46BA0((u32)lbl_10_data_578, size);
+                    fn_1_46BA0((uintptr_t)lbl_10_data_578, size);
                     lbl_10_bss_C = 0;
                 }
                 OSSetCurrentHeap(heap);
@@ -6108,22 +6053,25 @@ void fn_10_C084(RaceSelect *state) {
 
 /* fzgx:begin fn_10_C210 */
 void fn_10_C210(RaceSelect *owner, s16 index) {
-    fn_10_C210_SelEntry *entry = (fn_10_C210_SelEntry *)((void *)owner->courses) + (short)(index - 0xE);
-    entry->value = 0;
-    fn_80008BEC((unsigned char *)entry + 0x24, 0, 0x70);
+    RaceSelectCourse *entry = &owner->courses[(s16)(index - 14)];
+    entry->unk_14 = 0;
+    fn_80008BEC(entry->unk_24, 0, sizeof(entry->unk_24));
 }
 /* fzgx:end fn_10_C210 */
 
 /* fzgx:begin fn_10_C258 */
 s16 fn_10_C258(RaceSelect *self, s32 index) {
-    return *(s16 *)((u8 *)self->courses + (s16)(index - 14) * 0x94 + 0x14);
+    RaceSelectCourse *course = &self->courses[(s16)(index - 14)];
+
+    return course->unk_14;
 }
 /* fzgx:end fn_10_C258 */
 
 /* fzgx:begin fn_10_C274 */
 void fn_10_C274(RaceSelect *object, int index) {
-    index = (s16)(index - 0xe);
-    *(s16 *)((u8 *)object->courses + index * 0x94 + 0x14) += 1;
+    RaceSelectCourse *course = &object->courses[(s16)(index - 14)];
+
+    course->unk_14++;
 }
 /* fzgx:end fn_10_C274 */
 

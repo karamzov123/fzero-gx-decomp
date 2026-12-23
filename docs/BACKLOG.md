@@ -54,6 +54,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
       no varargs setup), and entries whose declarations read the same (`mbtowc`, `wcstombs`, `lbl_12_bss_7C64`); rerun `--types` for the list.
   - **Tables stored as raw bytes (`tools/consolidate/padded_tables.py`, 2026-12-23): 12 -> 0.** A recovered struct with `u8 pad[N]` whose
     initializer holds the data keeps floats and words as big-endian bytes. `type_table.py` rewrites them from the built regional bytes.
+  - **Pointers held in 32-bit integers (2026-12-23)**: `gcc -std=c11 -fsyntax-only` reports them as `int-to-pointer`/`pointer-to-int`.
+    `AXAlloc.c`, `mix.c`, the sound command queue, the machine preload table (`game/sel_car.h`) and a dozen game sites are typed. Almost all
+    that remain are SDK files a port replaces. Game side, still open: `fn_80009CD4` in `os/heap.c` (resize in place). Typed with the file's
+    own `DLExtract`/`DLInsert`/`DLAddFront` it gives the first 115 of 180 instructions; then retail keeps the leftover size in `r0` and
+    the typed form in `r10`. Declaration order, signedness and an open-coded context switch do not change it.
   - **Byte order (`tools/consolidate/byteorder.py`, 2026-12-23)**. Three cases, three rules:
     - *Byte streams* (MPEG, ADX, WAV, SFD, sound sequences, Shift-JIS) go through `BE16`/`BE32`/`LE_SWAPPED` of `include/byte_order.h`.
     - *In-memory puns and constant tables* get their real type; no byte-order macro.

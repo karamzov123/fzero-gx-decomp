@@ -5916,7 +5916,7 @@ void fn_1_B03CC(CardTask *arg0) {
                 arg0->work->flags |= 0x800;
                 arg0->unk_3 = 1;
                 break;
-            } else if (arg0->work->buffer->version != *((u8 *)arg0->work->kind + 0x3e)) {
+            } else if (arg0->work->buffer->version != arg0->work->kind->unk_3E) {
                 arg0->work->result = -122;
                 arg0->unk_3 = 1;
                 break;
