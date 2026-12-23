@@ -19,7 +19,7 @@ s32 fn_80005E0C(void);
 extern void fn_8006FD1C(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
-extern u32 GXInitTexObj(uintptr_t, void *, u32, u32, u32, u32, u32, u32);
+extern void GXInitTexObj(void *, void *, u32, u32, u32, u32, u32, u32);
 extern void fn_800723F8(void);
 extern void GXSetTevColor(s32, GXColor);
 extern void GXSetFog(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
@@ -73,7 +73,7 @@ void fn_80005A08(void) {
 
 void fn_80005AD0(uintptr_t arg0) {
     u32 t0;
-    GXInitTexObj(arg0, lbl_801A63D0, 640, 480, 14, 0, 0, 0);
+    GXInitTexObj((void *)arg0, lbl_801A63D0, 640, 480, 14, 0, 0, 0);
     GXInvalidateTexAll();
 }
 

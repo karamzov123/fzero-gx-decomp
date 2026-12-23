@@ -7031,7 +7031,7 @@ void fn_1_67680(void *arg0) {
     S(loc_8,24)=S(arg0,24);
     S(loc_8,12)=36;
     U(loc_8,26)=0xFFFF;
-    *(void **)(loc_8 + 52) = EFFECT_MODEL(EFFECT_MODEL_41);
+    ((EffectObject *)loc_8)->model = EFFECT_MODEL(EFFECT_MODEL_41);
     for(v16=1;v16>0;v16--) {
         V(loc_8,60)=V(arg0,60);
         V(loc_8,72)=V(arg0,72);

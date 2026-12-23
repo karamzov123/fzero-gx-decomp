@@ -162,7 +162,7 @@ extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 fn_80068BFC();
 extern void AIInit(u8 *stack);
 extern void fn_1_4438(void);
-extern uintptr_t sound_axfx_alloc(u32 size);
+extern void *sound_axfx_alloc(u32 size);
 extern void sound_axfx_free(void *arg);
 extern void fn_1_9FF50(void);
 extern void fn_1_9FF54(void);
@@ -172,7 +172,7 @@ extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
 extern void fn_80020724(void);
 extern void AXRegisterCallback(uintptr_t arg0);
 extern void AXInitProfile(uintptr_t buffer, u32 count);
-extern void AXFXSetHooks(uintptr_t arg0, uintptr_t arg1);
+extern void AXFXSetHooks(void *(*alloc)(u32), void (*free)(void *));
 extern void AXARTInit(void);
 extern void ADXT_Init(void);
 extern void fn_8004B7D4();
@@ -1488,13 +1488,13 @@ f32 lbl_1_bss_6F524[30];
 u8 lbl_1_bss_6F520[4];
 
 // Initialize the sound resource and register it with the sound system.
-uintptr_t sound_axfx_alloc(u32 size) {
+void *sound_axfx_alloc(u32 size) {
     uintptr_t result;
 
     lbl_1_bss_6EA9C = OSSetCurrentHeap(fn_1_44A4());
     result = ((uintptr_t)fn_1_45D0(__OSCurrHeap, size, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
     OSSetCurrentHeap(lbl_1_bss_6EA9C);
-    return result;
+    return (void *)result;
 }
 
 // Initialize the sound resource and register it with the sound manager.
@@ -1545,7 +1545,7 @@ void sound_system_init(void) {
     lbl_1_bss_6EAA5 = 0;
 #endif
     lbl_1_bss_6EAA6 = 0;
-    AXFXSetHooks((uintptr_t)sound_axfx_alloc, (uintptr_t)sound_axfx_free);
+    AXFXSetHooks(sound_axfx_alloc, sound_axfx_free);
     AXInit();
     AXARTInit();
     MIXInit();
@@ -1708,7 +1708,7 @@ void sound_system_restart(void) {
     u32 v4;
     u32 t17, t18, t19, t20;
     lbl_1_bss_6EAA6 = 0;
-    AXFXSetHooks((uintptr_t)sound_axfx_alloc, (uintptr_t)sound_axfx_free);
+    AXFXSetHooks(sound_axfx_alloc, sound_axfx_free);
     AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);

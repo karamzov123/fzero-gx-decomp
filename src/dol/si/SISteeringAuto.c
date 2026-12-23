@@ -90,17 +90,17 @@ void SamplingHandler(u32 unused, void *context) {
 
 /* --- dol/PADSetSamplingCallback.c --- */
 /* --- dol/PADSetSamplingCallback.c --- */
-extern u32 SIRegisterPollingHandler(uintptr_t);
-extern u32 SIUnregisterPollingHandler(uintptr_t);
+extern BOOL SIRegisterPollingHandler(void (*)(s16, void *));
+extern BOOL SIUnregisterPollingHandler(void (*)(s16, void *));
 
 uintptr_t PADSetSamplingCallback(uintptr_t arg0) {
     uintptr_t v0;
     v0 = lbl_801A6830;
     lbl_801A6830 = arg0;
     if (arg0 != 0) {
-    SIRegisterPollingHandler((uintptr_t)SamplingHandler);
+    SIRegisterPollingHandler((void (*)(s16, void *))SamplingHandler);
     } else {
-    SIUnregisterPollingHandler((uintptr_t)SamplingHandler);
+    SIUnregisterPollingHandler((void (*)(s16, void *))SamplingHandler);
     }
     return v0;
 }

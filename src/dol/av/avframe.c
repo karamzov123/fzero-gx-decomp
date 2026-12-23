@@ -14,7 +14,7 @@ extern u32 lbl_801A6CE4;
 
 extern void VISetNextFrameBuffer(void *);
 extern void GXSetDrawDone(void);
-extern u32 GXGetFifoPtrs(uintptr_t, u32 *, u32 *);
+extern void GXGetFifoPtrs(void *, void **, void **);
 extern void GXSetGPFifo(void *);
 extern void GXSetCPUFifo(void *fifo);
 extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
@@ -38,7 +38,7 @@ void fn_80070100(void);
 
 typedef void (*AvTimeoutCallback)(void);
 
-u32 lbl_801A6CD8;
+void *lbl_801A6CD8;
 u32 lbl_801A6CD4;
 u32 lbl_801A6CD0;
 u32 lbl_801A6CCC;
@@ -80,20 +80,20 @@ void fn_8006FCB4(void) {
 }
 
 void fn_8006FD1C(void) {
-    u32 value_c;
-    u32 value_8;
+    void *value_c;
+    void *value_8;
 
     lbl_801A6CB4 = 0;
     GXSetDrawDone();
 
     if ((lbl_801A6CE0 & 0x04) != 0) {
-        GXGetFifoPtrs((uintptr_t)GXGetGPFifo(), &value_c, &value_8);
+        GXGetFifoPtrs(GXGetGPFifo(), &value_c, &value_8);
         GXSaveCPUFifo(GXGetCPUFifo());
         fn_800700B4();
         GXSetGPFifo(lbl_801A6D30->fifos[(u32)fn_80070068()]);
     }
 
-    GXGetFifoPtrs((uintptr_t)GXGetCPUFifo(), &value_c, &value_8);
+    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
     lbl_801A6CD8 = value_8;
     fn_80072B28(1);
     fn_8007001C();
@@ -109,8 +109,8 @@ void fn_8006FD1C(void) {
 }
 
 s32 fn_8006FDEC(void) {
-    u32 value_c;
-    u32 value_8;
+    void *value_c;
+    void *value_8;
     s32 ret;
     OSTime t0;
 
@@ -130,12 +130,12 @@ s32 fn_8006FDEC(void) {
         }
     }
 
-    GXGetFifoPtrs((uintptr_t)GXGetCPUFifo(), &value_c, &value_8);
+    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
 
-    if (lbl_801A6CD8 > value_8) {
-        lbl_801A6CD4 = lbl_801A6CE4 + value_8 - lbl_801A6CD8;
+    if ((uintptr_t)lbl_801A6CD8 > (uintptr_t)value_8) {
+        lbl_801A6CD4 = (u32)(lbl_801A6CE4 + (uintptr_t)value_8 - (uintptr_t)lbl_801A6CD8);
     } else {
-        lbl_801A6CD4 = value_8 - lbl_801A6CD8;
+        lbl_801A6CD4 = (u32)((uintptr_t)value_8 - (uintptr_t)lbl_801A6CD8);
     }
 
     return ret;
