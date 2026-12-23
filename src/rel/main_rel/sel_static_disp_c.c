@@ -670,7 +670,7 @@ static void open_series_places(u8 mode) {
 }
 
 void fn_1_14A328(void) {
-    if ((s32)lbl_1_bss_25BA0.unk_0 != 0) {
+    if (lbl_1_bss_25BA0 != 0) {
         return;
     }
     if (!PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
@@ -854,7 +854,7 @@ void fn_1_14B1BC(void) {
 /* fzgx:begin fn_1_14B1FC */
 void fn_1_14B1FC(void) {
     fn_1_3F2A0();
-    if ((s32)lbl_1_bss_25BA0.unk_0 != 0) {
+    if (lbl_1_bss_25BA0 != 0) {
         return;
     }
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 0, 1);
@@ -913,7 +913,7 @@ void fn_1_14B500(void) {
 
 /* fzgx:begin fn_1_14B62C */
 void fn_1_14B62C(void) {
-    if ((s32)lbl_1_bss_25BA0.unk_0 != 0) {
+    if (lbl_1_bss_25BA0 != 0) {
         return;
     }
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 1, 0);
@@ -949,7 +949,7 @@ void fn_1_14B8FC(void) {
 /* fzgx:begin fn_1_14B93C */
 void fn_1_14B93C(void) {
     fn_1_3F2A0();
-    if ((s32)lbl_1_bss_25BA0.unk_0 != 0) {
+    if (lbl_1_bss_25BA0 != 0) {
         return;
     }
     fn_1_14A9D0(LIST_COUNT(), 1, 30, 180, 0, 1);
@@ -1046,7 +1046,7 @@ void fn_1_14BED0(void) {
     fn_1_14BFD8(0, NULL, 1);
     fn_1_14A9D0(10, 1, 30, 180, 1, 0);
 
-    if ((s32)lbl_1_bss_25BA0.unk_0 == 0) {
+    if (lbl_1_bss_25BA0 == 0) {
         obj_9f8 = &lbl_1_bss_9F8[0];
         if (((obj_9f8->pressed.buttons >> 8) & 1) != 0
             && ((lbl_1_bss_D58.pressed.buttons >> 12) & 1) == 0) {
@@ -1290,7 +1290,7 @@ void fn_1_14C35C(void) {
 void fn_1_14C6F8(void) {
     s32 value;
 
-    if ((s32)lbl_1_bss_25BA0.unk_0 != 0) {
+    if (lbl_1_bss_25BA0 != 0) {
         return;
     }
     if (lbl_1_bss_8E58C != 0) {
@@ -1340,7 +1340,7 @@ void fn_1_14C864(void) {
     GamePad *flags;
     u8 mode;
 
-    if ((s32)lbl_1_bss_25BA0.unk_0 != 0) {
+    if (lbl_1_bss_25BA0 != 0) {
         return;
     }
 

@@ -3843,7 +3843,7 @@ void fn_1_139AEC(Arg0Struct *arg0) {
     sp8.z = 1.8e2f;
     sp8.flags = 10;
 
-    if (lbl_1_bss_8CA28.unk_0 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         sp8.scale_x *= 2.0f;
         sp8.scale_y *= 2.0f;
     }
@@ -3904,7 +3904,7 @@ void fn_1_139D60(StaticDispObj *self) {
     packet.y = offset;
     packet.z = 1.8e2f;
     packet.flags = 10;
-    if (lbl_1_bss_8CA28.unk_0 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         packet.scale_x *= 2.0f;
         packet.scale_y *= 2.0f;
     }
@@ -3935,7 +3935,7 @@ void fn_1_139F18(Fn139F18Obj* self) {
     local.z = 1.0e1f;
     local.flags = 10;
 
-    if (lbl_1_bss_8CA28.unk_0 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         local.scale_x *= 2.0f;
         local.scale_y *= 2.0f;
     }
@@ -3985,7 +3985,7 @@ void fn_1_13A038(Car *car)
         v.z = 161.0f;
         v.flags = 10;
 
-        if (lbl_1_bss_8CA28.unk_0 != 0) {
+        if (lbl_1_bss_8CA28[0] != 0) {
             v.scale_x *= 2.0f;
             v.scale_y *= 2.0f;
         }
@@ -4035,7 +4035,7 @@ void fn_1_13A21C(fn_1_13A21C_Obj *obj) {
         packet.y = (slot >> 1) * 0xCA + 0xB0;
         packet.z = 161.0f;
         packet.flags = 10;
-        if (*(u8 *)&lbl_1_bss_8CA28) {
+        if (lbl_1_bss_8CA28[0]) {
             packet.scale_x *= 2.0f;
             packet.scale_y *= 2.0f;
         }
@@ -4070,7 +4070,7 @@ void fn_1_13A460(struct fn_1_13A460_Arg0 *arg0) {
             loc.y = 156 + row * 201;
             loc.z = 160.0f;
             loc.flags = 10;
-            if (lbl_1_bss_8CA28.unk_0 != 0) {
+            if (lbl_1_bss_8CA28[0] != 0) {
                 loc.scale_x *= 2.0f;
                 loc.scale_y *= 2.0f;
             }
@@ -4098,10 +4098,6 @@ typedef float f32;
 
 
 
-typedef struct {
-u8 unk_0;
-u8 pad_1[0x17];
-} fn_1_13A654_Obj_1_bss_8CA28;
 
 
 
@@ -4128,7 +4124,7 @@ loc.x = ((k % 2) * 300 + 224);
 loc.y = (((k >> 1) & 0x7f) * 200 + 176);
 loc.z = 1.6e2f;
 loc.flags = 10;
-if ((*((u8 *)&(*((fn_1_13A654_Obj_1_bss_8CA28 *)&lbl_1_bss_8CA28)))) != 0) {
+if ((lbl_1_bss_8CA28[0]) != 0) {
 loc.scale_x *= 2.0f;
 loc.scale_y *= 2.0f;
 }

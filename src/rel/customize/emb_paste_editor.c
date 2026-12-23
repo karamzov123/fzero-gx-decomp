@@ -1818,7 +1818,7 @@ void fn_3_113AC(void) {
         return;
     }
     if (lbl_3_bss_7EDD6 != 0) {
-        idx = lbl_3_bss_F0.unk_6;
+        idx = lbl_3_bss_F0.controller;
         if (lbl_3_bss_7EDD6 == 4) {
             lbl_3_bss_7EDD6 = 0;
             lbl_3_bss_7EDD8.unk_C |= 0x800000;

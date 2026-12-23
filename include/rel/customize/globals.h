@@ -9,22 +9,7 @@
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
 // lbl_3_bss_F0: .bss size 0x30, referenced by 40 functions, shape {'object': 206}
-typedef struct {
-    u32 unk_0;  // 12 loads, 2 stores
-    s16 unk_4;  // 3 loads, 1 stores
-    s16 unk_6;  // 6 loads, 0 stores
-    s16 unk_8;  // 19 loads, 0 stores
-    s16 unk_A;  // 41 loads, 0 stores
-    s16 unk_C;  // 9 loads, 0 stores
-    s16 unk_E;  // 1 loads, 0 stores
-    u8 pad_10[0x14];
-    u32 unk_24;  // 39 loads, 4 stores
-    s16 unk_28;  // 3 loads, 1 stores
-    s16 unk_2A;  // 30 loads, 2 stores
-    s16 unk_2C;  // 31 loads, 1 stores
-    u8 pad_2E[0x2];
-} Obj_3_bss_F0;
-extern Obj_3_bss_F0 lbl_3_bss_F0;
+#include "rel/customize/customize_state.h"
 
 // lbl_3_bss_140: .bss size 0x20704, referenced by 30 functions, shape {'object': 52}
 extern MachineRecord lbl_3_bss_140[4];
@@ -50,15 +35,5 @@ extern Obj_3_data_0 lbl_3_data_0;
 
 // lbl_3_bss_20850: .bss size 0x4, referenced by 22 functions, shape {'object': 29}
 extern u32 lbl_3_bss_20850;
-
-// lbl_3_bss_20854: .bss size 0xC, referenced by 6 functions, shape {'object': 15}
-#ifndef FZGX_TYPEDEF_Obj_3_bss_20854
-#define FZGX_TYPEDEF_Obj_3_bss_20854
-typedef struct {
-    struct Slot *unk_0;  // 15 loads, 0 stores
-    u8 pad_4[0x8];
-} Obj_3_bss_20854;
-#endif
-extern Obj_3_bss_20854 lbl_3_bss_20854;
 
 #endif  // REL_CUSTOMIZE_GLOBALS_H

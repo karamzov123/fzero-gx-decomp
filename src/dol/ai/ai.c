@@ -251,6 +251,13 @@ asm void __AICallbackStackSwitch(register AIDCallback cb) {
     frfree
     blr
 }
+#else
+void __AICallbackStackSwitch(AIDCallback cb) {
+    if (cb) {
+        cb();
+    }
+}
+#endif
 
 void __AI_SRC_INIT(void) {
     OSTime rising_32khz = 0;
@@ -301,10 +308,3 @@ void __AI_SRC_INIT(void) {
     while ((rising_48khz + temp) > OSGetTime())
         ;
 }
-#else
-void __AICallbackStackSwitch(AIDCallback cb) {
-    if (cb) {
-        cb();
-    }
-}
-#endif

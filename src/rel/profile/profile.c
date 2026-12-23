@@ -4307,9 +4307,9 @@ s16 fn_16_E20(void) {
 extern s16 lbl_16_bss_860B8[4];
 extern void DriverProfileDisp(void *context);
 #if VERSION == VERSION_JPN
-extern void fn_1_4D784(s32, s32, s32, char *, ...);
+extern u8 *fn_1_4D784(s32, s32, s32, u8 *, const char *, ...);
 #else
-extern void fn_1_4D784(s32, s32, s32, s32, char *, ...);
+extern u8 *fn_1_4D784(s32, s32, s32, s32, u8 *, const char *, ...);
 #endif
 extern s16 fn_1_12CB04(s16);
 extern s32 fn_1_46838(u32);
@@ -4443,9 +4443,9 @@ void fn_16_1038(void) {
 #if VERSION == VERSION_JPN
     /* language 5 is Japanese; this release has no word wrap argument */
     if (lbl_1_bss_8B614.unk_A == 5) {
-        fn_1_4D784(0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+        fn_1_4D784(0, 1, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     } else {
-        fn_1_4D784(1, 0, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+        fn_1_4D784(1, 0, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     }
 #else
     switch (lbl_1_bss_8B614.unk_A) {
@@ -4459,9 +4459,9 @@ void fn_16_1038(void) {
         break;
     }
     if (lbl_1_bss_8B614.unk_A == 5) {
-        fn_1_4D784(0, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+        fn_1_4D784(0, 0, 1, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     } else {
-        fn_1_4D784(1, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+        fn_1_4D784(1, 0, 1, 0xE4, (u8 *)buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     }
 #endif
     strcpy(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A], buf);

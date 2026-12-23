@@ -152,7 +152,7 @@ typedef struct HorVer_s {
 #define IS_LOWER_16MB(x) ((x) < 16 * 1024 * 1024)
 
 
-extern int __cntlzw(unsigned int);
+#include "ppc_intrinsics.h"
 
 void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);
@@ -228,11 +228,11 @@ static s32 cntlzd(u64 bit) {
 
     hi = (u32)(bit >> 32);
     lo = (u32)(bit & 0xFFFFFFFF);
-    value = __cntlzw(hi);
+    value = PPC_CNTLZW(hi);
     if (value < 32) {
         return value;
     }
-    return 32 + __cntlzw(lo);
+    return 32 + PPC_CNTLZW(lo);
 }
 
 static BOOL VISetRegs(void) {

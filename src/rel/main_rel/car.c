@@ -575,7 +575,7 @@ extern void (*fn_80074A7C(void (*)(void)))(void);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
 extern void *fn_800793D4(void *, u32, u32);
-extern u8 lbl_1_bss_8CA28;
+extern u8 lbl_1_bss_8CA28[0x18];
 #include "game/story_progress.h"
 #include "game/pad_state.h"
 #ifdef __MWERKS__
@@ -8070,13 +8070,13 @@ void fn_1_8CED0(RenderView *view, u16 arg1, u16 arg2) {
     view->copy_top = 0;
     view->copy_width = arg1;
     view->copy_height = arg2;
-    if (lbl_1_bss_8CA28 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         view->format = 5;
     } else {
         view->format = 6;
     }
     view->clear = 1;
-    if (lbl_1_bss_8CA28 != 0) {
+    if (lbl_1_bss_8CA28[0] != 0) {
         view->mipmap = 1;
     } else {
         view->mipmap = 0;

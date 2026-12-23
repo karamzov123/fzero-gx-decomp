@@ -36,11 +36,7 @@ extern u8 lbl_1_bss_8E524;
 extern char lbl_1_data_43E78[10];
 
 // lbl_1_bss_8CA28: .bss size 0x18, 7 refs from sel_static_disp.c
-typedef struct {
-    u8 unk_0;  // 9 loads, 0 stores
-    u8 pad_1[0x17];
-} Obj_1_bss_8CA28;
-extern Obj_1_bss_8CA28 lbl_1_bss_8CA28;
+extern u8 lbl_1_bss_8CA28[0x18];
 
 // lbl_1_bss_25BA0: .bss size 0xA8, 7 refs from sel_static_disp.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_25BA0

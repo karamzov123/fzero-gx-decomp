@@ -1,4 +1,5 @@
 #include "game/render_view.h"
+#include "rel/customize/customize_state.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/game_progress.h"
@@ -250,22 +251,6 @@ void fn_1_FE014(void *, void *); /* rel/main_rel/bg_cas_c.c */
 extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 
 /* ---- the TU's .bss ---- */
-/* the customize scene state */
-typedef struct {
-    u32 flags;
-    s16 unk_4;
-    s16 controller;
-    s16 index;
-    s16 language; /* 5 is Japanese, 0 English */
-    s16 unk_C;
-    s16 choice[11]; /* indexed by unk_C */
-    u32 status; /* 0x80000000 while a transition runs, the lower bits say which */
-    s16 unk_28;
-    s16 timer; /* of the transition, out of duration; negative for one that moves back */
-    s16 duration;
-    u8 pad_2E[2];
-} CustomizeState;
-extern CustomizeState lbl_3_bss_F0;
 extern s32 lbl_3_bss_0;
 extern s32 lbl_3_bss_4;
 extern s32 lbl_3_bss_8;
@@ -300,21 +285,6 @@ extern s16 lbl_3_bss_20844;
 extern u32 lbl_3_bss_20848;
 extern TaskManager *lbl_3_bss_2084C;
 extern TaskManager *lbl_3_bss_20850;
-/* a 0x440-byte entry record */
-typedef struct {
-    u8 pad_0[0x324];
-    s32 value;
-    u8 pad_328[0x68];
-    u32 unk_390;
-    u8 pad_394[0xC];
-    CarPart *unk_3A0;
-    void *unk_3A4;
-    u8 pad_3A8[0x12];
-    s16 unk_3BA;
-    u8 pad_3BC[0x84];
-} CustomizeEntry;
-extern CustomizeEntry *lbl_3_bss_20854;
-extern CustomizeEntry lbl_3_bss_20860[4];
 extern MachineParts lbl_3_bss_21960[4];
 extern s32 lbl_3_bss_24370;
 /* the pending confirmation: a callback run with its argument once the save completes */
@@ -350,29 +320,6 @@ extern CustomizeGridCell lbl_3_bss_2C584[7][7];
 extern s16 lbl_3_data_0[42];
 extern s16 lbl_3_data_54[42];
 extern s32 lbl_3_bss_2C70C[45];
-/* a machine model being shown (0x10440 bytes) */
-typedef struct {
-    CustomizeEntry *entry;
-    u8 unk_4;
-    u8 pad_5[7];
-    u32 unk_C;
-    u8 pad_10[0x10420 - 0x10];
-    u32 unk_10420;
-    int (*unk_10424)(void *);
-    void (*unk_10428)(void *, void *, f32);
-    void (*unk_1042C)(void *, void *);
-    u8 pad_10430[0x10];
-} CustomizeModel;
-extern CustomizeModel lbl_3_bss_2C7C0[4];
-/* a shop item record (0x10 bytes), filled by fn_1_14E9E4 */
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    u8 pad_4[6];
-    s16 unk_A;
-    u8 pad_C[4];
-} CustomizeItem;
-extern CustomizeItem lbl_3_bss_6D8C0[75];
 extern u32 lbl_3_bss_6DD70;
 extern u8 lbl_3_bss_6DD74;
 /* the customize screen camera (0xA0 bytes, the layout of bg_for.c's camera) */
@@ -411,7 +358,6 @@ typedef struct {
 extern CustomizeCourse lbl_3_bss_7E084[44];
 extern s16 lbl_3_bss_7E23C;
 extern CustomizeItem lbl_3_bss_7E240[3][25];
-extern CustomizeItem lbl_3_bss_7E6F0[75];
 extern s16 lbl_3_bss_7EBA0;
 extern CustomizeEntry *lbl_3_bss_7EBA4; /* the machine being painted, and its 0xA20-byte texture */
 extern CarPart *lbl_3_bss_7EBA8;
@@ -2556,7 +2502,7 @@ void fn_3_4C58(void) {
         if ((m->flags & 0x80000000) == 0) continue;
         if ((m->flags & 0x40000000) != 0) {
             m->entrant.unk_4 = 3;
-            entry->unk_390 = 0x04000000;
+            entry->flags = 0x04000000;
             entry->unk_3A0 = src;
         } else {
             m->entrant.car = m->car;
@@ -2576,7 +2522,7 @@ void fn_3_4C58(void) {
             dst->unk_C = 0x20000000;
             fn_1_FD844(m, dst);
             if ((m->flags & 0x40000000) != 0) {
-                entry->unk_390 &= ~0x04000000;
+                entry->flags &= ~0x04000000;
                 entry->unk_3A0 = 0;
             } else m->entrant.car = machine;
         }
@@ -2876,9 +2822,9 @@ void fn_3_5A50(void) {
         if (entry->unk_3A4 != 0) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (PPC_RLWNM(lbl_3_bss_140[i].flags, 1, 31, 31)) {
-                entry->unk_390 |= 0x04000000;
+                entry->flags |= 0x04000000;
                 fn_1_7F3AC(entry);
-                entry->unk_390 &= ~0x04000000;
+                entry->flags &= ~0x04000000;
             } else fn_1_7F3AC(entry);
             entry->unk_3A4 = 0;
         }
@@ -3400,7 +3346,7 @@ void fn_3_6F90(void) {
 
     fn_80008BEC(counts, 0, sizeof(counts));
     for (i = 0; i < fn_1_14F014(); i++) {
-        row = lbl_3_bss_6D8C0[i].unk_2;
+        row = lbl_3_bss_6D8C0[i].kind;
         fn_80008BA8(&lbl_3_bss_7E240[row][counts[row]], &lbl_3_bss_6D8C0[i], sizeof(CustomizeItem));
         counts[row]++;
     }
@@ -3412,7 +3358,7 @@ static inline void sort_items(s16 *counts) {
 
     fn_80008BEC(counts, 0, 3 * sizeof(s16));
     for (i = 0; i < fn_1_14F014(); i++) {
-        row = lbl_3_bss_6D8C0[i].unk_2;
+        row = lbl_3_bss_6D8C0[i].kind;
         fn_80008BA8(&lbl_3_bss_7E240[row][counts[row]], &lbl_3_bss_6D8C0[i], sizeof(CustomizeItem));
         counts[row]++;
     }
@@ -3516,8 +3462,8 @@ s16 fn_3_7360(void) {
     if (PAD_BIT(lbl_1_bss_9F8[port].pressed.buttons, 8)) {
         CustomizeItem *entry = &lbl_3_bss_7E6F0[lbl_3_bss_20.index];
 
-        id = entry->unk_0;
-        cost = entry->unk_A;
+        id = entry->id;
+        cost = entry->cost;
         if (fn_1_F809C(id) == 0 && lbl_1_bss_7F0C0.tickets >= cost) {
             lbl_1_bss_7F0C0.tickets -= cost;
             fn_1_F8214(id);
@@ -4244,7 +4190,7 @@ void fn_3_990C(void) {
     lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
     customize_clear_paint();
     fn_80008BA8(lbl_3_bss_7EBA4->unk_3A0, lbl_3_bss_21960[i], sizeof(MachineParts));
-    lbl_3_bss_7EBA4->unk_390 = 0x04000000;
+    lbl_3_bss_7EBA4->flags = 0x04000000;
     player_2 = &lbl_3_bss_140[i];
     lbl_3_bss_7EBA4->unk_3A4 = fn_1_7F254(player_2, 2);
     lbl_3_bss_2C7C0[i].unk_4 = 4;
@@ -4806,7 +4752,7 @@ void fn_3_BA74(void) {
     for (i = 0; i < 3; i++) {
         fn_80008BA8(&lbl_3_bss_7EBA8[i], &lbl_3_bss_6DE20.machines[player->parts[i].id - i * 25][i], sizeof(CarPart));
     }
-    lbl_3_bss_7EBA4->unk_390 = 0x4000000;
+    lbl_3_bss_7EBA4->flags = 0x4000000;
     lbl_3_bss_7EBA4->unk_3A4 = fn_1_7F254(player, 2);
     lbl_3_bss_2C7C0[idx].unk_4 = 4;
     lbl_3_bss_7EBA4->unk_3BA = 1;

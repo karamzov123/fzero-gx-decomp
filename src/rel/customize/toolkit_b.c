@@ -3,6 +3,7 @@
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/render_view.h"
+#include "rel/customize/customize_state.h"
 #include "game/game_progress.h"
 #include "game/light.h"
 #include "game/scene_models.h"
@@ -24,22 +25,6 @@
 #include "rel/main_rel/part_display.h"
 #include "rel/main_rel/selection_text.h"
 
-/* ---- the scene state, defined in customize.c ---- */
-typedef struct {
-    u32 flags;
-    s16 unk_4;
-    s16 controller;
-    s16 index;
-    s16 language; /* 5 is Japanese, 0 English */
-    s16 unk_C;
-    s16 choice[11]; /* by unk_C */
-    u32 status;     /* 0x80000000 while a transition runs, the lower bits say which */
-    s16 unk_28;
-    s16 timer; /* of the transition, out of duration; negative for one that moves back */
-    s16 duration;
-    u8 pad_2E[2];
-} CustomizeState;
-extern CustomizeState lbl_3_bss_F0;
 extern RenderView lbl_3_bss_241E0[4];
 typedef struct {
     s16 count;
@@ -61,17 +46,6 @@ extern CustomizePanel lbl_3_bss_20;
 extern MachineRecord lbl_3_bss_140[4];
 extern s16 lbl_3_bss_20844;
 extern u32 lbl_3_bss_20848;
-/* a 0x440-byte entry record */
-typedef struct {
-    u8 pad_0[0x390];
-    u32 flags;
-    u8 pad_394[0xC];
-    CarPart *unk_3A0;
-    void *unk_3A4;
-    u8 pad_3A8[0x98];
-} CustomizeEntry;
-extern CustomizeEntry *lbl_3_bss_20854;
-extern CustomizeEntry lbl_3_bss_20860[4];
 extern MachineParts lbl_3_bss_21960[4];
 /* the 7x7 machine select grid */
 typedef struct {
@@ -80,23 +54,6 @@ typedef struct {
     u32 flags;
 } CustomizeGridCell;
 extern CustomizeGridCell lbl_3_bss_2C584[7][7];
-/* a machine model being shown */
-typedef struct {
-    CustomizeEntry *entry;
-    u8 pad_4[0x1043C];
-} CustomizeModel;
-extern CustomizeModel lbl_3_bss_2C7C0[4];
-/* a part record, filled by fn_1_14E9E4 */
-typedef struct {
-    s16 id;
-    s16 kind;
-    f32 weight;
-    s16 grade;
-    s16 cost;
-    u8 pad_C[4];
-} CustomizeItem;
-extern CustomizeItem lbl_3_bss_6D8C0[75];
-extern CustomizeItem lbl_3_bss_7E6F0[75];
 extern s16 lbl_3_bss_7EBA0;
 extern CustomizeStockParts lbl_3_bss_6DE20;
 /* an entry of the other shop list, filled by fn_1_F8D5C */

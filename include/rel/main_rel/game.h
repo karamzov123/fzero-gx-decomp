@@ -24,14 +24,7 @@ typedef struct {
 extern Obj_1_bss_3C12 lbl_1_bss_3C12;
 
 // lbl_1_bss_25BA0: .bss size 0xA8, 5 refs from game.c
-#ifndef FZGX_TYPEDEF_Obj_1_bss_25BA0
-#define FZGX_TYPEDEF_Obj_1_bss_25BA0
-typedef struct {
-    u32 unk_0;  // 11 loads, 4 stores
-    u8 pad_4[0xA4];
-} Obj_1_bss_25BA0;
-#endif
-extern Obj_1_bss_25BA0 lbl_1_bss_25BA0;
+extern s32 lbl_1_bss_25BA0;
 
 // lbl_1_data_5B84: .data size 0x1, 5 refs from game.c
 extern u8 lbl_1_data_5B84;
