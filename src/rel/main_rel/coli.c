@@ -395,7 +395,7 @@ extern f32 lbl_8006D188(s16);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
 extern s32 lbl_8006D24C(f32, f32);
 extern s16 lbl_8006D2AC(f32);
-extern void *lbl_8006D5A4(void *, const void *, void *, f32);
+extern void lbl_8006D5A4(void *, const void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DF44(void);
@@ -5831,7 +5831,7 @@ s32 fn_1_216C0(Vec3 *pos, f32 *ratio, intptr_t index) {
     s32 local;
 
     local = 0;
-    return fn_1_16BA0(pos, ratio, index, &local, 0);
+    return fn_1_16BA0(pos, ratio, (s32)index, &local, 0);
 }
 /* fzgx:end fn_1_216C0 */
 

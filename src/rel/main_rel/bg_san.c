@@ -984,7 +984,7 @@ u32 fn_1_D8F4C(s32 index, FnInput *input) {
 }
 
 typedef struct {
-    u32 unk_0;
+    CourseObject *unk_0;
     u8 pad_4[0x4];
     u32 unk_8;
     u8 pad_C[0xA0];
@@ -996,7 +996,7 @@ typedef struct {
     fn_1_D8FC4_Entry unk_6D8[1];
 } fn_1_D8FC4_Container;
 
-s32 fn_1_D8FC4(s32 arg0, s32 arg1) {
+s32 fn_1_D8FC4(s32 arg0, CourseObject *arg1) {
     fn_1_D8FC4_Container *base = (fn_1_D8FC4_Container *)lbl_1_data_2A7E0.unk_3C;
 
     switch (arg0) {

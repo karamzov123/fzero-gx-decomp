@@ -502,7 +502,7 @@ extern u32 lbl_1_bss_F5C;
 extern s32 fn_80008E30(u32);
 extern u32 lbl_801A63C0;
 extern void fn_1_5370(s32 arg0, s16 arg1);
-extern void *lbl_8006D5A4(void *a, void *b, void *out, f32 t);
+extern void lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_862A8(int index, void *out);
 extern s32 fn_1_20A5C(void *pos, void *out_t);

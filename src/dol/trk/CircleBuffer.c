@@ -41,14 +41,14 @@ s32 CircleBufferReadBytes(CircleBuffer *arg0, uintptr_t arg1, u32 arg2) {
 }
 
 s32 CircleBufferWriteBytes(CircleBuffer *arg0, void *arg1, u32 arg2) {
-    uintptr_t v0;
+    u32 v0;
     u32 v1;
     uintptr_t v2;
     if (arg2 > arg0->bytes_to_write) {
         v0 = -1;
     } else {
         MWEnterCriticalSection(&arg0->cs);
-        v1 = arg0->size - (arg0->write_ptr - arg0->start_ptr);
+        v1 = arg0->size - (u32)(arg0->write_ptr - arg0->start_ptr);
         if (v1 >= arg2) {
             memcpy((void *)arg0->write_ptr, arg1, arg2);
             arg0->write_ptr += arg2;

@@ -44,7 +44,7 @@ typedef struct {
     u32 unk_0;  // 0 loads, 1 stores
     u8 unk_4;  // 0 loads, 1 stores
     u8 pad_5[0x3];
-    u32 unk_8;
+    uintptr_t unk_8;
     u32 unk_C;
     u32 unk_10;
     u8 unk_14;  // 1 loads, 0 stores

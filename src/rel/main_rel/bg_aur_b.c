@@ -9,7 +9,7 @@ extern int fn_8003BE1C(void *arg0, void *arg1);
 extern int fn_8003C1A4(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
 extern void fn_8003CE74(void *arg0, void *arg1, int arg2);
 extern void fn_8003CBB0(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void fn_8003C6D0(void *arg0, void *arg1, void *arg2, void *arg3);
+extern void fn_8003C6D0(void *arg0, void *arg1, u32 arg2, u32 arg3);
 
 /* A cell of a selection grid. */
 typedef struct {
@@ -62,7 +62,7 @@ int fn_1_151AF0(void *arg0, int mode, void *arg2, void *arg3, void *arg4, void *
         fn_8003CBB0(local_14, arg2, arg3, arg4);
         break;
     case 2:
-        fn_8003C6D0(local_14, arg2, arg3, arg4);
+        fn_8003C6D0(local_14, arg2, (u32)(uintptr_t)arg3, (u32)(uintptr_t)arg4);
         break;
     }
     return 1;

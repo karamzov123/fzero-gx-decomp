@@ -8,7 +8,7 @@
 
 extern s32 fn_1_B7E48(void);
 extern void fn_8006B224(void);
-extern void fn_8006FFCC(int arg0);
+extern void (*fn_8006FFCC(void (*arg0)(void)))(void);
 extern void fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void OSSetSaveRegion(void *arg0, void *arg1);

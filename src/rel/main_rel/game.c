@@ -477,7 +477,7 @@ extern void fn_1_627C(u32);
 extern void fn_1_6400(void);
 extern void fn_1_6BC0(void);
 extern void fn_1_7269C(u32, u32, void *);
-extern u32 fn_1_76504(u32, void *, void *);
+extern u32 fn_1_76504(s32, const void *, s32);
 extern void fn_1_76BF8(void);
 extern void fn_1_789AC(void);
 extern void StageCalc(void);
