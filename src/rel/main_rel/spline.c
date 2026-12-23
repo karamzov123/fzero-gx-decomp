@@ -121,16 +121,23 @@ void spline_init(u32 count, f32 *x, f32 *z, f32 *y) {
     fn_1_46B4(__OSCurrHeap, slope, "spline.c", 0x4d);
 }
 
+typedef struct Vec4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} Vec4;
+
 void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *table) {
     u32 index;
-    s32 offset;
     f32 lower;
     f32 upper;
     f32 ratio;
-    u8 work3[16];
-    u8 work2[16];
-    u8 work1[16];
-    u8 work0[16];
+    f32 w3[4];
+    f32 w2[4];
+    f32 w1[4];
+    f32 w0[4];
+    Vec4 *q = table;
     /* WARNING: compiler-diff device, not original code: f64 argument carrier. The honest form passes the expression
      * itself and is 2 rows off (`li r8, 0` before `mr r3, r5`). The redundant narrowing only triggers one more copy
      * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation". */
@@ -145,7 +152,6 @@ void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *tab
         index++;
     }
 
-    offset = index << 2;
     lower = samples[index];
     upper = samples[index + 1];
     ratio = (value - lower) / (upper - lower);
@@ -156,16 +162,14 @@ void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *tab
     }
 
     if (index < 1 || count - 3 < index) {
-        fn_8006EB4C(arg0, (u8 *)table + (index << 4), (16) + ((u8 *)table + (index << 4)), ratio);
+        fn_8006EB4C(arg0, (f32 *)(q + index), (f32 *)(q + index + 1), ratio);
     } else {
-        spline_quat_squad_tangent((f32 *)work2, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16),
-                   (f32 *)((u8 *)table + (index << 4) + 32));
-        spline_quat_squad_tangent((f32 *)work3, (f32 *)((u8 *)table + (index << 4) - 16), (f32 *)((u8 *)table + (index << 4)),
-                   (f32 *)((u8 *)table + (index << 4) + 16));
-        spline_quat_slerp((f32 *)work1, (f32 *)((u8 *)table + (index << 4)), (f32 *)((u8 *)table + (index << 4) + 16), ratio);
-        spline_quat_slerp((f32 *)work0, (f32 *)work3, (f32 *)work2, ratio);
+        spline_quat_squad_tangent(w2, (f32 *)(q + index), (f32 *)(q + index + 1), (f32 *)(q + index + 2));
+        spline_quat_squad_tangent(w3, (f32 *)(q + index - 1), (f32 *)(q + index), (f32 *)(q + index + 1));
+        spline_quat_slerp(w1, (f32 *)(q + index), (f32 *)(q + index + 1), ratio);
+        spline_quat_slerp(w0, w3, w2, ratio);
         weight = (2.0f * ratio) * (1.0f - ratio);
-        spline_quat_slerp(arg0, (f32 *)work1, (f32 *)work0, weight);
+        spline_quat_slerp(arg0, w1, w0, weight);
     }
 }
 
@@ -253,13 +257,6 @@ void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t) {
         spline_quat_nlerp(out, a, b, t);
     }
 }
-
-typedef struct Vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4;
 
 void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t) {
     Vec4 *dst = (Vec4 *)dst_p;
