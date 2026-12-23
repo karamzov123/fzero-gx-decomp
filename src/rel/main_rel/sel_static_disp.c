@@ -120,7 +120,11 @@ extern void fn_1_229EC(MachineParameterRecord *, f32 *, f32 *);
 extern void debug_draw_begin(void);
 extern void debug_draw_points(s16 *x, s16 *y, GXColor *color, u32 n);
 extern void debug_draw_end(void);
+#ifdef __MWERKS__
 extern u8 bg_lig_const_one_b(u8);
+#else
+extern int bg_lig_const_one_b(u8);
+#endif
 extern int bg_lig_const_zero_c(void);
 extern void bg_lig_map_index(u8 arg0, u8 *arg1, s8 *arg2);
 extern void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index);

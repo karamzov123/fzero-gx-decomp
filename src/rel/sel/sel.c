@@ -781,7 +781,11 @@ extern u32 fn_1_F9FEC(void);
 extern void fn_1_12F128(s16);
 extern u32 fn_1_13FA88(s16);
 extern u8 bg_lig_const_one_b(u8);
+#ifdef __MWERKS__
 extern u8 bg_lig_const_zero_f(void);
+#else
+extern int bg_lig_const_zero_f(void);
+#endif
 extern void bg_lig_map_index(u8, s8 *, s8 *);
 extern u8 bg_lig_noop_a(u8);
 extern void fn_1_12B5B4(s16, s16);
@@ -811,11 +815,20 @@ extern void name_entry_confirm_default(void);
 extern s32 name_entry_update(void);
 extern void name_entry_finish(void);
 extern void SelChallengerStandbyDisp(void);
+#ifdef __MWERKS__
 extern u8 bg_lig_const_one_a(void);
+#else
+extern int bg_lig_const_one_a(void);
+#endif
 Rob lbl_10_bss_52EFC[4][2]; /* and the ones that come with it */
 s32 lbl_10_bss_555FC;
+#ifdef __MWERKS__
 extern u8 bg_lig_const_zero_e(void);
 extern u8 bg_lig_const_zero_d(int);
+#else
+extern int bg_lig_const_zero_e(void);
+extern int bg_lig_const_zero_d(int);
+#endif
 extern void SelChallengerWaitDisp(void);
 extern void SelCautionDisp(void);
 extern void SelCardAllDisp(void);
@@ -839,8 +852,13 @@ extern int fn_1_FA0BC(int);
 extern void fn_1_12F358(s16);
 #include "game/pad_state.h"
 extern const char *lbl_1_data_407BC[];
+#ifdef __MWERKS__
 extern s16 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 extern s16 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
+#else
+extern s32 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
+extern s32 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
+#endif
 extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
 extern void fn_1_A50C8(s32);
 extern void * fn_1_12D254(s16, u32);

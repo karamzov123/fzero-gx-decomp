@@ -223,7 +223,11 @@ extern f32 fn_1_8C40C(void);
 extern f32 fn_1_8C44C(void);
 extern f32 fn_1_8CA70(u32 a, s32 b);
 extern f32 fn_1_8CAF4(s32 a, s32 b);
+#ifdef __MWERKS__
 extern s32 fn_1_8DB94(void);
+#else
+extern u8 fn_1_8DB94(void);
+#endif
 extern u32 fn_1_F47AC(void);
 extern void enemy_ctrl_d_update_mode(Machine *m);
 extern void enemy_ctrl_d_update_formation(Machine *car);

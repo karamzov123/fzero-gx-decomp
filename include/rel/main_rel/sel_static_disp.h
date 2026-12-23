@@ -134,7 +134,7 @@ extern u8 lbl_1_data_42488[0x18];
 extern u8 lbl_1_bss_8E559;
 
 // lbl_1_data_4244C: .data size 0x2C, 1 refs from sel_static_disp.c (own data block)
-extern u8 lbl_1_data_4244C[0x2C];
+extern void (*lbl_1_data_4244C[11])(void);
 
 // lbl_1_data_424CC: .data size 0x4, 1 refs from sel_static_disp.c (own data block)
 extern u32 lbl_1_data_424CC;

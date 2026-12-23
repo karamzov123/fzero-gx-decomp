@@ -62,7 +62,7 @@ extern u8 lbl_1_data_67D0[0x19];
 extern u32 lbl_1_data_1A364;
 
 // lbl_1_data_19FC4: .data size 0x2F0, 1 refs from load.c (own data block)
-extern u8 lbl_1_data_19FC4[0x2F0];
+extern u16 *lbl_1_data_19FC4[188];
 
 // lbl_1_data_19098: .data size 0x2F0, 188 sprite-name table pointers
 extern const char **lbl_1_data_19098[188];

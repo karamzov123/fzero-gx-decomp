@@ -48,7 +48,11 @@ extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s32 camera_get_state(void);
 extern void fn_1_3EF14(RaceState *);
 extern s16 fn_1_3F0C8(void);
+#ifdef __MWERKS__
 extern u32 fn_1_3F7E0(void);
+#else
+extern u8 fn_1_3F7E0(void);
+#endif
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32);
 typedef struct { u8 r, g, b, a; } AccColor;
@@ -69,7 +73,11 @@ extern void fn_1_862D4(s32, Vec3 *);
 extern u32 fn_1_864E8(s32);
 extern s8 fn_1_86624(void);
 extern s32 fn_1_86678(s32 arg);
+#ifdef __MWERKS__
 extern u32 fn_1_86810(s32);
+#else
+extern u8 fn_1_86810(s32);
+#endif
 extern f32 fn_1_8CAF4(u32, s32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
@@ -81,7 +89,7 @@ extern s32 fn_1_F1D60(void);
 extern s32 fn_1_F2F34(void);
 extern void fn_8006F78C(void *, void *, f32);
 extern void fn_800737E4(void *, s32);
-extern struct E30 lbl_1_bss_7CA58[168];
+extern struct E30 lbl_1_bss_7CA58[5];
 #include "game/story_progress.h"
 
 extern s32 lbl_8006D24C(f32, f32);

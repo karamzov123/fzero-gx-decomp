@@ -129,7 +129,7 @@ extern Obj_10_bss_49390 lbl_10_bss_49390;
 extern RenderView lbl_10_bss_517EC[4];
 
 // lbl_10_data_2B4: .data size 0x1A0, 3 refs from sel.c
-extern u8 lbl_10_data_2B4[0x1A0];
+extern s8 lbl_10_data_2B4[0x70];
 
 // lbl_10_bss_55670: .bss size 0x10, 3 refs from sel.c
 typedef struct {
@@ -633,7 +633,11 @@ struct fn_10_1D314_Arg0 {
     u8 unk_43[1];
 };
 extern f32 lbl_8006D188(s32);
+#ifdef __MWERKS__
 extern s16 fn_10_91E8(void);
+#else
+extern int fn_10_91E8(void);
+#endif
 extern RenderView lbl_10_bss_51788[1];
 extern s32 lbl_1_bss_7180C;
 extern s16 lbl_1_bss_8CA26;
@@ -797,7 +801,11 @@ extern void fn_10_10D2C(void);
 extern void fn_10_1615C(RaceSelect *arg0,s32 arg1);
 extern void fn_10_14FDC(RaceSelect *state);
 extern void fn_10_15B20(RaceSelect *input, u32 arg1);
+#ifdef __MWERKS__
 extern u32 fn_1_F8CF0(u32);
+#else
+extern u8 fn_1_F8CF0(u32);
+#endif
 extern s32 fn_1_EC900(void);
 extern s32 fn_1_EB85C(void);
 extern void fn_1_EB8F4(void);

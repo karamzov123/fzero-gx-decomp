@@ -45,7 +45,7 @@ typedef struct SfdLibraryWork {
     SfdHandle *handles[8];
 } SfdLibraryWork;
 
-extern const s32 lbl_12_rodata_C78[100];
+extern const u32 lbl_12_rodata_C78[102];
 
 void fn_8004EBB4(void);
 void fn_8004EBD4(void);

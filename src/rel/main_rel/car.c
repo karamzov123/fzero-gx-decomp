@@ -472,7 +472,11 @@ extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F854(void);
+#ifdef __MWERKS__
 extern s32 fn_1_3FC18(void);
+#else
+extern u16 fn_1_3FC18(void);
+#endif
 extern void motasglist_for_each_type(void *, s32, void (*arg2)(void), void *arg3);
 extern s32 fn_1_46C70();
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);

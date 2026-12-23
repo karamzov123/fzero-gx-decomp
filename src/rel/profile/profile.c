@@ -4316,7 +4316,7 @@ extern s32 fn_1_46838(s16);
 extern s16 fn_1_12C930(s16);
 extern u8 *fn_1_12D254(s32, s32);
 extern s16 fn_1_12CCB0(s16, s16);
-extern s16 fn_1_46B44(uintptr_t, uintptr_t);
+extern u32 fn_1_46B44(uintptr_t, uintptr_t);
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
 extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *, void *);

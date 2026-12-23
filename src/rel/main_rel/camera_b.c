@@ -274,7 +274,11 @@ extern s16 camera_get_entry_field_0xa8(u32 index);
 extern void camera_set_entry_field_0xa8(u8 index, s16 value);
 extern s16 camera_get_entry_field_0xa4(u32 index);
 extern void fn_1_715C(u8 index, s16 value);
+#ifdef __MWERKS__
 extern s32 fn_1_40BB4(void);
+#else
+extern u8 fn_1_40BB4(void);
+#endif
 extern void fn_1_8658C(u8 index, camera_get_position_delta_Vec3 *out);
 extern void camera_load_transition_preset(void *camera);
 extern void camera_blend_transition_preset(fn_1_AFC8_Camera *cam);

@@ -69,7 +69,7 @@ Obj_1_data_3EF30 lbl_1_data_3EF30 = {
 };
 
 #include "dol/boot_picture.h"
-extern u32 fn_1_76504(s32, void *, s32);
+extern u8 fn_1_76504(s32, void *, s32);
 extern void fn_1_7269C(u32, u32, void *);
 extern void fn_1_72768(u32, void *);
 extern void bg_cas_draw_views(void);

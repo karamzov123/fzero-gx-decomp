@@ -96,8 +96,13 @@ extern void sound_counter_tick(u8 value, s16 index);
 extern void fn_1_12B664(s16 idx, RaceSelect *obj, MachinePlayerState *slots);
 extern s32 fn_1_12F228(void);
 extern void fn_1_12ECA8(s16, s16, Rob *, Rob *, void *);
+#ifdef __MWERKS__
 extern u8 bg_lig_const_zero_c(void);
 extern u8 bg_lig_const_zero_b(void);
+#else
+extern int bg_lig_const_zero_c(void);
+extern int bg_lig_const_zero_b(void);
+#endif
 extern void fn_1_12F17C(void);
 extern void fn_1_80058(s8 arg0, u8 *arg1);
 extern void fn_1_80270(void *arg0, void *arg1);

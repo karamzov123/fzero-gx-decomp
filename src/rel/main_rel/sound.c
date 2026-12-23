@@ -191,14 +191,22 @@ extern s32 fn_80067898(u32 value);
 extern s32 fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_A5470(s32 value);
+#ifdef __MWERKS__
 extern u32 fn_1_3F13C(void);
+#else
+extern u8 fn_1_3F13C(void);
+#endif
 extern u32 fn_1_EB0B0(void);
 extern s32 fn_1_F1B94(void);
 extern s8 fn_1_86690(s8 index);
 extern s32 ADXT_GetStat(ADXTHandle *arg0);
 extern s32 ADXT_GetStatPause(ADXTHandle *object);
 extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
+#ifdef __MWERKS__
 extern int fn_1_3FC38(void);
+#else
+extern u8 fn_1_3FC38(void);
+#endif
 extern s32 fn_80063094(s32 arg0, s32 arg1, s32 arg2);
 extern s32 fn_80065D70(u32 arg0);
 extern void sound_stream_fade_update(void);
@@ -228,7 +236,11 @@ extern void AXQuit(void);
 extern void sound_load_mode_bank(void);
 extern u32 lbl_1_bss_6F5C0;
 extern void *lbl_1_bss_6F5C4[11];
+#ifdef __MWERKS__
 extern s32 fn_1_3F864();
+#else
+extern u8 fn_1_3F864();
+#endif
 extern void fn_1_A3A1C(void);
 extern void fn_1_A31E4(void);
 extern u32 fn_1_864E8(s32 arg0);

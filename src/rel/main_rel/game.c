@@ -375,7 +375,11 @@ extern void fn_1_12AB38(void *arg0);
 extern u32 fn_1_12AF50(u32);
 extern u32 fn_1_12AF64(void);
 extern void fn_1_12B120(GameLink *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
+#ifdef __MWERKS__
 extern s16 fn_1_12B3BC(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, s32);
+#else
+extern s32 fn_1_12B3BC(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, s32);
+#endif
 extern void fn_1_12B3F8(void *, TaskManager *, TaskManager *, void *, void *, void *);
 extern void fn_1_12B5B4(s16, s16);
 extern void fn_1_12C060(GameLinkSlot *);
@@ -477,7 +481,11 @@ extern void fn_1_627C(u32);
 extern void fn_1_6400(void);
 extern void fn_1_6BC0(void);
 extern void fn_1_7269C(u32, u32, void *);
+#ifdef __MWERKS__
 extern u32 fn_1_76504(s32, const void *, s32);
+#else
+extern u8 fn_1_76504(s32, const void *, s32);
+#endif
 extern void fn_1_76BF8(void);
 extern void fn_1_789AC(void);
 extern void StageCalc(void);
@@ -604,7 +612,11 @@ extern void fn_1_EB074(s32);
 extern void fn_1_EB080(int mode);
 extern s32 fn_1_EB200(void);
 extern s32 fn_1_EB248(void);
+#ifdef __MWERKS__
 extern s32 fn_1_F1B84(void);
+#else
+extern u8 fn_1_F1B84(void);
+#endif
 extern void fn_1_F2008(s32 arg);
 extern void fn_1_F220C(s32);
 extern s32 fn_1_F2280(s32);
@@ -633,7 +645,11 @@ extern void ReplayInfoDecode(void *state);
 extern void fn_1_F3BC0(void);
 extern u32 fn_1_F4594(void);
 extern u32 fn_1_F45A4(void);
+#ifdef __MWERKS__
 extern u8 fn_1_F45B4(void);
+#else
+extern u32 fn_1_F45B4(void);
+#endif
 extern void RumbleInit(void);
 extern void RumbleMain(void);
 extern void RumbleEnd(void);

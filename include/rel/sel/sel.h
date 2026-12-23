@@ -163,7 +163,7 @@ extern Obj_10_bss_49390 lbl_10_bss_49390;
 extern RenderView lbl_10_bss_517EC[4];
 
 // lbl_10_data_2B4: .data size 0x1A0, 3 refs from sel.c
-extern u8 lbl_10_data_2B4[0x1A0];
+extern s8 lbl_10_data_2B4[0x70];
 
 // lbl_10_bss_55670: .bss size 0x10, 3 refs from sel.c
 typedef struct {

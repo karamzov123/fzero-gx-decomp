@@ -137,7 +137,11 @@ extern void GXGetTexObjAll(const Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *,
 extern void fn_8006F120(Vec3 *arg0, Vec3 *arg1);
 extern f32 fn_8006F774(f32 arg0, f32 arg1);
 #include "mathutil_data.h"
+#ifdef __MWERKS__
 extern s8 camera_get_state(void);
+#else
+extern s32 camera_get_state(void);
+#endif
 extern u8 fn_1_5348(void);
 extern void frustum_save(void);
 extern void fn_1_7926C(s32 arg0);

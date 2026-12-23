@@ -35,7 +35,7 @@ extern u8 lbl_1_bss_26B18;
 extern u8 lbl_1_bss_26B19;
 extern u8 lbl_1_bss_26B1A;
 extern u8 lbl_1_bss_26B1E;
-extern u16 lbl_1_bss_50EC[10];
+extern u16 lbl_1_bss_50EC[4];
 
 typedef struct { u8 m, s; u16 ms; u8 pad[0x14]; u16 valid; } Time;
 struct fn_1_15EC40_Arg0 {
@@ -83,7 +83,11 @@ extern f32 fn_1_51AC0(f32);
 extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void fn_1_128E8C(u32, Time *);
+#ifdef __MWERKS__
 extern s32 fn_1_3F864(void);
+#else
+extern u8 fn_1_3F864(void);
+#endif
 extern u32 fn_1_149FB4(s32);
 extern void fn_1_A5244(u8);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);

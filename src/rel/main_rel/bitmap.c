@@ -17,8 +17,8 @@ extern u8 lbl_1_bss_3E000[32];
 uintptr_t lbl_1_bss_3E020;
 u8 lbl_1_bss_3E024[52];
 extern char lbl_1_data_1A364[4];
-extern u8 lbl_1_data_19098[0x2F0];
-extern u8 lbl_1_data_19FC4[0x2F0];
+extern const char **lbl_1_data_19098[188];
+extern u16 *lbl_1_data_19FC4[188];
 
 extern int fn_80008F88(void *start, void *end);
 extern void fn_8006FDEC(void);

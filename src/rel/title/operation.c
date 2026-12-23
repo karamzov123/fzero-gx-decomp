@@ -116,7 +116,7 @@ extern void fn_1_4BB0(void);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(void *, f32);
-extern u32 fn_1_5370(s8, u32);
+extern s8 fn_1_5370(s8, u32);
 extern void fn_1_53B14(void *, f32, f32, f32, f32, f32);
 extern void fn_1_55FF0(f32);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);

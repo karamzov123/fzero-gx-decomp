@@ -79,7 +79,11 @@ extern void fn_1_3EF14(RaceState *);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3EFF0(void (*)(RaceState *), u8);
 extern int fn_1_3F038(void);
+#ifdef __MWERKS__
 extern s32 fn_1_3FC38(void);
+#else
+extern u8 fn_1_3FC38(void);
+#endif
 extern void fn_1_3FC68(s32);
 extern void game_b_load_efcmdl(void);
 extern void game_b_load_stage_by_index(u32);

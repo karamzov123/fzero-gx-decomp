@@ -70,7 +70,11 @@ void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion); /* see game/rob_motion.h *
 extern void ADXT_Stop(struct ADXTHandle *);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
+#ifdef __MWERKS__
 extern u8 fn_15_5864(void);
+#else
+extern s32 fn_15_5864(void);
+#endif
 extern void *fn_1_12A290(s32);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(intptr_t value);

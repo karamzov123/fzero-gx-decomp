@@ -38,7 +38,11 @@ extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
+#ifdef __MWERKS__
 extern u32 fn_1_584AC(void);
+#else
+extern u16 fn_1_584AC(void);
+#endif
 extern u32 fn_1_904(void);
 extern u32 fn_1_914(void);
 extern void fn_1_9A7A8(u32 *value);

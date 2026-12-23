@@ -456,7 +456,7 @@ extern s32 fn_8006FC1C(void *, const char *);
 extern void fn_80072270(struct Sig_fn_80072270_fn_80072270_Arg0 *);
 extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
 extern f32 lbl_1_bss_26304[4];
-extern u8 lbl_1_bss_26B04[20];
+extern u8 lbl_1_bss_26B04[4];
 extern u32 lbl_1_data_1A2B4[44];
 
 extern f32 lbl_8006D188(u32);

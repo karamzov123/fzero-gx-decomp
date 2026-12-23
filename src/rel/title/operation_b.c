@@ -15,7 +15,7 @@ extern u8 lbl_1_bss_8E51D;
 #include "game/game_main.h"
 
 extern void fn_1_D0790(void);
-extern u32 fn_1_5370(u32, u32);
+extern s8 fn_1_5370(u32, u32);
 extern void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);

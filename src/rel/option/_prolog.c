@@ -291,7 +291,7 @@ extern void RumbleMain(void);
 extern void RumbleEnd(void);
 extern void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 extern void RumbleSetEnableMask(u8);
-extern u32 RumbleGetEnableMask(void);
+extern u8 RumbleGetEnableMask(void);
 extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
 extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
