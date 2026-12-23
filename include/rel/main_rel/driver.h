@@ -53,7 +53,7 @@ extern u32 lbl_1_bss_6F640;
 extern u32 lbl_1_bss_71674;
 
 // lbl_1_data_35864: .data size 0x12C, 2 refs from driver.c (own data block)
-extern u8 lbl_1_data_35864[0x12C];
+extern Vec3 lbl_1_data_35864[25];
 
 // lbl_1_data_3599C: .data size 0x3C, 2 refs from driver.c (own data block)
 typedef struct {
@@ -100,9 +100,9 @@ extern Obj_1_data_3B74C lbl_1_data_3B74C;
 extern u32 lbl_1_data_3C1E4;
 
 // lbl_1_data_35654: .data size 0x210, 1 refs from driver.c (own data block)
-extern u8 lbl_1_data_35654[0x210];
+extern Vec3 lbl_1_data_35654[44];
 
 // lbl_1_data_355A4: .data size 0xB0, 1 refs from driver.c (own data block)
-extern u8 lbl_1_data_355A4[0xB0];
+extern f32 lbl_1_data_355A4[44];
 
 #endif  // REL_MAIN_REL_DRIVER_H

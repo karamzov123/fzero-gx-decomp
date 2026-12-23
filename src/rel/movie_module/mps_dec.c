@@ -32,7 +32,9 @@ struct fn_12_5810_Arg0 {
     u32 unk_4;
     u32 unk_8;
     u32 unk_C;
-    u8 pad_10[0xC];
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
     u32 unk_1C;
 };
 extern s32 MPS_ClassifyStartCode(const u8 *data);
@@ -183,7 +185,7 @@ int arg3;
             READ_BITS(13, v11);
             v11 <<= 7;
             if ((s32)v12 != 0) v11 <<= 3;
-            *(u32 *)&arg0->pad_10[0] = v11;
+            arg0->unk_10 = v11;
         }
         PEEK_BITS(4, v12);
         if (v12 == 2) {
@@ -194,8 +196,8 @@ int arg3;
             SKIP_BITS(1);
             READ_BITS(15, v13);
             SKIP_BITS(1);
-            *(u32 *)&arg0->pad_10[4] = (v11 << 28) | (v12 << 13) | (v13 >> 2);
-            *(u32 *)&arg0->pad_10[8] = -1;
+            arg0->unk_14 = (v11 << 28) | (v12 << 13) | (v13 >> 2);
+            arg0->unk_18 = -1;
         } else if (v12 == 3) {
             SKIP_BITS(4);
             READ_BITS(3, v12);
@@ -204,7 +206,7 @@ int arg3;
             SKIP_BITS(1);
             READ_BITS(15, v13);
             SKIP_BITS(1);
-            *(u32 *)&arg0->pad_10[4] = (v12 << 28) | (v11 << 13) | (v13 >> 2);
+            arg0->unk_14 = (v12 << 28) | (v11 << 13) | (v13 >> 2);
             SKIP_BITS(4);
             READ_BITS(3, v11);
             SKIP_BITS(1);
@@ -212,11 +214,11 @@ int arg3;
             SKIP_BITS(1);
             READ_BITS(15, v13);
             SKIP_BITS(1);
-            *(u32 *)&arg0->pad_10[8] = (v11 << 28) | (v12 << 13) | (v13 >> 2);
+            arg0->unk_18 = (v11 << 28) | (v12 << 13) | (v13 >> 2);
         } else {
             SKIP_BITS(8);
-            *(u32 *)&arg0->pad_10[4] = -1;
-            *(u32 *)&arg0->pad_10[8] = -1;
+            arg0->unk_14 = -1;
+            arg0->unk_18 = -1;
         }
         v5 = v8 + ((v5 + 7) >> 3);
         *arg2 = (int)((v5 - 8) - (uintptr_t)arg1);

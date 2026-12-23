@@ -3,12 +3,14 @@
   uv run --no-project --with libclang python tools/consolidate/byteorder.py [--list] [--all] [--version GFZE01] [FILE ...]
 
 Nothing else reports these: the retail build is big-endian, and a host compile accepts them. Every file is parsed with
-libclang and four shapes are reported, each by the declared types and not by spelling:
+libclang and five shapes are reported, each by the declared types and not by spelling:
 
   narrow   a scalar read or written through a pointer to a narrower scalar: `*(u8 *)&word` is the HIGH byte of the word
            here and the low byte on a little-endian machine
   wide     a scalar, or an array of scalars, accessed through a pointer to a wider scalar: `*(u32 *)&bytes[4]`
   union    a member access to a union whose scalar members have different widths (`union { f64 d; u32 w[2]; }`)
+  blob     an initialized table whose address is turned into a pointer to scalars (or a struct of scalars) of another
+           width: `u8 t[] = {0x3F, 0x80, 0, 0}` read as f32. The initializer has the GameCube's byte order in it
   bits     a member access to a bit-field of a union, or of a struct that is a member of one (allocation order)
 
 Same-width views (`*(u32 *)&f`) are independent of byte order and are not counted. Accesses whose base is a plain
@@ -95,6 +97,26 @@ def scan(a):
     text = open(path, encoding='utf-8', errors='replace').read().split('\n')
     mixed = {}
 
+    inits = set(); uses = []
+
+    def table_use(c):
+        """`c` converts the address of a named array to a pointer with other scalar widths under it."""
+        if canon(c.type).kind != T.POINTER: return
+        ch = [x for x in c.get_children() if x.kind.is_expression()]
+        if len(ch) != 1: return
+        s = strip(ch[0])
+        while s.kind == K.UNARY_OPERATOR or s.kind == K.ARRAY_SUBSCRIPT_EXPR or s.kind == K.BINARY_OPERATOR:
+            sub = [x for x in s.get_children() if x.kind.is_expression()]
+            if not sub: return
+            s = strip(sub[0])
+        r = s.referenced if s.kind == K.DECL_REF_EXPR else None
+        if r is None or r.kind != K.VAR_DECL or canon(r.type).kind not in (T.CONSTANTARRAY, T.INCOMPLETEARRAY): return
+        d = scalar(r.type); w, _ = leaves(canon(c.type).get_pointee())
+        if d and d.kind != T.POINTER and w and w != {1} and w != {d.get_size()}:
+            l = c.location.line
+            uses.append((r.spelling, (path, l, 'blob', f'{r.spelling}: {d.spelling} as {canon(c.type).get_pointee().spelling}',
+                                      text[l - 1].strip()[:110])))
+
     def note(kind, c, what):
         l = c.location.line; out.append((path, l, kind, what, text[l - 1].strip()[:110]))
 
@@ -113,6 +135,8 @@ def scan(a):
             a, d = scalar(c.type), pointee(base)
             if a and d and a.get_size() > 0 and d.get_size() > 0 and a.get_size() != d.get_size():
                 note('narrow' if a.get_size() < d.get_size() else 'wide', c, f'{d.spelling} as {a.spelling}')
+        if c.kind in (K.CSTYLE_CAST_EXPR, K.UNEXPOSED_EXPR): table_use(c)
+        if c.kind == K.VAR_DECL and any(x.kind == K.INIT_LIST_EXPR for x in c.get_children()): inits.add(c.spelling)
         if c.kind == K.MEMBER_REF_EXPR:
             ch = list(c.get_children())
             if ch:
@@ -123,7 +147,7 @@ def scan(a):
         for x in c.get_children(): walk(x, fn)
     for c in tu.cursor.get_children():
         if c.location.file and c.location.file.name == path: walk(c, None)
-    return sorted(set(out))
+    return sorted(set(out)), inits, uses
 
 
 SKIP = ('src/dol/os/', 'src/dol/gx/', 'src/dol/trk/', 'src/dol/runtime/', 'src/dol/msl/', 'src/dol/card/', 'src/dol/dvd/')
@@ -136,11 +160,13 @@ def main():
     a = p.parse_args()
     fs = a.files or subprocess.run(['git', 'ls-files', 'src/*.c'], capture_output=True, text=True, check=True).stdout.split()
     if not a.files and not a.all: fs = [f for f in fs if not f.startswith(SKIP)]
-    with multiprocessing.Pool(min(16, os.cpu_count())) as pool: rows = sum(pool.map(scan, [(f, a.version) for f in fs], 4), [])
+    with multiprocessing.Pool(min(16, os.cpu_count())) as pool: got = pool.map(scan, [(f, a.version) for f in fs], 4)
+    rows = sum((g[0] for g in got), []); inits = set().union(*(g[1] for g in got))
+    rows = sorted(set(rows) | {row for g in got for name, row in g[2] if name in inits})
     if a.list or a.files:
         for f, l, k, w, t in rows: print(f'{f}:{l}: {k}: {w}: {t}')
     n = collections.Counter(r[2] for r in rows)
-    print(f'{len(fs)} files: ' + ', '.join(f'{k} {n[k]}' for k in ('narrow', 'wide', 'union', 'bits')))
+    print(f'{len(fs)} files: ' + ', '.join(f'{k} {n[k]}' for k in ('narrow', 'wide', 'blob', 'union', 'bits')))
     if not a.list and not a.files:
         for (f, k), c in collections.Counter((r[0], r[2]) for r in rows).most_common(45): print(f'{c:5} {k:7} {f}')
 

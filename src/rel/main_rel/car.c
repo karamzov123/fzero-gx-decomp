@@ -8158,19 +8158,19 @@ void fn_1_8D1EC(RenderView *view, RenderViewCallback callback, void *arg) {
 const u32 lbl_1_rodata_3D34[41] = {0x60000000, 0x60000000, 0xC0000000, 0x60000000, 0xC0000000, 0xC0000000, 0xC0000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x00000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000};  /* fzgx-allow: A1 bit masks, not addresses */
 static const u16 lbl_1_rodata_3DD8[42] = {0x000A, 0x0008, 0x0063, 0x0007, 0x0063, 0x0063, 0x0063, 0x0008, 0x0007, 0x000C, 0x0008, 0x000A, 0x0008, 0x0008, 0x0008, 0x000A, 0x0007, 0x000A, 0x0007, 0x000C, 0x000C, 0x000C, 0x000A, 0x0007, 0x000A, 0x0008, 0x000A, 0x000A, 0x0007, 0x000A, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0000};
 s32 fn_1_8D210(RenderView *view, RenderViewCallback callback, void *arg, s32 enable) {
-    u8 local_34[24];
-    u8 local_14[4];
-    u8 local_10[4];
-    u8 local_c[4];
-    u8 local_8[4];
+    f32 local_34[6];
+    u32 local_14;
+    u32 local_10;
+    u32 local_c;
+    u32 local_8;
     u8 local_18[0x1c];
     u8 local_8c[52];
     u8 local_4c[64];
     s32 result;
 
     lbl_8006DD14(lbl_801A6D00->mtxB, local_8c);
-    GXGetViewportv( (f32*)(local_34));
-    GXGetScissor( (u32 *)(local_14), (u32 *)(local_10), (u32 *)(local_c), (u32 *)(local_8));
+    GXGetViewportv( local_34);
+    GXGetScissor( &local_14, &local_10, &local_c, &local_8);
     GXGetProjectionv( (f32*)(local_18));
     frustum_save();
     C_MTXPerspective( (f32 *)(local_4c), view->fov_y, view->aspect, view->near_plane, view->far_plane);
@@ -8194,9 +8194,9 @@ s32 fn_1_8D210(RenderView *view, RenderViewCallback callback, void *arg, s32 ena
     fn_80074918(1, 3, 0);
     frustum_restore();
     lbl_8006DD14(local_8c, lbl_801A6D00->mtxB);
-    GXSetViewport(*(f32 *)&local_34[0], *(f32 *)&local_34[4], *(f32 *)&local_34[8], *(f32 *)&local_34[12],
-                *(f32 *)&local_34[16], *(f32 *)&local_34[20]);
-    fn_80074188(*(s32 *)&local_14[0], *(s32 *)&local_10[0], *(s32 *)&local_c[0], *(s32 *)&local_8[0]);
+    GXSetViewport(local_34[0], local_34[1], local_34[2], local_34[3],
+                local_34[4], local_34[5]);
+    fn_80074188(local_14, local_10, local_c, local_8);
     fn_80072270(local_18);
     return result;
 }

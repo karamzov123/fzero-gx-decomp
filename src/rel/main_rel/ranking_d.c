@@ -16,11 +16,11 @@ extern void fn_1_4811C(s32 value);
 extern void fn_1_48004(s32 value, u32 arg);
 extern void fn_1_9A508(void);
 
-extern u8 lbl_1_bss_8F588[0x2F0];
+extern s32 lbl_1_bss_8F588[0xBC];
 
 
 
-u8 lbl_1_bss_8F588[0x2F0] __attribute__((aligned(8)));
+s32 lbl_1_bss_8F588[0xBC] __attribute__((aligned(8)));
 
 // Preserve the current ranking entry before refreshing its state.
 const u16 lbl_1_rodata_DA20[44] = {
@@ -78,7 +78,7 @@ void fn_1_1594AC(int index, int flag) {
         if (value == -1) {
             break;
         }
-        ((int *)lbl_1_bss_8F588)[value] = index;
+        lbl_1_bss_8F588[value] = index;
     }
 
     fn_80008BEC(entry->queue, 0, sizeof(entry->queue));
@@ -94,8 +94,8 @@ int fn_1_159588(int arg) {
     RankingArchive *entry;
 
     index = ((arg >> 8) & 0xffff);
-    if (((s32 *)lbl_1_bss_8F588)[index] != 0) {
-        entry = &lbl_1_data_4C810[((s32 *)lbl_1_bss_8F588)[index]];
+    if (lbl_1_bss_8F588[index] != 0) {
+        entry = &lbl_1_data_4C810[lbl_1_bss_8F588[index]];
         count = entry->head;
         count = entry->tail - count + 1;
         if (count < 0) {
@@ -156,7 +156,7 @@ void fn_1_1596DC(int index) {
                 break;
             }
             if (fn_1_46DC4(lbl_1_data_FCD4[entry->ids[i]].paths[lbl_801A66B4]) != 0) {
-                ((int *)lbl_1_bss_8F588)[entry->ids[i]] = count;
+                lbl_1_bss_8F588[entry->ids[i]] = count;
             }
         }
     }

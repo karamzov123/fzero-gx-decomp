@@ -179,23 +179,28 @@ s32 MPVVLC_IsVlcSizErr(void) {
 }
 
 
-static const u32 mpvvlt_run_level_0c[8] = {
-    0x12011101, 0x10010F01, 0x03060210, 0x020F020E, 0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
+static const s16 mpvvlt_run_level_0c[16] = {
+    0x1201, 0x1101, 0x1001, 0x0F01, 0x0306, 0x0210, 0x020F, 0x020E,
+    0x020D, 0x020C, 0x020B, 0x011F, 0x011E, 0x011D, 0x011C, 0x011B,
 };
-static const u32 mpvvlt_run_level_0b[8] = {
-    0x28002700, 0x26002500, 0x24002300, 0x22002100, 0x20000E01, 0x0D010C01, 0x0B010A01, 0x09010801,
+static const s16 mpvvlt_run_level_0b[16] = {
+    0x2800, 0x2700, 0x2600, 0x2500, 0x2400, 0x2300, 0x2200, 0x2100,
+    0x2000, 0x0E01, 0x0D01, 0x0C01, 0x0B01, 0x0A01, 0x0901, 0x0801,
 };
-static const u32 mpvvlt_run_level_0a[8] = {
-    0x1F001E00, 0x1D001C00, 0x1B001A00, 0x19001800, 0x17001600, 0x15001400, 0x13001200, 0x11001000,
+static const s16 mpvvlt_run_level_0a[16] = {
+    0x1F00, 0x1E00, 0x1D00, 0x1C00, 0x1B00, 0x1A00, 0x1900, 0x1800,
+    0x1700, 0x1600, 0x1500, 0x1400, 0x1300, 0x1200, 0x1100, 0x1000,
 };
-static const u32 mpvvlt_run_level_1[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00, 0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
+static const s16 mpvvlt_run_level_1[16] = {
+    0x020A, 0x0209, 0x0305, 0x0403, 0x0502, 0x0701, 0x0601, 0x0F00,
+    0x0E00, 0x0D00, 0x0C00, 0x011A, 0x0119, 0x0118, 0x0117, 0x0116,
 };
-static const u32 mpvvlt_run_level_2[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114, 0x09000113, 0x01120501, 0x03030800, 0x02060111,
+static const s16 mpvvlt_run_level_2[16] = {
+    0x0B00, 0x0208, 0x0304, 0x0A00, 0x0402, 0x0207, 0x0115, 0x0114,
+    0x0900, 0x0113, 0x0112, 0x0501, 0x0303, 0x0800, 0x0206, 0x0111,
 };
-static const u32 mpvvlt_run_level_4[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
+static const s16 mpvvlt_run_level_4[8] = {
+    0x0110, 0x0205, 0x0700, 0x0302, 0x0401, 0x010F, 0x010E, 0x0204,
 };
 
 static inline void mpvvlc_InitCbp(void) {
@@ -232,12 +237,12 @@ void MPVVLC_InitTables(u8 *vlc) {
     lbl_12_bss_6914 = (s8 *)lbl_12_bss_5CF0;
     lbl_12_bss_6910 = (s8 *)lbl_12_bss_58F0;
     lbl_12_bss_690C = (s8 *)lbl_12_bss_54F0;
-    lbl_12_bss_6908 = (const s16 *)mpvvlt_run_level_0c;
-    lbl_12_bss_6904 = (const s16 *)mpvvlt_run_level_0b;
-    lbl_12_bss_6900 = (const s16 *)mpvvlt_run_level_0a;
-    lbl_12_bss_68FC = (const s16 *)mpvvlt_run_level_1;
-    lbl_12_bss_68F8 = (const s16 *)mpvvlt_run_level_2;
-    lbl_12_bss_68F4 = (const s16 *)mpvvlt_run_level_4;
+    lbl_12_bss_6908 = mpvvlt_run_level_0c;
+    lbl_12_bss_6904 = mpvvlt_run_level_0b;
+    lbl_12_bss_6900 = mpvvlt_run_level_0a;
+    lbl_12_bss_68FC = mpvvlt_run_level_1;
+    lbl_12_bss_68F8 = mpvvlt_run_level_2;
+    lbl_12_bss_68F4 = mpvvlt_run_level_4;
     lbl_12_bss_68F0 = lbl_12_bss_52F0;
 
     if (vlc != 0) {

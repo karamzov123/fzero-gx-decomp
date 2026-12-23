@@ -140,7 +140,7 @@ typedef struct {
 extern RankEntry *lbl_1_bss_8EF20[16];
 
 // lbl_1_bss_8F588: .bss size 0x2F0, 3 refs from ranking.c
-extern u8 lbl_1_bss_8F588[0x2F0];
+extern s32 lbl_1_bss_8F588[0xBC];
 
 // lbl_1_data_49B08: .data size 0xA, 2 refs from ranking.c (own data block)
 extern char lbl_1_data_49B08[10];

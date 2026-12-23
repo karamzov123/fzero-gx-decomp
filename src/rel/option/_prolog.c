@@ -325,11 +325,7 @@ extern void fn_800746A8(u8, s32);
 #include "game/system_cursor.h"
 extern u32 lbl_1_bss_980[4];
 #include "game/pad_state.h"
-#ifdef __MWERKS__
-extern PadConfig lbl_1_rodata_108[3];
-#else
-extern const u8 lbl_1_rodata_108[88];
-#endif
+extern const PadConfig lbl_1_rodata_108[3];
 
 #ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
@@ -4288,11 +4284,7 @@ void fn_4_6720(void) {
             sound_se_play(0xA9010100);
             if (lbl_4_bss_11C == 0) {
                 idx = opt_type_index(pad_get_port_map(lbl_4_bss_118));
-#ifdef __MWERKS__
                 fn_80008BA8(&lbl_4_bss_C4[idx], &lbl_1_rodata_108[idx], sizeof(PadConfig));
-#else
-                fn_80008BA8(&lbl_4_bss_C4[idx], (const PadConfig *)lbl_1_rodata_108 + idx, sizeof(PadConfig));
-#endif
                 if (idx == 1 || idx == 2) {
                     lbl_4_bss_11D = 1;
                 }
