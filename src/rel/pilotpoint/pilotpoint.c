@@ -1,3 +1,4 @@
+#include "game/rob_motion.h"
 #include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/machine_display.h"
@@ -47,7 +48,6 @@ typedef struct PPScene {
 #include "game/pad.h"
 extern f32 lbl_8006D188(s16);
 extern s16 fn_1_12C710(u32);
-extern void fn_1_9250C(void *);
 
 /* sprite tint, copied as one word into a packet's color */
 
@@ -152,26 +152,8 @@ struct PilotPoint {
     PPPart part[3];
 };
 
-typedef struct fn_14_2C80_Data {
-    u8 pad_0[0x24];
-    void *unk_24;
-} fn_14_2C80_Data;
-
-typedef struct fn_14_2C80_Elem {
-    u8 pad_0[0x88];
-    u32 unk_88;
-    u8 pad_8C[0x1C];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    u8 pad_B4[0x94];
-    u8 unk_148[0x8];
-    fn_14_2C80_Data *unk_150;
-    u8 pad_154[0x38C];
-} fn_14_2C80_Elem;
-
 typedef struct fn_14_2C80_Rec {
-    fn_14_2C80_Elem unk_0[3];
+    Rob unk_0[3];
 } fn_14_2C80_Rec;
 
 /* Lap-rank sprite of one score category: name table, position and scale. */
@@ -213,11 +195,8 @@ extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12CB04(s16);
 extern s16 fn_1_12CCB0(s16, s16);
 extern u16 fn_1_A5D88(void);
-extern u32 game_b_strtable_find(void *, const char *);
+extern u32 game_b_strtable_find(StringTable *, const char *);
 extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_8F198(fn_14_2C80_Elem *, s32, u32, u32);
-extern void RobExec(void *);
-extern void fn_1_933D8(fn_14_2C80_Elem *, void *, u16);
 extern void fn_1_128B60(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
 extern s16 fn_1_14F19C(s16, s16, u32);
 extern s16 fn_1_14D5CC(s16, u32, u32);
@@ -253,7 +232,6 @@ extern void fn_1_13D02C(void);
 
 extern s32 fn_1_12F228(void);
 extern s32 lbl_1_bss_7180C;
-extern void fn_1_8F494(fn_14_2C80_Elem *);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_426C(s32);
 extern void fn_1_14DC68(void *, s16);
@@ -310,8 +288,8 @@ s16 fn_14_3334(s16 *out);
 s16 fn_14_3384(s16 *out);
 s16 fn_14_33DC(s16 *out);
 
-fn_14_2C80_Elem *fn_14_342C(void);
-fn_14_2C80_Elem *fn_14_34A8(void);
+Rob *fn_14_342C(void);
+Rob *fn_14_34A8(void);
 char *fn_14_DC6C(s16, s16);
 /* names of the link states, for the debug display */
 char *lbl_14_data_200[45] = {
@@ -560,7 +538,7 @@ struct PilotPoint *lbl_14_bss_8344;
 RenderView *lbl_14_bss_8348;
 RenderView *lbl_14_bss_834C;
 fn_14_2C80_Rec *lbl_14_bss_8350;
-fn_14_2C80_Elem lbl_14_bss_8354[3];
+Rob lbl_14_bss_8354[3];
 RenderView lbl_14_bss_91F4[1];
 RenderView lbl_14_bss_9258[1];
 s32 lbl_14_bss_92BC;
@@ -1644,14 +1622,14 @@ void fn_14_2C80(void) {
     s16 n;
     s16 machines[2];
     PartSelection slots[3];
-    fn_14_2C80_Elem *elem;
+    Rob *elem;
 
     mask = lbl_14_data_2F30;
     lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x888);
     lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x889);
     lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap, lbl_14_bss_160 * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
     lbl_14_bss_834C = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(RenderView), "pilotpoint.c", 0x88B);
-    lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * 0xEA0, "pilotpoint.c", 0x88D);
+    lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(fn_14_2C80_Rec), "pilotpoint.c", 0x88D);
 
     word = lbl_14_data_2F38;
     for (j = 0; j < 3; j++) {
@@ -1690,26 +1668,26 @@ void fn_14_2C80(void) {
         fn_1_8F198(elem, fn_1_12C930(machine), lbl_14_data_2F40, lbl_14_data_2F44);
         fn_1_435C(lbl_14_bss_1C);
         lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-        fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
+        fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         for (j = 0; j < fn_1_12CB04(machine); j++) {
             elem = &elem[j] + 1;
             fn_1_8F198(elem, fn_1_12CCB0(machine, j), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
             lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-            fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
+            fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         }
         for (i = 0; i < lbl_14_bss_162; i++) {
             elem = lbl_14_bss_8350[i].unk_0;
             fn_1_8F198(elem, fn_1_12C930(machines[i]), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
             lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-            fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
+            fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             for (j = 0; j < fn_1_12CB04(machines[i]); j++) {
                 elem = &lbl_14_bss_8350[i].unk_0[j] + 1;
                 fn_1_8F198(elem, fn_1_12CCB0(machines[i], j), lbl_14_data_2F40, lbl_14_data_2F44);
                 fn_1_435C(lbl_14_bss_1C);
                 lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
-                fn_1_933D8(elem, elem->unk_148, game_b_strtable_find(elem->unk_150->unk_24, name));
+                fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             }
         }
     }
@@ -1871,8 +1849,8 @@ s16 fn_14_33DC(s16 *out) {
 /* fzgx:end fn_14_33DC */
 
 /* fzgx:begin fn_14_342C */
-fn_14_2C80_Elem *fn_14_342C(void) {
-    fn_14_2C80_Elem *result;
+Rob *fn_14_342C(void) {
+    Rob *result;
     u32 flags;
     s16 i;
     s16 count;
@@ -1897,8 +1875,8 @@ fn_14_2C80_Elem *fn_14_342C(void) {
 /* fzgx:end fn_14_342C */
 
 /* fzgx:begin fn_14_34A8 */
-fn_14_2C80_Elem *fn_14_34A8(void) {
-    fn_14_2C80_Elem *result;
+Rob *fn_14_34A8(void) {
+    Rob *result;
     u32 flags;
     s16 i;
 
@@ -2098,7 +2076,7 @@ s32 fn_14_3AE8(s16 *arg0) {
 
 /* fzgx:begin fn_14_3DF0 */
 s32 fn_14_3DF0(s16 *arg0) {
-    fn_14_2C80_Elem *obj;
+    Rob *obj;
     s16 id;
     s32 off;
     s16 i;
@@ -2108,7 +2086,7 @@ s32 fn_14_3DF0(s16 *arg0) {
     f32 m1;
 
     obj = lbl_14_bss_8350[*arg0].unk_0;
-    id = fn_1_12C710(obj->unk_88);
+    id = fn_1_12C710(obj->character);
     lbl_14_bss_92C4.unk_4.x = 0.55 * -lbl_8006D188(0xEEE);
     lbl_14_bss_92C4.unk_4.y = 0.83f;
     lbl_14_bss_92C4.unk_4.z = 0.55 * -lbl_8006D188(0x4EEE);
@@ -2131,15 +2109,15 @@ s32 fn_14_3DF0(s16 *arg0) {
     CalcSingleLight(&light);
     lbl_8006DCA4();
 
-    obj->unk_A8 = 0.0f;
-    obj->unk_AC = 0.0f;
-    obj->unk_B0 = 0.0f;
+    obj->pos.x = 0.0f;
+    obj->pos.y = 0.0f;
+    obj->pos.z = 0.0f;
     fn_1_9250C(obj);
     for (i = 0, off = 0; i < fn_1_12CB04(id); i++) {
-        obj = (fn_14_2C80_Elem *)((u8 *)obj + off + sizeof(*obj));
-        obj->unk_A8 = 0.0f;
-        obj->unk_AC = 0.0f;
-        obj->unk_B0 = 0.0f;
+        obj = (Rob *)((u8 *)obj + off + sizeof(*obj));
+        obj->pos.x = 0.0f;
+        obj->pos.y = 0.0f;
+        obj->pos.z = 0.0f;
         fn_1_9250C(obj);
         off += sizeof(*obj);
     }
@@ -2220,12 +2198,12 @@ s32 fn_14_4008(void) {
 
 /* fzgx:begin fn_14_4460 */
 /* Same search as fn_14_342C: the selected or active machine's element. */
-static inline fn_14_2C80_Elem *fn_14_4460_find(void) {
+static inline Rob *fn_14_4460_find(void) {
     u32 flags;
     s16 i;
     s16 count = 0;
     s16 sel = lbl_14_bss_110.unk_4;
-    fn_14_2C80_Elem *target = lbl_14_bss_8354;
+    Rob *target = lbl_14_bss_8354;
 
     for (i = count; i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0]); i++) {
         flags = lbl_14_bss_110.unk_8[i].unk_4;
@@ -2240,7 +2218,7 @@ static inline fn_14_2C80_Elem *fn_14_4460_find(void) {
 }
 
 s32 fn_14_4460(void) {
-    fn_14_2C80_Elem *obj;
+    Rob *obj;
     s16 id;
     s32 off;
     s16 i;
@@ -2250,7 +2228,7 @@ s32 fn_14_4460(void) {
     f32 m1;
 
     obj = fn_14_4460_find();
-    id = fn_1_12C710(obj->unk_88);
+    id = fn_1_12C710(obj->character);
     lbl_14_bss_92C4.unk_4.x = 0.55 * -lbl_8006D188(0xEEE);
     lbl_14_bss_92C4.unk_4.y = 0.83f;
     lbl_14_bss_92C4.unk_4.z = 0.55 * -lbl_8006D188(0x4EEE);
@@ -2273,15 +2251,15 @@ s32 fn_14_4460(void) {
     CalcSingleLight(&light);
     lbl_8006DCA4();
 
-    obj->unk_A8 = 0.0f;
-    obj->unk_AC = 0.0f;
-    obj->unk_B0 = 0.0f;
+    obj->pos.x = 0.0f;
+    obj->pos.y = 0.0f;
+    obj->pos.z = 0.0f;
     fn_1_9250C(obj);
     for (i = 0, off = 0; i < fn_1_12CB04(id); i++) {
-        obj = (fn_14_2C80_Elem *)((u8 *)obj + off + sizeof(*obj));
-        obj->unk_A8 = 0.0f;
-        obj->unk_AC = 0.0f;
-        obj->unk_B0 = 0.0f;
+        obj = (Rob *)((u8 *)obj + off + sizeof(*obj));
+        obj->pos.x = 0.0f;
+        obj->pos.y = 0.0f;
+        obj->pos.z = 0.0f;
         fn_1_9250C(obj);
         off += sizeof(*obj);
     }
@@ -3340,7 +3318,7 @@ void fn_14_7EAC(void) {
 static inline void elems_free(void) {
     s16 i;
     s16 j;
-    fn_14_2C80_Elem *elem;
+    Rob *elem;
     s16 h;
 
     for (j = 0; j < 3; j++) {
@@ -3348,7 +3326,7 @@ static inline void elems_free(void) {
     }
     for (i = 0; i < lbl_14_bss_162; i++) {
         elem = lbl_14_bss_8350[i].unk_0;
-        h = fn_1_12C710(elem->unk_88);
+        h = fn_1_12C710(elem->character);
         fn_1_8F494(elem);
         for (j = 0; j < fn_1_12CB04(h); j++) {
             fn_1_8F494(&lbl_14_bss_8350[i].unk_0[j] + 1);

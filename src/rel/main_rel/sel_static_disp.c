@@ -1,3 +1,4 @@
+#include "game/rob.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
 #include "game/pad_state.h"
@@ -1146,18 +1147,6 @@ f32 lbl_1_bss_8E3E0;
 s32 lbl_1_bss_8E3D0[4];
 
 
-typedef struct {
-    u8 pad_0[0x98];
-    u8 unk_98;
-    u8 pad_99[0xF];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    u8 pad_B4[0x4E0 - 0xB4];
-} EntryObj;
-
-extern void fn_1_8E728(void *, u8);
-extern void fn_1_9250C(void *);
 extern s32 fn_1_12CB04(s16);
 
 const s16 lbl_1_rodata_8558[42] = {
@@ -1195,13 +1184,13 @@ static const u32 lbl_1_rodata_8610[3] = {
     0x00000000U, 0x00000000U, 0x00000000U
 };
 
-void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mode) {
+void fn_1_13198C(s16 idx, void *a1, void *a2, Rob *robs, Rob *partners, s32 mode) {
     u8 buf[60];
     u32 mask[3];
     s16 e;
-    EntryObj *cur;
+    Rob *cur;
     s16 v;
-    EntryObj *p;
+    Rob *p;
     s16 i;
 
     e = lbl_1_bss_8B3A0.players[idx].car;
@@ -1213,7 +1202,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
         return;
     }
 
-    cur = &a3[idx];
+    cur = &robs[idx];
     if (0 == cur) {
         OSReport(lbl_1_data_41928);
         return;
@@ -1238,9 +1227,9 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
 
     lbl_8006DFE8(buf);
 
-    cur->unk_A8 = 0.0f;
-    cur->unk_AC = 0.0f;
-    cur->unk_B0 = 0.0f;
+    cur->pos.x = 0.0f;
+    cur->pos.y = 0.0f;
+    cur->pos.z = 0.0f;
     fn_1_8E728(cur, v);
     if (1 == mode) {
         fn_1_13C134();
@@ -1250,13 +1239,13 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
         fn_1_13C16C();
     }
 
-    p = &a4[idx * 2];
+    p = &partners[idx * 2];
     for (i = 0; i < (s16)fn_1_12CB04(e); i++) {
         if (p != 0) {
-            p->unk_A8 = 0.0f;
-            p->unk_AC = 0.0f;
-            p->unk_B0 = 0.0f;
-            if (p->unk_98 != v) {
+            p->pos.x = 0.0f;
+            p->pos.y = 0.0f;
+            p->pos.z = 0.0f;
+            if (p->color != v) {
                 fn_1_8E728(p, v);
             }
             if (1 == mode) {

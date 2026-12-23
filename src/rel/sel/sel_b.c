@@ -1,3 +1,4 @@
+#include "game/rob.h"
 #include "game/sel_car.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
@@ -103,10 +104,10 @@ extern u8 lbl_10_bss_4938E;
 extern u8 lbl_10_data_57C[0x20];
 
 // lbl_10_bss_51B7C: .bss size 0x1380, 4 refs from sel.c
-extern u8 lbl_10_bss_51B7C[0x1380];
+extern Rob lbl_10_bss_51B7C[4];
 
 // lbl_10_bss_52EFC: .bss size 0x2700, 4 refs from sel.c
-extern u8 lbl_10_bss_52EFC[0x2700];
+extern Rob lbl_10_bss_52EFC[4][2];
 
 // lbl_10_bss_5197C: .bss size 0x200, 4 refs from sel.c
 extern RenderView lbl_10_bss_5197C[4];
@@ -843,7 +844,7 @@ extern u16 fn_1_A5D9C(void);
 extern void fn_1_131B90(void);
 extern void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_1_131C08(void);
-extern void fn_1_13198C(s16, Vec3 *, Vec3 *, u8 *, u8 *, s32);
+extern void fn_1_13198C(s16, Vec3 *, Vec3 *, Rob *, Rob *, s32);
 extern s16 fn_1_12C930(s16);
 extern s32 fn_10_1A760(s16 *id);
 extern u32 lbl_10_bss_555FC;
@@ -5392,7 +5393,7 @@ s32 fn_10_19924(s16 *id) {
         ((u32 *)&b)[0] = up_x;
         ((u32 *)&b)[2] = ((u32 *)&up)[2];
         a = dir;
-        fn_1_13198C(n, &a, &b, lbl_10_bss_51B7C, lbl_10_bss_52EFC, flag);
+        fn_1_13198C(n, &a, &b, lbl_10_bss_51B7C, lbl_10_bss_52EFC[0], flag);
     }
     return 0;
 }
@@ -5478,7 +5479,7 @@ s32 fn_10_19C90(s16 *id) {
         ((u32 *)&b)[0] = dir_x;
         ((u32 *)&b)[2] = ((u32 *)&dir)[2];
         a = pos;
-        fn_1_13198C(n, &a, &b, lbl_10_bss_51B7C, lbl_10_bss_52EFC, flag);
+        fn_1_13198C(n, &a, &b, lbl_10_bss_51B7C, lbl_10_bss_52EFC[0], flag);
     }
     return 0;
 }
@@ -5674,7 +5675,7 @@ s32 fn_10_1A760(s16 *id) {
         ((u32 *)&b)[0] = dir_x;
         ((u32 *)&b)[2] = ((u32 *)&dir)[2];
         a = pos;
-        fn_1_13198C(n, &a, &b, lbl_10_bss_51B7C, lbl_10_bss_52EFC, flag);
+        fn_1_13198C(n, &a, &b, lbl_10_bss_51B7C, lbl_10_bss_52EFC[0], flag);
     }
     return 0;
 }

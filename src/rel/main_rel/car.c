@@ -818,23 +818,6 @@ void fn_1_8E3A4(fn_1_8E3A4_Object *obj);
 void fn_1_8E448(Car *obj, u32 value);
 void fn_1_8E450(uintptr_t value);
 void fn_1_8E480(void);
-void fn_1_8E4A4(s32 id, u32 flags, void *arg);
-void RobExec(void *context);
-u32 fn_1_900B4(void);
-void fn_1_900C4(void);
-void fn_1_924CC(void);
-void fn_1_9250C(void *arg0);
-void RobDispClip(void *arg0);
-void fn_1_95210(void *arg0);
-void fn_1_956EC(s32 id, u32 mask);
-void fn_1_96130(void *arg0);
-void fn_1_96664(void *arg0, void *arg1, void *arg2);
-void fn_1_96AE8(void *base, void *arg1);
-u16 fn_1_96B14(void *base, void *arg1, s32 index);
-void fn_1_96C40(void *arg0);
-void fn_1_97204(void *arg0, void *arg1);
-void fn_1_9724C(void);
-s32 fn_1_9818C(u32 arg0);
 
 /* TU A data */
 /* TU A .rodata objects defined at file scope (parse time, before every literal) */

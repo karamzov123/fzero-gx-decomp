@@ -92,7 +92,7 @@ typedef struct Rob {
     /* 0x488 */ RobSpeech speech;
     /* 0x4B8 */ u32 blink_wait;
     /* 0x4BC */ u32 texture_scroll[2];
-    /* 0x4C4 */ u8 unk_4C4;
+    /* 0x4C4 */ u8 winner;                 /* podium: place in the results */
     /* 0x4C8 */ u8 pad_4C8[0xC];
     /* 0x4D4 */ Vec3 look_at;
 } Rob;
@@ -100,5 +100,21 @@ CHECK_SIZE(Rob, 0x4E0);
 CHECK_OFFSET(Rob, character, 0x88);
 CHECK_OFFSET(Rob, slots, 0x148);
 CHECK_OFFSET(Rob, speech, 0x488);
+
+void fn_1_8E728(Rob *rob, u8 color);
+void fn_1_8E4A4(s32 character, u32 lod_mask, u32 color_mask);
+void fn_1_8F198(Rob *rob, s32 character, u32 lod_mask, u32 color_mask);
+void fn_1_8F45C(Rob *rob, s32 character, u32 lod_mask, u32 color_mask);
+void fn_1_8F494(Rob *rob);
+void RobExec(void *rob);        /* tasks */
+void RobDispClip(void *rob);
+void fn_1_9250C(Rob *rob);
+void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name);
+void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend);
+char *fn_1_950E8(RobSlot *slot);
+s32 fn_1_95120(RobSlot *slot);
+void fn_1_97204(Rob *rob, const char *name);
+void fn_1_9724C(Rob *rob);
+s16 fn_1_97F1C(Rob *rob, s16 index);
 
 #endif  // GAME_ROB_H

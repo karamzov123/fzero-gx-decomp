@@ -1,3 +1,4 @@
+#include "game/rob.h"
 #include "game/machine_record.h"
 #include "game/rep_memcard_tables.h"
 #include "types.h"
@@ -425,8 +426,8 @@ typedef struct {
 /* fn_10_5230 */
 typedef struct {
     u32 unk_0;
-    u8 *unk_4;
-    u8 *unk_8;
+    Rob *unk_4;
+    Rob (*unk_8)[2];
     void *unk_C;
     u8 *unk_10;
     s16 unk_14;
@@ -448,8 +449,8 @@ typedef struct {
 /* fn_10_6518 */
 typedef struct {
     u32 unk_0;
-    u8 *unk_4;
-    u8 *unk_8;
+    Rob *unk_4;
+    Rob (*unk_8)[2];
     u32 unk_C;
     u8 *unk_10;
     s16 unk_14;
@@ -801,14 +802,11 @@ extern void fn_10_1B658(void);
 extern void fn_1_12AB38(void *);
 extern void *fn_1_D3884(void *);
 extern s16 fn_1_12C930(s16);
-extern void fn_1_8F198(void *, s32, u32, u32);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s32 fn_1_12CB04(s16);
 extern void SelMagCardDataDisp(void);
-u8 lbl_10_bss_51B7C[0x1380];
-extern void RobExec(void *);
+Rob lbl_10_bss_51B7C[4];    /* the character of each player */
 extern u32 fn_1_12F258(void);
-extern void fn_1_8F494(void *);
 extern void fn_80071718(void *);
 extern void fn_10_1B65C(void);
 extern void SelMagNameInputDisp(void);
@@ -818,7 +816,7 @@ extern s32 name_entry_update(void);
 extern void name_entry_finish(void);
 extern void SelChallengerStandbyDisp(void);
 extern u8 bg_lig_const_one_a(void);
-u8 lbl_10_bss_52EFC[0x2700];
+Rob lbl_10_bss_52EFC[4][2]; /* and the ones that come with it */
 s32 lbl_10_bss_555FC;
 extern u8 bg_lig_const_zero_e(void);
 extern u8 bg_lig_const_zero_d(int);
@@ -2675,22 +2673,11 @@ lbl_10_bss_51B0C = 1;
 /* fzgx:end fn_10_3F54 */
 
 /* fzgx:begin fn_10_436C */
-typedef struct SelBaseTail {
-    u8 pad_0000[0x1740];
-    s32 handle_1740;
-} SelBaseTail;
-
-typedef struct SelBaseNeg6C78 {
-    u32 unk_0;
-} SelBaseNeg6C78;
-
 void fn_10_436C(void) {
     RaceSelect *s;
-    u8 *base;
     s32 offset;
     s16 i;
     s16 n;
-    base = (*(u8 (*)[0x50004])&(*((Obj_10_bss_0 *)&lbl_10_bss_0))) + 0x50000;
     fn_1_4BB0();
     fn_10_C594();
 
@@ -2708,10 +2695,10 @@ void fn_10_436C(void) {
         }
     }
 
-    if (lbl_1_bss_96A != 0x14 && ((SelBaseTail *)base)->handle_1740 != -1) {
-        fn_1_435C((void *)((SelBaseNeg6C78 *)(base - 0x6c78))->unk_0);
-        fn_1_426C(((SelBaseTail *)base)->handle_1740);
-        ((SelBaseTail *)base)->handle_1740 = -1;
+    if (lbl_1_bss_96A != 0x14 && lbl_10_bss_51740 != -1) {
+        fn_1_435C((void *)lbl_10_bss_49388);
+        fn_1_426C(lbl_10_bss_51740);
+        lbl_10_bss_51740 = -1;
     }
 
     fn_10_BEF4(&lbl_1_bss_8B3A0);
@@ -2723,15 +2710,15 @@ void fn_10_436C(void) {
         if (s->flags & 0x20000000) {
             n = 1;
         }
-        fn_1_12C000((RenderView *)(base + 0x197c), n);
-        fn_1_12C000((RenderView *)(base + 0x17ec), n);
-        fn_1_12C000((RenderView *)(base + 0x1788), 1);
+        fn_1_12C000(lbl_10_bss_5197C, n);
+        fn_1_12C000(lbl_10_bss_517EC, n);
+        fn_1_12C000(lbl_10_bss_51788, 1);
         if (s->flags & 0x100) {
             fn_1_48140(0xa0);
         }
     }
 
-    fn_10_96F8(base - 0x6c60, base - 0x1140);
+    fn_10_96F8(lbl_10_bss_493A0, lbl_10_bss_4EEC0);
 
     if (lbl_1_bss_96A != 0x14) {
         fn_1_12F10C(fn_1_36AD0());
@@ -3722,7 +3709,7 @@ void fn_10_6518(void) {
                         if ((pads[i].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            fn_1_12E0B8(i, players->players[i].car, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_4 + i * 0x4E0, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_8 + i * 0x9C0, 0,
+                            fn_1_12E0B8(i, players->players[i].car, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_4 + i, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_8[i], 0,
                                         names, 1);
                             fn_1_12C0EC(&lbl_1_bss_8B3A0.courses[lbl_1_bss_962 - 14].unk_24[i]);
                         }
@@ -3797,7 +3784,7 @@ void fn_10_6518(void) {
                         if ((pads[k].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            fn_1_12E0B8(k, players->players[k].car, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_4 + k * 0x4E0, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_8 + k * 0x9C0, 0,
+                            fn_1_12E0B8(k, players->players[k].car, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_4 + k, ((fn_10_6518_Desc *)&lbl_10_bss_51B14)->unk_8[k], 0,
                                         names, 1);
                             fn_1_12C0EC(&lbl_1_bss_8B3A0.courses[lbl_1_bss_962 - 14].unk_24[k]);
                         }
@@ -4079,12 +4066,12 @@ void fn_10_75D4(void) {
             mask = 1U << 31;
             break;
         }
-        fn_1_8F198((*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[player], fn_1_12C930(lbl_10_bss_3C0[8].car),
+        fn_1_8F198(&lbl_10_bss_51B7C[player], fn_1_12C930(lbl_10_bss_3C0[8].car),
                    1U << 31, mask);
         for (i = 0; i < (s16)fn_1_12CB04(0x31); i++) {
-            fn_1_8F198((*(u8 (*)[4][2][0x4E0])&lbl_10_bss_52EFC)[player][i], fn_1_12CCB0(0x31, i), 1U << 31, mask);
+            fn_1_8F198(&lbl_10_bss_52EFC[player][i], fn_1_12CCB0(0x31, i), 1U << 31, mask);
         }
-        fn_1_12E0B8(index, 0x31, (*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[player], (*(u8 (*)[4][2][0x4E0])&lbl_10_bss_52EFC)[player], 0,
+        fn_1_12E0B8(index, 0x31, &lbl_10_bss_51B7C[player], lbl_10_bss_52EFC[player], 0,
                     names, 1);
     }
     fn_1_435C((void *)(lbl_10_bss_49388));
@@ -4135,10 +4122,10 @@ void fn_10_7A10(void) {
     gs = &lbl_1_bss_8B3A0;
     if (!(gs->flags & (1U << 31))) {
         player = index;
-        RobExec((*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[player]);
+        RobExec(&lbl_10_bss_51B7C[player]);
         for (i = 0; i < (s16)fn_1_12CB04(lbl_1_bss_8B3A0.players[player].car);
              i++) {
-            RobExec((*(u8 (*)[4][2][0x4E0])&lbl_10_bss_52EFC)[player][i]);
+            RobExec(&lbl_10_bss_52EFC[player][i]);
         }
     }
     if (lbl_10_bss_14 == -1) {
@@ -4232,50 +4219,49 @@ void fn_10_7A10(void) {
 /* fzgx:begin fn_10_7E84 */
 
 void fn_10_7E84(void) {
+    Rob *rob;
     RaceSelect *state;
+    int port;
     s16 index;
     u32 flags;
     s16 *rec;
-    u8 *call_ptr;
-    u8 *ptr;
     s32 i;
-    u8 *base;
     s16 count;
 
-    base = (*(u8 (*)[])&(*((Obj_10_bss_0 *)&lbl_10_bss_0))) + 0x50000;
     state = &lbl_1_bss_8B3A0;
-    index = state->port;
+    port = state->port;
+    index = port;
     flags = state->flags;
     rec = (s16 *)((u8 *)state + (index << 5));
     count = *(rec += 7); /* players[index].car */
 
     if ((flags & (1u << 31)) == 0) {
-        call_ptr = base + 0x1b7c;
-        call_ptr += index * 0x4e0;
-        fn_1_8F494(call_ptr);
-        ptr = base + 0x2efc;
-        ptr += index * 0x9c0;
+        rob = lbl_10_bss_51B7C;
+        rob += index;
+        fn_1_8F494(rob);
+        rob = lbl_10_bss_52EFC[0];
+        rob += index * 2;
         i = 0;
         while ((s16)i < (s16)fn_1_12CB04(count)) {
-            fn_1_8F494(ptr);
-            ptr += 0x4e0;
+            fn_1_8F494(rob);
+            rob++;
             i++;
         }
     }
 
     flags = state->flags;
     if ((flags & (1u << 31)) == 0) {
-        fn_1_12C000((RenderView *)(base + 0x17ec), 1);
-        fn_1_12C000((RenderView *)(base + 0x197c), 1);
+        fn_1_12C000(lbl_10_bss_517EC, 1);
+        fn_1_12C000(lbl_10_bss_5197C, 1);
     }
 
-    if (((SelBaseTail *)base)->handle_1740 != -1) {
-        fn_1_435C((void *)((SelBaseNeg6C78 *)(base - 0x6c78))->unk_0);
-        fn_1_426C(((SelBaseTail *)base)->handle_1740);
-        ((SelBaseTail *)base)->handle_1740 = -1;
+    if (lbl_10_bss_51740 != -1) {
+        fn_1_435C((void *)lbl_10_bss_49388);
+        fn_1_426C(lbl_10_bss_51740);
+        lbl_10_bss_51740 = -1;
     }
 
-    fn_10_96F8(base - 0x6c60, (0));
+    fn_10_96F8(lbl_10_bss_493A0, (0));
     if (lbl_1_bss_6D82C != 0) {
         fn_80071718(lbl_1_bss_6D82C);
         lbl_1_bss_6D82C = 0;
@@ -5714,7 +5700,7 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
                 return -1;
             }
             if ((lbl_1_bss_8B3A0.flags & 0x40000000) && (lbl_1_bss_8B3A0.flags & 0x1000) && kind->unk_12 == 4) {
-                fn_1_12E0B8(i, machine, (*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[i], (*(u8 (*)[4][0x9C0])&lbl_10_bss_52EFC)[i], 1,
+                fn_1_12E0B8(i, machine, &lbl_10_bss_51B7C[i], lbl_10_bss_52EFC[i], 1,
                             lbl_1_data_407BC, 4);
             }
         } else if (((pad->pressed.buttons >> 9) & 1) && (!(lbl_1_bss_8B3A0.flags & 0x40000000) || (lbl_1_bss_8B3A0.flags & 0x4000))) {
@@ -5847,7 +5833,7 @@ s16 fn_10_B2C8(RaceSelect *arg0) {
         fn_1_152970(&row, &col, arg0->players[i].car, 0, lbl_10_bss_1C[0], lbl_10_bss_1A, lbl_10_bss_18);
         if (!((*(fn_10_B2C8_Cell (*)[6][19])&lbl_10_bss_1C)[row][col].mask & 0xC0000000)) {  /* fzgx-allow: A1 entry state flag bits, not an address */
             if ((lbl_1_bss_8B3A0.flags & 0x40000000) && (lbl_1_bss_8B3A0.flags & 0x1000)) {
-                fn_1_12ECA8(i, machine, (*(u8 (*)[4][0x4E0])&lbl_10_bss_51B7C)[i], (*(u8 (*)[4][0x9C0])&lbl_10_bss_52EFC)[i], &rec->unk_0);
+                fn_1_12ECA8(i, machine, &lbl_10_bss_51B7C[i], lbl_10_bss_52EFC[i], &rec->unk_0);
                 rec->unk_0 = 1;
             } else {
 #if VERSION != VERSION_JPN

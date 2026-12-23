@@ -24,6 +24,7 @@
 #include "rel/main_rel/task.h"
 #include "rel/main_rel/task_manager.h"
 #include "font.h"
+#include "game/rob_motion.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/grand_prix_cup.h"
@@ -53,7 +54,6 @@ extern s32 fn_80008E30(u32);
 static inline s32 iv_time(const s32 *time) {
     return IV_UNPACK(*time);
 }
-extern void fn_1_935E4(void *, void *, const char *, f32);
 extern u32 lbl_17_data_64378;
 extern void _prolog(void);
 extern void _epilog(void);
@@ -186,10 +186,7 @@ extern void fn_1_55FC4(f32);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void fn_1_55FF0(f32);
 extern void restore_perspective(void);
-extern void RobExec(void *);
 extern void fn_1_9818C(s16 value);
-extern void fn_1_8F494(void *arg0);
-extern void fn_1_8F45C(void *, s32, u32, u32);
 extern void StageCalc(void);
 extern void BackGroundCalc(void);
 extern void FogMain(void);
@@ -92674,54 +92671,6 @@ typedef struct {
     InterviewScript *unk_14;
     IvChild unk_18;
 } Obj_17_bss_60;
-typedef struct IvVec {
-    u8 pad_0[0x4C];
-    f32 unk_4C;
-    f32 unk_50;
-} IvVec;
-/* a counted list of names */
-typedef struct IvTextList {
-    u32 count;
-    char *strings;
-} IvTextList;
-/* the sub-record at +0x148 of an interview object: the selected entry of its list */
-typedef struct IvSlot {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    IvVec *unk_8;
-    IvTextList *unk_C;
-} IvSlot;
-typedef struct fn_17_613C_InterviewEntry {
-    u32 unk_0;
-    char *name;
-    u8 pad_8[0x1C];
-} fn_17_613C_InterviewEntry;
-typedef struct {
-    u8 pad_0[0x6];
-    u8 unk_6;
-    u8 pad_7[0x5];
-    s16 unk_C;
-    u8 pad_E[0xA];
-    u32 unk_18;
-    u8 pad_1C[0x6C];
-    s32 unk_88;
-    s32 unk_8C;
-    u8 pad_90[0x8];
-    u8 unk_98;
-    u8 pad_99[0x7];
-    s16 unk_A0;
-    u8 pad_A2[0x6];
-    Vec3 unk_A8;
-    u8 pad_B4[0x8];
-    fn_17_613C_InterviewEntry *unk_BC[5];
-    s32 unk_D0[5];
-    void *unk_E4[5];
-    u8 pad_F8[0x50];
-    IvSlot unk_148;
-    u8 pad_158[0x364];
-    s32 unk_4BC[4];
-    u8 pad_4CC[0x14];
-} Obj_17_bss_D8_Slot;
 typedef struct {
     u8 active;
     u8 pad_1[0x3];
@@ -92762,7 +92711,7 @@ u16 lbl_17_bss_5C;
 Obj_17_bss_60 lbl_17_bss_60;
 s16 lbl_17_bss_D4;
 s16 lbl_17_bss_D6;
-Obj_17_bss_D8_Slot *lbl_17_bss_D8[8];
+Rob *lbl_17_bss_D8[8];
 u8 lbl_17_bss_F8;
 u8 lbl_17_bss_F9;
 u8 lbl_17_bss_FA;
@@ -92792,7 +92741,7 @@ Vec3 lbl_17_bss_160;
 s16 lbl_17_bss_16C;
 s16 lbl_17_bss_16E;
 Obj_17_bss_170 lbl_17_bss_170;
-Obj_17_bss_D8_Slot *lbl_17_bss_198;
+Rob *lbl_17_bss_198;
 typedef struct {
     Vec3 unk_0;
     Vec3 unk_C;
@@ -93016,7 +92965,6 @@ void fn_17_3F0(void) {
 
 
 
-extern void fn_1_9724C(uintptr_t);
 extern void *camera_get_state_object(void);
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_4A00(s32, u8, void *);
@@ -93026,7 +92974,7 @@ void fn_17_6C8(void) {
     CamParams params;
     CamParams *cam;
     IvChild *sub;
-    Obj_17_bss_D8_Slot *actor;
+    Rob *actor;
     u16 state;
 
     if (lbl_17_bss_58 & 0x200000) {
@@ -93042,8 +92990,8 @@ void fn_17_6C8(void) {
             sub->unk_40 = 2;
             lbl_17_bss_D4 = -95;
             lbl_17_bss_D6 = -20;
-            fn_1_9724C((uintptr_t)lbl_17_bss_D8[0]);
-            fn_1_9724C((uintptr_t)lbl_17_bss_D8[1]);
+            fn_1_9724C(lbl_17_bss_D8[0]);
+            fn_1_9724C(lbl_17_bss_D8[1]);
         } else {
             params = lbl_17_data_63D20.cam;
             lbl_17_bss_5C = 12;
@@ -93059,8 +93007,8 @@ void fn_17_6C8(void) {
             lbl_17_bss_D4 = -999;
             lbl_17_bss_D6 = -999;
             fn_17_71C0(&lbl_17_bss_60);
-            fn_1_9724C((uintptr_t)lbl_17_bss_D8[0]);
-            fn_1_9724C((uintptr_t)lbl_17_bss_D8[1]);
+            fn_1_9724C(lbl_17_bss_D8[0]);
+            fn_1_9724C(lbl_17_bss_D8[1]);
         }
         cam = camera_get_state_object();
         cam->eye = params.eye;
@@ -93069,9 +93017,9 @@ void fn_17_6C8(void) {
         cam->unk_1C = params.unk_1C;
         if ((lbl_17_bss_58 & 1) && lbl_17_bss_5C < 5 && sub->unk_40 >= 2) {
             actor = lbl_17_bss_D8[1];
-            cam->eye.x = actor->unk_A8.x;
-            cam->eye.z = actor->unk_A8.z - 1.0f;
-            cam->target.x = actor->unk_A8.x;
+            cam->eye.x = actor->pos.x;
+            cam->eye.z = actor->pos.z - 1.0f;
+            cam->target.x = actor->pos.x;
         }
         lbl_1_bss_6EAB4 &= ~0x2C;
         ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
@@ -93473,7 +93421,6 @@ extern void fn_1_154F88(f32);
 extern void fn_1_154F98(s32);
 extern void fn_1_154FD8(void);
 extern void fn_1_154ED0(void *);
-extern void fn_1_97204(void *, const char *);
 extern void sound_stream_fade(s32, s32);
 extern void sound_bgm_play(void *, u32);
 extern void fn_1_A2E24(u32, u32, s32);
@@ -93530,7 +93477,7 @@ void fn_17_1798(void) {
     }
     if (lbl_17_bss_1C == iv_time(&lbl_17_data_63058.unk_C)) {
         if (lbl_17_bss_F8 < 2) {
-            switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+            switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
             case 3:
             case 4:
                 fn_1_97204(lbl_17_bss_D8[1], "int_04_fear");
@@ -93542,7 +93489,7 @@ void fn_17_1798(void) {
                 break;
             }
         } else if (lbl_17_bss_F8 == 2) {
-            switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+            switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
             case 3:
             case 4:
                 fn_1_97204(lbl_17_bss_D8[1], "int_05_fear");
@@ -93554,7 +93501,7 @@ void fn_17_1798(void) {
                 break;
             }
         } else {
-            switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+            switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
             case 3:
             case 4:
                 fn_1_97204(lbl_17_bss_D8[1], "int_05_fear");
@@ -94145,8 +94092,8 @@ void fn_17_3270(void *arg0, void *arg1) {
  * switch and the calls of vec_set_xyz. GX supports it: every copy in fn_17_3E08 has the same shape, and the literals
  * -0.5f and -0.56 stand in the pool where this function creates them. */
 static void interview_place(Vec3 *pos, s16 side) {
-    f32 x = ((Vec3 *)lbl_17_data_62A48)[lbl_17_bss_D8[0]->unk_88].x;
-    f32 z = ((Vec3 *)lbl_17_data_62A48)[lbl_17_bss_D8[0]->unk_88].z;
+    f32 x = ((Vec3 *)lbl_17_data_62A48)[lbl_17_bss_D8[0]->character].x;
+    f32 z = ((Vec3 *)lbl_17_data_62A48)[lbl_17_bss_D8[0]->character].z;
 
     switch (side) {
     case 0:
@@ -94288,17 +94235,12 @@ void tv_logo_disp(void) {
 }
 
 
-extern void fn_1_8F198(void *, s32, u32, u32);
-extern void fn_1_934CC(void *, void *, const char *);
 extern void fn_1_12A2B8(s32);
-extern s16 fn_1_97F1C(Obj_17_bss_D8_Slot *, s16);
-extern void fn_1_8E728(void *, u8);
-extern void RobDispClip(void *);
 
 
 void fn_17_3A28(s16 a, s16 b, s16 c) {
     u32 mask;
-    Obj_17_bss_D8_Slot *obj;
+    Rob *obj;
     u32 level;
 
     switch ((31 - PPC_CNTLZW(lbl_17_bss_10->entries[c].color)) & 3) {
@@ -94319,20 +94261,20 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
         break;
     }
 
-    lbl_17_bss_D8[b] = fn_1_4630(__OSCurrHeap, 0x4E0, "interview.c", IV_LINE(0x927, 0x8f0));
+    lbl_17_bss_D8[b] = fn_1_4630(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(0x927, 0x8f0));
     obj = lbl_17_bss_D8[b];
     fn_1_8F198(obj, a, 0x80000000, mask);
 
     if (c == 0) {
-        fn_1_934CC(obj, &obj->unk_148, ((void **)&lbl_4_data_630C0)[c]);
+        fn_1_934CC(obj, &obj->slots[ROB_BODY], ((char **)&lbl_4_data_630C0)[c]);
     } else {
-        switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+        switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
         case 3:
         case 4:
-            fn_1_934CC(obj, &obj->unk_148, "INT_WAIT_KOW");
+            fn_1_934CC(obj, &obj->slots[ROB_BODY], "INT_WAIT_KOW");
             break;
         default:
-            fn_1_934CC(obj, &obj->unk_148, lbl_17_data_6309C);
+            fn_1_934CC(obj, &obj->slots[ROB_BODY], lbl_17_data_6309C);
             break;
         }
     }
@@ -94359,13 +94301,13 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
         break;
     }
 
-    if (obj->unk_98 != level) {
+    if (obj->color != level) {
         fn_1_8E728(obj, level);
-        obj->unk_98 = level;
+        obj->color = level;
     }
 
     fn_1_435C((void *)lbl_17_bss_150);
-    fn_1_3F8C("RobDispClip", (TaskCallback)RobDispClip, obj, 10);
+    fn_1_3F8C("RobDispClip", RobDispClip, obj, 10);
 }
 
 extern s16 fn_1_12CCB0(s16, s16);
@@ -94431,37 +94373,37 @@ extern s16 fn_1_12CB04(s16);
  * racer in two halfword locals, the third computed from the second. GX supports it: retail takes the address of
  * lbl_17_bss_D8 again for the third slot only. */
 void fn_17_3E08(void) {
-    Obj_17_bss_D8_Slot *node;
+    Rob *node;
     s16 i;
 
     for (i = 0; i < 2; i++) {
         s16 second, third; /* the slots of the second and third racer of a crew */
 
         node = lbl_17_bss_D8[i];
-        switch (fn_1_12CB04(fn_1_12C710(node->unk_88))) {
+        switch (fn_1_12CB04(fn_1_12C710(node->character))) {
         case 2:
             second = 2;
             third = second + 1;
             RobExec(node);
-            interview_place(&node->unk_A8, i);
+            interview_place(&node->pos, i);
             node = lbl_17_bss_D8[second];
             RobExec(node);
-            interview_place(&node->unk_A8, i);
+            interview_place(&node->pos, i);
             node = lbl_17_bss_D8[third];
             RobExec(node);
-            interview_place(&node->unk_A8, i);
+            interview_place(&node->pos, i);
             break;
         case 1:
             second = 2;
             RobExec(node);
-            interview_place(&node->unk_A8, i);
+            interview_place(&node->pos, i);
             node = lbl_17_bss_D8[second];
             RobExec(node);
-            interview_place(&node->unk_A8, i);
+            interview_place(&node->pos, i);
             break;
         case 0:
             RobExec(node);
-            interview_place(&node->unk_A8, i);
+            interview_place(&node->pos, i);
             break;
         }
     }
@@ -94500,36 +94442,33 @@ static void fn_17_424C_scatter(Vec3 *pos, u32 *seed) {
     pos->y = 3.0f + fn_17_424C_rand(seed) / 32767.0f;
 }
 
-void sp_winners_set(Obj_17_bss_D8_Slot *robot) {
-    if (robot->unk_88 == 4) {
+void sp_winners_set(Rob *robot) {
+    if (robot->character == 4) {
         Vec3 pos = {0.9f, 0.0f, 0.0f};
 
-        robot->unk_A8 = pos;
-        robot->unk_A0 = 0x3000;
+        robot->pos = pos;
+        robot->rot_y = 0x3000;
     }
 }
 
 
 /* local view of the 0x4E0-byte object fn_17_424C allocates */
-extern void fn_1_8F198(void *, s32, u32, u32);
-extern void fn_1_934CC(void *, void *, const char *);
-extern void fn_1_8E728(void *, u8);
 
 void fn_17_424C(void) {
-    Obj_17_bss_D8_Slot *obj;
+    Rob *obj;
     fn_17_424C_Entry *entry;
     u32 mask;
     u32 level;
     s16 i;
     u32 seed;
 
-    if (lbl_17_bss_D8[0]->unk_88 != 35 && lbl_17_bss_D8[0]->unk_88 != 8) {
+    if (lbl_17_bss_D8[0]->character != 35 && lbl_17_bss_D8[0]->character != 8) {
         return;
     }
     if (!(lbl_17_bss_58 & 0x400000)) {
         return;
     }
-    obj = (lbl_17_bss_198 = fn_1_4630(__OSCurrHeap, 0x4E0, "interview.c", IV_LINE(2592, 2537)));
+    obj = (lbl_17_bss_198 = fn_1_4630(__OSCurrHeap, sizeof(Rob), "interview.c", IV_LINE(2592, 2537)));
     switch ((31 - PPC_CNTLZW(lbl_17_bss_10->entries[0].color)) & 3) {
     case 0:
         mask = 0x80000000;
@@ -94552,26 +94491,26 @@ void fn_17_424C(void) {
         level = 0;
         break;
     }
-    switch (lbl_17_bss_D8[0]->unk_88) {
+    switch (lbl_17_bss_D8[0]->character) {
     case 35:
         fn_1_8F198(obj, 4, 0x40000000, mask);
-        obj->unk_8C = 1;
-        fn_1_934CC(obj, &obj->unk_148, lbl_17_data_6309C);
+        obj->lod = 1;
+        fn_1_934CC(obj, &obj->slots[ROB_BODY], lbl_17_data_6309C);
         fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C("RobExec", (TaskCallback)RobExec, obj, 10);
+        fn_1_3F8C("RobExec", RobExec, obj, 10);
         fn_1_3F8C("sp_winners_set", (TaskCallback)sp_winners_set, obj, 11);
         break;
     case 8:
         fn_1_8F45C(obj, 8, 0x10000000, mask);
-        obj->unk_8C = 3;
-        fn_1_934CC(obj, &obj->unk_148, "WIN_WAIT");
+        obj->lod = 3;
+        fn_1_934CC(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
         fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C("RobExec", (TaskCallback)RobExec, obj, 10);
+        fn_1_3F8C("RobExec", RobExec, obj, 10);
         break;
     }
-    if (obj->unk_98 != level) {
+    if (obj->color != level) {
         fn_1_8E728(obj, level);
-        obj->unk_98 = level;
+        obj->color = level;
     }
     /* the seed is kept in a local and stored back once, as retail does. Retail rewrites v.z on every pass;
      * GC/1.3.2 moves that store out of the loop, GC/2.5 keeps it */
@@ -94594,7 +94533,7 @@ void fn_17_424C(void) {
 void fn_17_4540(void) {
     Obj_17_bss_60 *data = &lbl_17_bss_60;
 
-    if (lbl_17_bss_D8[0]->unk_88 != 7)
+    if (lbl_17_bss_D8[0]->character != 7)
         return;
     if (data->unk_C == 8)
         return;
@@ -94604,13 +94543,12 @@ void fn_17_4540(void) {
 extern void *fn_80071268(void *, char *);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern s32 ord_tbl_get_entry_index(void *);
-extern void RobDispClip(void *);
 
 void fn_17_456C(void) {
     Vec3 arg;
-    s32 mode = lbl_17_bss_D8[0]->unk_88;
+    s32 mode = lbl_17_bss_D8[0]->character;
     Obj_17_bss_60 *data = &lbl_17_bss_60;
-    Obj_17_bss_D8_Slot *obj;
+    Rob *obj;
 
     if (!((mode == 8 && data->unk_C == 15) || (mode == 7 && data->unk_C == 8) ||
           (mode == 35 && data->unk_C == 7))) {
@@ -94618,7 +94556,7 @@ void fn_17_456C(void) {
     }
     if (mode == 7) {
         s32 i;
-        u8 *model = fn_80071268(lbl_17_bss_D8[0]->unk_E4[lbl_17_bss_D8[0]->unk_8C], "OCT_CHILD");
+        u8 *model = fn_80071268(lbl_17_bss_D8[0]->models[lbl_17_bss_D8[0]->lod], "OCT_CHILD");
         if (model != NULL) {
             for (i = 0; i < 30; i++) {
                 s32 row = (s16)(i / 10);
@@ -94636,18 +94574,18 @@ void fn_17_456C(void) {
         obj = lbl_17_bss_198;
         if (mode == 8) {
             s16 i;
-            obj->unk_A0 = -0x8000;
+            obj->rot_y = -0x8000;
             for (i = 0; i < 144; i++) {
                 s32 row = (s16)(i / 18);
                 Vec3 pos = {0.0f, -1.8f, 0.0f};
                 pos.x = 7.2000003f - (0.8f * (i - row * 18));
                 pos.z = -21.0f - (0.8f * row);
-                obj->unk_A8 = pos;
+                obj->pos = pos;
                 RobDispClip(obj);
             }
             {
                 Vec3 end = {0.0f, -0.32f, -24.0f};
-                obj->unk_A8 = end;
+                obj->pos = end;
             }
             RobDispClip(obj);
         } else if (data->unk_0 > 250) {
@@ -94931,26 +94869,23 @@ void fn_17_4FE0(void) {
 /* the fn_17_4E54 message */
 
 /* The interview objects and .bss that fn_17_50F0 (the debug menu input) and fn_17_58E0 (its display) share */
-typedef Obj_17_bss_D8_Slot fn_17_50F0_IvEntry;
 /* interview.c file-scope objects, in retail order: MWCC addresses them off one section base. */
 extern void *camera_get_state_object(void);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
 extern void camera_enable_flags(void);
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_933D8(fn_17_50F0_IvEntry *, IvSlot *, u16);
 extern void ADXT_SetOutVol(void *, s32);
 extern void ADXT_Stop(void *);
-extern void fn_1_97204(void *, const char *);
 
-/* Steps slot->unk_0 by dir, wrapping at count (the entries of the slot's table), and passes a change on to fn_1_933D8.
+/* Steps slot->motion by dir, wrapping at count (the entries of the slot's table), and passes a change on to fn_1_933D8.
  * REVIEW NOTE: the order of the parameters is not known; fn_17_50F0 compiles the same for every order. The count is an
  * argument because retail reads it before it works out the address of an object's own slot. */
-static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, s32 dir, u16 count) {
-    s32 next = slot->unk_0 + dir;
+static inline void fn_17_50F0_cycle_slot(Rob *obj, RobSlot *slot, s32 dir, u16 count) {
+    s32 next = slot->motion + dir;
 
     next = (next + count) % count;
-    if (slot->unk_0 != next) {
+    if (slot->motion != next) {
         fn_1_933D8(obj, slot, next);
     }
 }
@@ -94958,8 +94893,8 @@ static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, 
 void fn_17_50F0(void) {
     char buf[0x80];
     CamParams *cam;
-    fn_17_50F0_IvEntry *obj;
-    IvSlot *slot;
+    Rob *obj;
+    RobSlot *slot;
     char *name;
     s16 kind;
     s32 dir;
@@ -94978,8 +94913,8 @@ void fn_17_50F0(void) {
     lbl_17_bss_134 = (lbl_17_bss_134 + step + 12) % 12;
     lbl_17_bss_130 = 0;
     obj = lbl_17_bss_D8[0];
-    name = lbl_1_data_20D1C[fn_1_12C930(obj->unk_88)];
-    kind = fn_1_12C710(obj->unk_88);
+    name = lbl_1_data_20D1C[fn_1_12C930(obj->character)];
+    kind = fn_1_12C710(obj->character);
     if (!((lbl_1_bss_D58.held.buttons >> 11) & 1)) {
         if (lbl_1_bss_D58.repeat.buttons & 1) {
             dir = -1;
@@ -95012,25 +94947,25 @@ void fn_17_50F0(void) {
             lbl_17_bss_140 = (lbl_17_bss_140 + dir + 16) % 16;
             break;
         case 4:
-            slot = &obj->unk_148;
+            slot = &obj->slots[ROB_BODY];
             switch (fn_1_12CB04(kind)) {
             case 2:
-                fn_17_50F0_cycle_slot(obj, slot, dir, slot->unk_C->count);
+                fn_17_50F0_cycle_slot(obj, slot, dir, slot->motions->names.count);
                 obj = lbl_17_bss_D8[2];
-                slot = &obj->unk_148;
-                fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
+                slot = &obj->slots[ROB_BODY];
+                fn_17_50F0_cycle_slot(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
                 obj = lbl_17_bss_D8[3];
-                slot = &obj->unk_148;
-                fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
+                slot = &obj->slots[ROB_BODY];
+                fn_17_50F0_cycle_slot(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
                 break;
             case 1:
-                fn_17_50F0_cycle_slot(obj, slot, dir, slot->unk_C->count);
+                fn_17_50F0_cycle_slot(obj, slot, dir, slot->motions->names.count);
                 obj = lbl_17_bss_D8[2];
-                slot = &obj->unk_148;
-                fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
+                slot = &obj->slots[ROB_BODY];
+                fn_17_50F0_cycle_slot(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
                 break;
             case 0:
-                fn_17_50F0_cycle_slot(obj, slot, dir, slot->unk_C->count);
+                fn_17_50F0_cycle_slot(obj, slot, dir, slot->motions->names.count);
                 break;
             }
             break;
@@ -95062,8 +94997,8 @@ void fn_17_50F0(void) {
             break;
         case 8:
             obj = lbl_17_bss_D8[1];
-            slot = &obj->unk_148;
-            fn_17_50F0_cycle_slot(obj, slot, dir, obj->unk_148.unk_C->count);
+            slot = &obj->slots[ROB_BODY];
+            fn_17_50F0_cycle_slot(obj, slot, dir, obj->slots[ROB_BODY].motions->names.count);
             break;
         case 9:
             lbl_17_bss_60.unk_C = (lbl_17_bss_60.unk_C + dir + 16) % 16;
@@ -95110,25 +95045,25 @@ void fn_17_50F0(void) {
             break;
         case 5:
             lbl_17_bss_144 = lbl_17_bss_148;
-            slot = &obj->unk_148;
+            slot = &obj->slots[ROB_BODY];
             switch (fn_1_12CB04(kind)) {
             case 2:
-                fn_1_933D8(obj, slot, slot->unk_0);
+                fn_1_933D8(obj, slot, slot->motion);
                 obj = lbl_17_bss_D8[2];
-                slot = &obj->unk_148;
-                fn_1_933D8(obj, slot, slot->unk_0);
+                slot = &obj->slots[ROB_BODY];
+                fn_1_933D8(obj, slot, slot->motion);
                 obj = lbl_17_bss_D8[3];
-                slot = &obj->unk_148;
-                fn_1_933D8(obj, slot, slot->unk_0);
+                slot = &obj->slots[ROB_BODY];
+                fn_1_933D8(obj, slot, slot->motion);
                 break;
             case 1:
-                fn_1_933D8(obj, slot, slot->unk_0);
+                fn_1_933D8(obj, slot, slot->motion);
                 obj = lbl_17_bss_D8[2];
-                slot = &obj->unk_148;
-                fn_1_933D8(obj, slot, slot->unk_0);
+                slot = &obj->slots[ROB_BODY];
+                fn_1_933D8(obj, slot, slot->motion);
                 break;
             case 0:
-                fn_1_933D8(obj, slot, slot->unk_0);
+                fn_1_933D8(obj, slot, slot->motion);
                 break;
             }
             break;
@@ -95157,13 +95092,13 @@ GXColor c[3];
 
 extern int camera_get_state_flag(void);
 extern void fn_1_49514(GXColor);
-extern char *game_b_strtable_get(IvTextList *, fn_17_58E0_u32);
+extern char *game_b_strtable_get(StringTable *, fn_17_58E0_u32);
 
 static inline GXColor fn_17_58E0_array_read(GXColor *array, fn_17_58E0_s32 index) { return array[index]; }
 void fn_17_58E0(void) {
 
 GXColor yellow;
-fn_17_50F0_IvEntry *entry;
+Rob *entry;
 fn_17_58E0_s32 i;
 CamParams *cam;
 const char *name;
@@ -95184,7 +95119,7 @@ white = fn_17_58E0_array_read(cols.c, 1);
 entry = lbl_17_bss_D8[0];
 for (i = 0; i < 12; i++) {
 if (i < 8) {
-name = lbl_1_data_20D1C[fn_1_12C930((fn_17_58E0_s16)entry->unk_88)];
+name = lbl_1_data_20D1C[fn_1_12C930((fn_17_58E0_s16)entry->character)];
 } else {
 name = "interviewer";
 }
@@ -95194,7 +95129,7 @@ fn_1_49514(fn_17_58E0_array_read(cols.c, 0));
 fn_1_49514(yellow);
 }
 if (i == 0) {
-fn_1_7F49C(fn_1_12C710(entry->unk_88), 5, label);
+fn_1_7F49C(fn_1_12C710(entry->character), 5, label);
 fn_1_4AE0C("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
 } else if (i == 1) {
 fn_1_4AE0C("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
@@ -95215,9 +95150,9 @@ sprintf(buf, "a_%s[%d]", name, lbl_17_bss_140);
 fn_1_4AE0C("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", lbl_17_bss_140 + 1, buf);
 break;
 case 4:
-fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->unk_148.unk_0, game_b_strtable_get(entry->unk_148.unk_C, entry->unk_148.unk_0));
+fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, game_b_strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
 fn_1_49514(white);
-fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->unk_148.unk_8->unk_4C, entry->unk_148.unk_8->unk_50);
+fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length);
 break;
 case 5:
 fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", lbl_17_bss_144, lbl_17_bss_148);
@@ -95230,9 +95165,9 @@ fn_1_4AE0C("Voice Volume:[%4d]\n", lbl_17_bss_D6);
 break;
 case 8:
 entry = lbl_17_bss_D8[1];
-fn_1_4AE0C("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->unk_148.unk_0, game_b_strtable_get(entry->unk_148.unk_C, entry->unk_148.unk_0));
+fn_1_4AE0C("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, game_b_strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
 fn_1_49514(white);
-fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->unk_148.unk_8->unk_4C, entry->unk_148.unk_8->unk_50);
+fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length);
 break;
 case 9:
 fn_1_4AE0C("INT MAN [%2d]:%3d\n", lbl_17_bss_60.unk_C + 1, lbl_17_bss_60.unk_0);
@@ -95329,14 +95264,14 @@ void fn_17_5C24(void) {
         fn_17_7020(obj);
     }
     if ((lbl_17_bss_58 & 0x800000) && obj->unk_0 == desc->unk_84 + 0x122) {
-        fn_1_935E4(lbl_17_bss_D8[1], &lbl_17_bss_D8[1]->unk_148, "INT_ADD", 30.0f);
+        fn_1_935E4(lbl_17_bss_D8[1], &lbl_17_bss_D8[1]->slots[ROB_BODY], "INT_ADD", 30.0f);
         lbl_17_bss_3 = 1;
     }
     if (lbl_17_bss_1 == 1) {
         fn_17_69EC(lbl_17_data_6309C, desc->unk_80);
     }
     if (lbl_17_bss_2) {
-        switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+        switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
         case 2:
             fn_17_67C4("INT_MIKE_HI");
             break;
@@ -95355,7 +95290,7 @@ void fn_17_5C24(void) {
         }
     }
     if (lbl_17_bss_3) {
-        switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+        switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
         case 3:
         case 4:
             fn_17_67C4("INT_WAIT_KOW");
@@ -95395,7 +95330,7 @@ void fn_17_602C(void) {
 }
 
 void fn_17_6078(void) {
-    switch (lbl_17_bss_D8[0]->unk_88) {
+    switch (lbl_17_bss_D8[0]->character) {
     case 0x1c:
         fn_17_65F4();
         break;
@@ -95410,10 +95345,10 @@ void fn_17_60B4(void) {
     if (lbl_17_bss_60.unk_C == 9 &&
         lbl_17_bss_60.unk_0 >= data->unk_84 &&
         lbl_17_bss_60.unk_0 < data->unk_98) {
-        lbl_17_bss_D8[0]->unk_18 |= 0x08000000;
+        lbl_17_bss_D8[0]->flags |= 0x08000000;
         fn_17_613C();
     } else {
-        lbl_17_bss_D8[0]->unk_18 &= ~0x08000000;
+        lbl_17_bss_D8[0]->flags &= ~0x08000000;
     }
 }
 
@@ -95440,16 +95375,16 @@ extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
 extern void *fn_80077A20(InterviewModel *, void **);
 void fn_17_613C(void) {
-    Obj_17_bss_D8_Slot *work;
+    Rob *work;
     void *base;
     s16 i;
     InterviewModel *model;
     InterviewPart *first;
-    fn_17_613C_InterviewEntry *entry;
+    CharacterPart *entry;
     u32 j;
     u32 k;
 
-    switch (lbl_17_bss_D8[0]->unk_88) {
+    switch (lbl_17_bss_D8[0]->character) {
     case 30:
     case 31:
         return;
@@ -95483,11 +95418,11 @@ void fn_17_613C(void) {
     }
 
     work = lbl_17_bss_D8[0];
-    base = work->unk_E4[work->unk_8C];
-    for (i = 0; i < work->unk_D0[work->unk_8C]; i++) {
-        entry = &work->unk_BC[work->unk_8C][i];
-        model = fn_80071268(base, entry->name);
-        if (strcmp(entry->name, "_BOARD") == 0) {
+    base = work->models[work->lod];
+    for (i = 0; i < work->part_count[work->lod]; i++) {
+        entry = &work->parts[work->lod][i];
+        model = fn_80071268(base, entry->model_name);
+        if (strcmp(entry->model_name, "_BOARD") == 0) {
         f32 rate = lbl_8006D21C(0x71C);
         Vec3 pos;
         Vec3 ofs = {0.0f, 0.0f, -0.01f};
@@ -95520,9 +95455,9 @@ void fn_17_613C(void) {
                 }
                 k = first[j].unk_10 >> 8;
                 if (j == 1) {
-                    work->unk_4BC[k & 3] += rand15() % 2 + 18;
+                    work->texture_scroll[k & 3] += rand15() % 2 + 18;
                 } else {
-                    work->unk_4BC[k & 3] += rand15() % 2 + 30;
+                    work->texture_scroll[k & 3] += rand15() % 2 + 30;
                 }
                 fn_1_5616C(k & 3, 0.0f, 0.5f);
             }
@@ -95551,49 +95486,49 @@ void fn_17_65F4(void) {
             v.z = -21.13f;
             v.y = -1.8f;
             v.x = -4.0f;
-            lbl_17_bss_D8[0]->unk_A8 = v;
-            lbl_17_bss_D8[0]->unk_A0 = 0x3000;
+            lbl_17_bss_D8[0]->pos = v;
+            lbl_17_bss_D8[0]->rot_y = 0x3000;
         }
     } else {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 0.0f;
         lbl_17_bss_2C = 1.0f;
-        lbl_17_bss_D8[0]->unk_A8 = v;
-        lbl_17_bss_D8[0]->unk_A0 = 0;
+        lbl_17_bss_D8[0]->pos = v;
+        lbl_17_bss_D8[0]->rot_y = 0;
     }
 }
 
 
 void fn_17_66C0(Obj_17_bss_60 *interview) {
-    Obj_17_bss_D8_Slot *object = lbl_17_bss_D8[1];
+    Rob *object = lbl_17_bss_D8[1];
 
-    switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+    switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
     case 2:
-        fn_1_935E4(object, &object->unk_148, "INT_WAIT_MIKE_HI", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_HI", 30.0f);
         break;
     case 1:
-        fn_1_935E4(object, &object->unk_148, "INT_WAIT_MIKE", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE", 30.0f);
         break;
     case 0:
-        fn_1_935E4(object, &object->unk_148, "INT_WAIT_MIKE_LOW", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_LOW", 30.0f);
         break;
     case 3:
-        fn_1_935E4(object, &object->unk_148, "INT_WAIT_MIKE_KOW_HI", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_KOW_HI", 30.0f);
         break;
     case 4:
-        fn_1_935E4(object, &object->unk_148, "INT_WAIT_MIKE_KOW", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_WAIT_MIKE_KOW", 30.0f);
         break;
     }
     lbl_17_bss_2 = 1;
 }
 
 void fn_17_67C4(void *arg) {
-    IvVec *data;
+    Skeleton *skeleton;
 
-    data = lbl_17_bss_D8[1]->unk_148.unk_8;
-    if (data->unk_4C == data->unk_50) {
-        fn_1_935E4(lbl_17_bss_D8[1], &lbl_17_bss_D8[1]->unk_148, arg, 30.0f);
+    skeleton = lbl_17_bss_D8[1]->slots[ROB_BODY].skeleton;
+    if (skeleton->motion.frame == skeleton->motion.length) {
+        fn_1_935E4(lbl_17_bss_D8[1], &lbl_17_bss_D8[1]->slots[ROB_BODY], arg, 30.0f);
         if (lbl_17_bss_2 != 0)
             lbl_17_bss_2 = 0;
         if (lbl_17_bss_3 != 0)
@@ -95605,51 +95540,51 @@ extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
 
 void fn_17_6848(u8 *arg0, u8 arg1, f32 arg2) {
-    Obj_17_bss_D8_Slot *object = lbl_17_bss_D8[0];
+    Rob *object = lbl_17_bss_D8[0];
     s16 state;
 
-    state = fn_1_12C710(object->unk_88);
+    state = fn_1_12C710(object->character);
     lbl_17_bss_1 = arg1;
 
     switch (fn_1_12CB04(state)) {
     case 2:
-        fn_1_935E4(object, &object->unk_148, (const char *)arg0, arg2);
-        fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->unk_148, (const char *)arg0, arg2);
-        fn_1_935E4(lbl_17_bss_D8[3], &lbl_17_bss_D8[3]->unk_148, (const char *)arg0, arg2);
-        object->unk_A8.x = 0.0f;
-        object->unk_A8.y = 0.0f;
-        object->unk_A8.z = 0.0f;
+        fn_1_935E4(object, &object->slots[ROB_BODY], (const char *)arg0, arg2);
+        fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->slots[ROB_BODY], (const char *)arg0, arg2);
+        fn_1_935E4(lbl_17_bss_D8[3], &lbl_17_bss_D8[3]->slots[ROB_BODY], (const char *)arg0, arg2);
+        object->pos.x = 0.0f;
+        object->pos.y = 0.0f;
+        object->pos.z = 0.0f;
         {
-            Obj_17_bss_D8_Slot *o8 = lbl_17_bss_D8[2];
-            o8->unk_A8.x = 0.0f;
-            o8->unk_A8.y = 0.0f;
-            o8->unk_A8.z = 0.0f;
+            Rob *o8 = lbl_17_bss_D8[2];
+            o8->pos.x = 0.0f;
+            o8->pos.y = 0.0f;
+            o8->pos.z = 0.0f;
         }
         {
-            Obj_17_bss_D8_Slot *oC = lbl_17_bss_D8[3];
-            oC->unk_A8.x = 0.0f;
-            oC->unk_A8.y = 0.0f;
-            oC->unk_A8.z = 0.0f;
+            Rob *oC = lbl_17_bss_D8[3];
+            oC->pos.x = 0.0f;
+            oC->pos.y = 0.0f;
+            oC->pos.z = 0.0f;
         }
         break;
     case 1:
-        fn_1_935E4(object, &object->unk_148, (const char *)arg0, arg2);
-        fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->unk_148, (const char *)arg0, arg2);
-        object->unk_A8.x = 0.0f;
-        object->unk_A8.y = 0.0f;
-        object->unk_A8.z = 0.0f;
+        fn_1_935E4(object, &object->slots[ROB_BODY], (const char *)arg0, arg2);
+        fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->slots[ROB_BODY], (const char *)arg0, arg2);
+        object->pos.x = 0.0f;
+        object->pos.y = 0.0f;
+        object->pos.z = 0.0f;
         {
-            Obj_17_bss_D8_Slot *o8b = lbl_17_bss_D8[2];
-            o8b->unk_A8.x = 0.0f;
-            o8b->unk_A8.y = 0.0f;
-            o8b->unk_A8.z = 0.0f;
+            Rob *o8b = lbl_17_bss_D8[2];
+            o8b->pos.x = 0.0f;
+            o8b->pos.y = 0.0f;
+            o8b->pos.z = 0.0f;
         }
         break;
     case 0:
-        fn_1_935E4(object, &object->unk_148, (const char *)arg0, arg2);
-        object->unk_A8.x = 0.0f;
-        object->unk_A8.y = 0.0f;
-        object->unk_A8.z = 0.0f;
+        fn_1_935E4(object, &object->slots[ROB_BODY], (const char *)arg0, arg2);
+        object->pos.x = 0.0f;
+        object->pos.y = 0.0f;
+        object->pos.z = 0.0f;
         break;
     default:
         break;
@@ -95661,21 +95596,21 @@ extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
 
 void fn_17_69EC(void *arg0, f32 farg0) {
-    Obj_17_bss_D8_Slot *object = lbl_17_bss_D8[0];
+    Rob *object = lbl_17_bss_D8[0];
 
-    if (object->unk_148.unk_8->unk_4C == object->unk_148.unk_8->unk_50) {
-        switch (fn_1_12CB04(fn_1_12C710(object->unk_88))) {
+    if (object->slots[ROB_BODY].skeleton->motion.frame == object->slots[ROB_BODY].skeleton->motion.length) {
+        switch (fn_1_12CB04(fn_1_12C710(object->character))) {
         case 2:
-            fn_1_935E4(object, &object->unk_148, arg0, 30.0f);
-            fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->unk_148, arg0, farg0);
-            fn_1_935E4(lbl_17_bss_D8[3], &lbl_17_bss_D8[3]->unk_148, arg0, farg0);
+            fn_1_935E4(object, &object->slots[ROB_BODY], arg0, 30.0f);
+            fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->slots[ROB_BODY], arg0, farg0);
+            fn_1_935E4(lbl_17_bss_D8[3], &lbl_17_bss_D8[3]->slots[ROB_BODY], arg0, farg0);
             break;
         case 1:
-            fn_1_935E4(object, &object->unk_148, arg0, 30.0f);
-            fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->unk_148, arg0, farg0);
+            fn_1_935E4(object, &object->slots[ROB_BODY], arg0, 30.0f);
+            fn_1_935E4(lbl_17_bss_D8[2], &lbl_17_bss_D8[2]->slots[ROB_BODY], arg0, farg0);
             break;
         case 0:
-            fn_1_935E4(object, &object->unk_148, arg0, farg0);
+            fn_1_935E4(object, &object->slots[ROB_BODY], arg0, farg0);
             break;
         }
         lbl_17_bss_1 = 0;
@@ -95684,23 +95619,23 @@ void fn_17_69EC(void *arg0, f32 farg0) {
 
 
 void fn_17_6B2C(Obj_17_bss_60 *interview) {
-    Obj_17_bss_D8_Slot *object = lbl_17_bss_D8[1];
+    Rob *object = lbl_17_bss_D8[1];
 
-    switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
+    switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->character]) {
     case 2:
-        fn_1_935E4(object, &object->unk_148, "INT_MIKE_HI_WAIT", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_MIKE_HI_WAIT", 30.0f);
         break;
     case 1:
-        fn_1_935E4(object, &object->unk_148, "INT_MIKE_WAIT", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_MIKE_WAIT", 30.0f);
         break;
     case 0:
-        fn_1_935E4(object, &object->unk_148, "INT_MIKE_LOW_WAIT", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_MIKE_LOW_WAIT", 30.0f);
         break;
     case 3:
-        fn_1_935E4(object, &object->unk_148, "INT_MIKE_KOW_HI_WAIT", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_MIKE_KOW_HI_WAIT", 30.0f);
         break;
     case 4:
-        fn_1_935E4(object, &object->unk_148, "INT_MIKE_KOW_WAIT", 30.0f);
+        fn_1_935E4(object, &object->slots[ROB_BODY], "INT_MIKE_KOW_WAIT", 30.0f);
         break;
     }
     lbl_17_bss_3 = 1;
@@ -95711,18 +95646,17 @@ void fn_17_6B2C(Obj_17_bss_60 *interview) {
 
 
 extern s16 fn_1_12C930(s16);
-extern void fn_1_97204(void *, const char *);
 extern void ADXT_SetOutVol(void *, s32);
 
 
 void fn_17_6C30(Obj_17_bss_60 *entry) {
     char buf[128];
     
-    const char *name = lbl_1_data_20D1C[fn_1_12C930(lbl_17_bss_D8[0]->unk_88)];
+    const char *name = lbl_1_data_20D1C[fn_1_12C930(lbl_17_bss_D8[0]->character)];
     s16 index = entry->unk_C;
 
     if (index < 10) {
-        s32 kind = lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88];
+        s32 kind = lbl_17_data_62C34[lbl_17_bss_D8[0]->character];
         if (kind == 4 || kind == 3) {
             sprintf(buf, "int_com2_%d", index + 1);
         } else {
@@ -95743,15 +95677,14 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_97204(void *, const char *);
 extern void ADXT_SetOutVol(void *, s32);
 void fn_17_6D60(Obj_17_bss_60 *interview) {
     char name[0x80];
-    Obj_17_bss_D8_Slot *car = lbl_17_bss_D8[0];
-    s16 pilot = fn_1_12C710(car->unk_88);
-    const char *prefix = lbl_1_data_20D1C[fn_1_12C930(car->unk_88)];
-    Obj_17_bss_D8_Slot *model = lbl_17_bss_D8[0];
-    Obj_17_bss_D8_Slot *partner;
+    Rob *car = lbl_17_bss_D8[0];
+    s16 pilot = fn_1_12C710(car->character);
+    const char *prefix = lbl_1_data_20D1C[fn_1_12C930(car->character)];
+    Rob *model = lbl_17_bss_D8[0];
+    Rob *partner;
 
     sprintf(name, "%s_%d", prefix, interview->unk_C + 1);
     switch (fn_1_12CB04(pilot)) {
@@ -95780,7 +95713,6 @@ void fn_17_6D60(Obj_17_bss_60 *interview) {
 }
 
 
-extern void fn_1_97204(void *, const char *);
 extern void ADXT_SetOutVol(void *, s32);
 
 void fn_17_6F30(Obj_17_bss_60 *object) {
@@ -95821,7 +95753,6 @@ void fn_17_6F30(Obj_17_bss_60 *object) {
     ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, -20);
 }
 
-extern void fn_1_97204(void *, const char *);
 
 void fn_17_7020(Obj_17_bss_60 *object) {
     InterviewScript *text;
@@ -95967,12 +95898,12 @@ uintptr_t fn_17_72C0(u32 arg0) {
 
 
 void fn_17_74C0(Obj_17_bss_60 *interview) {
-    Obj_17_bss_D8_Slot *state = lbl_17_bss_D8[0];
+    Rob *state = lbl_17_bss_D8[0];
     IvChild *child = &interview->unk_18;
 
     interview->unk_18.unk_40 = 0;
     child->unk_42 = interview->unk_C;
-    child->unk_44 = state->unk_88;
+    child->unk_44 = state->character;
     fn_17_7728(child);
 }
 
@@ -96161,11 +96092,11 @@ void fn_17_7A74(IvChild *state) {
     camera->unk_20 = state->unk_20;
     camera->unk_1C = state->unk_0;
     if ((lbl_17_bss_58 & 1) && lbl_17_bss_5C < 5 && state->unk_40 >= 2) {
-        Obj_17_bss_D8_Slot *p = lbl_17_bss_D8[1];
+        Rob *p = lbl_17_bss_D8[1];
 
-        camera->eye.x = p->unk_A8.x;
-        camera->eye.z = p->unk_A8.z - 1.0f;
-        camera->target.x = p->unk_A8.x;
+        camera->eye.x = p->pos.x;
+        camera->eye.z = p->pos.z - 1.0f;
+        camera->target.x = p->pos.x;
     }
 }
 
@@ -96613,21 +96544,21 @@ void fn_17_8F84(void) {
 #if VERSION == VERSION_PAL
     if (lbl_17_bss_54 == 5) {
         sprintf(text, "%s: %s %s       %s:  %s   %s   %s         ",
-                lbl_17_data_P5F058[lbl_17_bss_54], lbl_1_data_21078[lbl_17_bss_D8[0]->unk_88],
+                lbl_17_data_P5F058[lbl_17_bss_54], lbl_1_data_21078[lbl_17_bss_D8[0]->character],
                 lbl_17_data_5EF88[lbl_17_bss_54], lbl_17_data_P5F0D0[lbl_17_bss_54],
                 ((char *(*)[6])lbl_17_data_5F2D8)[lbl_17_bss_54][lbl_17_bss_310],
                 ((char *(*)[5])lbl_17_data_5F664)[lbl_17_bss_54][lbl_17_bss_311],
                 ((char *(*)[5])lbl_17_data_5F99C)[lbl_17_bss_54][lbl_17_bss_312]);
     } else if (lbl_17_bss_54 == 3) {
         sprintf(text, "%s: \xa1%s %s       %s:  %s   %s   %s         ",
-                lbl_17_data_P5F058[lbl_17_bss_54], lbl_1_data_212A8[lbl_17_bss_D8[0]->unk_88],
+                lbl_17_data_P5F058[lbl_17_bss_54], lbl_1_data_212A8[lbl_17_bss_D8[0]->character],
                 lbl_17_data_5EF88[lbl_17_bss_54], lbl_17_data_P5F0D0[lbl_17_bss_54],
                 ((char *(*)[6])lbl_17_data_5F2D8)[lbl_17_bss_54][lbl_17_bss_310],
                 ((char *(*)[5])lbl_17_data_5F664)[lbl_17_bss_54][lbl_17_bss_311],
                 ((char *(*)[5])lbl_17_data_5F99C)[lbl_17_bss_54][lbl_17_bss_312]);
     } else {
         sprintf(text, "%s: %s %s       %s:  %s   %s   %s         ",
-                lbl_17_data_P5F058[lbl_17_bss_54], lbl_1_data_212A8[lbl_17_bss_D8[0]->unk_88],
+                lbl_17_data_P5F058[lbl_17_bss_54], lbl_1_data_212A8[lbl_17_bss_D8[0]->character],
                 lbl_17_data_5EF88[lbl_17_bss_54], lbl_17_data_P5F0D0[lbl_17_bss_54],
                 ((char *(*)[6])lbl_17_data_5F2D8)[lbl_17_bss_54][lbl_17_bss_310],
                 ((char *(*)[5])lbl_17_data_5F664)[lbl_17_bss_54][lbl_17_bss_311],
@@ -96635,18 +96566,18 @@ void fn_17_8F84(void) {
     }
 #elif VERSION == VERSION_JPN
     sprintf(text, "TOPICS: %s \202\252 F-ZERO GRAND PRIX \221\215\215\207\227D\217\237\201B       Headline News:  %s   %s   %s  ",
-            lbl_1_data_21078[lbl_17_bss_D8[0]->unk_88], lbl_17_data_5F2D8[lbl_17_bss_310],
+            lbl_1_data_21078[lbl_17_bss_D8[0]->character], lbl_17_data_5F2D8[lbl_17_bss_310],
             lbl_17_data_5F664[lbl_17_bss_311], lbl_17_data_5F99C[lbl_17_bss_312]);
 #else
     if (lbl_17_bss_54 == 5) {
         sprintf(text, "TOPICS: %s %s       Headline News:  %s   %s   %s         ",
-                lbl_1_data_21078[lbl_17_bss_D8[0]->unk_88], lbl_17_data_5EF88[lbl_17_bss_54],
+                lbl_1_data_21078[lbl_17_bss_D8[0]->character], lbl_17_data_5EF88[lbl_17_bss_54],
                 ((char *(*)[6])lbl_17_data_5F2D8)[lbl_17_bss_54][lbl_17_bss_310],
                 ((char *(*)[5])lbl_17_data_5F664)[lbl_17_bss_54][lbl_17_bss_311],
                 ((char *(*)[5])lbl_17_data_5F99C)[lbl_17_bss_54][lbl_17_bss_312]);
     } else {
         sprintf(text, "TOPICS: %s %s       Headline News:  %s   %s   %s         ",
-                lbl_1_data_212A8[lbl_17_bss_D8[0]->unk_88], lbl_17_data_5EF88[lbl_17_bss_54],
+                lbl_1_data_212A8[lbl_17_bss_D8[0]->character], lbl_17_data_5EF88[lbl_17_bss_54],
                 ((char *(*)[6])lbl_17_data_5F2D8)[lbl_17_bss_54][lbl_17_bss_310],
                 ((char *(*)[5])lbl_17_data_5F664)[lbl_17_bss_54][lbl_17_bss_311],
                 ((char *(*)[5])lbl_17_data_5F99C)[lbl_17_bss_54][lbl_17_bss_312]);

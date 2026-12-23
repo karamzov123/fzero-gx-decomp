@@ -65,6 +65,7 @@ typedef struct RobFlame {
 } RobFlame;
 
 struct ADXTHandle;
+void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion); /* see game/rob_motion.h */
 extern void ADXT_Stop(struct ADXTHandle *);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
@@ -276,30 +277,17 @@ void fn_1_8E1E8(void);
 void fn_1_8E244(void *arg0);
 void fn_1_8E450(uintptr_t value);
 void fn_1_8E480(void);
-void fn_1_8E4A4(s32 id, u32 flags, u32 color_mask);
-void fn_1_8E728(Rob *rob, u8 idx);
 void fn_1_8E7D0(Rob *rob, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F198(Rob *rob, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F45C(Rob *rob, s32 idx, u32 mask, u32 mask2);
-void fn_1_8F494(Rob *rob);
 void fn_1_8F5A4(Rob *rob);
-void RobExec(void *context);
 void fn_1_8FE74(Rob *rob, RobSlot *slot, s32 arg2);
 u32 fn_1_900B4(void);
 void fn_1_900C4(void);
 void fn_1_9012C(Rob *rob);
 void fn_1_913FC(Rob *rob);
 void fn_1_924CC(void);
-void fn_1_9250C(void *arg0);
-void RobDispClip(void *arg0);
 void fn_1_92554(Rob *rob, s32 arg1);
-void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion);
-void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name);
-void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend);
 void fn_1_93734(Rob *rob, const char *name);
 void fn_1_943F8(Rob *rob, const char *name, f32 blend);
-char *fn_1_950E8(RobSlot *slot);
-s32 fn_1_95120(RobSlot *slot);
 void fn_1_95158(Rob *rob);
 void fn_1_95210(RobMotionQueue *queue);
 void fn_1_95238(Rob *rob, RobMotionQueue *queue);
@@ -326,11 +314,8 @@ u16 fn_1_96BC0(void *arg, const char *name);
 void fn_1_96C40(void *arg0);
 void fn_1_96F20(Rob *rob);
 s32 fn_1_97174(MotaList *list, s32 track_index, const char *name);
-void fn_1_97204(Rob *rob, const char *name);
-void fn_1_9724C(Rob *rob);
 void fn_1_97288(Rob *rob);
 void fn_1_977BC(Rob *rob, Skeleton *skeleton);
-s16 fn_1_97F1C(Rob *rob, s16 index);
 u8 fn_1_97F80(Rob *rob, const char *name);
 s16 fn_1_98104(Rob *rob);
 s32 fn_1_9818C(u32 arg0);
@@ -1516,7 +1501,7 @@ void fn_1_8E7D0(Rob *rob, s32 idx, u32 mask, u32 mask2) {
     rob->blink_wait = 0;
     rob->texture_scroll[0] = 0;
     rob->texture_scroll[1] = 0;
-    rob->unk_4C4 = 0;
+    rob->winner = 0;
     if (handle != -1) {
         fn_1_12A2B8(0);
     }
@@ -2606,7 +2591,7 @@ void fn_1_924CC(void) {
 /* fzgx:end fn_1_924CC */
 
 /* fzgx:begin fn_1_9250C */
-void fn_1_9250C(void *arg0) {
+void fn_1_9250C(Rob *arg0) {
     fn_1_92554(arg0, 0);
 }
 /* fzgx:end fn_1_9250C */
@@ -2983,7 +2968,7 @@ void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion) {
         fn_1_93734(rob, game_b_strtable_get(&slot->motions->names, motion));
     }
     fn_1_4270C(slot->skeleton, 0, motion);
-    slot->motion = (u16)motion;
+    slot->motion = motion;
 }
 /* fzgx:end fn_1_933D8 */
 

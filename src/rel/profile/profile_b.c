@@ -67,8 +67,6 @@ extern void fn_1_134AD4(void);
 extern void fn_1_138120(void *);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_870BC(void *, u32, void *, u32, u32, f32);
-extern u32 fn_1_8E728(void *, u32);
-extern void fn_1_9250C(void *);
 extern void CalcSingleLight(void *);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern u32 mathutil_mtxA_rotate_y(u32);
@@ -1238,29 +1236,11 @@ s32 profile_render_turntable_machine(u32 arg0) {
     return 0;
 }
 
-typedef struct Fn16607CElem {
-    u8 pad_000[0x55C];
-    u8 model_55C[0xA8];
-    f32 pos_604[3];
-    u8 pad_610[0x434];
-} Fn16607CElem;
-
-typedef struct Fn16607CObj {
-    u8 pad_000[0x0C];
-    s16 id_0C;
-    u8 pad_0E[0x26];
-    u8 vec_34[0x0C];
-    u8 vec_40[0x34];
-    u8 model_74[0xA8];
-    f32 pos_11C[3];
-} Fn16607CObj;
-
 s32 profile_render_pilot_model(u32 arg0) {
-    Fn16607CObj *obj = (Fn16607CObj *)arg0;
-    u32 elem;
+    struct ProfileState *obj = (struct ProfileState *)arg0;
     s16 i;
 
-    fn_8006F038(obj->vec_34, obj->vec_40, 0);
+    fn_8006F038(&obj->unk_34, &obj->unk_40, 0);
     lbl_8006DCDC();
     CalcSingleLight(&lbl_1_data_1E5C0);
     {
@@ -1270,21 +1250,18 @@ s32 profile_render_pilot_model(u32 arg0) {
     lbl_8006DB74(lbl_801A6D00->unk_60);
     lbl_8006DFE8(lbl_801A6D00->unk_60);
     fn_80072558();
-    obj->pos_11C[0] = 0.0f;
-    obj->pos_11C[1] = 0.0f;
-    obj->pos_11C[2] = 0.0f;
-    fn_1_8E728(obj->model_74, lbl_1_bss_8B614.unk_30 & 0xFF);
-    fn_1_9250C(obj->model_74);
-    elem = arg0;
+    obj->pilot.rob.pos.x = 0.0f;
+    obj->pilot.rob.pos.y = 0.0f;
+    obj->pilot.rob.pos.z = 0.0f;
+    fn_1_8E728(&obj->pilot.rob, lbl_1_bss_8B614.unk_30);
+    fn_1_9250C(&obj->pilot.rob);
     i = 0;
-    while (i < fn_1_12CB04(obj->id_0C)) {
-        Fn16607CElem *e = (Fn16607CElem *)elem;
-        e->pos_604[0] = 0.0f;
-        e->pos_604[1] = 0.0f;
-        e->pos_604[2] = 0.0f;
-        fn_1_8E728(e->model_55C, lbl_1_bss_8B614.unk_30 & 0xFF);
-        fn_1_9250C(e->model_55C);
-        elem += 1256;
+    while (i < fn_1_12CB04(obj->unk_C)) {
+        obj->partners[i].rob.pos.x = 0.0f;
+        obj->partners[i].rob.pos.y = 0.0f;
+        obj->partners[i].rob.pos.z = 0.0f;
+        fn_1_8E728(&obj->partners[i].rob, lbl_1_bss_8B614.unk_30);
+        fn_1_9250C(&obj->partners[i].rob);
         i++;
     }
     return 0;

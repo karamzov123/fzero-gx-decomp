@@ -1178,7 +1178,7 @@ typedef struct {
     u16 field_18;
 } FnData;
 
-extern const char *fn_1_950E8(void *);
+extern char *fn_1_950E8(void *);
 extern void fn_1_A8EB0(int, int);
 extern void CalcSingleLight(void *);
 extern void fn_8006E978(void *, void *, void *);

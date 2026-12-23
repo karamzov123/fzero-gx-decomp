@@ -1,6 +1,7 @@
 #ifndef REL_SEL_SEL_H
 #define REL_SEL_SEL_H
 
+#include "game/rob.h"
 #include "types.h"
 #include "game/render_view.h"
 #include "game/machine_record.h"
@@ -136,10 +137,10 @@ extern u8 lbl_10_bss_4938E;
 extern u8 lbl_10_data_57C[0x20];
 
 // lbl_10_bss_51B7C: .bss size 0x1380, 4 refs from sel.c
-extern u8 lbl_10_bss_51B7C[0x1380];
+extern Rob lbl_10_bss_51B7C[4];
 
 // lbl_10_bss_52EFC: .bss size 0x2700, 4 refs from sel.c
-extern u8 lbl_10_bss_52EFC[0x2700];
+extern Rob lbl_10_bss_52EFC[4][2];
 
 // lbl_10_bss_5197C: .bss size 0x200, 4 refs from sel.c
 extern RenderView lbl_10_bss_5197C[4];

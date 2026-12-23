@@ -43,37 +43,7 @@ typedef struct LiveCamera {
 } LiveCamera;
 
 #include "game/race_result.h"
-
-typedef struct RobMotion {
-    u8 pad_0[0x8];
-    u8 *data;
-} RobMotion;
-
-/* the animation state of a robot (0x37C bytes) */
-typedef struct RobAnim {
-    u8 pad_0[0x8];
-    RobMotion *motion;
-    u8 pad_C[0x370];
-} RobAnim;
-
-/* a robot (staff roll machine) object, 0x4E0 bytes */
-typedef struct WinRob {
-    u8 pad_0[0x18];
-    u32 flags;
-    u8 pad_1C[0x6C];
-    s32 unk_88;
-    u32 unk_8C;
-    u8 pad_90[0x8];
-    u8 unk_98;
-    u8 pad_99[0xF];
-    Vec3 unk_A8;
-    u8 pad_B4[0x4];
-    f32 unk_B8;
-    u8 pad_BC[0x8C];
-    RobAnim anim;
-    u8 unk_4C4;
-    u8 pad_4C5[0x1B];
-} WinRob;
+#include "game/rob.h"
 
 typedef struct WinModel {
     u32 flags;
@@ -239,14 +209,6 @@ extern void fn_1_861B4(void);
 extern void *fn_1_86254(u32);
 extern RaceCar *fn_1_868C0(s8);
 extern s32 fn_1_8DB94(void);
-extern void fn_1_8E4A4(s32, u32, u32);
-extern void fn_1_8E728(WinRob *, u8);
-extern void fn_1_8F198(WinRob *, s32, u32, u32);
-extern void fn_1_8F45C(WinRob *, s32, u32, u32);
-extern void fn_1_8F494(void *);
-extern void RobExec(void *context);
-extern void RobDispClip(WinRob *);
-extern void fn_1_934CC(WinRob *, RobAnim *, const char *);
 extern void fn_1_981C4(void);
 extern void fn_1_982C4(void);
 extern void fn_1_98230(void);
@@ -340,15 +302,15 @@ void WinningCalc(void);
 void WinningDisp(void);
 void fn_15_236C(uintptr_t arg0, uintptr_t arg1);
 void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind);
-void fn_15_2620(WinRob *rob);
-void set_winner_rank(WinRob *rob);
+void fn_15_2620(Rob *rob);
+void set_winner_rank(Rob *rob);
 void fn_15_2AE4(void);
 void fn_15_2CEC(void);
 void fn_15_2CF0(void);
 void fn_15_2D74(void);
 void fn_15_2E8C(void);
 void fn_15_30E8(void);
-void set_other_rob_pos(WinRob *rob);
+void set_other_rob_pos(Rob *rob);
 void fn_15_3368(s32 racer);
 void fn_15_38FC(void);
 void fn_15_398C(void);
@@ -421,11 +383,11 @@ Vec3 lbl_15_bss_88;
 s16 lbl_15_bss_94;
 s16 lbl_15_bss_96;
 s16 lbl_15_bss_98;
-WinRob *lbl_15_bss_9C[12];
+Rob *lbl_15_bss_9C[12];
 s16 lbl_15_bss_CC;
 s16 lbl_15_bss_CE;
 u8 lbl_15_bss_D0;
-WinRob *lbl_15_bss_D4[30];
+Rob *lbl_15_bss_D4[30];
 s16 lbl_15_bss_14C;
 u32 *lbl_15_bss_150;
 s16 lbl_15_bss_154;
@@ -1388,7 +1350,7 @@ void fn_15_236C(uintptr_t arg0, uintptr_t arg1) {
 /* fzgx:begin fn_15_2458 */
 void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
     u32 color;
-    WinRob *rob;
+    Rob *rob;
     s32 bit;
 
     bit = 31 - PPC_CNTLZW(lbl_15_bss_2C->entries[index].color);
@@ -1409,7 +1371,7 @@ void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
         color = 0x80000000;
         break;
     }
-    lbl_15_bss_9C[slot] = fn_1_4630(__OSCurrHeap, sizeof(WinRob), "winning.c", 0x719);
+    lbl_15_bss_9C[slot] = fn_1_4630(__OSCurrHeap, sizeof(Rob), "winning.c", 0x719);
     rob = lbl_15_bss_9C[slot];
     if (kind == 0x30000000 || kind == 0x30000000) {
         if (lbl_15_bss_14 & 0x80) {
@@ -1420,9 +1382,9 @@ void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
     } else {
         fn_1_8F198(rob, id, kind, color);
     }
-    fn_1_934CC(rob, &rob->anim, lbl_15_data_20[index]);
+    fn_1_934CC(rob, &rob->slots[ROB_BODY], lbl_15_data_20[index]);
     rob->flags |= 0xC0000000U;
-    rob->unk_4C4 = index;
+    rob->winner = index;
     fn_1_435C(lbl_15_bss_74);
     fn_1_3F8C("RobExec", RobExec, rob, 10);
     fn_1_3F8C("set_winner_rank", set_winner_rank, rob, 11);
@@ -1432,37 +1394,37 @@ void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
 /* fzgx:end fn_15_2458 */
 
 /* fzgx:begin fn_15_2620 */
-void fn_15_2620(WinRob *rob) {
+void fn_15_2620(Rob *rob) {
     u32 color;
     s32 bit;
 
-    switch (rob->unk_88) {
+    switch (rob->character) {
     case 33:
     case 42:
     case 43:
-        if (lbl_15_bss_54 != 0 && rob->unk_4C4 == lbl_15_bss_50) {
-            rob->unk_8C = 2;
+        if (lbl_15_bss_54 != 0 && rob->winner == lbl_15_bss_50) {
+            rob->lod = 2;
         } else {
-            rob->unk_8C = 3;
+            rob->lod = 3;
         }
         break;
     case 21:
     case 41:
-        if (lbl_15_bss_54 != 0 && rob->unk_4C4 == lbl_15_bss_50) {
-            rob->unk_8C = 2;
+        if (lbl_15_bss_54 != 0 && rob->winner == lbl_15_bss_50) {
+            rob->lod = 2;
         } else {
-            rob->unk_8C = 3;
+            rob->lod = 3;
         }
         break;
     default:
         if ((lbl_15_bss_14 & 0x04000000) && !(lbl_15_bss_14 & 0x80)) {
-            if (lbl_15_bss_54 != 0 && rob->unk_4C4 == lbl_15_bss_50) {
-                rob->unk_8C = 1;
+            if (lbl_15_bss_54 != 0 && rob->winner == lbl_15_bss_50) {
+                rob->lod = 1;
             } else {
-                rob->unk_8C = 2;
+                rob->lod = 2;
             }
         } else {
-            rob->unk_8C = 1;
+            rob->lod = 1;
         }
         break;
     }
@@ -1471,7 +1433,7 @@ void fn_15_2620(WinRob *rob) {
     } else {
         rob->flags |= 0x20000000;
     }
-    bit = 31 - PPC_CNTLZW(lbl_15_bss_2C->entries[rob->unk_4C4].color);
+    bit = 31 - PPC_CNTLZW(lbl_15_bss_2C->entries[rob->winner].color);
     switch (bit & 3) {
     case 0:
         color = 0;
@@ -1489,83 +1451,83 @@ void fn_15_2620(WinRob *rob) {
         color = 0;
         break;
     }
-    if (rob->unk_98 != color) {
+    if (rob->color != color) {
         fn_1_8E728(rob, color);
     }
 }
 /* fzgx:end fn_15_2620 */
 
 /* fzgx:begin set_winner_rank */
-void set_winner_rank(WinRob *rob) {
+void set_winner_rank(Rob *rob) {
     StageInfo *info = (StageInfo *)lbl_1_data_2A7E0.unk_3C;
 
-    switch (rob->unk_4C4) {
+    switch (rob->winner) {
     case 0:
-        rob->unk_A8 = info->unk_1C;
+        rob->pos = info->unk_1C;
         break;
     case 1:
-        rob->unk_A8 = info->unk_28;
+        rob->pos = info->unk_28;
         break;
     case 2:
-        rob->unk_A8 = info->unk_34;
+        rob->pos = info->unk_34;
         break;
     default:
-        rob->unk_A8 = info->unk_34;
-        rob->unk_A8.x -= 1.0f;
-        rob->unk_A8.y -= 0.5f;
+        rob->pos = info->unk_34;
+        rob->pos.x -= 1.0f;
+        rob->pos.y -= 0.5f;
         break;
     }
     if (lbl_15_bss_14 & 0x80) {
         switch (lbl_15_bss_2C->player_count) {
         case 4:
-            switch (rob->unk_4C4) {
+            switch (rob->winner) {
             case 0:
-                rob->unk_A8.x = 1.0f + info->unk_1C.x;
-                rob->unk_A8.y = 0.5f + info->unk_1C.y;
-                rob->unk_A8.z = 1.5f + info->unk_1C.z;
+                rob->pos.x = 1.0f + info->unk_1C.x;
+                rob->pos.y = 0.5f + info->unk_1C.y;
+                rob->pos.z = 1.5f + info->unk_1C.z;
                 break;
             case 1:
-                rob->unk_A8.x = 1.0f + info->unk_28.x;
-                rob->unk_A8.y = 0.5f + info->unk_28.y;
-                rob->unk_A8.z = 1.5f + info->unk_28.z;
+                rob->pos.x = 1.0f + info->unk_28.x;
+                rob->pos.y = 0.5f + info->unk_28.y;
+                rob->pos.z = 1.5f + info->unk_28.z;
                 break;
             case 2:
-                rob->unk_A8.x = 1.0f + info->unk_34.x;
-                rob->unk_A8.y = 0.5f + info->unk_34.y;
-                rob->unk_A8.z = 1.5f + info->unk_34.z;
+                rob->pos.x = 1.0f + info->unk_34.x;
+                rob->pos.y = 0.5f + info->unk_34.y;
+                rob->pos.z = 1.5f + info->unk_34.z;
                 break;
             default:
-                rob->unk_A8.x = -0.9f + info->unk_34.x;
-                rob->unk_A8.y = info->unk_34.y;
-                rob->unk_A8.z = 1.5f + info->unk_34.z;
+                rob->pos.x = -0.9f + info->unk_34.x;
+                rob->pos.y = info->unk_34.y;
+                rob->pos.z = 1.5f + info->unk_34.z;
                 break;
             }
             break;
         case 3:
-            rob->unk_A8.z += 1.5f;
+            rob->pos.z += 1.5f;
             break;
         case 2:
 
-            switch (rob->unk_4C4) {
+            switch (rob->winner) {
             case 0:
-                rob->unk_A8.x = 1.0f + info->unk_1C.x;
-                rob->unk_A8.y = info->unk_1C.y;
-                rob->unk_A8.z = 1.5f + info->unk_1C.z;
+                rob->pos.x = 1.0f + info->unk_1C.x;
+                rob->pos.y = info->unk_1C.y;
+                rob->pos.z = 1.5f + info->unk_1C.z;
                 break;
             case 1:
-                rob->unk_A8.x = 1.0f + info->unk_34.x;
-                rob->unk_A8.y = info->unk_34.y;
-                rob->unk_A8.z = 1.5f + info->unk_34.z;
+                rob->pos.x = 1.0f + info->unk_34.x;
+                rob->pos.y = info->unk_34.y;
+                rob->pos.z = 1.5f + info->unk_34.z;
                 break;
             }
             info->unk_54->pos = (Vec3){0.0f, 0.0f, 0.0f};
             break;
         }
-        info->unk_4C[rob->unk_4C4]->pos = rob->unk_A8;
+        info->unk_4C[rob->winner]->pos = rob->pos;
     }
-    rob->unk_B8 = 1.0f;
+    rob->scale = 1.0f;
     fn_15_2620(rob);
-    if (rob->unk_88 == 1) {
+    if (rob->character == 1) {
         rob->flags |= 0x20000000;
     }
 }
@@ -1653,13 +1615,13 @@ void fn_15_2D74(void) {
     f32 mtx[3][4];
     f32 scale;
     s16 i;
-    u8 *motion;
+    SkeletonJoint *joints;
 
     scale = get_perspective_tan();
     for (i = 0; i < lbl_15_bss_38; i++) {
-        motion = lbl_15_bss_9C[i]->anim.motion->data;
-        lbl_8006D7DC(&lbl_15_bss_9C[i]->unk_A8);
-        lbl_8006DFC4(motion + 0x214);
+        joints = lbl_15_bss_9C[i]->slots[ROB_BODY].skeleton->joints;
+        lbl_8006D7DC(&lbl_15_bss_9C[i]->pos);
+        lbl_8006DFC4(joints[1].mtx);
         lbl_8006DB74(mtx);
         accessory_b_draw_marker_tag(mtx, &pos, 0, lbl_1_bss_38458->entries[table[lbl_15_bss_2C->order[i]]].model, 0, 0, 1, scale);
     }
@@ -1750,41 +1712,41 @@ void fn_15_30E8(void) {
 /* Places a pilot in one of four rows by its number, with two exceptions, then turns the place by the stage's matrix.
  * F-Zero AX (disc GFZJ8P Rev C, fzD.winning.rel, address 90002d00) sets each place with a call of vec_set_xyz, and
  * GX has the same constants. */
-void set_other_rob_pos(WinRob *rob) {
-    s16 n = rob->unk_4C4;
+void set_other_rob_pos(Rob *rob) {
+    s16 n = rob->winner;
     StageInfo *info = (StageInfo *)lbl_1_data_2A7E0.unk_3C;
 
     if (n < 8) {
-        vec_set_xyz(&rob->unk_A8, -1.5f + 0.5f * n, 0.0f, 0.0f);
+        vec_set_xyz(&rob->pos, -1.5f + 0.5f * n, 0.0f, 0.0f);
     } else if (n < 17) {
-        vec_set_xyz(&rob->unk_A8, -2.25f + 0.5f * (n - 8), 0.0f, 0.5f);
+        vec_set_xyz(&rob->pos, -2.25f + 0.5f * (n - 8), 0.0f, 0.5f);
     } else if (n < 26) {
-        vec_set_xyz(&rob->unk_A8, -2.0f + 0.5f * (n - 17), 0.0f, 1.0f);
+        vec_set_xyz(&rob->pos, -2.0f + 0.5f * (n - 17), 0.0f, 1.0f);
     } else {
-        vec_set_xyz(&rob->unk_A8, -2.25f + 0.5f * (n - 26), 0.2f, 1.5f);
+        vec_set_xyz(&rob->pos, -2.25f + 0.5f * (n - 26), 0.2f, 1.5f);
     }
-    if (rob->unk_88 == 33 || rob->unk_88 == 42 || rob->unk_88 == 43) {
-        vec_set_xyz(&rob->unk_A8, -2.2f, 0.0f, -0.2f);
+    if (rob->character == 33 || rob->character == 42 || rob->character == 43) {
+        vec_set_xyz(&rob->pos, -2.2f, 0.0f, -0.2f);
     }
     if (n == 26 && lbl_15_bss_D0 == 0) {
-        vec_set_xyz(&rob->unk_A8, -2.0f, 0.0f, 0.0f);
+        vec_set_xyz(&rob->pos, -2.0f, 0.0f, 0.0f);
     }
     lbl_8006D7DC(info->mtx);
-    lbl_8006E1B0(&rob->unk_A8, &rob->unk_A8);
-    rob->unk_B8 = 1.0f;
+    lbl_8006E1B0(&rob->pos, &rob->pos);
+    rob->scale = 1.0f;
 }
 /* fzgx:end set_other_rob_pos */
 
 /* fzgx:begin fn_15_3368 */
 static inline void winning_rob_create(s16 id) {
-    WinRob *rob;
+    Rob *rob;
 
-    lbl_15_bss_D4[lbl_15_bss_CC] = fn_1_4630(__OSCurrHeap, sizeof(WinRob), "winning.c", 0x993);
+    lbl_15_bss_D4[lbl_15_bss_CC] = fn_1_4630(__OSCurrHeap, sizeof(Rob), "winning.c", 0x993);
     rob = lbl_15_bss_D4[lbl_15_bss_CC];
     fn_1_8F45C(rob, id, 0x10000000, 0x80000000);
-    fn_1_934CC(rob, &rob->anim, "WIN_WAIT");
+    fn_1_934CC(rob, &rob->slots[ROB_BODY], "WIN_WAIT");
     rob->flags |= 0xC0000000U;
-    rob->unk_4C4 = lbl_15_bss_CE;
+    rob->winner = lbl_15_bss_CE;
     fn_1_435C(lbl_15_bss_74);
     fn_1_3F8C("RobExec", RobExec, rob, 10);
     fn_1_3F8C("set_other_rob_pos", set_other_rob_pos, rob, 11);
@@ -1837,8 +1799,8 @@ void fn_15_38FC(void) {
 
 /* fzgx:begin fn_15_398C */
 void fn_15_398C(void) {
-    WinRob **p;
-    WinRob *rob;
+    Rob **p;
+    Rob *rob;
     s16 i;
 
     lbl_15_bss_14 |= 0x04000000;
@@ -2185,10 +2147,10 @@ void fn_15_435C(void) {
         }
 
         if (i < lbl_15_bss_38) {
-            WinRob *rob = lbl_15_bss_9C[i];
-            char *character = lbl_1_data_20B14[fn_1_12C930(rob->unk_88)];
+            Rob *rob = lbl_15_bss_9C[i];
+            char *character = lbl_1_data_20B14[fn_1_12C930(rob->character)];
 
-            fn_1_7F49C(fn_1_12C710(rob->unk_88), 5, (char *)name);
+            fn_1_7F49C(fn_1_12C710(rob->character), 5, (char *)name);
             fn_1_4AE0C("%1d\x88\xCA : %s(%s) \n", i + 1, character, name);
         } else {
             switch (i - lbl_15_bss_38) {

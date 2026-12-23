@@ -4,31 +4,14 @@
 #include "types.h"
 #include "version.h"
 
-#include "game/string_table.h"
+#include "game/rob.h"
 
-typedef struct Course {
-    u8 pad0[0x24];
-    StringTable *table;
-} Course;
-
-typedef struct {
-    u8 pad0[0x8];
-    struct Course *field_8;
-    void *field_c;
-} Slot;
-
-typedef struct {
-    u8 obj[0x148];
-    Slot slot;
-    u8 pad[0x4E0 - 0x148 - sizeof(Slot)];
-} Car;
-
-/* one 0x4E8-byte record per player panel: a handle and task id, then the car's data (0x74 into the state) */
+/* one 0x4E8-byte record per player panel: a handle and task id, then the character (0x74 into the state) */
 struct ProfileSub {
     u8 *handle;
     s16 id;
     u8 pad6[2];
-    Car car;
+    Rob rob;
 };
 
 /* a machine's engine and maker names, per language (English, German, French, Spanish, Italian, Japanese) */

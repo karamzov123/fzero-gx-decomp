@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file. */
+#include "game/rob_motion.h"
 #include "rel/profile/profile_modes.h"
 #include "game/pad_state.h"
 #include "game/movie_display.h"
@@ -4510,12 +4511,9 @@ void fn_16_1038(void) {
 
 extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
-extern void fn_1_8F198(void *, s32, u32, u32);
 extern int game_b_strtable_find(StringTable *, const char *);
-extern void fn_1_933D8(void *, Slot *, u16);
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/task.h"
-extern void RobExec(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
@@ -4526,10 +4524,10 @@ static inline void profile_start_cars(s16 index, struct ProfileState *s2, int na
     s16 i;
 
     for (i = 0; i < fn_1_12CB04(index); i++) {
-        fn_1_8F198(&lbl_1_bss_8B614.partners[i].car, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
-        fn_1_933D8(&lbl_1_bss_8B614.partners[i].car, &lbl_1_bss_8B614.partners[i].car.slot, name);
+        fn_1_8F198(&lbl_1_bss_8B614.partners[i].rob, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
+        fn_1_933D8(&lbl_1_bss_8B614.partners[i].rob, &lbl_1_bss_8B614.partners[i].rob.slots[ROB_BODY], name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, RobExec, &lbl_1_bss_8B614.partners[i].car, 8);
+        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, RobExec, &lbl_1_bss_8B614.partners[i].rob, 8);
     }
 }
 
@@ -4541,13 +4539,13 @@ void fn_16_14D4(void) {
     index = lbl_1_bss_8B614.unk_C;
     if (lbl_1_bss_8B614.busy == 2 && lbl_801A66C0 >= 120) {
         s32 t = fn_1_12C930(index);
-        Car *car;
-        car = &lbl_1_bss_8B614.pilot.car;
-        fn_1_8F198(car, t, lbl_1_bss_8B614.unk_5C, lbl_1_bss_8B614.unk_60);
-        name = game_b_strtable_find(lbl_1_bss_8B614.pilot.car.slot.field_8->table, lbl_16_data_82B34[0]);
-        fn_1_933D8(car, &lbl_1_bss_8B614.pilot.car.slot, name);
+        Rob *rob;
+        rob = &lbl_1_bss_8B614.pilot.rob;
+        fn_1_8F198(rob, t, lbl_1_bss_8B614.unk_5C, lbl_1_bss_8B614.unk_60);
+        name = game_b_strtable_find(&lbl_1_bss_8B614.pilot.rob.slots[ROB_BODY].skeleton->motions->names, lbl_16_data_82B34[0]);
+        fn_1_933D8(rob, &lbl_1_bss_8B614.pilot.rob.slots[ROB_BODY], name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, RobExec, car, 8);
+        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, RobExec, rob, 8);
         profile_start_cars(index, &lbl_1_bss_8B614, name);
         lbl_1_bss_8B614.busy = 4;
         lbl_1_bss_8B614.unk_4C = 0;
@@ -4618,7 +4616,6 @@ extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #include "rel/profile/profile_shared.h"
 
 #include "rel/main_rel/task_manager.h"
-extern void fn_1_8F494(void *);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_80F1C(s32, void *);
 
@@ -4627,14 +4624,14 @@ static inline void profile_stop_cars(s16 idx) {
     s16 i;
 
     if (lbl_1_bss_8B614.busy == 4) {
-        fn_1_8F494(&lbl_1_bss_8B614.pilot.car);
+        fn_1_8F494(&lbl_1_bss_8B614.pilot.rob);
         if (lbl_16_data_82B04 != -1) {
             fn_1_435C(lbl_16_bss_14C);
             fn_1_426C(lbl_16_data_82B04);
             lbl_16_data_82B04 = -1;
         }
         for (i = 0; i < fn_1_12CB04(idx); i++) {
-            fn_1_8F494(&lbl_1_bss_8B614.partners[i].car);
+            fn_1_8F494(&lbl_1_bss_8B614.partners[i].rob);
             if (lbl_16_data_82B08[i] != -1) {
                 fn_1_435C(lbl_16_bss_14C);
                 fn_1_426C(lbl_16_data_82B08[i]);
@@ -4663,9 +4660,7 @@ void fn_16_18CC(void) {
 #include "rel/profile/profile_state.h"
 extern int game_b_strtable_find(StringTable *, const char *);
 extern s16 lbl_16_bss_860B8[4];
-extern s32 fn_1_95120(Slot *);
 extern s32 fn_1_FA1A8(u32);
-extern void fn_1_933D8(void *, Slot *, u16);
 extern char *lbl_16_data_82B34[8];
 s16 fn_16_1A24(void) {
     s16 idx;
@@ -4675,7 +4670,7 @@ s16 fn_16_1A24(void) {
     s16 prev;
     s16 i;
     s32 name;
-    Car *car;
+    Rob *rob;
 
     idx = lbl_1_bss_8B614.unk_8;
     dir = 0;
@@ -4734,12 +4729,12 @@ s16 fn_16_1A24(void) {
         sound_se_play(0xA9010000);
     }
     if (lbl_1_bss_8B614.busy == 4) {
-        car = &lbl_1_bss_8B614.pilot.car;
-        if (fn_1_95120(&car->slot) != 0) {
-            name = game_b_strtable_find(car->slot.field_8->table, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
-            fn_1_933D8(car, &car->slot, name);
+        rob = &lbl_1_bss_8B614.pilot.rob;
+        if (fn_1_95120(&rob->slots[ROB_BODY]) != 0) {
+            name = game_b_strtable_find(&rob->slots[ROB_BODY].skeleton->motions->names, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
+            fn_1_933D8(rob, &rob->slots[ROB_BODY], name);
             for (i = 0; i < fn_1_12CB04(lbl_1_bss_8B614.unk_C); i++) {
-                fn_1_933D8(&lbl_1_bss_8B614.partners[i].car, &lbl_1_bss_8B614.partners[i].car.slot, name);
+                fn_1_933D8(&lbl_1_bss_8B614.partners[i].rob, &lbl_1_bss_8B614.partners[i].rob.slots[ROB_BODY], name);
             }
             lbl_1_bss_8B614.unk_0++;
             lbl_1_bss_8B614.unk_0 &= 7;

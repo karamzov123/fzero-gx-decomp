@@ -1,3 +1,4 @@
+#include "game/rob_motion.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
 #include "game/pad_state.h"
@@ -30,29 +31,6 @@ typedef struct {
     u32 unk18;
 } fn_1_12C0EC_FnData;
 
-typedef struct Sig_fn_1_41488_Fn41488Data {
-    u32 count;
-    char *strings;
-} Sig_fn_1_41488_Fn41488Data;
-
-typedef struct {
-    u8 pad_0[0x24];
-    Sig_fn_1_41488_Fn41488Data *strings;
-} Fn12E0B8_Names;
-
-typedef struct {
-    u8 pad_0[0x18];
-    u32 flags;
-    u8 pad_1C[0x148 - 0x1C];
-    u8 event[0x8];
-    Fn12E0B8_Names *names;
-    u8 pad_154[0x4E0 - 0x154];
-} Fn12E0B8_Car;
-
-typedef struct {
-    u8 pad_0[0x9C0];
-} fn_1_12BB18_Car2;
-
 #define MACHINE_GRID { \
         { -1, -1, -1, -1, -1, -1 }, \
         { 1, 16, 26, 8, 5, -1 }, \
@@ -72,10 +50,6 @@ typedef struct Fn1_12F30CState {
 } Fn1_12F30CState;
 
 typedef struct {
-    u8 data[0x4E0];
-} fn_1_12DAEC_Object;
-
-typedef struct {
     u8 pad_0[0x324];
     s32 unk_324;
     u8 pad_328[0x118];
@@ -91,38 +65,18 @@ typedef struct {
 
 typedef struct { s32 values[41]; } MachineMapping;
 
-typedef struct {
-    u8 pad_0[0x4];
-    s32 field_4;
-    s32 field_8;
-    s32 field_c;
-    s32 field_10;
-    s32 field_14;
-} Fn1_8F45C_Object;
-
-typedef struct {
-    u8 pad0[0x12]; u16 field_12; u8 pad14[0x12]; u8 field_26;
-    void *field_28; u8 pad2c[8]; void *field_34; u8 pad38[0x14]; u8 field_4c;
-} Sig_fn_1_933D8_Fn933D8Node;
-
-typedef struct { u8 pad0[0x1c]; Sig_fn_1_933D8_Fn933D8Node *field_1c; } Sig_fn_1_933D8_Fn933D8Car;
-
-typedef struct { u8 pad0[0x24]; void *field_24; } Sig_fn_1_933D8_Fn933D8Data;
-
-typedef struct { u8 pad0[8]; Sig_fn_1_933D8_Fn933D8Data *field_8; void *field_c; } Sig_fn_1_933D8_Fn933D8Slot;
 
 struct fn_1_12E468_Arg0 { u16 unk_0; };
 
-extern s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data, MachinePlayerState *states, intptr_t force);
+extern s32 fn_1_12BB18(Rob *robs, Rob (*partners)[2], RaceSelect *data, MachinePlayerState *states, intptr_t force);
 extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);
 extern void fn_1_14DBCC(void *arg);
-extern u32 fn_1_95120(void *arg);
 #include "game/game_main.h"
 extern void fn_1_7B2E8(u32 course);
 extern void fn_1_13C1A0(u8 *arg0);
 extern void fn_1_7B4C0(void);
 extern void *fn_1_435C(void *manager);
-extern void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
+extern void fn_1_12DAEC(Rob *objs, Rob (*subObjs)[2], u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
 struct SelStaticEntry;
 extern void fn_1_12C524(struct SelStaticEntry *entries);
 extern s16 fn_1_12C930(s16 arg0);
@@ -135,17 +89,17 @@ extern u16 fn_1_A5D88(void);
 extern void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2);
 extern MachineRecord *fn_1_12F118(void);
 extern void fn_1_12C47C(void *, void *, s32);
-extern void fn_1_12D404(u8 *, u8 *, u32, uintptr_t, s32 *, s32 (*)[2], uintptr_t, u32, s32, const char **, u32);
+extern void fn_1_12D404(Rob *, Rob (*)[2], u32, uintptr_t, s32 *, s32 (*)[2], uintptr_t, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
 extern int fn_1_8623C(void);
-extern void fn_1_12E0B8(s16, s16, Fn12E0B8_Car *, Fn12E0B8_Car *, s32, const char **, u32);
+extern void fn_1_12E0B8(s16, s16, Rob *, Rob *, s32, const char **, u32);
 extern void fn_1_12F150(s16, u32, u32);
 extern s32 fn_1_467F4(void);
 extern void sound_counter_tick(u8 value, s16 index);
 extern void fn_1_12B664(s16 idx, RaceSelect *obj, MachinePlayerState *slots);
 extern s32 fn_1_12F228(void);
-extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
+extern void fn_1_12ECA8(s16, s16, Rob *, Rob *, void *);
 extern u8 bg_lig_const_zero_c(void);
 extern u8 bg_lig_const_zero_b(void);
 extern void fn_1_12F17C(void);
@@ -159,16 +113,10 @@ extern void *fn_1_12AC00(void *arg0);
 extern void fn_80071718(void *arg);
 extern const MachineMapping lbl_1_rodata_8180;
 extern void fn_1_12D354(void *, void *, void *);
-extern void fn_1_8F198(void *, s32, u32, u32);
-extern void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
-extern void RobExec(void *context);
-extern void fn_1_12CEA8(s16 arg0, Fn12E0B8_Car *cars, u32 arg2, u32 arg3, s32 arg4);
-extern void fn_1_8F494(void *);
-extern int game_b_strtable_find(Sig_fn_1_41488_Fn41488Data *, const char *);
-extern void fn_1_933D8(Fn12E0B8_Car *, void *, u16);
-extern void fn_1_934CC(void *arg0, void *arg1, void *arg2);
+extern void fn_1_12CEA8(s16 arg0, Rob *cars, u32 arg2, u32 arg3, s32 arg4);
+extern int game_b_strtable_find(StringTable *, const char *);
 extern u8 lbl_1_bss_8B5CC[32];
-extern u8 fn_1_12E424(void *arg0, u8 *arg1);
+extern u8 fn_1_12E424(void *arg0, Rob *rob);
 extern int fn_1_12E468(struct fn_1_12E468_Arg0 *, void *);
 extern u8 fn_1_F8CF0(s32 shift);
 
@@ -242,8 +190,8 @@ typedef struct {
 
 typedef struct {
     u8 pad_0[0x4];
-    u8 *unk_4;
-    u8 *unk_8;
+    Rob *unk_4;
+    Rob (*unk_8)[2];
     Car_12C110 *unk_C;
     void *unk_10;
     s16 unk_14;
@@ -334,8 +282,8 @@ const MachineMapping lbl_1_rodata_8180 = {{
 /* fzgx:begin fn_1_12B3BC */
 typedef struct {
     u8 pad_0[0x4];
-    void *unk_4;
-    void *unk_8;
+    Rob *unk_4;
+    Rob (*unk_8)[2];
     u8 pad_C[0x10];
     void *unk_1C;
 } FnObj;
@@ -350,8 +298,8 @@ s32 fn_1_12B3BC(FnObj *arg0, void *arg1, void *arg2, void *arg3,
 /* fzgx:begin fn_1_12B3F8 */
 typedef struct fn_1_12B3F8_Arg0 {
     u8 pad_00[0x4];
-    fn_1_12DAEC_Object *unk_04; /* 0x04 */
-    fn_1_12DAEC_Object *unk_08; /* 0x08 */
+    Rob *unk_04; /* 0x04 */
+    Rob (*unk_08)[2]; /* 0x08 */
     void *unk_0C;               /* 0x0C */
     u8 pad_10[0x8];
     u32 unk_18;                 /* 0x18 */
@@ -597,7 +545,7 @@ char lbl_1_data_40BC0[] = "SelS_MiniStageDisp";
 #include "game/pad.h"
 
 
-s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
+s32 fn_1_12BB18(Rob *robs, Rob (*partners)[2], RaceSelect *data,
                 MachinePlayerState *states, intptr_t force) {
     s16 i;
     s16 id;
@@ -605,8 +553,8 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
     s32 level;
     s8 x;
     MachinePlayerState *st;
-    Fn12E0B8_Car *car;
-    fn_1_12BB18_Car2 *car2;
+    Rob *car;
+    Rob *car2;
     s16 count;
 
     count = 0;
@@ -615,8 +563,8 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
     }
     for (i = 0; i < 4; i++) {
         st = &states[i];
-        car = &cars[i];
-        car2 = &cars2[i];
+        car = &robs[i];
+        car2 = partners[i];
         id = data->players[i].car;
         if (id == -1) {
             continue;
@@ -630,12 +578,12 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, RaceSelect *data,
                 }
                 return -1;
             }
-            fn_1_12E0B8(i, id, car, (Fn12E0B8_Car *)car2, 1, lbl_1_data_407BC, 3);
+            fn_1_12E0B8(i, id, car, car2, 1, lbl_1_data_407BC, 3);
         } else {
             lbl_1_bss_8B3A0.unk_129 = 0;
             if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) &&
                 (!(lbl_1_bss_8B3A0.flags & 0x40000000) || (lbl_1_bss_8B3A0.flags & 0x4000))) {
-                fn_1_12E0B8(i, id, car, (Fn12E0B8_Car *)car2, 0, lbl_1_data_407BC, 3);
+                fn_1_12E0B8(i, id, car, car2, 0, lbl_1_data_407BC, 3);
                 fn_1_12C0EC((fn_1_12C0EC_FnData *)st);
                 sound_se_play(0xA9010200);
                 fn_1_12F150(i, 8, 0);
@@ -1069,7 +1017,7 @@ s16 fn_1_12CCB0(s16 arg0, s16 arg1) {
 
 /* fzgx:begin fn_1_12CEA8 */
 /* Sets up the one or two machines that come with machine `id` (fn_1_12CCB0). */
-void fn_1_12CEA8(s16 id, Fn12E0B8_Car *cars, u32 mask, u32 mask2, s32 tracked) {
+void fn_1_12CEA8(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked) {
     s16 i;
     s32 machine;
 
@@ -1080,7 +1028,7 @@ void fn_1_12CEA8(s16 id, Fn12E0B8_Car *cars, u32 mask, u32 mask2, s32 tracked) {
                 fn_1_12D354((void *)machine, (void *)mask, &cars[i]);
                 fn_1_8F198(&cars[i], machine, mask, mask2);
             } else {
-                fn_1_8F45C((Fn1_8F45C_Object *)&cars[i], machine, mask, mask2);
+                fn_1_8F45C(&cars[i], machine, mask, mask2);
             }
         }
     }
@@ -1135,24 +1083,24 @@ void fn_1_12D354(void *arg0, void *arg1, void *arg2) {
 /* fzgx:end fn_1_12D354 */
 
 /* fzgx:begin fn_1_12D404 */
-static inline void startChildTasks(s16 id, u8 *objects, s32 *handles, uintptr_t priority, uintptr_t manager) {
+static inline void startChildTasks(s16 id, Rob *robs, s32 *handles, uintptr_t priority, uintptr_t manager) {
     s16 j;
 
     for (j = 0; j < fn_1_12CB04(id); j++) {
         if (fn_1_12CCB0(id, j) != -1) {
             fn_1_435C((void *)manager);
-            handles[j] = fn_1_3F8C(robExec, RobExec, objects + j * 0x4E0, priority);
+            handles[j] = fn_1_3F8C(robExec, RobExec, &robs[j], priority);
         }
     }
 }
 
-void fn_1_12D404(u8 *machines, u8 *children, u32 mask, uintptr_t heap,
+void fn_1_12D404(Rob *robs, Rob (*partners)[2], u32 mask, uintptr_t heap,
                  s32 *handles, s32 (*childHandles)[2], uintptr_t priority, u32 mask2,
                  s32 tracked, const char **names, u32 count) {
     s32 slotOffset;
-    u8 *machine;
+    Rob *machine;
     s32 *handle;
-    u8 *child;
+    Rob (*child)[2];
     s32 (*childHandle)[2];
     uintptr_t taskPriority;
     u32 playerMask;
@@ -1160,9 +1108,9 @@ void fn_1_12D404(u8 *machines, u8 *children, u32 mask, uintptr_t heap,
     s16 id;
     s32 value;
     slotOffset = 0;
-    machine = machines;
+    machine = robs;
     handle = handles;
-    child = children;
+    child = partners;
     childHandle = childHandles;
     taskPriority = priority;
     priority = heap;
@@ -1184,19 +1132,19 @@ void fn_1_12D404(u8 *machines, u8 *children, u32 mask, uintptr_t heap,
                 fn_1_12D354((void *)value, (void *)playerMask, machine);
                 fn_1_8F198(machine, value, playerMask, mask2);
             } else {
-                fn_1_8F45C((Fn1_8F45C_Object *)(machine), value, playerMask, mask2);
+                fn_1_8F45C((machine), value, playerMask, mask2);
             }
             fn_1_435C((void *)priority);
             *handle = fn_1_3F8C(robExec, RobExec, machine, taskPriority);
-            fn_1_12CEA8(id, (Fn12E0B8_Car *)child, playerMask, mask2, tracked);
-            startChildTasks(id, child, *childHandle, taskPriority, priority);
-            fn_1_12E0B8(player, id, (Fn12E0B8_Car *)(machine), (Fn12E0B8_Car *)(child), 0, names, 1);
+            fn_1_12CEA8(id, *child, playerMask, mask2, tracked);
+            startChildTasks(id, *child, *childHandle, taskPriority, priority);
+            fn_1_12E0B8(player, id, machine, *child, 0, names, 1);
         }
 
         slotOffset += sizeof(MachineMenuSlot);
-        machine += 0x4E0;
+        machine++;
         handle++;
-        child += 0x9C0;
+        child++;
         childHandle++;
         player++;
     }
@@ -1233,7 +1181,7 @@ static inline void clearHandle(void *key) {
     }
 }
 
-static inline void releaseObject(fn_1_12DAEC_Object *obj, s32 tracked) {
+static inline void releaseObject(Rob *obj, s32 tracked) {
     if (tracked) {
         if (findHandle(obj) != -1) {
             fn_1_8F494(obj);
@@ -1252,7 +1200,7 @@ static inline void releaseHandle(void *owner, s32 *handle) {
     }
 }
 
-static inline void releaseObjects(fn_1_12DAEC_Object *objs, s16 n, s32 tracked) {
+static inline void releaseObjects(Rob *objs, s16 n, s32 tracked) {
     s16 j;
 
     for (j = 0; j < n; j++) {
@@ -1269,7 +1217,7 @@ static inline void releaseHandles(void *owner, s32 *handles, s16 n) {
     }
 }
 
-void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
+void fn_1_12DAEC(Rob *objs, Rob (*subObjs)[2], u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
     s16 i;
     s16 id;
     s16 n;
@@ -1284,7 +1232,7 @@ void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2
             releaseHandles(owner, &subHandles[i * 2], n);
 
             n = fn_1_12CB04(id);
-            releaseObjects(&subObjs[i * 2], n, tracked);
+            releaseObjects(subObjs[i], n, tracked);
         }
     }
 }
@@ -1294,20 +1242,20 @@ void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2
 /* fzgx:begin fn_1_12E0B8 */
 typedef unsigned short u16;
 
-static inline u32 fn_1_12E0B8_pick(s16 slot, Fn12E0B8_Car *car, const char **names, u32 index, RaceSelect *mgr) {
+static inline u32 fn_1_12E0B8_pick(s16 slot, Rob *car, const char **names, u32 index, RaceSelect *mgr) {
 u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
 u8 table3[3] = { 1, 0, 2 };
 u32 cnt;
 if ((u8)index == 1) {
-index = game_b_strtable_find(car->names->strings, names[0]);
+index = game_b_strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
 } else {
 do {
 if (mgr->flags & 0x40000000) {
-index = game_b_strtable_find(car->names->strings, names[table3[lbl_1_data_40BA0[slot] % 3]]);
+index = game_b_strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[lbl_1_data_40BA0[slot] % 3]]);
 cnt = lbl_1_data_40BA0[slot] + 1;
 lbl_1_data_40BA0[slot] = (cnt > 3) ? 0 : cnt;
 } else {
-index = game_b_strtable_find(car->names->strings, names[table8[lbl_1_data_40BA0[slot] % 8]]);
+index = game_b_strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table8[lbl_1_data_40BA0[slot] % 8]]);
 cnt = lbl_1_data_40BA0[slot] + 1;
 lbl_1_data_40BA0[slot] = (cnt > 8) ? 0 : cnt;
 }
@@ -1315,7 +1263,7 @@ lbl_1_data_40BA0[slot] = (cnt > 8) ? 0 : cnt;
 }
 return index;
 }
-void fn_1_12E0B8(s16 slot, s16 id, Fn12E0B8_Car *car, Fn12E0B8_Car *others, s32 check, const char **names, u32 index) {
+void fn_1_12E0B8(s16 slot, s16 id, Rob *car, Rob *others, s32 check, const char **names, u32 index) {
 RaceSelect *mgr;
 s16 i;
 if (id == -1 || car == ((void *)0) ) {
@@ -1326,15 +1274,15 @@ if (mgr->flags & 0x80000000) {
 return;
 }
 if (check == 1) {
-if ((s32)fn_1_95120(car->event) == 0) {
+if (fn_1_95120(&car->slots[ROB_BODY]) == 0) {
 return;
 }
 }
 index = fn_1_12E0B8_pick(slot, car, names, index, mgr);
-fn_1_933D8(car, car->event, index);
+fn_1_933D8(car, &car->slots[ROB_BODY], index);
 car->flags &= 0x7FFFFFFF;
 for (i = 0; i < fn_1_12CB04(id); i++) {
-fn_1_933D8(&others[i], others[i].event, index);
+fn_1_933D8(&others[i], &others[i].slots[ROB_BODY], index);
 others[i].flags &= 0x7FFFFFFF;
 }
 }
@@ -1342,25 +1290,19 @@ others[i].flags &= 0x7FFFFFFF;
 
 /* fzgx:begin fn_1_12E424 */
 // Reports whether the archive state is active, otherwise querying the supplied entry.
-u8 fn_1_12E424(void *arg0, u8 *arg1) {
+u8 fn_1_12E424(void *arg0, Rob *rob) {
     if (lbl_1_bss_8B3A0.flags & (1u << 31)) {
         return 1;
     }
-    return fn_1_95120(arg1 + 0x148);
+    return fn_1_95120(&rob->slots[ROB_BODY]);
 }
 /* fzgx:end fn_1_12E424 */
 
 /* fzgx:begin fn_1_12E468 */
 
 
-typedef struct CarData { u8 pad0[0x24]; void *unk_24; } CarData;
-typedef struct SelectionCar {
-    u8 pad0[0x18]; u32 unk_18;
-    u8 pad1c[0x6c]; s32 unk_88;
-    u8 pad8c[0xbc]; u8 unk_148[8];
-    CarData *unk_150; u8 pad154[0x38c];
-} SelectionCar;
-typedef struct Cars { SelectionCar *first; SelectionCar *extra; } Cars;
+/* a character and the ones that come with it */
+typedef struct Cars { Rob *first; Rob *extra; } Cars;
 
 int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
     Cars *cars = arg1;
@@ -1369,15 +1311,15 @@ int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
     if ((lbl_1_bss_8B3A0.flags & ~0x7FFFFFFF) == 0) {
         arg0->unk_0 = 2;
         if (lbl_1_bss_960 == 2) {
-            cars->first->unk_18 |= 0x80000000;
-            for (i=0; i<fn_1_12CB04(fn_1_12C710(cars->first->unk_88)); i++) {
-                cars->extra[i].unk_18 |= 0x80000000;
+            cars->first->flags |= 0x80000000;
+            for (i=0; i<fn_1_12CB04(fn_1_12C710(cars->first->character)); i++) {
+                cars->extra[i].flags |= 0x80000000;
             }
         } else {
-            name = game_b_strtable_find(cars->first->unk_150->unk_24, lbl_1_data_40BB0);
-            fn_1_933D8( (Fn12E0B8_Car *)((Sig_fn_1_933D8_Fn933D8Car *)cars->first), (void *)((Sig_fn_1_933D8_Fn933D8Slot *)&cars->first->unk_148), name);
-            for (i=0; i<fn_1_12CB04(fn_1_12C710(cars->first->unk_88)); i++) {
-                fn_1_933D8( (Fn12E0B8_Car *)((Sig_fn_1_933D8_Fn933D8Car *)&cars->extra[i]), (void *)((Sig_fn_1_933D8_Fn933D8Slot *)&cars->extra[i].unk_148), name);
+            name = game_b_strtable_find(&cars->first->slots[ROB_BODY].skeleton->motions->names, lbl_1_data_40BB0);
+            fn_1_933D8(cars->first, &cars->first->slots[ROB_BODY], name);
+            for (i=0; i<fn_1_12CB04(fn_1_12C710(cars->first->character)); i++) {
+                fn_1_933D8(&cars->extra[i], &cars->extra[i].slots[ROB_BODY], name);
             }
         }
     } else arg0->unk_0 = 2;
@@ -1387,23 +1329,6 @@ int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
 
 /* fzgx:begin fn_1_12ECA8 */
 struct fn_1_12E468_Arg0;
-
-typedef struct Fn12ECA8Part {
-    u8 pad_00[0x40];
-    u16 flags_40;
-} Fn12ECA8Part;
-
-typedef struct Fn12ECA8Obj {
-    u8 pad_000[0x148];
-    u8 sub_148[0x08];
-    Fn12ECA8Part *part_150;
-    u8 pad_154[0x38C];
-} Fn12ECA8Obj;
-
-typedef struct Fn12ECA8Pair {
-    void *car;
-    void *parts;
-} Fn12ECA8Pair;
 
 typedef struct Fn12ECA8State {
     u8 pad_00[0x4];
@@ -1416,11 +1341,12 @@ typedef struct Fn12ECA8State {
     void *pair_18;
 } Fn12ECA8State;
 
-void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
+void fn_1_12ECA8(s16 arg0, s16 arg1, Rob *rob, Rob *partners, void *arg4) {
     s16 index;
     void *table;
     s16 count;
     void *p;
+    Skeleton *skeleton;
     s32 tmp_ra1;
 
     table = lbl_1_data_40BB8;
@@ -1428,24 +1354,24 @@ void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
     tmp_ra1 = lbl_1_bss_8B3A0.flags;
 
     if ((tmp_ra1 & 0x80000000) == 0) {
-        fn_1_934CC(arg2, ((Fn12ECA8Obj *)arg2)->sub_148, table);
+        fn_1_934CC(rob, &rob->slots[ROB_BODY], table);
         index = arg1;
-        p = ((Fn12ECA8Obj *)arg2)->part_150;
-        ((Fn12ECA8Part *)p)->flags_40 |= 1;
+        skeleton = rob->slots[ROB_BODY].skeleton;
+        skeleton->motion.flags |= 1;
         for (count = 0; count < fn_1_12CB04(index); count++) {
-            Fn12ECA8Obj *scan = (Fn12ECA8Obj *)arg3 + count;
+            Rob *scan = &partners[count];
 
-            fn_1_934CC(scan, scan->sub_148, table);
-            p = scan->part_150;
-            ((Fn12ECA8Part *)p)->flags_40 |= 1;
+            fn_1_934CC(scan, &scan->slots[ROB_BODY], table);
+            skeleton = scan->slots[ROB_BODY].skeleton;
+            skeleton->motion.flags |= 1;
         }
     }
 
     p = lbl_1_bss_8B5CC + (arg0 << 3);
-    ((Fn12ECA8Pair *)p)->car = arg2;
-    ((Fn12ECA8Pair *)p)->parts = arg3;
+    ((Cars *)p)->first = rob;
+    ((Cars *)p)->extra = partners;
     ((Fn12ECA8State *)arg4)->cb_0C = (void *)fn_1_12E424;
-    ((Fn12ECA8State *)arg4)->obj_10 = arg2;
+    ((Fn12ECA8State *)arg4)->obj_10 = rob;
     ((Fn12ECA8State *)arg4)->cb_14 = (void *)fn_1_12E468;
     ((Fn12ECA8State *)arg4)->pair_18 = p;
     ((Fn12ECA8State *)arg4)->unk_08 = 1;
