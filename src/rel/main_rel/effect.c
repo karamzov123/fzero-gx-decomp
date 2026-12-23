@@ -814,7 +814,7 @@ extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 m
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
-extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, intptr_t arg7, s32 arg8, intptr_t arg9);
+extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, void *arg7, void *arg8, void *arg9);
 extern void timer_slot_start(u32);
 extern u32 timer_slot_elapsed_us(s32 arg0);
 extern s16 fn_1_3F0C8(void);

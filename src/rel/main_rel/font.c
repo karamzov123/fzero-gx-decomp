@@ -215,7 +215,7 @@ extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void *OSAllocFromArenaHi(u32 size, u32 align);
-extern uintptr_t OSAllocFromArenaLo(u32, u32);
+extern void *OSAllocFromArenaLo(u32, u32);
 
 void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
 void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
@@ -704,7 +704,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     }
 
     if (noLoad) {
-        lbl_1_bss_3E060[tex] = OSAllocFromArenaLo(font->tex_size, 0x20);
+        lbl_1_bss_3E060[tex] = (uintptr_t)OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
         lbl_1_bss_3E060[tex] = (uintptr_t)fn_1_45D0(__OSCurrHeap, font->tex_size, "font.c", FONT_LINE(0x14E, 0x14D, 409));
     }

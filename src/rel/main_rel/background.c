@@ -1729,7 +1729,7 @@ void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset) {
 typedef struct fn_1_11544_LiveCamVec fn_1_11544_LiveCamVec;
 
 
-extern s32 fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, uintptr_t, u32, uintptr_t);
+extern s32 fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, void *, void *, void *);
 
 #define STATE (*state)
 #define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))

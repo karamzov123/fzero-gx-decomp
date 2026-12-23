@@ -8316,24 +8316,24 @@ void fn_10_22998(u32 * arg0) {
     fn_1_4F734(&loc_1C);
     loc_1C = lbl_1_rodata_26F8;
     loc_1C.image = 0x9103;
-    loc_1C.x = ((298.0f + x0) + gauge_offset(v0)) - dx,
-    loc_1C.y = 130.0f + y0,
-    loc_1C.flags = 10,
-    loc_1C.z = loc_1C.z - (0.001f),
-    fn_1_4F734(&loc_1C),
-    loc_1C = lbl_1_rodata_26F8,
-    loc_1C.image = 0x9106,
-    fn_1_51564(0, 0, 64, 64, 6, 7),
-    v28 = (s32)v2 < 0 ? 0 : ((s32)v2 <= 41 ? (s32)v2 : 41),
-    fn_1_5158C(&loc_1C, loc_1C.image, (s16)(v28 % 6), (s16)(v28 / 6)),
-    loc_1C.x = 238.0f + x0,
-    loc_1C.y = 130.0f + y0,
-    loc_1C.flags = 10,
-    loc_1C.z = (0.099f),
-    fn_1_4F734(&loc_1C),
-    fn_1_496FC(422.0f + x0, 130.0f + y0),
-    fn_1_4955C((1.0f), (1.0833334f)),
-    fn_1_4AE0C((const char *)("%01d'%02d\"%03d"), v1 / 1000 / 60, v1 / 1000 % 60, v1 % 1000),
+    loc_1C.x = ((298.0f + x0) + gauge_offset(v0)) - dx;
+    loc_1C.y = 130.0f + y0;
+    loc_1C.flags = 10;
+    loc_1C.z = loc_1C.z - (0.001f);
+    fn_1_4F734(&loc_1C);
+    loc_1C = lbl_1_rodata_26F8;
+    loc_1C.image = 0x9106;
+    fn_1_51564(0, 0, 64, 64, 6, 7);
+    v28 = (s32)v2 < 0 ? 0 : ((s32)v2 <= 41 ? (s32)v2 : 41);
+    fn_1_5158C(&loc_1C, loc_1C.image, (s16)(v28 % 6), (s16)(v28 / 6));
+    loc_1C.x = 238.0f + x0;
+    loc_1C.y = 130.0f + y0;
+    loc_1C.flags = 10;
+    loc_1C.z = (0.099f);
+    fn_1_4F734(&loc_1C);
+    fn_1_496FC(422.0f + x0, 130.0f + y0);
+    fn_1_4955C((1.0f), (1.0833334f));
+    fn_1_4AE0C((const char *)("%01d'%02d\"%03d"), v1 / 1000 / 60, v1 / 1000 % 60, v1 % 1000);
     draw_emblem(118.0f + x0 - dx, 130.0f + y0, (s16)v2, (u8 *)arg0);
     }
 }

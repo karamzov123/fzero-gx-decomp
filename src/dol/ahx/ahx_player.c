@@ -3,12 +3,12 @@
 #include "sofdec/sj.h"
 
 typedef struct AhxPlayer {
-    u32 decoder;
+    uintptr_t decoder;
     u8 used;
     s8 state;
     u8 channels;
     s8 flushing;
-    u32 bitstream;
+    uintptr_t bitstream;
     SJ *input;
     SJ *output[2];
     u32 unk_18;
@@ -34,7 +34,7 @@ extern AhxPlayer *lbl_801873EC[16];
 extern s32 fn_80050180(uintptr_t);
 extern u32 fn_800501EC(uintptr_t);
 extern void fn_800504BC(uintptr_t);
-extern uintptr_t fn_800504EC(SJ *);
+extern void *fn_800504EC(SJ *);
 extern int fn_80050F64(u32);
 extern int fn_80050F6C(u32);
 extern s32 fn_80050F74(uintptr_t);
@@ -45,7 +45,7 @@ extern u32 fn_80051448(uintptr_t);
 extern u32 fn_80051594(uintptr_t, uintptr_t);
 extern u32 fn_80051678(uintptr_t);
 extern void fn_8005174C(uintptr_t);
-extern uintptr_t fn_800517C0(u32 *, u32);
+extern void *fn_800517C0(u32 *, u32);
 extern void fn_8005190C(void);
 extern u32 fn_80051958(const char *);
 extern int fn_80053A30(void);
@@ -96,7 +96,7 @@ void fn_80053F38(AhxPlayer *player) {
     SJCK items[2];
     SJCK temps[2];
     s32 total_2;
-    u32 stream;
+    uintptr_t stream;
     SJ **list;
     s32 size;
     s32 n;
@@ -186,7 +186,7 @@ void fn_800541EC(AhxPlayer *player) {
 }
 
 void fn_80054224(AhxPlayer *player) {
-    u32 bitstream;
+    uintptr_t bitstream;
 
     player->unk_18 = 0;
     player->decoded = 0;
@@ -202,7 +202,7 @@ void fn_80054224(AhxPlayer *player) {
         player->bitstream = 0;
         fn_800504BC(bitstream);
     }
-    player->bitstream = fn_800504EC(player->input);
+    player->bitstream = (uintptr_t)fn_800504EC(player->input);
     fn_80051594(player->decoder, player->bitstream);
     player->state = 1;
 }
@@ -217,7 +217,7 @@ int fn_800542BC(AhxPlayer *player) {
 
 void fn_800542C8(AhxPlayer *player) {
     u32 index;
-    u32 value;
+    uintptr_t value;
 
     if (player != 0) {
         value = player->bitstream;
@@ -258,11 +258,11 @@ AhxPlayer *fn_80054354(SJ *input, s32 channels, SJ **output, AhxPlayer *work, u3
         player = table[index];
     }
     player->index = index;
-    player->bitstream = fn_800504EC(input);
+    player->bitstream = (uintptr_t)fn_800504EC(input);
     if (player->bitstream == 0) {
         return 0;
     }
-    player->decoder = fn_800517C0(&player->work, 0x2BCC);
+    player->decoder = (uintptr_t)fn_800517C0(&player->work, 0x2BCC);
     if (player->decoder == 0) {
         return 0;
     }

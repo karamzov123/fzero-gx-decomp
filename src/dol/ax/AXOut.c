@@ -58,7 +58,7 @@ extern void OSSleepThread(OSThreadQueue *queue);
 extern void OSWakeupThread(OSThreadQueue *queue);
 extern void __AXSyncPBs(u32);
 extern void __AXPrintStudio(void);
-extern uintptr_t __AXGetCommandListAddress(void);
+extern u8 *__AXGetCommandListAddress(void);
 extern void __AXServiceCallbackStack(void);
 extern void __AXProcessAux(void);
 extern void __AXNextFrame(void *sbuffer, void *buffer);
@@ -102,7 +102,7 @@ void __AXOutNewFrame(u32 lessDspCycles) {
     __AXLocalProfile.axFrameStart = OSGetTime();
     __AXSyncPBs(lessDspCycles);
     __AXPrintStudio();
-    cl = __AXGetCommandListAddress();
+    cl = (uintptr_t)__AXGetCommandListAddress();
 
     DSPSendMailToDSP(0xBABE0180);
     while (DSPCheckMailToDSP() != 0) {

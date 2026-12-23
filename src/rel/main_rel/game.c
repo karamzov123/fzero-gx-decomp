@@ -431,7 +431,7 @@ extern void timer_set_flag_da5(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_4010(u32 task, void *func);
 extern void fn_1_4030(void (*func)(void));
-extern uintptr_t fn_1_4060(void);
+extern void *fn_1_4060(void);
 extern void fn_1_407C(void);
 extern void fn_1_41A8(void);
 extern u32 fn_1_44A4(void);
@@ -516,7 +516,7 @@ extern void fn_1_86194(f32);
 extern void fn_1_861B4(void);
 extern s32 fn_1_8623C(void);
 extern CarBody *fn_1_86254(s32);
-extern uintptr_t fn_1_8627C(int index);
+extern void *fn_1_8627C(int index);
 extern s8 fn_1_86624(void);
 #if VERSION == VERSION_JPN
 extern u8 fn_1_8AD6C(void);
@@ -1333,7 +1333,7 @@ uintptr_t replay_exit_gap(void) {
         lbl_1_bss_50F8 = 0;
         lbl_1_bss_50FC = 0;
         fn_1_EB080(4);
-        result = fn_1_4060();
+        result = (uintptr_t)fn_1_4060();
     }
     return result;
 }

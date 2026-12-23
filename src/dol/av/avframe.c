@@ -20,9 +20,9 @@ extern void GXSetCPUFifo(void *fifo);
 extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
 extern void GXClearVtxDesc(void);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
-extern uintptr_t GXSetDrawDoneCallback(uintptr_t);
-extern uintptr_t GXGetGPFifo(void);
-extern uintptr_t GXGetCPUFifo(void);
+extern void *GXSetDrawDoneCallback(void (*)(void));
+extern void *GXGetGPFifo(void);
+extern void *GXGetCPUFifo(void);
 extern void GXSaveCPUFifo(void *fifo);
 extern void fn_80072B28(u32);
 extern void GXCopyDisp(void* dest, u8 clear);
@@ -67,7 +67,7 @@ AvVertexAttrFormat avVertexAttrsPositionNormal[3] = {
 
 void fn_8006FCB4(void) {
     VISetBlack(0);
-    GXSetDrawDoneCallback((uintptr_t)fn_800700F4);
+    GXSetDrawDoneCallback(fn_800700F4);
     lbl_801A6CB4 = 0;
     GXDrawDone();
     lbl_801A6CD0 = 1;
@@ -87,13 +87,13 @@ void fn_8006FD1C(void) {
     GXSetDrawDone();
 
     if ((lbl_801A6CE0 & 0x04) != 0) {
-        GXGetFifoPtrs(GXGetGPFifo(), &value_c, &value_8);
-        GXSaveCPUFifo((void *)GXGetCPUFifo());
+        GXGetFifoPtrs((uintptr_t)GXGetGPFifo(), &value_c, &value_8);
+        GXSaveCPUFifo(GXGetCPUFifo());
         fn_800700B4();
         GXSetGPFifo(lbl_801A6D30->fifos[(u32)fn_80070068()]);
     }
 
-    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
+    GXGetFifoPtrs((uintptr_t)GXGetCPUFifo(), &value_c, &value_8);
     lbl_801A6CD8 = value_8;
     fn_80072B28(1);
     fn_8007001C();
@@ -130,7 +130,7 @@ s32 fn_8006FDEC(void) {
         }
     }
 
-    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
+    GXGetFifoPtrs((uintptr_t)GXGetCPUFifo(), &value_c, &value_8);
 
     if (lbl_801A6CD8 > value_8) {
         lbl_801A6CD4 = lbl_801A6CE4 + value_8 - lbl_801A6CD8;
@@ -198,7 +198,7 @@ void fn_8007001C(void) {
 s32 fn_80070068(void) {
     void *v0;
     void *t0;
-    t0 = (void *)GXGetCPUFifo();
+    t0 = GXGetCPUFifo();
     v0 = lbl_801A6D30->fifos[0];
     if (t0 != v0) {
         GXSetCPUFifo(v0);

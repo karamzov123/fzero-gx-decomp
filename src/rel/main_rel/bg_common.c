@@ -1772,7 +1772,7 @@ extern s32 fn_1_467F4(void);
 extern void fn_1_451E4(void);
 extern void reset_exec(void);
 extern u32 fn_1_46C70(char *);
-extern uintptr_t fn_1_45B68(void *);
+extern void *fn_1_45B68(void *);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 
@@ -1820,7 +1820,7 @@ void fn_1_10688C(void) {
             OSPanic(lbl_1_data_3F34C, BG_COMMON_LINE(0x83A), "is not in ARAM");
         }
         lbl_1_bss_854CC[i] = fn_1_45B2C(info);
-        lbl_1_bss_85834[i] = fn_1_45B68(info);
+        lbl_1_bss_85834[i] = (u32)(uintptr_t)fn_1_45B68(info);
         fn_1_45850(info);
         if (lbl_1_bss_85B80 < lbl_1_bss_854CC[i]) {
             lbl_1_bss_85B80 = lbl_1_bss_854CC[i];

@@ -527,7 +527,7 @@ extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
-extern uintptr_t fn_1_154E34(s32 *);
+extern void *fn_1_154E34(s32 *);
 extern u32 fn_1_1563E8(const u8 *, u32);
 extern void fn_1_1596DC(u32);
 extern void pad_init_state(void);

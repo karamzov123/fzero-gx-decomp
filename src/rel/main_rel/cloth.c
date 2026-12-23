@@ -63,7 +63,7 @@ typedef Vec3 fn_1_102C08_Vec;
 extern void fn_1_41A8(void);
 extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
-extern uintptr_t fn_80077B14(void *);
+extern void *fn_80077B14(void *);
 extern void *fn_80077B64(void *);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
@@ -380,7 +380,7 @@ void cloth_build_mesh(void *arg0) {
             lbl_1_bss_85270 = 0;
         }
         count = fn_80077B64((struct Sig_fn_80077B64_fn_80077B64_Arg0 *)arg0);
-        v2 = fn_80077B14( (struct Obj1024F8 *)((struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 *)arg0));
+        v2 = (uintptr_t)fn_80077B14( (struct Obj1024F8 *)((struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 *)arg0));
         lbl_1_bss_85268 = (CasNode *)
             fn_1_4630(__OSCurrHeap, *count * 68, "cloth.c", 287);
         v3 = 1e-07;
