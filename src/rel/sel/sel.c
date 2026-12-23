@@ -674,7 +674,7 @@ extern u8 fn_1_128DD8(u8);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3FCB0(s32);
 extern void fn_1_3FCD4(u32);
-extern void fn_1_3ED8C(u32, u32, u32, u32, u32, u32, u32);
+extern void fn_1_3ED8C(void *, u32, u32, u32, u32, u32, u32);
 extern void fn_1_52E0(u8);
 extern void fn_1_5328(u8);
 extern MachineRecord *fn_1_36AD0(void);

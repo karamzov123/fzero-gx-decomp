@@ -344,7 +344,7 @@ def census(ver):
     files = sorted(str(p) for p in pathlib.Path('src').rglob('*.c')); hits = collections.defaultdict(set)
     with tempfile.TemporaryDirectory() as td:
         inc = pathlib.Path(td) / 'assets'; inc.mkdir(); (inc / 'lbl_80095EC0.inc').write_text('0')
-        base = ['-std=c11', '-fsyntax-only', f'-DBUILD_VERSION={VER[ver]}', f'-DVERSION_{ver}', '-Iinclude',
+        base = ['-std=c11', '-fsyntax-only', '-ffreestanding', f'-DBUILD_VERSION={VER[ver]}', f'-DVERSION_{ver}', '-Iinclude',
                 f'-Ibuild/{ver}/include', f'-I{td}']
         runs = [['gcc', *base, '-Wint-to-pointer-cast', '-Wpointer-to-int-cast'],
                 ['clang', *base, '-Wno-everything', '-Wno-error', '-Wno-int-conversion',

@@ -269,7 +269,7 @@ extern s16 lbl_8006D24C(f32,f32);
 extern void fn_8006F1F0(void *,void *,void *);
 extern void fn_8006F4E0(s16 *arg0);
 extern int fn_1_20A5C(void *, void *);
-extern u32 fn_1_15578(void *, void *, void *, void *, u32, void *, u32, uintptr_t, u32, uintptr_t);
+extern u32 fn_1_15578(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
 extern s16 camera_get_entry_field_0xa8(u32 index);
 extern void camera_set_entry_field_0xa8(u8 index, s16 value);
 extern s16 camera_get_entry_field_0xa4(u32 index);
