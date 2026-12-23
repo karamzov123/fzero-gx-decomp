@@ -1604,7 +1604,7 @@ void sound_system_update(void) {
     u32 count;
 
 #if VERSION == VERSION_JPN
-    AXRegisterCallback((u32)sound_ax_frame_callback);
+    AXRegisterCallback((uintptr_t)sound_ax_frame_callback);
 #else
     if (lbl_1_bss_6EAA5 != 0) {
         return;

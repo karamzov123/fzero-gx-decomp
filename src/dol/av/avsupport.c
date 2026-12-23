@@ -11,7 +11,7 @@ typedef struct AvDispTexObject {
 
 typedef struct AvDispTexEntry {
     u32 pad00;
-    u32 data;
+    void *data;
 } AvDispTexEntry;
 
 /* SDK DVDFileInfo. */

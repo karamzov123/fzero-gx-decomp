@@ -421,7 +421,7 @@ void fn_80008A4C(RenderRect *rect) {
 }
 
 void fn_80008BA8(void *dst, const void *src, u32 size) {
-    u32 bits = (u32)src | (u32)dst;
+    uintptr_t bits = (uintptr_t)src | (uintptr_t)dst;
 
     if (bits & 3) {
         memcpy(dst, src, size);

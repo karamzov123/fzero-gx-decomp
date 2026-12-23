@@ -82,7 +82,7 @@ typedef struct PerfMemReg {
     u16 unk_58;
 } PerfMemReg;
 
-typedef u32 (*PerfAllocFn)(u32);
+typedef void *(*PerfAllocFn)(u32);
 
 extern PerfMemReg *__memReg;
 #ifdef VERSION_GFZP01
@@ -126,7 +126,7 @@ extern void GXSetDrawSync(u16 token);
 extern void GXInitXfRasMetric(void);
 extern void OSSetPeriodicAlarm(void *, u64, u64, void (*)(void));
 extern void OSCancelAlarm(void *);
-extern void __PERFDrawInit(u32 arg0);
+extern void __PERFDrawInit(void (*arg0)(void));
 
 void PERFGetAllMemMetrics(PerfEntry *s, u32 i);
 void PERFTokenCallback(u32 arg0);
@@ -257,7 +257,7 @@ void PERFTokenCallback(u32 arg0) {
     }
 }
 
-u32 PERFInit(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, u32 arg5) {
+u32 PERFInit(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, void (*arg5)(void)) {
     u32 size;
     u32 i;
 

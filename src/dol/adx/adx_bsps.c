@@ -107,9 +107,9 @@ s32 ADX_DecodeInfoSpsd(SpsdHeader *header, s32 size, s16 *data_offset, s8 *encod
     count = sample_count;
     per = samples_per_block;
     cd = codec;
-    escaped = (s32)&sample_count == size;
-    escaped = (s32)&samples_per_block == size;
-    escaped = (s32)&codec == size;
+    escaped = (intptr_t)&sample_count == size;
+    escaped = (intptr_t)&samples_per_block == size;
+    escaped = (intptr_t)&codec == size;
     *data_offset = header->data_offset * 16;
     *channels = (header->channel_flags & 3) + 1;
     *sample_rate = header->sample_rate;

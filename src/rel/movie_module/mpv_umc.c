@@ -11,7 +11,7 @@ MPVMCFunction lbl_12_bss_6948[2][2][2];
 MPVMCFunction lbl_12_bss_6968[2][2][2];
 extern void MPVUMC_DecodeMotionBlocks(MPVContext *context, u8 *destination, MPVBlockOffsets *offsets, MPVPlaneSet *planes, const MPVMotionInfo *motion);
 extern void MPVUMC_PredictBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
-extern u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
+extern uintptr_t MPVUMC_AddResidualBlocks(MPVMacroblockSources *sources, MPVOutputBlocks *out, s32 cbp);
 extern void MPVUMC_CopyOutputBlock(u8 *src, MPVOutputBlocks *out, void *unused);
 extern void MPVMC08_OneRef1p(MPVMCContext *context);
 extern void MPVMC_Copy16x16Full(MPVMCContext *context);
@@ -190,7 +190,7 @@ void MPVUMC_PredictBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 c
 /* fzgx:end MPVUMC_PredictBlocks */
 
 /* fzgx:begin MPVUMC_AddResidualBlocks */
-u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
+uintptr_t MPVUMC_AddResidualBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s32 cbp) {
     s16 * coef_base;
     u8 *d;
     s16 *coef;
@@ -302,7 +302,7 @@ u32 MPVUMC_AddResidualBlocks(MPVMacroblockSources *src, MPVOutputBlocks *out, s3
         coef = next_coef;
         cbp <<= 1;
     }
-    return (u32)pred;
+    return (uintptr_t)pred;
 }
 /* fzgx:end MPVUMC_AddResidualBlocks */
 

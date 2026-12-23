@@ -282,7 +282,7 @@ struct fn_800712E4_Arg0 {
 
 struct fn_800712E4_Arg1 {
     u8 pad_00[4];
-    u32 field_04;
+    uintptr_t field_04;
 };
 
 void fn_800712E4(struct fn_800712E4_Arg0 *arg0, struct fn_800712E4_Arg1 *arg1,

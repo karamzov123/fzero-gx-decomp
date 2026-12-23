@@ -82,7 +82,7 @@ u32 _prolog(void) {
     module = (struct PrologModule *)(v0 + (uintptr_t)OSGetArenaLo());
     sample_lz_decode(data,module);
     bss = (void *)((((((uintptr_t)module) + (31)) + module->offset)) & ~31);
-    moduleSize = (u32)bss + module->size - (u32)module;
+    moduleSize = (u32)((uintptr_t)bss + module->size - (uintptr_t)module);
     OSSetArenaLo(module);
     module = OSAllocFromArenaLo(moduleSize,32);
     OSLinkFixed(module,bss);

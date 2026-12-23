@@ -159,12 +159,12 @@ u32 __OSCoreClock AT_ADDRESS(0x80000000 + 0xFC);
 /* fzgx-allow: A1 SDK absolute-addressed GX write-gather pipe */
 volatile PerfWGPipe __GXWGFifo AT_ADDRESS(FZGX_ADDR_GXFIFO);
 
-void __PERFDrawInit(u32 arg0) {
+void __PERFDrawInit(void (*arg0)(void)) {
     u32 counter;
 
     PSMTXIdentity(&lbl_80178C18);
     counter = lbl_801A6C54;
-    lbl_801A6C74 = (void (*)(void))arg0;
+    lbl_801A6C74 = arg0;
     lbl_801A6C60 = __OSCoreClock / 60 * 3;
     lbl_801A6C64 = ((counter + 1) * 7);
     lbl_801A6C68 = __OSBusClock / 120;
