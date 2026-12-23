@@ -67,7 +67,7 @@ u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
 #define WAIT_GATHER_PIPE()
 #endif
 
-extern uintptr_t fn_800793D4(void *, u32, u32);
+extern void *fn_800793D4(void *, u32, u32);
 void fn_800725DC(GXStateColor color);
 void fn_80072614(GXStateColor color);
 extern void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXStateColor color);

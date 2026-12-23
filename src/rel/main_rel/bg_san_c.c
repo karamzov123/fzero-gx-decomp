@@ -399,7 +399,7 @@ extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
-extern void *GXGetTexObjData(void *);
+extern u32 GXGetTexObjData(void *);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 /* Pool primer: reproduces the TU's shared literal pool layout (0.0f). */
 void fn_1_DB53C(void *arg0, f32 arg1) {
@@ -430,7 +430,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
     fn_80072864(0);
     fn_800728A8(1, 4, 1, 0);
     fn_80073778(tex, 0);
-    GXInitTexObj(tex, GXGetTexObjData(tex), GXGetTexObjWidth(tex), GXGetTexObjHeight(tex),
+    GXInitTexObj(tex, (void *)(uintptr_t)GXGetTexObjData(tex), GXGetTexObjWidth(tex), GXGetTexObjHeight(tex),
                  GXGetTexObjFmt(tex), 0, 1, 0);
     fn_8007245C(0x2A00);
     fn_800747D0(4, 0, 1, 1, 0, 2, 2);

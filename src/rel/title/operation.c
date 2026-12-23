@@ -95,7 +95,7 @@ extern void (*lbl_1_bss_26C60)(void);
 extern void fn_1_2C688(void *);
 extern void pad_update_connections(void);
 extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_3EB78(s32, void *, void *, u32);
+extern void fn_1_3EB78(s32, void *, void *, u32 *);
 extern void fn_1_3EC88(s32, void *);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);

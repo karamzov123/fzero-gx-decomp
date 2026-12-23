@@ -85,7 +85,7 @@ void fn_800791E8(u8 *dst, u8 *src, u32 nBytes) {
     LCQueueWait(0);
 }
 
-uintptr_t fn_800793D4(u8 *arg0, u32 arg1, u32 arg2) {
+void *fn_800793D4(u8 *arg0, u32 arg1, u32 arg2) {
     u32 i;
     u32 blocks;
     u32 tail;
@@ -94,7 +94,7 @@ uintptr_t fn_800793D4(u8 *arg0, u32 arg1, u32 arg2) {
 
     did = 0;
     if (lbl_801A6DB8 == 0) {
-        return (uintptr_t)memset(arg0, arg1 & 0xFF, arg2);
+        return memset(arg0, arg1 & 0xFF, arg2);
     }
     tail = arg2 & 0x1F;
     blocks = arg2 >> 10;
@@ -120,7 +120,7 @@ uintptr_t fn_800793D4(u8 *arg0, u32 arg1, u32 arg2) {
     if (tail != 0) {
         memset(arg0, arg1 & 0xFF, tail);
     }
-    return LCQueueWait(0);
+    return (void *)(uintptr_t)LCQueueWait(0);
 }
 
 void fn_800794F0(u8 *dst, u8 *src, s32 len) {

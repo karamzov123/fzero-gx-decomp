@@ -44,7 +44,7 @@ extern void fn_1_F4794(u16 count);
 extern void fn_1_12F10C(MachineRecord *);
 extern void fn_1_3EF8C(int);
 extern void fn_1_3ED8C(RaceState *setup, u8 unk_4, u8 unk_1404, u8 course, u8 unk_7, u8 racers, u32 flags);
-extern void fn_1_3EB78(int, u8 *, u8 *, int);
+extern void fn_1_3EB78(int, u8 *, u8 *, u32 *);
 extern void fn_1_3EC88(int, void *);
 extern void fn_1_3EFF0(void *, int);
 extern void fn_1_3FCB0(s32);

@@ -260,7 +260,7 @@ static inline AXVPBNode *__AXPopStackFromBottom(u32 priority) {
     return voice;
 }
 
-uintptr_t AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
+void *AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
     u32 interrupts;
     AXVPBNode *voice;
     u32 i;
@@ -288,7 +288,7 @@ uintptr_t AXAcquireVoice(u32 priority, u32 callback, u32 user_context) {
         __AXSetPBDefault(voice);
     }
     OSRestoreInterrupts(interrupts);
-    return (uintptr_t)voice;
+    return voice;
 }
 
 void AXSetVoicePriority(AXVPBNode *arg0, u32 arg1) {

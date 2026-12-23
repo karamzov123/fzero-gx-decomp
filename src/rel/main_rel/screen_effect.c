@@ -215,7 +215,7 @@ extern s32 lbl_8006D3D0(f32 x);
 extern u32 GXGetTexObjFmt(void *arg0);
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
-extern void *GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
+extern u32 GXGetTexObjData(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u8 fn_1_7879C(u32);
 extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void fn_1_727BC(u8 slot, u8 index);
@@ -1999,7 +1999,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
 
 void fn_1_77B80(Sig_GXInitTexObjLOD_GXTexObj *obj) {
     lbl_1_bss_6D1A8 = obj;
-    GXInitTexObj(lbl_1_bss_6D1A8, GXGetTexObjData(lbl_1_bss_6D1A8), GXGetTexObjWidth(lbl_1_bss_6D1A8),
+    GXInitTexObj(lbl_1_bss_6D1A8, (void *)(uintptr_t)GXGetTexObjData(lbl_1_bss_6D1A8), GXGetTexObjWidth(lbl_1_bss_6D1A8),
                  GXGetTexObjHeight(lbl_1_bss_6D1A8), GXGetTexObjFmt(obj), Sig_GXInitTexObj_GX_REPEAT,
                  Sig_GXInitTexObj_GX_REPEAT, 0);
     GXInitTexObjLOD(lbl_1_bss_6D1A8, Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0,

@@ -145,7 +145,7 @@ extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
 extern void camera_set_entry_field_0xa8(u8,s16);
 extern s32 fn_1_3F1AC(void);
-extern u32 sound_bgm_play(void *,u32);
+extern void sound_bgm_play(void *, u32);
 extern u32 lbl_1_bss_6F23C;
 #include "game/story_progress.h"
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)

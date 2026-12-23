@@ -67,7 +67,7 @@ extern void PADSetAnalogMode(u32 mode);
 extern void fn_8006B188(void);
 extern BOOL OSLink(void *newModule, void *bss);
 extern s32 OSUnlink(void *);
-extern uintptr_t fn_800793D4(void *, u32, u32);
+extern void *fn_800793D4(void *, u32, u32);
 s32 fn_80005E0C(void);
 
 void fn_80005660(void);
