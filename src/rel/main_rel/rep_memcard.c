@@ -61,7 +61,12 @@ extern void fn_1_B9DE8(RepMemcardReplay *replay);
 extern s32 fn_1_BA144(RepMemcardReplay *replay);
 extern void fn_1_BC29C(RepMemcardReplay *replay);
 extern void fn_1_BC310(RepMemcardReplay *replay);
+#ifdef __MWERKS__
 extern void fn_1_C0510(void *arg0, u32 arg1, uintptr_t arg2);
+#else
+extern void fn_1_C0510(void *arg0);
+#define fn_1_C0510(arg0, arg1, arg2) (fn_1_C0510)(arg0)
+#endif
 extern void fn_1_C1394(RepMemcardReplay *replay);
 extern s32 fn_1_FA638(void);
 extern void fn_1_159440(s32 arg0, s32 arg1);

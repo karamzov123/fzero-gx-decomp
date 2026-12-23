@@ -75,7 +75,12 @@ extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv(const f32 *projection);
 extern void GXBeginDisplayList(void *list, u32 size);
 extern u32 GXEndDisplayList(void);
+#ifdef __MWERKS__
 extern void GXClearVtxDesc(u32 value);
+#else
+extern void GXClearVtxDesc(void);
+#define GXClearVtxDesc(value) (GXClearVtxDesc)()
+#endif
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
 

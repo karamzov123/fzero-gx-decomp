@@ -105,7 +105,13 @@ extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(u8 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
 extern void (*fn_80074A7C(void (*)(void)))(void);
+#ifdef __MWERKS__
 extern uintptr_t fn_80077BAC(uintptr_t callback);
+#else
+struct AvDrawCall;
+extern s32 (*fn_80077BAC(s32 (*callback)(struct AvDrawCall *)))(struct AvDrawCall *);
+#define fn_80077BAC(cb) ((uintptr_t)(fn_80077BAC)((s32 (*)(struct AvDrawCall *))(cb)))
+#endif
 #ifdef __MWERKS__
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
 #else

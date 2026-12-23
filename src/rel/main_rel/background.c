@@ -132,7 +132,12 @@ typedef struct {
 typedef s32 (*FilterCallback)(u32, void *);
 extern void fn_1_9AF80(CourseObject *obj, s32 count, s32 reset);
 extern void fn_1_9CC6C(void *arg0, s32 arg1);
+#ifdef __MWERKS__
 extern void lbl_8006D7B0(s32);
+#else
+extern void lbl_8006D7B0(void);
+#define lbl_8006D7B0(arg) (lbl_8006D7B0)()
+#endif
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);

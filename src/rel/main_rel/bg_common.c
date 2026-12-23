@@ -1911,7 +1911,7 @@ s32 fn_1_106CAC(void) {
 extern s32 fn_1_106CAC(void);
 extern s32 OSIsThreadTerminated(void *arg0);
 extern u32 OSCreateThread(void *arg0, void *(*arg1)(void *), void *arg2, void *arg3, u32 arg4, u32 arg5, u32 arg6);
-extern long OSResumeThread(void *arg0);
+extern s32 OSResumeThread(void *arg0);
 
 void fn_1_106D30(void) {
     if (OSIsThreadTerminated(&lbl_1_bss_85B98) == 0 || lbl_1_bss_854C8 == 2) {

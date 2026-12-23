@@ -12,7 +12,7 @@ typedef struct RelocData {
     u32 values[1];
 } RelocData;
 
-extern void *fn_1_48B0(u32 size, u32 align);
+extern void *fn_1_48B0(uintptr_t size, u32 align);
 extern void *fn_1_D3884(char *path);
 extern void fn_800711A8(void *model);
 extern void fn_80071718(void *texture);

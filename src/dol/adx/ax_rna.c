@@ -349,11 +349,11 @@ void AXRNA_ExecServer(void) {
 
 void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
-void ARQPostRequest(void *request, unsigned long owner, unsigned long type, unsigned long priority,
-                    unsigned long source, unsigned long destination, unsigned long length,
+void ARQPostRequest(void *request, u32 owner, u32 type, u32 priority,
+                    uintptr_t source, uintptr_t destination, u32 length,
                     ARQCallback callback);
 
-void DCFlushRange(void *address, unsigned long length);
+void DCFlushRange(void *address, u32 length);
 
 void axrna_end_flash(unsigned long request_address);
 
@@ -808,8 +808,8 @@ RNAResource *RNARES_Create(void);
 void RNARES_Destroy(void *);
 u32 RNARES_GetBuf(RNAResource *resource);
 u32 RNARES_GetBufSize(RNAResource *resource);
-SJ *SJRBF_Create(void *buffer, long size, long extra);
-AXVPB *AXAcquireVoice(unsigned long priority, void (*callback)(void *), unsigned long user_context);
+SJ *SJRBF_Create(void *buffer, int size, int extra);
+AXVPB *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 void AXFreeVoice(void *);
 extern void AXSetVoiceSrcType(void *, s32);
 extern void AXSetVoiceSrc(void *, void *);
@@ -922,7 +922,7 @@ static inline void AXRNA_Destroy_inl(AXRNAHandle *handle) {
     memset(handle, 0, sizeof(AXRNAHandle));
 }
 
-AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
+AXRNAHandle *AXRNA_Create(SJ **inputs, s32 max_channels) {
     AXRNAHandle *handle;
     unsigned int handle_index;
     unsigned int channel;

@@ -612,7 +612,12 @@ extern s32 fn_1_F22D4(void);
 extern u32 fn_1_F2338(s32, u32);
 extern void fn_1_F23D8(void);
 extern void StoryGhostStartDisp(void);
+#ifdef __MWERKS__
 extern void fn_1_F2780(u8 humans, u8 *ports);
+#else
+extern void fn_1_F2780(void);
+#define fn_1_F2780(humans, ports) (fn_1_F2780)()
+#endif
 extern void fn_1_F2DDC(void);
 extern void fn_1_F2E50(s32);
 extern void fn_1_F2EB8(void);

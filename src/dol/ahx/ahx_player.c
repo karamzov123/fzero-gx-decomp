@@ -35,8 +35,15 @@ extern s32 fn_80050180(uintptr_t);
 extern u32 fn_800501EC(uintptr_t);
 extern void fn_800504BC(uintptr_t);
 extern void *fn_800504EC(SJ *);
+#ifdef __MWERKS__
 extern int fn_80050F64(uintptr_t);
 extern int fn_80050F6C(uintptr_t);
+#else
+extern int fn_80050F64(void);
+extern int fn_80050F6C(void);
+#define fn_80050F64(decoder) (fn_80050F64)()
+#define fn_80050F6C(decoder) (fn_80050F6C)()
+#endif
 extern s32 fn_80050F74(uintptr_t);
 extern s32 fn_80050F90(uintptr_t, uintptr_t, uintptr_t, s32);
 extern s32 fn_800510C4(uintptr_t);

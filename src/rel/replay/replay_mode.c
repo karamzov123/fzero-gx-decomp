@@ -78,7 +78,12 @@ extern void sound_scene_end(void);
 extern void fn_1_47A60(s16);
 extern void game_b_free_extra(u32);
 extern u32 fn_1_154D84(void *);
+#ifdef __MWERKS__
 extern void fn_1_1547FC(u32);
+#else
+extern void fn_1_1547FC(void);
+#define fn_1_1547FC(arg) (fn_1_1547FC)()
+#endif
 extern void fn_1_41A8(void);
 
 void fn_13_A6C(RaceState *race);

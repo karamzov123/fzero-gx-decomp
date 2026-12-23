@@ -506,7 +506,12 @@ static void fn_1_96C40_grid(s32 cx, s32 cz);
 extern void fn_1_983CC(void *, void *);
 extern s32 fn_1_A5DC4(void);
 extern f32 get_perspective_tan(void);
+#ifdef __MWERKS__
 extern s32 prog_is_disabled(u8);
+#else
+extern int prog_is_disabled(void);
+#define prog_is_disabled(idx) (prog_is_disabled)()
+#endif
 extern void fn_1_A7294(Car *, u32);
 extern void fn_1_A744C(Car *, u32);
 extern void fn_1_A7728(Car *);

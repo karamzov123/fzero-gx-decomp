@@ -139,7 +139,12 @@ extern void fn_8006331C(u8, u8);
 extern void fn_80062654(void);
 extern void fn_80064F74(void);
 #else
+#ifdef __MWERKS__
 extern void fn_80062654(u8);
+#else
+extern void fn_80062654(void);
+#define fn_80062654(ch) (fn_80062654)()
+#endif
 #endif
 extern void fn_80064E84(u8, u8);
 

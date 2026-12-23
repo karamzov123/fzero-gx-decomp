@@ -105,7 +105,12 @@ extern void fn_1_55210(void *value);
 extern void *fn_1_563B8(void *);
 extern void fn_1_566EC(int enable, u8 alpha);
 extern void avline_set_blend(u32 type, u32 src, u32 dst, u32 op);
+#ifdef __MWERKS__
 extern void fn_1_7EB8C(void *, f32);
+#else
+extern void fn_1_7EB8C(void *);
+#define fn_1_7EB8C(obj, alpha) (fn_1_7EB8C)(obj)
+#endif
 extern void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);

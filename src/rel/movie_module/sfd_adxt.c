@@ -52,7 +52,7 @@ void SFA_Finish(void);                                                   /* SFA_
 SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);           /* SJRBF_Create */
 void SJ_SplitChunk(SJCK *chunk, int size, SJCK *first, SJCK *second);       /* SJ_SplitChunk */
 double log(double value);                                         /* log */
-int strncmp(const char *a, const char *b, u32 size);
+int strncmp(const char *a, const char *b, unsigned long size);
 int memcmp(const void *a, const void *b, u32 size);
 unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 
