@@ -54,16 +54,16 @@ extern s32 ddh_cc_initinterrupts(void);
 s32 InitMetroTRKCommTable(s32 transport);
 
 /* --- dol/TRKEXICallBack.c --- */
-extern u32 OSEnableScheduler(u32, u32);
-extern u32 TRKLoadContext(u32, u32);
+extern s32 OSEnableScheduler(void);
+extern void TRKLoadContext(u32 context, u32 exception);
 
 void TRKEXICallBack(u32 arg0, u32 arg1);
 
 /* --- dol/TRKTargetContinue.c --- */
-extern u32 ReserveEXI2Port(void);
-extern u32 TRKSwapAndGo(void);
-extern u32 TRKTargetSetStopped(u32);
-extern u32 UnreserveEXI2Port(void);
+extern void ReserveEXI2Port(void);
+extern void TRKSwapAndGo(void);
+extern void TRKTargetSetStopped(u32 arg0);
+extern void UnreserveEXI2Port(void);
 
 s32 TRKTargetContinue(void) {
     TRKTargetSetStopped(0);

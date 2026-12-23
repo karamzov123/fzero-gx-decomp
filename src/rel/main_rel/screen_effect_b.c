@@ -112,7 +112,7 @@ extern intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 v
 extern void stcoli_preload(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(intptr_t arg0);
-extern s32 fn_1_46DC4(intptr_t value);
+extern s32 fn_1_46DC4(const char *path);
 extern s16 fn_1_6B48(s32 index);
 extern s32 fn_1_6F84(void);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
@@ -1504,9 +1504,9 @@ void fn_1_7B184(void *arg) {
     sprintf(buf_28, "%sst%02d.gma.lz", "stage/", arg);
     sprintf(buf_08, "stage/COLI_COURSE%02d.lz", arg);
 
-    fn_1_46DC4((uintptr_t)buf_48);
-    fn_1_46DC4((uintptr_t)buf_28);
-    fn_1_46DC4((uintptr_t)buf_08);
+    fn_1_46DC4(buf_48);
+    fn_1_46DC4(buf_28);
+    fn_1_46DC4(buf_08);
 }
 
 

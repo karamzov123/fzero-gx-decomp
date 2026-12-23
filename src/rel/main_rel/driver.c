@@ -66,7 +66,7 @@ extern void fn_1_A7E60(s8 arg0, s8 arg1, Driver *driver, s32 arg3, Vec3 *seat);
 extern void *fn_1_D3884(void *name);
 extern void fn_80006E10(const char *path);
 extern u32 fn_80077D40();
-extern uintptr_t fn_80071470(uintptr_t, u32);
+extern uintptr_t fn_80071470(void *arg0, u32 arg1);
 extern void fn_80071718(void *value);
 extern void fn_1_A8270(Driver *self, s32 arg1);
 extern void fn_1_A8528(Driver *driver, CarBody *car);
@@ -76,7 +76,7 @@ extern void fn_800711A8(void *value);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8F40(u8 arg0);
 #include "mathutil_data.h"
-extern u32 mathutil_mtxA_rotate_y(u32);
+extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_x(u32);
 extern void fn_1_12AB38(void *arg0);
@@ -86,9 +86,9 @@ extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(intptr_t value);
 extern void fn_1_12A2C4(u32 value);
 extern void fn_1_A7B5C(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
-extern u32 lbl_8006D91C(u32);
-extern u32 lbl_8006D998(u32);
-extern uintptr_t fn_80077A18(void);
+extern void lbl_8006D91C(s32 angle);
+extern void lbl_8006D998(s32 angle);
+extern void **fn_80077A18(void);
 extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_A861C(Driver *cam, CarBody *veh);
@@ -197,8 +197,8 @@ static inline void driver_copy_textures(Car *entry, s32 variant) {
                     sprintf(buffer, driver_texture_variant_format, lbl_1_data_20D1C[index], variant);
                 }
                 resource = fn_1_D3884(buffer);
-                fn_80008BA8((void *)fn_80071470((uintptr_t)((Resource *)slot->textures)->unk_8, 0),
-                            (void *)fn_80071470((uintptr_t)resource->unk_8, 0), fn_80077D40(resource));
+                fn_80008BA8((void *)fn_80071470(((Resource *)slot->textures)->unk_8, 0),
+                            (void *)fn_80071470(resource->unk_8, 0), fn_80077D40(resource));
                 fn_80071718(resource);
             }
         }

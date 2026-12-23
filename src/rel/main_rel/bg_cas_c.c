@@ -77,7 +77,7 @@ u8 lbl_1_data_3EFB0[4] = {0};
 
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u32, u32, u32, u32, u32, u32);
-extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void PSMTXScale(void *, f32, f32, f32);
 extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);

@@ -214,7 +214,7 @@ typedef struct FontViewer {
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, uintptr_t, u32, ARQCallback);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern uintptr_t OSAllocFromArenaHi(u32, u32);
+extern void *OSAllocFromArenaHi(u32 size, u32 align);
 extern uintptr_t OSAllocFromArenaLo(u32, u32);
 
 void fn_1_4B6D4(const FontDrawPacket *pkt, const FontState *state, const FontInfo *font, f32 advance);
@@ -225,9 +225,9 @@ extern s32 fn_1_A6F1C(void);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);
 extern void fn_1_A8EB0(int, int);
-extern u32 ARQSetChunkSize(u32);
+extern void ARQSetChunkSize(u32 size);
 extern u32 ARQGetChunkSize(void);
-extern void GXSetTevColor(u32, FontColor);
+extern void GXSetTevColor(s32 id, GXColor color);
 extern int vsprintf(char *buf, const char *format, __va_list args);
 #include "game/mode.h"
 #include "game/pad_state.h"

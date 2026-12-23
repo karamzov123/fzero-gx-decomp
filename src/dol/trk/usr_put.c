@@ -15,31 +15,31 @@ extern char lbl_80095850[];
 extern char lbl_8009586C[];
 
 extern void MWTRACE(u32, ...);
-extern void *TRKGetBuffer(s32 index);
+extern uintptr_t TRKGetBuffer(s32 arg0);
 extern s32 TRKPollUART(void);
 extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);
-extern s32 TRKReadUARTN(void *dst, u32 size);
-extern s32 TRKAppendBuffer_ui8(void *buffer, const void *data, u32 length);
-extern void TRKReleaseBuffer(void *value);
+extern s32 TRKReadUARTN(u32 arg0, u32 arg1);
+extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
+extern uintptr_t TRKReleaseBuffer(u32 arg0);
 extern u32 GetTRKConnected(void);
 /* MetroTRK declares OSReport non-variadically so MWCC omits crclr 6 at the call site. */
 extern void OSReport(const char *);
 extern void SetTRKConnected(u32);
-extern s32 TRKDoConnect(TRKBuffer *);
-extern s32 TRKDoDisconnect(TRKBuffer *);
-extern s32 TRKDoReset(TRKBuffer *);
-extern s32 TRKDoOverride(TRKBuffer *);
-extern s32 TRKDoVersions(TRKBuffer *);
-extern s32 TRKDoSupportMask(TRKBuffer *);
+extern s32 TRKDoConnect(void);
+extern s32 TRKDoDisconnect(void);
+extern int TRKDoReset(void);
+extern int TRKDoOverride(void);
+extern int TRKDoVersions(void);
+extern int TRKDoSupportMask(void);
 extern s32 TRKDoReadMemory(TRKBuffer *);
 extern s32 TRKDoWriteMemory(TRKBuffer *);
 extern s32 TRKDoReadRegisters(TRKBuffer *);
 extern s32 TRKDoWriteRegisters(TRKBuffer *);
-extern s32 TRKDoContinue(TRKBuffer *);
+extern s32 TRKDoContinue(void);
 extern s32 TRKDoStep(TRKBuffer *);
-extern s32 TRKDoStop(TRKBuffer *);
-extern s32 TRKDoSetOption(TRKBuffer *);
+extern s32 TRKDoStop(void);
+extern u32 TRKDoSetOption(void *message);
 
 s32 TRKTestForPacket(void);
 

@@ -657,7 +657,7 @@ extern s32 fn_1_12F228(void);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_12EF80(u32, void *, void *);
 extern int fn_1_B7E98(int index);
-extern uintptr_t fn_1_13F8B0(u8 key);
+extern void *fn_1_13F8B0(u8 slot);
 extern MachineRecord *fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
 extern u32 SelComDisp(u32 arg0, f32 arg1);
@@ -763,7 +763,7 @@ extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern int bg_lig_const_zero_f(void);
 extern u8 fn_1_128DD8(u8 value);
 extern void *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
-extern u32 fn_1_53FE4(void *, u32);
+extern void fn_1_53FE4(void *arg, u8 idx);
 extern void fn_1_4CF3C(f32 x, const char *format, ...);
 extern int fn_10_1E57C(int arg0, int arg1, int arg2);
 extern void fn_10_1E67C(const char *text);
@@ -811,7 +811,7 @@ extern void fn_80073A58(s32, void *, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;
-extern void fn_1_14E2DC(uintptr_t, s16, f32);
+extern void fn_1_14E2DC(void *parts, s16 lod, f32 alpha);
 extern u8 lbl_10_bss_4EEC0[10368];
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -825,8 +825,8 @@ extern s32 fn_1_FA180(u8, u8);
 extern int fn_10_160BC(s16 value);
 extern void fn_10_14C84(s32 x, s32 y, s32 w, s32 h, f32 alpha);
 extern void fn_10_175F0(const Panel175F0 *arg0, s32 arg1);
-extern u32 fn_1_141A80(u32);
-extern u32 fn_1_141C10(u32);
+extern void fn_1_141A80(s16 arg0);
+extern void fn_1_141C10(u8 arg0);
 extern void fn_1_14108C(s16, s32, s32);
 extern void fn_1_141614(s16);
 extern void fn_1_141754(s32, s32);
@@ -841,9 +841,9 @@ extern u16 fn_1_A5D88(void);
 extern void fn_1_13E080(u32, u32, u32, u32);
 extern void fn_1_52250(const FontDrawPacket *, FontVertex *);
 extern u16 fn_1_A5D9C(void);
-extern void fn_1_131B90(void);
+extern s32 fn_1_131B90(void *obj);
 extern void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices);
-extern void fn_1_131C08(void);
+extern s32 fn_1_131C08(void *arg0, f32 arg1);
 extern void fn_1_13198C(s16, Vec3 *, Vec3 *, Rob *, Rob *, s32);
 extern s16 fn_1_12C930(s16);
 extern s32 fn_10_1A760(s16 *id);
@@ -3406,16 +3406,16 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                             for (k = 0; k < 9; k++) {
                                 other = fn_1_12F118();
                                 if (memcmp(&fn_1_36AD0()[idx], &other[k], sizeof(MachineRecord)) == 0) {
-                                    fn_1_14E2DC((uintptr_t)(lbl_10_bss_493A0 + k * 0xA20),
+                                    fn_1_14E2DC((lbl_10_bss_493A0 + k * 0xA20),
                                                 lbl_10_data_456, scale);
                                     break;
                                 }
                             }
                         } else {
-                            fn_1_14E2DC((uintptr_t)e, lbl_10_data_456, scale);
+                            fn_1_14E2DC(e, lbl_10_data_456, scale);
                         }
                     } else {
-                        fn_1_14E2DC((uintptr_t)(lbl_10_bss_493A0 + idx * 0xA20), lbl_10_data_456, scale);
+                        fn_1_14E2DC((lbl_10_bss_493A0 + idx * 0xA20), lbl_10_data_456, scale);
                     }
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;

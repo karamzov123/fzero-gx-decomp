@@ -61,16 +61,16 @@ typedef struct {
 #include "game/name_tables.h"
 
 extern void fn_1_435C(uintptr_t);
-extern uintptr_t fn_1_4060(void);
+extern TaskNode *fn_1_4060(void);
 extern void game_b_load_extra_by_index(u32);
-extern u32 game_b_free_extra(u32);
-extern u32 fn_1_A8F78(void);
+extern void game_b_free_extra(u32 index);
+extern void fn_1_A8F78(void);
 extern void fn_1_426C(u32);
 extern s32 fn_1_14CEB8(u8 *);
-extern u32 fn_1_134AD4(void);
+extern void fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_1380F0(const void *);
-extern u32 fn_1_13ABA8(u32);
+extern void fn_1_13ABA8(u32 arg0);
 extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_49514(MenuColor);
 extern f32 lbl_8006D188(s16);

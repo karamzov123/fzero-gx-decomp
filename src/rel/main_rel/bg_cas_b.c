@@ -8,7 +8,7 @@
 #include "psvec.h"
 #include "game/vec3.h"
 
-extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
@@ -43,8 +43,7 @@ typedef struct {
     f32 sy[3];         // 0x264
 } CasEntry;
 
-extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod,
-                            f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073A58(int index, void *arg, s8 value);

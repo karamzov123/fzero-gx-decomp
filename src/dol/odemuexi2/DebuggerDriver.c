@@ -149,9 +149,9 @@ u32 DBQueryData(void) {
     return lbl_801A6E34;
 }
 
-extern u32 __OSMaskInterrupts(u32);
+extern OSInterruptMask __OSMaskInterrupts(OSInterruptMask global);
 extern uintptr_t __OSSetInterruptHandler(u32, uintptr_t);
-extern u32 __OSUnmaskInterrupts(u32);
+extern OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global);
 void DBGHandler(s32 arg0, void *arg1);
 void MWCallback(void);
 

@@ -8,10 +8,10 @@
 // __close_console: returns a constant.
 
 /* --- dol/__write_console.c --- */
-extern u32 OSGetConsoleType(void *arg);
-extern s32 InitializeUART(u32 arg);
+extern u32 OSGetConsoleType();
+extern int InitializeUART(void);
 extern s32 WriteUARTN(void *arg0, u32 arg1);
-extern void __TRK_write_console(void *arg0, void *arg1, u32 *arg2, void *arg3);
+extern s32 __TRK_write_console(void *arg0, void *arg1, u32 *arg2);
 
 
 /* --- dol/wchar_io.c --- */

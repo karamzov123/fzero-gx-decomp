@@ -121,8 +121,8 @@ extern void TRK_flush_cache(uintptr_t, u32);
 extern u32 MWTRACE(u32, ...);
 extern void TRKAppendBuffer_ui8(uintptr_t, void *, u32);
 extern s32 TRKDoNotifyStopped(s32);
-extern int TRKAppendBuffer1_ui64(TRKBuffer *, u64);
-extern int TRKReadBuffer1_ui64(TRKBuffer *, u64 *);
+extern DSError TRKAppendBuffer1_ui64(TRKBuffer *buffer, const u64 data);
+extern DSError TRKReadBuffer1_ui64(TRKBuffer *buffer, u64 *data);
 extern DSError TRKAppendBuffer_ui32(TRKBuffer *buffer, const u32 *data, int count);
 extern DSError TRKReadBuffer_ui32(TRKBuffer *buffer, u32 *data, int count);
 extern u32 fn_8008D154(u32);
@@ -474,8 +474,8 @@ void WriteFPSCR(f64 *value) { (void)value; }
 #endif
 
 #if VERSION == VERSION_PAL
-extern void TRK__read_aram(uintptr_t data, u32 start, u32 *length);
-extern void TRK__write_aram(uintptr_t data, u32 start, u32 *length);
+extern void TRK__read_aram(register intptr_t c, register u32 start, u32 *length);
+extern void TRK__write_aram(register intptr_t c, register u32 start, u32 *length);
 
 DSError TRKTargetAccessARAM(uintptr_t data, u32 start, u32 *length, BOOL read) {
     DSError error = 0;
@@ -753,7 +753,7 @@ void TRKPostInterruptEvent(void) {
     }
 }
 
-s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *bytesReadOrWritten, BOOL readRegisters) {
+s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, size_t *bytesReadOrWritten, BOOL readRegisters) {
     TRKExceptionStatus *status;
     u32 sprVal;
     u32 val[2];
@@ -911,7 +911,7 @@ static inline s32 AccessFP(u32 reg, u64 *value, s32 read) {
     return result;
 }
 
-s32 TRKTargetAccessFP(u32 arg0, u32 arg1, TRKBuffer *arg2, u32 *arg3, s32 arg4) {
+s32 TRKTargetAccessFP(u32 arg0, u32 arg1, TRKBuffer *arg2, size_t *arg3, s32 arg4) {
     TRKExceptionStatus *p_status;
     TRKExceptionStatus save;
     u64 value;

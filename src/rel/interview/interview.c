@@ -180,7 +180,7 @@ extern void frustum_set_camera(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 a
 extern void set_perspective(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 extern void fn_80007AB4(void *);
-extern void fn_1_56000(int, int, int);
+extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void save_perspective(void);
 extern void fn_1_55FC4(f32);
 extern void mathutil_mtxA_rotate_z(s16);
@@ -197,14 +197,14 @@ extern void fn_1_7ACDC(int);
 extern void fn_1_79100(void);
 extern void fn_80006E10(const char *);
 extern void fn_1_7F518(s16, char *, s32);
-extern intptr_t fn_1_12A350(char *, s32);
+extern uintptr_t fn_1_12A350(char *name, u32 arg1);
 extern void fn_1_12AB38(const char *);
 extern void *fn_1_12AC00(const char *);
 extern void fn_1_12A2D0(intptr_t);
-extern u32 fn_1_12A734(u32);
+extern void fn_1_12A734(s32 idx);
 extern void fn_1_FE004(void);
-extern void fn_1_FDEC8(void);
-extern void fn_1_FDC00(void);
+extern void fn_1_FDEC8(void **arg0, void *scene);
+extern void fn_1_FDC00(void **arg0, void *arg1, f32 arg2);
 extern void fn_1_14E5E4(void *, f32, s16);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *, f32, void *, s8);
@@ -219,9 +219,9 @@ extern void fn_1_5616C(s32, f32, f32);
 extern void light_load_spec(f32 *value);
 extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
-extern void GXInitLightSpot(u8 *value, int index, f32 value2);
+extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(u8 *value, u32 *data);
-extern void GXInitLightDistAttn(u8 *value, int index, f32 a, f32 b);
+extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(u8 *value, int index);
 extern void light_set_mask(int value);
 extern void camera_save_parameters(f32, f32);
@@ -92782,7 +92782,7 @@ extern f32 lbl_17_rodata_0[80];
 
 
 extern void fn_1_4A00(s32, u8, void *);
-extern u32 camera_c_set_view_pers(void *, void *, u32, f32);
+extern void camera_c_set_view_pers(void *pos, void *at, s16 roll, f32 pers);
 
 /* the camera origin; first object of the TU .rodata */
 static const Vec3 iv_origin = {0.0f, 0.0f, 0.0f};
@@ -93134,9 +93134,9 @@ extern void fn_1_3FDA8(void *, void *);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_FA088(void);
-extern s32 fn_1_FA0A0(void);
+extern void fn_1_FA0A0(void);
 extern s32 fn_1_FA004(void);
-extern s32 fn_1_FA01C(void);
+extern void fn_1_FA01C(void);
 
 
 void fn_17_C9C(void) {
@@ -93899,17 +93899,17 @@ void fn_17_2D24(void) {
 }
 
 
-extern u32 sound_scene_begin(void);
+extern void sound_scene_begin(void);
 extern void game_b_init_effect_archive(void);
 extern u32 light_calc_buf_size(u32,u32,u32);
 extern u32 light_init_buf(uintptr_t);
-extern void LightMain(void);
+extern void LightMain(u8 *buf);
 extern void mathutil_mtxA_rotate_y(s16);
-extern u32 mathutil_mtxA_rotate_x(u32);
+extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern u32 fn_80051E64(void *,void *,u32);
+extern void fn_80051E64(void *adxt, void *work, u32 size);
 extern void sound_bgm_play(void *, u32);
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
@@ -95092,7 +95092,7 @@ GXColor c[3];
 
 extern int camera_get_state_flag(void);
 extern void fn_1_49514(GXColor);
-extern char *game_b_strtable_get(StringTable *, fn_17_58E0_u32);
+extern char *game_b_strtable_get(StringTable *table, u32 index);
 
 static inline GXColor fn_17_58E0_array_read(GXColor *array, fn_17_58E0_s32 index) { return array[index]; }
 void fn_17_58E0(void) {

@@ -147,7 +147,7 @@ extern s32 fn_1_12F258(void);
 extern int fn_1_B7E98(int index);
 extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 extern int fn_1_8623C(void);
-extern u32 fn_1_53FE4(FontDrawPacket *, u32);
+extern void fn_1_53FE4(void *arg, u8 idx);
 extern void fn_1_4CE48(f32 limit, const char *text);
 extern void fn_1_141338(u8 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4);
 extern void fn_1_52718(const FontDrawPacket *packet);
@@ -1318,8 +1318,8 @@ struct fn_1_131C08_Arg0 {
 
 #include "game/mode.h"
 #include "mathutil_data.h"
-extern u32 mathutil_mtxA_rotate_x(u32);
-extern u32 mathutil_mtxA_rotate_y(u32);
+extern void mathutil_mtxA_rotate_x(s32 angle);
+extern void mathutil_mtxA_rotate_y(s32 angle);
 extern u8 bg_lig_noop_a(u8);
 extern void fn_1_151BDC(void *);
 extern void fn_1_14E2DC(void *, s16, f32);

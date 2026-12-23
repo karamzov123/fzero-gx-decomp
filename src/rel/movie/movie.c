@@ -168,9 +168,9 @@ extern void fn_1_49514(GXColor *);
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern u32 sound_bgm_play(void *, u32);
+extern void sound_bgm_play(void *h, u8 track);
 extern void sound_stream_fade(u32, s32);
-extern u32 fn_1_13ABA8(u32);
+extern void fn_1_13ABA8(u32 arg0);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
 extern void fn_1_1380F0(const char *);
@@ -186,7 +186,7 @@ extern void ADXT_Pause(void *, s32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, void *, u32, void (*)(u32));
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, u32, u32, u32, u8);
-extern void GXInitTexObjLOD(GXTexObj *, u32, u32, f32, f32, f32, u8, u8, u32);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 #endif

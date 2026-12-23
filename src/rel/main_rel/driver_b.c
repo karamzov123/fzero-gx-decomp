@@ -29,8 +29,8 @@ typedef struct DebugDraw {
 #include "mathutil_data.h"
 extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void set_perspective(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-extern void fn_800737E4(Mtx44 m, s32 type);
-extern void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
+extern void fn_800737E4(f32 matrix[4][4], s32 type);
+extern void C_MTXOrtho(void *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 extern void GXSetCurrentMtx(u32 value);
 extern void fn_8006F1F0(Vec *pos, Vec *up, Vec *at);
 extern void fn_8007264C(u32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);

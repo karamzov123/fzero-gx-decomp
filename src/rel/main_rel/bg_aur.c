@@ -94,7 +94,7 @@ typedef struct {
 
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
-extern f64 lbl_8006D188(s32 angle);
+extern f32 lbl_8006D188(s32 angle);
 extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *state);
 extern void fn_1_9AD54(void);
@@ -103,7 +103,7 @@ extern void *fn_1_9D260(void);
 extern s16 fn_1_3F0C8(Obj_1_data_2A7E0 *state);
 extern f32 get_perspective_tan(void);
 extern void fn_1_627C();
-extern uintptr_t fn_1_8627C(s32 index);
+extern void *fn_1_8627C(s32 index);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern s16 lbl_8006D24C(f32 y, f32 x);

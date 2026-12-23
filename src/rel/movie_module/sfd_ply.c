@@ -6,7 +6,7 @@
 typedef void (*SfdPictureCountFn)(SfdHandle *handle, int picture_type, SfdPlaybackRuntime *runtime);
 
 extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
-extern void SFTMR_AddTsum(SfdTimerSummary *summary, s64 elapsed);
+extern void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed);
 extern int SFBUF_RingGetDataSiz(SfdHandle *handle, int buffer);                          /* SFBUF_RingGetDataSiz */
 extern int SFBUF_GetWTot(SfdHandle *handle, int buffer);                          /* SFBUF_GetWTot */
 extern int SFBUF_GetRTot(SfdHandle *handle, int buffer);                          /* SFBUF_GetRTot */

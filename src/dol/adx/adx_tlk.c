@@ -74,7 +74,7 @@ extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
 extern void ADXSTM_Destroy(ADXStream *stream);
 extern ADXStream *ADXSTM_Create(SJ *, s32);
 extern void ADXSTM_SetBufSize(ADXStream *, s32, s32);
-extern u32 ADXSTM_SetEos(ADXStream *, u32);
+extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
 extern u32 ADXSTM_EntryEosFunc(ADXStream *, uintptr_t, uintptr_t);
 extern u32 ADXSTM_Seek(ADXStream *, u32);
 extern void ADXSTM_StopNw(ADXStream *);

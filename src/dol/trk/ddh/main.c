@@ -11,7 +11,7 @@ typedef struct CircleBuffer {
     u32 cs;
 } CircleBuffer;
 
-extern void MWTRACE(s32 level, const char *format, ...);
+extern void MWTRACE(u32 arg0, ...);
 
 extern s32 CircleBufferReadBytes(CircleBuffer *cb, u32 data, u32 size);
 extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
@@ -19,12 +19,12 @@ extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size)
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
 extern u32 EXI2_Init(uintptr_t, uintptr_t);
-extern u32 EXI2_EnableInterrupts(void);
+extern void EXI2_EnableInterrupts(void);
 extern s32 EXI2_Poll(void);
 extern s32 EXI2_ReadN(void *data, s32 size);
 extern s32 EXI2_WriteN(u8 *dst, s32 size);
-extern u32 EXI2_Reserve(void);
-extern u32 EXI2_Unreserve(void);
+extern void EXI2_Reserve(void);
+extern void EXI2_Unreserve(void);
 
 s32 lbl_801A6E08 __attribute__((aligned(8)));
 extern u8 lbl_801A5658[0x800];

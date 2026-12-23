@@ -63,7 +63,7 @@ typedef struct NameEntryRGBA {
 
 
 extern void fn_1_435C(uintptr_t);
-extern uintptr_t fn_1_4060(void);
+extern TaskNode *fn_1_4060(void);
 extern void fn_1_49514(NameEntryRGBA);
 extern void *fn_800793D4(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
@@ -823,10 +823,10 @@ struct NameEntryColor {
 
 
 
-extern u32 fn_1_134AD4(void);
+extern void fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_1380F0(const void *);
-extern u32 fn_1_13ABA8(u32);
+extern void fn_1_13ABA8(u32 arg0);
 extern f32 lbl_8006D188(s16);
 static inline f32 name_entry_pulse_scale(u8 c) {
     if (c > 9) {

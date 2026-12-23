@@ -660,7 +660,7 @@ void ReplayInfoDecode(ReplayState *state) {
 #include "dol/boot_picture.h"
 extern s16 fn_1_7B054(void);
 extern MachineRecord *fn_1_36AD0(void);
-extern void fn_1_154CD0(uintptr_t, u32);
+extern void fn_1_154CD0(void *data, u32 size);
 extern void fn_1_3EF14(RaceState *);
 extern void fn_1_78950(void);
 extern void fn_1_7899C(void);
@@ -779,7 +779,7 @@ void fn_1_F3BC0(void) {
     fn_1_F43F0(v0, loc_8, lbl_1_bss_7EFD8.buffer->inputs[v2].accel, 8, 0x8C000);
     v2++;
     }
-    fn_1_154CD0((uintptr_t)v0, ((((loc_8[0] + 7) >> 3) + 31) & ~0x1F));
+    fn_1_154CD0(v0, ((((loc_8[0] + 7) >> 3) + 31) & ~0x1F));
     fn_1_7899C();
 }
 

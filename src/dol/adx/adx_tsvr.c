@@ -46,7 +46,7 @@ extern void *ADXSJD_GetSpsdInfo(void *);
 extern s16 ADXSJD_GetDefPan(void *, s32);
 extern s16 ADXSJD_GetDefOutVol(void *);
 extern void ADXSJD_RestoreSnapshot(void *);
-extern u32 ADXSJD_TakeSnapshot(void *);
+extern void ADXSJD_TakeSnapshot(AdxSjdHandle *arg0);
 extern void ADXSJD_SetTrapNumSmpl(void *, s32);
 extern void ADXSJD_SetTrapDtLen(void *, s32);
 extern void ADXSJD_SetTrapCnt(void *, s32);

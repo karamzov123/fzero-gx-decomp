@@ -43,13 +43,13 @@ void *TRKGetBuffer(int idx);
 
 BOOL TRKDispatchMessage(TRKBuffer *buffer);
 
-DSError TRKTargetContinue(void);
+s32 TRKTargetContinue(void);
 
 BOOL TRKGetNextEvent(TRKEvent *event);
 
 void TRKDestructEvent(TRKEvent *);
 
-DSError TRKTargetInterrupt(TRKEvent *);
+s32 TRKTargetInterrupt(TRKEvent *arg0);
 
 DSError TRKTargetSupportRequest();
 

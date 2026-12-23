@@ -26,7 +26,7 @@ typedef struct {
 extern void fn_800736C0();
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern u32 lbl_8006D7B0(void);
+extern void lbl_8006D7B0(void);
 
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"

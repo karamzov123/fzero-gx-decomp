@@ -157,7 +157,7 @@ extern u32 ARAlloc(u32 value);
 extern u32 AXInit(void);
 extern void MIXInit(void);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
-extern u32 ADXM_SetupThrd(uintptr_t);
+extern void ADXM_SetupThrd(void *params);
 extern void ADXGC_SetupDvdFs(u32 *p);
 extern s32 fn_80068BFC();
 extern void AIInit(u8 *stack);

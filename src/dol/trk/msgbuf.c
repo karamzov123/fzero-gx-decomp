@@ -34,7 +34,7 @@ extern BOOL gTRKBigEndian;
 TRKBuffer lbl_801A36E8[3] __attribute__((aligned(8)));
 const char lbl_800956A0[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
-extern u32 MWTRACE(u32, ...);
+extern void MWTRACE(u32 arg0, ...);
 extern u32 TRKWriteUARTN(uintptr_t, u32);
 extern u32 TRKReleaseMutex(void *);
 extern u32 TRKAcquireMutex(void *);

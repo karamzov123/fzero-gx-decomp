@@ -47,7 +47,7 @@ extern void fn_1_D83E4(struct LigLightObj *obj, u32 index);
 struct LigSeg;
 extern void fn_1_D7A10(struct LigSeg *obj);
 
-extern void fn_1_E87FC(void);
+extern void fn_1_E87FC(void *obj);
 #include "game/game_main.h"
 extern s32 fn_1_4404(void);
 extern void fn_1_446C(void);

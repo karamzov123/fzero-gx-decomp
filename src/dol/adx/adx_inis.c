@@ -46,9 +46,9 @@ extern int ADXM_IsSetupThrd(void);
 int lbl_8012B6E8 = 1;
 /* CRI's build banner; ADXT_Init reads the pointer once (retail keeps the load). */
 static const char *const volatile adxt_build = "\nADXT/GC Ver.8.84 Build:May  9 2003 17:11:01\n";
-extern u32 ADXT_ExecFsSvr(void);
-extern u32 ADXT_ExecServer(void);
-extern u32 LSC_ExecServer(void);
+extern void ADXT_ExecFsSvr(void);
+extern void ADXT_ExecServer(void);
+extern void LSC_ExecServer(void);
 extern u32 ADXERR_CallErrFunc1(const char *, const char *);
 
 int adxt_exec_fssvr(void *object);

@@ -389,7 +389,7 @@ extern void fn_8006F5C4(s16 *, s16 *, s16 *);
 void ghost_pack_bits(u32 *out, u32 *x, u32 *y, u32 *z);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5621C(f32, f32, f32, f32);
-extern void fn_1_56000(u8, u8, u8);
+extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_55FF0(f32);
 extern void fn_1_14E5E4(void *, s16, f32);
 extern void fn_1_87610(void *, void *);

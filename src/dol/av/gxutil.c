@@ -76,8 +76,8 @@ extern void GXSetProjectionv(const f32 *projection);
 extern void GXBeginDisplayList(void *list, u32 size);
 extern u32 GXEndDisplayList(void);
 extern void GXClearVtxDesc(u32 value);
-extern void GXSetVtxDesc(u32 index, u32 value);
-extern void GXSetVtxAttrFmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
+extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
+extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
 
 void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
 void fn_800720B0(s32 arg0);

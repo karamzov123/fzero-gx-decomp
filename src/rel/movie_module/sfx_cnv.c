@@ -215,8 +215,8 @@ extern void CFTFX_MakeYcc422ColAdjTbl(void* table);
 extern void CFT_MakeYcc422DefaultTbl(void* buffer);
 extern void sfxcnv_DispatchYuv422(Sig_fn_12_748_MovieModule *arg0, void *arg1, void *arg2);
 extern void sfxcnv_CnvFrmYUV422(void *arg0, void *arg1, void *arg2);
-extern u32 fn_12_68C(uintptr_t, u32);
-extern u32 fn_12_6B8(uintptr_t, u32);
+extern void fn_12_68C(void *arg0, u32 arg1);
+extern void fn_12_6B8(void *arg0, u32 arg1);
 extern void fn_12_8B4(void *, void *, void *);
 extern u32 SFX_GetStatus(void);
 extern void sfxcnv_CnvFrmYUV422Field(uintptr_t arg0, struct fn_12_13D0_Arg1 *arg1, uintptr_t arg2);
@@ -719,10 +719,10 @@ void sfxcnv_CnvFrmYUV422Field(uintptr_t arg0, struct fn_12_13D0_Arg1 *arg1, uint
     v1 = arg1->unk_48;
     v2 = ((s32)(((u32)v0 >> 31) + v0) >> 1);
     arg1->unk_48 = ((s32)(((u32)v1 >> 31) + v1) >> 1);
-    fn_12_68C((uintptr_t)arg1, v2);
+    fn_12_68C(arg1, v2);
     sfxcnv_CnvFrmYUV422( (void *)(uintptr_t)(arg0), (void *)arg1, (void *)(uintptr_t)(arg2));
-    fn_12_68C((uintptr_t)arg1, v0);
-    fn_12_6B8((uintptr_t)arg1, v2);
+    fn_12_68C(arg1, v0);
+    fn_12_6B8(arg1, v2);
     sfxcnv_CnvFrmYUV422( (void *)(uintptr_t)(arg0), (void *)arg1, (void *)(uintptr_t)((arg2 + (loc_C[0] << 1))));
 }
 

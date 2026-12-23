@@ -36,7 +36,7 @@ struct fn_12_5810_Arg0 {
 };
 extern s32 MPS_ClassifyStartCode(const u8 *data);
 extern intptr_t mps_check_handle_invalid(uintptr_t arg0);
-extern int mps_set_error(int, int);
+extern s32 mps_set_error(void *movie, s32 value);
 extern void mps_parse_pack_header(movie_bitstream_out *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
 extern void mps_parse_packet_header();

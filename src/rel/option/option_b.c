@@ -12,8 +12,8 @@ typedef struct {
 extern void fn_1_B9BE0(void);
 extern void fn_1_B9DE8(Obj_4_bss_5630 *);
 extern void fn_1_B9C0C(void);
-extern u32 fn_1_1380F0(char *);
-extern u32 fn_1_13ABA8(u32);
+extern void fn_1_1380F0(void* arg0);
+extern void fn_1_13ABA8(u32 arg0);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_BA144(Obj_4_bss_5630 *);
 extern void fn_1_BC310(Obj_4_bss_5630 *);

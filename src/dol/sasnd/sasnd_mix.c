@@ -5,7 +5,7 @@ extern void AXFreeVoice(void *);
 extern u32 MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);
 extern void AXARTRemoveSound(void *);
-extern f32 log10(f32 x);
+extern f64 log10(f64 x);
 
 s32 fn_80069FCC(SndNote *note, u8 channel);
 

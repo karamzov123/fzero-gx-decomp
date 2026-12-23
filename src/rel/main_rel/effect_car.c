@@ -75,7 +75,7 @@ extern void fn_1_862D4(int value, void *result);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_A3C78(s32 arg0, s32 arg1);
 extern void fn_1_6BFB8(EffectObject *arg0);
-extern uintptr_t fn_1_8627C(s32 index);
+extern CarProgress *fn_1_8627C(s32 index);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
 extern void fn_1_6DD68(EffectObject *car, void *unused, u32 count);
 extern void fn_1_6E62C();
@@ -122,7 +122,7 @@ extern void fn_1_71D0C();
 extern void fn_1_71024(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
 extern void fn_1_71768(EffectObject *arg0, Vec3 *arg1);
 extern void fn_1_702A0(void *arg0, void *arg1, s32 count, u8 arg3);
-extern u32 fn_80008C20(void *, void *, void *);
+extern void fn_80008C20(void *arg0, void *arg1, void *arg2);
 extern void fn_1_6FD58(EffectObject *arg0, Vec3 *arg1, f32 arg2, f32 arg3);
 extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta);
 

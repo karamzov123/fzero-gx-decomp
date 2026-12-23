@@ -9,7 +9,7 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 #include "msl/string.h"
-extern void *__OSSetInterruptHandler(s16 interrupt, void *handler);
+extern __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 extern void __DVDPrintFatalMessage(void);
 extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern void __fstLoad(void);

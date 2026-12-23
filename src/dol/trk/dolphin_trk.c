@@ -28,8 +28,8 @@ u32 lbl_8015B898[16] = {
 extern u8 gTRKInterruptVectorTable[];
 
 extern u32 __TRK_get_MSR(void);
-extern void TRK_flush_cache(uintptr_t, u32);
-extern u32 EnableEXI2Interrupts(void);
+extern void TRK_flush_cache(void *address, u32 size);
+extern void EnableEXI2Interrupts(void);
 
 void TRKSaveExtended1Block(void);
 void InitMetroTRKCommTable(int hwId);
@@ -161,7 +161,7 @@ static inline void TRK_copy_vector(u32 offset) {
     void *destination = (void *)fn_8008D154(offset);
 
     TRK_memcpy(destination, gTRKInterruptVectorTable + offset, 0x100);
-    TRK_flush_cache((uintptr_t)destination, 0x100);
+    TRK_flush_cache(destination, 0x100);
 }
 
 void __TRK_copy_vectors(void) {

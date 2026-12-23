@@ -40,7 +40,7 @@ CFTMtx3D lbl_12_data_EC4 = {
     { -0.148000002f, -0.291000009f, 0.43900001f },
     { 0.43900001f, -0.368000001f, -0.0710000023f }
 };
-extern void CFT_Mat3Mul(CFTMtx3D left, CFTMtx3D right, CFTMtx3D product);
+extern void CFT_Mat3Mul(void *a, void *b, void *out);
 void CFT_MakeArgb8888ColAdjTbl(void *table);
 void CFT_MakeYcc422ColAdjTbl(void *table);
 void mwPlyCalcYccPlane(void *buffer, int width, int height, MwsYccPlane *output);

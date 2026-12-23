@@ -155,7 +155,7 @@ void GXSetDispCopyDst(u16 wd, u16 ht) {
     SET_REG_FIELD(gx->cpDispStride,  8, 24, 0x4D);
 }
 
-extern void __GetImageTileCount(s32 fmt, u16 width, u16 height, u32 *row_tiles, u32 *col_tiles, u32 *cmp_tiles);
+extern void __GetImageTileCount(GXTexFmt format, u16 width, u16 height, u32 *a, u32 *b, u32 *c);
 
 void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap) {
     u32 rowTiles;

@@ -8,7 +8,7 @@
 #include <dolphin/os/OSError.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
-extern void __OSUnhandledException(u8 exception, OSContext *context, u32 dsisr, u32 dar);
+extern void __OSUnhandledException(__OSException exception, OSContext *context, u32 dsisr, u32 dar);
 #include "types.h"
 
 u32 OSGetPhysicalMemSize(void) {

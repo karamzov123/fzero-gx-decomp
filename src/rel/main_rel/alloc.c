@@ -34,8 +34,8 @@ extern long fn_80009FA4(int heap);
 extern void *fn_80009830(int heap, s32 size, const char *file, int line);
 extern void fn_1_481E8(int arg0);
 extern u32 fn_1_566DC(void);
-extern u32 fn_80077848(void);
-extern uintptr_t fn_8007785C(u32 count, s32 useArena);
+extern void fn_80077848(void);
+extern void **fn_8007785C(u32 count, s32 useArena);
 extern uintptr_t lbl_801A6CF8;
 extern uintptr_t lbl_801A6CFC;
 

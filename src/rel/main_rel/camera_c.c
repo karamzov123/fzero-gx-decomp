@@ -59,7 +59,7 @@ extern void lbl_8006DF44(void);
 extern void fn_8006EDBC(CamVec *, CamVec *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);
 extern void fn_8006FB20(void *, f32);
-extern u32 fn_80008C20(void *, void *, void *);
+extern void fn_80008C20(void *arg0, void *arg1, void *arg2);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_z(s16);

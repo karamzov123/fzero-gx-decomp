@@ -33,8 +33,8 @@ extern s32 TRKTargetSingleStep(u32, u32);
 extern s32 TRKTargetStepOutOfRange(u32, u32, u32);
 extern DSError TRKTargetAccessDefault(u32, u32, TRKBuffer *, size_t *, BOOL);
 extern DSError TRKTargetAccessExtended1(u32, u32, TRKBuffer *, size_t *, BOOL);
-extern u32 TRKTargetAccessFP(u32, u32, uintptr_t, void *, u32);
-extern u32 TRKTargetAccessExtended2(u32, u32, uintptr_t, void *, u32);
+extern s32 TRKTargetAccessFP(u32 arg0, u32 arg1, TRKBuffer *arg2, size_t *arg3, s32 arg4);
+extern s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, size_t *bytesReadOrWritten, BOOL readRegisters);
 extern DSError TRKAppendBuffer(TRKBuffer *, const void *, size_t);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *, const u8 *, int);
 extern DSError TRKReadBuffer(TRKBuffer *, void *, size_t);
@@ -258,13 +258,13 @@ s32 TRKDoWriteRegisters(TRKBuffer *arg0) {
         result = TRKTargetAccessDefault(f1C, f20, self, &size, 0);
         break;
     case 1:
-        result = TRKTargetAccessFP(f1C, f20, (uintptr_t)self, &size, 0);
+        result = TRKTargetAccessFP(f1C, f20, self, &size, 0);
         break;
     case 2:
         result = TRKTargetAccessExtended1(f1C, f20, self, &size, 0);
         break;
     case 3:
-        result = TRKTargetAccessExtended2(f1C, f20, (uintptr_t)self, &size, 0);
+        result = TRKTargetAccessExtended2(f1C, f20, self, &size, 0);
         break;
     default:
         result = 0x703;
@@ -326,7 +326,7 @@ s32 TRKDoReadRegisters(TRKBuffer *arg0) {
     TRKReplyBuffer loc_8C;
     TRKReplyBuffer loc_4C;
     TRKReplyBuffer loc_C;
-    u32 loc_8;
+    size_t loc_8;
     if (*(u16 *)((u8 *)arg0 + 28) > *(u16 *)((u8 *)arg0 + 32)) {
         memset(&loc_4C, 0, 64);
         loc_4C.flag = 128;
@@ -341,16 +341,16 @@ s32 TRKDoReadRegisters(TRKBuffer *arg0) {
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
     TRKAppendBuffer_ui8(arg0, (const u8 *)&loc_8C, 64);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    v10 = TRKTargetAccessDefault(0, 36, arg0, (size_t *)&loc_8, 1);
+    v10 = TRKTargetAccessDefault(0, 36, arg0, &loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error reading  default regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessFP(0, 33, (uintptr_t)arg0, &loc_8, 1);
+    if (!v10) v10 = TRKTargetAccessFP(0, 33, arg0, &loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error FP regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessExtended1(0, 96, arg0, (size_t *)&loc_8, 1);
+    if (!v10) v10 = TRKTargetAccessExtended1(0, 96, arg0, &loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error extended1 regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
-    if (!v10) v10 = TRKTargetAccessExtended2(0, 31, (uintptr_t)arg0, &loc_8, 1);
+    if (!v10) v10 = TRKTargetAccessExtended2(0, 31, arg0, &loc_8, 1);
     MWTRACE(4, "DoReadRegisters : Error extended2 regs 0x%08x\n", v10);
     MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", arg0->length);
     if (v10) {
@@ -531,7 +531,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
 
 extern void __TRK_copy_vectors(void);
 extern void __TRK_reset(void);
-extern void TRKConstructEvent(void *value, s32 arg);
+extern void TRKConstructEvent(void *event, u32 type);
 extern void TRKPostEvent(void *value);
 
 static u32 trkConnected;

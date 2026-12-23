@@ -17,7 +17,7 @@ GXDrawSyncCallback lbl_801A6C10;
 void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);
 void OSInitThreadQueue(OSThreadQueue *queue);
-void *__OSSetInterruptHandler(s16 interrupt, void (*handler)(s16, OSContext *));
+__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void GXTokenInterruptHandler(s16 interrupt, OSContext *context);
 void GXFinishInterruptHandler(s16 interrupt, OSContext *context);
 void GXFlush(void);
@@ -47,8 +47,8 @@ void GXSetMisc(GXMiscToken token, u32 val) {
     }
 }
 
-extern u32 PPCSync(void);
-extern u32 __GXSetDirtyState(void);
+extern void PPCSync(void);
+extern void __GXSetDirtyState(void);
 
 void GXFlush(void) {
     if (gx->dirtyState) {

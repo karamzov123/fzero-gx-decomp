@@ -3,14 +3,14 @@
 
 /* --- dol/ADXCRS_Unlock.c --- */
 /* --- dol/ADXCRS_Unlock.c --- */
-extern u32 SVM_Unlock(void);
+extern void SVM_Unlock(void);
 
 void ADXCRS_Unlock(void) {
     SVM_Unlock();
 }
 
 /* --- dol/ADXCRS_Lock.c --- */
-extern u32 SVM_Lock(void);
+extern void SVM_Lock(void);
 
 void ADXCRS_Lock(void) {
     SVM_Lock();

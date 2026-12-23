@@ -43,7 +43,7 @@ typedef struct fn_12_6A18_MovieModule {
     fn_12_6A18_MovieValues values;
 } fn_12_6A18_MovieModule;
 extern intptr_t mps_check_handle_invalid(uintptr_t arg0);
-extern int mps_set_error(int arg0, int arg1);
+extern s32 mps_set_error(void *movie, s32 value);
 
 typedef struct {
     u8 pad_00[0xa0];

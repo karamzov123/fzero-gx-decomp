@@ -435,16 +435,16 @@ extern void fn_1_52070(int);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
-extern f32 fn_1_520F8(s32),fn_1_521B8(s32);
+extern f32 fn_1_520F8(s32 value);
 extern f32 fn_1_521B8(s32 value);
 extern u32 fn_1_53830(u32, u32, void *, void *, f32);
-extern u32 fn_1_53B14(void *, f32, f32, f32, f32, f32);
-extern u32 fn_1_53C9C(void *, uintptr_t, f32, f32, f32, f32, f32);
-extern void *fn_1_7F49C(s16,void *,void *);
-extern s8 fn_1_8421C(uintptr_t,u32);
+extern void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
+extern void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
+extern char *fn_1_7F49C(s16 arg0, s16 arg1, char *arg2);
+extern s8 fn_1_8421C(void *car, s8 level);
 extern void *fn_1_8472C(Sig_fn_1_8472C_Fn18472CObject *);
 extern void *fn_1_868C0(s8);
-extern uintptr_t fn_1_86900(u32);
+extern void *fn_1_86900(s32 arg0);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern u32 fn_1_A5D88(void);
 extern u32 fn_1_A5DB0(void);
@@ -462,7 +462,8 @@ extern u32 lbl_1_data_1A2B4[44];
 extern f32 lbl_8006D188(u32);
 #include "game/game_main.h"
 
-extern u32 mathutil_mtxA_rotate_z(u32),mathutil_mtxA_rotate_x(u32);
+extern void mathutil_mtxA_rotate_z(s32 angle);
+extern void mathutil_mtxA_rotate_x(s32 angle);
 void fn_1_1420A4(void);
 void fn_1_1420E0(void);
 void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2);
@@ -797,7 +798,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   }
  } else fn_1_4A0D8(fn_1_7F49C(v5,0,loc_68));
  if(v2) {
-  t24=fn_1_8421C((uintptr_t)v2,0);
+  t24=fn_1_8421C(v2,0);
   GXGetProjectionv((f32 *)&loc_2C);
   GXGetScissor(&loc_18,&loc_14,&loc_10,&loc_C);
   C_MTXOrtho((void *)&loc_D4,0.0f,480.0f,0.0f,640.0f,0.0f,90000.0f);
@@ -2518,11 +2519,11 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
 #endif
                 }
             } else {
-                fn_1_53C9C(0, (uintptr_t)loc_A8, (arg1->unk_68 + 290), (arg1->unk_64 + 46), 0.01f, 20.0f,
+                fn_1_53C9C(0, loc_A8, (arg1->unk_68 + 290), (arg1->unk_64 + 46), 0.01f, 20.0f,
                            (9.0f + 7.0f * MIN(1.0f, (arg1->unk_78 - 40.0f) / 5.0f)) / 24.0f);
             }
 #else
-            fn_1_53C9C(0, (u32)loc_A8, (arg1->unk_68 + 290), (arg1->unk_64 + 46), 0.01f, 20.0f,
+            fn_1_53C9C(0, loc_A8, (arg1->unk_68 + 290), (arg1->unk_64 + 46), 0.01f, 20.0f,
                        (9.0f + 7.0f * MIN(1.0f, (arg1->unk_78 - 40.0f) / 5.0f)) / 24.0f);
 #endif
         }

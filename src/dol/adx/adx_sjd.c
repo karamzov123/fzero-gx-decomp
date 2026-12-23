@@ -169,8 +169,8 @@ typedef struct AdxSjdHandle {
 
 AdxSjdHandle lbl_801798C0[ADXSJD_MAX_HANDLES];
 
-extern u32 ADXB_RestoreSnapshot(void *);
-extern u32 ADXB_TakeSnapshot(void *);
+extern void ADXB_RestoreSnapshot(AdxBasicDecoderExt *arg0);
+extern void ADXB_TakeSnapshot(AdxBasicDecoderExt *arg0);
 extern u32 ADXB_GetDefPan(void *, u32);
 extern u32 ADXB_GetDefOutVol(void *);
 extern u32 ADXB_GetAinfLen(void *);
@@ -196,16 +196,16 @@ extern void ADXB_Reset(void *);
 extern void ADXB_Stop(void *);
 extern void ADXB_Start(void *);
 extern void ADXB_EntryData(void *, void *, s32);
-extern u32 fn_80045D3C(void *);
-extern u32 ADXB_Init(void);
+extern void fn_80045D3C(AdxBasicDecoderExt *decoder);
+extern void ADXB_Init(void);
 extern AdxBasicDecoderExt *ADXB_Create(s32 max_channels, s16 *pcm_buffer, s32 pcm_size,
                                        s32 pcm_distance);
-extern u32 SJ_SplitChunk(void *, u32, SJCK *, SJCK *);
+extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern u8 *SJRBF_GetBufPtr(SJ *sj);
 extern s32 SJRBF_GetBufSize(SJ *sj);
 extern s32 SJRBF_GetXtrSize(SJ *sj);
 extern void ADXERR_CallErrFunc2(const char *msg1, const char *msg2);
-extern u32 ADXB_SetAhxDecSmpl(void *, u32);
+extern void ADXB_SetAhxDecSmpl(void *arg0, s32 value);
 extern u32 ADXB_SetAhxInSj(void *, SJ *);
 extern void ADXCRS_Unlock(void);
 extern void ADXCRS_Lock(void);

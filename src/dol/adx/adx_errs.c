@@ -72,7 +72,7 @@ int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len);
 /* --- dol/ADX_GetCoefficient.c --- */
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
-extern f64 fn_80087E80(f32);
+extern f64 fn_80087E80(f64 value);
 
 void ADX_GetCoefficient(s32 arg0, s32 arg1, short *arg2, short *arg3);
 

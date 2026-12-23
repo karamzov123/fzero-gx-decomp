@@ -38,7 +38,7 @@ unsigned long strtoul(const char *str, char **endptr, int base);
 void *memcpy(void *dst, const void *src, unsigned long n);
 void *memset(void *dst, int c, unsigned long n);
 char *strcpy(char *dst, const char *src);
-u32 SVM_Lock(void);
+void SVM_Lock(void);
 void fn_80059AE0(void);
 
 
@@ -124,7 +124,7 @@ static unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
 }
 
 
-u32 SVM_Unlock(void);
+void SVM_Unlock(void);
 
 int mfCiGetNumTr(void *object) {
     const MfCiObject *handle = object;

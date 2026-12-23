@@ -22,9 +22,9 @@ extern void fn_8006FEFC(void);
 extern u32 GXInitTexObj(uintptr_t, void *, u32, u32, u32, u32, u32, u32);
 extern void fn_800723F8(void);
 extern void GXSetTevColor(s32, GXColor);
-extern void GXSetFog(s32, f32, f32, f32, f32, GXColor);
-extern void C_MTXOrtho(Mtx44, f32, f32, f32, f32, f32, f32);
-extern void fn_800737E4(Mtx44, s32);
+extern void GXSetFog(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
+extern void C_MTXOrtho(void *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
+extern void fn_800737E4(f32 matrix[4][4], s32 type);
 void fn_80005AD0(uintptr_t arg0);
 void fn_80005B10(void *arg0);
 

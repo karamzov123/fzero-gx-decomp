@@ -22,7 +22,7 @@ extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);
 extern int fn_80006AF4(void);
 extern int fn_1_A6F6C(void);
-extern int fn_1_A6FA0(void);
+extern void fn_1_A6FA0(void);
 
 Obj_1_bss_7AD48 lbl_1_bss_7AD48;
 

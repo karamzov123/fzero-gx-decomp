@@ -10,10 +10,10 @@ typedef struct TRKBuffer {
 
 extern BOOL gTRKBigEndian;
 extern char lbl_800956A0[];
-extern u32 MWTRACE(u32, ...);
+extern void MWTRACE(u32 arg0, ...);
 extern u32 TRKWriteUARTN(uintptr_t, u32);
-extern u32 TRKReleaseMutex(u32);
-extern u32 TRKAcquireMutex(u32);
+extern int TRKReleaseMutex(void);
+extern int TRKAcquireMutex(void);
 extern void usr_puts_serial(const char *);
 
 s32 TRKMessageSend(TRKBuffer *arg0) {

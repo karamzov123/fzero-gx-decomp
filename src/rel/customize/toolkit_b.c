@@ -163,7 +163,7 @@ extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
-extern u32 fn_1_13EF64(u32, u32, u32, MachineParameterRecord *, u32, FontColor *, void *, f32);
+extern void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor *colorp, FontVertexCallback callback, f32 alpha);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
@@ -191,7 +191,7 @@ void fn_3_23A1C(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
 void fn_3_26A34(s16 x, s16 y, s16 z);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
-extern u32 fn_1_13ABA8(u32);
+extern void fn_1_13ABA8(u32 arg0);
 extern void fn_1_138120(void *);
 extern char *fn_1_14EA74(s16, char *, s16);
 extern f32 get_aspect_ratio(void);
@@ -247,7 +247,7 @@ extern void fn_3_0(s16 slot);
 extern void fn_3_0(s16 slot, s32 check);
 #define LOAD_SLOT(slot) fn_3_0(slot, 1)
 #endif
-extern u32 fn_1_50A90(void *, u32, u32, u32, u32);
+extern void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 extern void fn_80077B04(f32);
 void fn_3_2C290(CustomizeModel *model);
 extern s16 fn_1_14EF40(s16, s16, s16);

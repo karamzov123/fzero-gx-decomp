@@ -122,7 +122,7 @@ extern u32 PPCMfpmc3(void);
 extern u32 PPCMfpmc4(void);
 extern void OSRegisterVersion(const char *);
 extern void GXSetDrawSyncCallback(void (*func)(u32));
-extern s32 GXSetDrawSync(u32);
+extern void GXSetDrawSync(u16 token);
 extern void GXInitXfRasMetric(void);
 extern void OSSetPeriodicAlarm(void *, u64, u32, uintptr_t, void (*)(void));
 extern void OSCancelAlarm(void *);

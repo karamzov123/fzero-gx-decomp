@@ -10,7 +10,7 @@ typedef struct { u32 name[8]; Fn f20; Fn f24; Fn f28; Fn f2c; } T30;
 extern void fn_1_12F194(void);
 extern void timer_set_flag_da5(void);
 extern void timer_set_flag_da6(void);
-extern u32 camera_set_state_flag(u32);
+extern void camera_set_state_flag(u8 value);
 extern void window_call_hook_3(void);
 #include "game/game_main.h"
 

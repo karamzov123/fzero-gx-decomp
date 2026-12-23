@@ -45,7 +45,7 @@ void fn_80020724(void) {
     lbl_801A6A28[0] = 0;
 }
 
-extern u32 OSRegisterVersion(const char *);
+extern void OSRegisterVersion(const char *id);
 extern void __AXAllocInit(void);
 extern void __AXAuxInit(void);
 extern void __AXClInit(void);

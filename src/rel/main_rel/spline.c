@@ -6,9 +6,9 @@
 
 extern void fn_8006EB4C(void *arg0, void *arg1, void *arg2, f32 arg3);
 extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
-extern f64 acos(f32);
-extern f64 sin(f32);
-extern f64 fn_80087E80(f32);
+extern f64 acos(f64 x);
+extern f64 sin(f64 angle);
+extern f64 fn_80087E80(f64 value);
 extern void fn_8006E8DC(void *);
 
 void spline_quat_squad_tangent(f32 *out, f32 *arg1, f32 *in, f32 *arg3);

@@ -55,7 +55,7 @@ extern void fn_1_4CF3C(f32, const char *, ...); /* prints text squeezed into a w
 #endif
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_1_52250(void);
+extern void fn_1_52250(const FontDrawPacket *packet, FontVertex *vertex);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12CB04(s16);
 extern f32 lbl_8006D188(s32);
@@ -68,8 +68,8 @@ extern void fn_1_138120(void *);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_870BC(void *, u32, void *, u32, u32, f32);
 extern void CalcSingleLight(void *);
-extern u32 mathutil_mtxA_rotate_x(u32);
-extern u32 mathutil_mtxA_rotate_y(u32);
+extern void mathutil_mtxA_rotate_x(s32 angle);
+extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void fn_8006F038(void *, void *, s16);
 extern void fn_16_2528(void);
 

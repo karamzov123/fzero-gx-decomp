@@ -156,7 +156,7 @@ typedef struct {
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern int fn_1_159588(int arg);
 extern s32 fn_1_3F164(void);
 extern u16 fn_1_486C4(u32);
@@ -178,7 +178,7 @@ extern void lbl_8006DD7C(void);
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern u32 mathutil_mtxA_rotate_y(s32);
+extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 

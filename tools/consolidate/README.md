@@ -82,3 +82,13 @@ This compares the regional fragments against the primary source under each
 applicable regional compiler profile. It restores the USA configuration.
 Repeat with `--apply` to redirect the fragments and delete the redundant
 copy. Keep the regional object boundaries and run the full gate afterward.
+
+## Conflicting prototypes (R6)
+
+A caller's `extern` that disagrees with the definition (pointer against integer, float against integer, argument
+count) links on the GameCube and breaks on a 64-bit host.
+
+- `proto_census.py [all|ret-ptr|arg-ptr|arg-class|ret-class|argc|SYMBOL]`: counts and lists them.
+- `proto_fix.py [FILE...]`: gives each caller the definition's prototype, dropping the casts that only served the wrong
+  one, and keeps the change when the unit's code is identical. What it cannot fix goes to `build/protofix_bad.json`.
+  Run a build and the host compile afterwards.

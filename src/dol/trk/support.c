@@ -80,11 +80,11 @@ extern void OutputData(const u8 *data, u32 length);
 extern void MWTRACE(u32, ...);
 extern DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, MessageBuffer **buffer);
 extern MessageBuffer *TRKGetBuffer(MessageBufferID buffer_id);
-extern void TRKReleaseBuffer(MessageBufferID buffer_id);
-extern DSError TRKSetBufferPosition(MessageBuffer *buffer, u32 position);
+extern uintptr_t TRKReleaseBuffer(u32 arg0);
+extern s32 TRKSetBufferPosition(void *arg0, u32 arg1);
 extern DSError TRKAppendBuffer_ui8(MessageBuffer *buffer, const u8 *data, int count);
 extern DSError TRKReadBuffer_ui8(MessageBuffer *buffer, u8 *data, int count);
-extern DSError TRKMessageSend(MessageBuffer *message);
+extern s32 TRKMessageSend(void *arg0);
 extern s32 TRKTestForPacket(void);
 extern void TRKProcessInput(u32);
 

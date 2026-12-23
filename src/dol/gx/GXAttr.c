@@ -8,11 +8,11 @@
 
 extern u32 lbl_801A6BF0;
 
-uintptr_t GXGetCPUFifo(void);
+GXFifoObj*GXGetCPUFifo(void);
 
 extern u32 lbl_801A6BF4;
 
-uintptr_t GXGetGPFifo(void);
+GXFifoObj*GXGetGPFifo(void);
 
 static void __GXXfVtxSpecs(void) {
     u32 nCols;

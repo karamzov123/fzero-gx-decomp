@@ -74,8 +74,8 @@ typedef struct ShadowQuad {
 
 extern void *GXGetTexBufferSize(int, int, int, int, int);
 extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
-extern void GXInitTexObjLOD(void *, int, int, f32, f32, f32, int, int, int);
-extern void GXSetAlphaCompare(u32, u32, u32, u32, u32);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
+extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
 extern void GXCopyTex(void *, s32);
@@ -99,7 +99,7 @@ extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
 extern void *ord_tbl_get_entry_for_z(f32);
 extern int fn_1_56724(void);
-extern s32 fn_1_66B8(intptr_t, f32);
+extern s32 fn_1_66B8(void *arg0, f32 arg1);
 extern void fn_1_870BC(void *, s32, void *, s32, s32, f32);
 void shadowmap_draw_quad(ShadowQuad *quad);
 

@@ -46,7 +46,7 @@ extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
 extern void fn_80071C04(void *, uintptr_t);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
-extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
+extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 
 void fn_8007174C(const char *format, const char *name);
 u32 fn_800717BC(u32 arg0, u32 arg1);

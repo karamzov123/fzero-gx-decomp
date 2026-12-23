@@ -965,7 +965,7 @@ extern s16 fn_1_3F0C8(void);
 extern s32 fn_1_3F164(void);
 extern s32 fn_1_3FC58(void);
 extern u32 fn_1_3FC8C(void);
-extern void fn_1_4730(u32 value, uintptr_t count, u32 size, const char *file, int line);
+extern void fn_1_4730(int heap, void *allocation, u32 size, const char *file, int line);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
@@ -975,7 +975,7 @@ extern void fn_1_555D0(void *object);
 extern void fn_1_557C4(void *);
 extern void fn_1_55FC4(f32);
 extern void fn_1_55FF0(f32);
-extern void fn_1_56000(u8, u8, u8);
+extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern u32 fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_5621C(f32, f32, f32, f32);
@@ -1040,7 +1040,7 @@ extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D8D8(s16);
 extern void lbl_8006D95C(s32);
-extern u32 lbl_8006DA50(void);
+extern void lbl_8006DA50(void);
 extern void lbl_8006DF44(void);
 extern void lbl_8006DFD8(void *);
 #include "dol/boot_picture.h"
@@ -5054,7 +5054,7 @@ int fn_1_61E60(Fn1_61E60Object *object) {
     Fn1_61E60Node *node = object->unk_38;
 
     if (node != 0) {
-        fn_1_4730( (u32)(__OSCurrHeap), (uintptr_t)(node->unk_20), 1, "effect.c", 0x17D5);
+        fn_1_4730( (u32)(__OSCurrHeap), (node->unk_20), 1, "effect.c", 0x17D5);
         node->unk_20 = 0;
         fn_1_46B4(__OSCurrHeap, (object->unk_38), "effect.c", 0x17D8);
         object->unk_38 = 0;

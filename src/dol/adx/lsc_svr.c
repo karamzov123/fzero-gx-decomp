@@ -7,7 +7,7 @@
 extern volatile uintptr_t lbl_800922C0[];
 extern s32 lbl_8018AE14[];
 
-extern void LSC_LockCrs(void *);
+extern void LSC_LockCrs(void);
 extern void LSC_Destroy(void *);
 extern void LSC_EntryErrFunc(int, int);
 extern void LSC_UnlockCrs();

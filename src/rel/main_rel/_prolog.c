@@ -139,14 +139,14 @@ extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
 extern u32 bg_win_load_string_table(uintptr_t);
 extern void fn_80006E10(void *);
-extern u32 fn_1_48780(void);
+extern void fn_1_48780(void);
 extern u32 fn_1_37E98(void);
 extern void fn_800074C4(u32 mapped, u8 *data, u32 size, u32 arg3, u32 arg4, u32 arg5);
 extern void fn_800075AC(u8 *data, u32 size, u32 arg2);
 extern s32 calc_linear_offset(s32 a, s32 b, s32 c, s32 d);
-extern u32 sound_streams_pause(void);
-extern u32 RumbleStopAll(void);
-extern u32 fn_1_156754(u32);
+extern void sound_streams_pause(void);
+extern void RumbleStopAll(void);
+extern void fn_1_156754(s32 index);
 
 void fn_1_668(void);
 void fn_1_6D4(void *data);

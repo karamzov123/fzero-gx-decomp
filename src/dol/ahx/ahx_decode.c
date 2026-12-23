@@ -100,7 +100,7 @@ extern int fn_80053A30(void);
 extern void fn_80053A38(void *);
 extern void *fn_80053A84(void *, u32);
 extern void fn_80053BB4(void);
-extern u32 fn_80053BFC(void);
+extern void fn_80053BFC(void);
 extern void fn_80053DB4(void *, void *, s32, void *);
 
 s32 fn_800519B0(u8 *, u32, u32 *, AhxHeader *);

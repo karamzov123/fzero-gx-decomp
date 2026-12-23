@@ -11,15 +11,15 @@ typedef struct CircleBuffer {
     u32 cs;
 } CircleBuffer;
 
-extern void MWTRACE(s32 level, const char *format, ...);
+extern void MWTRACE(u32 arg0, ...);
 
 extern s32 CircleBufferReadBytes(CircleBuffer *cb, u32 data, u32 size);
 extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
 extern void CircleBufferInitialize(CircleBuffer *cb, uintptr_t buffer, u32 size);
 extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
-extern u32 DBClose(void);
-extern u32 DBOpen(void);
+extern void DBClose(void);
+extern void DBOpen(void);
 extern s32 DBWrite(void *, s32);
 extern s32 DBRead(void *buf, u32 count);
 extern s32 DBQueryData(void);

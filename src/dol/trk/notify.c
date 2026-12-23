@@ -3,7 +3,7 @@
 extern s32 TRKGetFreeBuffer(void *out_a, void *out_b);
 extern void TRKTargetAddStopInfo(void *value);
 extern void TRKTargetAddExceptionInfo(void *value);
-extern s32 TRKRequestSend(void *value, void *out_a, s32 arg2, s32 arg3, s32 arg4);
+extern u32 TRKRequestSend(void *request, void *reply_id, int timeout, int retries, BOOL useTimeout);
 extern void TRKReleaseBuffer(void *value);
 
 s32 TRKDoNotifyStopped(s32 arg) {

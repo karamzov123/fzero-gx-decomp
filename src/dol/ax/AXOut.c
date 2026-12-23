@@ -63,7 +63,7 @@ extern void __AXServiceCallbackStack(void);
 extern void __AXProcessAux(void);
 extern void __AXNextFrame(void *sbuffer, void *buffer);
 extern u32 __AXGetNumVoices(void);
-extern AXPROFILE *__AXGetCurrentProfile(void);
+extern uintptr_t __AXGetCurrentProfile(void);
 
 static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320];
 static s32 __AXOutSBuffer[160];

@@ -101,10 +101,10 @@ extern void fn_80061FB4(void);
 #else
 extern void fn_8005FDE0(u32);
 #endif
-extern u32 fn_8006060C(u32);
+extern void fn_8006060C(u32 bank);
 extern void fn_800622B0(void);
 extern void fn_800631EC(void);
-extern u32 fn_80064D4C(u8, u32);
+extern void fn_80064D4C(u8 channel, u8 kind);
 extern void fn_800657F4(u8);
 extern s32 fn_80069CE4(u32, s32, s16);
 extern void fn_8006A1F8(void);

@@ -3,7 +3,7 @@
 /* sfd_mem.c (CRI SFD): the transport of input in memory. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int SFBUF_RingAddWrite(SfdHandle *handle, int buffer, intptr_t parameter, int value); /* SFBUF_RingAddWrite */
+extern int SFBUF_RingAddWrite(SfdHandle *handle, int index, int amount, int value); /* SFBUF_RingAddWrite */
 extern int SFBUF_RingGetWrite(SfdHandle *handle, int buffer, SfdBufferTransfer *transfer); /* SFBUF_RingGetWrite */
 
 int SFMEM_Init(SfdHandle *handle);

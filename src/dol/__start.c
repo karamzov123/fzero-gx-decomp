@@ -9,7 +9,7 @@ extern void InitMetroTRK_BBA(void);
 extern void DBInit(void);
 extern void OSInit(void);
 extern void __init_user(void);
-extern int main(int, char **);
+extern void main(int argc, char **argv);
 extern void exit(int);
 extern char _stack_addr[], _SDA2_BASE_[], _SDA_BASE_[];
 u8 Debug_BBA;

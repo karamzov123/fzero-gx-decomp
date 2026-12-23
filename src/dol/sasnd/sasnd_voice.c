@@ -67,8 +67,8 @@ static const u8 lbl_80092A38[128] = PAN_CURVE;
 #endif
 
 extern void fn_80060BDC(u32);
-extern u32 fn_80063F38(u32, u32);
-extern u32 fn_8006953C(u32);
+extern void fn_80063F38(u16 event, u8 channel);
+extern void fn_8006953C(u32 cmd);
 extern void fn_8006413C(void *);
 s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, s16 *out_level);
 void fn_8005DB68(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *arg4);
@@ -129,7 +129,7 @@ extern void AXSetMode(u32);
 extern u32 MIXGetSoundMode(void);
 extern void MIXSetSoundMode(u32);
 extern void fn_800647B8(u32);
-extern u32 fn_80069AE0(void);
+extern void fn_80069AE0(void);
 extern void fn_80064230(u16, u16);
 extern void fn_800641A8(u16);
 extern void fn_80065528(u32);

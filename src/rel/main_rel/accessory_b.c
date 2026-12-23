@@ -58,7 +58,7 @@ extern void fn_1_520CC(void);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32);
-extern void *fn_1_55210(void *);
+extern void fn_1_55210(void *obj);
 extern s16 fn_1_6B48(s32 index);
 extern s32 fn_1_6EC0(u8);
 extern void *fn_1_86254(s32);

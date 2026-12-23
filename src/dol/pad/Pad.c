@@ -7,7 +7,7 @@
 #include <dolphin/pad.h>
 #include "sdk_addresses.h"
 #include "ppc_intrinsics.h"
-extern BOOL SISetCommand(s32 chan, u32 cmd);
+extern void SISetCommand(s32 chan, u32 command);
 extern BOOL SIBusy(void);
 extern u32 SIGetType(s32 chan);
 extern void SIRefreshSamplingRate(void);

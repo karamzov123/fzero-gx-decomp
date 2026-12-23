@@ -19,7 +19,7 @@ extern LSCObject lsc_obj[LSC_MAX_OBJECTS];
 
 extern void LSC_LockCrs(void *);
 extern void LSC_UnlockCrs(void *);
-extern u32 LSC_CallErrFunc(const char *, ...);
+extern void LSC_CallErrFunc(const char *fmt, ...);
 extern void ADXSTM_Stop(ADXStream *);
 extern void lsc_ExecHndl(LSCObject *);
 

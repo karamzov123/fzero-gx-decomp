@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void MWTRACE(int level, const char *message, ...);
+extern void MWTRACE(u32 arg0, ...);
 extern int TRKInitializeNub(void);
 extern void TRKNubWelcome(void);
 extern void TRKNubMainLoop(void);

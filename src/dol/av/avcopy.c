@@ -8,7 +8,7 @@ u8 lbl_801A6DB4;
 u8 *lbl_801A6DB0;
 
 extern u32 LCQueueWait(u32);
-extern u32 LCStoreBlocks(void *dst, void *src, u32 blocks);
+extern void LCStoreBlocks(void *destAddr, void *srcTag, u32 numBlocks);
 extern u8 *fn_800702E4(u32 blocks);
 extern u32 fn_8007048C(void);
 

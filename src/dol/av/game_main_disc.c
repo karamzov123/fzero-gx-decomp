@@ -83,7 +83,7 @@ u8 lbl_801A66D9;
 u8 lbl_801A66D8;
 #endif
 
-extern u32 GXSetTevColor(u32, GXColor);
+extern void GXSetTevColor(s32 id, GXColor color);
 extern void fn_80071ED4(u32, f32, f32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(struct Mtx44Struct *, s32);

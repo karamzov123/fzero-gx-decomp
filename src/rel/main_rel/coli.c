@@ -417,8 +417,8 @@ extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern u32 mathutil_mtxA_rotate_x(u32);
-extern u32 mathutil_mtxA_rotate_y(u32);
+extern void mathutil_mtxA_rotate_x(s32 angle);
+extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s16);
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
@@ -499,12 +499,12 @@ int fn_1_24F10(CarBody *self, f32 value);
 void fn_1_25004(CarBody *self);
 void fn_1_250F8(CarBody *self);
 s32 fn_1_251F8(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *flag, f32 p, f32 q);
-void fn_1_25480(CarBody *p);
+void fn_1_25480(CarBody *p, void *vel, f32 rate);
 void fn_1_25870(CarBody *self);
 s32 fn_1_25A14(CarBody *m);
 void fn_1_266A8(CarBody *obj);
 f32 fn_1_26F34(uintptr_t arg0, f32 arg1, f32 arg2, f32 arg3);
-f32 fn_1_278B8(uintptr_t arg0, void *arg1, f32 arg2);
+f32 fn_1_278B8(CarBody *arg0, CarCorner *arg1, f32 arg2);
 void fn_1_27DE4(CarBody *obj);
 s32 fn_1_27E34(CarBody *arg0);
 void fn_1_28184(CarBody *r);
@@ -531,8 +531,8 @@ void fn_1_2B524(CarBody *self);
 void fn_1_2B684(CarBody *obj);
 void fn_1_2BA48(CarBody *p);
 void fn_1_2BBD0(CarBody *self, CarBody *other, f32 threshold);
-s32 fn_1_2BF8C(uintptr_t arg0, f32 arg1);
-uintptr_t fn_1_2C688(u32 arg0, u32 arg1, u32 arg2);
+s32 fn_1_2BF8C(CarBody *m);
+void fn_1_2C688(CarBody *car);
 
 /* ---- coli.c file-scope data */
 typedef void (*ColiTestFn)(void *, void *, u32, void *, void *, void *, void *, s32, f32);

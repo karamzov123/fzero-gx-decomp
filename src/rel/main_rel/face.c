@@ -28,8 +28,8 @@ uintptr_t lbl_1_bss_7ACF0;
 
 extern u32 fn_80008F88(void *start, void *end);
 extern void fn_1_D2F50(void);
-extern void fn_80071718(uintptr_t);
-extern void fn_800711A8(uintptr_t);
+extern void fn_80071718(struct AvTextureList *list);
+extern void fn_800711A8(void *archive);
 extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
@@ -346,8 +346,8 @@ extern u8 fn_1_D2E44(u32);
 extern u32 fn_1_3F440(u8);
 extern void fn_1_D2F50(void);
 extern void fn_1_D2F84(void);
-extern void fn_80071718(uintptr_t);
-extern void fn_800711A8(uintptr_t);
+extern void fn_80071718(struct AvTextureList *list);
+extern void fn_800711A8(void *archive);
 
 void fn_1_D1C94(void) {
     Ent *obj;
@@ -389,11 +389,11 @@ void fn_1_D1C94(void) {
             if (obj->unk_4 != 0xff) {
                 u32 off = obj->unk_4 & 0xFF;
                 if (lbl_1_bss_7ACE0[off] != NULL) {
-                    fn_80071718((uintptr_t)lbl_1_bss_7ACE0[off]);
+                    fn_80071718(lbl_1_bss_7ACE0[off]);
                     lbl_1_bss_7ACE0[off] = NULL;
                 }
                 if (lbl_1_bss_7ACDC[off] != NULL) {
-                    fn_800711A8((uintptr_t)lbl_1_bss_7ACDC[off]);
+                    fn_800711A8(lbl_1_bss_7ACDC[off]);
                     lbl_1_bss_7ACDC[off] = NULL;
                 }
             }
@@ -486,11 +486,11 @@ void fn_1_D1F88(void) {
             if (i < lbl_1_bss_7ACE5) {
                 index = obj->unk_4 & 0xFF;
                 if (lbl_1_bss_7ACE0[index] != NULL) {
-                    fn_80071718((uintptr_t)lbl_1_bss_7ACE0[index]);
+                    fn_80071718(lbl_1_bss_7ACE0[index]);
                     lbl_1_bss_7ACE0[index] = NULL;
                 }
                 if (lbl_1_bss_7ACDC[index] != NULL) {
-                    fn_800711A8((uintptr_t)lbl_1_bss_7ACDC[index]);
+                    fn_800711A8(lbl_1_bss_7ACDC[index]);
                     lbl_1_bss_7ACDC[index] = NULL;
                 }
             }
@@ -515,8 +515,8 @@ void fn_1_D1F88(void) {
 /* fzgx:begin fn_1_D2110 */
 extern u32 fn_80008F88(void *start, void *end);
 extern void fn_1_D2F50(void);
-extern void fn_80071718(uintptr_t);
-extern void fn_800711A8(uintptr_t);
+extern void fn_80071718(struct AvTextureList *list);
+extern void fn_800711A8(void *archive);
 extern void fn_1_D2F84(void);
 extern s16 fn_1_3F0C8();
 extern u32 fn_1_864E8(s32 value);
@@ -655,11 +655,11 @@ void Face(void) {
                 if ((s32)lbl_1_bss_7ACE8 == 0 && f->unk10 < 6 && f->unk14 >= 6) {
                     idx = (u8)f->id;
                     if (lbl_1_bss_7ACE0[idx] != NULL) {
-                        fn_80071718((uintptr_t)lbl_1_bss_7ACE0[idx]);
+                        fn_80071718(lbl_1_bss_7ACE0[idx]);
                         lbl_1_bss_7ACE0[idx] = NULL;
                     }
                     if (lbl_1_bss_7ACDC[idx] != NULL) {
-                        fn_800711A8((uintptr_t)lbl_1_bss_7ACDC[idx]);
+                        fn_800711A8(lbl_1_bss_7ACDC[idx]);
                         lbl_1_bss_7ACDC[idx] = NULL;
                     }
                 }

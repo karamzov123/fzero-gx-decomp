@@ -140,7 +140,7 @@ typedef struct StcoliOut2BD30 {
 
 extern void fn_1_694A4(s32, Vec3 *, Vec3 *, f32);
 extern s16 fn_1_7B054(void);
-extern uintptr_t fn_1_8627C(s32 index);
+extern CarProgress *fn_1_8627C(s32 index);
 extern void *fn_1_868C0(s8 index);
 extern void fn_1_8A168(void *);
 extern void fn_1_8A190(CarBody *car, s32 reset);
@@ -159,7 +159,7 @@ extern void fn_8006EB4C(Quat_29A0C *, Quat_29A0C *, Quat_29A0C *, f32);
 extern const f32 lbl_1_rodata_3508[4];
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006D1B8(s16, f32 *);
-extern void *lbl_8006D5A4(void *, void *, void *, f32);
+extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern void lbl_8006DA50(void);
 extern void * lbl_8006DC34(void *);
@@ -199,7 +199,7 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3);
 s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict);
 f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub);
 u32 fn_1_17098(Vec3 *arg0, Vec3 *arg1, u32 v1, s32 *arg3, u32 arg4, TrackQuery *ctx, CurveCache *arg6);
-void fn_1_17920(s32 index, void *arg1, f32 t);
+void fn_1_17920(s32 index, f32 t, void *arg1);
 s32 fn_1_17A9C(Vec3 *pos);
 int fn_1_17B5C(int a, int b, int count, f32 threshold);
 int fn_1_17C6C(int current, int next, int limit);
@@ -207,7 +207,7 @@ int fn_1_17FCC(int a, int b, int c);
 int fn_1_180F4(int first, int second, int count, int ascending);
 int fn_1_181CC(int a, int b, int c);
 int fn_1_181F0(int a, int b, int c);
-void fn_1_18FFC(int a, int b, int c, int d, int e, int f, int g);
+void fn_1_18FFC(Vec3 *arg0, Vec3 *arg1, u32 arg2, void *arg3, Vec3 *arg4, void *arg5, void *arg6, s32 arg7, f32 arg8);
 u32 fn_1_1FB80(void *pos, u32 mask);
 u32 fn_1_1FC98(void *pos, u32 mask);
 f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
@@ -218,9 +218,9 @@ s32 fn_1_214C4(f32 *out, s32 start, f32 x);
 s32 fn_1_21644(void *arg0, f32 *arg1, s32 index);
 s32 fn_1_216C0(Vec3 *pos, f32 *ratio, intptr_t index);
 s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub);
-void fn_1_2192C(void *self, void *arg);
+void fn_1_2192C(void *self, void *arg, f32 t);
 void fn_1_21950(uintptr_t arg0, f32 arg1, f32 arg2);
-void fn_1_21C5C(void *self, void *arg);
+void fn_1_21C5C(void *self, void *arg, f32 t);
 void fn_1_21CFC(void *entity, Vec3 *scale, f32 t);
 s32 fn_1_224F8(Vec3 *start, Vec3 *end, u32 *mask);
 void fn_1_2277C(CarBody *obj, MachineParameterRecord *desc);
@@ -4007,9 +4007,9 @@ f32 fn_1_2B478(void *arg0) {
 /* fzgx:end fn_1_2B478 */
 
 /* fzgx:begin fn_1_2B524 */
-/* WARNING: compiler-diff device, not original code: an addition in a helper, one instruction off without it. */
-static inline f32 fn_1_2B524_add(f32 a, f32 b) {
-    return a + b;
+/* t moved away from zero by `min`, so that it is never smaller than that */
+static inline f32 away_from_zero(f32 t, f32 min) {
+    return t > 0.0f ? t + min : t - min;
 }
 
 
@@ -4029,11 +4029,7 @@ void fn_1_2B524(CarBody *self) {
     b = (h ^ FLOAT_BITS(self->unk_A0.y)) & 0xFFFF;
     fa = (2.0f * (a / 65536.0f)) - 1.0f;
     fb = 0.5f + (1.5f * (b / 65536.0f));
-    if (fa > 0.0f) {
-        v.x = fn_1_2B524_add(fa, 0.5f);
-    } else {
-        v.x = fa - 0.5f;
-    }
+    v.x = away_from_zero(fa, 0.5f);
     mtx[0] = 0.0f;
     mtx[1] = 0.016203703703703703 * self->mass;
     mtx[2] = 0.0f;

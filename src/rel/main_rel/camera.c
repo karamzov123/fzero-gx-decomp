@@ -83,7 +83,7 @@ extern u8 lbl_1_bss_6F59C[];
 extern void bg_for_init_camera(void *camera, f32 aspect);
 extern uintptr_t fn_1_435C(uintptr_t value);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
-extern void FixCameraExec(void);
+extern void FixCameraExec(BgForCamera *camera);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern void frustum_set(void *value);
@@ -212,8 +212,8 @@ extern uintptr_t fn_1_434C(void);
 extern void fn_1_8298(s8);
 extern void fn_1_847C(s8);
 extern void fn_1_857C(s8);
-extern void GameCameraExec(void);
-extern void LiveCameraExec(void);
+extern void GameCameraExec(void *arg0);
+extern void LiveCameraExec(void *arg0, f32 arg1);
 extern void fn_1_EBE4(void *, s32, u32, f32);
 
 typedef struct {
@@ -497,7 +497,7 @@ struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 { f32 unk_0; f32 unk_4; f
 struct Sig_fn_1_549F4_fn_1_549F4_Arg1 { u32 unk_0; u16 unk_4; };
 extern void frustum_set_camera(struct Sig_fn_1_549F4_Sig_fn_8006F1F0_fn_8006F1F0_Arg0 *, struct Sig_fn_1_549F4_fn_1_549F4_Arg1 *, f32, f32, f32, f32);
 extern void fn_8006F4E0(s16 *);
-extern u32 set_perspective(f32, f32, f32, f32);
+extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern s32 fn_1_A5DC4(void);
 extern void frustum_set(void *);
 extern s32 fn_80007CDC(f32 *);
@@ -2195,7 +2195,7 @@ typedef struct {
 
 
 extern void bg_for_init_camera(void *camera, f32 aspect);
-extern void FixCameraExec(void);
+extern void FixCameraExec(BgForCamera *camera);
 
 void fn_1_857C(s8 arg0) {
     s16 index;

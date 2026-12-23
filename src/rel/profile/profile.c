@@ -3957,10 +3957,10 @@ extern s32 fn_1_F7BE4(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
-extern u32 game_b_free_extra(u32);
+extern void game_b_free_extra(u32 index);
 #include "rel/main_rel/task_manager.h"
 extern s32 fn_1_467F4(void);
-extern u32 sound_scene_end(void);
+extern void sound_scene_end(void);
 extern void pad_update_connections(void);
 extern void fn_1_41A8(void);
 extern void fn_1_451E4(void);
@@ -4179,7 +4179,7 @@ static void profile_list_pilots(void) {
 #include "rel/main_rel/task.h"
 #include "game/sound_streams.h"
 extern void ProfileMenuDisp(void *context);
-extern u32 sound_bgm_play(void *, u32);
+extern void sound_bgm_play(void *h, u8 track);
 extern u32 lbl_16_bss_B0B4;
 
 void fn_16_B24(void) {
@@ -4330,7 +4330,7 @@ extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *, void *);
 extern void fn_800713E0(void *, uintptr_t);
 extern void fn_1_8019C(void *);
-extern u32 fn_1_A1964(u32);
+extern void fn_1_A1964(u8 arg);
 
 
 /* LOST CODE (docs/LOST_CODE.md): a helper shared with sel.c and customize.c is gone. Only its numbers are left.

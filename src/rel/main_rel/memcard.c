@@ -494,7 +494,7 @@ typedef struct CARDFileInfo_L_C3378 {
 
 extern void fn_1_50164(f32, f32, f32, f32, void *);
 extern void fn_1_49514(); /* font.c: callers pass a GXColor by value or a u32 pointer */
-extern void CARDFormatAsync(u8 byte, int value);
+extern s32 CARDFormatAsync(s32 chan, CARDCallback callback);
 extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
@@ -523,7 +523,7 @@ extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
-extern void fn_1_52270(void *, void *);
+extern void fn_1_52270(const FontDrawPacket *packet);
 extern void fn_1_53BD8(Color *, f32, f32, f32, f32, f32);
 extern void fn_1_54278(s32 arg0, s32 arg1);
 extern void fn_1_5428C(f32 arg0);
@@ -531,7 +531,7 @@ extern void fn_1_7F49C(u8, s16, u32 *);
 extern void sound_se_play_always(u32);
 extern void fn_1_A6840(u8 value);
 extern u32 fn_1_A6F1C(void);
-extern u32 fn_1_F4810(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8);
+extern void fn_1_F4810(void *arg0, void *arg1, u8 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, u8 *arg7, u8 *arg8);
 extern void RumbleSetEnableMask(u8 value);
 extern s32 is_game_progress_dirty(void);
 extern s32 sync_game_progress_save(void);

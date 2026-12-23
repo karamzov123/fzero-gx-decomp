@@ -64,7 +64,7 @@ extern void fn_1_869B0(s16 mode, BgTowVec *out);
 extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
-extern u32 fn_1_9BBE4(void *obj, u32 arg1, u32 arg2, void *mtx);
+extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, void *arg3);
 extern void fn_1_9D260(void);
 
 void fn_1_153AF8(BgTowWork *work);

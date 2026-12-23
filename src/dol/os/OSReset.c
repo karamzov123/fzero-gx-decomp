@@ -115,7 +115,7 @@ void __OSDoHotReset(s32 reset_code) {
 extern BOOL __PADDisableRecalibration(BOOL);
 extern OSSram *__OSLockSram(void);
 extern int OSEnableScheduler(void);
-extern u32 LCDisable(void);
+extern void LCDisable(void);
 extern u32 OSDisableScheduler(void);
 extern BOOL __OSSyncSram(void);
 extern void OSCancelThread(OSThread *);

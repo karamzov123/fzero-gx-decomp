@@ -8,11 +8,11 @@ extern u32 AXFXReverbHiShutdown(void *);
 extern s32 AXFXChorusShutdown(void *);
 extern s32 AXFXDelayShutdown(void *);
 extern u32 AXFXReverbStdInit(void *);
-extern u32 AXFXReverbStdCallback(u32, void *);
+extern void AXFXReverbStdCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBSTD* reverb);
 extern u32 AXFXReverbHiInit(void *);
 extern void AXFXReverbHiCallback(void *, void *);
 extern s32 AXFXChorusInit(void *);
-extern void AXFXChorusCallback(u32, u32);
+extern void AXFXChorusCallback(void *arg0, void *arg1);
 extern void AXFXDelayInit(void *);
 extern void AXFXDelayCallback(void *, void *);
 #if VERSION == VERSION_PAL

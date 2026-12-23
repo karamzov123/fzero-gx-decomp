@@ -17,15 +17,14 @@ void GXSetGPFifo(GXFifoObj *fifo);
 GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback callback);
 GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback);
 GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback);
-void GXInitTexCacheRegion(GXTexRegion *region, u8 is_32b_mipmap, u32 tmem_even, s32 size_even, u32 tmem_odd,
-                          s32 size_odd);
-void GXInitTlutRegion(GXTlutRegion *region, u32 tmem_addr, u32 tlut_size);
-GXTexFmt GXGetTexObjFmt(const GXTexObj *to);
+void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd);
+void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size);
+u32 GXGetTexObjFmt(void *arg0);
 void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s,
                   GXTexWrapMode wrap_t, GXBool mipmap);
 void GXLoadTexObj(GXTexObj *obj, GXTexMapID id);
 GXBool GXGetTexObjMipMap(const GXTexObj *to);
-void GXSetMisc(u32 token, u32 val);
+void GXSetMisc(GXMiscToken token, u32 val);
 void __GXFifoInit(void);
 void __GXAbort(void);
 void __GXFlushTextureState(void);
@@ -503,22 +502,21 @@ void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor
 
 void GXSetFogRangeAdj(GXBool enable, u16 center, GXFogAdjTable *table);
 
-void GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor,
-                 GXLogicOp op);
+void GXSetBlendMode(s32 type, s32 src_factor, s32 dst_factor, s32 op);
 
-void GXSetColorUpdate(GXBool update_enable);
+void GXSetColorUpdate(u8 enable);
 
-void GXSetAlphaUpdate(GXBool update_enable);
+void GXSetAlphaUpdate(u8 enable);
 
-void GXSetZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
+void GXSetZMode(u8 compare_enable, s32 func, u8 update_enable);
 
 void GXSetZCompLoc(GXBool before_tex);
 
 void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt);
 
-void GXSetDither(GXBool dither);
+void GXSetDither(u8 enable);
 
-void GXSetDstAlpha(GXBool enable, u8 alpha);
+void GXSetDstAlpha(u8 enable, u8 alpha);
 
 void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
 
@@ -555,7 +553,7 @@ void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
 
 void GXSetCurrentMtx(u32 id);
 
-void GXLoadTexMtxImm(f32 mtx[][4], u32 id, GXTexMtxType type);
+void GXLoadTexMtxImm(const f32 mtx[3][4], u32 id, s32 type);
 
 void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
 

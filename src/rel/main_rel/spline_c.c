@@ -73,8 +73,8 @@ extern void lbl_8006D5F0(LightVec_F75D8 *, LightVec_F75D8 *, f32);
 extern void GXInitLightColor(LightObj_F75D8 *, LightColor_F75D8 *);
 extern void GXInitLightPos(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightDir(LightObj_F75D8 *, f32, f32, f32);
-extern void GXInitLightSpot(LightObj_F75D8 *, f32, s32);
-extern void GXInitLightDistAttn(LightObj_F75D8 *, f32, f32, s32);
+extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
+extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void fn_80074CF4(f32, f32, f32);
 void CalcLights(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused) {
     s32 i;

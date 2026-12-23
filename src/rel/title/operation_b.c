@@ -14,20 +14,20 @@ extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8E51D;
 #include "game/game_main.h"
 
-extern u32 fn_1_D0790(void);
+extern void fn_1_D0790(void);
 extern u32 fn_1_5370(u32, u32);
-extern u32 fn_1_3EB78(u32, uintptr_t, uintptr_t, u32);
+extern void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF8C(u8);
-extern void fn_1_3EFF0(uintptr_t, u8);
+extern void fn_1_3EFF0(void (*arg1)(RaceState *), u8 arg2);
 extern void fn_1_3F02C(uintptr_t);
 extern s32 fn_1_1555B0(s32);
 extern void fn_1_14A1AC(u8);
 extern void fn_1_14BC40(void);
 extern void fn_1_1554D0(void);
 extern void fn_1_14BCBC(void *, u32);
-extern u32 fn_1_144F40(u32, void *);
+extern void fn_1_144F40(s32 mode, u8 *arg1);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D0D4(Color8 *, f32);
 extern int fn_1_3F038(void);
@@ -101,7 +101,7 @@ void title_operation_update(void) {
         fn_1_3EF8C(6);
         fn_1_3ED8C(0, 3, 1, lbl_8_data_A0C0, 10, 10, 0);
         fn_1_3EB78(0, 0, 0, 0);
-        fn_1_3EFF0((uintptr_t)title_operation_setup_task, 1);
+        fn_1_3EFF0(title_operation_setup_task, 1);
         fn_1_3F02C((uintptr_t)title_operation_task_noop);
         fn_1_3EF08(0);
         fn_1_14A1AC(lbl_1_bss_8E51D);

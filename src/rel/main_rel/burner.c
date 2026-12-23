@@ -32,8 +32,8 @@ extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
-extern void fn_80071718(uintptr_t);
-extern void fn_800711A8(uintptr_t);
+extern void fn_80071718(struct AvTextureList *list);
+extern void fn_800711A8(void *archive);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, intptr_t arg1, intptr_t arg2);
 extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
@@ -42,7 +42,7 @@ extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern u32 fn_1_584AC(void);
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
-extern u32 game_b_strtable_find(uintptr_t arg0, void *arg1);
+extern int game_b_strtable_find(StringTable *table, const char *value);
 extern f32 lbl_1_rodata_4260[16];
 extern void lbl_8006D848(f32);
 #include "font.h"
@@ -700,15 +700,15 @@ extern s32 fn_8006FC1C(const char *, const char *);
 extern u32 fn_1_9D260(void);
 extern u8 lbl_1_bss_8E51D;
 extern u8 fn_1_7B074(void);
-extern void fn_80071718(uintptr_t);
-extern void fn_800711A8(uintptr_t);
+extern void fn_80071718(struct AvTextureList *list);
+extern void fn_800711A8(void *archive);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, intptr_t arg1, intptr_t arg2);
 extern void * fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
-extern u32 game_b_strtable_find(uintptr_t arg0, void *arg1);
+extern int game_b_strtable_find(StringTable *table, const char *value);
 extern f32 lbl_1_rodata_4260[16];
 extern void lbl_8006D848(f32);
 

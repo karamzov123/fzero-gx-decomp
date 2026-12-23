@@ -74,7 +74,7 @@ extern int sflib_SetErrorCallback(SfdHandle *sfd, void (*callback)(MwsPlayer *pl
 extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);             /* SFD_SetSupplySj */
 extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
-extern SfdHandle *SFD_Create(SfdCreateConfig *config, int value);           /* SFD_Create */
+extern SfdHandle *SFD_Create(SfdCreateConfig *create, const void *setup);           /* SFD_Create */
 extern int SFD_GetTrHn(SfdHandle *sfd, int transport, void **handle);        /* SFD_GetTrHn */
 extern int SFD_SetCond(SfdHandle *sfd, int condition, int value);            /* SFD_SetCond */
 extern void MWSTM_Destroy(ADXStream *stream);                                  /* MWSTM_Destroy */

@@ -434,16 +434,16 @@ extern void fn_1_12AB38(void *);
 extern void *fn_1_12AC00(unsigned char *value);
 extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
 extern void fn_1_14DBCC(CarPart *);
-extern void * fn_1_14DD68(uintptr_t);
-extern uintptr_t fn_1_14DDF4(uintptr_t);
-extern void fn_1_14E2DC(uintptr_t, s32, f32);
+extern void *fn_1_14DD68(CarPart *parts);
+extern void *fn_1_14DDF4(CarPart *parts);
+extern void fn_1_14E2DC(CarPart *parts, s16 lod, f32 alpha);
 extern void *fn_1_14F04(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_1502BC(void *, void *, s16);
 extern void fn_1_150464(uintptr_t);
 extern void fn_1_151BDC(MachineRecord *);
-extern s32 fn_1_15578(Vec3 *, Vec3 *, f32 *, Vec3 *, u32, s32 *, s32, intptr_t, s32, CarBody *);
+extern s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, TrackQuery *arg7, CurveCache *arg8, CarBody *racer);
 /* float first: fn_1_8A1B4 loads t before index */
 extern void fn_1_17920(f32 t, s32 index, void *arg1);
 extern s32 fn_1_17A9C(Vec3 *);
@@ -463,7 +463,7 @@ extern s32 fn_1_216F0(Vec3 *, s32, s32);
 extern s32 fn_1_224F8(Vec3 *, Vec3 *, u32 *);
 extern void fn_1_2277C(CarBody *, MachineParameterRecord *);
 extern void fn_1_23500();
-extern u32 fn_1_236CC(uintptr_t);
+extern void fn_1_236CC(CarBody *b);
 extern s32 fn_1_239C4(CarBody *, CarBody *);
 extern void fn_1_24A4C(CarBody *);
 extern void fn_1_25004(void *);
@@ -526,7 +526,7 @@ extern void fn_1_A8EF8(s16, s16);
 extern void enemy_ctrl_setup_racers(CarBody *);
 extern void enemy_ctrl_reset_ai_wrapper(CarBody *);
 extern void enemy_ctrl_reset_ai(CarBody *);
-extern void enemy_ctrl_update_ai(void);
+extern void enemy_ctrl_update_ai(void *car);
 extern void enemy_ctrl_apply_ai_output(CarBody *);
 extern void enemy_ctrl_set_mode_flag(u8);
 extern CarTexList *fn_1_D3884(char *);
@@ -544,7 +544,7 @@ extern void fn_80006E10(const char *path);
 extern u32 fn_80007CDC(f32 *arg0);
 extern u32 fn_80007D58(f32 *arg0);
 extern void fn_80008204(void *);
-extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
+extern void fn_800084E8(void *texture, void *rect);
 extern void GXCopyTex(void *, u8);
 extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern s16 fn_8006F394(void);
@@ -552,7 +552,7 @@ extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void fn_800711A8(void *);
 extern void fn_800712E4(void *arg0, void *arg1, void *arg2);
-extern void fn_800713E0(uintptr_t, uintptr_t);
+extern void fn_800713E0(void *arg0, uintptr_t arg1);
 extern uintptr_t fn_80071470(uintptr_t, u32);
 extern void fn_80071718(void *);
 extern void fn_80072270(void *);
@@ -1388,9 +1388,9 @@ void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3) {
         if (flags & 0x40000000) {
             model = NULL;
             if ((s16)part == 1) {
-                model = fn_1_14DD68((uintptr_t)car->unk_3A0);
+                model = fn_1_14DD68(car->unk_3A0);
             } else if ((s16)part == 2) {
-                model = (void *)fn_1_14DDF4((uintptr_t)car->unk_3A0);
+                model = (void *)fn_1_14DDF4(car->unk_3A0);
             }
             lbl_8006E0A4(model);
         }
@@ -3279,7 +3279,7 @@ void fn_1_83858(CarBody *car) {
     if (lbl_1_bss_6D850 != 0) {
         lbl_1_bss_6D850(car);
     }
-    fn_1_236CC((uintptr_t)car);
+    fn_1_236CC(car);
     fn_1_83CB0(car);
     if (lbl_1_bss_6D8F4[car->index] != 0) {
         lbl_1_bss_6D8F4[car->index]--;
@@ -4783,7 +4783,7 @@ void fn_1_870BC(Car *car, s8 a, intptr_t b, s16 c, u8 d, f32 x)
     s8 signed_a = a;
     car->lod = signed_a;
     if (car->unk_390 & 0x04000000) {
-        fn_1_14E2DC((uintptr_t)car->unk_3A0, signed_a, x);
+        fn_1_14E2DC(car->unk_3A0, signed_a, x);
         return;
     }
     i = d;
@@ -4791,7 +4791,7 @@ void fn_1_870BC(Car *car, s8 a, intptr_t b, s16 c, u8 d, f32 x)
         uintptr_t v = (uintptr_t)car->tex[i % 4];
         if (v != 0) {
             uintptr_t s;
-            fn_800713E0((uintptr_t)car->lods[signed_a].info, v);
+            fn_800713E0(car->lods[signed_a].info, v);
             s = (uintptr_t)car->lods[signed_a].info;
             {
                 CarTexRemapTable remap = car_tex_remap;
