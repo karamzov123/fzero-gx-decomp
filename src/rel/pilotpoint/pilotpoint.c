@@ -1712,12 +1712,10 @@ void fn_14_316C(s16 *arg0, s16 *arg1, s16 *arg2) {
     s16 v1;
     s16 v0;
 
-    v1 = 0;
     v0 = lbl_14_bss_110.unk_4;
+    *arg0 = *arg1 = *arg2 = 0;
+    v1 = 0;
     i = 0;
-    *arg2 = 0;
-    *arg1 = 0;
-    *arg0 = 0;
 
     while (i < sizeof(lbl_14_bss_110.unk_8) / sizeof(lbl_14_bss_110.unk_8[0])) {
         flags = lbl_14_bss_110.unk_8[i].unk_4;
@@ -2830,59 +2828,20 @@ static inline void fn_14_6758_GetActive(s16 *pa, s16 *pb, s16 *pc) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: a copy of fn_14_316C; calling the real function
- * changes only registers. */
-static inline void fn_14_6758_GetSelectedLate(s16 *pa, s16 *pb, s16 *pc) {
-    s16 quot;
-    s16 slot;
-    s32 div;
-    u32 flags;
-    s16 i;
-    s16 count;
-    s16 selected;
-    s16 a;
-    s16 b;
-    s16 c;
+/* The chosen machine's own graph: its parts, its stats and the yellow outline (the active one follows in fn_14_6758). */
+static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *rec) {
+    static const GXColor color = {0xFF, 0xFF, 0x00, 0x00};
 
-    a = b = c = 0;
-    count = 0;
-    selected = lbl_14_bss_110.unk_4;
-    i = 0;
+    s16 a, b, c;
 
-    while ((u32)i < 8) {
-        flags = lbl_14_bss_110.unk_8[i].unk_4;
-        if ((flags & 0x8) != 0) {
-            if ((flags & 0x40) != 0 || i == selected) {
-                div = count / lbl_14_bss_160;
-                quot = div;
-                slot = count % lbl_14_bss_160 + 1;
-                switch (quot) {
-                case 0:
-                    a = slot;
-                    break;
-                case 1:
-                    b = slot;
-                    break;
-                case 2:
-                    c = slot;
-                    break;
-                }
-            }
-            count++;
-        }
-        i++;
-    }
-    *pa = a;
-    *pb = b;
-    *pc = c;
-}
-
-static inline void draw_selected_graph(s16 x, s16 y, s16 a, s16 b, s16 c, MachineParameterRecord *rec, GXColor color) {
+    fn_14_316C(&a, &b, &c);
+    a = pilotpoint_records()[a].part[0].id;
+    b = pilotpoint_records()[b].part[1].id;
+    c = pilotpoint_records()[c].part[2].id;
     fn_1_13EF64(x + 0x4B, y + 0x4B, 10, fn_1_14F6F8(a, b, c, rec), 0x8401, color, 0, 0.3f);
 }
 
 void fn_14_6758(s16 x, s16 y) {
-    static const GXColor selected_color = {0xFF, 0xFF, 0x00, 0x00};
     static const GXColor active_color = {0xFF, 0x00, 0x00, 0x00};
     MachineParameterRecord disp;
     FontDrawPacket pkt;
@@ -3070,19 +3029,12 @@ void fn_14_6758(s16 x, s16 y) {
     }
     fn_1_4AE0C("kg");
 
-    {
-        fn_14_6758_GetSelectedLate(&a0, &b0, &c0);
-        a0 = pilotpoint_records()[a0].part[0].id;
-        b0 = pilotpoint_records()[b0].part[1].id;
-        c0 = pilotpoint_records()[c0].part[2].id;
-        draw_selected_graph(x, y, a0, b0, c0, &disp, selected_color);
-
-        fn_14_6758_GetActive(&a0, &b0, &c0);
-        a0 = pilotpoint_records()[a0].part[0].id;
-        b0 = pilotpoint_records()[b0].part[1].id;
-        c0 = pilotpoint_records()[c0].part[2].id;
-        fn_1_13EF64(x + 0x4B, y + 0x4B, 11, fn_1_14F6F8(a0, b0, c0, &disp), 0x8401, active_color, 0, 0.3f);
-    }
+    draw_selected_graph(x, y, &disp);
+    fn_14_6758_GetActive(&a1, &b1, &c1);
+    a1 = pilotpoint_records()[a1].part[0].id;
+    b1 = pilotpoint_records()[b1].part[1].id;
+    c1 = pilotpoint_records()[c1].part[2].id;
+    fn_1_13EF64(x + 0x4B, y + 0x4B, 11, fn_1_14F6F8(a1, b1, c1, &disp), 0x8401, active_color, 0, 0.3f);
 }
 /* fzgx:end fn_14_6758 */
 
