@@ -283,20 +283,12 @@ static inline void san_cross(const SanVec *a, const SanVec *b, SanVec *out) {
     out->z = z;
 }
 
-/* the viewport's own pad port (fn_1_5910) and its camera mode */
-/* WARNING: compiler-diff device, not original code: a wrapper with one caller that only changes
- * registers. */
-static inline s32 view_mode(s32 *port) {
-    *port = fn_1_5910();
-    return camera_get_mode();
-}
-
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in fn_1_44A74 */
 void fn_1_DC764(Handler *handler) {
     BgForWork *obj = handler->unk_08;
     void *model = obj->unk_2260;
     s32 port;
-    s32 mode;
+    s16 mode;
     SanVec from;
     SanVec to;
     SanVec dir;
@@ -317,7 +309,8 @@ void fn_1_DC764(Handler *handler) {
     f32 t;
     s8 sign;
 
-    mode = view_mode(&port);
+    port = fn_1_5910();
+    mode = camera_get_mode();
     if (mode == -1) {
         return;
     }
@@ -334,7 +327,11 @@ void fn_1_DC764(Handler *handler) {
     dir.y = to.y - from.y;
     dir.z = to.z - from.z;
     d = lbl_8006D6FC(&fwd, &dir);
-    sign = (d > 0.0f) ? 1 : -1;
+    if (d > 0.0f) {
+        sign = 1;
+    } else {
+        sign = -1;
+    }
     d2 = lbl_8006D6FC(&side, &dir);
     wave = 0.85f + (f32)(0.15f * lbl_8006D188(65536.0f * (lbl_801A66A0 % 60) / 60.0f));
     base = 0.0f;
