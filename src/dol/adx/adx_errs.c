@@ -1,85 +1,6 @@
 #include "types.h"
 #include "msl/string.h"
 
-/* --- dol/ADXERR_ItoA2.c --- */
-/* --- dol/ADX_DecodeInfoExLoop.c --- */
-/* --- dol/ADX_DecodeInfoExLoop.c --- */
-typedef union AdxHeaderMagic {
-    unsigned short value;
-    struct {
-        unsigned char high;
-        unsigned char low;
-    } bytes;
-} AdxHeaderMagic;
-
-typedef union AdxHeaderOffset {
-    short value;
-} AdxHeaderOffset;
-
-typedef struct AdxHeader {
-    AdxHeaderMagic magic;
-    AdxHeaderOffset copyright_offset;
-    unsigned char encoding;
-    unsigned char block_size;
-    unsigned char bits_per_sample;
-    unsigned char channel_count;
-    unsigned char sample_rate_0;
-    unsigned char sample_rate_1;
-    unsigned char sample_rate_2;
-    unsigned char sample_rate_3;
-    unsigned char total_samples_0;
-    unsigned char total_samples_1;
-    unsigned char total_samples_2;
-    unsigned char total_samples_3;
-    unsigned short highpass_frequency;
-    unsigned char version;
-    unsigned char flags;
-    unsigned char reserved[4];
-    unsigned short delay[4];
-} AdxHeader;
-
-static inline int decode_info_header(AdxHeader *header, int buffer_len, unsigned int *version) {
-    int result = 0;
-    if (buffer_len < 0x14) {
-        result = -1;
-    } else if (header->magic.value != 0x8000) {
-        result = -2;
-    } else if (header->copyright_offset.value < 0x10) {
-        result = -1;
-    } else {
-        *version = header->version;
-    }
-    return result;
-}
-
-int ADX_DecodeInfoExLoop(signed char *buffer, int buffer_len, int *inserted_samples, short *num_loops,
-                short *loop_type, int *start_sample, int *start_offset, int *end_sample,
-                int *end_offset);
-
-/* --- dol/ADX_DecodeInfoExIdly.c --- */
-/* --- dol/ADX_DecodeInfoExIdly.c --- */
-/* --- dol/ADX_DecodeInfoExIdly.c --- */
-
-/* --- dol/ADX_DecodeInfoExVer.c --- */
-
-/* --- dol/ADX_DecodeInfoExADPCM2.c --- */
-
-/* --- dol/ADX_DecodeInfo.c --- */
-
-/* --- dol/ADX_ScanInfoCode.c --- */
-int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len);
-
-/* --- dol/ADX_GetCoefficient.c --- */
-/* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
-
-extern f64 fn_80087E80(f64 value);
-
-void ADX_GetCoefficient(s32 arg0, s32 arg1, short *arg2, short *arg3);
-
-/* --- dol/fn_80046F7C.c --- */
-void fn_80046F7C(u32 value);
-
-/* --- dol/ADXERR_ItoA2.c --- */
 /* ADXERR_ItoA2, from the CC0 MK Deception decomp (adx_errs.c) */
 
 extern char *strncat(char *destination, const char *source, unsigned long size);
@@ -122,8 +43,6 @@ void ADXERR_ItoA2(int value1, int value2, signed char* string, int length)
     adxerr_itoa(value2, string + strlen((const char*)string),
                 4 - strlen((const char*)string));
 }
-
-/* --- dol/adx/adx_errs.c --- */
 
 extern void SVM_CallErr(const char *, ...);
 extern void SVM_SetCbErr(void (*)(void *, const char *), void *);

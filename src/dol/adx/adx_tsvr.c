@@ -1,6 +1,7 @@
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adxt.h"
+#include "sofdec/adx_basic.h"
 #include "sofdec/sj.h"
 
 enum {
@@ -81,8 +82,6 @@ extern void ADXERR_ItoA2(s32, s32, char *, s32);
 extern void ADXT_GetTranspose(ADXTHandle *, s32 *, s32 *);
 extern void ADXT_SetTranspose(ADXTHandle *, s32, s32);
 extern void ADXAMP_SetSfreq(void *, s32);
-extern s32 ADX_DecodeFooter(void *, u32, s16 *);
-extern s32 ADX_ScanInfoCode(signed char *, int, short *);
 extern void SJ_SplitChunk(const SJCK *, s32, SJCK *, SJCK *);
 
 void adxt_stat_decinfo(ADXTHandle *adxt);
@@ -343,11 +342,11 @@ void adxt_nlp_trap_entry(void *object) {
         return;
     }
     nbyte = info1;
-    scan1 = ADX_ScanInfoCode((signed char *)chunk1.data + nbyte, chunk1.len - nbyte, &info1);
+    scan1 = ADX_ScanInfoCode(chunk1.data + nbyte, chunk1.len - nbyte, &info1);
     if (scan1 == 0) {
         scan2 = -1;
     } else {
-        scan2 = ADX_ScanInfoCode((signed char *)chunk2.data, chunk2.len, &info2);
+        scan2 = ADX_ScanInfoCode(chunk2.data, chunk2.len, &info2);
     }
     nbyte = nbyte + info1;
     link_off = (s16)(info2);

@@ -21,11 +21,11 @@ static inline int PredictSample(int c0, int c1, int high, int previous) {
     return value >> 12;
 }
 
-int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment);
-int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment);
@@ -33,7 +33,7 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
 /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compares below alive
  * until register allocation. */
 #pragma opt_dead_assignments off
-int ADX_DecodeSte4(const signed char *input, int num_samples, short *output_l, short delay_l[2],
+int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2],
                 short *output_r, short delay_r[2], short coefficient0, short coefficient1,
                 short *random_state, short random_multiplier, short random_increment) {
     int result;
@@ -66,7 +66,7 @@ int ADX_DecodeSte4(const signed char *input, int num_samples, short *output_l, s
 /* Part of the device marked at the end compares of ADX_DecodeSte4AsSte: keeps those dead
  * compares alive until register allocation. */
 #pragma opt_dead_assignments off
-int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment) {
@@ -163,11 +163,11 @@ int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output
 /* Part of the device marked at the end compares of ADX_DecodeSte4AsMono: keeps
  * those dead compares alive until register allocation. */
 #pragma opt_dead_assignments off
-int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment) {
-    const signed char *src = input;
+    const s8 *src = input;
     short *dst_left = output_left;
     short *dst_right = output_right;
     int multiplier;
@@ -288,7 +288,7 @@ int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *outpu
 /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compare below alive
  * until register allocation. */
 #pragma opt_dead_assignments off
-int ADX_DecodeMono4(const signed char *input, int num_blocks, short *output, short delay[2],
+int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment) {
     int block;

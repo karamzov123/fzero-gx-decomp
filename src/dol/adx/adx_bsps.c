@@ -1,86 +1,6 @@
 #include "types.h"
 #include "msl/string.h"
-
-typedef struct AdxXpndParams {
-    int channel_count;
-    const signed char *input;
-    int num_blocks;
-    short *output_left;
-    short *output_right;
-} AdxXpndParams;
-
-typedef struct AdxXpnd {
-    int used;
-    int index;
-    int mode;
-    int status;
-    int num_decoded_blocks;
-    AdxXpndParams params;
-    short delay[2][2];
-    short coefficients[2];
-    short random_state;
-    short random_multiplier;
-    short random_increment;
-    short reserved;
-} AdxXpnd;
-
-typedef struct AdxDecodeParams {
-    const unsigned short *input;
-    int input_blocks;
-    int channel_count;
-    int block_size;
-    int samples_per_block;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    int write_position;
-    int room;
-    int loop_samples;
-} AdxDecodeParams;
-
-typedef void (*AdxGetWriteInfo)(void *, int *, int *, int *);
-
-typedef void (*AdxAddWriteInfo)(void *, int, int);
-
-typedef struct AdxBasicDecoder {
-    short used;
-    short header_decoded;
-    int status;
-    AdxXpnd *expander;
-    signed char encoding;
-    signed char bits_per_sample;
-    signed char channel_count;
-    signed char block_length;
-    int samples_per_block;
-    int sample_rate;
-    int total_samples;
-    short coefficient;
-    short field_1E;
-    int loop_insert_samples;
-    short loop_count;
-    short loop_type;
-    int loop_start_sample;
-    int loop_start_offset;
-    int loop_end_sample;
-    int loop_end_offset;
-    int max_channels;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    AdxDecodeParams decode;
-    short field_74;
-    short field_76;
-    AdxGetWriteInfo get_write_info;
-    void *get_write_object;
-    AdxAddWriteInfo add_write_info;
-    void *add_write_object;
-    int total_decoded_samples;
-    int current_write_position;
-    int decoded_samples;
-    int decoded_data_length;
-    short format_type;
-    short codec_type;
-} AdxBasicDecoder;
+#include "sofdec/adx_basic.h"
 
 typedef struct SpsdHeader {
     u8 pad_0[0x7];
@@ -93,24 +13,22 @@ typedef struct SpsdHeader {
     u16 sample_rate;
 } SpsdHeader;
 
-extern int ADXPD_GetStat(AdxXpnd *expander);
+s32 ADX_DecodeInfoSpsd(SpsdHeader *header, s32 size, s16 *data_offset, s8 *encoding, s8 *bits,
+                s8 *block_align, s8 *channels, s32 *sample_rate, s32 *sample_count,
+                s32 *samples_per_block, s16 *codec);
 
-int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed char *encoding, signed char *bits,
-                signed char *block_align, signed char *channels, int *sample_rate, int *sample_count,
-                int *samples_per_block, short *codec);
-
-int ADXB_CheckSpsd(const signed char *input) {
+s32 ADXB_CheckSpsd(const u8 *input) {
     return memcmp(input, "SPSD", 4) == 0;
 }
 
 void ADXB_ExecOneSpsd(AdxBasicDecoder *decoder) {
     AdxDecodeParams *params;
-    short *pcm;
-    short *left;
-    short *right;
-    const unsigned short *input;
-    int i;
-    int count;
+    s16 *pcm;
+    s16 *left;
+    s16 *right;
+    const u16 *input;
+    s32 i;
+    s32 count;
 
     params = &decoder->decode;
     input = params->input;
@@ -142,11 +60,11 @@ void ADXB_ExecOneSpsd(AdxBasicDecoder *decoder) {
     }
 }
 
-int ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, SpsdHeader *input, u32 input_length) {
-    short data_length;
+s32 ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, u8 *input, s32 input_length) {
+    s16 data_length;
 
     decoder->header_decoded = 1;
-    if (ADX_DecodeInfoSpsd(input, input_length, &data_length, &decoder->encoding, &decoder->bits_per_sample,
+    if (ADX_DecodeInfoSpsd((SpsdHeader *)input, input_length, &data_length, &decoder->encoding, &decoder->bits_per_sample,
                     &decoder->block_length, &decoder->channel_count, &decoder->sample_rate,
                     &decoder->total_samples, &decoder->samples_per_block, &decoder->codec_type) < 0) {
         return 0;
@@ -174,14 +92,14 @@ int ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, SpsdHeader *input, u32 input
 /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compares below alive
  * until register allocation. */
 #pragma opt_dead_assignments off
-int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed char *encoding, signed char *bits,
-                signed char *block_align, signed char *channels, int *sample_rate, int *sample_count,
-                int *samples_per_block, short *codec) {
-    unsigned char bit_size;
-    int escaped;
-    short *cd;
-    int *per;
-    int *count;
+s32 ADX_DecodeInfoSpsd(SpsdHeader *header, s32 size, s16 *data_offset, s8 *encoding, s8 *bits,
+                s8 *block_align, s8 *channels, s32 *sample_rate, s32 *sample_count,
+                s32 *samples_per_block, s16 *codec) {
+    u8 bit_size;
+    s32 escaped;
+    s16 *cd;
+    s32 *per;
+    s32 *count;
 
     /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): dead compares of the stack-parameter
      * addresses give retail's load order. The copies keep the three loads in the entry block. The honest form uses
@@ -189,9 +107,9 @@ int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed 
     count = sample_count;
     per = samples_per_block;
     cd = codec;
-    escaped = (int)&sample_count == size;
-    escaped = (int)&samples_per_block == size;
-    escaped = (int)&codec == size;
+    escaped = (s32)&sample_count == size;
+    escaped = (s32)&samples_per_block == size;
+    escaped = (s32)&codec == size;
     *data_offset = header->data_offset * 16;
     *channels = (header->channel_flags & 3) + 1;
     *sample_rate = header->sample_rate;

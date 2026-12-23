@@ -1,58 +1,26 @@
 #include "types.h"
 #include "msl/string.h"
 #include "msl/math.h"
+#include "sofdec/adx_basic.h"
 
-/* --- dol/ADX_CalcHdrInfoLen.c --- */
-/* --- dol/ADXCRS_Unlock.c --- */
-/* --- dol/ADXCRS_Unlock.c --- */
-extern void SVM_Unlock(void);
-
-void ADXCRS_Unlock(void);
-
-/* --- dol/ADXCRS_Lock.c --- */
-extern void SVM_Lock(void);
-
-void ADXCRS_Lock(void);
-
-/* --- dol/ADXCRS_Init.c --- */
-extern u32 lbl_8017B020[];
-
-void ADXCRS_Init(void);
-
-/* --- dol/ADX_CalcHdrInfoLen.c --- */
-u32 ADX_CalcHdrInfoLen(s32 flag, u32 subtrahend, u32 value, u32 divisor) {
+s32 ADX_CalcHdrInfoLen(s32 flag, s32 subtrahend, s32 value, s32 divisor) {
     if (flag == 0) {
-        return (0x1b + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor -
-               value;
+        return (0x1b + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor - value;
     }
     return (0x33 + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor - value;
 }
 
-/* --- dol/ADX_DecodeFooter.c --- */
-struct fn_80046804_Arg2 {
-    u16 unk_0;
-};
-
-
-s32 ADX_DecodeFooter(u32 arg0, u32 arg1, struct fn_80046804_Arg2 *arg2) {
-    u32 v0;
-    s16 v1;
-    v0 = arg0;
-    if ((s32)arg1 < 16) {
-    v0 = -1;
-    return v0;
+s32 ADX_DecodeFooter(const u8 *buffer, s32 length, s16 *data_length) {
+    if (length < 16) {
+        return -1;
     }
-    if (*(u16 *)(v0) != 32769) {
-    v0 = -2;
-    return v0;
+    if (*(const u16 *)buffer != 0x8001) {
+        return -2;
     }
-    v1 = *(s16 *)(v0 + 2);
-    v0 = 0;
-    arg2->unk_0 = (v1 + 4);
-    return v0;
+    *data_length = *(const s16 *)(buffer + 2) + 4;
+    return 0;
 }
 
-/* --- dol/ADX_DecodeInfoAinf.c --- */
 typedef union AdxHeaderMagic {
     u16 value;
     struct {
@@ -86,9 +54,9 @@ typedef struct AdxHeader {
     u8 reserved[2];
 } AdxHeader;
 
-static inline int decode_info_header(AdxHeader *header, int buffer_len, u32 *version) {
-    int result = 0;
-    if (buffer_len < 0x14) {
+static inline s32 decode_info_header(const AdxHeader *header, s32 length, u32 *version) {
+    s32 result = 0;
+    if (length < 0x14) {
         result = -1;
     } else if (header->magic.value != 0x8000) {
         result = -2;
@@ -100,23 +68,23 @@ static inline int decode_info_header(AdxHeader *header, int buffer_len, u32 *ver
     return result;
 }
 
-int ADX_DecodeInfoAinf(u8 *buffer, int buffer_len, int *ainf_len, u8 ainf[16],
-                s16 *default_out_volume, s16 default_pan[2]) {
+s32 ADX_DecodeInfoAinf(const u8 *buffer, s32 length, s32 *ainf_length, u8 *ainf, s16 *default_out_volume,
+                       s16 *default_pan) {
     u32 version;
-    int result;
-    int required_len;
-    int ainf_offset;
+    s32 result;
+    s32 required_len;
+    s32 ainf_offset;
     u32 tag;
-    u8 *base;
+    const u8 *base;
 
     base = buffer;
-    *ainf_len = 0;
-    result = decode_info_header((AdxHeader *)base, buffer_len, &version);
+    *ainf_length = 0;
+    result = decode_info_header((const AdxHeader *)base, length, &version);
     if (result != 0) {
         return result;
     }
     required_len = version == 4 ? 0x48 : 0x3C;
-    if (buffer_len < required_len) {
+    if (length < required_len) {
         return -1;
     }
     if (*(u16 *)base != 0x8000) {
@@ -127,13 +95,13 @@ int ADX_DecodeInfoAinf(u8 *buffer, int buffer_len, int *ainf_len, u8 ainf[16],
     }
     ainf_offset = version == 4 ? 0x20 : 0x14;
     {
-        u8 *q = (u8 *)(ainf_offset + (uintptr_t)base);
-        tag = (((q)[4]) << 24) | (((q)[5]) << 16) | (((q)[6]) << 8) | ((q)[7]);
+        const u8 *q = (const u8 *)(ainf_offset + (uintptr_t)base);
+        tag = (q[4] << 24) | (q[5] << 16) | (q[6] << 8) | q[7];
     }
     if (tag != 0x41494E46) {
         return -2;
     }
-    *ainf_len = *(u32 *)((((8) + (ainf_offset)) + (base)));
+    *ainf_length = *(u32 *)((((8) + (ainf_offset)) + (base)));
     memcpy(ainf, ((base) + ((ainf_offset) + (0xc))), 16);
     *default_out_volume = *(s16 *)(base + (ainf_offset + 0x1c));
     default_pan[0] = *(s16 *)(base + (ainf_offset + 0x20));
@@ -141,279 +109,192 @@ int ADX_DecodeInfoAinf(u8 *buffer, int buffer_len, int *ainf_len, u8 ainf[16],
     return 0;
 }
 
-/* --- dol/ADX_DecodeInfoExLoop.c --- */
-/* --- dol/ADX_DecodeInfoExLoop.c --- */
-/* --- dol/ADX_DecodeInfoExLoop.c --- */
-
-
-
-
-int ADX_DecodeInfoExLoop(signed char *buffer, int buffer_len, int *inserted_samples, short *num_loops,
-                short *loop_type, int *start_sample, int *start_offset, int *end_sample,
-                int *end_offset) {
+s32 ADX_DecodeInfoExLoop(const u8 *buffer, s32 length, s32 *insert_samples, s16 *loop_count, s16 *loop_type,
+                         s32 *start_sample, s32 *start_offset, s32 *end_sample, s32 *end_offset) {
     u32 version;
-    int result;
-    int required_len;
-    int loop_offset;
-    *num_loops = 0;
-    result = decode_info_header((AdxHeader *)buffer, buffer_len, &version);
+    s32 result;
+    s32 required_len;
+    s32 loop_offset;
+    *loop_count = 0;
+    result = decode_info_header((const AdxHeader *)buffer, length, &version);
     if (result != 0) {
         return result;
     }
     required_len = version == 4 ? 0x3C : 0x30;
-    if (buffer_len < required_len) {
+    if (length < required_len) {
         return -1;
     }
-    if (*(const unsigned short *)buffer != 0x8000) {
+    if (*(const u16 *)buffer != 0x8000) {
         return -2;
     }
-    if (*(const short *)(buffer + 2) < required_len - 4) {
+    if (*(const s16 *)(buffer + 2) < required_len - 4) {
         return -1;
     }
     loop_offset = 0x14;
     if (version == 4) {
         loop_offset = 0x20;
     }
-    *inserted_samples = *(const short *)(buffer + loop_offset);
+    *insert_samples = *(const s16 *)(buffer + loop_offset);
     loop_offset += 2;
-    *num_loops = *(const short *)(buffer + loop_offset);
+    *loop_count = *(const s16 *)(buffer + loop_offset);
     loop_offset += 2;
-    if (*num_loops != 1) {
+    if (*loop_count != 1) {
         return -2;
     }
     loop_offset += 2;
-    *loop_type = *(const short *)(buffer + loop_offset);
+    *loop_type = *(const s16 *)(buffer + loop_offset);
     loop_offset += 2;
-    *start_sample = *(const int *)(buffer + loop_offset);
+    *start_sample = *(const s32 *)(buffer + loop_offset);
     loop_offset += 4;
-    *start_offset = *(const int *)(buffer + loop_offset);
+    *start_offset = *(const s32 *)(buffer + loop_offset);
     loop_offset += 4;
-    *end_sample = *(const int *)(buffer + loop_offset);
+    *end_sample = *(const s32 *)(buffer + loop_offset);
     loop_offset += 4;
-    *end_offset = *(const int *)(buffer + loop_offset);
+    *end_offset = *(const s32 *)(buffer + loop_offset);
     return 0;
 }
 
-/* --- dol/ADX_DecodeInfoExIdly.c --- */
-/* --- dol/ADX_DecodeInfoExIdly.c --- */
-/* --- dol/ADX_DecodeInfoExIdly.c --- */
-struct fn_80046AC0_Arg0 {
-    u16 unk_0;
-    s16 unk_2;
-    u8 unk_4[0xE];
-    u8 unk_12;
-};
+/* The predictor history of the two channels, stored from version 4 on. */
+s32 ADX_DecodeInfoExIdly(const u8 *buffer, s32 length, s16 *delay_left, s16 *delay_right) {
+    const AdxHeader *header = (const AdxHeader *)buffer;
+    u32 version;
+    s32 result;
 
-s32 ADX_DecodeInfoExIdly(struct fn_80046AC0_Arg0 *arg0, s32 arg1, u16 *arg2, u16 *arg3) {
-    u8 v1;
-    s32 v0;
-
-    if (arg1 < 20) {
-        v0 = -1;
+    if (length < 20) {
+        result = -1;
+    } else if (header->magic.value != 0x8000) {
+        result = -2;
+    } else if (header->copyright_offset.value < 16) {
+        result = -1;
     } else {
-        if (arg0->unk_0 != 32768) {
-            v0 = -2;
-        } else {
-            if (arg0->unk_2 < 16) {
-                v0 = -1;
-            } else {
-                v1 = arg0->unk_12;
-                v0 = 0;
-            }
-        }
+        version = header->version;
+        result = 0;
     }
-    if (v0 != 0) {
+    if (result != 0) {
         return -1;
     }
-    if (v1 >= 4) {
-        if (arg1 < 32) {
+    if (version >= 4) {
+        if (length < 32) {
             return -1;
         }
-        if (arg0->unk_0 != 32768) {
+        if (*(const u16 *)buffer != 0x8000) {
             return -2;
         }
-        if (arg0->unk_2 < 28) {
+        if (*(const s16 *)(buffer + 2) < 28) {
             return -1;
         }
-        arg2[0] = *(u16 *)((u8 *)arg0 + 0x18);
-        arg3[0] = *(u16 *)((u8 *)arg0 + 0x1A);
-        arg2[1] = *(u16 *)((u8 *)arg0 + 0x1C);
-        arg3[1] = *(u16 *)((u8 *)arg0 + 0x1E);
+        delay_left[0] = *(const u16 *)(buffer + 0x18);
+        delay_right[0] = *(const u16 *)(buffer + 0x1A);
+        delay_left[1] = *(const u16 *)(buffer + 0x1C);
+        delay_right[1] = *(const u16 *)(buffer + 0x1E);
     } else {
-        arg3[1] = 0;
-        arg2[1] = 0;
-        arg3[0] = 0;
-        arg2[0] = 0;
+        delay_right[1] = 0;
+        delay_left[1] = 0;
+        delay_right[0] = 0;
+        delay_left[0] = 0;
     }
     return 0;
 }
 
-/* --- dol/ADX_DecodeInfoExVer.c --- */
-struct fn_80046B90_Arg2 {
-    u8 unk_0;
-};
-struct fn_80046B90_Arg3 {
-    u8 unk_0;
-};
+s32 ADX_DecodeInfoExVer(const u8 *buffer, s32 length, u8 *version, u8 *revision) {
+    const AdxHeader *header = (const AdxHeader *)buffer;
 
-
-s32 ADX_DecodeInfoExVer(u32 arg0, u32 arg1, struct fn_80046B90_Arg2 *arg2, struct fn_80046B90_Arg3 *arg3) {
-    u32 v0;
-    u8 v1;
-    v0 = arg0;
-    if ((s32)arg1 < 20) {
-    v0 = -1;
-    return v0;
-    }
-    if (*(u16 *)((u8 *)v0 + 0) != 32768) {
-    v0 = -2;
-    return v0;
-    }
-    if (*(s16 *)((u8 *)v0 + 2) < 16) {
-    v0 = -1;
-    return v0;
-    }
-    arg2->unk_0 = *(u8 *)((u8 *)v0 + 18);
-    v1 = *(u8 *)((u8 *)v0 + 19);
-    v0 = 0;
-    arg3->unk_0 = v1;
-    return v0;
-}
-
-/* --- dol/ADX_DecodeInfoExADPCM2.c --- */
-struct fn_80046BE0_Arg2 {
-    u16 unk_0;
-};
-
-
-s32 ADX_DecodeInfoExADPCM2(u32 arg0, u32 arg1, struct fn_80046BE0_Arg2 *arg2) {
-    u32 v0;
-    u16 v1;
-    v0 = arg0;
-    if ((s32)arg1 < 18) {
-    v0 = -1;
-    return v0;
-    }
-    if (*(u16 *)((u8 *)v0 + 0) != 32768) {
-    v0 = -2;
-    return v0;
-    }
-    if (*(s16 *)((u8 *)v0 + 2) < 14) {
-    v0 = -1;
-    return v0;
-    }
-    v1 = *(u16 *)((u8 *)v0 + 16);
-    v0 = 0;
-    arg2->unk_0 = v1;
-    return v0;
-}
-
-/* --- dol/ADX_DecodeInfo.c --- */
-struct fn_80046C28_Arg1 {
-    u32 unk_0;
-};
-struct fn_80046C28_Arg2 {
-    u16 unk_0;
-};
-struct fn_80046C28_Arg3 {
-    u8 unk_0;
-};
-struct fn_80046C28_Arg4 {
-    s8 unk_0;
-};
-struct fn_80046C28_Arg5 {
-    s8 unk_0;
-};
-struct fn_80046C28_Arg6 {
-    u8 unk_0;
-};
-struct fn_80046C28_Arg7 {
-    u32 unk_0;
-};
-struct fn_80046C28_Data {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-    u8 b6;
-    u8 b7;
-    u8 b8;
-    u8 b9;
-    u8 b10;
-    u8 b11;
-    u8 b12;
-    u8 b13;
-    u8 b14;
-    u8 b15;
-};
-
-s32 ADX_DecodeInfo(struct fn_80046C28_Data *arg0, u32 arg1, struct fn_80046C28_Arg2 *arg2, struct fn_80046C28_Arg3 *arg3, struct fn_80046C28_Arg4 *arg4, struct fn_80046C28_Arg5 *arg5, struct fn_80046C28_Arg6 *arg6, struct fn_80046C28_Arg7 *arg7, struct fn_80046C28_Arg1 *arg8, struct fn_80046C28_Arg1 *arg9) {
-    if ((s32)arg1 < 16) {
+    if (length < 20) {
         return -1;
     }
-    if ((u16)((arg0->b0 << 8) | arg0->b1) != 32768) {
+    if (header->magic.value != 0x8000) {
         return -2;
     }
-    arg2->unk_0 = ((arg0->b2 << 8) | arg0->b3) + 4;
-    arg3->unk_0 = arg0->b4;
-    arg5->unk_0 = arg0->b5;
-    arg4->unk_0 = arg0->b6;
-    arg6->unk_0 = arg0->b7;
-    arg7->unk_0 = (arg0->b8 << 24) | (arg0->b9 << 16) | (arg0->b10 << 8) | arg0->b11;
-    arg8->unk_0 = (arg0->b12 << 24) | (arg0->b13 << 16) | (arg0->b14 << 8) | arg0->b15;
-    if (arg4->unk_0 == 0) {
-        arg9->unk_0 = 0;
+    if (header->copyright_offset.value < 16) {
+        return -1;
+    }
+    *version = header->version;
+    *revision = header->flags;
+    return 0;
+}
+
+s32 ADX_DecodeInfoExADPCM2(const u8 *buffer, s32 length, s16 *coefficient) {
+    const AdxHeader *header = (const AdxHeader *)buffer;
+
+    if (length < 18) {
+        return -1;
+    }
+    if (header->magic.value != 0x8000) {
+        return -2;
+    }
+    if (header->copyright_offset.value < 14) {
+        return -1;
+    }
+    *coefficient = header->highpass_frequency;
+    return 0;
+}
+
+s32 ADX_DecodeInfo(const u8 *buffer, s32 length, s16 *data_length, s8 *encoding, s8 *bits_per_sample,
+                   s8 *block_length, s8 *channel_count, s32 *sample_rate, s32 *total_samples,
+                   s32 *samples_per_block) {
+    if (length < 16) {
+        return -1;
+    }
+    if ((u16)((buffer[0] << 8) | buffer[1]) != 0x8000) {
+        return -2;
+    }
+    *data_length = ((buffer[2] << 8) | buffer[3]) + 4;
+    *encoding = buffer[4];
+    *block_length = buffer[5];
+    *bits_per_sample = buffer[6];
+    *channel_count = buffer[7];
+    *sample_rate = (buffer[8] << 24) | (buffer[9] << 16) | (buffer[10] << 8) | buffer[11];
+    *total_samples = (buffer[12] << 24) | (buffer[13] << 16) | (buffer[14] << 8) | buffer[15];
+    if (*bits_per_sample == 0) {
+        *samples_per_block = 0;
     } else {
-        arg9->unk_0 = ((arg5->unk_0 - 2) << 3) / arg4->unk_0;
+        *samples_per_block = ((*block_length - 2) << 3) / *bits_per_sample;
     }
     return 0;
 }
 
-/* --- dol/ADX_ScanInfoCode.c --- */
-int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len) {
-    short code;
-    int offset;
-    int minimum;
+s32 ADX_ScanInfoCode(const u8 *buffer, s32 length, s16 *data_length) {
+    s16 code;
+    s32 offset;
+    s32 minimum;
+
     minimum = 0x7FFFFFFF;
-    code = (short)0x8000;
-    for (offset = 0; offset < buffer_len - 1; offset += 2) {
-        if (*(short *)&buffer[offset] == code) {
+    code = (s16)0x8000;
+    for (offset = 0; offset < length - 1; offset += 2) {
+        if (*(const s16 *)&buffer[offset] == code) {
             minimum = offset < minimum ? offset : minimum;
             break;
         }
     }
     if (minimum != 0x7FFFFFFF) {
-        *data_len = (short)minimum;
+        *data_length = (s16)minimum;
         return 0;
     } else {
-        *data_len = 0;
+        *data_length = 0;
         return -1;
     }
 }
 
-/* --- dol/ADX_GetCoefficient.c --- */
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
 extern f64 fn_80087E80(f64 value);
 
-void ADX_GetCoefficient(s32 arg0, s32 arg1, short *arg2, short *arg3) {
+void ADX_GetCoefficient(s32 cutoff, s32 sample_rate, s16 *coefficient0, s16 *coefficient1) {
     f32 v;
     f32 ang;
     f32 d;
     f32 e;
     f32 t;
-    ang = (f32)fn_80087E80(6.28318548f * (f32)arg0 / (f32)arg1);
+    ang = (f32)fn_80087E80(6.28318548f * (f32)cutoff / (f32)sample_rate);
     d = sqrtf(2.0f) - ang;
     e = sqrtf(2.0f) - 1.0f;
     v = sqrtf((d + e) * (d - e));
     t = (d - v) / e;
-    *arg2 = 4096.0f * (2.0f * t);
-    *arg3 = 4096.0f * (-t * t);
+    *coefficient0 = 4096.0f * (2.0f * t);
+    *coefficient1 = 4096.0f * (-t * t);
 }
 
-/* --- dol/fn_80046F7C.c --- */
+/* ADX_SetDecodeSteAsMonoSw */
 s32 lbl_8017B028;
 
 void fn_80046F7C(u32 value) {

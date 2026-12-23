@@ -1,6 +1,7 @@
 #include "types.h"
 #include "msl/string.h"
 #include "sofdec/adxt.h"
+#include "sofdec/adx_basic.h"
 
 enum {
     ADXT_MAX_HANDLES = 16,
@@ -42,7 +43,6 @@ extern s32 lbl_80178CB8;
 u32 lbl_8012B910[2] = { 1, 0 };
 
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
-extern s32 ADX_DecodeInfo(uintptr_t arg0, u32 arg1, s16 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, u8 *arg6, u32 *arg7, u32 *arg8, u32 *arg9);
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern void ADXSJD_ExecServer(void);
@@ -128,42 +128,38 @@ s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples) {
     return ((written_bytes + usable_bytes) / block_bytes) * 32;
 }
 
-s32 ADXT_IsEndcode(u32 arg0, u32 arg1, u32 *arg2) {
-    u32 v0;
-    v0 = arg0;
-    if ((s32)arg1 < 2) {
-        v0 = 0;
-        return v0;
+s32 ADXT_IsEndcode(const u8 *data, s32 size, s32 *end_size) {
+    if (size < 2) {
+        return 0;
     }
-    if (*(u16 *)(v0) != 32769) {
-        v0 = 0;
-        return v0;
+    if (*(const u16 *)data != 0x8001) {
+        return 0;
     }
-    *arg2 = arg1;
-    v0 = 1;
-    return v0;
+    *end_size = size;
+    return 1;
 }
 
-s32 ADXT_IsHeader(u32 arg0, s32 arg1, s32 *arg2) {
-    u32 local_20;
-    u32 local_1c;
-    u32 local_18;
-    s16 local_14;
-    u8 local_13;
-    u8 local_12;
-    u8 local_11;
-    u8 local_10;
+s32 ADXT_IsHeader(const u8 *data, s32 size, s32 *header_size) {
+    s32 sample_rate;
+    s32 total_samples;
+    s32 samples_per_block;
+    s16 data_length;
+    s8 encoding;
+    s8 bits_per_sample;
+    s8 block_length;
+    s8 channel_count;
 
-    if (arg1 < 2) {
+    if (size < 2) {
         return 0;
     }
-    if (*(u16 *)arg0 != 32768) {
+    if (*(const u16 *)data != 0x8000) {
         return 0;
     }
-    if (ADX_DecodeInfo(arg0, arg1, &local_14, &local_13, &local_12, &local_11, &local_10, &local_20, &local_1c, &local_18) < 0) {
+    if (ADX_DecodeInfo(data, size, &data_length, &encoding, &bits_per_sample, &block_length, &channel_count,
+                       &sample_rate, &total_samples, &samples_per_block) < 0) {
         return 0;
     }
-    *arg2 = local_14;
+    *header_size = data_length;
     return 1;
 }
 

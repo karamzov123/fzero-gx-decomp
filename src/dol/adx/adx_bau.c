@@ -1,89 +1,8 @@
 #include "types.h"
 #include "msl/string.h"
+#include "sofdec/adx_basic.h"
 
-typedef struct AdxXpndParams {
-    int channel_count;
-    const signed char *input;
-    int num_blocks;
-    short *output_left;
-    short *output_right;
-} AdxXpndParams;
-
-typedef struct AdxXpnd {
-    int used;
-    int index;
-    int mode;
-    int status;
-    int num_decoded_blocks;
-    AdxXpndParams params;
-    short delay[2][2];
-    short coefficients[2];
-    short random_state;
-    short random_multiplier;
-    short random_increment;
-    short reserved;
-} AdxXpnd;
-
-typedef struct AdxDecodeParams {
-    const unsigned short *input;
-    int input_blocks;
-    int channel_count;
-    int block_size;
-    int samples_per_block;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    int write_position;
-    int room;
-    int loop_samples;
-} AdxDecodeParams;
-
-typedef void (*AdxGetWriteInfo)(void *, int *, int *, int *);
-typedef void (*AdxAddWriteInfo)(void *, int, int);
-
-typedef struct AdxBasicDecoder {
-    short used;
-    short header_decoded;
-    int status;
-    AdxXpnd *expander;
-    signed char encoding;
-    signed char bits_per_sample;
-    signed char channel_count;
-    signed char block_length;
-    int samples_per_block;
-    int sample_rate;
-    int total_samples;
-    short coefficient;
-    short field_1E;
-    int loop_insert_samples;
-    short loop_count;
-    short loop_type;
-    int loop_start_sample;
-    int loop_start_offset;
-    int loop_end_sample;
-    int loop_end_offset;
-    int max_channels;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    AdxDecodeParams decode;
-    short field_74;
-    short field_76;
-    AdxGetWriteInfo get_write_info;
-    void *get_write_object;
-    AdxAddWriteInfo add_write_info;
-    void *add_write_object;
-    int total_decoded_samples;
-    int current_write_position;
-    int decoded_samples;
-    int decoded_data_length;
-    short format_type;
-    short field_9A;
-    short codec_type;
-} AdxBasicDecoder;
-
-extern int ADXPD_GetStat(AdxXpnd *decoder);
-short lbl_8012B6F8[256] = {
+s16 lbl_8012B6F8[256] = {
     -32124, -31100, -30076, -29052, -28028, -27004, -25980, -24956,
     -23932, -22908, -21884, -20860, -19836, -18812, -17788, -16764,
     -15996, -15484, -14972, -14460, -13948, -13436, -12924, -12412,
@@ -120,13 +39,13 @@ short lbl_8012B6F8[256] = {
 void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d);
 void ADXB_ExecOneAu8(AdxBasicDecoder *d);
 void ADXB_ExecOneAu16(AdxBasicDecoder *d);
-void *AU_GetInfo(void *header, int length, int *rate, int *channels, int *bits, int *samples,
-                  int *codec);
+void *AU_GetInfo(void *header, s32 length, s32 *rate, s32 *channels, s32 *bits, s32 *samples,
+                  s32 *codec);
 
 void ADXB_ExecOneAu(AdxBasicDecoder *arg0) {
-    if (arg0->field_9A == 2) {
+    if (arg0->codec_type == 2) {
         ADXB_ExecOneAuUlaw(arg0);
-    } else if (arg0->field_9A == 1) {
+    } else if (arg0->codec_type == 1) {
         ADXB_ExecOneAu8(arg0);
     } else {
         ADXB_ExecOneAu16(arg0);
@@ -135,9 +54,9 @@ void ADXB_ExecOneAu(AdxBasicDecoder *arg0) {
 
 void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
     AdxDecodeParams *dp = &d->decode;
-    unsigned char *input = (unsigned char *)dp->input;
-    unsigned short *pcm, *left, *right;
-    int i, count;
+    u8 *input = (u8 *)dp->input;
+    u16 *pcm, *left, *right;
+    s32 i, count;
     if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
@@ -145,7 +64,7 @@ void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
             count = dp->room;
         if (count > dp->input_blocks)
             count = dp->input_blocks;
-        pcm = (unsigned short *)dp->pcm_buffer;
+        pcm = (u16 *)dp->pcm_buffer;
         left = &pcm[dp->write_position];
         if (d->channel_count == 2) {
             right = &pcm[dp->pcm_distance + dp->write_position];
@@ -169,11 +88,11 @@ void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d) {
 
 void ADXB_ExecOneAu8(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
-    unsigned char *input;
-    unsigned short *pcm, *left, *right;
-    int i, count;
+    u8 *input;
+    u16 *pcm, *left, *right;
+    s32 i, count;
     dp = &d->decode;
-    input = (unsigned char *)dp->input;
+    input = (u8 *)dp->input;
     if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
@@ -181,7 +100,7 @@ void ADXB_ExecOneAu8(AdxBasicDecoder *d) {
             count = dp->room;
         if (count > dp->input_blocks)
             count = dp->input_blocks;
-        pcm = (unsigned short *)dp->pcm_buffer;
+        pcm = (u16 *)dp->pcm_buffer;
         left = &pcm[dp->write_position];
         if (d->channel_count == 2) {
             right = &pcm[dp->pcm_distance + dp->write_position];
@@ -205,12 +124,12 @@ void ADXB_ExecOneAu8(AdxBasicDecoder *d) {
 
 void ADXB_ExecOneAu16(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
-    unsigned short *pcm, *left, *right;
-    unsigned short *input;
-    unsigned short sample;
-    int i, count;
+    u16 *pcm, *left, *right;
+    u16 *input;
+    u16 sample;
+    s32 i, count;
     dp = &d->decode;
-    input = (unsigned short *)dp->input;
+    input = (u16 *)dp->input;
     if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
@@ -218,7 +137,7 @@ void ADXB_ExecOneAu16(AdxBasicDecoder *d) {
             count = dp->room;
         if (count > dp->input_blocks)
             count = dp->input_blocks;
-        pcm = (unsigned short *)dp->pcm_buffer;
+        pcm = (u16 *)dp->pcm_buffer;
         left = &pcm[dp->write_position];
         if (d->channel_count == 2) {
             right = &pcm[dp->pcm_distance + dp->write_position];
@@ -243,10 +162,10 @@ void ADXB_ExecOneAu16(AdxBasicDecoder *d) {
     }
 }
 
-int ADXB_DecodeHeaderAu(AdxBasicDecoder *d, signed char *input, int length) {
-    short data_length;
-    int codec, samples, bits, channels, rate, result;
-    signed char *data;
+s32 ADXB_DecodeHeaderAu(AdxBasicDecoder *d, u8 *input, s32 length) {
+    s16 data_length;
+    s32 codec, samples, bits, channels, rate, result;
+    u8 *data;
     d->header_decoded = 1;
     if (length < 8) {
         data_length = 0;
@@ -285,11 +204,11 @@ int ADXB_DecodeHeaderAu(AdxBasicDecoder *d, signed char *input, int length) {
     d->decode.pcm_distance = d->pcm_distance;
     d->total_decoded_samples = d->current_write_position = 0;
     d->format_type = 4;
-    d->field_9A = codec;
+    d->codec_type = codec;
     return data_length;
 }
 
-s32 ADXB_CheckAu(const void *arg0) {
+s32 ADXB_CheckAu(const u8 *arg0) {
     u32 v0;
     if (memcmp(arg0, ".snd", 4) == 0 ||
         memcmp(arg0, ".sd", 4) == 0) {
@@ -301,19 +220,19 @@ s32 ADXB_CheckAu(const void *arg0) {
 }
 
 #define LE32(p)                                                         \
-    ((unsigned int)(p)[0] | ((unsigned int)(p)[1] << 8) |               \
-     ((unsigned int)(p)[2] << 16) | ((unsigned int)(p)[3] << 24))
+    ((u32)(p)[0] | ((u32)(p)[1] << 8) |               \
+     ((u32)(p)[2] << 16) | ((u32)(p)[3] << 24))
 #define SWAP32(x)                                                       \
     ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) |                    \
      (((x) << 8) & 0xFF0000) | ((x) << 24))
 
-void *AU_GetInfo(void *header, int length, int *rate, int *channels, int *bits, int *samples,
-                  int *codec) {
-    unsigned char *hdr = header;
-    unsigned int magic;
-    int header_size;
-    unsigned int data_size;
-    unsigned int encoding;
+void *AU_GetInfo(void *header, s32 length, s32 *rate, s32 *channels, s32 *bits, s32 *samples,
+                  s32 *codec) {
+    u8 *hdr = header;
+    u32 magic;
+    s32 header_size;
+    u32 data_size;
+    u32 encoding;
 
     magic = LE32(hdr);
     if (magic != 0x64732E && magic != 0x646E732E)
@@ -337,11 +256,11 @@ void *AU_GetInfo(void *header, int length, int *rate, int *channels, int *bits, 
     *channels = LE32(hdr + 20);
     *channels = SWAP32(*channels);
     if (*codec == 2)
-        *samples = (int)data_size / *channels;
+        *samples = (s32)data_size / *channels;
     else if (*codec == 1)
-        *samples = (int)data_size / *channels;
+        *samples = (s32)data_size / *channels;
     else if (*codec == 0)
-        *samples = ((int)data_size / 2) / *channels;
+        *samples = ((s32)data_size / 2) / *channels;
     else
         *samples = 0x7FFF0000;
     return hdr + header_size;

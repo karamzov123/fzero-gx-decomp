@@ -1,218 +1,26 @@
 #include "types.h"
 #include "msl/string.h"
-
-typedef struct AdxXpndParams {
-    int channel_count;
-    const signed char *input;
-    int num_blocks;
-    short *output_left;
-    short *output_right;
-} AdxXpndParams;
-
-typedef struct AdxXpnd {
-    int used;
-    int index;
-    int mode;
-    int status;
-    int num_decoded_blocks;
-    AdxXpndParams params;
-    short delay[2][2];
-    short coefficients[2];
-    short random_state;
-    short random_multiplier;
-    short random_increment;
-    short reserved;
-} AdxXpnd;
-
-typedef struct AdxDecodeParams {
-    const unsigned short *input;
-    int input_blocks;
-    int channel_count;
-    int block_size;
-    int samples_per_block;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    int write_position;
-    int room;
-    int loop_samples;
-} AdxDecodeParams;
-
-typedef void (*AdxGetWriteInfo)(void *, int *, int *, int *);
-typedef void (*AdxAddWriteInfo)(void *, int, int);
-
-typedef struct AdxBasicDecoder {
-    short used;
-    short header_decoded;
-    int status;
-    AdxXpnd *expander;
-    signed char encoding;
-    signed char bits_per_sample;
-    signed char channel_count;
-    signed char block_length;
-    int samples_per_block;
-    int sample_rate;
-    int total_samples;
-    short coefficient;
-    short field_1E;
-    int loop_insert_samples;
-    short loop_count;
-    short loop_type;
-    int loop_start_sample;
-    int loop_start_offset;
-    int loop_end_sample;
-    int loop_end_offset;
-    int max_channels;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    AdxDecodeParams decode;
-    short field_74;
-    short field_76;
-    AdxGetWriteInfo get_write_info;
-    void *get_write_object;
-    AdxAddWriteInfo add_write_info;
-    void *add_write_object;
-    int total_decoded_samples;
-    int current_write_position;
-    int decoded_samples;
-    int decoded_data_length;
-    short format_type;
-    short field_9A;
-    short codec_type;
-} AdxBasicDecoder;
-
-typedef struct SJCK {
-    unsigned char *data;
-    s32 len;
-} SJCK;
-
-typedef struct SJ SJ;
-typedef struct SJInterface SJInterface;
-typedef void (*SJErrorCallback)(void *object, int error);
-
-struct SJInterface {
-    void *reserved[3];
-    void (*destroy)(SJ *sj);
-    const void *(*get_uuid)(SJ *sj);
-    void (*reset)(SJ *sj);
-    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
-    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
-    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
-    int (*get_num_data)(SJ *sj, int channel);
-    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ {
-    const SJInterface *interface;
-};
+#include "sofdec/adx_basic.h"
 
 enum {
     ADXSJD_MAX_HANDLES = 16,
-    ADXSJD_MAX_CHANNELS = 2,
     ADXSJD_MAX_HEADER_SIZE = 0xC800,
     ADXSJD_MAX_OUTPUT_CHUNK = 0x4000
 };
 
-typedef struct AhxDecoder AhxDecoder;
-
-typedef struct AdxBasicDecoderExt {
-    AdxBasicDecoder base;
-    s16 default_key[3];
-    s16 snapshot_key[3];
-    s16 delay_left[2];
-    s16 delay_right[2];
-    AhxDecoder *ahx_decoder;
-    s32 ahx_max_decoded_samples;
-    s32 ahx_max_decoded_blocks;
-    s32 ainf_length;
-    u8 ainf[16];
-    s16 default_out_volume;
-    s16 default_pan[2];
-    u8 reserved_DA[2];
-    void *pl2_context;
-    u8 reserved_E0[8];
-    s32 last_notified_data_length;
-    s32 field_EC;
-    void (*notify)(void *, s32, s32);
-    void *notify_object;
-} AdxBasicDecoderExt;
-
-typedef void (*AdxSjdTrapCallback)(void *object);
-typedef void (*AdxSjdOutputCallback)(void *object, s32 channel, u8 *data, s32 length);
-
-typedef struct AdxSjdHandle {
-    s8 used;
-    s8 status;
-    s8 channel_count;
-    s8 wait_for_input;
-    AdxBasicDecoderExt *decoder;
-    SJ *input;
-    SJ *output[ADXSJD_MAX_CHANNELS];
-    SJCK input_chunk;
-    SJCK output_chunk[ADXSJD_MAX_CHANNELS];
-    s32 decoded_samples;
-    s32 decoded_data_length;
-    s32 decode_position;
-    s32 max_decode_samples;
-    s32 trap_num_samples;
-    s32 trap_count;
-    s32 trap_data_length;
-    AdxSjdTrapCallback trap_callback;
-    void *trap_object;
-    AdxSjdOutputCallback output_callback;
-    void *output_object;
-    u8 spsd_info[0x40];
-    s32 header_length;
-} AdxSjdHandle;
-
 AdxSjdHandle lbl_801798C0[ADXSJD_MAX_HANDLES];
 
-extern void ADXB_RestoreSnapshot(AdxBasicDecoderExt *arg0);
-extern void ADXB_TakeSnapshot(AdxBasicDecoderExt *arg0);
-extern u32 ADXB_GetDefPan(void *, u32);
-extern u32 ADXB_GetDefOutVol(void *);
-extern u32 ADXB_GetAinfLen(void *);
-extern u32 ADXB_GetLpEndOfst(void *);
-extern u32 ADXB_GetLpEndPos(void *);
-extern u32 ADXB_GetLpStartOfst(void *);
-extern u32 ADXB_GetLpStartPos(void *);
-extern u32 ADXB_GetNumLoop(void *);
-extern u32 ADXB_GetTotalNumSmpl(void *);
-extern u32 ADXB_GetBlkSmpl(void *);
-extern u32 ADXB_GetOutBps(void *);
-extern s32 ADXB_GetNumChan(void *);
-extern u32 ADXB_GetSfreq(void *);
-extern s32 ADXB_GetFormat(void *);
-extern s16 *ADXB_GetPcmBuf(void *);
-extern void ADXB_EntryGetWrFunc(AdxBasicDecoderExt *decoder, AdxGetWriteInfo function, void *object);
-extern s32 ADXB_DecodeHeader(void *adxb, u8 *data, s32 len);
-extern s32 ADXB_GetStat(void *);
-extern void ADXB_ExecHndl(void *);
-extern u32 ADXB_GetDecDtLen(void *);
-extern u32 ADXB_GetDecNumSmpl(void *);
-extern void ADXB_Reset(void *);
-extern void ADXB_Stop(void *);
-extern void ADXB_Start(void *);
-extern void ADXB_EntryData(void *, void *, s32);
-extern void fn_80045D3C(AdxBasicDecoderExt *decoder);
-extern void ADXB_Init(void);
-extern AdxBasicDecoderExt *ADXB_Create(s32 max_channels, s16 *pcm_buffer, s32 pcm_size,
-                                       s32 pcm_distance);
 extern void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern u8 *SJRBF_GetBufPtr(SJ *sj);
 extern s32 SJRBF_GetBufSize(SJ *sj);
 extern s32 SJRBF_GetXtrSize(SJ *sj);
 extern void ADXERR_CallErrFunc2(const char *msg1, const char *msg2);
-extern void ADXB_SetAhxDecSmpl(void *arg0, s32 value);
-extern u32 ADXB_SetAhxInSj(void *, SJ *);
 extern void ADXCRS_Unlock(void);
 extern void ADXCRS_Lock(void);
 
 void adxsjd_decexec_start(AdxSjdHandle *arg0);
 void adxsjd_decode_prep(AdxSjdHandle *adxt);
-void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int *limit_samples);
+void adxsjd_get_wr(void *object, s32 *write_position, s32 *writable_samples, s32 *limit_samples);
 
 void ADXSJD_RestoreSnapshot(AdxSjdHandle *arg0) {
     ADXB_RestoreSnapshot(arg0->decoder);
@@ -226,12 +34,12 @@ void *ADXSJD_GetSpsdInfo(void *ptr) {
     return (u8 *)ptr + 0x58;
 }
 
-s32 ADXSJD_GetDefPan(AdxSjdHandle *arg0, u32 arg1) {
-    u32 v0;
-    u32 t0, t1;
+s32 ADXSJD_GetDefPan(AdxSjdHandle *arg0, s32 arg1) {
+    s32 v0;
+    s32 t0, t1;
     t0 = ADXB_GetAinfLen(arg0->decoder);
     v0 = t0;
-    if ((s32)t0 > 0 && (arg0->status == 2 || arg0->status == 3)) {
+    if (t0 > 0 && (arg0->status == 2 || arg0->status == 3)) {
         t1 = ADXB_GetDefPan(arg0->decoder, arg1);
         v0 = t1;
     } else {
@@ -241,11 +49,11 @@ s32 ADXSJD_GetDefPan(AdxSjdHandle *arg0, u32 arg1) {
 }
 
 s32 ADXSJD_GetDefOutVol(AdxSjdHandle *arg0) {
-    u32 v0;
-    u32 t0, t1;
+    s32 v0;
+    s32 t0, t1;
     t0 = ADXB_GetAinfLen(arg0->decoder);
     v0 = t0;
-    if ((s32)t0 > 0 && (arg0->status == 2 || arg0->status == 3)) {
+    if (t0 > 0 && (arg0->status == 2 || arg0->status == 3)) {
         t1 = ADXB_GetDefOutVol(arg0->decoder);
         v0 = t1;
     } else {
@@ -335,7 +143,7 @@ static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
     SJCK decoded_chunk;
     SJCK remainder;
     s32 output_samples;
-    AdxBasicDecoderExt *decoder;
+    AdxBasicDecoder *decoder;
     s32 decoded_length;
     SJ *input;
     s32 decoded_samples;
@@ -367,7 +175,7 @@ static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
 }
 
 static inline void adxsjd_rawexec_end(AdxSjdHandle *handle) {
-    AdxBasicDecoderExt *decoder;
+    AdxBasicDecoder *decoder;
     s32 output_samples;
     s32 decoded_length;
     s32 decoded_samples;
@@ -383,7 +191,7 @@ static inline void adxsjd_rawexec_end(AdxSjdHandle *handle) {
 }
 
 static inline void adxsjd_decode(AdxSjdHandle *handle) {
-    AdxBasicDecoderExt *decoder;
+    AdxBasicDecoder *decoder;
 
     if (handle->status == 2) {
         decoder = handle->decoder;
@@ -394,8 +202,8 @@ static inline void adxsjd_decode(AdxSjdHandle *handle) {
         if (ADXB_GetStat(decoder) == 3) {
             adxsjd_decexec_end(handle);
         }
-        if (decoder->base.format_type == 10 || decoder->base.format_type == 20 ||
-            decoder->base.format_type == 11 || decoder->base.format_type == 15) {
+        if (decoder->format_type == 10 || decoder->format_type == 20 ||
+            decoder->format_type == 11 || decoder->format_type == 15) {
             adxsjd_rawexec_end(handle);
         }
     } else if (handle->status == 1) {
@@ -420,7 +228,7 @@ void ADXSJD_ExecHndl(AdxSjdHandle *ch) {
 }
 
 void adxsjd_decexec_start(AdxSjdHandle *arg0) {
-    AdxBasicDecoderExt *obj4;
+    AdxBasicDecoder *obj4;
     SJ *obj8;
     s32 s;
     s32 t;
@@ -447,7 +255,7 @@ void adxsjd_decexec_start(AdxSjdHandle *arg0) {
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
         return;
     }
-    if (arg0->decode_position >= (s32)ADXB_GetTotalNumSmpl(arg0->decoder)) {
+    if (arg0->decode_position >= ADXB_GetTotalNumSmpl(arg0->decoder)) {
         arg0->status = 3;
         obj8->interface->unget_chunk(obj8, 1, &arg0->input_chunk);
         return;
@@ -468,7 +276,7 @@ void adxsjd_decexec_start(AdxSjdHandle *arg0) {
     ADXB_Start(obj4);
 }
 
-void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int *limit_samples) {
+void adxsjd_get_wr(void *object, s32 *write_position, s32 *writable_samples, s32 *limit_samples) {
     AdxSjdHandle *handle = object;
     SJ *first_output = handle->output[0];
     s32 channel;
@@ -494,7 +302,7 @@ void adxsjd_get_wr(void *object, int *write_position, int *writable_samples, int
 }
 
 void adxsjd_decode_prep(AdxSjdHandle *adxt) {
-    void *adxb;
+    AdxBasicDecoder *adxb;
     SJ *sj;
     SJCK ck;
     SJCK ck2;
@@ -574,7 +382,7 @@ s32 ADXSJD_GetStat(AdxSjdHandle *arg0) {
 }
 
 void ADXSJD_Destroy(AdxSjdHandle *arg0) {
-    AdxBasicDecoderExt *v0;
+    AdxBasicDecoder *v0;
     if (arg0 != 0) {
         v0 = arg0->decoder;
         if (v0 != 0) {

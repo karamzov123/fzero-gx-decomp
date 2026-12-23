@@ -1,34 +1,7 @@
 #include "types.h"
 #include "msl/string.h"
+#include "sofdec/adx_basic.h"
 #include "ppc_intrinsics.h"
-
-typedef struct SJCK {
-    unsigned char *data;
-    long len;
-} SJCK;
-
-typedef struct SJ SJ;
-
-typedef struct SJInterface SJInterface;
-
-typedef void (*SJErrorCallback)(void *object, int error);
-
-struct SJInterface {
-    void *reserved[3];
-    void (*destroy)(SJ *sj);
-    const void *(*get_uuid)(SJ *sj);
-    void (*reset)(SJ *sj);
-    void (*get_chunk)(SJ *sj, long channel, long max_size, SJCK *chunk);
-    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
-    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
-    int (*get_num_data)(SJ *sj, int channel);
-    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ {
-    const SJInterface *interface;
-};
 
 enum {
     ADXSJE_MAX_HANDLES = 8,
@@ -123,7 +96,6 @@ typedef struct AdxSjeHandle {
 
 extern void ADXCRS_Unlock(void);
 extern void ADXCRS_Lock(void);
-extern s32 ADX_CalcHdrInfoLen(s32 a, s32 b, s32 c, s32 d);
 s32 adxsje_output_header(AdxSjeHandle *, SJ *);
 s32 adxsje_write_end_code(AdxSjeHandle *);
 s32 adxsje_encode_data(AdxSjeHandle *);
@@ -161,10 +133,6 @@ void ADXSJE_ExecServer(void) {
         }
     }
 }
-
-void ADX_GetCoefficient(int cutoff, int sample_rate, short *coefficient0, short *coefficient1);
-
-
 
 static inline void adxsje_prdflt_set_coef(struct AdxSjePredictorFilter *filter, s16 coefficient0,
                                           s16 coefficient1) {

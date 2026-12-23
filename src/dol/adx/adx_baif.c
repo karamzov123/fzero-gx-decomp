@@ -1,95 +1,14 @@
 #include "types.h"
 #include "msl/string.h"
+#include "sofdec/adx_basic.h"
 
-typedef struct AdxXpndParams {
-    int channel_count;
-    const signed char *input;
-    int num_blocks;
-    short *output_left;
-    short *output_right;
-} AdxXpndParams;
-
-typedef struct AdxXpnd {
-    int used;
-    int index;
-    int mode;
-    int status;
-    int num_decoded_blocks;
-    AdxXpndParams params;
-    short delay[2][2];
-    short coefficients[2];
-    short random_state;
-    short random_multiplier;
-    short random_increment;
-    short reserved;
-} AdxXpnd;
-
-typedef struct AdxDecodeParams {
-    const unsigned short *input;
-    int input_blocks;
-    int channel_count;
-    int block_size;
-    int samples_per_block;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    int write_position;
-    int room;
-    int loop_samples;
-} AdxDecodeParams;
-
-typedef void (*AdxGetWriteInfo)(void *, int *, int *, int *);
-typedef void (*AdxAddWriteInfo)(void *, int, int);
-
-typedef struct AdxBasicDecoder {
-    short used;
-    short header_decoded;
-    int status;
-    AdxXpnd *expander;
-    signed char encoding;
-    signed char bits_per_sample;
-    signed char channel_count;
-    signed char block_length;
-    int samples_per_block;
-    int sample_rate;
-    int total_samples;
-    short coefficient;
-    short field_1E;
-    int loop_insert_samples;
-    short loop_count;
-    short loop_type;
-    int loop_start_sample;
-    int loop_start_offset;
-    int loop_end_sample;
-    int loop_end_offset;
-    int max_channels;
-    short *pcm_buffer;
-    int pcm_size;
-    int pcm_distance;
-    AdxDecodeParams decode;
-    short field_74;
-    short field_76;
-    AdxGetWriteInfo get_write_info;
-    void *get_write_object;
-    AdxAddWriteInfo add_write_info;
-    void *add_write_object;
-    int total_decoded_samples;
-    int current_write_position;
-    int decoded_samples;
-    int decoded_data_length;
-    short format_type;
-    short field_9A;
-    short codec_type;
-} AdxBasicDecoder;
-
-extern int ADXPD_GetStat(AdxXpnd *decoder);
 void ADXB_ExecOneAiff8(AdxBasicDecoder *d);
 void ADXB_ExecOneAiff16(AdxBasicDecoder *d);
-unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int *bits,
-                           int *samples);
+u8 *AIFF_GetInfo(u8 *header, s32 *rate, s32 *channels, s32 *bits,
+                           s32 *samples);
 
 void ADXB_ExecOneAiff(AdxBasicDecoder *arg0) {
-    if (arg0->field_9A == 1) {
+    if (arg0->codec_type == 1) {
         ADXB_ExecOneAiff8(arg0);
     } else {
         ADXB_ExecOneAiff16(arg0);
@@ -98,11 +17,11 @@ void ADXB_ExecOneAiff(AdxBasicDecoder *arg0) {
 
 void ADXB_ExecOneAiff8(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
-    unsigned char *input;
-    unsigned short *pcm, *left, *right;
-    int i, count;
+    u8 *input;
+    u16 *pcm, *left, *right;
+    s32 i, count;
     dp = &d->decode;
-    input = (unsigned char *)dp->input;
+    input = (u8 *)dp->input;
     if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
@@ -110,7 +29,7 @@ void ADXB_ExecOneAiff8(AdxBasicDecoder *d) {
             count = dp->room;
         if (count > dp->input_blocks)
             count = dp->input_blocks;
-        pcm = (unsigned short *)dp->pcm_buffer;
+        pcm = (u16 *)dp->pcm_buffer;
         left = &pcm[dp->write_position];
         if (d->channel_count == 2) {
             right = &pcm[dp->pcm_distance + dp->write_position];
@@ -134,12 +53,12 @@ void ADXB_ExecOneAiff8(AdxBasicDecoder *d) {
 
 void ADXB_ExecOneAiff16(AdxBasicDecoder *d) {
     AdxDecodeParams *dp;
-    unsigned short *pcm, *left, *right;
-    unsigned short *input;
-    unsigned short sample;
-    int i, count;
+    u16 *pcm, *left, *right;
+    u16 *input;
+    u16 sample;
+    s32 i, count;
     dp = &d->decode;
-    input = (unsigned short *)dp->input;
+    input = (u16 *)dp->input;
     if (d->status == 1 && ADXPD_GetStat(d->expander) == 0) {
         d->get_write_info(d->get_write_object, &dp->write_position, &dp->room, &dp->loop_samples);
         count = dp->pcm_size - dp->write_position;
@@ -147,7 +66,7 @@ void ADXB_ExecOneAiff16(AdxBasicDecoder *d) {
             count = dp->room;
         if (count > dp->input_blocks)
             count = dp->input_blocks;
-        pcm = (unsigned short *)dp->pcm_buffer;
+        pcm = (u16 *)dp->pcm_buffer;
         left = &pcm[dp->write_position];
         if (d->channel_count == 2) {
             right = &pcm[dp->pcm_distance + dp->write_position];
@@ -172,16 +91,16 @@ void ADXB_ExecOneAiff16(AdxBasicDecoder *d) {
     }
 }
 
-int ADXB_DecodeHeaderAiff(AdxBasicDecoder *d, signed char *input, int length) {
-    short data_length;
-    int samples, bits, channels, rate, result;
-    signed char *data;
+s32 ADXB_DecodeHeaderAiff(AdxBasicDecoder *d, u8 *input, s32 length) {
+    s16 data_length;
+    s32 samples, bits, channels, rate, result;
+    u8 *data;
     d->header_decoded = 1;
     if (length < 4096) {
         data_length = 0;
         result = -1;
     } else {
-        data = (signed char *)AIFF_GetInfo((unsigned char *)input, &rate, &channels, &bits, &samples);
+        data = AIFF_GetInfo(input, &rate, &channels, &bits, &samples);
         if (data == ((void *)0)) {
             result = -1;
         } else {
@@ -215,9 +134,9 @@ int ADXB_DecodeHeaderAiff(AdxBasicDecoder *d, signed char *input, int length) {
     d->total_decoded_samples = d->current_write_position = 0;
     d->format_type = 3;
     if (d->bits_per_sample == 8)
-        d->field_9A = 1;
+        d->codec_type = 1;
     else
-        d->field_9A = 0;
+        d->codec_type = 0;
     return data_length;
 }
 
@@ -232,41 +151,41 @@ s32 ADXB_CheckAiff(const u8 *arg0) {
     return v0;
 }
 
-unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int *bits,
-                           int *samples) {
-    unsigned char *p;
-    unsigned char *end;
-    unsigned char *data;
+u8 *AIFF_GetInfo(u8 *header, s32 *rate, s32 *channels, s32 *bits,
+                           s32 *samples) {
+    u8 *p;
+    u8 *end;
+    u8 *data;
     signed long id;
-    int size;
+    s32 size;
     signed long form;
-    int have_comm;
-    int have_ssnd;
-    unsigned short exp;
-    unsigned short mant;
+    s32 have_comm;
+    s32 have_ssnd;
+    u16 exp;
+    u16 mant;
     unsigned long offset;
     p = header + 12;
     have_comm = 0;
     have_ssnd = 0;
     data = ((void *)0);
-    id = ((unsigned int)(header)[0] | ((unsigned int)(header)[1] << 8) |
-          ((unsigned int)(header)[2] << 16) | ((unsigned int)(header)[3] << 24));
-    size = ((unsigned int)(header + 4)[0] | ((unsigned int)(header + 4)[1] << 8) |
-            ((unsigned int)(header + 4)[2] << 16) | ((unsigned int)(header + 4)[3] << 24));
+    id = ((u32)(header)[0] | ((u32)(header)[1] << 8) |
+          ((u32)(header)[2] << 16) | ((u32)(header)[3] << 24));
+    size = ((u32)(header + 4)[0] | ((u32)(header + 4)[1] << 8) |
+            ((u32)(header + 4)[2] << 16) | ((u32)(header + 4)[3] << 24));
     size = ((((size) >> 24) & 0xFF) | (((size) >> 8) & 0xFF00) | (((size) << 8) & 0xFF0000) |
             ((size) << 24));
-    form = ((unsigned int)(header + 8)[0] | ((unsigned int)(header + 8)[1] << 8) |
-            ((unsigned int)(header + 8)[2] << 16) | ((unsigned int)(header + 8)[3] << 24));
+    form = ((u32)(header + 8)[0] | ((u32)(header + 8)[1] << 8) |
+            ((u32)(header + 8)[2] << 16) | ((u32)(header + 8)[3] << 24));
     if (id != 0x4D524F46)
         return ((void *)0);
     if (form != 0x46464941)
         return ((void *)0);
     end = p + size - 4;
     while (p < end) {
-        id = ((unsigned int)(p)[0] | ((unsigned int)(p)[1] << 8) | ((unsigned int)(p)[2] << 16) |
-              ((unsigned int)(p)[3] << 24));
-        size = ((unsigned int)(p + 4)[0] | ((unsigned int)(p + 4)[1] << 8) |
-                ((unsigned int)(p + 4)[2] << 16) | ((unsigned int)(p + 4)[3] << 24));
+        id = ((u32)(p)[0] | ((u32)(p)[1] << 8) | ((u32)(p)[2] << 16) |
+              ((u32)(p)[3] << 24));
+        size = ((u32)(p + 4)[0] | ((u32)(p + 4)[1] << 8) |
+                ((u32)(p + 4)[2] << 16) | ((u32)(p + 4)[3] << 24));
         size = ((((size) >> 24) & 0xFF) | (((size) >> 8) & 0xFF00) | (((size) << 8) & 0xFF0000) |
                 ((size) << 24));
         p += 8;
@@ -279,16 +198,16 @@ unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int
             have_comm = 1;
             *channels = (p[0] & 0xFF) | ((p[1] & 0xFFFF) << 8);
             *channels = ((((*channels) >> 8) & 0xFF) | (((*channels) & 0xFF) << 8));
-            *samples = ((unsigned int)(p + 2)[0] | ((unsigned int)(p + 2)[1] << 8) |
-                        ((unsigned int)(p + 2)[2] << 16) | ((unsigned int)(p + 2)[3] << 24));
+            *samples = ((u32)(p + 2)[0] | ((u32)(p + 2)[1] << 8) |
+                        ((u32)(p + 2)[2] << 16) | ((u32)(p + 2)[3] << 24));
             *samples = ((((*samples) >> 24) & 0xFF) | (((*samples) >> 8) & 0xFF00) |
                         (((*samples) << 8) & 0xFF0000) | ((*samples) << 24));
             *bits = (p[6] & 0xFF) | ((p[7] & 0xFFFF) << 8);
             *bits = ((((*bits) >> 8) & 0xFF) | (((*bits) & 0xFF) << 8));
-            exp = (((((unsigned short)(p[8] | (p[9] << 8))) >> 8) & 0xFF) |
-                   ((((unsigned short)(p[8] | (p[9] << 8))) & 0xFF) << 8));
-            mant = (((((unsigned short)(p[10] | (p[11] << 8))) >> 8) & 0xFF) |
-                    ((((unsigned short)(p[10] | (p[11] << 8))) & 0xFF) << 8));
+            exp = (((((u16)(p[8] | (p[9] << 8))) >> 8) & 0xFF) |
+                   ((((u16)(p[8] | (p[9] << 8))) & 0xFF) << 8));
+            mant = (((((u16)(p[10] | (p[11] << 8))) >> 8) & 0xFF) |
+                    ((((u16)(p[10] | (p[11] << 8))) & 0xFF) << 8));
             p += 0x12;
             *rate = (signed long)mant >> (0x400E - exp);
             if (have_ssnd != 0)
@@ -298,8 +217,8 @@ unsigned char *AIFF_GetInfo(unsigned char *header, int *rate, int *channels, int
             if (have_ssnd != 0)
                 break;
             have_ssnd = 1;
-            offset = ((unsigned int)(p)[0] | ((unsigned int)(p)[1] << 8) |
-                      ((unsigned int)(p)[2] << 16) | ((unsigned int)(p)[3] << 24));
+            offset = ((u32)(p)[0] | ((u32)(p)[1] << 8) |
+                      ((u32)(p)[2] << 16) | ((u32)(p)[3] << 24));
             offset = ((((offset) >> 24) & 0xFF) | (((offset) >> 8) & 0xFF00) |
                       (((offset) << 8) & 0xFF0000) | ((offset) << 24));
             p += 4;
