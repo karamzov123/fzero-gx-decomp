@@ -29,7 +29,7 @@ typedef struct StoryTrigger {
     intptr_t unk_4;
     intptr_t unk_8;
     s32 unk_C;
-    s32 unk_10;
+    intptr_t unk_10;
     f32 unk_14;
 } StoryTrigger;
 

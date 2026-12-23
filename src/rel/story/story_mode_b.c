@@ -34,7 +34,7 @@ typedef struct StoryTrigger {
     intptr_t unk_4;
     intptr_t unk_8;
     s32 unk_C;
-    s32 unk_10;
+    intptr_t unk_10;
     f32 unk_14;
 } StoryTrigger;
 
@@ -399,13 +399,13 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
             v1 = 1;
             break;
         }
-        truth = trigger->unk_8;
+        truth = (s32)trigger->unk_8;
         if (*flags & trigger->unk_C) v1 = truth;
         else v1 = !truth;
         break;
     }
     case 1:
-        v1 = Scenario_CompareS32(trigger->unk_8, context->counters[trigger->unk_4], trigger->unk_C);
+        v1 = Scenario_CompareS32((s32)trigger->unk_8, context->counters[trigger->unk_4], trigger->unk_C);
         break;
     case 6:
         if (lbl_7_bss_1964->unk_D == 0) v1 = 1;
@@ -422,7 +422,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 5: {
-        s32 value = trigger->unk_8;
+        s32 value = (s32)trigger->unk_8;
         switch (trigger->unk_4) {
         case 0:
             if (fn_1_86254(value)->flags & 0x80) v1 = 1;
@@ -437,8 +437,8 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 7: {
-        s32 kind = trigger->unk_4;
-        s32 op = trigger->unk_8;
+        s32 kind = (s32)trigger->unk_4;
+        s32 op = (s32)trigger->unk_8;
         s32 value = trigger->unk_C;
         s32 current;
         if (kind == 8) {
@@ -457,9 +457,9 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         s32 c;
         s32 i;
         f32 radius;
-        a = trigger->unk_8;
+        a = (s32)trigger->unk_8;
         b = trigger->unk_C;
-        c = trigger->unk_10;
+        c = (s32)trigger->unk_10;
         radius = trigger->unk_14;
         switch (trigger->unk_4) {
         case 0:
@@ -515,14 +515,14 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 9: {
-        s32 op = trigger->unk_8;
+        s32 op = (s32)trigger->unk_8;
         f32 value = trigger->unk_14;
-        StoryVehicle *vehicle = fn_1_86254(trigger->unk_4);
+        StoryVehicle *vehicle = fn_1_86254((s32)trigger->unk_4);
         v1 = Scenario_CompareF32(op, vehicle->unk_17C, value);
         break;
     }
     case 10: {
-        s32 id = trigger->unk_4;
+        s32 id = (s32)trigger->unk_4;
         Vec *pos = (Vec *)trigger->unk_8;
         s32 op = trigger->unk_C;
         f32 radius = trigger->unk_14;
@@ -537,18 +537,18 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         s32 op;
         s32 other;
         f32 value;
-        id = trigger->unk_4;
+        id = (u32)trigger->unk_4;
         op = trigger->unk_C;
         value = trigger->unk_14;
         switch (trigger->unk_8) {
         case 0:
-            v1 = Scenario_CompareS32(op, fn_1_8C66C(id), trigger->unk_10);
+            v1 = Scenario_CompareS32(op, fn_1_8C66C(id), (s32)trigger->unk_10);
             break;
         case 1:
             v1 = Scenario_CompareS32(op, fn_1_8C66C(id), *(s32 *)trigger->unk_10);
             break;
         case 2:
-            other = trigger->unk_10;
+            other = (s32)trigger->unk_10;
             if (other == fn_1_8C66C(id)) {
                 v1 = Scenario_CompareF32(op, fn_1_8C6A0(id), value);
             }
@@ -566,8 +566,8 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         f32 value;
         f32 current;
         StoryVehicle *vehicle;
-        id = trigger->unk_4;
-        kind = trigger->unk_8;
+        id = (s32)trigger->unk_4;
+        kind = (s32)trigger->unk_8;
         op = trigger->unk_C;
         value = trigger->unk_14;
         vehicle = fn_1_86254(id);
@@ -580,9 +580,9 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 13: {
-        s32 truth = trigger->unk_8;
+        s32 truth = (s32)trigger->unk_8;
         s32 mask = trigger->unk_C;
-        u32 flags = fn_1_86254(trigger->unk_4)->flags;
+        u32 flags = fn_1_86254((s32)trigger->unk_4)->flags;
         if (flags & mask) v1 = truth;
         else v1 = !truth;
         break;
@@ -606,18 +606,18 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         }
         break;
     case 15: {
-        s32 op = trigger->unk_8;
+        s32 op = (s32)trigger->unk_8;
         s32 value = trigger->unk_C;
-        StoryPlayerList *slot = (StoryPlayerList *)((u8 *)lbl_7_bss_1964 + fn_1_86810(trigger->unk_4) * 4);
+        StoryPlayerList *slot = (StoryPlayerList *)((u8 *)lbl_7_bss_1964 + fn_1_86810((s32)trigger->unk_4) * 4);
         StoryPlayer *player = slot->unk_2C[0];
         v1 = Scenario_CompareS32(op, player->unk_118, value);
         break;
     }
     case 16:
-        v1 = Scenario_CompareS32(trigger->unk_4, context->unk_248, trigger->unk_8);
+        v1 = Scenario_CompareS32((s32)trigger->unk_4, context->unk_248, (s32)trigger->unk_8);
         break;
     case 17: {
-        s32 id = trigger->unk_4;
+        s32 id = (s32)trigger->unk_4;
         v1 = (fn_1_F1B94() == id) ? 1 : 0;
         break;
     }
@@ -731,7 +731,7 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
 #endif
     switch (arg1->opcode) {
     case 0:
-        op=arg1->unk_4; index=arg1->unk_8; value=arg1->unk_C;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C;
         switch(op) {
         case 0:
             if(index<8) arg0->timers[index]=value;
@@ -756,7 +756,7 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
         }
         break;
     case 20:
-        op=arg1->unk_4; index=arg1->unk_8; value=arg1->unk_C;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C;
         switch(op) {
         case 0:
             if(index<8) arg0->counters[index]=value;
@@ -770,7 +770,7 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
         }
         break;
     case 1:
-        op=arg1->unk_4; index=arg1->unk_8;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
         switch(op) {
         case 1: lbl_7_bss_1996=index; break;
         case 2: lbl_7_bss_1997=index; break;
@@ -806,7 +806,7 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
     case 5: {
         s32 op,index,value;
         u8 *scan;
-        op=arg1->unk_4; index=arg1->unk_8; value=arg1->unk_C;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C;
         switch(op) {
         case 0:
             lbl_7_bss_1994=0;
@@ -837,7 +837,7 @@ void Scenario_RunAction(StoryContext *arg0,StoryTrigger *arg1) {
     case 7: {
         s32 op,index;
         u32 value,extra;
-        op=arg1->unk_4; index=arg1->unk_8; value=arg1->unk_C; extra=arg1->unk_10;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8; value=arg1->unk_C; extra=(s32)arg1->unk_10;
         switch(op) {
         case 0:
             if(value!=-1) {
@@ -905,7 +905,7 @@ for(j=0;j<fn_1_E5430(index);j++) {
         s32 end;
         f32 amount;
         f32 base;
-        first=arg1->unk_4; index=arg1->unk_8; op=arg1->unk_C; amount=arg1->unk_14;
+        first=(s32)arg1->unk_4; index=(s32)arg1->unk_8; op=arg1->unk_C; amount=arg1->unk_14;
         if(first==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
         else end=first;
@@ -954,7 +954,7 @@ for(i=first;i<=end;i++) {
     }
     case 9: {
         s32 selector, first, op, value, end;
-        selector=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
+        selector=(s32)arg1->unk_4; op=(s32)arg1->unk_8; value=arg1->unk_C;
         if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
         else {end=selector;first=selector;}
@@ -973,7 +973,7 @@ for(i=first;i<=end;i++) {
     }
     case 10: {
         s32 selector, first, op, value, end;
-        selector=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
+        selector=(s32)arg1->unk_4; op=(s32)arg1->unk_8; value=arg1->unk_C;
         if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
         else {end=selector;first=selector;}
@@ -993,7 +993,7 @@ for(i=first;i<=end;i++) {
     case 11: {
         u32 value;
         s32 first, end;
-        first=arg1->unk_4; value=arg1->unk_8;
+        first=(s32)arg1->unk_4; value=(u32)arg1->unk_8;
         if(first==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
         else end=first;
@@ -1009,7 +1009,7 @@ for(i=first;i<=end;i++) {
         f32 y=arg1->unk_C;
         ActionCar *car;
         u32 flags;
-        index=arg1->unk_4;
+        index=(s32)arg1->unk_4;
         car=(ActionCar *)fn_1_86254(index);
         fn_1_8627C(index);
         flags=fn_1_864E8(index);
@@ -1027,7 +1027,7 @@ for(i=first;i<=end;i++) {
         f32 result;
         ActionVec pos;
         s32 entry;
-        index=arg1->unk_4;
+        index=(s32)arg1->unk_4;
         car=(ActionCar *)fn_1_86254(index);
         fn_1_8627C(index);
         flags=fn_1_864E8(index);
@@ -1041,7 +1041,7 @@ for(i=first;i<=end;i++) {
     }
     case 14: {
         s32 first, i, op, value, end;
-        first=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
+        first=(s32)arg1->unk_4; op=(s32)arg1->unk_8; value=arg1->unk_C;
         if(first==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
         else end=first;
@@ -1059,7 +1059,7 @@ for(i=first;i<=end;i++) {
         break;
     }
     case 15:
-        op=arg1->unk_4; index=arg1->unk_8;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
         switch(op) {
         case 0: lbl_1_bss_9C.unk_6=index;break;
         case 1: lbl_1_bss_9C.unk_7=index;break;
@@ -1067,7 +1067,7 @@ for(i=first;i<=end;i++) {
         }
         break;
     case 16: {
-        ActionCar *car=(ActionCar *)fn_1_86254(arg1->unk_4);
+        ActionCar *car=(ActionCar *)fn_1_86254((s32)arg1->unk_4);
         ActionVec a=car->field94;
         ActionVec b=car->fielda0;
         f32 x=car->field224;
@@ -1078,7 +1078,7 @@ for(i=first;i<=end;i++) {
         break;
     }
     case 17:
-        op=arg1->unk_4; index=arg1->unk_8;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
         switch(op) {
         case 0:
             if(index<8) lbl_1_bss_84.unk_0=(s32 *)&arg0->timers[index];
@@ -1088,7 +1088,7 @@ for(i=first;i<=end;i++) {
         case 2: lbl_1_bss_84.unk_8=((ActionCar *)fn_1_86254(index))->field49c;break;
         case 3: lbl_1_bss_84.unk_C=(u8 *)lbl_7_bss_1964;break;
         case 4: lbl_1_bss_84.unk_10=index;break;
-        case 5: lbl_1_bss_84.unk_14=(f32 *)index;break;
+        case 5: lbl_1_bss_84.unk_14=(f32 *)arg1->unk_8;break;
         default: OSReport("Action Error\n");break;
         }
         break;
@@ -1097,7 +1097,7 @@ for(i=first;i<=end;i++) {
         else fn_1_8DAB4();
         break;
     case 19:
-        op=arg1->unk_4; index=arg1->unk_8;
+        op=(s32)arg1->unk_4; index=(s32)arg1->unk_8;
         switch(op) {
         case 0: camera_set_entry_field_0xa8(0,index);break;
         default: OSReport("Action Error\n");break;
@@ -1106,7 +1106,7 @@ for(i=first;i<=end;i++) {
     case 21: {
         u32 *flags;
         s32 op,value;
-        flags=(u32 *)arg1->unk_8; op=arg1->unk_4; value=arg1->unk_C;
+        flags=(u32 *)arg1->unk_8; op=(s32)arg1->unk_4; value=arg1->unk_C;
         switch((intptr_t)flags) {
         case 0: flags=&arg0->flags244;break;
         case 1: flags=&arg0->flags240;break;
@@ -1125,7 +1125,7 @@ for(i=first;i<=end;i++) {
     case 22: {
         void *handle;
         s32 op, extra, value;
-        extra=arg1->unk_C;op=arg1->unk_4;value=arg1->unk_8;
+        extra=arg1->unk_C;op=(s32)arg1->unk_4;value=(s32)arg1->unk_8;
         if(extra==0) handle=lbl_1_bss_6EAD0->bgm;
         else handle=lbl_1_bss_6EAD0->voice;
         switch(op) {
@@ -1148,7 +1148,7 @@ for(i=first;i<=end;i++) {
     case 23: {
         s32 op;
         f32 amount;
-        op=arg1->unk_4;amount=arg1->unk_14;
+        op=(s32)arg1->unk_4;amount=arg1->unk_14;
 #if VERSION == VERSION_JPN
         switch(op) {
         case 0:
