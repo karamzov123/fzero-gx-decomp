@@ -592,7 +592,7 @@ extern f32 lbl_8006D188(s32);
 
 void enemy_ctrl_cleanup(void);
 void enemy_ctrl_reset_ai_wrapper(void *arg0);
-uintptr_t enemy_ctrl_get_line_data(void);
+u8 *enemy_ctrl_get_line_data(void);
 void enemy_ctrl_set_mode_flag(u8 value);
 void fn_1_C6F8C(void);
 void fn_1_C7224(void);

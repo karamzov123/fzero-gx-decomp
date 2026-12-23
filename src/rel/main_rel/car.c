@@ -8312,7 +8312,7 @@ void fn_1_8D894(CarBody *car) {
         enemy_ctrl_reset_ai_wrapper((void *)car);
         fn_1_43E8(1);
         obj = (u32)fn_1_3F8C(lbl_1_data_20700, enemy_ctrl_update_ai, car, 3);
-        lbl_1_bss_6D86C[(s8)car->unk_474] = obj;
+        lbl_1_bss_6D86C[(s8)car->unk_474] = (s32)obj;
         fn_1_43F4();
         lbl_1_bss_6D868[(s8)car->unk_474] = car->index;
         *((s8 *)car + 0x474) = -1;

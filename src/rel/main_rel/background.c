@@ -2269,7 +2269,7 @@ void fn_1_9CD6C(void *arg0, f32 arg1) {
     }
 }
 
-intptr_t fn_1_9CE1C(const char *arg0, s32 arg1) {
+void *fn_1_9CE1C(const char *arg0, s32 arg1) {
     AvModelArchive *table;
     AvModelEntry *entries;
     s32 found;
@@ -2328,7 +2328,7 @@ intptr_t fn_1_9CE1C(const char *arg0, s32 arg1) {
     }
 
     if (found != 0) {
-        return (intptr_t)entries;
+        return entries;
     }
     return 0;
 }

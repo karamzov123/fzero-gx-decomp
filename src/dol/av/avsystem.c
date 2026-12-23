@@ -124,7 +124,7 @@ void fn_80070158(s32 useLC) {
     }
 }
 
-intptr_t fn_800702E4(u32 arg0) {
+u8 *fn_800702E4(u32 arg0) {
     s32 k;
     s32 i;
     s32 j;
@@ -155,7 +155,7 @@ intptr_t fn_800702E4(u32 arg0) {
     if (result == 0) {
         OSPanic("avsystem.c", 158, "\n\n... Not enough Locked Cache.\n");
     }
-    return result;
+    return (u8 *)result;
 }
 
 /* Messages of functions the linker removed. */

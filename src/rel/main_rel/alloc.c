@@ -166,21 +166,21 @@ void fn_1_4730(int heap, void *allocation, u32 size, const char *file, int line)
 }
 
 
-uintptr_t fn_1_48B0(uintptr_t arg0, u32 arg1) {
+void *fn_1_48B0(uintptr_t arg0, u32 arg1) {
     uintptr_t v0;
     v0 = (arg1 * ((lbl_801A6CF8 - arg0) / arg1));
     if ((arg1 * ((lbl_801A6CF8 - arg0) / arg1)) < lbl_801A6CFC) {
     v0 = 0;
-    return v0;
+    return (void *)v0;
     }
     lbl_801A6CF8 = v0;
-    return v0;
+    return (void *)v0;
 }
 
 
 
 
-intptr_t fn_1_48E8(u32 size, u32 align) {
+void *fn_1_48E8(u32 size, u32 align) {
     intptr_t start = lbl_801A6CFC;
     uintptr_t end;
 
@@ -190,7 +190,7 @@ intptr_t fn_1_48E8(u32 size, u32 align) {
         return 0;
     }
     lbl_801A6CFC = end;
-    return start;
+    return (void *)start;
 }
 
 u32 lbl_1_bss_F58;

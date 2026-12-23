@@ -47,11 +47,11 @@ s32 lbl_1_bss_897A8 = 0;
 ArchiveTable lbl_1_bss_897AC;
 u8 lbl_1_bss_8B2C0[0x20];
 
-uintptr_t fn_1_12A290(s32 index) {
+void *fn_1_12A290(s32 index) {
     if (index == -1) {
         return 0;
     }
-    return (uintptr_t)lbl_1_bss_897AC.entries[index].data;
+    return lbl_1_bss_897AC.entries[index].data;
 }
 /* fzgx:end fn_1_12A290 */
 
@@ -185,10 +185,10 @@ ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
 /* fzgx:end fn_1_12A4B0 */
 
 /* fzgx:begin fn_1_12A6D8 */
-intptr_t fn_1_12A6D8(void *arg0) {
+void *fn_1_12A6D8(void *arg0) {
     ARCFileInfo local;
     if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &local) != 0) {
-        return (intptr_t)ARCGetStartAddrInMem(&local);
+        return ARCGetStartAddrInMem(&local);
     }
     return 0;
 }

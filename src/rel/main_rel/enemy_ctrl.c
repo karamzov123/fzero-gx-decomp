@@ -1879,8 +1879,8 @@ void enemy_ctrl_apply_ai_output(Fn1C6ED4Enemy *self) {
     }
 }
 
-uintptr_t enemy_ctrl_get_line_data(void) {
-    return (uintptr_t)lbl_1_bss_7AC54;
+u8 *enemy_ctrl_get_line_data(void) {
+    return (u8 *)lbl_1_bss_7AC54;
 }
 
 void enemy_ctrl_set_mode_flag(u8 value) {

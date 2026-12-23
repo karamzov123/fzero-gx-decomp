@@ -55,7 +55,7 @@ extern void GXSetDstAlpha(u8 enable, u8 alpha);
 extern void fn_80007A44(void);
 extern void fn_8006CDFC(GXColor);
 extern void fn_8006CE1C(f32);
-extern intptr_t fn_800702E4(u32 arg0);
+extern u8 *fn_800702E4(u32 arg0);
 extern void fn_800791A4(void);
 extern void OSGetSavedRegion(void *, void *);
 extern s32 DVDOpen(char *, DVDFileInfo *);
