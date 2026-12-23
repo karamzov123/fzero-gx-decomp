@@ -199,25 +199,17 @@ CvFsStatus mfCiGetStat(void *object) {
     return arg0[1];
 }
 
-typedef void (*fn_80059D68_Fn0)(u32, void *, u32);
-
-typedef struct Fn80059D68 {
-    u8 unk00;
-    u8 unk01;
-} Fn80059D68;
-
 void fn_80059D68(void *object) {
-    Fn80059D68 *self = object;
-    if (self == 0) {
-        if (((uintptr_t)lbl_80190178) != 0) {
-            ((fn_80059D68_Fn0)lbl_80190178)(
-                ((u32)lbl_8019017C), "E0092912:handl is null.", 0);
+    MfCiObject *handle = (MfCiObject *)object;
+    if (handle == 0) {
+        if (lbl_80190178 != 0) {
+            lbl_80190178(lbl_8019017C, "E0092912:handl is null.", 0);
         }
-    } else {
-        SVM_Lock();
-        self->unk01 = 0;
-        SVM_Unlock();
+        return;
     }
+    SVM_Lock();
+    handle->status = MFCI_STATUS_IDLE;
+    SVM_Unlock();
 }
 
 int mfCiReqRd(void *mfci, int nsct, void *buf) {
@@ -314,23 +306,10 @@ int mfCiSeek(void *object, int offset, int origin) {
     return handle->sector_position;
 }
 
-static inline void mfCiStopTr(void *object) {
-    MfCiObject *handle = (MfCiObject *)object;
-    if (handle == 0) {
-        if (lbl_80190178 != 0) {
-            lbl_80190178(lbl_8019017C, "E0092912:handl is null.", 0);
-        }
-        return;
-    }
-    SVM_Lock();
-    handle->status = MFCI_STATUS_IDLE;
-    SVM_Unlock();
-}
-
 void mfCiClose(void *object) {
     MfCiObject *handle = (MfCiObject *)object;
     if (handle != 0) {
-        mfCiStopTr(handle);
+        fn_80059D68(handle);
         if (handle->used == 1) {
             handle->used = 0;
             memset(handle, 0, sizeof(*handle));

@@ -243,41 +243,6 @@ void LSC_ExecServer(void) {
 }
 
 
-typedef struct Fn80056CD0 {
-    u8 pad0[1];
-    s8 flag1;
-    s8 flag2;
-    u8 pad3[0x19];
-    u32 field1c;
-    u32 field20;
-    u32 field24;
-    u32 resource;
-    u32 field2c;
-    u8 pad30[4];
-    u32 field34;
-} Fn80056CD0;
-
-void fn_80056CD0(Fn80056CD0 *arg0) {
-    if (arg0 == 0) {
-        LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
-    } else if (arg0->flag1) {
-        arg0->flag1 = 0;
-        if (arg0->resource != 0 && arg0->flag2 == 1) {
-            ADXSTM_Stop((void *)arg0->resource);
-            arg0->flag2 = 0;
-        }
-        arg0->field2c = 0;
-        if (arg0 == 0) {
-            LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
-        } else if (!arg0->flag1) {
-            arg0->field1c = 0;
-            arg0->field20 = 0;
-            arg0->field24 = 0;
-        }
-        arg0->field34 = 0;
-    }
-}
-
 typedef struct SJCK {
     unsigned char *data;
     int len;
@@ -341,9 +306,6 @@ typedef struct LSCObject {
     LSCStreamInfo stream_info[16];
 } LSCObject;
 
-
-
-
 static inline void lsc_ResetEntries(LSCObject *lsc) {
     if (lsc == 0) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
@@ -354,7 +316,7 @@ static inline void lsc_ResetEntries(LSCObject *lsc) {
     }
 }
 
-static inline void LSC_Stop(LSCObject *lsc) {
+void fn_80056CD0(LSCObject *lsc) {
     if (lsc == 0) {
         LSC_CallErrFunc("E0003: Illigal parameter lsc=NULL\n");
         return;
@@ -379,7 +341,7 @@ void LSC_Start(LSCObject *lsc) {
     }
     LSC_LockCrs(&critical_state);
     if (lsc->state != 0) {
-        LSC_Stop(lsc);
+        fn_80056CD0(lsc);
     }
     if (lsc->stream_count > 0) {
         lsc->state = 2;

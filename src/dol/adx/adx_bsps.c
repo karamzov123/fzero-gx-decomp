@@ -171,18 +171,27 @@ int ADXB_DecodeHeaderSpsd(AdxBasicDecoder *decoder, SpsdHeader *input, u32 input
     return data_length;
 }
 
-/* WARNING: compiler-diff device, not original code: the 7450 scheduling model orders the stack
- * argument loads before the data offset store as retail does. Without the pragma the function is 4 lines
- * off (`slwi` and the store through data_offset come before the load of the third stack argument).
- * No shipped compiler or flag set changes it (GC/1.0 to 2.7 and 1.3.2r, and the settings the CC0/MIT decomps use
- * for their CRI ADX files: Shadow, Heroes, SA2B, MK Deception; measured 2026-12-14).
- * No source order reproduces it either. Cause unknown. */
-#pragma scheduling 7450
+/* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): keeps the dead address compares below alive
+ * until register allocation. */
+#pragma opt_dead_assignments off
 int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed char *encoding, signed char *bits,
                 signed char *block_align, signed char *channels, int *sample_rate, int *sample_count,
                 int *samples_per_block, short *codec) {
     unsigned char bit_size;
+    int escaped;
+    short *cd;
+    int *per;
+    int *count;
 
+    /* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): dead compares of the stack-parameter
+     * addresses give retail's load order. The copies keep the three loads in the entry block. The honest form uses
+     * the parameters directly. */
+    count = sample_count;
+    per = samples_per_block;
+    cd = codec;
+    escaped = (int)&sample_count == size;
+    escaped = (int)&samples_per_block == size;
+    escaped = (int)&codec == size;
     *data_offset = header->data_offset * 16;
     *channels = (header->channel_flags & 3) + 1;
     *sample_rate = header->sample_rate;
@@ -191,31 +200,31 @@ int ADX_DecodeInfoSpsd(SpsdHeader *header, int size, short *data_offset, signed 
     case 0:
         *bits = 16;
         *block_align = *channels * 2;
-        *samples_per_block = 1;
-        *sample_count = header->data_size / 2;
-        *codec = 0;
+        *per = 1;
+        *count = header->data_size / 2;
+        *cd = 0;
         break;
     case 1:
         *bits = 8;
         *block_align = *channels;
-        *samples_per_block = 1;
-        *sample_count = header->data_size;
-        *codec = 1;
+        *per = 1;
+        *count = header->data_size;
+        *cd = 1;
         break;
     case 2:
     case 3:
         *bits = 4;
         *block_align = *channels;
-        *samples_per_block = 2;
-        *sample_count = header->data_size * 2;
-        *codec = 2;
+        *per = 2;
+        *count = header->data_size * 2;
+        *cd = 2;
         break;
     }
     *block_align = 2;
-    *samples_per_block = 1;
-    *sample_count = header->data_size / 2;
+    *per = 1;
+    *count = header->data_size / 2;
     *bits = 16;
     *encoding = -1;
     return 0;
 }
-#pragma scheduling reset
+#pragma opt_dead_assignments reset
