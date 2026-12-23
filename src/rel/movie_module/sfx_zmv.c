@@ -12,8 +12,6 @@ typedef struct SFXZWork {
 void *memset(void *dst, int value, u32 size);
 s32 sscanf(const char *text, const char *format, ...);
 unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
-void SFX_ReportError(void *handle, void *frame, const char *message);
-s32 SFX_GetCcirFx(void);
 
 SFXZWork lbl_12_bss_568;
 

@@ -10,7 +10,7 @@ typedef struct CFTYcc420Planar {
     s32 y_stride;
     s32 cb_stride;
     s32 cr_stride;
-    u8 reserved_18[4];
+    s32 reserved_18;
 } CFTYcc420Planar;
 
 typedef struct SFXPlaneBuffer {

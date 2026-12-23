@@ -48,7 +48,7 @@ extern void mwPlyFxCnvFrmARGB8888(void *player, void *frame, void *output);
 extern void mwPlyFxCnvFrmYUV422(void *player, void *frame, void *output);
 extern void mwPlyFxCnvFrmYUV422TwoPlane(void *player, void *frame, void *luma, void *chroma);
 extern void mwPlyFxSetOutBufSize(void *player, int width, int height);
-extern void mwPlyFxGetOutBufSize(void *player, int *width, int *height);
+extern void mwPlyFxGetOutBufSize(void *player, s32 *width, s32 *height);
 extern void mwPlyFxSetCompoMode(void *player, int mode);
 extern int mwPlyFxGetCompoMode(void *player);
 extern void MWSFSFX_SetSfxParams(void *player, int value_a, int value_b, int flag);

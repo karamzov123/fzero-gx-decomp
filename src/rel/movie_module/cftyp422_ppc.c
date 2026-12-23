@@ -1,5 +1,5 @@
 #include "types.h"
-#include "sofdec/cft_argb.h"
+#include "sofdec/cft_ycc.h"
 #include "sofdec/cft_y84c44_ppc.h"
 #include "sofdec/cft_yuyv_ppc.h"
 
@@ -194,15 +194,6 @@ void CFT_Ycc420plnToY84C44(CFTYcc420Planar *src, u8 *dst_y, register u32 *c_outp
     }
 }
 
-typedef struct CFTYcc422Output {
-    u8 *data;
-    u32 width;
-    u32 height;
-    u32 buffer_width;
-    u32 line_step;
-    s32 reserved_14;
-    u32 buffer_height;
-} CFTYcc422Output;
 
 
 /* CRI CFT/GC: Ycc420 planar -> Ycc422 (YUYV) packed through lookup tables. `y_hi` points at four
@@ -272,7 +263,7 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
     cb = (const u32 *)src->cb - 1;
     cr = (const u32 *)src->cr - 1;
     /* All six pointers start one word early: the loop uses pre-increment accesses. */
-    out0 = (u32 *)dst->data;
+    out0 = (u32 *)dst->pixels;
     out0--;
     buf_width = dst->buffer_width;
     if (buf_width == 0) {
@@ -508,7 +499,7 @@ void CFT_Ycc420plnToYcc422(CFTYcc420Planar *src, CFTYcc422Output *dst) {
     y1 = y0 + width / sizeof(u32);
     cb = (const u32 *)src->cb - 1;
     cr = (const u32 *)src->cr - 1;
-    out0 = (u32 *)dst->data - 1;
+    out0 = (u32 *)dst->pixels - 1;
     if (width > dst->buffer_width) {
         width = dst->buffer_width;
     } else {

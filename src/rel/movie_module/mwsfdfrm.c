@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "sofdec/cft_ycc.h"
 #include "sofdec/sfd_mpv.h"
 #include "msl/string.h"
 
@@ -7,15 +8,6 @@
  * its message is in the retail .rodata of this file. */
 
 typedef struct SFHHandle SFHHandle;
-
-typedef struct MwsYccPlane {
-    void *y;
-    void *cb;
-    void *cr;
-    int y_pitch;
-    int cb_pitch;
-    int cr_pitch;
-} MwsYccPlane;
 
 extern void SUD_FindHeader(const void *data, int size, void **result, int *result_size);   /* SUD_SearchSudDat */
 extern void SFD_RelFrm(SfdHandle *sfd, SfdVideoFrameInfo *frame);                    /* SFD_RelFrm */

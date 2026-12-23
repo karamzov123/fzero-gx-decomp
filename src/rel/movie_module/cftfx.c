@@ -1,33 +1,10 @@
 #include "types.h"
+#include "sofdec/cft_ycc.h"
 typedef unsigned char CFTConvTable[256];
 
 typedef float CFTMtx3D[3][3];
 
 
-typedef struct MwsYccPlane {
-    void *y;
-    void *cb;
-    void *cr;
-    int y_pitch;
-    int cb_pitch;
-    int cr_pitch;
-} MwsYccPlane;
-
-typedef struct CFTYcc420Planar {
-    const u8 *y;
-    const u8 *cb;
-    const u8 *cr;
-    s32 y_stride;
-    s32 cb_stride;
-    s32 cr_stride;
-} CFTYcc420Planar;
-
-typedef struct CFTArgb8888Output {
-    u8 *data;
-    s32 width;
-    s32 height;
-    s32 stride;
-} CFTArgb8888Output;
 extern void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 extern void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
 CFTMtx3D lbl_12_data_EA0 = {
@@ -54,8 +31,6 @@ extern float *cft_ptr_cb_rgb;
 extern float *cft_ptr_cr_rgb;
 extern CFTMtx3D cft_yuv_rgb_coeff;
 extern CFTMtx3D cft_basic_ccir601;
-extern void CFTFX_Ycc420ToYuyv(const void *, void *, s32, s32);
-void mwPlyCalcYccPlaneFromBuf(void *buffer, int width, int height, MwsYccPlane *output);
 
 /* The functions are in reverse order because the unit is built with -inline auto,deferred, which emits them from the
  * last one to the first and lays .bss out the same way. With the objects in this order that gives retail's layout, as
@@ -193,11 +168,11 @@ void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 he
 void CFTFX_Ycc420ToArgb8888(CFTYcc420Planar *source, CFTArgb8888Output *destination) {
     s32 block_y;
     s32 block_x;
-    s32 width_in_blocks = destination->width / 4;
+    s32 width_in_blocks = destination->plane.width / 4;
     s32 y_step = source->y_stride / sizeof(u32);
-    s32 height_in_blocks = destination->height / 4;
-    s32 output_skip = (u32)(destination->stride - destination->width) / 4 * 16;
-    u32 *output = (u32 *)destination->data;
+    s32 height_in_blocks = destination->plane.height / 4;
+    s32 output_skip = (u32)(destination->plane.pitch - destination->plane.width) / 4 * 16;
+    u32 *output = (u32 *)destination->plane.pixels;
     u32 *y = (u32 *)source->y;
     u32 pixels;
     uintptr_t low = 0;
@@ -248,17 +223,17 @@ u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
     const u8 *row3;
     s32 block_y;
     s32 block_x;
-    s32 width_in_blocks = destination->width / 4;
-    s32 height_in_blocks = destination->height / 4;
+    s32 width_in_blocks = destination->plane.width / 4;
+    s32 height_in_blocks = destination->plane.height / 4;
     s32 y_stride = source->y_stride;
-    u32 *output = (u32 *)destination->data;
+    u32 *output = (u32 *)destination->plane.pixels;
     const u8 *row2;
     s32 y_skip;
     u32 v0;
     u32 v1;
     rewind = y_stride * 4;
     y_skip = y_stride * 3;
-    output_skip = ((destination->stride - destination->width) << 4) & 0xFFFFFFC0;
+    output_skip = ((destination->plane.pitch - destination->plane.width) << 4) & 0xFFFFFFC0;
     for (block_y = 0; block_y < height_in_blocks; block_y++) {
         for (block_x = 0; block_x < width_in_blocks; block_x++) {
             row2 = (u8 *)(y_stride - 4);
@@ -310,17 +285,9 @@ void CFTFX_NoopA(void) {
 
 
 /* --- rel/movie_module/CFTFX_Ycc420ToRgba8Tile.c --- */
-typedef struct MovieDst {
-    u32 pad0;
-    u8 *data;
-    s32 stride;
-    s32 height;
-    s32 width;
-} MovieDst;
-
 /* Packs the luma of every 4x4 pixel block through a table of 32-bit entries: the high halves go to the first 32 bytes
  * of the GX RGBA8 tile (alpha, red) and the low halves to the second 32 bytes (green, blue). */
-void CFTFX_Ycc420ToRgba8Tile(CFTYcc420Planar *source, MovieDst *destination, u32 *table) {
+void CFTFX_Ycc420ToRgba8Tile(CFTYcc420Planar *source, CFTZOutput *destination, u32 *table) {
     s32 width;
     s32 x;
     s32 y;
@@ -337,12 +304,12 @@ void CFTFX_Ycc420ToRgba8Tile(CFTYcc420Planar *source, MovieDst *destination, u32
     u32 pixels;
     u32 packed;
 
-    width = destination->width / 4;
-    output0 = (u32 *)destination->data;
+    width = destination->image_width / 4;
+    output0 = (u32 *)destination->pixels;
     luma = source->y;
     height = destination->height / 4;
     output1 = output0 + 8;
-    output_skip = destination->stride - destination->width;
+    output_skip = destination->pitch - destination->image_width;
     rewind = source->y_stride & ~3;
     y_step = source->y_stride & ~3;
     rewind = (rewind << 2) & ~15;

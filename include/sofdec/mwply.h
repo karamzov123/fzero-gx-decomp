@@ -10,7 +10,7 @@
  * and from the CC0 MK Deception reconstruction of a later version; the layout is GX's. */
 
 typedef struct SfdHandle SfdHandle;
-typedef struct SFXHandle SFXHandle;
+struct SFXHandle;
 typedef struct ADXStream ADXStream;
 typedef struct LSC LSC;
 typedef struct MwsPlayer MwsPlayer;
@@ -118,7 +118,7 @@ struct MwsPlayer {
     int chroma_position_h;
     int chroma_position_v;
     int frame_field_0A4;
-    SFXHandle *sfx;
+    struct SFXHandle *sfx;
     void *composition_work;
     int composition_work_size;
     int sfh_analyzed;

@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "sofdec/sfx.h"
 #include "msl/string.h"
 #include "sofdec/sfd_header_inf.h"
 #include "sofdec/sfd_mpv.h"

@@ -10,8 +10,6 @@ SFXAObject *SFXA_Create(void);
 void SFXA_Destroy(SFXAObject *object);
 void SFXA_Finish(void);
 void SFXA_Init(void);
-void SFX_SUD_Finish(void);
-void SFX_SUD_Init(void);
 void CFT_Ycc420plnToArgb8888Init(SFXLibraryWork *work);
 
 const char lbl_12_rodata_448[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
@@ -29,7 +27,7 @@ s32 SFX_GetCcirFx(void) {
     return lbl_12_bss_10.ccir_fx;
 }
 
-void SFX_ReportError(SFXHandle *handle, void *frame, const char *message) {
+void SFX_ReportError(void *handle, void *frame, const char *message) {
     SFXErrorCallback callback = lbl_12_bss_10.error_callback;
     void *object = lbl_12_bss_10.error_object;
 
@@ -82,7 +80,7 @@ SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     memset(handle, 0, sizeof(*handle));
     handle->composition_mode = 0;
     handle->output_pitch = 0;
-    handle->output_width = 0;
+    handle->output_height = 0;
     handle->depth_enabled = 1;
     handle->field_28 = 0;
     handle->table_type = 0;
@@ -92,7 +90,7 @@ SFXHandle *SFX_CreateHandle(void *buffer, s32 buffer_size) {
     handle->work_buffers[3] = handle->work_buffers[2] + 0x400;
     handle->work = buffer;
     handle->work_size = buffer_size;
-    handle->frame_number = -1;
+    handle->split_fields = -1;
     handle->active = 1;
     depth = SFXZ_Create();
     if (depth == 0) {

@@ -1,268 +1,113 @@
-#include "types.h"
+#include "sofdec/sfx.h"
+#include "sofdec/sj.h"
 
-/* --- rel/movie_module/fn_12_68C.c --- */
-struct fn_12_68C_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u8 pad_10[0xC];
-    u32 unk_1C;
-    u8 pad_20[0xC];
-    u32 unk_2C;
-};
-
-void fn_12_68C(struct fn_12_68C_Arg0 *arg0, u32 arg1) {
-    s32 v0;
-    u32 v1;
-    s32 v2;
-    v0 = ((s32)(((u32)arg1 >> 31) + arg1) >> 1);
-    v1 = (v0 << 1);
-    arg0->unk_C = v1;
-    v2 = ((s32)(((v0 >> 30) & 0x1) + v1) >> 1);
-    arg0->unk_1C = v2;
-    arg0->unk_2C = v2;
-}
-
-/* --- rel/movie_module/fn_12_6B8.c --- */
-struct fn_12_6B8_Arg0 {
-    u8 pad_0[4];
-    s32 unk_4;
-    s32 unk_8;
-    s32 unk_C;
-    u8 pad_10[4];
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
-    u8 pad_20[4];
-    s32 unk_24;
-    s32 unk_28;
-    s32 unk_2C;
-};
-
-void fn_12_6B8(struct fn_12_6B8_Arg0 *arg0, u32 arg1) {
-    s32 v0;
-    s32 v2;
-    s32 t8;
-    s32 t4;
-    s32 tc;
-    s32 t18;
-    s32 t1c;
-    s32 t14;
-    s32 t28;
-    s32 t2c;
-    s32 t24;
-    t8 = arg0->unk_8;
-    t4 = arg0->unk_4;
-    tc = arg0->unk_C;
-    v0 = ((s32)(((u32)arg1 >> 31) + arg1) >> 1);
-{
-    s32 v1;
-    v1 = (v0 << 1);
-    arg0->unk_4 = t4 + v1 * t8;
-    arg0->unk_C = tc - v1;
-    v2 = ((s32)(((v0 >> 30) & 0x1) + v1) >> 1);
-}
-    t18 = arg0->unk_18;
-    t1c = arg0->unk_1C;
-    t14 = arg0->unk_14;
-    arg0->unk_14 = t14 + v2 * t18;
-    arg0->unk_1C = t1c - v2;
-    t28 = arg0->unk_28;
-    t2c = arg0->unk_2C;
-    t24 = arg0->unk_24;
-    arg0->unk_24 = t24 + v2 * t28;
-    arg0->unk_2C = t2c - v2;
-}
-
-/* --- rel/movie_module/fn_12_738.c --- */
-struct MovieData {
-    u8 pad[0x64];
-    int value;
-};
-
-int fn_12_738(struct MovieData *movie) {
-    return movie->value;
-}
-
-/* --- rel/movie_module/fn_12_740.c --- */
-typedef struct MovieModule {
-    u8 pad[0x60];
-    int value;
-} MovieModule;
-
-int fn_12_740(MovieModule *self) {
-    return self->value;
-}
-
-/* --- rel/movie_module/fn_12_748.c --- */
-/* --- rel/movie_module/fn_12_748.c --- */
-typedef struct MovieModule_u1 {
-    u8 pad30[0x30];
-    int value;
-} MovieModule_u1;
-
-int fn_12_748(MovieModule_u1 *self) {
-    return self->value;
-}
-
-/* --- rel/movie_module/fn_12_750.c --- */
-typedef struct Fn12750Object {
-    u8 _pad30[0x30];
-    u32 value;
-} Fn12750Object;
-
-void fn_12_750(Fn12750Object *self, u32 value) {
-    self->value = value;
-}
-
-/* --- rel/movie_module/fn_12_758.c --- */
-/* --- rel/movie_module/fn_12_758.c --- */
-extern void SFXA_GetLuminance(void *alpha, s32 *low, s32 *high, s32 *reverse);
-
-typedef struct MovieModule_u2 {
-    u8 pad2c[0x2c];
-    void *value;
-} MovieModule_u2;
-
-void fn_12_758(MovieModule_u2 *self, s32 *low, s32 *high, s32 *reverse) {
-    SFXA_GetLuminance(self->value, low, high, reverse);
-}
-
-/* --- rel/movie_module/fn_12_77C.c --- */
-extern void SFXA_SetLuminance(void *alpha, s32 low, s32 high, s32 reverse);
-
-void fn_12_77C(MovieModule_u2 *self, s32 low, s32 high, s32 reverse) {
-    SFXA_SetLuminance(self->value, low, high, reverse);
-}
-
-/* --- rel/movie_module/fn_12_7A0.c --- */
-typedef struct Fn127A0Object {
-    u8 _pad20[0x20];
-    void *value;
-} Fn127A0Object;
-
-extern void SFXZ_GetClipRange(void *zmv, f32 *near_clip, f32 *far_clip);
-
-void fn_12_7A0(Fn127A0Object *self, f32 *near_clip, f32 *far_clip) {
-    SFXZ_GetClipRange(self->value, near_clip, far_clip);
-}
-
-/* --- rel/movie_module/fn_12_7C4.c --- */
-/* --- rel/movie_module/fn_12_7C4.c --- */
-typedef struct MovieModule_u3 {
-    u8 pad20[0x20];
-    void *value;
-} MovieModule_u3;
-
-extern void SFXZ_SetClipRange(void *zmv, f32 near_clip, f32 far_clip);
-
-void fn_12_7C4(MovieModule_u3 *self, f32 near_clip, f32 far_clip) {
-    SFXZ_SetClipRange(self->value, near_clip, far_clip);
-}
-
-/* --- rel/movie_module/fn_12_7E8.c --- */
-struct fn_12_7E8_Arg0 {
-    u8 pad_0[0x10];
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-};
-struct fn_12_7E8_Arg1 {
-    u32 unk_0;
-};
-struct fn_12_7E8_Arg2 {
-    u32 unk_0;
-};
-
-uintptr_t fn_12_7E8(struct fn_12_7E8_Arg0 *arg0, struct fn_12_7E8_Arg1 *arg1, struct fn_12_7E8_Arg2 *arg2) {
-    if ((s32)arg0->unk_10 != 1) {
-    arg1->unk_0 = 0;
-    arg2->unk_0 = 0;
-    return (uintptr_t)arg0;
-    }
-    arg1->unk_0 = arg0->unk_14;
-    arg2->unk_0 = arg0->unk_18;
-}
-
-/* --- rel/movie_module/fn_12_818.c --- */
-/* --- rel/movie_module/fn_12_818.c --- */
-typedef struct MovieModule_u4 {
-    u8 pad10[0x10];
-    u32 state;
-    void *arg1;
-    u32 arg2;
-    u8 pad1c[4];
-    void *value;
-} MovieModule_u4;
+/* sfx_set.c (CRI SFX): the settings of a handle. */
 
 /* The two SFX tag strings share this TU's read-only pool. */
 const char lbl_12_rodata_50[] __attribute__((aligned(8))) = "SFXZ";
 const char lbl_12_rodata_58[] __attribute__((aligned(8))) = "SFXINFE";
 
-typedef struct Sig_SJ_SearchTag_SJCK {
-    unsigned char *data;
-    int len;
-} Sig_SJ_SearchTag_SJCK;
+unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 
-extern unsigned char *SJ_SearchTag(const Sig_SJ_SearchTag_SJCK *needle, const char *name, const char *tag, Sig_SJ_SearchTag_SJCK *out);
-extern void SFXZ_ParseTagInfo(void *object, u8 *data, s32 size);
+void fn_12_68C(SFXFrameInfo *frame, s32 height) {
+    s32 lines = height / 2 * 2;
+    s32 chroma_lines = lines / 2;
 
-void fn_12_818(MovieModule_u4 *self, void *arg1, u32 arg2) {
-    void *value = self->value;
-    Sig_SJ_SearchTag_SJCK tag;
-    Sig_SJ_SearchTag_SJCK out;
+    frame->y.height = lines;
+    frame->cb.height = chroma_lines;
+    frame->cr.height = chroma_lines;
+}
 
-    self->arg1 = arg1;
-    self->arg2 = arg2;
-    tag.data = arg1;
-    tag.len = arg2;
-    if (SJ_SearchTag(&tag, lbl_12_rodata_50, lbl_12_rodata_58, &out) == 0) {
-        SFXZ_ParseTagInfo(value, 0, 0);
-    } else {
-        SFXZ_ParseTagInfo(value, out.data, (u32)out.len);
+static inline void sfx_SkipLines(SFXPlaneBuffer *plane, s32 lines) {
+    u8 *pixels = plane->pixels;
+    s32 width = plane->width;
+    s32 height = plane->height;
+
+    plane->pixels = pixels + lines * width;
+    plane->height = height - lines;
+}
+
+void fn_12_6B8(SFXFrameInfo *frame, s32 height) {
+    s32 lines = height / 2 * 2;
+
+    sfx_SkipLines(&frame->y, lines);
+    sfx_SkipLines(&frame->cb, lines / 2);
+    sfx_SkipLines(&frame->cr, lines / 2);
+}
+
+s32 fn_12_738(SFXHandle *handle) {
+    return handle->field_64;
+}
+
+s32 fn_12_740(SFXHandle *handle) {
+    return handle->split_fields;
+}
+
+s32 fn_12_748(SFXHandle *handle) {
+    return handle->color_adjustment;
+}
+
+void fn_12_750(SFXHandle *handle, s32 adjustment) {
+    handle->color_adjustment = adjustment;
+}
+
+void fn_12_758(SFXHandle *handle, s32 *low, s32 *high, s32 *reverse) {
+    SFXA_GetLuminance(handle->alpha, low, high, reverse);
+}
+
+void fn_12_77C(SFXHandle *handle, s32 low, s32 high, s32 reverse) {
+    SFXA_SetLuminance(handle->alpha, low, high, reverse);
+}
+
+void fn_12_7A0(SFXHandle *handle, f32 *near_clip, f32 *far_clip) {
+    SFXZ_GetClipRange(handle->depth, near_clip, far_clip);
+}
+
+void fn_12_7C4(SFXHandle *handle, f32 near_clip, f32 far_clip) {
+    SFXZ_SetClipRange(handle->depth, near_clip, far_clip);
+}
+
+void fn_12_7E8(SFXHandle *handle, void **data, s32 *size) {
+    if (handle->tag_info_set != 1) {
+        *data = 0;
+        *size = 0;
+        return;
     }
-    self->state = 1;
+    *data = handle->tag_data;
+    *size = handle->tag_size;
 }
 
-/* --- rel/movie_module/fn_12_8B4.c --- */
-typedef struct Fn12_8B4Data {
-    u8 unk_00[8];
-    s32 value_08;
-    s32 value_0C;
-} Fn12_8B4Data;
+void fn_12_818(SFXHandle *handle, void *data, s32 size) {
+    SFXZObject *depth = handle->depth;
+    SJCK source;
+    SJCK found;
 
-void fn_12_8B4(Fn12_8B4Data *data, s32 *value_08, s32 *value_0C) {
-    *value_08 = data->value_08;
-    *value_0C = data->value_0C;
+    handle->tag_data = data;
+    handle->tag_size = size;
+    source.data = data;
+    source.len = size;
+    if (SJ_SearchTag(&source, lbl_12_rodata_50, lbl_12_rodata_58, &found) == 0) {
+        SFXZ_ParseTagInfo(depth, 0, 0);
+    } else {
+        SFXZ_ParseTagInfo(depth, found.data, found.len);
+    }
+    handle->tag_info_set = 1;
 }
 
-/* --- rel/movie_module/fn_12_8C8.c --- */
-typedef struct Fn12_8C8 {
-    u8 _pad08[8];
-    u32 field_08;
-    u32 field_0c;
-} Fn12_8C8;
-
-void fn_12_8C8(Fn12_8C8 *self, u32 value_08, u32 value_0c) {
-    self->field_08 = value_08;
-    self->field_0c = value_0c;
+void fn_12_8B4(SFXHandle *handle, s32 *pitch, s32 *height) {
+    *pitch = handle->output_pitch;
+    *height = handle->output_height;
 }
 
-/* --- rel/movie_module/fn_12_8D4.c --- */
-typedef struct Fn12_8D4 {
-    u32 unk0;
-    u32 unk4;
-} Fn12_8D4;
-
-u32 fn_12_8D4(Fn12_8D4 *self) {
-    return self->unk4;
+void fn_12_8C8(SFXHandle *handle, s32 pitch, s32 height) {
+    handle->output_pitch = pitch;
+    handle->output_height = height;
 }
 
-/* --- rel/movie_module/fn_12_8DC.c --- */
-typedef struct MovieModule_u5 {
-    u8 unk0[4];
-    s32 value;
-} MovieModule_u5;
+s32 fn_12_8D4(SFXHandle *handle) {
+    return handle->composition_mode;
+}
 
-void fn_12_8DC(MovieModule_u5* module, s32 value) {
-    module->value = value;
+void fn_12_8DC(SFXHandle *handle, s32 mode) {
+    handle->composition_mode = mode;
 }
