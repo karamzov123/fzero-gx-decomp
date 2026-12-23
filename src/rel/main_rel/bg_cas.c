@@ -70,8 +70,8 @@ Obj_1_data_3EF30 lbl_1_data_3EF30 = {
 
 #include "dol/boot_picture.h"
 extern u8 fn_1_76504(s32, void *, s32);
-extern void fn_1_7269C(u32, u32, void *);
-extern void fn_1_72768(u32, void *);
+extern void fn_1_7269C(u8, u32, void *);
+extern void fn_1_72768(u8, void *);
 extern void bg_cas_draw_views(void);
 
 void bg_cas_setup_view(void) {
@@ -220,7 +220,7 @@ extern Obj_1_data_3EF30 lbl_1_data_3EF30;
 #include "mathutil_data.h"
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_76BD0(u8, u8);
-extern void *fn_1_72714(u8, u32);
+extern void *fn_1_72714(u8, u8);
 extern f32 get_perspective_tan(void);
 extern void fn_1_55FF0(f32);
 extern void mathutil_mtxA_rotate_z(s32);

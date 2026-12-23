@@ -88,10 +88,18 @@ extern void fn_1_12AB38(const char *directory);
 extern void fn_1_12ABB4(void *);
 extern struct AvTextureList *fn_1_12AC00(const char *path);
 extern void game_b_reloc_table(MotionArchive *archive);
+#ifdef __MWERKS__
 extern char *game_b_strtable_get(StringTable *table, u16 index);
+#else
+extern char *game_b_strtable_get(StringTable *table, u32 index);
+#endif
 extern s32 game_b_strtable_find(StringTable *table, const char *name);
 extern MotaList *motasglist_eval_node(void *file);
+#ifdef __MWERKS__
 extern void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u16 motion, s32 blend, u16 flags);
+#else
+extern void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u32 motion, s32 blend, u16 flags);
+#endif
 extern void fn_1_43120(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void *ord_tbl_get_entry_for_pos(Vec3 *);
 extern s32 ord_tbl_get_entry_index(void *arg0);
@@ -106,7 +114,11 @@ extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
+#ifdef __MWERKS__
 extern void camera_c_set_view(Vec3 *, Vec3 *, s32);
+#else
+extern void camera_c_set_view(Vec3 *, Vec3 *, s16);
+#endif
 extern void fn_80007AB4(GXColor color);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);

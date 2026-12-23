@@ -463,7 +463,11 @@ extern void fn_1_49F0(GXColor value);
 extern void fn_1_4CC0(void);
 extern void fn_1_4DE04(void);
 extern void fn_1_50A90(void *, u32, u32, u32, u32);
+#ifdef __MWERKS__
 extern s8 fn_1_5370(u32 arg0, u32 arg1);
+#else
+extern s8 fn_1_5370(s8 arg0, u32 arg1);
+#endif
 extern void DrawOrdSys(void);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 extern void fn_1_55FF0(f32);
@@ -513,10 +517,18 @@ extern void fn_1_81808(s8 *);
 extern void fn_1_81834(s8, s8, s8);
 extern void fn_1_82724(void *arg0, void *arg1, void *input, u32 count, u32 arg4);
 extern void *fn_1_82EDC(s16, s16, void *);
+#ifdef __MWERKS__
 extern CarBody *fn_1_83070(TaskManager *, TaskManager *, GameEntry *, u8);
+#else
+extern CarBody *fn_1_83070(TaskManager *, TaskManager *, GameEntry *, u32);
+#endif
 extern void fn_1_835E0(void *, TaskManager *, void *);
 extern f32 fn_1_84038(void *, s16, u8, f32);
+#ifdef __MWERKS__
 extern u8 fn_1_84794(s16);
+#else
+extern u8 fn_1_84794(s32);
+#endif
 extern void fn_1_85878(void);
 extern void fn_1_8589C(RaceState *);
 extern void fn_1_8616C(void);
@@ -532,7 +544,11 @@ extern void camera_set_selected_value(u8 value);
 #endif
 extern u8 fn_1_86810(s32);
 extern struct GameCar *fn_1_868C0(s8 index);
+#ifdef __MWERKS__
 extern struct GameCar *fn_1_86900(s8);
+#else
+extern struct GameCar *fn_1_86900(s32);
+#endif
 extern void fn_1_87074(void);
 extern u32 fn_1_8C884(s32);
 extern u32 fn_1_8D5F0(s16);
@@ -546,7 +562,11 @@ extern s32 fn_1_8DB94(void);
 #else
 extern u8 fn_1_8DB94(void);
 #endif
+#ifdef __MWERKS__
 extern void fn_1_8DBA4(s32);
+#else
+extern void fn_1_8DBA4(u8);
+#endif
 extern void fn_1_8DBB0(void);
 extern void SetAllCarLOD(void);
 extern void fn_1_981C4(void);
@@ -571,7 +591,11 @@ extern void fn_1_A2210(u8);
 extern void sound_se_play_always(u32 arg0);
 extern void fn_1_A2DF4(int arg0, u32 arg1, int arg2);
 extern void fn_1_A2E24(int arg0, u32 arg1, int arg2);
+#ifdef __MWERKS__
 extern void sound_countdown_play(u8);
+#else
+extern void sound_countdown_play(s32);
+#endif
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A75DC(struct GameCar *, s32);
@@ -671,9 +695,15 @@ extern void fn_1_F8C00(s32 value);
 extern u8 fn_1_F8C50(s32 arg0);
 extern u32 fn_1_F8D10(void);
 extern void fn_1_F8D38(u32 value);
+#ifdef __MWERKS__
 extern s32 fn_1_F9D44(u32 arg);
 extern void fn_1_F9D68(u32 arg);
 extern void fn_1_F9DE8(u32 param);
+#else
+extern s32 fn_1_F9D44(u8 arg);
+extern void fn_1_F9D68(u8 arg);
+extern void fn_1_F9DE8(u8 param);
+#endif
 extern void fn_1_F9F2C(u8, u8, u8, u8);
 extern void fn_1_F9FB4(void);
 extern u32 fn_1_F9FEC(void);

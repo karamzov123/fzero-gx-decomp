@@ -10,9 +10,9 @@ extern void fn_1_9AD54(void);
 extern void bg_cas_update_entries(void);
 extern void fn_1_9AD88(void);
 extern void fn_1_9A508(void);
-extern void bg_cas_init_entries(void **, u32);
+extern void bg_cas_init_entries(void **, u8);
 extern u32 bg_cas_draw_entries();
-extern void bg_cas_activate_slot(int);
+extern void bg_cas_activate_slot(u8);
 
 #include "rel/main_rel/bg_san.h"
 
@@ -96,7 +96,7 @@ void bg_san_update_scene(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-extern void bg_cas_deactivate_slot(u32 value);
+extern void bg_cas_deactivate_slot(u8 value);
 extern void bg_san_stage_step();
 
 // Loads pending background resources before advancing the scene state.

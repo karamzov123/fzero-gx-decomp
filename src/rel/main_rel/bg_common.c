@@ -102,9 +102,17 @@ extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
+#ifdef __MWERKS__
 extern void avline_set_zmode(s32 arg0);
+#else
+extern void avline_set_zmode(u8 arg0);
+#endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#ifdef __MWERKS__
 extern void avline_queue_strip(s32 arg0, void *arg1);
+#else
+extern void avline_queue_strip(u16 arg0, void *arg1);
+#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -571,9 +579,17 @@ extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
+#ifdef __MWERKS__
 extern void avline_set_zmode(s32 arg0);
+#else
+extern void avline_set_zmode(u8 arg0);
+#endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#ifdef __MWERKS__
 extern void avline_queue_strip(s32 arg0, void *arg1);
+#else
+extern void avline_queue_strip(u16 arg0, void *arg1);
+#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -724,7 +740,11 @@ extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
+#ifdef __MWERKS__
 extern void fn_80072B7C(u32);
+#else
+extern void fn_80072B7C(u8);
+#endif
 
 
 void fn_1_103FCC(void *arg0) {
@@ -966,9 +986,17 @@ extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
+#ifdef __MWERKS__
 extern void avline_set_zmode(s32 arg0);
+#else
+extern void avline_set_zmode(u8 arg0);
+#endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#ifdef __MWERKS__
 extern void avline_queue_strip(s32 arg0, void *arg1);
+#else
+extern void avline_queue_strip(u16 arg0, void *arg1);
+#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1102,9 +1130,17 @@ extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
+#ifdef __MWERKS__
 extern void avline_set_zmode(s32 arg0);
+#else
+extern void avline_set_zmode(u8 arg0);
+#endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#ifdef __MWERKS__
 extern void avline_queue_strip(s32 arg0, void *arg1);
+#else
+extern void avline_queue_strip(u16 arg0, void *arg1);
+#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1397,9 +1433,17 @@ extern void *ord_tbl_get_entry(s32 arg0);
 extern void fn_1_103FCC(void *);
 extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
+#ifdef __MWERKS__
 extern void avline_set_zmode(s32 arg0);
+#else
+extern void avline_set_zmode(u8 arg0);
+#endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#ifdef __MWERKS__
 extern void avline_queue_strip(s32 arg0, void *arg1);
+#else
+extern void avline_queue_strip(u16 arg0, void *arg1);
+#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);

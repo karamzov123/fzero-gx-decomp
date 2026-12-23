@@ -280,9 +280,15 @@ u32 fn_1_F2F58(void) {
 
 extern u32 enemy_ctrl_get_unk_3d230(void);
 extern u32 lbl_801A63C0;
+#ifdef __MWERKS__
 extern u8 fn_1_3F23C(u8);
 extern u8 fn_1_3F250(u8);
 extern u8 fn_1_3F264(u8);
+#else
+extern u8 fn_1_3F23C(u32);
+extern u8 fn_1_3F250(u32);
+extern u8 fn_1_3F264(u32);
+#endif
 extern u8 fn_1_86810(s32);
 extern void fn_1_3EF14(RaceState *);
 void fn_1_F2F84(void) {

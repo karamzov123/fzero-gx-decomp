@@ -60,7 +60,11 @@ extern void fn_1_46DC4(char *path);
 extern AvModelArchive *lbl_1_bss_384B4;
 extern struct AvTextureList *lbl_1_bss_384B8;
 extern void fn_1_17920(s32 index, f32 t, void *arg1);
+#ifdef __MWERKS__
 extern void fn_1_D76F0(const f32 *pos, s32 index);
+#else
+extern void fn_1_D76F0(const f32 *pos, s16 index);
+#endif
 extern void fn_1_D7758(void *pos, f32 scale);
 extern void fn_80007AB4(GXColor color);
 extern void fn_1_9D0EC(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
@@ -181,13 +185,21 @@ extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
 extern void *fn_1_79E54(CourseModelSet *arg0, u32 *outId, f32 *outF, s32 advance, f32 scale);
 extern void *fn_1_7A240(CourseModelSet *arg0, u32 *outId, f32 *outF, CourseModelSet *arg3, f32 scale);
+#ifdef __MWERKS__
 extern void lbl_8006D1BC(s16, f32 *, f32 *);
+#else
+extern void lbl_8006D1BC(s32, f32 *, f32 *);
+#endif
 extern void lbl_8006D9E8(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void fn_1_566EC(int enable, u8 alpha);
 extern void fn_1_9CCE8(s32 arg0);
 extern void fn_1_9CD6C(void *arg0, f32 arg1);
+#ifdef __MWERKS__
 extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s32);
+#else
+extern void fn_1_D7724(Sig_fn_1_D7724_Vec3Bits *, s16);
+#endif
 extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
 extern uintptr_t fn_1_5638C(uintptr_t callback);
 extern void fn_1_5631C(const u32 *);

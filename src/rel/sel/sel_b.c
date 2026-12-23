@@ -713,18 +713,30 @@ extern void fn_10_21DA8(void);
 extern void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0);
 extern void fn_1_136174(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s16 id, s16 slot, s32 unknown);
 extern void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2);
+#ifdef __MWERKS__
 extern void fn_1_1368A0(s16 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+#else
+extern void fn_1_1368A0(s32 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+#endif
 extern int fn_1_4CAC(void);
 extern f32 fn_1_4C24(void);
 extern void fn_1_4CDE4(f32 *x, f32 *y);
 extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern void fn_10_FBEC(RaceSelect *slots, f32 x, f32 y, f32 sx, f32 sy);
 extern void fn_1_133968(void);
+#ifdef __MWERKS__
 extern s16 fn_10_0(s16 *col, s16 *row, int id, int mode);
+#else
+extern s16 fn_10_0(s16 *col, s16 *row, s16 id, int mode);
+#endif
 extern void fn_10_10E34(void);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_13A848(s16 x, s16 y, s32 arg2, s16 arg3, s32 arg4, f32 arg5, f32 arg6);
+#ifdef __MWERKS__
 extern void fn_1_13A9B8(s32, s16, s32, s16, s16, u32, s32, f32, f32);
+#else
+extern void fn_1_13A9B8(s16, s16, s32, s16, s16, u32, s32, f32, f32);
+#endif
 extern void fn_10_19308(void);
 extern void fn_10_107D4(void);
 extern u8 fn_1_141F94(u8 arg0);
@@ -809,13 +821,21 @@ extern u8 fn_1_F8CF0(u32);
 extern s32 fn_1_EC900(void);
 extern s32 fn_1_EB85C(void);
 extern void fn_1_EB8F4(void);
+#ifdef __MWERKS__
 extern int fn_1_142004(u32);
+#else
+extern int fn_1_142004(u8);
+#endif
 extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
+#ifdef __MWERKS__
 extern void fn_80073A58(s32, void *, s32);
+#else
+extern void fn_80073A58(s32, void *, s8);
+#endif
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;

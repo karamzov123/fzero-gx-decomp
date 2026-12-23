@@ -99,7 +99,11 @@ extern void fn_1_49514(const GXColor *value);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_13A9B8(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
+#ifdef __MWERKS__
 extern void fn_1_14E9E4(int arg0, void *arg1);
+#else
+extern void fn_1_14E9E4(s16 arg0, void *arg1);
+#endif
 extern const f32 lbl_1_rodata_8A30;
 
 extern void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector);
@@ -1301,7 +1305,11 @@ typedef struct fn_1_568F8_Data {
     s16 light_param;             // 0x3b8
 } fn_1_568F8_Data;
 
+#ifdef __MWERKS__
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
+#else
+extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s16, u8, f32);
+#endif
 
 
 struct fn_1_131C08_Arg0 {
@@ -5363,7 +5371,11 @@ typedef struct {
 } RecordTime;
 
 
+#ifdef __MWERKS__
 extern void fn_1_128E8C(u8, RecordTime *);
+#else
+extern void fn_1_128E8C(u32, RecordTime *);
+#endif
 extern void fn_1_52250(const FontDrawPacket *, FontVertex *);
 /* retail evaluates the scales before the language argument, so they precede it (same registers);
  * sel_static_disp.c's definitions list them later. Both callees still match with this order. */

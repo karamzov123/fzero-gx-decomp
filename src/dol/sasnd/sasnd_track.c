@@ -7,7 +7,11 @@ SndTrack lbl_80192D68[16];
 
 extern f64 log10(f64 x);
 extern f64 pow(f64, f64);
+#ifdef __MWERKS__
 extern void fn_8005FBDC(u8 value);
+#else
+extern void fn_8005FBDC(u32 value);
+#endif
 void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index);
 void fn_80062360(u32 slot, u32 sel);
 /* MSL __float_nan / __float_huge */
@@ -72,8 +76,13 @@ extern void AXSetVoiceAdpcm(void *, SndAdpcm *);
 extern void AXSetVoiceSrcType(void *, s32);
 extern void AXSetVoiceState(void *, u16);
 extern void MIXSetInput(void *, s32);
+#ifdef __MWERKS__
 extern void MIXSetPan(void *, s16);
 extern void MIXSetSPan(void *, s16);
+#else
+extern void MIXSetPan(void *, s32);
+extern void MIXSetSPan(void *, u32);
+#endif
 extern void MIXSetAuxA(void *, s32);
 extern void MIXSetAuxB(void *, s32);
 

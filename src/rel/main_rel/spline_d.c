@@ -783,7 +783,7 @@ char *fn_1_F8E30(s16 index, s16 category, char *buffer) {
     }
     return buffer;
 }
-extern s32 fn_1_F21B8(s16);
+extern s32 fn_1_F21B8(s32);
 
 static inline s16 fn_1_F9028_find_element_by_unk2(s16 unk_2, s16 nth) {
     fn_1_F9028_Element elem;
@@ -873,7 +873,7 @@ s32 fn_1_F9244(s16 arg0) {
 
     return ret;
 }
-extern void ghost_set_record_flag2(s16 value);
+extern void ghost_set_record_flag2(s32 value);
 
 void fn_1_F946C(s16 arg0) {
     fn_1_F9028_Element elem;
@@ -928,7 +928,7 @@ s32 fn_1_F965C(s16 arg0) {
     return ret;
 }
 extern void fn_1_F9E10(u8 index);
-extern void ghost_set_record_flag1(s16 value);
+extern void ghost_set_record_flag1(s32 value);
 
 void fn_1_F9888(s16 arg0) {
     fn_1_F9028_Element elem;

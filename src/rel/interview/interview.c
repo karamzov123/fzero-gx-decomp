@@ -181,10 +181,18 @@ extern void fn_80007AB4(GXColor color);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void save_perspective(void);
 extern void fn_1_55FC4(f32);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 extern void fn_1_55FF0(f32);
 extern void restore_perspective(void);
+#ifdef __MWERKS__
 extern s32 fn_1_9818C(s16 value);
+#else
+extern s32 fn_1_9818C(u32 value);
+#endif
 extern void StageCalc(void);
 extern void BackGroundCalc(void);
 extern void FogMain(void);
@@ -224,7 +232,11 @@ extern void camera_save_parameters(f32, f32);
 extern void fn_1_520A0(void);
 extern void fn_1_52070(u32);
 extern void fn_1_520CC(void);
+#ifdef __MWERKS__
 extern void fn_1_141360(u32, s32, s32, s32, f32, f32);
+#else
+extern void fn_1_141360(u8, s32, s32, s32, f32, f32);
+#endif
 
 
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
@@ -93416,7 +93428,11 @@ extern void fn_1_154F98(s32);
 extern void fn_1_154FD8(void);
 extern void fn_1_154ED0(void *);
 extern void sound_stream_fade(s32, s32);
+#ifdef __MWERKS__
 extern void sound_bgm_play(void *, u32);
+#else
+extern void sound_bgm_play(void *, u8);
+#endif
 extern void fn_1_A2E24(u32, u32, s32);
 extern void fn_1_15B654(void);
 extern void ADXT_SetOutVol(void *, s32);
@@ -93903,7 +93919,11 @@ extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80051E64(void *adxt, void *work, u32 size);
+#ifdef __MWERKS__
 extern void sound_bgm_play(void *, u32);
+#else
+extern void sound_bgm_play(void *, u8);
+#endif
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
 extern void fn_1_C2454(void);
@@ -94665,8 +94685,13 @@ typedef struct fn_17_49DC_Projector {
 extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
+#ifdef __MWERKS__
 extern void fn_1_81164(fn_17_49DC_Model *, s32, s16);
 extern void *fn_1_7F254(MachineRecord *, s32);
+#else
+extern void fn_1_81164(fn_17_49DC_Model *, s16, s16);
+extern void *fn_1_7F254(MachineRecord *, s16);
+#endif
 extern void fn_1_FD844(MachineRecord *, fn_17_49DC_Projector *);
 
 static inline s32 fn_17_49DC_lod(u8 flags) {

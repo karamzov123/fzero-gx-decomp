@@ -674,11 +674,19 @@ extern u8 fn_1_128DD8(u8);
 extern void fn_1_3EF8C(u8);
 extern void fn_1_3FCB0(s32);
 extern void fn_1_3FCD4(u32);
+#ifdef __MWERKS__
 extern void fn_1_3ED8C(void *, u32, u32, u32, u32, u32, u32);
+#else
+extern void fn_1_3ED8C(void *, u8, u32, u32, u32, u32, u32);
+#endif
 extern void fn_1_52E0(u8);
 extern void fn_1_5328(u8);
 extern MachineRecord *fn_1_36AD0(void);
+#ifdef __MWERKS__
 extern void fn_1_3EC88(u32, TitleSlotInfo *);
+#else
+extern void fn_1_3EC88(u8, TitleSlotInfo *);
+#endif
 extern void fn_1_3F4B8(s32, s32, s32, s32, s32, u8);
 extern void fn_1_3F800(u32);
 extern void fn_1_3F810(u8, u32);
@@ -711,7 +719,11 @@ extern int bg_lig_const_zero_c(void);
 extern s32 fn_1_12F228(void);
 extern u32 fn_1_EB4BC(void);
 extern u8 fn_1_B7C00(void);
+#ifdef __MWERKS__
 extern void fn_1_12EF80(u32, void *, void *);
+#else
+extern void fn_1_12EF80(s16, void *, void *);
+#endif
 extern void fn_1_7B218(s32);
 extern void fn_1_7B2E8(u32);
 extern void fn_1_A51C8(s16);
@@ -737,10 +749,19 @@ extern void fn_1_FE004(void);
 extern void fn_10_2324C(void);
 extern s32 lbl_1_bss_7180C;
 extern int fn_1_B7E98(int);
+#ifdef __MWERKS__
 extern void fn_1_13F848(u8);
 extern void fn_1_13F974(u8);
+#else
+extern void fn_1_13F848(u32);
+extern void fn_1_13F974(u32);
+#endif
 extern SelResult *fn_1_13F8B0(u8);
+#ifdef __MWERKS__
 extern fn_10_3DE0_SelObject *fn_1_13F9DC(u8);
+#else
+extern fn_10_3DE0_SelObject *fn_1_13F9DC(u32);
+#endif
 extern void *fn_1_7F254(MachineRecord *, s16);
 extern int fn_1_FD324(void *);
 extern void fn_1_FDC00(void *, void *, f32);
@@ -873,15 +894,27 @@ extern const char *lbl_1_data_407BC[];
 extern s16 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 extern s16 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 #else
+#ifdef __MWERKS__
 extern s32 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
+#else
+extern s32 fn_1_152FAC(s16, s32, s16, s16, fn_10_B2C8_Cell *, s16, s16);
+#endif
 extern s32 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 #endif
 extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
 extern void fn_1_A50C8(s32);
+#ifdef __MWERKS__
 extern void * fn_1_12D254(s16, u32);
+#else
+extern void * fn_1_12D254(s32, u32);
+#endif
 extern void fn_80006E10(const char *);
 extern char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize);
+#ifdef __MWERKS__
 extern void fn_1_36A94(u8, MachineRecord *);
+#else
+extern void fn_1_36A94(u32, MachineRecord *);
+#endif
 u32 lbl_10_bss_55604;
 s16 lbl_10_bss_55608;
 extern void fn_1_130EE8(void *, void *);

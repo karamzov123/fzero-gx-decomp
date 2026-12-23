@@ -148,7 +148,11 @@ extern f32 lbl_8006D188(s32);
 extern void fn_1_12F28C(TaskManager *, u8 *, s32, const char *);
 extern void fn_1_12F30C(TaskManager *, u8 *);
 extern void fn_1_12F10C(MachineRecord *value);
+#ifdef __MWERKS__
 extern char *fn_1_12D254(s16, u32);
+#else
+extern char *fn_1_12D254(s32, u32);
+#endif
 extern void timer_set_flag_da6(void);
 extern void timer_clear_flag_da4(void);
 extern void fn_1_41A8(void);
@@ -156,13 +160,25 @@ extern void fn_1_407C(void);
 extern u32 fn_1_4404(void);
 extern void fn_1_4CC0(void);
 extern void fn_1_4E060(void);
+#ifdef __MWERKS__
 extern s8 fn_1_5370(s32, s32);
+#else
+extern s8 fn_1_5370(s8, s32);
+#endif
 extern void fn_1_627C(u32);
+#ifdef __MWERKS__
 extern void fn_1_3EF8C(s32);
+#else
+extern void fn_1_3EF8C(u8);
+#endif
 extern void fn_1_3EFF0(void *, s32);
 extern s32 fn_1_3F038(void);
 extern s16 fn_1_3F0C8(void);
+#ifdef __MWERKS__
 extern StoryClock *fn_1_3F0D8(u8, u8 *, f32 *);
+#else
+extern StoryClock *fn_1_3F0D8(u32, u8 *, f32 *);
+#endif
 extern void fn_1_3FDA8(TaskManager *, TaskManager *);
 extern u8 *fn_1_40B14(void);
 extern void game_b_load_stage_by_index(s32);
@@ -179,7 +195,11 @@ extern void fn_1_47E54(u32);
 extern s32 som_is_thread_running(void);
 extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
+#ifdef __MWERKS__
 extern u32 light_calc_buf_size(s32, s32, s32);
+#else
+extern u32 light_calc_buf_size(u16, s32, s32);
+#endif
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
 extern void fn_1_9A770(void);
