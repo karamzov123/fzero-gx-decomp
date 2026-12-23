@@ -49,6 +49,10 @@ extern s32 fn_80008E30(u32);
 #define IV_CUP(n) VERSION_SELECT(lbl_4_data_628E8[lbl_17_bss_54][(n) + 1], lbl_4_data_628E8[lbl_17_bss_54][(n) + 1], lbl_4_data_628E8[n])
 #define IV_CLASS(n) VERSION_SELECT(lbl_4_data_629B8[lbl_17_bss_54][n], lbl_4_data_629B8[lbl_17_bss_54][n], lbl_4_data_629B8[n])
 #define IV_UNPACK(x) VERSION_SELECT((x), fn_80008E30(x), (x))
+/* One time of the interview timeline (60 Hz frame numbers) in the display's frames. */
+static inline s32 iv_time(const s32 *time) {
+    return IV_UNPACK(*time);
+}
 extern void fn_1_935E4(void *, void *, const char *, f32);
 extern u32 lbl_17_data_64378;
 extern void _prolog(void);
@@ -93033,7 +93037,7 @@ void fn_17_6C8(void) {
         if (state < 4) {
             params = lbl_17_data_63BD0.cam;
             lbl_17_bss_5C = 4;
-            lbl_17_bss_1C = IV_UNPACK(lbl_17_data_63058.unk_10);
+            lbl_17_bss_1C = iv_time(&lbl_17_data_63058.unk_10);
             sub = &lbl_17_bss_60.unk_18;
             sub->unk_40 = 2;
             lbl_17_bss_D4 = -95;
@@ -93043,7 +93047,7 @@ void fn_17_6C8(void) {
         } else {
             params = lbl_17_data_63D20.cam;
             lbl_17_bss_5C = 12;
-            lbl_17_bss_20 = IV_UNPACK(lbl_17_data_63058.unk_30);
+            lbl_17_bss_20 = iv_time(&lbl_17_data_63058.unk_30);
             sub = &lbl_17_bss_60.unk_18;
             sub->unk_20 = params.unk_20;
             sub->unk_40 = 1;
@@ -93503,18 +93507,18 @@ void fn_17_1798(void) {
     } else {
         lbl_17_bss_128 = 0;
     }
-    if (lbl_17_bss_1C == IV_UNPACK(lbl_17_data_63058.unk_10)) {
+    if (lbl_17_bss_1C == iv_time(&lbl_17_data_63058.unk_10)) {
         lbl_17_bss_5C = 4;
     }
 #if VERSION != VERSION_JPN
-    if (lbl_17_bss_20 == IV_UNPACK(lbl_17_data_63058.unk_30)) {
+    if (lbl_17_bss_20 == iv_time(&lbl_17_data_63058.unk_30)) {
         lbl_17_bss_5C = 12;
     }
 #endif
-    if (lbl_17_bss_1C == IV_UNPACK(lbl_17_data_63058.unk_4)) {
+    if (lbl_17_bss_1C == iv_time(&lbl_17_data_63058.unk_4)) {
         lbl_17_bss_5C = 1;
     }
-    if (lbl_17_bss_1C == IV_UNPACK(lbl_17_data_63058.unk_8)) {
+    if (lbl_17_bss_1C == iv_time(&lbl_17_data_63058.unk_8)) {
         lbl_17_bss_5C = 2;
     }
     if (lbl_17_bss_5C >= 2 && lbl_17_bss_5C <= 6) {
@@ -93524,7 +93528,7 @@ void fn_17_1798(void) {
         }
         ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
     }
-    if (lbl_17_bss_1C == IV_UNPACK(lbl_17_data_63058.unk_C)) {
+    if (lbl_17_bss_1C == iv_time(&lbl_17_data_63058.unk_C)) {
         if (lbl_17_bss_F8 < 2) {
             switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
             case 3:
@@ -93591,7 +93595,7 @@ void fn_17_1798(void) {
         lbl_1_bss_6EAB4 |= 0x2C;
         sound_stream_fade(12, 100);
     }
-    if (lbl_17_bss_20 == IV_UNPACK(lbl_17_data_63058.unk_24)) {
+    if (lbl_17_bss_20 == iv_time(&lbl_17_data_63058.unk_24)) {
         lbl_17_bss_5C = 9;
         fn_1_154F1C();
         sound_bgm_play(lbl_1_bss_6EAD0->bgm, 19);
@@ -93601,7 +93605,7 @@ void fn_17_1798(void) {
         fn_17_74C0(&lbl_17_bss_60);
         fn_1_15B654();
     }
-    limit = IV_UNPACK(lbl_17_data_63058.unk_30);
+    limit = iv_time(&lbl_17_data_63058.unk_30);
     if (lbl_17_bss_20 == limit + 40 && lbl_17_bss_F8 != 3) {
         lbl_17_bss_D6 = -999;
         lbl_1_bss_6EAB4 &= ~0x20;
@@ -93609,18 +93613,18 @@ void fn_17_1798(void) {
         fn_1_A2E24(VERSION_SELECT(3, 1, 3), 0xA0100000, 127);
         sound_se_play(0xA91A0600);
     }
-    limit = IV_UNPACK(lbl_17_data_63058.unk_38);
+    limit = iv_time(&lbl_17_data_63058.unk_38);
     if (lbl_17_bss_20 == limit + 40 &&
         (lbl_17_bss_F9 != 0 || lbl_17_bss_FA != 0)) {
         sound_se_play(0xA91A0700);
     }
-    if (lbl_17_bss_20 == IV_UNPACK(lbl_17_data_63058.unk_34)) {
+    if (lbl_17_bss_20 == iv_time(&lbl_17_data_63058.unk_34)) {
         if (lbl_17_bss_F8 == 3) {
             fn_17_9F8();
         }
         lbl_17_bss_5C = 13;
     }
-    if (lbl_17_bss_20 == IV_UNPACK(lbl_17_data_63058.unk_40)) {
+    if (lbl_17_bss_20 == iv_time(&lbl_17_data_63058.unk_40)) {
         fn_17_9F8();
         lbl_17_bss_5C = 16;
     }
@@ -96201,19 +96205,8 @@ static inline f32 fn_17_802C_Clamp(f32 v, f32 lo, f32 hi) {
 #define IV_CLAMP(v, lo, hi) (((v) < (lo)) ? (lo) : (((v) > (hi)) ? (hi) : (v)))
 
 /* Fraction of a fade that is still to run: `frames` is the length of the fade, `start` the time it begins at, and the
- * result is (start + frames - now) / frames. Six fades of fn_17_802C use it (1.0f - ratio fades in, ratio fades out).
- * WARNING: compiler-diff device, not original code: the inline exists only at GFZP01. As an inline function the int-to-float conversion of every use shares one stack
- * slot, which is what GFZP01's frame has (written as bare casts its frame is 0x10 bytes larger); GFZE01 and GFZJ01 give
- * every conversion its own slot, so there it stays a macro (the inline there differs by 106 rows). The helper is not
- * confirmed by any other function: no second caller, and nothing shows the original differed between regions here.
- * Measured: fn_17_802C equal to the previous body at all three regions. */
-#if VERSION == VERSION_PAL
-static inline f32 iv_ratio(s32 start, s32 frames) {
-    return (f32)(start + frames - lbl_17_bss_20) / frames;
-}
-#else
+ * result is (start + frames - now) / frames. Six fades of fn_17_802C use it (1.0f - ratio fades in, ratio fades out). */
 #define iv_ratio(start, frames) ((f32)((start) + (frames) - lbl_17_bss_20) / (frames))
-#endif
 
 void fn_17_802C(void) {
     f32 v6;
@@ -96230,43 +96223,43 @@ void fn_17_802C(void) {
         fn_17_8F84();
         fn_17_86C4(320.0f, 373.0f, 640.0f, 67.0f);
     }
-    if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_28)) {
-        v6 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_28), 120)), 0.0f, 1.0f);
-        if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_30) && lbl_17_bss_F8 != 3) {
-            v6 = IV_CLAMP(iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_30), 30), 0.0f, 1.0f);
+    if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_28)) {
+        v6 = IV_CLAMP(1.0f - (iv_ratio(iv_time(&lbl_17_data_63058.unk_28), 120)), 0.0f, 1.0f);
+        if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_30) && lbl_17_bss_F8 != 3) {
+            v6 = IV_CLAMP(iv_ratio(iv_time(&lbl_17_data_63058.unk_30), 30), 0.0f, 1.0f);
         }
         fn_17_87C0(v6);
 #if VERSION == VERSION_JPN
         lbl_17_bss_5C = IV_STATE_RESULT;
 #endif
     }
-    if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_30) && lbl_17_bss_F8 != 3) {
-        v17 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_30), 30)), 0.0f, 1.0f);
-        if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_38) && (lbl_17_bss_F9 != 0 || lbl_17_bss_FA != 0)) {
-            v17 = IV_CLAMP(iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_38), 30), 0.0f, 1.0f);
+    if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_30) && lbl_17_bss_F8 != 3) {
+        v17 = IV_CLAMP(1.0f - (iv_ratio(iv_time(&lbl_17_data_63058.unk_30), 30)), 0.0f, 1.0f);
+        if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_38) && (lbl_17_bss_F9 != 0 || lbl_17_bss_FA != 0)) {
+            v17 = IV_CLAMP(iv_ratio(iv_time(&lbl_17_data_63058.unk_38), 30), 0.0f, 1.0f);
         }
         fn_17_849C(v17);
     } else {
         lbl_17_bss_354[0] = 0.0f;
     }
-    if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_38) && lbl_17_bss_F9 != 0) {
+    if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_38) && lbl_17_bss_F9 != 0) {
         ticket = interview_ticket_shown();
-        if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_3C)) {
+        if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_3C)) {
             lbl_17_bss_FB = 0;
         } else {
-            lbl_17_bss_110 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_38), 30)), 0.0f, 1.0f);
+            lbl_17_bss_110 = IV_CLAMP(1.0f - (iv_ratio(iv_time(&lbl_17_data_63058.unk_38), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
             lbl_17_bss_110 = IV_CLAMP(lbl_17_bss_110 - 0.04f, 0.0f, 1.0f);
         }
         fn_17_8870(lbl_17_bss_110);
     }
-    if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_38) && lbl_17_bss_FA != 0 && lbl_17_bss_F9 == 0) {
+    if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_38) && lbl_17_bss_FA != 0 && lbl_17_bss_F9 == 0) {
         ticket = interview_ticket_shown();
-        if (lbl_17_bss_20 >= IV_UNPACK(lbl_17_data_63058.unk_3C)) {
+        if (lbl_17_bss_20 >= iv_time(&lbl_17_data_63058.unk_3C)) {
             lbl_17_bss_FB = 0;
         } else {
-            lbl_17_bss_114 = IV_CLAMP(1.0f - (iv_ratio(IV_UNPACK(lbl_17_data_63058.unk_38), 30)), 0.0f, 1.0f);
+            lbl_17_bss_114 = IV_CLAMP(1.0f - (iv_ratio(iv_time(&lbl_17_data_63058.unk_38), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
             lbl_17_bss_114 = IV_CLAMP(lbl_17_bss_114 - 0.04f, 0.0f, 1.0f);
@@ -96279,9 +96272,7 @@ static const GXColor k_iv_849c_color = {0xFF, 0xC8, 0x00, 0xFF};
 
 /* grows the logo to k times its size once the questions are over, then shrinks its height back past the peak */
 static inline void fn_17_849C_zoom(FontDrawPacket *params, f32 k) {
-    s32 limit = IV_UNPACK(lbl_17_data_63058.unk_30);
-
-    if (lbl_17_bss_20 > limit + 20) {
+    if (lbl_17_bss_20 > iv_time(&lbl_17_data_63058.unk_30) + 20) {
         params->scale_x = k * lbl_17_bss_354[0];
         params->scale_y = params->scale_x;
         if (params->scale_y > k) {
@@ -96555,7 +96546,7 @@ void fn_17_8E68(s16 arg0, s16 arg1) {
     OSTicksToCalendarTime(OSGetTime(), &time);
     fn_1_49410();
     fn_1_494DC(6);
-    fn_1_495B0(0x80000000); /* fzgx-allow: A1 non-address bit pattern */
+    fn_1_495B0(0x80000000); /* non-address bit pattern */
     fn_1_4954C(2.0f);
     fn_1_4955C(0.7f, 0.7f);
     fn_1_495FC();

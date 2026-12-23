@@ -1082,7 +1082,7 @@ void title_name_entry_disp_task(void) {
 
 /* fzgx:begin title_name_entry_init */
 /* Creates the letter object for one character of the name. */
-static void name_entry_add_letter(u8 index, const u8 *ch, NameEntryRGBA color) {
+static void name_entry_add_letter(u8 index, u8 *ch, NameEntryRGBA *color) {
     struct NameEntryLetter *e;
 
     e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -1094,7 +1094,7 @@ static void name_entry_add_letter(u8 index, const u8 *ch, NameEntryRGBA color) {
     e->unk_6 = e->unk_A;
     e->name[0] = ch[0];
     e->name[1] = ch[1];
-    e->color = color;
+    e->color = *color;
     e->unk_C = index;
     fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)title_name_entry_fixed_letter_task, e, 0xB);
 }
@@ -1115,7 +1115,7 @@ static void name_entry_set_default_name(void) {
             fn_1_435C(lbl_8_bss_550->unk_8);
             i = 0;
             while (lbl_8_bss_550->name[i * 2] != 0) {
-                name_entry_add_letter(i, &lbl_8_bss_550->name[i * 2], color);
+                name_entry_add_letter(i, &lbl_8_bss_550->name[i * 2], &color);
                 i++;
             }
         }
@@ -1247,7 +1247,7 @@ s32 title_name_entry_update(void) {
             fn_1_435C(lbl_8_bss_550->unk_8);
             i = 0;
             while (lbl_8_bss_550->name[i * 2] != 0) {
-                name_entry_add_letter(i, &lbl_8_bss_550->name[i * 2], color);
+                name_entry_add_letter(i, &lbl_8_bss_550->name[i * 2], &color);
                 i++;
             }
         }

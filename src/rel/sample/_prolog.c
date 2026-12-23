@@ -19,13 +19,10 @@ extern u32 fn_80006354(struct PrologFile *,void *,u32,u32);
 extern u32 sample_lz_decode(void *,void *);
 extern struct PrologModule *OSAllocFromArenaLo(u32,u32);
 extern u32 OSLinkFixed(struct PrologModule *,void *);
-static inline u32 next_key(u64 state) {
-    return (u64)state * VERSION_SELECT(0x180A9B36BB94ULL, 0x180A9B36BB94ULL, 0x0CE0B5FB6483ULL) + VERSION_SELECT(0xCD8F3, 0xCD8F3, 0x4F107);
-}
 u32 _prolog(void) {
     const char *magic;
     s32 v0;
-    s32 v1;
+    u32 v1;
     struct PrologFile file;
     struct { u8 a[121]; } loc_47;
     u32 t0;
@@ -77,7 +74,7 @@ u32 _prolog(void) {
     fn_80006354(&file,data,size,0);
     DVDClose(&file);
     for(i=0;i<size/4;i++) {
-        v1 = next_key((u32)v1);
+        v1 = v1 * VERSION_SELECT(0x180A9B36BB94LL, 0x180A9B36BB94LL, 0x0CE0B5FB6483LL) + VERSION_SELECT(0xCD8F3, 0xCD8F3, 0x4F107);
         data[i] ^= v1;
     }
 {
