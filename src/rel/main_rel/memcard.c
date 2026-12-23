@@ -543,7 +543,7 @@ extern void fn_1_4CE48(f32, const char *);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D274(GXColor color, f32 value);
-extern void fn_1_4D2AC(void *, f32, f32);
+extern void fn_1_4D2AC(GXColor color, f32 arg1, f32 arg2);
 extern void fn_1_4D494(void);
 extern void fn_1_4D4C8(GXColor color, f32 z, f32 ofs);
 #ifdef __MWERKS__
@@ -12607,20 +12607,6 @@ static inline const char *fn_1_C24A4_string(u32 off) {
 #define STR(off) fn_1_C24A4_string(VERSION_SELECT(off, (off) + 0x78, MC_ROW_JPN((off) / 0x18) * 0x18))
 
 s32 fn_1_C24A4(void) {
-    static const GXColor color_608 = {0xFF, 0xFF, 0xFF, 0xFF};
-    static const GXColor color_60C = {0x00, 0x00, 0xFF, 0x00};
-    static const GXColor color_610 = {0x00, 0xFF, 0xFF, 0x00};
-    static const GXColor color_614 = {0x00, 0x00, 0xFF, 0x00};
-    static const GXColor color_618 = {0x00, 0xFF, 0xFF, 0x00};
-    static const GXColor color_61C = {0x00, 0x00, 0xFF, 0x00};
-    static const GXColor color_620 = {0x00, 0xFF, 0xFF, 0x00};
-    static const GXColor color_624 = {0x00, 0x00, 0xFF, 0x00};
-    static const GXColor color_628 = {0x00, 0xFF, 0xFF, 0x00};
-    static const GXColor color_62C = {0x00, 0x00, 0x00, 0xFF};
-    static const GXColor color_630 = {0x00, 0x00, 0x00, 0xFF};
-    static const GXColor color_634 = {0x00, 0x00, 0x00, 0xFF};
-    static const GXColor color_638 = {0x00, 0x00, 0x00, 0xFF};
-    static const GXColor color_63C = {0xFF, 0xFF, 0x00, 0xFF};
     f32 v2;
     SaveRaceSelect *v3;
     u8 *v4;
@@ -12656,9 +12642,7 @@ s32 fn_1_C24A4(void) {
         fn_1_496FC(320.0f, 240.0f);
         fn_1_4AE0C(STR(0x978));
         {
-        GXColor loc_2C;
-        loc_2C = color_608;
-        fn_1_4D2AC(&loc_2C, 0.0201f, 40.0f);
+        fn_1_4D2AC((GXColor){0xFF, 0xFF, 0xFF, 0xFF}, 0.0201f, 40.0f);
         }
         fn_1_4AEC0(0);
         fn_1_4AEB4(0.0f);
@@ -12742,20 +12726,13 @@ s32 fn_1_C24A4(void) {
 
     packet = lbl_1_rodata_26F8;
     {
-    GXColor color1;
-    GXColor color2;
     packet.image = 10;
     packet.x = 565.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.7f;
     packet.scale_y = 0.5f;
-    color1 = color_60C;
-    color1.r = (127.0f * v2);
-    color1.g = (127.0f * v2);
-    color2 = color_610;
-    color2.r = (127.0f * v2);
-    packet.color = color1;
-    packet.color_add = color2;
+    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)fn_1_52270;
     packet.z = 0.05f;
     fn_1_4F734(&packet);
@@ -12765,20 +12742,13 @@ s32 fn_1_C24A4(void) {
 
     packet = lbl_1_rodata_26F8;
     {
-    GXColor color3;
-    GXColor color4;
     packet.image = 9;
     packet.x = 555.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    color3 = color_614;
-    color3.r = (127.0f * v2);
-    color3.g = (127.0f * v2);
-    color4 = color_618;
-    color4.r = (127.0f * v2);
-    packet.color = color3;
-    packet.color_add = color4;
+    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)fn_1_52270;
     packet.alpha = 0.8f;
     packet.z = 0.05f;
@@ -12789,20 +12759,13 @@ s32 fn_1_C24A4(void) {
 
     packet = lbl_1_rodata_26F8;
     {
-    GXColor color5;
-    GXColor color6;
     packet.image = 9;
     packet.x = 545.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    color5 = color_61C;
-    color5.r = (127.0f * v2);
-    color5.g = (127.0f * v2);
-    color6 = color_620;
-    color6.r = (127.0f * v2);
-    packet.color = color5;
-    packet.color_add = color6;
+    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)fn_1_52270;
     packet.alpha = 0.5f;
     packet.z = 0.05f;
@@ -12813,20 +12776,13 @@ s32 fn_1_C24A4(void) {
 
     packet = lbl_1_rodata_26F8;
     {
-    GXColor color7;
-    GXColor color8;
     packet.image = 9;
     packet.x = 535.0f;
     packet.y = (y + 20);
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    color7 = color_624;
-    color7.r = (127.0f * v2);
-    color7.g = (127.0f * v2);
-    color8 = color_628;
-    color8.r = (127.0f * v2);
-    packet.color = color7;
-    packet.color_add = color8;
+    packet.color = (GXColor){127.0f * v2, 127.0f * v2, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * v2, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)fn_1_52270;
     packet.alpha = 0.2f;
     packet.z = 0.05f;
@@ -12859,7 +12815,7 @@ s32 fn_1_C24A4(void) {
     packet.x = 570.0f;
     packet.y = (y + 18);
     packet.flags = 10;
-    packet.color = color_62C;
+    packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.alpha = 0.5f;
     fn_1_50164(&packet, 120.0f, 50.0f, 2.0f, 2.0f);
 
@@ -12868,7 +12824,7 @@ s32 fn_1_C24A4(void) {
     packet.x = 510.0f;
     packet.y = (y + 18);
     packet.flags = 11;
-    packet.color = color_630;
+    packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.scale_x *= 24.0f / fn_1_48690(5);
     packet.scale_y *= 50.0f / fn_1_486C4(packet.image);
     packet.alpha = 0.5f;
@@ -12880,7 +12836,7 @@ s32 fn_1_C24A4(void) {
     packet.y = (y + 18);
     packet.flags = 9;
     packet.rotation_z = (s16)-32768;
-    packet.color = color_634;
+    packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.scale_x *= 24.0f / fn_1_48690(5);
     packet.scale_y *= 50.0f / fn_1_486C4(packet.image);
     packet.alpha = 0.5f;
@@ -12894,7 +12850,7 @@ s32 fn_1_C24A4(void) {
     packet.x = 320.0f;
     packet.y = (y + 18);
     packet.flags = 10;
-    packet.color = color_638;
+    packet.color = (GXColor){0x00, 0x00, 0x00, 0xFF};
     packet.alpha = 0.3f;
     fn_1_50164(&packet, 1000.0f, 50.0f, 2.0f, 2.0f);
     fn_1_49410();
@@ -12909,9 +12865,7 @@ s32 fn_1_C24A4(void) {
     fn_1_4955C(v2, v2);
     fn_1_4954C(0.11f);
     {
-    GXColor color9;
-    color9 = color_63C;
-    fn_1_49514((u32 *)&color9);
+    fn_1_49514((u32 *)&(GXColor){0xFF, 0xFF, 0x00, 0xFF});
     }
     width = fn_1_4B068(STR(0x8E8));
     width += 30.0f;

@@ -1,3 +1,5 @@
+#include "game/game_progress.h"
+#include "dolphin/gx/GXStruct.h"
 #include "game/rob.h"
 #include "game/sel_car.h"
 #include "game/machine_record.h"
@@ -299,16 +301,6 @@ typedef struct Sig_parse_format_MkVaListState {
 } Sig_parse_format___va_list[1];
 typedef Sig_parse_format___va_list Sig_parse_format_va_list;
 /* fn_10_D5D4 */
-typedef struct {
-    u32 value;
-    u8 pad[0x1a - 4];
-    u8 type;
-    u8 pad1b;
-    u8 field_1c;
-    u8 field_1d;
-    u8 field_1e;
-    u8 field_1f;
-} fn_10_2287C_SelObject;
 /* fn_10_D5D4 */
 /* fn_10_DAF8 */
 /* fn_10_E034 */
@@ -757,7 +749,7 @@ extern void fn_1_53C9C(uintptr_t, uintptr_t, f32, f32, f32, f32, f32);
 extern void fn_10_1C2D8(struct Arg0 *arg0);
 extern s16 fn_1_12F028(s16 value);
 extern void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag);
-extern void fn_800736C0(int, void *);
+extern void fn_800736C0(s32 index, GXColor color);
 extern void fn_10_12E34(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 fn_10_19924(s16 *id);
 extern s16 fn_1_12C7B8(s16 arg);
@@ -803,11 +795,11 @@ extern void fn_1_1461C8(s32 mode, u32 index);
 extern void fn_10_2287C(void);
 extern void fn_1_144F40(int, u8 *);
 extern void record_draw(void);
-extern u32 *fn_1_156198(u32 arg0);
+extern TimeRecord *fn_1_156198(u32 arg0);
 extern u64 fn_1_15AC10(void);
 extern void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, const void *arg7, u64 arg8, u8 arg10);
 extern void fn_1_159AE0(void);
-extern void fn_10_22998(u32 * arg0);
+extern void fn_10_22998(TimeRecord *arg0);
 extern void fn_10_10CA8(void);
 extern void fn_10_10D2C(void);
 extern void fn_10_1615C(RaceSelect *arg0,s32 arg1);
@@ -867,7 +859,7 @@ extern void fn_1_141614(s16);
 extern void fn_1_141754(s32, s32);
 extern void fn_1_1418EC(s32, s32);
 extern s32 fn_1_4E724(FontDrawPacket *arg);
-extern s32 fn_1_156218(u32,void *,void *,void *);
+extern s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern void fn_1_128E8C(u32, fn_10_17E44_Sig_fn_1_128E8C_FnData *);
 extern void fn_10_1772C(void);
 extern void fn_10_17814(s32 arg0);
@@ -4384,9 +4376,9 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
     GXColor selectedColor;
 
     Sig_fn_1_128E8C_FnData rec;
-    u32 record2[14];
-    u32 record1[14];
-    u32 record0[14];
+    RankedTime best;
+    RankedTime max_speed;
+    RankedTime best_lap;
     FontDrawPacket pkt;
     s16 loc_A, loc_8;
     u32 i;
@@ -4497,14 +4489,14 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
         pkt.color = recordBoxColor;
         fn_1_4E724(&pkt);
 
-        fn_1_156218(lbl_10_bss_5568C, record2, record1, record0);
+        fn_1_156218(lbl_10_bss_5568C, &best.record, &max_speed.record, &best_lap.record);
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_494DC(36);
         fn_1_494CC(0);
         fn_1_496FC(y + 10, 151.0f);
         fn_1_4955C(0.72f, 0.72f);
-        fn_1_4AE0C("%02d;%02d<%03d", (record2[0] >> 20) & 255, (record2[0] >> 12) & 255, record2[0] & 4095);
+        fn_1_4AE0C("%02d;%02d<%03d", (best.record.time >> 20) & 255, (best.record.time >> 12) & 255, best.record.time & 4095);
 
         if (lbl_1_bss_8B3A0.mode == 10) {
             u32 packed;
@@ -5249,13 +5241,10 @@ void fn_10_19040(void) {
 
 /* fzgx:begin fn_10_19290 */
 void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices) {
-    struct {
-        u32 a;
-        u8 b[4];
-    } local;
-    local.b[3] = 0xff;
-    local.a = *(u32 *)&local.b[0];
-    fn_800736C0(3, &local);
+    GXColor color;
+
+    color.a = 0xff;
+    fn_800736C0(3, color);
     fn_80073620(0, 0x1f);
     fn_80072CC4(0, 4, 7, 6, 7);
     fn_80072E20(0, 0xe, 0, 0, 0, 0);
@@ -8080,43 +8069,43 @@ s32 fn_10_22760(s32 arg0) {
 
 /* fzgx:begin fn_10_2287C */
 void fn_10_2287C(void) {
-    fn_10_2287C_SelObject *object;
+    TimeRecord *object;
     u64 pair;
     u8 a;
     u8 b;
     u8 c;
 
-    object = ((fn_10_2287C_SelObject *)fn_1_156198(lbl_10_bss_55CE0));
+    object = fn_1_156198(lbl_10_bss_55CE0);
     pair = fn_1_15AC10();
     if (object == 0) {
-        fn_10_22998( (u32 *)(fn_10_2287C_SelObject *)(object));
+        fn_10_22998(object);
     } else {
-        if (object->type >= 0x29) {
-            a = fn_1_14F118(object->field_1d, 0);
-            b = fn_1_14F118(object->field_1e, 1);
-            c = fn_1_14F118(object->field_1f, 2);
+        if (object->unk_1A >= 0x29) {
+            a = fn_1_14F118(object->unk_1D, 0);
+            b = fn_1_14F118(object->unk_1E, 1);
+            c = fn_1_14F118(object->unk_1F, 2);
         } else {
             a = b = c = 0;
         }
-        fn_1_1598C4((((object->value & 0xfff)) + ((((object->value >> 12) & 0xff) * 1000) + (((object->value >> 20) & 0xff) * 60000))),
-                    object->type, a, b, c, object->field_1c,
+        fn_1_1598C4((((object->time & 0xfff)) + ((((object->time >> 12) & 0xff) * 1000) + (((object->time >> 20) & 0xff) * 60000))),
+                    object->unk_1A, a, b, c, object->unk_1C,
                     lbl_10_bss_55CE0, lbl_1_bss_718E0.name, pair, 0);
         fn_1_159AE0();
-        fn_10_22998( (u32 *)(fn_10_2287C_SelObject *)(object));
+        fn_10_22998(object);
     }
 }
 /* fzgx:end fn_10_2287C */
 
 /* fzgx:begin fn_10_22998 */
-static inline void draw_emblem(f32 x, f32 y, s16 id, u8 *obj) {
-    fn_1_1358BC(x, y, 10, id, 0.9f, 0.9f, (s16)(*((u32 *)&lbl_801A66B4)), obj[29], obj[30], obj[31], (0.1f));
+static inline void draw_emblem(f32 x, f32 y, s16 id, TimeRecord *obj) {
+    fn_1_1358BC(x, y, 10, id, 0.9f, 0.9f, (s16)(*((u32 *)&lbl_801A66B4)), obj->unk_1D, obj->unk_1E, obj->unk_1F, (0.1f));
 }
 
 /* gauge needle offset: maps 0..100 onto -15..+15 */
 
 static inline f32 gauge_offset(s32 v) { return (f32)(((v - 50) * 15) / 50); }
 
-void fn_10_22998(u32 * arg0) {
+void fn_10_22998(TimeRecord *arg0) {
     u32 v2;
     s32 v0;
     u32 v1;
@@ -8192,19 +8181,9 @@ void fn_10_22998(u32 * arg0) {
     v1 = 0;
     v2 = 0;
     } else {
-    {
-        typedef struct {
-            u32 unk_00;
-            u8 pad_04[0x16];
-            u8 unk_1A;
-            u8 pad_1B;
-            u8 unk_1C;
-        } Fn1022998Obj;
-        Fn1022998Obj *obj = (Fn1022998Obj *)arg0;
-        v3 = obj->unk_00;
-        v2 = obj->unk_1A;
-        v0 = obj->unk_1C;
-    }
+    v3 = arg0->time;
+    v2 = arg0->unk_1A;
+    v0 = arg0->unk_1C;
     v1 = (v3 & 0xFFF) + ((((v3 >> 12) & 0xFF) * 1000) + (((v3 >> 20) & 0xFF) * 60000));
     }
     t0 = (0.15f) * lbl_8006D188((s16)(lbl_801A66A0 * 1092));
@@ -8374,7 +8353,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_496FC(422.0f + x0, 130.0f + y0);
     fn_1_4955C((1.0f), (1.0833334f));
     fn_1_4AE0C((const char *)("%01d'%02d\"%03d"), v1 / 1000 / 60, v1 / 1000 % 60, v1 % 1000);
-    draw_emblem(118.0f + x0 - dx, 130.0f + y0, (s16)v2, (u8 *)arg0);
+    draw_emblem(118.0f + x0 - dx, 130.0f + y0, (s16)v2, arg0);
     }
 }
 /* fzgx:end fn_10_22998 */

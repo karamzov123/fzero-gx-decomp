@@ -21,6 +21,15 @@ typedef struct TimeRecord {
     u8 unk_1F;
 } TimeRecord;       /* 0x20 */
 
+/* What fn_1_156218's callers reserve for each of its results. It only fills the record. The size and the 8-byte
+ * alignment come from the callers' stack frames (enemy_ctrl_b.c, fn_1_D01B0), so the type has a 64-bit member; which
+ * of the last 0x18 bytes it takes is not known. */
+typedef struct RankedTime {
+    TimeRecord record;
+    u8 pad_20[0x10];
+    s64 unk_30;
+} RankedTime;       /* 0x38 */
+
 typedef struct CourseRecords {
     TimeRecord ranking[10];  /* 0x000 */
     TimeRecord best_lap;     /* 0x140 */

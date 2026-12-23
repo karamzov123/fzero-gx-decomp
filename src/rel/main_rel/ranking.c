@@ -26,8 +26,8 @@ extern void fn_1_1568C4(void *entry);
 
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
-extern u32 lbl_1_bss_8F3FC[9];
+extern s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
+extern TimeRecord lbl_1_bss_8F3FC;
 
 
 /* --- Owned .data --- */
@@ -623,7 +623,7 @@ Obj_1_bss_8EF68 lbl_1_bss_8EF68 __attribute__((aligned(8)));
 u32 lbl_1_bss_8F3E0 __attribute__((aligned(32)));
 s32 lbl_1_bss_8F3E4;
 char s_ranking_player_name[0x11];
-u32 lbl_1_bss_8F3FC[9];
+TimeRecord lbl_1_bss_8F3FC;
 u8 lbl_1_bss_8F420[8] __attribute__((aligned(32)));
 Obj_1_bss_8F428 lbl_1_bss_8F428;
 
@@ -927,47 +927,20 @@ void fn_1_155FB4(char *arg) {
     }
 }
 
-u32 *fn_1_156198(u32 arg0) {
-    u32 *v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    struct { u32 a[14]; } loc_78;
-    struct { u32 a[14]; } loc_40;
-    struct { u32 a[14]; } loc_8;
-    /* frame */
-    u32 t0;
-    t0 = fn_1_156218(arg0, &loc_78, &loc_40, &loc_8);
-    if ((s32)t0 == 0) {
-        v0 = 0;
-    } else {
-        v1 = loc_78.a[2];
-        v2 = loc_78.a[3];
-        v3 = loc_78.a[4];
-        v4 = loc_78.a[5];
-        v5 = loc_78.a[6];
-        v6 = loc_78.a[7];
-        lbl_1_bss_8F3FC[0] = loc_78.a[0];
-        lbl_1_bss_8F3FC[1] = loc_78.a[1];
-        lbl_1_bss_8F3FC[2] = v1;
-        lbl_1_bss_8F3FC[3] = v2;
-        lbl_1_bss_8F3FC[4] = v3;
-        lbl_1_bss_8F3FC[5] = v4;
-        lbl_1_bss_8F3FC[6] = v5;
-        lbl_1_bss_8F3FC[7] = v6;
-        v0 = lbl_1_bss_8F3FC;
+TimeRecord *fn_1_156198(u32 arg0) {
+    RankedTime best;
+    RankedTime max_speed;
+    RankedTime best_lap;
+
+    if (fn_1_156218(arg0, &best.record, &max_speed.record, &best_lap.record) == 0) {
+        return NULL;
     }
-    return v0;
+    lbl_1_bss_8F3FC = best.record;
+    return &lbl_1_bss_8F3FC;
 }
 
-s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
+s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap)
 {
-    TimeRecord *record = (TimeRecord *)out0;
-    TimeRecord *value = (TimeRecord *)out1;
-    TimeRecord *extra = (TimeRecord *)out2;
     s16 row;
     s16 column;
     s32 index;
@@ -977,15 +950,15 @@ s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
     index = column + row * 6;
     for (i = 0; i < 10; i++) {
         if (lbl_1_bss_7F0C0.courses[0][index].ranking[i].speed != 0) {
-            *record = lbl_1_bss_7F0C0.courses[0][index].ranking[i];
-            *extra = lbl_1_bss_7F0C0.courses[0][index].best_lap;
-            value->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
+            *time = lbl_1_bss_7F0C0.courses[0][index].ranking[i];
+            *best_lap = lbl_1_bss_7F0C0.courses[0][index].best_lap;
+            max_speed->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
             return 1;
         }
     }
-    *record = lbl_1_bss_7F0C0.courses[0][index].ranking[0];
-    *extra = lbl_1_bss_7F0C0.courses[0][index].best_lap;
-    value->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
+    *time = lbl_1_bss_7F0C0.courses[0][index].ranking[0];
+    *best_lap = lbl_1_bss_7F0C0.courses[0][index].best_lap;
+    max_speed->speed = lbl_1_bss_7F0C0.courses[0][index].max_speed;
     return 0;
 }
 

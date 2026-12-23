@@ -29,7 +29,7 @@ extern void fn_1_1554D0(void);
 extern void fn_1_14BCBC(void *, s16);
 extern void fn_1_144F40(s32 mode, u8 *arg1);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D0D4(GXColor *, f32);
+extern void fn_1_4D0D4(GXColor color, f32 value);
 extern int fn_1_3F038(void);
 extern void fn_8006CE1C(f32);
 extern void fn_1_3F894(void);
@@ -91,7 +91,6 @@ void title_operation_update(void) {
     f64 curve;
     f32 alpha;
     f64 t;
-    GXColor c2;
 
     if (lbl_8_bss_544 == 1) {
         n = lbl_8_data_A0C0 + 1;
@@ -146,12 +145,7 @@ void title_operation_update(void) {
         fn_1_49738(fn_1_5233C);
         fn_1_49748(5.0f);
         fn_1_4A0D8(msgs[lbl_801A66B4]);
-        {
-            GXColor c = { 0xFF, 0xFF, 0xFF, 0x00 };
-            c.a = 255.0f * alpha;
-            c2 = c;
-            fn_1_4D0D4(&c2, 20.0f);
-        }
+        fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
     }
     fn_1_14BCBC(&lbl_8_bss_540, 0);
     if (PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[1].pressed.buttons, 0)

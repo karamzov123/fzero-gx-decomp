@@ -359,7 +359,7 @@ extern void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg
 s32 ghost_test_flag(s32 index);
 void fn_1_F1E30(s32 index);
 void fn_1_F1ED0(s32 index);
-extern void fn_1_49514(void *);
+extern void fn_1_49514(GXColor value);
 s32 fn_1_F2280(s32 arg);
 #ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
@@ -1920,11 +1920,6 @@ void fn_1_EB8F4(void)
     char name[32];
     GXColor panelColor;
     GXColor selectionColor;
-    GXColor staffOnColor;
-    GXColor staffOffColor;
-    GXColor badgeColor;
-    GXColor ghostOnColor;
-    GXColor ghostOffColor;
     s16 courseA;
     s16 courseB;
     u32 count;
@@ -2120,11 +2115,9 @@ void fn_1_EB8F4(void)
                     if (lbl_801A66B4 != 5) fn_1_4966C(0.0f, 0.0f);
 #endif
                     if (ghost_test_flag(0) != 0) {
-                        staffOnColor = (GXColor){0xFF, 0xFF, 0x00, 0x00};
-                        fn_1_49514(&staffOnColor);
+                        fn_1_49514((GXColor){0xFF, 0xFF, 0x00, 0x00});
                     } else {
-                        staffOffColor = (GXColor){0xC0, 0xC0, 0xC0, 0x00};
-                        fn_1_49514(&staffOffColor);
+                        fn_1_49514((GXColor){0xC0, 0xC0, 0xC0, 0x00});
                     }
                     fn_1_496FC(425.0f, (row + 92));
                     fn_1_4AE0C(GHOST_STAFF_LABELS[lbl_801A66B4]);
@@ -2147,12 +2140,8 @@ void fn_1_EB8F4(void)
                               : PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9));
                         badge.scale_x = 0.8999999761581421 * (0.25 * pulse);
                         badge.scale_y = 0.9f;
-                        badgeColor = (GXColor){0x00, 0x00, 0x00, 0xFF};
-                        badgeColor.r = 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-                        badgeColor.g = 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
-                        badgeColor.b = 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+                        badge.color = (GXColor){64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9))), 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9))), 64.0 + 191.0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9))), 0xFF};
                         badge.z = 0.02f;
-                        badge.color = badgeColor;
                         fn_1_4F734(&badge);
                     }
                     shown++;
@@ -2174,11 +2163,9 @@ void fn_1_EB8F4(void)
                     }
                     if (index < 127) {
                         if (ghost_test_flag(index) != 0) {
-                            ghostOnColor = (GXColor){0xFF, 0xFF, 0x00, 0x00};
-                            fn_1_49514(&ghostOnColor);
+                            fn_1_49514((GXColor){0xFF, 0xFF, 0x00, 0x00});
                         } else {
-                            ghostOffColor = (GXColor){0xC0, 0xC0, 0xC0, 0x00};
-                            fn_1_49514(&ghostOffColor);
+                            fn_1_49514((GXColor){0xC0, 0xC0, 0xC0, 0x00});
                         }
                         if (lbl_1_bss_7B1AC[index - 1].row.present) {
                             fn_1_496FC(425.0f, (row + 92));
@@ -2788,24 +2775,24 @@ void fn_1_ED540(void) {
             if (lbl_1_bss_7C854 != 0) {
                 if (lbl_1_bss_7C93C > 0) {
                     GXColor color = {0xBF, 0x40, 0x40, 0x00};
-                    fn_1_49514(&color);
+                    fn_1_49514(color);
                 } else if (lbl_1_bss_7C93C == 0) {
                     GXColor color = {0xBF, 0xBF, 0xBF, 0x00};
-                    fn_1_49514(&color);
+                    fn_1_49514(color);
                 } else {
                     GXColor color = {0x40, 0x40, 0xBF, 0x00};
-                    fn_1_49514(&color);
+                    fn_1_49514(color);
                 }
             } else {
                 if (lbl_1_bss_7C93C > 0) {
                     GXColor color = {0xFF, 0x80, 0x80, 0x00};
-                    fn_1_49514(&color);
+                    fn_1_49514(color);
                 } else if (lbl_1_bss_7C93C == 0) {
                     GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(&color);
+                    fn_1_49514(color);
                 } else {
                     GXColor color = {0x80, 0x80, 0xFF, 0x00};
-                    fn_1_49514(&color);
+                    fn_1_49514(color);
                 }
             }
             fn_1_4955C(0.5f * SCREEN_SCALE, 0.5f * SCREEN_SCALE);
@@ -2830,13 +2817,13 @@ void fn_1_ED540(void) {
             fn_1_495B0(0x80000000);
             if (lbl_1_bss_7ECB0 > 0) {
                 GXColor color = {0xFF, 0x80, 0x80, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             } else if (lbl_1_bss_7ECB0 == 0) {
                 GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             } else {
                 GXColor color = {0x80, 0x80, 0xFF, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
             fn_1_4955C(alpha * SCREEN_SCALE, SCREEN_SCALE);
             fn_1_495A0(0.5f * alpha);

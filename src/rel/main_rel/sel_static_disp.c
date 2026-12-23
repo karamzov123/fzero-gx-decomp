@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/parts.h"
 #include "game/rob.h"
 #include "game/machine_record.h"
@@ -89,7 +90,7 @@ extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_800749B0(u32 index, void *transform);
 extern MachineRecord *fn_1_12F118(void);
 extern MachineRecord *fn_1_36AD0();
-extern void fn_1_49514(const GXColor *value);
+extern void fn_1_49514(GXColor value);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_13A9B8(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
@@ -2785,9 +2786,8 @@ void fn_1_136174(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s1
     fn_1_496FC(x, y);
     fn_1_4955C(scale_x, scale_y);
     {
-        GXColor color = lbl_1_rodata_8A08;
 
-        fn_1_49514(&color);
+        fn_1_49514(lbl_1_rodata_8A08);
     }
     fn_1_49738(fn_1_5233C);
     fn_1_49748(1.0f);
@@ -2822,7 +2822,6 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     FontDrawPacket packet;
     f32 metrics[4];
     GXColor color;
-    GXColor color2;
     s16 value;
     s16 index;
     MachineRecord *base;
@@ -2864,8 +2863,7 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     }
     color = lbl_1_rodata_8A0C;
     fn_1_4966C(-5.0f, 0.0f);
-    color2 = color;
-    fn_1_49514(&color2);
+    fn_1_49514(color);
     if (arg1) {
         fn_1_49410();
         fn_1_4955C(0.55f, 0.7f);
@@ -2943,18 +2941,18 @@ void fn_1_136E04(f32 arg0, f32 arg1, f32 width, f32 arg2, s32 arg3, s32 arg4, s3
 }
 #endif
 
-static const GXColor lbl_1_rodata_8A34 = {0xF0, 0xF2, 0x00, 0xFF};
 
 void fn_1_1368A0(s32 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     FontDrawPacket loc_14;
     GXColor sp10;
-    GXColor spC;
-    u8 loc_8[4];
+    u8 body;
+    u8 boost;
+    u8 grip;
     f32 temp_f29;
     f32 temp_f31;
 
-    sp10 = lbl_1_rodata_8A34;
-    fn_1_137288(arg0, (((u8 *)(&loc_8) + 2)), (((u8 *)(&loc_8) + 1)), &loc_8, arg1);
+    sp10 = (GXColor){0xF0, 0xF2, 0x00, 0xFF};
+    fn_1_137288(arg0, &body, &boost, &grip, arg1);
     loc_14 = lbl_1_rodata_26F8;
     loc_14.x = farg0;
     loc_14.image = 0x9A20;
@@ -2969,8 +2967,7 @@ void fn_1_1368A0(s32 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
         fn_1_4954C(5.0e1f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
-        spC = sp10;
-        fn_1_49514(&spC);
+        fn_1_49514(sp10);
         temp_f29 = farg0 + farg2 * farg3;
         fn_1_496FC(temp_f29, farg1 + farg4);
         fn_1_4AE0C("\077");
@@ -2990,7 +2987,7 @@ void fn_1_1368A0(s32 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
     loc_14.scale_x *= farg3;
     loc_14.scale_y *= farg4;
     loc_14.color = sp10;
-    fn_1_5158C(&loc_14, 0x9A21, loc_8[2] % 3, loc_8[2] / 3);
+    fn_1_5158C(&loc_14, 0x9A21, body % 3, body / 3);
     fn_1_4F734((FontDrawPacket *)(&loc_14));
     loc_14 = lbl_1_rodata_26F8;
     loc_14.x = temp_f31;
@@ -3000,7 +2997,7 @@ void fn_1_1368A0(s32 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
     loc_14.scale_x *= farg3;
     loc_14.scale_y *= farg4;
     loc_14.color = sp10;
-    fn_1_5158C(&loc_14, 0x9A21, loc_8[1] % 3, loc_8[1] / 3);
+    fn_1_5158C(&loc_14, 0x9A21, boost % 3, boost / 3);
     fn_1_4F734((FontDrawPacket *)(&loc_14));
     loc_14 = lbl_1_rodata_26F8;
     loc_14.x = temp_f31;
@@ -3010,7 +3007,7 @@ void fn_1_1368A0(s32 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
     loc_14.scale_x *= farg3;
     loc_14.scale_y *= farg4;
     loc_14.color = sp10;
-    fn_1_5158C(&loc_14, 0x9A21, loc_8[0] % 3, loc_8[0] / 3);
+    fn_1_5158C(&loc_14, 0x9A21, grip % 3, grip / 3);
     fn_1_4F734((FontDrawPacket *)(&loc_14));
 }
 
@@ -4134,7 +4131,6 @@ void fn_1_13A994(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 font, s16 machine, s1
 static const GXColor lbl_1_rodata_8C10 = {0xB7, 0xCE, 0xEA, 0xFF};
 
 void fn_1_13A9B8(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, int arg5, int arg6, f32 arg7, f32 arg8) {
-    GXColor local;
 
 #if VERSION == VERSION_PAL
     /* PAL shows the name in Japanese alone */
@@ -4143,8 +4139,7 @@ void fn_1_13A9B8(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, int arg5, int
     if (arg4 == 0) return;
 #endif
     fn_1_49410();
-    local = lbl_1_rodata_8C10;
-    fn_1_49514(&local);
+    fn_1_49514(lbl_1_rodata_8C10);
     fn_1_49738(fn_1_5233C);
     fn_1_49748(0.0f);
     fn_1_4954C(6.0f);
@@ -4961,7 +4956,7 @@ void fn_1_13C5EC(u8 arg0) {
 }
 
 static inline void setTimerColor(GXColor color) {
-    fn_1_49514(&color);
+    fn_1_49514(color);
 }
 
 static const GXColor lbl_1_rodata_8DA0 = {0xFF, 0xE6, 0x00, 0x00};
@@ -6358,7 +6353,7 @@ void fn_1_13FB8C(u32 arg0, u32 arg1, s32 width, s32 height, s32 arg4, f32 arg5) 
     valueX = originX + 238;
     for (row = 0; row < 9; labelRow++, row++) {
         GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(&color);
+        fn_1_49514(color);
         if (row == state->unk_92) {
             FontDrawPacket packet;
             packet = lbl_1_rodata_26F8;
@@ -6384,7 +6379,7 @@ void fn_1_13FB8C(u32 arg0, u32 arg1, s32 width, s32 height, s32 arg4, f32 arg5) 
         } else {
             if (arg4 == 1 && fn_1_13FB8C_hidden(row, state) && row == 5) {
                 GXColor disabledColor = {0x80, 0x80, 0x80, 0x00};
-                fn_1_49514(&disabledColor);
+                fn_1_49514(disabledColor);
             }
             fn_1_496FC(originX, originY);
             fn_1_495C8(0);
@@ -6851,7 +6846,7 @@ void fn_1_141A80(s16 arg0) {
 extern u8 lbl_1_bss_8B5F0;
 extern u8 lbl_1_bss_8B5F1;
 extern u8 fn_1_F8CF0(s32);
-extern void fn_1_49528(u32 *);
+extern void fn_1_49528(GXColor value);
 
 void fn_1_141C10(u8 arg0) {
     s32 flag;
@@ -6862,8 +6857,8 @@ void fn_1_141C10(u8 arg0) {
     f32 scaled;
     s32 level;
     FontDrawPacket packet;
-    u8 bytes[4];
-    u32 color;
+    GXColor bytes;
+    GXColor color;
 
     flag = 0;
     blink = 0;
@@ -6924,13 +6919,12 @@ void fn_1_141C10(u8 arg0) {
     fn_1_495C8(9);
     if (blink == 0) {
         scaled = 1.0f + lbl_8006D188((s32)(16384.0f + (65536.0f * (((s32)lbl_801A66A0 - (s32)lbl_1_bss_8E424) % 60)) / 6.0e1f));
-        bytes[3] = 0;
+        bytes.a = 0;
         level = (64.0f * scaled / 2.0f);
-        bytes[2] = level;
-        bytes[1] = level;
-        bytes[0] = level;
-        color = *(u32 *)bytes;
-        fn_1_49528(&color);
+        bytes.b = level;
+        bytes.g = level;
+        bytes.r = level;
+        fn_1_49528(bytes);
     }
     fn_1_4A0D8((const char *)lbl_1_data_41B3C);
 }

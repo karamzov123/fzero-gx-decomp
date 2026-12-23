@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
@@ -33,8 +34,6 @@ extern void fn_1_1568C4(void *entry);
 
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
-extern u32 lbl_1_bss_8F3FC[9];
 extern s16 fn_1_159804(s16 value, RankingArchive *entry);
 extern void fn_1_4811C(s16 value);
 extern void fn_1_48004(s16 value, u32 arg);
@@ -56,7 +55,7 @@ typedef struct {
     s16 unk_C;
     s16 unk_E;
     u32 unk_10;
-    u32 unk_14;
+    GXColor unk_14;
     const char *unk_18;
     s16 unk_1C;
     u8 pad_1E[0x2];
@@ -168,8 +167,6 @@ extern void fn_1_1568C4(void *entry);
 
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
-extern u32 lbl_1_bss_8F3FC[9];
 extern s16 fn_1_159804(s16 value, RankingArchive *entry);
 extern void fn_1_4811C(s16 value);
 extern void fn_1_48004(s16 value, u32 arg);
@@ -178,7 +175,7 @@ extern void fn_1_9A508(void);
 
 
 enum { FONT_DRAW_FLAGS = 3u << 30 };
-extern void fn_1_49514(u32*);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
 extern int fn_1_4F734(FontDrawPacket*);
 extern void fn_1_4CF3C(f32,const char*,...);
@@ -207,63 +204,63 @@ void StaffRollDispScroll(void) {
                 alpha = lbl_1_bss_8F580 / 30.0f;
             switch (v4->unk_10) {
             case 0: {
-                u32 color;
+                GXColor color;
                 fn_1_495B0(FONT_DRAW_FLAGS);
                 fn_1_49738(fn_1_5233C);
                 fn_1_49748(5.0f);
                 fn_1_495C8((s8)v4->unk_8);
                 fn_1_49590(0.5f);
                 fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-                color = v4->unk_14; fn_1_49514(&color);
+fn_1_49514(v4->unk_14);
                 break;
             }
             case 1: {
-                u32 color;
+                GXColor color;
                 fn_1_494DC(5);
                 fn_1_495B0(FONT_DRAW_FLAGS);
                 fn_1_495C8((s8)v4->unk_8);
                 fn_1_49590(0.5f);
                 fn_1_4955C(v4->unk_C/18.0f,v4->unk_E/18.0f);
-                color = v4->unk_14; fn_1_49514(&color);
+fn_1_49514(v4->unk_14);
                 break;
             }
             case 2: {
-                u32 color;
+                GXColor color;
                 fn_1_495B0(FONT_DRAW_FLAGS);
                 fn_1_49738(fn_1_5233C);
                 fn_1_49748(3.0f);
                 fn_1_495C8((s8)v4->unk_8);
                 fn_1_49590(0.5f);
                 fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-                color = v4->unk_14; fn_1_49514(&color);
+fn_1_49514(v4->unk_14);
                 break;
             }
 #if VERSION == VERSION_PAL
             case 7: {
-                u32 color;
+                GXColor color;
                 fn_1_495B0(FONT_DRAW_FLAGS);
                 fn_1_49738(fn_1_5233C);
                 fn_1_49748(9.0f);
                 fn_1_495C8((s8)v4->unk_8);
                 fn_1_49590(0.5f);
                 fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-                color = v4->unk_14; fn_1_49514(&color);
+fn_1_49514(v4->unk_14);
                 break;
             }
             case 8: {
-                u32 color;
+                GXColor color;
                 fn_1_495B0(FONT_DRAW_FLAGS);
                 fn_1_49738(fn_1_5233C);
                 fn_1_49748(7.0f);
                 fn_1_495C8((s8)v4->unk_8);
                 fn_1_49590(0.5f);
                 fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-                color = v4->unk_14; fn_1_49514(&color);
+fn_1_49514(v4->unk_14);
                 break;
             }
 #endif
             case 6: {
-                u32 color;
+                GXColor color;
                 fn_1_495B0(FONT_DRAW_FLAGS);
                 fn_1_4965C(2);
                 fn_1_49738(fn_1_5233C);
@@ -271,7 +268,7 @@ void StaffRollDispScroll(void) {
                 fn_1_495C8((s8)v4->unk_8);
                 fn_1_49590(0.5f);
                 fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
-                color = v4->unk_14; fn_1_49514(&color);
+fn_1_49514(v4->unk_14);
                 break;
             }
             case 3: {
@@ -350,8 +347,6 @@ extern void fn_1_1568C4(void *entry);
 
 extern void fn_1_1569E8(void *entry);
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
-extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
-extern u32 lbl_1_bss_8F3FC[9];
 extern s16 fn_1_159804(s16 value, RankingArchive *entry);
 extern void fn_1_4811C(s16 value);
 extern void fn_1_48004(s16 value, u32 arg);
@@ -360,7 +355,7 @@ extern void fn_1_9A508(void);
 
 
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))
-extern void fn_1_49514(u32 *);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern int fn_1_4F734(FontDrawPacket *);
 void StaffRollDispPage(void) {
@@ -392,7 +387,7 @@ void StaffRollDispPage(void) {
                 fn_1_49410();
                 switch (v2->unk_10) {
                 case 0: {
-                    u32 color;
+                    GXColor color;
                     fn_1_496FC(x, y);
                     fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
                     fn_1_49738(fn_1_5233C);
@@ -400,24 +395,22 @@ void StaffRollDispPage(void) {
                     fn_1_495C8((s8)v2->unk_8);
                     fn_1_49590(0.5f);
                     fn_1_4955C(v2->unk_C / 24.0f, v2->unk_E / 24.0f);
-                    color = v2->unk_14;
-                    fn_1_49514(&color);
+                    fn_1_49514(v2->unk_14);
                     break;
                 }
                 case 1: {
-                    u32 color;
+                    GXColor color;
                     fn_1_494DC(5);
                     fn_1_496FC(x, y);
                     fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
                     fn_1_495C8((s8)v2->unk_8);
                     fn_1_49590(0.5f);
                     fn_1_4955C(v2->unk_C / 18.0f, v2->unk_E / 18.0f);
-                    color = v2->unk_14;
-                    fn_1_49514(&color);
+                    fn_1_49514(v2->unk_14);
                     break;
                 }
                 case 2: {
-                    u32 color;
+                    GXColor color;
                     fn_1_496FC(x, y);
                     fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
                     fn_1_49738(fn_1_5233C);
@@ -425,12 +418,11 @@ void StaffRollDispPage(void) {
                     fn_1_495C8((s8)v2->unk_8);
                     fn_1_49590(0.5f);
                     fn_1_4955C(v2->unk_C / 24.0f, v2->unk_E / 24.0f);
-                    color = v2->unk_14;
-                    fn_1_49514(&color);
+                    fn_1_49514(v2->unk_14);
                     break;
                 }
                 case 6: {
-                    u32 color;
+                    GXColor color;
                     fn_1_496FC(x, y);
                     fn_1_495B0(FONT_DRAW_TEXT_FLAGS);
                     fn_1_4965C(2);
@@ -439,8 +431,7 @@ void StaffRollDispPage(void) {
                     fn_1_495C8((s8)v2->unk_8);
                     fn_1_49590(0.5f);
                     fn_1_4955C(v2->unk_C / 24.0f, v2->unk_E / 24.0f);
-                    color = v2->unk_14;
-                    fn_1_49514(&color);
+                    fn_1_49514(v2->unk_14);
                     break;
                 }
                 case 3: {

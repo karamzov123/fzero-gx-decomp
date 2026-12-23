@@ -1,3 +1,4 @@
+#include "game/game_progress.h"
 #include "rel/main_rel/course_background.h"
 #include "game/light.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -367,7 +368,6 @@ typedef struct {
 } fn_1_1490FC_Row;
 
 /* fn_1_1492E0 */
-struct Results56 { u32 a[14]; };
 
 /* fn_1_1492E0 */
 
@@ -418,11 +418,11 @@ extern char *fn_1_14FEAC(s16 body, s16 cockpit, s16 booster, char *out, s16 lang
 extern void fn_1_151BDC(void *);
 extern s32 fn_1_155F7C(void);
 extern s32 fn_1_155F8C(void);
-extern s32 fn_1_156218(u32, void *, void *, void *);
+extern s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u8 fn_1_3F114(void);
 extern u16 fn_1_486C4(u32);
-extern void fn_1_49514(u32 *);
-extern void fn_1_49528(u32 *);
+extern void fn_1_49514(GXColor value);
+extern void fn_1_49528(GXColor value);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void fn_1_508C4(FontDrawPacket *packet, f32 dx, f32 dy);
@@ -477,7 +477,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2);
 void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2);
 void fn_1_14328C(u32 arg0, u32 arg1, u32 arg2);
 void fn_1_143780(u32 arg0, u32 arg1, u32 arg2);
-void fn_1_143E7C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void* arg6);
+void fn_1_143E7C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, GXColor arg6);
 void fn_1_143F5C(s32 x, s32 y, s32 idx);
 void fn_1_144254(s32 arg0, s32 arg1, u32 arg2);
 void fn_1_144A5C(const fn_1_144A5C_Args *args);
@@ -782,8 +782,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  fn_1_49410(); fn_1_494DC(4); fn_1_4962C();
  fn_1_4966C(-4.0f,0.0f);
  {
-  GXColor loc_8 = {0xC0, 0xC0, 0xC0, 0x00};
-  fn_1_49514((u32 *)&loc_8);
+  fn_1_49514((GXColor){0xC0, 0xC0, 0xC0, 0x00});
  }
  fn_1_496FC(x+15,y+16);
  fn_1_4954C(40.0f);
@@ -1075,14 +1074,6 @@ static void draw_no_entry_placeholder(void) {
     fn_1_4A0D8("PILOT RANK");
 }
 
-static inline void draw_color(u32 a,u32 b,u32 c,u32 d,u32 e,u32 f,GXColor color) {
-    fn_1_143E7C(a,b,c,d,e,f,&color);
-}
-
-static inline void set_color(GXColor color) {
-    fn_1_49514((void *)((u32 *)&color));
-}
-
 void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
     u32 count;
     s32 x = arg0;
@@ -1159,7 +1150,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
                 } else {
                     loc_30 = loc_40;
                 }
-                draw_color(arg0 + 332, y1, arg2, e->unk_8, e->unk_9, e->unk_A, loc_30);
+                fn_1_143E7C(arg0 + 332, y1, arg2, e->unk_8, e->unk_9, e->unk_A, loc_30);
                 loc_94 = lbl_1_rodata_26F8;
                 image = 0x9903;
                 loc_94.image = image;
@@ -1174,7 +1165,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
                 fn_1_49410();
                 fn_1_494DC(19);
                 fn_1_496FC(x + 80, (s32)y1);
-                set_color(loc_30);
+                fn_1_49514(loc_30);
                 scale = 0.75f;
                 fn_1_4955C(scale, scale);
                 fn_1_4AE0C("%1d", i + 1);
@@ -1191,10 +1182,10 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
         loc_94.y = y + 7;
         loc_94.z = 30.0f;
         fn_1_4F734(&loc_94);
-        draw_color(arg0 + 332, arg1 + 18, arg2, cur->unk_8, cur->unk_9, cur->unk_A, loc_24);
+        fn_1_143E7C(arg0 + 332, arg1 + 18, arg2, cur->unk_8, cur->unk_9, cur->unk_A, loc_24);
     }
     e = (struct fn_1_143780_entry *)((uintptr_t)obj + 0x1d8);
-    draw_color(arg0 + 332, arg1 + 179, arg2, e->unk_8, e->unk_9, e->unk_A, loc_2C);
+    fn_1_143E7C(arg0 + 332, arg1 + 179, arg2, e->unk_8, e->unk_9, e->unk_A, loc_2C);
     loc_94 = lbl_1_rodata_26F8;
     loc_94.image = 18;
     loc_94.x = x + 1;
@@ -1225,7 +1216,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
    (strip_allow.txt), panel variants of fn_1_143780/fn_1_143F5C (same colour words and frame lists). Only their local
    initializers, literals and their order are known. */
 static void panel_placeholder_a(u32 *out) {
-    u8 colors[6][4] = {
+    GXColor colors[6] = {
         { 0xFF, 0xFF, 0xFF, 0xFF }, { 0x00, 0xF0, 0xE6, 0xFF }, { 0x00, 0x78, 0x73, 0xFF },
         { 0xFF, 0xFF, 0x00, 0xFF }, { 0xFF, 0xFF, 0x00, 0xFF }, { 0x80, 0x80, 0xFF, 0xFF },
     };
@@ -1233,39 +1224,37 @@ static void panel_placeholder_a(u32 *out) {
     u32 list1[6] = { 24, 33, 101, 110, 178, 187 };
     u32 shadow[9] = { 0x19FF1900, 0x19FF1900 };
 
-    fn_1_49514((u32 *)colors);
-    fn_1_49514(list0);
-    fn_1_49514(list1);
-    fn_1_49514(shadow);
+    fn_1_49514(colors[0]);
+    fn_1_49514(*(GXColor *)list0);
+    fn_1_49514(*(GXColor *)list1);
+    fn_1_49514(*(GXColor *)shadow);
     fn_1_496FC((f32)(*out * 255.0), 20.0f);
 }
 
 static void panel_placeholder_b(void) {
     u32 list0[4] = { 26, 35, 316, 325 };
-    u8 color0[4] = { 0xFF, 0xFF, 0xFF, 0x00 };
+    GXColor color0 = { 0xFF, 0xFF, 0xFF, 0x00 };
     u8 shadow0[4] = { 0x19, 0xFF, 0x19, 0x00 };
     u32 list1[4] = { 26, 35, 316, 325 };
     u32 colors[4] = { 0x19FF1900, 0x00FFFFFF, 0x00FFFFFF, 0xFFFFFF00 };
 
-    fn_1_49514(list0);
-    fn_1_49514((u32 *)color0);
-    fn_1_49514((u32 *)shadow0);
-    fn_1_49514(list1);
-    fn_1_49514(colors);
+    fn_1_49514(*(GXColor *)list0);
+    fn_1_49514(color0);
+    fn_1_49514(*(GXColor *)shadow0);
+    fn_1_49514(*(GXColor *)list1);
+    fn_1_49514(*(GXColor *)colors);
     fn_1_49590(0.8f);
     fn_1_4AE0C("%-2d", 0);
 }
 
-void fn_1_143E7C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void* arg6) {
-    u32 local;
+void fn_1_143E7C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, GXColor color) {
     f32 value;
 
     fn_1_49410();
     fn_1_494DC(0x13);
     fn_1_495B0((u32)0x8000 << 16);
     fn_1_495C8(2);
-    local = *(u32*)arg6;
-    fn_1_49514((void *)&local);
+    fn_1_49514(color);
     fn_1_4966C(-2.0f, 0.0f);
     value = 0.75f;
     fn_1_4955C(value, value);
@@ -1285,8 +1274,7 @@ static void draw_time_placeholder(u32 x, u32 y, u32 min, u32 sec, u32 msec) {
 
 
 void fn_1_143F5C(s32 x, s32 y, s32 idx) {
-    u8 color[4];
-    u32 colorCopy;
+    GXColor color;
     u32 list0[4] = {0x1a, 0x23, 0x13c, 0x145};
     u32 list1[2] = {0x18, 0x21};
     fn_1_143F5C_Args args;
@@ -1304,10 +1292,10 @@ void fn_1_143F5C(s32 x, s32 y, s32 idx) {
     args.count1 = 2;
     fn_1_144A5C((void *)&args);
 
-    color[0] = 0xa0;
-    color[1] = 0xff;
-    color[2] = 0;
-    color[3] = 0xff;
+    color.r = 0xa0;
+    color.g = 0xff;
+    color.b = 0;
+    color.a = 0xff;
 
     packet = lbl_1_rodata_26F8;
     packet.image = 0x9903;
@@ -1324,8 +1312,7 @@ void fn_1_143F5C(s32 x, s32 y, s32 idx) {
     fn_1_495B0(0x80000000);
     fn_1_495C8(2);
     fn_1_496FC((x + 0x14c - fn_1_48690(0x9904)), (y + 0x10));
-    colorCopy = *(u32 *)color;
-    fn_1_49514((void *)&colorCopy);
+    fn_1_49514(color);
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4AE0C("%4d", (s32)lbl_1_bss_26304[idx]);
 
@@ -2368,7 +2355,7 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         color.b = 255;
         color.r = 255;
         color.g = 255.0f * ((1.0f - lbl_8006D188((s32)(65536.0f * ((s32)lbl_801A66A4 % 60) / 60.0f))) / 2.0f);
-        set_color(color);
+        fn_1_49514(color);
     }
     if (lbl_1_bss_8E52C != 0) {
         if (fn_8006FC1C((void *)(lbl_1_data_212A8[fn_1_12C930(entry->unk_24)]), "GOMAR & SHIOH")) {
@@ -2434,18 +2421,8 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
             }
         }
         if (lbl_1_bss_8E51D == 6 && arg1->unk_20 == (s32)((u32)fn_1_155F8C())) {
-            {
-                GXColor loc_14 = { 0xFF, 0xFF, 0x00, 0xFF };
-                fn_1_49514((u32 *)&loc_14);
-            }
-            {
-                GXColor loc_10;
-                GXColor loc_C = { 0x00, 0x00, 0x00, 0x00 };
-                loc_C.g = (255.0f * lbl_8006D188((s16)(lbl_801A66A4 << 8)));
-                loc_C.b = (255.0f * lbl_8006D188((s16)(lbl_801A66A4 << 8)));
-                loc_10 = loc_C;
-                fn_1_49528((u32 *)&loc_10);
-            }
+            fn_1_49514((GXColor){0xFF, 0xFF, 0x00, 0xFF});
+            fn_1_49528((GXColor){0x00, 255.0f * lbl_8006D188((s16)(lbl_801A66A4 << 8)), 255.0f * lbl_8006D188((s16)(lbl_801A66A4 << 8)), 0x00});
             if (lbl_1_bss_8E594 != 0) {
                 if (lbl_801A66A4 % 60 > 10) {
                     strncpy(loc_34 + strlen(loc_34), "\201\350", 3);
@@ -2560,10 +2537,7 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
             loc_18.b = 255;
             loc_18.r = 255;
             loc_18.g = 255.0f * ((1.0f - lbl_8006D188((s32)(65536.0f * ((s32)lbl_801A66A4 % 60) / 60.0f))) / 2.0f);
-            {
-                GXColor loc_8 = loc_18;
-                fn_1_49514((u32 *)&loc_8);
-            }
+            fn_1_49514(loc_18);
         }
         if (lbl_1_bss_8E52C != 0) {
             if (fn_8006FC1C((void *)lbl_1_data_212A8[fn_1_12C930(arg1->unk_24)], "GOMAR & SHIOH") != 0) {
@@ -2828,9 +2802,9 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
 
     char buf[256];
     FontDrawPacket packet;
-    struct Results56 a;
-    struct Results56 b;
-    struct Results56 c;
+    RankedTime best;
+    RankedTime max_speed;
+    RankedTime best_lap;
     s32 pos;
     s32 x;
     s32 y;
@@ -2861,7 +2835,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
         packet.y = 92.0f;
         packet.z = 60.0f;
         fn_1_4F734(&packet);
-        fn_1_156218(*((u8 *)arg1 + 0x34), &a, &b, &c);
+        fn_1_156218(*((u8 *)arg1 + 0x34), &best.record, &max_speed.record, &best_lap.record);
         if (lbl_1_bss_8E559 == 0) { x = -1; y = 115; z = 319; }
         if (lbl_1_bss_8E559 == 1) { x = 101; y = -1; z = 326; }
         if (lbl_1_bss_8E559 == 2) { x = 106; y = 341; z = -1; }
@@ -2870,13 +2844,13 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
         if (z != -1) { FONT_SETUP(21); fn_1_496FC((f32)z, 105.0f); fn_1_4AE0C("BEST LAP"); }
         if (x != -1) {
             FONT_SETUP(18);
-            sprintf(buf, "%02d:%02d;%03d", (a.a[0] >> 20) & 255, (a.a[0] >> 12) & 255, a.a[0] & 4095);
+            sprintf(buf, "%02d:%02d;%03d", (best.record.time >> 20) & 255, (best.record.time >> 12) & 255, best.record.time & 4095);
             fn_1_496FC((x + 106), 105.0f);
             fn_1_4A0D8(buf);
         }
         if (y != -1) {
             FONT_SETUP(18);
-            sprintf(buf, "  %04d", *(u16 *)((u8 *)&b + 0x18));
+            sprintf(buf, "  %04d", max_speed.record.speed);
             fn_1_496FC((y + 89), 105.0f);
             fn_1_4A0D8(buf);
             packet = lbl_1_rodata_26F8;
@@ -2887,7 +2861,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
         }
         if (z != -1) {
             FONT_SETUP(18);
-            sprintf(buf, "%02d:%02d;%03d", (c.a[1] >> 20) & 255, (c.a[1] >> 12) & 255, c.a[1] & 4095);
+            sprintf(buf, "%02d:%02d;%03d", (best_lap.record.lap >> 20) & 255, (best_lap.record.lap >> 12) & 255, best_lap.record.lap & 4095);
             fn_1_496FC((z + 101), 105.0f);
             fn_1_4A0D8(buf);
         }

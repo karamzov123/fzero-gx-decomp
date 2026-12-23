@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/game_progress.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -74,7 +75,7 @@ extern u32 fn_1_485A8(s32);
 extern void fn_1_1420A4(void);
 extern void * fn_1_86254(int);
 extern u16 fn_1_486C4(u32);
-extern s32 fn_1_156218(u32, void *, void *, void *);
+extern s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u32 fn_1_F1B94(void);
 extern f32 fn_1_51B84(f32);
 extern f32 fn_1_51BFC(f32);

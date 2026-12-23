@@ -1,3 +1,4 @@
+#include "game/game_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "msl/math.h"
 #include "game/name_tables.h"
@@ -369,13 +370,10 @@ typedef struct {
 
 
 /* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_602C { u32 unk_0; };
 
 /* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_6030 { u32 unk_0; };
 
 /* _prologue */
-struct fn_1_CFCA4_lbl_1_rodata_6038 { u32 unk_0; };
 
 
 
@@ -529,7 +527,7 @@ extern void fn_1_128E8C(u8, fn_1_D0428_Record *);
 extern void fn_1_128E8C(u32, fn_1_D0428_Record *);
 #endif
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
-extern s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2);
+extern s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern f32 fn_1_15E1D0(u32 arg0);
 extern void *fn_1_15F618(s32 index);
 extern void fn_1_3EF14(void *arg1);
@@ -548,7 +546,7 @@ extern u8 fn_1_3F7E0(void);
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32 index);
 extern u16 fn_1_486C4(u32 value);
-extern void fn_1_49514(u32 *value);
+extern void fn_1_49514(GXColor value);
 extern Sprite *fn_1_4DF60(void);
 extern int fn_1_4F734(FontDrawPacket *);
 extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, uintptr_t);
@@ -1381,8 +1379,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
         fn_1_494DC(digits);
         fn_1_496FC(dx + entries[i].ofs_x, dy + entries[i].ofs_y);
         fn_1_4954C(i * 10 + 2);
-        color = lbl_1_rodata_5C94;
-        fn_1_49514((u32 *)&color);
+        fn_1_49514(lbl_1_rodata_5C94);
         if (!flag) {
             fn_1_4955C(1.1f, 1.1f);
         }
@@ -3002,9 +2999,8 @@ void fn_1_CEB38(void) {
     FontDrawPacket packet2;
     FontDrawPacket packet3;
 #if VERSION != VERSION_JPN
-    u32 out1;
-    GXColor color;
-    u32 out2;
+    f32 out1;
+    u8 out2;
     ClearRecord *rec;
 #endif
     s32 n;
@@ -3166,18 +3162,13 @@ void fn_1_CEB38(void) {
 
 #if VERSION != VERSION_JPN
     if ((lbl_1_data_3D544[fn_1_5910()] >> 1) & 1) {
-        rec = ((ClearRecord *)fn_1_3F0D8( (u8)(fn_1_8623C()), (f32 *)(u32 *)(&out1), (u8 *)(u32 *)(&out2)));
+        rec = ((ClearRecord *)fn_1_3F0D8( (u8)(fn_1_8623C()), &out1, &out2));
         fn_1_49410();
         fn_1_494DC(5);
         fn_1_495B0(0x80000000);
         fn_1_495C8(2);
         fn_1_496FC(320.0f, 320.0f);
-        {
-            static const GXColor clear_color = {0xFF, 0xFF, 0, 0};
-
-            color = clear_color;
-        }
-        fn_1_49514((u32 *)&color);
+        fn_1_49514((GXColor){0xFF, 0xFF, 0, 0});
         fn_1_49590(0.5f);
         fn_1_4955C(1.5f, 1.5f);
         fn_1_4AE0C("CLEAR TIME");
@@ -3206,8 +3197,6 @@ static const GXColor lbl_1_rodata_5FF4 = {0, 0, 0, 0};
 
 void fn_1_CF5B0(s32 self) {
     FontDrawPacket loc_10;
-    GXColor spC;
-    GXColor sp8;
     s32 var_r30;
     s32 var_r31;
 
@@ -3222,8 +3211,7 @@ void fn_1_CF5B0(s32 self) {
             }
             fn_1_49410();
             if (var_r30 != 0) {
-                spC = lbl_1_rodata_5FF0;
-                fn_1_49514((u32 *)&spC);
+                fn_1_49514(lbl_1_rodata_5FF0);
             }
             fn_1_494DC(0x10);
             fn_1_495C8(9);
@@ -3244,8 +3232,7 @@ void fn_1_CF5B0(s32 self) {
             fn_1_49410();
             fn_1_494DC(0x11);
             fn_1_495C8(9);
-            sp8 = lbl_1_rodata_5FF4;
-            fn_1_49514((u32 *)&sp8);
+            fn_1_49514(lbl_1_rodata_5FF4);
             fn_1_495A0(0.5f);
             if (var_r31 > 0x63) {
                 fn_1_4955C(0.67f, 1.0f);
@@ -3387,10 +3374,10 @@ static void fn_1_D0428_course_name(f32 alpha) {
 /* fzgx:end fn_1_CFB28 */
 
 /* fzgx:begin fn_1_CFCA4 */
-static const struct fn_1_CFCA4_lbl_1_rodata_602C lbl_1_rodata_602C = {0x32496400};
-static const struct fn_1_CFCA4_lbl_1_rodata_6030 lbl_1_rodata_6030 = {0xA3ADB900};
+static const GXColor lbl_1_rodata_602C = {0x32, 0x49, 0x64, 0x00};
+static const GXColor lbl_1_rodata_6030 = {0xA3, 0xAD, 0xB9, 0x00};
 static const GXColor lbl_1_rodata_6034 = {0x44, 0x49, 0x4E, 0};
-static const struct fn_1_CFCA4_lbl_1_rodata_6038 lbl_1_rodata_6038 = {0xA0FFFF00};
+static const GXColor lbl_1_rodata_6038 = {0xA0, 0xFF, 0xFF, 0x00};
 
 void fn_1_CFCA4(f32 arg1, f32 arg2, const char *arg0, f32 arg3) {
 #if VERSION != VERSION_JPN
@@ -3401,14 +3388,10 @@ void fn_1_CFCA4(f32 arg1, f32 arg2, const char *arg0, f32 arg3) {
     s32 v4;
     s32 v5;
     FontDrawPacket packet;
-    struct fn_1_CFCA4_lbl_1_rodata_602C color0;
-    struct fn_1_CFCA4_lbl_1_rodata_6030 color1;
-    struct fn_1_CFCA4_lbl_1_rodata_602C color2;
-    struct fn_1_CFCA4_lbl_1_rodata_6038 color3;
-    u32 loc_14;
-    u32 loc_10;
-    u32 loc_C;
-    u32 loc_8;
+    GXColor color0;
+    GXColor color1;
+    GXColor color2;
+    GXColor color3;
 #if VERSION == VERSION_JPN
     color0 = lbl_1_rodata_602C;
     color1 = lbl_1_rodata_6030;
@@ -3419,7 +3402,7 @@ void fn_1_CFCA4(f32 arg1, f32 arg2, const char *arg0, f32 arg3) {
     color1 = lbl_1_rodata_6030;
     v9 = 0.3f * arg3;
 #endif
-    color2 = *(struct fn_1_CFCA4_lbl_1_rodata_602C *)&lbl_1_rodata_6034;
+    color2 = lbl_1_rodata_6034;
     fn_1_49410();
     fn_1_495C8(1);
     fn_1_495B0(0x10000);
@@ -3433,20 +3416,17 @@ void fn_1_CFCA4(f32 arg1, f32 arg2, const char *arg0, f32 arg3) {
         fn_1_495B0(0x80000000);
     }
 #endif
-    loc_14 = color0.unk_0;
-    fn_1_49514(&loc_14);
+    fn_1_49514(color0);
     fn_1_49748(0.21f);
     fn_1_495A0(VERSION_SELECT(v0, v0, 0.3f * arg3));
     v4 = arg1;
     v5 = arg2;
     fn_1_52968(v4, v5, arg0, 4.0f);
-    loc_10 = color1.unk_0;
-    fn_1_49514(&loc_10);
+    fn_1_49514(color1);
     fn_1_49748(0.17f);
     fn_1_495A0(VERSION_SELECT(v1, v1, 0.4f * arg3));
     fn_1_52968(v4, v5, arg0, 3.0f);
-    loc_C = color2.unk_0;
-    fn_1_49514(&loc_C);
+    fn_1_49514(color2);
     fn_1_49748(0.12f);
     fn_1_495A0(VERSION_SELECT(v9, v9, 0.7f * arg3));
     fn_1_52968(v4, v5, arg0, 2.0f);
@@ -3456,8 +3436,7 @@ void fn_1_CFCA4(f32 arg1, f32 arg2, const char *arg0, f32 arg3) {
     packet.rotation_z = -0x4000;
     packet.y = 1.0f;
     fn_1_51914(&packet);
-    loc_8 = color3.unk_0;
-    fn_1_49514(&loc_8);
+    fn_1_49514(color3);
     fn_1_49748(0.0f);
     fn_1_495A0(arg3);
 #if VERSION != VERSION_JPN
@@ -3546,16 +3525,15 @@ static const GXColor lbl_1_rodata_6058 = {0, 0xFF, 0, 0};
 /* The first two parameters are not used here. fn_1_D0428 passes them in r3 and r4 (lha), so they are parameters. */
 void fn_1_D01B0(u32 unused1, s16 unused2, f32 farg0) {
     FontDrawPacket loc_B8;
-    u32 sp80[14];
-    u32 sp48[14];
-    u32 sp10[14];
-    u32 sp8[2];
+    RankedTime best;
+    RankedTime max_speed;
+    RankedTime best_lap;
     u32 flags;
     s16 temp_r30;
     s16 temp_r30_2;
 
-    fn_1_156218(lbl_1_bss_3C30.unk_6, sp80, sp48, sp10);
-    flags = sp80[0];
+    fn_1_156218(lbl_1_bss_3C30.unk_6, &best.record, &max_speed.record, &best_lap.record);
+    flags = best.record.time;
     loc_B8 = lbl_1_rodata_26F8;
     loc_B8.image = 0xBB03;
     temp_r30 = (fn_1_486C4(0xBB03U) / 3);
@@ -3583,8 +3561,7 @@ void fn_1_D01B0(u32 unused1, s16 unused2, f32 farg0) {
     fn_1_496FC(452.0f, 409.0f);
     fn_1_4954C(4.0f);
     fn_1_495A0(farg0);
-    *(GXColor *)&sp8[0] = lbl_1_rodata_6058;
-    fn_1_49514(sp8);
+    fn_1_49514(lbl_1_rodata_6058);
     fn_1_495FC();
     fn_1_4AE0C("%02d;%02d<%03d", (u8) (flags >> 0x14U), (u8) (flags >> 0xCU), flags & 0xFFF);
 }

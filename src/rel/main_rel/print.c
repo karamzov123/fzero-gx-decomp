@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "font.h"
 #include "msl/string.h"
@@ -24,7 +25,7 @@ typedef struct {
 } FontEntry;
 
 extern FontEntry lbl_1_data_1AEA8[];
-extern void fn_1_49514(u32 *);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
@@ -138,16 +139,15 @@ void debug_print_number(u32 arg0) {
     u32 v0;
     u32 v1;
     u32 v2;
-    s8 loc_8[8];
+    GXColor color;
     v0 = ((arg0 & 0xC0) | 63);
     v1 = (((arg0 << 2) & 0xC0) | 63);
     v2 = (((arg0 << 4) & 0xC0) | 63);
-    loc_8[4] = v0;
-    loc_8[5] = v1;
-    loc_8[6] = v2;
-    loc_8[7] = (((arg0 & 0x3) << 6) | 63);
-    *(u32 *)&loc_8[0] = *(u32 *)&loc_8[4];
-    fn_1_49514((u32 *)loc_8);
+    color.r = v0;
+    color.g = v1;
+    color.b = v2;
+    color.a = (((arg0 & 0x3) << 6) | 63);
+    fn_1_49514(color);
 }
 
 // Stores the current value in the driver's status byte.

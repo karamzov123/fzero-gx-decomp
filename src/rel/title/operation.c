@@ -114,11 +114,11 @@ extern void game_b_load_extra_by_index(u32 index);
 extern void game_b_free_extra(u32 index);
 extern void fn_1_469BC(void);
 extern void fn_1_46EE8(void);
-extern void fn_1_49514(void *);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_4BB0(void);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D0D4(void *, f32);
+extern void fn_1_4D0D4(GXColor color, f32 value);
 extern s8 fn_1_5370(s8, u32);
 extern void fn_1_53B14(void *, f32, f32, f32, f32, f32);
 extern void fn_1_55FF0(f32);
@@ -684,7 +684,6 @@ void fn_8_6C90(void) {
     f64 sq;
     f32 t;
     f32 k;
-    GXColor c;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 0x1e) {
         sound_se_play(0xA9120E00);
@@ -720,16 +719,10 @@ void fn_8_6C90(void) {
     fn_1_4AE0C(lbl_8_data_81BC[lbl_801A66B4]);
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_81F0[lbl_801A66B4]);
-    {
-        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
-        base.a = 255.0f * (f32)sq;
-        c = base;
-        fn_1_4D0D4(&c, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * (f32)sq}, 20.0f);
 }
 
 void fn_8_6F1C(void) {
-    GXColor c;
     f32 temp_f0;
     f32 temp_f2;
     f32 temp_f31;
@@ -770,12 +763,7 @@ void fn_8_6F1C(void) {
     fn_1_4AE0C(lbl_8_data_8224[lbl_801A66B4]);
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8258[lbl_801A66B4]);
-    {
-        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
-        base.a = 255.0f * temp_f31;
-        c = base;
-        fn_1_4D0D4(&c, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * temp_f31}, 20.0f);
 }
 
 void fn_8_71A8(void) {
@@ -783,7 +771,6 @@ void fn_8_71A8(void) {
     f32 t;
     f32 sq;
     s32 end;
-    GXColor c2;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         sound_se_play(0xA9120A00);
@@ -825,12 +812,7 @@ void fn_8_71A8(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_82E4[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8344[lbl_801A66B4]);
-    {
-        GXColor c = { 0xFF, 0xFF, 0xFF, 0x00 };
-        c.a = 255.0f * sq;
-        c2 = c;
-        fn_1_4D0D4(&c2, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
 }
 
 void fn_8_7484(void) {
@@ -872,21 +854,13 @@ void fn_8_7484(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_83E4[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8420[lbl_801A66B4]);
-    {
-        GXColor arg;
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-
-        color.a = 255.0f * alpha;
-        arg = color;
-        fn_1_4D0D4(&arg, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
 }
 
 void fn_8_7734(void) {
     s32 x;
     f32 t;
     f32 a;
-    GXColor c;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         sound_se_play(0xA9120600);
     }
@@ -919,16 +893,10 @@ void fn_8_7734(void) {
     fn_1_4AE0C(lbl_8_data_8458[lbl_801A66B4]);
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_84B8[lbl_801A66B4]);
-    {
-        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
-        base.a = 255.0f * a;
-        c = base;
-        fn_1_4D0D4(&c, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * a}, 20.0f);
 }
 
 void fn_8_79C0(void) {
-    GXColor c;
     f32 temp_f31;
     f32 var_f2;
     f32 tmp;
@@ -968,16 +936,10 @@ void fn_8_79C0(void) {
     fn_1_4AE0C(lbl_8_data_84EC[lbl_801A66B4]);
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8554[lbl_801A66B4]);
-    {
-        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
-        base.a = 255.0f * temp_f31;
-        c = base;
-        fn_1_4D0D4(&c, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * temp_f31}, 20.0f);
 }
 
 void fn_8_7C4C(void) {
-    GXColor arg;
     f32 t;
     s32 x;
 
@@ -1014,19 +976,13 @@ void fn_8_7C4C(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8600[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8674[lbl_801A66B4]);
-    {
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-        color.a = 255.0f * t;
-        arg = color;
-        fn_1_4D0D4(&arg, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
 }
 
 void fn_8_7EFC(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    GXColor color;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
         sound_se_play(0xA9120100);
     if (lbl_8_bss_3CC < 15.0) {
@@ -1056,12 +1012,7 @@ void fn_8_7EFC(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8704[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8770[lbl_801A66B4]);
-    {
-        GXColor white = {255, 255, 255, 0};
-        white.a = (255.0f * alpha);
-        color = white;
-        fn_1_4D0D4(&color, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
 }
 
 void fn_8_81AC(void) {
@@ -1097,13 +1048,7 @@ void fn_8_81AC(void) {
     fn_1_4D0A0();
     fn_1_4AE0C(lbl_8_data_87DC[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8840[lbl_801A66B4]);
-    {
-        GXColor c2;
-        GXColor init = { 0xFF, 0xFF, 0xFF, 0x00 };
-        init.a = 255.0f * alpha;
-        c2 = init;
-        fn_1_4D0D4(&c2, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
     if (lbl_8_bss_3CC < 240 && lbl_8_bss_3CC > 0) {
         fn_8_CC4C(505, 394);
     }
@@ -1113,7 +1058,6 @@ void fn_8_8440(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    GXColor color;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
         sound_se_play(0xA9120200);
     if (lbl_8_bss_3CC < 15.0) {
@@ -1143,12 +1087,7 @@ void fn_8_8440(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_88D0[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_88FC[lbl_801A66B4]);
-    {
-        GXColor white = {255, 255, 255, 0};
-        white.a = (255.0f * alpha);
-        color = white;
-        fn_1_4D0D4(&color, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
     fn_8_CC4C(505, 394);
 }
 
@@ -1185,13 +1124,7 @@ void fn_8_86FC(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8974[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_89CC[lbl_801A66B4]);
-    {
-        GXColor copy;
-        GXColor c = {255, 255, 255, 0};
-        c.a = 255.0f * alpha;
-        copy = c;
-        fn_1_4D0D4(&copy, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
     fn_8_CC4C(505, 394);
 }
 
@@ -1199,7 +1132,6 @@ void fn_8_89B8(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    GXColor color;
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
@@ -1227,12 +1159,7 @@ void fn_8_89B8(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8A58[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8ABC[lbl_801A66B4]);
-    {
-        GXColor white = {255, 255, 255, 0};
-        white.a = (255.0f * alpha);
-        color = white;
-        fn_1_4D0D4(&color, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){255, 255, 255, (255.0f * alpha)}, 20.0f);
     fn_8_CC4C(0x1b7, 0xb1);
 }
 
@@ -1846,13 +1773,7 @@ void fn_8_9B44(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_96AC[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor arg;
-        GXColor color = {255, 255, 255, 0};
-        color.a = 255.0f * alpha;
-        arg = color;
-        fn_1_4D0D4(&arg, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
     if (lbl_8_bss_3CC < lbl_8_bss_3D0 - 180) {
         alpha = (f32)lbl_8_bss_3CC / (lbl_8_bss_3D0 - 180);
         alpha = 2.0f * (1.0f - alpha);
@@ -1920,13 +1841,7 @@ void fn_8_9FB4(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_9778[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor arg;
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-        color.a = 255.0f * sq;
-        arg = color;
-        fn_1_4D0D4(&arg, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * sq}, 20.0f);
     {
         if (lbl_8_bss_3CC > lbl_8_bss_3D0 - 30) {
             lbl_8_bss_2CC.x = 112.0f - 272.0f * (lbl_8_bss_3D0 - lbl_8_bss_3CC) / 30.0f;
@@ -1984,13 +1899,7 @@ void fn_8_A3A4(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_982C[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor arg;
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-        color.a = 255.0f * t;
-        arg = color;
-        fn_1_4D0D4(&arg, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * t}, 20.0f);
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
@@ -2001,10 +1910,7 @@ void fn_8_A3A4(void) {
     fn_1_496FC(pos, 345.0f);
     fn_1_4954C(0.0900000036f);
     fn_1_4955C(1.0f, 1.11111116f);
-    {
-        GXColor red = { 0xFF, 0x40, 0x40, 0xFF };
-        fn_1_49514(&red);
-    }
+    fn_1_49514((GXColor){0xFF, 0x40, 0x40, 0xFF});
     if (lbl_8_bss_3CC <= lbl_8_bss_3D0 && lbl_8_bss_3CC > lbl_8_bss_3D0 * 2 / 3) {
         t = (f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 * 2 / 3) / (lbl_8_bss_3D0 / 3);
         fn_1_495A0(lbl_8006D0B4(t));
@@ -2062,13 +1968,7 @@ void fn_8_A954(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_990C[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor copy;
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-        color.a = 255.0f * opacity;
-        copy = color;
-        fn_1_4D0D4(&copy, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * opacity}, 20.0f);
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 / 2 + 60) {
         lbl_8_bss_3C8 = 120;
         lbl_8_bss_3C4 = 1;
@@ -2105,13 +2005,7 @@ void fn_8_ABBC(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_99BC[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor color2;
-        GXColor color = { 255, 255, 255, 0 };
-        color.a = 255.0f * alpha;
-        color2 = color;
-        fn_1_4D0D4(&color2, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){255, 255, 255, 255.0f * alpha}, 20.0f);
     lbl_8_bss_2CC.angle = 0;
     lbl_8_bss_344.angle = lbl_801A66A0 << 9;
 }
@@ -2121,7 +2015,6 @@ void fn_8_ADF4(void) {
     f32 t;
     f32 alpha;
     f32 inv;
-    GXColor color2;
     s32 ca;
     s32 x;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
@@ -2151,12 +2044,7 @@ void fn_8_ADF4(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_9AB8[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-        color.a = 255.0f * alpha;
-        color2 = color;
-        fn_1_4D0D4(&color2, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
     lbl_8_bss_380.scale = 0.0f;
     lbl_8_bss_344.scale = 0.0f;
     lbl_8_bss_308.scale = 0.0f;
@@ -2216,13 +2104,7 @@ void fn_8_B138(void) {
     fn_1_49748(5.0f);
     fn_1_4AE0C(lbl_8_data_9B8C[lbl_801A66B4]);
     fn_1_49738(0);
-    {
-        GXColor copy;
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
-        color.a = 255.0f * alpha;
-        copy = color;
-        fn_1_4D0D4(&copy, 20.0f);
-    }
+    fn_1_4D0D4((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha}, 20.0f);
     op_place_sprite(&lbl_8_bss_2CC, 1.0f, 0.0f, 90.0f);
     fn_8_C9A8(0, 0, 1.0f);
 }
@@ -2661,7 +2543,6 @@ void fn_8_C7B0(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
 }
 
 void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
-    GXColor copy;
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -2671,12 +2552,7 @@ void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
     fn_1_4965C(4);
     fn_1_49738(fn_1_5233C);
     fn_1_49748(3.0f);
-    {
-        GXColor color = { 0xFF, 0xC8, 0x00, 0x00 };
-        color.a = 255.0f * alpha;
-        copy = color;
-        fn_1_49514(&copy);
-    }
+    fn_1_49514((GXColor){0xFF, 0xC8, 0x00, 255.0f * alpha});
     fn_1_4955C(2.0f, 2.0f);
     fn_1_496FC(x + 100, y + 240);
     fn_1_4AE0C("http");

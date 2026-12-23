@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -178,14 +179,14 @@ extern void fn_1_77200(void *effect);
 extern void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size);
 extern void fn_1_4E220(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void GXSetTevColor(u32, void *);
-extern void GXSetTevColorS10(u32, void *);
+extern void GXSetTevColor(s32 id, GXColor color);
+extern void GXSetTevColorS10(s32 id, GXColorS10 color);
 extern void fn_80072808(void);
 extern void fn_800729B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #ifdef __MWERKS__
-extern void fn_800736C0(u32,void *);
+extern void fn_800736C0(s32 index, GXColor color);
 #else
-extern void fn_800736C0(s32,void *);
+extern void fn_800736C0(s32 index, GXColor color);
 #endif
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
@@ -460,14 +461,13 @@ void fn_1_72980(ScreenEffect *arg0) {
 
 struct fn_1_75D84_Rect;
 struct fn_1_75D84_Size;
-union Color { struct {u8 r, g, b, a;} bytes; u32 word; };
+
 /* The four vec3 rows and the colour/scratch words are members of a single
    aggregate each in the original; splitting them changes the stack layout. */
 #define v168 vbuf
 #define v174 (vbuf + 3)
 #define v180 (vbuf + 6)
 #define v18C (vbuf + 9)
-#define w88 color88
 
 void *fn_1_729F8(ScreenEffect *arg0)
 {
@@ -478,32 +478,8 @@ void *fn_1_729F8(ScreenEffect *arg0)
     f32 aC0[6];
     f32 aA8[6];
     f32 a90[6];
-    union Color color84 = {{0xFF,0xFF,0xFF,0xFF}};
-    union Color color80;
-    u32 color7c;
-    u32 s78;
-    u32 s74;
-    u32 s70;
-    u32 s6C;
-    u32 s68;
-    u32 s64;
-    u32 s60;
-    u32 s5C;
-    u32 s58;
-    u32 s54;
-    u32 s50;
-    u32 s4C;
-    u32 s48;
-    u32 s44;
-    u32 s40;
-    u32 s3C;
-    u32 s38;
-    u32 s34;
-    u32 s30;
-    u32 s2C;
-    u32 s28;
-    u32 s24;
-    u32 s20;
+    GXColor color84 = {0xFF,0xFF,0xFF,0xFF};
+    GXColor color80;
     s32 mode;
     s32 flag;
     s32 i;
@@ -518,7 +494,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
     id = 0;
 
 
-    { const union Color initial = {{0xFF,0xFF,0xFF,0xFF}}; color80 = initial; }
+    { const GXColor initial = {0xFF,0xFF,0xFF,0xFF}; color80 = initial; }
     v18C[0] = 0.0f;
     v168[0] = 0.0f;
     w = arg0->capture.width;
@@ -543,9 +519,8 @@ void *fn_1_729F8(ScreenEffect *arg0)
     case 1:
         mode = 1;
     common012:
-        color84.bytes.a = (255.0f - (arg0->frame * 255) / 40.0f);
-        color7c = color84.word;
-        GXSetTevColor(1, &color7c);
+        color84.a = (255.0f - (arg0->frame * 255) / 40.0f);
+        GXSetTevColor(1, color84);
         fn_1_761B8(arg0, mode);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
@@ -570,8 +545,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         arg0->unk_E4 -= 0.025f;
         if (arg0->unk_E4 < 0.025f)
             fn_1_76C60(arg0);
-        s78 = color84.word;
-        GXSetTevColor(1, &s78);
+        GXSetTevColor(1, color84);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
@@ -600,8 +574,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         arg0->unk_E4 -= 0.025f;
         if (arg0->unk_E4 < 0.025f)
             fn_1_76C60(arg0);
-        s74 = color84.word;
-        GXSetTevColor(1, &s74);
+        GXSetTevColor(1, color84);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
@@ -611,8 +584,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
         fn_1_761B8(arg0, 1);
-        s70 = color84.word;
-        GXSetTevColor(1, &s70);
+        GXSetTevColor(1, color84);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
@@ -628,8 +600,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         lbl_8006E1B0(v180, v180);
         lbl_8006E1B0(v18C, v18C);
         fn_1_761B8(arg0, 1);
-        s6C = color84.word;
-        GXSetTevColor(1, &s6C);
+        GXSetTevColor(1, color84);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
@@ -640,8 +611,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        s68 = color84.word;
-        GXSetTevColor(1, &s68);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 0, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         v168[0] = v18C[0] = -(0.5f * arg0->capture.width) * arg0->unk_E4;
@@ -662,8 +632,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
             arg0->unk_E4 = 1.0f;
         if (arg0->frame > 40.0f)
             fn_1_76C60(arg0);
-        s64 = color84.word;
-        GXSetTevColor(1, &s64);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 1, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
@@ -675,8 +644,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        s60 = color84.word;
-        GXSetTevColor(1, &s60);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 0, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         v168[0] = v18C[0] = -(0.5f * arg0->capture.width) * arg0->unk_E4;
@@ -703,8 +671,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
             arg0->unk_E4 = 1.0f;
         if (arg0->frame > 40.0f)
             fn_1_76C60(arg0);
-        s5C = color84.word;
-        GXSetTevColor(1, &s5C);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 1, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
@@ -714,8 +681,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        s58 = color84.word;
-        GXSetTevColor(1, &s58);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 0, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         v168[0] = v18C[0] = (40.0f - arg0->frame) * ((-arg0->capture.width) / 40.0f);
@@ -723,8 +689,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
         fn_1_761B8(arg0, 1);
-        s54 = color84.word;
-        GXSetTevColor(1, &s54);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 1, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
@@ -734,8 +699,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        s50 = color84.word;
-        GXSetTevColor(1, &s50);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 0, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         lbl_8006D758();
@@ -745,8 +709,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         lbl_8006E1B0(v180, v180);
         lbl_8006E1B0(v18C, v18C);
         fn_1_761B8(arg0, 1);
-        s4C = color84.word;
-        GXSetTevColor(1, &s4C);
+        GXSetTevColor(1, color84);
         fn_800734A8(0, 0, 1, 255);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
@@ -757,13 +720,11 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        color84.bytes.a = 0xff;
+        color84.a = 0xff;
         flag = (arg0->kind == 12);
-        s48 = color84.word;
-        GXSetTevColor(2, &s48);
-        color84.bytes.a = flag ? 0xfe : 0xff;
-        s44 = color84.word;
-        GXSetTevColor(1, &s44);
+        GXSetTevColor(2, color84);
+        color84.a = flag ? 0xfe : 0xff;
+        GXSetTevColor(1, color84);
         lbl_8006D758();
         lbl_801A6D00->mtxA[0][3] = 2.0f / arg0->capture.width;
         lbl_801A6D00->mtxA[1][3] = 2.0f / arg0->capture.height;
@@ -851,23 +812,21 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
         if (arg0->kind == 12) {
-            color84.bytes.a = 0xff;
+            color84.a = 0xff;
             flag = 1;
         } else if (arg0->kind == 13) {
-            color84.bytes.a = 0xff;
+            color84.a = 0xff;
             flag = 0;
         } else if (arg0->kind == 14) {
-            color84.bytes.a = 0x80;
+            color84.a = 0x80;
             flag = 0;
         } else {
-            color84.bytes.a = 0x80;
+            color84.a = 0x80;
             flag = 0;
         }
-        s40 = color84.word;
-        GXSetTevColor(2, &s40);
-        color84.bytes.a = flag ? 0xfe : 0xff;
-        s3C = color84.word;
-        GXSetTevColor(1, &s3C);
+        GXSetTevColor(2, color84);
+        color84.a = flag ? 0xfe : 0xff;
+        GXSetTevColor(1, color84);
         fn_800724C8();
         fn_8007245C(0x2200);
         fn_80074788(0);
@@ -938,12 +897,10 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        color84.bytes.a = 0xff;
-        s38 = color84.word;
-        GXSetTevColor(2, &s38);
-        color84.bytes.a = 0xfe;
-        s34 = color84.word;
-        GXSetTevColor(1, &s34);
+        color84.a = 0xff;
+        GXSetTevColor(2, color84);
+        color84.a = 0xfe;
+        GXSetTevColor(1, color84);
         fn_800724C8();
         fn_8007245C(0x2200);
         fn_80074788(0);
@@ -1126,10 +1083,9 @@ void *fn_1_729F8(ScreenEffect *arg0)
         fn_80072EDC(0, 3);
         fn_800729B0(2, 3, 1, 2, 3);
         fn_80072AB0(0, 0, 2);
-        color84.bytes.r = 0xf0;
-        color84.bytes.g = 0xff;
-        s30 = color84.word;
-        fn_800736C0(0, &s30);
+        color84.r = 0xf0;
+        color84.g = 0xff;
+        fn_800736C0(0, color84);
         fn_800735C8(0, 12);
         fn_80072C24(0, 8, 14, 12, 15);
         fn_80072D64(0, 10, 0, 0, 1, 0);
@@ -1191,21 +1147,18 @@ void *fn_1_729F8(ScreenEffect *arg0)
         fn_80072AB0(1, 0, 0);
         fn_800729B0(2, 3, 1, 2, 3);
         fn_80072AB0(0, 0, 2);
-        color84.bytes.r = lbl_1_bss_6D1AC;
-        color84.bytes.g = (lbl_1_bss_6D1AC >> 8) & 0xff;
-        color84.bytes.a = lbl_1_bss_6D1AE;
-        s2C = color84.word;
-        GXSetTevColor(1, &s2C);
-        s28 = color84.word;
-        fn_800736C0(0, &s28);
+        color84.r = lbl_1_bss_6D1AC;
+        color84.g = (lbl_1_bss_6D1AC >> 8) & 0xff;
+        color84.a = lbl_1_bss_6D1AE;
+        GXSetTevColor(1, color84);
+        fn_800736C0(0, color84);
         fn_800735C8(0, 12);
         fn_80072C24(0, 8, 14, 3, 15);
         fn_80072D64(0, 10, 0, 0, 1, 0);
         fn_80072CC4(0, 7, 7, 7, 7);
         fn_80072E20(0, 0, 0, 0, 1, 0);
-        color80.bytes.r = lbl_1_bss_6D1B0;
-        s24 = color80.word;
-        fn_800736C0(1, &s24);
+        color80.r = lbl_1_bss_6D1B0;
+        fn_800736C0(1, color80);
         fn_800735C8(1, 13);
         fn_80072C24(1, 8, 14, 0, 0);
         fn_80072D64(1, 8, 0, 0, 1, 0);
@@ -1220,8 +1173,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         v174[0] = v180[0] = arg0->capture.width;
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->capture.height;
-        s20 = color84.word;
-        GXSetTevColor(1, &s20);
+        GXSetTevColor(1, color84);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->capture.x, (struct fn_1_75D84_Size *)&arg0->copy_x);
         break;
 
@@ -1271,16 +1223,16 @@ void *fn_1_729F8(ScreenEffect *arg0)
         fn_80072E20(3, 0, 0, 0, 1, 0);
         fn_80072AB0(3, 0, 0);
         fn_800735C8(3, 15);
-        { union Color color88[2] = {{{0xFF,0x91,0x00,0x00}},{{0xFF,0x76,0x00,0x44}}};
-        GXSetTevColorS10(1, w88); }
-        { union Color s1C = {{0x66,0x00,0xFF,0x32}};
-        fn_800736C0(0, &s1C); }
-        { union Color s18 = {{0x94,0x00,0x94,0x94}};
-        fn_800736C0(1, &s18); }
-        { union Color s14 = {{0xCB,0x00,0x05,0xCF}};
-        fn_800736C0(2, &s14); }
-        { union Color s10 = {{0x00,0xFF,0x00,0x00}};
-        fn_800736C0(3, &s10); }
+        { GXColorS10 color88 = {-0x6F, 0, -0x8A, 0x44};
+        GXSetTevColorS10(1, color88); }
+        { GXColor s1C = {0x66,0x00,0xFF,0x32};
+        fn_800736C0(0, s1C); }
+        { GXColor s18 = {0x94,0x00,0x94,0x94};
+        fn_800736C0(1, s18); }
+        { GXColor s14 = {0xCB,0x00,0x05,0xCF};
+        fn_800736C0(2, s14); }
+        { GXColor s10 = {0x00,0xFF,0x00,0x00};
+        fn_800736C0(3, s10); }
         fn_800729B0(0, 0, 1, 2, 3);
         fn_800729B0(1, 0, 3, 3, 3);
         fn_800729B0(2, 0, 0, 3, 0);
@@ -1292,9 +1244,8 @@ void *fn_1_729F8(ScreenEffect *arg0)
         break;
 
     case 33:
-        color84.bytes.a = (255 - lbl_1_bss_6D1B2);
-        { union Color s0C = color84;
-        GXSetTevColor(1, &s0C); }
+        color84.a = (255 - lbl_1_bss_6D1B2);
+        {        GXSetTevColor(1, color84); }
         fn_80072C24(0, 8, 15, 15, 15);
         fn_80072D64(0, 0, 0, 0, 1, 0);
         fn_80072CC4(0, 7, 7, 7, 1);
@@ -1322,8 +1273,7 @@ void *fn_1_729F8(ScreenEffect *arg0)
         fn_80072D64(1, 1, 0, 0, 1, 0);
         fn_80072CC4(1, 7, 7, 7, 7);
         fn_80072E20(1, 0, 0, 0, 1, 0);
-        { union Color s08 = color84;
-        fn_800736C0(0, &s08); }
+        {        fn_800736C0(0, color84); }
         fn_800735C8(2, 12);
         fn_80072C24(2, 0, 14, 8, 15);
         fn_80072D64(2, 0, 0, 0, 1, 0);
@@ -1785,10 +1735,8 @@ void fn_1_76EB8(void) {
     u32 v7;
     f32 v8,v9,v10,v11;
     struct { f32 a[6]; } loc_C;
-    GXColor loc_8;
     u16 t29;
-    loc_8 = lbl_1_data_1DAB0;
-    fn_800736C0(0, &loc_8);
+    fn_800736C0(0, lbl_1_data_1DAB0);
     fn_800724C8();
     fn_8007245C(8704);
     fn_80074788(0);

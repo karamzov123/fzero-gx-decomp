@@ -87,9 +87,9 @@ extern void fn_80007C2C(void);
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void GXCopyTex(void *, u8);
 #ifdef __MWERKS__
-extern void GXSetTevColor(u32, void *);
+extern void GXSetTevColor(s32 id, GXColor color);
 #else
-extern void GXSetTevColor(s32, void *);
+extern void GXSetTevColor(s32 id, GXColor color);
 #endif
 extern void fn_8006F1F0(Vec3 *, Vec3 *, Vec3 *);
 extern void fn_80072270(void *);
@@ -455,7 +455,7 @@ allowed:
         fn_800747D0(4, 0, 0, 0, 0, 2, 2);
         c = white;
     }
-    GXSetTevColor(0, &c);
+    GXSetTevColor(0, c);
     fn_80074918(1, 7, 0);
     fn_800720B0(0);
     fn_80072864(2);
@@ -559,6 +559,12 @@ static inline f32 cas_depth(f32 t) {
     return lbl_1_bss_850D4 + m;
 }
 
+static inline void set_grey(GXColor *c) {
+    GXColor grey = {0x80, 0x80, 0x80, 0x80};
+
+    *c = grey;
+}
+
 void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     f32 v9;
     f32 v0;
@@ -568,7 +574,7 @@ void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     f32 v5;
     f32 v6;
     CasMtx loc_78, loc_48, loc_18;
-    GXColor loc_10[2];
+    GXColor color;
 
     v0 = arg0->unk_40;
     v1 = arg0->unk_44;
@@ -587,11 +593,8 @@ void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     GXInitTexObj(lbl_1_data_3EFA8[0]->texobj2, arg0->image, 64, 64, 5, 0, 0, 0);
     GXInitTexObjLOD(lbl_1_data_3EFA8[0]->texobj2, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     fn_800724C8(); fn_8007245C(0x2200);
-    {
-        GXColor grey = {0x80, 0x80, 0x80, 0x80};
-        loc_10[0] = grey;
-    }
-    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; GXSetTevColor(1, &loc_10[1]);
+    set_grey(&color);
+    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); GXSetTevColor(1, color);
     fn_80074918(1, 7, 0); fn_800728A8(1, 4, 5, 0); fn_800720B0(0); fn_80072864(2);
     fn_80073778(lbl_1_data_3EFA8[0]->texobj2, 0);
     GXLoadTexMtxImm(lbl_801A6D00->mtxA, 30, 0);

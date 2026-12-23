@@ -164,7 +164,7 @@ extern s32 fn_1_DFBBC(CarBody *car, PhysObj *obj);
 extern s32 fn_1_E07B8(PhysObj *obj);
 extern void fn_1_E3C38(PhysObj *objs, s16 count);
 extern void fn_1_A8EF8(s16, s16);
-extern void fn_1_49514(void *color);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_E733C(u8 *obj, s16 count);
 extern void fn_1_E5CC4(PhysObj *objs, s16 count);
 extern u32 lbl_1_bss_85288[2];
@@ -3828,7 +3828,7 @@ void fn_1_E7524(PhysDebugObj *obj) {
     for (i = 0; i < 5; i++) {
         if (i == lbl_1_bss_7B14C) {
             GXColor green = {0x00, 0xFF, 0x00, 0x00};
-            fn_1_49514(&green);
+            fn_1_49514(green);
         }
         fn_1_4AE0C("%3s: ", words[i]);
         switch (i) {
@@ -3853,7 +3853,7 @@ void fn_1_E7524(PhysDebugObj *obj) {
         }
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&white);
+            fn_1_49514(white);
         }
     }
 }

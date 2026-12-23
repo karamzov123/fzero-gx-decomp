@@ -127,8 +127,8 @@ extern void fn_800711A8(AvModelArchive *archive);
 extern AvModel *fn_80071268(AvModelArchive *archive, const char *name);
 extern void fn_800713E0(AvModelArchive *archive, struct AvTextureList *textures);
 extern void fn_80071718(struct AvTextureList *textures);
-extern void fn_800725DC(GXColor *);
-extern void fn_80072614(GXColor *);
+extern void fn_800725DC(GXColor color);
+extern void fn_80072614(GXColor color);
 extern f32 (**fn_80077A18(void))[4];
 extern void *fn_80077A20(AvModel *model, void **table);
 #include "game/pad_state.h"
@@ -4041,8 +4041,6 @@ void fn_1_96C40(void *arg0) {
     s32 j;
     s32 cx;
     s32 cz;
-    GXColor c0;
-    GXColor c1;
     f32 x0;
     f32 x1;
     f32 z0;
@@ -4055,10 +4053,8 @@ void fn_1_96C40(void *arg0) {
     fn_800724C8();
     fn_8007245C(0x2200);
     fn_80074788(1);
-    c0 = colA;
-    fn_800725DC(&c0);
-    c1 = colB;
-    fn_80072614(&c1);
+    fn_800725DC(colA);
+    fn_80072614(colB);
     fn_800747D0(4, 0, 0, 0, 0, 0, 2);
     fn_80074660(0);
     fn_80073678(1);
@@ -4091,7 +4087,7 @@ void fn_1_96C40(void *arg0) {
         {
             GXColor colC = {0x00, 0x20, 0x40, 0x80};
 
-            fn_800725DC(&colC);
+            fn_800725DC(colC);
         }
     }
 }
