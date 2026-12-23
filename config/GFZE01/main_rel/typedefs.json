@@ -395,5 +395,11 @@
  },
  "lbl_1_bss_384B8": {
   "type": "struct AvTextureList *"
+ },
+ "lbl_1_data_1D960": {
+  "type": "ScreenImageFormat[11]"
+ },
+ "lbl_1_data_1D9B8": {
+  "type": "ScreenEffectImages[38]"
  }
 }

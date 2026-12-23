@@ -89,6 +89,18 @@ typedef struct MemcardKind {
     u32 unk_48;
 } MemcardKind;
 
+/* A file as it is on the card. */
+typedef struct MemcardFile {
+    u16 checksum;             /* 0x0000: of everything after it */
+    u8 type;                  /* 0x0002 */
+    u8 version;               /* 0x0003: must equal MemcardKind.unk_3E */
+    char title[0x20];         /* 0x0004: what the console shows, and the comment under it */
+    char comment[0x3C];       /* 0x0024 */
+    u8 banner[0x1800];        /* 0x0060 */
+    u8 icon[0x800];           /* 0x1860 */
+    u8 data[1];               /* 0x2060 */
+} MemcardFile;
+
 /* A file's data on its way to or from a card, and the state of the request that moves it. */
 typedef struct CardWork {
     u8 unk_0;
@@ -109,11 +121,11 @@ typedef struct CardWork {
     CARDStat stat;            /* 0x20 */
     const MemcardKind *kind;  /* 0x8C */
     u8 *dest;                 /* 0x90: where a load puts the data */
-    u8 *buffer;               /* 0x94: the file as it is on the card */
+    MemcardFile *buffer;      /* 0x94: the file as it is on the card */
     char fileName[0x20];      /* 0x98: without its extension */
     u32 dataSize;             /* 0xB8 */
     char newName[0x20];       /* 0xBC: likewise, for a rename */
-    u8 *verifyBuffer;         /* 0xDC: what was read back to check a write */
+    MemcardFile *verifyBuffer; /* 0xDC: what was read back to check a write */
     u32 unk_E0;
     u32 unk_E4;
     u32 unk_E8;
@@ -195,6 +207,22 @@ u8 pad_14[0x3C];
 typedef struct MemcardPathBuf {
     u32 w[0x13];
 } MemcardPathBuf;
+
+/* a ghost file on the card: the header, then the ghost's record */
+typedef struct MemcardGhostFile {
+    u8 pad_0[0x2060];
+    u8 car;
+    u8 course;
+    u8 pad_2062[2];
+    u8 unk_2064;
+    u8 unk_2065;
+    u8 unk_2066;
+    u8 unk_2067;
+    u8 pad_2068[0x1C];
+    u8 minutes;
+    u8 seconds;
+    u16 milliseconds;
+} MemcardGhostFile;
 
 typedef struct MemcardSerialBuf {
     u8 pad_0[0x2060];
@@ -2319,9 +2347,9 @@ static void fn_1_AB4F4_pal(CardTask *a) {
     char path[0x40];
     const MemcardKind *node = a->work->kind;
 
-    a->work->buffer[2] = a->work->unk_0;
-    a->work->buffer[3] = node->unk_3E;
-    strncpy((void *)((char *)a->work->buffer + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
+    a->work->buffer->type = a->work->unk_0;
+    a->work->buffer->version = node->unk_3E;
+    strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
     strcpy(path, lbl_1_data_3C7D8);
     if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
         strcat(path, lbl_1_data_3C7EC);
@@ -2400,11 +2428,11 @@ static void fn_1_AB4F4_pal(CardTask *a) {
         OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
     }
     if (a->work->flags & 0x20) {
-        if (fn_80006354(&info, a->work->buffer + 0x1860, 0x800, 0x1800) == 0) {
+        if (fn_80006354(&info, a->work->buffer->icon, 0x800, 0x1800) == 0) {
             OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
         }
     } else {
-        if (fn_80006354(&info, a->work->buffer + 0x60, 0x2000, 0) == 0) {
+        if (fn_80006354(&info, a->work->buffer->banner, 0x2000, 0) == 0) {
             OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
         }
     }
@@ -2985,7 +3013,7 @@ void fn_1_ABF44(CardTask *arg) {
     arg->startBytes = CARDGetXferredBytes(arg->chan);
     arg->progress = 0.0f;
     arg->flags |= 2;
-    data = arg->work->buffer + arg->work->kind->unk_44;
+    data = (u8 *)arg->work->buffer + arg->work->kind->unk_44;
     aligned = (arg->work->kind->unk_48 + 0x1fff) & ~0x1fff;
     CARDWriteAsync(&arg->fileInfo, data, aligned,
                 arg->work->kind->unk_44, 0);
@@ -3100,8 +3128,8 @@ void fn_1_AC4C4(CardTask *target) {
 }
 
 void fn_1_AC53C(CardTask *arg0) {
-    u8 *temp_r4;
-    u8 *temp_r5_2;
+    MemcardFile *temp_r4;
+    MemcardFile *temp_r5_2;
     CardWork *card;
     CardWork *card_2;
     CardWork *card_3;
@@ -3202,8 +3230,8 @@ void fn_1_AC74C(void *r3) {
 }
 
 void fn_1_AC79C(CardTask *arg0) {
-    u8 *temp_r4;
-    u8 *temp_r5_2;
+    MemcardFile *temp_r4;
+    MemcardFile *temp_r5_2;
     CardWork *card;
     CardWork *card_2;
     CardWork *card_3;
@@ -3306,9 +3334,9 @@ void fn_1_ACA1C(CardTask *state) {
 void fn_1_ACA78(void *arg0) {
     CardTask *obj = (CardTask *)arg0;
     s32 var_r30;
-    u8 *temp_r4;
-    u8 *temp_r5_2;
-    u8 *var_r3;
+    MemcardFile *temp_r4;
+    MemcardFile *temp_r5_2;
+    McFile *var_r3;
     u8 temp_r0;
     u8 temp_r0_2;
     CardWork *temp_r3;
@@ -3373,15 +3401,15 @@ void fn_1_ACA78(void *arg0) {
 #else
     var_r30 = 0;
     temp_r0 = obj->unk_2D;
-    var_r3 = obj->work->buffer;
+    var_r3 = (McFile *)obj->work->buffer;
     {
         s32 n = temp_r0;
         s32 i;
         for (i = 0; i < n; i++) {
-            if (*var_r3 == 0) {
+            if (var_r3->used == 0) {
                 var_r30 += 1;
             }
-            var_r3 += 0x30;
+            var_r3++;
         }
     }
     if (fn_1_B7EF8() != 0) {
@@ -3616,10 +3644,10 @@ void fn_1_AD1AC(CardTask *object) {
 void fn_1_AD1E4(MemcardRequest *request, CardTask *object) {
     if ((object->work->flags & 0x20) == 0) {
         if (request->comment != 0) {
-            strncpy((char *)(object->work->buffer + 0x24),
+            strncpy(object->work->buffer->comment,
                         request->comment, 0x20);
         }
-        fn_80008BA8(object->work->buffer + 0x2060,
+        fn_80008BA8(object->work->buffer->data,
                     request->buffer, object->work->dataSize);
     }
     object->unk_3 = 3;
@@ -4004,9 +4032,9 @@ void fn_1_AD264(CardTask *a)
                 fn_1_AB4F4_pal(a);
 #else
                 const MemcardKind *node = a->work->kind;
-                a->work->buffer[2] = a->work->unk_0;
-                a->work->buffer[3] = node->unk_3E;
-                strncpy((void *)((char *)a->work->buffer + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
+                a->work->buffer->type = a->work->unk_0;
+                a->work->buffer->version = node->unk_3E;
+                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
                 strcpy((void *)path1, (void *)lbl_1_data_3C7D8);
                 if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
                     strcat((void *)path1, (void *)((lbl_1_data_3C7EC)));
@@ -4017,11 +4045,11 @@ void fn_1_AD264(CardTask *a)
                     OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info1, a->work->buffer + 0x1860, 0x800, 0x1800) == 0) {
+                    if (fn_80006354(&info1, a->work->buffer->icon, 0x800, 0x1800) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
                     }
                 } else {
-                    if (fn_80006354(&info1, a->work->buffer + 0x60, 0x2000, 0) == 0) {
+                    if (fn_80006354(&info1, a->work->buffer->banner, 0x2000, 0) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
                     }
                 }
@@ -4042,9 +4070,9 @@ void fn_1_AD264(CardTask *a)
                     fn_1_AB4F4_pal(a);
 #else
                     const MemcardKind *node = a->work->kind;
-                    a->work->buffer[2] = a->work->unk_0;
-                    a->work->buffer[3] = node->unk_3E;
-                    strncpy((void *)((char *)a->work->buffer + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
+                    a->work->buffer->type = a->work->unk_0;
+                    a->work->buffer->version = node->unk_3E;
+                    strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
                     strcpy((void *)path2, (void *)lbl_1_data_3C7D8);
                     if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
                         strcat((void *)path2, (void *)((lbl_1_data_3C7EC)));
@@ -4055,11 +4083,11 @@ void fn_1_AD264(CardTask *a)
                         OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
                     }
                     if (a->work->flags & 0x20) {
-                        if (fn_80006354(&info2, a->work->buffer + 0x1860, 0x800, 0x1800) == 0) {
+                        if (fn_80006354(&info2, a->work->buffer->icon, 0x800, 0x1800) == 0) {
                             OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
                         }
                     } else {
-                        if (fn_80006354(&info2, a->work->buffer + 0x60, 0x2000, 0) == 0) {
+                        if (fn_80006354(&info2, a->work->buffer->banner, 0x2000, 0) == 0) {
                             OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
                         }
                     }
@@ -4114,9 +4142,9 @@ void fn_1_AD264(CardTask *a)
                 fn_1_AB4F4_pal(a);
 #else
                 const MemcardKind *node = a->work->kind;
-                a->work->buffer[2] = a->work->unk_0;
-                a->work->buffer[3] = node->unk_3E;
-                strncpy((void *)((char *)a->work->buffer + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
+                a->work->buffer->type = a->work->unk_0;
+                a->work->buffer->version = node->unk_3E;
+                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
                 strcpy((void *)path3, (void *)lbl_1_data_3C7D8);
                 if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
                     strcat((void *)path3, (void *)((lbl_1_data_3C7EC)));
@@ -4127,11 +4155,11 @@ void fn_1_AD264(CardTask *a)
                     OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info3, a->work->buffer + 0x1860, 0x800, 0x1800) == 0) {
+                    if (fn_80006354(&info3, a->work->buffer->icon, 0x800, 0x1800) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
                     }
                 } else {
-                    if (fn_80006354(&info3, a->work->buffer + 0x60, 0x2000, 0) == 0) {
+                    if (fn_80006354(&info3, a->work->buffer->banner, 0x2000, 0) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
                     }
                 }
@@ -4146,9 +4174,9 @@ void fn_1_AD264(CardTask *a)
                 fn_1_AB4F4_pal(a);
 #else
                 const MemcardKind *node = a->work->kind;
-                a->work->buffer[2] = a->work->unk_0;
-                a->work->buffer[3] = node->unk_3E;
-                strncpy((void *)((char *)a->work->buffer + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
+                a->work->buffer->type = a->work->unk_0;
+                a->work->buffer->version = node->unk_3E;
+                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
                 strcpy((void *)path4, (void *)lbl_1_data_3C7D8);
                 if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
                     strcat((void *)path4, (void *)((lbl_1_data_3C7EC)));
@@ -4159,11 +4187,11 @@ void fn_1_AD264(CardTask *a)
                     OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info4, a->work->buffer + 0x1860, 0x800, 0x1800) == 0) {
+                    if (fn_80006354(&info4, a->work->buffer->icon, 0x800, 0x1800) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
                     }
                 } else {
-                    if (fn_80006354(&info4, a->work->buffer + 0x60, 0x2000, 0) == 0) {
+                    if (fn_80006354(&info4, a->work->buffer->banner, 0x2000, 0) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
                     }
                 }
@@ -4195,9 +4223,9 @@ void fn_1_AD264(CardTask *a)
                 fn_1_AB4F4_pal(a);
 #else
                 const MemcardKind *node = a->work->kind;
-                a->work->buffer[2] = a->work->unk_0;
-                a->work->buffer[3] = node->unk_3E;
-                strncpy((void *)((char *)a->work->buffer + 4), (void *)((lbl_1_data_3C7CC)), 0x20);
+                a->work->buffer->type = a->work->unk_0;
+                a->work->buffer->version = node->unk_3E;
+                strncpy(a->work->buffer->title, (void *)((lbl_1_data_3C7CC)), 0x20);
                 strcpy((void *)path5, (void *)lbl_1_data_3C7D8);
                 if (lbl_801A66B4 != 5 && strcmp(node->file, (lbl_1_data_3C7E4)) == 0) {
                     strcat((void *)path5, (void *)((lbl_1_data_3C7EC)));
@@ -4208,11 +4236,11 @@ void fn_1_AD264(CardTask *a)
                     OSPanic(("memcard.c"), MC_LINE(1290), (lbl_1_data_3C7F8));
                 }
                 if (a->work->flags & 0x20) {
-                    if (fn_80006354(&info5, a->work->buffer + 0x1860, 0x800, 0x1800) == 0) {
+                    if (fn_80006354(&info5, a->work->buffer->icon, 0x800, 0x1800) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1295), (lbl_1_data_3C810));
                     }
                 } else {
-                    if (fn_80006354(&info5, a->work->buffer + 0x60, 0x2000, 0) == 0) {
+                    if (fn_80006354(&info5, a->work->buffer->banner, 0x2000, 0) == 0) {
                         OSPanic(("memcard.c"), MC_LINE(1299), (lbl_1_data_3C810));
                     }
                 }
@@ -4285,14 +4313,14 @@ void fn_1_AD264(CardTask *a)
         case -1:
             break;
         case 0:
-            a->work->stat.commentAddr = (uintptr_t)(a->work->buffer + 4) - (uintptr_t)a->work->buffer;
+            a->work->stat.commentAddr = (uintptr_t)a->work->buffer->title - (uintptr_t)a->work->buffer;
             a->work->stat.bannerFormat = (a->work->stat.bannerFormat & ~3) | 2;
-            a->work->stat.iconAddr = (uintptr_t)(a->work->buffer + 0x60) - (uintptr_t)a->work->buffer;
+            a->work->stat.iconAddr = (uintptr_t)a->work->buffer->banner - (uintptr_t)a->work->buffer;
             a->work->stat.iconFormat = (a->work->stat.iconFormat & ~3) | 2;
             a->work->stat.iconSpeed = (a->work->stat.iconSpeed & ~3) | 3;
             a->work->stat.iconSpeed &= ~0xC;
             a->work->stat.bannerFormat &= ~4;
-            *(u16 *)a->work->buffer = (u16)fn_1_1563E8(a->work->buffer + 2, a->work->size - 2);
+            a->work->buffer->checksum = (u16)fn_1_1563E8(&a->work->buffer->type, a->work->size - 2);
             a->unk_3 = 15;
             break;
         default:
@@ -4521,10 +4549,10 @@ uintptr_t lbl_1_bss_7730C = 0;
 void fn_1_AEC34(MemcardRequest *request, CardTask *operation) {
     if ((operation->work->flags & 0x20) == 0) {
         if (request->comment != 0) {
-            strncpy((char *)(operation->work->buffer + 0x24),
+            strncpy(operation->work->buffer->comment,
                         request->comment, 0x20);
         }
-        fn_80008BA8(operation->work->buffer + 0x2060,
+        fn_80008BA8(operation->work->buffer->data,
                     request->buffer, operation->work->unk_E4);
     }
     operation->unk_3 = 3;
@@ -4881,7 +4909,7 @@ void fn_1_AECCC(CardTask *arg0) {
                     if (lbl_1_bss_7730C == 0) {
                         uintptr_t p = (uintptr_t)fn_1_45D0(__OSCurrHeap, card->unk_E4, "memcard.c", MC_LINE(4000));
                         lbl_1_bss_7730C = p;
-                        fn_80008BA8((void *)p, arg0->work->buffer + 0x2060, arg0->work->unk_E4);
+                        fn_80008BA8((void *)p, arg0->work->buffer->data, arg0->work->unk_E4);
                     }
                     if (arg0->work->stat.length < arg0->work->size) {
                         lbl_1_bss_718B4 = arg0->work->result;
@@ -4920,14 +4948,14 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -1:
                     break;
                 case 0: {
-                    u16 sum = fn_1_1563E8(card->buffer + 2, card->size - 2);
+                    u16 sum = fn_1_1563E8(&card->buffer->type, card->size - 2);
                     CardWork *card2 = arg0->work;
-                    if (*(u16 *)card2->buffer != sum) {
+                    if (card2->buffer->checksum != sum) {
                         card2->result = -0x7C;
                         arg0->work->flags |= 2;
                         arg0->work->flags |= 0x800;
                         arg0->unk_3 = 1;
-                    } else if (*(u8 *)(card2->buffer + 3) != card2->kind->unk_3E) {
+                    } else if (card2->buffer->version != card2->kind->unk_3E) {
                         lbl_1_bss_718B4 = card2->result;
                         arg0->mounted = 0;
                         arg0->unk_8 = -1;
@@ -4941,7 +4969,7 @@ void fn_1_AECCC(CardTask *arg0) {
                     } else {
                         if ((card2->flags & 0x20) == 0) {
                             if (lbl_1_bss_7730C != 0) {
-                                fn_80008BA8(card2->buffer + card2->unk_E0, (void *)lbl_1_bss_7730C, card2->unk_E4);
+                                fn_80008BA8((u8 *)card2->buffer + card2->unk_E0, (void *)lbl_1_bss_7730C, card2->unk_E4);
                             }
                         }
                         arg0->unk_3 = 8;
@@ -5145,9 +5173,9 @@ void fn_1_AECCC(CardTask *arg0) {
                         fn_1_AB4F4_pal(arg0);
 #else
                         hdr = arg0->work->kind;
-                        arg0->work->buffer[2] = arg0->work->unk_0;
-                        arg0->work->buffer[3] = hdr->unk_3E;
-                        strncpy((void *)((char *)arg0->work->buffer + 4), (void *)(lbl_1_data_3C7CC), 0x20);
+                        arg0->work->buffer->type = arg0->work->unk_0;
+                        arg0->work->buffer->version = hdr->unk_3E;
+                        strncpy(arg0->work->buffer->title, (void *)(lbl_1_data_3C7CC), 0x20);
                         strcpy((void *)((char *)path.w), (void *)(lbl_1_data_3C7D8));
                         if (lbl_801A66B4 != 5 && strcmp((void *)((const char *)hdr->file), (void *)(lbl_1_data_3C7E4)) == 0) {
                             strcat((void *)((char *)path.w), (void *)(lbl_1_data_3C7EC));
@@ -5158,11 +5186,11 @@ void fn_1_AECCC(CardTask *arg0) {
                             OSPanic("memcard.c", MC_LINE(1290), lbl_1_data_3C7F8);
                         }
                         if (arg0->work->flags & 0x20) {
-                            if (!fn_80006354(&fileInfo, arg0->work->buffer + 0x1860, 0x800, 0x1800)) {
+                            if (!fn_80006354(&fileInfo, arg0->work->buffer->icon, 0x800, 0x1800)) {
                                 OSPanic("memcard.c", MC_LINE(1295), lbl_1_data_3C810);
                             }
                         } else {
-                            if (!fn_80006354(&fileInfo, arg0->work->buffer + 0x60, 0x2000, 0)) {
+                            if (!fn_80006354(&fileInfo, arg0->work->buffer->banner, 0x2000, 0)) {
                                 OSPanic("memcard.c", MC_LINE(1299), lbl_1_data_3C810);
                             }
                         }
@@ -5223,12 +5251,12 @@ void fn_1_AECCC(CardTask *arg0) {
                     arg0->work->stat.commentAddr = (uintptr_t)(p + 4) - (uintptr_t)p;
                 }
                     arg0->work->stat.bannerFormat = (arg0->work->stat.bannerFormat & ~3) | 2;
-                    arg0->work->stat.iconAddr = (uintptr_t)(arg0->work->buffer + 0x60) - (uintptr_t)arg0->work->buffer;
+                    arg0->work->stat.iconAddr = (uintptr_t)arg0->work->buffer->banner - (uintptr_t)arg0->work->buffer;
                     arg0->work->stat.iconFormat = (arg0->work->stat.iconFormat & ~3) | 2;
                     arg0->work->stat.iconSpeed = (arg0->work->stat.iconSpeed & ~3) | 3;
                     arg0->work->stat.iconSpeed &= ~0xC;
                     arg0->work->stat.bannerFormat &= ~0x4;
-                    *(u16 *)arg0->work->buffer = fn_1_1563E8(arg0->work->buffer + 2, arg0->work->size - 2);
+                    arg0->work->buffer->checksum = fn_1_1563E8(&arg0->work->buffer->type, arg0->work->size - 2);
                     arg0->unk_3 = 0x24;
                     break;
                 case -2:
@@ -5892,14 +5920,14 @@ void fn_1_B03CC(CardTask *arg0) {
             arg0->unk_3 = 1;
             break;
         case 0: {
-            u32 res = (u16)fn_1_1563E8(arg0->work->buffer + 2, arg0->work->size - 2);
-            if (*(u16 *)arg0->work->buffer != res) {
+            u32 res = (u16)fn_1_1563E8(&arg0->work->buffer->type, arg0->work->size - 2);
+            if (arg0->work->buffer->checksum != res) {
                 arg0->work->result = -124;
                 arg0->work->flags |= 2;
                 arg0->work->flags |= 0x800;
                 arg0->unk_3 = 1;
                 break;
-            } else if (*(arg0->work->buffer + 3) != *((u8 *)arg0->work->kind + 0x3e)) {
+            } else if (arg0->work->buffer->version != *((u8 *)arg0->work->kind + 0x3e)) {
                 arg0->work->result = -122;
                 arg0->unk_3 = 1;
                 break;
@@ -5919,14 +5947,14 @@ void fn_1_B03CC(CardTask *arg0) {
                     }
                 }
                 if (arg0->work->kind->unk_44 == -1) {
-                    fn_80008BA8((void *)arg0->work->dest, arg0->work->buffer + 0x2060, arg0->work->dataSize);
+                    fn_80008BA8((void *)arg0->work->dest, arg0->work->buffer->data, arg0->work->dataSize);
                     if (arg0->work->unk_0 == 1) {
-                        fn_80008BA8(arg0->unk_54, arg0->work->buffer + 0x24, 0x20);
+                        fn_80008BA8(arg0->unk_54, arg0->work->buffer->comment, 0x20);
                     }
                 } else {
-                    fn_80008BA8((void *)arg0->work->dest, arg0->work->buffer + arg0->work->unk_E0, arg0->work->unk_E4);
+                    fn_80008BA8((void *)arg0->work->dest, (u8 *)arg0->work->buffer + arg0->work->unk_E0, arg0->work->unk_E4);
                     if (arg0->work->unk_0 == 1) {
-                        fn_80008BA8(arg0->unk_54, arg0->work->buffer + 0x24, 0x20);
+                        fn_80008BA8(arg0->unk_54, arg0->work->buffer->comment, 0x20);
                     }
                 }
             }
@@ -6028,7 +6056,7 @@ void fn_1_B03CC(CardTask *arg0) {
                 }
                 if (arg0->unk_2 == 4) {
                     if (lbl_1_bss_716C0 != 0) {
-                        u8 *t;
+                        MemcardFile *t;
                         CardWork *wD;
                         wD = arg0->work;
                         t = wD->buffer;
@@ -6855,7 +6883,7 @@ void fn_1_B277C(CardTask *ctx) {
                 ctx->unk_3 = 1;
                 break;
             case 0: {
-                u8 *a;
+                MemcardFile *a;
                 CardWork *p2;
                 ctx->unk_3 = 0x17;
                 p2 = ctx->work;
@@ -6882,7 +6910,7 @@ void fn_1_B277C(CardTask *ctx) {
             case -10:
             case -4:
             case -3: {
-                u8 *a;
+                MemcardFile *a;
                 CardWork *p2;
                 ctx->unk_3 = 1;
                 p2 = ctx->work;
@@ -6895,12 +6923,12 @@ void fn_1_B277C(CardTask *ctx) {
             case 0: {
                 u16 r;
                 w = ctx->work;
-                r = fn_1_1563E8(w->buffer + 2, w->size - 2);
-                if (*(u16 *)ctx->work->buffer != r ||
-                    (ctx->work->buffer[2] == 5 &&
-                     ctx->work->buffer[3] != lbl_1_rodata_4AE0[5].unk_3E)) {
+                r = fn_1_1563E8(&w->buffer->type, w->size - 2);
+                if (ctx->work->buffer->checksum != r ||
+                    (ctx->work->buffer->type == 5 &&
+                     ctx->work->buffer->version != lbl_1_rodata_4AE0[5].unk_3E)) {
                     ctx->unk_3 = 0x21;
-rec = (McFile *)(ctx->work->verifyBuffer + ctx->unk_2D * (s32)sizeof(McFile) - (s32)sizeof(McFile));
+rec = (McFile *)ctx->work->verifyBuffer + ctx->unk_2D - 1;
 #if VERSION == VERSION_JPN
                     {
                         fn_1_46B4(__OSCurrHeap, rec->info, "memcard.c", MC_LINE(0x1933));
@@ -6934,7 +6962,7 @@ rec = (McFile *)(ctx->work->verifyBuffer + ctx->unk_2D * (s32)sizeof(McFile) - (
                     ctx->unk_3 = 8;
                 }
                 {
-                    u8 *a;
+                    MemcardFile *a;
                     CardWork *p2;
                     p2 = ctx->work;
                     a = p2->buffer;
@@ -6989,21 +7017,21 @@ rec = (McFile *)(ctx->work->verifyBuffer + ctx->unk_2D * (s32)sizeof(McFile) - (
                 ctx->unk_3 = 1;
                 break;
             case 0: {
-                u8 *dc;
-                rec = (McFile *)(w->buffer + ctx->unk_2D * (s32)sizeof(McFile) - (s32)sizeof(McFile));
+                MemcardGhostFile *dc;
+                rec = (McFile *)w->buffer + ctx->unk_2D - 1;
                 ctx->unk_3 = 0x21;
-                dc = ctx->work->verifyBuffer;
+                dc = (MemcardGhostFile *)ctx->work->verifyBuffer;
                 if (lbl_1_bss_960 == 2) {
                     if (rec->type == 2) {
-                        hdr10.m0 = dc[0x2060];
-                        hdr10.m1 = dc[0x2061];
-                        hdr10.m2 = dc[0x2084];
-                        hdr10.m3 = dc[0x2085];
-                        hdr10.m4 = *(u16 *)(dc + 0x2086);
-                        hdr10.m5 = dc[0x2064];
-                        hdr10.m6 = dc[0x2065];
-                        hdr10.m7 = dc[0x2066];
-                        hdr10.m8 = dc[0x2067];
+                        hdr10.m0 = dc->car;
+                        hdr10.m1 = dc->course;
+                        hdr10.m2 = dc->minutes;
+                        hdr10.m3 = dc->seconds;
+                        hdr10.m4 = dc->milliseconds;
+                        hdr10.m5 = dc->unk_2064;
+                        hdr10.m6 = dc->unk_2065;
+                        hdr10.m7 = dc->unk_2066;
+                        hdr10.m8 = dc->unk_2067;
                         if (dc != 0) {
                             fn_1_46B4(__OSCurrHeap, dc, "memcard.c", MC_LINE(0x19aa));
                             ctx->work->verifyBuffer = 0;
@@ -7016,7 +7044,7 @@ rec = (McFile *)(ctx->work->verifyBuffer + ctx->unk_2D * (s32)sizeof(McFile) - (
                         fn_80008BA8(rec->info, (void *)&hdr10, 0x0a);
                     } else if (rec->type == 5) {
                         if (rec->info != 0) {
-                            fn_1_F4810(dc + 0x2060, &out.m0, &out.m5, &out.m2, &out.m3,
+                            fn_1_F4810(&dc->car, &out.m0, &out.m5, &out.m2, &out.m3,
                                        &out.m4, &out.m1, &out.m9, &out.m13);
                             buf8.m0 = out.m0;
                             buf8.m1 = out.m3;
@@ -7037,7 +7065,7 @@ rec = (McFile *)(ctx->work->verifyBuffer + ctx->unk_2D * (s32)sizeof(McFile) - (
                         fn_80008BA8(rec->info, (void *)&buf8, 8);
                     }
                 } else {
-                    fn_80008BA8(rec->info, (void *)((dc + 0x2060)), ctx->work->dataSize);
+                    fn_80008BA8(rec->info, (void *)((&dc->car)), ctx->work->dataSize);
                     if (ctx->work->verifyBuffer != 0) {
                         fn_1_46B4(__OSCurrHeap, ctx->work->verifyBuffer, "memcard.c", MC_LINE(0x19d9));
                         ctx->work->verifyBuffer = 0;
@@ -7768,7 +7796,7 @@ static inline void fn_1_B4AC0_closeChannel(CardTask *c) {
     if (c->unk_2 == 4) {
         if (lbl_1_bss_716C0 != 0) {
             CardWork *d = c->work;
-            u8 *t;
+            MemcardFile *t;
             t = d->buffer;
             d->buffer = d->verifyBuffer;
             d->verifyBuffer = t;
@@ -7905,7 +7933,7 @@ void fn_1_B4AC0(void) {
             c->work->flags &= ~0x800;
             if (c->unk_2 == 4) {
                 if (lbl_1_bss_716C0 != 0) {
-                    u8 *t;
+                    MemcardFile *t;
                     CardWork *d = c->work;
                     t = d->buffer;
                     d->buffer = d->verifyBuffer;

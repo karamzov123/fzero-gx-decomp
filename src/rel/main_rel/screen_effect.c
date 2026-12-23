@@ -300,35 +300,84 @@ void fn_1_72768(u8 slot, void (*callback)(void *)) {
     entry->callback = callback;
 }
 
-Obj_1_data_1D960 lbl_1_data_1D960 = {{0x00,0x00,0x00,0x01}, 0x00000011, {0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x39,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x3A,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x13,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x27}};
-Obj_1_data_1D9B8 lbl_1_data_1D9B8 = {{0x00,0x00,0x00,0x00,0x00}, 0x00, {0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x00,0x01,0x06,0x00,0x00,0x03,0x00,0x01,0x06,0x00,0x00,0x03,0x00,0x01,0x06,0x00,0x00,0x03,0x00,0x01,0x06,0x03,0x00,0x04,0x00,0x00,0x00,0x00,0x00,0x01,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x03,0x00,0x00,0x00,0x02,0x06,0x03,0x00,0x00,0x00,0x02,0x05,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x05,0x04,0x00,0x00,0x00,0x02,0x09,0x00,0x00,0x00,0x00,0x01,0x04,0x08,0x00,0x00,0x00,0x02,0x04,0x00,0x00,0x00,0x00,0x01,0x01,0x01,0x06,0x00,0x00,0x03,0x06,0x00,0x00,0x00,0x00,0x01,0x00,0x01,0x07,0x00,0x00,0x03,0x04,0x00,0x00,0x00,0x00,0x01}};
-u32 lbl_1_data_1DA9C[5] = {0x30506020, 0x38623420, 0x60605040, 0x60505030, 0x70504020};
-u8 lbl_1_data_1DAB0[4] = {0x30,0x50,0x60,0x20};
+ScreenImageFormat lbl_1_data_1D960[11] = {
+    {0x1, 0x11},
+    {0x1, 0x39},
+    {0x1, 0x3A},
+    {0x3, 0x3},
+    {0x1, 0x1},
+    {0x3, 0x13},
+    {0x5, 0x5},
+    {0x0, 0x0},
+    {0x3, 0x3},
+    {0x6, 0x6},
+    {0x1, 0x27}
+};
+ScreenEffectImages lbl_1_data_1D9B8[38] = {
+    {{0, 0, 0, 0, 0}, 0},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{6, 6, 0, 0, 0}, 2},
+    {{6, 6, 0, 0, 0}, 2},
+    {{6, 6, 0, 0, 0}, 2},
+    {{6, 6, 0, 0, 0}, 2},
+    {{0, 1, 6, 0, 0}, 3},
+    {{0, 1, 6, 0, 0}, 3},
+    {{0, 1, 6, 0, 0}, 3},
+    {{0, 1, 6, 3, 0}, 4},
+    {{0, 0, 0, 0, 0}, 1},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{4, 6, 0, 0, 0}, 2},
+    {{6, 6, 0, 0, 0}, 2},
+    {{6, 3, 0, 0, 0}, 2},
+    {{6, 3, 0, 0, 0}, 2},
+    {{5, 0, 0, 0, 0}, 1},
+    {{6, 0, 0, 0, 0}, 1},
+    {{5, 4, 0, 0, 0}, 2},
+    {{9, 0, 0, 0, 0}, 1},
+    {{4, 8, 0, 0, 0}, 2},
+    {{4, 0, 0, 0, 0}, 1},
+    {{1, 1, 6, 0, 0}, 3},
+    {{6, 0, 0, 0, 0}, 1},
+    {{0, 1, 7, 0, 0}, 3},
+    {{4, 0, 0, 0, 0}, 1},
+};
+GXColor lbl_1_data_1DA9C[5] = {
+    {0x30, 0x50, 0x60, 0x20}, {0x38, 0x62, 0x34, 0x20}, {0x60, 0x60, 0x50, 0x40}, {0x60, 0x50, 0x50, 0x30}, {0x70, 0x50, 0x40, 0x20},
+};
+GXColor lbl_1_data_1DAB0 = {0x30, 0x50, 0x60, 0x20};
 f32 lbl_1_data_1DAB4 = 1.0f;
 f32 lbl_1_data_1DAB8 = 1.0f;
 u8 lbl_1_data_1DABC[4] = {0x08,0x00,0x00,0x00};
 u8 lbl_1_data_1DAC0[] = "screen_effect.c";
 char lbl_1_data_1DAD0[] = "Can't Double Create Heap\n";
 char lbl_1_data_1DAEC[] = "Error! : Wrong Value.";
-struct fn_1_727BC_lbl_1_data_1D960_58_E6 {
-    u8 pad_0[0x5];
-    u8 unk_5;
-};
 void fn_1_727BC(u8 arg0, u8 arg1) {
     u32 v0;
     s32 v1;
     s32 v2;
     s32 v3;
     ScreenEffect *obj;
-    struct fn_1_727BC_lbl_1_data_1D960_58_E6 *table;
+    ScreenEffectImages *table;
     s32 valid;
     v0 = (arg0 & 0xFF);
     obj = &lbl_1_bss_6C8EC[v0];
     if (v0 <= 7) {
         v1 = obj->kind;
         v2 = (arg1 & 0xFF);
-        table = (struct fn_1_727BC_lbl_1_data_1D960_58_E6 *)&lbl_1_data_1D9B8;
-        v3 = (table)[v1].unk_5 - 1;
+        table = lbl_1_data_1D9B8;
+        v3 = table[v1].count - 1;
         valid = v2 <= v3;
         if (valid != 0U && v1 != 0) return;
     }
@@ -381,7 +430,7 @@ void fn_1_72980(ScreenEffect *arg0) {
     entry = (u8 *)arg0;
     i = 0;
     index = 0;
-    while (i < ((u8 *)&lbl_1_data_1D9B8)[arg0->kind * 6 + 5]) {
+    while (i < lbl_1_data_1D9B8[arg0->kind].count) {
         fn_80073778(entry, index);
         index++;
         entry += 0x20;
@@ -986,15 +1035,15 @@ void *fn_1_729F8(ScreenEffect *arg0)
         break;
 
     case 24: {
-        if (lbl_1_data_1DAB0[0] < 255)
-            lbl_1_data_1DAB0[0]++;
-        if (lbl_1_data_1DAB0[1] < 255)
-            lbl_1_data_1DAB0[1]++;
-        if (lbl_1_data_1DAB0[2] < 255)
-            lbl_1_data_1DAB0[2]++;
-        if (lbl_1_data_1DAB0[3] < 255)
-            lbl_1_data_1DAB0[3]++;
-        if (lbl_1_data_1DAB0[0] == 255 && lbl_1_data_1DAB0[1] == 255 && lbl_1_data_1DAB0[2] == 255 && lbl_1_data_1DAB0[3] == 255) {
+        if (lbl_1_data_1DAB0.r < 255)
+            lbl_1_data_1DAB0.r++;
+        if (lbl_1_data_1DAB0.g < 255)
+            lbl_1_data_1DAB0.g++;
+        if (lbl_1_data_1DAB0.b < 255)
+            lbl_1_data_1DAB0.b++;
+        if (lbl_1_data_1DAB0.a < 255)
+            lbl_1_data_1DAB0.a++;
+        if (lbl_1_data_1DAB0.r == 255 && lbl_1_data_1DAB0.g == 255 && lbl_1_data_1DAB0.b == 255 && lbl_1_data_1DAB0.a == 255) {
             fn_1_76C60(arg0);
         } else {
             lbl_1_data_1DAB4 = lbl_1_data_1DAB4 + 0.01f * (1.0f - lbl_1_data_1DAB4);
@@ -1421,22 +1470,16 @@ void fn_1_76218(s32 arg0) {
 }
 char lbl_1_data_1DC54[] = "Error!: ScrefcSetMode   Manager is Full\n";
 
-void fn_1_76448(ScreenEffect *arg0, u32 arg1) {
-    u32 v0;
-    s32 v1;
-    u8 v2;
-    uintptr_t v3;
-    v0 = (arg1 & 0xFF);
-    v1 = (arg0->kind * 6);
-    v2 = *(((u8 *)&lbl_1_data_1D9B8 + v1) + v0);
-    v3 = (uintptr_t)((u8 *)&lbl_1_data_1D960 + (v2 << 3));
-    fn_80074300(arg0->copy_x & 0xFFFF, arg0->copy_y & 0xFFFF, arg0->copy_width & 0xFFFF, arg0->copy_height & 0xFFFF);
-    fn_80074438(arg0->texture_width & 0xFFFF, arg0->texture_height & 0xFFFF, *(u32 *)(v3 + 4), arg0->capture.half_size & 0xFF);
-    GXCopyTex(arg0->images[v0], 0);
+void fn_1_76448(ScreenEffect *effect, u32 index) {
+    u32 v0 = index & 0xFF;
+    ScreenImageFormat *format = &lbl_1_data_1D960[lbl_1_data_1D9B8[effect->kind].format[v0]];
+
+    fn_80074300(effect->copy_x & 0xFFFF, effect->copy_y & 0xFFFF, effect->copy_width & 0xFFFF, effect->copy_height & 0xFFFF);
+    fn_80074438(effect->texture_width & 0xFFFF, effect->texture_height & 0xFFFF, format->copy, effect->capture.half_size & 0xFF);
+    GXCopyTex(effect->images[v0], 0);
 }
 
 u8 fn_1_76504(s32 kind, const ScreenCaptureRect *rect, s32 flag) {
-    u8 *data = (u8 *)&lbl_1_data_1D960;
     ScreenEffect *effect;
     u8 i;
     u8 j;
@@ -1453,15 +1496,14 @@ u8 fn_1_76504(s32 kind, const ScreenCaptureRect *rect, s32 flag) {
             goto found;  /* fzgx-allow: S1 retail falls from the exhausted loop straight into OSPanic */
         }
     }
-    OSPanic((const char *)data + 0x160, SCREEN_EFFECT_LINE(2169), (const char *)data + 0x2F4);
+    OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2169), lbl_1_data_1DC54);
 found:
     fn_1_76650(effect);
     effect->kind = kind;
     fn_1_76DC0(effect->kind);
     fn_1_76704(effect, rect);
     fn_1_76964(effect);
-    kind = (s32)(data + 0x58);
-    for (j = 0; j < ((u8 *)kind)[effect->kind * 6 + 5]; j++) {
+    for (j = 0; j < lbl_1_data_1D9B8[effect->kind].count; j++) {
         if (flag != 0) {
             fn_1_769FC(effect, j);
             fn_1_76A94(effect, j);
@@ -1562,19 +1604,14 @@ f32 fn_1_76704(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     return v8;
 }
 
-typedef struct {
-    u8 unk_0[5];
-    u8 unk_5;
-} Fn1_76964Record;
 void fn_1_76964(ScreenEffect *obj) {
     int i;
 
-    for (i = 0; i < ((Fn1_76964Record *)&lbl_1_data_1D9B8)[obj->kind].unk_5; i++) {
+    for (i = 0; i < lbl_1_data_1D9B8[obj->kind].count; i++) {
         obj->image_sizes[i] = GXGetTexBufferSize(
             obj->texture_width,
             obj->texture_height,
-            *(u32 *)((u8 *)&lbl_1_data_1D960 +
-                     ((*(u8 *)((u8 *)&lbl_1_data_1D9B8 + obj->kind * 6 + i)) << 3)),
+            lbl_1_data_1D960[lbl_1_data_1D9B8[obj->kind].format[i]].texture,
             0,
             0);
     }
@@ -1597,15 +1634,11 @@ void fn_1_76A94(ScreenEffect *obj, u8 arg1) {
     u32 fmt;
     u32 w;
     u32 h;
-    u32 fidx;
-    u32 *tbl;
-    u8 *row;
+    ScreenImageFormat *format;
 
     i = arg1 & 0xFF;
-    row = (u8 *)&lbl_1_data_1D9B8 + (obj->kind * 6);
-    fmt = row[i];
-    tbl = (u32 *)&lbl_1_data_1D960;
-    fidx = fmt << 3;
+    fmt = lbl_1_data_1D9B8[obj->kind].format[i];
+    format = &lbl_1_data_1D960[fmt];
     if (fmt == 3) {
         w = 64;
         h = 64;
@@ -1617,9 +1650,9 @@ void fn_1_76A94(ScreenEffect *obj, u8 arg1) {
         h = obj->texture_height;
     }
     if (fmt != 3) {
-        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
+        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, format->texture, Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
     } else {
-        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
+        GXInitTexObj(&obj->tex[i], obj->images[i], w, h, format->texture, Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
     }
     GXInitTexObjLOD(&obj->tex[i], Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
@@ -1653,7 +1686,7 @@ void fn_1_76C60(ScreenEffect *arg) {
 
     lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
     i = 0;
-    while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->kind * 6 + 5]) {
+    while (i < lbl_1_data_1D9B8[arg->kind].count) {
         if (arg->image_borrowed[i] == 0) {
             fn_1_46B4(__OSCurrHeap, (void *)arg->images[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
             arg->images[i] = 0;
@@ -1705,11 +1738,11 @@ void fn_1_76DC0(s32 arg0) {
         r = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
         v = (r >> 16) & 0x7FFF;
         lbl_801A63C0 = r;
-        *(u32 *)lbl_1_data_1DAB0 = lbl_1_data_1DA9C[v % 5];
+        lbl_1_data_1DAB0 = lbl_1_data_1DA9C[v % 5];
         arg0 = 23;
     } else if (arg0 >= 18 && arg0 < 23) {
         u32 v = arg0 - 18;
-        *(u32 *)lbl_1_data_1DAB0 = lbl_1_data_1DA9C[v % 5];
+        lbl_1_data_1DAB0 = lbl_1_data_1DA9C[v % 5];
         arg0 = 23;
     }
     if (arg0 == 23) {
@@ -1717,27 +1750,24 @@ void fn_1_76DC0(s32 arg0) {
         lbl_1_data_1DAB8 = 1.0f;
     }
     if (arg0 != 24) return;
-    lbl_1_data_1DAB0[0] = 48;
+    lbl_1_data_1DAB0.r = 48;
     lbl_1_data_1DAB4 = 0.95f;
     lbl_1_data_1DAB8 = 0.95f;
-    lbl_1_data_1DAB0[1] = 48;
-    lbl_1_data_1DAB0[2] = 40;
-    lbl_1_data_1DAB0[3] = 32;
+    lbl_1_data_1DAB0.g = 48;
+    lbl_1_data_1DAB0.b = 40;
+    lbl_1_data_1DAB0.a = 32;
 }
 
-struct EffectTail { u32 unk_150; f32 unk_154; f32 unk_158; };
 void fn_1_76EB8(void) {
-    Obj_1_data_1D960 *p_lbl_1_data_1D960;
     s32 lab_t1;
     s32 lab_t2;
     f32 v0,v1,v2,v3,v4,v5,v6;
     u32 v7;
     f32 v8,v9,v10,v11;
     struct { f32 a[6]; } loc_C;
-    u32 loc_8;
+    GXColor loc_8;
     u16 t29;
-    p_lbl_1_data_1D960 = &lbl_1_data_1D960;
-    loc_8 = ((struct EffectTail *)((u8 *)p_lbl_1_data_1D960 + 0x150))->unk_150;
+    loc_8 = lbl_1_data_1DAB0;
     fn_800736C0(0, &loc_8);
     fn_800724C8();
     fn_8007245C(8704);
@@ -1769,8 +1799,8 @@ void fn_1_76EB8(void) {
     fn_800728A8(1, 1, lab_t2, 0);
     fn_80072864(2);
     v0 = 0.5f;
-    v1 = (v0 * ((struct EffectTail *)((u8 *)p_lbl_1_data_1D960 + 0x150))->unk_154);
-    v2 = (v0 * ((struct EffectTail *)((u8 *)p_lbl_1_data_1D960 + 0x150))->unk_158);
+    v1 = (v0 * lbl_1_data_1DAB4);
+    v2 = (v0 * lbl_1_data_1DAB8);
     v3 = (v0-v1);
     v4 = (v0-v2);
     v5 = (v0+v1);

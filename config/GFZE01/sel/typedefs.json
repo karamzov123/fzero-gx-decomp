@@ -10,5 +10,11 @@
  },
  "lbl_10_bss_3C0": {
   "type": "MachineRecord [9]"
+ },
+ "lbl_10_bss_493A0": {
+  "type": "MachineParts[9]"
+ },
+ "lbl_10_bss_4EEC0": {
+  "type": "MachineParts[4]"
  }
 }

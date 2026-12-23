@@ -4,6 +4,7 @@
 #include "types.h"
 #include "game/course_data.h"
 #include "game/light.h"
+#include "game/main_rel/screen_effect_images.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/globals.h"
 
@@ -20,12 +21,7 @@ typedef struct {
 extern Obj_1_data_1DFA4 lbl_1_data_1DFA4;
 
 // lbl_1_data_1D960: .data size 0x58, 9 refs from screen_effect.c
-typedef struct {
-    u8 pad_0[0x4];
-    u32 unk_4;  // 2 loads, 2 stores
-    u8 pad_8[0x50];
-} Obj_1_data_1D960;
-extern Obj_1_data_1D960 lbl_1_data_1D960;
+extern ScreenImageFormat lbl_1_data_1D960[11];
 
 // lbl_1_bss_6D600: no longer in symbols.txt; its types stay for the sources that name them
 typedef struct {
@@ -61,12 +57,7 @@ typedef struct {
 extern Obj_1_bss_6D7A8 lbl_1_bss_6D7A8;
 
 // lbl_1_data_1D9B8: .data size 0xE4, 5 refs from screen_effect.c
-typedef struct {
-    u8 pad_0[0x5];
-    u8 unk_5;  // 3 loads, 0 stores
-    u8 pad_6[0xDE];
-} Obj_1_data_1D9B8;
-extern Obj_1_data_1D9B8 lbl_1_data_1D9B8;
+extern ScreenEffectImages lbl_1_data_1D9B8[38];
 
 // lbl_1_bss_6D14C: .bss size 0x5C, 5 refs from screen_effect.c
 typedef struct {
