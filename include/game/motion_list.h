@@ -1,75 +1,120 @@
 #ifndef GAME_MOTION_LIST_H
 #define GAME_MOTION_LIST_H
 
+/* Motion lists (.mal files, motasglist.c): the motions a character's body can play, and which motion the hands, the
+ * face, the eyes and so on play at each frame of them. Hand-owned. */
+
 #include "types.h"
+#include "layout_check.h"
 #include "game/skeleton.h"
 
-/* Recovered from motasglist_eval_node construction and motasglist_bind_data name binding.
- * MotaList is the accessed 0x50-byte prefix of a 0x60-byte allocation. */
-typedef struct MotaSignal {
-    u16 value0;
-    u16 value2;
-    s16 value4;
-    u16 pad6;
-    u32 value8;
-} MotaSignal;
+/* From this frame on, a slot plays this motion. */
+typedef struct MotaKey {
+    /* 0x00 */ u16 flags;   /* 4: keep the key the slot has */
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ s16 value;   /* in 1/10000, when the motion does not change */
+    /* 0x06 */ u8 slot;     /* which slot; see motasglist_for_each_type */
+    /* 0x07 */ u8 pad_7;
+    /* 0x08 */ u32 motion;  /* offset of its name, then the motion's number plus one */
+    /* 0x0C */ u16 left;    /* keys of a list that is being edited form a tree; 0xFFFF: none */
+    /* 0x0E */ u16 right;
+} MotaKey;
+CHECK_SIZE(MotaKey, 0x10);
 
-typedef struct MotaEntry {
-    u16 unk_00;
-    u16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-    u16 unk_0C;
-    u16 unk_0E;
-    u16 unk_10;
-    u16 unk_12;
-    f32 unk_14;
-    f32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 *unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-} MotaEntry;
+/* The keys of one slot during one motion. */
+typedef struct MotaKeyRange {
+    /* 0x00 */ u8 unk_0;
+    /* 0x01 */ u8 count;
+    /* 0x02 */ u16 start;
+} MotaKeyRange;
 
-typedef struct MotaTrack {
-    u8 *unk_00;
-    MotaEntry *unk_04;
-    u16 unk_08;
-    u16 unk_0A;
-} MotaTrack;
+typedef struct MotaMotion {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u16 motion;  /* number in the motion archive */
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u16 unk_08;
+    /* 0x0A */ u16 unk_0A;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ u32 name;    /* offset in the list's names */
+    /* 0x20 */ u32 unk_20;
+    /* 0x24 */ u32 unk_24;
+    /* 0x28 */ MotaKeyRange *key_ranges;    /* one per slot */
+    /* 0x2C */ u32 unk_2C;
+    /* 0x30 */ struct MotaMotion *next;     /* when the motions are not in one array */
+} MotaMotion;
+CHECK_SIZE(MotaMotion, 0x34);
+
+typedef struct MotaGroup {
+    /* 0x00 */ char *name;
+    /* 0x04 */ MotaMotion *motions;
+    /* 0x08 */ u16 count;
+    /* 0x0A */ u16 current;
+} MotaGroup;
+CHECK_SIZE(MotaGroup, 0xC);
+
+enum {
+    MOTA_ARRAY = 1,             /* the motions are in one array */
+    MOTA_SHARED_SKELETON = 2,   /* the skeleton belongs to somebody else */
+    MOTA_FILE = 4               /* made from a .mal file; its keys are sorted by frame */
+};
 
 typedef struct MotaList {
-    u8 unk_00;
-    u8 unk_01;
-    u16 unk_02;
-    MotionArchive *motions;
-    Skeleton *skeleton;
-    MotaEntry *unk_0C;
-    u16 unk_10;
-    u16 unk_12;
-    u8 *unk_14;
-    u32 unk_18;
-    u16 *skeleton_file;
-    u8 *unk_20;
-    u16 unk_24;
-    u8 unk_26;
-    u8 unk_27;
-    MotaTrack *unk_28;
-    MotaSignal *unk_2C;
-    MotaSignal *unk_30;
-    MotaTrack *unk_34;
-    u32 unk_38;
-    u32 unk_3C;
-    u32 unk_40;
-    u32 unk_44;
-    u16 unk_48;
-    u16 unk_4A;
-    u8 unk_4C;
+    /* 0x00 */ u8 character;
+    /* 0x01 */ u8 slot_count;
+    /* 0x02 */ u16 flags;
+    /* 0x04 */ MotionArchive *archive;
+    /* 0x08 */ Skeleton *skeleton;
+    /* 0x0C */ MotaMotion *motions;
+    /* 0x10 */ u16 motion_count;
+    /* 0x12 */ u16 group;       /* the group that plays */
+    /* 0x14 */ char *names;
+    /* 0x18 */ u32 unk_18;
+    /* 0x1C */ u16 *skeleton_file;
+    /* 0x20 */ MotaKey *keys;
+    /* 0x24 */ u16 key_count;
+    /* 0x26 */ u8 group_count;
+    /* 0x27 */ u8 unk_27;
+    /* 0x28 */ MotaGroup *groups;
+    /* 0x2C */ MotaKey *current_keys;   /* of each slot: the key at or before this frame, */
+    /* 0x30 */ MotaKey *next_keys;      /* and the one after it */
+    /* 0x34 */ MotaGroup *extra_groups; /* numbered from extra_group_base */
+    /* 0x38 */ void *unk_38;
+    /* 0x3C */ MotaKey *extra_keys;
+    /* 0x40 */ char *extra_names;
+    /* 0x44 */ u32 unk_44;
+    /* 0x48 */ u16 unk_48;
+    /* 0x4A */ u16 extra_key_count;
+    /* 0x4C */ u8 extra_group_base;
+    /* 0x4D */ u8 pad_4D[0x13];
 } MotaList;
+CHECK_SIZE(MotaList, 0x60);
+CHECK_OFFSET(MotaList, extra_keys, 0x3C);
+
+/* What a slot plays now. */
+typedef struct MotaPose {
+    /* 0x00 */ u16 motion;
+    /* 0x02 */ u16 next_motion; /* one more than the motion number, 0 for none */
+    /* 0x04 */ f32 value;       /* how far it is from the first to the next motion */
+    /* 0x08 */ u16 flags;
+    /* 0x0A */ u16 pad_A;
+} MotaPose;
+
+/* Turns the name of a motion into its number plus one. */
+typedef u16 (*MotaNameCallback)(void *arg, const char *name);
+
+void motasglist_for_each_type(MotaList *list, int slot, MotaNameCallback callback, void *arg);
+void motasglist_bind_data(MotaList *list, MotionArchive *archive);
+void motasglist_apply_track(MotaList *list);
+MotaGroup *motasglist_get_entry(MotaList *list, s32 index);
+MotaMotion *motasglist_get_track_item(MotaList *list, s32 group, s32 index);
+void motasglist_reloc_entries(MotaList *list);
+void motasglist_interp_entry(MotaList *list, u32 slot, MotaPose *pose);
 
 #endif  // GAME_MOTION_LIST_H

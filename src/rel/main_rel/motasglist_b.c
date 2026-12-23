@@ -33,375 +33,43 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 
 typedef Vec3 MotVec3;
 
-typedef struct MotQuat {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} MotQuat;
-
-typedef struct MotPair {
-    u32 a;
-    u32 b;
-} MotPair;
-
-typedef struct MotKey {
-    u16 flags;
-    u16 frame;
-    f32 value;
-    f32 tanIn;
-    f32 tanOut;
-} MotKey;
-
-typedef struct MotTrackState {
-    u16 flags;
-    u16 start;
-    u16 end;
-    u16 restart;
-    f32 speed;
-    f32 position;
-    f32 unk_10;
-    u16 count;
-    u16 pad_16;
-} MotTrackState;
-
-typedef struct Object4247C {
-    u16 count;
-    u16 flags;
-    f32 value4;
-    u8 *entries;
-    f32 valueC, value10, value14;
-    f32 value18, value1C, value20;
-    u32 value24;
-    f32 value28, value2C, value30, value34, value38;
-    u32 value3C;
-    u8 value40[0x18];
-    u8 value58[0x18];
-} Object4247C;
-
-typedef struct Fn1426ACObject {
-    u16 count;
-    u8 pad2[6];
-    u8 *entries;
-    u8 padC[0x30];
-    void *value;
-} Fn1426ACObject;
-
-typedef struct Fn1426E4Object {
-    u8 pad0[0x24];
-    void *value;
-} Fn1426E4Object;
-
-typedef struct Fn14270CEntry {
-    u8 pad0[4];
-    u16 flags;
-    u8 pad6[0xCE];
-    u16 counts0[6];
-    u16 counts1[6];
-    u16 counts2[6];
-    u16 cursors0[6];
-    u16 cursors1[6];
-    u16 cursors2[6];
-    u32 pointers0[6];
-    u32 pointers1[6];
-    u32 pointers2[6];
-    u8 pad164[0x28];
-} Fn14270CEntry;
-
-typedef struct Fn14270CAnimTable {
-    u8 pad0[8];
-    u8 *anims[1];
-} Fn14270CAnimTable;
-
-typedef struct Fn14270CSkel {
-    u16 count;
-    u16 flags;
-    u8 pad4[4];
-    Fn14270CEntry *entries;
-    u8 padC[0x18];
-    Fn14270CAnimTable *anim_table;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    u8 pad3C[4];
-    u16 unk_40;
-    u16 unk_42;
-    u16 unk_44;
-    u16 unk_46;
-    u8 pad48[4];
-    f32 unk_4C;
-    f32 unk_50;
-    u16 unk_54;
-} Fn14270CSkel;
-
-struct fn_1_4270C_Arg1 {
-    u8 pad_0[0x2];
-    u16 unk_2;
-    u16 unk_4;
-    u16 unk_6;
-};
-
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-} Fn14270CAnimHeader;
-
-typedef struct Fn1_42AD0_Key16 {
-    u16 cur[3];
-    u16 prev[3];
-} Fn1_42AD0_Key16;
-
-typedef struct Fn1_42AD0_Key32 {
-    s32 cur[3];
-    s32 prev[3];
-} Fn1_42AD0_Key32;
-
-typedef struct Fn1_42AD0_Bone {
-    u8 pad_0[0x88];
-    f32 mtx[3][4];
-    MotVec3 pos;
-    MotVec3 scale;
-    u8 pad_D0[0x4];
-    Fn1_42AD0_Key16 rot[3];
-    Fn1_42AD0_Key16 rot2[3];
-    Fn1_42AD0_Key32 trans[3];
-    u8 pad_164[0x10];
-    MotVec3 prev_pos;
-    MotVec3 prev_scale;
-} Fn1_42AD0_Bone;
-
-typedef struct Fn1_42AD0_Anim {
-    u16 unk_0;
-    u16 start;
-    u16 end;
-    u16 unk_6;
-    f32 speed;
-    f32 frame;
-    f32 unk_10;
-    u8 pad_14[0x4];
-} Fn1_42AD0_Anim;
-
-typedef struct Fn1_42AD0_Skel {
-    u16 count;
-    u16 flags;
-    u8 pad_4[0x4];
-    Fn1_42AD0_Bone *bones;
-    u8 pad_C[0x20];
-    f32 blend_frames;
-    MotVec3 root;
-    u8 pad_3C[0x4];
-    Fn1_42AD0_Anim anim;
-    Fn1_42AD0_Anim prev_anim;
-} Fn1_42AD0_Skel;
-
-typedef struct Fn142E74Entry {
-    u8 pad0[4];
-    u16 flags;
-    u16 parent;
-    MotVec3 pos;
-    u8 pad14[0x14];
-    u8 rot_base[0x30];
-    f32 base_mtx[3][4];
-    f32 mtx[3][4];
-    f32 scale_x;
-    f32 scale_y;
-    f32 scale_z;
-    MotPair sourceC4;
-    u32 sourceCC;
-    u8 *mirror;
-    u8 padD4[0xA0];
-    MotPair value174;
-    u32 value17C;
-    MotPair value180;
-    u32 value188;
-} Fn142E74Entry;
-
-typedef struct Fn142E74Object {
-    u16 count;
-    u16 flags;
-    u8 pad4[4];
-    Fn142E74Entry *entries;
-    u8 padC[0x0C];
-    f32 value0;
-    f32 value1;
-    f32 value2;
-    u8 pad24[0x1C];
-    u16 flags40;
-    u8 pad42[0xA];
-    f32 anim_frame;
-    u8 pad50[0x14];
-    f32 prev_anim_frame;
-} Fn142E74Object;
-
-typedef struct Fn14300CObject {
-    u8 pad0[2];
-    u16 flags;
-    f32 value;
-    u8 pad1[0x38];
-} Fn14300CObject;
-
-typedef struct Fn143058Entry {
-    u8 pad0[0x94];
-    f32 value0;
-    u8 pad98[0x0C];
-    f32 value1;
-    u8 padA8[0x0C];
-    f32 value2;
-} Fn143058Entry;
-
-typedef struct Fn143058Object {
-    u16 count;
-    u16 flags;
-    u8 pad4[4];
-    u8 *entries;
-    u8 padC[0xC];
-    f32 value0;
-    f32 value1;
-    f32 value2;
-} Fn143058Object;
-
-typedef struct Fn143120Entry {
-    u8 pad0[0x88];
-    u8 value0[8];
-    f32 x;
-    u8 pad94[0x0C];
-    f32 y;
-    u8 padA4[0x0C];
-    f32 z;
-} Fn143120Entry;
-
-typedef struct Fn143120Object {
-    u8 pad0[8];
-    Fn143120Entry *entries;
-} Fn143120Object;
-
-typedef enum Fn1431B8Index {
-    FN1431B8_INVALID = -1
-} Fn1431B8Index;
-
-typedef struct Fn1431B8Object {
-    u8 pad0[4];
-    u16 flags;
-    u16 index;
-    u8 pad8[0xD8];
-    u16 value0;
-    u16 value1;
-    u16 value2;
-} Fn1431B8Object;
-
-struct fn_1_4322C_Arg0 {
-    u16 unk_0;
-    u16 unk_2;
-    u16 unk_4;
-    u16 unk_6;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-};
-
-typedef struct Fn1433A4Object {
-    u16 value0;
-    u16 value1;
-    u16 value2;
-    u16 value3;
-    f32 value4;
-    f32 value5;
-    f32 value6;
-} Fn1433A4Object;
-
-typedef struct Fn1433E0Entry {
-    u8 pad0[4];
-    u16 flags;
-    u16 parent;
-    u8 pad8[0xC];
-    f32 value14;
-    MotVec3 offset18;
-    f32 value24;
-    u8 pad28[0x60];
-    u8 mtx[0x30];
-    MotVec3 scale;
-    MotVec3 offsetC4;
-    u8 padD0[0x94];
-    MotQuat quat;
-    MotVec3 value174;
-    MotVec3 value180;
-} Fn1433E0Entry;
-
-typedef struct Fn1433E0Object {
-    u16 count;
-    u16 flags;
-    u8 pad4[4];
-    Fn1433E0Entry *entries;
-    MotVec3 scale;
-    MotVec3 offset;
-    u8 pad24[4];
-    f32 frame;
-    f32 duration;
-    MotVec3 prev;
-} Fn1433E0Object;
-
-typedef struct Fn143E08Entry {
-    u8 pad0[4];
-    u16 flags;
-    u16 parent;
-    MotVec3 pos;
-    u8 pad14[0x14];
-    u8 rot28[0x30];
-    u8 rot58[0x30];
-    u8 mtx[0x30];
-    MotVec3 scale;
-    MotVec3 offsetC4;
-} Fn143E08Entry;
-
-typedef struct Fn143E08Obj {
-    u16 count;
-    u16 flags;
-    u8 pad4[4];
-    u8 *entries;
-} Fn143E08Obj;
-
-struct fn_1_442D8_Arg1 {
-    u8 pad_0[0xD4];
-    u16 unk_D4[36];
-    MotKey *unk_11C[1];
-};
+typedef JointQuat MotQuat;
 
 typedef struct TmpMtx {
     u8 data[56];
 } TmpMtx;
 
-/* one 0x18C-byte entry of the object's table at +0x8 */
-typedef struct Node44A74 {
-    u8 pad_0[4];
-    u16 unk_4;
-    u16 unk_6;
-    u8 pad_8[0xC];
-    f32 unk_14;
-    u8 pad_18[0x70];
-    f32 unk_88[3][4];
-    u8 pad_B8[0x18C - 0xB8];
-} Node44A74;
+typedef struct MotionTrack {
+    u16 count;
+    u16 pad_2;
+    MotionKey keys[1];
+} MotionTrack;
 
-typedef struct Obj44A74 {
-    u8 pad_0[8];
-    Node44A74 *unk_8;
-} Obj44A74;
+/* One joint of a motion: a bit for each track that follows. */
+typedef struct MotionJoint {
+    u16 tracks;
+    u16 pad_2;
+} MotionJoint;
 
-void fn_1_4270C(void *arg0, struct fn_1_4270C_Arg1 *arg1, u32 arg2);
-void fn_1_4300C(void *arg);
-s32 fn_1_431B8(void *base_, void *object_);
-void fn_1_4322C(struct fn_1_4322C_Arg0 *arg0);
-void fn_1_43264(MotTrackState *arg0, f32 arg1);
-void fn_1_433A4(Fn1433A4Object *dst, Fn1433A4Object *src);
-void fn_1_433E0(void *arg);
-void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2);
-void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value);
-s32 fn_1_442D8(void *arg0_, void *arg1_, u16 arg2, f32 arg3, s32 arg4);
+typedef struct MotionHeader {
+    u16 length;
+    u16 joint_count;
+} MotionHeader;
+
+void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
+void fn_1_4300C(Skeleton *skeleton);
+void fn_1_43120(Skeleton *skeleton, u32 index, Vec3 *target);
+s32 fn_1_431B8(SkeletonJoint *joints, SkeletonJoint *joint);
+void fn_1_4322C(MotionRange *range);
+void fn_1_43264(MotionRange *range, f32 step);
+void fn_1_433A4(MotionRange *dst, MotionRange *src);
+void fn_1_433E0(Skeleton *skeleton);
+void fn_1_438AC(Skeleton *skeleton, SkeletonJoint *joint, s32 previous);
+void fn_1_43E08(Skeleton *skeleton, SkeletonJoint *joint, u16 frame_a, u16 frame_b, f32 t);
+s32 fn_1_442D8(Vec3 *out, SkeletonJoint *joint, u16 track, f32 frame, s32 previous);
 void fn_1_44884(MotVec3 *dir);
-void fn_1_449A8(void *vector);
-void fn_1_44A74(void *object_, void *entry_);
+void fn_1_449A8(Vec3 *target);
+void fn_1_44A74(Skeleton *skeleton, SkeletonJoint *joint);
 
 #define MTXA ((f32 *)(LC_BASE + 0x0))
 
@@ -420,21 +88,17 @@ static inline void fn_1_4247C_set(MotVec3 *v) {
     v->z = 1.0f;
 }
 
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-} MotJointHeader;
+/* A joint in a .skl file; its name follows, padded to a multiple of four bytes. */
+typedef struct JointFile {
+    u16 parent;
+    u16 flags;
+    MotQuat bone_rot;
+    MotQuat rest_rot;
+    Vec3 bone;
+} JointFile;
 
-typedef struct {
-    f32 quat_b[4];
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-} MotJointTail;
-
-void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
+void fn_1_4247C(Skeleton *skeleton, SkeletonJoint *joints, u16 *file) {
     MotVec3 *v;
-    u32 offset;
     u8 *p;
     u32 i;
     u32 length;
@@ -442,496 +106,431 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
     u8 *quat;
     u8 *quat2;
 
-    object->value4 = 1.0f;
-    object->count = *(u16 *)data;
-    object->entries = entries;
-    object->valueC = 1.0f;
-    object->value10 = 1.0f;
-    object->value14 = 1.0f;
-    object->value24 = 0;
-    object->flags = 0x100;
-    object->value28 = 0.0f;
-    object->value2C = 0.0f;
-    object->value18 = 0.0f;
-    object->value1C = 0.0f;
-    object->value20 = 0.0f;
-    object->value30 = 0.0f;
-    object->value34 = 0.0f;
-    object->value38 = 0.0f;
-    fn_1_4322C((struct fn_1_4322C_Arg0 *)object->value40);
-    fn_1_4322C((struct fn_1_4322C_Arg0 *)object->value58);
+    skeleton->step = 1.0f;
+    skeleton->count = *file;
+    skeleton->joints = joints;
+    skeleton->scale.x = 1.0f;
+    skeleton->scale.y = 1.0f;
+    skeleton->scale.z = 1.0f;
+    skeleton->motions = 0;
+    skeleton->flags = 0x100;
+    skeleton->blend_frame = 0.0f;
+    skeleton->blend_length = 0.0f;
+    skeleton->root.x = 0.0f;
+    skeleton->root.y = 0.0f;
+    skeleton->root.z = 0.0f;
+    skeleton->blend_root.x = 0.0f;
+    skeleton->blend_root.y = 0.0f;
+    skeleton->blend_root.z = 0.0f;
+    fn_1_4322C(&skeleton->motion);
+    fn_1_4322C(&skeleton->prev_motion);
 
-    p = data + 4;
-    i = 0;
-    offset = 0;
-    while (i < object->count) {
-        *(u16 *)(object->entries + offset + 6) = ((MotJointHeader *)p)->unk_0;
-        *(u16 *)(object->entries + offset + 4) = ((MotJointHeader *)p)->unk_2;
+    p = (u8 *)file + 4;
+    for (i = 0; i < skeleton->count; i++) {
+        skeleton->joints[i].parent = ((JointFile *)p)->parent;
+        skeleton->joints[i].flags = ((JointFile *)p)->flags;
         quat = p += 4;
-        quat2 = p += 0x10;
+        quat2 = p += sizeof(MotQuat);
         mathutil_mtxA_from_quat(quat);
-        lbl_8006DB74(object->entries + offset + 0x28);
+        lbl_8006DB74(skeleton->joints[i].bone_mtx);
         mathutil_mtxA_from_quat(quat2);
-        lbl_8006DB74(object->entries + offset + 0x58);
-        *(f32 *)(object->entries + offset + 8) = ((MotJointTail *)p)->unk_10;
-        *(f32 *)(object->entries + offset + 0xC) = ((MotJointTail *)p)->unk_14;
-        *(f32 *)(object->entries + offset + 0x10) = ((MotJointTail *)p)->unk_18;
-        p += 0x1C;
-        v = (MotVec3 *)(object->entries + offset + 8);
-        *(f32 *)(object->entries + offset + 0x14) = lbl_8006D0B4(mot_vec_sq_len(v));
-        *(MotVec3 *)(object->entries + offset + 0x18) = *(MotVec3 *)(object->entries + offset + 8);
-        *(f32 *)(object->entries + offset + 0x24) = 1.0f;
-        *(u8 **)(object->entries + offset) = p;
-        *(u32 *)(object->entries + offset + 0xD0) = 0;
-        fn_1_4247C_set((MotVec3 *)(object->entries + offset + 0xB8));
-        lbl_8006D784(object->entries + offset + 0x88);
+        lbl_8006DB74(skeleton->joints[i].rest_mtx);
+        p += sizeof(MotQuat);
+        skeleton->joints[i].bone.x = ((Vec3 *)p)->x;
+        skeleton->joints[i].bone.y = ((Vec3 *)p)->y;
+        skeleton->joints[i].bone.z = ((Vec3 *)p)->z;
+        p += sizeof(Vec3);
+        v = &skeleton->joints[i].bone;
+        skeleton->joints[i].length = lbl_8006D0B4(mot_vec_sq_len(v));
+        skeleton->joints[i].fixed_bone = skeleton->joints[i].bone;
+        skeleton->joints[i].length_scale = 1.0f;
+        skeleton->joints[i].name = (char *)p;
+        skeleton->joints[i].mirror = 0;
+        fn_1_4247C_set(&skeleton->joints[i].scale);
+        lbl_8006D784(skeleton->joints[i].mtx);
         /* Record size: 1 for the NUL plus the name padded to 4. */
         length = strlen((char *)p);
         length += 3 - (length & 3);
         size = 1;
         size += length;
         p += size;
-        offset += 0x18C;
-        i++;
     }
 }
 
-void fn_1_426AC(Fn1426ACObject *object, void *value) {
-    u32 offset;
+void fn_1_426AC(Skeleton *skeleton, const JointMirror *mirror) {
     s32 i;
 
-    object->value = value;
-    i = 0;
-    offset = 0;
-    for (; i < object->count; i++) {
-        *(void **)(object->entries + 0xD0 + offset) = value;
-        offset += 0x18C;
-        value = (u8 *)value + 8;
+    skeleton->mirror = mirror;
+    for (i = 0; i < skeleton->count; i++) {
+        skeleton->joints[i].mirror = mirror++;
     }
 }
 
-void fn_1_426E4(Fn1426E4Object *object, void *value) {
-    object->value = value;
-    game_b_reloc_table(value);
+void fn_1_426E4(Skeleton *skeleton, MotionArchive *motions) {
+    skeleton->motions = motions;
+    game_b_reloc_table(motions);
 }
 
-void fn_1_4270C(void *arg0, struct fn_1_4270C_Arg1 *arg1, u32 arg2) {
-    Fn14270CSkel *skel = (Fn14270CSkel *)arg0;
-    Fn14270CEntry *v26_2;
-    u32 v2;
-    s32 v4;
-    uintptr_t v5;
-    s32 v6;
-    u16 v7;
-    u32 v8;
-    s32 v9;
-    s32 v10;
-    u32 v11;
-    uintptr_t v12;
-    u16 v13;
-    u32 v15;
-    s32 v16;
-    s32 v17;
-    u32 v18;
-    uintptr_t v19;
-    u16 v20;
-    u32 v22;
-    s32 v23;
-    s32 v24;
-    uintptr_t v26;
-    u16 v27;
-    Fn14270CEntry *v32;
-    Fn14270CEntry *v33;
+/* Starts a motion: finds the keys of every track of every joint. */
+void fn_1_4270C(Skeleton *skeleton, const MotionRange *range, u32 motion) {
+    u8 *p;
+    u32 i;
+    s32 track;
+    u32 joint_count;
+    u8 *keys;
+    u16 count;
+    u16 tracks;
+    SkeletonJoint *joint;
 
-    v5 = (uintptr_t)skel->anim_table->anims[arg2 & 0xFFFF];
-    skel->unk_28 = 0.0f;
-    skel->unk_2C = 0.0f;
-    skel->flags &= 778;
-    skel->unk_30 = 0.0f;
-    skel->unk_34 = 0.0f;
-    skel->unk_38 = 0.0f;
-    if (0 != arg1) {
-        if (skel->unk_44 >= arg1->unk_4) {
-            skel->unk_44 = arg1->unk_4;
+    p = skeleton->motions->motions[motion & 0xFFFF];
+    skeleton->blend_frame = 0.0f;
+    skeleton->blend_length = 0.0f;
+    skeleton->flags &= 0x30A;
+    skeleton->blend_root.x = 0.0f;
+    skeleton->blend_root.y = 0.0f;
+    skeleton->blend_root.z = 0.0f;
+    if (0 != range) {
+        if (skeleton->motion.end >= range->end) {
+            skeleton->motion.end = range->end;
         } else {
-            skel->unk_44 = *(u16 *)((u8 *)v5);
+            skeleton->motion.end = ((MotionHeader *)p)->length;
         }
-        skel->unk_42 = arg1->unk_2;
-        skel->unk_46 = arg1->unk_6;
-        skel->unk_54 = 0;
+        skeleton->motion.start = range->start;
+        skeleton->motion.restart = range->restart;
+        skeleton->motion.count = 0;
     } else {
-        skel->unk_44 = *(u16 *)((u8 *)v5);
-        skel->unk_42 = 0;
-        skel->unk_46 = 0;
-        skel->unk_54 = 0;
+        skeleton->motion.end = ((MotionHeader *)p)->length;
+        skeleton->motion.start = 0;
+        skeleton->motion.restart = 0;
+        skeleton->motion.count = 0;
     }
-    skel->unk_40 = 0;
-    skel->unk_50 = (f32)(u32)*(u16 *)((u8 *)v5);
-    skel->unk_4C = (f32)(u32)skel->unk_42;
-    v2 = ((Fn14270CAnimHeader *)v5)->unk_2;
-    if (skel->count < v2) {
-        v2 = skel->count;
+    skeleton->motion.flags = 0;
+    skeleton->motion.length = ((MotionHeader *)p)->length;
+    skeleton->motion.frame = skeleton->motion.start;
+    joint_count = ((MotionHeader *)p)->joint_count;
+    if (skeleton->count < joint_count) {
+        joint_count = skeleton->count;
     }
-    v6 = 0;
-    v4 = 0;
-    v5 += 4;
-    while (v6 < v2) {
-        v7 = *(u16 *)(v5);
-        v9 = 0;
-        v10 = 0;
-        v11 = v7;
-        v5 += 4;
-        {
-            u32 fzgx_loop_v8_2766;
-            for (fzgx_loop_v8_2766 = 3; 0 != fzgx_loop_v8_2766; fzgx_loop_v8_2766--) {
-                if (1 & v11) {
-                    v12 = v5;
-                    v12 = v12 + 4;
-                    v13 = *(u16 *)(v5);
-                    v5 += 2;
-                    skel->entries[v6].counts0[v9] = v13;
-                    skel->entries[v6].pointers0[v10] = v12;
-                    v5 += skel->entries[v6].counts0[v9] << 4;
-                    v5 += 2;
-                } else {
-                    skel->entries[v6].counts0[v9] = 0;
-                    skel->entries[v6].pointers0[v10] = 0;
-                }
-                v11 = 0x7FFF & (v11 >> 1);
-                v10++;
-                skel->entries[v6].cursors0[v9] = 0;
-                v9++;
+    p += sizeof(MotionHeader);
+    for (i = 0; i < joint_count; i++) {
+        tracks = ((MotionJoint *)p)->tracks;
+        p += sizeof(MotionJoint);
+        for (track = 0; track < 3; track++) {
+            if (tracks & 1) {
+                keys = p + 4;
+                count = *(u16 *)p;
+                p += 2;
+                skeleton->joints[i].key_count[JOINT_TRACK_SCALE + track] = count;
+                skeleton->joints[i].keys[JOINT_TRACK_SCALE + track] = (MotionKey *)keys;
+                p += skeleton->joints[i].key_count[JOINT_TRACK_SCALE + track] * sizeof(MotionKey);
+                p += 2;
+            } else {
+                skeleton->joints[i].key_count[JOINT_TRACK_SCALE + track] = 0;
+                skeleton->joints[i].keys[JOINT_TRACK_SCALE + track] = 0;
             }
-            v8 = fzgx_loop_v8_2766;
+            tracks >>= 1;
+            skeleton->joints[i].key_cursor[JOINT_TRACK_SCALE + track] = 0;
         }
-        v16 = 0;
-        v17 = 0;
-        v18 = v11;
-        {
-            u32 fzgx_loop_v15_3672;
-            for (fzgx_loop_v15_3672 = 3; 0 != fzgx_loop_v15_3672; fzgx_loop_v15_3672--) {
-                if (1 & v18) {
-                    v19 = v5 + 4;
-                    v20 = *(u16 *)(v5);
-                    v5 += 2;
-                    skel->entries[v6].counts1[v17] = v20;
-                    skel->entries[v6].pointers1[v16] = v19;
-                    v5 += skel->entries[v6].counts1[v17] << 4;
-                    v5 += 2;
-                } else {
-                    skel->entries[v6].counts1[v17] = 0;
-                    skel->entries[v6].pointers1[v16] = 0;
-                }
-                v18 = 0x7FFF & (v18 >> 1);
-                v16++;
-                skel->entries[v6].cursors1[v17] = 0;
-                v17++;
+        for (track = 0; track < 3; track++) {
+            if (tracks & 1) {
+                keys = p + 4;
+                count = *(u16 *)p;
+                p += 2;
+                skeleton->joints[i].key_count[JOINT_TRACK_ROT + track] = count;
+                skeleton->joints[i].keys[JOINT_TRACK_ROT + track] = (MotionKey *)keys;
+                p += skeleton->joints[i].key_count[JOINT_TRACK_ROT + track] * sizeof(MotionKey);
+                p += 2;
+            } else {
+                skeleton->joints[i].key_count[JOINT_TRACK_ROT + track] = 0;
+                skeleton->joints[i].keys[JOINT_TRACK_ROT + track] = 0;
             }
-            v15 = fzgx_loop_v15_3672;
+            tracks >>= 1;
+            skeleton->joints[i].key_cursor[JOINT_TRACK_ROT + track] = 0;
         }
-        v23 = 0;
-        v24 = 0;
-        {
-            u32 fzgx_loop_v22_4540;
-            for (fzgx_loop_v22_4540 = 3; fzgx_loop_v22_4540 != 0; fzgx_loop_v22_4540--) {
-                if (v18 & 1) {
-                    v26 = v5 + 4;
-                    v27 = *(u16 *)(v5);
-                    v5 += 2;
-                    skel->entries[v6].counts2[v24] = v27;
-                    skel->entries[v6].pointers2[v23] = v26;
-                    v5 += skel->entries[v6].counts2[v24] << 4;
-                    v5 += 2;
-                } else {
-                    skel->entries[v6].counts2[v24] = 0;
-                    skel->entries[v6].pointers2[v23] = 0;
-                }
-                v18 = (v18 >> 1) & 0x7FFF;
-                v23++;
-                skel->entries[v6].cursors2[v24] = 0;
-                v24++;
+        for (track = 0; track < 3; track++) {
+            if (tracks & 1) {
+                keys = p + 4;
+                count = *(u16 *)p;
+                p += 2;
+                skeleton->joints[i].key_count[JOINT_TRACK_POS + track] = count;
+                skeleton->joints[i].keys[JOINT_TRACK_POS + track] = (MotionKey *)keys;
+                p += skeleton->joints[i].key_count[JOINT_TRACK_POS + track] * sizeof(MotionKey);
+                p += 2;
+            } else {
+                skeleton->joints[i].key_count[JOINT_TRACK_POS + track] = 0;
+                skeleton->joints[i].keys[JOINT_TRACK_POS + track] = 0;
             }
-            v22 = fzgx_loop_v22_4540;
+            tracks >>= 1;
+            skeleton->joints[i].key_cursor[JOINT_TRACK_POS + track] = 0;
         }
-        v4 += 396;
-        v6++;
     }
-    v6 = 0;
-    while ((u32)v6 < skel->count) {
-        v26_2 = skel->entries;
-        v32 = v26_2;
-        v33 = &v32[v6];
-        if ((v33->flags & 1) && v33->counts2[0] == 0 && v33->counts2[1] == 0 &&
-            v33->counts2[2] == 0 && fn_1_431B8((void *)v32, (void *)v33)) {
-            v33->flags |= 256;
+    for (i = 0; i < skeleton->count; i++) {
+        joint = &skeleton->joints[i];
+        if ((joint->flags & 1) && joint->key_count[JOINT_TRACK_POS] == 0 && joint->key_count[JOINT_TRACK_POS + 1] == 0 &&
+            joint->key_count[JOINT_TRACK_POS + 2] == 0 && fn_1_431B8(skeleton->joints, joint)) {
+            joint->flags |= 0x100;
         }
-        v6++;
     }
 }
 
-void fn_1_42AD0(Fn1_42AD0_Skel *skel, void *data, u32 arg2, u16 blend, u32 flags) {
+void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags) {
     f32 progress;
     f32 length;
     f32 start;
     f32 new_length;
     s32 i;
-    Fn1_42AD0_Bone *bone;
+    SkeletonJoint *joint;
     s32 keep;
     u16 mode;
 
-    if (blend == 0 || (skel->flags & 0x100)) {
-        fn_1_4270C(skel, (struct fn_1_4270C_Arg1 *)data, arg2);
+    if (blend == 0 || (skeleton->flags & 0x100)) {
+        fn_1_4270C(skeleton, range, motion);
         return;
     }
-    start = skel->anim.start;
-    length = skel->anim.end - start;
-    progress = (skel->anim.frame - start) / length;
-    fn_1_433A4((Fn1433A4Object *)&skel->prev_anim, (Fn1433A4Object *)&skel->anim);
+    start = skeleton->motion.start;
+    length = skeleton->motion.end - start;
+    progress = (skeleton->motion.frame - start) / length;
+    fn_1_433A4(&skeleton->prev_motion, &skeleton->motion);
     keep = flags & 2;
     mode = flags;
     if (keep) {
-        for (i = 0; i < skel->count; i++) {
-            bone = &skel->bones[i];
-            bone->rot[0].prev[0] = bone->rot[0].cur[0];
-            bone->rot[1].prev[0] = bone->rot[1].cur[0];
-            bone->rot[2].prev[0] = bone->rot[2].cur[0];
-            bone->trans[0].prev[0] = bone->trans[0].cur[0];
-            bone->trans[1].prev[0] = bone->trans[1].cur[0];
-            bone->trans[2].prev[0] = bone->trans[2].cur[0];
-            bone->rot2[0].prev[0] = bone->rot2[0].cur[0];
-            bone->rot2[1].prev[0] = bone->rot2[1].cur[0];
-            bone->rot2[2].prev[0] = bone->rot2[2].cur[0];
-            bone->rot[0].prev[1] = bone->rot[0].cur[1];
-            bone->rot[1].prev[1] = bone->rot[1].cur[1];
-            bone->rot[2].prev[1] = bone->rot[2].cur[1];
-            bone->trans[0].prev[1] = bone->trans[0].cur[1];
-            bone->trans[1].prev[1] = bone->trans[1].cur[1];
-            bone->trans[2].prev[1] = bone->trans[2].cur[1];
-            bone->rot2[0].prev[1] = bone->rot2[0].cur[1];
-            bone->rot2[1].prev[1] = bone->rot2[1].cur[1];
-            bone->rot2[2].prev[1] = bone->rot2[2].cur[1];
-            bone->rot[0].prev[2] = bone->rot[0].cur[2];
-            bone->rot[1].prev[2] = bone->rot[1].cur[2];
-            bone->rot[2].prev[2] = bone->rot[2].cur[2];
-            bone->trans[0].prev[2] = bone->trans[0].cur[2];
-            bone->trans[1].prev[2] = bone->trans[1].cur[2];
-            bone->trans[2].prev[2] = bone->trans[2].cur[2];
-            bone->rot2[0].prev[2] = bone->rot2[0].cur[2];
-            bone->rot2[1].prev[2] = bone->rot2[1].cur[2];
-            bone->rot2[2].prev[2] = bone->rot2[2].cur[2];
+        for (i = 0; i < skeleton->count; i++) {
+            joint = &skeleton->joints[i];
+            joint->key_count[JOINT_TRACK_SCALE + 3] = joint->key_count[JOINT_TRACK_SCALE];
+            joint->key_count[JOINT_TRACK_ROT + 3] = joint->key_count[JOINT_TRACK_ROT];
+            joint->key_count[JOINT_TRACK_POS + 3] = joint->key_count[JOINT_TRACK_POS];
+            joint->keys[JOINT_TRACK_SCALE + 3] = joint->keys[JOINT_TRACK_SCALE];
+            joint->keys[JOINT_TRACK_ROT + 3] = joint->keys[JOINT_TRACK_ROT];
+            joint->keys[JOINT_TRACK_POS + 3] = joint->keys[JOINT_TRACK_POS];
+            joint->key_cursor[JOINT_TRACK_SCALE + 3] = joint->key_cursor[JOINT_TRACK_SCALE];
+            joint->key_cursor[JOINT_TRACK_ROT + 3] = joint->key_cursor[JOINT_TRACK_ROT];
+            joint->key_cursor[JOINT_TRACK_POS + 3] = joint->key_cursor[JOINT_TRACK_POS];
+            joint->key_count[JOINT_TRACK_SCALE + 4] = joint->key_count[JOINT_TRACK_SCALE + 1];
+            joint->key_count[JOINT_TRACK_ROT + 4] = joint->key_count[JOINT_TRACK_ROT + 1];
+            joint->key_count[JOINT_TRACK_POS + 4] = joint->key_count[JOINT_TRACK_POS + 1];
+            joint->keys[JOINT_TRACK_SCALE + 4] = joint->keys[JOINT_TRACK_SCALE + 1];
+            joint->keys[JOINT_TRACK_ROT + 4] = joint->keys[JOINT_TRACK_ROT + 1];
+            joint->keys[JOINT_TRACK_POS + 4] = joint->keys[JOINT_TRACK_POS + 1];
+            joint->key_cursor[JOINT_TRACK_SCALE + 4] = joint->key_cursor[JOINT_TRACK_SCALE + 1];
+            joint->key_cursor[JOINT_TRACK_ROT + 4] = joint->key_cursor[JOINT_TRACK_ROT + 1];
+            joint->key_cursor[JOINT_TRACK_POS + 4] = joint->key_cursor[JOINT_TRACK_POS + 1];
+            joint->key_count[JOINT_TRACK_SCALE + 5] = joint->key_count[JOINT_TRACK_SCALE + 2];
+            joint->key_count[JOINT_TRACK_ROT + 5] = joint->key_count[JOINT_TRACK_ROT + 2];
+            joint->key_count[JOINT_TRACK_POS + 5] = joint->key_count[JOINT_TRACK_POS + 2];
+            joint->keys[JOINT_TRACK_SCALE + 5] = joint->keys[JOINT_TRACK_SCALE + 2];
+            joint->keys[JOINT_TRACK_ROT + 5] = joint->keys[JOINT_TRACK_ROT + 2];
+            joint->keys[JOINT_TRACK_POS + 5] = joint->keys[JOINT_TRACK_POS + 2];
+            joint->key_cursor[JOINT_TRACK_SCALE + 5] = joint->key_cursor[JOINT_TRACK_SCALE + 2];
+            joint->key_cursor[JOINT_TRACK_ROT + 5] = joint->key_cursor[JOINT_TRACK_ROT + 2];
+            joint->key_cursor[JOINT_TRACK_POS + 5] = joint->key_cursor[JOINT_TRACK_POS + 2];
         }
     } else {
-        for (i = 0; i < skel->count; i++) {
-            bone = &skel->bones[i];
-            lbl_8006DBAC(bone->mtx);
-            fn_8006E5FC((u8 *)bone + 0x164);
-            bone->prev_pos = bone->pos;
-            bone->prev_scale = bone->scale;
+        for (i = 0; i < skeleton->count; i++) {
+            joint = &skeleton->joints[i];
+            lbl_8006DBAC(joint->mtx);
+            fn_8006E5FC(&joint->prev_rot);
+            joint->prev_scale = joint->scale;
+            joint->prev_pos = joint->pos;
         }
     }
-    fn_1_4270C(skel, (struct fn_1_4270C_Arg1 *)data, arg2);
-    new_length = (skel->anim.end - skel->anim.start);
+    fn_1_4270C(skeleton, range, motion);
+    new_length = (skeleton->motion.end - skeleton->motion.start);
     if (keep) {
-        skel->flags |= 1;
-        skel->prev_anim.speed *= length / new_length;
+        skeleton->flags |= 1;
+        skeleton->prev_motion.speed *= length / new_length;
     }
     if (mode & 0x20) {
-        skel->flags |= 0x400;
+        skeleton->flags |= 0x400;
     }
     if (mode & 0x80) {
-        skel->flags |= 0x800;
+        skeleton->flags |= 0x800;
     }
     if (mode & 0x40) {
-        skel->flags |= 0x200;
+        skeleton->flags |= 0x200;
     }
     if (mode & 1) {
         f32 offset = new_length * progress;
 
-        skel->anim.frame = skel->anim.start + offset;
+        skeleton->motion.frame = skeleton->motion.start + offset;
     }
     if (mode & 4) {
-        skel->flags |= 0x20;
+        skeleton->flags |= 0x20;
     }
     if (mode & 8) {
-        skel->flags |= 0x40;
+        skeleton->flags |= 0x40;
     }
     if (mode & 0x10) {
-        skel->flags |= 0x80;
+        skeleton->flags |= 0x80;
     }
-    skel->blend_frames = blend;
-    skel->root.x = skel->bones->mtx[0][3];
-    skel->root.y = skel->bones->mtx[1][3];
-    skel->root.z = skel->bones->mtx[2][3];
+    skeleton->blend_length = blend;
+    skeleton->blend_root.x = skeleton->joints->mtx[0][3];
+    skeleton->blend_root.y = skeleton->joints->mtx[1][3];
+    skeleton->blend_root.z = skeleton->joints->mtx[2][3];
 }
 
-void fn_1_42E74(Fn142E74Object *object) {
+void fn_1_42E74(Skeleton *skeleton) {
     s32 i;
-    Fn142E74Entry *entry;
+    SkeletonJoint *joint;
 
     lbl_8006DAEC();
-    if (object->flags & 1) {
-        for (i = 0; i < object->count; i++) {
-            fn_1_438AC(object, (Fn142E74Entry *)((u8 *)object->entries + i * 0x18C), 1);
+    if (skeleton->flags & 1) {
+        for (i = 0; i < skeleton->count; i++) {
+            fn_1_438AC(skeleton, &skeleton->joints[i], 1);
         }
 
-        for (i = 0; i < object->count; i++) {
-            entry = (Fn142E74Entry *)((u8 *)object->entries + i * 0x18C);
-            lbl_8006DBAC((u8 *)entry + 0x88);
-            fn_8006E5FC((u8 *)entry + 0x164);
-            *(MotPair *)&entry->value174 = *(MotPair *)&entry->scale_x;
-            entry->value17C = *(u32 *)&entry->scale_z;
-            entry->value180 = entry->sourceC4;
-            entry->value188 = entry->sourceCC;
+        for (i = 0; i < skeleton->count; i++) {
+            joint = &skeleton->joints[i];
+            lbl_8006DBAC(joint->mtx);
+            fn_8006E5FC(&joint->prev_rot);
+            joint->prev_scale = joint->scale;
+            joint->prev_pos = joint->pos;
         }
     }
 
-    for (i = 0; i < object->count; i++) {
-        fn_1_438AC(object, (Fn142E74Entry *)((u8 *)object->entries + i * 0x18C), 0);
+    for (i = 0; i < skeleton->count; i++) {
+        fn_1_438AC(skeleton, &skeleton->joints[i], 0);
     }
-    object->value0 = object->entries->mtx[0][3];
-    object->value1 = object->entries->mtx[1][3];
-    object->value2 = object->entries->mtx[2][3];
-    fn_1_433E0(object);
+    skeleton->root.x = skeleton->joints->mtx[0][3];
+    skeleton->root.y = skeleton->joints->mtx[1][3];
+    skeleton->root.z = skeleton->joints->mtx[2][3];
+    fn_1_433E0(skeleton);
     lbl_8006DB30();
-    if (!(object->flags & 0x10)) {
-        fn_1_4300C(object);
+    if (!(skeleton->flags & 0x10)) {
+        fn_1_4300C(skeleton);
     }
-    if (object->flags40 & 2) {
-        object->flags |= 4;
+    if (skeleton->motion.flags & 2) {
+        skeleton->flags |= 4;
     } else {
-        object->flags &= ~4;
+        skeleton->flags &= ~4;
     }
-    object->flags &= ~0x100;
+    skeleton->flags &= ~0x100;
 }
 
-void fn_1_4300C(void *arg) {
-    Fn14300CObject *object = (Fn14300CObject *)arg;
-    fn_1_43264((MotTrackState *)((u8 *)object + 0x40), object->value);
-    if (object->flags & 1) {
-        fn_1_43264((MotTrackState *)((u8 *)object + 0x58), object->value);
+void fn_1_4300C(Skeleton *skeleton) {
+    fn_1_43264(&skeleton->motion, skeleton->step);
+    if (skeleton->flags & 1) {
+        fn_1_43264(&skeleton->prev_motion, skeleton->step);
     }
 }
 
-void fn_1_43058(Fn143058Object *object, u16 arg2, u16 arg3, f32 value) {
-    u32 offset;
+/* Poses the skeleton between two frames of its motion. */
+void fn_1_43058(Skeleton *skeleton, u16 frame_a, u16 frame_b, f32 t) {
     s32 i;
 
     lbl_8006DAEC();
-    i = 0;
-    offset = 0;
-    for (; i < object->count; i++) {
-        fn_1_43E08((Fn143E08Obj *)object, (Fn143E08Entry *)(object->entries + offset), arg2, arg3, value);
-        offset += 0x18C;
+    for (i = 0; i < skeleton->count; i++) {
+        fn_1_43E08(skeleton, &skeleton->joints[i], frame_a, frame_b, t);
     }
-    object->value0 = ((Fn143058Entry *)object->entries)->value0;
-    object->value1 = ((Fn143058Entry *)object->entries)->value1;
-    object->value2 = ((Fn143058Entry *)object->entries)->value2;
-    fn_1_433E0(object);
+    skeleton->root.x = skeleton->joints->mtx[0][3];
+    skeleton->root.y = skeleton->joints->mtx[1][3];
+    skeleton->root.z = skeleton->joints->mtx[2][3];
+    fn_1_433E0(skeleton);
     lbl_8006DB30();
-    object->flags &= ~0x100;
+    skeleton->flags &= ~0x100;
 }
 
-void fn_1_43120(Fn143120Object *object, u32 index, f32 *vector) {
-    Fn143120Entry *entry;
-    f32 delta[3];
+/* Turns a joint towards a point. */
+void fn_1_43120(Skeleton *skeleton, u32 index, Vec3 *target) {
+    SkeletonJoint *joint;
+    Vec3 delta;
 
-    entry = (Fn143120Entry *)((u8 *)object->entries + (index & 0xFFFF) * 0x18C);
+    joint = &skeleton->joints[index & 0xFFFF];
     lbl_8006DAEC();
-    delta[0] = vector[0] - entry->x;
-    delta[1] = vector[1] - entry->y;
-    delta[2] = vector[2] - entry->z;
-    lbl_8006D668(delta);
-    lbl_8006DBAC(entry->value0);
-    fn_1_449A8(delta);
-    lbl_8006DB74(entry->value0);
+    delta.x = target->x - joint->mtx[0][2];
+    delta.y = target->y - joint->mtx[1][2];
+    delta.z = target->z - joint->mtx[2][2];
+    lbl_8006D668(&delta);
+    lbl_8006DBAC(joint->mtx);
+    fn_1_449A8(&delta);
+    lbl_8006DB74(joint->mtx);
     lbl_8006DB30();
 }
 
-s32 fn_1_431B8(void *base_, void *object_) {
-    Fn1431B8Object *base = (Fn1431B8Object *)base_;
-    Fn1431B8Object *object = (Fn1431B8Object *)object_;
-    Fn1431B8Object *entry;
+/* Does a joint between this one and the root of its limb have rotation keys? */
+s32 fn_1_431B8(SkeletonJoint *joints, SkeletonJoint *joint) {
+    SkeletonJoint *entry;
     s32 count;
 
-    entry = (Fn1431B8Object *)((u8 *)base + object->index * 0x18C);
+    entry = &joints[joint->parent];
     count = 0;
     while (!(entry->flags & 2)) {
         if (count == 2) {
             // The retail loop shares one exit for both termination checks.
             goto done;
         }
-        if (entry->index == FN1431B8_INVALID) {
+        if (entry->parent == -1) {
             // The retail loop shares one exit for both termination checks.
             goto done;
         }
         count++;
-        if (entry->value0 != 0 || entry->value1 != 0 || entry->value2 != 0) {
+        if (entry->key_count[JOINT_TRACK_ROT] != 0 || entry->key_count[JOINT_TRACK_ROT + 1] != 0 ||
+            entry->key_count[JOINT_TRACK_ROT + 2] != 0) {
             return 1;
         }
-        entry = (Fn1431B8Object *)((u8 *)base + entry->index * 0x18C);
+        entry = &joints[entry->parent];
     }
 done:
     return 0;
 }
 
-void fn_1_4322C(struct fn_1_4322C_Arg0 *arg0) {
+void fn_1_4322C(MotionRange *range) {
     u16 zero;
 
     zero = 0;
-    arg0->unk_0 = zero;
-    arg0->unk_8 = 1.0f;
-    arg0->unk_C = 0.0f;
-    arg0->unk_10 = 0.0f;
-    arg0->unk_2 = zero;
-    arg0->unk_4 = zero;
-    arg0->unk_6 = zero;
+    range->flags = zero;
+    range->speed = 1.0f;
+    range->frame = 0.0f;
+    range->length = 0.0f;
+    range->start = zero;
+    range->end = zero;
+    range->restart = zero;
 }
 
-void fn_1_43264(MotTrackState *arg0, f32 arg1) {
+void fn_1_43264(MotionRange *range, f32 speed) {
     f32 restart;
     f32 start;
     f32 end;
     f32 step;
 
-    if (arg0->flags & 2) {
+    if (range->flags & 2) {
         return;
     }
-    step = arg1 * arg0->speed;
-    start = arg0->start;
-    end = arg0->end;
-    arg0->flags &= ~4;
-    if ((arg0->position += step) > end) {
-        if (arg0->flags & 1) {
-            arg0->position = end;
-            arg0->flags |= 2;
+    step = speed * range->speed;
+    start = range->start;
+    end = range->end;
+    range->flags &= ~4;
+    if ((range->frame += step) > end) {
+        if (range->flags & 1) {
+            range->frame = end;
+            range->flags |= 2;
         } else {
-            restart = arg0->restart;
-            arg0->start = restart;
-            arg0->position -= end + step - restart;
-            arg0->count++;
-            arg0->flags |= 4;
+            restart = range->restart;
+            range->start = restart;
+            range->frame -= end + step - restart;
+            range->count++;
+            range->flags |= 4;
         }
-    } else if (arg0->position < start) {
-        if (arg0->flags & 1) {
-            arg0->position = start;
-            arg0->flags |= 2;
+    } else if (range->frame < start) {
+        if (range->flags & 1) {
+            range->frame = start;
+            range->flags |= 2;
         } else {
-            arg0->position += end - step - start;
-            arg0->start = arg0->restart;
-            arg0->count++;
-            arg0->flags |= 4;
+            range->frame += end - step - start;
+            range->start = range->restart;
+            range->count++;
+            range->flags |= 4;
         }
     }
 }
 
-void fn_1_433A4(Fn1433A4Object *dst, Fn1433A4Object *src) {
-    dst->value0 = src->value0;
-    dst->value5 = src->value5;
-    dst->value6 = src->value6;
-    dst->value4 = src->value4;
-    dst->value1 = src->value1;
-    dst->value3 = src->value3;
-    dst->value2 = src->value2;
+void fn_1_433A4(MotionRange *dst, MotionRange *src) {
+    dst->flags = src->flags;
+    dst->frame = src->frame;
+    dst->length = src->length;
+    dst->speed = src->speed;
+    dst->start = src->start;
+    dst->restart = src->restart;
+    dst->end = src->end;
 }
 
 static inline void mtxA_clear_translation(void) {
@@ -939,16 +538,15 @@ static inline void mtxA_clear_translation(void) {
     mathutil_mtxA_set_translate_at(m, 0.0f, 0.0f, 0.0f);
 }
 
-void fn_1_433E0(void *arg) {
-    Fn1433E0Object *object = (Fn1433E0Object *)arg;
+void fn_1_433E0(Skeleton *skeleton) {
     f32 *mtxA;
-    Fn1433E0Entry *entry;
-    Fn1433E0Entry *entries;
+    SkeletonJoint *joint;
+    SkeletonJoint *joints;
     s32 i;
-    Fn1433E0Entry *parent;
+    SkeletonJoint *parent;
     f32 t;
     MotVec3 tmp;
-    u8 mtx[0x30];
+    f32 mtx[3][4];
     MotVec3 vec;
     MotQuat q1;
     MotQuat q0;
@@ -957,92 +555,92 @@ void fn_1_433E0(void *arg) {
     f32 y;
     f32 x;
 
-    if (object->frame < object->duration) {
-        t = object->frame / object->duration;
-        if (object->flags & 0xC00) {
+    if (skeleton->blend_frame < skeleton->blend_length) {
+        t = skeleton->blend_frame / skeleton->blend_length;
+        if (skeleton->flags & 0xC00) {
             t = lbl_8006D188((182.044449f * (90.0f * t)));
-            if (object->flags & 0x800) {
+            if (skeleton->flags & 0x800) {
                 t = t * t;
             }
         }
-        object->frame += 1.0f;
+        skeleton->blend_frame += 1.0f;
     } else {
         t = 1.0f;
-        object->frame = 0.0f;
-        object->duration = 0.0f;
-        object->flags &= ~1;
+        skeleton->blend_frame = 0.0f;
+        skeleton->blend_length = 0.0f;
+        skeleton->flags &= ~1;
     }
 
-    entries = object->entries;
-    entry = entries;
-    for (i = 0; i < object->count; i++) {
+    joints = skeleton->joints;
+    joint = joints;
+    for (i = 0; i < skeleton->count; i++) {
         parent = NULL;
         if (i == 0) {
-            vec.x = object->offset.x * object->scale.x;
-            vec.y = object->offset.y * object->scale.y;
-            vec.z = object->offset.z * object->scale.z;
-            if (!(object->flags & 0x20)) {
-                base = object->prev.x;
+            vec.x = skeleton->root.x * skeleton->scale.x;
+            vec.y = skeleton->root.y * skeleton->scale.y;
+            vec.z = skeleton->root.z * skeleton->scale.z;
+            if (!(skeleton->flags & 0x20)) {
+                base = skeleton->blend_root.x;
                 vec.x = base + t * (vec.x - base);
             }
-            if (!(object->flags & 0x40)) {
-                base = object->prev.y;
+            if (!(skeleton->flags & 0x40)) {
+                base = skeleton->blend_root.y;
                 vec.y = base + t * (vec.y - base);
             }
-            if (!(object->flags & 0x80)) {
-                base = object->prev.z;
+            if (!(skeleton->flags & 0x80)) {
+                base = skeleton->blend_root.z;
                 vec.z = base + t * (vec.z - base);
             }
         } else {
-            if (entry->parent == 0xFFFF) {
+            if (joint->parent == 0xFFFF) {
                 lbl_8006D758();
             } else {
-                parent = (Fn1433E0Entry *)((u8 *)entries + entry->parent * 0x18C);
+                parent = &joints[joint->parent];
                 lbl_8006DBAC(parent->mtx);
             }
-            if (entry->flags & 0x11) {
-                base = entry->value14 * object->scale.x;
+            if (joint->flags & 0x11) {
+                base = joint->length * skeleton->scale.x;
                 vec.y = 0.0f;
                 vec.x = base;
                 vec.z = 0.0f;
-                if (object->flags & 8) {
-                    vec.x = base * entry->value24;
+                if (skeleton->flags & 8) {
+                    vec.x = base * joint->length_scale;
                 }
             } else {
-                if (object->flags & 8) {
-                    tmp = entry->offset18;
+                if (skeleton->flags & 8) {
+                    tmp = joint->fixed_bone;
                 } else {
-                    tmp = entry->offsetC4;
+                    tmp = joint->pos;
                 }
                 vec = tmp;
-                if (t < 1.0f && (entry->flags & 0x40)) {
-                    base = entry->value180.x * (entry->value174.x / entry->scale.x);
+                if (t < 1.0f && (joint->flags & 0x40)) {
+                    base = joint->prev_pos.x * (joint->prev_scale.x / joint->scale.x);
                     vec.x = base + t * (vec.x - base);
-                    base = entry->value180.y * (entry->value174.y / entry->scale.y);
+                    base = joint->prev_pos.y * (joint->prev_scale.y / joint->scale.y);
                     vec.y = base + t * (vec.y - base);
-                    base = entry->value180.z * (entry->value174.z / entry->scale.z);
+                    base = joint->prev_pos.z * (joint->prev_scale.z / joint->scale.z);
                     vec.z = base + t * (vec.z - base);
                 }
             }
             lbl_8006E1B0(&vec, &vec);
         }
 
-        entry->scale.x = entry->scale.x * object->scale.x;
-        entry->scale.y = entry->scale.y * object->scale.y;
-        entry->scale.z = entry->scale.z * object->scale.z;
+        joint->scale.x = joint->scale.x * skeleton->scale.x;
+        joint->scale.y = joint->scale.y * skeleton->scale.y;
+        joint->scale.z = joint->scale.z * skeleton->scale.z;
 
         if (t < 1.0f) {
-            if ((object->flags & 0x200) && parent != NULL && entry->parent != 0) {
-                mathutil_mtxA_from_quat(&entry->quat);
+            if ((skeleton->flags & 0x200) && parent != NULL && joint->parent != 0) {
+                mathutil_mtxA_from_quat(&joint->prev_rot);
                 lbl_8006DB74(mtx);
-                mathutil_mtxA_from_quat(&parent->quat);
+                mathutil_mtxA_from_quat(&parent->prev_rot);
                 lbl_8006DD7C();
                 lbl_8006DFC4(mtx);
                 fn_8006E5FC(&q0);
                 lbl_8006DBAC(parent->mtx);
                 mtxA_clear_translation();
                 lbl_8006DD7C();
-                lbl_8006DFC4(entry->mtx);
+                lbl_8006DFC4(joint->mtx);
                 mtxA_clear_translation();
                 fn_8006E5FC(&q1);
                 fn_8006E8DC(&q1);
@@ -1055,13 +653,13 @@ void fn_1_433E0(void *arg) {
                 mtxA_clear_translation();
                 lbl_8006DFC4(mtx);
             } else {
-                lbl_8006DBAC(entry->mtx);
+                lbl_8006DBAC(joint->mtx);
                 fn_8006E5FC(&q1);
-                fn_8006EB4C(&q1, &entry->quat, &q1, t);
+                fn_8006EB4C(&q1, &joint->prev_rot, &q1, t);
                 mathutil_mtxA_from_quat(&q1);
             }
         } else {
-            lbl_8006DBAC(entry->mtx);
+            lbl_8006DBAC(joint->mtx);
         }
 
         x = vec.x;
@@ -1069,111 +667,108 @@ void fn_1_433E0(void *arg) {
         z = vec.z;
         mtxA = MTXA;
         mathutil_mtxA_set_translate_at(mtxA, z, y, x);
-        lbl_8006E15C(entry->scale.x, entry->scale.y, entry->scale.z);
-        lbl_8006DB74(entry->mtx);
-        entry++;
+        lbl_8006E15C(joint->scale.x, joint->scale.y, joint->scale.z);
+        lbl_8006DB74(joint->mtx);
+        joint++;
     }
 }
 
 /* REVIEW NOTE: the vec_set_xyz call is inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088dc4) sets this vector too, but x, y and z
  * share one constant, so its code fits plain stores as well. With plain stores 13 rows differ here: the register of
  * the zero. */
-void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
-    u32 v1;
-    u16 v2;
-    void *v3;
-    Fn142E74Entry *v5 = arg1;
-    u8 *v6;
+void fn_1_438AC(Skeleton *skeleton, SkeletonJoint *joint, s32 previous) {
+    u32 track;
+    u16 parent_index;
+    SkeletonJoint *source = joint;
+    const JointMirror *mirror;
     MotVec3 scale;
     MotVec3 rot;
-    MotVec3 loc_8;
+    MotVec3 pos;
     {
-        f32 v0;
-        if (arg2 != 0) {
-            v0 = arg0->prev_anim_frame;
-            v1 = 3;
+        f32 frame;
+        if (previous != 0) {
+            frame = skeleton->prev_motion.frame;
+            track = 3;
         } else {
-            v1 = 0;
-            v0 = arg0->anim_frame;
+            track = 0;
+            frame = skeleton->motion.frame;
         }
-        v2 = arg1->parent;
-        if (v2 == 65535) {
+        parent_index = joint->parent;
+        if (parent_index == 65535) {
             lbl_8006D758();
             scale.x = 1.0f;
             scale.y = 1.0f;
             scale.z = 1.0f;
-        } else if ((arg1->flags & 4) != 0) {
+        } else if ((joint->flags & 4) != 0) {
             lbl_8006D7B0();
             scale.x = 1.0f;
             scale.y = 1.0f;
             scale.z = 1.0f;
         } else {
-            Fn142E74Entry *parent_entry = &arg0->entries[v2];
-            lbl_8006DBAC(parent_entry->mtx);
-            scale = *(MotVec3 *)&parent_entry->scale_x;
+            SkeletonJoint *parent = &skeleton->joints[parent_index];
+            lbl_8006DBAC(parent->mtx);
+            scale = parent->scale;
         }
-        if ((arg0->flags & 2) != 0) {
-            v6 = arg1->mirror;
-            if ((v6[0] & 64) == 0) {
-                v5 = &arg0->entries[*(u16 *)(v6 + 4)];
+        if ((skeleton->flags & 2) != 0) {
+            mirror = joint->mirror;
+            if ((mirror->flags & 64) == 0) {
+                source = &skeleton->joints[mirror->joint];
             }
         }
-        if ((arg1->flags & 1) != 0) {
-            lbl_8006E1B0(&arg1->pos, &loc_8);
-            fn_1_442D8(&loc_8, v5, (u16)(v1 + 12), v0, arg2);
-            if ((arg0->flags & 2) != 0) {
-                if ((arg1->mirror[0] & 1) != 0) loc_8.x = -loc_8.x;
-                if ((arg1->mirror[0] & 2) != 0) loc_8.y = -loc_8.y;
-                if ((arg1->mirror[0] & 4) != 0) loc_8.z = -loc_8.z;
+        if ((joint->flags & 1) != 0) {
+            lbl_8006E1B0(&joint->bone, &pos);
+            fn_1_442D8(&pos, source, (u16)(track + JOINT_TRACK_POS), frame, previous);
+            if ((skeleton->flags & 2) != 0) {
+                if ((joint->mirror->flags & 1) != 0) pos.x = -pos.x;
+                if ((joint->mirror->flags & 2) != 0) pos.y = -pos.y;
+                if ((joint->mirror->flags & 4) != 0) pos.z = -pos.z;
             }
         } else {
-            loc_8 = arg1->pos;
-            fn_1_442D8(&loc_8, v5, (u16)(v1 + 12), v0, arg2);
-            if ((arg0->flags & 2) != 0) {
-                if ((arg1->mirror[0] & 1) != 0) loc_8.x = -loc_8.x;
-                if ((arg1->mirror[0] & 2) != 0) loc_8.y = -loc_8.y;
-                if ((arg1->mirror[0] & 4) != 0) loc_8.z = -loc_8.z;
+            pos = joint->bone;
+            fn_1_442D8(&pos, source, (u16)(track + JOINT_TRACK_POS), frame, previous);
+            if ((skeleton->flags & 2) != 0) {
+                if ((joint->mirror->flags & 1) != 0) pos.x = -pos.x;
+                if ((joint->mirror->flags & 2) != 0) pos.y = -pos.y;
+                if ((joint->mirror->flags & 4) != 0) pos.z = -pos.z;
             }
-            lbl_8006E1B0(&loc_8, &loc_8);
+            lbl_8006E1B0(&pos, &pos);
         }
-        mathutil_mtxA_set_translate_at(MTXA, loc_8.z, loc_8.y, loc_8.x);
-        psvec_set((MotVec3 *)&arg1->sourceC4, MTXA[11], MTXA[7], MTXA[3]);
+        mathutil_mtxA_set_translate_at(MTXA, pos.z, pos.y, pos.x);
+        psvec_set(&joint->pos, MTXA[11], MTXA[7], MTXA[3]);
         vec_set_xyz(&rot, 0.0f, 0.0f, 0.0f);
-        lbl_8006DFC4(arg1->rot_base);
-        if ((arg0->flags & 2) != 0) {
-            mathutil_mtxA_rotate_z((182.044449f * ((s8)arg1->mirror[3] * 45)));
-            mathutil_mtxA_rotate_y((182.044449f * ((s8)arg1->mirror[2] * 45)));
-            mathutil_mtxA_rotate_x((182.044449f * ((s8)arg1->mirror[1] * 45)));
+        lbl_8006DFC4(joint->bone_mtx);
+        if ((skeleton->flags & 2) != 0) {
+            mathutil_mtxA_rotate_z((182.044449f * (joint->mirror->rot_z * 45)));
+            mathutil_mtxA_rotate_y((182.044449f * (joint->mirror->rot_y * 45)));
+            mathutil_mtxA_rotate_x((182.044449f * (joint->mirror->rot_x * 45)));
         }
-        if ((arg1->flags & 1) != 0) {
-            lbl_8006DB74(arg1->mtx);
-            fn_1_44A74(arg0, arg1);
+        if ((joint->flags & 1) != 0) {
+            lbl_8006DB74(joint->mtx);
+            fn_1_44A74(skeleton, joint);
         }
-        if (fn_1_442D8(&rot, v5, (u16)(v1 + 6), v0, arg2)) {
-            if ((arg0->flags & 2) != 0) {
-                if ((arg1->mirror[0] & 8) != 0) rot.x = -rot.x;
-                if ((arg1->mirror[0] & 16) != 0) rot.y = -rot.y;
-                if ((arg1->mirror[0] & 32) != 0) rot.z = -rot.z;
+        if (fn_1_442D8(&rot, source, (u16)(track + JOINT_TRACK_ROT), frame, previous)) {
+            if ((skeleton->flags & 2) != 0) {
+                if ((joint->mirror->flags & 8) != 0) rot.x = -rot.x;
+                if ((joint->mirror->flags & 16) != 0) rot.y = -rot.y;
+                if ((joint->mirror->flags & 32) != 0) rot.z = -rot.z;
             }
             mathutil_mtxA_rotate_z((182.044449f * rot.z));
             mathutil_mtxA_rotate_y((182.044449f * rot.y));
             mathutil_mtxA_rotate_x((182.044449f * rot.x));
-        } else if ((arg1->flags & 4) == 0) {
-            lbl_8006DFC4(arg1->base_mtx);
+        } else if ((joint->flags & 4) == 0) {
+            lbl_8006DFC4(joint->rest_mtx);
         }
-        *(f32 *)((u8 *)arg1 + 184) = 1.0f;
-        *(f32 *)((u8 *)arg1 + 188) = 1.0f;
-        *(f32 *)((u8 *)arg1 + 192) = 1.0f;
-        fn_1_442D8((u8 *)arg1 + 184, v5, (u16)v1, v0, arg2);
-        arg1->scale_x *= scale.x;
-        arg1->scale_y *= scale.y;
-        arg1->scale_z *= scale.z;
-        lbl_8006DB74(arg1->mtx);
-        if ((arg1->flags & 1) == 0) {
-            v2 = arg1->parent;
-            if (v2 != 65535) {
-                lbl_8006DBAC(arg0->entries[v2].mtx);
-                fn_8006E250((MotVec3 *)&arg1->sourceC4, (MotVec3 *)&arg1->sourceC4);
+        vec_set_xyz(&joint->scale, 1.0f, 1.0f, 1.0f);
+        fn_1_442D8(&joint->scale, source, (u16)track, frame, previous);
+        joint->scale.x *= scale.x;
+        joint->scale.y *= scale.y;
+        joint->scale.z *= scale.z;
+        lbl_8006DB74(joint->mtx);
+        if ((joint->flags & 1) == 0) {
+            parent_index = joint->parent;
+            if (parent_index != 65535) {
+                lbl_8006DBAC(skeleton->joints[parent_index].mtx);
+                fn_8006E250(&joint->pos, &joint->pos);
             }
         }
     }
@@ -1182,7 +777,7 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
 /* REVIEW NOTE: the vec_set_xyz calls are inferred. F-Zero AX (disc GFZJ8P Rev C, main.dol, 80088934) sets these vectors too, but x, y
  * and z share one constant, so its code fits plain stores as well. With the members stored directly 8 rows differ; a
  * setter written in C fits here as well. */
-void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value) {
+void fn_1_43E08(Skeleton *skeleton, SkeletonJoint *joint, u16 frame_a, u16 frame_b, f32 t) {
     MotVec3 scale;
     MotVec3 rot;
     MotVec3 unit;
@@ -1190,42 +785,42 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
     MotVec3 start;
     u16 parent;
 
-    parent = entry->parent;
+    parent = joint->parent;
     if (parent == 0xFFFF) {
         lbl_8006D758();
         vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
-    } else if (entry->flags & 4) {
+    } else if (joint->flags & 4) {
         lbl_8006D7B0();
         vec_set_xyz(&scale, 1.0f, 1.0f, 1.0f);
     } else {
-        Fn143E08Entry *parentEntry = (Fn143E08Entry *)(object->entries + parent * 0x18C);
+        SkeletonJoint *parentEntry = &skeleton->joints[parent];
         lbl_8006DBAC(parentEntry->mtx);
         scale = parentEntry->scale;
     }
 
-    if (entry->flags & 1) {
-        lbl_8006E1B0(&entry->pos, &pos);
+    if (joint->flags & 1) {
+        lbl_8006E1B0(&joint->bone, &pos);
         start = pos;
-        fn_1_442D8(&start, entry, 12, frameA, 0);
-        fn_1_442D8(&pos, entry, 12, frameB, 0);
-        lbl_8006D5A4(&start, &pos, &pos, value);
+        fn_1_442D8(&start, joint, JOINT_TRACK_POS, frame_a, 0);
+        fn_1_442D8(&pos, joint, JOINT_TRACK_POS, frame_b, 0);
+        lbl_8006D5A4(&start, &pos, &pos, t);
     } else {
-        pos = entry->pos;
+        pos = joint->bone;
         start = pos;
-        fn_1_442D8(&start, entry, 12, frameA, 0);
-        fn_1_442D8(&pos, entry, 12, frameB, 0);
-        lbl_8006D5A4(&start, &pos, &pos, value);
+        fn_1_442D8(&start, joint, JOINT_TRACK_POS, frame_a, 0);
+        fn_1_442D8(&pos, joint, JOINT_TRACK_POS, frame_b, 0);
+        lbl_8006D5A4(&start, &pos, &pos, t);
         lbl_8006E1B0(&pos, &pos);
     }
 
     mathutil_mtxA_set_translate_at(MTXA, pos.z, pos.y, pos.x);
-    psvec_set(&entry->offsetC4, MTXA[11], MTXA[7], MTXA[3]);
+    psvec_set(&joint->pos, MTXA[11], MTXA[7], MTXA[3]);
 
-    lbl_8006DFC4(entry->rot28);
-    if (fn_1_442D8(&rot, entry, 6, frameB, 0)) {
-        fn_1_442D8(&start, entry, 6, frameA, 0);
-        lbl_8006D5A4(&start, &rot, &rot, value);
-        if (object->flags & 2) {
+    lbl_8006DFC4(joint->bone_mtx);
+    if (fn_1_442D8(&rot, joint, JOINT_TRACK_ROT, frame_b, 0)) {
+        fn_1_442D8(&start, joint, JOINT_TRACK_ROT, frame_a, 0);
+        lbl_8006D5A4(&start, &rot, &rot, t);
+        if (skeleton->flags & 2) {
             rot.x = -rot.x;
             rot.y = -rot.y;
         }
@@ -1233,90 +828,88 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         mathutil_mtxA_rotate_y((182.044449f * rot.y));
         mathutil_mtxA_rotate_x((182.044449f * rot.x));
     } else {
-        lbl_8006DFC4(entry->rot58);
+        lbl_8006DFC4(joint->rest_mtx);
     }
 
     vec_set_xyz(&unit, 1.0f, 1.0f, 1.0f);
-    vec_set_xyz(&entry->scale, 1.0f, 1.0f, 1.0f);
-    fn_1_442D8(&unit, entry, 0, frameA, 0);
-    fn_1_442D8(&entry->scale, entry, 0, frameB, 0);
-    lbl_8006D5A4(&unit, &entry->scale, &entry->scale, value);
-    entry->scale.x *= scale.x;
-    entry->scale.y *= scale.y;
-    entry->scale.z *= scale.z;
+    vec_set_xyz(&joint->scale, 1.0f, 1.0f, 1.0f);
+    fn_1_442D8(&unit, joint, JOINT_TRACK_SCALE, frame_a, 0);
+    fn_1_442D8(&joint->scale, joint, JOINT_TRACK_SCALE, frame_b, 0);
+    lbl_8006D5A4(&unit, &joint->scale, &joint->scale, t);
+    joint->scale.x *= scale.x;
+    joint->scale.y *= scale.y;
+    joint->scale.z *= scale.z;
 
-    if (entry->flags & 1) {
-        fn_1_44A74(object, entry);
+    if (joint->flags & 1) {
+        fn_1_44A74(skeleton, joint);
     } else {
-        lbl_8006DB74(entry->mtx);
-        if (entry->parent != 0xFFFF) {
-            lbl_8006DBAC(((Fn143E08Entry *)(object->entries + entry->parent * 0x18C))->mtx);
-            fn_8006E250(&entry->offsetC4, &entry->offsetC4);
+        lbl_8006DB74(joint->mtx);
+        if (joint->parent != 0xFFFF) {
+            lbl_8006DBAC(skeleton->joints[joint->parent].mtx);
+            fn_8006E250(&joint->pos, &joint->pos);
         }
     }
 }
 
 /* Evaluate a keyframe track: linear (mode 1) or Hermite (mode 0) between the bracketing keys. */
-#define EVAL_TRACK(idx, dst)                                                                        \
-    {                                                                                               \
-        s32 i;                                                                                      \
-        u32 count = arg1->unk_D4[idx];                                                              \
-        if (count != 0) {                                                                           \
-            MotKey *keys = arg1->unk_11C[idx];                                                      \
-            MotKey *key;                                                                            \
-            u32 start;                                                                              \
-            f32 c, b, a, value, duration, t, t3, t2, three, two, negprod;                           \
-            if (arg3 < keys[0].frame) {                                                             \
-                value = keys[0].value;                                                              \
-            } else if (arg3 >= keys[count - 1].frame) {                                             \
-                value = keys[count - 1].value;                                                      \
-            } else {                                                                                \
-                key = keys;                                                                         \
-                i = 0;                                                                              \
-                while (arg3 >= key[1].frame) {                                                      \
-                    key++;                                                                          \
-                    i++;                                                                            \
-                }                                                                                   \
-                keys += i;                                                                          \
-                key = keys;                                                                         \
-                start = key[0].frame;                                                               \
-                duration = (key[1].frame - (s32)start);                                             \
-                t = (arg3 - start) / duration;                                                      \
-                value = key[0].value;                                                               \
-                a = key[1].value;                                                                   \
-                b = key[0].tanOut;                                                                  \
-                c = key[1].tanIn;                                                                   \
-                switch (key[0].flags & 3) {                                                         \
-                case 1:                                                                             \
-                    value = value + t * (a - value);                                                \
-                    break;                                                                          \
-                case 0:                                                                             \
-                    t2 = t * t;                                                                     \
-                    t3 = t2 * t;                                                                    \
-                    three = 3.0f * t2;                                                              \
-                    two = 2.0f * t3;                                                                \
-                    negprod = -2.0f * t3;                                                           \
-                    value = value * (1.0f + (two - three)) +                                        \
-                            a * (negprod + three);                                                  \
-                    value = value + (0.0333333351f * duration) *                                    \
-                                        (b * (t + (t3 - 2.0f * t2)) + c * (t3 - t2));               \
-                    break;                                                                          \
-                }                                                                                   \
-            }                                                                                       \
-            dst = value;                                                                            \
-            result = 1;                                                                             \
-        }                                                                                           \
+#define EVAL_TRACK(idx, dst) \
+    { \
+        s32 i; \
+        u32 count = joint->key_count[idx]; \
+        if (count != 0) { \
+            MotionKey *keys = joint->keys[idx]; \
+            MotionKey *key; \
+            u32 start; \
+            f32 c, b, a, value, duration, t, t3, t2, three, two, negprod; \
+            if (frame < keys[0].frame) { \
+                value = keys[0].value; \
+            } else if (frame >= keys[count - 1].frame) { \
+                value = keys[count - 1].value; \
+            } else { \
+                key = keys; \
+                i = 0; \
+                while (frame >= key[1].frame) { \
+                    key++; \
+                    i++; \
+                } \
+                keys += i; \
+                key = keys; \
+                start = key[0].frame; \
+                duration = (key[1].frame - (s32)start); \
+                t = (frame - start) / duration; \
+                value = key[0].value; \
+                a = key[1].value; \
+                b = key[0].slope_out; \
+                c = key[1].slope_in; \
+                switch (key[0].flags & 3) { \
+                case 1: \
+                    value = value + t * (a - value); \
+                    break; \
+                case 0: \
+                    t2 = t * t; \
+                    t3 = t2 * t; \
+                    three = 3.0f * t2; \
+                    two = 2.0f * t3; \
+                    negprod = -2.0f * t3; \
+                    value = value * (1.0f + (two - three)) + \
+                            a * (negprod + three); \
+                    value = value + (0.0333333351f * duration) * \
+                                        (b * (t + (t3 - 2.0f * t2)) + c * (t3 - t2)); \
+                    break; \
+                } \
+            } \
+            dst = value; \
+            result = 1; \
+        } \
     }
 
-s32 fn_1_442D8(void *arg0_, void *arg1_, u16 arg2, f32 arg3, s32 arg4) {
-    MotVec3 *arg0 = (MotVec3 *)arg0_;
-    struct fn_1_442D8_Arg1 *arg1 = (struct fn_1_442D8_Arg1 *)arg1_;
+s32 fn_1_442D8(Vec3 *out, SkeletonJoint *joint, u16 track, f32 frame, s32 previous) {
     s32 result = 0;
-    (void)arg4;
+    (void)previous;
 
-    EVAL_TRACK(arg2, arg0->x)
-    EVAL_TRACK((u16)(arg2 + 1), arg0->y)
-    EVAL_TRACK((u16)(arg2 + 2), arg0->z)
+    EVAL_TRACK(track, out->x)
+    EVAL_TRACK((u16)(track + 1), out->y)
+    EVAL_TRACK((u16)(track + 2), out->z)
     return result;
 }
 
@@ -1342,7 +935,7 @@ void fn_1_44884(MotVec3 *dir) {
     lbl_801A6D00->mtxA[2][2] = pu->z;
 }
 
-void fn_1_449A8(void *vector) {
+void fn_1_449A8(Vec3 *target) {
     MotVec3 src;
     MotVec3 v;
     MotQuat q;
@@ -1359,7 +952,7 @@ void fn_1_449A8(void *vector) {
     psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
         mathutilData->mtxA[0][3]);
 
-    fn_8006E978(&q, &src, vector);
+    fn_8006E978(&q, &src, target);
     mathutil_mtxA_from_quat(&q);
     lbl_8006DFC4(&m);
 
@@ -1370,17 +963,15 @@ void fn_1_449A8(void *vector) {
 
 /* fn_1_44884, which MWCC inlines here */
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
-void fn_1_44A74(void *object_, void *entry_) {
-    Obj44A74 *object = (Obj44A74 *)object_;
-    Node44A74 *entry = (Node44A74 *)entry_;
-    Node44A74 *chain[3];
+void fn_1_44A74(Skeleton *skeleton, SkeletonJoint *joint) {
+    SkeletonJoint *chain[3];
     MotVec3 v;
     MotVec3 w;
     MotVec3 p;
     MotVec3 *pp = &p;
-    Node44A74 *nodes;
-    Node44A74 *node;
-    Node44A74 *root;
+    SkeletonJoint *nodes;
+    SkeletonJoint *node;
+    SkeletonJoint *root;
     s32 n;
     f32 len;
     f32 a;
@@ -1393,30 +984,30 @@ void fn_1_44A74(void *object_, void *entry_) {
     f32 bb;
     f32 s;
 
-    nodes = object->unk_8;
+    nodes = skeleton->joints;
     n = 0;
-    if (entry->unk_4 & 0x100) {
+    if (joint->flags & 0x100) {
         return;
     }
-    for (node = &nodes[entry->unk_6]; !(node->unk_4 & 2); node = &nodes[node->unk_6]) {
-        if (n == 2 || node->unk_6 == -1) {
+    for (node = &nodes[joint->parent]; !(node->flags & 2); node = &nodes[node->parent]) {
+        if (n == 2 || node->parent == -1) {
             break;
         }
         chain[n++] = node;
     }
-    if (n == 0 || (n == 1 && chain[0]->unk_14 > 1.1920929e-07f)) {
+    if (n == 0 || (n == 1 && chain[0]->length > 1.1920929e-07f)) {
         chain[n++] = node;
     }
-    lbl_8006DBAC(node->unk_88);
-    v.x = dx = entry->unk_88[0][3] - lbl_801A6D00->mtxA[0][3];
-    v.y = dy = entry->unk_88[1][3] - lbl_801A6D00->mtxA[1][3];
-    v.z = dz = entry->unk_88[2][3] - lbl_801A6D00->mtxA[2][3];
+    lbl_8006DBAC(node->mtx);
+    v.x = dx = joint->mtx[0][3] - lbl_801A6D00->mtxA[0][3];
+    v.y = dy = joint->mtx[1][3] - lbl_801A6D00->mtxA[1][3];
+    v.z = dz = joint->mtx[2][3] - lbl_801A6D00->mtxA[2][3];
     len = lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
     lbl_8006D668(&v);
     fn_1_44884(&v);
     if (n > 1) {
-        a = chain[0]->unk_14;
-        b = entry->unk_14;
+        a = chain[0]->length;
+        b = joint->length;
         bb = b * b;
         x = ((a * a) - bb + len * len) / (2.0f * len);
         if (a > x) {
@@ -1425,31 +1016,31 @@ void fn_1_44A74(void *object_, void *entry_) {
             x = a;
             h = 0.0f;
         }
-        if (!(chain[0]->unk_4 & 8)) {
+        if (!(chain[0]->flags & 8)) {
             h = -h;
         }
         lbl_8006E1F0(&w, x, h, 0.0f);
         root = chain[1];
-        pp->x = root->unk_88[0][3] + w.x;
-        pp->y = root->unk_88[1][3] + w.y;
-        pp->z = root->unk_88[2][3] + w.z;
+        pp->x = root->mtx[0][3] + w.x;
+        pp->y = root->mtx[1][3] + w.y;
+        pp->z = root->mtx[2][3] + w.z;
         lbl_8006D668(&w);
         fn_1_44884(&w);
-        lbl_8006DB74(root->unk_88);
-        w.x = entry->unk_88[0][3] - p.x;
-        w.y = entry->unk_88[1][3] - p.y;
-        w.z = entry->unk_88[2][3] - p.z;
+        lbl_8006DB74(root->mtx);
+        w.x = joint->mtx[0][3] - p.x;
+        w.y = joint->mtx[1][3] - p.y;
+        w.z = joint->mtx[2][3] - p.z;
         lbl_8006D668(&w);
         fn_1_44884(&w);
         mathutil_mtxA_set_translate(pp);
-        lbl_8006DB74(chain[0]->unk_88);
+        lbl_8006DB74(chain[0]->mtx);
     } else {
-        lbl_8006DB74(chain[0]->unk_88);
+        lbl_8006DB74(chain[0]->mtx);
     }
-    s = entry->unk_14;
+    s = joint->length;
     mathutil_mtxA_translate_x(s);
-    if (entry->unk_4 & 4) {
+    if (joint->flags & 4) {
         lbl_8006D7B0();
     }
-    lbl_8006DB74(entry->unk_88);
+    lbl_8006DB74(joint->mtx);
 }

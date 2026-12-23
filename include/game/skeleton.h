@@ -29,20 +29,53 @@ typedef struct JointMirror {
     /* 0x06 */ u16 pad_6;
 } JointMirror;
 
+typedef struct MotionKey {
+    /* 0x00 */ u16 flags;   /* 0: Hermite curve to the next key, 1: straight line */
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ f32 value;
+    /* 0x08 */ f32 slope_in;
+    /* 0x0C */ f32 slope_out;
+} MotionKey;
+
+/* First of the six tracks of each kind: x, y, z of the motion that plays, then x, y, z of the previous one. */
+enum {
+    JOINT_TRACK_SCALE = 0,
+    JOINT_TRACK_ROT = 6,
+    JOINT_TRACK_POS = 12,
+    JOINT_TRACK_COUNT = 18
+};
+
+typedef struct JointQuat {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} JointQuat;
+
 typedef struct SkeletonJoint {
     /* 0x000 */ char *name;
-    /* 0x004 */ u16 flags;
-    /* 0x006 */ u16 parent;
+    /* 0x004 */ u16 flags;       /* 1: end of a limb that is bent to reach it, 2: root of a limb, 8: bends the other way, 0x100: no limb */
+    /* 0x006 */ u16 parent;      /* 0xFFFF: none */
     /* 0x008 */ Vec3 bone;
     /* 0x014 */ f32 length;
-    /* 0x018 */ u8 pad_018[0x70];
+    /* 0x018 */ Vec3 fixed_bone;  /* used instead of the animated position when the skeleton has flag 8 */
+    /* 0x024 */ f32 length_scale;
+    /* 0x028 */ f32 bone_mtx[3][4];
+    /* 0x058 */ f32 rest_mtx[3][4];  /* the rotation when the motion has no rotation keys */
     /* 0x088 */ f32 mtx[3][4];
     /* 0x0B8 */ Vec3 scale;
     /* 0x0C4 */ Vec3 pos;
     /* 0x0D0 */ const JointMirror *mirror;
-    /* 0x0D4 */ u8 pad_0D4[0xB8];
+    /* 0x0D4 */ u16 key_count[JOINT_TRACK_COUNT];
+    /* 0x0F8 */ u16 key_cursor[JOINT_TRACK_COUNT];
+    /* 0x11C */ MotionKey *keys[JOINT_TRACK_COUNT];
+    /* 0x164 */ JointQuat prev_rot;  /* the pose a new motion blends from */
+    /* 0x174 */ Vec3 prev_scale;
+    /* 0x180 */ Vec3 prev_pos;
 } SkeletonJoint;
 CHECK_SIZE(SkeletonJoint, 0x18C);
+CHECK_OFFSET(SkeletonJoint, key_count, 0xD4);
+CHECK_OFFSET(SkeletonJoint, prev_rot, 0x164);
 
 /* The part of the motion that plays, in frames. */
 typedef struct MotionRange {
@@ -56,10 +89,11 @@ typedef struct MotionRange {
     /* 0x14 */ u16 count;
     /* 0x16 */ u16 pad_16;
 } MotionRange;
+CHECK_SIZE(MotionRange, 0x18);
 
 typedef struct Skeleton {
     /* 0x00 */ u16 count;
-    /* 0x02 */ u16 flags;   /* 2: mirrored */
+    /* 0x02 */ u16 flags;   /* 1: the previous motion keeps playing, 2: mirrored, 4: the motion ended */
     /* 0x04 */ f32 step;
     /* 0x08 */ SkeletonJoint *joints;
     /* 0x0C */ Vec3 scale;
@@ -74,5 +108,12 @@ typedef struct Skeleton {
 } Skeleton;
 CHECK_SIZE(Skeleton, 0x70);
 CHECK_OFFSET(Skeleton, motion.frame, 0x4C);
+
+void fn_1_4247C(Skeleton *skeleton, SkeletonJoint *joints, u16 *file);
+void fn_1_426AC(Skeleton *skeleton, const JointMirror *mirror);
+void fn_1_426E4(Skeleton *skeleton, MotionArchive *motions);
+void fn_1_4270C(Skeleton *skeleton, const MotionRange *range, u32 motion);
+void fn_1_42E74(Skeleton *skeleton);
+void fn_1_43058(Skeleton *skeleton, u16 frame_a, u16 frame_b, f32 t);
 
 #endif  // GAME_SKELETON_H

@@ -23,22 +23,13 @@ typedef struct RobPart {
 } RobPart;
 CHECK_SIZE(RobPart, 0x24);
 
-/* Where the body's motion list wants a slot to be (motasglist_interp_entry). */
-typedef struct RobMotionKey {
-    /* 0x00 */ u16 motion;
-    /* 0x02 */ u16 next_motion;     /* one more than the motion number, 0 for none */
-    /* 0x04 */ f32 value;
-    /* 0x08 */ u16 flags;
-    /* 0x0A */ u16 pad_A;
-} RobMotionKey;
-
 /* A skeleton and the motions it can play. */
 typedef struct RobSlot {
     /* 0x00 */ u16 motion;
     /* 0x04 */ u16 *skeleton_file;  /* .skl: starts with the joint count */
     /* 0x08 */ Skeleton *skeleton;
     /* 0x0C */ MotionArchive *motions;
-    /* 0x10 */ RobMotionKey key;
+    /* 0x10 */ MotaPose key;
     /* 0x1C */ s32 own_motion;      /* plays its own motion, not what the body's motion list says */
 } RobSlot;
 CHECK_SIZE(RobSlot, 0x20);

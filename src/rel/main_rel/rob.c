@@ -52,15 +52,6 @@ typedef struct Fn9012CCamera {
     f32 unk_1C;
 } Fn9012CCamera;
 
-/* Which frames of a motion to play (fn_1_4270C, fn_1_42AD0). */
-typedef struct MotionStart {
-    u16 unk_0;
-    u16 start;
-    u16 end;
-    u16 restart;
-    u8 pad_8[0x10];
-} MotionStart;
-
 /* A .ltt file. */
 typedef struct RobLipFile {
     s32 count;
@@ -99,21 +90,7 @@ extern void game_b_reloc_table(MotionArchive *archive);
 extern char *game_b_strtable_get(StringTable *table, u16 index);
 extern s32 game_b_strtable_find(StringTable *table, const char *name);
 extern MotaList *motasglist_eval_node(void *file);
-extern void motasglist_apply_track(MotaList *list);
-extern MotaEntry *motasglist_get_track_item(MotaList *list, s32 track, s32 index);
-extern MotaTrack *motasglist_get_entry(MotaList *list, s32 index);
-extern void motasglist_bind_data(MotaList *list, MotionArchive *motions);
-extern void motasglist_reloc_entries(MotaList *list);
-extern void motasglist_interp_entry(MotaList *list, u32 index, RobMotionKey *key);
-typedef u16 (*MotaNameCallback)(void *arg, const char *name);
-extern void motasglist_for_each_type(MotaList *list, s32 type, MotaNameCallback callback, void *arg);
-extern void fn_1_4247C(Skeleton *skeleton, SkeletonJoint *joints, u16 *file);
-extern void fn_1_426AC(Skeleton *skeleton, const JointMirror *mirror);
-extern void fn_1_426E4(Skeleton *skeleton, MotionArchive *motions);
-extern void fn_1_4270C(Skeleton *skeleton, const MotionStart *start, u32 motion);
-extern void fn_1_42AD0(Skeleton *skeleton, const MotionStart *start, u16 motion, s32 blend, u16 flags);
-extern void fn_1_42E74(Skeleton *skeleton);
-extern void fn_1_43058(Skeleton *skeleton, u32 start, u32 end, f32 value);
+extern void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u16 motion, s32 blend, u16 flags);
 extern void fn_1_43120(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void *ord_tbl_get_entry_for_pos(Vec3 *);
 extern s32 ord_tbl_get_entry_index(void *arg0);
@@ -1720,12 +1697,12 @@ static void rob_set_blink_wait(Rob *rob) {
 }
 
 static inline void fn_1_8F62C_part(Rob *rob, RobSlot *slot, u32 index) {
-    RobMotionKey result;
+    MotaPose result;
 
     if (slot->own_motion != 0) {
         fn_1_42E74(slot->skeleton);
         {
-            RobMotionKey init = {0xFFFF, 0xFFFF, -1.0f, 0xFFFF, 0xFFFF};
+            MotaPose init = {0xFFFF, 0xFFFF, -1.0f, 0xFFFF, 0xFFFF};
 
             slot->key = init;
         }
@@ -1937,12 +1914,12 @@ static inline int fn_1_9012C_cycle(Rob *rob, RobSlot *slot, s32 step) {
 }
 
 void fn_1_9012C(Rob *rob) {
-    RobMotionKey result0;
+    MotaPose result0;
     s32 step;
     s32 id148;
     s32 id168;
     u32 i;
-    RobMotionKey result1;
+    MotaPose result1;
     char buf[0x40];
     RobSlot *slot;
     u16 ids[20];
@@ -2299,8 +2276,8 @@ void fn_1_9012C(Rob *rob) {
 void fn_1_913FC(Rob *rob) {
     char buf[0x40];
     u16 ids[20];
-    RobMotionKey motion0;
-    RobMotionKey motion;
+    MotaPose motion0;
+    MotaPose motion;
     Fn9012CCamera *cam;
     s32 count;
     s32 move;
@@ -2985,7 +2962,7 @@ void fn_1_92554(Rob *rob, s32 arg1) {
 void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion) {
     MotaList *list;
     s32 value;
-    MotaTrack *track;
+    MotaGroup *group;
 
     if (slot == &rob->slots[ROB_BODY]) {
         list = rob->motion_list;
@@ -2995,13 +2972,13 @@ void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion) {
             if (value < 0) {
                 value = 0;
             }
-            list->unk_12 = 0;
-            if ((s32)list->unk_26 > 0) {
-                track = list->unk_28;
+            list->group = 0;
+            if ((s32)list->group_count > 0) {
+                group = list->groups;
             } else {
-                track = list->unk_34 + -list->unk_4C;
+                group = list->extra_groups + -list->extra_group_base;
             }
-            track->unk_0A = (u16)value;
+            group->current = (u16)value;
         }
         fn_1_93734(rob, game_b_strtable_get(&slot->motions->names, motion));
     }
@@ -3015,7 +2992,7 @@ void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name) {
     s32 value;
     MotaList *list;
     s32 result;
-    MotaTrack *track;
+    MotaGroup *group;
 
     result = game_b_strtable_find(&slot->skeleton->motions->names, name);
     if (result + 0x10000u == 0xffff) {
@@ -3029,13 +3006,13 @@ void fn_1_934CC(Rob *rob, RobSlot *slot, const char *name) {
             if (value < 0) {
                 value = 0;
             }
-            list->unk_12 = 0;
-            if ((s32)list->unk_26 > 0) {
-                track = list->unk_28;
+            list->group = 0;
+            if ((s32)list->group_count > 0) {
+                group = list->groups;
             } else {
-                track = list->unk_34 + -list->unk_4C;
+                group = list->extra_groups + -list->extra_group_base;
             }
-            track->unk_0A = (u16)value;
+            group->current = (u16)value;
         }
         fn_1_93734(rob, game_b_strtable_get(&slot->motions->names, result & 0xffff));
     }
@@ -3052,7 +3029,7 @@ void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend) {
     u32 id;
     u16 short_value;
     MotaList *list;
-    MotaTrack *track;
+    MotaGroup *group;
     s32 value;
 
     id = game_b_strtable_find(&slot->skeleton->motions->names, name);
@@ -3070,13 +3047,13 @@ void fn_1_935E4(Rob *rob, RobSlot *slot, const char *name, f32 blend) {
             }
 
             short_value = value;
-            list->unk_12 = 0;
-            if ((s32)list->unk_26 > 0) {
-                track = list->unk_28;
+            list->group = 0;
+            if ((s32)list->group_count > 0) {
+                group = list->groups;
             } else {
-                track = list->unk_34 + -list->unk_4C;
+                group = list->extra_groups + -list->extra_group_base;
             }
-            track->unk_0A = short_value;
+            group->current = short_value;
         }
 
         fn_1_943F8(rob, game_b_strtable_get(&slot->motions->names, id), blend);
@@ -3109,20 +3086,20 @@ static inline char *lookup(PartEntry *tbl, u32 n, u32 kind, u32 idx) {
 #define APPLY(S, ID, F) \
     do { \
         if (S == &rob->slots[ROB_BODY]) { \
-            MotaList *list = rob->motion_list; s32 value; MotaTrack *track; \
+            MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             fn_1_95158(rob); \
             if (list != 0) { \
                 value = fn_1_97174(list, 0, game_b_strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
-                list->unk_12 = 0; \
-                if ((s32)list->unk_26 > 0) { \
-                    track = list->unk_28; \
+                list->group = 0; \
+                if ((s32)list->group_count > 0) { \
+                    group = list->groups; \
                 } else { \
-                    track = list->unk_34 + -list->unk_4C; \
+                    group = list->extra_groups + -list->extra_group_base; \
                 } \
-                track->unk_0A = (u16)value; \
+                group->current = (u16)value; \
             } \
             fn_1_93734(rob, game_b_strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
         } \
@@ -3238,20 +3215,20 @@ void fn_1_93734(Rob *rob, const char *name) {
 #define APPLY(S, ID, F) \
     do { \
         if (S == &rob->slots[ROB_BODY]) { \
-            MotaList *list = rob->motion_list; s32 value; MotaTrack *track; \
+            MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             fn_1_95158(rob); \
             if (list != 0) { \
                 value = fn_1_97174(list, 0, game_b_strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
-                list->unk_12 = 0; \
-                if ((s32)list->unk_26 > 0) { \
-                    track = list->unk_28; \
+                list->group = 0; \
+                if ((s32)list->group_count > 0) { \
+                    group = list->groups; \
                 } else { \
-                    track = list->unk_34 + -list->unk_4C; \
+                    group = list->extra_groups + -list->extra_group_base; \
                 } \
-                track->unk_0A = (u16)value; \
+                group->current = (u16)value; \
             } \
             fn_1_93734(rob, game_b_strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
         } \
@@ -3263,19 +3240,19 @@ void fn_1_93734(Rob *rob, const char *name) {
 #define APPLYF(S, ID, F) \
     do { flags = 0; \
         if (S == &rob->slots[ROB_BODY]) { \
-            MotaList *list = rob->motion_list; s32 value; MotaTrack *track; \
+            MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             if (list != 0) { \
                 value = fn_1_97174(list, 0, game_b_strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
-                list->unk_12 = 0; \
-                if ((s32)list->unk_26 > 0) { \
-                    track = list->unk_28; \
+                list->group = 0; \
+                if ((s32)list->group_count > 0) { \
+                    group = list->groups; \
                 } else { \
-                    track = list->unk_34 + -list->unk_4C; \
+                    group = list->extra_groups + -list->extra_group_base; \
                 } \
-                track->unk_0A = (u16)value; \
+                group->current = (u16)value; \
             } \
             fn_1_943F8(rob, game_b_strtable_get(&(S)->motions->names, (ID) & 0xffff), blend); \
         } \
@@ -3444,7 +3421,7 @@ void fn_1_95210(RobMotionQueue *queue) {
 /* fzgx:begin fn_1_95238 */
 static inline void rob_set_body_motion(Rob *rob, u16 id) {
     s32 value;
-    MotaTrack *track;
+    MotaGroup *group;
     f32 (*mtx)[4];
     f32 z;
     f32 x;
@@ -3470,13 +3447,13 @@ static inline void rob_set_body_motion(Rob *rob, u16 id) {
         if (value < 0) {
             value = 0;
         }
-        list->unk_12 = 0;
-        if ((s32)list->unk_26 > 0) {
-            track = list->unk_28;
+        list->group = 0;
+        if ((s32)list->group_count > 0) {
+            group = list->groups;
         } else {
-            track = list->unk_34 + -list->unk_4C;
+            group = list->extra_groups + -list->extra_group_base;
         }
-        track->unk_0A = (u16)value;
+        group->current = (u16)value;
     }
     fn_1_93734(rob, game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, id));
     fn_1_4270C(rob->slots[ROB_BODY].skeleton, 0, id);
@@ -3531,21 +3508,21 @@ void fn_1_9550C(Rob *rob, RobMotionQueue *queue) {
                 id = queue->motions[i];
                 flags = 0;
                 if (list != 0) {
-                    MotaTrack *track;
+                    MotaGroup *group;
                     s32 result;
 
                     result = fn_1_97174(list, 0, game_b_strtable_get(&rob->slots[ROB_BODY].skeleton->motions->names, id));
                     if (result < 0) {
                         result = 0;
                     }
-                    list->unk_12 = 0;
-                    tmp_ra2 = list->unk_26;
+                    list->group = 0;
+                    tmp_ra2 = list->group_count;
                     if (tmp_ra2 > 0) {
-                        track = list->unk_28;
+                        group = list->groups;
                     } else {
-                        track = list->unk_34 + -list->unk_4C;
+                        group = list->extra_groups + -list->extra_group_base;
                     }
-                    track->unk_0A = (u16)result;
+                    group->current = (u16)result;
                 }
                 fn_1_943F8(rob, game_b_strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
                 if (blend > (50.0f)) {
@@ -3944,7 +3921,7 @@ void fn_1_967A8(Rob *rob, const char *path) {
     rob->motion_list = motasglist_eval_node(rob->motion_list_file);
     rob->motion_list->skeleton_file = rob->slots[ROB_BODY].skeleton_file;
     rob->motion_list->skeleton = rob->slots[ROB_BODY].skeleton;
-    rob->motion_list->unk_00 = rob->character;
+    rob->motion_list->character = rob->character;
     motasglist_bind_data(rob->motion_list, rob->slots[ROB_BODY].motions);
     motasglist_for_each_type(rob->motion_list, 0, fn_1_96968, rob);
     motasglist_for_each_type(rob->motion_list, 1, fn_1_96968, rob);
@@ -4197,14 +4174,14 @@ void fn_1_96F20(Rob *rob) {
 /* fzgx:end fn_1_96F20 */
 
 /* fzgx:begin fn_1_97174 */
-/* The entry of a motion list track that is called name, or -1. */
+/* The entry of a motion list group that is called name, or -1. */
 s32 fn_1_97174(MotaList *list, s32 track_index, const char *name) {
-    MotaTrack *track = motasglist_get_entry(list, track_index);
+    MotaGroup *group = motasglist_get_entry(list, track_index);
     s32 index = 0;
 
-    while (index < track->unk_08) {
-        MotaEntry *entry = motasglist_get_track_item(list, track_index, index);
-        if (strcmp((char *)(list->unk_14 + entry->unk_1C), name) == 0) {
+    while (index < group->count) {
+        MotaMotion *entry = motasglist_get_track_item(list, track_index, index);
+        if (strcmp(list->names + entry->name, name) == 0) {
             return index;
         }
         index++;
@@ -4234,9 +4211,9 @@ void fn_1_9724C(Rob *rob) {
 /* fzgx:begin fn_1_97288 */
 void fn_1_97288(Rob *rob) {
     char path[64];
-    MotionStart blendIn;
-    MotionStart current;
-    MotionStart sub;
+    MotionRange blendIn;
+    MotionRange current;
+    MotionRange sub;
     u32 id;
     f32 vol;
     s32 i;

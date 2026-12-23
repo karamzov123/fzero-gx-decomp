@@ -2,43 +2,27 @@
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/motasglist.h"
 #include "msl/math.h"
-typedef MotaSignal SigData;
 
-struct fn_1_41BDC_MotasglistData;
-struct Fn42044Data;
-struct Fn42044Key;
-struct Fn42254Data;
-struct Fn42254Key;
-
-void *motasglist_get_entry(struct fn_1_41BDC_MotasglistData *data, s32 index);
-struct Fn42044Key *motasglist_find_key_a(struct Fn42044Data *data, s32 track);
-struct Fn42254Key *motasglist_find_key_b(struct Fn42254Data *data, s32 track);
-void motasglist_copy_sig(SigData *dst, SigData *src);
-extern void fn_1_42E74(void *object);
-
-typedef MotaEntry Elem;
-
-typedef struct In {
+/* A .mal file; the offsets count from its start. */
+typedef struct MotaFile {
     u8 unk_00[4];
-    u16 unk_04;
-    u8 unk_06;
+    u16 motion_count;
+    u8 group_count;
     u8 unk_07;
-    u32 unk_08;
-    u32 unk_0C;
-    u16 unk_10;
+    u32 motions;
+    u32 key_ranges;
+    u16 key_count;
     u16 unk_12;
-    u32 unk_14;
+    u32 keys;
     u32 unk_18;
-    u32 unk_1C;
-    u8 unk_20;
-    u8 unk_21;
-    u16 unk_22;
-    u32 unk_24;
-} In;
+    u32 names;
+    u8 character;
+    u8 slot_count;
+    u16 flags;
+    u32 groups;
+} MotaFile;
 
-typedef MotaTrack Ent12;
-
-typedef struct Src {
+typedef struct MotaFileMotion {
     u16 unk_00;
     u16 unk_02;
     u8 unk_04;
@@ -51,73 +35,80 @@ typedef struct Src {
     f32 unk_10;
     f32 unk_14;
     u32 unk_18;
-    u32 unk_1C;
+    u32 name;
     u32 unk_20;
-} Src;
+} MotaFileMotion;
 
-typedef struct Ent8 {
-    u16 unk_00;
-    u16 unk_02;
-    u32 unk_04;
-} Ent8;
+typedef struct MotaFileGroup {
+    u16 first;
+    u16 count;
+    u32 name;
+} MotaFileGroup;
 
-typedef MotaList Out;
+extern int game_b_strtable_find(StringTable *, const char *);
+extern void game_b_reloc_table(MotionArchive *);
 
-u8 lbl_1_data_6710[0x10] = {0};
+MotaKey *motasglist_find_key_a(MotaList *list, s32 slot);
+MotaKey *motasglist_find_key_b(MotaList *list, s32 slot);
+void motasglist_copy_sig(MotaKey *dst, MotaKey *src);
 
-Out *motasglist_eval_node(In *p) {
-    Out *out = (Out *)fn_1_45D0(__OSCurrHeap, 0x60, "motasglist.c", 0x63);
-    In *arg0 = p;
+/* no key */
+MotaKey lbl_1_data_6710 = {0};
+
+/* Makes a motion list from a file. */
+MotaList *motasglist_eval_node(MotaFile *file) {
+    MotaList *out = fn_1_45D0(__OSCurrHeap, sizeof(MotaList), "motasglist.c", 0x63);
+    MotaFile *arg0 = file;
     s32 i;
 
-    out->unk_00 = arg0->unk_20;
-    out->unk_02 = arg0->unk_22 | 4;
-    out->unk_0C = (Elem *)fn_1_45D0(__OSCurrHeap, (arg0->unk_04 * 52 + 31) & ~31, "motasglist.c", 0x67);
-    out->unk_10 = arg0->unk_04;
-    out->unk_12 = 0;
-    out->motions = 0;
-    out->unk_01 = arg0->unk_21;
-    out->unk_24 = arg0->unk_10;
+    out->character = arg0->character;
+    out->flags = arg0->flags | MOTA_FILE;
+    out->motions = fn_1_45D0(__OSCurrHeap, (arg0->motion_count * 52 + 31) & ~31, "motasglist.c", 0x67);
+    out->motion_count = arg0->motion_count;
+    out->group = 0;
+    out->archive = 0;
+    out->slot_count = arg0->slot_count;
+    out->key_count = arg0->key_count;
     out->unk_18 = arg0->unk_18;
-    out->unk_26 = arg0->unk_06;
-    out->unk_28 = (Ent12 *)fn_1_45D0(__OSCurrHeap, (arg0->unk_06 * 12 + 31) & ~31, "motasglist.c", 0x70);
-    out->unk_14 = (u8 *)arg0 + arg0->unk_1C;
+    out->group_count = arg0->group_count;
+    out->groups = fn_1_45D0(__OSCurrHeap, (arg0->group_count * 12 + 31) & ~31, "motasglist.c", 0x70);
+    out->names = (char *)arg0 + arg0->names;
     out->skeleton_file = 0;
     out->skeleton = 0;
-    out->unk_34 = 0;
+    out->extra_groups = 0;
     out->unk_27 = 0;
     out->unk_38 = 0;
-    out->unk_3C = 0;
-    out->unk_40 = 0;
+    out->extra_keys = 0;
+    out->extra_names = 0;
     out->unk_48 = 0;
-    out->unk_4C = 0;
+    out->extra_group_base = 0;
     out->unk_44 = 0;
-    out->unk_4A = 0;
-    if (out->unk_24 != 0) {
-        out->unk_20 = (u8 *)arg0 + arg0->unk_14;
+    out->extra_key_count = 0;
+    if (out->key_count != 0) {
+        out->keys = (MotaKey *)((u8 *)arg0 + arg0->keys);
     } else {
-        out->unk_20 = 0;
+        out->keys = 0;
     }
-    out->unk_2C = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x82);
-    out->unk_30 = (SigData *)fn_1_45D0(__OSCurrHeap, ((arg0->unk_21 << 4) + 31) & ~31, "motasglist.c", 0x83);
-    for (i = 0; i < arg0->unk_21; i++) {
-        motasglist_copy_sig((SigData *)((u8 *)out->unk_2C + i * 16), (SigData *)lbl_1_data_6710);
-        motasglist_copy_sig((SigData *)((u8 *)out->unk_30 + i * 16), (SigData *)lbl_1_data_6710);
+    out->current_keys = fn_1_45D0(__OSCurrHeap, ((arg0->slot_count << 4) + 31) & ~31, "motasglist.c", 0x82);
+    out->next_keys = fn_1_45D0(__OSCurrHeap, ((arg0->slot_count << 4) + 31) & ~31, "motasglist.c", 0x83);
+    for (i = 0; i < arg0->slot_count; i++) {
+        motasglist_copy_sig(&out->current_keys[i], &lbl_1_data_6710);
+        motasglist_copy_sig(&out->next_keys[i], &lbl_1_data_6710);
     }
     {
         s32 k;
-        const Src *s = (const Src *)((u8 *)arg0 + arg0->unk_08);
-        u32 *paths = (u32 *)((u8 *)arg0 + arg0->unk_0C);
-        const Ent8 *e = (const Ent8 *)((u8 *)arg0 + arg0->unk_24);
-        for (i = 0; i < arg0->unk_06; i++) {
-            Ent12 *d = &out->unk_28[i];
-            d->unk_00 = out->unk_14 + e[i].unk_04;
-            d->unk_04 = out->unk_0C + e[i].unk_00;
-            d->unk_08 = e[i].unk_02;
-            d->unk_0A = 0;
+        const MotaFileMotion *s = (const MotaFileMotion *)((u8 *)arg0 + arg0->motions);
+        MotaKeyRange *ranges = (MotaKeyRange *)((u8 *)arg0 + arg0->key_ranges);
+        const MotaFileGroup *e = (const MotaFileGroup *)((u8 *)arg0 + arg0->groups);
+        for (i = 0; i < arg0->group_count; i++) {
+            MotaGroup *d = &out->groups[i];
+            d->name = out->names + e[i].name;
+            d->motions = out->motions + e[i].first;
+            d->count = e[i].count;
+            d->current = 0;
         }
-        for (i = 0; i < arg0->unk_04; i++) {
-            Elem *d = &out->unk_0C[k = i];
+        for (i = 0; i < arg0->motion_count; i++) {
+            MotaMotion *d = &out->motions[k = i];
             d->unk_00 = s[k].unk_00;
             d->unk_04 = s[k].unk_04;
             d->unk_05 = s[k].unk_05;
@@ -128,53 +119,20 @@ Out *motasglist_eval_node(In *p) {
             d->unk_0E = s[k].unk_0E;
             d->unk_14 = s[k].unk_10;
             d->unk_18 = s[k].unk_14;
-            d->unk_1C = s[k].unk_1C;
+            d->name = s[k].name;
             d->unk_20 = s[k].unk_18;
             d->unk_24 = s[k].unk_20;
             d->unk_10 = 0;
-            d->unk_30 = 0;
+            d->next = 0;
             d->unk_2C = 0;
-            d->unk_28 = paths + k * arg0->unk_21;
+            d->key_ranges = ranges + k * arg0->slot_count;
         }
     }
     return out;
 }
 
-struct fn_1_41850_Node {
-    u8 pad_0[0x28];
-    void *unk_28;
-    u8 pad_2c[0x4];
-    struct fn_1_41850_Node *next;
-};
-
-struct fn_1_41850_Obj {
-    u8 pad_0[0x2];
-    u16 flags;
-    u8 pad_4[0x4];
-    void *unk_8;
-    struct fn_1_41850_Node *nodes;
-    u16 count;
-    u8 pad_12[0x2];
-    void *unk_14;
-    u8 pad_18[0x8];
-    void *unk_20;
-    u8 pad_24[0x3];
-    u8 unk_27;
-    void *unk_28;
-    void *unk_2C;
-    void *unk_30;
-    void *unk_34;
-    void *unk_38;
-    s32 unk_3C;
-    s32 unk_40;
-    u8 pad_44[0x4];
-    s16 unk_48;
-    u8 pad_4A[0x2];
-    u8 unk_4C;
-};
-
-void motasglist_apply_track(void *arg0) {
-    struct fn_1_41850_Obj *obj = (struct fn_1_41850_Obj *)arg0;
+/* Frees a motion list. */
+void motasglist_apply_track(MotaList *list) {
     void *temp_r4;
     void *temp_r4_2;
     void *temp_r4_3;
@@ -188,37 +146,37 @@ void motasglist_apply_track(void *arg0) {
     void *temp_r4_11;
     u16 temp_r3;
     s32 var_r28;
-    struct fn_1_41850_Node *temp_r28;
+    MotaMotion *temp_r28;
     s32 var_r27;
-    struct fn_1_41850_Node *var_r27_2;
+    MotaMotion *var_r27_2;
 
-    temp_r3 = obj->flags;
-    if (temp_r3 & 1) {
-        if (!(temp_r3 & 4)) {
+    temp_r3 = list->flags;
+    if (temp_r3 & MOTA_ARRAY) {
+        if (!(temp_r3 & MOTA_FILE)) {
             var_r27 = 0;
             var_r28 = 0;
-            while (var_r27 < obj->count) {
-                temp_r4 = obj->nodes[var_r27].unk_28;
+            while (var_r27 < list->motion_count) {
+                temp_r4 = list->motions[var_r27].key_ranges;
                 if (temp_r4 != NULL) {
                     fn_1_46B4(__OSCurrHeap, temp_r4, "motasglist.c", (0x123));
                 }
                 var_r28 += 0x34;
                 var_r27 += 1;
             }
-            temp_r4_2 = obj->unk_14;
+            temp_r4_2 = list->names;
             if (temp_r4_2 != NULL) {
                 fn_1_46B4(__OSCurrHeap, temp_r4_2, "motasglist.c", (0x125));
             }
-            temp_r4_3 = obj->unk_20;
+            temp_r4_3 = list->keys;
             if (temp_r4_3 != NULL) {
                 fn_1_46B4(__OSCurrHeap, temp_r4_3, "motasglist.c", (0x126));
             }
         }
-        fn_1_46B4(__OSCurrHeap, obj->nodes, "motasglist.c", (0x128));
+        fn_1_46B4(__OSCurrHeap, list->motions, "motasglist.c", (0x128));
     } else {
-        var_r27_2 = obj->nodes;
+        var_r27_2 = list->motions;
         while (var_r27_2 != NULL) {
-            temp_r4_4 = var_r27_2->unk_28;
+            temp_r4_4 = var_r27_2->key_ranges;
             temp_r28 = var_r27_2->next;
             if (temp_r4_4 != NULL) {
                 fn_1_46B4(__OSCurrHeap, temp_r4_4, "motasglist.c", (0x12E));
@@ -226,419 +184,238 @@ void motasglist_apply_track(void *arg0) {
             fn_1_46B4(__OSCurrHeap, var_r27_2, "motasglist.c", (0x12F));
             var_r27_2 = temp_r28;
         }
-        temp_r4_5 = obj->unk_20;
+        temp_r4_5 = list->keys;
         if (temp_r4_5 != NULL) {
             fn_1_46B4(__OSCurrHeap, temp_r4_5, "motasglist.c", (0x131));
         }
     }
-    temp_r4_6 = obj->unk_28;
+    temp_r4_6 = list->groups;
     if (temp_r4_6 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_6, "motasglist.c", (0x133));
     }
-    temp_r4_7 = obj->unk_34;
+    temp_r4_7 = list->extra_groups;
     if (temp_r4_7 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_7, "motasglist.c", (0x10B));
     }
-    temp_r4_8 = obj->unk_38;
+    temp_r4_8 = list->unk_38;
     if (temp_r4_8 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_8, "motasglist.c", (0x10C));
     }
-    temp_r4_9 = obj->unk_2C;
+    temp_r4_9 = list->current_keys;
     if (temp_r4_9 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_9, "motasglist.c", (0x10D));
     }
-    temp_r4_10 = obj->unk_30;
+    temp_r4_10 = list->next_keys;
     if (temp_r4_10 != NULL) {
         fn_1_46B4(__OSCurrHeap, temp_r4_10, "motasglist.c", (0x10E));
     }
-    obj->unk_34 = NULL;
-    obj->unk_27 = 0;
-    obj->unk_38 = NULL;
-    obj->unk_3C = 0;
-    obj->unk_40 = 0;
-    obj->unk_48 = 0;
-    obj->unk_4C = 0;
-    temp_r4_11 = obj->unk_8;
-    if ((temp_r4_11 != NULL) && !(obj->flags & 2)) {
+    list->extra_groups = NULL;
+    list->unk_27 = 0;
+    list->unk_38 = NULL;
+    list->extra_keys = 0;
+    list->extra_names = 0;
+    list->unk_48 = 0;
+    list->extra_group_base = 0;
+    temp_r4_11 = list->skeleton;
+    if ((temp_r4_11 != NULL) && !(list->flags & MOTA_SHARED_SKELETON)) {
         fn_1_46B4(__OSCurrHeap, temp_r4_11, "motasglist.c", (0x137));
     }
-    fn_1_46B4(__OSCurrHeap, obj, "motasglist.c", (0x138));
+    fn_1_46B4(__OSCurrHeap, list, "motasglist.c", (0x138));
 }
 
-typedef struct Node_41B18 Node_41B18;
-struct Node_41B18 {
-    u8 pad[0x30];
-    Node_41B18 *next;
-};
-
-typedef struct Object {
-    u8 pad[2];
-    u16 flags;
-    Node_41B18 *data;
-} Object;
-
-
-void *motasglist_get_track_item(Object *obj, s32 track, s32 index) {
-    Object *result;
-    Node_41B18 *node;
+MotaMotion *motasglist_get_track_item(MotaList *list, s32 group_index, s32 index) {
+    MotaGroup *group;
+    MotaMotion *motion;
     int i;
 
-    result = motasglist_get_entry((struct fn_1_41BDC_MotasglistData *)obj, track);
-    if ((obj->flags & 1) != 0) {
-        return (char *)result->data + index * 0x34;
+    group = motasglist_get_entry(list, group_index);
+    if ((list->flags & MOTA_ARRAY) != 0) {
+        return &group->motions[index];
     }
 
-    node = result->data;
+    motion = group->motions;
     for (i = 0; i < index; i++) {
-        node = node->next;
+        motion = motion->next;
     }
-    return node;
+    return motion;
 }
 
-typedef struct fn_1_41BDC_MotasglistData {
-    u8 pad_00[0x26];
-    u8 count;
-    u8 pad_27;
-    void *entries;
-    u8 pad_2c[0x08];
-    void *fallback;
-    u8 pad_38[0x14];
-    u8 fallback_base;
-} fn_1_41BDC_MotasglistData;
-
-void *motasglist_get_entry(fn_1_41BDC_MotasglistData *data, s32 index) {
-    if (index < data->count) {
-        return (u8 *)data->entries + index * 0xc;
+MotaGroup *motasglist_get_entry(MotaList *list, s32 index) {
+    if (index < list->group_count) {
+        return &list->groups[index];
     }
 
-    if (data->fallback == 0) {
-        return data;
+    if (list->extra_groups == 0) {
+        return (MotaGroup *)list;
     }
 
-    return (u8 *)data->fallback + (index - data->fallback_base) * 0xc;
+    return &list->extra_groups[index - list->extra_group_base];
 }
 
-#include "types.h"
-#include "rel/main_rel/motasglist.h"
-
-typedef struct Sig_fn_1_41328_RelocData {
-    u32 count;
-    u32 values[1];
-} Sig_fn_1_41328_RelocData;
-typedef struct Sig_fn_1_41488_Fn41488Data {
-    u32 count;
-    char *strings;
-} Sig_fn_1_41488_Fn41488Data;
-
-
-extern int game_b_strtable_find(Sig_fn_1_41488_Fn41488Data *, const char *);
-extern void game_b_reloc_table(Sig_fn_1_41328_RelocData *);
-
-void motasglist_bind_data(MotaList *arg0, MotionArchive *arg1) {
+/* Gives the list the motions it names. */
+void motasglist_bind_data(MotaList *list, MotionArchive *archive) {
     s32 i;
-    MotaEntry *entry;
+    MotaMotion *motion;
     s32 index;
 
-    arg0->motions = arg1;
-    game_b_reloc_table((Sig_fn_1_41328_RelocData *)arg1);
-    if (arg0->unk_02 & 4) {
-        for (i = 0; i < arg0->unk_10; i++) {
-            entry = &arg0->unk_0C[i];
-            index = game_b_strtable_find((Sig_fn_1_41488_Fn41488Data *)arg1,
-                             (const char *)arg0->unk_14 + entry->unk_1C);
-            entry->unk_02 = index;
-            if (entry->unk_02 == 65535) {
-                entry->unk_02 = 0;
+    list->archive = archive;
+    game_b_reloc_table(archive);
+    if (list->flags & MOTA_FILE) {
+        for (i = 0; i < list->motion_count; i++) {
+            motion = &list->motions[i];
+            index = game_b_strtable_find(&archive->names, list->names + motion->name);
+            motion->motion = index;
+            if (motion->motion == 65535) {
+                motion->motion = 0;
             }
         }
     }
 }
 
-typedef struct Fn41CB8Node {
-    u8 pad0[0x30];
-    struct Fn41CB8Node *next;
-} Fn41CB8Node;
-
-typedef struct Fn41CB8Entry {
-    u8 pad0[4];
-    Fn41CB8Node *next;
-    u8 pad8[2];
-    u16 count;
-} Fn41CB8Entry;
-
-typedef struct Fn41CB8Data {
-    u8 pad0[1];
-    u8 count;
-    u16 flags;
-    u8 pad4[4];
-    void *resource;
-    u8 padC[6];
-    u16 index;
-    u8 pad14[18];
-    u8 limit;
-    u8 pad27[1];
-    Fn41CB8Entry *table_a;
-    void *items_a;
-    void *items_b;
-    Fn41CB8Entry *table_b;
-    u8 pad38[20];
-    u8 base_index;
-} Fn41CB8Data;
-
-
-static inline void fn_1_41CB8_walk(Fn41CB8Entry *entry, int n) {
-    Fn41CB8Node *node;
+static inline void fn_1_41CB8_walk(MotaGroup *group, int n) {
+    MotaMotion *motion;
     int j;
-    node = entry->next;
+    motion = group->motions;
     j = 0;
     while (j < n) {
-        node = node->next;
+        motion = motion->next;
         j++;
     }
 }
 
-
-void motasglist_reloc_entries(Fn41CB8Data *data) {
-    Fn41CB8Entry *entry;
-    u32 offset;
+/* Poses the body and finds the keys of the other slots at this frame. */
+void motasglist_reloc_entries(MotaList *list) {
+    MotaGroup *group;
     int i;
-    void *a;
-    void *b;
-    void *c;
-    void *resource;
+    MotaKey *next;
+    MotaKey *b;
+    MotaKey *c;
+    MotaKey *current;
 
-    fn_1_42E74(data->resource);
+    fn_1_42E74(list->skeleton);
 
-    if (data->index < data->limit) {
-        entry = (Fn41CB8Entry *)((u8 *)data->table_a + data->index * 12);
+    if (list->group < list->group_count) {
+        group = &list->groups[list->group];
 
-    } else if (data->table_b != 0) {
-        entry = (Fn41CB8Entry *)((u8 *)data->table_b
-            + (data->index - data->base_index) * 12);
+    } else if (list->extra_groups != 0) {
+        group = &list->extra_groups[list->group - list->extra_group_base];
     }
 
-    if ((data->flags & 1) == 0) {
-        fn_1_41CB8_walk(entry, entry->count);
+    if ((list->flags & MOTA_ARRAY) == 0) {
+        fn_1_41CB8_walk(group, group->current);
     }
 
-    i = 0;
-    offset = 0;
-    while (i < data->count) {
-        a = motasglist_find_key_a((struct Fn42044Data *)data, i);
-        b = (u8 *)data->items_a + offset;
-        c = (u8 *)data->items_b + offset;
-        if (a != 0) {
-            resource = motasglist_find_key_b((struct Fn42254Data *)data, i);
+    for (i = 0; i < list->slot_count; i++) {
+        next = motasglist_find_key_a(list, i);
+        b = &list->current_keys[i];
+        c = &list->next_keys[i];
+        if (next != 0) {
+            current = motasglist_find_key_b(list, i);
         } else {
-            a = lbl_1_data_6710;
-            resource = lbl_1_data_6710;
+            next = &lbl_1_data_6710;
+            current = &lbl_1_data_6710;
         }
-        if (((0) == ((*(u16 *)b & 4)))) {
-            motasglist_copy_sig(b, resource);
+        if (((0) == ((b->flags & 4)))) {
+            motasglist_copy_sig(b, current);
         }
-        motasglist_copy_sig(c, a);
-        offset += 16;
-        i++;
+        motasglist_copy_sig(c, next);
     }
 }
 
-typedef struct MotasglistEntry {
-    u16 value;
-    u16 frame;
-    s16 offset;
-    u8 pad6[2];
-    u32 id;
-    u8 padC[4];
-} MotasglistEntry;
-
-typedef struct MotasglistObject {
-    u8 pad0[0x4c];
-    f32 value;
-} MotasglistObject;
-
-typedef struct fn_1_41E34_MotasglistData {
-    u8 pad0[8];
-    MotasglistObject *object;
-    u8 padC[0x20];
-    MotasglistEntry *entries_a;
-    MotasglistEntry *entries_b;
-} fn_1_41E34_MotasglistData;
-
-typedef struct MotasglistResult {
-    u16 first;
-    u16 second;
-    f32 value;
-    u16 third;
-} MotasglistResult;
-
-void motasglist_interp_entry(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *result) {
-    MotasglistEntry *entry_a = &data->entries_a[index];
-    MotasglistEntry *entry_b = &data->entries_b[index];
+void motasglist_interp_entry(MotaList *list, u32 slot, MotaPose *pose) {
+    MotaKey *key = &list->current_keys[slot];
+    MotaKey *next = &list->next_keys[slot];
     f32 delta;
     f32 start;
     f32 end;
     f32 value;
 
-    result->first = entry_a->id;
-    result->second = entry_b->id;
-    delta = (entry_b->frame - entry_a->frame);
+    pose->motion = key->motion;
+    pose->next_motion = next->motion;
+    delta = (next->frame - key->frame);
     if (0.0f == delta) {
         delta = 1.0f;
     }
-    result->value = (data->object->value - entry_a->frame) / delta;
-    if (result->first == result->second) {
-        start = entry_a->offset;
-        end = entry_b->offset;
-        value = result->value * (end - start);
-        result->value = start + value;
-        result->value = result->value / 10000.0f;
+    pose->value = (list->skeleton->motion.frame - key->frame) / delta;
+    if (pose->motion == pose->next_motion) {
+        start = key->value;
+        end = next->value;
+        value = pose->value * (end - start);
+        pose->value = start + value;
+        pose->value = pose->value / 10000.0f;
     }
-    result->third = entry_b->value;
+    pose->flags = next->flags;
 }
 
-typedef u16 (*Fn41F58Callback)(void *arg, void *entry);
-
-typedef struct Fn41F58Entry {
-    u8 pad0[6];
-    u8 type;
-    u8 pad7;
-    u32 value;
-} Fn41F58Entry;
-
-typedef struct Fn41F58Data {
-    u8 pad0[0x14];
-    u32 first_base;
-    u8 pad18[8];
-    u32 first_data;
-    u16 first_count;
-    u8 pad26[0x16];
-    u32 second_data;
-    u32 second_base;
-    u8 pad44[6];
-    u16 second_count;
-} Fn41F58Data;
-
-void motasglist_for_each_type(Fn41F58Data *data, int type, Fn41F58Callback callback, void *arg) {
-    Fn41F58Entry *entry;
+/* Replaces the names in the keys of one slot. */
+void motasglist_for_each_type(MotaList *list, int slot, MotaNameCallback callback, void *arg) {
+    MotaKey *key;
     int i;
 
-    for (i = 0; i < data->first_count; i++) {
-        entry = (Fn41F58Entry *)(data->first_data + i * 0x10);
-        if (entry->type == type) {
-            entry->value = callback(arg, (void *)(data->first_base + entry->value));
+    for (i = 0; i < list->key_count; i++) {
+        key = &list->keys[i];
+        if (key->slot == slot) {
+            key->motion = callback(arg, list->names + key->motion);
         }
     }
 
-    for (i = 0; i < data->second_count; i++) {
-        entry = (Fn41F58Entry *)(data->second_data + i * 0x10);
-        if (entry->type == type) {
-            entry->value = callback(arg, (void *)(data->second_base + entry->value));
+    for (i = 0; i < list->extra_key_count; i++) {
+        key = &list->extra_keys[i];
+        if (key->slot == slot) {
+            key->motion = callback(arg, list->extra_names + key->motion);
         }
     }
 }
 
-typedef struct Fn42044Key {
-    u16 unk_0;
-    u16 frame;
-    u8 pad4[8];
-    u16 left;
-    u16 right;
-} Fn42044Key;
-
-typedef struct Fn42044Track {
-    u8 unk_0;
-    u8 count;
-    u16 start;
-} Fn42044Track;
-
-typedef struct Fn42044Node {
-    u8 pad0[0x28];
-    Fn42044Track *tracks;
-    u8 pad2C[4];
-    struct Fn42044Node *next;
-} Fn42044Node;
-
-typedef struct Fn42044Entry {
-    u32 unk_0;
-    Fn42044Node *nodes;
-    u8 pad8[2];
-    u16 count;
-} Fn42044Entry;
-
-typedef struct Fn42044Timer {
-    u8 pad0[0x4C];
-    f32 time;
-} Fn42044Timer;
-
-typedef struct Fn42044Data {
-    u8 pad0[0x2];
-    u16 flags;
-    u8 pad4[0x4];
-    Fn42044Timer *timer;
-    u8 padC[0x6];
-    u16 index;
-    u8 pad14[0xC];
-    Fn42044Key *keys;
-    u8 pad24[0x2];
-    u8 entryCount;
-    u8 pad27[0x1];
-    Fn42044Entry *entries;
-    u8 pad2C[0x8];
-    Fn42044Entry *extEntries;
-    u8 pad38[0x4];
-    Fn42044Key *extKeys;
-    u8 pad40[0xC];
-    u8 extBase;
-} Fn42044Data;
-
-static inline Fn42044Node *fn_1_42044_node(Fn42044Entry *entry, u16 flags) {
-    Fn42044Node *node;
+static inline MotaMotion *mota_current_motion(MotaGroup *group, u16 flags) {
+    MotaMotion *motion;
     s32 i;
 
-    if (flags & 1) {
-        node = (Fn42044Node *)((u8 *)entry->nodes + entry->count * 0x34);
+    if (flags & MOTA_ARRAY) {
+        motion = &group->motions[group->current];
     } else {
-        node = entry->nodes;
-        for (i = 0; i < entry->count; i++) {
-            node = node->next;
+        motion = group->motions;
+        for (i = 0; i < group->current; i++) {
+            motion = motion->next;
         }
     }
-    return node;
+    return motion;
 }
 
-Fn42044Key *motasglist_find_key_a(Fn42044Data *data, s32 track) {
-    u16 index = data->index;
-    u8 count = data->entryCount;
-    Fn42044Entry *entry;
+/* The first key of a slot after this frame. */
+MotaKey *motasglist_find_key_a(MotaList *list, s32 slot) {
+    u16 index = list->group;
+    u8 count = list->group_count;
+    MotaGroup *group;
     u16 flags;
-    Fn42044Node *node;
-    Fn42044Track *t;
+    MotaMotion *motion;
+    MotaKeyRange *t;
     u8 n;
-    Fn42044Key *keys;
+    MotaKey *keys;
     s32 frame;
 
     if (index < count) {
-        entry = &data->entries[index];
-    } else if (data->extEntries != NULL) {
-        entry = &data->extEntries[index - data->extBase];
+        group = &list->groups[index];
+    } else if (list->extra_groups != NULL) {
+        group = &list->extra_groups[index - list->extra_group_base];
     }
 
-    flags = data->flags;
-    node = fn_1_42044_node(entry, flags);
+    flags = list->flags;
+    motion = mota_current_motion(group, flags);
 
-    t = &node->tracks[track];
-    frame = data->timer->time;
-    if (data->index >= data->entryCount) {
-        keys = data->extKeys;
+    t = &motion->key_ranges[slot];
+    frame = list->skeleton->motion.frame;
+    if (list->group >= list->group_count) {
+        keys = list->extra_keys;
     } else {
-        keys = data->keys;
+        keys = list->keys;
     }
 
     n = t->count;
     if (n != 0 || keys != NULL) {
-        if (data->flags & 4) {
-            Fn42044Key *k;
-            Fn42044Key *base;
+        if (list->flags & MOTA_FILE) {
+            MotaKey *k;
+            MotaKey *base;
             s32 j;
 
             if (n == 0) {
@@ -659,7 +436,7 @@ Fn42044Key *motasglist_find_key_a(Fn42044Data *data, s32 track) {
         } else {
             u16 start = t->start;
             u16 cur;
-            Fn42044Key *k;
+            MotaKey *k;
             u16 best = 0xFFFF;
 
             cur = start;
@@ -686,108 +463,40 @@ Fn42044Key *motasglist_find_key_a(Fn42044Data *data, s32 track) {
     return NULL;
 }
 
-typedef struct Fn42254Key {
-    u16 unk_0;
-    u16 frame;
-    u8 pad4[8];
-    u16 left;
-    u16 right;
-} Fn42254Key;
-
-typedef struct Fn42254Track {
-    u8 unk_0;
-    u8 count;
-    u16 start;
-} Fn42254Track;
-
-typedef struct Fn42254Node {
-    u8 pad0[0x28];
-    Fn42254Track *tracks;
-    u8 pad2C[4];
-    struct Fn42254Node *next;
-} Fn42254Node;
-
-typedef struct Fn42254Entry {
-    u32 unk_0;
-    Fn42254Node *nodes;
-    u8 pad8[2];
-    u16 count;
-} Fn42254Entry;
-
-typedef struct Fn42254Timer {
-    u8 pad0[0x4C];
-    f32 time;
-} Fn42254Timer;
-
-typedef struct Fn42254Data {
-    u8 pad0[0x2];
+/* The last key of a slot at or before this frame. */
+MotaKey *motasglist_find_key_b(MotaList *list, s32 slot) {
+    u16 index = list->group;
+    u8 count = list->group_count;
+    MotaGroup *group;
     u16 flags;
-    u8 pad4[0x4];
-    Fn42254Timer *timer;
-    u8 padC[0x6];
-    u16 index;
-    u8 pad14[0xC];
-    Fn42254Key *keys;
-    u8 pad24[0x2];
-    u8 entryCount;
-    u8 pad27[0x1];
-    Fn42254Entry *entries;
-    u8 pad2C[0x8];
-    Fn42254Entry *extEntries;
-    u8 pad38[0x4];
-    Fn42254Key *extKeys;
-    u8 pad40[0xC];
-    u8 extBase;
-} Fn42254Data;
-
-static inline Fn42254Node *fn_1_42254_node(Fn42254Entry *entry, u16 flags) {
-    Fn42254Node *node;
-    s32 i;
-
-    if (flags & 1) {
-        node = (Fn42254Node *)((u8 *)entry->nodes + entry->count * 0x34);
-    } else {
-        node = entry->nodes;
-        for (i = 0; i < entry->count; i++) {
-            node = node->next;
-        }
-    }
-    return node;
-}
-
-Fn42254Key *motasglist_find_key_b(Fn42254Data *data, s32 track) {
-    u16 index = data->index;
-    u8 count = data->entryCount;
-    Fn42254Entry *entry;
-    u16 flags;
-    Fn42254Node *node;
-    Fn42254Track *t;
+    MotaMotion *motion;
+    MotaKeyRange *t;
     u8 n;
-    Fn42254Key *keys;
+    MotaKey *keys;
     s32 frame;
 
     if (index < count) {
-        entry = &data->entries[index];
-    } else if (data->extEntries != NULL) {
-        entry = &data->extEntries[index - data->extBase];
+        group = &list->groups[index];
+    } else if (list->extra_groups != NULL) {
+        group = &list->extra_groups[index - list->extra_group_base];
     }
 
-    flags = data->flags;
-    node = fn_1_42254_node(entry, flags);
+    flags = list->flags;
+    motion = mota_current_motion(group, flags);
 
-    t = &node->tracks[track];
-    frame = data->timer->time;
-    if (data->index >= data->entryCount) {
-        keys = data->extKeys;
+    t = &motion->key_ranges[slot];
+    frame = list->skeleton->motion.frame;
+    if (list->group >= list->group_count) {
+        keys = list->extra_keys;
     } else {
-        keys = data->keys;
+        keys = list->keys;
     }
 
     n = t->count;
     if (n != 0 || keys != NULL) {
-        if (data->flags & 4) {
-            Fn42254Key *k;
-            Fn42254Key *base;
+        if (list->flags & MOTA_FILE) {
+            MotaKey *k;
+            MotaKey *base;
             s32 j;
 
             base = &keys[t->start];
@@ -805,7 +514,7 @@ Fn42254Key *motasglist_find_key_b(Fn42254Data *data, s32 track) {
         } else {
             u16 start = t->start;
             u16 cur;
-            Fn42254Key *k;
+            MotaKey *k;
             u16 best = 0xFFFF;
 
             cur = start;
@@ -832,9 +541,9 @@ Fn42254Key *motasglist_find_key_b(Fn42254Data *data, s32 track) {
     return NULL;
 }
 
-void motasglist_copy_sig(SigData *dst, SigData *src) {
-    dst->value0 = src->value0;
-    dst->value8 = src->value8;
-    dst->value2 = src->value2;
-    dst->value4 = src->value4;
+void motasglist_copy_sig(MotaKey *dst, MotaKey *src) {
+    dst->flags = src->flags;
+    dst->motion = src->motion;
+    dst->frame = src->frame;
+    dst->value = src->value;
 }
