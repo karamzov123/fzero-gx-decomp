@@ -736,7 +736,7 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 void dummy_count_up(u32 *arg0);
 void fn_1_2C7C4(u8 *value, const u8 *target, int step);
-u32 replay_exit_gap(void);
+uintptr_t replay_exit_gap(void);
 s32 fn_1_2C97C(void);
 void fn_1_2CBAC(void);
 void disp_fail_record(void);
@@ -1322,7 +1322,7 @@ void fn_1_2C7C4(u8 *value, const u8 *target, int step) {
 /* fzgx:end fn_1_2C7C4 */
 
 /* fzgx:begin replay_exit_gap */
-u32 replay_exit_gap(void) {
+uintptr_t replay_exit_gap(void) {
     uintptr_t result = fn_1_4C10();
     if ((intptr_t)result == 0) {
         lbl_1_bss_50E8 = 42;

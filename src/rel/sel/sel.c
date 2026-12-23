@@ -376,7 +376,7 @@ typedef struct fn_10_3DE0_SelObject {
     u32 flags390;               /* 0x390 */
     u8 pad394[0xc];
     CarPart *data3a0;             /* 0x3a0 */
-    u32 result3a4;              /* 0x3a4 */
+    void *result3a4;              /* 0x3a4 */
     u8 pad3a8[0x12];
     s16 slot3ba;                /* 0x3ba */
 } fn_10_3DE0_SelObject;
@@ -736,7 +736,7 @@ extern void fn_1_13F848(u8);
 extern void fn_1_13F974(u8);
 extern SelResult *fn_1_13F8B0(u8);
 extern fn_10_3DE0_SelObject *fn_1_13F9DC(u8);
-extern uintptr_t fn_1_7F254(MachineRecord *, s16);
+extern void *fn_1_7F254(MachineRecord *, s16);
 extern void fn_1_FD324(void);
 extern void fn_1_FDC00(void);
 extern void fn_1_FD27C(void);

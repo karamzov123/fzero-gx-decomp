@@ -154,7 +154,7 @@ extern void fn_1_141338(u8 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4);
 extern void fn_1_52718(const FontDrawPacket *packet);
 extern s32 fn_1_13B548(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
 #include "game/story_progress.h"
-extern void fn_1_133E04(s32 arg0, s32 arg1);
+extern void fn_1_133E04(intptr_t arg0, s32 arg1);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32 arg0);
 extern u16 fn_1_A5DB0(void);
@@ -2124,7 +2124,7 @@ static const GXColor lbl_1_rodata_879C = {0x16, 0x18, 0x46, 0xFF};
 
 static const GXColor lbl_1_rodata_87A0 = {0x16, 0x18, 0x46, 0xFF};
 
-void fn_1_133E04(s32 arg0, s32 arg1) {
+void fn_1_133E04(intptr_t arg0, s32 arg1) {
     struct fn_1_133E04_ModelVec {
         u8 pad_0[0x8];
         Sig_fn_8006F038_Vec3 unk_8;

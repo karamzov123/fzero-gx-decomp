@@ -195,7 +195,7 @@ extern void fn_1_7ACDC(int);
 extern void fn_1_79100(void);
 extern void fn_80006E10(const char *);
 extern char *fn_1_7F518(s16, char *, s32);
-extern uintptr_t fn_1_12A350(char *name, u32 arg1);
+extern s32 fn_1_12A350(char *name, u32 arg1);
 extern void fn_1_12AB38(const char *);
 extern void *fn_1_12AC00(const char *);
 extern void fn_1_12A2D0(intptr_t);
@@ -94641,7 +94641,7 @@ typedef struct fn_17_49DC_Model {
     u32 unk_390;
     u8 pad_394[0x3A0 - 0x394];
     void *unk_3A0;
-    u32 unk_3A4;
+    void *unk_3A4;
     u8 pad_3A8[0x3BA - 0x3A8];
     s16 unk_3BA;
 } fn_17_49DC_Model;
@@ -94666,7 +94666,7 @@ extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
 extern void fn_1_81164(fn_17_49DC_Model *, s32, s16);
-extern uintptr_t fn_1_7F254(MachineRecord *, s32);
+extern void *fn_1_7F254(MachineRecord *, s32);
 extern void fn_1_FD844(MachineRecord *, fn_17_49DC_Projector *);
 
 static inline s32 fn_17_49DC_lod(u8 flags) {

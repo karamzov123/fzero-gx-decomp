@@ -166,8 +166,8 @@ void fn_1_4730(int heap, void *allocation, u32 size, const char *file, int line)
 }
 
 
-s32 fn_1_48B0(uintptr_t arg0, u32 arg1) {
-    s32 v0;
+uintptr_t fn_1_48B0(uintptr_t arg0, u32 arg1) {
+    uintptr_t v0;
     v0 = (arg1 * ((lbl_801A6CF8 - arg0) / arg1));
     if ((arg1 * ((lbl_801A6CF8 - arg0) / arg1)) < lbl_801A6CFC) {
     v0 = 0;

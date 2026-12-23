@@ -2578,7 +2578,7 @@ void fn_1_CD51C(int object) {
 
     state->unk_6 = 0;
     state->unk_78 = (void (*)())fn_1_CD6C0;
-    state->unk_60 = (void *)object;
+    state->unk_60 = (void *)(uintptr_t)object;
     state->unk_c = fn_1_519FC(state->unk_c);
     state->unk_10 = fn_1_51AC0(state->unk_10);
 }

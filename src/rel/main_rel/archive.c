@@ -16,7 +16,7 @@ extern s32 lbl_1_bss_897A8;
 extern ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
-extern uintptr_t fn_1_12A350(char *name, u32 arg1);
+extern s32 fn_1_12A350(char *name, u32 arg1);
 extern void *fn_1_12AC28(void *arg0, void **arg1, u32 *arg2);
 
 extern void fn_80006E10(const char *path);
@@ -84,14 +84,14 @@ void fn_1_12A2D0(intptr_t value) {
 /* fzgx:end fn_1_12A2D0 */
 
 /* fzgx:begin fn_1_12A32C */
-uintptr_t fn_1_12A32C(void *arg0) {
+s32 fn_1_12A32C(void *arg0) {
     return fn_1_12A350( (char *)(void *)(arg0), 0);
 }
 /* fzgx:end fn_1_12A32C */
 
 /* fzgx:begin fn_1_12A350 */
 
-uintptr_t fn_1_12A350(char *name, u32 arg1)
+s32 fn_1_12A350(char *name, u32 arg1)
 {
     int i;
     ArchiveEntry *base = lbl_1_bss_897AC.entries;
@@ -121,7 +121,7 @@ found:
         OSPanic(lbl_1_data_40608, 0x97, missingFile);
     }
     {
-        uintptr_t slot = lbl_1_bss_897A0;
+        s32 slot = lbl_1_bss_897A0;
         lbl_1_bss_897AC.entries[slot].active = 1;
         return slot;
     }
