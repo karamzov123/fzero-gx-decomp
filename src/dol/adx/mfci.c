@@ -159,7 +159,7 @@ void mfCiSetSctLen(void *object, int arg1) {
     if (arg0 == 0) {
         callback = ((fn_80059C0C_Fn0)lbl_80190178);
         if (callback != 0) {
-            callback(((u32)lbl_8019017C), "E0040302:handl is null.", 0);
+            callback(((uintptr_t)lbl_8019017C), "E0040302:handl is null.", 0);
         }
     } else {
         t = arg0->unk_10 * arg0->unk_4;
@@ -191,7 +191,7 @@ CvFsStatus mfCiGetStat(void *object) {
     if (arg0 == 0) {
         if (((uintptr_t)lbl_80190178) != 0) {
             v0 = ((uintptr_t)lbl_8019017C);
-            t0 = ((fn_80059D04_Fn0)lbl_80190178)(v0, (u32)"E0092912:handl is null.", 0);
+            t0 = ((fn_80059D04_Fn0)lbl_80190178)(v0, (uintptr_t)"E0092912:handl is null.", 0);
             v0 = t0;
         }
         return 0;

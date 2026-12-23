@@ -167,8 +167,8 @@ void SJRBF_PutChunk(SJ *sj, int channel, SJCK *chunk) {
                     length = chunk->len;
                 }
                 {
-                    u8 *mirror = (u8 *)offset + (int)ring->buffer;
-                    mirror = (u8 *)ring->buffer_size + (int)mirror;
+                    u8 *mirror = (u8 *)(offset + (uintptr_t)ring->buffer);
+                    mirror = (u8 *)(ring->buffer_size + (uintptr_t)mirror);
                     memcpy(mirror, chunk->data, length);
                 }
             }

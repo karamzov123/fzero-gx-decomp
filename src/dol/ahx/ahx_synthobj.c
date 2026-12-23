@@ -282,7 +282,7 @@ static f32 ahxSynthMatrix[64 * 32 + 32] = {
 };
 extern AhxSynthFn lbl_80130BC0[16];
 
-extern void fn_80051F38(u32, f32 *, f32 *);
+extern void fn_80051F38(f32 *, f32 *, f32 *);
 extern int fn_80053A30(void);
 
 void fn_80053A38(AhxSynth *synth) {
@@ -370,7 +370,7 @@ void fn_80053BFC(void) {
     ahxSynthRefs++;
 }
 
-void fn_80053DB4(AhxSynth *synth, u32 input, u32 channel, void *out) {
+void fn_80053DB4(AhxSynth *synth, f32 *input, u32 channel, void *out) {
     u8 *buf;
     s32 index;
     f32 *transform;
@@ -382,7 +382,7 @@ void fn_80053DB4(AhxSynth *synth, u32 input, u32 channel, void *out) {
     transform = synth->transform;
     ring = (f32 *)(buf + 0x14 + (index << 2));
     lbl_801873C0[0] = fn_80053A30();
-    if ((input & 0x1F) != 0 || ((uintptr_t)transform & 0x1F) != 0) {
+    if (((uintptr_t)input & 0x1F) != 0 || ((uintptr_t)transform & 0x1F) != 0) {
         while (1) {
         }
     }

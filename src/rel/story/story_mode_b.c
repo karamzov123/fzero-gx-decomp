@@ -395,7 +395,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *arg1) {
         case 0: flags = &context->flags244; break;
         case 1: flags = &context->flags240; break;
         }
-        if ((u32)flags + 0x10000 == 0xFFFF) {
+        if (flags == (void *)-1) {
             v1 = 1;
             break;
         }

@@ -61,7 +61,7 @@ extern void lbl_8006D91C(s16 angle);
 extern void lbl_8006DAEC();
 extern void lbl_8006DB30(void);
 extern void lbl_8006DBAC(void *p0);
-extern u32 lbl_8006DC34(u32 p0);
+extern void lbl_8006DC34(void *p0);
 extern void lbl_8006DF44(void);
 extern void lbl_8006E0C8(Vec3 *value);
 extern void lbl_8006E1B0(void *p0, void *p1);
@@ -420,14 +420,14 @@ void fn_8006F900(void *arg0, Vec3 *arg1, f32 arg2) {
     }
 }
 
-void fn_8006F9A4(f32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void fn_8006F9A4(f32 arg0, f32 (*arg1)[4], f32 (*arg2)[4], f32 (*arg3)[4]) {
     Vec4 loc_28;
     Vec4 loc_18;
     Vec4 loc_8;
 
-    lbl_8006DBAC((void *)arg1);
+    lbl_8006DBAC(arg1);
     fn_8006E5FC((f32 *)&loc_28);
-    lbl_8006DBAC((void *)arg2);
+    lbl_8006DBAC(arg2);
     fn_8006E5FC((f32 *)&loc_18);
     fn_8006EB4C(&loc_8, &loc_28, &loc_18, arg0);
     mathutil_mtxA_from_quat(&loc_8);
@@ -465,11 +465,11 @@ void fn_8006FA24(f32 arg0, Vec4 *arg1, Vec4 *arg2, Vec4 *arg3) {
     lbl_8006D668(&arg3[2]);
 }
 
-void fn_8006FB20(f32 arg0, u32 arg1) {
+void fn_8006FB20(f32 arg0, Vec4 *arg1) {
     Vec4 *const p = (Vec4 *)lbl_801A6D00->mtxA;
 
-    lbl_8006D5A4((Vec3 *)&p[0], (Vec3 *)arg1, (Vec3 *)&p[0], arg0);
-    lbl_8006D5A4((Vec3 *)&p[1], (Vec3 *)(arg1 + 16), (Vec3 *)&p[1], arg0);
+    lbl_8006D5A4((Vec3 *)&p[0], (Vec3 *)&arg1[0], (Vec3 *)&p[0], arg0);
+    lbl_8006D5A4((Vec3 *)&p[1], (Vec3 *)&arg1[1], (Vec3 *)&p[1], arg0);
     mathutil_cross4(&p[0], &p[1], &p[2]);
     mathutil_cross4(&p[2], &p[0], &p[1]);
     lbl_8006D668(&p[0]);

@@ -1024,7 +1024,7 @@ void fn_80078DA8(AvModelArchive *archive, AvModelFile *file, AvTextureList *text
     archive->textureObjects = 0;
     for (i = 0; i < archive->count; i++) {
         AvModelEntry *entry = &archive->entries[i];
-        if ((u32)entry->model == 0xFFFFFFFF) {
+        if (entry->model == (void *)-1) {
             entry->model = 0;
             entry->name = lbl_801A6628;
         } else {

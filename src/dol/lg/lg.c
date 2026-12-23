@@ -568,7 +568,7 @@ s32 fn_8006B294(s32 index, u32 *out) {
 inline s32 fn_8006B3F0(void *handle) {
     Fn8006B048Entry *data = handle;
 
-    if (data == 0 || (u32)data + 0x10000 == 0xffff) {
+    if (data == 0 || data == (void *)-1) {
         return -2;
     }
     if (data->flags.flag7 == 0) {
@@ -603,7 +603,7 @@ s32 fn_8006B470(PadStatus *out) {
 }
 
 s32 fn_8006B55C(Fn8006B048Entry *data, u32 *arg1, u8 *arg2) {
-    if (data == 0 || (u32)data + 0x10000 == 0xffff) {
+    if (data == 0 || data == (void *)-1) {
         return -2;
     }
     if (data->flags.flag7 == 0) {

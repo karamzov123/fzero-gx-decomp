@@ -836,7 +836,7 @@ extern s32 fn_80067898(u32);
 
 s32 fn_80063094(s32 arg0, s32 arg1, s32 arg2) {
     u32 v0 = (arg0 & 0xF) << 16;
-    u8 *p = (u8 *)(v0 + arg1);
+    u32 p = v0 + arg1;
     s32 r;
 
     switch (arg1) {
@@ -844,7 +844,7 @@ s32 fn_80063094(s32 arg0, s32 arg1, s32 arg2) {
         r = fn_80067898((u32)((v0 - 0x5A900000) + (arg2 & 0x7F00)));
         if (r != 0)
             return r;
-        p = (u8 *)(v0 - 0x5B000000) + ((arg2 & 0x7F) << 8);
+        p = (v0 - 0x5B000000) + ((arg2 & 0x7F) << 8);
         break;
     case 0xA5100000:
         p += (arg2 & 0x7F) << 8;
@@ -869,7 +869,7 @@ s32 fn_80063094(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return -2;
     }
-    return fn_80067898((u32)p);
+    return fn_80067898(p);
 }
 
 

@@ -139,7 +139,7 @@ static inline void gcci_update_transfer(GcCiObject *handle) {
         handle->sector_position += handle->request_sectors;
         if (handle->sector_position * handle->sector_length > handle->file_size) {
             nbyte = handle->sector_position * handle->sector_length - handle->file_size;
-            fill = (unsigned char *)((u32)handle->transfer_buffer + handle->transfer_length - nbyte);
+            fill = (unsigned char *)((uintptr_t)handle->transfer_buffer + handle->transfer_length - nbyte);
             memset(fill, 0, nbyte);
             DCStoreRange(fill, nbyte);
         }

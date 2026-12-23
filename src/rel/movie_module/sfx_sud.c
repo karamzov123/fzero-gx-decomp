@@ -2,12 +2,12 @@
 #include "sofdec/sfx.h"
 
 /* --- rel/movie_module/SFX_SUD_IsTypeC.c --- */
-extern u32 SUD_IsTypeC(uintptr_t, u32);
+extern s32 SUD_IsTypeC(void *, s32);
 
 struct fn_12_4980_Arg0 {
     u8 pad_0[0x58];
-    u32 unk_58;
-    u32 unk_5C;
+    void *unk_58;
+    s32 unk_5C;
 };
 
 s32 SFX_SUD_IsTypeC(struct fn_12_4980_Arg0 *arg0) {
@@ -15,12 +15,12 @@ s32 SFX_SUD_IsTypeC(struct fn_12_4980_Arg0 *arg0) {
 }
 
 /* --- rel/movie_module/SFX_SUD_IsTypeD.c --- */
-extern u32 SUD_IsTypeD(u32, u32);
+extern s32 SUD_IsTypeD(void *, s32);
 
 struct fn_12_49AC_Arg0 {
     u8 pad_0[0x58];
-    u32 unk_58;
-    u32 unk_5C;
+    void *unk_58;
+    s32 unk_5C;
 };
 
 s32 SFX_SUD_IsTypeD(struct fn_12_49AC_Arg0 *arg0) {

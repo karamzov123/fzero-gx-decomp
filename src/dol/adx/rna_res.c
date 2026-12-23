@@ -1,22 +1,18 @@
 #include "types.h"
 #include "msl/string.h"
 
-u32 RNARES_GetBufSize(u32 arg0) {
-    u32 v0;
-    v0 = arg0;
-    if (arg0 == 0) {
-    v0 = 0;
-    return v0;
-    }
-    v0 = *(u32 *)((u8 *)v0 + 8);
-    return v0;
-}
-
 typedef struct RNAResource {
     s32 used;
     u32 buffer; /* ARAM address >> 1 */
     u32 size;
 } RNAResource;
+
+u32 RNARES_GetBufSize(RNAResource *resource) {
+    if (resource == NULL) {
+        return 0;
+    }
+    return resource->size;
+}
 
 extern u32 ARAlloc(u32 length);
 extern u32 ARFree(u32 *length);
