@@ -8,7 +8,9 @@ have makes from plain C. Each place keeps a small construct marked `MISSING CRI 
 `stmw`, or after a store through a pointer. MWCC does that only when the parameters' stack slots count as escaped, that
 is, when their address reaches the back end as a call argument, a compare operand or an input of arithmetic other than
 `add`. Retail has no such instruction, so we use a dead compare kept by `#pragma opt_dead_assignments off`. All shipped
-compilers from GC/1.0 to 3.0a5.2 were tried. MK Deception's ADX_DecodeMono4 has the same source and matches its own
+compilers from GC/1.0 to 3.0a5.2 were tried. On 2026-12-23 the plain source was also compiled with 11 `-proc` values, old-style and
+`const` parameter declarations, and about 235 other options and pragmas on five versions: ADX_DecodeMono4 never gets
+closer than 3 words, ADX_DecodeSte4 5, ADX_DecodeSte4AsSte 117 and ADX_DecodeSte4AsMono 139. MK Deception's ADX_DecodeMono4 has the same source and matches its own
 retail with a stock GC/2.7, so the compiler differed, not the source.
 
 The compares at the end of ADX_DecodeSte4AsSte and ADX_DecodeSte4AsMono do more than this and are devices.
