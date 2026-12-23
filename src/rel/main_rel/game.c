@@ -693,7 +693,11 @@ extern s32 fn_1_F7EDC(s16);
 extern void fn_1_F7F48(s16 value);
 extern int fn_1_F8334(s16);
 extern void fn_1_F83F0(s16 arg0);
+#ifdef __MWERKS__
 extern int fn_1_F8A38(u8);
+#else
+extern u32 fn_1_F8A38(u32);
+#endif
 extern void fn_1_F8A58(u32 value);
 extern void fn_1_F8C00(s32 value);
 extern u8 fn_1_F8C50(s32 arg0);

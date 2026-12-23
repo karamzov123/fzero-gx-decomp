@@ -398,7 +398,19 @@ typedef struct NameEntryLine {
 
 #include "dol/boot_picture.h"
 extern char *strncat(char *, const char *, size_t);
+#ifdef __MWERKS__
 extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
+#else
+extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
+static inline GXColor fn_800081C8_host(NameEntryRGBA from, NameEntryRGBA to, f32 speed) {
+    GXColor gfrom = {from.r, from.g, from.b, from.a};
+    GXColor gto = {to.r, to.g, to.b, to.a};
+    union { GXColor c; u32 word; } out;
+    out.word = (fn_800081C8)(gfrom, gto, speed);
+    return out.c;
+}
+#define fn_800081C8 fn_800081C8_host
+#endif
 static f32 name_entry_glyph_size(s32 index) {
     switch (index) {
     case 0:

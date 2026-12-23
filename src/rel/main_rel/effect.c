@@ -851,7 +851,11 @@ extern void fn_1_68B68(void *effect);
 extern void fn_1_69BBC(void *effect);
 extern void fn_1_69BCC(void *effect);
 extern s32 fn_1_6EC0(u8);
+#ifdef __MWERKS__
 extern u32 fn_1_707C(u32);
+#else
+extern s32 fn_1_707C(u8);
+#endif
 extern void *fn_1_86254(int);
 extern u32 fn_1_862A8(u32, struct Sig_fn_1_862A8_fn_1_862A8_Arg1 *);
 extern void fn_1_862D4(int, void *);
@@ -864,7 +868,11 @@ extern void fn_1_8658C(int, void *);
 extern s8 fn_1_86634(int);
 extern void fn_1_867CC(u32, Vec3 *);
 extern void *fn_1_868C0(s8);
+#ifdef __MWERKS__
 extern s32 fn_1_8C66C(s16 index);
+#else
+extern u32 fn_1_8C66C(u32 index);
+#endif
 extern void *fn_1_9CE1C(const char *, s32);
 extern void bg_draw_sprite(BgSprite *sprite);
 extern void ptclput_init(void);
@@ -882,7 +890,11 @@ extern void fn_8006F9A4(f32, Vec3 *, Vec3 *, void *);
 extern void fn_8006FA24(f32 arg0, void *arg1, void *arg2, void *arg3);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073A58(int, void *, s8);
+#ifdef __MWERKS__
 extern void fn_80073B50(u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#else
+extern void fn_80073B50(s32, s32, s32, s32, s32, s32, s32, u8, u8, s32);
+#endif
 extern void fn_80074300(u16, u16, u16, u16);
 extern void fn_80074438(u16, u16, u32, u32);
 extern f32 lbl_8006D188(s32);

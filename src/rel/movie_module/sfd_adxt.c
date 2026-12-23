@@ -57,7 +57,11 @@ SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);           /* SJ
 void SJ_SplitChunk(SJCK *chunk, int size, SJCK *first, SJCK *second);       /* SJ_SplitChunk */
 double log(double value);                                         /* log */
 int strncmp(const char *a, const char *b, unsigned long size);
+#ifdef __MWERKS__
 int memcmp(const void *a, const void *b, u32 size);
+#else
+int memcmp(const void *a, const void *b, unsigned long size);
+#endif
 unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
 
 int SFBUF_RingGetSj(SfdHandle *handle, int index, SJ **output);              /* SFBUF_RingGetSj */

@@ -234,7 +234,11 @@ extern void SIReadSteering(s32, void *);
 extern s32 SIResetSteeringAsync(s32, void *);
 extern void SIControlSteering(u32, u32, s32);
 extern uintptr_t PADSetSamplingCallback(uintptr_t);
+#ifdef __MWERKS__
 extern f64 pow(f32, f32);
+#else
+extern f64 pow(f64, f64);
+#endif
 extern f64 sin(f64);
 s32 fn_8006B3F0(void *handle);
 void fn_8006B92C(LGFFData *arg0);

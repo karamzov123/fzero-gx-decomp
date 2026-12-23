@@ -594,7 +594,12 @@ extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(int value);
 extern void mathutil_mtxA_rotate_z(int value);
+#ifdef __MWERKS__
 extern void qsort(void *, u32, u32, void *);
+#else
+extern void qsort(void *, unsigned long, unsigned long, int (*)(const void *, const void *));
+#define qsort(base, nmemb, size, cmp) (qsort)((base), (nmemb), (size), (int (*)(const void *, const void *))(cmp))
+#endif
 void fn_1_7EB8C(Car *arg0);
 void fn_1_7ECB8(Car *car, u32 part, u32 flags, f32 arg3);
 void fn_1_7F1E8(void *arg0, u32 arg1, f32 arg2);

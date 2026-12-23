@@ -67,7 +67,11 @@ static const u8 lbl_80092B58[128] = {
 extern void fn_8005DB68(s16, f32, s16, s16 *, s16 *);
 extern void fn_8005FCD8(u32);
 extern s32 fn_8006496C(u32);
+#ifdef __MWERKS__
 extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
+#else
+extern void MIXInitChannel(void *, u32, int, s32, s32, s16, s16, s32);
+#endif
 extern void AXSetVoiceSrc(void *, SndSrc *);
 extern void AXSetVoiceSrcRatio(void *, f32);
 extern void AXSetVoiceAdpcmLoop(void *, u16 *);

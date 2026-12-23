@@ -145,7 +145,11 @@ extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern void fn_80006E10(const char *);
 extern void fn_8006CE1C(f32);
 extern f32 lbl_8006D188(s32);
+#ifdef __MWERKS__
 extern void fn_1_12F28C(TaskManager *, u8 *, s32, const char *);
+#else
+extern void fn_1_12F28C(TaskManager *, u8 *, u32, const char *);
+#endif
 extern void fn_1_12F30C(TaskManager *, u8 *);
 extern void fn_1_12F10C(MachineRecord *value);
 #ifdef __MWERKS__

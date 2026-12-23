@@ -844,7 +844,11 @@ ret = fn_1_F21B8(elem.unk_8) ? 1 : 0;
     return ret;
 }
 extern s32 fn_1_F9D44(u8 index);
+#ifdef __MWERKS__
 extern s32 ghost_test_record_flag0(s16 value);
+#else
+extern u32 ghost_test_record_flag0(s32 value);
+#endif
 
 s32 fn_1_F9244(s16 arg0) {
     s32 ret = 0;
@@ -898,7 +902,11 @@ void fn_1_F946C(s16 arg0) {
     }
 }
 extern s32 fn_1_F9DC4(u8 index);
+#ifdef __MWERKS__
 extern s32 fn_1_F210C(s16 value);
+#else
+extern u32 fn_1_F210C(s32 value);
+#endif
 
 s32 fn_1_F965C(s16 arg0) {
     s32 ret = 0;

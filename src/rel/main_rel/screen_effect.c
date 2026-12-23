@@ -182,7 +182,11 @@ extern void GXSetTevColor(u32, void *);
 extern void GXSetTevColorS10(u32, void *);
 extern void fn_80072808(void);
 extern void fn_800729B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#ifdef __MWERKS__
 extern void fn_800736C0(u32,void *);
+#else
+extern void fn_800736C0(s32,void *);
+#endif
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);

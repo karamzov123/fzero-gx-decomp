@@ -75,7 +75,7 @@ typedef struct ShadowQuad {
 #ifdef __MWERKS__
 extern u32 GXGetTexBufferSize(u16, int, int, int, int);
 #else
-extern u32 GXGetTexBufferSize(u16, u16, int, int, int);
+extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 #endif
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);

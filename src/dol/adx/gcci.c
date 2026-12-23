@@ -66,10 +66,18 @@ s32 DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, 
 s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
 s32 DVDClose(DVDFileInfo *fileInfo);
 s32 DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
+#ifdef __MWERKS__
 void *memset(void *dst, int c, u32 n);
+#else
+void *memset(void *dst, int c, unsigned long n);
+#endif
 char *strcpy(char *dst, const char *src);
 char *strcat(char *dst, const char *src);
+#ifdef __MWERKS__
 u32 strlen(const char *str);
+#else
+unsigned long strlen(const char *str);
+#endif
 
 /* Diagnostic strings in retail order; each array includes its terminator and alignment tail. */
 static const char sGcCiBuild[44] = "\nGCCI Ver.1.09 Build:May  9 2003 17:09:53\n";
@@ -223,7 +231,7 @@ static inline void gcci_make_path(char *path, const char *filename) {
 
     strcpy(path, lbl_80188870);
     strcat(path, filename);
-    length = strlen(path);
+    length = (u32)strlen(path);
     current = path;
     for (index = 0; index < length; index++) {
         if (*current == '\\') {
@@ -543,7 +551,7 @@ int gcCiGetFileSize(const char *filename) {
     }
     strcpy(buf, lbl_80188870);
     strcat(buf, filename);
-    n = strlen(buf);
+    n = (u32)strlen(buf);
     p = buf;
     for (i = 0; i < n; i++) {
         if (p[i] == '\\') {

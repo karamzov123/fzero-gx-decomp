@@ -24,7 +24,11 @@ extern u32 lbl_801A63C0;
 #include "game/scene_models.h"
 extern u8 __lower_map[];
 extern char *strtok(char *string, const char *delimiters);
+#ifdef __MWERKS__
 extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
+#else
+extern void qsort(void *arg0, unsigned long arg1, unsigned long arg2, int (*callback)(const void *, const void *));
+#endif
 extern void *bsearch(const void *key, const void *base, u32 count, u32 size, void *compare);
 extern void fn_80071718(void *arg0);
 extern void fn_800711A8(void *arg0);

@@ -181,7 +181,11 @@ void * fn_1_D3884(void *); /* rel/main_rel/mdlload.c */
 void fn_1_12A2C4(u32); /* rel/main_rel/archive.c */
 int memcmp(const void *, const void *, size_t); /* dol/runtime/mem.c */
 void fn_1_151BDC(void *); /* rel/main_rel/bg_aur_b.c */
+#ifdef __MWERKS__
 void fn_1_FE5C4(s16, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
+#else
+void fn_1_FE5C4(u8, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
+#endif
 void fn_1_4D494(void); /* rel/main_rel/font.c */
 void fn_1_49514(GXColor); /* rel/main_rel/font.c */
 void fn_1_49528(GXColor); /* rel/main_rel/font.c */
@@ -244,7 +248,17 @@ s16 fn_1_8D640(s16); /* rel/main_rel/car.c */
 void fn_1_F7CAC(s16); /* rel/main_rel/spline_d.c */
 void fn_1_F8030(void); /* rel/main_rel/spline_d.c */
 void fn_1_FE014(void *, void *); /* rel/main_rel/bg_cas_c.c */
+#ifdef __MWERKS__
 GXColor fn_800081C8(GXColor, GXColor, f32);
+#else
+extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
+static inline GXColor fn_800081C8_host(GXColor from, GXColor to, f32 speed) {
+    union { GXColor c; u32 word; } out;
+    out.word = (fn_800081C8)(from, to, speed);
+    return out.c;
+}
+#define fn_800081C8 fn_800081C8_host
+#endif
 
 /* ---- the TU's .bss ---- */
 /* the customize scene state */

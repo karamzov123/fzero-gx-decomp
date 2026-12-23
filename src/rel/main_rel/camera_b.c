@@ -228,7 +228,11 @@ extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_8A0C(s16 index);
 extern void camera_get_view_preset(fn_1_8B10_CameraObject *camera, CameraOutput *output);
 extern void fn_8006F038(fn_1_90E0_Vec3 *arg0, fn_1_90E0_Vec3 *arg1, s16 arg2);
+#ifdef __MWERKS__
 extern u16 fn_1_86678(int index);
+#else
+extern u8 fn_1_86678(int index);
+#endif
 extern u8 pad_get_port_map(u32 arg0);
 extern void *fn_1_86254(int index);
 extern void *fn_1_8627C(s32 index);

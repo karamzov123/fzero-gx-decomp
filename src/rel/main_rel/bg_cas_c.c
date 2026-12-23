@@ -88,7 +88,11 @@ extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void GXCopyTex(void *, u8);
+#ifdef __MWERKS__
 extern void GXSetTevColor(u32, void *);
+#else
+extern void GXSetTevColor(s32, void *);
+#endif
 extern void fn_8006F1F0(Vec3 *, Vec3 *, Vec3 *);
 extern void fn_80072270(void *);
 extern void fn_800736C0(s32 index, CasColor color);
@@ -97,7 +101,7 @@ extern void fn_80074300();
 #ifdef __MWERKS__
 extern void fn_80074438(u16 arg0, u32 arg1, u32 arg2, u32 arg3);
 #else
-extern void fn_80074438(u16 arg0, u16 arg1, u32 arg2, u32 arg3);
+extern void fn_80074438(u16 arg0, u16 arg1, s32 arg2, u8 arg3);
 #endif
 extern void fn_800744F8(CasColor color, u32 z);
 extern void lbl_8006DD7C(void);

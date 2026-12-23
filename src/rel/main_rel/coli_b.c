@@ -139,8 +139,16 @@ extern void *fn_1_868C0(s8 index);
 extern void fn_1_8A168(void *);
 extern void fn_1_8A190(CarBody *car, s32 reset);
 extern u32 fn_1_8C66C(u32 index);
+#ifdef __MWERKS__
 extern s32 fn_1_8C6D4(s16);
+#else
+extern u32 fn_1_8C6D4(u32);
+#endif
+#ifdef __MWERKS__
 extern s32 fn_1_8C704(s16);
+#else
+extern u32 fn_1_8C704(u32);
+#endif
 extern void fn_1_A33F0(s32, f32);
 extern void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2);
 extern void fn_80008DB4(void *, f32, void *, void *);

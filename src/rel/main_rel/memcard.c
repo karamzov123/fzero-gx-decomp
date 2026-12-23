@@ -548,7 +548,11 @@ extern void fn_1_4D274(Color color, f32 value);
 extern void fn_1_4D2AC(void *, f32, f32);
 extern void fn_1_4D494(void);
 extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
+#ifdef __MWERKS__
 extern s32 fn_1_4FC50(FontDrawPacket *, s32, s32, s32, void *);
+#else
+extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, void *);
+#endif
 extern void fn_1_4FD64(void);
 
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);

@@ -865,7 +865,8 @@ extern u8 bg_lig_const_zero_e(void);
 extern u8 bg_lig_const_zero_d(int);
 #else
 extern int bg_lig_const_zero_e(void);
-extern int bg_lig_const_zero_d(int);
+extern int bg_lig_const_zero_d(void);
+#define bg_lig_const_zero_d(arg) (bg_lig_const_zero_d)()
 #endif
 extern void SelChallengerWaitDisp(void);
 extern void SelCautionDisp(void);

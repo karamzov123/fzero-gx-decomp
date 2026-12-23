@@ -234,7 +234,11 @@ extern void sound_bgm_play(void *, u32);
 #else
 extern void sound_bgm_play(void *, u8);
 #endif
+#ifdef __MWERKS__
 extern void sound_stream_fade(s32, s16);
+#else
+extern void sound_stream_fade(u32, s32);
+#endif
 extern f32 get_perspective_tan(void);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8E78(const char *);

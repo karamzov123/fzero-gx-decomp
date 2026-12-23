@@ -291,7 +291,11 @@ extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
 extern s32 fn_1_B800C(u32);
 extern void fn_1_B80F0(s32 index);
 extern u32 fn_1_B8170(u32);
+#ifdef __MWERKS__
 extern void fn_1_B9904(u32, u32, u32, u32);
+#else
+extern void fn_1_B9904(s32, u8, u32, u32);
+#endif
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
 extern void RumbleInit(void);

@@ -110,7 +110,11 @@ extern void camera_update_state(Obj_1_bss_F68_Target *);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
 extern u8 fn_1_A3D5C(u32 index, s8 *, s8 *, u8 *);
+#ifdef __MWERKS__
 extern void fn_1_A4268(u32, u32, u8, u8);
+#else
+extern void fn_1_A4268(s32, u32, u32, u32);
+#endif
 extern void fn_1_A3654(u32, u32);
 
 s16 camera_transition_count;

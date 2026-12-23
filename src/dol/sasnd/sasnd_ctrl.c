@@ -5,7 +5,11 @@
 extern void *AXAcquireVoice(u32, s32 (*)(void *), u32);
 extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
+#ifdef __MWERKS__
 extern void fn_8005C298(u32, u32);
+#else
+extern void fn_8005C298(s32, u8);
+#endif
 extern void fn_8005C478(u32);
 extern void fn_8005C5C8(u32);
 extern void fn_8005C7C0(u32);

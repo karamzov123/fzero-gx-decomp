@@ -21,7 +21,11 @@ extern u8 fn_1_B7C00(void);
 extern void fn_1_14BD94(void *);
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
+#ifdef __MWERKS__
 extern void fn_1_14BCBC(void *, u8);
+#else
+extern void fn_1_14BCBC(void *, s16);
+#endif
 extern u8 lbl_1_bss_8E51D;
 extern s16 fn_1_12EF24(s16, s16);
 extern s32 fn_1_F89E4(u8);
@@ -35,7 +39,11 @@ extern void fn_1_14BD74(void);
 extern void fn_1_4D494(void);
 extern void fn_1_4FD64(void);
 extern void fn_1_50164(void *, f32, f32, f32, f32);
+#ifdef __MWERKS__
 extern void fn_1_12EF80(u8, s16 *, s16 *);
+#else
+extern void fn_1_12EF80(s16, s16 *, s16 *);
+#endif
 extern void fn_1_FA1D8(u32, u32, void *);
 extern int fn_1_B7E98(int);
 extern void sync_game_progress_save(void);
@@ -43,7 +51,19 @@ extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
 typedef struct { u8 r, g, b, a; } Color;
 extern void GXSetTevColor(s32 id, Color color);
+#ifdef __MWERKS__
 extern Color fn_800081C8(Color, Color, f32);
+#else
+extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
+static inline Color fn_800081C8_host(Color from, Color to, f32 speed) {
+    GXColor gfrom = {from.r, from.g, from.b, from.a};
+    GXColor gto = {to.r, to.g, to.b, to.a};
+    union { Color c; u32 word; } out;
+    out.word = (fn_800081C8)(gfrom, gto, speed);
+    return out.c;
+}
+#define fn_800081C8 fn_800081C8_host
+#endif
 extern void fn_1_49514(Color);
 extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
 extern void fn_1_49528(Color);
