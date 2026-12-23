@@ -90,12 +90,12 @@ int SFBUF_RingGetRead(SfdHandle *handle, int index, SfdBufferTransfer *transfer)
 int SFCON_WriteTotSmplQue(SfdHandle *handle, int samples, int sample_rate);        /* SFCON_WriteTotSmplQue */
 int sfhds_GetMuxVersion(SfdHandle *handle);                                      /* SFHDS_GetMuxVerNum */
 int SFPLY_GetResetFlg(void);                                                   /* SFPLY_GetResetFlg */
-void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, int *value, int *scale);
-void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, int index); /* SFTIM_SetTimeFn */
-int SFTIM_ChkRegularTime(SfdHandle *handle, int *value, int *scale);              /* SFTIM_ChkRegularTime */
-void SFTIM_SetStartTime(SfdTimerState *state, int value, int scale);            /* SFTIM_SetStartTime */
-int SFTIM_GetVideoStartSample(SfdTimerState *state, int sample_rate, int *active);     /* SFTIM_GetVideoStartSample */
-int SFTIM_GetAudioStartSample(SfdTimerState *state, int sample_rate);                  /* SFTIM_GetAudioStartSample */
+void SFTIM_GetTimeOneFrmVideo(SfdHandle *handle, s32 *value, s32 *scale);
+void SFTIM_SetTimeFn(SfdHandle *handle, SfdTimeSourceFn callback, s32 index); /* SFTIM_SetTimeFn */
+s32 SFTIM_ChkRegularTime(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_ChkRegularTime */
+void SFTIM_SetStartTime(SfdTimerState *state, s32 value, s32 scale);            /* SFTIM_SetStartTime */
+s32 SFTIM_GetVideoStartSample(SfdTimerState *state, s32 sample_rate, s32 *active);     /* SFTIM_GetVideoStartSample */
+s32 SFTIM_GetAudioStartSample(SfdTimerState *state, s32 sample_rate);                  /* SFTIM_GetAudioStartSample */
 void SFTST_Calc(SFTST_Work *work, SFTST_Time *master, SFTST_Time *sample, SFTST_Time *output); /* SFTST_Calc */
 void SFTST_GoNextFrame(SFTST_Work *work, SFTST_Time *elapsed);                 /* SFTST_GoNextFrame */
 void SFTST_SetAdjFlg(SFTST_Work *work, int value);                           /* SFTST_SetAdjFlg */
@@ -448,7 +448,7 @@ void sfadxt_AdjustSync(SfdHandle *handle, const u8 *data, int size, int *consume
     int scanned;
     int available;
     int end_size;
-    int active;
+    s32 active;
     int difference;
     SfadxtWork *work;
     int inserted;
@@ -640,7 +640,7 @@ static ADXTHandle *sfadxt_CreateAdxt(SfadxtWork *work) {
 }
 
 int sfadxt_InitInf(SfdHandle *handle, SfadxtWork *work);
-int sfadxt_GetTime(SfdHandle *handle, int *value, int *scale);
+s32 sfadxt_GetTime(SfdHandle *handle, s32 *value, s32 *scale);
 
 static int sfadxt_CreateSub(SfdHandle *handle) {
     SfadxtWork *work = (SfadxtWork *)handle->adxt_work;
@@ -754,7 +754,7 @@ static void sfadxt_UpdateTime(SfadxtWork *work, ADXTHandle *decoder, SFTST_Work 
     }
 }
 
-int sfadxt_GetTime(SfdHandle *handle, int *value, int *scale) {
+s32 sfadxt_GetTime(SfdHandle *handle, s32 *value, s32 *scale) {
     SfadxtWork *work = SFADXT_WORK(handle);
     ADXTHandle *decoder = work->decoder;
     SFTST_Work *test = SFADXT_TEST(handle);
@@ -847,8 +847,8 @@ int SFADXT_Pause(SfdHandle *handle, int state) {
     case 2:
         if (sfadxt_IsDecoded(decoder)) {
             int sample_rate = ADXT_GetSfreq(decoder);
-            int scale;
-            int value;
+            s32 scale;
+            s32 value;
             int samples;
             int requested;
             SFTST_Time elapsed;

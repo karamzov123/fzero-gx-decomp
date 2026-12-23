@@ -21,9 +21,9 @@ extern void SFSEE_ExecServer(SfdHandle *handle);                                
 extern void SFSEE_FixAvPlay(SfdHandle *handle, int video, int audio);               /* SFSEE_FixAvPlay */
 extern void SFSEE_InitHn(SfdSeekState *state);                                   /* SFSEE_InitHn */
 extern int SFD_CmpTime(int lhs_value, int lhs_scale, int rhs_value, int rhs_scale); /* SFD_CmpTime */
-extern int SFTIM_GetTime(SfdHandle *handle, int *value, int *scale);              /* SFTIM_GetTime */
-extern int SFTIM_GetTimeSub(SfdHandle *handle, int *value, int *scale);              /* SFTIM_GetTimeSub */
-extern int SFTIM_IsStagnant(SfdHandle *handle);                                      /* SFTIM_IsStagnant */
+extern s32 SFTIM_GetTime(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_GetTime */
+extern s32 SFTIM_GetTimeSub(SfdHandle *handle, s32 *value, s32 *scale);              /* SFTIM_GetTimeSub */
+extern s32 SFTIM_IsStagnant(SfdHandle *handle);                                      /* SFTIM_IsStagnant */
 extern void SFTIM_VbIn(void);                                                  /* SFTIM_VbIn */
 extern void SFTIM_InitHn(SfdHandle *handle, SfdTimerState *state);               /* SFTIM_InitHn */
 extern int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, const void *setup); /* SFTRN_InitHn */
@@ -336,8 +336,8 @@ static int sfply_IsVidBufFull(SfdHandle *handle) {
 }
 
 static int sfply_IsEndTime(SfdHandle *handle) {
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
     int end_value = handle->conditions_primary[20];
     int end_scale = handle->conditions_primary[21];
 
@@ -365,8 +365,8 @@ static int sfply_IsStagnant(SfdHandle *handle) {
 }
 
 static int sfply_IsOverTime(SfdHandle *handle) {
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
     int stop_value;
 
     if (handle->playback_state != 4 || handle->paused == 1 || handle->playback_runtime.buffer_pause == 1) {
@@ -421,8 +421,8 @@ static int sfply_IsAudBufFull(SfdHandle *handle) {
 }
 
 static int sfply_IsBpaOff(SfdHandle *handle) {
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
     int end_value;
     int end_scale;
 
@@ -494,8 +494,8 @@ int sfply_StatPlay(SfdHandle *handle) {
 }
 
 int sfply_IsBpaOn(SfdHandle *handle) {
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
     int end_value;
     int end_scale;
     int buffer;

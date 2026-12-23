@@ -2,7 +2,7 @@
 #include "msl/string.h"
 #include "sofdec/sfd_tim.h"
 #include "sofdec/sfd_mpv_tables.h"
-extern int SFTIM_GetTime(void *handle, int *value, int *scale);
+extern s32 SFTIM_GetTime(void *handle, s32 *value, s32 *scale);
 
 typedef struct SfdMpvTimeCodeSnapshot {
     int valid;
@@ -775,8 +775,8 @@ extern void MPV_GetDecodeCounts(void *, void *, void *);
 extern void SFPLY_AddDecPic(void *, int count, int picture_type);
 extern int UTY_CmpTime(int a, int b, int c, int d);
 extern s32 MPV_CheckEmptyMacroblocks(intptr_t arg0, intptr_t length, s32 count);
-extern void SFTIM_UpdateItime(void *, int);
-extern int SFTIM_GetNextItime(void *, int);
+extern void SFTIM_UpdateItime(void *, s32);
+extern s32 SFTIM_GetNextItime(void *, s32);
 extern int MPV_GetLinkFlags(void *movie, void *out_a, void *out_b);
 extern int SFMPVF_GetNumFrm(void *);
 extern fn_12_26B18_MovieData *SFMPVF_HoldFrm(void *, int *);
@@ -786,7 +786,7 @@ extern s32 UTY_MulDivRound(s32 a, s32 b, s32 c);
 extern void MPV_SetPicUsrBuf(void *decoder, void *buffer, int capacity); /* MPV_SetPicUsrBuf */
 extern void MPV_GetPicUsr(void *decoder, void **buffer, int *size); /* MPV_GetPicUsr */
 extern int MPVHDEC_DecHeader(void *decoder, void *);
-extern int SFTIM_GetSpeed(void *handle);
+extern s32 SFTIM_GetSpeed(void *handle);
 extern s32 MPV_GetPictureAttrs(void *arg0, void *arg1);
 extern u8 *mpv_find_start_code_fwd(u8 *data, s32 size, u32 mask);
 extern int SFPTS_ReadPtsQue(void *, int parameter, const unsigned char *delimiter, void *);
@@ -1577,8 +1577,8 @@ static inline s32 sfmpv_GetAudioConcatTime(b_fn_12_28CC4_SfdHandle *handle) {
 static inline s32 sfmpv_CalcConcatTime(SfdMpvTimeCodeSnapshot *maximum,
                                        SfdMpvTimeCodeSnapshot *initial) {
     SfdTimeCode timecode;
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
 
     if (maximum->valid == 0) {
         return 0;
@@ -1923,9 +1923,9 @@ static inline int get_pts(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPict
 
 static inline int is_past_maximum(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2_MPVPictureInfo *picture) {
     SfdTimeCode timecode;
-    int value;
-    int maximum;
-    int scale;
+    s32 value;
+    s32 maximum;
+    s32 scale;
     int count;
 
     if (handle->timer_state.maximum.valid == 0) {
@@ -2032,8 +2032,8 @@ static inline void update_current(fn_12_284F8_2_SfdHandle *handle, fn_12_284F8_2
     SfdMpvTimeCodeSnapshot *maximum;
     SfdMpvTimeCodeSnapshot *current;
     SfdTimeCode timecode;
-    int value;
-    int scale;
+    s32 value;
+    s32 scale;
 
     timer = &handle->timer_state;
     maximum = &timer->maximum;
@@ -2058,8 +2058,8 @@ int fn_12_284F8(fn_12_284F8_2_SfdHandle *handle, SJCK *chunk, SJ *stream, int fl
     int consumed;
     int error;
     int pts;
-    int start_scale;
-    int start_value;
+    s32 start_scale;
+    s32 start_value;
 
     work = handle->video_work;
     decoder = work->decoder;
@@ -2801,8 +2801,7 @@ static inline int check_input(b_fn_12_27884_MovieModule *movie, int *input, int 
     return result;
 }
 static inline int pic_state(b_fn_12_27884_MovieModule *movie) {
-    void *work = (void *)movie->unk_1B30;
-    return I(work, 0x74);
+    return I(movie->unk_1B30, 0x74);
 }
 static inline int check_state(b_fn_12_27884_MovieModule *movie, int mode) {
     int state = pic_state(movie);
@@ -2842,8 +2841,8 @@ static inline int check_time(b_fn_12_27884_MovieModule *movie, int mode) {
     int duration;
     struct CheckTimeTimer *p = (struct CheckTimeTimer *)((u8 *)movie + 0xcc0);
     b_fn_12_27884_MovieCallback callback;
-    int state;
-    int value;
+    s32 state;
+    s32 value;
     if (p->unk_e4 == 0) time = 0;
     else time = p->unk_120 + (p->unk_b4 - p->unk_104);
     callback = p->callback;
@@ -2862,7 +2861,7 @@ static inline int check_time(b_fn_12_27884_MovieModule *movie, int mode) {
 static inline void update_pic_stat(b_fn_12_27884_MovieModule *movie, void *v0, int skip) {
     void *work = (void *)movie->unk_1B30;
     void *decoder = *(void **)work;
-    int state = I(work, 0x74);
+    int state = pic_state(movie);
     if (I(work, 0xe0) != 0) {
         int a;
         int b;
@@ -3001,8 +3000,8 @@ static inline void sfmpv_SetVofst(b_fn_12_27478_SfdHandle *handle) {
     if (output_start->valid == 0) {
         SfdTimeCode timecode = current->timecode;
         b_fn_12_27478_SfdMpvFrameWork *work = handle->video_work;
-        int value;
-        int scale;
+        s32 value;
+        s32 scale;
 
         mode = 0;
         switch (work->decode_state) {

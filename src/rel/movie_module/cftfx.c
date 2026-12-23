@@ -1,5 +1,4 @@
 #include "types.h"
-
 typedef unsigned char CFTConvTable[256];
 
 typedef float CFTMtx3D[3][3];
@@ -191,7 +190,7 @@ void CFTFX_Ycc420ToYuyv(const void *source, void *destination, s32 width, s32 he
 /* CFTFX_Ycc420ToArgb8888, from the CC0 MK Deception decomp (cftfx.c) */
 
 
-void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Output *destination) {
+void CFTFX_Ycc420ToArgb8888(CFTYcc420Planar *source, CFTArgb8888Output *destination) {
     s32 block_y;
     s32 block_x;
     s32 width_in_blocks = destination->width / 4;
@@ -244,7 +243,7 @@ void CFTFX_Ycc420ToArgb8888(const CFTYcc420Planar *source, const CFTArgb8888Outp
 
 typedef float CFTArgbTable[3][256][4];
 
-u32 CFTFX_Ycc420ToArgb8888Tbl(const CFTYcc420Planar *source, const CFTArgb8888Output *destination, const u8 *table) { s32 rewind;
+u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table) { s32 rewind;
     s32 output_skip;
     const u8 *y = source->y;
     const u8 *row4;
@@ -321,114 +320,69 @@ typedef struct MovieDst {
     s32 width;
 } MovieDst;
 
-/* WARNING: compiler-diff device, not original code: helper used at one of two equal sites, so that its locals get
- * their own registers; written out here 54 diff lines, 34 in the best body without it; at both sites 72 */
-static inline void cftPackHighPair(const u32 *table, u32 high, u32 low, u32 *output) {
-    u32 low_entry;
-    u32 high_entry;
-
-    low_entry = *(const u32 *)((const u8 *)table + low);
-    high_entry = *(const u32 *)((const u8 *)table + high);
-    output[1] = (high_entry & 0xFFFF0000) | (low_entry >> 16);
-}
-
 /* Packs the luma of every 4x4 pixel block through a table of 32-bit entries: the high halves go to the first 32 bytes
  * of the GX RGBA8 tile (alpha, red) and the low halves to the second 32 bytes (green, blue). */
-void CFTFX_Ycc420ToRgba8Tile(const CFTYcc420Planar *source, const MovieDst *destination, const u32 *table) {
+void CFTFX_Ycc420ToRgba8Tile(CFTYcc420Planar *source, MovieDst *destination, u32 *table) {
     s32 width;
-    u32 offset3;
     s32 x;
-    u32 a;
-    u32 b;
     s32 y;
     s32 height;
     s32 row;
     const u8 *luma;
     u32 *output0;
     u32 *output1;
-    /* WARNING: compiler-diff device, not original code: one-field carriers and their dead zero values; as plain s32
-     * 74 diff lines, without the zeros 18. Measured 2026-12-15 (the earlier note, "shift of output_skip too early",
-     * was wrong for this body): the row end `y = y - y_step + rewind` is retail's form (`subf r3,y_step,y;
-     * add y,r3,rewind`, the sum goes through a temporary in r3). With plain s32 or u32 locals that expression flips the
-     * whole allocation (90 to 125 lines: y_step and rewind land in r0 and r3, caller-saved registers); the two-statement form
-     * `y -= y_step; y += rewind;` keeps the allocation but writes the difference back into y's register (4 lines).
-     * Not changed by: types of the three values, a local for the stride, word steps on a u32 pointer, the sum through
-     * a/b/pixels/the four indexes/row/x as the temporary, zeros on plain locals, a parameter copy. One local struct
-     * with the three fields behaves exactly like the three one-field carriers (right allocation; 14 to 18 lines without
-     * the zeros, 2 with them), so what the carriers supply is struct-field numbering, and the zeros fix the claim order
-     * of r26..r28. Nothing here says the original had a struct.
-     * Likely original (2026-12-16): r27 and r26 are `(stride >> 2) << 2` and `<< 4` (clrrwi, extlwi), the byte steps of
-     * a `const u32 *` luma pointer stepped by `y_step = source->y_stride / sizeof(u32)` (`luma += y_step;`, `luma =
-     * luma - y_step * 4 + 1;`, `luma = luma - y_step + y_step * 4;`), with `output0 += output_skip * 4` for
-     * output_skip = stride - width, the form of the CC0 MK Deception sibling cnvStaticYcc420plnToA256V. All three steps
-     * are then compiler temporaries and no carrier or zero is needed: 9 words, only a rotation of r26..r28 (ours y4 r28,
-     * y16 r27, skip r26; retail skip r28, y4 r27, y16 r26). Declaration order, initialisation order, tail statement
-     * order, step types, loop form, a dead `low` temporary, an inlined body helper and named byte steps (25-30 words)
-     * do not rotate it; the mweppc IR log does not reproduce this function under any 2.x build. */
-    struct { s32 value; } output_skip;
-    struct { s32 value; } y_step;
-    struct { s32 value; } rewind;
+    /* COMPILER STAND-IN, not original code: the stride is computed twice and rewind in two steps, which gives
+     * the three step values retail's registers. */
+    s32 output_skip;
+    s32 y_step;
+    s32 rewind;
     u32 pixels;
-    u32 offset1;
-    u32 offset0;
-    u32 offset2;
+    u32 packed;
 
-    output_skip.value = 0;
-    y_step.value = 0;
-    rewind.value = 0;
     width = destination->width / 4;
-    b = source->y_stride;
     output0 = (u32 *)destination->data;
     luma = source->y;
     height = destination->height / 4;
     output1 = output0 + 8;
-    y_step.value = b & ~3;
-    rewind.value = (b << 2) & ~15;
-    output_skip.value = (destination->stride - destination->width) << 4;
+    output_skip = destination->stride - destination->width;
+    rewind = source->y_stride & ~3;
+    y_step = source->y_stride & ~3;
+    rewind = (rewind << 2) & ~15;
 
     for (y = 0; y < height; y++) {
         for (x = 0; x < width; x++) {
             for (row = 0; row < 4; row++) {
                 pixels = *(const u32 *)luma;
-                luma += y_step.value;
-                offset0 = (pixels >> 22) & 0x3FC;
-                offset1 = (pixels >> 14) & 0x3FC;
-                offset3 = (pixels << 2) & 0x3FC;
-                offset2 = (pixels >> 6) & 0x3FC;
-                b = *(const u32 *)((const u8 *)table + offset0);
-                a = *(const u32 *)((const u8 *)table + offset1);
-                output0[0] = (b & 0xFFFF0000) | (a >> 16);
-                cftPackHighPair(table, offset2, offset3, output0);
+                luma += y_step;
+                packed = table[pixels >> 24] & 0xFFFF0000;
+                packed |= table[(pixels >> 16) & 0xFF] >> 16;
+                output0[0] = packed;
+                packed = table[(pixels >> 8) & 0xFF] & 0xFFFF0000;
+                packed |= table[pixels & 0xFF] >> 16;
+                output0[1] = packed;
                 output0 += 2;
-                a = *(const u32 *)((const u8 *)table + offset0);
-                b = *(const u32 *)((const u8 *)table + offset1);
-                output1[0] = (a << 16) | (b & 0xFFFF);
-                a = *(const u32 *)((const u8 *)table + offset2);
-                /* WARNING: compiler-diff device, not original code: volatile view keeps the order of the two table
-                 * loads; plain load 8 diff lines */
-                b = *(const volatile u32 *)((const u8 *)table + offset3); /* fzgx-allow: S2 volatile view keeps the verified load order */
-                output1[1] = (a << 16) | (b & 0xFFFF);
+                packed = table[pixels >> 24] << 16;
+                packed |= table[(pixels >> 16) & 0xFF] & 0xFFFF;
+                output1[0] = packed;
+                packed = table[(pixels >> 8) & 0xFF] << 16;
+                packed |= table[pixels & 0xFF] & 0xFFFF;
+                output1[1] = packed;
                 output1 += 2;
             }
             output0 += 8;
             output1 += 8;
-            luma -= rewind.value;
+            luma -= rewind;
             luma += 4;
         }
-        output0 = (u32 *)((u8 *)output0 + output_skip.value);
-        output1 = (u32 *)((u8 *)output1 + output_skip.value);
-        luma = luma - y_step.value + rewind.value;
+        output0 += output_skip * 4;
+        output1 += output_skip * 4;
+        luma = luma - y_step + rewind;
     }
 }
 
 
 /* --- rel/movie_module/CFTFX_NoopB.c --- */
-/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
- * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
- * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
- * under this flag). In this file: 4 stmw functions (6-11 registers: CFTFX_MakeYcc422ColAdjTbl, CFTFX_Ycc420ToRgba8Tile, CFTFX_Ycc420ToArgb8888Tbl,
- * CFTFX_Ycc420ToYuyv) and 2 functions saving 1-2 registers with stw (CFT_MakeYcc422DefaultTbl, CFTFX_Ycc420ToArgb8888).
- * So the CRI Sofdec objects were built with lmw/stmw on. */
+/* Built with -use_lmw_stmw on, like every CRI unit of movie_module: retail saves 5 or more GPRs with stmw/lmw only. */
 
 /* --- rel/movie_module/CFTFX_NoopB.c --- */
 // CFTFX_NoopB: empty in retail (single blr).

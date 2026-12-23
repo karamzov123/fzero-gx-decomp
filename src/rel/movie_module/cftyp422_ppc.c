@@ -112,7 +112,7 @@ void CFT_InitAlphaRampArgbTable(s32 reverse, s32 lo, s32 hi, CFTArgbTable *table
  * The rows of a tile are read at a variable offset from the first row's pointer; the compiler turns the
  * three offsets of each plane into pointers of their own. stride, stride2 and stride3 are used by both
  * halves, in bytes for luma and in words for chroma. */
-void CFT_Ycc420plnToY84C44(const CFTYcc420Planar *src, u8 *dst_y, register u32 *c_output, s32 width, s32 height) {
+void CFT_Ycc420plnToY84C44(CFTYcc420Planar *src, u8 *dst_y, register u32 *c_output, s32 width, s32 height) {
     register f64 *y_output = (f64 *)dst_y;
     register const f64 *y_row;
     const u32 *cb_row;
@@ -229,7 +229,7 @@ typedef struct CFTYcc422Output {
  *   scaled-index temporaries in source order and colours them in reverse; retail's registers in
  *   these two pairs (row 1's high index in r3, row 0's in r4) need row 1's low index scaled before
  *   its high index. With `d1 |= y_lo[i]` after the store instead, 59 of 265 words differ. */
-void CFT_Ycc420plnToYcc422Tbl(const CFTYcc420Planar *src, CFTYcc422Output *dst, const u32 *y_hi) {
+void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y_hi) {
     register s32 prefetch;
     u32 a;
     uintptr_t d0;
@@ -480,7 +480,7 @@ void CFT_Ycc420plnToYcc422Tbl(const CFTYcc420Planar *src, CFTYcc422Output *dst, 
  * block, keeps the prefetch distance in a register set at entry, and has the scaled pointer steps hoisted
  * by the back end. The declaration order and the order of the five set-up statements before the loop give
  * retail's registers. */
-void CFT_Ycc420plnToYcc422(const CFTYcc420Planar *src, CFTYcc422Output *dst) {
+void CFT_Ycc420plnToYcc422(CFTYcc420Planar *src, CFTYcc422Output *dst) {
     register s32 prefetch;
     u32 *out0;
     u32 *out1;
@@ -1364,10 +1364,10 @@ void fn_12_3D144(const CFTYcc420Planar *src, CFTArgb8888Output *dst) {
 }
 #endif
 
-/* Keep the initializer's existing deferred compilation setting local.
- * Deferring the entire file emits the assembly routines before the C
- * converters. The table definitions follow CRI CFT_version/CFT_dummy
- * and the CC0 MK Deception layout, with reverse BSS emission. */
+/* Deferred code generation is CRI's build setting, as in cftfx.c and mpv_lib.c: the .bss is in reverse
+ * declaration order. */
+/* PRAGMA POSITION STRIPPED-FUNCTION STAND-IN, not original code: it starts here because the two converters
+ * above are still whole-function asm. It moves to the build flags when they match as C. */
 #pragma defer_codegen on
 const char *lbl_12_bss_1E080;                             /* CFT_dummy */
 f32 lbl_12_bss_1DC80[256] __attribute__((aligned(32))); /* y__r */

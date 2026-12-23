@@ -47,7 +47,7 @@ int SFTRN_Finish(SfdTransportRegistry *registry) {
     return sftrn_CallFinish(registry->entries);
 }
 
-int sftrn_BuildAll(SfdHandle *handle, const SfdTransportSetup *setup);
+int sftrn_BuildAll(SfdHandle *handle, SfdTransportSetup *setup);
 
 int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCreateConfig *create, void *buffer_setup) {
     const SfdTransportInterface *const *entry;
@@ -71,15 +71,17 @@ int SFTRN_InitHn(SfdHandle *handle, SfdTransportState *transports, SfdBufferCrea
         state->parameter_1C = 8;
         state->state = -1;
     }
-    if (sftrn_BuildAll(handle, setup) != 0) {
+    /* The set-up tables are const objects in .rodata, but CRI's sftrn_BuildAll takes a plain pointer (a const
+     * parameter changes MW 2.4.7 scheduling); the MK Deception decomp also passes a non-const one here. */
+    if (sftrn_BuildAll(handle, (SfdTransportSetup *)setup) != 0) {
         return sflib_RecordError(handle, 0xFF000302);
     }
     return 0;
 }
 
-void sftrn_BuildSystem(SfdHandle *handle, const SfdTransportSetup *setup);
+void sftrn_BuildSystem(SfdHandle *handle, SfdTransportSetup *setup);
 
-int sftrn_BuildAll(SfdHandle *handle, const SfdTransportSetup *setup) {
+int sftrn_BuildAll(SfdHandle *handle, SfdTransportSetup *setup) {
     if (setup->entries[1] != 0) {
         handle->transports[0].parameter_14 = 0;
         handle->buffers[0].input_transport = 0;
@@ -139,7 +141,7 @@ int sftrn_BuildAll(SfdHandle *handle, const SfdTransportSetup *setup) {
     return 0;
 }
 
-void sftrn_BuildSystem(SfdHandle *handle, const SfdTransportSetup *setup) {
+void sftrn_BuildSystem(SfdHandle *handle, SfdTransportSetup *setup) {
     handle->buffers[0].output_transport = 1;
     handle->transports[1].parameter_10 = 0;
     if (setup->entries[2] != 0) {
