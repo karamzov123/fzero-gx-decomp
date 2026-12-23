@@ -2114,13 +2114,9 @@ typedef struct {
     f32 fov;
     s16 roll;
 } SelCamera;
-static const u32 lbl_1_rodata_877C[3] = {
-    0x00000000U, 0xBF19999AU, 0xC1200000U
-};
+static const Sig_fn_8006F038_Vec3 lbl_1_rodata_877C = {0.0f, -0.6f, -10.0f};
 
-static const u32 lbl_1_rodata_8788[3] = {
-    0x00000000U, 0xBF99999AU, 0x00000000U
-};
+static const Sig_fn_8006F038_Vec3 lbl_1_rodata_8788 = {0.0f, -1.2f, 0.0f};
 
 static const GXColor lbl_1_rodata_8794 = {0x16, 0x18, 0x46, 0xFF};
 
@@ -2184,8 +2180,8 @@ void fn_1_133E04(intptr_t arg0, s32 arg1) {
     /* frame */
     f32 t25;
     s32 t77;
-    loc_70 = *(Sig_fn_8006F038_Vec3 *)&lbl_1_rodata_877C;
-    loc_7C = *(Sig_fn_8006F038_Vec3 *)&lbl_1_rodata_8788;
+    loc_70 = lbl_1_rodata_877C;
+    loc_7C = lbl_1_rodata_8788;
     fn_8006F038((Sig_fn_8006F038_Vec3 *)camera_pos, (Sig_fn_8006F038_Vec3 *)camera_target, 0);
     lbl_8006DCDC();
     fn_80074D08(0);

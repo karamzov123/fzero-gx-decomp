@@ -583,19 +583,19 @@ CameraViewSet lbl_1_data_36EC[6] = {
     {{{6.0f, 10.0f, -2823}, {6.0f, 10.3f, -760}, {4.57f, 15.07f, 4357}}},
 };
 /* the table of GameCameraExec */
-static u32 lbl_1_data_37C4[0x60] = {
-    0x3F000000, 0x3FC00000, 0x40A00000, 0x3F000000, 0x3FC00000, 0x0, 0x20000000, 0x0,
-    0xBF000000, 0x3FC00000, 0x40A00000, 0xBF000000, 0x3FC00000, 0x0, 0xE0000000, 0x0,  /* fzgx-allow: A1 retail data: the s16 angle pair -0x2000, 0 */
-    0x40800000, 0x41200000, 0xC1500000, 0x0, 0x3E4CCCCD, 0x41500000, 0x15550000, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0xC0800000, 0x41200000, 0xC1500000, 0x0, 0x3E4CCCCD, 0x41500000, 0xEAAB0000, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0x40800000, 0x3F000000, 0x40A00000, 0x0, 0x3F666666, 0x0, 0xE380000, 0x0,
-    0xC0800000, 0x3F000000, 0x40A00000, 0x80000000, 0x3F666666, 0x0, 0xF1C80000, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0x41000000, 0x40400000, 0xC0A00000, 0x0, 0x40000000, 0x0, 0x0, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0xC1000000, 0x40400000, 0xC0A00000, 0x0, 0x40000000, 0x0, 0x0, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0xC0200000, 0x40000000, 0x41000000, 0xBF800000, 0x3FE66666, 0xBF800000, 0x0, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0x40200000, 0x40000000, 0x41000000, 0x3F800000, 0x3FE66666, 0xBF800000, 0x0, 0x0,
-    0xBFC00000, 0x40000000, 0xC0733333, 0x3E4CCCCD, 0x3FCCCCCD, 0x0, 0x0, 0x0,  /* fzgx-allow: A1 retail data bytes */
-    0x3FC00000, 0x40000000, 0xC0733333, 0xBE4CCCCD, 0x3FCCCCCD, 0x0, 0x0, 0x0  /* fzgx-allow: A1 retail data bytes */
+static GameCameraPose lbl_1_data_37C4[12] = {
+    {{0.5f, 1.5f, 5.0f}, {0.5f, 1.5f, 0.0f}, 8192, 0},
+    {{-0.5f, 1.5f, 5.0f}, {-0.5f, 1.5f, 0.0f}, -8192, 0},
+    {{4.0f, 10.0f, -13.0f}, {0.0f, 0.2f, 13.0f}, 5461, 0},
+    {{-4.0f, 10.0f, -13.0f}, {0.0f, 0.2f, 13.0f}, -5461, 0},
+    {{4.0f, 0.5f, 5.0f}, {0.0f, 0.9f, 0.0f}, 3640, 0},
+    {{-4.0f, 0.5f, 5.0f}, {-0.0f, 0.9f, 0.0f}, -3640, 0},
+    {{8.0f, 3.0f, -5.0f}, {0.0f, 2.0f, 0.0f}, 0, 0},
+    {{-8.0f, 3.0f, -5.0f}, {0.0f, 2.0f, 0.0f}, 0, 0},
+    {{-2.5f, 2.0f, 8.0f}, {-1.0f, 1.8f, -1.0f}, 0, 0},
+    {{2.5f, 2.0f, 8.0f}, {1.0f, 1.8f, -1.0f}, 0, 0},
+    {{-1.5f, 2.0f, -3.8f}, {0.2f, 1.6f, 0.0f}, 0, 0},
+    {{1.5f, 2.0f, -3.8f}, {-0.2f, 1.6f, 0.0f}, 0, 0},
 };
 
 /* case 3's camera object */
@@ -879,13 +879,13 @@ break;
 }
 case 1: {
 u8 *entry;
+GameCameraPose *pose;
 camera_handle_view_input((ABACObject *)arg0);
-entry = ((u8 *)lbl_1_data_37C4);
-entry += arg0->unk_A4 * 0x20;
+pose = &lbl_1_data_37C4[arg0->unk_A4];
 lbl_8006DC6C(&loc_134);
 mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
-lbl_8006E1B0(entry, &arg0->unk_10);
-lbl_8006E1B0(entry + 0xC, &arg0->unk_28);
+lbl_8006E1B0(&pose->position, &arg0->unk_10);
+lbl_8006E1B0(&pose->target, &arg0->unk_28);
 arg0->unk_8 = ((f32)((arg0->unk_8) + ((55.0) - (arg0->unk_8)) * (0.3)));
 break;
 case 2:
