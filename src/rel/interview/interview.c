@@ -179,7 +179,7 @@ extern f32 get_aspect_ratio(void);
 extern void frustum_set_camera(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void set_perspective(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
-extern void fn_80007AB4(void *);
+extern void fn_80007AB4(GXColor color);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void save_perspective(void);
 extern void fn_1_55FC4(f32);
@@ -205,9 +205,9 @@ extern void fn_1_12A734(s32 idx);
 extern void fn_1_FE004(void);
 extern void fn_1_FDEC8(void **arg0, void *scene);
 extern void fn_1_FDC00(void **arg0, void *arg1, f32 arg2);
-extern void fn_1_14E5E4(void *, f32, s16);
+extern void fn_1_14E5E4(CarPart *parts, s16 lod, f32 alpha);
 extern void fn_1_87610(void *, void *);
-extern void fn_1_875B4(void *, f32, void *, s8);
+extern void fn_1_875B4(void *self, void *arg1, s8 arg2, f32 value);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14DBCC(void *);
 extern void fn_1_7F934(void *);
@@ -220,7 +220,7 @@ extern void light_load_spec(f32 *value);
 extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(u8 *value, u32 *data);
+extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(u8 *value, int index);
 extern void light_set_mask(int value);
@@ -93044,7 +93044,7 @@ extern u8 fn_1_B7C00(void);
 extern void fn_1_4A00(s32, u8, void *);
 extern void sound_stream_fade(s32, s32);
 extern void ADXT_Stop(void *);
-extern void fn_1_3FDA8(void *, void *);
+extern void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1);
 
 void fn_17_9F8(void) {
     u8 flag;
@@ -93104,7 +93104,7 @@ void fn_17_9F8(void) {
     }
 
     if (lbl_17_bss_30 == 0) {
-        fn_1_3FDA8((void *)lbl_17_bss_14, (void *)lbl_17_bss_18);
+        fn_1_3FDA8(lbl_17_bss_14, lbl_17_bss_18);
     }
     lbl_17_bss_30 = 1;
     if (interview_ticket_shown()) {
@@ -93130,7 +93130,7 @@ void fn_17_9F8(void) {
 
 
 
-extern void fn_1_3FDA8(void *, void *);
+extern void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1);
 extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_FA088(void);
@@ -93162,7 +93162,7 @@ void fn_17_C9C(void) {
 #endif
     } else if (lbl_1_bss_964 == 8) {
         lbl_17_bss_58 |= 0x00200000;
-        fn_1_3FDA8((void *)lbl_17_bss_14, (void *)lbl_17_bss_18);
+        fn_1_3FDA8(lbl_17_bss_14, lbl_17_bss_18);
         fn_1_4A00(1, 0x1e, (void *)lbl_17_bss_18);
     } else {
         lbl_17_bss_58 |= 1;
@@ -94023,27 +94023,27 @@ void InterviewDisp(void) {
     switch (lbl_17_bss_138) {
     case 0: {
         GXColor local0 = {0x00, 0x00, 0x00, 0xFF};
-        fn_80007AB4(&local0);
+        fn_80007AB4(local0);
         break;
     }
     case 1: {
         GXColor local1 = {0x40, 0x40, 0x40, 0xFF};
-        fn_80007AB4(&local1);
+        fn_80007AB4(local1);
         break;
     }
     case 2: {
         GXColor local2 = {0x40, 0x40, 0x88, 0xFF};
-        fn_80007AB4(&local2);
+        fn_80007AB4(local2);
         break;
     }
     case 3: {
         GXColor local3 = {0xAA, 0xAA, 0xAA, 0xFF};
-        fn_80007AB4(&local3);
+        fn_80007AB4(local3);
         break;
     }
     default: {
         GXColor local4 = {0xFF, 0x00, 0x00, 0xFF};
-        fn_80007AB4(&local4);
+        fn_80007AB4(local4);
         break;
     }
     }
@@ -94822,16 +94822,14 @@ void fn_17_4E54(void) {
         index = lbl_17_bss_308->unk_3BA;
         if ((lbl_17_bss_308->unk_390 & 0x04000000) != 0) {
             if (lbl_17_bss_308->unk_3A0 == 0) return;
-            fn_1_14E5E4(lbl_17_bss_308->unk_3A0, 1.0f, index);
+            fn_1_14E5E4(lbl_17_bss_308->unk_3A0, index, 1.0f);
         } else {
             if (lbl_17_bss_308->unk_328 >= 0x29)
                 OSPanic("interview.c", IV_LINE(0xc20, 0xbe9), "type is invalid\n");
             fn_1_556B8(((fn_17_4E54_InterviewEntry *)((u8 *)lbl_17_bss_308 + 0x334) + index)->value_0->value_0);
             lbl_8006DAEC();
             fn_1_87610(lbl_17_bss_308, lbl_17_bss_308);
-            fn_1_875B4(lbl_17_bss_308, 1.0f,
-                       lbl_17_bss_308,
-                       lbl_17_bss_308->unk_3BA);
+            fn_1_875B4(lbl_17_bss_308, lbl_17_bss_308, lbl_17_bss_308->unk_3BA, 1.0f);
             lbl_8006DC20();
         }
         lbl_8006DBAC(matrix);
@@ -95810,7 +95808,7 @@ void fn_17_71DC(void) {
     GXInitLightPos(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
     GXInitLightDir(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
     GXInitLightSpot(lbl_17_bss_314, 0, 0.0f);
-    { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(lbl_17_bss_314, (u32 *)&data); }
+    { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(lbl_17_bss_314, data); }
     GXInitLightDistAttn(lbl_17_bss_314, 0, 0.0f, 0.0f);
     light_load_obj(lbl_17_bss_314, 1);
     light_set_mask(1);
@@ -96032,7 +96030,7 @@ void fn_17_7728(IvChild *child) {
 /* every .bss object above once, in order. Then retail .rodata 0x0-0x87, reusing the literals 1.0f (0x18),
  * 0.0f (0x20), 0.5f (0x3C), the int-to-float constants (0x60, 0x68) and 1.0 (0x80) in place */
 
-extern void lbl_8006D5A4(f32, Vec3 *, Vec3 *, Vec3 *);
+extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void *camera_get_state_object(void);
 
 
@@ -96054,8 +96052,8 @@ void fn_17_7A74(IvChild *state) {
     switch (entry->unk_50) {
     case 0:
         t = 1.0 - (f32)state->unk_22 / state->unk_24;
-        lbl_8006D5A4(t, &from.eye, &to.eye, &state->unk_28);
-        lbl_8006D5A4(t, &from.target, &to.target, &state->unk_34);
+        lbl_8006D5A4(&from.eye, &to.eye, &state->unk_28, t);
+        lbl_8006D5A4(&from.target, &to.target, &state->unk_34, t);
         state->unk_0 = from.unk_1C + (t * (to.unk_1C - from.unk_1C));
         state->unk_20 = from.unk_20 + (s16)(t * (to.unk_20 - from.unk_20));
         break;
@@ -96071,14 +96069,14 @@ void fn_17_7A74(IvChild *state) {
         state->unk_54 += state->unk_58;
         state->unk_54 = ((state->unk_54 < (0.0f)) ? (0.0f) : ((state->unk_54 > (1.0f)) ? (1.0f) : state->unk_54));
         t = state->unk_54;
-        lbl_8006D5A4(t, &from.eye, &to.eye, &state->unk_28);
-        lbl_8006D5A4(t, &from.target, &to.target, &state->unk_34);
+        lbl_8006D5A4(&from.eye, &to.eye, &state->unk_28, t);
+        lbl_8006D5A4(&from.target, &to.target, &state->unk_34, t);
         state->unk_0 = from.unk_1C + (t * (to.unk_1C - from.unk_1C));
         state->unk_20 = from.unk_20 + (s16)(t * (to.unk_20 - from.unk_20));
         break;
     case 2:
-        lbl_8006D5A4(entry->unk_4, &state->unk_28, &to.eye, &state->unk_28);
-        lbl_8006D5A4(entry->unk_4, &state->unk_34, &to.target, &state->unk_34);
+        lbl_8006D5A4(&state->unk_28, &to.eye, &state->unk_28, entry->unk_4);
+        lbl_8006D5A4(&state->unk_34, &to.target, &state->unk_34, entry->unk_4);
         state->unk_0 = state->unk_0 + (entry->unk_4 * (to.unk_1C - state->unk_0));
         state->unk_20 = state->unk_20 + (s32)(entry->unk_4 * (to.unk_20 - state->unk_20));
         break;

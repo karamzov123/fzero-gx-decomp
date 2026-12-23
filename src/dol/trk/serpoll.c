@@ -30,7 +30,7 @@ extern s32 TRKGetFreeBuffer(u32 *out_a, u32 *out_b);
 extern s32 TRKSetBufferPosition(void *value, u32 arg1);
 extern s32 TRKReadUARTN(void *dst, u32 size);
 extern s32 TRKAppendBuffer_ui8(void *buffer, const void *data, u32 length);
-extern void TRKReleaseBuffer(void *value);
+extern uintptr_t TRKReleaseBuffer(u32 arg0);
 extern u32 GetTRKConnected(void);
 extern void SetTRKConnected(u32);
 extern s32 TRKDoConnect(void);
@@ -115,13 +115,13 @@ s32 TRKTestForPacket(void) {
                 TRKAppendBuffer_ui8((void *)local_8, local_50, local_10[0]);
             } else {
                 MWTRACE(8, "TestForPacket : Invalid size of packet hdr.size\n");
-                TRKReleaseBuffer((void *)result);
+                TRKReleaseBuffer(result);
                 result = -1;
             }
         }
     } else {
         MWTRACE(8, "TestForPacket : Invalid size of packet\n");
-        TRKReleaseBuffer((void *)result);
+        TRKReleaseBuffer(result);
         result = -1;
     }
     MWTRACE(1, "TestForPacket returning %ld\n", result);

@@ -40,6 +40,7 @@
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
 #include "sofdec/sj.h"
+#include "rel/main_rel/task_manager.h"
 
 /* fn_1_7EB8C */
 typedef struct {
@@ -421,7 +422,7 @@ typedef struct {
 } CarList;
 
 extern void C_MTXPerspective(f32 *out, f32 a1, f32 a2, f32 a3, f32 a4);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 arg2, u32 arg3, u32 arg4);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 camera_get_values(f32 *, f32 *);
 extern void get_line_clear(void);
@@ -480,7 +481,6 @@ extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern s32 fn_1_3FC18(void);
 extern void motasglist_for_each_type(void *, s32, void (*arg2)(void), void *arg3);
 extern void fn_1_426C(s32 value);
-extern void *fn_1_435C(void *);
 extern void fn_1_43E8(u32);
 extern void fn_1_43F4(void);
 extern s32 fn_1_46C70();
@@ -545,7 +545,7 @@ extern u32 fn_80007CDC(f32 *arg0);
 extern u32 fn_80007D58(f32 *arg0);
 extern void fn_80008204(void *);
 extern void fn_800084E8(void *texture, void *rect);
-extern void GXCopyTex(void *, u8);
+extern void GXCopyTex(void* dest, u8 clear);
 extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -621,11 +621,11 @@ void fn_1_81834(u8 value, s8 index_a, s8 index_b);
 s32 fn_1_81860(fn_1_81860_Obj *a, fn_1_81860_Obj *b);
 s32 fn_1_818AC(Car *a, Car *b);
 void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode);
-void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4);
+void fn_1_82724(TaskManager *arg0, TaskManager *arg1, CarInitInput *input, u32 count, u32 arg4);
 void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8 flag);
 void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2);
-CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count);
-void fn_1_835E0(void *car_context, void *initial_state, void *callback_context);
+CarBody *fn_1_83070(TaskManager *arg0, uintptr_t unused, F83070Setup *items, u32 count);
+void fn_1_835E0(void *car_context, TaskManager *initial_state, void *callback_context);
 void fn_1_8365C(s32 enabled);
 void fn_1_83694(CarBody *car);
 void fn_1_83858(CarBody *arg0);
@@ -693,7 +693,7 @@ f32 fn_1_86A2C(CarBody *car);
 f32 fn_1_86A2C_old(void * arg0);
 void fn_1_86E08(CarBody *car);
 void fn_1_87074(void);
-void fn_1_870BC(Car *car, s8 a, intptr_t b, s16 c, u8 d, f32 x);
+void fn_1_870BC(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 void fn_1_87238(Car *car, s8 index, f32 f1);
 void fn_1_87448(Car *self, Fn1_87448_Arg1 *arg1, s8 arg2, int flag, f32 f);
 void fn_1_875B4(Car *self, Fn1_87448_Arg1 *arg1, s8 arg2, f32 value);
@@ -2736,7 +2736,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
 // lbl_1_data_1F1D8: .data size 0x8, 15 refs from car.c
 
 
-void fn_1_82724(void *arg0, void *arg1, CarInitInput *input, u32 count, u32 arg4)
+void fn_1_82724(TaskManager *arg0, TaskManager *arg1, CarInitInput *input, u32 count, u32 arg4)
 {
 
     u8 *data = (u8 *)&lbl_1_data_1F1D8;
@@ -2929,7 +2929,7 @@ void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8
     }
     ok = fn_1_FD844(record, work);
     if (ok) {
-        fn_1_435C((void *)manager);
+        fn_1_435C(manager);
         fn_1_FE004();
         fn_1_3F8C(lbl_1_data_206D8, fn_1_FCFA4, work, 0x12);
     }
@@ -2976,7 +2976,7 @@ static inline char *machine_name(MachineRecord *record, char *name)
     return fn_1_14FEAC(record->parts[0].id, record->parts[1].id, record->parts[2].id, name, 0);
 }
 
-CarBody *fn_1_83070(void *arg0, uintptr_t unused, F83070Setup *items, u32 count)
+CarBody *fn_1_83070(TaskManager *arg0, uintptr_t unused, F83070Setup *items, u32 count)
 {
     s8 selection[4];
     char name[32];
@@ -3080,8 +3080,8 @@ static u32 lbl_1_bss_6D97C = 0;
 
 // Registers the car callbacks and publishes the supplied car context.
 
-void fn_1_835E0(void *car_context, void *initial_state, void *callback_context) {
-    fn_1_435C((void *)initial_state);
+void fn_1_835E0(void *car_context, TaskManager *initial_state, void *callback_context) {
+    fn_1_435C(initial_state);
     lbl_1_bss_6D970 = (uintptr_t)callback_context;
     fn_1_43E8(1);
     fn_1_3F8C(lbl_1_data_20714, fn_1_850C4, car_context, 9);
@@ -3772,7 +3772,7 @@ void fn_1_84860(Car *car) {
                 if (prog_is_disabled(body->index)) {
                     idx = fn_1_8421C(car, 2);
                 }
-                fn_1_870BC((void *)car, idx, (intptr_t)car, 1, car->cv, scale);
+                fn_1_870BC(car, idx, car, 1, car->cv, scale);
             }
             {
                 GXColor c2 = {0, 0, 0, 0};
@@ -4777,7 +4777,7 @@ void fn_1_87074(void) {
 /* fzgx:end fn_1_87074 */
 
 /* fzgx:begin fn_1_870BC */
-void fn_1_870BC(Car *car, s8 a, intptr_t b, s16 c, u8 d, f32 x)
+void fn_1_870BC(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x)
 {
     s32 i;
     s8 signed_a = a;
@@ -4805,7 +4805,7 @@ void fn_1_870BC(Car *car, s8 a, intptr_t b, s16 c, u8 d, f32 x)
     if (c != 0) {
         lbl_1_data_1F5A0[car->kind](car);
     } else {
-        fn_1_87610(car, (Car *)b);
+        fn_1_87610(car, b);
     }
     fn_1_875B4(car, (Fn1_87448_Arg1 *)b, a, x);
     lbl_8006DBE4();

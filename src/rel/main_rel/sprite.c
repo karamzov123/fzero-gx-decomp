@@ -155,7 +155,7 @@ typedef struct {
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
-extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
+extern void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern int fn_1_159588(int arg);
 extern s32 fn_1_3F164(void);

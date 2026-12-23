@@ -87,7 +87,7 @@ AvDrawCallback lbl_801A6D90;
 
 #include "mathutil_data.h"
 
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLod);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXSetCurrentMtx(u32 id);
 extern void GXResetWriteGatherPipe(void);
 extern void __GXSetDirtyState(void);

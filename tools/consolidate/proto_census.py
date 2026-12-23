@@ -7,15 +7,28 @@ INT={'int','s32','u32','long','unsigned','BOOL','uint','s16','u16','s8','u8','ch
 def cls(t,ret=False):
     t=re.sub(r'/\*.*?\*/','',t).strip()
     if t in('','void'): return 'v'
+    t=re.sub(r'\bMSL_INLINE\s+','',t)
+    if t.split()[0] in SCALAR and '*' not in t and '[' not in t: t=SCALAR[t.split()[0]]
     if '*' in t or '[' in t or '(' in t or re.search(r'\w+(Func|Callback|Handler|Fn)\b',t): return 'P'
     w=[x for x in t.split() if x not in('const','volatile','struct','register')]
     b=w[0]
+    b=SCALAR.get(b,b)
     if b=='uintptr_t': return 'U'
     if b in('f32','float'): return 'f'
     if b in('f64','double'): return 'd'
     if b in('s64','u64','OSTime'): return 'L'
     if b in INT: return 'i'
     return 'S:'+b
+# enum and scalar typedefs, and the names the files give a 4-byte colour or a va_list
+SCALAR={}
+for _f in files:
+    _t=open(_f,errors='replace').read()
+    for _m in re.finditer(r'typedef\s+enum\b[^{;]*\{[^}]*\}\s*(\w+)\s*;',_t): SCALAR[_m[1]]='int'
+    for _m in re.finditer(r'^typedef\s+(?:unsigned |signed )?(\w+)\s+(\w+);',_t,re.M):
+        if _m[1] in INT|{'f32','f64','float','double'}: SCALAR.setdefault(_m[2],_m[1])
+SCALAR.update({x:'Colour' for x in ('GXColor','GXStateColor','FontColor','_GXColor','CamColor','ShadowColor','Color8','Color','CasColor')})
+for _k in ('uintptr_t','intptr_t','size_t','u32','s32','f32','f64'): SCALAR.pop(_k,None)
+SCALAR.update({'intptr_t':'uintptr_t','__va_list':'va_list','GXTexFmt':'int','GXTexWrapMode':'int'})
 def split(a):
     d=0;o='';r=[]
     for c in a:
@@ -45,6 +58,8 @@ for s,l in D.items():
         elif any(('P' in p) and p[0]!=p[1] for p in zip(a,da)): k='arg-ptr'
         elif any(p[0]!=p[1] and not set(p)<={'i','U'} for p in zip(a,da)) : k='arg-class'
         elif r!=dr and 'v' not in (r,) and not {r,dr}<={'i','U'}: k='ret-class'
+        # pointer against uintptr_t keeps its value on every host: untidy, not unsafe
+        if k in ('ret-ptr','arg-ptr') and all(p[0]==p[1] or set(p)<={'P','U'} or set(p)<={'i','U'} for p in list(zip(a,da))+[(r,dr)] if 'v' not in p): k='loose-'+k
         if k: tot[k]+=1; per[s]+=1; out.append((k,s,x[0],x[1],x[2]+'('+' '.join(x[3].split())+')',d[2]+'('+' '.join(d[3].split())+')'))
 print(tot,len(per)); print(per.most_common(25))
 if len(sys.argv)>1:

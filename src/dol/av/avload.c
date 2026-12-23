@@ -45,7 +45,7 @@ AvFreeFn lbl_801A6D08;
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
 extern void fn_80071C04(void *, uintptr_t);
-extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 
 void fn_8007174C(const char *format, const char *name);
@@ -236,7 +236,7 @@ struct fn_80071268_Arg0 {
     struct fn_80071268_Entry *entries;
 };
 
-void *fn_80071268(struct fn_80071268_Arg0 *arg0, u32 arg1) {
+void *fn_80071268(struct fn_80071268_Arg0 *arg0, const char *name) {
     u32 offset;
     s32 i;
     struct fn_80071268_Entry *entry;
@@ -245,7 +245,7 @@ void *fn_80071268(struct fn_80071268_Arg0 *arg0, u32 arg1) {
     offset = 0;
     while (i < arg0->count) {
         entry = (struct fn_80071268_Entry *)((u8 *)arg0->entries + offset);
-        if (strstr((const char *)entry->unk_4, (const char *)arg1) != 0) {
+        if (strstr((const char *)entry->unk_4, name) != 0) {
             return entry->unk_0;
         }
         offset += 8;

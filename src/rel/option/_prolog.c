@@ -228,7 +228,7 @@ typedef struct OptionLabel {
 extern void ADXT_Stop(void *);
 extern s32 option_step_selection(u32 out0, u32 a, u32 b, s32 index, u32 select);
 extern void mode_set_draw_flag(u32);
-extern void fn_1_133DBC(s32 mode);
+extern void fn_1_133DBC(void *context);
 extern void fn_1_134AD4(void);
 extern void fn_1_1380F0(const char *);
 extern void fn_1_13ABA8(u32);
@@ -256,8 +256,8 @@ extern void fn_1_49514(GXColor);
 extern void fn_1_49528(GXColor);
 extern u32 fn_1_4A00(u32, u32, uintptr_t);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D274(GXColor *, f32);
-extern void fn_1_4D2AC(void *, f32, f32);
+extern void fn_1_4D274(GXColor color, f32 value);
+extern void fn_1_4D2AC(GXColor arg0, f32 arg1, f32 arg2);
 extern void fn_1_4D494(void);
 extern void fn_1_4D4C8(GXColor, f32, f32);
 extern void fn_1_4DC20(void);
@@ -4737,7 +4737,7 @@ void fn_4_8B3C(void) {
             fn_1_4A0D8(lbl_4_data_E30[lbl_801A66B4]);
             {
                 GXColor shadow = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_4D274(&shadow, 40.0f);
+                fn_1_4D274(shadow, 40.0f);
             }
             if (lbl_4_bss_285 == 0) {
 #if VERSION == VERSION_PAL
@@ -4880,7 +4880,7 @@ void fn_4_8E38(void) {
             option_draw_yes_no(&lbl_4_bss_291);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_4D2AC(&white, 0.020000003f, 40.0f);
+                fn_1_4D2AC(white, 0.020000003f, 40.0f);
             }
         }
         break;
@@ -4950,7 +4950,7 @@ void fn_4_8E38(void) {
             option_draw_yes_no(&lbl_4_bss_291);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_4D2AC(&white, 0.020000003f, 40.0f);
+                fn_1_4D2AC(white, 0.020000003f, 40.0f);
             }
             break;
         }
@@ -5035,7 +5035,7 @@ void fn_4_9C14(void) {
         option_draw_card_heading(lbl_4_data_11F4[lbl_801A66B4], 220.0f);
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-            fn_1_4D2AC(&white, 0.020000003f, 40.0f);
+            fn_1_4D2AC(white, 0.020000003f, 40.0f);
         }
         lbl_4_bss_5622--;
         return;
@@ -5068,7 +5068,7 @@ void fn_4_9C14(void) {
                 option_draw_yes_no(&lbl_4_bss_291);
                 {
                     GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                    fn_1_4D2AC(&white, 0.020000003f, 40.0f);
+                    fn_1_4D2AC(white, 0.020000003f, 40.0f);
                 }
                 return;
             }
@@ -5077,7 +5077,7 @@ void fn_4_9C14(void) {
             option_draw_card_heading(lbl_4_data_F4C[lbl_801A66B4], 220.0f);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_4D2AC(&white, 0.020000003f, 40.0f);
+                fn_1_4D2AC(white, 0.020000003f, 40.0f);
             }
             lbl_4_bss_561C--;
             return;
@@ -5115,7 +5115,7 @@ void fn_4_9C14(void) {
             option_draw_yes_no(&lbl_4_bss_291);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
-                fn_1_4D2AC(&white, 0.020000003f, 40.0f);
+                fn_1_4D2AC(white, 0.020000003f, 40.0f);
             }
         }
         lbl_4_bss_5618 = 0;

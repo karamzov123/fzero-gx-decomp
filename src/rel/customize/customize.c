@@ -16,6 +16,7 @@
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
 #include "version.h"
+#include "rel/main_rel/task_manager.h"
 
 /* The message tables hold English, German, French, Spanish, Italian and Japanese; the other releases leave the four European columns empty. */
 #if VERSION == VERSION_PAL
@@ -45,7 +46,6 @@
 void fn_3_1308C(u32 *, void *, void *); /* rel/customize/emblem.c */
 void fn_3_11F60(void *, void *); /* rel/customize/emb_paste_editor.c */
 void sound_scene_begin(void); /* rel/main_rel/sound.c */
-void fn_1_3CF0(void *, u32); /* rel/main_rel/_prolog_b.c */
 void fn_1_5124(void *, void *); /* rel/main_rel/camera.c */
 void fn_80074CF4(f32, f32, f32); /* dol/av/avmaterial.c */
 u16 fn_1_A5DB0(void); /* rel/main_rel/prog.c */
@@ -79,7 +79,6 @@ s16 fn_1_14F090(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 fn_1_14F01C(s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 fn_1_8D690(s16); /* rel/main_rel/car.c */
 void fn_80008BEC(void *, int, u32); /* dol/render/render_util.c */
-void * fn_1_435C(void *); /* rel/main_rel/_prolog_b.c */
 void fn_1_47F74(s32); /* rel/main_rel/bitmap.c */
 void fn_1_F8D5C(s16, void *); /* rel/main_rel/spline_d.c */
 int sprintf(char *, const char *, ...); /* dol/printf.c */
@@ -287,8 +286,8 @@ extern MachineRecord lbl_3_bss_140[4];
 extern u32 *lbl_3_bss_20840;
 extern s16 lbl_3_bss_20844;
 extern u32 lbl_3_bss_20848;
-extern void *lbl_3_bss_2084C;
-extern void *lbl_3_bss_20850;
+extern TaskManager *lbl_3_bss_2084C;
+extern TaskManager *lbl_3_bss_20850;
 /* a 0x440-byte entry record */
 typedef struct {
     u8 pad_0[0x324];
@@ -818,8 +817,8 @@ s32 lbl_3_bss_120;
 MachineRecord lbl_3_bss_140[4] __attribute__((aligned(32)));
 s16 lbl_3_bss_20844;
 u32 lbl_3_bss_20848;
-void *lbl_3_bss_2084C;
-void *lbl_3_bss_20850;
+TaskManager *lbl_3_bss_2084C;
+TaskManager *lbl_3_bss_20850;
 CustomizeEntry *lbl_3_bss_20854;
 CustomizeEntry lbl_3_bss_20860[4] __attribute__((aligned(32)));
 u8 lbl_3_bss_21960[4][0xA20];

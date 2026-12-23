@@ -277,6 +277,6 @@ void bg_lig_map_index(u8 arg0, u8 *arg1, s8 *arg2) {
 }
 
 // bg_lig_const_one_b: returns a constant.
-int bg_lig_const_one_b(void) {
+int bg_lig_const_one_b(u8 index) {
     return 1;
 }

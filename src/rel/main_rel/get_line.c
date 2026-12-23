@@ -52,7 +52,7 @@ extern f32 lbl_1_bss_7AC9C;
 extern f32 fn_1_20258(LineEntry *, f32 *);
 extern u8 *enemy_ctrl_get_line_data(void);
 extern u8 *fn_1_14F04(void);
-extern u32 fn_1_17920(u32, void *, f32);
+extern void fn_1_17920(s32 index, f32 t, void *arg1);
 extern u32 fn_1_214C4(void *, u32, f32);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
@@ -155,7 +155,7 @@ u32 get_line_sample_point(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  f32 (*m)[4]=(void*)LC_BASE;
  u32 t0;
  t0=fn_1_214C4(&loc_8,0,arg1*lbl_1_bss_7AC88);
- fn_1_17920(t0,0,loc_8);
+ fn_1_17920(t0, loc_8, 0);
  v1=group->count;
  if(v1==1) v2=0;
  else v2=lbl_1_bss_86EC7%(v1-1)+1;

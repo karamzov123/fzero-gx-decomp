@@ -1836,8 +1836,8 @@ extern void fn_1_451E4(void);
 extern void reset_exec(void);
 extern u32 fn_1_46C70(char *);
 extern uintptr_t fn_1_45B68(void *);
-extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
-extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 
 /* local views of the two models this function reads from the common model list (lbl_1_bss_38460[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */

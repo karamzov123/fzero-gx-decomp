@@ -30,7 +30,7 @@ extern struct CourseFile *lbl_1_bss_3BE0;
 extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);
 extern void fn_1_56374(u8, u8, u8);
-extern void fn_80071ED4(s32, f32, f32);
+extern void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
 extern void fn_80072014(void *);
 void FogApply(void);
 
@@ -91,7 +91,7 @@ void FogApply(void) {
     color.g = lbl_1_bss_6D7F4.g;
     color.b = lbl_1_bss_6D7F4.b;
     if (lbl_1_bss_6D7F4.enabled != 0) {
-        fn_80071ED4(lbl_1_bss_6D7F4.type, lbl_1_bss_6D7F4.start, lbl_1_bss_6D7F4.end);
+        fn_80071ED4(lbl_1_bss_6D7F4.start, lbl_1_bss_6D7F4.end, lbl_1_bss_6D7F4.type);
         copy = color;
         fn_80072014(&copy);
         fn_800720B0(1);

@@ -59,10 +59,10 @@ typedef struct {
 extern void fn_1_46DC4(char *path);
 extern AvModelArchive *lbl_1_bss_384B4;
 extern struct AvTextureList *lbl_1_bss_384B8;
-extern void fn_1_17920(s32 index, s32 arg1, f32 t);
+extern void fn_1_17920(s32 index, f32 t, void *arg1);
 extern void fn_1_D76F0(const f32 *pos, s32 index);
 extern void fn_1_D7758(void *pos, f32 scale);
-extern void fn_80007AB4(GXColor *color);
+extern void fn_80007AB4(GXColor color);
 extern void fn_1_9D0EC(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
 extern u32 game_b_strtable_find(void *table, char *name);
 extern void fn_1_9DB04(void);
@@ -191,7 +191,7 @@ extern u32 fn_1_56018(s32 enable);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
-extern void fn_1_553C4(void *value, void *arg);
+extern void fn_1_553C4(void *obj, s32 index);
 extern void fn_1_55210(void *value);
 extern void fn_1_9D3E8(void *arg0, void *arg1, void *arg2);
 extern void fn_1_55678(void *value);
@@ -1384,7 +1384,7 @@ void fn_1_9AD54(void) {
 void fn_1_9AD88(void) {
     GXColor color = {0, 0, 0, 255};
 
-    fn_80007AB4(&color);
+    fn_80007AB4(color);
     fn_1_9CC6C(lbl_1_bss_3BE0->objects, lbl_1_bss_3BE0->object_count);
 }
 
@@ -1987,7 +1987,7 @@ void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             fn_1_55FC4(v20);
             fn_1_55FF0(loc_2C);
             if (STATE.unk_64 != 0)
-                fn_1_553C4(v31, (void *)STATE.unk_58);
+                fn_1_553C4(v31, STATE.unk_58);
             else {
                 lbl_801A66CC->depthOffset = 0.0f;
                 fn_1_55210(v31);
@@ -2724,7 +2724,7 @@ void fn_1_9D9E4(void) {
         } else {
             count = 0;
         }
-        fn_1_17920(count, 0, 1.0f);
+        fn_1_17920(count, 1.0f, 0);
         value = result->value;
     }
 

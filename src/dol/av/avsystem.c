@@ -54,7 +54,7 @@ extern u32 GXSetDispCopyYScale(f32);
 extern void GXInitFifoBase(void *, uintptr_t, u32);
 extern void GXInitFifoPtrs(void *, uintptr_t, uintptr_t);
 extern void GXSetDispCopyGamma(u32 gamma);
-extern void GXCopyDisp(void *, u8);
+extern void GXCopyDisp(void* dest, u8 clear);
 extern void LCEnable(void);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
@@ -66,7 +66,7 @@ typedef struct GXColor {
     u8 r, g, b, a;
 } GXColor;
 
-extern void fn_800744F8(GXColor, u32);
+extern void fn_800744F8(GXColor color, u32 z);
 extern void GXSetPixelFmt(u32 pix_fmt, u32 z_fmt);
 extern void GXSetDither(u8);
 void fn_80070A58(void);

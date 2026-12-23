@@ -44,7 +44,7 @@ extern GamePad lbl_1_bss_9F8[4];
 extern s32 OSGetResetCode(void);
 extern u32 OSGetProgressiveMode(void);
 extern void OSSetProgressiveMode(s32 mode);
-extern void GXCopyDisp(void *buf, u8 flag);
+extern void GXCopyDisp(void* dest, u8 clear);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);

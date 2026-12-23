@@ -69,7 +69,7 @@ static const u8 lbl_80092A38[128] = PAN_CURVE;
 extern void fn_80060BDC(u32);
 extern void fn_80063F38(u16 event, u8 channel);
 extern void fn_8006953C(u32 cmd);
-extern void fn_8006413C(void *);
+extern void fn_8006413C(u16 event);
 s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, s16 *out_level);
 void fn_8005DB68(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *arg4);
 s32 fn_8005D5A4(SndNote *arg0);
@@ -1706,7 +1706,7 @@ void fn_8005CBF4(u32 event) {
         }
     }
     if (event == 0xA0000100) {
-        fn_8006413C((void *)1);
+        fn_8006413C(1);
     } else if (event == 0xA0001100) {
         fn_80063F38(17, channel);
     }

@@ -257,7 +257,7 @@ extern void fn_8006E2B0(void *,void *);
 extern void fn_8006EE70(void *,void *);
 extern void fn_8006EFB4(void *,void *,f32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void fn_80008DB4(void *,void *,void *,f32);
+extern void fn_80008DB4(void *first, f32 amount, void *second, void *out);
 extern void lbl_8006D5A4(void *,void *,void *,f32);
 extern s32 fn_80007D58(f32 *arg0);
 extern s32 fn_80007CDC(f32 *arg0);
@@ -776,7 +776,7 @@ camera_get_target_orientation((camera_get_target_orientation_CameraObject *)t3);
 k = 0.2f;
 }
 if (fn_1_8683C(arg0->unk_2) == 0)
-fn_80008DB4(&arg0->unk_34, &loc_E0, &arg0->unk_34, k);
+fn_80008DB4(&arg0->unk_34, k, &loc_E0, &arg0->unk_34);
 lbl_8006DC6C(&arg0->unk_34);
 mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&arg0->unk_8C, &arg0->unk_10);
@@ -1439,7 +1439,7 @@ void camera_blend_transition_preset(fn_1_AFC8_Camera *cam) {
         }
         fn_1_862D4(cam->unk_2, &pos);
         fn_1_863E4(cam->unk_2, mtx);
-        fn_80008DB4(cam->unk_34, mtx, cam->unk_34, 0.1f);
+        fn_80008DB4(cam->unk_34, 0.1f, mtx, cam->unk_34);
         lbl_8006DC6C(cam->unk_34);
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         lbl_8006E1B0(&cam->unk_8C, &cam->unk_10);

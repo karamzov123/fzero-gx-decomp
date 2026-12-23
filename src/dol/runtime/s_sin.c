@@ -39,7 +39,7 @@ static const double one = 1.0;
 double modf(double x, double *iptr);
 
 /* --- dol/sin.c --- */
-extern f64 __kernel_sin(s32, f64, f64);
+extern f64 __kernel_sin(f64 x, f64 y, u32 mode);
 extern s32 __ieee754_rem_pio2(f64 x, f64 *y);
 extern f64 __kernel_cos(f64, f64);
 
@@ -56,7 +56,7 @@ f64 sin(f64 angle) {
 
     bits.value = angle;
     if ((bits.words.hi & 0x7fffffff) <= 0x3fe921fb) {
-        return __kernel_sin(0, angle, 0.0);
+        return __kernel_sin(angle, 0.0, 0);
     }
     if ((bits.words.hi & 0x7fffffff) >= 0x7ff00000) {
         return angle - angle;
@@ -65,11 +65,11 @@ f64 sin(f64 angle) {
     quadrant = __ieee754_rem_pio2(angle, values);
     switch (quadrant & 3) {
     case 0:
-        return __kernel_sin(1, values[0], values[1]);
+        return __kernel_sin(values[0], values[1], 1);
     case 1:
         return __kernel_cos(values[0], values[1]);
     case 2:
-        return -__kernel_sin(1, values[0], values[1]);
+        return -__kernel_sin(values[0], values[1], 1);
     default:
         return -__kernel_cos(values[0], values[1]);
     }

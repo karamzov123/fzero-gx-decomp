@@ -445,7 +445,7 @@ void fn_1_133A8C(void);
 
 void fn_1_133BD8(void);
 
-void fn_1_133DBC(s32 mode);
+void fn_1_133DBC(void *context);
 
 void fn_1_134A4C(void);
 
@@ -1545,7 +1545,7 @@ void fn_1_1324C4(void *arg0) {
             fn_1_139AEC(arg0);
         }
     }
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_13DA0C();
     fn_1_13DC54();
@@ -1639,7 +1639,7 @@ void fn_1_132774(void *arg0) {
         }
     }
 
-    fn_1_133DBC(1);
+    fn_1_133DBC((void *)1);
     fn_1_134AD4();
     fn_1_134A4C();
     fn_1_1380F0((void *)fn_1_13F7F8(2, (s16)lbl_801A66B4));
@@ -2088,8 +2088,8 @@ void fn_1_133BD8(void) {
     fn_1_4F734(&local);
 }
 
-void fn_1_133DBC(s32 mode) {
-    fn_1_133E04(mode, 0);
+void fn_1_133DBC(void *context) {
+    fn_1_133E04((intptr_t)context, 0);
 }
 
 void fn_1_133DE0(s32 mode) {
@@ -5765,7 +5765,7 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GX
     fn_1_4F734(&packet);
 }
 
-extern void fn_1_FC414(void *arg0, void *arg1);
+extern void fn_1_FC414(void *arg0, int arg1);
 extern void fn_1_7F3AC(void* object);
 
 typedef struct {
@@ -5840,7 +5840,7 @@ void fn_1_13F848(u32 arg0) {
 
     lbl_1_bss_8E3E4[selected_slot] =
         (Sig_fn_1_FCFA4_CasObj *)fn_1_45D0(__OSCurrHeap, 0x10440, lbl_1_data_419E0, VERSION_SELECT(5369, 5412, 5343));
-    fn_1_FC414(lbl_1_bss_8E3E4[selected_slot], (void *)(1));
+    fn_1_FC414(lbl_1_bss_8E3E4[selected_slot], (1));
 }
 
 // Resolve a cached display handle from the key's low-byte slot.

@@ -137,7 +137,7 @@ RaceSelect lbl_1_bss_8B3A0;
 char lbl_1_bss_8B4EC[128];
 Obj_1_bss_8B56C lbl_1_bss_8B56C;
 u8 lbl_1_bss_8B5CC[32];
-u32 lbl_1_bss_8B5EC;
+MachineRecord *lbl_1_bss_8B5EC;
 u8 lbl_1_bss_8B5F0;
 u8 lbl_1_bss_8B5F1;
 
@@ -1437,14 +1437,14 @@ s16 fn_1_12F028(s16 value) {
 /* fzgx:end fn_1_12F028 */
 
 /* fzgx:begin fn_1_12F10C */
-void fn_1_12F10C(u32 value) {
+void fn_1_12F10C(MachineRecord *value) {
     lbl_1_bss_8B5EC = value;
 }
 /* fzgx:end fn_1_12F10C */
 
 /* fzgx:begin fn_1_12F118 */
 MachineRecord *fn_1_12F118(void) {
-    return (MachineRecord *)lbl_1_bss_8B5EC;
+    return lbl_1_bss_8B5EC;
 }
 /* fzgx:end fn_1_12F118 */
 

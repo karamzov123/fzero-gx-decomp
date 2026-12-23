@@ -385,5 +385,5 @@ void __DSP_remove_task(DSPTaskInfo *task) {
 }
 
 // __CARDDefaultApiCallback: empty in retail (single blr).
-void __CARDDefaultApiCallback(void) {
+void __CARDDefaultApiCallback(s32 chan, s32 result) {
 }

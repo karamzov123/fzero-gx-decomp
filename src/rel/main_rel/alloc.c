@@ -8,11 +8,11 @@
 #define LiveCamera _cam_LiveCamera
 #define live_camera _cam_live_camera
 #include "rel/main_rel/camera.h"
+#include "rel/main_rel/task_manager.h"
 #undef LiveCamera
 #undef live_camera
 
 extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
-extern uintptr_t fn_1_435C(uintptr_t value);
 extern void fn_1_426C(s16 value);
 u32 lbl_1_bss_F60[2];
 extern uintptr_t fn_800793D4(void *dst, u32 value, u32 size);
@@ -25,7 +25,7 @@ extern void fn_1_4CD8(void);
 extern void fn_1_4E60(Obj_1_data_2CDC *);
 extern void fn_1_4DE0(Obj_1_data_2CDC *, u32);
 extern void fn_1_4010(s32, void (*)(Obj_1_data_2CDC *, u32));
-extern void fn_8006CDFC(GXColor *);
+extern void fn_8006CDFC(GXColor color);
 extern void fn_1_4060(void);
 
 
@@ -228,9 +228,9 @@ void fn_1_49F0(GXColor *value) {
     lbl_1_data_2CD8 = *value;
 }
 
-void fn_1_4A00(s32 enabled, u8 mode, void *value) {
+void fn_1_4A00(s32 enabled, u8 mode, TaskManager *value) {
     Obj_1_data_2CDC *data = &lbl_1_data_2CDC;
-    void *allocated;
+    TaskManager *allocated;
 
     if (data->unk_6 != -1) {
         fn_1_4BB0();
@@ -266,15 +266,15 @@ void fn_1_4A00(s32 enabled, u8 mode, void *value) {
     lbl_1_data_2CDC.unk_2 = 1;
     lbl_1_data_2CDC.unk_0 = mode;
     lbl_1_data_2CDC.unk_C = value;
-    allocated = (void *)fn_1_435C((uintptr_t)value);
+    allocated = fn_1_435C(value);
     data->unk_6 = fn_1_3F8C(lbl_1_data_2CEC, (void (*)(void))fn_1_4E60, &lbl_1_data_2CDC, 0);
     fn_1_4010(data->unk_6, fn_1_4DE0);
-    fn_1_435C((uintptr_t)allocated);
+    fn_1_435C(allocated);
 }
 
 void fn_1_4BB0(void) {
     if (lbl_1_data_2CDC.unk_3 & 1) {
-        uintptr_t value = fn_1_435C((uintptr_t)lbl_1_data_2CDC.unk_C);
+        TaskManager *value = fn_1_435C(lbl_1_data_2CDC.unk_C);
         fn_1_426C(lbl_1_data_2CDC.unk_6);
         fn_1_435C(value);
     }
@@ -384,7 +384,7 @@ void fn_1_4E60(Obj_1_data_2CDC *obj) {
         fn_1_4CD8();
     } else {
         unk8 = obj->unk_8;
-        fn_8006CDFC(&unk8);
+        fn_8006CDFC(unk8);
         fn_8006CE1C(value);
     }
     obj->unk_1 = obj->unk_1 + obj->unk_2;

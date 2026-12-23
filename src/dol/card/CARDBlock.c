@@ -150,11 +150,6 @@ s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback) {
 }
 
 /* --- dol/fn_8002C4BC.c --- */
-typedef struct {
-    u8 pad[0x84];
-    u32 value;
-} Fn8002C4BCObject;
-
-u32 fn_8002C4BC(Fn8002C4BCObject *object) {
-    return object->value;
+CARDDir *fn_8002C4BC(CARDControl *card) {
+    return card->currentDir;
 }

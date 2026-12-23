@@ -257,7 +257,7 @@ extern void StaffRollMain(void);
 extern void StaffRollInit(u32, u32, f32);
 extern void StaffRollDisp(void);
 extern void fn_1_22E8C(WinCar *, MachineParameterRecord *);
-extern void fn_80007AB4(GXColor *);
+extern void fn_80007AB4(GXColor color);
 extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80051E64(void *, void *, u32);
@@ -1287,27 +1287,27 @@ void WinningDisp(void) {
     switch (lbl_15_bss_70) {
     case 0: {
         GXColor color = {0x00, 0x00, 0x00, 0xFF};
-        fn_80007AB4(&color);
+        fn_80007AB4(color);
         break;
     }
     case 1: {
         GXColor color = {0x40, 0x40, 0x40, 0xFF};
-        fn_80007AB4(&color);
+        fn_80007AB4(color);
         break;
     }
     case 2: {
         GXColor color = {0x40, 0x40, 0x88, 0xFF};
-        fn_80007AB4(&color);
+        fn_80007AB4(color);
         break;
     }
     case 3: {
         GXColor color = {0xAA, 0xAA, 0xAA, 0xFF};
-        fn_80007AB4(&color);
+        fn_80007AB4(color);
         break;
     }
     default: {
         GXColor color = {0xFF, 0x00, 0x00, 0xFF};
-        fn_80007AB4(&color);
+        fn_80007AB4(color);
         break;
     }
     }

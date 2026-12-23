@@ -100,7 +100,7 @@ extern void light_load_spec(Vec3 *v);
 extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
 extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(GXLightObj *lt, GXColor *c);
+extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(GXLightObj *lt, s32 id);
 extern void light_set_mask(s32);
@@ -971,7 +971,7 @@ void car_test_update_lights(void) {
     GXInitLightSpot(&light, 0.0f, 0);
     {
         GXColor c = *(GXColor *)lbl_1_bss_6D7E8->lights->color;
-        GXInitLightColor(&light, &c);
+        GXInitLightColor(&light, c);
     }
     GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
     light_load_obj(&light, 1);

@@ -762,7 +762,7 @@ extern void cmd_code_init(void *value);
 extern u8 lbl_10_bss_55CE0;
 extern u32 cmd_code_update(void);
 extern u8 record_update(void);
-extern void fn_1_14BD44(void *, void *);
+extern void fn_1_14BD44(u8 *sel, s16 port);
 extern void record_cleanup(void);
 extern u32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
@@ -771,7 +771,7 @@ extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
 extern void fn_1_12B120(u8 *, uintptr_t, uintptr_t, s32 *, void *, s32 *);
-extern void fn_1_7B084(void *, int);
+extern void fn_1_7B084(s32 stage, int value);
 extern void fn_1_9A958(int, int);
 extern void fn_1_46EA8(u32);
 extern void game_b_load_efcmdl(void);
@@ -2869,7 +2869,7 @@ void fn_10_4838(void) {
     if (state->courses->unk_22 == 0) {
         busy = record_update();
     } else {
-        fn_1_14BD44(&lbl_10_bss_55CE0, (void *)state->port);
+        fn_1_14BD44(&lbl_10_bss_55CE0, state->port);
         busy = 0;
     }
     if (busy != 0) {
@@ -3194,7 +3194,7 @@ void fn_10_5230(void) {
 
         fn_1_46A60();
         fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[0]);
-        fn_1_7B084((void *)kinds[lbl_1_bss_9C.chapter], 1);
+        fn_1_7B084(kinds[lbl_1_bss_9C.chapter], 1);
         fn_1_9A958(kinds[lbl_1_bss_9C.chapter], 1);
         fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[1]);
         /* retail reads unk_4 again off a fresh base after the call */
@@ -3211,7 +3211,7 @@ void fn_10_5230(void) {
     } else {
         fn_1_46A8C(lbl_1_bss_8B5F4[0]);
         gs = &lbl_1_bss_8B3A0;
-        fn_1_7B084((void *)gs->unk_90, 1);
+        fn_1_7B084(gs->unk_90, 1);
         fn_1_9A958(gs->unk_90, 1);
         fn_1_46B44(fn_10_C654, &lbl_1_bss_8B5F4[1]);
         /* retail reads unk_4 again off a fresh base after the call */

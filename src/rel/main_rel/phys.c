@@ -92,7 +92,7 @@ extern f32 fn_1_E5734(PhysObj *self);
 #include "game/game_main.h"
 extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
 extern s32 test_scaled_sphere_in_frustum(void *arg0, f32 arg1, f32 arg2);
-extern void fn_1_553C4(void *value, void *arg);
+extern void fn_1_553C4(void *obj, s32 index);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_E50F0(void *base, Cb arg);
 extern void fn_1_E5164(void *arg0, Cb arg1);
@@ -580,7 +580,7 @@ void fn_1_DD890(PhysObj *arg0) {
                     return;
                 }
                 if ((FLAGS & 0x1000000ULL) != 0) {
-                    fn_1_553C4(*(void **)arg0, (void *)1);
+                    fn_1_553C4(*(void **)arg0, 1);
                 } else {
                     fn_1_556B8(*(void **)arg0);
                 }

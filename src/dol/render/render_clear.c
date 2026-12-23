@@ -2,7 +2,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
 
-extern void fn_800744F8(GXColor, u32);
+extern void fn_800744F8(GXColor color, u32 z);
 extern void fn_80008204(GXColor *color);
 
 GXColor lbl_801A6408 = {0, 0, 0, 255};

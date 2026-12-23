@@ -109,9 +109,9 @@ extern void fn_800711A8(void *);
 extern void stcoli_unload(void);
 extern void fn_1_FA84(void);
 extern intptr_t fn_1_79C88(CourseModelSet *manager, u32 *out, s32 reverse, f32 value);
-extern void stcoli_preload(char *arg0, int arg1);
+extern void stcoli_preload(s32 stage, int arg1);
 extern void fn_1_46EA8(u32 value);
-extern void fn_1_12620(intptr_t arg0);
+extern void fn_1_12620(s32 arg0);
 extern s32 fn_1_46DC4(const char *path);
 extern s16 fn_1_6B48(s32 index);
 extern s32 fn_1_6F84(void);
@@ -1475,34 +1475,34 @@ u8 fn_1_7B074(void) {
     return s_bss_6D600;
 }
 
-void fn_1_7B084(void *object, int value) {
+void fn_1_7B084(s32 stage, int value) {
     char text_a[32];
     char text_b[32];
-    sprintf(text_a, "%sst%02d.tpl.lz", "stage/", object);
-    sprintf(text_b, "%sst%02d.gma.lz", "stage/", object);
+    sprintf(text_a, "%sst%02d.tpl.lz", "stage/", stage);
+    sprintf(text_b, "%sst%02d.gma.lz", "stage/", stage);
     if (value == 0) {
         fn_1_465D0(text_a, 1);
         fn_1_465D0(text_b, 1);
-        stcoli_preload(object, 0);
+        stcoli_preload(stage, 0);
     } else {
         fn_1_465D0(text_a, 2);
         fn_1_465D0(text_b, 2);
-        stcoli_preload(object, 1);
+        stcoli_preload(stage, 1);
     }
     fn_1_46EA8(value);
-    fn_1_12620((intptr_t)object);
-    sprintf(text_a, "enemy_line/line%02d.bin", object);
+    fn_1_12620(stage);
+    sprintf(text_a, "enemy_line/line%02d.bin", stage);
     fn_1_465D0(text_a, 1);
     fn_1_46EA8(0);
 }
 
-void fn_1_7B184(void *arg) {
+void fn_1_7B184(s32 stage) {
     char buf_48[0x20];
     char buf_28[0x20];
     char buf_08[0x20];
-    sprintf(buf_48, "%sst%02d.tpl.lz", "stage/", arg);
-    sprintf(buf_28, "%sst%02d.gma.lz", "stage/", arg);
-    sprintf(buf_08, "stage/COLI_COURSE%02d.lz", arg);
+    sprintf(buf_48, "%sst%02d.tpl.lz", "stage/", stage);
+    sprintf(buf_28, "%sst%02d.gma.lz", "stage/", stage);
+    sprintf(buf_08, "stage/COLI_COURSE%02d.lz", stage);
 
     fn_1_46DC4(buf_48);
     fn_1_46DC4(buf_28);

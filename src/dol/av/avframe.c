@@ -25,7 +25,7 @@ extern uintptr_t GXGetGPFifo(void);
 extern uintptr_t GXGetCPUFifo(void);
 extern void GXSaveCPUFifo(void *fifo);
 extern void fn_80072B28(u32);
-extern void GXCopyDisp(void *, u8);
+extern void GXCopyDisp(void* dest, u8 clear);
 extern void GXSetDrawSync(u16 token);
 extern void fn_80072BD0(u8 beforeTexture);
 extern void fn_800723F8(void);

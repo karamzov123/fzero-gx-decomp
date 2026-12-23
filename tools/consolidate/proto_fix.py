@@ -8,9 +8,9 @@ sys.argv=argv
 import devprobe as d,pragma_prune as pp,tryfile as tf
 units=json.load(open('config/GFZE01/units.json')); nu=d.ninja_units()
 W=str(pathlib.Path('build/tools').resolve().parent)+'/'
-jobs=collections.defaultdict(list)
+jobs=collections.defaultdict(list); OLD=collections.defaultdict(dict)
 for k,s,f,line,x,dd in P.out:
-    if f.endswith('.c'): jobs[f].append((k,s,line,dd))
+    if f.endswith('.c'): jobs[f].append((k,s,line,dd)); OLD[f][s]=x
 def obj(f,t,tag,mv,cf):
     p=pathlib.Path('build/v_pf_%s_%s.c'%(f.replace('/','_')[:-2],tag)); p.write_text(t); o=p.with_suffix('.o')
     r=subprocess.run([W+'tools/wibo',W+f'compilers/{mv}/mwcceppc.exe']+shlex.split(cf)+['-c',str(p),'-o',str(o)],capture_output=True,text=True)
@@ -34,6 +34,38 @@ for h in P.files:
 def simple(dd): 
     r=opaque(dd)
     return re.sub(r'\b(%s)\b'%'|'.join(sorted(ENUM,key=len,reverse=True)),'u32',re.sub(r'\bstruct (?=void)','',r)) if ENUM else r
+# GXBool is u8; a file may know the colour type under another name (all are four bytes passed by value)
+COLORS=['GXColor','GXStateColor','FontColor','_GXColor']
+def variants(dd,t):
+    base=[dd,opaque(dd),simple(dd)]
+    base+=[re.sub(r'\bGXBool\b','u8',x) for x in base]
+    for x in list(base):
+        m=re.search(r'\b(GXColor|GXStateColor|FontColor)\b(?! ?\*)',x)
+        if m:
+            for c in COLORS+['struct _GXColor','CamColor','ShadowColor','Color8','Color']:
+                if re.search(r'\b%s\b'%c.split()[-1],t): base.append(re.sub(r'\b(?:GXColor|GXStateColor|FontColor)\b(?! ?\*)',c,x))
+    return list(dict.fromkeys(base))
+def reorder(t,s,old,dd):
+    """call arguments in the definition's order when the caller's order differs only between register classes"""
+    a=[P.cls(x) for x in P.split(old[old.index('(')+1:-1])]; b=[P.cls(x) for x in P.split(dd[dd.index('(')+1:-1])]
+    g=lambda c:'f' if c in 'fd' else 'g'
+    if len(a)!=len(b) or [g(x) for x in a]==[g(x) for x in b] or sorted(map(g,a))!=sorted(map(g,b)): return t
+    pos={'f':[i for i,x in enumerate(a) if g(x)=='f'],'g':[i for i,x in enumerate(a) if g(x)=='g']}
+    order=[pos[g(x)].pop(0) for x in b]
+    for x,y in reversed(list(calls(t,s))):
+        ar=P.split(t[x:y])
+        if len(ar)==len(a): t=t[:x]+','.join((' ' if k else '')+ar[i].strip() for k,i in enumerate(order))+t[y:]
+    return t
+def byvalue(t,s,dd):
+    """&colour becomes colour where the definition takes the struct by value"""
+    pa=P.split(dd[dd.index('(')+1:-1])
+    for x,y in reversed(list(calls(t,s))):
+        ar=P.split(t[x:y])
+        for k,a in enumerate(ar):
+            if k<len(pa) and P.cls(pa[k]).startswith('S:'):
+                ar[k]=re.sub(r'^(\s*)(?:\([^()]*\*\)\s*)?&\s*',r'\1',a)
+        t=t[:x]+','.join(ar)+t[y:]
+    return t
 def calls(t,s):
     for m in re.finditer(r'\b%s\('%s,t):
         d=1;i=m.end()
@@ -47,6 +79,7 @@ def strip(t,s,dd):
         for k,x in enumerate(P.split(t[a:b])):
             if k<len(pa):
                 if pa[k]=='P': y=re.sub(r'^(\s*)\((?:u32|s32|int|uintptr_t|unsigned long|void \*)\)\s*(?=[&\w(])',r'\1',x)
+                elif pa[k] in 'iU': y=re.sub(r'^(\s*)\((?:\w+ )?\w+ \*\)\s*(?:\(int\)\s*)?(?=[\w(-])',r'\1',x)
                 else: y=x
                 if y!=x: ed.append((o,o+len(x),y))
             o+=len(x)+1
@@ -59,7 +92,7 @@ def run(f):
     if len(us)!=1 or 'src/'+us[0]['source'] not in nu: return f,[],[('skip',len(us))]
     mv,cf=nu['src/'+us[0]['source']]; t=open(f).read(); ref,e=obj(f,t,'b',mv,cf)
     if ref is None: return f,[],[('base',e[-200:])]
-    ok=[];bad=[]
+    ok=[];bad=[]; olds=OLD[f]
     seen=set()
     for k,s,line,dd in jobs[f]:
         if s in seen: continue
@@ -68,11 +101,16 @@ def run(f):
         ms=[m for m in rx.finditer(t) if not re.match(r'\s*(return|else)\b',m[0])]
         if not ms: bad.append((s,'nomatch'));continue
         why=''
-        for c,st in [(c,st) for c in dict.fromkeys((dd,opaque(dd),simple(dd))) for st in (0,1)]:
+        for c,st in [(c,st) for c in variants(dd,t) for st in (0,1,2)]:
             c2=re.sub(r'\b%s?\('%'zzz','(',c); i=c.index('('); 
             # dd is 'ret(args)': put the name in
             new=lambda m:(m[1] or '')+c[:i].rstrip()+('' if c[:i].rstrip().endswith('*') else ' ')+s+c[i:]+';'
-            t2=rx.sub(new,strip(t,s,dd) if st else t); o,e=obj(f,t2,'x',mv,cf)
+            tt=strip(t,s,dd) if st else t
+            if st==2:
+                q=byvalue(reorder(tt,s,olds[s],dd),s,dd)
+                if q==tt: continue
+                tt=q
+            t2=rx.sub(new,tt); o,e=obj(f,t2,'x',mv,cf)
             if o is None: 
                 why='compile: '+' '.join(l.strip('# ') for l in e.splitlines() if 'rror' in l or 'cannot' in l or 'does not' in l or 'illegal' in l or "'" in l)[:200]; continue
             if o!=ref: why='code '+','.join(x for x in ref if ref[x]!=o.get(x))[:120]; continue

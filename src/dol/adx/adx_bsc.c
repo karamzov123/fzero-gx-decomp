@@ -249,9 +249,9 @@ extern s32 ADXB_DecodeHeaderSpsd(struct fn_800462F8_Arg0 *decoder, struct SpsdHe
 extern s32 ADXB_CheckWav(void *arg0);
 extern s32 ADXB_DecodeHeaderWav(void *arg0, void *arg1, void *arg2);
 extern s32 ADXB_CheckAiff(void *arg0);
-extern s32 ADXB_DecodeHeaderAiff(void *arg0, void *arg1, void *arg2);
+extern int ADXB_DecodeHeaderAiff(void *d, void *input, int length);
 extern s32 ADXB_CheckAu(void *arg0);
-extern s32 ADXB_DecodeHeaderAu(void *arg0, void *arg1, void *arg2);
+extern int ADXB_DecodeHeaderAu(void *d, void *input, int length);
 extern s32 ADX_DecodeInfo(s8 *input, s32 length, s16 *data_length, s8 *encoding, s8 *bits_per_sample,
                        s8 *block_length, s8 *channel_count, s32 *sample_rate, s32 *total_samples,
                        s32 *samples_per_block);
@@ -585,10 +585,10 @@ s32 ADXB_DecodeHeader(AdxBasicDecoderExt *arg0, u16 *arg1, s32 arg2) {
         return ADXB_DecodeHeaderWav(arg0, arg1, (void *)arg2);
     }
     if (ADXB_CheckAiff(arg1)) {
-        return ADXB_DecodeHeaderAiff(arg0, arg1, (void *)arg2);
+        return ADXB_DecodeHeaderAiff(arg0, arg1, arg2);
     }
     if (ADXB_CheckAu(arg1)) {
-        return ADXB_DecodeHeaderAu(arg0, arg1, (void *)arg2);
+        return ADXB_DecodeHeaderAu(arg0, arg1, arg2);
     }
     return -1;
 }

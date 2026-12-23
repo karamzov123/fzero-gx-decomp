@@ -103,7 +103,7 @@ extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
 extern void camera_c_set_view(Vec3 *, Vec3 *, s32);
-extern void fn_80007AB4(u8 *arg0);
+extern void fn_80007AB4(GXColor color);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
 extern void ADXT_StartFname(struct ADXTHandle *, const char *);
@@ -2581,7 +2581,7 @@ void fn_1_913FC(Rob *rob) {
 void fn_1_924CC(void) {
     if (lbl_1_bss_6E984 != 0) {
         GXColor color = {0x40, 0x40, 0x40, 0xFF};
-        fn_80007AB4((u8 *)&color);
+        fn_80007AB4(color);
     }
 }
 /* fzgx:end fn_1_924CC */

@@ -143,13 +143,13 @@ extern void GXSetTevOrder(u32 stage, u32 coord, u32 map, u32 color);
 extern void GXSetTevOp(u32 stage, u32 mode);
 extern void GXSetVtxDesc(u32 attr, u32 type);
 extern void GXSetVtxAttrFmt(u32 vtxfmt, u32 attr, u32 cnt, u32 type, u8 frac);
-extern u32 GXSetChanCtrl(u32, u32, u32, u32, u32, u32, u32);
+extern void GXSetChanCtrl(u32 chan, u8 enable, u32 amb_src, u32 mat_src, u32 light_mask, u32 diff_fn, u32 attn_fn);
 extern void GXSetNumTexGens(u32);
 extern void GXSetNumChans(u8);
 extern void GXSetNumTevStages(u32);
 extern void GXSetBlendMode(s32, s32, s32, s32);
 extern void GXSetZMode(u8, s32, u8);
-extern void GXSetZCompLoc(u32);
+extern void GXSetZCompLoc(u8 before_tex);
 extern void GXSetChanMatColor();
 extern void GXSetLineWidth(u8 width, u32 texOffsets);
 

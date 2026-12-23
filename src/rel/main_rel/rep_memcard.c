@@ -5,6 +5,7 @@
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "version.h"
+#include "rel/main_rel/task_manager.h"
 
 /* replay data loaded from or saved to the memory card, 0x4C bytes */
 typedef struct {
@@ -52,7 +53,6 @@ extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has
 extern f64 atof(u8 *text);
 extern s32 fn_1_3F8C(void *name, void (*func)(void), intptr_t arg2, s32 arg3);
 extern void fn_1_426C(s32 id);
-extern void fn_1_435C(uintptr_t arg0);
 extern void fn_1_48418(s32 arg0);
 extern void fn_1_484CC(s32 arg0);
 extern void fn_1_A8EB0(s32 x, s32 y);
@@ -92,12 +92,12 @@ s32 lbl_1_data_49AB4 = -1;  /* next state */
 void *lbl_1_bss_8ED90 = 0;  /* saved replay data */
 u32 lbl_1_bss_8ED94 = 0;    /* its size */
 void *lbl_1_bss_8ED98 = 0;
-uintptr_t lbl_1_bss_8ED9C = 0;
+TaskManager *lbl_1_bss_8ED9C = 0;
 u8 lbl_1_bss_8EDA0 = 0;
 RepMemcardReplay lbl_1_bss_8EDA4;
 RepMemcardText lbl_1_bss_8EDF0;
 
-void fn_1_154708(uintptr_t arg0) {
+void fn_1_154708(TaskManager *arg0) {
     lbl_1_bss_8ED9C = arg0;
     lbl_1_data_49AA8 = -1;
     fn_1_435C(arg0);

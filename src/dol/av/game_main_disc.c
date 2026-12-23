@@ -2,6 +2,7 @@
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
+#include "dolphin/dvd.h"
 #include "dolphin/os/OSArena.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -84,11 +85,11 @@ u8 lbl_801A66D8;
 #endif
 
 extern void GXSetTevColor(s32 id, GXColor color);
-extern void fn_80071ED4(u32, f32, f32);
+extern void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(struct Mtx44Struct *, s32);
-extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
-extern u32 DVDReadAsyncPrio(uintptr_t, uintptr_t, u32, u32, u32, u32);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
+extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern u32 OSGetFontEncode(void);
 extern void *OSAllocFromArenaHi(u32, u32);
 extern u32 OSLoadFont(OSFontHeader *, void *);
@@ -549,7 +550,7 @@ void fn_80005EDC(void) {
     GXSetTevColor(1, color);
     fn_80074918(1, 7, 0);
     fn_800728A8(1, 4, 5, 0);
-    fn_80071ED4(0, 0.0f, 100.0f);
+    fn_80071ED4(0.0f, 100.0f, 0);
     fn_80072864(2);
     lbl_8006D758();
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
@@ -746,18 +747,18 @@ static inline s32 get_text_width(u8 *str) {
 }
 #endif
 
-void fn_80006340(u32 arg0) {
-    if ((s32)arg0 == -1) { return; }
+void fn_80006340(s32 result, DVDFileInfo *fileInfo) {
+    if (result == -1) { return; }
     lbl_801A66DB = 0;
 }
 
-u32 fn_80006354(u32 arg0, uintptr_t arg1, u32 arg2, u32 arg3) {
+s32 fn_80006354(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset) {
     lbl_801A66DB = 1;
-    DVDReadAsyncPrio(arg0, arg1, arg2, arg3, (u32)fn_80006340, 2);
+    DVDReadAsyncPrio(fileInfo, buffer, length, offset, fn_80006340, 2);
     while ((s8)lbl_801A66DB != 0) {
         fn_8000659C();
     }
-    return *(u32 *)(arg0 + 52);
+    return fileInfo->length;
 }
 
 #if VERSION != VERSION_PAL

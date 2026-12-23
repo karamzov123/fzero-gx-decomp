@@ -184,8 +184,8 @@ extern u8 fn_1_40ED4(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, void *, u32, void (*)(u32));
-extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
-extern void GXInitTexObj(GXTexObj *, void *, u16, u16, u32, u32, u32, u8);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
@@ -200,8 +200,8 @@ extern f32 fn_8006CD40(f32);
 extern void fn_8006CD50(void);
 extern void fn_80070704(s32);
 extern void GXInitTexObjData(GXTexObj *, void *);
-extern void GXSetTevColorS10(u32, GXColorS10 *);
-extern void fn_800736C0(u32, GXColor *);
+extern void GXSetTevColorS10(s32 id, GXColorS10 color);
+extern void fn_800736C0(s32 index, GXColor color);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_8007264C(u32, s32, s32, s32, u8);
 extern void fn_80072808(void);
@@ -1601,15 +1601,15 @@ void movie_mpeg_play_disp(void) {
             fn_80072AB0(3, 0, 0);
             fn_800735C8(3, 15);
             { GXColorS10 color_18 = {-111, 0, -138, 68};
-              GXSetTevColorS10(1, &color_18); }
+              GXSetTevColorS10(1, color_18); }
             { GXColor color_14 = {102, 0, 255, 50};
-              fn_800736C0(0, &color_14); }
+              fn_800736C0(0, color_14); }
             { GXColor color_10 = {148, 0, 148, 148};
-              fn_800736C0(1, &color_10); }
+              fn_800736C0(1, color_10); }
             { GXColor color_C = {203, 0, 5, 207};
-              fn_800736C0(2, &color_C); }
+              fn_800736C0(2, color_C); }
             { GXColor color_8 = {0, 255, 0, 0};
-              fn_800736C0(3, &color_8); }
+              fn_800736C0(3, color_8); }
             fn_800729B0(0, 0, 1, 2, 3);
             fn_800729B0(1, 0, 3, 3, 3);
             fn_800729B0(2, 0, 0, 3, 0);

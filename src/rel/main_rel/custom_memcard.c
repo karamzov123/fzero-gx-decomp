@@ -7,10 +7,10 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "rel/main_rel/heap.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/task_manager.h"
 
-extern s32 fn_1_3F8C(const char *, void *, uintptr_t, u32);
+extern s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priority);
 extern void fn_1_426C(u32);
-extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_AA6D8(s32, u8, MemcardRequest *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
@@ -72,8 +72,8 @@ void *s_cm_save_ptr;
 void *s_cm_load_ptr;
 void **s_cm_list_ptr;
 void *s_cm_work_buf;
-uintptr_t s_cm_main_group;
-uintptr_t s_cm_disp_group;
+TaskManager *s_cm_main_group;
+TaskManager *s_cm_disp_group;
 u32 s_cm_main_task;
 u32 s_cm_disp_task;
 u32 lbl_1_bss_8CA6C;
@@ -83,7 +83,7 @@ MemcardEntry s_cm_entries[128];
 u8 lbl_1_bss_8E380;
 CustomMemcardAsync lbl_1_bss_8E384;
 
-void fn_1_130EE8(uintptr_t arg0, uintptr_t arg1) {
+void fn_1_130EE8(TaskManager *arg0, TaskManager *arg1) {
     lbl_1_bss_8CA40 = -1;
     lbl_1_bss_8CA44 = -1;
     s_cm_slot = -1;

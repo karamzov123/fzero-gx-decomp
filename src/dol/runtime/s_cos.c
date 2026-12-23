@@ -24,7 +24,7 @@ f64 copysign(f64 a, f64 b);
 /* --- dol/fn_80087E80.c --- */
 extern f64 __kernel_cos(f64, f64);
 extern s32 __ieee754_rem_pio2(f64 x, f64 *y);
-extern f64 __kernel_sin(u32, f64, f64);
+extern f64 __kernel_sin(f64 x, f64 y, u32 mode);
 
 f64 fn_80087E80(f64 value) {
     f64 parts[2];
@@ -45,10 +45,10 @@ f64 fn_80087E80(f64 value) {
     case 0:
         return __kernel_cos(parts[0], parts[1]);
     case 1:
-        return -__kernel_sin(1, parts[0], parts[1]);
+        return -__kernel_sin(parts[0], parts[1], 1);
     case 2:
         return -__kernel_cos(parts[0], parts[1]);
     default:
-        return __kernel_sin(1, parts[0], parts[1]);
+        return __kernel_sin(parts[0], parts[1], 1);
     }
 }

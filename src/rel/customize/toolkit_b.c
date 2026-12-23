@@ -179,7 +179,7 @@ extern s16 fn_1_F22E4(s32 arg);
 extern u32 fn_1_56018(s32);
 extern void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale);
 extern void fn_1_55210(void *);
-extern void fn_1_553C4(void *value, void *arg);
+extern void fn_1_553C4(void *obj, s32 index);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_151BDC(void *);
 extern void fn_1_FCFA4(void *);
@@ -1415,7 +1415,7 @@ s32 fn_3_1EFE4(void) {
             mathutil_mtxA_rotate_y(182.04445f * (lbl_801A66A0 * 3 % 360));
             lbl_8006E14C(0.5f);
             fn_80072558();
-            fn_1_553C4(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[3].model, (void *)1);
+            fn_1_553C4(lbl_1_bss_38460[SCENE_MODELS_CUSTOM]->entries[3].model, 1);
             break;
         }
     }

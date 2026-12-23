@@ -200,7 +200,7 @@ typedef struct Fn1C6ED4Enemy {
 } Fn1C6ED4Enemy;
 
 
-extern void fn_1_17920(u32 a, s32 b, f32 c);
+extern void fn_1_17920(s32 index, f32 t, void *arg1);
 extern void *stcoli_get_unk14(void);
 extern void *fn_1_14F04(void);
 extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
@@ -586,7 +586,7 @@ static inline void GenerateLines(s32 index) {
         }
         dest = ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->pos;
         sublane = e->group;
-        fn_1_17920(fn_1_214C4(&tmp2, e->start, 0), 0, tmp2);
+        fn_1_17920(fn_1_214C4(&tmp2, e->start, 0), tmp2, 0);
         t = (EnemyTrack *)fn_1_14F04();
         if (sublane == 0 && t->laneCount > 1) {
             sublane = 1;
@@ -645,7 +645,7 @@ void enemy_ctrl_init(Machine *arg0) {
     prev = 0;
     for (i = 0; i < 512; i++) {
         prev = fn_1_214C4(&tmp, i * lbl_1_bss_7AC88, prev);
-        fn_1_17920(prev, 0, tmp);
+        fn_1_17920(prev, tmp, 0);
         for (j = 0; j < 4; j++) {
             if (track->laneCount == 1) {
                 lane = 0;

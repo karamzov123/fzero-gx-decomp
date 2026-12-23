@@ -13,7 +13,7 @@ f32 lbl_801A6CA4;
 f32 lbl_801A6CA0;
 
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern u32 GXSetTevColor(u32, void *);
+extern void GXSetTevColor(s32 id, GXColor color);
 extern void fn_800737E4(void *, s32);
 void fn_8006CE44(void);
 
@@ -103,7 +103,7 @@ void fn_8006CE44(void) {
     fn_80072864(2);
     fn_8007245C(512);
     color = lbl_801A6CA8;
-    GXSetTevColor(1, &color);
+    GXSetTevColor(1, color);
     GXBegin(128, 7, 4);
 
     GX_WRITE_F32(0.0f);

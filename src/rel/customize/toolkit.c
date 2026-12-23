@@ -62,7 +62,7 @@ extern void fn_1_50A90(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 width, u3
 extern s32 fn_1_4FC50(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s32 angle);
-extern f32 lbl_8006D118(f32 *scale, f32 value);
+extern f32 lbl_8006D118(f32 x, f32 *root);
 extern void emb_memcard_start_save(void);
 extern void emb_memcard_start_load(void);
 extern void emb_memcard_update(void);
@@ -1245,7 +1245,7 @@ void fn_3_1BA20(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     s16 d2;
 
     radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
-    k = lbl_8006D118(&scale, 1.0f);
+    k = lbl_8006D118(1.0f, &scale);
     x = radius * k;
     d1 = 2.0f + (1.0f + -2.0f * scale * radius);
     d2 = 1.0f + (2.0f + -4.0f * scale * radius);
@@ -1285,7 +1285,7 @@ void fn_3_1BF08(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     s16 d2;
 
     radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
-    k = lbl_8006D118(&scale, 1.0f);
+    k = lbl_8006D118(1.0f, &scale);
     x = radius * k;
     d1 = 2.0f + (1.0f + -2.0f * scale * radius);
     d2 = 1.0f + (2.0f + -4.0f * scale * radius);

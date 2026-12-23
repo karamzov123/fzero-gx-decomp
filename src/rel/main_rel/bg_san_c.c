@@ -406,7 +406,7 @@ extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
 extern void *GXGetTexObjData(void *);
-extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 /* Pool primer: reproduces the TU's shared literal pool layout (0.0f). */
 void fn_1_DB53C(void *arg0, f32 arg1) {
     DB53CVec mid;

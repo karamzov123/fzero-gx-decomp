@@ -370,7 +370,7 @@ typedef struct {
 extern void ADXT_Pause(void *, s32);
 extern void ADXT_Stop(void *);
 extern void ARQPostRequest(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, uintptr_t arg4, uintptr_t arg5, u32 arg6, uintptr_t arg7);
-extern u32 GXGetTexBufferSize(u32, u32, u32, u32, u32);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern s16 camera_get_entry_field_0x2(u32 index);
 extern s32 camera_get_flags(void);
 extern u32 camera_get_status(void);

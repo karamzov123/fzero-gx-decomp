@@ -147,7 +147,7 @@ extern void fn_8006CE1C(f32);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_12F28C(uintptr_t, u8 *, s32, const char *);
 extern void fn_1_12F30C(uintptr_t, u8 *);
-extern void fn_1_12F10C(u32 value);
+extern void fn_1_12F10C(MachineRecord *value);
 extern char *fn_1_12D254(s16, u32);
 extern void fn_1_3CF0(uintptr_t, s32);
 extern void timer_set_flag_da6(void);

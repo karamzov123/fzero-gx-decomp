@@ -190,7 +190,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 void stcoli_load(s32 course, s32 initModels);
 void stcoli_unload(void);
-void stcoli_preload(char *arg0, int arg1);
+void stcoli_preload(s32 stage, int arg1);
 void *stcoli_get_unk14(void);
 void stcoli_patch_course_models(s32 index);
 ColiState *fn_1_14F04(void);

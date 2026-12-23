@@ -44,7 +44,7 @@ typedef struct {
 } Obj_1_bss_8B2E0;
 
 extern Obj_1_bss_8B2E0 lbl_1_bss_8B2E0;
-extern u32 lbl_1_bss_8B5EC;
+extern struct MachineRecord *lbl_1_bss_8B5EC;
 extern const char *lbl_1_data_407BC[3];
 extern char lbl_1_data_40A7C[23];
 extern char lbl_1_data_40BC0[19];

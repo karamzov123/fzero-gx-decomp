@@ -239,7 +239,7 @@ extern void sound_unload_mode_bank(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 extern s32 DVDClose();
 extern s32 fn_800658B4(s32 arg0, u32 arg1);
-extern u32 fn_80006354(void *arg0, uintptr_t arg1, u32 arg2, u32 arg3);
+extern s32 fn_80006354(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset);
 extern u32 fn_80066C14(void *, u32);
 extern s32 fn_1_F2F34(void);
 extern void ADXT_StartFname(void *, const char *);
@@ -1985,8 +1985,8 @@ static inline void sound_load_bank_files(const char *bin_path, const char *tbl_p
     buf_bin = (void *)fn_1_45D0(__OSCurrHeap, (len_bin + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 815));
     buf_tbl = (void *)fn_1_45D0(__OSCurrHeap, len_tbl, lbl_1_data_33F1C, SOUND_LINE(766, 757, 816));
     if (buf_bin && buf_tbl) {
-        fn_80006354(&info_bin, (u32)buf_bin, (len_bin + 31) & ~31, 0);
-        fn_80006354(&info_tbl, (u32)buf_tbl, len_tbl, 0);
+        fn_80006354(&info_bin, buf_bin, (len_bin + 31) & ~31, 0);
+        fn_80006354(&info_tbl, buf_tbl, len_tbl, 0);
         DVDClose((DVDCommandBlock *)&info_bin);
         DVDClose((DVDCommandBlock *)&info_tbl);
         fn_800686C4(buf_tbl, buf_bin, slot);
@@ -2047,7 +2047,7 @@ void sound_load_mode_bank(void) {
         length_134 = loc_134.length;
         buffer_134 = (void *)fn_1_45D0(__OSCurrHeap, length_134 = (length_134 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_134) {
-            fn_80006354(&loc_134, (uintptr_t)buffer_134, length_134, 0);
+            fn_80006354(&loc_134, buffer_134, length_134, 0);
             DVDClose((DVDCommandBlock *)&loc_134);
             fn_80066C14(buffer_134, 0);
             fn_1_46B4(__OSCurrHeap, buffer_134, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2059,7 +2059,7 @@ void sound_load_mode_bank(void) {
         length_F8 = loc_F8.length;
         buffer_F8 = (void *)fn_1_45D0(__OSCurrHeap, length_F8 = (length_F8 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_F8) {
-            fn_80006354(&loc_F8, (uintptr_t)buffer_F8, length_F8, 0);
+            fn_80006354(&loc_F8, buffer_F8, length_F8, 0);
             DVDClose((DVDCommandBlock *)&loc_F8);
             fn_80066C14(buffer_F8, 0);
             fn_1_46B4(__OSCurrHeap, buffer_F8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2071,7 +2071,7 @@ void sound_load_mode_bank(void) {
         length_BC = loc_BC.length;
         buffer_BC = (void *)fn_1_45D0(__OSCurrHeap, length_BC = (length_BC + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_BC) {
-            fn_80006354(&loc_BC, (uintptr_t)buffer_BC, length_BC, 0);
+            fn_80006354(&loc_BC, buffer_BC, length_BC, 0);
             DVDClose((DVDCommandBlock *)&loc_BC);
             fn_80066C14(buffer_BC, 1);
             fn_1_46B4(__OSCurrHeap, buffer_BC, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2082,7 +2082,7 @@ void sound_load_mode_bank(void) {
         length_80 = loc_80.length;
         buffer_80 = (void *)fn_1_45D0(__OSCurrHeap, length_80 = (length_80 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_80) {
-            fn_80006354(&loc_80, (uintptr_t)buffer_80, length_80, 0);
+            fn_80006354(&loc_80, buffer_80, length_80, 0);
             DVDClose((DVDCommandBlock *)&loc_80);
             fn_80066C14(buffer_80, 2);
             fn_1_46B4(__OSCurrHeap, buffer_80, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2094,7 +2094,7 @@ void sound_load_mode_bank(void) {
         length_44 = loc_44.length;
         buffer_44 = (void *)fn_1_45D0(__OSCurrHeap, length_44 = (length_44 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_44) {
-            fn_80006354(&loc_44, (uintptr_t)buffer_44, length_44, 0);
+            fn_80006354(&loc_44, buffer_44, length_44, 0);
             DVDClose((DVDCommandBlock *)&loc_44);
             fn_80066C14(buffer_44, 3);
             fn_1_46B4(__OSCurrHeap, buffer_44, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
@@ -2105,7 +2105,7 @@ void sound_load_mode_bank(void) {
         length_8 = loc_8.length;
         buffer_8 = (void *)fn_1_45D0(__OSCurrHeap, length_8 = (length_8 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_8) {
-            fn_80006354(&loc_8, (uintptr_t)buffer_8, length_8, 0);
+            fn_80006354(&loc_8, buffer_8, length_8, 0);
             DVDClose((DVDCommandBlock *)&loc_8);
             fn_80066C14(buffer_8, 3);
             fn_1_46B4(__OSCurrHeap, buffer_8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));

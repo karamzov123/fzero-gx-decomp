@@ -144,12 +144,12 @@ void CalcLights(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused)
     fn_80074CF4(ambient.r / 255.0f, ambient.g / 255.0f, ambient.b / 255.0f);
     lbl_8006DB30();
 }
-void CalcSingleLight(u32 value) {
-    u32 values[2];
+void CalcSingleLight(void *light) {
+    LightDesc_F75D8 *lights[2];
 
-    values[0] = value;
-    values[1] = 0;
-    CalcLights((LightDesc_F75D8 **)values, 0, 1, 0);
+    lights[0] = light;
+    lights[1] = NULL;
+    CalcLights(lights, 0, 1, 0);
 }
 void GameCalcLight(void *arg0) {
     CalcLights(arg0, 1, 0, 0);

@@ -492,7 +492,7 @@ typedef struct CARDFileInfo_L_C3378 {
     u16 padding;
 } CARDFileInfo_L_C3378;
 
-extern void fn_1_50164(f32, f32, f32, f32, void *);
+extern void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void fn_1_49514(); /* font.c: callers pass a GXColor by value or a u32 pointer */
 extern s32 CARDFormatAsync(s32 chan, CARDCallback callback);
 extern s32 DVDClose(void *);
@@ -512,7 +512,7 @@ extern void fn_1_49528(Color);
 extern void fn_1_4CE48(Obj_1_bss_4B9CC *, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D274(Color color, f32 arg1);
+extern void fn_1_4D274(Color color, f32 value);
 extern void fn_1_4D2AC(void *, f32, f32);
 extern void fn_1_4D494(void);
 extern u32 fn_1_4D4C8(Color, f32, f32);
@@ -8453,7 +8453,7 @@ void fn_1_B5F20(void) {
     packet.y = 310.0f;
     packet.flags = 10;
     packet.z = 0.09f;
-    fn_1_50164(258.0f, 17.0f, 8.0f, 8.0f, (void *)&packet);
+    fn_1_50164((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = lbl_1_rodata_26F8;
     packet.image = 16;
     packet.x = center_x - 125.0;
@@ -8521,7 +8521,7 @@ void fn_1_B5F20(void) {
     packet.y = 340.0f;
     packet.flags = 10;
     packet.z = 0.09f;
-    fn_1_50164(258.0f, 17.0f, 8.0f, 8.0f, (void *)&packet);
+    fn_1_50164((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = lbl_1_rodata_26F8;
     packet.image = 16;
     packet.x = center_x - 125.0;
@@ -8589,7 +8589,7 @@ void fn_1_B5F20(void) {
     packet.y = 370.0f;
     packet.flags = 10;
     packet.z = 0.09f;
-    fn_1_50164(258.0f, 17.0f, 8.0f, 8.0f, (void *)&packet);
+    fn_1_50164((void *)&packet, 258.0f, 17.0f, 8.0f, 8.0f);
     packet = lbl_1_rodata_26F8;
     packet.image = 16;
     packet.x = center_x - 125.0;
@@ -11648,7 +11648,7 @@ void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4) {
     loc_8.z = 0.07f;
     loc_8.x = arg0;
     loc_8.y = arg1;
-    fn_1_50164(arg2, arg3, 8.0f, 8.0f, &loc_8);
+    fn_1_50164(&loc_8, arg2, arg3, 8.0f, 8.0f);
 }
 
 void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial) {
@@ -11853,7 +11853,7 @@ void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
     dst.y = (s16)i1 + v6;
     dst.z = arg2 - 0.01f;
     dst.flags = 6;
-    fn_1_50164(12.0f, v2, 5.0f, 5.0f, &dst);
+    fn_1_50164(&dst, 12.0f, v2, 5.0f, 5.0f);
 }
 
 /* memcard.c's .data objects this function uses, at their retail offsets, so MWCC addresses them off one section
@@ -12813,7 +12813,7 @@ s32 fn_1_C24A4(void) {
     packet.flags = 10;
     packet.color = color_62C;
     packet.alpha = 0.5f;
-    fn_1_50164(120.0f, 50.0f, 2.0f, 2.0f, &packet);
+    fn_1_50164(&packet, 120.0f, 50.0f, 2.0f, 2.0f);
 
     packet = lbl_1_rodata_26F8;
     packet.image = 5;
@@ -12848,7 +12848,7 @@ s32 fn_1_C24A4(void) {
     packet.flags = 10;
     packet.color = color_638;
     packet.alpha = 0.3f;
-    fn_1_50164(1000.0f, 50.0f, 2.0f, 2.0f, &packet);
+    fn_1_50164(&packet, 1000.0f, 50.0f, 2.0f, 2.0f);
     fn_1_49410();
 #if VERSION != VERSION_JPN
     if ((s32)lbl_801A66B4 != 5) {

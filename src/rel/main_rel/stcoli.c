@@ -502,10 +502,10 @@ void stcoli_unload(void) {
     }
 }
 
-void stcoli_preload(char *arg0, int arg1) {
+void stcoli_preload(s32 stage, int arg1) {
     char buffer[32];
 
-    sprintf(buffer, "stage/COLI_COURSE%02d.lz", arg0);
+    sprintf(buffer, "stage/COLI_COURSE%02d.lz", stage);
     if (arg1 != 0) {
         fn_1_465D0(buffer, 2);
     } else {

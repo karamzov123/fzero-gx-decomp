@@ -20,6 +20,7 @@
 #include "rel/main_rel/globals.h"
 #include "dolphin/gx.h"
 #include "fpscr.h"
+#include "rel/main_rel/task_manager.h"
 
 typedef Vec3 CasVec;
 typedef struct { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; } CasObj;
@@ -59,7 +60,6 @@ typedef Vec3 fn_1_102C08_Vec;
 #include "game/pad_state.h"
 #include "game/game_main.h"
 
-extern uintptr_t fn_1_435C(uintptr_t value);
 extern void fn_1_3F8C(char *, void *, void *, s32);
 extern void fn_1_41A8(void);
 extern void fn_800711A8(void *);
@@ -109,7 +109,7 @@ void cloth_update_wave_mode(void);
 void cloth_update_dangle_mode(void);
 void cloth_update_spin_mode(void);
 
-void cloth_init(u32 arg0, u32 arg1) {
+void cloth_init(TaskManager *arg0, TaskManager *arg1) {
     char buf[0x108];
     u32 *obj;
     u32 d;
@@ -265,7 +265,7 @@ void cloth_disp_task(void) {
 
 
 
-void cloth_free(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void cloth_free(TaskManager *arg0, TaskManager *arg1, u32 arg2, u32 arg3) {
     uintptr_t v0;
     uintptr_t v1;
     uintptr_t v2;

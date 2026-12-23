@@ -800,7 +800,7 @@ extern void fn_1_E174(void);
 extern void fn_1_F3D0(LiveCamera *);
 s32 fn_1_3FC28(void);
 
-void fn_1_627C(void) {
+void fn_1_627C(s32 index) {
     f32 width;
     f32 height;
     s8 mode = CAM_MODE;

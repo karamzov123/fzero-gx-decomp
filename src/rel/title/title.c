@@ -25,6 +25,7 @@
 #include "font.h"
 #include "version.h"
 #include "game/rand.h"
+#include "rel/main_rel/task_manager.h"
 
 
 
@@ -48,7 +49,7 @@ extern u32 lbl_801A63C0;
 
 #include "mathutil_data.h"
 
-extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 #if VERSION == VERSION_PAL
 #include "game/tv_mode.h"
 extern s32 fn_80008E30(s32); /* 60 Hz frame count to the display's frame rate */
@@ -59,18 +60,16 @@ extern s16 rgn_fn_1_A728C(void);
 #define FRAMES(n) (n)
 #endif
 extern void fn_80005E0C(void);
-extern void fn_80007AB4(GXColor *);
+extern void fn_80007AB4(GXColor color);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_8006CE1C(f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_1_37E98(void);
 extern void timer_set_flag_da6(void);
-extern void fn_1_3CF0(void *, u32);
 extern s32 fn_1_3F8C(const char *, void (*)(void), void *, u32);
 extern void fn_1_407C(void);
 extern void fn_1_41A8(void);
 extern void fn_1_426C(s32);
-extern TaskManager *fn_1_435C(TaskManager *manager);
 extern void fn_1_4A00(s32, u8, void *);
 extern s32 fn_1_4CAC(void);
 extern void fn_1_4FEC(void);
@@ -97,7 +96,7 @@ extern u16 fn_1_486C4(u32);
 extern void fn_1_49514(GXColor);
 extern void fn_1_49528(GXColor);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D2AC(GXColor *, f32, f32);
+extern void fn_1_4D2AC(GXColor arg0, f32 arg1, f32 arg2);
 extern void fn_1_4D494(void);
 extern void fn_1_4D4C8(GXColor, f32, f32);
 extern s32 fn_1_4E724(FontDrawPacket *);
@@ -266,8 +265,8 @@ s16 lbl_8_bss_224;  /* demo course */
 int lbl_8_bss_228;  /* demo text frames left */
 int lbl_8_bss_22C;  /* demo text step */
 u8 lbl_8_bss_230;
-void *lbl_8_bss_234;
-void *lbl_8_bss_238;
+TaskManager *lbl_8_bss_234;
+TaskManager *lbl_8_bss_238;
 u8 lbl_8_bss_23C;
 u8 lbl_8_bss_23D;
 u16 lbl_8_bss_23E;  /* logo frames left */
@@ -4807,7 +4806,7 @@ void fn_8_EC4(void) {
     fn_1_A1360();
     {
         GXColor color = { 0, 0, 0, 0 };
-        fn_80007AB4(&color);
+        fn_80007AB4(color);
     }
 
     if (title_logo_lines[lbl_8_bss_240][0].image != -2) {
@@ -5714,7 +5713,7 @@ void fn_8_2660(void) {
             DRAW_YES_NO(&lbl_8_bss_260, 0.09f - 0.07f);
             {
                 GXColor color = { 255, 255, 255, 255 };
-                fn_1_4D2AC(&color, 0.1f - 0.07f, 40.0f);
+                fn_1_4D2AC(color, 0.1f - 0.07f, 40.0f);
             }
         }
         break;

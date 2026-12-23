@@ -672,7 +672,7 @@ extern s32 fn_1_B7CD4(void);
 extern void fn_1_B7F24(void);
 extern u32 SelSinglecheckDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_535A0(void *, f32,f32,f32,f32,f32,f32);
-extern void fn_1_14083C(s32, s32, f32, f32, s32, s32, s32);
+extern void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32 arg6);
 extern void fn_10_E034(RaceSelect *arg);
 extern void fn_10_E600(void);
 extern void fn_10_D044(void);
@@ -688,7 +688,7 @@ extern void fn_1_133DBC(s32);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_13D02C(void);
 extern void fn_1_13B328(u32 arg0, s32 arg1);
-extern void fn_1_50164(f32, f32, f32, f32, void *);
+extern void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void fn_1_50A90(void *,u32,u32,u32,u32);
 extern void fn_10_F050(s32 arg0, s32 arg1);
 extern u16 fn_1_486C4(u32);
@@ -707,7 +707,7 @@ extern void fn_10_10DB0(void);
 extern void fn_10_18A50(const RaceSelect *arg0, s32 y);
 extern void fn_10_21DA8(void);
 extern void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0);
-extern void fn_1_136174(s16 x, s16 y, s32 type, s16 glyph, s16 id, s16 slot, s32 unknown, f32 scale_x, f32 scale_y);
+extern void fn_1_136174(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 type, s16 glyph, s16 id, s16 slot, s32 unknown);
 extern void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2);
 extern void fn_1_1368A0(s16 arg0, s16 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern int fn_1_4CAC(void);
@@ -804,7 +804,7 @@ extern void fn_1_EB8F4(void);
 extern int fn_1_142004(u32);
 extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
-extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
 extern void fn_80073A58(s32, void *, s32);
@@ -849,7 +849,7 @@ extern s16 fn_1_12C930(s16);
 extern s32 fn_10_1A760(s16 *id);
 extern u32 lbl_10_bss_555FC;
 extern void fn_10_1A8B0(s16 x, s16 y);
-extern void fn_1_13A994(s32,s32,s32,s32,s16,s32,f32,f32);
+extern void fn_1_13A994(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 font, s16 machine, s16 language, s32 variant);
 extern void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...);
 extern void fn_10_1E398(void);
 extern void fn_10_21978(void);
@@ -1699,7 +1699,7 @@ void SelModeDisp(void) {
         }
 
         if (active == 1) {
-            fn_1_14083C(0x140, arg4, (9.0f), (1.0f), 0x136, arg6, 0xa);
+            fn_1_14083C(0x140, arg4, 0x136, arg6, 0xa, (9.0f), (1.0f));
         }
         fn_10_E45C();
     }
@@ -1797,7 +1797,7 @@ void fn_10_E600(void) {
         COLOR(g, 80.0f);
         COLOR(b, 80.0f);
     }
-    fn_1_50164(210.0f,230.0f,1.0f,1.0f,&packet);
+    fn_1_50164(&packet, 210.0f, 230.0f, 1.0f, 1.0f);
     DRAW();
     packet = lbl_1_rodata_26F8;
     packet.image = 0x9f42;
@@ -1811,7 +1811,7 @@ void fn_10_E600(void) {
         COLOR(g, 80.0f);
         COLOR(b, 80.0f);
     }
-    fn_1_50164(210.0f,230.0f,1.0f,1.0f,&packet);
+    fn_1_50164(&packet, 210.0f, 230.0f, 1.0f, 1.0f);
     DRAW();
     packet = lbl_1_rodata_26F8;
     packet.image = 0x9f26;
@@ -1880,7 +1880,7 @@ void fn_10_E600(void) {
     packet.y = 362.0f;
     packet.z = 90.0f;
     packet.flags = 10;
-    fn_1_50164(524.0f,72.0f,11.0f,11.0f,&packet);
+    fn_1_50164(&packet, 524.0f, 72.0f, 11.0f, 11.0f);
     fn_1_49410();
     fn_1_495C8(1);
     fn_1_4954C(1.0f);
@@ -2321,7 +2321,7 @@ void fn_10_FF54(void) {
     fn_1_13B328(0x40800000, 0);
     fn_1_134EE4(0, 1, 0, (0.0f));
     fn_1_135894( (s16)(0xd5), (s16)(0x16e - (lbl_801A66B4 == 5 ? 0 : (val > 0x28 ? 4 : 7))), (s32)(6), (s32)(val), (s32)(0), idx, (s32)(0), (1.0f), (1.0f));
-    fn_1_136174(0xd5, 0x163, 1, val, (s16)lbl_801A66B4, idx, 0, (0.5f), (0.5f));
+    fn_1_136174(0xd5, 0x163, (0.5f), (0.5f), 1, val, (s16)lbl_801A66B4, idx, 0);
     fn_1_13EDDC(0x1f9, 0x181, val, idx, 0);
     fn_1_1363F0(idx, 0, 1);
     fn_1_1368A0(val, idx, 0, (373.0f), (354.0f), (68.0f), (1.0f), (1.0f));
@@ -2397,7 +2397,7 @@ void fn_10_10168(void) {
             offset = lbl_801A66B4 == 5 ? 0 : (machine > 40 ? 4 : 7);
             fn_1_135894(263, 366 - offset, 6, machine, 0, v0, variant, 1.0f, 1.0f);
         }
-        fn_1_136174(263, 355, 1, machine, (s16)lbl_801A66B4, v0, variant, 0.5f, 0.5f);
+        fn_1_136174(263, 355, 0.5f, 0.5f, 1, machine, (s16)lbl_801A66B4, v0, variant);
         fn_1_1363F0(v0, variant, 0);
         fn_1_1368A0(machine, v0, variant, 384.0f, 354.0f, 72.0f, 1.0f, 1.0f);
         offset = fn_1_A5DC4() ? 72 : 88;
@@ -2706,7 +2706,7 @@ void fn_10_111E8(void) {
         packet.y = 67.0f;
         packet.z = 100.0f;
         packet.flags = 6;
-        fn_1_50164(64.0f, 219.0f, 8.0f, 8.0f, &packet);
+        fn_1_50164(&packet, 64.0f, 219.0f, 8.0f, 8.0f);
     }
     if (show_right) {
         packet = lbl_1_rodata_26F8;
@@ -2723,7 +2723,7 @@ void fn_10_111E8(void) {
         packet.y = 67.0f;
         packet.z = 100.0f;
         packet.flags = 6;
-        fn_1_50164(64.0f, 219.0f, 8.0f, 8.0f, &packet);
+        fn_1_50164(&packet, 64.0f, 219.0f, 8.0f, 8.0f);
     }
     for (i = 0; i < lbl_10_bss_1A; i++) {
         for (j = 0; j < lbl_10_bss_18; j++) {
@@ -3514,7 +3514,7 @@ void fn_10_13B24(s16 arg0, u8 arg1, s32 arg2) {
     }
 
     fn_1_135894((s32)x + 0x68, 0x15E, 10, id, 0, arg0, arg2, 0.66f, 0.6f);
-    fn_1_136174((s16)((s32)x + 0xA1), 0x168, 2, id, (s16)lbl_801A66B4, arg0, arg2, 0.46f, 0.5f);
+    fn_1_136174((s16)((s32)x + 0xA1), 0x168, 0.46f, 0.5f, 2, id, (s16)lbl_801A66B4, arg0, arg2);
     fn_1_1368A0(id, arg0, arg2, (f32)((s32)x + 0x62), 373.0f, 63.0f, 0.8f, 0.8f);
     fn_1_13A848((s32)x + 0xA3, 0x1A9, 2, id, arg2, 0.48f, 0.5833333f);
     fn_1_13A9B8((s16)((u32)x + 0xA3), 0x1B9, 2, id, (s16)lbl_801A66B4, arg2, 0x88, 0.6f, 0.6f);
@@ -3611,7 +3611,7 @@ static void sel_draw_panel(s16 x, s16 y, s16 z, s16 w, s16 h) {
     packet.x = x;
     packet.y = y;
     packet.z = z;
-    fn_1_50164(w, h, 44.0f, 28.0f, &packet);
+    fn_1_50164(&packet, w, h, 44.0f, 28.0f);
 
     packet = lbl_1_rodata_26F8;
     packet.image = 0xA109;
@@ -4110,7 +4110,7 @@ void fn_10_14FDC(RaceSelect *state) {
             packet.flags = 10;
             packet.color = color;
             packet.color_add = flash;
-            fn_1_50164(barWidth[count], 92.0f, 32.0f, 28.0f, (void *)(FontDrawPacket *)(&packet));
+            fn_1_50164((void *)(FontDrawPacket *)(&packet), barWidth[count], 92.0f, 32.0f, 28.0f);
 
             found = 0;
             for (j = 3; j >= 0; j--) {
@@ -4395,7 +4395,7 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
     pkt.y = 74.0f;
     pkt.color_add = color;
     pkt.flags |= 0x20000;
-    fn_1_50164(304.0f, 208.0f, 24.0f, 32.0f, &pkt);
+    fn_1_50164(&pkt, 304.0f, 208.0f, 24.0f, 32.0f);
 
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x9F28;
@@ -4403,7 +4403,7 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
     pkt.y = 130.0f;
     pkt.color_add = color;
     pkt.flags |= 0x20000;
-    fn_1_50164(304.0f, (f32)fn_1_486C4(0x9F28), 24.0f, 0.0f, &pkt);
+    fn_1_50164(&pkt, 304.0f, (f32)fn_1_486C4(0x9F28), 24.0f, 0.0f);
 
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x9F28;
@@ -4411,7 +4411,7 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
     pkt.y = 250.0f;
     pkt.color_add = color;
     pkt.flags |= 0x20000;
-    fn_1_50164(304.0f, (f32)fn_1_486C4(0x9F28), 24.0f, 0.0f, &pkt);
+    fn_1_50164(&pkt, 304.0f, (f32)fn_1_486C4(0x9F28), 24.0f, 0.0f);
 
     fn_1_49410();
     fn_1_494DC(8);
@@ -4802,7 +4802,7 @@ void fn_10_17814(s32 arg0) {
     packet.x = 350.0f;
     packet.y = 74.0f;
     packet.z = 50.0f;
-    fn_1_50164(252.0f,(f32)fn_1_486C4(0x9f29),24.0f,8.0f,&packet);
+    fn_1_50164(&packet, 252.0f, (f32)fn_1_486C4(0x9f29), 24.0f, 8.0f);
     packet = lbl_1_rodata_26F8;
     packet.image = 18;
     packet.x = 350 + (fn_1_48690(0x9f29) >> 1);
@@ -4892,7 +4892,7 @@ void fn_10_17E44(const RaceSelect *arg0, s32 arg1, s32 arg2) {
         fn_1_12EF80(lbl_10_bss_5568C, &col, &row);
         fn_1_128E8C(((col - 6) * 6 + row) & 0xFF, &rec);
         if (rec.field_18 == 0 || (rec.field_0 == 8 && rec.field_1 == 44 && rec.field_2 == 287)) {
-            fn_1_50164(256.0f, 136.0f, 8.0f, 8.0f, &packet);
+            fn_1_50164(&packet, 256.0f, 136.0f, 8.0f, 8.0f);
             fn_1_49410();
             fn_1_494DC(5);
             fn_1_495B0(0x80000000);
@@ -5852,11 +5852,11 @@ void SelMagCardDataDisp(void) {
     car = lbl_1_bss_8B3A0.players[(s16)id].car;
     fn_1_134EE4(0, 1, 0, 0.0f);
     fn_1_135894(213, 366, 6, car, 0, id, 0, 1.0f, 1.0f);
-    fn_1_136174(213, 355, 1, car, (s16)lbl_801A66B4, id, 0, 0.5f, 0.5f);
+    fn_1_136174(213, 355, 0.5f, 0.5f, 1, car, (s16)lbl_801A66B4, id, 0);
     fn_1_1363F0(id, 0, 1);
     fn_1_1368A0(car, id, 0, 373.0f, 354.0f, 68.0f, 1.0f, 1.0f);
     fn_1_13A848(448, 276, 1, car, 0, 0.64f, 0.66f);
-    fn_1_13A994(448, 296, 1, car, (s16)lbl_801A66B4, 0, 0.5f, 0.5f);
+    fn_1_13A994(448, 296, 0.5f, 0.5f, 1, car, (s16)lbl_801A66B4, 0);
     fn_1_133DBC(1);
     {
         Text table[13][6] = {
@@ -6301,9 +6301,7 @@ void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...) {
     loc_78.x = f;
     loc_78.y = (f32)(s32)arg1;
     loc_78.z = (20.0f);
-    fn_1_50164((216.0f), (27.0f),
-               (8.0f), (8.0f),
-               (void *)&loc_78);
+    fn_1_50164((void *)&loc_78, (216.0f), (27.0f), (8.0f), (8.0f));
 
     loc_78 = lbl_1_rodata_26F8;
     loc_78.image = 0x10000 - 25045;
@@ -6431,7 +6429,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     }
     loc_54.x = (356.0f);
     loc_54.y = (f32)v0;
-    fn_1_50164((240.0f), (50.0f), (8.0f), (8.0f), &loc_54);
+    fn_1_50164(&loc_54, (240.0f), (50.0f), (8.0f), (8.0f));
     if ((s32)arg0->unk_10 == 0) {
         fn_1_49410();
         fn_1_495C8(9);
@@ -6660,7 +6658,7 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
 
     sp.x = (f32)a;
     sp.y = (f32)b;
-    fn_1_50164(240.0f, 142.0f, 8.0f, 8.0f, &sp);
+    fn_1_50164(&sp, 240.0f, 142.0f, 8.0f, 8.0f);
 
     if (arg0->unk_14 == 0) {
         fn_1_49410();
@@ -7248,7 +7246,7 @@ void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha) {
         param.z = 5.0f + width;
         param.flags = 6;
         param.alpha = a;
-        fn_1_50164(424.0f, 80.0f, 8.0f, 8.0f, &param);
+        fn_1_50164(&param, 424.0f, 80.0f, 8.0f, 8.0f);
         fn_10_200D8(arg->f14, arg->x + 0xB8, arg->y + 0x26, width, a);
         fn_1_49410();
         fn_1_496FC((f32)(arg->x + 0xF5), (f32)(arg->y + 0x26));
@@ -7954,7 +7952,7 @@ void fn_10_21E30(void) {
     fn_1_4F734(&packet);
     packet.image = 0xA109;
     packet.z = 60.0f;
-    fn_1_50164(116.0f, 92.0f, 32.0f, 28.0f, &packet);
+    fn_1_50164(&packet, 116.0f, 92.0f, 32.0f, 28.0f);
     fn_1_141338(rank, 320, 240, 45, 1.0f);
     }
     sprintf(text, SEL_PAL("[ %s CLASS ]", "[ %s ]"), lbl_10_data_2CDC[classRows[cls]][lang]);

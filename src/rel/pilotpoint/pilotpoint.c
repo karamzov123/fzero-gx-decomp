@@ -30,6 +30,7 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
+#include "rel/main_rel/task_manager.h"
 
 /* pilotpoint.c: the pilot point screen after a race (fze.pilotpoint.rel, one translation unit) */
 
@@ -78,8 +79,6 @@ extern void fn_1_A514C(s32);
 
 extern u32 light_calc_buf_size(u32, u32, u32);
 extern void light_init_buf(uintptr_t);
-extern void fn_1_3CF0(uintptr_t, u32);
-extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
@@ -501,8 +500,8 @@ s32 lbl_14_bss_C = 0;
 s32 lbl_14_bss_10 = 0;
 uintptr_t lbl_14_bss_14 = 0;
 void *lbl_14_bss_18 = NULL;
-uintptr_t lbl_14_bss_1C;
-uintptr_t lbl_14_bss_20;
+TaskManager *lbl_14_bss_1C;
+TaskManager *lbl_14_bss_20;
 s32 lbl_14_bss_24;
 s32 lbl_14_bss_28;
 s32 lbl_14_bss_2C;
@@ -561,10 +560,10 @@ void _prolog(void) {
     lbl_14_bss_14 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
     light_init_buf(lbl_14_bss_14);
 
-    lbl_14_bss_1C = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 788);
+    lbl_14_bss_1C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 788);
     fn_1_3CF0(lbl_14_bss_1C, 0x80);
 
-    lbl_14_bss_20 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 789);
+    lbl_14_bss_20 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 789);
     fn_1_3CF0(lbl_14_bss_20, 0x80);
 
     fn_1_435C(lbl_14_bss_20);

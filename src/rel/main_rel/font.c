@@ -213,7 +213,7 @@ typedef struct FontViewer {
 
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, uintptr_t, u32, ARQCallback);
-extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void *OSAllocFromArenaHi(u32 size, u32 align);
 extern uintptr_t OSAllocFromArenaLo(u32, u32);
 
@@ -322,7 +322,7 @@ void fn_1_4E500(void);
 void fn_1_4E638(s32 arg);
 void fn_1_4E6F4(void);
 s32 fn_1_4E724(FontDrawPacket *arg);
-void fn_1_50164(f32 width, f32 height, f32 a, f32 b, FontDrawPacket *packet);
+void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 f32 fn_1_519FC(f32 value);
 f32 fn_1_51AC0(f32 value);
 f32 fn_1_51B84(f32 value);
@@ -3236,7 +3236,7 @@ void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
         draw.flags = 10;
         draw.color = arg0;
         draw.alpha = alpha;
-        fn_1_50164(width+arg2, height+arg2, 13.0f, 26.0f, &draw);
+        fn_1_50164(&draw, width+arg2, height+arg2, 13.0f, 26.0f);
     }
 }
 
@@ -3287,15 +3287,15 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     s.y = (s32)((top + bottom) / 2.0f);
     x = w + ofs;
     y = h + ofs;
-    fn_1_50164(x, y, 2.0f, 2.0f, &s);
+    fn_1_50164(&s, x, y, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(4.0f + x, 2.0f + y, 2.0f, 2.0f, &s);
+    fn_1_50164(&s, 4.0f + x, 2.0f + y, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(8.0f + x, 4.0f + y, 2.0f, 2.0f, &s);
+    fn_1_50164(&s, 8.0f + x, 4.0f + y, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(12.0f + x, 6.0f + y, 2.0f, 2.0f, &s);
+    fn_1_50164(&s, 12.0f + x, 6.0f + y, 2.0f, 2.0f);
     s.alpha *= 0.8f;
-    fn_1_50164(16.0f + x, 8.0f + y, 2.0f, 2.0f, &s);
+    fn_1_50164(&s, 16.0f + x, 8.0f + y, 2.0f, 2.0f);
 }
 
 #if VERSION == VERSION_JPN

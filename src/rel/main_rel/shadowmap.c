@@ -73,13 +73,13 @@ typedef struct ShadowQuad {
 #include "mathutil_data.h"
 
 extern void *GXGetTexBufferSize(int, int, int, int, int);
-extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
-extern void GXCopyTex(void *, s32);
-extern u32 GXSetTevColor(u32, void *);
+extern void GXCopyTex(void* dest, u8 clear);
+extern void GXSetTevColor(s32 id, ShadowColor color);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D89C(f32, f32);
 extern void lbl_8006DF44(void);
@@ -88,12 +88,12 @@ extern void lbl_8006E0D8(f32, f32, f32);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void fn_8006F1F0(void *, void *, void *);
 extern void fn_80072270(void *);
-extern void fn_800725DC(ShadowColor);
-extern void fn_80072614(ShadowColor);
+extern void fn_800725DC(ShadowColor color);
+extern void fn_80072614(ShadowColor color);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(u32, u32, u32, u32);
-extern void fn_800744F8(ShadowColor, u32);
+extern void fn_800744F8(ShadowColor color, u32 z);
 extern void fn_80077BAC(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
@@ -395,7 +395,7 @@ void shadowmap_draw_quad(ShadowQuad *quad) {
     fn_800734A8(0, 0, 0, 0xFF);
     fn_80072AB0(0, 0, 0);
     color = quad->color;
-    GXSetTevColor(1, &color);
+    GXSetTevColor(1, color);
     fn_80072C24(0, 0xF, 0xF, 0xF, 2);
     fn_80072D64(0, 0, 0, 0, 1, 0);
     fn_80072CC4(0, 7, 7, 7, 4);

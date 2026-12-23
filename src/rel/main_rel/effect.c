@@ -954,8 +954,8 @@ typedef struct fn_1_68054_EffectEntry {
     EffectObject *owner;
 } fn_1_68054_EffectEntry;
 
-extern u32 GXGetTexBufferSize(u16, u16, u32, u32, u8);
-extern void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s32 fn_1_15578(Vec3 *from, Vec3 *to, u32 *arg2, Vec3 *normal, u32 mask, s32 *arg5, s32 arg6, intptr_t arg7, s32 arg8, intptr_t arg9);
@@ -1018,14 +1018,14 @@ extern int ptclput_add_pair(const void *, const void *);
 extern s32 ptclput_add_entry(void *);
 extern f32 get_perspective_tan(void);
 extern void fn_1_A8E78(const char *);
-extern void GXCopyTex(void *, u8);
+extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_8006E294(void *);
 extern void fn_8006E2B0(Vec3 *, Vec3 *);
 extern void fn_8006EDBC(void *, void *, s16 *, s16 *);
 extern void fn_8006EF10(void *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);
 extern void fn_8006F9A4(f32, Vec3 *, Vec3 *, void *);
-extern void fn_8006FA24(void *, void *, void *, f32);
+extern void fn_8006FA24(f32 arg0, void *arg1, void *arg2, void *arg3);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073A58(int, void *, s8);
 extern void fn_80073B50(u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -3133,7 +3133,7 @@ void fn_1_5C83C(EffectObject *self) {
         self->unk_94.z += (0.2f * self->vel.z);
     }
 
-    fn_8006FA24(self->mtx, mtx, self->mtx, 0.05f);
+    fn_8006FA24(0.05f, self->mtx, mtx, self->mtx);
 
     self->drag += (0.05f * (self->drag_target - self->drag));
     self->scale += (0.2f * (self->scale_target - self->scale));

@@ -214,7 +214,7 @@ void fn_1_D17E8(void) {
 /* fzgx:begin fn_1_D1848 */
 extern u8 fn_1_86624(void);
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
-extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
+extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 
 void fn_1_D1848(void) {
     u32 texsize;
@@ -795,7 +795,7 @@ extern void fn_80074CF4(f32, f32, f32);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(s32, s32, s32, s32);
 extern void fn_800744F8(FaceColor, u32);
-extern void GXCopyTex(void *, u8);
+extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_80007C2C(void);
 extern void fn_80077A18(void);
 extern void *fn_80071268(void *, void *);

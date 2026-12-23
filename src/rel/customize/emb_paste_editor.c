@@ -151,11 +151,11 @@ extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern f32 lbl_8006D188(s32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_1_50164(f32, f32, f32, f32, void *);
+extern void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void fn_1_50A90(void *, s32, s32, s32, s32);
 extern void fn_1_49514(GXColor *);
 extern char *fn_1_14EA74(s16, char *, s16);
-extern void fn_1_870BC(Car *car, s8 a, intptr_t b, s16 c, u8 d, f32 x);
+extern void fn_1_870BC(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void fn_1_87238(void *, s32, f32);
 extern void fn_1_151BDC(void *);
 extern void fn_1_14E2DC(CarPart *parts, s16 lod, f32 alpha);
@@ -167,7 +167,7 @@ extern void fn_1_FD1D4(void);
 extern void fn_1_FD27C(void);
 extern void fn_1_FD324(void);
 extern void fn_1_FDC00(void);
-extern void fn_1_133DBC(s32 mode);
+extern void fn_1_133DBC(void *context);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32);
 extern void fn_1_138120(char *);
@@ -183,12 +183,12 @@ extern void light_load_spec(Vec3 *);
 extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
 extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(GXLightObj *, GXColor *);
+extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(GXLightObj *, int);
 extern void light_set_mask(int);
 extern void fn_80074CF4(f32, f32, f32);
-extern void fn_1_FC414(void *, void *);
+extern void fn_1_FC414(void *arg0, int arg1);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern s32 fn_1_1310E0(void);
 extern s32 fn_1_B7F08(void);
@@ -659,7 +659,7 @@ void fn_3_CE94(s16 language) {
                 pkt.color.b = 160;
                 pkt.flags = 5;
             }
-            fn_1_50164(274.0f, 20.0f, 0.0f, 0.0f, &pkt);
+            fn_1_50164(&pkt, 274.0f, 20.0f, 0.0f, 0.0f);
         }
     }
 #if VERSION != VERSION_JPN
@@ -958,7 +958,7 @@ void fn_3_E5D4(PasteCam *cam) {
     Car work __attribute__((aligned(32)));
 
     if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.car < 0x29) {
-        fn_1_870BC(lbl_3_bss_7EDCC, 0, (uintptr_t)lbl_3_bss_7EDCC, 0, 1, 1.0f);
+        fn_1_870BC(lbl_3_bss_7EDCC, 0, lbl_3_bss_7EDCC, 0, 1, 1.0f);
         if (fn_3_F948(lbl_3_bss_7EE40.emblems) && lbl_3_bss_7EDD8.unk_1C == 0) {
             fn_1_87238(lbl_3_bss_7EDCC, 0, 1.0f);
         }
@@ -1277,7 +1277,7 @@ void fn_3_F878(void) {
     GXInitLightDir(&light, pos.x, pos.y, pos.z);
     GXInitLightSpot(&light, 0.0f, 0);
     color = (GXColor){255, 255, 255, 255};
-    GXInitLightColor(&light, &color);
+    GXInitLightColor(&light, color);
     GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
     light_load_obj(&light, 1);
     light_set_mask(1);
@@ -1481,7 +1481,7 @@ void fn_3_FD30(void) {
                 sound_se_play(0xA9010000);
                 fn_80008BEC(&lbl_3_bss_7EE40.emblems[lbl_3_bss_7EDD8.unk_15], 0, sizeof(MachineEmblem));
                 fn_80008BEC(&lbl_3_bss_87040.emblems[lbl_3_bss_7EDD8.unk_15], 0, sizeof(MachineEmblem));
-                fn_1_FC414(&lbl_3_bss_8F200, (void *)1);
+                fn_1_FC414(&lbl_3_bss_8F200, 1);
                 lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 1;
             } else {
                 lbl_3_bss_7EDD8.unk_10 = lbl_3_bss_7EDD8.unk_C;
@@ -2091,7 +2091,7 @@ void fn_3_11A38(void) {
 void fn_3_11F60(u32 value0, u32 value1) {
     lbl_3_bss_7EDD8.unk_4 = value1;
     lbl_3_bss_7EDD8.unk_0 = value0;
-    fn_1_FC414(&lbl_3_bss_8F200, (void *)(int)(1));
+    fn_1_FC414(&lbl_3_bss_8F200, (1));
 }
 
 void fn_3_11FA0(void) {
@@ -2327,7 +2327,7 @@ void fn_3_12B14(void) {
     u8 i;
     u8 j;
 
-    fn_1_FC414(&lbl_3_bss_8F200, (void *)(1));
+    fn_1_FC414(&lbl_3_bss_8F200, (1));
     eye = lbl_3_bss_9F6C8 = (Vec3){0.0f, 0.0f, 5.0f};
     at = lbl_3_bss_9F6D4 = (Vec3){0.0f, 0.0f, 0.0f};
     lbl_3_bss_9F690.view.eye = eye;

@@ -53,9 +53,9 @@ AvMaterialCallback lbl_801A6D40;
 #include "mathutil_data.h"
 extern f32 lbl_8019F008[7];    /* projection parameters */
 
-extern void GXInitTexObj(GXTexObj *obj, void *image, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmap);
+extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
-extern void GXSetTevColor(u32 id, GXStateColor color);
+extern void GXSetTevColor(s32 id, GXStateColor color);
 extern void fn_80072168(u32 enable);
 extern void fn_800725DC(GXStateColor color);
 extern void fn_80072614(GXStateColor color);

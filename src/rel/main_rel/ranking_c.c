@@ -47,7 +47,7 @@ extern void fn_1_9A7A8(void *);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);
 extern f32 lbl_8006D188(u32);
-extern u32 fn_1_627C(u32);
+extern void fn_1_627C(s32 index);
 extern void *fn_1_8627C(s32);
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
