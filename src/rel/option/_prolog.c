@@ -306,7 +306,14 @@ extern void RumbleSetEnableMask(u8);
 extern u8 RumbleGetEnableMask(void);
 extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
+#ifdef __MWERKS__
+/* render_util.c takes both colours by value. option_blink_color passes on its own parameters without the copies MWCC
+ * makes for that, and its callers store the result as one word, so the prototype here has pointers and a word; by the EABI
+ * the call is the same. */
+extern u32 fn_80007F70(GXColor *from, GXColor *to, f32 speed, s32 counter);
+#else
 extern GXColor fn_80007F70(GXColor from, GXColor to, f32 speed, s32 counter);
+#endif
 extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 extern void GXSetTevColor(s32, GXColor);
 extern void ADXT_SetOutVol(void *, s32);
@@ -3320,9 +3327,17 @@ static inline u32 fn_4_4DF8_get(s32 kind, s32 field) {
     }
 
 /* Blends two colours with the cursor blink timer. */
+#ifdef __MWERKS__
+#define SET_BLINK_COLOR(dst, from, to, t) (*(u32 *)&(dst) = option_blink_color(from, to, t))
+static u32 option_blink_color(GXColor from, GXColor to, f32 t) {
+    return fn_80007F70(&from, &to, t, lbl_4_bss_2);
+}
+#else
+#define SET_BLINK_COLOR(dst, from, to, t) ((dst) = option_blink_color(from, to, t))
 static GXColor option_blink_color(GXColor from, GXColor to, f32 t) {
     return fn_80007F70(from, to, t, lbl_4_bss_2);
 }
+#endif
 
 void fn_4_4DF8(void) {
     u32 i;
@@ -3573,7 +3588,7 @@ void fn_4_4DF8(void) {
         {
             static const GXColor from = {0x00, 0xFF, 0xFF, 0x00};
             static const GXColor to = {0x00, 0x80, 0x80, 0x00};
-            p.color = option_blink_color(from, to, 1.0f);
+            SET_BLINK_COLOR(p.color, from, to, 1.0f);
         }
         if (lbl_4_bss_11A < 4) {
             switch (n) {
@@ -3749,7 +3764,7 @@ void fn_4_4DF8(void) {
         {
             static const GXColor from = {0x00, 0xFF, 0xFF, 0x00};
             static const GXColor to = {0x00, 0x80, 0x80, 0x00};
-            p.color = option_blink_color(from, to, 1.0f);
+            SET_BLINK_COLOR(p.color, from, to, 1.0f);
         }
         if (lbl_4_bss_11A < 4) {
             switch (n) {
