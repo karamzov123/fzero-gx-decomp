@@ -196,7 +196,7 @@ extern void BackGroundDisp(void);
 extern void fn_1_7ACDC(int);
 extern void fn_1_79100(void);
 extern void fn_80006E10(const char *);
-extern void fn_1_7F518(s16, char *, s32);
+extern char *fn_1_7F518(s16, char *, s32);
 extern uintptr_t fn_1_12A350(char *name, u32 arg1);
 extern void fn_1_12AB38(const char *);
 extern void *fn_1_12AC00(const char *);
@@ -95150,7 +95150,7 @@ break;
 case 4:
 fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, game_b_strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
 fn_1_49514(white);
-fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length);
+fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, lbl_17_bss_148);
 break;
 case 5:
 fn_1_4AE0C("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", lbl_17_bss_144, lbl_17_bss_148);
@@ -95165,7 +95165,7 @@ case 8:
 entry = lbl_17_bss_D8[1];
 fn_1_4AE0C("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, game_b_strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
 fn_1_49514(white);
-fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", lbl_17_bss_148, entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length);
+fn_1_4AE0C("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, lbl_17_bss_148);
 break;
 case 9:
 fn_1_4AE0C("INT MAN [%2d]:%3d\n", lbl_17_bss_60.unk_C + 1, lbl_17_bss_60.unk_0);

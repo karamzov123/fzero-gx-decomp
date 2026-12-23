@@ -361,7 +361,7 @@ void camera_c_dump_key_short(const char *name) {
         OSReport("\t{ 00,{  %8.3f, %8.3f, %8.3f }, {  %8.3f, %8.3f, %8.3f }, %5d,  %11.3f, %s},\n",
                  lbl_1_bss_10D8[0].pos.x, lbl_1_bss_10D8[0].pos.y, lbl_1_bss_10D8[0].pos.z,
                  lbl_1_bss_10D8[1].pos.x, lbl_1_bss_10D8[1].pos.y, lbl_1_bss_10D8[1].pos.z,
-                 lbl_1_bss_10D8[0].roll, name, lbl_1_bss_10D8[0].pers);
+                 lbl_1_bss_10D8[0].roll, lbl_1_bss_10D8[0].pers, name);
     }
 }
 
@@ -369,7 +369,7 @@ void camera_c_dump_key_raw(const char *name) {
     OSReport("\t{ 00,{  %8.3f, %8.3f, %8.3f }, {  %8.3f, %8.3f, %8.3f }, %5d,  %11.3f, %s},\n",
              lbl_1_bss_10D8[0].pos.x, lbl_1_bss_10D8[0].pos.y, lbl_1_bss_10D8[0].pos.z,
              lbl_1_bss_10D8[0].at.x, lbl_1_bss_10D8[0].at.y, lbl_1_bss_10D8[0].at.z,
-             lbl_1_bss_10D8[0].roll, name, lbl_1_bss_10D8[0].pers);
+             lbl_1_bss_10D8[0].roll, lbl_1_bss_10D8[0].pers, name);
 }
 
 void camera_snapshot(void) {

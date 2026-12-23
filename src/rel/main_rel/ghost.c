@@ -330,7 +330,7 @@ extern void fn_80006E10(char *);
 extern void fn_1_80058(s8, void *);
 extern void fn_1_80130();
 extern void fn_1_800C4();
-extern void * fn_1_7F518(s16, void *, s32);
+extern char *fn_1_7F518(s16 car_type, char *name, s32 initialize);
 extern uintptr_t fn_1_12A350(char *name, u32 arg1);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(intptr_t value);

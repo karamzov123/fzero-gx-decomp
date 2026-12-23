@@ -517,8 +517,8 @@ extern void light_init_buf(uintptr_t);
 extern void LightMain(u8 *buf);
 extern void FogMain(void);
 extern void FogOff(void);
-extern void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
-extern char *fn_1_7F58C(s16, void *, u8, s32);
+extern char *fn_1_7F518(s16 car_type, char *name, s32 initialize);
+extern char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void fn_1_8001C(void);
 extern void fn_1_80058(u8, GameEntry *);
 extern void fn_1_8019C(void *);
@@ -8180,8 +8180,8 @@ void fn_1_3F5F8(void)
     s16 j;
     s32 mode;
     s16 car;
-    u32 name[16];
-    s32 path[17];
+    char name[0x40];
+    char path[0x44];
 
     lod = game_car_lod_base();
     {

@@ -587,8 +587,8 @@ void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 void *fn_1_7F254(void *arg0, s16 arg1);
 void fn_1_7F3AC(Car *car);
 uintptr_t fn_1_7F428(u32 arg0);
-void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
-void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize);
+char *fn_1_7F518(s16 car_type, char *name, s32 initialize);
+char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize);
 void fn_1_7F658(Car *arg0);
 void fn_1_7F934(void *arg0);
 void fn_1_7F954(Car *cars, s8 count);
@@ -1619,33 +1619,33 @@ char *fn_1_7F49C(s16 arg0, s16 arg1, char *arg2) {
 /* fzgx:end fn_1_7F49C */
 
 /* fzgx:begin fn_1_7F518 */
-// Initializes the car test entry and optionally performs its follow-up setup.
+// Initializes the name test entry and optionally performs its follow-up setup.
 
-void *fn_1_7F518(s16 car_type, void *car, s32 initialize) {
-    strcpy(car, lbl_1_data_1F4FC[car_type]);
+char *fn_1_7F518(s16 car_type, char *name, s32 initialize) {
+    strcpy(name, lbl_1_data_1F4FC[car_type]);
     if (initialize == 1) {
-        fn_1_801F8(car_type, car);
+        fn_1_801F8(car_type, name);
     }
-    return car;
+    return name;
 }
 /* fzgx:end fn_1_7F518 */
 
 /* fzgx:begin fn_1_7F58C */
-void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize) {
-    strcpy(car, lbl_1_data_1F4FC[car_type]);
+char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize) {
+    strcpy(name, lbl_1_data_1F4FC[car_type]);
     if (initialize == 1) {
-        fn_1_801F8(car_type, car);
+        fn_1_801F8(car_type, name);
     }
     if (suffix) {
         if (suffix >= 4) {
-            sprintf(car, lbl_1_data_20530, car, suffix - 4);
+            sprintf(name, lbl_1_data_20530, name, suffix - 4);
         } else {
-            sprintf(car, lbl_1_data_2053C, car, suffix);
+            sprintf(name, lbl_1_data_2053C, name, suffix);
         }
     } else {
-        sprintf(car, lbl_1_data_20548, car);
+        sprintf(name, lbl_1_data_20548, name);
     }
-    return car;
+    return name;
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end fn_1_7F58C */

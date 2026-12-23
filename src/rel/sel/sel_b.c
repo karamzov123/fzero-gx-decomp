@@ -762,7 +762,7 @@ extern int vsprintf(char *buf, const char *format, va_list args);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern int bg_lig_const_zero_f(void);
 extern u8 fn_1_128DD8(u8 value);
-extern void *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
+extern char *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
 extern void fn_1_53FE4(void *arg, u8 idx);
 extern void fn_1_4CF3C(f32 x, const char *format, ...);
 extern int fn_10_1E57C(int arg0, int arg1, int arg2);

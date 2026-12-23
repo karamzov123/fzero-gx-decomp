@@ -825,7 +825,7 @@ extern void SelCautionDisp(void);
 extern void SelCardAllDisp(void);
 extern void fn_1_B7F24(void);
 u8 lbl_10_bss_55600;
-extern void * fn_1_7F518(s16, void *, s32);
+extern char *fn_1_7F518(s16 car_type, char *name, s32 initialize);
 extern s32 fn_1_12A32C(void *);
 extern void fn_1_12A2B8(u32);
 extern void fn_1_80270(void *, void *);
@@ -851,7 +851,7 @@ extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
 extern void fn_1_A50C8(s32);
 extern void * fn_1_12D254(s16, u32);
 extern void fn_80006E10(const char *);
-extern void fn_1_7F58C(s16, char *, u8, s32);
+extern char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize);
 extern void fn_1_36A94(u8, MachineRecord *);
 u32 lbl_10_bss_55604;
 s16 lbl_10_bss_55608;
@@ -4789,7 +4789,7 @@ void fn_10_924C(SelCarEntry *arg0) {
     if (lbl_1_bss_8B3A0.flags & 0x2000000u) {
         if (lbl_10_data_564[0] == -1) {
             char out[0x20];
-            u8 str[0x20];
+            char str[0x20];
             u32 buf[8];
             u32 one = 1;
 

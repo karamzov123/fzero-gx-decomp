@@ -81,7 +81,7 @@ s32 fn_1_D123C(u8 arg0) {
     s32 sid;
     Fn1_D123CPtr *ptr;
     s16 f;
-    uintptr_t v4;
+    char *v4;
     u8 v1;
     u8 v5;
     u32 *entry;
@@ -95,7 +95,7 @@ s32 fn_1_D123C(u8 arg0) {
     sid = (s8)arg0;
     v1 = fn_1_12C7B8(fn_1_86690(sid));
     ptr = (Fn1_D123CPtr *)fn_1_868C0(sid);
-    v4 = (uintptr_t)lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
+    v4 = lbl_1_data_20D1C[(s16)fn_1_12C930(v1)];
     f = ptr->unk_3B8;
     v5 = f;
     v5 %= 4;
@@ -254,7 +254,7 @@ extern u8 fn_1_86624(void);
 
 void fn_1_D19B8(u8 *arg0) {
     s32 v2;
-    uintptr_t v1;
+    char *v1;
     u8 v3;
     s8 v6;
     s32 i;
@@ -267,7 +267,7 @@ void fn_1_D19B8(u8 *arg0) {
     fn_1_465D0("face_tpl.arc", 3);
     i = 0;
     while (i < (s8)fn_1_86624()) {
-        v1 = (uintptr_t)lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
+        v1 = lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
         fn_1_868C0(i);
         v2 = 31 - PPC_CNTLZW((s8)*arg0);
         v3 = v2;

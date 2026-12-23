@@ -589,7 +589,7 @@ void fn_15_3AC(void) {
 void fn_15_644(void) {
     RaceResult *entry;
     RaceResultEntry *racer;
-    u16 name[18];
+    char name[36];
     s16 dir;
     s16 i;
     s16 id;
@@ -653,7 +653,7 @@ void fn_15_644(void) {
         id = racer->type;
         fn_1_A8DD4("CAR:%2d, TYPE:%2d ", i, id);
         character = lbl_1_data_20B14[fn_1_12C930(id)];
-        fn_1_7F49C(fn_1_12C710(id), 0, (char *)name);
+        fn_1_7F49C(fn_1_12C710(id), 0, name);
         fn_1_A8DD4(" %s(%s) \n", character, name);
         racer++;
     }
@@ -2120,7 +2120,7 @@ void fn_15_4124(void) {
 /* fzgx:begin fn_15_435C */
 #include "rel/main_rel/car_name.h"
 void fn_15_435C(void) {
-    u16 name[16];
+    char name[32];
     GXColor colors[3] = {
         {0x00, 0xFF, 0x00, 0xFF},
         {0x80, 0x80, 0x80, 0xFF},
@@ -2150,7 +2150,7 @@ void fn_15_435C(void) {
             Rob *rob = lbl_15_bss_9C[i];
             char *character = lbl_1_data_20B14[fn_1_12C930(rob->character)];
 
-            fn_1_7F49C(fn_1_12C710(rob->character), 5, (char *)name);
+            fn_1_7F49C(fn_1_12C710(rob->character), 5, name);
             fn_1_4AE0C("%1d\x88\xCA : %s(%s) \n", i + 1, character, name);
         } else {
             switch (i - lbl_15_bss_38) {
