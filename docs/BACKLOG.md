@@ -32,9 +32,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R5 (Portable game C)**:
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
-  - `offset_views`: **196** (down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-22): 372 integer-to-pointer casts,
-    261 pointer-to-integer casts, 419 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
+  - `offset_views`: **171** (2026-12-23; down from 2,719; only 1 active cluster in `views_census.py --skip state/r5_deferred.md`: `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full`, 13 unaligned MC loads).
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-23): 135 integer-to-pointer casts,
+    161 pointer-to-integer casts, 418 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266). This is the
     real size of the item: the `ptr_to_int` pattern (**41**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`
@@ -57,7 +57,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     conversion for any object that functions reach through a pointer. The collision code (`coli.c`,
     `coli_b.c`), `game.c`, `phys.c`, `accessory_b.c`, `ghost.c` and the cameras use the same `CarBody`, `CarProgress`
     and `TrackQuery`. `game.c` still has its own `GameCar` (= `Car`; its 8-byte alignment is unexplained). Left: 13 fields (68 before), all numbers, flags, stream lengths
-    or CPU contexts, not addresses of the game's objects.
+    or CPU contexts, not addresses of the game's objects. 2026-12-23: the task scheduler is declared once
+    (`rel/main_rel/task_manager.h`) and every task manager, light buffer, frame buffer, interview script and car texture
+    is held in a pointer. Most casts left are in the SDK (`OSLink.c`, `OS.c`, `heap.c`, `GXFifo.c`, `AXVPB.c`), which a
+    port replaces; the rest in game code are file relocation (`game_b.c`, `_prolog.c`), the debug heap bar (`bg_lig.c`)
+    and ARAM addresses.
     Also 16 address-taken or callback interfaces, and locals loaded from such fields (`host64.py --list`).
   - **Calls that lose arguments (`python3 tools/consolidate/callargs.py`): 0** in all three regions (157 when first
     measured, 2026-12-22). A wrapper written `void f(void) { g(); }` matches because f's register arguments are still
@@ -84,7 +88,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 
 ### History & blocker notes
 
-- **R5 (`unk_views`: 22):** `src/rel/main_rel/memcard.c` (`fn_1_B40C0`; removing the cast shrinks it by 8 bytes due to MWCC CSE), `src/rel/main_rel/effect_car.c` (18 sites), and `src/rel/main_rel/coli_b.c` (3 sites, `unk_4A0..4A8`).
+- **R5 (`unk_views`: 15 on 2026-12-23, 22 when this was written):** `src/rel/main_rel/memcard.c` (`fn_1_B40C0`; removing the cast shrinks it by 8 bytes due to MWCC CSE), `src/rel/main_rel/effect_car.c` (18 sites), and `src/rel/main_rel/coli_b.c` (3 sites, `unk_4A0..4A8`).
 - **R5 (`offset_views`: 255, `ptr_to_int`: 53, REL game code; first count 2,719):** `unk_views`/`addr_to_int` only
   caught two spellings. Dereferences of a cast at a constant offset (`*(u32 *)(sound + 0x38)`, `*(f32 *)((u8 *)obj + 8)`)
   are layouts not typed yet, and many hold pointers in `u32`, which a port to another pointer size cannot keep. Largest:
