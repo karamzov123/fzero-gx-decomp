@@ -58,10 +58,6 @@ typedef struct SJRingBuffer {
     void *error_object;
 } SJRingBuffer;
 
-#ifdef __MWERKS__
-typedef char SJRingBufferSizeCheck[sizeof(SJRingBuffer) == 0x40 ? 1 : -1];
-#endif
-
 extern SJRingBuffer lbl_8018B2A4[256];
 extern s32 lbl_8018B2A0;
 

@@ -155,65 +155,6 @@ typedef struct Sprite {
 
 /* _prologue */
 typedef struct {
-    u32 flags;
-    f32 steer;
-    f32 unk_8;
-    f32 throttle;
-    f32 unk_10;
-    f32 unk_14;
-    f32 target;
-    f32 lateral;
-    f32 prev_lateral;
-    f32 unk_24;
-    u8 state;
-    u8 next_state;
-    u8 rival;
-    u8 zone;
-    u8 state_timer;
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 timer;
-    u8 blink;
-    u8 lane;
-    u8 pad_32[2];
-    u8 unk_34;
-    u8 spin_timer;
-    u8 zone_type;
-    u8 start_delay;
-    u8 param;
-    u8 cooldown;
-    u8 unk_3A;
-    u8 pad_3B;
-    u32 unk_3C;
-    u8 pad_40[4];
-    f32 last_pos;
-} CpuBlock;
-
-/* _prologue */
-typedef struct {
-    u32 flags;
-    s16 id;
-    u8 pad_6[0x16];
-    f32 unk_1C;
-    u8 pad_20[0x5C];
-    f32 pos[3];
-    u8 pad_88[0x64];
-    f32 mtx[3][4];
-    u8 pad_11C[0x60];
-    f32 unk_17C;
-    u8 pad_180[4];
-    f32 speed;
-    u8 pad_188[2];
-    u8 unk_18A;
-    u8 pad_18B[0x31];
-    f32 unk_1BC[3];
-    u8 pad_1C8[0x2BC];
-    CpuBlock *ai;
-    u8 pad_488[0x620 - 0x488];
-} Machine;
-
-/* _prologue */
-typedef struct {
     u8 pad_0[0x7C];
     u32 unk_7C;
     u8 pad_80[4];
@@ -469,39 +410,6 @@ f32 value2;
 
 /* _prologue */
 
-
-
-
-
-
-
-
-
-
-/* enemy_ctrl_apply_ai_output */
-typedef struct Fn1C6ED4Data {
-    u32 flags;
-    f32 value_4;
-    f32 value_8;
-    f32 value_c;
-    f32 value_10;
-    f32 value_14;
-} Fn1C6ED4Data;
-
-/* enemy_ctrl_apply_ai_output */
-typedef struct Fn1C6ED4Enemy {
-    u32 flags;
-    u8 pad_4[0x1f0];
-    f32 output_1f4;
-    f32 output_1f8;
-    f32 output_1fc;
-    f32 output_200;
-    f32 output_204;
-    u8 pad_208[0x27c];
-    Fn1C6ED4Data *data;
-} Fn1C6ED4Enemy;
-
-
 /* fn_1_C742C */
 typedef signed char s8;
 
@@ -684,8 +592,6 @@ extern f32 lbl_8006D188(s32);
 
 void enemy_ctrl_cleanup(void);
 void enemy_ctrl_reset_ai_wrapper(void *arg0);
-void enemy_ctrl_update_ai(Machine *car);
-void enemy_ctrl_apply_ai_output(Fn1C6ED4Enemy *self);
 uintptr_t enemy_ctrl_get_line_data(void);
 void enemy_ctrl_set_mode_flag(u8 value);
 void fn_1_C6F8C(void);

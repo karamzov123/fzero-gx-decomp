@@ -162,11 +162,6 @@ void ADXSJE_ExecServer(void) {
     }
 }
 
-typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1 : -1];
-
-typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter) == 0x90 ? 1 : -1];
-
-
 void ADX_GetCoefficient(int cutoff, int sample_rate, short *coefficient0, short *coefficient1);
 
 
@@ -590,12 +585,6 @@ fail:
     return 0;
 }
 
-typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1 : -1];
-
-typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter) == 0x90 ? 1 : -1];
-
-
-
 static inline void adxsje_put(SJ *output, void *data, s32 size) {
     SJCK chunk;
     output->interface->get_chunk(output, 0, size, &chunk);
@@ -649,14 +638,6 @@ s32 adxsje_write_end_code(AdxSjeHandle *encoder) {
     }
     return output_size;
 }
-
-typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1 : -1];
-
-typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter) == 0x90 ? 1 : -1];
-
-
-
-
 
 void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel);
 
@@ -789,10 +770,6 @@ s32 adxsje_output_sdata(AdxSjeHandle *encoder) {
     }
     return total_size;
 }
-
-typedef char AdxSjeIirFilterSizeCheck[sizeof(struct AdxSjeIirFilter) == 0x0C ? 1 : -1];
-
-typedef char AdxSjePredictorFilterSizeCheck[sizeof(struct AdxSjePredictorFilter) == 0x90 ? 1 : -1];
 
 void adxsje_set_rsig(AdxSjeHandle *encoder, s32 channel);
 

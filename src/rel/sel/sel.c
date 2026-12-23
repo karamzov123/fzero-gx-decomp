@@ -34,51 +34,6 @@ extern void fn_1_426C(u32);
 
 /* one course entry of the table at SelState.unk_A4 */
 
-
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    s16 unk_8;
-    s16 unk_A;
-    RaceSelectPlayer players[4];
-    s16 unk_8C;
-    s16 unk_8E;
-    s16 unk_90;
-    s16 unk_92;
-    u32 unk_94;
-    u32 unk_98;
-    u8 pad_9C[0x2];
-    u8 unk_9E;
-    u8 unk_9F[4];
-    u8 pad_A3[0x1];
-    RaceSelectCourse *unk_A4;
-    u8 pad_A8[0x8];
-    s16 unk_B0[4][2];
-    u8 unk_C0[0x10];
-    u8 unk_D0[0x10];
-    u8 pad_E0[0x44];
-    u32 unk_124;
-    u8 unk_128;
-    u8 unk_129;
-    u8 unk_12A;
-    u8 unk_12B;
-    s16 unk_12C;
-    s16 unk_12E;
-    s16 unk_130;
-    s16 unk_132;
-    s16 unk_134;
-    s16 unk_136;
-    s16 unk_138;
-    s16 unk_13A;
-    s16 unk_13C;
-    u8 pad_13E[0x2];
-    u32 unk_140;
-    u32 unk_144;
-    u32 unk_148;
-} SelState;
-
 typedef struct {
     u8 pad_0[0x58];
     void *value;
@@ -458,18 +413,6 @@ typedef struct fn_10_4AE0_Sig_fn_1_152840_Entry {
     u32 flags;
 } fn_10_4AE0_Sig_fn_1_152840_Entry;
 
-/* fn_10_4AE0 */
-typedef struct {
-    u16 unk0;
-    u32 unk4;
-    u8 unk8;
-    u8 pad9[3];
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} Sig_fn_1_12C0EC_FnData;
-
 /* fn_10_5230 */
 typedef struct {
     u8 pad_0[0x2];
@@ -523,11 +466,6 @@ typedef struct {
     u32 unk_60;
     u8 pad_64[0x4];
 } fn_10_6518_Desc;
-
-
-/* fn_10_8870 */
-typedef struct Sig_ADXT_Stop_ADXTHandle Sig_ADXT_Stop_ADXTHandle;
-
 
 /* fn_10_8BB8 */
 struct S14 {
@@ -586,51 +524,6 @@ typedef struct {
     s16 unk_6;
 } SelObjA25C;
 
-
-
-/* fn_10_B2C8 */
-typedef struct {
-    s16 unk_0;
-    u8 pad_2[0x1A];
-} fn_10_B2C8_Record;
-
-/* fn_10_B2C8 */
-typedef struct {
-    u8 pad_0[0x24];
-    fn_10_B2C8_Record unk_24[4];
-} fn_10_B2C8_Course;
-
-/* fn_10_B2C8 */
-typedef struct {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    u8 pad_10[0x4];
-    u8 unk_14;
-    u8 pad_15[0xB];
-} fn_10_B2C8_Player;
-
-/* fn_10_B2C8 */
-typedef struct {
-    union {
-        fn_10_B2C8_Player players[4];
-        struct {
-            s16 unk_0;
-            u8 pad_2[0x2];
-            s16 unk_4;
-        } hdr;
-    } u;
-    u8 pad_80[0xC];
-    s16 unk_8C;
-    u8 pad_8E[0x6];
-    u32 unk_94;
-    u32 unk_98;
-    u8 pad_9C[0x8];
-    fn_10_B2C8_Course *unk_A4;
-    u8 pad_A8[0x81];
-    u8 unk_129;
-    u8 pad_12A[0x22];
-} fn_10_B2C8_Obj_1_bss_8B3A0;
-
 /* fn_10_B2C8 */
 typedef struct {
     s16 key;
@@ -654,14 +547,6 @@ typedef struct fn_10_C210_SelEntry {
     unsigned char pad_0032[0x70];
 } fn_10_C210_SelEntry;
 
-
-/* fn_10_C49C */
-typedef struct {
-    u8 unk_0;  
-    u8 pad_1[0xF];
-} Obj_10_bss_49390;
-
-
 /* fn_10_C8E4 */
 typedef struct {
     u32 unk_0;  
@@ -669,11 +554,6 @@ typedef struct {
 } Obj_10_bss_55670;
 
 /* fn_10_C958 */
-
-
-/* fn_10_CF50 */
-typedef void (*SelCallback)(void);
-
 
 typedef struct SelScene {
     char name[32];

@@ -11,9 +11,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
-struct fn_1_F65A0_Arg0;
-
-
 extern void fn_1_F8918(u8 *, u8 *);
 extern void fn_1_F85A0(GameProgress *, u8 *);
 #if VERSION == VERSION_PAL

@@ -8,18 +8,6 @@
 #include "psvec.h"
 #include "game/vec3.h"
 
-
-
-
-
-
-
-typedef struct SplineMain {
-    u8 pad0[4];
-    u8 unk_4;
-    u8 pad5[0x163];
-    f32 unk_168;
-} SplineMain;
 extern void GXInitTexObjLOD(void *texObj, int minFilter, int magFilter, f32 minLod, f32 maxLod, f32 lodBias, int biasClamp, int edgeLod, int maxAniso);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);

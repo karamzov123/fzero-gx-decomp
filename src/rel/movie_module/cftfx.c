@@ -241,8 +241,6 @@ void CFTFX_Ycc420ToArgb8888(CFTYcc420Planar *source, CFTArgb8888Output *destinat
 /* --- rel/movie_module/CFTFX_Ycc420ToArgb8888Tbl.c --- */
 /* CFTFX_Ycc420ToArgb8888Tbl, from the CC0 MK Deception decomp (cftfx.c) */
 
-typedef float CFTArgbTable[3][256][4];
-
 u32 CFTFX_Ycc420ToArgb8888Tbl(CFTYcc420Planar *source, CFTArgb8888Output *destination, u8 *table) { s32 rewind;
     s32 output_skip;
     const u8 *y = source->y;

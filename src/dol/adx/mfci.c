@@ -282,8 +282,6 @@ int mfCiTell(void *object) {
     return handle->sector_position;
 }
 
-typedef u32 (*fn_8005A0C0_Fn0)(u32, u32, u32);
-
 int mfCiSeek(void *object, int offset, int origin) {
     MfCiObject *handle = object;
     if (handle == NULL) {

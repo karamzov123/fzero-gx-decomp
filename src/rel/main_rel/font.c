@@ -211,23 +211,6 @@ typedef struct FontViewer {
     s32 cursor;
 } FontViewer;
 
-
-
-
-
-
-/* frustum_set_camera */
-typedef struct {
-    f32 zero;
-    f32 deg;
-    f32 half;
-    f32 pad_c;
-    f64 one;
-    f64 degd;
-    f64 halfd;
-} K;
-
-
 extern u32 ARGetDMAStatus(void);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, void *, uintptr_t, u32, ARQCallback);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);

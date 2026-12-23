@@ -1184,16 +1184,6 @@ extern s8 fn_1_86634(s32 index);
 
 extern s8 fn_1_86634(s32 index);
 
-typedef union {
-    u16 raw;
-    struct {
-        u16 pad:12;
-        u16 decrease:1;
-        u16 increase:1;
-        u16 rest:2;
-    } bits;
-} ABACFlags;
-
 void camera_handle_view_input(ABACObject *arg0) {
     u16 controller;
     ABACState *state;

@@ -160,10 +160,6 @@ typedef struct CardTask {
 
 CHECK_SIZE(CardTask, VERSION_SELECT(0xA0, 0xA0, 0x98));
 
-typedef f32 Mtx[3][4];
-
-
-typedef s32 (*fn_1_8D210_callback)(u32);
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
 
@@ -7979,8 +7975,7 @@ void fn_1_B5258(char *destination, void *unused, const char *source, const char 
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 /* a message table row: one string per language */
 
-/* FILE-SCOPE */ typedef const char *MsgRow[6];
-
+/* FILE-SCOPE */
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
@@ -8082,8 +8077,7 @@ void fn_1_B5310(void) {
 /* VIEWS */
 /* a message table row: one string per language */
 
-/* FILE-SCOPE */ typedef const char *MsgRow[6];
-
+/* FILE-SCOPE */
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
@@ -8183,8 +8177,7 @@ void fn_1_B5654(void) {
 /* VIEWS */
 /* a message table row: one string per language */
 
-/* FILE-SCOPE */ typedef const char *MsgRow[6];
-
+/* FILE-SCOPE */
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
@@ -8310,8 +8303,7 @@ void fn_1_B5F00(const FontDrawPacket *packet, FontVertex *vertex) {
 
 /* a message table row: one string per language */
 
-/* FILE-SCOPE */ typedef const char *MsgRow[6];
-
+/* FILE-SCOPE */
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_1_B5F20(void) {
@@ -10335,8 +10327,7 @@ void fn_1_BC29C(void) {
 
 /* a message table row: one string per language */
 
-/* FILE-SCOPE */ typedef const char *MsgRow[6];
-
+/* FILE-SCOPE */
 #define MSG(row) (lbl_1_data_3B74C[MC_ROW(row)][lbl_801A66B4])
 
 /* |sin| of the frame timer, scaled to a 16-bit angle */
