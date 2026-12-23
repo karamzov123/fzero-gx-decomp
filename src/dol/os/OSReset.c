@@ -160,8 +160,9 @@ static inline void KillThreads(void) {
 }
 
 void OSResetSystem(int arg0, u32 arg1, int arg2) {
-    /* Preserve the reset routine's reserved stack workspace without accesses. */
-    volatile u8 resetWork[16];
+    /* STRIPPED-FUNCTION STAND-IN, not original code: 16 unread bytes for an SDK construct that is not
+     * recovered. The other SDK decomps pad this function the same way. */
+    u8 resetWork[16];
     BOOL v0;
     OSSram *t5;
     OSDisableScheduler();

@@ -11,13 +11,16 @@ void *memset(void *dest, int val, size_t count);
 void DCFlushRange(void *addr, u32 nBytes);
 void ICInvalidateRange(void *addr, u32 nBytes);
 
-void OSNotifyLink(OSModuleInfo *module) {
+/* The SDK's own dont_inline pair around the two weak hooks, as in the mkdd, tww, ac, mp4 and tp copies of OSLink.c. */
+#pragma dont_inline on
+FZGX_WEAK void OSNotifyLink(OSModuleInfo *module) {
     (void)module;
 }
 
-void OSNotifyUnlink(OSModuleInfo *module) {
+FZGX_WEAK void OSNotifyUnlink(OSModuleInfo *module) {
     (void)module;
 }
+#pragma dont_inline reset
 
 void OSSetStringTable(u32 arg0) {
     *(u32 *)0x800030D0 = arg0;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */

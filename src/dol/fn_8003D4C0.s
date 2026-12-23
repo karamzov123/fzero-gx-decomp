@@ -1,3 +1,10 @@
+# fn_8003D4C0: returns GQR4 ^ GQR5 ^ GQR6 ^ GQR7 (read by ranking_d.c). Evidence that the original is a
+# CodeWarrior asm function (nofralloc), measured with MWCC GC/1.2.5n and GC/1.3.2:
+# - MWCC has no mfspr intrinsic: __mfspr(924) compiles as a call to an undeclared external function;
+# - a C function returning a ^ b ^ c ^ d after an inline asm block of the four mfspr gives a different
+#   allocation (mfspr r0/r3/r4/r5, xor accumulated in r0), not retail's r3-r6 chain into r3;
+# - `asm u32 fn(void) { nofralloc; mfspr r3..r6; xor; blr }` gives retail's 0x20 bytes exactly.
+# Its source file and name are unknown (it sits after THPBits' asm reader at 0x8003D42C).
 .include "macros.inc"
 .file "fn_8003D4C0.c"
 

@@ -77,62 +77,33 @@ u32 fn_80006C4C(s32 arg0, u32 arg1) {
     return result;
 }
 
-uintptr_t fn_80006CE4(struct AvFileHandle *arg0, u32 arg1) {
-    uintptr_t v0;
-    uintptr_t v1;
-    u32 t0;
-    v0 = (uintptr_t)arg0;
-    v1 = arg1;
+u32 fn_80006CE4(struct AvFileHandle *arg0) {
+    u32 result;
+
     if ((s32)arg0->unk_0 != 1) {
-        v0 += 4;
-        t0 = DVDClose(v0);
-        v0 = t0;
-        v1 = v0;
+        result = DVDClose((uintptr_t)arg0 + 4);
     }
-    v0 = v1;
-    return v0;
+    return result;
 }
 
-uintptr_t fn_80006D1C(struct AvFileHandle *arg0, uintptr_t arg1, uintptr_t arg2, u32 arg3) {
-    uintptr_t v0;
-    uintptr_t v1;
-    uintptr_t v2;
-    u32 v3;
-    uintptr_t v4;
-    u32 t1;
-    v0 = (uintptr_t)arg0;
-    v1 = arg1;
-    v2 = arg2;
-    v3 = arg3;
+u32 fn_80006D1C(struct AvFileHandle *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    u32 result;
+
     if ((s32)arg0->unk_0 != 1) {
-        fn_80006BDC("reading from DVD...", v1);
-        v1 = arg1;
-        v2 = arg2;
-        v3 = arg3;
-        v0 = ((uintptr_t)arg0 + 4);
-        t1 = lbl_801A6708(v0, v1, v2, v3);
-        v0 = t1;
-        v4 = v0;
+        fn_80006BDC("reading from DVD...");
+        result = lbl_801A6708((uintptr_t)arg0 + 4, arg1, arg2, arg3);
     }
-    fn_80006BDC("done(%x bytes).\n", v4);
-    return v4;
+    fn_80006BDC("done(%x bytes).\n", result);
+    return result;
 }
 
-uintptr_t fn_80006DAC(struct AvFileHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    uintptr_t v0;
-    uintptr_t v1;
-    u32 t0;
-    v0 = (uintptr_t)arg0;
-    v1 = arg5;
+u32 fn_80006DAC(struct AvFileHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
+    u32 result = arg5;
+
     if ((s32)arg0->unk_0 != 1) {
-        v0 += 4;
-        v1 = 2;
-        t0 = DVDReadAsyncPrio(v0, arg1, arg2, arg3, arg4, v1);
-        v0 = t0;
-        v1 = v0;
+        result = DVDReadAsyncPrio((uintptr_t)arg0 + 4, arg1, arg2, arg3, arg4, 2);
     }
-    v0 = v1;
-    return v0;
+    return result;
 }
 
 u32 fn_80006DE8(struct AvFileHandle *arg0) {
@@ -205,6 +176,7 @@ s32 fn_8000700C(const char *path) {
     char buf[0x88];
     s32 result;
     s32 i;
+    const u8 *p = (const u8 *)path;
 
     if (lbl_801A66F8 == 0) {
         result = DVDConvertPathToEntrynum(path);
@@ -212,9 +184,9 @@ s32 fn_8000700C(const char *path) {
         if (lbl_801A6704 == 0) {
             OSPanic(lbl_80122118, 749, "no initialize entrynum_buffer");
         }
-        if (path[0] == '/') {
+        if (p[0] == '/') {
             for (i = 1; i < strlen(path) + 1; i++) {
-                if (path[i] != '/') {
+                if (p[i] != '/') {
                     strcpy(buf, &path[i - 1]);
                     break;
                 }

@@ -71,11 +71,14 @@ static inline s32 GetLeapDays(s32 year) {
     return (year + 3) / 4 - (year - 1) / 100 + (year - 1) / 400;
 }
 
+/* The SDK's assertion on days (from the tp and ac copies) is empty here but keeps GetDates out of line. */
 void GetDates(s32 days, OSCalendarTime *cal) {
     s32 year;
     s32 totalDays;
     s32 *p_days;
     s32 month;
+
+    ASSERT(0 <= days);
     cal->wday = (days + 6) % 7;
     for (year = days / 365; days < (totalDays = year * 365 + GetLeapDays(year));) {
         year--;
@@ -92,7 +95,6 @@ void GetDates(s32 days, OSCalendarTime *cal) {
     cal->mday = days - p_days[month] + 1;
 }
 
-#pragma dont_inline on
 u32 __OSBusClock AT_ADDRESS(FZGX_ADDR___OSBusClock);
 
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td) {
@@ -118,4 +120,3 @@ void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td) {
     td->min = (secs / 60) % 60;
     td->sec = secs % 60;
 }
-#pragma dont_inline reset

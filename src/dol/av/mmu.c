@@ -52,6 +52,7 @@ u32 fn_80007654(uintptr_t ea);
 
 void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 
+/* WARNING: compiler-diff device, not original code: the pointer result only orders two registers. */
 static inline u8 *page_span(void *base) {
     return (u8 *)((uintptr_t)base & 0xFFF) + 0xFFF;
 }
