@@ -6,7 +6,8 @@ small spelling axes (types, statement order, if/else or ?:, helper or not):
   score('src/rel/main_rel/x.c', {'name': text, ...}, 'fn_1_1234', flags=lambda c: c.replace(...))
   show(path, text, fn)     # objdump diff against the current file
 
-The current file must match retail. Each row prints the word count, other functions that changed, and the name; 1000+n
+The current file must match retail; if it does not, pass base= a text that does, or the Path of a
+matching object. Each row prints the word count, other functions that changed, and the name; 1000+n
 means the size differs by n bytes. Check winners in all regions with tryfile.py."""
 import sys, json, tempfile, pathlib, itertools, re, random, concurrent.futures as cf
 sys.path[:0] = ['tools/consolidate', 'tools']
@@ -19,14 +20,14 @@ def words(a,b):
     if b is None: return 99999
     if len(a)==len(b): return sum(a[k:k+4]!=b[k:k+4] for k in range(0,len(a),4))
     return 1000+abs(len(a)-len(b))
-def score(p,V,fn,flags=lambda s:s,mv=None,top=15,n=14,quiet=False):
+def score(p,V,fn,flags=lambda s:s,mv=None,top=15,n=14,quiet=False,base=None):
     u,(mv0,c0)=unit(p); mv=mv or mv0
     def comp(t,m,c):
         with tempfile.TemporaryDirectory() as td:
             o=d.compile_text(pp.gen(u,t),m,c,td)
             if o is None: return None
             q=pathlib.Path(td)/'q.o'; q.write_bytes(o); return tf.funcs(q)
-    base=comp(open(p).read(),mv0,c0)
+    base=tf.funcs(base) if isinstance(base,pathlib.Path) else comp(base or open(p).read(),mv0,c0)
     def one(kv):
         f=comp(kv[1],mv,flags(c0))
         if f is None: return kv[0],-1,[]

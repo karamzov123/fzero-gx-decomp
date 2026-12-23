@@ -199,12 +199,9 @@ extern void fn_1_131004(void);
 extern void fn_1_131050(MachineRecord *, u32);
 extern void fn_3_131C(s32, const char *);
 extern void fn_3_14C4(void *);
-extern void fn_1_4A00(s32, u8, void *);
+#include "rel/main_rel/task_manager.h"
 extern void fn_1_FDFF4(void);
-extern uintptr_t fn_1_435C(uintptr_t);
-extern void fn_1_426C(u32);
 extern void sound_bgm_play_new(void *, u32);
-extern s32 fn_1_3F8C(void *, void (*)(void), uintptr_t, u32);
 extern s32 fn_1_80CC4(u32, u32, u32, void *);
 extern void *fn_1_7F254(void *, s32);
 extern s32 fn_1_F7BE4(s16);
@@ -1920,7 +1917,7 @@ void fn_3_1180C(void) {
     } else if (lbl_3_bss_7EDD8.unk_24 == 0) {
         fn_1_FDFF4();
         if (lbl_3_data_1A40 != -1) {
-            fn_1_435C((uintptr_t)lbl_3_bss_7EDD8.unk_4);
+            fn_1_435C(lbl_3_bss_7EDD8.unk_4);
             fn_1_426C(lbl_3_bss_7EDD8.unk_A);
             lbl_3_bss_7EDD8.unk_A = -1;
             lbl_1_bss_96A = lbl_3_data_1A40;
@@ -2170,8 +2167,8 @@ void fn_3_11FF0(void) {
     lbl_3_bss_7EDD8.unk_2C[1] = 0;
     lbl_3_bss_7EDD8.unk_2C[2] = 0;
     lbl_3_bss_7EDD8.unk_2C[3] = 0;
-    fn_1_435C((uintptr_t)lbl_3_bss_7EDD8.unk_4);
-    lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", emblem_paste_disp, 0, 6);
+    fn_1_435C(lbl_3_bss_7EDD8.unk_4);
+    lbl_3_bss_7EDD8.unk_A = fn_1_3F8C("emblem_paste_disp", (TaskCallback)emblem_paste_disp, 0, 6);
     lbl_3_bss_7EDCC = fn_1_45D0(__OSCurrHeap, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     fn_80008BEC(lbl_3_bss_7EDCC, 0, 0x440);
     if (!(CUR.flags & 0x40000000)) {
@@ -2349,7 +2346,7 @@ void fn_3_12B14(void) {
     }
 
     if (lbl_3_bss_7EDD8.unk_A != -1) {
-        fn_1_435C((uintptr_t)lbl_3_bss_7EDD8.unk_4);
+        fn_1_435C(lbl_3_bss_7EDD8.unk_4);
         fn_1_426C(lbl_3_bss_7EDD8.unk_A);
         lbl_3_bss_7EDD8.unk_A = -1;
     }

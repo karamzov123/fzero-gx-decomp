@@ -1673,3 +1673,10 @@ Five wrapper devices fell in one session to products of ordinary choices, after 
 - mpv_cdec.c `read_block`: every row read the same way; folding the last step into `s + st` changed the schedule.
 
 `tools/consolidate/fastscore.py` ranks such products (about 7,000 candidates a minute).
+
+## A copy across a signedness change is not propagated (2026-12-23)
+
+`u32 p = param;` with an `s32` parameter keeps its own register (GC/2.5 `-O4,p`); with a `u32` parameter the copy is
+propagated and the parameter's register is used. `fn_1_12D404` needed the surviving copy: the earlier source got it by
+assigning an unrelated argument to the parameter afterwards, and the real cause was only `s32 priority` in the
+prototype. When retail copies a parameter that is never changed, try the other signedness before anything else.

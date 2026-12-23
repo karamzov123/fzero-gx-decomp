@@ -6,7 +6,6 @@
 #include "rel/main_rel/heap.h"
 #include "scene_id.h"
 #include "types.h"
-#include "rel/main_rel/task_types.h"
 #include "game/race_state.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
@@ -54,10 +53,9 @@ extern void fn_1_3EF14(RaceState *);
 extern void fn_1_D0790(void);
 extern void fn_1_A8F78(void);
 extern u32 fn_1_3F038(void);
-extern void fn_1_3CF0(uintptr_t, u32);
+#include "rel/main_rel/task_manager.h"
 extern void fn_1_49F0(GXColor color);
-extern void fn_1_4A00(s32, u8, uintptr_t);
-extern void fn_1_154708(uintptr_t);
+extern void fn_1_154708(TaskManager *);
 extern void fn_1_154CC4(u32);
 extern void game_b_load_extra_by_index(u32);
 extern void fn_1_479F0(s16);
@@ -70,7 +68,6 @@ extern void fn_1_134AD4(void);
 
 extern void fn_1_1380F0(char *);
 extern void fn_1_13ABA8(u32);
-extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_407C(void);
 extern s32 fn_1_154C84(void);
 extern u8 fn_1_154E24(void);
@@ -105,7 +102,7 @@ MachineEntrant lbl_13_bss_8[4];
 u32 lbl_13_bss_38;
 u8 lbl_13_bss_3C;
 s32 lbl_13_bss_40;
-uintptr_t lbl_13_bss_44;
+TaskManager *lbl_13_bss_44;
 s8 lbl_13_bss_48;
 u32 lbl_13_bss_4C;
 s32 lbl_13_bss_50;
@@ -374,7 +371,7 @@ static void menu_panel(void) {
 }
 
 void fn_13_BCC(void) {
-    lbl_13_bss_44 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
+    lbl_13_bss_44 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
     fn_1_3CF0(lbl_13_bss_44, 0x80);
     fn_1_A8F78();
     if (lbl_13_bss_3C != 0) {
@@ -469,7 +466,7 @@ void fn_13_F00(void) {
         if (lbl_13_bss_44 != 0) {
             fn_1_435C(lbl_13_bss_44);
             fn_1_41A8();
-            fn_1_46B4(__OSCurrHeap, (void *)lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
+            fn_1_46B4(__OSCurrHeap, lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
             lbl_13_bss_44 = 0;
         }
         lbl_1_bss_96A = lbl_13_bss_40;

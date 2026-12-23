@@ -95,7 +95,7 @@ typedef struct {
 extern Obj_1_bss_5104 lbl_1_bss_5104;
 
 // lbl_1_bss_5100: .bss size 0x4, 2 refs from game.c
-extern uintptr_t lbl_1_bss_5100;
+extern void *lbl_1_bss_5100;
 
 // lbl_1_data_66A0: .data size 0x20, 2 refs from game.c (own data block)
 extern u8 lbl_1_data_66A0[0x20];

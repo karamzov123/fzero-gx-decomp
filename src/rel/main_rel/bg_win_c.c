@@ -63,13 +63,10 @@ typedef void (*fn_1_15DFD4_F_fn_1_49728)(int);
 typedef void (*fn_1_15DFD4_F_fn_1_495C8)(int);
 typedef void (*fn_1_15DFD4_F_fn_1_15DD7C)(u16);
 typedef void (*fn_1_15DFD4_F_fn_1_A4C9C)(int, u8);
-typedef u32 (*fn_1_15E44C_F_fn_1_435C)(u32 value);
-typedef s32 (*fn_1_15E44C_F_fn_1_3F8C)(const void *, void *, void *, u32);
 
 extern void fn_1_4060(void);
-extern void * fn_1_435C(void *);
+#include "rel/main_rel/task_manager.h"
 extern void ex_time_cnt(u8 *value);
-extern void fn_1_3F8C(void *, void *, void *, s32);
 extern void count_down_event(u8 *value);
 extern void fn_1_15EFEC(s32);
 extern void fn_1_15DFD4(int, int);
@@ -103,7 +100,7 @@ BgWinPlayer lbl_1_bss_8FDA8[4];
 f32 lbl_1_bss_8FE78;
 u8 lbl_1_bss_8FE7C;
 s32 lbl_1_bss_8FE80[8];
-u32 lbl_1_bss_8FEA0;
+TaskManager *lbl_1_bss_8FEA0;
 
 void GameResultDisp(void) {
     s32 index;
@@ -720,8 +717,8 @@ void fn_1_15E330(s32 index, u32 value, void *arg) {
 
         lbl_1_bss_8FDA8[index].unk_0 |= 8;
         lbl_1_bss_8FDA8[index].unk_C = value;
-        result = ((void *)fn_1_435C(arg));
-        fn_1_3F8C( "count_down_event", count_down_event, (void *)(u8 *)(&lbl_1_bss_8FDA8[index].unk_9), 13);
+        result = fn_1_435C(arg);
+        fn_1_3F8C("count_down_event", (TaskCallback)count_down_event, &lbl_1_bss_8FDA8[index].unk_9, 13);
         lbl_1_bss_8FDA8[index].unk_9 = 0x3c;
         fn_1_435C(result);
     }
@@ -738,7 +735,7 @@ void fn_1_15E3E0(s32 index, u32 value) {
     }
 }
 
-void fn_1_15E434(u32 value) {
+void fn_1_15E434(TaskManager *value) {
     lbl_1_bss_8FE7C = 1;
     lbl_1_bss_8FEA0 = value;
 }
@@ -750,8 +747,8 @@ void fn_1_15E44C(void) {
     
     u8 state = lbl_1_bss_3C30.unk_13F5;
     s32 index = lbl_1_bss_8FE80[(state - 1) % 4];
-    u32 value = lbl_1_bss_8FEA0;
-    void *result;
+    TaskManager *value = lbl_1_bss_8FEA0;
+    TaskManager *result;
 
     if (lbl_1_bss_8FE7C) {
         s32 count = lbl_1_bss_3C30.unk_13F4;
@@ -760,10 +757,10 @@ void fn_1_15E44C(void) {
             s32 offset = index * 0x34;
             BgWinPlayer *entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + offset);
             entry->unk_0 |= 0x10;
-            result = (void *)((fn_1_15E44C_F_fn_1_435C)fn_1_435C)(value);
-            ((fn_1_15E44C_F_fn_1_3F8C)fn_1_3F8C)("count_down_event", (void *)count_down_event, &entry->unk_9, 13);
+            result = fn_1_435C(value);
+            fn_1_3F8C("count_down_event", (TaskCallback)count_down_event, &entry->unk_9, 13);
             (&lbl_1_bss_8FDA8[0].unk_9)[offset] = 0x3c;
-            ((fn_1_15E44C_F_fn_1_435C)fn_1_435C)((u32)result);
+            fn_1_435C(result);
         }
     }
 }
@@ -772,9 +769,9 @@ void fn_1_15E44C(void) {
 
 void fn_1_15E540(s32 index, void *arg) {
     if (!(lbl_1_bss_8FDA8[index].unk_0 & 1)) {
-        void *value = ((void *)fn_1_435C(arg));
+        void *value = fn_1_435C(arg);
 
-        fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_1, 13);
+        fn_1_3F8C("ex_time_cnt", (TaskCallback)ex_time_cnt, &lbl_1_bss_8FDA8[index].unk_1, 13);
         lbl_1_bss_8FDA8[index].unk_1 = 0xff;
         fn_1_435C(value);
         lbl_1_bss_8FDA8[index].unk_0 |= 1;
@@ -791,7 +788,7 @@ void fn_1_15E5E4(s32 index, void *arg) {
     if (!(obj->unk_0 & 2)) {
         void *value = fn_1_435C(arg);
 
-        fn_1_3F8C("ex_time_cnt", ex_time_cnt, &obj->unk_2, 13);
+        fn_1_3F8C("ex_time_cnt", (TaskCallback)ex_time_cnt, &obj->unk_2, 13);
         (&lbl_1_bss_8FDA8[0].unk_2)[offset] = 0xff;
         fn_1_435C(value);
         obj->unk_0 |= 2;
@@ -802,8 +799,8 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
     void *obj;
     BgWinPlayer *entry;
 
-    obj = ((void *)fn_1_435C(arg));
-    fn_1_3F8C("count_down_event", count_down_event, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
+    obj = fn_1_435C(arg);
+    fn_1_3F8C("count_down_event", (TaskCallback)count_down_event, &(&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34] + 3, 13);
     (&lbl_1_bss_8FDA8[0].unk_0)[index * 0x34 + 3] = 0x5a;
     fn_1_435C(obj);
     entry = (BgWinPlayer *)((u8 *)lbl_1_bss_8FDA8 + index * 0x34);
@@ -815,9 +812,9 @@ void fn_1_15E688(s32 index, u32 value, u8 state, void *arg) {
 // Initializes the entry's 13-byte block, then marks it ready for reuse.
 
 void fn_1_15E764(s32 index, void *arg) {
-    void *value = ((void *)fn_1_435C(arg));
+    void *value = fn_1_435C(arg);
 
-    fn_1_3F8C( "ex_time_cnt", ex_time_cnt, (void *)(u8 *)&lbl_1_bss_8FDA8[index].unk_A, 13);
+    fn_1_3F8C("ex_time_cnt", (TaskCallback)ex_time_cnt, &lbl_1_bss_8FDA8[index].unk_A, 13);
     lbl_1_bss_8FDA8[index].unk_A = 0xff;
     fn_1_435C(value);
     lbl_1_bss_8FDA8[index].unk_A = 0xff;

@@ -11,10 +11,9 @@
 #include "types.h"
 #include "game/render_view.h"
 #include "rel/main_rel/part_display.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/task_manager.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
-extern void fn_1_426C(u32);
 #include "rel/main_rel/sel_static.h"
 #include "rel/profile/profile_state.h"
 #include "psvec.h"
@@ -75,7 +74,6 @@ extern void fn_1_14DBCC(void *arg);
 extern void fn_1_7B2E8(u32 course);
 extern void fn_1_13C1A0(u8 *arg0);
 extern void fn_1_7B4C0(void);
-extern void *fn_1_435C(void *manager);
 extern void fn_1_12DAEC(Rob *objs, Rob (*subObjs)[2], u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
 struct SelStaticEntry;
 extern void fn_1_12C524(struct SelStaticEntry *entries);
@@ -89,7 +87,7 @@ extern u16 fn_1_A5D88(void);
 extern void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2);
 extern MachineRecord *fn_1_12F118(void);
 extern void fn_1_12C47C(void *, void *, s32);
-extern void fn_1_12D404(Rob *, Rob (*)[2], u32, uintptr_t, s32 *, s32 (*)[2], uintptr_t, u32, s32, const char **, u32);
+extern void fn_1_12D404(Rob *, Rob (*)[2], u32, TaskManager *, s32 *, s32 (*)[2], s32, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
 extern int fn_1_8623C(void);
@@ -211,7 +209,7 @@ typedef struct {
     s32 unk_4;
 } Fn112B120Entry;
 
-void fn_1_12B120(SelStaticCtx *arg0, uintptr_t arg1, uintptr_t arg2, s32 *arg3, void *arg4, s32 *arg5) {
+void fn_1_12B120(SelStaticCtx *arg0, TaskManager *arg1, TaskManager *arg2, s32 *arg3, void *arg4, s32 *arg5) {
     s32 *var_r31;
     s16 var_r31_2;
     u32 temp_r24;
@@ -264,7 +262,7 @@ void fn_1_12B120(SelStaticCtx *arg0, uintptr_t arg1, uintptr_t arg2, s32 *arg3, 
                     arg1, arg3, arg4, arg0->unk_28, arg0->unk_30,
                     arg0->unk_34, lbl_1_data_407BC, 3);
     }
-    fn_1_435C((void *)arg2);
+    fn_1_435C(arg2);
     *arg5 = fn_1_3F8C(lbl_1_data_40A7C, fn_1_132488, arg0, arg0->unk_2C);
     fn_1_12F1E8(0x1E0);
     lbl_1_bss_8B3A0.unk_129 = 1;
@@ -310,18 +308,18 @@ typedef struct fn_1_12B3F8_Arg0 {
     u32 unk_34;                 /* 0x34 */
 } fn_1_12B3F8_Arg0;
 
-void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, u32 arg3, u32 arg4, s32 *arg5) {
+void fn_1_12B3F8(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
     fn_1_12B3F8_Arg0 *obj = (fn_1_12B3F8_Arg0 *)arg0;
     s16 var_r30;
 
     if ((*arg5) != -1) {
-        fn_1_435C((void *)arg2);
+        fn_1_435C(arg2);
         fn_1_426C((*arg5));
         (*arg5) = -1;
     }
     if (!(lbl_1_bss_8B3A0.flags & 0x80000000)) {
         var_r30 = 4;
-        fn_1_12DAEC(obj->unk_04, obj->unk_08, obj->unk_18, arg1, (s32 *)(u32)(arg3), (s32 *)(u32)(arg4), obj->unk_34);
+        fn_1_12DAEC(obj->unk_04, obj->unk_08, obj->unk_18, arg1, arg3, arg4, obj->unk_34);
         fn_1_12C524(obj->unk_0C);
         if (lbl_1_bss_8B3A0.flags & 0x20000000) {
             var_r30 = 1;
@@ -1083,26 +1081,26 @@ void fn_1_12D354(void *arg0, void *arg1, void *arg2) {
 /* fzgx:end fn_1_12D354 */
 
 /* fzgx:begin fn_1_12D404 */
-static inline void startChildTasks(s16 id, Rob *robs, s32 *handles, uintptr_t priority, uintptr_t manager) {
+static inline void startChildTasks(s16 id, Rob *robs, s32 *handles, u32 priority, TaskManager *manager) {
     s16 j;
 
     for (j = 0; j < fn_1_12CB04(id); j++) {
         if (fn_1_12CCB0(id, j) != -1) {
-            fn_1_435C((void *)manager);
-            handles[j] = fn_1_3F8C(robExec, RobExec, &robs[j], priority);
+            fn_1_435C(manager);
+            handles[j] = fn_1_3F8C(robExec, (TaskCallback)RobExec, &robs[j], priority);
         }
     }
 }
 
-void fn_1_12D404(Rob *robs, Rob (*partners)[2], u32 mask, uintptr_t heap,
-                 s32 *handles, s32 (*childHandles)[2], uintptr_t priority, u32 mask2,
+void fn_1_12D404(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager *heap,
+                 s32 *handles, s32 (*childHandles)[2], s32 priority, u32 mask2,
                  s32 tracked, const char **names, u32 count) {
     s32 slotOffset;
     Rob *machine;
     s32 *handle;
     Rob (*child)[2];
     s32 (*childHandle)[2];
-    uintptr_t taskPriority;
+    u32 taskPriority;
     u32 playerMask;
     s16 player;
     s16 id;
@@ -1113,7 +1111,6 @@ void fn_1_12D404(Rob *robs, Rob (*partners)[2], u32 mask, uintptr_t heap,
     child = partners;
     childHandle = childHandles;
     taskPriority = priority;
-    priority = heap;
 
     player = 0;
 
@@ -1134,10 +1131,10 @@ void fn_1_12D404(Rob *robs, Rob (*partners)[2], u32 mask, uintptr_t heap,
             } else {
                 fn_1_8F45C((machine), value, playerMask, mask2);
             }
-            fn_1_435C((void *)priority);
-            *handle = fn_1_3F8C(robExec, RobExec, machine, taskPriority);
+            fn_1_435C(heap);
+            *handle = fn_1_3F8C(robExec, (TaskCallback)RobExec, machine, taskPriority);
             fn_1_12CEA8(id, *child, playerMask, mask2, tracked);
-            startChildTasks(id, *child, *childHandle, taskPriority, priority);
+            startChildTasks(id, *child, *childHandle, taskPriority, heap);
             fn_1_12E0B8(player, id, machine, *child, 0, names, 1);
         }
 

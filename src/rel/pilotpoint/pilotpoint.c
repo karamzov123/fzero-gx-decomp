@@ -20,7 +20,6 @@
 #include "scene_id.h"
 #include "types.h"
 #include "game/render_view.h"
-#include "rel/main_rel/task_types.h"
 #include "game/memcard_request.h"
 #include "game/race_state.h"
 #include "rel/main_rel/heap.h"
@@ -78,11 +77,10 @@ extern void fn_1_A514C(s32);
 
 
 extern u32 light_calc_buf_size(u32, u32, u32);
-extern void light_init_buf(uintptr_t);
+extern void light_init_buf(void *);
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
-extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, u32);
 extern void LightMain(void *);
 extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32);
@@ -231,7 +229,6 @@ extern void fn_1_13D02C(void);
 extern s32 fn_1_12F228(void);
 extern s32 lbl_1_bss_7180C;
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_426C(s32);
 extern void fn_1_14DC68(void *, s16);
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
@@ -497,7 +494,7 @@ s32 lbl_14_bss_4 = 0;
 s32 lbl_14_bss_8 = 0;
 s32 lbl_14_bss_C = 0;
 s32 lbl_14_bss_10 = 0;
-uintptr_t lbl_14_bss_14 = 0;
+void *lbl_14_bss_14 = 0;
 void *lbl_14_bss_18 = NULL;
 TaskManager *lbl_14_bss_1C;
 TaskManager *lbl_14_bss_20;
@@ -556,7 +553,7 @@ void _prolog(void) {
     lbl_1_bss_71680 = fn_14_268;
     lbl_1_bss_71684 = fn_14_2A0;
 
-    lbl_14_bss_14 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
+    lbl_14_bss_14 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "pilotpoint.c", 787);
     light_init_buf(lbl_14_bss_14);
 
     lbl_14_bss_1C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "pilotpoint.c", 788);
@@ -566,7 +563,7 @@ void _prolog(void) {
     fn_1_3CF0(lbl_14_bss_20, 0x80);
 
     fn_1_435C(lbl_14_bss_20);
-    fn_1_3F8C("LightMain", LightMain, (void *)lbl_14_bss_14, 2);
+    fn_1_3F8C("LightMain", LightMain, lbl_14_bss_14, 2);
 
     game_b_load_extra_by_index(1);
     fn_1_48418(2);
@@ -598,7 +595,7 @@ void _epilog(void) {
     fn_1_484CC(2);
     game_b_free_extra(1);
     sound_scene_end();
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_14_bss_14, "pilotpoint.c", 860);
+    fn_1_46B4(__OSCurrHeap, lbl_14_bss_14, "pilotpoint.c", 860);
     lbl_14_bss_14 = 0;
 }
 /* fzgx:end _epilog */
@@ -1665,26 +1662,26 @@ void fn_14_2C80(void) {
         n = 0;
         fn_1_8F198(elem, fn_1_12C930(machine), lbl_14_data_2F40, lbl_14_data_2F44);
         fn_1_435C(lbl_14_bss_1C);
-        lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
+        lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
         fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         for (j = 0; j < fn_1_12CB04(machine); j++) {
             elem = &elem[j] + 1;
             fn_1_8F198(elem, fn_1_12CCB0(machine, j), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
-            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
+            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
             fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         }
         for (i = 0; i < lbl_14_bss_162; i++) {
             elem = lbl_14_bss_8350[i].unk_0;
             fn_1_8F198(elem, fn_1_12C930(machines[i]), lbl_14_data_2F40, lbl_14_data_2F44);
             fn_1_435C(lbl_14_bss_1C);
-            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
+            lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
             fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             for (j = 0; j < fn_1_12CB04(machines[i]); j++) {
                 elem = &lbl_14_bss_8350[i].unk_0[j] + 1;
                 fn_1_8F198(elem, fn_1_12CCB0(machines[i], j), lbl_14_data_2F40, lbl_14_data_2F44);
                 fn_1_435C(lbl_14_bss_1C);
-                lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", RobExec, elem, 8);
+                lbl_14_data_2F4C[n++] = fn_1_3F8C("RobExec", (TaskCallback)RobExec, elem, 8);
                 fn_1_933D8(elem, &elem->slots[ROB_BODY], game_b_strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             }
         }
@@ -3188,7 +3185,7 @@ void fn_14_7E04(void) {
     fn_14_2C80();
     fn_1_12F1E8(2400);
     fn_1_435C(lbl_14_bss_20);
-    lbl_14_data_2F48 = fn_1_3F8C("pilotpoint_garage_disp", (void (*)(void *))fn_14_7584, 0, 8);
+    lbl_14_data_2F48 = fn_1_3F8C("pilotpoint_garage_disp", (TaskCallback)fn_14_7584, 0, 8);
     lbl_14_bss_92F8 = -1;
     sound_bgm_play(lbl_1_bss_6EAD0->bgm, 15);
     lbl_14_bss_92C0 = 1;
@@ -3903,7 +3900,7 @@ void fn_14_A244(void) {
     fn_1_47F74(151);
     fn_1_12F1E8(4800);
     fn_1_435C(lbl_14_bss_20);
-    lbl_14_bss_9452 = fn_1_3F8C("pilotpoint_memcard_disp", (void (*)(void *))fn_14_A3DC, 0, 8);
+    lbl_14_bss_9452 = fn_1_3F8C("pilotpoint_memcard_disp", (TaskCallback)fn_14_A3DC, 0, 8);
 }
 /* fzgx:end fn_14_A244 */
 

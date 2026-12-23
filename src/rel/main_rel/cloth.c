@@ -60,7 +60,6 @@ typedef Vec3 fn_1_102C08_Vec;
 #include "game/pad_state.h"
 #include "game/game_main.h"
 
-extern void fn_1_3F8C(char *, void *, void *, s32);
 extern void fn_1_41A8(void);
 extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
@@ -125,9 +124,9 @@ void cloth_init(TaskManager *arg0, TaskManager *arg1) {
     lbl_1_bss_85260 = (CasTable *)fn_80070F44(buf, (void *)lbl_1_bss_8525C);
     GXInvalidateTexAll();
     fn_1_435C(arg0);
-    fn_1_3F8C( "ClothCalc", (void *)(u32 (*)(void))(cloth_calc_task), (void *)(u32)(0), 5);
+    fn_1_3F8C("ClothCalc", (TaskCallback)cloth_calc_task, 0, 5);
     fn_1_435C(arg1);
-    fn_1_3F8C( "ClothDisp", (void *)(u32 (*)(void))(cloth_disp_task), (void *)(u32)(0), 5);
+    fn_1_3F8C("ClothDisp", (TaskCallback)cloth_disp_task, 0, 5);
     lbl_1_bss_85264 = 1;
     d = *(u32 *)(((u8 *)lbl_1_data_3EFB8) + lbl_1_bss_85258 * 0x104);
     idx = (lbl_1_bss_85254 + d) % d;

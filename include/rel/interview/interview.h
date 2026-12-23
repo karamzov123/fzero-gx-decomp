@@ -117,10 +117,10 @@ extern s32 lbl_17_bss_54;
 // lbl_17_data_63058: .data size 0x44, 3 refs from interview.c
 
 // lbl_17_bss_14: .bss size 0x4, 3 refs from interview.c
-extern u32 lbl_17_bss_14;
+extern void *lbl_17_bss_14;
 
 // lbl_17_bss_18: .bss size 0x8, 3 refs from interview.c
-extern u32 lbl_17_bss_18;
+extern void *lbl_17_bss_18;
 
 // lbl_17_bss_1: .bss size 0x1, 2 refs from interview.c
 extern u8 lbl_17_bss_1;

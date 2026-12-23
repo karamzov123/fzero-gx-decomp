@@ -51,8 +51,6 @@ extern s32 atoi(u8 *text);
 extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */
 #endif
 extern f64 atof(u8 *text);
-extern s32 fn_1_3F8C(void *name, void (*func)(void), intptr_t arg2, s32 arg3);
-extern void fn_1_426C(s32 id);
 extern void fn_1_48418(s32 arg0);
 extern void fn_1_484CC(s32 arg0);
 extern void fn_1_A8EB0(s32 x, s32 y);
@@ -101,7 +99,7 @@ void fn_1_154708(TaskManager *arg0) {
     lbl_1_bss_8ED9C = arg0;
     lbl_1_data_49AA8 = -1;
     fn_1_435C(arg0);
-    lbl_1_data_49AA8 = fn_1_3F8C("RepMemcardEvent", RepMemcardEvent, 0, 18);
+    lbl_1_data_49AA8 = fn_1_3F8C("RepMemcardEvent", (TaskCallback)RepMemcardEvent, 0, 18);
     lbl_1_data_49AAC = -1;
     lbl_1_data_49AB0 = -1;
     lbl_1_data_49AB4 = -1;

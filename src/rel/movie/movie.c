@@ -1,5 +1,4 @@
 #include "types.h"
-#include "rel/main_rel/task_types.h"
 #include "game/movie_display.h"
 #include "game/rel_module.h"
 #include "rel/main_rel/load_api.h"
@@ -138,14 +137,11 @@ extern s32 (*lbl_1_bss_170)(MoviePlayer *);
 extern void mode_submode_error_init(void);
 extern void mode_submode_noop_main(void);
 extern void mode_submode_noop_exit(void);
-extern void fn_1_3CF0(uintptr_t, u32);
+#include "rel/main_rel/task_manager.h"
 extern void timer_set_flag_da6(void);
 extern void fn_1_407C(void);
-extern uintptr_t fn_1_435C(uintptr_t);
 extern void fn_1_41A8(void);
 extern void timer_clear_flag_da4(void);
-extern s32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, u32);
-extern void fn_1_4A00(s32, u8, uintptr_t);
 extern void StaffRollStop(void);
 extern s32 StaffRollIsActive(void);
 extern s32 StaffRollIsFinished(void);
@@ -241,10 +237,10 @@ static s32 sTimer = 0;                  /* 0x18 */
 static u8 sAdvance = 0;                 /* 0x1C */
 static void (*sPrevMain)(void) = NULL;  /* 0x20 */
 static void (*sPrevDisp)(void) = NULL;  /* 0x24 */
-static uintptr_t sHeap0 = 0;                  /* 0x28 */
-static uintptr_t sHeap1 = 0;                  /* 0x2C */
-static uintptr_t sHeap2 = 0;                  /* 0x30 */
-static uintptr_t sHeap3 = 0;                  /* 0x34 */
+static TaskManager *sHeap0 = 0;                  /* 0x28 */
+static TaskManager *sHeap1 = 0;                  /* 0x2C */
+static TaskManager *sHeap2 = 0;                  /* 0x30 */
+static TaskManager *sHeap3 = 0;                  /* 0x34 */
 static u8 sRelInfo[8];                  /* 0x38 */
 static s8 sMode;            /* 0x40 */
 static s8 sPauseReq;        /* 0x41 */
@@ -295,14 +291,14 @@ u16 lbl_5_data_0[10] = { 0x2E4, 0x19A, 0x1F4, 0x1FE, 0x2DA, 0x140, 0x280, 0x3CA,
 
 /* fzgx:begin _prolog */
 void _prolog(void) {
-    uintptr_t heap;
+    TaskManager *heap;
 
-    sHeap0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(244, 254, 243));
-    sHeap1 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(245, 255, 244));
+    sHeap0 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(244, 254, 243));
+    sHeap1 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(245, 255, 244));
     fn_1_3CF0(sHeap0, 2);
     fn_1_3CF0(sHeap1, 2);
-    sHeap2 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(248, 258, 247));
-    heap = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(249, 259, 248));
+    sHeap2 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(248, 258, 247));
+    heap = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(2), "movie.c", VERSION_SELECT(249, 259, 248));
     sHeap3 = heap;
     fn_1_3CF0(sHeap2, 2);
     fn_1_3CF0(sHeap3, 2);
@@ -1099,9 +1095,9 @@ void fn_5_169C(void) {
         VIWaitForRetrace();
     }
     fn_1_435C(sHeap2);
-    fn_1_3F8C("movie_mpeg_play_main", movie_mpeg_play_main, 0, 1);
+    fn_1_3F8C("movie_mpeg_play_main", (TaskCallback)movie_mpeg_play_main, 0, 1);
     fn_1_435C(sHeap3);
-    fn_1_3F8C("movie_mpeg_play_disp", movie_mpeg_play_disp, 0, 1);
+    fn_1_3F8C("movie_mpeg_play_disp", (TaskCallback)movie_mpeg_play_disp, 0, 1);
     fn_80070704(sDeflicker);
     sFadeMode = 0;
     sFade = 1.0f;
@@ -1148,9 +1144,9 @@ void movie_mpeg_play_main(void) {
                 StaffRollInit(0, 0, 0.75f);
 #endif
                 fn_1_435C(sHeap0);
-                fn_1_3F8C("StaffRollMain", StaffRollMain, 0, 2);
+                fn_1_3F8C("StaffRollMain", (TaskCallback)StaffRollMain, 0, 2);
                 fn_1_435C(sHeap1);
-                fn_1_3F8C("StaffRollDisp", StaffRollDisp, 0, 2);
+                fn_1_3F8C("StaffRollDisp", (TaskCallback)StaffRollDisp, 0, 2);
                 sStaffRoll = 1;
             }
             break;

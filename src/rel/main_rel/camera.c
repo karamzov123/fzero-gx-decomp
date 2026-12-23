@@ -81,8 +81,7 @@ extern u32 lbl_1_bss_6F2C8[4];
 extern u8 lbl_1_bss_6F520[4];
 extern u8 lbl_1_bss_6F59C[];
 extern void bg_for_init_camera(void *camera, f32 aspect);
-extern uintptr_t fn_1_435C(uintptr_t value);
-extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
+#include "rel/main_rel/task_manager.h"
 extern void FixCameraExec(BgForCamera *camera);
 extern void frustum_save(void);
 extern void frustum_restore(void);
@@ -132,7 +131,7 @@ s8 lbl_1_bss_F7C = 0;
 u8 lbl_1_bss_F7D[136];
 
 
-void fn_1_5124(uintptr_t arg0, uintptr_t arg1) {
+void fn_1_5124(TaskManager *arg0, TaskManager *arg1) {
     LiveCamera *allocated;
 
     if (lbl_1_bss_F68 != 0) {
@@ -160,9 +159,9 @@ void fn_1_5124(uintptr_t arg0, uintptr_t arg1) {
     lbl_1_bss_F68->unk_4C = lbl_1_data_3314;
 
     fn_1_435C(lbl_1_bss_F68->unk_50);
-    lbl_1_bss_F68->unk_24 = fn_1_3F8C("CameraExec", CameraExec, 0, 0x15);
+    lbl_1_bss_F68->unk_24 = fn_1_3F8C("CameraExec", (TaskCallback)CameraExec, 0, 0x15);
     fn_1_435C(lbl_1_bss_F68->unk_54);
-    lbl_1_bss_F68->unk_46 = fn_1_3F8C("CameraDisp", CameraDisp, 0, 0x18);
+    lbl_1_bss_F68->unk_46 = fn_1_3F8C("CameraDisp", (TaskCallback)CameraDisp, 0, 0x18);
     fn_1_DF74();
 }
 
@@ -206,9 +205,6 @@ u8 fn_1_5348(void) {
     return value;
 }
 
-extern void fn_1_426C(s16);
-extern uintptr_t fn_1_435C(uintptr_t);
-extern uintptr_t fn_1_434C(void);
 extern void fn_1_8298(s8);
 extern void fn_1_847C(s8);
 extern void fn_1_857C(s8);
@@ -231,8 +227,8 @@ typedef struct {
     u8 unk_4C;
     u8 unk_4D;
     u8 pad_4E[2];
-    u32 unk_50;
-    u32 unk_54;
+    TaskManager *unk_50;
+    TaskManager *unk_54;
     f32 unk_58;
     f32 unk_5C;
 } Target;
@@ -256,7 +252,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
     s8 old;
     u32 num = 0;
     u32 flag = 0;
-    uintptr_t t;
+    TaskManager *t;
     Item *item;
     u32 kind;
     f32 f;
@@ -359,7 +355,7 @@ s8 fn_1_5370(s8 arg0, s32 arg1) {
         }
         fn_1_435C(state->unk_0->unk_50);
         state->unk_0->list0[state->unk_0->num0++] =
-            fn_1_3F8C("LiveCameraExec", LiveCameraExec, state->unk_8, 0x14);
+            fn_1_3F8C("LiveCameraExec", (TaskCallback)LiveCameraExec, state->unk_8, 0x14);
     }
 
     fn_1_435C(t);
@@ -790,8 +786,6 @@ void fn_1_5948(u32 arg0) {
     fn_1_727C();
 }
 
-extern uintptr_t fn_1_435C(uintptr_t value);
-extern void fn_1_426C(s16 value);
 extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
 extern void fn_1_DF74(void);
 extern void fn_1_DA6C(LiveCamera *);
@@ -2186,7 +2180,7 @@ typedef struct {
     u8 unk_4C;
     u8 unk_4D;
     u8 pad_4E[2];
-    u32 unk_50;
+    TaskManager *unk_50;
 } fn_1_857C_Fn847C_CameraState;
 
 
@@ -2205,7 +2199,7 @@ void fn_1_857C(s8 arg0) {
     lbl_1_data_3310 = &lbl_1_bss_7ADE8;
     bg_for_init_camera(lbl_1_data_3310, get_aspect_ratio());
     fn_1_435C((*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68)->unk_50);
-    result = fn_1_3F8C("FixCameraExec", FixCameraExec, lbl_1_data_3310, 0x14);
+    result = fn_1_3F8C("FixCameraExec", (TaskCallback)FixCameraExec, lbl_1_data_3310, 0x14);
     {
         fn_1_857C_Fn847C_CameraState *camera = (*(fn_1_857C_Fn847C_CameraState * *)&lbl_1_bss_F68);
         index = camera->unk_22;

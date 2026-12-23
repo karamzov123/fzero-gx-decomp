@@ -50,7 +50,7 @@ extern void fn_80070620(s32 value);
 extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
 extern void pad_update_connections(void);
-extern void fn_1_4A00(s32 arg0, s32 arg1, void *arg2);
+#include "rel/main_rel/task_manager.h"
 extern void fn_1_49514(ProgColor value);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);

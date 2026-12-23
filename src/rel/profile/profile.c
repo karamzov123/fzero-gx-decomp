@@ -51,7 +51,6 @@ extern void fn_8006CE1C(f32);
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/task_manager.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
-extern s32 fn_1_3F8C(const char *, void (*)(), void *, u32);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(u8 *buf);
 extern void sound_scene_begin(void);
@@ -3861,11 +3860,11 @@ void _prolog(void) {
     fn_1_3CF0(lbl_16_bss_150, 0x20);
     fn_1_435C(lbl_16_bss_14C);
     fn_1_435C(lbl_16_bss_150);
-    fn_1_3F8C("DrawOrdSys", DrawOrdSys, 0, 14);
+    fn_1_3F8C("DrawOrdSys", (TaskCallback)DrawOrdSys, 0, 14);
     lbl_16_bss_0 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
     light_init_buf(lbl_16_bss_0);
     fn_1_435C(lbl_16_bss_150);
-    fn_1_3F8C("LightMain", LightMain, lbl_16_bss_0, 2);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_16_bss_0, 2);
     sound_scene_begin();
     fn_1_47F74(0x65);
     fn_1_47F74(0x6D);
@@ -3952,13 +3951,11 @@ void fn_16_B24(void);
 void fn_16_CAC(void);
 void fn_16_DC8(void);
 s16 fn_16_E20(void);
-extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern s32 fn_1_F7BE4(s16);
 
 /* --- rel/profile/_epilog.c --- */
 
 extern void game_b_free_extra(u32 index);
-#include "rel/main_rel/task_manager.h"
 extern s32 fn_1_467F4(void);
 extern void sound_scene_end(void);
 extern void pad_update_connections(void);
@@ -4176,7 +4173,6 @@ static void profile_list_pilots(void) {
 /* --- rel/profile/fn_16_B24.c --- */
 
 
-#include "rel/main_rel/task.h"
 #include "game/sound_streams.h"
 extern void ProfileMenuDisp(void *context);
 extern void sound_bgm_play(void *h, u8 track);
@@ -4233,7 +4229,6 @@ void fn_16_CAC(void) {
 
 
 
-extern void fn_1_426C(u32);
 
 void fn_16_DC8(void) {
     if (lbl_16_data_82B00 != -1) {
@@ -4322,9 +4317,6 @@ extern s16 fn_1_12C930(s16);
 extern u8 *fn_1_12D254(s32, s32);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_46B44(uintptr_t, uintptr_t);
-#include "rel/main_rel/task_manager.h"
-extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
-#include "rel/main_rel/task.h"
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
 extern void fn_1_12AB38(void *);
 extern void fn_1_80270(void *, void *);
@@ -4512,11 +4504,8 @@ void fn_16_1038(void) {
 extern s16 fn_16_1A24(void);
 extern s16 fn_1_12C930(s16);
 extern int game_b_strtable_find(StringTable *, const char *);
-#include "rel/main_rel/task_manager.h"
-#include "rel/main_rel/task.h"
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #define NEXT_INDEX(n) ((n) == 30 ? 0 : ((n) > 30 ? (n) : (n) + 1))
 
 
@@ -4527,7 +4516,7 @@ static inline void profile_start_cars(s16 index, struct ProfileState *s2, int na
         fn_1_8F198(&lbl_1_bss_8B614.partners[i].rob, fn_1_12CCB0(index, i), s2->unk_5C, s2->unk_60);
         fn_1_933D8(&lbl_1_bss_8B614.partners[i].rob, &lbl_1_bss_8B614.partners[i].rob.slots[ROB_BODY], name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, RobExec, &lbl_1_bss_8B614.partners[i].rob, 8);
+        lbl_16_data_82B08[i] = fn_1_3F8C(lbl_16_data_82D34, (TaskCallback)RobExec, &lbl_1_bss_8B614.partners[i].rob, 8);
     }
 }
 
@@ -4545,7 +4534,7 @@ void fn_16_14D4(void) {
         name = game_b_strtable_find(&lbl_1_bss_8B614.pilot.rob.slots[ROB_BODY].skeleton->motions->names, lbl_16_data_82B34[0]);
         fn_1_933D8(rob, &lbl_1_bss_8B614.pilot.rob.slots[ROB_BODY], name);
         fn_1_435C(lbl_16_bss_14C);
-        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, RobExec, rob, 8);
+        lbl_16_data_82B04 = fn_1_3F8C(lbl_16_data_82D34, (TaskCallback)RobExec, rob, 8);
         profile_start_cars(index, &lbl_1_bss_8B614, name);
         lbl_1_bss_8B614.busy = 4;
         lbl_1_bss_8B614.unk_4C = 0;
@@ -4602,9 +4591,6 @@ void fn_16_23A8(void);
 void fn_16_24A4(void);
 s16 fn_16_24FC(void);
 void fn_16_2528(void);
-#include "rel/main_rel/task.h"
-extern void fn_1_426C(u32);
-extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 
 /* --- rel/profile/fn_16_18CC.c --- */
 
@@ -4615,7 +4601,6 @@ extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 
 #include "rel/profile/profile_shared.h"
 
-#include "rel/main_rel/task_manager.h"
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_80F1C(s32, void *);
 

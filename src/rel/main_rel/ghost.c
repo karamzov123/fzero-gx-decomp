@@ -308,8 +308,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(int);
 extern void fn_1_484CC(s32);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
-extern void *fn_1_435C(void *manager);
-extern s32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, u32);
+#include "rel/main_rel/task_manager.h"
 void GhostCalc(void);
 void GhostDisp(void);
 extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
@@ -320,7 +319,6 @@ extern void fn_1_14DBCC(void *);
 extern void fn_1_12A734(s32);
 extern void fn_1_7F934(void *);
 extern void fn_80071718(void *);
-extern void fn_1_426C(u32 arg0);
 extern void *fn_1_3F0D8(u32, f32 *, u8 *);
 void fn_1_F18C0(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 fn_1_F1650(const u32 *value);
@@ -692,9 +690,9 @@ s32 lbl_1_bss_7C8BC;
 
 s32 lbl_1_bss_7C8C0;
 
-uintptr_t lbl_1_bss_7C8C4;
+TaskManager *lbl_1_bss_7C8C4;
 
-uintptr_t lbl_1_bss_7C8C8;
+TaskManager *lbl_1_bss_7C8C8;
 
 u8 lbl_1_bss_7C8CC;
 
@@ -847,7 +845,7 @@ void fn_1_E9680(void) {
 
 /* fzgx-tu: fn_1_E9770 */
 
-void fn_1_E9770(uintptr_t a, uintptr_t b, u8 race_type, u8 course) {
+void fn_1_E9770(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     u8 file1[0x5C];
     u8 file2[0x5C];
     char path1[0x100];
@@ -880,10 +878,10 @@ void fn_1_E9770(uintptr_t a, uintptr_t b, u8 race_type, u8 course) {
     lbl_1_bss_7C8C0 = 0;
     lbl_1_bss_7C8C4 = a;
     lbl_1_bss_7C8C8 = b;
-    fn_1_435C( (void *)(uintptr_t)(a));
-    lbl_1_bss_7C8BC = fn_1_3F8C("GhostCalc", GhostCalc, 0, 0x1D);
-    fn_1_435C( (void *)(uintptr_t)(b));
-    lbl_1_bss_7C8C0 = fn_1_3F8C("GhostDisp", GhostDisp, 0, 0x1A);
+    fn_1_435C(a);
+    lbl_1_bss_7C8BC = fn_1_3F8C("GhostCalc", (TaskCallback)GhostCalc, 0, 0x1D);
+    fn_1_435C(b);
+    lbl_1_bss_7C8C0 = fn_1_3F8C("GhostDisp", (TaskCallback)GhostDisp, 0, 0x1A);
     lbl_1_bss_7B190 = 0;
     lbl_1_data_3E530 = -1;
     lbl_1_bss_7C8CC = 0;
@@ -1077,11 +1075,11 @@ void fn_1_E9CFC(void) {
     if (lbl_1_bss_960 == 9) {
         OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
-    fn_1_435C( (void *)(uintptr_t)(lbl_1_bss_7C8C4));
+    fn_1_435C(lbl_1_bss_7C8C4);
     if (lbl_1_bss_7C8BC != 0) {
         fn_1_426C(lbl_1_bss_7C8BC);
     }
-    fn_1_435C( (void *)(uintptr_t)(lbl_1_bss_7C8C8));
+    fn_1_435C(lbl_1_bss_7C8C8);
     if (lbl_1_bss_7C8C0 != 0) {
         fn_1_426C(lbl_1_bss_7C8C0);
     }

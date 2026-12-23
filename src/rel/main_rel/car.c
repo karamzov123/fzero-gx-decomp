@@ -477,12 +477,8 @@ extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F854(void);
-extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern s32 fn_1_3FC18(void);
 extern void motasglist_for_each_type(void *, s32, void (*arg2)(void), void *arg3);
-extern void fn_1_426C(s32 value);
-extern void fn_1_43E8(u32);
-extern void fn_1_43F4(void);
 extern s32 fn_1_46C70();
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 s32 fn_1_8D210(RenderView *view, RenderViewCallback callback, void *arg, s32 enable);
@@ -624,7 +620,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode);
 void fn_1_82724(TaskManager *arg0, TaskManager *arg1, CarInitInput *input, u32 count, u32 arg4);
 void fn_1_82C70(void *manager, u8 index, Car *car, Fn1_82C70_Work *work_base, u8 flag);
 void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2);
-CarBody *fn_1_83070(TaskManager *arg0, uintptr_t unused, F83070Setup *items, u32 count);
+CarBody *fn_1_83070(TaskManager *arg0, TaskManager *unused, F83070Setup *items, u32 count);
 void fn_1_835E0(void *car_context, TaskManager *initial_state, void *callback_context);
 void fn_1_8365C(s32 enabled);
 void fn_1_83694(CarBody *car);
@@ -2823,11 +2819,11 @@ void fn_1_82724(TaskManager *arg0, TaskManager *arg1, CarInitInput *input, u32 c
     objectBase = lbl_1_bss_6D83C;
     for (i = 0; i < count; i++, runtimeBase++, shadowBase++, objectBase++) {
         fn_1_435C(arg0);
-        fn_1_3F8C((char *)(data + 0x14d4), shadowmap_update, shadowBase, 0x16);
+        fn_1_3F8C((const char *)(data + 0x14d4), shadowmap_update, shadowBase, 0x16);
         fn_1_435C(arg1);
         shadowmap_set_target(shadowBase, runtimeBase, objectBase);
-        fn_1_3F8C((char *)(data + 0x14e4), shadowmap_render, shadowBase, 0);
-        fn_1_3F8C((char *)(data + 0x14f8), fn_1_84860, objectBase, 0x11);
+        fn_1_3F8C((const char *)(data + 0x14e4), shadowmap_render, shadowBase, 0);
+        fn_1_3F8C((const char *)(data + 0x14f8), (TaskCallback)fn_1_84860, objectBase, 0x11);
         if (lbl_1_bss_960 == 10)
             continue;
         if (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 14 || lbl_1_bss_960 == 12) {
@@ -2977,7 +2973,7 @@ static inline char *machine_name(MachineRecord *record, char *name)
     return fn_1_14FEAC(record->parts[0].id, record->parts[1].id, record->parts[2].id, name, 0);
 }
 
-CarBody *fn_1_83070(TaskManager *arg0, uintptr_t unused, F83070Setup *items, u32 count)
+CarBody *fn_1_83070(TaskManager *arg0, TaskManager *unused, F83070Setup *items, u32 count)
 {
     s8 selection[4];
     char name[32];
@@ -3047,7 +3043,7 @@ CarBody *fn_1_83070(TaskManager *arg0, uintptr_t unused, F83070Setup *items, u32
         car->unk_6 = items[i].type;
         fn_1_435C(arg0);
         fn_1_43E8(1);
-        fn_1_3F8C(lbl_1_data_206F8, fn_1_83858, car, 7);
+        fn_1_3F8C(lbl_1_data_206F8, (TaskCallback)fn_1_83858, car, 7);
         fn_1_43F4();
         if (car->unk_474 == -1) {
             car->unk_0 |= 0x04000200;
@@ -3085,7 +3081,7 @@ void fn_1_835E0(void *car_context, TaskManager *initial_state, void *callback_co
     fn_1_435C(initial_state);
     lbl_1_bss_6D970 = (uintptr_t)callback_context;
     fn_1_43E8(1);
-    fn_1_3F8C(lbl_1_data_20714, fn_1_850C4, car_context, 9);
+    fn_1_3F8C(lbl_1_data_20714, (TaskCallback)fn_1_850C4, car_context, 9);
     lbl_1_bss_6D974 = (uintptr_t)fn_1_8B8A4;
     fn_1_43F4();
 }

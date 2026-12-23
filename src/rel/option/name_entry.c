@@ -13,13 +13,13 @@
 /* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw task. */
 
 #include "font.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/task_manager.h"
 
 /* lbl_4_bss_5680: the name-entry work area */
 typedef struct {
     u32 unk_0; /* 11 loads, 6 stores */
-    u32 unk_4; /* 1 loads, 1 stores */
-    u32 unk_8; /* 4 loads, 1 stores */
+    TaskManager *unk_4; /* 1 loads, 1 stores */
+    TaskManager *unk_8; /* 4 loads, 1 stores */
     u8 unk_C; /* 8 loads, 1 stores */
     u8 unk_D; /* 5 loads, 4 stores */
     u8 unk_E; /* 10 loads, 3 stores */
@@ -60,12 +60,10 @@ typedef struct {
 
 #include "game/name_tables.h"
 
-extern void fn_1_435C(uintptr_t);
 extern TaskNode *fn_1_4060(void);
 extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32 index);
 extern void fn_1_A8F78(void);
-extern void fn_1_426C(u32);
 extern s32 fn_1_14CEB8(u8 *);
 extern void fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
@@ -1198,7 +1196,7 @@ static void name_entry_set_default_name(void) {
     }
 }
 
-void option_name_entry_init(uintptr_t arg0, uintptr_t arg1, u8 arg2) {
+void option_name_entry_init(TaskManager *arg0, TaskManager *arg1, u8 arg2) {
 Node *n;
 u32 i;
 

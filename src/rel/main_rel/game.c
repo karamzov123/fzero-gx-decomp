@@ -25,7 +25,6 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
-#include "rel/main_rel/task_types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -34,6 +33,7 @@
 #include "game/pad.h"
 #include "scene_id.h"
 #include "rel/main_rel/grand_prix_cup.h"
+#include "rel/main_rel/task_manager.h"
 
 /* Accepted shortcut (for now): the prototypes of functions of other translation units in this file follow the
  * retail call sites of game.c. Some differ from the definition that main has in the other file:
@@ -389,9 +389,9 @@ extern void CheckDisp(void);
 extern void fn_1_12AB38(void *arg0);
 extern u32 fn_1_12AF50(u32);
 extern u32 fn_1_12AF64(void);
-extern void fn_1_12B120(GameLink *, uintptr_t, uintptr_t, s32 *, s32 *, s32 *);
-extern s16 fn_1_12B3BC(GameLink *, uintptr_t, uintptr_t, void *, void *, void *, u32);
-extern void fn_1_12B3F8(void *, uintptr_t, uintptr_t, void *, void *, void *);
+extern void fn_1_12B120(GameLink *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
+extern s16 fn_1_12B3BC(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, u32);
+extern void fn_1_12B3F8(void *, TaskManager *, TaskManager *, void *, void *, void *);
 extern void fn_1_12B5B4(s16, s16);
 extern void fn_1_12C060(GameLinkSlot *);
 extern void fn_1_12C0EC(GameLinkSlot *);
@@ -402,8 +402,8 @@ extern s16 fn_1_12EF24(s16 row, s16 column);
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_12F10C(void *);
 extern void fn_1_12F194(void);
-extern void fn_1_12F28C(uintptr_t heap, s32 *task, s32 priority, u8 *arg3);
-extern void fn_1_12F30C(uintptr_t heap, s32 *task);
+extern void fn_1_12F28C(TaskManager *heap, s32 *task, s32 priority, u8 *arg3);
+extern void fn_1_12F30C(TaskManager *heap, s32 *task);
 extern void fn_1_12F308(void);
 extern void fn_1_12F358(u16 arg0);
 extern s32 som_is_thread_running(void);
@@ -412,7 +412,7 @@ extern void GameResultCtrl(void);
 extern void fn_1_14A17C(void);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
 extern void fn_1_14F38C(GameEntry *, MachineRecord *);
-extern void fn_1_154708(uintptr_t);
+extern void fn_1_154708(TaskManager *);
 extern void fn_1_1547FC(void);
 extern s32 fn_1_154C84(void);
 extern void fn_1_154CC4(s32);
@@ -432,33 +432,23 @@ extern void fn_1_15E260(s32 arg0);
 extern void fn_1_15E27C(void);
 extern void fn_1_15E330(s32 index, u32 value, void *arg);
 extern void fn_1_15E3E0(s32 index, u32 value);
-extern void fn_1_15E434(u32 value);
+extern void fn_1_15E434(TaskManager *value);
 extern void fn_1_15E44C(void);
-extern void fn_1_15E540(s32 index, uintptr_t heap);
+extern void fn_1_15E540(s32 index, TaskManager *heap);
 extern void fn_1_15E5E4(s32 index, void *arg);
-extern void fn_1_15E688(s32 index, u32 value, u8 state, uintptr_t heap);
-extern void fn_1_15E764(s32, uintptr_t);
+extern void fn_1_15E688(s32 index, u32 value, u8 state, TaskManager *heap);
+extern void fn_1_15E764(s32, TaskManager *);
 extern void fn_1_22B10(void *, f32);
 extern void fn_1_22E8C(CarBody*,MachineParameterRecord*);
 extern void pad_update_connections(void);
 extern u8 pad_get_port_map(u32);
 extern void timer_set_flag_da5(void);
 extern void timer_set_flag_da6(void);
-extern void fn_1_3CF0(uintptr_t heap, u32 count);
-extern s32 fn_1_3F8C(char *name, void *func, void *arg, s32 priority);
 extern void fn_1_4010(u32 task, void *func);
 extern void fn_1_4030(void (*func)(void));
 extern uintptr_t fn_1_4060(void);
 extern void fn_1_407C(void);
 extern void fn_1_41A8(void);
-extern void fn_1_426C(u32);
-extern void fn_1_4310(u32 arg0);
-extern void fn_1_4324(u32);
-extern u32 fn_1_4338(void);
-extern uintptr_t fn_1_434C(void);
-extern uintptr_t fn_1_435C(uintptr_t value);
-extern void fn_1_43E8(u32);
-extern void fn_1_43F4(void);
 extern u32 fn_1_44A4(void);
 extern u32 fn_1_451C(void);
 extern void fn_1_451E4(void);
@@ -481,11 +471,9 @@ extern s32 fn_1_485A8(s32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_49514(GXColor value);
 extern void fn_1_49F0(GXColor value);
-extern void fn_1_4A00(s32 enabled, u8 mode, uintptr_t value);
 extern void fn_1_4CC0(void);
 extern void fn_1_4DE04(void);
 extern void fn_1_50A90(void *, u32, u32, u32, u32);
-extern void fn_1_5124(uintptr_t, uintptr_t);
 extern void fn_1_5370(u32 arg0, u32 arg1);
 extern void DrawOrdSys(void);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, intptr_t arg1, intptr_t arg2);
@@ -513,7 +501,7 @@ extern void fn_1_79100(void);
 extern void fn_1_7ACDC(u32 course);
 extern void fn_1_7B084(u32, int);
 extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
-extern void light_init_buf(uintptr_t);
+extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern void FogMain(void);
 extern void FogOff(void);
@@ -530,10 +518,10 @@ extern void fn_1_81778(void);
 extern void fn_1_817C0(void);
 extern void fn_1_81808(s8 *);
 extern void fn_1_81834(s8, s8, s8);
-extern u32 fn_1_82724(uintptr_t, uintptr_t, void *, u32, u32);
+extern u32 fn_1_82724(TaskManager *, TaskManager *, void *, u32, u32);
 extern void *fn_1_82EDC(s16, s16, void *);
-extern CarBody *fn_1_83070(uintptr_t, uintptr_t, GameEntry *, u8);
-extern void fn_1_835E0(void *, uintptr_t, void *);
+extern CarBody *fn_1_83070(TaskManager *, TaskManager *, GameEntry *, u8);
+extern void fn_1_835E0(void *, TaskManager *, void *);
 extern f32 fn_1_84038(void *, s16, u8, f32);
 extern u8 fn_1_84794(s16);
 extern void fn_1_85878(void);
@@ -624,7 +612,7 @@ extern void PhysObjDisp(void);
 extern void PhysObjPostDisp(void);
 extern void PhysObjCalc(void);
 extern void PhysShadowPreRend(void);
-extern void fn_1_E9770(uintptr_t a, uintptr_t b, u8 race_type, u8 course);
+extern void fn_1_E9770(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
 extern void fn_1_E9CFC(void);
 extern void fn_1_EA314(s32);
 extern void fn_1_EB074(s32);
@@ -897,7 +885,7 @@ u32 fn_1_3FC8C(void);
 void fn_1_3FCB0(s32 value);
 void fn_1_3FCD4(u32 mask);
 void fn_1_3FCF8(void);
-void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1);
+void fn_1_3FDA8(TaskManager *arg0, TaskManager *arg1);
 void fn_1_3FF90(void);
 int fn_1_4017C(void);
 int fn_1_40224(void);
@@ -1089,7 +1077,7 @@ u32 lbl_1_bss_3C14 = 0;
 u32 lbl_1_bss_3C18 = 0;
 void *lbl_1_bss_3C1C = 0;
 u8 lbl_1_bss_3C20 = 0;
-uintptr_t lbl_1_bss_3C24 = 0;
+void *lbl_1_bss_3C24 = 0;
 /* Unknown retail object: .bss 3C28, 2 bytes. No function of this file reads it. Type assumed u16. */
 u16 lbl_1_bss_3C28 = 0;
 s16 lbl_1_bss_3C2A;
@@ -1099,7 +1087,7 @@ u16 lbl_1_bss_50EC[4];
 u8 lbl_1_bss_50F4;
 s32 lbl_1_bss_50F8;
 s16 lbl_1_bss_50FC;
-extern uintptr_t lbl_1_bss_5100;
+extern TaskManager *lbl_1_bss_5100;
 extern s8 lbl_1_bss_5104;
 Fn40710Object lbl_1_bss_5108;
 TicketMessage lbl_1_bss_5138;
@@ -1116,7 +1104,7 @@ MachineEntrant *lbl_1_bss_53F8[0x22];
 MachineRecord lbl_1_bss_5480[4];
 extern u16 lbl_1_bss_25B80;
 s32 lbl_1_bss_25B84;
-uintptr_t lbl_1_bss_25B88;
+TaskManager *lbl_1_bss_25B88;
 u16 *lbl_1_bss_25B8C;
 s32 lbl_1_bss_25B90;
 u32 lbl_1_bss_25B94;
@@ -1148,7 +1136,7 @@ Fn40710Object *lbl_1_bss_25C40;
 s32 lbl_1_bss_25C44;
 s16 lbl_1_bss_25C48[30];
 u32 lbl_1_bss_25C84[8];
-uintptr_t lbl_1_bss_25CA4;
+TaskManager *lbl_1_bss_25CA4;
 s32 lbl_1_bss_25CA8;
 s32 lbl_1_bss_25CAC;
 s32 lbl_1_bss_25CB0;
@@ -1367,7 +1355,7 @@ u32 replay_exit_gap(void) {
 /* fzgx:end replay_exit_gap */
 
 /* fzgx:begin fn_1_2C97C */
-uintptr_t lbl_1_bss_5100 = 0;
+TaskManager *lbl_1_bss_5100 = 0;
 s8 lbl_1_bss_5104 = 0;
 
 s32 fn_1_2C97C(void) {
@@ -1402,7 +1390,7 @@ s32 fn_1_2C97C(void) {
                     lbl_1_bss_5108.flags |= 2;
                     if (lbl_1_bss_3C2A == 0x29) {
                         fn_1_435C(lbl_1_bss_5100);
-                        fn_1_3F8C("replay_exit_gap", replay_exit_gap, 0, 0xD);
+                        fn_1_3F8C("replay_exit_gap", (TaskCallback)replay_exit_gap, 0, 0xD);
                         {
                             GXColor color = lbl_1_rodata_BD8;
 
@@ -2120,9 +2108,9 @@ s32 fn_1_2DF98(void)
         ADXT_Stop(lbl_1_bss_6EAD0->voice);
         lbl_1_bss_6F316 = 0;
         if (lbl_1_data_5B7C == 1) {
-            saved = (void *)fn_1_435C( (u32)(lbl_1_bss_25B88));
+            saved = (void *)fn_1_435C(lbl_1_bss_25B88);
             fn_1_40E08(0x12C);
-            fn_1_435C( (uintptr_t)(saved));
+            fn_1_435C(saved);
         }
     }
 
@@ -2499,11 +2487,11 @@ s32 lbl_1_bss_25BA0 = 0;
 s32 lbl_1_bss_25BA4 = 0;
 
 static void game_start_gameover_event(void) {
-    uintptr_t old;
+    TaskManager *old;
 
     lbl_1_bss_25BA4 = 1;
     old = fn_1_435C(lbl_1_bss_5100);
-    fn_1_3F8C("to_gameover_event", to_gameover_event, 0, 13);
+    fn_1_3F8C("to_gameover_event", (TaskCallback)to_gameover_event, 0, 13);
     fn_1_4A00(0, 30, lbl_1_bss_5100);
     lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_435C(old);
@@ -3156,15 +3144,14 @@ void fn_1_30054(void)
     lbl_1_bss_25CA8 = fn_1_3F8C("GameCalcLight", GameCalcLight, name, 5);
     name = fn_1_30054_name(lbl_1_bss_3C30.unk_6);
     lbl_1_bss_25CAC = fn_1_3F8C("GameCalcLight", GameCalcLight, name, 0x18);
-    lbl_1_bss_25CB0 = fn_1_3F8C("CarCalcLight", CarCalcLight,
-                               lbl_1_data_2A92C[lbl_1_data_2B0D4[lbl_1_bss_3C30.unk_6]], 0x10);
+    lbl_1_bss_25CB0 = fn_1_3F8C("CarCalcLight", CarCalcLight, lbl_1_data_2A92C[lbl_1_data_2B0D4[lbl_1_bss_3C30.unk_6]], 0x10);
     fn_1_435C(lbl_1_bss_25B88);
-    lbl_1_bss_25CB4 = fn_1_3F8C("StageCalc", StageCalc, NULL, 0x15);
-    lbl_1_bss_25CB8 = fn_1_3F8C("BackGroundCalc", BackGroundCalc, NULL, 0x17);
+    lbl_1_bss_25CB4 = fn_1_3F8C("StageCalc", (TaskCallback)StageCalc, NULL, 0x15);
+    lbl_1_bss_25CB8 = fn_1_3F8C("BackGroundCalc", (TaskCallback)BackGroundCalc, NULL, 0x17);
     fn_1_435C(lbl_1_bss_25CA4);
-    lbl_1_bss_25CBC = fn_1_3F8C("FogMain", FogMain, NULL, 4);
-    lbl_1_bss_25CC0 = fn_1_3F8C("StageDisp", StageDisp, NULL, 7);
-    lbl_1_bss_25CC4 = fn_1_3F8C("BackGroundDisp", BackGroundDisp, NULL, 0xa);
+    lbl_1_bss_25CBC = fn_1_3F8C("FogMain", (TaskCallback)FogMain, NULL, 4);
+    lbl_1_bss_25CC0 = fn_1_3F8C("StageDisp", (TaskCallback)StageDisp, NULL, 7);
+    lbl_1_bss_25CC4 = fn_1_3F8C("BackGroundDisp", (TaskCallback)BackGroundDisp, NULL, 0xa);
 
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         fn_1_46A8C(lbl_1_bss_8B5F4[1]);
@@ -3193,14 +3180,14 @@ void fn_1_30054(void)
 
     fn_1_3F8D0();
     fn_1_435C(lbl_1_bss_25CA4);
-    lbl_1_bss_25E54 = fn_1_3F8C("yajirushi_disp", yajirushi_disp, NULL, 0x1c);
+    lbl_1_bss_25E54 = fn_1_3F8C("yajirushi_disp", (TaskCallback)yajirushi_disp, NULL, 0x1c);
     fn_1_E3324();
     fn_1_435C(lbl_1_bss_25CA4);
-    lbl_1_bss_25E58 = fn_1_3F8C("PhysObjDisp", PhysObjDisp, NULL, 9);
-    lbl_1_bss_25E5C = fn_1_3F8C("PhysObjPostDisp", PhysObjPostDisp, NULL, 0xb);
-    lbl_1_bss_25E60 = fn_1_3F8C("PhysShadowPreRend", PhysShadowPreRend, NULL, 0);
+    lbl_1_bss_25E58 = fn_1_3F8C("PhysObjDisp", (TaskCallback)PhysObjDisp, NULL, 9);
+    lbl_1_bss_25E5C = fn_1_3F8C("PhysObjPostDisp", (TaskCallback)PhysObjPostDisp, NULL, 0xb);
+    lbl_1_bss_25E60 = fn_1_3F8C("PhysShadowPreRend", (TaskCallback)PhysShadowPreRend, NULL, 0);
     fn_1_435C(lbl_1_bss_25B88);
-    lbl_1_bss_25E64 = fn_1_3F8C("PhysObjCalc", PhysObjCalc, NULL, 8);
+    lbl_1_bss_25E64 = fn_1_3F8C("PhysObjCalc", (TaskCallback)PhysObjCalc, NULL, 8);
     game_heap_report(__OSCurrHeap);
     fn_1_154708(lbl_1_bss_25CA4);
     game_heap_report(__OSCurrHeap);
@@ -3269,7 +3256,7 @@ s32 lbl_1_bss_25E94 = 0;
 /* The replay work release that setting_gap, next_stage_gap and GameRestart_gap share (retail holds one inlined copy in each). */
 static inline void game_replay_release(void)
 {
-    uintptr_t heap;
+    TaskManager *heap;
 
     heap = fn_1_434C();
     if ((lbl_1_bss_3C30.unk_0 & 0x00800000) && lbl_1_bss_7EFD8.task != 0) {
@@ -3361,7 +3348,7 @@ void setting_gap(void)
 
 static void game_goto_setting(void)
 {
-    intptr_t heap;
+    TaskManager *heap;
     struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
@@ -3386,7 +3373,7 @@ static void game_goto_setting(void)
     lbl_1_bss_25E70 = 1;
     lbl_1_bss_25E8C = 0x3C;
     heap = fn_1_435C(lbl_1_bss_5100);
-    fn_1_3F8C("setting_gap", setting_gap, 0, 2);
+    fn_1_3F8C("setting_gap", (TaskCallback)setting_gap, 0, 2);
     fn_1_435C(heap);
 }
 
@@ -3457,7 +3444,7 @@ static inline void fn_1_3B7D4_copy(RaceState *gs)
 
 static void game_goto_next_stage(void)
 {
-    intptr_t heap;
+    TaskManager *heap;
     struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
@@ -3482,7 +3469,7 @@ static void game_goto_next_stage(void)
     lbl_1_bss_25E6C = 1;
     lbl_1_bss_25E8C = 0x3C;
     heap = fn_1_435C(lbl_1_bss_5100);
-    fn_1_3F8C("next_stage_gap", next_stage_gap, 0, 2);
+    fn_1_3F8C("next_stage_gap", (TaskCallback)next_stage_gap, 0, 2);
     fn_1_435C(heap);
     fn_1_3B7D4_copy(&lbl_1_bss_3C30);
 }
@@ -3558,7 +3545,7 @@ void GameRestart_gap(s32 arg)
 
 static void game_restart(s32 mode)
 {
-    intptr_t heap;
+    TaskManager *heap;
     struct GameCar *car;
 
     if (lbl_1_bss_25BA0 != 0) {
@@ -3582,7 +3569,7 @@ static void game_restart(s32 mode)
     fn_1_3F8D0();
     lbl_1_bss_25E8C = 0x3C;
     heap = fn_1_435C(lbl_1_bss_5100);
-    fn_1_3F8C("GameRestart_gap", GameRestart_gap, (void *)mode, 2);
+    fn_1_3F8C("GameRestart_gap", (TaskCallback)GameRestart_gap, (void *)(intptr_t)mode, 2);
     fn_1_435C(heap);
 }
 
@@ -3603,7 +3590,7 @@ void fn_1_3181C(void)
     CarBody *res;
     MachineEntrant *sub;
     MachineRecord *racer;
-    u32 heap;
+    int heap;
     s32 i;
     s16 slot;
     GamePlayer *pl;
@@ -3693,7 +3680,7 @@ void fn_1_3181C(void)
         pl->unk_9C = 0;
         if (lbl_1_bss_3C30.unk_5 == 2 && i == 0) {
             fn_1_435C(lbl_1_bss_25B88);
-            lbl_1_bss_26300 = fn_1_3F8C("car_status_check", car_status_check, res, 0x1E);
+            lbl_1_bss_26300 = fn_1_3F8C("car_status_check", (TaskCallback)car_status_check, res, 0x1E);
         }
         sub = lbl_1_bss_53F8[i];
         if (sub != NULL) {
@@ -4087,8 +4074,8 @@ void fn_1_327F8(CarBody *arg0, u32 arg1) {
             fn_1_15E540(v1, lbl_1_bss_25B88);
         }
         if (v5 == ((*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_4 - 1) && (*((struct fn_1_327F8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_5 != 3) {
-            uintptr_t a = lbl_1_bss_25B88;
-            fn_1_15E5E4(arg0->unk_475, (void *)a);
+            TaskManager *a = lbl_1_bss_25B88;
+            fn_1_15E5E4(arg0->unk_475, a);
         }
         fn_1_D07C4((u8)arg0->unk_475,
                    (((v0->total_hi_1D4 << 20) | (v0->total_mid_1D5 << 12)) | v0->total_lo_1D6));
@@ -4124,7 +4111,7 @@ void fn_1_327F8(CarBody *arg0, u32 arg1) {
                 }
             }
             if (arg0->unk_475 != -1) {
-                fn_1_15E330(arg0->unk_475, v3, (void *)(lbl_1_bss_25B88));
+                fn_1_15E330(arg0->unk_475, v3, lbl_1_bss_25B88);
             }
         }
     }
@@ -4965,9 +4952,9 @@ static void game_start_burner(void)
     fn_1_981C4();
     game_heap_report(__OSCurrHeap);
     fn_1_435C(lbl_1_bss_25B88);
-    fn_1_3F8C("Burner", fn_1_98230, 0, 10);
+    fn_1_3F8C("Burner", (TaskCallback)fn_1_98230, 0, 10);
     fn_1_435C(lbl_1_bss_25CA4);
-    fn_1_3F8C("BurnerDisp", BurnerDisp, 0, 21);
+    fn_1_3F8C("BurnerDisp", (TaskCallback)BurnerDisp, 0, 21);
     fn_1_12AF50(saved);
     fn_1_82724(lbl_1_bss_25B88, lbl_1_bss_25CA4, lbl_1_bss_25E9C, lbl_1_bss_3C30.unk_9, 1);
     fn_1_12AF64();
@@ -4976,12 +4963,12 @@ static void game_start_burner(void)
     OSSetCurrentHeap(saved);
     fn_1_14A00C();
     fn_1_435C(lbl_1_bss_25B88);
-    fn_1_3F8C("GameResultCtrl", GameResultCtrl, &lbl_1_bss_3C30, 25);
+    fn_1_3F8C("GameResultCtrl", (TaskCallback)GameResultCtrl, &lbl_1_bss_3C30, 25);
     fn_1_435C(lbl_1_bss_25CA4);
-    fn_1_3F8C("GameResultDisp", GameResultDisp, &lbl_1_bss_3C30, 28);
+    fn_1_3F8C("GameResultDisp", (TaskCallback)GameResultDisp, &lbl_1_bss_3C30, 28);
     fn_1_435C(lbl_1_bss_25CA4);
     fn_1_8DBB0();
-    fn_1_3F8C("SetAllCarLOD", SetAllCarLOD, 0, 1);
+    fn_1_3F8C("SetAllCarLOD", (TaskCallback)SetAllCarLOD, 0, 1);
 }
 
 static void game_set_rival_machines(void) {
@@ -5065,34 +5052,34 @@ void fn_1_3522C(void) {
     }
     fn_1_584D4();
     fn_1_435C(lbl_1_bss_25B88);
-    lbl_1_bss_26B7A = fn_1_3F8C("dummy_count_up", dummy_count_up, &lbl_1_bss_3C30.unk_14A8, 13);
+    lbl_1_bss_26B7A = fn_1_3F8C("dummy_count_up", (TaskCallback)dummy_count_up, &lbl_1_bss_3C30.unk_14A8, 13);
     if (!(lbl_1_bss_3C30.unk_0 & 0x1000000)) {
         fn_1_435C(lbl_1_bss_25B88);
-        fn_1_3F8C("Effect", Effect, 0, 11);
+        fn_1_3F8C("Effect", (TaskCallback)Effect, 0, 11);
         fn_1_435C(lbl_1_bss_25CA4);
-        fn_1_3F8C("EffectDispBefore", EffectDispBefore, 0, 0);
+        fn_1_3F8C("EffectDispBefore", (TaskCallback)EffectDispBefore, 0, 0);
         fn_1_435C(lbl_1_bss_25CA4);
-        fn_1_3F8C("EffectDisp", EffectDisp, 0, 22);
+        fn_1_3F8C("EffectDisp", (TaskCallback)EffectDisp, 0, 22);
         fn_1_435C(lbl_1_bss_25CA4);
-        fn_1_3F8C("EffectDispAfter", EffectDispAfter, 0, 27);
+        fn_1_3F8C("EffectDispAfter", (TaskCallback)EffectDispAfter, 0, 27);
     }
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         accessory_b_reset();
         fn_1_435C(lbl_1_bss_25B88);
-        fn_1_3F8C("Check", Check, 0, 12);
+        fn_1_3F8C("Check", (TaskCallback)Check, 0, 12);
         fn_1_435C(lbl_1_bss_25CA4);
-        fn_1_3F8C("CheckDisp", CheckDisp, 0, 22);
+        fn_1_3F8C("CheckDisp", (TaskCallback)CheckDisp, 0, 22);
         game_heap_report(__OSCurrHeap);
     }
     created = light_calc_buf_size(32, 32, 64);
-    lbl_1_bss_3C24 = (uintptr_t)fn_1_45D0(__OSCurrHeap, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
+    lbl_1_bss_3C24 = fn_1_45D0(__OSCurrHeap, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
     light_init_buf(lbl_1_bss_3C24);
     fn_1_435C(lbl_1_bss_25CA4);
-    fn_1_3F8C("LightMain", LightMain, (void *)lbl_1_bss_3C24, 3);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_1_bss_3C24, 3);
     game_heap_report(__OSCurrHeap);
     fn_1_435C(lbl_1_bss_25CA4);
-    fn_1_3F8C("DrawOrdSys", DrawOrdSys, 0, 25);
-    fn_1_3F8C("FogOff", FogOff, 0, 29);
+    fn_1_3F8C("DrawOrdSys", (TaskCallback)DrawOrdSys, 0, 25);
+    fn_1_3F8C("FogOff", (TaskCallback)FogOff, 0, 29);
     camera_set_state_flag(1);
     fn_1_5124(lbl_1_bss_25B88, lbl_1_bss_25CA4);
     fn_1_5370(3, 0);
@@ -5109,12 +5096,12 @@ void fn_1_3522C(void) {
     lbl_1_bss_25BF0 = 0;
     lbl_1_bss_26C16 = 0;
     fn_1_435C(lbl_1_bss_5100);
-    fn_1_3F8C("game_menu_disp", game_menu_disp, 0, 30);
+    fn_1_3F8C("game_menu_disp", (TaskCallback)game_menu_disp, 0, 30);
     fn_1_4068C(&lbl_1_bss_5108);
     lbl_1_bss_5108.flags &= ~1;
-    fn_1_3F8C("GameMenuWidgetDisp", GameMenuWidgetDisp, &lbl_1_bss_5108, 30);
+    fn_1_3F8C("GameMenuWidgetDisp", (TaskCallback)GameMenuWidgetDisp, &lbl_1_bss_5108, 30);
     game_message_box_reset();
-    fn_1_3F8C("disp_fail_record", disp_fail_record, 0, 1);
+    fn_1_3F8C("disp_fail_record", (TaskCallback)disp_fail_record, 0, 1);
 }
 /* fzgx:end fn_1_3522C */
 
@@ -5186,11 +5173,11 @@ void fn_1_35BC4(void)
         fn_1_D1848();
         if (lbl_1_data_5B88 == -1) {
             fn_1_435C(lbl_1_bss_25B88);
-            lbl_1_data_5B88 = fn_1_3F8C("Face", Face, 0, 0xC);
+            lbl_1_data_5B88 = fn_1_3F8C("Face", (TaskCallback)Face, 0, 0xC);
         }
         if (lbl_1_data_5B8C[0] == -1) {
             fn_1_435C(lbl_1_bss_25CA4);
-            lbl_1_data_5B8C[0] = fn_1_3F8C("FaceDisp", FaceDisp, 0, 0);
+            lbl_1_data_5B8C[0] = fn_1_3F8C("FaceDisp", (TaskCallback)FaceDisp, 0, 0);
         }
         fn_1_D2FB0();
     }
@@ -5199,12 +5186,12 @@ void fn_1_35BC4(void)
         if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && fn_1_F2F34() == 0) {
             fn_1_435C(lbl_1_bss_25B88);
             RumbleInit();
-            lbl_1_bss_7F04C = fn_1_3F8C("RumbleMain", RumbleMain, 0, 0x1F);
+            lbl_1_bss_7F04C = fn_1_3F8C("RumbleMain", (TaskCallback)RumbleMain, 0, 0x1F);
         }
     } else if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
         fn_1_435C(lbl_1_bss_25B88);
         RumbleInit();
-        lbl_1_bss_7F04C = fn_1_3F8C("RumbleMain", RumbleMain, 0, 0x1F);
+        lbl_1_bss_7F04C = fn_1_3F8C("RumbleMain", (TaskCallback)RumbleMain, 0, 0x1F);
     }
     lbl_1_bss_3C30.unk_0 &= ~0x800;
     if (lbl_1_bss_3C30.unk_0 & 0x00800000) {
@@ -5316,7 +5303,7 @@ void fn_1_35BC4(void)
 s32 lbl_1_bss_26C28 = 0;
 
 void fn_1_36330(void) {
-    u32 heap;
+    int heap;
     s16 mode;
 
     lbl_1_bss_3C12 = 1;
@@ -5336,9 +5323,9 @@ void fn_1_36330(void) {
     heap = lbl_1_bss_26C30;
     game_save_heap_free(heap);
     fn_1_A8F78();
-    lbl_1_bss_25B88 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x215C, "game.c", VERSION_SELECT(6545, 6558, 6498));
-    lbl_1_bss_25CA4 = (uintptr_t)fn_1_45D0(__OSCurrHeap, 0x161C, "game.c", VERSION_SELECT(6546, 6559, 6499));
-    lbl_1_bss_5100 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(20), "game.c", VERSION_SELECT(6547, 6560, 6500));
+    lbl_1_bss_25B88 = fn_1_45D0(__OSCurrHeap, 0x215C, "game.c", VERSION_SELECT(6545, 6558, 6498));
+    lbl_1_bss_25CA4 = fn_1_45D0(__OSCurrHeap, 0x161C, "game.c", VERSION_SELECT(6546, 6559, 6499));
+    lbl_1_bss_5100 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(20), "game.c", VERSION_SELECT(6547, 6560, 6500));
     fn_1_3CF0(lbl_1_bss_5100, 20);
     fn_1_3CF0(lbl_1_bss_25B88, 200);
     fn_1_4310(0x2C0);
@@ -5355,7 +5342,7 @@ void fn_1_36330(void) {
     game_save_heap_free(heap);
     fn_1_435C(lbl_1_bss_25B88);
     sound_scene_begin();
-    lbl_1_bss_26C38 = fn_1_3F8C("sound_init", sound_init, lbl_1_bss_6EAD0, 5);
+    lbl_1_bss_26C38 = fn_1_3F8C("sound_init", (TaskCallback)sound_init, lbl_1_bss_6EAD0, 5);
     fn_1_4010(lbl_1_bss_26C38, fn_1_3514C);
     fn_1_44A4();
     if (lbl_1_data_5B7C == 5) {
@@ -5510,7 +5497,7 @@ void fn_1_36330(void) {
     }
     fn_1_40BD4();
     fn_1_435C(lbl_1_bss_5100);
-    fn_1_3F8C("time_count_dec", time_count_dec, &lbl_1_bss_26C20, 2);
+    fn_1_3F8C("time_count_dec", (TaskCallback)time_count_dec, &lbl_1_bss_26C20, 2);
 }
 /* fzgx:end fn_1_36330 */
 
@@ -5896,7 +5883,7 @@ void fn_1_37E98(void) {
             camera_set_state_flag(0);
             RumbleEnd();
             fn_1_6400();
-            fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_3C24, "game.c", VERSION_SELECT(6148, 6161, 6101));
+            fn_1_46B4(__OSCurrHeap, lbl_1_bss_3C24, "game.c", VERSION_SELECT(6148, 6161, 6101));
             lbl_1_bss_3C24 = 0;
             if (lbl_1_bss_25E88 != 0) {
                 fn_1_435C(lbl_1_bss_25B88);
@@ -5947,9 +5934,9 @@ void fn_1_37E98(void) {
         fn_1_41A8();
         fn_1_435C(lbl_1_bss_5100);
         fn_1_41A8();
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_5100, "game.c", VERSION_SELECT(7345, 7358, 7294));
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_25B88, "game.c", VERSION_SELECT(7346, 7359, 7295));
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_1_bss_25CA4, "game.c", VERSION_SELECT(7347, 7360, 7296));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_5100, "game.c", VERSION_SELECT(7345, 7358, 7294));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_25B88, "game.c", VERSION_SELECT(7346, 7359, 7295));
+        fn_1_46B4(__OSCurrHeap, lbl_1_bss_25CA4, "game.c", VERSION_SELECT(7347, 7360, 7296));
         if (lbl_1_bss_3C30.unk_0 & 0x800000) {
             fn_1_F2DDC();
             lbl_1_bss_3C30.unk_0 &= ~0x800000;
@@ -6600,10 +6587,10 @@ void fn_1_395CC(void)
         fn_1_435C(lbl_1_bss_25B88);
         fn_1_43E8(1);
         fn_1_435C(lbl_1_bss_25B88);
-        lbl_1_bss_25E7C = fn_1_3F8C("start_countdown", start_countdown, &lbl_1_bss_26C68, 0xD);
-        lbl_1_bss_25E80 = fn_1_3F8C("Starter", Starter, &lbl_1_bss_26C68, 0xD);
+        lbl_1_bss_25E7C = fn_1_3F8C("start_countdown", (TaskCallback)start_countdown, &lbl_1_bss_26C68, 0xD);
+        lbl_1_bss_25E80 = fn_1_3F8C("Starter", (TaskCallback)Starter, &lbl_1_bss_26C68, 0xD);
         fn_1_435C(lbl_1_bss_25CA4);
-        lbl_1_bss_25E84 = fn_1_3F8C("StarterDisp", StarterDisp, NULL, 0x1A);
+        lbl_1_bss_25E84 = fn_1_3F8C("StarterDisp", (TaskCallback)StarterDisp, NULL, 0x1A);
         fn_1_43F4();
     } else {
         lbl_1_bss_26C68 = 0;
@@ -6619,7 +6606,7 @@ void fn_1_395CC(void)
     fn_1_3F5F8();
     lbl_1_bss_381F8 = -1;
     fn_1_435C(lbl_1_bss_25CA4);
-    lbl_1_bss_381F8 = fn_1_3F8C("StoryGhostStartDisp", StoryGhostStartDisp, NULL, 0x1A);
+    lbl_1_bss_381F8 = fn_1_3F8C("StoryGhostStartDisp", (TaskCallback)StoryGhostStartDisp, NULL, 0x1A);
     fn_1_F23D8();
 }
 /* fzgx:end fn_1_395CC */
@@ -6810,7 +6797,7 @@ void fn_1_3A330(void)
         limit = fn_1_F45A4();
         if ((fn_1_F4594() >= limit || lbl_1_bss_7EFD8.desynced != 0) && lbl_1_bss_3C2A == 0x29) {
             fn_1_435C(lbl_1_bss_5100);
-            fn_1_3F8C("replay_exit_gap", replay_exit_gap, 0, 0xD);
+            fn_1_3F8C("replay_exit_gap", (TaskCallback)replay_exit_gap, 0, 0xD);
             color = lbl_1_rodata_BD8;
             fn_1_49F0(color);
             if (lbl_1_bss_3C10 != 0) {
@@ -7533,9 +7520,9 @@ void fn_1_3DDAC(void) {
     fn_1_4811C(0x94);
 
     fn_1_48004(0x8a, 1);
-    fn_1_435C( (lbl_1_bss_25CA4));
+    fn_1_435C(lbl_1_bss_25CA4);
     fn_1_4310(0x20000);
-    fn_1_435C( (lbl_1_bss_25B88));
+    fn_1_435C(lbl_1_bss_25B88);
     fn_1_4310(0x2c3);
 
     sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x1e);
@@ -7644,9 +7631,9 @@ void fn_1_3DE80(void)
 // Resets both state objects and advances the game initialization sequence.
 
 void fn_1_3E5D0(void) {
-    fn_1_435C( (lbl_1_bss_25B88));
+    fn_1_435C(lbl_1_bss_25B88);
     fn_1_4310(0);
-    fn_1_435C( (lbl_1_bss_25CA4));
+    fn_1_435C(lbl_1_bss_25CA4);
     fn_1_4310(0);
     fn_1_4811C(0x8a);
     fn_1_A8F78();
@@ -8517,8 +8504,8 @@ void fn_1_3FCF8(void) {
 /* fzgx:end fn_1_3FCF8 */
 
 /* fzgx:begin fn_1_3FDA8 */
-void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1) {
-    uintptr_t value;
+void fn_1_3FDA8(TaskManager *arg0, TaskManager *arg1) {
+    TaskManager *value;
 
     if (lbl_1_bss_5138.tickets != 0) {
         lbl_1_bss_5138.page = 0;
@@ -8535,9 +8522,9 @@ void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1) {
     }
 
     value = fn_1_435C(arg0);
-    fn_1_3F8C("ticket_control", ticket_control, &lbl_1_bss_5138, 30);
+    fn_1_3F8C("ticket_control", (TaskCallback)ticket_control, &lbl_1_bss_5138, 30);
     fn_1_435C(arg1);
-    fn_1_3F8C("disp_ticket_message", disp_ticket_message, &lbl_1_bss_5138, 30);
+    fn_1_3F8C("disp_ticket_message", (TaskCallback)disp_ticket_message, &lbl_1_bss_5138, 30);
     fn_1_435C(value);
     lbl_1_bss_5138.active = 1;
     fn_1_2D524(&lbl_1_bss_5138);
@@ -9021,7 +9008,7 @@ void fn_1_40E08(u32 arg0) {
         lbl_1_bss_38214 = max;
     }
 
-    fn_1_3F8C("game_capture", game_capture, 0, 1);
+    fn_1_3F8C("game_capture", (TaskCallback)game_capture, 0, 1);
 }
 /* fzgx:end fn_1_40E08 */
 

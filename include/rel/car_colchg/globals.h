@@ -8,7 +8,7 @@
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
 // lbl_9_bss_10: .bss size 0x4, referenced by 11 functions, shape {'object': 13}
-extern u32 lbl_9_bss_10;
+extern void *lbl_9_bss_10;
 
 // lbl_9_bss_DC: .bss size 0x2, referenced by 10 functions, shape {'object': 10}
 extern s16 lbl_9_bss_DC;
@@ -25,7 +25,7 @@ typedef struct {
 extern Obj_9_bss_8_Target *lbl_9_bss_8;
 
 // lbl_9_bss_0: .bss size 0x4, referenced by 6 functions, shape {'object': 44}
-extern u32 lbl_9_bss_0;
+extern void *lbl_9_bss_0;
 
 // lbl_9_data_0: .data size 0x2, referenced by 4 functions, shape {'object': 1}
 extern s16 lbl_9_data_0;
@@ -34,7 +34,7 @@ extern s16 lbl_9_data_0;
 extern u8 lbl_9_bss_14[0xC8];
 
 // lbl_9_bss_C: .bss size 0x4, referenced by 1 functions, shape {'object': 1}
-extern u32 lbl_9_bss_C;
+extern void *lbl_9_bss_C;
 
 // lbl_9_data_4: .data size 0x28, referenced by 1 functions, shape {}
 extern char lbl_9_data_4[0x28];  // 'car_colchg.c'

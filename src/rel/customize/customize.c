@@ -12,11 +12,10 @@
 #include "game/pad.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/part_display.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/task_manager.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
 #include "version.h"
-#include "rel/main_rel/task_manager.h"
 
 /* The message tables hold English, German, French, Spanish, Italian and Japanese; the other releases leave the four European columns empty. */
 #if VERSION == VERSION_PAL
@@ -46,7 +45,6 @@
 void fn_3_1308C(u32 *, void *, void *); /* rel/customize/emblem.c */
 void fn_3_11F60(void *, void *); /* rel/customize/emb_paste_editor.c */
 void sound_scene_begin(void); /* rel/main_rel/sound.c */
-void fn_1_5124(void *, void *); /* rel/main_rel/camera.c */
 void fn_80074CF4(f32, f32, f32); /* dol/av/avmaterial.c */
 u16 fn_1_A5DB0(void); /* rel/main_rel/prog.c */
 u16 fn_1_A5D88(void); /* rel/main_rel/prog.c */
@@ -83,7 +81,6 @@ void fn_1_47F74(s32); /* rel/main_rel/bitmap.c */
 void fn_1_F8D5C(s16, void *); /* rel/main_rel/spline_d.c */
 int sprintf(char *, const char *, ...); /* dol/printf.c */
 void fn_3_2B774(void); /* rel/customize/toolkit_b.c */
-void fn_1_4A00(s32, u8, void *); /* rel/main_rel/alloc.c */
 void sound_se_play(u32); /* rel/main_rel/sound.c */
 void fn_1_407C(void); /* rel/main_rel/_prolog_b.c */
 void timer_set_flag_da6(void); /* rel/main_rel/_prolog_b.c */
@@ -106,7 +103,6 @@ void fn_1_4954C(f32); /* rel/main_rel/font.c */
 void fn_1_496FC(f32, f32); /* rel/main_rel/font.c */
 void fn_1_4A0D8(const char *); /* rel/main_rel/font.c */
 void fn_1_131004(void); /* rel/main_rel/custom_memcard.c */
-void fn_1_426C(u32); /* rel/main_rel/_prolog_b.c */
 void fn_1_130EE8(void *, void *); /* rel/main_rel/custom_memcard.c */
 void CD_PartsSelDisp(void); /* rel/customize/toolkit_b.c */
 void CD_ColChgDisp(void); /* rel/customize/toolkit_b.c */
@@ -1009,7 +1005,7 @@ void _prolog(void) {
     lbl_3_bss_10 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x3F6));
     light_init_buf(lbl_3_bss_10);
     fn_1_435C(lbl_3_bss_20850);
-    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_3_bss_10, 2);
+    fn_1_3F8C("LightMain", LightMain, lbl_3_bss_10, 2);
     {
         Vec3 pos;
         Vec3 target;

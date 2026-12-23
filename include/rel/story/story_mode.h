@@ -8,7 +8,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_7_bss_0: .bss size 0x4, 16 refs from story_mode.c
-extern u32 lbl_7_bss_0;
+extern void *lbl_7_bss_0;
 
 // lbl_7_bss_10: .bss size 0x4, 8 refs from story_mode.c
 typedef struct {

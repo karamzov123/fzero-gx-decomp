@@ -13,7 +13,6 @@
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
-#include "rel/main_rel/task_types.h"
 #include "game/vec3.h"
 #include "psvec_set_xyz.h"
 #include "ppc_intrinsics.h"
@@ -156,19 +155,14 @@ extern u8 lbl_1_bss_25E98;
 
 
 
-extern void fn_1_3CF0(uintptr_t, u32);
-extern u16 fn_1_3F8C(const char *, void (*)(), void *, s32);
-extern uintptr_t fn_1_435C(uintptr_t);
+#include "rel/main_rel/task_manager.h"
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
-extern void fn_1_4310(u32);
-extern void fn_1_4A00(s32, u8, uintptr_t);
-extern void fn_1_5124(uintptr_t, uintptr_t);
 extern void fn_1_5370(s32, s32);
 extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
-extern void fn_1_3FDA8(uintptr_t, uintptr_t);
+extern void fn_1_3FDA8(TaskManager *, TaskManager *);
 extern void fn_1_3EF14(RaceState *);
 extern void game_b_init_effect_archive(void);
 extern void game_b_free_effect_archive(void);
@@ -185,7 +179,7 @@ extern void fn_1_520CC(void);
 extern char *fn_1_5415C(s32, s32);
 extern void fn_1_584D4(void);
 extern void fn_1_58854(void);
-extern void light_init_buf(uintptr_t);
+extern void light_init_buf(void *);
 extern u32 light_calc_buf_size(u32, u32, u32);
 extern void LightMain(u8 *buf);
 extern void light_load_obj(LightObj *, int);
@@ -200,9 +194,9 @@ extern void FogOff();
 extern void fn_1_80058(s8, CarEntry *);
 extern void fn_1_817C0(void);
 extern void fn_1_81834(u8, s8, s8);
-extern void fn_1_82724(uintptr_t, uintptr_t, CarEntry *, s16, u32);
-extern WinCar *fn_1_83070(uintptr_t, uintptr_t, CarEntry *, s16);
-extern void fn_1_835E0(u32 *, uintptr_t, void *);
+extern void fn_1_82724(TaskManager *, TaskManager *, CarEntry *, s16, u32);
+extern WinCar *fn_1_83070(TaskManager *, TaskManager *, CarEntry *, s16);
+extern void fn_1_835E0(u32 *, TaskManager *, void *);
 extern void fn_1_85878(void);
 extern void fn_1_86194(f32);
 extern void fn_1_861B4(void);
@@ -297,10 +291,10 @@ void fn_15_11DC(void);
 void fn_15_1D7C(void);
 void fn_15_1DF4(void);
 void fn_15_1EE0(void);
-void fn_15_1F28(uintptr_t arg0, uintptr_t arg1);
+void fn_15_1F28(TaskManager *arg0, TaskManager *arg1);
 void WinningCalc(void);
 void WinningDisp(void);
-void fn_15_236C(uintptr_t arg0, uintptr_t arg1);
+void fn_15_236C(TaskManager *arg0, TaskManager *arg1);
 void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind);
 void fn_15_2620(Rob *rob);
 void set_winner_rank(Rob *rob);
@@ -342,9 +336,9 @@ WinningTimeline lbl_15_data_90 = {0, 4680, 4860, 4990, 6600};
 
 u32 lbl_15_bss_0 = 0;
 u8 lbl_15_bss_4 = 0;
-uintptr_t lbl_15_bss_8 = 0;
-uintptr_t lbl_15_bss_C;
-uintptr_t lbl_15_bss_10;
+void *lbl_15_bss_8 = 0;
+TaskManager *lbl_15_bss_C;
+TaskManager *lbl_15_bss_10;
 u32 lbl_15_bss_14;
 s32 lbl_15_bss_18;
 s32 lbl_15_bss_1C;
@@ -352,8 +346,8 @@ u8 lbl_15_bss_20;
 u8 lbl_15_bss_21;
 u8 lbl_15_bss_22;
 u8 lbl_15_bss_23;
-uintptr_t lbl_15_bss_24;
-uintptr_t lbl_15_bss_28;
+TaskManager *lbl_15_bss_24;
+TaskManager *lbl_15_bss_28;
 RaceResult *lbl_15_bss_2C;
 int lbl_15_bss_30;
 u8 lbl_15_bss_34;
@@ -376,8 +370,8 @@ u32 lbl_15_bss_64;
 s32 lbl_15_bss_68;
 int lbl_15_bss_6C;
 s32 lbl_15_bss_70;
-uintptr_t lbl_15_bss_74;
-uintptr_t lbl_15_bss_78;
+TaskManager *lbl_15_bss_74;
+TaskManager *lbl_15_bss_78;
 Vec3 lbl_15_bss_7C;
 Vec3 lbl_15_bss_88;
 s16 lbl_15_bss_94;
@@ -396,8 +390,8 @@ LightObj lbl_15_bss_3F8;
 u8 lbl_15_bss_438[0x48];
 
 void _prolog(void) {
-    lbl_15_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0x158);
-    lbl_15_bss_10 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0x159);
+    lbl_15_bss_C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0x158);
+    lbl_15_bss_10 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0x159);
     fn_1_3CF0(lbl_15_bss_C, 0x80);
     fn_1_3CF0(lbl_15_bss_10, 0x80);
     fn_1_479F0(0xE);
@@ -431,8 +425,8 @@ void _epilog(void) {
     fn_1_47A60(0xE);
     fn_1_48140(0x8C);
     fn_1_48140(0xBB);
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_C, "winning.c", 0x192);
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_10, "winning.c", 0x193);
+    fn_1_46B4(__OSCurrHeap, lbl_15_bss_C, "winning.c", 0x192);
+    fn_1_46B4(__OSCurrHeap, lbl_15_bss_10, "winning.c", 0x193);
 }
 /* fzgx:end _epilog */
 
@@ -864,9 +858,9 @@ void fn_15_FCC(void) {
     if (lbl_15_bss_14 & 2) {
         StaffRollInit(1, 1, 1.0f);
         fn_1_435C(lbl_15_bss_C);
-        fn_1_3F8C("StaffRollMain", StaffRollMain, NULL, 2);
+        fn_1_3F8C("StaffRollMain", (TaskCallback)StaffRollMain, NULL, 2);
         fn_1_435C(lbl_15_bss_10);
-        fn_1_3F8C("StaffRollDisp", StaffRollDisp, NULL, 2);
+        fn_1_3F8C("StaffRollDisp", (TaskCallback)StaffRollDisp, NULL, 2);
     }
     lbl_15_bss_50 = 0;
     lbl_15_bss_54 = 0;
@@ -1206,7 +1200,7 @@ void fn_15_1EE0(void) {
 /* fzgx:end fn_15_1EE0 */
 
 /* fzgx:begin fn_15_1F28 */
-void fn_15_1F28(uintptr_t arg0, uintptr_t arg1) {
+void fn_15_1F28(TaskManager *arg0, TaskManager *arg1) {
     lbl_15_bss_64 = 0;
     lbl_15_bss_68 = 0;
     lbl_15_bss_6C = 0;
@@ -1220,15 +1214,15 @@ void fn_15_1F28(uintptr_t arg0, uintptr_t arg1) {
     if (!(lbl_15_bss_14 & 0x80)) {
         fn_15_2E8C();
     }
-    lbl_15_bss_8 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "winning.c", 0x647);
+    lbl_15_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "winning.c", 0x647);
     fn_1_435C(arg0);
-    fn_1_3F8C("WinningCalc", WinningCalc, NULL, 5);
+    fn_1_3F8C("WinningCalc", (TaskCallback)WinningCalc, NULL, 5);
     fn_1_435C(arg1);
     light_init_buf(lbl_15_bss_8);
-    fn_1_3F8C("LightMain", LightMain, (void *)lbl_15_bss_8, 3);
-    fn_1_3F8C("mot_light_calc", fn_15_537C, NULL, 5);
-    fn_1_3F8C("WinningDisp", WinningDisp, NULL, 10);
-    fn_1_3F8C("mot_light_disp", fn_15_545C, NULL, 11);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_15_bss_8, 3);
+    fn_1_3F8C("mot_light_calc", (TaskCallback)fn_15_537C, NULL, 5);
+    fn_1_3F8C("WinningDisp", (TaskCallback)WinningDisp, NULL, 10);
+    fn_1_3F8C("mot_light_disp", (TaskCallback)fn_15_545C, NULL, 11);
     fn_15_3A14();
     {
         Vec3 dir = {0.0f, 0.0f, 200.0f};
@@ -1321,7 +1315,7 @@ void WinningDisp(void) {
 /* fzgx:end WinningDisp */
 
 /* fzgx:begin fn_15_236C */
-void fn_15_236C(uintptr_t arg0, uintptr_t arg1) {
+void fn_15_236C(TaskManager *arg0, TaskManager *arg1) {
     fn_1_469BC();
     ADXT_Stop(lbl_1_bss_6EAD0->bgm);
     ADXT_Stop(lbl_1_bss_6EAD0->voice);
@@ -1335,7 +1329,7 @@ void fn_15_236C(uintptr_t arg0, uintptr_t arg1) {
         fn_15_4060();
     }
     if (lbl_15_bss_8 != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_8, "winning.c", 0x6E8);
+        fn_1_46B4(__OSCurrHeap, lbl_15_bss_8, "winning.c", 0x6E8);
         lbl_15_bss_8 = 0;
     }
     fn_1_435C(arg0);
@@ -1386,10 +1380,10 @@ void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
     rob->flags |= 0xC0000000U;
     rob->winner = index;
     fn_1_435C(lbl_15_bss_74);
-    fn_1_3F8C("RobExec", RobExec, rob, 10);
-    fn_1_3F8C("set_winner_rank", set_winner_rank, rob, 11);
+    fn_1_3F8C("RobExec", (TaskCallback)RobExec, rob, 10);
+    fn_1_3F8C("set_winner_rank", (TaskCallback)set_winner_rank, rob, 11);
     fn_1_435C(lbl_15_bss_78);
-    fn_1_3F8C("RobDispClip", RobDispClip, rob, 10);
+    fn_1_3F8C("RobDispClip", (TaskCallback)RobDispClip, rob, 10);
 }
 /* fzgx:end fn_15_2458 */
 
@@ -1748,10 +1742,10 @@ static inline void winning_rob_create(s16 id) {
     rob->flags |= 0xC0000000U;
     rob->winner = lbl_15_bss_CE;
     fn_1_435C(lbl_15_bss_74);
-    fn_1_3F8C("RobExec", RobExec, rob, 10);
-    fn_1_3F8C("set_other_rob_pos", set_other_rob_pos, rob, 11);
+    fn_1_3F8C("RobExec", (TaskCallback)RobExec, rob, 10);
+    fn_1_3F8C("set_other_rob_pos", (TaskCallback)set_other_rob_pos, rob, 11);
     fn_1_435C(lbl_15_bss_78);
-    fn_1_3F8C("RobDispClip", RobDispClip, rob, 10);
+    fn_1_3F8C("RobDispClip", (TaskCallback)RobDispClip, rob, 10);
 }
 
 void fn_15_3368(s32 racer) {
@@ -1826,13 +1820,13 @@ void fn_15_398C(void) {
 /* fzgx:begin fn_15_3A14 */
 void fn_15_3A14(void) {
     fn_1_435C(lbl_15_bss_74);
-    fn_1_3F8C("StageCalc", StageCalc, NULL, 21);
-    fn_1_3F8C("BackGroundCalc", BackGroundCalc, NULL, 23);
+    fn_1_3F8C("StageCalc", (TaskCallback)StageCalc, NULL, 21);
+    fn_1_3F8C("BackGroundCalc", (TaskCallback)BackGroundCalc, NULL, 23);
     fn_1_435C(lbl_15_bss_78);
-    fn_1_3F8C("FogMain", FogMain, NULL, 4);
-    fn_1_3F8C("FogOff", FogOff, NULL, 29);
-    fn_1_3F8C("StageDisp", StageDisp, NULL, 7);
-    fn_1_3F8C("BackGroundDisp", BackGroundDisp, NULL, 10);
+    fn_1_3F8C("FogMain", (TaskCallback)FogMain, NULL, 4);
+    fn_1_3F8C("FogOff", (TaskCallback)FogOff, NULL, 29);
+    fn_1_3F8C("StageDisp", (TaskCallback)StageDisp, NULL, 7);
+    fn_1_3F8C("BackGroundDisp", (TaskCallback)BackGroundDisp, NULL, 10);
     FogOff();
     fn_1_7ACDC(50);
 }
@@ -1886,15 +1880,15 @@ void fn_15_3B24(void) {
 
     racers = (win = lbl_15_bss_2C)->entries;
     lbl_15_bss_21 = 1;
-    lbl_15_bss_24 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0xA4E);
-    lbl_15_bss_28 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0xA4F);
+    lbl_15_bss_24 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0xA4E);
+    lbl_15_bss_28 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "winning.c", 0xA4F);
     fn_1_3CF0(lbl_15_bss_24, 128);
     fn_1_3CF0(lbl_15_bss_28, 128);
     fn_1_981C4();
     fn_1_435C(lbl_15_bss_24);
-    fn_1_3F8C("Burner", fn_1_98230, NULL, 10);
+    fn_1_3F8C("Burner", (TaskCallback)fn_1_98230, NULL, 10);
     fn_1_435C(lbl_15_bss_28);
-    fn_1_3F8C("BurnerDisp", BurnerDisp, NULL, 21);
+    fn_1_3F8C("BurnerDisp", (TaskCallback)BurnerDisp, NULL, 21);
     fn_1_584D4();
     lbl_15_bss_150 = fn_1_4630(__OSCurrHeap, 0x14B8, "winning.c", 0xA66);
     *lbl_15_bss_150 |= 0x20C040;
@@ -2048,8 +2042,8 @@ void fn_15_4060(void) {
     fn_1_41A8();
     fn_1_435C(lbl_15_bss_28);
     fn_1_41A8();
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_24, "winning.c", 0xB26);
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_15_bss_28, "winning.c", 0xB27);
+    fn_1_46B4(__OSCurrHeap, lbl_15_bss_24, "winning.c", 0xB26);
+    fn_1_46B4(__OSCurrHeap, lbl_15_bss_28, "winning.c", 0xB27);
     lbl_15_bss_21 = 0;
 }
 /* fzgx:end fn_15_4060 */

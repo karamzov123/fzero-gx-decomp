@@ -21,8 +21,6 @@
 #include "game/sel_car.h"
 #include "ppc_intrinsics.h"
 #include "sofdec/sj.h"
-#include "rel/main_rel/task.h"
-extern void fn_1_426C(u32);
 #include "rel/main_rel/task_manager.h"
 /* ---- sel.c: character, course and machine select (fze.sel.rel, first translation unit) ---- */
 
@@ -62,7 +60,6 @@ extern s32 fn_1_152970(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
 extern void sound_scene_begin(void);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(void *);
-extern void fn_1_5124(void *, void *);
 extern void game_b_load_extra_by_index(u32);
 extern void fn_1_48418(int);
 extern void fn_1_479F0(s16);
@@ -688,7 +685,6 @@ extern void fn_1_3F810(u8, u32);
 extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
 
-extern void fn_1_4A00(s32, u8, void *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
 extern void fn_1_12F1E8(s32);
@@ -1676,7 +1672,7 @@ void fn_10_1F9C(void) {
     s32 v;
 
     fn_1_435C(lbl_10_bss_49388);
-    lbl_10_bss_51740 = fn_1_3F8C( ("SelCourseDisp"), (TaskCallback)fn_10_F57C, (0), 8);
+    lbl_10_bss_51740 = fn_1_3F8C("SelCourseDisp", (TaskCallback)fn_10_F57C, 0, 8);
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
     lbl_10_bss_51744 = 0;
 #if VERSION != VERSION_JPN

@@ -29,10 +29,7 @@ extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/sound_streams.h"
 
-extern u32 fn_1_3F8C(const char *, void (*)(void), uintptr_t, s32);
-extern uintptr_t fn_1_435C(uintptr_t);
-extern void fn_1_426C(u32);
-extern void fn_1_4A00(s32, u8, uintptr_t);
+#include "rel/main_rel/task_manager.h"
 extern void sound_bgm_play_new(void *, u32);
 extern void fn_1_4CC0(void);
 extern int fn_1_B7E98(int);
@@ -139,8 +136,8 @@ u8 **lbl_3_bss_A176C = 0; /* the samples */
 u8 **lbl_3_bss_A1770 = 0; /* the canvases of the undo ring */
 u8 **lbl_3_bss_A1774 = 0;
 u8 lbl_3_bss_A1778;
-u32 lbl_3_bss_A177C;
-u32 lbl_3_bss_A1780;
+TaskManager *lbl_3_bss_A177C;
+TaskManager *lbl_3_bss_A1780;
 u8 **lbl_3_bss_A1784;
 u32 lbl_3_bss_A1788;
 u32 lbl_3_bss_A178C[3];
@@ -160,7 +157,7 @@ u8 fn_3_1307C(void) {
     return lbl_3_bss_A1778;
 }
 
-void fn_3_1308C(u8 **arg0, u32 arg1, u32 arg2) {
+void fn_3_1308C(u8 **arg0, TaskManager *arg1, TaskManager *arg2) {
     lbl_3_bss_A177C = arg1;
     lbl_3_bss_A1780 = arg2;
     lbl_3_bss_A176C = arg0;
@@ -180,9 +177,9 @@ void fn_3_130C8(void) {
 
     fn_8006CE1C(0.0f);
     fn_1_435C(lbl_3_bss_A177C);
-    lbl_3_bss_A1788 = fn_1_3F8C("emblem_maker_calc", emblem_maker_calc, 0, 5);
+    lbl_3_bss_A1788 = fn_1_3F8C("emblem_maker_calc", (TaskCallback)emblem_maker_calc, 0, 5);
     fn_1_435C(lbl_3_bss_A1780);
-    lbl_3_bss_A178C[1] = fn_1_3F8C("emblem_maker_disp", emblem_maker_disp, 0, 5);
+    lbl_3_bss_A178C[1] = fn_1_3F8C("emblem_maker_disp", (TaskCallback)emblem_maker_disp, 0, 5);
     lbl_3_bss_A1778 = 0;
     lbl_3_bss_A1798 = 0;
     lbl_3_bss_A179C = 0;

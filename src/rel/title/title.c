@@ -1,5 +1,4 @@
 #include "types.h"
-#include "rel/main_rel/task_types.h"
 #include "game/memcard_request.h"
 #include "game/race_state.h"
 #include "game/save_data.h"
@@ -66,11 +65,8 @@ extern void fn_8006CE1C(f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_1_37E98(void);
 extern void timer_set_flag_da6(void);
-extern s32 fn_1_3F8C(const char *, void (*)(void), void *, u32);
 extern void fn_1_407C(void);
 extern void fn_1_41A8(void);
-extern void fn_1_426C(s32);
-extern void fn_1_4A00(s32, u8, void *);
 extern s32 fn_1_4CAC(void);
 extern void fn_1_4FEC(void);
 extern s32 fn_1_509C(void);
@@ -5947,7 +5943,7 @@ void fn_8_4E90(void) {
         lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3362, 3482, 3190));
         light_init_buf(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
-        lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
+        lbl_8_bss_288 = fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_8_bss_8, 2);
     }
 }
 
@@ -6008,8 +6004,8 @@ void fn_8_5218(void) {
         lbl_8_bss_8 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(32, 32, 64), "title.c", VERSION_SELECT(3509, 3629, 3337));
         light_init_buf(lbl_8_bss_8);
         fn_1_435C(lbl_8_bss_238);
-        lbl_8_bss_288 = fn_1_3F8C("LightMain", LightMain, lbl_8_bss_8, 2);
-        lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", OperationCardDisp, 0, 0x1C);
+        lbl_8_bss_288 = fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_8_bss_8, 2);
+        lbl_8_bss_28C = fn_1_3F8C("OperationCardDisp", (TaskCallback)OperationCardDisp, 0, 0x1C);
     }
 }
 

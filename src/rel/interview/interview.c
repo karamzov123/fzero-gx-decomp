@@ -21,7 +21,6 @@
 #include "ppc_intrinsics.h"
 #include "rel/interview/interview_data.h"
 #include "rel/main_rel/heap.h"
-#include "rel/main_rel/task.h"
 #include "rel/main_rel/task_manager.h"
 #include "font.h"
 #include "game/rob_motion.h"
@@ -72,7 +71,7 @@ extern void fn_17_2414(void);
 extern void fn_17_2938(void);
 extern void fn_17_2B9C(void);
 extern void fn_17_2D24(void);
-extern void fn_17_2D5C(uintptr_t arg0, uintptr_t arg1);
+extern void fn_17_2D5C(TaskManager *arg0, TaskManager *arg1);
 extern void InterviewCalc(void);
 extern void InterviewDisp(void);
 extern void fn_17_3270(void *arg0, void *arg1);
@@ -92692,10 +92691,10 @@ u8 lbl_17_bss_2 = 0;
 u8 lbl_17_bss_3 = 0;
 u8 lbl_17_bss_4 = 0;
 struct fn_17_49DC_Projector *lbl_17_bss_8 = 0;
-uintptr_t lbl_17_bss_C = 0;
+void *lbl_17_bss_C = 0;
 RaceResult *lbl_17_bss_10;
-uintptr_t lbl_17_bss_14;
-uintptr_t lbl_17_bss_18;
+TaskManager *lbl_17_bss_14;
+TaskManager *lbl_17_bss_18;
 s32 lbl_17_bss_1C;
 s32 lbl_17_bss_20;
 s32 lbl_17_bss_24;
@@ -92734,8 +92733,8 @@ s32 lbl_17_bss_13C;
 s32 lbl_17_bss_140;
 s32 lbl_17_bss_144;
 s32 lbl_17_bss_148;
-intptr_t lbl_17_bss_14C;
-uintptr_t lbl_17_bss_150;
+TaskManager *lbl_17_bss_14C;
+TaskManager *lbl_17_bss_150;
 Vec3 lbl_17_bss_154;
 Vec3 lbl_17_bss_160;
 s16 lbl_17_bss_16C;
@@ -92781,7 +92780,6 @@ extern f32 lbl_17_rodata_0[80];
 
 
 
-extern void fn_1_4A00(s32, u8, void *);
 extern void camera_c_set_view_pers(void *pos, void *at, s16 roll, f32 pers);
 
 /* the camera origin; first object of the TU .rodata */
@@ -92792,10 +92790,10 @@ void _prolog(void) {
 
     state = &lbl_1_bss_525C;
     lbl_17_bss_10 = state;
-    lbl_17_bss_14 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x240, 0x239));
-    lbl_17_bss_18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x241, 0x23a));
-    fn_1_3CF0((void *)lbl_17_bss_14, 0x80);
-    fn_1_3CF0((void *)lbl_17_bss_18, 0x80);
+    lbl_17_bss_14 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x240, 0x239));
+    lbl_17_bss_18 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), "interview.c", IV_LINE(0x241, 0x23a));
+    fn_1_3CF0(lbl_17_bss_14, 0x80);
+    fn_1_3CF0(lbl_17_bss_18, 0x80);
     fn_1_47F74(0x8C);
     fn_1_47F74(0xA1);
     lbl_17_bss_1C = 0;
@@ -92815,7 +92813,7 @@ void _prolog(void) {
         state->entries[0].car = 6;
         state->entries[0].color = 1;
     }
-    fn_1_4A00(1, 0x1E, (void *)lbl_17_bss_18);
+    fn_1_4A00(1, 0x1E, lbl_17_bss_18);
     lbl_1_bss_7167C = fn_17_23C;
     lbl_1_bss_71680 = fn_17_2B4;
     lbl_1_bss_71684 = fn_17_394;
@@ -92836,9 +92834,9 @@ void _epilog(void) {
     fn_8006CE1C(0.0f);
     fn_1_48140(140);
     fn_1_48140(161);
-    fn_1_435C((void *)lbl_17_bss_14);
+    fn_1_435C(lbl_17_bss_14);
     fn_1_41A8();
-    fn_1_435C((void *)lbl_17_bss_18);
+    fn_1_435C(lbl_17_bss_18);
     fn_1_41A8();
 }
 
@@ -92863,7 +92861,7 @@ void fn_17_2B4(void) {
     u8 local[8];
     f32 state_value;
 
-    fn_1_435C((void *)lbl_17_bss_14);
+    fn_1_435C(lbl_17_bss_14);
     fn_1_407C();
     timer_set_flag_da6();
     lbl_8006DD14(lbl_801A6D00->mtxB, lbl_801A66CC->unk_0);
@@ -92875,7 +92873,7 @@ void fn_17_2B4(void) {
     state_value = state->unk_1C;
     frustum_set_camera((u8 *)state + 4, &local, state_value, get_aspect_ratio(), 0.0f, 0.0f);
     set_perspective(state_value, get_aspect_ratio(), 0.1f, 90000.0f);
-    fn_1_435C((void *)lbl_17_bss_18);
+    fn_1_435C(lbl_17_bss_18);
     fn_1_407C();
 }
 /* Unknown retail object: .rodata 0x2C..0x38, three colours (green, grey, white) that no retail function reads. */
@@ -92967,7 +92965,6 @@ void fn_17_3F0(void) {
 
 extern void *camera_get_state_object(void);
 extern void ADXT_SetOutVol(void *, s32);
-extern void fn_1_4A00(s32, u8, void *);
 
 
 void fn_17_6C8(void) {
@@ -93024,7 +93021,7 @@ void fn_17_6C8(void) {
         lbl_1_bss_6EAB4 &= ~0x2C;
         ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
         ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_bss_D6);
-        fn_1_4A00(1, 30, (void *)lbl_17_bss_18);
+        fn_1_4A00(1, 30, lbl_17_bss_18);
         return;
     }
     if (!(lbl_17_bss_58 & 0x20000000)) {
@@ -93041,10 +93038,9 @@ void fn_17_6C8(void) {
 
 extern s32 fn_1_C24A4(void);
 extern u8 fn_1_B7C00(void);
-extern void fn_1_4A00(s32, u8, void *);
 extern void sound_stream_fade(s32, s32);
 extern void ADXT_Stop(void *);
-extern void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1);
+extern void fn_1_3FDA8(TaskManager *arg0, TaskManager *arg1);
 
 void fn_17_9F8(void) {
     u8 flag;
@@ -93060,7 +93056,7 @@ void fn_17_9F8(void) {
             return;
         }
         lbl_17_bss_58 |= 0x10000000;
-        fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
+        fn_1_4A00(0, 0x1e, lbl_17_bss_18);
         return;
     }
 
@@ -93083,7 +93079,7 @@ void fn_17_9F8(void) {
     if (lbl_17_bss_58 & 1 && lbl_17_bss_5C < 4) {
         lbl_17_bss_58 |= 0x10000000;
         ADXT_Stop(lbl_1_bss_6EAD0->voice);
-        fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
+        fn_1_4A00(0, 0x1e, lbl_17_bss_18);
         return;
     }
     if (lbl_17_bss_58 & 1 && lbl_17_bss_5C < VERSION_SELECT(12, 12, 10)) {
@@ -93091,7 +93087,7 @@ void fn_17_9F8(void) {
         lbl_1_bss_6EAB4 |= 0xa4;
         sound_stream_fade(4, 1);
         ADXT_Stop(lbl_1_bss_6EAD0->voice);
-        fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
+        fn_1_4A00(0, 0x1e, lbl_17_bss_18);
         return;
     }
 
@@ -93099,7 +93095,7 @@ void fn_17_9F8(void) {
         lbl_17_bss_58 |= 0x10000000;
         lbl_1_bss_6EAB4 |= 0xac;
         sound_stream_fade(0xc, 0x1d);
-        fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
+        fn_1_4A00(0, 0x1e, lbl_17_bss_18);
         return;
     }
 
@@ -93122,7 +93118,7 @@ void fn_17_9F8(void) {
     lbl_17_bss_58 |= 0x10000000;
     lbl_1_bss_6EAB4 |= 0x2c;
     sound_stream_fade(0xc, 0x1d);
-    fn_1_4A00(0, 0x1e, (void *)lbl_17_bss_18);
+    fn_1_4A00(0, 0x1e, lbl_17_bss_18);
     lbl_17_bss_30 = 0;
 }
 
@@ -93130,8 +93126,7 @@ void fn_17_9F8(void) {
 
 
 
-extern void fn_1_3FDA8(uintptr_t arg0, uintptr_t arg1);
-extern void fn_1_4A00(s32, u8, void *);
+extern void fn_1_3FDA8(TaskManager *arg0, TaskManager *arg1);
 extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_FA088(void);
 extern void fn_1_FA0A0(void);
@@ -93163,7 +93158,7 @@ void fn_17_C9C(void) {
     } else if (lbl_1_bss_964 == 8) {
         lbl_17_bss_58 |= 0x00200000;
         fn_1_3FDA8(lbl_17_bss_14, lbl_17_bss_18);
-        fn_1_4A00(1, 0x1e, (void *)lbl_17_bss_18);
+        fn_1_4A00(1, 0x1e, lbl_17_bss_18);
     } else {
         lbl_17_bss_58 |= 1;
         lbl_1_bss_96A = IV_SLOT(0xc6);
@@ -93809,7 +93804,6 @@ void fn_17_2414(void) {
 }
 
 
-extern void fn_1_4A00(s32, u8, void *);
 extern void fn_1_154F1C(void);
 extern void fn_1_154FC0(void);
 extern void fn_1_154FA8(void);
@@ -93846,7 +93840,7 @@ static void fn_17_2938_start(void) {
 
 void fn_17_2938(void) {
     fn_17_2D5C(lbl_17_bss_14, lbl_17_bss_18);
-    fn_1_4A00(1, 30, (void *)lbl_17_bss_18);
+    fn_1_4A00(1, 30, lbl_17_bss_18);
     if (lbl_17_bss_58 & 1) {
         fn_17_2938_start();
     }
@@ -93895,14 +93889,14 @@ void fn_17_2B9C(void) {
 
 
 void fn_17_2D24(void) {
-    fn_17_3270((void *)lbl_17_bss_14, (void *)lbl_17_bss_18);
+    fn_17_3270(lbl_17_bss_14, lbl_17_bss_18);
 }
 
 
 extern void sound_scene_begin(void);
 extern void game_b_init_effect_archive(void);
 extern u32 light_calc_buf_size(u32,u32,u32);
-extern u32 light_init_buf(uintptr_t);
+extern u32 light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s32 angle);
@@ -93914,7 +93908,7 @@ extern void sound_bgm_play(void *, u32);
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
 extern void fn_1_C2454(void);
-void fn_17_2D5C(uintptr_t arg0, uintptr_t arg1) {
+void fn_17_2D5C(TaskManager *arg0, TaskManager *arg1) {
     RaceResultEntry *owner;
 
     lbl_17_bss_12C = 0;
@@ -93931,12 +93925,12 @@ void fn_17_2D5C(uintptr_t arg0, uintptr_t arg1) {
     lbl_17_bss_150 = arg1;
     fn_17_3C5C();
     fn_17_424C();
-    lbl_17_bss_C = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
-    fn_1_435C((void *)arg0);
+    lbl_17_bss_C = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
+    fn_1_435C(arg0);
     fn_1_3F8C("InterviewCalc", (TaskCallback)InterviewCalc, 0, 5);
-    fn_1_435C((void *)arg1);
+    fn_1_435C(arg1);
     light_init_buf(lbl_17_bss_C);
-    fn_1_3F8C("LightMain", (TaskCallback)LightMain, (void *)lbl_17_bss_C, 3);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_17_bss_C, 3);
     fn_1_3F8C("mot_light_calc", (TaskCallback)fn_17_71DC, 0, 5);
     fn_1_3F8C("InterviewDisp", (TaskCallback)InterviewDisp, 0, 0xB);
     fn_1_3F8C("mot_light_disp", (TaskCallback)fn_17_72BC, 0, 0xC);
@@ -94075,7 +94069,7 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_17_4FE0();
 
     if (lbl_17_bss_C != 0) {
-        fn_1_46B4(__OSCurrHeap, (void *)lbl_17_bss_C, "interview.c", IV_LINE(0x81d, 0x7e6));
+        fn_1_46B4(__OSCurrHeap, lbl_17_bss_C, "interview.c", IV_LINE(0x81d, 0x7e6));
         lbl_17_bss_C = 0;
     }
 
@@ -94306,8 +94300,8 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
         obj->color = level;
     }
 
-    fn_1_435C((void *)lbl_17_bss_150);
-    fn_1_3F8C("RobDispClip", RobDispClip, obj, 10);
+    fn_1_435C(lbl_17_bss_150);
+    fn_1_3F8C("RobDispClip", (TaskCallback)RobDispClip, obj, 10);
 }
 
 extern s16 fn_1_12CCB0(s16, s16);
@@ -94496,16 +94490,16 @@ void fn_17_424C(void) {
         fn_1_8F198(obj, 4, 0x40000000, mask);
         obj->lod = 1;
         fn_1_934CC(obj, &obj->slots[ROB_BODY], lbl_17_data_6309C);
-        fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C("RobExec", RobExec, obj, 10);
+        fn_1_435C(lbl_17_bss_14C);
+        fn_1_3F8C("RobExec", (TaskCallback)RobExec, obj, 10);
         fn_1_3F8C("sp_winners_set", (TaskCallback)sp_winners_set, obj, 11);
         break;
     case 8:
         fn_1_8F45C(obj, 8, 0x10000000, mask);
         obj->lod = 3;
         fn_1_934CC(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
-        fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C("RobExec", RobExec, obj, 10);
+        fn_1_435C(lbl_17_bss_14C);
+        fn_1_3F8C("RobExec", (TaskCallback)RobExec, obj, 10);
         break;
     }
     if (obj->color != level) {
@@ -94607,10 +94601,10 @@ void fn_17_4858(void) {
 
 void fn_17_48D0(void) {
 
-    fn_1_435C((void *)lbl_17_bss_14C);
+    fn_1_435C(lbl_17_bss_14C);
     fn_1_3F8C("StageCalc", (TaskCallback)StageCalc, 0, 0x15);
     fn_1_3F8C("BackGroundCalc", (TaskCallback)BackGroundCalc, 0, 0x17);
-    fn_1_435C((void *)lbl_17_bss_150);
+    fn_1_435C(lbl_17_bss_150);
     fn_1_3F8C("FogMain", (TaskCallback)FogMain, 0, 4);
     fn_1_3F8C("FogOff", (TaskCallback)FogOff, 0, 0x1d);
     fn_1_3F8C("StageDisp", (TaskCallback)StageDisp, 0, 7);
@@ -95255,7 +95249,7 @@ void fn_17_5C24(void) {
     if (obj->unk_0 == desc->unk_84) {
         extern void fn_1_40E08(u32 arg0);
         fn_17_6F30(obj);
-        fn_1_435C((void *)lbl_17_bss_14);
+        fn_1_435C(lbl_17_bss_14);
         fn_1_40E08(1);
     }
     if (obj->unk_0 == desc->unk_98) {

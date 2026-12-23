@@ -9,8 +9,6 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/task_manager.h"
 
-extern s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priority);
-extern void fn_1_426C(u32);
 extern void fn_1_AA6D8(s32, u8, MemcardRequest *);
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
@@ -94,9 +92,9 @@ void fn_1_130EE8(TaskManager *arg0, TaskManager *arg1) {
     s_cm_main_group = arg0;
     s_cm_disp_group = arg1;
     fn_1_435C(arg0);
-    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (void *)CustomMemcardMain, 0, 8);
+    s_cm_main_task = fn_1_3F8C("CustomMemcardMain", (TaskCallback)CustomMemcardMain, 0, 8);
     fn_1_435C(arg1);
-    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (void *)CustomMemcardDisp, 0, 8);
+    s_cm_disp_task = fn_1_3F8C("CustomMemcardDisp", (TaskCallback)CustomMemcardDisp, 0, 8);
 }
 
 void CustomMemcardMain(void) {

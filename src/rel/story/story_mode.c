@@ -1,5 +1,4 @@
 #include "types.h"
-#include "rel/main_rel/task_types.h"
 #include "game/race_state.h"
 #include "game/game_progress.h"
 #include "game/pad_state.h"
@@ -21,6 +20,7 @@
 #include "version.h"
 #include "font.h"
 #include "game/pad.h"
+#include "rel/main_rel/task_manager.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -145,30 +145,25 @@ extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern void fn_80006E10(const char *);
 extern void fn_8006CE1C(f32);
 extern f32 lbl_8006D188(s32);
-extern void fn_1_12F28C(uintptr_t, u8 *, s32, const char *);
-extern void fn_1_12F30C(uintptr_t, u8 *);
+extern void fn_1_12F28C(TaskManager *, u8 *, s32, const char *);
+extern void fn_1_12F30C(TaskManager *, u8 *);
 extern void fn_1_12F10C(MachineRecord *value);
 extern char *fn_1_12D254(s16, u32);
-extern void fn_1_3CF0(uintptr_t, s32);
 extern void timer_set_flag_da6(void);
 extern void timer_clear_flag_da4(void);
 extern void fn_1_41A8(void);
 extern void fn_1_407C(void);
-extern void fn_1_426C(u32 arg0);
-extern uintptr_t fn_1_435C(uintptr_t);
 extern u32 fn_1_4404(void);
-extern void fn_1_4A00(u32, u32, uintptr_t);
 extern void fn_1_4CC0(void);
 extern void fn_1_4E060(void);
 extern void fn_1_5370(s32, s32);
 extern void fn_1_627C(u32);
-extern s32 fn_1_3F8C(const char *, void *, void *, s32);
 extern void fn_1_3EF8C(s32);
 extern void fn_1_3EFF0(void *, s32);
 extern s32 fn_1_3F038(void);
 extern s16 fn_1_3F0C8(void);
 extern StoryClock *fn_1_3F0D8(u8, u8 *, f32 *);
-extern void fn_1_3FDA8(uintptr_t, uintptr_t);
+extern void fn_1_3FDA8(TaskManager *, TaskManager *);
 extern u8 *fn_1_40B14(void);
 extern void game_b_load_stage_by_index(s32);
 extern void game_b_load_extra_by_index(s32);
@@ -182,7 +177,7 @@ extern void fn_1_46BFC(void);
 extern void fn_1_4706C(void);
 extern void fn_1_47E54(u32);
 extern s32 som_is_thread_running(void);
-extern void light_init_buf(uintptr_t);
+extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern u32 light_calc_buf_size(s32, s32, s32);
 extern void fn_1_7FD7C(void *);
@@ -4440,14 +4435,14 @@ const StoryChapter lbl_7_rodata_0[10] = {
 };
 
 u32 lbl_7_data_13A14[10] = {0xA4, 0xA4, 0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA, 0xAB, 0xAC};
-uintptr_t lbl_7_bss_0 = 0;
+void *lbl_7_bss_0 = 0;
 s32 lbl_7_bss_4 = 0;
 s32 lbl_7_bss_8 = 0;
 s32 lbl_7_bss_C = 0;
 StoryProgress *lbl_7_bss_10;
 const StoryChapter *lbl_7_bss_14;
-uintptr_t lbl_7_bss_18;
-uintptr_t lbl_7_bss_1C;
+TaskManager *lbl_7_bss_18;
+TaskManager *lbl_7_bss_1C;
 s32 lbl_7_bss_20;
 s32 lbl_7_bss_24;
 s32 lbl_7_bss_28;
@@ -4471,8 +4466,8 @@ void _prolog(void) {
     lbl_7_bss_14 = &lbl_7_rodata_0[lbl_7_bss_10->chapter];
     lbl_7_bss_10->unk_4 = 6;
     fn_1_A8F78();
-    lbl_7_bss_18 = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(333, 333, 313));
-    lbl_7_bss_1C = (uintptr_t)fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(334, 334, 314));
+    lbl_7_bss_18 = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(333, 333, 313));
+    lbl_7_bss_1C = fn_1_45D0(__OSCurrHeap, TASK_MANAGER_SIZE(4), "story_mode.c", VERSION_SELECT(334, 334, 314));
     fn_1_3CF0(lbl_7_bss_18, 4);
     fn_1_3CF0(lbl_7_bss_1C, 4);
     lbl_7_bss_20 = 1;
@@ -4497,9 +4492,9 @@ void _prolog(void) {
         lbl_1_data_414 = lbl_1_bss_7F0C0.story[0].chapters;
         lbl_1_bss_96A = 0x86;
     }
-    lbl_7_bss_0 = (uintptr_t)fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
+    lbl_7_bss_0 = fn_1_45D0(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "story_mode.c", VERSION_SELECT(390, 390, 370));
     light_init_buf(lbl_7_bss_0);
-    fn_1_3F8C("LightMain", LightMain, (void *)lbl_7_bss_0, 2);
+    fn_1_3F8C("LightMain", (TaskCallback)LightMain, lbl_7_bss_0, 2);
     lbl_1_bss_7167C = fn_7_244;
     lbl_1_bss_71680 = fn_7_25C;
     lbl_1_bss_71684 = fn_7_388;
@@ -4543,7 +4538,7 @@ void fn_7_25C(void) {
 void _epilog(void) {
     timer_clear_flag_da4();
     fn_1_A8F78();
-    fn_1_46B4(__OSCurrHeap, (void *)lbl_7_bss_0, "story_mode.c", VERSION_SELECT(478, 478, 458));
+    fn_1_46B4(__OSCurrHeap, lbl_7_bss_0, "story_mode.c", VERSION_SELECT(478, 478, 458));
     fn_1_435C(lbl_7_bss_18);
     fn_1_41A8();
     fn_1_435C(lbl_7_bss_1C);
@@ -5456,9 +5451,9 @@ s32 fn_7_21C8(RaceState *task) {
     }
     Scenario_Init(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
     fn_1_435C(lbl_7_bss_18);
-    lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", Scenario_Main, &lbl_7_bss_48, 1);
+    lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", (TaskCallback)Scenario_Main, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);
-    lbl_7_data_12E6C = fn_1_3F8C("Scenario_Disp", Scenario_Disp, &lbl_7_bss_48, 1);
+    lbl_7_data_12E6C = fn_1_3F8C("Scenario_Disp", (TaskCallback)Scenario_Disp, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);
     lbl_7_bss_4 = 420;
     return 0;
@@ -5513,7 +5508,7 @@ s32 fn_7_23A8(void) {
     switch (state[0]) {
     case 1:
         fn_1_435C(lbl_7_bss_1C);
-        lbl_7_data_12E70 = fn_1_3F8C("disp_pause_menu", disp_pause_menu, &lbl_7_bss_8, 5);
+        lbl_7_data_12E70 = fn_1_3F8C("disp_pause_menu", (TaskCallback)disp_pause_menu, &lbl_7_bss_8, 5);
         lbl_7_bss_8 = 10;
         state[0] = 2;
         return 4;

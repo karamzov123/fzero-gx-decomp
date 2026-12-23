@@ -9,7 +9,6 @@
 #include "dolphin/hw_regs.h"
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/pad_analog.h"
-#include "rel/main_rel/task.h"
 #include "rel/main_rel/heap.h"
 
 u8 lbl_1_bss_D78 __attribute__((aligned(8))) = 0;

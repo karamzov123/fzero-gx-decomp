@@ -10,14 +10,14 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/task_manager.h"
 
 
 /* The work object of the name entry screen (one per screen, allocated in title_name_entry_init). */
 typedef struct {
     u32 unk_0; /* flags */
-    u32 unk_4;
-    u32 unk_8;
+    TaskManager *unk_4;
+    TaskManager *unk_8;
     u8 unk_C;
     u8 unk_D; /* alphabet index */
     u8 unk_E; /* name length */
@@ -62,7 +62,6 @@ typedef struct NameEntryRGBA {
 #include "game/name_tables.h"
 
 
-extern void fn_1_435C(uintptr_t);
 extern TaskNode *fn_1_4060(void);
 extern void fn_1_49514(NameEntryRGBA value);
 extern void *fn_800793D4(void *, s32, u32);
@@ -1122,7 +1121,6 @@ static void name_entry_set_default_name(void) {
         lbl_8_bss_550->unk_E = i;
     }
 }
-extern void fn_1_435C(uintptr_t);
 extern void game_b_load_extra_by_index(u32);
 extern void title_name_entry_line_task();
 extern void title_name_entry_main_task(void);
@@ -1147,7 +1145,7 @@ u8 pad_20[0x1b];
 u8 unk_3b;
 u32 unk_3c;
 } Node;
-void title_name_entry_init(u32 arg0, u32 arg1, u8 arg2) {
+void title_name_entry_init(TaskManager *arg0, TaskManager *arg1, u8 arg2) {
 Node *n;
 u32 i;
 u16 *clear;
@@ -1231,7 +1229,6 @@ lbl_8_bss_555 = 0;
 
 
 
-extern void fn_1_426C(u32);
 extern s32 fn_1_14CEB8(u8 *);
 
 s32 title_name_entry_update(void) {
