@@ -309,7 +309,7 @@ typedef struct EnemyCtrlFace {
     u32 unk_38;
     u32 unk_3C;
     u8 pad_40[0x20];
-    u32 unk_60;
+    void *unk_60;
 } EnemyCtrlFace;
 
 /* _prologue */
@@ -1328,7 +1328,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
             fn_1_4F734(&packet);
         }
 
-        if (obj != NULL && obj->unk_60 != 0) {
+        if (obj != NULL && obj->unk_60 != NULL) {
             packet = lbl_1_rodata_26F8;
             packet.x = px;
             packet.y = py;
@@ -1337,7 +1337,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
             packet.scale_y *= entries[i].scale / 64;
             packet.flags = 10;
             fn_1_51990(&packet);
-            fn_1_4FC50(&packet, 5, 0x40, 0x40, (void *)obj->unk_60);
+            fn_1_4FC50(&packet, 5, 0x40, 0x40, obj->unk_60);
         }
 
         packet = lbl_1_rodata_26F8;
