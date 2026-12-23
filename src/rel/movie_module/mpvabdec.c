@@ -189,23 +189,13 @@ static inline u32 mpvabdec_AlignEscapeLookahead(u32 lookahead)
     return lookahead << 1;
 }
 
-/* WARNING: compiler-diff device, not original code: `#pragma always_inline on` only makes MWCC expand the four helpers
- * below (they exceed its default inline_max_size and inline_max_total_size), which this reconstruction needs. Without it
- * MPVABDEC_NintraBlock is 43 instructions instead of 4390 and MPVABDEC_IntraBlockDc11 differs too (7870 lines). It
- * replaces the earlier pair `inline_max_size(100000)` + `inline_max_total_size(100000)` with the same output, measured
- * 2026-12-15 (GC/1.3.2): it must stay on to the end of the file (Dc11 needs it as well; a reset before Dc11 gives
- * 7870 lines again). No -inline flag does it (all, on, deferred, noauto, level=8: identical to no pragma). The CC0 MK
- * Deception decomp (mpvabdec.c) uses the two limit pragmas, which is not evidence for either in the original.
- * Measured 2026-12-16: the undocumented driver option `-inline always` sets the same flag (OptsFrontEndC.opt of the
- * CC0 MWCC source) and reproduces this file without the pragma; added to the 33 other files with this file's
- * flags it changes nothing, because none of them has an inline function over the limits. That moves the same
- * steering into the build without evidence that CRI used it, so the pragma stays where it can be seen.
- * Measured 2026-12-14: writing the helpers out inside MPVABDEC_NintraBlock with the file's own macros
- * (MPV_PEEK_BITS, MPV_CONSUME_BITS, jumps for the early returns) and no pragma gives retail's prologue and frame
- * but other registers (about 7800 differing lines); merging only DecodeNonIntraAC into the caller, with the
- * pragmas, is 7859. Retail keeps more temporaries alive than a hand-merged body does, which the parameter copies of
- * a separate inline function explain; so the helpers are real functions in the original and only their expansion
- * needs a reason. None of the permitted reference decompilations uses always_inline in game or middleware source, so there is no evidence that the original did. */
+/* WARNING: compiler-diff device, not original code: `#pragma always_inline on` makes MWCC expand the helpers below, which
+ * exceed the size limits of its bottom-up inliner (inline_max_size 512, inline_max_total_size 7000). The helpers
+ * themselves are original: before scheduling, retail's block after mpvabdec_AdvanceFirst holds four register copies
+ * that only the parameters of an inlined function leave (bit_buffer, next_buffer, bit_count, stream). Written as one
+ * body without the pragma, MPVABDEC_NintraBlock is two words off for want of them. Compilers up to GC/1.2.5n have no
+ * such limits and expand the helpers with `-inline level=8`, but generate other code; from GC/1.3 on the code is right
+ * and the limits are there. See docs/CRI_COMPILER.md. */
 #pragma always_inline on
 static inline void mpvabdec_DecodeFirst(MPVABDECContext* ctx,
                                       MPVABDECBlock* block, u32 initial_buffer,

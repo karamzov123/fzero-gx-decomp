@@ -34,6 +34,34 @@ PATCHES = [
      'void IRO_DumpAfterPhase(char* str, Boolean dumpGraph) {\n    if (dumpGraph) {',
      'void IRO_DumpAfterPhase(char* str, Boolean dumpGraph) {\n'
      '    { extern char *getenv(const char *); if (getenv("MWCC_IROGRAPH")) dumpGraph = 1; }\n    if (dumpGraph) {'),
+    ('src/compiler/backend/Scheduler.c',
+     'void scheduleinstructions(Boolean includePrologEpilog) {\n',
+     'extern char *getenv(const char *);\n'
+     'static void dump_pcode(const char *title) {\n'
+     '    PCodeBlock *b; PCode *i; int n; FILE *f;\n'
+     '    if (!getenv("MWCC_PCODE") || !(f = fopen(getenv("MWCC_PCODE"), "a"))) return;\n'
+     '    fprintf(f, "==== %s\\n", title);\n'
+     '    for (b = pcbasicblocks; b; b = b->nextBlock) {\n'
+     '        fprintf(f, "B%d flags=%x\\n", (int)b->blockIndex, (int)b->flags);\n'
+     '        for (i = b->firstPCode; i; i = i->nextPCode) {\n'
+     '            fprintf(f, "    %-8s", opcodeinfo[i->op].name);\n'
+     '            for (n = 0; n < i->argCount; n++) {\n'
+     '                PCodeArg *a = &i->args[n];\n'
+     '                if (a->kind == PCOp_REGISTER) fprintf(f, " %c%d%s", a->arg == RegClass_GPR ? \'r\' : a->arg == RegClass_FPR ? \'f\' : \'c\', a->data.reg.reg, (a->data.reg.effect & 2) ? "=" : "");\n'
+     '                else if (a->kind == PCOp_IMMEDIATE) fprintf(f, " %d", (int)a->data.imm.value);\n'
+     '                else if (a->kind == PCOp_MEMORY) fprintf(f, " [%d]", (int)a->data.mem.offset);\n'
+     '            }\n'
+     '            fprintf(f, "\\n");\n'
+     '        }\n    }\n    fclose(f);\n}\n\n'
+     'static void schedule_all(Boolean includePrologEpilog);\n'
+     'void scheduleinstructions(Boolean includePrologEpilog) {\n'
+     '    dump_pcode(includePrologEpilog ? "before final scheduling" : "before scheduling");\n'
+     '    schedule_all(includePrologEpilog);\n'
+     '    dump_pcode(includePrologEpilog ? "after final scheduling" : "after scheduling");\n}\n\n'
+     'static void schedule_all(Boolean includePrologEpilog) {\n'),
+    ('src/compiler/backend/Scheduler.c',
+     '#include "compiler/Registers.h"\n\n#pragma pack(2)',
+     '#include "compiler/Registers.h"\n#include <stdio.h>\n\n#pragma pack(2)'),
 ]
 
 

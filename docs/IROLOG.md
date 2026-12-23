@@ -21,6 +21,10 @@ gave the shipped 2.5 bytes for fn_1_13EA9C.
 Needs clang, ld.lld, uv and ninja (Linux x86-64). The first run takes a few minutes, later runs
 seconds.
 
+With `MWCC_PCODE=FILE` in the environment the same native compiler appends every function's instruction stream (virtual
+registers before colouring) to FILE, before and after both scheduling passes. Compare a matching variant with a near
+miss when their registers agree and only the order differs: the scheduler still sees copies that colouring removes later.
+
 ## Rules read from the source and confirmed in logs (2026-12-16)
 
 - `IRO_CopyAndConstantPropagation` treats only integer, float and vector literals as constants
@@ -35,3 +39,6 @@ seconds.
   candidate, a bit-field replacement, defined or used by asm, or (C++ only) used at a call with
   exception actions. A compound assignment ties a definition to the previous value and keeps one range.
 - `-inline always` (undocumented driver option) sets the same flag as `#pragma always_inline on`.
+- Copies between locals of an inlined function (and its parameters) are coalesced; copies between two locals declared in
+  the function itself never are (`coalescenodes`, InterferenceGraph.c). They survive as `mr` unless both happen to get
+  the same register.
