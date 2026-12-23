@@ -79,11 +79,14 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **22** (18 in `src/rel/main_rel/effect_car.c` where retail `fn_1_6E62C` emits `lwz`/`stw` before `lfs`, 3 in `src/rel/main_rel/coli_b.c` `unk_4A0..4A8` where `car.c:fn_1_867CC` switches `lwz` to `lfs`, and 1 in `src/rel/main_rel/memcard.c` `fn_1_B40C0`).
 - **R6 (Natural C, no devices)**: `devices: 9`, `lost_code: 45`, `cri_behaviour: 12`, `pragma_setters: 14` (2026-12-23).
-  The nine: `adx_dcd5.c` (4), `mpvabdec.c` (`always_inline`), and four with a measured floor. `enemy_ctrl_d.c`: 29 words
-  over 25,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed in a local, both flag sets);
-  the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or address passed to an inline
-  function spills the parameter (880 forms). `rep_memcard.c`: 24 words over 3,100 helper and loop forms. `spline.c`: 2
-  words; only an f64 step in the last argument closes it (240 forms with natural sources of one).
+  The nine, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
+  139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` (`always_inline`): the original
+  has an inlined function above the size limits of every compiler with the right code (docs/CRI_COMPILER.md).
+  `enemy_ctrl_d.c`: 29 words over 25,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
+  in a local, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
+  address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
+  `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
+  only an f64 step in the last argument closes it.
 - **R7 (Naming & interfaces)**: `fn_named: 4,262 / 7,384` (paused per owner instruction).
 
 ### History & blocker notes
