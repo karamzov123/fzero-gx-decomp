@@ -143,7 +143,7 @@ extern void CalcSingleLight(void *);
 extern void camera_init(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_80006E10(uintptr_t);
-extern u32 GXSetTevColor(u32, void *);
+extern void GXSetTevColor(s32 id, OpColor color);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
 #if VERSION == VERSION_JPN
@@ -2642,7 +2642,7 @@ void fn_8_C7B0(OpColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     fn_80072864(2);
     fn_8007245C(512);
     c = *color;
-    GXSetTevColor(1, &c);
+    GXSetTevColor(1, c);
     GXBegin(128, 7, 4);
     GXPosition3f32(left, top, -1.0f);
     GXPosition3f32(right, top, -1.0f);

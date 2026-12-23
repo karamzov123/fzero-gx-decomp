@@ -70,7 +70,7 @@ extern void light_load_obj(LightObj_F75D8 *, s32);
 extern void light_load_spec(Triple_80074D28 *);
 extern void light_set_mask(s32);
 extern void lbl_8006D5F0(LightVec_F75D8 *, LightVec_F75D8 *, f32);
-extern void GXInitLightColor(LightObj_F75D8 *, LightColor_F75D8 *);
+extern void GXInitLightColor(void *lt_obj, LightColor_F75D8 color);
 extern void GXInitLightPos(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightDir(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
@@ -123,10 +123,10 @@ void CalcLights(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused)
         lbl_8006E1C0(&dir, &dir);
         if (useOverride && lbl_1_bss_7F070[idx] != 0) {
             LightColor_F75D8 color = lbl_1_bss_7F080[idx];
-            GXInitLightColor(&obj, &color);
+            GXInitLightColor(&obj, color);
         } else {
             LightColor_F75D8 color = light->color;
-            GXInitLightColor(&obj, &color);
+            GXInitLightColor(&obj, color);
         }
         GXInitLightPos(&obj, pos.x, pos.y, pos.z);
         GXInitLightDir(&obj, dir.x, dir.y, dir.z);

@@ -106,7 +106,7 @@ u32 lbl_801A6E28 __attribute__((aligned(8)));
 
 BOOL DBGRead(u32 count, u32 *buffer, s32 size);
 
-u32 DBRead(u32 arg0, u32 arg1) {
+u32 DBRead(void *buffer, u32 count) {
     u32 interrupt_state;
     u32 base;
     interrupt_state = OSDisableInterrupts();
@@ -117,7 +117,7 @@ u32 DBRead(u32 arg0, u32 arg1) {
     }
     base += 0x20000;
     base -= 0x2000;
-    DBGRead(base, (u32 *)arg0, (arg1 + 3) & ~3);
+    DBGRead(base, buffer, (count + 3) & ~3);
     lbl_801A6E34 = 0;
     lbl_801A6E3C = 0;
     OSRestoreInterrupts(interrupt_state);

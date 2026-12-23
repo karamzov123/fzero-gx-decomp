@@ -51,7 +51,7 @@ extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
 extern void fn_800743C4(s32 w, u32 h);
 extern void pad_update_connections(void);
 extern void fn_1_4A00(s32 arg0, s32 arg1, void *arg2);
-extern void fn_1_49514(ProgColor *color);
+extern void fn_1_49514(ProgColor value);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
@@ -63,7 +63,7 @@ extern u32 savedEuRgb60Mode;
 extern void frustum_set_camera(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void frustum_get(u8 *buf);
 extern void debug_draw_begin(void);
-extern void debug_draw_line(int x0, int y0, int x1, int y1, ProgColor *color);
+extern void debug_draw_line(s16 x0, s16 y0, s16 x1, s16 y1, ProgColor color);
 extern void debug_draw_end(void);
 
 extern f32 get_aspect_ratio(void);
@@ -212,7 +212,7 @@ void fn_1_A5F44(void) {
     fn_1_495B0(0x80000000);
     fn_1_4965C(0);
     color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
-    fn_1_49514(&color);
+    fn_1_49514(color);
     fn_1_4954C(0.1f);
     fn_1_495C8(9);
     switch (lbl_1_data_341B8->state) {
@@ -373,7 +373,7 @@ void fn_1_A5F44(void) {
     fn_1_495B0(0x80000000);
     fn_1_4965C(0);
     color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
-    fn_1_49514(&color);
+    fn_1_49514(color);
 #if VERSION == VERSION_PAL
     fn_1_49590(0.5f);
 #endif
@@ -738,11 +738,11 @@ void fn_1_A6E68(void) {
         debug_draw_begin();
         {
             ProgColor color = {0xFF, 0x00, 0x00, 0xFF};
-            debug_draw_line(0, 25, 640, 25, &color);
+            debug_draw_line(0, 25, 640, 25, color);
         }
         {
             ProgColor color = {0xFF, 0x00, 0x00, 0xFF};
-            debug_draw_line(0, 454, 640, 454, &color);
+            debug_draw_line(0, 454, 640, 454, color);
         }
         debug_draw_end();
     }
@@ -815,7 +815,7 @@ s16 rgn_fn_1_A728C(void) {
     fn_1_4965C(0);
     fn_1_495C8(9);
     color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
-    fn_1_49514(&color);
+    fn_1_49514(color);
     fn_1_4954C(0.1f);
     fn_1_49590(0.5f);
     switch (rgn_lbl_1_bss_7031C.state) {
@@ -829,19 +829,19 @@ s16 rgn_fn_1_A728C(void) {
         fn_1_4955C(1.0f, 1.0f);
         if (rgn_lbl_1_bss_7031C.use60) {
             ProgColor color = {0xF0, 0xF0, 0x00, 0x00};
-            fn_1_49514(&color);
+            fn_1_49514(color);
         } else {
             ProgColor color = {0x80, 0x80, 0x80, 0x00};
-            fn_1_49514(&color);
+            fn_1_49514(color);
         }
         fn_1_496FC(160.0f, 360.0f);
         fn_1_4AE0C("%s", tv_mode_text(1, tv_mode_language));
         if (!rgn_lbl_1_bss_7031C.use60) {
             ProgColor color = {0xF0, 0xF0, 0x00, 0x00};
-            fn_1_49514(&color);
+            fn_1_49514(color);
         } else {
             ProgColor color = {0x80, 0x80, 0x80, 0x00};
-            fn_1_49514(&color);
+            fn_1_49514(color);
         }
         fn_1_496FC(480.0f, 360.0f);
         fn_1_4AE0C("%s", tv_mode_text(2, tv_mode_language));

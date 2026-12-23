@@ -515,7 +515,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_4D274(Color color, f32 value);
 extern void fn_1_4D2AC(void *, f32, f32);
 extern void fn_1_4D494(void);
-extern u32 fn_1_4D4C8(Color, f32, f32);
+extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
 extern s32 fn_1_4FC50(FontDrawPacket *, s32, s32, s32, void *);
 extern void fn_1_4FD64(void);
 

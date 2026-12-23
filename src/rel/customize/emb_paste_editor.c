@@ -153,7 +153,7 @@ extern f32 lbl_8006D188(s32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_50164(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void fn_1_50A90(void *, s32, s32, s32, s32);
-extern void fn_1_49514(GXColor *);
+extern void fn_1_49514(GXColor value);
 extern char *fn_1_14EA74(s16, char *, s16);
 extern void fn_1_870BC(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void fn_1_87238(void *, s32, f32);
@@ -665,7 +665,7 @@ void fn_3_CE94(s16 language) {
 #if VERSION != VERSION_JPN
     fn_1_49410();
 #endif
-    fn_1_49514(&(GXColor){255, 255, 0, 0});
+    fn_1_49514((GXColor){255, 255, 0, 0});
     fn_1_495C8(0);
     fn_1_4954C(10.0f);
     if (lbl_3_bss_7EDC0[lbl_3_bss_7EDD8.unk_46].entrant.car >= 41) {
@@ -692,7 +692,7 @@ void fn_3_CE94(s16 language) {
         fn_1_4955C(11.0f / 24.0f, 11.0f / 24.0f);
         fn_1_4AE0C("%s\n", name);
     } else if (lbl_3_bss_7EE40.entrant.unk_4 >= 2) {
-        fn_1_49514(&(GXColor){255, 255, 0, 0});
+        fn_1_49514((GXColor){255, 255, 0, 0});
         fn_1_4955C(0.5f, 0.5f);
         if (lbl_3_bss_7EE40.car == 4) {
             fn_1_496FC(x + 40, 219.0f);
@@ -747,7 +747,7 @@ void fn_3_CE94(s16 language) {
             fn_1_4955C(0.5f, 0.5f);
         }
         if (lbl_3_bss_7EE40.entrant.unk_4 >= 2) {
-            fn_1_49514(&(GXColor){255, 255, 0, 0});
+            fn_1_49514((GXColor){255, 255, 0, 0});
             if (lbl_3_bss_7EE40.car == 4) {
                 fn_1_496FC(x + 40, dy + 219);
                 fn_1_4AE0C("%s\n", lbl_3_data_1D44[lbl_801A66B4]);
@@ -765,7 +765,7 @@ void fn_3_CE94(s16 language) {
         }
     }
 #endif
-    fn_1_49514(&(GXColor){255, 255, 255, 0});
+    fn_1_49514((GXColor){255, 255, 255, 0});
 }
 
 #define clamp_fade(x) ((x) < 0 ? 0.0f : (f32)(x) > 10.0f ? 10.0f : (f32)(x))

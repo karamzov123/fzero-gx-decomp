@@ -163,7 +163,7 @@ extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
-extern void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor *colorp, FontVertexCallback callback, f32 alpha);
+extern void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
 extern f32 lbl_8006D188(s16);
@@ -701,7 +701,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_4955C(0.5416667f, 0.5416667f);
     {
         FontColor color0 = {0xFF, 0xF2, 0x00, 0xFF};
-        fn_1_49514(&color0);
+        fn_1_49514(color0);
     }
     if (color != NULL) {
         fn_1_49738(color);
@@ -791,7 +791,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
 
     {
         FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-        fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, &color1, color, 0.3f * alpha);
+        fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, color1, color, 0.3f * alpha);
     }
 }
 
@@ -910,7 +910,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         fn_1_4955C(0.5416667f, 0.5416667f);
         {
             FontColor color0 = {0xFF, 0xF2, 0x00, 0xFF};
-            fn_1_49514(&color0);
+            fn_1_49514(color0);
         }
         if (color != NULL) {
             fn_1_49738(color);
@@ -989,7 +989,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
 
         {
             FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
-            fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, &color1, color, 0.3f * alpha);
+            fn_1_13EF64(0x1FB, 0x16A, 100, &desc, 0x8906, color1, color, 0.3f * alpha);
         }
     }
 }
@@ -1797,7 +1797,7 @@ s32 fn_3_20B3C(s16 *selected) {
 #define TEXT_COLOR(r, g, b, a) \
     do { \
         FontColor color = {r, g, b, a}; \
-        fn_1_49514(&color); \
+        fn_1_49514(color); \
     } while (0)
 
 /* Unknown retail object: .rodata 0xA6C..0xA8F holds three camera vectors that no code in this TU reads. */

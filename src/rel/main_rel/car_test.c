@@ -74,7 +74,7 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern GamePad lbl_1_bss_9F8[4];
 extern char *lbl_1_data_1F318[];
 
-extern void fn_1_49514(GXColor *);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_8CB78(CarTexList *);
 extern void fn_1_8CC04(CarModel *, u8, s16, s16, u32, f32);
 extern u32 fn_80077D40(CarTexList *);
@@ -361,17 +361,17 @@ void car_test_draw_hud(CarTest *test) {
             if (i != 0) {
                 if (test->sel == i) {
                     GXColor c = {0xFF, 0x00, 0x00, 0x00};
-                    fn_1_49514(&c);
+                    fn_1_49514(c);
                 } else {
                     GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(&c);
+                    fn_1_49514(c);
                 }
                 fn_1_4AE0C("%d %s\n", i, test->mode_names[i]);
             }
         }
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_496FC(120.0f, 300.0f);
         fn_1_4955C(0.5f, 1.0f);
@@ -386,34 +386,34 @@ void car_test_draw_hud(CarTest *test) {
         fn_1_4AE0C("(Pad2 Didital)\n");
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 0) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "R", test->lights->color[0]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 1) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "G", test->lights->color[1]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 2) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "B", test->lights->color[2]);
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("\n[MoveLight]\n");
         fn_1_4AE0C("Pad2 C-STICK,L,R\n");
@@ -434,34 +434,34 @@ void car_test_draw_hud(CarTest *test) {
         fn_1_4AE0C("[Spec]\n");
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 0) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "R", test->lights->color[0]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 1) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "G", test->lights->color[1]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 2) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "B", test->lights->color[2]);
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4955C(1.0f, 1.0f);
         break;
@@ -474,41 +474,41 @@ void car_test_draw_hud(CarTest *test) {
         fn_1_4955C(0.5f, 0.5f);
         if (test->model == info->count) {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("[DISP OBEY FLAGS]\n");
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("-----------------\n");
         for (i = 0; i < info->count; i++) {
             if (!((1 << i) & test->disp_masks[test->car]) ||
                 strstr(info->entries[i].name, "pos_") == info->entries[i].name) {
                 GXColor c = {0x7F, 0x7F, 0x7F, 0x00};
-                fn_1_49514(&c);
+                fn_1_49514(c);
             }
             if (i == test->model) {
                 GXColor c = {0xFF, 0x00, 0x00, 0x00};
-                fn_1_49514(&c);
+                fn_1_49514(c);
             }
             if (strstr(info->entries[i].name, "pos_") == info->entries[i].name) {
                 fn_1_4AE0C("PosData\n");
                 {
                     GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(&c);
+                    fn_1_49514(c);
                 }
             } else {
                 fn_1_4AE0C("%s[%s]\n", info->entries[i].name, ((1 << i) & test->disp_masks[test->car]) ? "ON" : "OFF");
                 {
                     GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-                    fn_1_49514(&c);
+                    fn_1_49514(c);
                 }
             }
         }
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("\n\n\n(Y:Tggle)\n(X:All Tggle)\n");
         fn_1_4955C(1.0f, 1.0f);
@@ -540,43 +540,43 @@ void car_test_draw_hud(CarTest *test) {
         fn_1_496FC(120.0f, 200.0f);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 0) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "R", test->bg_color[0]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 1) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "G", test->bg_color[1]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 2) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "B", test->bg_color[2]);
         {
             GXColor c = {0xFF, 0x00, 0x00, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         if (test->channel != 3) {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         fn_1_4AE0C("%s:%3d\n", "A", test->bg_color[3]);
         {
             GXColor c = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514(&c);
+            fn_1_49514(c);
         }
         break;
     case 5:

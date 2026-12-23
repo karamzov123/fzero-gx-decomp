@@ -7,6 +7,6 @@
 /* One RGBA record: the same object as the GX colour. */
 typedef GXColor FontColor;
 
-void fn_1_49514(const FontColor *color);
+void fn_1_49514(FontColor color);
 
 #endif

@@ -453,7 +453,7 @@ extern void fn_1_A1964(u8 arg);
 extern void fn_1_A1CE8(u32 arg0);
 extern s32 fn_1_F2F34(void);
 extern s32 fn_1_40BB4(void);
-extern void fn_1_49514(u32 *);
+extern void fn_1_49514(GXColor value);
 extern u16 fn_1_486C4(u32 value);
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
@@ -1658,7 +1658,7 @@ void fn_1_E688(f32 alpha) {
 
         width = (16.0f + width) / 2.0f;
         lbl_1_bss_1158 +=0.2f * (width - lbl_1_bss_1158);
-        fn_1_49514((u32 *)&color);
+        fn_1_49514(color);
     }
     fn_1_496FC(320.0f + lbl_1_bss_1158, 62.0f);
     fn_1_4A0D8(lbl_1_data_45E8);

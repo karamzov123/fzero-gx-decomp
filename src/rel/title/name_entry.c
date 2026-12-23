@@ -64,7 +64,7 @@ typedef struct NameEntryRGBA {
 
 extern void fn_1_435C(uintptr_t);
 extern TaskNode *fn_1_4060(void);
-extern void fn_1_49514(NameEntryRGBA);
+extern void fn_1_49514(NameEntryRGBA value);
 extern void *fn_800793D4(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case

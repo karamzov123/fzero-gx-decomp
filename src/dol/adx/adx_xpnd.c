@@ -2,13 +2,8 @@
 #include "msl/string.h"
 #include "sofdec/adx_basic.h"
 
-extern s32 ADX_DecodeMono4(const s8 *input, s32 num_blocks, s16 *output, s16 delay[2],
-                       s16 coefficient0, s16 coefficient1, s16 *random_state,
-                       s16 random_multiplier, s16 random_increment);
-extern s32 ADX_DecodeSte4(const s8 *input, s32 num_blocks, s16 *output_left,
-                       s16 delay_left[2], s16 *output_right, s16 delay_right[2],
-                       s16 coefficient0, s16 coefficient1, s16 *random_state,
-                       s16 random_multiplier, s16 random_increment);
+extern int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
+extern int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2], short *output_r, short delay_r[2], short coefficient0, short coefficient1, short *random_state, short random_multiplier, short random_increment);
 
 s32 lbl_8017E5B8;
 AdxXpnd lbl_8017E5BC[16];

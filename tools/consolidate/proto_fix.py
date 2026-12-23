@@ -42,8 +42,9 @@ def variants(dd,t):
     for x in list(base):
         m=re.search(r'\b(GXColor|GXStateColor|FontColor)\b(?! ?\*)',x)
         if m:
-            for c in COLORS+['struct _GXColor','CamColor','ShadowColor','Color8','Color']:
-                if re.search(r'\b%s\b'%c.split()[-1],t): base.append(re.sub(r'\b(?:GXColor|GXStateColor|FontColor)\b(?! ?\*)',c,x))
+            own=re.findall(r'\{\s*u8 r\b[^{}]*\}\s*(\w+);',t)
+            for c in list(dict.fromkeys(COLORS+['struct _GXColor']+own)):
+                if c in ('GXColor','struct _GXColor') or c in own or re.search(r'\b%s\b'%c.split()[-1],t): base.append(re.sub(r'\b(?:GXColor|GXStateColor|FontColor)\b(?! ?\*)',c,x))
     return list(dict.fromkeys(base))
 def reorder(t,s,old,dd):
     """call arguments in the definition's order when the caller's order differs only between register classes"""
@@ -66,6 +67,21 @@ def byvalue(t,s,dd):
                 ar[k]=re.sub(r'^(\s*)(?:\([^()]*\*\)\s*)?&\s*',r'\1',a)
         t=t[:x]+','.join(ar)+t[y:]
     return t
+def fold(t,s):
+    """tmp = colour; f(tmp): the compiler's own copy of a by-value argument written out by hand"""
+    rx=re.compile(r'^([ \t]*)(?:\*\((?:\w+ )?\w+ \*\)&)?(\w+) = ((?:\*\(\w+ \*\)&?)?[\w.\[\]\->]+);\n(?:[ \t]*\n)?([ \t]*)('+s+r')\((?:\([^()]*\*\)\s*)?&?\2(?=[,)])',re.M); names=set()
+    while 1:
+        m=rx.search(t)
+        if not m: break
+        k=re.match(r'\*\(\w+ \*\)&(\w+)$',m[3]); names.add(m[2])
+        t=t[:m.start()]+m[4]+m[5]+'('+(k[1] if k else m[3])+t[m.end():]
+    out=[];pos=0
+    for m in re.finditer(r'^[^\s#/}{][^;{}]*\([^;{}]*\)\s*\{\n.*?^\}',t,re.M|re.S):
+        b=m[0]
+        for v in names:
+            if len(re.findall(r'\b%s\b'%v,b))==1: b=re.sub(r'^[ \t]*(?:struct )?\w+ %s;\n'%v,'',b,flags=re.M)
+        out.append(t[pos:m.start()]+b); pos=m.end()
+    return ''.join(out)+t[pos:]
 def calls(t,s):
     for m in re.finditer(r'\b%s\('%s,t):
         d=1;i=m.end()
@@ -101,13 +117,16 @@ def run(f):
         ms=[m for m in rx.finditer(t) if not re.match(r'\s*(return|else)\b',m[0])]
         if not ms: bad.append((s,'nomatch'));continue
         why=''
-        for c,st in [(c,st) for c in variants(dd,t) for st in (0,1,2)]:
+        for c,st in [(c,st) for c in variants(dd,t) for st in (0,1,2,3)]:
             c2=re.sub(r'\b%s?\('%'zzz','(',c); i=c.index('('); 
             # dd is 'ret(args)': put the name in
             new=lambda m:(m[1] or '')+c[:i].rstrip()+('' if c[:i].rstrip().endswith('*') else ' ')+s+c[i:]+';'
             tt=strip(t,s,dd) if st else t
-            if st==2:
+            if st>=2:
                 q=byvalue(reorder(tt,s,olds[s],dd),s,dd)
+                if st==3:
+                    if 'S:' not in ''.join(P.cls(a) for a in P.split(dd[dd.index('(')+1:-1])): continue
+                    q=fold(q,s)
                 if q==tt: continue
                 tt=q
             t2=rx.sub(new,tt); o,e=obj(f,t2,'x',mv,cf)

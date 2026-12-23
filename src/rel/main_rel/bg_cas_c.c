@@ -86,11 +86,11 @@ extern void GXCopyTex(void *, u8);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006F1F0(Vec3 *, Vec3 *, Vec3 *);
 extern void fn_80072270(void *);
-extern void fn_800736C0(u32, void *);
+extern void fn_800736C0(s32 index, CasColor color);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern void fn_800744F8(void *, u32);
+extern void fn_800744F8(CasColor color, u32 z);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void mathutil_mtxA_rotate_x(s16);
@@ -234,7 +234,7 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
         CasColor black = {0, 0, 0, 0};
         loc_10 = black;
     }
-    fn_800744F8(&loc_10, 0xffffff);
+    fn_800744F8(loc_10, 0xffffff);
     GXCopyTex(arg1->unk_E0, 1);
     fn_80007C2C();
     lbl_8006DBAC(&arg1->unk_A0);
@@ -256,7 +256,7 @@ void fn_1_FCA10(void) {
     u16 j;
     s32 i;
 
-    fn_800736C0(0, &color);
+    fn_800736C0(0, color);
 
     for (i = 0; (u16)i < 4; i++) {
         j = i;

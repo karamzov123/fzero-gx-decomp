@@ -109,7 +109,7 @@ extern void *fn_1_8627C(s32 index);
 extern s16 lbl_8006D24C(f32 y, f32 x);
 extern void fn_8006E294(BgAurVec *pos);
 extern void mathutil_mtxA_rotate_z(s16 angle);
-extern void fn_800736C0(u32 reg, BgAurColor color);
+extern void fn_800736C0(s32 index, BgAurColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
 void fn_1_150D3C(BgAurWork *work, void *arg);

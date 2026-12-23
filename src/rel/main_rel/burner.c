@@ -9,6 +9,7 @@
 #include "msl/string.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "psvec.h"
@@ -22,7 +23,7 @@
 extern u8 lbl_1_rodata_EB4[124];
 extern void fn_800794F0(void *dst, void *src, s32 size);
 extern u32 lbl_1_rodata_4210;
-extern void fn_80007AB4(u32 *arg0);
+extern void fn_80007AB4(GXColor color);
 extern void lbl_8006D7B0(void);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);
@@ -690,7 +691,6 @@ void fn_1_98F28();
 extern void ord_tbl_insert_node(void **arg0, void **arg1);
 extern u8 lbl_1_rodata_EB4[124];
 extern u32 lbl_1_rodata_4210;
-extern void fn_80007AB4(u32 *arg0);
 extern void lbl_8006D7B0(void);
 extern s32 lbl_8006D24C(f32, f32);
 extern void mathutil_mtxA_rotate_x(s16);

@@ -163,7 +163,7 @@ extern void rel_unlink_module(void *);
 extern s32 fn_1_A5DC4(void);
 extern u32 fn_1_FA638(void);
 extern void fn_1_FA650(void);
-extern void fn_1_49514(GXColor *);
+extern void fn_1_49514(GXColor value);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
@@ -897,7 +897,7 @@ void fn_5_1404(MovieMenuEntry *menu) {
     fn_1_4955C(0.5f, 0.5f);
     {
         GXColor color = {0x80, 0xFF, 0x80, 0xFF};
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     for (entry = menu, i = 0; entry->id != -1; entry++, i++) {
         x = entry->x * 12 + 50;
@@ -908,18 +908,18 @@ void fn_5_1404(MovieMenuEntry *menu) {
             fn_1_496FC(x - 12.0f - 4.0f, y);
             {
                 GXColor color = {0xFF, 0x00, VERSION_SELECT(0x00, 0xFF, 0x00), 0xFF};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
             fn_1_4A0D8("\x81\x84");
             {
                 GXColor color = {0x80, 0xFF, 0x80, 0xFF};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
         }
     }
     {
         GXColor color = {0xFF, 0xFF, 0x80, 0xFF};
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_496FC(80.0f, 360.0f);
     fn_1_4955C(0.6f, 0.6f);

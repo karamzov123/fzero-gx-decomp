@@ -31,7 +31,7 @@ extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);
 extern void fn_1_56374(u8, u8, u8);
 extern void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
-extern void fn_80072014(void *);
+extern void fn_80072014(FogColor color);
 void FogApply(void);
 
 u8 lbl_1_bss_6D7F0;
@@ -93,7 +93,7 @@ void FogApply(void) {
     if (lbl_1_bss_6D7F4.enabled != 0) {
         fn_80071ED4(lbl_1_bss_6D7F4.start, lbl_1_bss_6D7F4.end, lbl_1_bss_6D7F4.type);
         copy = color;
-        fn_80072014(&copy);
+        fn_80072014(copy);
         fn_800720B0(1);
     } else {
         fn_800720B0(0);

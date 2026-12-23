@@ -479,8 +479,8 @@ extern void fn_1_48164(int);
 extern void fn_1_484CC(s32);
 extern s32 fn_1_485A8(s32);
 extern u16 fn_1_486C4(u32);
-extern void fn_1_49514(GXColor *color);
-extern void fn_1_49F0(GXColor *color);
+extern void fn_1_49514(GXColor value);
+extern void fn_1_49F0(GXColor value);
 extern void fn_1_4A00(s32 enabled, u8 mode, uintptr_t value);
 extern void fn_1_4CC0(void);
 extern void fn_1_4DE04(void);
@@ -1406,7 +1406,7 @@ s32 fn_1_2C97C(void) {
                         {
                             GXColor color = lbl_1_rodata_BD8;
 
-                            fn_1_49F0(&color);
+                            fn_1_49F0(color);
                         }
                         if (lbl_1_bss_3C10 != 0) {
                             fn_1_4A00(0, 0x78, lbl_1_bss_5100);
@@ -2141,11 +2141,11 @@ s32 fn_1_2DF98(void)
                 if (lbl_1_data_5B7C == 5) {
                     GXColor color = {0x00, 0x00, 0x00, 0x00};
 
-                    fn_1_49F0(&color);
+                    fn_1_49F0(color);
                 } else {
                     GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
 
-                    fn_1_49F0(&color);
+                    fn_1_49F0(color);
                 }
             }
             fn_1_4A00(0, 0xF, lbl_1_bss_5100);
@@ -2808,7 +2808,7 @@ void game_menu_disp(void) {
             char *name;
             f32 name_width;
 
-            fn_1_49514(&color);
+            fn_1_49514(color);
             a = alpha;
             if (a < 0.0f) {
                 a = 0.0f;
@@ -2828,7 +2828,7 @@ void game_menu_disp(void) {
     height = (n * 12 + 40);
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(&white);
+        fn_1_49514(white);
     }
     fade = 1.1f * (lbl_1_bss_25BF8 * (1.0f - lbl_1_bss_25BFC));
     if (fade > 1.0f) {
@@ -2881,7 +2881,7 @@ void game_menu_disp(void) {
             fn_1_4954C(0.0002f);
             {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(&white);
+                fn_1_49514(white);
             }
             fn_1_495A0(fade);
 #if VERSION == VERSION_PAL
@@ -2911,7 +2911,7 @@ void game_menu_disp(void) {
                 char *answers[2] = {"YES", "NO"};
                 GXColor color = lbl_1_bss_25C28[i];
 
-                fn_1_49514(&color);
+                fn_1_49514(color);
                 alpha = 2.0f * (fade * (lbl_1_bss_25C28[i].a / 255.0f) - 0.5f);
                 if (alpha < 0.0f) {
                     alpha = 0.0f;
@@ -2932,7 +2932,7 @@ void game_menu_disp(void) {
     }
     {
         GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(&white);
+        fn_1_49514(white);
     }
     fn_1_49614();
 }
@@ -5883,7 +5883,7 @@ void fn_1_37E98(void) {
         {
             GXColor color = {0, 0, 0, 0};
 
-            fn_1_49F0(&color);
+            fn_1_49F0(color);
         }
         if (lbl_1_bss_3C30.unk_C0 != NULL) {
             lbl_1_bss_3C30.unk_C0();
@@ -6812,7 +6812,7 @@ void fn_1_3A330(void)
             fn_1_435C(lbl_1_bss_5100);
             fn_1_3F8C("replay_exit_gap", replay_exit_gap, 0, 0xD);
             color = lbl_1_rodata_BD8;
-            fn_1_49F0(&color);
+            fn_1_49F0(color);
             if (lbl_1_bss_3C10 != 0) {
                 fn_1_4A00(0, 0x78, lbl_1_bss_5100);
             } else {
@@ -7031,7 +7031,7 @@ void fn_1_3B11C(void)
     {
         GXColor color = {0x00, 0x00, 0x00, 0x00};
 
-        fn_1_49F0(&color);
+        fn_1_49F0(color);
     }
     fn_1_4A00(1, 0x1E, lbl_1_bss_5100);
     lbl_1_bss_3C04 = 0;
@@ -8726,7 +8726,7 @@ void fn_1_403D4(Fn40710Object *obj) {
     {
         GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
 
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_495A0(obj->unk_8);
     fn_1_496FC(obj->unk_10, h + ((obj->unk_14 - lineH) + (1.0f - fade) * lineH));
@@ -8740,7 +8740,7 @@ void fn_1_403D4(Fn40710Object *obj) {
         GXColor color = (&obj->unk_28)[i];
         f32 alpha;
 
-        fn_1_49514(&color);
+        fn_1_49514(color);
         alpha = fade * ((&obj->unk_28)[i].a / 255.0f);
         if (alpha < 0.0f) {
             alpha = 0.0f;
@@ -8859,7 +8859,7 @@ void GameMenuWidgetDisp(Fn40710Object *obj) {
     {
         GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
 
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_49614();
 }

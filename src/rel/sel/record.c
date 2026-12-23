@@ -47,7 +47,7 @@ extern void GXSetTevColor(s32, void *);
 typedef struct { u8 r, g, b, a; } Color;
 extern Color fn_800081C8(Color, Color, f32);
 extern void fn_1_49514(Color);
-extern u32 fn_1_4D4C8(Color, f32, f32);
+extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
 extern void fn_1_49528(Color);
 
 #if VERSION == VERSION_JPN

@@ -794,7 +794,7 @@ extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
 extern void fn_80074CF4(f32, f32, f32);
 extern void fn_80074300(u32, u32, u32, u32);
 extern void fn_80074438(s32, s32, s32, s32);
-extern void fn_800744F8(FaceColor, u32);
+extern void fn_800744F8(FaceColor color, u32 z);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_80007C2C(void);
 extern void fn_80077A18(void);

@@ -107,7 +107,7 @@ extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
 extern uintptr_t fn_80074A7C(uintptr_t callback);
 extern uintptr_t fn_80077BAC(uintptr_t callback);
 extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp) */
-extern void fn_80072014(ObjPutColor *color);
+extern void fn_80072014(ObjPutColor color);
 
 void fn_1_55210(ObjPutObject *obj);
 void fn_1_556B8(ObjPutObject *obj);
@@ -646,7 +646,7 @@ void fn_1_563E4(ObjPutState *state) {
         if (state->fogEnable != 0) {
             fn_80071ED4(state->fogType, state->fogStart, state->fogEnd);
             color = state->fogColor;
-            fn_80072014(&color);
+            fn_80072014(color);
             fn_800720B0(1);
         } else {
             fn_800720B0(0);
@@ -670,7 +670,7 @@ void fn_1_56470(ObjPutState *state) {
         if (state->fogEnable != 0) {
             fn_80071ED4(state->fogType, state->fogStart, state->fogEnd);
             color = state->fogColor;
-            fn_80072014(&color);
+            fn_80072014(color);
             fn_800720B0(1);
         } else {
             fn_800720B0(0);

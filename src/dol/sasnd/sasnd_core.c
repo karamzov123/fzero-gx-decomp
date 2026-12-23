@@ -78,8 +78,8 @@ extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u3
 extern u32 ARAlloc(u32);
 extern u32 ARFree(u32 *);
 extern double floor(double);
-extern void AXRegisterAuxACallback(u32, u32);
-extern void AXRegisterAuxBCallback(u32, u32);
+extern void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context);
+extern void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context);
 extern u32 AXFXReverbHiShutdown(void *);
 extern u32 AXFXReverbStdShutdown(void *);
 #if VERSION == VERSION_PAL

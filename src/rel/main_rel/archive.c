@@ -237,7 +237,7 @@ s32 fn_1_12A7C4(const char *path, void *dst, u32 size) {
 /* fzgx:end fn_1_12A7C4 */
 
 /* fzgx:begin fn_1_12A8A4 */
-s32 fn_1_12A8A4(u32 arg0, void *arg1) {
+s32 fn_1_12A8A4(const char *path, void *arg1) {
     void *result;
     ARCFileInfo work;
     u8 info[0x60];
@@ -245,7 +245,7 @@ s32 fn_1_12A8A4(u32 arg0, void *arg1) {
     if (lbl_1_bss_897A4 != 0) {
         intptr_t count = lbl_1_bss_897A0;
         if (ARCOpen(&lbl_1_bss_897AC.entries[count].handle,
-                        (void *)arg0, &work) != 0) {
+                        (void *)path, &work) != 0) {
             result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
@@ -255,7 +255,7 @@ s32 fn_1_12A8A4(u32 arg0, void *arg1) {
             return 0;
         }
     } else {
-        if (fn_1_45730((void *)arg0, info) != 0) {
+        if (fn_1_45730((void *)path, info) != 0) {
             s32 aligned;
             aligned = (fn_1_45B2C(info) + 0x1F) & ~0x1F;
             *(void **)arg1 = fn_1_45D0(__OSCurrHeap, aligned,

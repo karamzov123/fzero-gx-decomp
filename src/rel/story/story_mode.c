@@ -137,7 +137,7 @@ extern void fn_1_56018(s32);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_55FF0(f32);
 extern void restore_perspective(void);
-extern void fn_1_49514(GXColor *);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
@@ -5824,7 +5824,7 @@ void fn_7_2538(void) {
                     {
                         GXColor yellow = {0xFF, 0xFF, 0x00, 0x00};
 
-                        fn_1_49514(&yellow);
+                        fn_1_49514(yellow);
                     }
                     fn_1_49590(0.5f);
                     fn_1_4AE0C("BEST TIME");

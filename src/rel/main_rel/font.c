@@ -242,7 +242,7 @@ void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
 void fn_1_494DC(s16 index);
-void fn_1_49528(const FontColor *value);
+void fn_1_49528(FontColor value);
 void fn_1_4953C(int value);
 void fn_1_4954C(f32 value);
 void fn_1_4955C(f32 value1, f32 value2);
@@ -282,7 +282,7 @@ f32 fn_1_4B090(const char *text);
 s32 fn_1_4B16C(const char *text);
 s32 fn_1_4B1A0(const char *text);
 f32 fn_1_4B1D4(s32 mode, const char *str);
-void fn_1_4B83C(void *arg0, void *arg1, u32 arg2, const char *arg3);
+void fn_1_4B83C(char *out, const char *format, const char *text, const char *prefix);
 void fn_1_4B8BC(void);
 void fn_1_4B8CC(void);
 void fn_1_4B8DC(void);
@@ -296,11 +296,11 @@ void fn_1_4CE48(f32 limit, const char *text);
 void fn_1_4CF3C(f32 x, const char *format, ...);
 void fn_1_4D0A0(void);
 void fn_1_4D0D4(FontColor color, f32 value);
-void fn_1_4D10C(FontColor *color, f32 p1, f32 p2);
+void fn_1_4D10C(FontColor color, f32 p1, f32 p2);
 void fn_1_4D274(FontColor color, f32 value);
 void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2);
 void fn_1_4D494(void);
-void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs);
+void fn_1_4D4C8(FontColor color, f32 z, f32 ofs);
 #if VERSION == VERSION_JPN
 u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
 #else
@@ -979,12 +979,12 @@ void fn_1_494DC(s16 index) {
     fn_1_4955C(1.0f, 1.0f);
 }
 
-void fn_1_49514(const FontColor *value) {
-    lbl_1_bss_4B9CC.color = *value;
+void fn_1_49514(FontColor value) {
+    lbl_1_bss_4B9CC.color = value;
 }
 
-void fn_1_49528(const FontColor *value) {
-    lbl_1_bss_4B9CC.color_add = *value;
+void fn_1_49528(FontColor value) {
+    lbl_1_bss_4B9CC.color_add = value;
 }
 
 void fn_1_4953C(int value) {
@@ -2625,13 +2625,13 @@ void fn_1_4B788(const FontDrawPacket *pkt, const FontState *state, const FontInf
     }
 }
 
-void fn_1_4B83C(void *arg0, void *arg1, u32 arg2, const char *arg3) {
+void fn_1_4B83C(char *out, const char *format, const char *text, const char *prefix) {
     u32 length;
     s32 converted;
 
-    length = strlen(arg3);
-    converted = fn_1_4B1D4(3, (void *)((u8 *)(arg2 + length)));
-    sprintf(arg0, arg1, length + converted);
+    length = strlen(prefix);
+    converted = fn_1_4B1D4(3, text + length);
+    sprintf(out, format, length + converted);
 }
 
 void fn_1_4B8BC(void) {
@@ -3014,19 +3014,19 @@ void fn_1_4C16C(void) {
             buf[1] = *p;
             {
                 FontColor color = {0x80, 0x80, 0x80, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};
                 for (j = 0; j < FONT_SLOT_COUNT; j++) {
                     if (*p == lbl_1_data_1A3B8[j]) {
-                        fn_1_49514(&color);
+                        fn_1_49514(color);
                     }
                 }
             }
             if (viewer->cursor == i) {
                 FontColor color = {0xFF, 0xFF, 0x00, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
             {
                 if (font->kana_image[i] == -1) {
@@ -3041,7 +3041,7 @@ void fn_1_4C16C(void) {
             }
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
         }
         lbl_1_bss_4BA30.enabled = 0;
@@ -3071,16 +3071,16 @@ void fn_1_4C16C(void) {
         for (i = font->first, j = 0; i < font->last + 1; i++, j++) {
             if (viewer->cursor == i) {
                 FontColor color = {0xFF, 0xFF, 0x00, 0x00};
-                fn_1_49514(&color);
+                fn_1_49514(color);
             }
             if (i == 0) {
                 FontColor color = {0xFF, 0x00, 0x00, 0x00};
-                fn_1_49528(&color);
+                fn_1_49528(color);
                 font_draw_glyph(0);
                 fn_1_4A0D8(" ");
             } else if (i == 10) {
                 FontColor color = {0xFF, 0x00, 0x00, 0x00};
-                fn_1_49528(&color);
+                fn_1_49528(color);
                 font_draw_glyph(10);
                 fn_1_4A0D8(" ");
             } else {
@@ -3093,8 +3093,8 @@ void fn_1_4C16C(void) {
             {
                 FontColor color = {0xFF, 0xFF, 0xFF, 0x00};
                 FontColor color_add = {0x00, 0x00, 0x00, 0x00};
-                fn_1_49514(&color);
-                fn_1_49528(&color_add);
+                fn_1_49514(color);
+                fn_1_49528(color_add);
             }
         }
         lbl_1_bss_4BA30.enabled = 0;
@@ -3175,11 +3175,10 @@ void fn_1_4D0A0(void) {
 }
 
 void fn_1_4D0D4(FontColor color, f32 value) {
-    FontColor c = color;
-    fn_1_4D10C(&c, 0.1f, value);
+    fn_1_4D10C(color, 0.1f, value);
 }
 
-void fn_1_4D10C(FontColor *color, f32 p1, f32 p2) {
+void fn_1_4D10C(FontColor color, f32 p1, f32 p2) {
     s32 w, h, cx, cy;
     if (lbl_1_bss_4BA30.enabled != 0) {
         lbl_1_bss_4BA30.enabled = 0;
@@ -3198,7 +3197,7 @@ void fn_1_4D10C(FontColor *color, f32 p1, f32 p2) {
             cx = ((left + right) / 2.0f);
             cy = ((top + bottom) / 2.0f);
         }
-        fn_1_53B14(color, cx, cy, w + p2, h + p2, p1);
+        fn_1_53B14(&color, cx, cy, w + p2, h + p2, p1);
     }
 }
 
@@ -3244,7 +3243,7 @@ void fn_1_4D494(void) {
     font_clip_reset(&lbl_1_bss_4BA44);
 }
 
-void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
+void fn_1_4D4C8(FontColor color, f32 z, f32 ofs) {
     FontDrawPacket s;
     FontColor c;
     s32 w;
@@ -3274,7 +3273,7 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     if (left > right) {
         return;
     }
-    c = *color;
+    c = color;
     w = PPC_ABS((right - left));
     h = PPC_ABS((top - bottom));
     s = lbl_1_rodata_26F8;
@@ -3620,7 +3619,7 @@ static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};
 
     fn_1_49410();
-    fn_1_49514((FontColor *)&color);
+    fn_1_49514(color);
     fn_1_496FC(450.0f, 30.0f);
     fn_1_4955C(0.09f, 0.095f);
     fn_1_4AE0C("\240\241\242\243\244\245\246\247\n");
@@ -3637,7 +3636,7 @@ static void font_test(void) {
     static const FontColor color = {0xFF, 0x00, 0xFF, 0xFF};
 
     fn_1_49410();
-    fn_1_49514((FontColor *)&color);
+    fn_1_49514(color);
     fn_1_496FC(0.0f, 240.0f);
     fn_1_4955C(0.09f, 0.095f);
     fn_1_4AE0C("%s", "It's Font\nTest.");

@@ -24,7 +24,7 @@ typedef void (*PADSamplingCallback)(void);
 extern u32 lbl_801A6818;
 extern u32 lbl_801A699C;
 extern u32 lbl_801A69A0;
-extern BOOL lbl_801A69A4;
+extern void (*lbl_801A69A4)(void);
 
 u8 __gUnknown800030E3 AT_ADDRESS(FZGX_ADDR___gUnknown800030E3);
 u16 __OSWirelessPadFixMode AT_ADDRESS(FZGX_ADDR___OSWirelessPadFixMode);
@@ -87,7 +87,7 @@ static OSResetFunctionInfo ResetFunctionInfo = {OnReset_Pad, 127};
 void SamplingHandler_Pad(__OSInterrupt interrupt, OSContext *context);
 PADSamplingCallback PADSetSamplingCallback_Pad(PADSamplingCallback callback);
 BOOL __PADDisableRecalibration(BOOL disable);
-BOOL AIRegisterDMACallback(BOOL disable);
+void (*AIRegisterDMACallback(void (*callback)(void)))(void);
 
 static inline void PADEnable(s32 chan) {
     u32 cmd;
@@ -712,12 +712,12 @@ BOOL __PADDisableRecalibration(BOOL disable) {
     return prev;
 }
 
-BOOL AIRegisterDMACallback(BOOL disable) {
+void (*AIRegisterDMACallback(void (*callback)(void)))(void) {
     BOOL enabled;
-    BOOL prev;
+    void (*prev)(void);
     prev = lbl_801A69A4;
     enabled = OSDisableInterrupts();
-    lbl_801A69A4 = disable;
+    lbl_801A69A4 = callback;
     OSRestoreInterrupts(enabled);
     return prev;
 }

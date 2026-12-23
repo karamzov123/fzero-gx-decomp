@@ -65,7 +65,7 @@ extern void fn_1_FFA0C(void *);
 extern void fn_1_FFC60(void *);
 extern void fn_1_FFE7C(void *);
 extern void fn_1_10069C(void *);
-extern void fn_800736C0(u32, F65Color);
+extern void fn_800736C0(s32 index, F65Color color);
 extern void fn_1_9A508();
 extern const f32 lbl_1_rodata_76A8;
 

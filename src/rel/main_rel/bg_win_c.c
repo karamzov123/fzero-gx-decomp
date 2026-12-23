@@ -1042,11 +1042,11 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
     }
     if (positive) {
         FontColor green = {0x00, 0xFF, 0x00, 0x00};
-        fn_1_49514(&green);
+        fn_1_49514(green);
         v29 = 59;
     } else {
         FontColor red = {0xE6, 0x00, 0x00, 0xFF};
-        fn_1_49514(&red);
+        fn_1_49514(red);
         v29 = 58;
     }
     fn_1_494DC(10);
@@ -1067,7 +1067,7 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
     fn_1_4AE0C("%c%02d<%02d=%03d", v29 & 0xFF, (v6 >> 20) & 0xFF, (v6 >> 12) & 0xFF, v6 & 0xFFF);
     {
         FontColor white = {0xFF, 0xFF, 0xFF, 0x00};
-        fn_1_49514(&white);
+        fn_1_49514(white);
     }
 }
 

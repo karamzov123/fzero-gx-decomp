@@ -177,7 +177,7 @@ extern s32 fn_1_467F4(void);
 extern void fn_1_4706C(void);
 extern void fn_1_479F0(u32);
 extern void fn_1_47A60(u32);
-extern void fn_1_49514(GXColor *);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
@@ -2140,10 +2140,10 @@ void fn_15_435C(void) {
     for (i = 0; i < lbl_15_bss_38 + 3; i++) {
         if (i == lbl_15_bss_6C) {
             current = colors[0];
-            fn_1_49514(&current);
+            fn_1_49514(current);
         } else {
             color = colors[2];
-            fn_1_49514(&color);
+            fn_1_49514(color);
         }
 
         if (i < lbl_15_bss_38) {
@@ -2681,12 +2681,12 @@ void fn_15_4578(void) {
             y = 23.0f + y;
             fn_1_496FC(x,y);
             fn_1_495C8(18);
-            fn_1_49514(&(GXColor){0x00, 0xFF, 0xFF, 0xFF});
+            fn_1_49514((GXColor){0x00, 0xFF, 0xFF, 0xFF});
             fn_1_4AE0C("%s", anim->label);
             fn_1_49590(0.5f);
             fn_1_496FC(x,y);
             fn_1_495C8(16);
-            fn_1_49514(&(GXColor){0xFF, 0xFF, 0xFF, 0xFF});
+            fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             fn_1_4AE0C(" : %s", anim->value);
             if (i == 1) {
                 result = &lbl_15_bss_2C->player;

@@ -250,7 +250,7 @@ void profile_draw_title_bar(s16 car) {
     fn_1_496FC(shift + 616, 22.0f);
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_495C8(2);
 #if VERSION == VERSION_PAL
@@ -338,7 +338,7 @@ void profile_draw_selection_footer(s16 index) {
 #endif
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_496FC(79.0f, 343.0f);
     fn_1_4954C(5.0f);
@@ -420,7 +420,7 @@ void profile_draw_machine_emblem_panel(s16 index, s16 x, s16 y) {
     fn_1_496FC(x + 10, y + 5);
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_4954C(0.5f);
     fn_1_4AE0C(lbl_16_data_82F28[5][lbl_1_bss_8B614.unk_A]);
@@ -520,7 +520,7 @@ void profile_draw_pilot_bio_panel(s16 pilot) {
     fn_1_496FC(34 - shift, 107.0f);
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_4954C(0.5f);
 #if VERSION == VERSION_PAL
@@ -757,7 +757,7 @@ void profile_draw_machine_specs_panel(s16 machine, s16 x, s16 y)
     fn_1_4AE0C("%4dkg\n", (s16)lbl_1_data_28060.entries[machine].weight);
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     SET_GRADE(lbl_1_data_416B8[machine][0]);
     fn_1_4AE0C("%s\n", fn_1_14EE00(grade, buffer, lbl_1_bss_8B614.unk_A));
@@ -890,7 +890,7 @@ void profile_draw_pilot_card(s16 pilot, s32 x, s32 y, s32 z, f32 alpha, f32 scal
     fn_1_495A0(alpha);
     {
         FontColor color = { 0x00, 0xFF, 0xFF, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_49738((FontVertexCallback)fn_16_2528);
     for (i = 0; i < strlen(lbl_1_data_212A8[fn_1_12C930(pilot)]); i++) {
@@ -1182,7 +1182,7 @@ void ProfileMenuDisp(void *context) {
     fn_1_496FC(69.0f, 79.0f);
     {
         FontColor color = { 0x00, 0xFF, 0xFF, 0x00 };
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_495A0(1.0f);
     fn_1_4AE0C(lbl_16_data_82F28[2][state->unk_A]);

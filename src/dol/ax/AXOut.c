@@ -52,7 +52,7 @@ extern void DSPCancelTask(DSPTaskInfo *task);
 extern void AIInitDMA(uintptr_t, u32);
 extern void AIStartDMA(void);
 extern void AIStopDMA(void);
-extern void *AIRegisterDMACallback(void (*callback)(void));
+extern void (*AIRegisterDMACallback(void (*callback)(void)))(void);
 extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern void OSSleepThread(OSThreadQueue *queue);
 extern void OSWakeupThread(OSThreadQueue *queue);

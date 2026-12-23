@@ -12,10 +12,10 @@ uintptr_t lbl_801A6ADC;
 u8 *lbl_801A6AD8;
 u8 *lbl_801A6AD4;
 u8 *lbl_801A6AD0;
-u32 lbl_801A6ACC;
-u32 lbl_801A6AC8;
-void (*lbl_801A6AC4)(void *, u32);
-void (*lbl_801A6AC0)(void *, u32);
+void *lbl_801A6ACC;
+void *lbl_801A6AC8;
+void (*lbl_801A6AC4)(void *, void *);
+void (*lbl_801A6AC0)(void *, void *);
 
 
 struct fn_80020D58_entry_a {
@@ -226,12 +226,12 @@ void __AXProcessAux(void) {
     lbl_801A6AF0 %= 3;
 }
 
-void AXRegisterAuxACallback(u32 arg0, u32 arg1) {
-    lbl_801A6AC0 = (void (*)(void *, u32))arg0;
-    lbl_801A6AC8 = arg1;
+void AXRegisterAuxACallback(void (*callback)(void *data, void *context), void *context) {
+    lbl_801A6AC0 = callback;
+    lbl_801A6AC8 = context;
 }
 
-void AXRegisterAuxBCallback(u32 arg0, u32 arg1) {
-    lbl_801A6AC4 = (void (*)(void *, u32))arg0;
-    lbl_801A6ACC = arg1;
+void AXRegisterAuxBCallback(void (*callback)(void *data, void *context), void *context) {
+    lbl_801A6AC4 = callback;
+    lbl_801A6ACC = context;
 }

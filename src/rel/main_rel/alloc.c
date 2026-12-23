@@ -224,8 +224,8 @@ void fn_1_4928(void) {
     }
 }
 
-void fn_1_49F0(GXColor *value) {
-    lbl_1_data_2CD8 = *value;
+void fn_1_49F0(GXColor value) {
+    lbl_1_data_2CD8 = value;
 }
 
 void fn_1_4A00(s32 enabled, u8 mode, TaskManager *value) {

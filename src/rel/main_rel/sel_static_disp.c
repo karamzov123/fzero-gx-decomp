@@ -2092,8 +2092,8 @@ void fn_1_133DBC(void *context) {
     fn_1_133E04((intptr_t)context, 0);
 }
 
-void fn_1_133DE0(s32 mode) {
-    fn_1_133E04(mode, 1);
+void fn_1_133DE0(void *context) {
+    fn_1_133E04((intptr_t)context, 1);
 }
 
 
@@ -5573,7 +5573,7 @@ void fn_1_13EA9C(void *arg0) {
 }
 
 extern void fn_1_13EE60(s16, s16, void *);
-extern void fn_1_13EF64(s16, s16, s16, MachineParameterRecord *, s32, GXColor *, FontVertexCallback, f32);
+extern void fn_1_13EF64(s16, s16, s16, MachineParameterRecord *, s32, GXColor, FontVertexCallback, f32);
 
 // Build the selected display data unless the caller requested the cached path.
 static const GXColor lbl_1_rodata_8E8C = {0xFF, 0xFF, 0x00, 0x00};
@@ -5585,7 +5585,7 @@ void fn_1_13EDDC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     if (arg4 != 1) {
         fn_1_13EE60(arg2, arg3, &display_data);
         color = lbl_1_rodata_8E8C;
-        fn_1_13EF64(arg0, arg1, 2, &display_data, 0x9e20, &color, 0, 0.5f);
+        fn_1_13EF64(arg0, arg1, 2, &display_data, 0x9e20, color, 0, 0.5f);
     }
 }
 
@@ -5632,7 +5632,7 @@ static inline f32 stat_clamp(f32 x, f32 lo, f32 hi) {
     return r;
 }
 
-void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor *colorp, FontVertexCallback callback, f32 alpha) {
+void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor tint, FontVertexCallback callback, f32 alpha) {
     GXColor color;
     FontDrawPacket packet;
     f32 dx;
@@ -5649,7 +5649,7 @@ void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GX
     f32 g;
     f32 w;      /* weight term, then the bottom level */
 
-    color = *colorp;
+    color = tint;
 
     t = stat_clamp(rec->unk_44, 0.4f, 1.3f);
     t = (t - 0.4f) / 0.9f;
