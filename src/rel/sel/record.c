@@ -28,7 +28,7 @@ extern s32 fn_1_F89E4(u8);
 extern void fn_1_14A1AC(u8);
 extern void fn_1_14BC40(void);
 extern void fn_1_1554D0(void);
-extern void fn_1_1555B0(u8);
+extern s32 fn_1_1555B0(u8);
 extern void fn_1_15555C(void);
 extern void fn_1_14BD74(void);
 #include "game/game_main.h"

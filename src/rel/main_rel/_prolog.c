@@ -137,7 +137,7 @@ extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
-extern u32 bg_win_load_string_table(uintptr_t);
+extern void bg_win_load_string_table(uintptr_t);
 extern void fn_80006E10(void *);
 extern void fn_1_48780(void);
 extern void fn_1_37E98(void);

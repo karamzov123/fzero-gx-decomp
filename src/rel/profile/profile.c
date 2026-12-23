@@ -4312,7 +4312,7 @@ extern void fn_1_4D784(s32, s32, s32, char *, ...);
 extern void fn_1_4D784(s32, s32, s32, s32, char *, ...);
 #endif
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_46838(s16);
+extern s32 fn_1_46838(s16);
 extern s16 fn_1_12C930(s16);
 extern u8 *fn_1_12D254(s32, s32);
 extern s16 fn_1_12CCB0(s16, s16);

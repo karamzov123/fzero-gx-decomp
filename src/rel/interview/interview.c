@@ -184,7 +184,7 @@ extern void fn_1_55FC4(f32);
 extern void mathutil_mtxA_rotate_z(s16);
 extern void fn_1_55FF0(f32);
 extern void restore_perspective(void);
-extern void fn_1_9818C(s16 value);
+extern s32 fn_1_9818C(s16 value);
 extern void StageCalc(void);
 extern void BackGroundCalc(void);
 extern void FogMain(void);

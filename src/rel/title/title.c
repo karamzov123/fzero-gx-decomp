@@ -71,7 +71,7 @@ extern s32 fn_1_4CAC(void);
 extern void fn_1_4FEC(void);
 extern s32 fn_1_509C(void);
 extern void fn_1_5104(void);
-extern void fn_1_5370(s32, s32);
+extern s8 fn_1_5370(s32, s32);
 extern void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);

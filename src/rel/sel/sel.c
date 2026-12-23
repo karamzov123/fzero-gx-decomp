@@ -69,10 +69,10 @@ extern void fn_1_46A60(void);
 extern void fn_1_159440(int, int);
 extern void fn_1_52070(u32);
 extern u32 fn_1_4404(void);
-extern void fn_1_46BA0(void *, u32);
+extern u32 fn_1_46BA0(void *, u32);
 extern u32 fn_1_46ED8(void);
 extern void fn_1_46A8C(u32);
-extern void fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued callback writes its argument later (the two handle slots below) */
+extern u32 fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued callback writes its argument later (the two handle slots below) */
 extern void game_b_load_stage_by_index(u32);
 extern void fn_1_47E54(s32);
 extern void fn_1_46BFC(void);
@@ -89,7 +89,7 @@ extern void fn_1_12C060(void *);
 extern void sound_stream_fade_update(void);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
-extern void fn_1_46DC4(intptr_t);
+extern s32 fn_1_46DC4(intptr_t);
 extern void ADXT_SetOutVol(void *, u32);
 extern void ADXT_Stop(void *);
 extern void sound_scene_end(void);

@@ -459,7 +459,7 @@ extern void fn_1_49F0(GXColor value);
 extern void fn_1_4CC0(void);
 extern void fn_1_4DE04(void);
 extern void fn_1_50A90(void *, u32, u32, u32, u32);
-extern void fn_1_5370(u32 arg0, u32 arg1);
+extern s8 fn_1_5370(u32 arg0, u32 arg1);
 extern void DrawOrdSys(void);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 extern void fn_1_55FF0(f32);

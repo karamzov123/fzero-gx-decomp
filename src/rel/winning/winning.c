@@ -159,7 +159,7 @@ extern u8 lbl_1_bss_25E98;
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
-extern void fn_1_5370(s32, s32);
+extern s8 fn_1_5370(s32, s32);
 extern void fn_1_627C(s16);
 extern void fn_1_6400(void);
 extern void fn_1_3FDA8(TaskManager *, TaskManager *);
