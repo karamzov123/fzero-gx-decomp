@@ -537,7 +537,7 @@ extern void fn_1_484CC(u32);
 extern s32 fn_1_485A8(s32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_49528(Color);
-extern void fn_1_4CE48(Obj_1_bss_4B9CC *, f32);
+extern void fn_1_4CE48(f32, const char *);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D274(Color color, f32 value);
@@ -11822,8 +11822,8 @@ void fn_1_BFBF4(s32 arg0, s32 arg3, s32 arg4, f32 arg1, f32 arg2)
 
     fn_1_4954C(arg2);
 
-    fn_1_4CE48((Obj_1_bss_4B9CC *)lbl_1_data_2BD54[arg0][lbl_801A66B4],
-               VERSION_SELECT(100.0f, 70.0f, 100.0f));
+    fn_1_4CE48(VERSION_SELECT(100.0f, 70.0f, 100.0f),
+               (const char *)lbl_1_data_2BD54[arg0][lbl_801A66B4]);
 }
 
 /* VIEWS */
