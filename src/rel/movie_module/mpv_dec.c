@@ -146,7 +146,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
         if (arg0->header_chunk.len - n > 0x800) {
             continue;
         }
-        SJ_SplitChunk(&arg0->header_chunk, n, &arg0->header_chunk, &localA);
+        SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localA);
         arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
@@ -169,7 +169,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *arg0, SJ *arg1) {
     arg0->header_bit_offset = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
     n = (uintptr_t)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (uintptr_t)arg0->header_chunk.data;
-    SJ_SplitChunk(&arg0->header_chunk, n, &arg0->header_chunk, &localB);
+    SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
     MPV_GoNextDelimSj( arg1);
@@ -922,7 +922,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
         if (arg0->header_chunk.len - n > 0x800) {
             continue;
         }
-        SJ_SplitChunk(&arg0->header_chunk, n, &arg0->header_chunk, &localA);
+        SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localA);
         arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->header_chunk);
@@ -945,7 +945,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *arg0, SJ *arg1) {
     arg0->header_bit_offset = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
     n = (uintptr_t)ptr - 8 + ((sh - arg0->header_bit_offset + 7) >> 3) - (uintptr_t)arg0->header_chunk.data;
-    SJ_SplitChunk(&arg0->header_chunk, n, &arg0->header_chunk, &localB);
+    SJ_SplitChunk(&arg0->header_chunk, (s32)n, &arg0->header_chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->header_chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
     MPV_GoNextDelimSj( arg1);

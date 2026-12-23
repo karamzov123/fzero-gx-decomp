@@ -458,15 +458,15 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
         shift -= 32 - (n);                                      \
         if (shift != 0) {                                       \
             current |= next >> ((n) - shift);                   \
-            dst = current >> (32 - (n));                        \
+            dst = (u32)current >> (32 - (n));                   \
             current = next << shift;                            \
         } else {                                                \
-            dst = current >> (32 - (n));                        \
+            dst = (u32)current >> (32 - (n));                   \
             current = next;                                     \
         }                                                       \
         next = *p++;                                            \
     } else {                                                    \
-        dst = current >> (32 - (n));                            \
+        dst = (u32)current >> (32 - (n));                       \
         current <<= (n);                                        \
         shift += (n);                                           \
     }
@@ -657,21 +657,21 @@ s32 mpvhdec_DecGscSj(MPVContext *context, SJ *stream) {
         shift -= 32 - (n);                                      \
         if (shift != 0) {                                       \
             current |= next >> ((n) - shift);                   \
-            dst = current >> (32 - (n));                        \
+            dst = (u32)current >> (32 - (n));                   \
             current = next << shift;                            \
         } else {                                                \
-            dst = current >> (32 - (n));                        \
+            dst = (u32)current >> (32 - (n));                   \
             current = next;                                     \
         }                                                       \
         next = *p++;                                            \
     } else {                                                    \
-        dst = current >> (32 - (n));                            \
+        dst = (u32)current >> (32 - (n));                       \
         current <<= (n);                                        \
         shift += (n);                                           \
     }
 /* read one bit */
 #define GET_BIT(dst)                                            \
-    dst = current >> 31;                                        \
+    dst = (u32)current >> 31;                                   \
     if (shift == 31) {                                          \
         current = next;                                         \
         next = *p++;                                            \

@@ -137,8 +137,6 @@ int mfCiGetNumTr(void *object) {
     return handle->transfer_length;
 }
 
-typedef void (*fn_80059C0C_Fn0)(u32, void *, u32);
-
 struct fn_80059C0C_Data {
     s32 unk_0;
     s32 unk_4;
@@ -154,12 +152,10 @@ void mfCiSetSctLen(void *object, int arg1) {
     struct fn_80059C0C_Data *arg0 = object;
     struct { s32 value; } v2;
     s32 t;
-    fn_80059C0C_Fn0 callback;
 
     if (arg0 == 0) {
-        callback = ((fn_80059C0C_Fn0)lbl_80190178);
-        if (callback != 0) {
-            callback(((uintptr_t)lbl_8019017C), "E0040302:handl is null.", 0);
+        if (lbl_80190178 != NULL) {
+            lbl_80190178(lbl_8019017C, "E0040302:handl is null.", NULL);
         }
     } else {
         t = arg0->unk_10 * arg0->unk_4;
@@ -183,16 +179,11 @@ int mfCiGetSctLen(void *object) {
     return handle->sector_length;
 }
 
-typedef u32 (*fn_80059D04_Fn0)(u32, u32, u32);
 CvFsStatus mfCiGetStat(void *object) {
     s8 *arg0 = object;
-    uintptr_t v0;
-    u32 t0;
     if (arg0 == 0) {
-        if (((uintptr_t)lbl_80190178) != 0) {
-            v0 = ((uintptr_t)lbl_8019017C);
-            t0 = ((fn_80059D04_Fn0)lbl_80190178)(v0, (uintptr_t)"E0092912:handl is null.", 0);
-            v0 = t0;
+        if (lbl_80190178 != NULL) {
+            lbl_80190178(lbl_8019017C, "E0092912:handl is null.", NULL);
         }
         return 0;
     }

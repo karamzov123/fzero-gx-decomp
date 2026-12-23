@@ -223,7 +223,7 @@ void CFT_Ycc420plnToY84C44(CFTYcc420Planar *src, u8 *dst_y, register u32 *c_outp
 void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y_hi) {
     register s32 prefetch;
     u32 a;
-    uintptr_t d0;
+    u32 d0;
     const u32 *y_lo;
     const u32 *cb_tbl;
     const u32 *cr_tbl;
@@ -240,7 +240,7 @@ void CFT_Ycc420plnToYcc422Tbl(CFTYcc420Planar *src, CFTYcc422Output *dst, u32 *y
     u32 b;
     u32 u;
     u32 v;
-    uintptr_t d1;
+    u32 d1;
     u32 c;
     u32 height;
     u32 buf_width;
