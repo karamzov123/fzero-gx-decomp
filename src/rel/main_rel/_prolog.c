@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/accessory.h"
 #include "game/hud_source.h"
 #include "game/movie_display.h"
 #include "game/race_select.h"
@@ -94,7 +95,6 @@ extern void fn_1_44B4(void);
 extern void sound_system_init(void);
 extern void fn_1_3FCF8(void);
 extern void fn_1_E9680(void);
-extern void fn_1_107900(void);
 extern void fn_8006FD1C(void);
 extern void window_call_hook_2(void);
 extern void debug_print_flush_buffer(void);

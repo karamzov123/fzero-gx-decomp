@@ -1,6 +1,7 @@
 #include "types.h"
 #include "dol/av_model.h"
 #include "layout_check.h"
+#include "game/accessory.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -70,11 +71,6 @@ extern void ADXT_Stop(struct ADXTHandle *);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
 extern u8 fn_15_5864(void);
-extern void fn_1_107930(Rob *rob);
-extern void fn_1_107C4C(Rob *rob);
-extern void fn_1_107C74(Rob *rob);
-extern void fn_1_107F2C(Rob *rob);
-extern void fn_1_107F50(Rob *rob);
 extern void *fn_1_12A290(s32);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(s32 archive);
