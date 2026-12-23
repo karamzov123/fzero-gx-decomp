@@ -93684,7 +93684,7 @@ void fn_17_1DA4(void) {
 
 
 extern void fn_1_49514(GXColor);
-extern u32 fn_1_50A90(void *, s32, s32, s32, s32);
+extern void fn_1_50A90(void *, s32, s32, s32, s32);
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
 #define FN_17_2414_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 

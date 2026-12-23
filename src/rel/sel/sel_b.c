@@ -660,7 +660,7 @@ extern int fn_1_B7E98(int index);
 extern void *fn_1_13F8B0(u8 slot);
 extern MachineRecord *fn_1_36AD0(void);
 extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
-extern u32 SelComDisp(u32 arg0, f32 arg1);
+extern void SelComDisp(u32 arg0, f32 arg1);
 extern u32 fn_1_F9FEC(void);
 extern void SelChallengerStandbyDisp(void);
 extern u32 fn_1_FA070(void);
@@ -670,7 +670,7 @@ extern s32 fn_1_F89E4(u8);
 extern int fn_1_B7C5C(void);
 extern s32 fn_1_B7CD4(void);
 extern void fn_1_B7F24(void);
-extern u32 SelSinglecheckDisp(u32 arg0, f32 arg1);
+extern void SelSinglecheckDisp(u32 arg0, f32 arg1);
 extern void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
 extern void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32 arg6);
 extern void fn_10_E034(RaceSelect *arg);
@@ -737,7 +737,7 @@ extern s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1);
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
 extern void fn_1_51564(s16, s16, s16, s16, s16, s16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern u32 fn_1_53C9C(uintptr_t, uintptr_t, f32, f32, f32, f32, f32);
+extern void fn_1_53C9C(uintptr_t, uintptr_t, f32, f32, f32, f32, f32);
 extern void fn_10_1C2D8(struct Arg0 *arg0);
 extern s16 fn_1_12F028(s16 value);
 extern void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag);
@@ -3516,7 +3516,7 @@ void fn_10_13B24(s16 arg0, u8 arg1, s32 arg2) {
 /* fzgx:end fn_10_13B24 */
 
 /* fzgx:begin SelComDisp */
-u32 SelComDisp(u32 arg0, f32 arg1) {
+void SelComDisp(u32 arg0, f32 arg1) {
     f32 v0;
     u32 v1;
     f32 v2;
@@ -3532,20 +3532,17 @@ u32 SelComDisp(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    t5 = fn_1_53C9C(v1, (uintptr_t)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
-    v1 = t5;
+    fn_1_53C9C(v1, (uintptr_t)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    t6 = fn_1_53C9C(v1, (uintptr_t)"Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
-    v1 = t6;
+    fn_1_53C9C(v1, (uintptr_t)"Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     }
-    return v1;
 }
 /* fzgx:end SelComDisp */
 
 /* fzgx:begin SelSinglecheckDisp */
-u32 SelSinglecheckDisp(u32 arg0, f32 arg1) {
+void SelSinglecheckDisp(u32 arg0, f32 arg1) {
     f32 v0;
     u32 v1;
     f32 v2;
@@ -3561,15 +3558,12 @@ u32 SelSinglecheckDisp(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    t5 = fn_1_53C9C(v1, (uintptr_t)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
-    v1 = t5;
+    fn_1_53C9C(v1, (uintptr_t)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    t6 = fn_1_53C9C(v1, (uintptr_t)"Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
-    v1 = t6;
+    fn_1_53C9C(v1, (uintptr_t)"Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     }
-    return v1;
 }
 /* fzgx:end SelSinglecheckDisp */
 

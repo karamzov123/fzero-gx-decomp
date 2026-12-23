@@ -95,7 +95,7 @@ typedef struct {
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 extern f32 lbl_8006D188(s32 angle);
-extern u32 lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
+extern void lbl_8006D5F0(BgAurVec *src, BgAurVec *dst, f32 scale);
 extern void fn_1_9A508(void);
 extern void fn_1_9AD54(void);
 extern void fn_1_9AD88(void);

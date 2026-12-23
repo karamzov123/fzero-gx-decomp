@@ -431,7 +431,7 @@ extern s32 fn_1_E5770(SplineObj *, u64);
 extern void fn_1_E5930(SplineObj *, u64);
 extern void fn_1_E594C(SplineObj *, u64);
 extern s16 fn_1_E5568(s16);
-extern u32 fn_1_DE180(SplineObj *, SplineVec *, f32);
+extern void fn_1_DE180(SplineObj *, SplineVec *, f32);
 /* retail evaluates the float argument before the object at both call sites */
 extern void fn_1_E57F4(f32, SplineObj *);
 extern void fn_1_E5988(SplineObj *, SplineVec *);

@@ -3867,7 +3867,7 @@ void fn_14_8A54(void) {
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C6C(u32);
 extern void sync_game_progress_save(void);
-extern u32 fn_1_B7CE4(u32, void *);
+extern void fn_1_B7CE4(u32, void *);
 extern void fn_1_AA6D8(u8 kind, u8 slot, MemcardRequest *param);
 extern s32 fn_1_B7CD4(void);
 void fn_14_A3DC(void);

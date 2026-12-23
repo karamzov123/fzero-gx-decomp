@@ -762,7 +762,7 @@ extern void fn_1_14BD44(u8 *sel, s16 port);
 extern void record_cleanup(void);
 extern u32 lbl_1_bss_980[4];
 extern int fn_1_152840(s16, fn_10_4AE0_Sig_fn_1_152840_Entry *, s16, s16);
-extern u32 SelComDisp(u32 arg0, f32 arg1);
+extern void SelComDisp(u32 arg0, f32 arg1);
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
@@ -870,7 +870,7 @@ extern void fn_1_AA6D8(int, int, MemcardRequest *);
 extern void load_game_progress_from_save(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);
-extern u32 SelSinglecheckDisp(u32 arg0, f32 arg1);
+extern void SelSinglecheckDisp(u32 arg0, f32 arg1);
 u8 lbl_10_bss_5566C;
 Obj_10_bss_55670 lbl_10_bss_55670;
 
