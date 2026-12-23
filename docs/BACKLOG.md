@@ -33,8 +33,8 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - `addr_to_int`: **0**
   - `decl_census`: **1** remaining (`lbl_1_bss_8B5F4` volatile blocker in `sel.c`; `lbl_3_bss_6DE20` unified as `u8[0xFD40]`; `lbl_1_bss_6F5C4` unified as `void *[11]`; `0` integer/pointer conflicts across 1,612 objects).
   - `offset_views`: **24** (2026-12-23; down from 2,719; 0 active clusters in `views_census.py --skip state/r5_deferred.md`, 1 deferred cluster `src/rel/movie_module/mpv_mcy.c:MPVMC_Copy16x16Full` with 13 unaligned MC loads).
-  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-23): 0 errors, 114 integer-to-pointer casts,
-    136 pointer-to-integer casts, 256 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266; census now passes `-ffreestanding` for the GameCube `void main` signature; `story_mode_b.c` 54->0, `memcpyd.c` 16->0, `cftyp422_ppc.c` 16->0, `mpv_hdec.c` 28->17, `mpv_dec.c` 14->10, `CircleBuffer.c` 10->0, `adx_dcd5.c` 10->0, `bg_lig.c` 9->1, `gcci.c`/`mfci.c` `long`->`s32`, and `cloth.c`/`ranking_d.c` offset views removed). This is the
+  - **64-bit host pointer loss (`python3 tools/consolidate/host64.py --census`, 2026-12-23): 0 errors, 106 integer-to-pointer casts,
+    135 pointer-to-integer casts, 241 implicit 64-to-32-bit narrowings** (at the start: 1,765, 1,342 and 266; census now passes `-ffreestanding` for the GameCube `void main` signature; `story_mode_b.c` 54->0, `memcpyd.c` 16->0, `cftyp422_ppc.c` 16->0, `mpv_hdec.c` 28->17, `mpv_dec.c` 14->10, `CircleBuffer.c` 10->0, `adx_dcd5.c` 10->0, `bg_lig.c` 9->1, `mix.c` 9->0, `ahx_decode.c` 6->0, `gcci.c`/`mfci.c` `long`->`s32`, and `cloth.c`/`ranking_d.c` offset views removed). This is the
     real size of the item: the `ptr_to_int` pattern (**41**) sees only a few spellings in REL code, and the host C11 check is
     syntax only. Variables, parameters, globals and results that provably receive an address are `uintptr_t`/`intptr_t`
     in every declaration, also where one file declared a pointer interface with integers. Struct fields become `void *`

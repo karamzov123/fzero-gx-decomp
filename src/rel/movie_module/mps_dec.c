@@ -218,7 +218,7 @@ int arg3;
             *(u32 *)&arg0->pad_10[8] = -1;
         }
         v5 = v8 + ((v5 + 7) >> 3);
-        *arg2 = (v5 - 8) - (uintptr_t)arg1;
+        *arg2 = (int)((v5 - 8) - (uintptr_t)arg1);
         arg0->unk_1C = arg0->unk_C + v14 - *arg2;
     }
 }
@@ -276,7 +276,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     out = (u32 *)output;
     address = (uintptr_t)data + 4;
     words = (const u32 *)(address & ~3);
-    bits = (address - (uintptr_t)words) * 8;
+    bits = (int)((address - (uintptr_t)words) * 8);
     current = *words++;
     next = *words++;
     current <<= bits;

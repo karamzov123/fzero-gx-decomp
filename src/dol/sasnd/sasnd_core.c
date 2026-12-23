@@ -1665,7 +1665,7 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
     s32 slot;
     u32 key;
     u8 count;
-    u32 dst;
+    uintptr_t dst;
     SndFileChunk *chunk;
     u32 length;
     uintptr_t src;
@@ -2038,7 +2038,7 @@ s32 fn_80065D70(u32 arg0) {
 s32 fn_80065B08(u32 *size) {
     s32 ret = 0;
     s32 i;
-    u32 next;
+    uintptr_t next;
     u32 total = 0;
 
     for (i = 1; i < 16; i++) {

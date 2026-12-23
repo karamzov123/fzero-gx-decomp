@@ -2,7 +2,7 @@
 #include "dolphin/os/OSInterrupt.h"
 
 extern void AXFreeVoice(void *);
-extern u32 MIXReleaseChannel(void *);
+extern void MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);
 extern void AXARTRemoveSound(void *);
 extern f64 log10(f64 x);

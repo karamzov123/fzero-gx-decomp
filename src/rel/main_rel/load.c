@@ -207,14 +207,14 @@ void fn_1_451E4(void) {
             break;
         }
         lbl_1_bss_3DD2C = (u8 *)cmd->arg0;
-        lbl_1_bss_3DD30 = cmd->arg1;
+        lbl_1_bss_3DD30 = (u32)cmd->arg1;
         lbl_1_bss_384C4 = fn_1_45E84(lbl_1_bss_384C4);
         break;
     case 11:
         if (lbl_1_bss_384C8 > 0) {
             break;
         }
-        lbl_1_bss_3DCD8 = cmd->arg0;
+        lbl_1_bss_3DCD8 = (u32)cmd->arg0;
         lbl_1_bss_384C4 = fn_1_45E84(lbl_1_bss_384C4);
         break;
     case 13:
@@ -237,7 +237,7 @@ void fn_1_451E4(void) {
         }
         memset(&lbl_1_bss_3DD34, 0, sizeof(LoadWork));
         file = &lbl_1_bss_3DD34.file;
-        if (!fn_80006C2C(cmd->arg0, file)) {
+        if (!fn_80006C2C((s32)cmd->arg0, file)) {
             OSPanic("load.c", 0x138, "cannot open file\n");
         }
         lbl_1_bss_3DD34.flags |= 1;
@@ -253,7 +253,7 @@ void fn_1_451E4(void) {
             lbl_1_bss_384C4 = fn_1_45E84(lbl_1_bss_384C4);
             break;
         }
-        block->id = cmd->arg0;
+        block->id = (s32)cmd->arg0;
         lbl_1_bss_384C8 = 1;
         if (!fn_80006DAC(file, lbl_1_bss_3DD2C, lbl_1_bss_3DD34.chunk, lbl_1_bss_3DD34.index * HALF, fn_1_45BA4,
                          fn_1_45BE0, 0)) {

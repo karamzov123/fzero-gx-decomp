@@ -58,7 +58,7 @@ typedef struct AhxStreamInfo {
     u8 pad_8[8];
     s32 unk_10;
     s32 unk_14;
-    u32 unk_18;
+    uintptr_t unk_18;
 } AhxStreamInfo;
 
 typedef struct AhxHeader {
@@ -108,15 +108,15 @@ s32 fn_800519B0(u8 *, u32, u32 *, AhxHeader *);
 void fn_80050698(AhxBits *arg0, AhxStreamInfo *arg1, void *arg2, void *arg3, s32 arg4, void *arg5) {
     void *v13, *v12, *v11;
     void *v9, *v8, *v7;
-    u32 v6;
+    uintptr_t v6;
     s32 v5;
     s32 v10;
     s32 v20;
     s32 v1, v2, v3;
-    u32 v0;
+    uintptr_t v0;
     void *v4;
     s32 v14;
-    u32 v16;
+    uintptr_t v16;
     f32 v17, v18, v19;
     u32 v22;
     s32 v26;
