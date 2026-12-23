@@ -33,8 +33,17 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   - **64-bit host compile+link smoke test (2026-12-23)**: **330/330 non-SDK game & middleware `.c` files compile to `.o` with 0 errors** under host 64-bit GCC `-std=c11 -ffreestanding -fno-common`; **all 16 modules (`dol` + 15 RELs) pass `ld -r` with `rc=0` and 0 duplicate strong definitions** (after removing duplicate `__OSBusClock` defs in `lg.c`/`sasnd_core.c` and wrapping `AT_ADDRESS` globals in `perfdraw.c`); **all 330 TUs pass GCC `-flto -r` merge with `rc=0`, 0 errors, 0 `float<->int/ptr`, 0 `argc`, 0 `void`-param, 0 `void`-return, 0 `uintptr_t`/`intptr_t`/`long`-vs-32-bit, 0 `array_bounds`, 0 narrow-vs-wide return-width, and 0 narrow-vs-wide parameter-width mismatches** (down from 401 to 132 total `-Wlto-type-mismatch` warnings: 13 `ret_other`, 68 `param_other`, 10 `struct_alias`, 41 `other`; also fixed `lg.c:237` `pow(f64,f64)`, 4× `fn_800081C8` struct-vs-`u32` return wrappers, and 6× `size_t` libc prototypes).
   - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-23)**: all **506** C files, SDK included, compile and every module
     links with 0 duplicate definitions. **62** symbols are left undefined: what a port supplies (hardware registers, OS low memory, linker
-    symbols, GQR and vector assembly, `sqrtf`/`fmaf`). **201** symbols are declared with different types in different files (`--types`):
-    the next work list for shared headers. The entry above excluded the SDK. Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
+    symbols, GQR and vector assembly, `sqrtf`/`fmaf`). **127** symbols are declared with different types in different files (`--types`;
+    201 before): the next work list for shared headers. The entry above excluded the SDK. Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
+  - **One type per symbol (2026-12-23)**. Rules from the 201 -> 127 batch:
+    - *Small structs go by value.* `GXColor` is the only colour type. MWCC passes a 4-byte struct through a hidden copy, so
+      `tmp = c; f(&tmp)` was the compiler's code written out by hand; write `f(c)`. The slot order in the frame tells the spelling: a pulsing
+      or constant colour is a compound literal, `f((GXColor){0xFF, 0xFF, 0xFF, 255.0f * alpha})`.
+    - *An address parameter declared `u32` is a wrong definition.* Change the definition to a pointer (or `uintptr_t`), never cast at the call.
+    - *Address-taken scalar outputs* have their real type (`f32 value; u8 flag;`); `u8 x[4]` or `u32` stand-ins move the frame slots.
+    - `msl/float_limits.h` holds NAN, HUGE_VAL and the `<float.h>` limits; the host form is real floating point.
+    - What is left is mostly the same address under two compatible types. It still breaks a host where sizes differ: the TRK handlers,
+      `size_t`/`long` libc prototypes and `movie.c`'s function table (`uintptr_t` in `main_rel/_prolog.c`).
   - **Byte order (`tools/consolidate/byteorder.py`, 2026-12-23)**. Three cases, three rules:
     - *Byte streams* (MPEG, ADX, WAV, SFD, sound sequences, Shift-JIS) go through `BE16`/`BE32`/`LE_SWAPPED` of `include/byte_order.h`.
     - *In-memory puns and constant tables* get their real type; no byte-order macro.

@@ -94,3 +94,4 @@ count) links on the GameCube and breaks on a 64-bit host.
 - `proto_fix.py [FILE...]`: gives each caller the definition's prototype, dropping the casts that only served the wrong
   one, and keeps the change when the unit's code is identical. What it cannot fix goes to `build/protofix_bad.json`.
   Run a build and the host compile afterwards.
+  It also casts arguments whose class changes, but never a pointer to `u32`: that conflict stays listed, because the definition is wrong.

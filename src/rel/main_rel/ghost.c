@@ -120,7 +120,6 @@ typedef struct {
     f32 y;
     f32 z;
 } GhostVec;
-#include "game/main_rel/parts.h"
 typedef struct GhostVec4 {
     f32 x;
     f32 y;
