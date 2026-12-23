@@ -19,9 +19,8 @@ PRAGMA_SETTINGS = (r'(?:opt_\w+|optimization_level|scheduling|peephole|global_op
 # decision/evidence reference (DECISIONS.md entry, owner ruling, SDK source evidence)
 PRAGMA_NOTE = re.compile(r'WARNING: compiler-diff device|COMPILER STAND-IN|MISSING CRI COMPILER BEHAVIOUR|DECISIONS\.md|\bowner\b|'
                          r'\bC\d{2}\b|SDK source has')
-# configure.py: the DOL library is GC/1.2.5n with cflags_base, every REL is Rel(): GC/1.3.2 with cflags_rel
-MODULE_DEFAULT_VERSION = {'main': 'GC/1.2.5n'}
-REL_DEFAULT_VERSION = 'GC/1.3.2'
+# configure.py: the DOL library is GC/1.2.5n with cflags_base; module_defaults() reads the REL compilers.
+DOL_DEFAULT_VERSION = 'GC/1.2.5n'
 # directories scanned for the marker and pragma counts (a header can carry them too)
 MARKER_KEYS = ('devices', 'stand_ins', 'lost_code', 'cri_behaviour', 'pragma_setters')
 PATTERNS = {
@@ -134,7 +133,7 @@ def measure(tree):
             names |= set(PATTERNS['scaffolding'].findall(tree.read(path) or ''))
     m.update({k: counts[k] for k in PATTERNS if k != 'scaffolding'})
     m['pragma_setters_unnoted'] = len(unnoted)
-    overrides = build_overrides(usa)
+    overrides = build_overrides(usa, module_defaults(tree))
     m['build_overrides'] = len(overrides)
     m['build_overrides_compiler'] = sum(1 for _, _, v, _ in overrides if v)
     m['build_overrides_flags'] = sum(1 for _, _, _, f in overrides if f)
@@ -168,14 +167,26 @@ def comment_above(text, pos):
     return '\n'.join(out)
 
 
-def build_overrides(units):
+def module_defaults(tree):
+    """Default compiler per module at this revision, from configure.py: REL_COMPILERS and GAME_REL_COMPILER,
+    or GC/1.3.2 for every REL before those existed. The key None holds the default of the other RELs."""
+    text = tree.read('configure.py') or ''
+    game = re.search(r"^GAME_REL_COMPILER = [\"']([^\"']+)", text, re.M)
+    rels = re.search(r'^REL_COMPILERS = \{(.*?)\}', text, re.M | re.S)
+    out = dict(re.findall(r"[\"'](\w+)[\"']\s*:\s*[\"'](GC/[^\"']+)", rels.group(1))) if rels else {}
+    out[None] = game.group(1) if game else 'GC/1.3.2'
+    out['main'] = DOL_DEFAULT_VERSION
+    return out
+
+
+def build_overrides(units, defaults):
     """Non-asm units whose compiler or GFZE01 flags differ from their module's configure.py default:
     (module, source, mw_version or None when it is the default, extra flags)."""
     out = []
     for u in units:
         if u.get('asm'):
             continue
-        default = MODULE_DEFAULT_VERSION.get(u['module'], REL_DEFAULT_VERSION)
+        default = defaults.get(u['module'], defaults[None])
         version = u.get('mw_version') if u.get('mw_version') not in (None, default) else None
         flags = list(u.get('extra_cflags_for', {}).get(VERSION, u.get('extra_cflags')) or [])
         if version or flags:

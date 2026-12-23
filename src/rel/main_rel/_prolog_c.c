@@ -25,6 +25,9 @@ void timer_slot_start(u32 arg0) {
 }
 
 /* Microseconds elapsed since the tick stored in slot arg0 (the expression is the SDK's OSTicksToMicroseconds). */
+/* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows differ (the slot index
+ * stays in a register). Retail and F-Zero AX both spill it, so the original source caused the spill, but
+ * `*(u32 *)&arg0` and a union local give the same bytes and nothing shows which form the original had. */
 u32 timer_slot_elapsed_us(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - lbl_1_bss_D7C[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);

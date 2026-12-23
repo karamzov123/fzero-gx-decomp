@@ -1338,8 +1338,8 @@ void fn_1_6AF70(EffectCarObj *arg0, Vec3 *normal) {
         effect.vel.y = 0.93f * d->y;
         effect.vel.z = 0.93f * d->z;
         dot = effect.vel.x * corner->unk_38.x;
-        dot = __fmadds(effect.vel.y, corner->unk_38.y, dot);
-        dot = __fmadds(effect.vel.z, corner->unk_38.z, dot);
+        dot = PPC_FMADDS(effect.vel.y, corner->unk_38.y, dot);
+        dot = PPC_FMADDS(effect.vel.z, corner->unk_38.z, dot);
         effect.vel.x = effect.vel.x - dot * corner->unk_38.x;
         effect.vel.y = effect.vel.y - dot * corner->unk_38.y;
         effect.vel.z = effect.vel.z - dot * corner->unk_38.z;

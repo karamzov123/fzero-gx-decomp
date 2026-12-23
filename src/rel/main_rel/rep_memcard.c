@@ -422,6 +422,9 @@ void fn_1_155120(void) {
     case '[':
         fn_1_A8EB0(20, 20);
         while ((ch = *state->unk_10) != ']') {
+            /* WARNING: compiler-diff device, not original code (circumstantial evidence; owner may downgrade). The object
+             * is named here and read through `state` everywhere else, which keeps retail's second load of the cursor.
+             * The honest forms, `*state->unk_10` and `ch`, are 36 and 10 rows off. */
             put_rep_text(state, *lbl_1_bss_8EDF0.unk_10);
             state->unk_1C = state->unk_14 + state->unk_18 * 30;
         }

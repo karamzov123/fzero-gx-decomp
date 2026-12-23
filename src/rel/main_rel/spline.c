@@ -131,6 +131,9 @@ void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *tab
     u8 work2[16];
     u8 work1[16];
     u8 work0[16];
+    /* WARNING: compiler-diff device, not original code: f64 argument carrier. The honest form passes the expression
+     * itself and is 2 rows off (`li r8, 0` before `mr r3, r5`). The redundant narrowing only triggers one more copy
+     * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation". */
     f64 weight;
 
     index = 0;
