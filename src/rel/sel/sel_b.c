@@ -88,7 +88,7 @@ extern s16 lbl_10_bss_18;
 extern s16 lbl_10_bss_1A;
 
 // lbl_10_bss_493A0: .bss size 0x5B20, 5 refs from sel.c
-extern u8 lbl_10_bss_493A0[0x5B20];
+extern MachineParts lbl_10_bss_493A0[9];
 
 // lbl_10_data_68E0: .data size 0xA0, 5 refs from sel.c (own data block)
 extern u8 lbl_10_data_68E0[0xA0];
@@ -474,7 +474,7 @@ typedef struct SelParam {
     s16 id;
     u8 pad_2[0xA];
     SelCarEntry *unk_C;
-    void *unk_10;
+    MachineParts *unk_10;
     s16 unk_14;
     u8 pad_16[0x6];
     void *unk_1C;
@@ -487,7 +487,7 @@ typedef struct {
     s16 idx;
     u8 pad_2[0xA];
     SelCarEntry *unk_0C;
-    void *unk_10;
+    MachineParts *unk_10;
     s16 unk_14;
     u8 pad_16[0x6];
     void *unk_1C;
@@ -514,7 +514,7 @@ typedef struct {
 /* fn_10_19EC8 */
 typedef struct { s16 x, y, w, h; } SelRect;
 /* SelMagCardDataDisp */
-typedef struct { u16 id; u16 pad2; void *a,*b; u32 padc; void *c; u8 pad14[0x24]; f32 a38,a3c,a40,a44,a48,a4c; u8 pad50[0x14]; u16 flag; u16 pad66; } Config;
+typedef struct { u16 id; u16 pad2; void *a,*b; u32 padc; MachineParts *c; u8 pad14[0x24]; f32 a38,a3c,a40,a44,a48,a4c; u8 pad50[0x14]; u16 flag; u16 pad66; } Config;
 /* SelMagCardDataDisp */
 struct fn_10_1BFC4_arg2 {
     f32 unk_0;
@@ -811,8 +811,7 @@ extern void fn_80073A58(s32, void *, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 extern s16 lbl_10_data_458;
-extern void fn_1_14E2DC(void *parts, s16 lod, f32 alpha);
-extern u8 lbl_10_bss_4EEC0[10368];
+extern MachineParts lbl_10_bss_4EEC0[4];
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
@@ -3250,7 +3249,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
     u8 sel9E;
     u8 *model;
     u8 colorIdx;
-    u8 *e;
+    CarPart *e;
     MachineRecord *other;
     s16 idx;
     u8 saved[0x390];
@@ -3395,14 +3394,14 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                 if (obj->flags & 0x40000000) {
                     fn_1_151BDC(obj);
                     if (id >= 54) {
-                        e = lbl_10_bss_4EEC0 + idx * 0xA20;
-                        if (*(u32 *)(e + 0x348) == 0 && (obj->flags & 0x80000000) &&
+                        e = lbl_10_bss_4EEC0[idx];
+                        if (e->unk_344[1] == NULL && (obj->flags & 0x80000000) &&
                             (obj->flags & 0x40000000)) {
                             s16 k;
                             for (k = 0; k < 9; k++) {
                                 other = fn_1_12F118();
                                 if (memcmp(&fn_1_36AD0()[idx], &other[k], sizeof(MachineRecord)) == 0) {
-                                    fn_1_14E2DC((lbl_10_bss_493A0 + k * 0xA20),
+                                    fn_1_14E2DC(lbl_10_bss_493A0[k],
                                                 lbl_10_data_456, scale);
                                     break;
                                 }
@@ -3411,7 +3410,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
                             fn_1_14E2DC(e, lbl_10_data_456, scale);
                         }
                     } else {
-                        fn_1_14E2DC((lbl_10_bss_493A0 + idx * 0xA20), lbl_10_data_456, scale);
+                        fn_1_14E2DC(lbl_10_bss_493A0[idx], lbl_10_data_456, scale);
                     }
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
@@ -4288,7 +4287,7 @@ void fn_10_15B20(RaceSelect *input, u32 arg1) {
     }
     if (selected != -1) {
         v27 = (selected * 82) + (v4 + 77);
-        if (((s32 *)((u8 *)arg0 + 256))[arg0->port] == 6 && ((s32 *)((u8 *)arg0 + 272))[arg0->port] != 0) {
+        if (arg0->unk_100[arg0->port] == 6 && arg0->unk_110[arg0->port] != 0) {
             v28 = (1.0f);
         } else {
             v29 = lbl_801A66A0;
@@ -4530,10 +4529,10 @@ void fn_10_1615C(RaceSelect *arg0, s32 arg1) {
         fn_1_4AE0C("%d", lbl_1_rodata_D5B8[fn_1_128DD8(lbl_10_bss_5568C)][0]);
     }
 
-    if (*(s16 *)arg0 == 9) {
+    if (arg0->mode == 9) {
         fn_10_1772C();
-    } else if (*(s16 *)arg0 == 10) {
-        fn_10_17814(*(s32 *)((u8 *)arg0 + 0x100) != 6);
+    } else if (arg0->mode == 10) {
+        fn_10_17814(arg0->unk_100[0] != 6);
         fn_10_17E44(arg0, 350, 146);
     }
 

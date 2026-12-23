@@ -159,7 +159,9 @@ typedef struct {
 typedef struct {
     u8 car;
     u8 course;
-    u8 rest[38];
+    u8 unk_2;
+    u8 present;
+    u8 rest[36];
 } GhostRow;
 typedef struct {
     u8 kind;          /* 0x00 */
@@ -315,7 +317,6 @@ extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
 void fn_1_F0508(void);
 void fn_1_F1D8C(s32 index);
 void fn_1_F1A24(void);
-extern void fn_1_14DBCC(void *);
 extern void fn_1_12A734(s32);
 extern void fn_1_7F934(void *);
 extern void fn_80071718(void *);
@@ -389,7 +390,6 @@ extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_55FF0(f32);
-extern void fn_1_14E5E4(void *, s16, f32);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *, void *, s8, f32);
 extern void fn_1_875EC(void *, void *, s8, f32);
@@ -708,7 +708,7 @@ GVec lbl_1_bss_7C8D8[5];
 
 Obj440 *lbl_1_bss_7C914[5];
 
-void *lbl_1_bss_7C928[5];
+CarPart *lbl_1_bss_7C928[5];
 
 s32 lbl_1_bss_7C93C;
 
@@ -1912,7 +1912,6 @@ void fn_1_EB8F4(void)
     s32 cursor;
     f32 t;
     f64 pulse;
-    u8 *entry;
 
     panelColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
     if (fn_1_B7C00()) return;
@@ -2151,18 +2150,17 @@ void fn_1_EB8F4(void)
                             ghostOffColor = (GXColor){0xC0, 0xC0, 0xC0, 0x00};
                             fn_1_49514(&ghostOffColor);
                         }
-                        entry = (u8 *)&lbl_1_bss_7B1AC[index];
-                        if (entry[-0x25]) {
+                        if (lbl_1_bss_7B1AC[index - 1].row.present) {
                             fn_1_496FC(425.0f, (row + 92));
-                            if (entry[-0x28] >= 0x29 && entry[-0x28] < 0x3a)
+                            if (lbl_1_bss_7B1AC[index - 1].row.car >= 0x29 && lbl_1_bss_7B1AC[index - 1].row.car < 0x3a)
                                 fn_1_4AE0C("%s", lbl_1_data_3E4A4[lbl_801A66B4]);
                             else
-                                fn_1_4AE0C("%s", fn_1_7F49C(entry[-0x28], (s16)lbl_801A66B4, name));
+                                fn_1_4AE0C("%s", fn_1_7F49C(lbl_1_bss_7B1AC[index - 1].row.car, (s16)lbl_801A66B4, name));
 #if VERSION != VERSION_JPN
                             fn_1_4966C(-2.0f, 0.0f);
 #endif
                             fn_1_496FC(496.0f, (row + 105));
-                            fn_1_4AE0C("%02d:%02d:%03d", entry[-4], entry[-3], *(u16 *)(entry-2));
+                            fn_1_4AE0C("%02d:%02d:%03d", lbl_1_bss_7B1AC[index - 1].time.unk_24, lbl_1_bss_7B1AC[index - 1].time.unk_25, lbl_1_bss_7B1AC[index - 1].time.unk_26);
                             shown++;
                             row += 35;
                         }
@@ -2354,7 +2352,7 @@ void fn_1_ECE04(void)
         s32 *pd = lbl_1_bss_7C95C;
         void **pa = (void **)lbl_1_bss_7C914;
         u8 *pe = (u8 *)&lbl_1_bss_7CB48[0];
-        void **pc = lbl_1_bss_7C928;
+        CarPart **pc = lbl_1_bss_7C928;
         u32 i;
         for (i = 0; i < lbl_1_bss_7C8CE; i++) {
             if (*pd == 0) {
@@ -3208,7 +3206,7 @@ u32 ptime;
 u32 rtime;
 u32 i;
 union { u8 *slot; GhostObject **objs; } cursor;
-union { void **items; u8 *ghost; } otherCursor;
+union { CarPart **items; u8 *ghost; } otherCursor;
 s32 j;
 s32 count;
 s32 f;
@@ -3313,7 +3311,7 @@ if (course != ((void *)0) ) {
 lbl_1_data_3E534 = course[3];
 }
 cursor.objs = (GhostObject **)lbl_1_bss_7C914;
-otherCursor.items = (void **)lbl_1_bss_7C928;
+otherCursor.items = lbl_1_bss_7C928;
 {
 for (i = 0; i < 5; i++) {
 if (cursor.objs[i] != ((void *)0) ) {
@@ -5506,13 +5504,21 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     ARQSetChunkSize(old);
 }
 
+/* the start of a ghost's data in ARAM */
+typedef struct GhostFile {
+    u8 car_type;
+    u8 pad_1[0x7];
+    char name[0x10];
+    u16 frame;
+} GhostFile;
+
 void fn_1_F1A24(void) {
-    u8 **entry;
+    GhostFile **entry;
     u32 addr;
-    u8 *buffer;
+    GhostFile *buffer;
     u32 i;
 
-    entry = lbl_1_bss_7C834;
+    entry = (GhostFile **)lbl_1_bss_7C834;
     addr = 0xf24000;
     i = 0;
     while (i < lbl_1_bss_7C8D4[0]) {
@@ -5522,9 +5528,9 @@ void fn_1_F1A24(void) {
         *entry = fn_1_4630(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x12a9));
         fn_1_F1A24_read(*entry, addr, 0x3ec0);
         buffer = *entry;
-        OSReport("car_type1: %d\n", *buffer);
-        OSReport("name1: %s\n", buffer + 8);
-        OSReport("frame1: %d\n", *(u16 *)(buffer + 0x18));
+        OSReport("car_type1: %d\n", buffer->car_type);
+        OSReport("name1: %s\n", buffer->name);
+        OSReport("frame1: %d\n", buffer->frame);
         entry++;
         addr += 0x3ec0;
         i++;

@@ -66,13 +66,13 @@ typedef struct {
     u8 pad_0[0x390];
     u32 flags;
     u8 pad_394[0xC];
-    void *unk_3A0;
+    CarPart *unk_3A0;
     void *unk_3A4;
     u8 pad_3A8[0x98];
 } CustomizeEntry;
 extern CustomizeEntry *lbl_3_bss_20854;
 extern CustomizeEntry lbl_3_bss_20860[4];
-extern u8 lbl_3_bss_21960[4][0xA20];
+extern MachineParts lbl_3_bss_21960[4];
 /* the 7x7 machine select grid */
 typedef struct {
     s16 id;
@@ -98,7 +98,7 @@ typedef struct {
 extern CustomizeItem lbl_3_bss_6D8C0[75];
 extern CustomizeItem lbl_3_bss_7E6F0[75];
 extern s16 lbl_3_bss_7EBA0;
-extern u8 lbl_3_bss_6DE20[0xFD40];
+extern CustomizeStockParts lbl_3_bss_6DE20;
 /* an entry of the other shop list, filled by fn_1_F8D5C */
 typedef struct {
     s16 id;
@@ -183,7 +183,6 @@ extern void fn_1_553C4(void *obj, s32 index);
 extern void fn_1_560F0(s32, void *);
 extern void fn_1_151BDC(void *);
 extern void fn_1_FCFA4(void *);
-extern void fn_1_14E2DC(void *, s16, f32);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16);
@@ -1317,13 +1316,13 @@ s32 fn_3_1EC2C(void) {
 
         switch (item->kind) {
         case 0:
-            fn_1_14DE80(lbl_3_bss_6DE20 + fn_1_14F118(item->id, item->kind) * 0xA20, &booster, &cockpit, lbl_3_bss_20848, 1.0f);
+            fn_1_14DE80(lbl_3_bss_6DE20.machines[fn_1_14F118(item->id, item->kind)], &booster, &cockpit, lbl_3_bss_20848, 1.0f);
             break;
         case 1:
-            fn_1_14E054(lbl_3_bss_6DE20 + fn_1_14F118(item->id, item->kind) * 0xA20, &origin, lbl_3_bss_20848, 1.0f);
+            fn_1_14E054(lbl_3_bss_6DE20.machines[fn_1_14F118(item->id, item->kind)], &origin, lbl_3_bss_20848, 1.0f);
             break;
         case 2:
-            fn_1_14E198(lbl_3_bss_6DE20 + fn_1_14F118(item->id, item->kind) * 0xA20, &origin, lbl_3_bss_20848, 1.0f);
+            fn_1_14E198(lbl_3_bss_6DE20.machines[fn_1_14F118(item->id, item->kind)], &origin, lbl_3_bss_20848, 1.0f);
             break;
         }
     }
@@ -1498,7 +1497,7 @@ s32 fn_3_1F958(void) {
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14DEA4(lbl_3_bss_6DE20 + lbl_3_bss_20.variants[0] * 0xA20, &cockpit, &booster, lbl_3_bss_20848, alpha);
+            fn_1_14DEA4(lbl_3_bss_6DE20.machines[lbl_3_bss_20.variants[0]], &cockpit, &booster, lbl_3_bss_20848, alpha);
             lbl_8006DAEC();
 
             fn_1_151BDC(NULL);
@@ -1512,7 +1511,7 @@ s32 fn_3_1F958(void) {
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14E078(lbl_3_bss_6DE20 + lbl_3_bss_20.variants[1] * 0xA20, cockpit, lbl_3_bss_20848, alpha);
+            fn_1_14E078(lbl_3_bss_6DE20.machines[lbl_3_bss_20.variants[1]], cockpit, lbl_3_bss_20848, alpha);
             lbl_8006DB30();
 
             fn_1_151BDC(NULL);
@@ -1526,7 +1525,7 @@ s32 fn_3_1F958(void) {
             } else {
                 alpha = 0.25f;
             }
-            fn_1_14E1BC(lbl_3_bss_6DE20 + lbl_3_bss_20.variants[2] * 0xA20, booster, lbl_3_bss_20848, alpha);
+            fn_1_14E1BC(lbl_3_bss_6DE20.machines[lbl_3_bss_20.variants[2]], booster, lbl_3_bss_20848, alpha);
         }
     }
     if (lbl_3_bss_20.category < 3) {

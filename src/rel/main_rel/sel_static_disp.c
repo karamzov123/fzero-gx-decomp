@@ -1,3 +1,4 @@
+#include "game/main_rel/parts.h"
 #include "game/rob.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
@@ -1303,7 +1304,7 @@ struct fn_1_131C08_Arg0 {
     s16 unk_0;
     u8 pad_2[0xA];
     fn_1_568F8_Data *unk_C;
-    void *unk_10;
+    CarPart *unk_10; /* three for each machine */
     s16 unk_14;
     u8 pad_16[6];
     void *unk_1C;
@@ -1322,7 +1323,6 @@ extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern u8 bg_lig_noop_a(u8);
 extern void fn_1_151BDC(void *);
-extern void fn_1_14E2DC(void *, s16, f32);
 extern Sig_fn_1_FCFA4_CasObj *fn_1_7F428(u32);
 extern void fn_1_FCFA4(Sig_fn_1_FCFA4_CasObj *);
 extern void fn_1_FD27C(Sig_fn_1_FCFA4_CasObj *, Sig_fn_1_FCFA4_CasEntry *);
@@ -1461,7 +1461,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         fn_80072558();
         if (entry->flags & 0x40000000) {
             fn_1_151BDC(entry);
-            fn_1_14E2DC((u8 *)arg0->unk_10 + index * 0xA20, arg0->unk_14, 1.0f);
+            fn_1_14E2DC(&arg0->unk_10[index * 3], arg0->unk_14, 1.0f);
         } else {
             model = (fn_1_568F8_Data *)((u8 *)arg0->unk_C + entry->car * 0x440);
             fn_1_870BC(model, arg0->unk_14, model, 0, v6, 1.0f);

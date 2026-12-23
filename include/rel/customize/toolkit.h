@@ -2,6 +2,7 @@
 #define REL_CUSTOMIZE_TOOLKIT_H
 
 #include "types.h"
+#include "game/main_rel/parts.h"
 #include "game/render_view.h"
 #include "rel/customize/globals.h"
 
@@ -190,7 +191,7 @@ typedef struct {
 extern Obj_3_bss_7E6F0 lbl_3_bss_7E6F0;
 
 // lbl_3_bss_6DE20: .bss size 0xFD40, 2 refs from toolkit.c
-extern u8 lbl_3_bss_6DE20[0xFD40];
+extern CustomizeStockParts lbl_3_bss_6DE20;
 
 // lbl_3_data_3D50: .data size 0x9, 2 refs from toolkit.c (own data block)
 extern u8 lbl_3_data_3D50[0x9];
@@ -202,7 +203,7 @@ extern u32 lbl_3_data_4B98;
 extern u32 lbl_3_bss_A179C;
 
 // lbl_3_bss_21960: .bss size 0x2880, 2 refs from toolkit.c
-extern u8 lbl_3_bss_21960[0x2880];
+extern MachineParts lbl_3_bss_21960[4];
 
 // lbl_3_data_4BA0: .data size 0x14, 1 refs from toolkit.c (own data block)
 extern u8 lbl_3_data_4BA0[0x14];

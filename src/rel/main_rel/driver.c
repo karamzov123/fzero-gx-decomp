@@ -61,7 +61,6 @@ extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void pad_update_merged(void);
 extern s16 fn_1_12C930(s16 arg0);
 extern s16 fn_1_12CCB0(s16 arg0, s16 arg1);
-extern void *fn_1_14DD68(void *arg0);
 extern void fn_1_A7E60(s8 arg0, s8 arg1, Driver *driver, s32 arg3, Vec3 *seat);
 extern void *fn_1_D3884(void *name);
 extern void fn_80006E10(const char *path);

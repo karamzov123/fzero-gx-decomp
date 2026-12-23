@@ -158,7 +158,6 @@ extern char *fn_1_14EA74(s16, char *, s16);
 extern void fn_1_870BC(Car *car, s8 a, Car *b, s16 c, u8 d, f32 x);
 extern void fn_1_87238(void *, s32, f32);
 extern void fn_1_151BDC(void *);
-extern void fn_1_14E2DC(CarPart *parts, s16 lod, f32 alpha);
 extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void fn_800737E4(void *, s32);
@@ -205,7 +204,6 @@ extern void sound_bgm_play_new(void *, u32);
 extern s32 fn_1_80CC4(u32, u32, u32, void *);
 extern void *fn_1_7F254(void *, s32);
 extern s32 fn_1_F7BE4(s16);
-extern void fn_1_14DC68(void *, s16);
 extern void fn_1_7F3AC(Car *);
 extern void fn_1_80F1C(s32, void *);
 
@@ -238,7 +236,7 @@ void fn_3_12FD4(u32 arg0, u8 arg1, u8 arg2, f32 *x, f32 *y);
 /* Retail .bss: the initialised scalars come first, in definition order; everything after them is in first-use order. */
 static MachineRecord *lbl_3_bss_7EDC0 = NULL;
 static u32 lbl_3_bss_7EDC4 = 0;  /* unused in the TU */
-static void *lbl_3_bss_7EDC8 = NULL;
+static CarPart *lbl_3_bss_7EDC8 = NULL;
 static Car *lbl_3_bss_7EDCC = NULL;
 static void *lbl_3_bss_7EDD0 = NULL;
 static u8 lbl_3_bss_7EDD4 = 0;
@@ -2192,8 +2190,8 @@ void fn_3_11FF0(void) {
             lbl_3_bss_87040.emblems[i].unk_14 = CUR.emblems[i].unk_14;
         }
     } else {
-        lbl_3_bss_7EDC8 = fn_1_45D0(__OSCurrHeap, 0xA20, "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
-        fn_80008BEC(lbl_3_bss_7EDC8, 0, 0xA20);
+        lbl_3_bss_7EDC8 = fn_1_45D0(__OSCurrHeap, sizeof(MachineParts), "emb_paste_editor.c", VERSION_SELECT(0xA5F, 0xAA5, 0xA44));
+        fn_80008BEC(lbl_3_bss_7EDC8, 0, sizeof(MachineParts));
         fn_80008BEC(&parts, 0, sizeof(parts));
         {
             for (j = 0; j < 3; j++) {

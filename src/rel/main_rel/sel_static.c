@@ -68,8 +68,6 @@ typedef struct { s32 values[41]; } MachineMapping;
 struct fn_1_12E468_Arg0 { u16 unk_0; };
 
 extern s32 fn_1_12BB18(Rob *robs, Rob (*partners)[2], RaceSelect *data, MachinePlayerState *states, intptr_t force);
-extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);
-extern void fn_1_14DBCC(void *arg);
 #include "game/game_main.h"
 extern void fn_1_7B2E8(u32 course);
 extern void fn_1_13C1A0(u8 *arg0);
@@ -86,7 +84,7 @@ extern void fn_1_12C0EC(fn_1_12C0EC_FnData *arg);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2);
 extern MachineRecord *fn_1_12F118(void);
-extern void fn_1_12C47C(void *, void *, s32);
+void fn_1_12C47C(MachineParts *parts, MachineRecord *records, s32 lod);
 extern void fn_1_12D404(Rob *, Rob (*)[2], u32, TaskManager *, s32 *, s32 (*)[2], s32, u32, s32, const char **, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_1_132488(void *);
@@ -191,7 +189,7 @@ typedef struct {
     Rob *unk_4;
     Rob (*unk_8)[2];
     Car_12C110 *unk_C;
-    void *unk_10;
+    MachineParts *unk_10;
     s16 unk_14;
     s16 unk_16;
     u32 unk_18;
@@ -820,26 +818,26 @@ void fn_1_12C110(Car_12C110 *cars, s16 arg1, s16 arg2) {
 /* fzgx:end fn_1_12C110 */
 
 /* fzgx:begin fn_1_12C47C */
-void fn_1_12C47C(void *arg0, void *arg1, s32 arg2) {
-    void *entry;
-    void *obj;
+void fn_1_12C47C(MachineParts *parts, MachineRecord *records, s32 lod) {
+    MachineRecord *entry;
+    MachineParts *obj;
     u32 mask;
     s16 i;
 
     if ((lbl_1_bss_8B3A0.flags & 0x02000000) != 0) {
         return;
     }
-    entry = arg1;
-    obj = arg0;
+    entry = records;
+    obj = parts;
     i = 0;
-    mask = 1 << arg2;
+    mask = 1 << lod;
     while (i < 4) {
-        if (((*(u32 *)entry & ((u32)1 << 31)) != 0) &&
-            ((*(u32 *)entry & ((u32)1 << 30)) != 0)) {
-            fn_1_14DB48( (u32 *)(void *)(entry), obj, mask);
+        if (((entry->flags & ((u32)1 << 31)) != 0) &&
+            ((entry->flags & ((u32)1 << 30)) != 0)) {
+            fn_1_14DB48(entry, *obj, mask);
         }
-        entry = (u8 *)entry + 0x81c0;
-        obj = (u8 *)obj + 0xa20;
+        entry++;
+        obj++;
         i++;
     }
 }
@@ -892,15 +890,15 @@ void fn_1_12C5E4(SelStaticEntry *arg) {
 /* fzgx:end fn_1_12C5E4 */
 
 /* fzgx:begin fn_1_12C6BC */
-void fn_1_12C6BC(void *arg) {
-    u8 *p;
+void fn_1_12C6BC(MachineParts *arg) {
+    MachineParts *p;
     s16 i;
 
     p = arg;
     i = 0;
     while (i < 9) {
-        fn_1_14DBCC(p);
-        p += 0xa20;
+        fn_1_14DBCC(*p);
+        p++;
         i++;
     }
 }

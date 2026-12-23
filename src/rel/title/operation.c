@@ -92,7 +92,6 @@ extern u32 lbl_1_data_3D544[4];
 #include "game/system_cursor.h"
 extern void (*lbl_1_bss_26C60)(void);
 
-extern void fn_1_14DBCC(void *);
 extern void fn_1_2C688(void *);
 extern void pad_update_connections(void);
 extern MachineRecord *fn_1_36AD0(void);
@@ -204,8 +203,8 @@ static s32 lbl_8_bss_2A8 = 0;   /* the guide's music has been started */
 static u32 lbl_8_bss_2AC = 0;   /* bit position in the replay stream */
 static u8 *lbl_8_bss_2B0 = 0;   /* replay stream buffer */
 static s32 lbl_8_bss_2B4 = 0;
-static void *lbl_8_bss_2B8 = 0; /* card models */
-static void *lbl_8_bss_2BC = 0;
+static CarPart *lbl_8_bss_2B8 = 0; /* card models */
+static CarPart *lbl_8_bss_2BC = 0;
 static s32 lbl_8_bss_2C0 = 0;   /* scene countdown */
 static s32 lbl_8_bss_2C4 = 0;
 static s32 lbl_8_bss_2C8 = 0;   /* card page frame */
@@ -507,8 +506,8 @@ void fn_8_663C(void *arg0) {
     lbl_8_bss_2B4 = 0;
     fn_1_5370(1, 0);
     t2 = OSSetCurrentHeap(fn_1_3F8C0());
-    lbl_8_bss_2B8 = (void *)fn_1_4630(__OSCurrHeap, 2592, "operation.c", 985);
-    lbl_8_bss_2BC = (void *)fn_1_4630(__OSCurrHeap, 2592, "operation.c", 986);
+    lbl_8_bss_2B8 = fn_1_4630(__OSCurrHeap, sizeof(MachineParts), "operation.c", 985);
+    lbl_8_bss_2BC = fn_1_4630(__OSCurrHeap, sizeof(MachineParts), "operation.c", 986);
     parts1.lod_mask = 2;
     parts1.indices[0] = 7;
     parts1.indices[1] = 31;

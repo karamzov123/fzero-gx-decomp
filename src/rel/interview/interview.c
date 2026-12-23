@@ -203,11 +203,9 @@ extern void fn_1_12A734(s32 idx);
 extern void fn_1_FE004(void);
 extern void fn_1_FDEC8(void **arg0, void *scene);
 extern void fn_1_FDC00(void **arg0, void *arg1, f32 arg2);
-extern void fn_1_14E5E4(CarPart *parts, s16 lod, f32 alpha);
 extern void fn_1_87610(void *, void *);
 extern void fn_1_875B4(void *self, void *arg1, s8 arg2, f32 value);
 extern void fn_1_FCFA4(void *);
-extern void fn_1_14DBCC(void *);
 extern void fn_1_7F934(void *);
 extern void fn_1_FDFF4(void);
 extern void fn_80071718(void *);
@@ -92749,7 +92747,7 @@ typedef struct {
 fn_17_424C_Entry lbl_17_bss_19C[15];
 s16 lbl_17_bss_304;
 struct fn_17_49DC_Model *lbl_17_bss_308;
-void *lbl_17_bss_30C;
+CarPart *lbl_17_bss_30C;
 u8 lbl_17_bss_310;
 u8 lbl_17_bss_311;
 u8 lbl_17_bss_312;
@@ -94719,7 +94717,7 @@ void fn_17_49DC(void) {
     fn_80008BEC(&lbl_17_bss_308, 0, 4);
     fn_80008BEC(&lbl_17_bss_30C, 0, 4);
     if (entry.unk_C & 0x04000000) {
-        lbl_17_bss_30C = fn_1_4630(__OSCurrHeap, 0xA20, "interview.c", IV_LINE(2936, 2881));
+        lbl_17_bss_30C = fn_1_4630(__OSCurrHeap, sizeof(MachineParts), "interview.c", IV_LINE(2936, 2881));
         fn_80006E10("vehicle_parts/");
         fn_1_14D728(&entry.parts, lbl_17_bss_30C);
         fn_80006E10("..");

@@ -127,7 +127,6 @@ void fn_3_11FB4(u8, u8, void *); /* rel/customize/emb_paste_editor.c */
 f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
 void bg_for_init_camera(void *camera, f32 aspect);
 void fn_1_80F1C(s32, void *); /* rel/main_rel/car.c */
-void fn_1_14DBCC(void *); /* rel/main_rel/sel_static_disp_c.c */
 void fn_80071718(void *); /* dol/av/avload.c */
 void fn_1_80058(s8, void *); /* rel/main_rel/car.c */
 s32 fn_1_12A32C(const char *path); /* defined returning void */ /* rel/main_rel/archive.c */
@@ -156,7 +155,6 @@ u32 fn_1_B7C5C(void); /* rel/main_rel/memcard.c */
 s16 fn_1_14F014(void); /* rel/main_rel/sel_static_disp_c.c (defined returning int) */
 void FixCameraExec(void *); /* rel/main_rel/bg_for.c */
 void fn_1_F8580(void); /* rel/main_rel/spline_d.c */
-void fn_1_14DC68(void *, s16); /* rel/main_rel/sel_static_disp_c.c */
 void fn_1_4AE0C(const char*, ...); /* rel/main_rel/font.c */
 int fn_1_F8334(s16); /* rel/main_rel/spline_d.c */
 u32 fn_1_14D6D8(s16); /* rel/main_rel/sel_static_disp_c.c */
@@ -167,7 +165,7 @@ void * fn_1_D3884(void *); /* rel/main_rel/mdlload.c */
 void fn_1_12A2C4(u32); /* rel/main_rel/archive.c */
 int memcmp(const void *, const void *, size_t); /* dol/runtime/mem.c */
 void fn_1_151BDC(void *); /* rel/main_rel/bg_aur_b.c */
-void fn_1_FE5C4(s16, void *, void *, u8); /* rel/main_rel/bg_cas_c.c */
+void fn_1_FE5C4(s16, MachineParts *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 void fn_1_4D494(void); /* rel/main_rel/font.c */
 void fn_1_49514(GXColor); /* rel/main_rel/font.c */
 void fn_1_49528(GXColor); /* rel/main_rel/font.c */
@@ -211,7 +209,6 @@ void fn_1_495D8(u16, u16, f32); /* rel/main_rel/font.c */
 void fn_1_152208(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 void fn_1_FE004(void); /* rel/main_rel/bg_cas_c.c */
 s32 fn_1_80CC4(s32, s32, s32, void *); /* rel/main_rel/car.c */
-void fn_1_14DB48(MachineRecord *, void *, u32); /* rel/main_rel/sel_static_disp_c.c */
 void CD_ItemShopDisp(void); /* rel/customize/toolkit_b.c */
 s32 fn_1_F9244(s16); /* rel/main_rel/spline_d.c */
 void fn_1_7B2E8(u32); /* rel/main_rel/screen_effect_b.c */
@@ -291,7 +288,7 @@ typedef struct {
     u8 pad_328[0x68];
     u32 unk_390;
     u8 pad_394[0xC];
-    void *unk_3A0;
+    CarPart *unk_3A0;
     void *unk_3A4;
     u8 pad_3A8[0x12];
     s16 unk_3BA;
@@ -299,7 +296,7 @@ typedef struct {
 } CustomizeEntry;
 extern CustomizeEntry *lbl_3_bss_20854;
 extern CustomizeEntry lbl_3_bss_20860[4];
-extern u8 lbl_3_bss_21960[4][0xA20];
+extern MachineParts lbl_3_bss_21960[4];
 extern s32 lbl_3_bss_24370;
 /* the pending confirmation: a callback run with its argument once the save completes */
 typedef s32 (*CustomizeConfirmFn)(s16 *);
@@ -373,7 +370,7 @@ typedef struct {
     f32 view[3][4];
 } CustomizeCamera;
 extern CustomizeCamera lbl_3_bss_6DD78;
-extern u8 lbl_3_bss_6DE20[0xFD40];
+extern CustomizeStockParts lbl_3_bss_6DE20;
 /* a vehicle part load request (0x20 bytes) */
 typedef struct {
     s16 id;
@@ -398,7 +395,7 @@ extern CustomizeItem lbl_3_bss_7E240[3][25];
 extern CustomizeItem lbl_3_bss_7E6F0[75];
 extern s16 lbl_3_bss_7EBA0;
 extern CustomizeEntry *lbl_3_bss_7EBA4; /* the machine being painted, and its 0xA20-byte texture */
-extern u8 *lbl_3_bss_7EBA8;
+extern CarPart *lbl_3_bss_7EBA8;
 extern s16 lbl_3_bss_7EBAC;
 extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
@@ -817,7 +814,7 @@ TaskManager *lbl_3_bss_2084C;
 TaskManager *lbl_3_bss_20850;
 CustomizeEntry *lbl_3_bss_20854;
 CustomizeEntry lbl_3_bss_20860[4] __attribute__((aligned(32)));
-u8 lbl_3_bss_21960[4][0xA20];
+MachineParts lbl_3_bss_21960[4];
 RenderView lbl_3_bss_241E0[4];
 s32 lbl_3_bss_24370;
 CustomizeConfirmFn lbl_3_bss_24374;
@@ -847,7 +844,7 @@ CustomizeItem lbl_3_bss_6D8C0[75];
 u32 lbl_3_bss_6DD70;
 u8 lbl_3_bss_6DD74;
 CustomizeCamera lbl_3_bss_6DD78;
-u8 lbl_3_bss_6DE20[0xFD40] __attribute__((aligned(32)));
+CustomizeStockParts lbl_3_bss_6DE20 __attribute__((aligned(32)));
 CustomizePartLoad lbl_3_bss_7DB60[41];
 s32 lbl_3_bss_7E080;
 CustomizeCourse lbl_3_bss_7E084[44];
@@ -856,7 +853,7 @@ CustomizeItem lbl_3_bss_7E240[3][25];
 CustomizeItem lbl_3_bss_7E6F0[75];
 s16 lbl_3_bss_7EBA0;
 CustomizeEntry *lbl_3_bss_7EBA4;
-u8 *lbl_3_bss_7EBA8;
+CarPart *lbl_3_bss_7EBA8;
 s16 lbl_3_bss_7EBAC;
 s16 lbl_3_bss_7EBB0[41];
 s16 lbl_3_bss_7EC02;
@@ -2533,7 +2530,7 @@ void fn_3_4C58(void) {
         MachineRecord *m = &lbl_3_bss_140[i];
         CustomizeModel *dst = &lbl_3_bss_2C7C0[i];
         CustomizeEntry *entry = &lbl_3_bss_20860[i];
-        u8 *src = lbl_3_bss_21960[i];
+        CarPart *src = lbl_3_bss_21960[i];
         u8 machine = m->entrant.car;
         dst->unk_C = 0x80000000;
         if (m->entrant.emblem_count == 0) continue;
@@ -2959,7 +2956,7 @@ void fn_3_5E88(s16 index) {
 static void customize_load_parts(void) {
     fn_1_12A2B8(1);
     fn_1_12A2C4(1);
-    fn_1_14D994((CarPart *)lbl_3_bss_6DE20, 1 << lbl_3_bss_20848, 1);
+    fn_1_14D994(lbl_3_bss_6DE20.machines[0], 1 << lbl_3_bss_20848, 1);
     fn_1_12A2B8(0);
     fn_1_12A2C4(0);
 }
@@ -3553,7 +3550,7 @@ void fn_3_7688(void) {
         fn_1_12A2D0(lbl_3_data_11D8);
     }
 
-    fn_1_14DC68(lbl_3_bss_6DE20, 25);
+    fn_1_14DC68(lbl_3_bss_6DE20.machines[0], 25);
     fn_1_12A2B8(0);
 
     if (lbl_3_data_11D8 != -1) {
@@ -3758,7 +3755,7 @@ void fn_3_7CF8(void) {
 /* clears the painted machine's entry and texture */
 static void customize_clear_paint(void) {
     fn_80008BEC(lbl_3_bss_7EBA4, 0, sizeof(CustomizeEntry));
-    fn_80008BEC(lbl_3_bss_7EBA8, 0, 0xA20);
+    fn_80008BEC(lbl_3_bss_7EBA8, 0, sizeof(MachineParts));
     lbl_3_bss_7EBA4->unk_3A0 = lbl_3_bss_7EBA8;
 }
 
@@ -3839,7 +3836,7 @@ void fn_3_7E5C(void) {
     lbl_3_bss_7EC02 = n;
     if (lbl_3_bss_140[lbl_3_bss_F0.index].entrant.emblem_count <= 4) {
         fn_3_BA74();
-        fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20, &lbl_3_bss_20, 0);
+        fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20.machines, &lbl_3_bss_20, 0);
         fn_1_FE004();
         lbl_3_bss_7EC04 = 0;
     }
@@ -4104,9 +4101,9 @@ void fn_3_8A90(void) {
         }
         if (lbl_3_bss_20.category < 3) {
             if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_F0.controller].held.buttons, 10)) {
-                fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20, &lbl_3_bss_20, 1);
+                fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20.machines, &lbl_3_bss_20, 1);
             } else {
-                fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20, &lbl_3_bss_20, 0);
+                fn_1_FE5C4(lbl_3_bss_20.category, lbl_3_bss_6DE20.machines, &lbl_3_bss_20, 0);
             }
         }
         if (result == -1) {
@@ -4163,7 +4160,7 @@ void fn_3_968C(void) {
         fn_1_12A2B8(1);
         fn_1_12A2D0(lbl_3_data_11D8);
     }
-    fn_1_14DC68(lbl_3_bss_6DE20, 25);
+    fn_1_14DC68(lbl_3_bss_6DE20.machines[0], 25);
     fn_1_12A2B8(0);
     if (lbl_3_data_11D8 != -1) {
         fn_1_12A734(lbl_3_data_11D8);
@@ -4225,9 +4222,9 @@ void fn_3_990C(void) {
     lbl_3_bss_120 = -1;
     i = lbl_3_bss_F0.index;
     lbl_3_bss_7EBA4 = fn_1_45D0(__OSCurrHeap, 0x440, "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
-    lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, 0xA20, "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
+    lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
     customize_clear_paint();
-    fn_80008BA8(lbl_3_bss_7EBA4->unk_3A0, lbl_3_bss_21960[i], 0xA20);
+    fn_80008BA8(lbl_3_bss_7EBA4->unk_3A0, lbl_3_bss_21960[i], sizeof(MachineParts));
     lbl_3_bss_7EBA4->unk_390 = 0x04000000;
     player_2 = &lbl_3_bss_140[i];
     lbl_3_bss_7EBA4->unk_3A4 = fn_1_7F254(player_2, 2);
@@ -4784,13 +4781,11 @@ void fn_3_BA74(void) {
 
     idx = lbl_3_bss_F0.index;
     lbl_3_bss_7EBA4 = fn_1_45D0(__OSCurrHeap, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1237));
-    lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, 0xA20, "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1238));
+    lbl_3_bss_7EBA8 = fn_1_45D0(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1238));
     customize_clear_paint();
     player = &lbl_3_bss_140[idx];
     for (i = 0; i < 3; i++) {
-        s32 off = i * 0x360;
-        fn_80008BA8(lbl_3_bss_7EBA8 + off,
-                    lbl_3_bss_6DE20 + (player->parts[i].id - i * 25) * 0xA20 + off, 0x360);
+        fn_80008BA8(&lbl_3_bss_7EBA8[i], &lbl_3_bss_6DE20.machines[player->parts[i].id - i * 25][i], sizeof(CarPart));
     }
     lbl_3_bss_7EBA4->unk_390 = 0x4000000;
     lbl_3_bss_7EBA4->unk_3A4 = fn_1_7F254(player, 2);

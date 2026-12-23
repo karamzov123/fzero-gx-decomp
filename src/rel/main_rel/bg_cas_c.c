@@ -62,7 +62,7 @@ u8 lbl_1_bss_850C4 = 0;
 u8 lbl_1_bss_850C5 = 0;
 u8 lbl_1_bss_850C6 = 0;
 CasSelEntry *lbl_1_bss_850C8 = 0;
-u8 *lbl_1_bss_850CC = 0;
+MachineParts *lbl_1_bss_850CC = 0;
 u32 lbl_1_bss_850D0 = 0;
 f32 lbl_1_bss_850D4;
 f32 lbl_1_bss_850D8;
@@ -110,8 +110,6 @@ extern void fn_1_7F20C(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 extern f32 fn_1_843BC(void *);
 extern void fn_1_87238(void *car, s8, f32);
-extern void *fn_1_14DD68(void *arg0);
-extern void *fn_1_14DDF4(void *arg0);
 
 void fn_1_FC4E0(void *arg0, int arg1);
 void fn_1_FC51C(void);
@@ -979,9 +977,9 @@ lbl_8006DB74(buf);
 kind = ctx->tex->part;
 if (kind != 0) {
 if (kind == 1) {
-res = fn_1_14DD68(lbl_1_bss_850CC + lbl_1_bss_850C8->unk_0 * 0xa20);
+res = fn_1_14DD68(lbl_1_bss_850CC[lbl_1_bss_850C8->unk_0]);
 } else if (kind == 2) {
-res = fn_1_14DDF4(lbl_1_bss_850CC + lbl_1_bss_850C8->unk_0 * 0xa20);
+res = fn_1_14DDF4(lbl_1_bss_850CC[lbl_1_bss_850C8->unk_0]);
 }
 lbl_8006E0A4(res);
 }
@@ -1025,7 +1023,7 @@ cas_draw_nested(ref, ctx);
 }
 
 
-void fn_1_FE5C4(u8 arg0, u8 *arg1, CasSelEntry *arg2, u8 arg3) {
+void fn_1_FE5C4(u8 arg0, MachineParts *arg1, CasSelEntry *arg2, u8 arg3) {
     lbl_1_bss_850C4 = arg3;
     lbl_1_bss_850C5 = arg0;
     lbl_1_bss_850C8 = arg2;

@@ -583,6 +583,18 @@ void fn_1_15B540(void) {
 }
 
 
+/* the course work block as the credits course uses it: its lights, by group */
+typedef struct CreditLights {
+    u8 pad_0[0x5C];
+    u8 count_5C;
+    u8 count_5D;
+    u8 count_5E;
+    u8 pad_5F;
+    u32 *unk_60[5];
+    u32 *unk_74[20];
+    u32 *unk_C4[1];
+} CreditLights;
+
 // Set the high flag on each ranking entry managed by the singleton.
 void fn_1_15B544(void) {
     s16 i;
@@ -599,70 +611,38 @@ void fn_1_15B544(void) {
 
 // Clears the high bit of each ranking entry flag.
 void fn_1_15B588(void) {
-    u8 *entry;
     s16 i;
-    Obj_1_data_2A7E0_At3C *obj;
+    CreditLights *obj = (CreditLights *)lbl_1_data_2A7E0.unk_3C;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
-    i = 0;
-    while (i < obj->unk_5E) {
-        u32 *value = *(u32 **)(entry + 0xc4);
-
-        entry += 4;
-        i++;
-        *value &= 0x7fffffff;
+    for (i = 0; i < obj->count_5E; i++) {
+        *obj->unk_C4[i] &= 0x7fffffff;
     }
 }
 
 void fn_1_15B5CC(void) {
-    u8 *entry;
     s16 i;
-    Obj_1_data_2A7E0_At3C *obj;
+    CreditLights *obj = (CreditLights *)lbl_1_data_2A7E0.unk_3C;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
-    i = 0;
-    while (i < obj->unk_5D) {
-        u32 *value = *(u32 **)(entry + 0x74);
-
-        entry += 4;
-        i++;
-        *value &= 0x7fffffff;
+    for (i = 0; i < obj->count_5D; i++) {
+        *obj->unk_74[i] &= 0x7fffffff;
     }
 }
 
 void fn_1_15B610(void) {
-    u8 *entry;
     s16 i;
-    Obj_1_data_2A7E0_At3C *obj;
+    CreditLights *obj = (CreditLights *)lbl_1_data_2A7E0.unk_3C;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
-    i = 0;
-    while (i < *((u8 *)obj + 0x5d)) {
-        u32 *value = *(u32 **)(entry + 0x74);
-
-        entry += 4;
-        i++;
-        *value |= 0x80000000u;
+    for (i = 0; i < obj->count_5D; i++) {
+        *obj->unk_74[i] |= 0x80000000u;
     }
 }
 
 void fn_1_15B654(void) {
-    u8 *entry;
     s16 i;
-    Obj_1_data_2A7E0_At3C *obj;
+    CreditLights *obj = (CreditLights *)lbl_1_data_2A7E0.unk_3C;
 
-    obj = lbl_1_data_2A7E0.unk_3C;
-    entry = (u8 *)obj;
-    i = 0;
-    while (i < obj->unk_5C) {
-        u32 *value = *(u32 **)(entry + 0x60);
-
-        entry += 4;
-        i++;
-        *value |= 0x80000000u;
+    for (i = 0; i < obj->count_5C; i++) {
+        *obj->unk_60[i] |= 0x80000000u;
     }
 }
 

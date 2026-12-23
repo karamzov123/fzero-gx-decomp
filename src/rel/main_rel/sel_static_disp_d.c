@@ -521,14 +521,14 @@ void *fn_1_14DDF4(CarPart *parts) {
 /* fzgx:end fn_1_14DDF4 */
 
 /* fzgx:begin fn_1_14DE80 */
-void fn_1_14DE80(void *arg0, void **arg1, void **arg2, s16 arg3, f32 alpha) {
-    fn_1_14DEC8(arg0, arg1, arg2, arg3, 0, alpha);
+void fn_1_14DE80(CarPart *parts, void **cockpit, void **booster, s16 lod, f32 alpha) {
+    fn_1_14DEC8(parts, cockpit, booster, lod, 0, alpha);
 }
 /* fzgx:end fn_1_14DE80 */
 
 /* fzgx:begin fn_1_14DEA4 */
-void fn_1_14DEA4(void *arg0, void **arg1, void **arg2, s16 arg3, f32 alpha) {
-    fn_1_14DEC8(arg0, arg1, arg2, arg3, 1, alpha);
+void fn_1_14DEA4(CarPart *parts, void **cockpit, void **booster, s16 lod, f32 alpha) {
+    fn_1_14DEC8(parts, cockpit, booster, lod, 1, alpha);
 }
 /* fzgx:end fn_1_14DEA4 */
 
@@ -564,14 +564,14 @@ void fn_1_14DEC8(CarPart *parts, void **cockpit, void **booster, s16 lod, int ar
 /* fzgx:end fn_1_14DEC8 */
 
 /* fzgx:begin fn_1_14E054 */
-void fn_1_14E054(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E09C(arg0, arg1, arg2, 0, alpha);
+void fn_1_14E054(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    fn_1_14E09C(parts, origin, lod, 0, alpha);
 }
 /* fzgx:end fn_1_14E054 */
 
 /* fzgx:begin fn_1_14E078 */
-void fn_1_14E078(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E09C(arg0, arg1, arg2, 1, alpha);
+void fn_1_14E078(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    fn_1_14E09C(parts, origin, lod, 1, alpha);
 }
 /* fzgx:end fn_1_14E078 */
 
@@ -607,14 +607,14 @@ void fn_1_14E09C(CarPart *parts, void *origin, s16 lod, int arg3, f32 alpha) {
 /* fzgx:end fn_1_14E09C */
 
 /* fzgx:begin fn_1_14E198 */
-void fn_1_14E198(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E1E0(arg0, arg1, arg2, 0, alpha);
+void fn_1_14E198(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    fn_1_14E1E0(parts, origin, lod, 0, alpha);
 }
 /* fzgx:end fn_1_14E198 */
 
 /* fzgx:begin fn_1_14E1BC */
-void fn_1_14E1BC(void *arg0, void *arg1, s16 arg2, f32 alpha) {
-    fn_1_14E1E0(arg0, arg1, arg2, 1, alpha);
+void fn_1_14E1BC(CarPart *parts, void *origin, s16 lod, f32 alpha) {
+    fn_1_14E1E0(parts, origin, lod, 1, alpha);
 }
 /* fzgx:end fn_1_14E1BC */
 

@@ -434,10 +434,6 @@ extern void fn_1_12A734(s32 value);
 extern void fn_1_12AB38(void *);
 extern void *fn_1_12AC00(void *arg0);
 extern void *fn_1_12AC28(const char *path, void **arg1, u32 *arg2);
-extern void fn_1_14DBCC(CarPart *);
-extern void *fn_1_14DD68(CarPart *parts);
-extern void *fn_1_14DDF4(CarPart *parts);
-extern void fn_1_14E2DC(CarPart *parts, s16 lod, f32 alpha);
 extern void *fn_1_14F04(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
@@ -2462,7 +2458,7 @@ void fn_1_81408(Car *car, u8 fromMask, u8 toMask) {
 /* TU A .bss defined here (retail .bss order) */
 static CarBody *lbl_1_bss_6D838 = 0;
 static Car *lbl_1_bss_6D83C = 0;
-static u8 *lbl_1_bss_6D840 = 0;
+static MachineParts *lbl_1_bss_6D840 = 0;
 static CarShadow *lbl_1_bss_6D844 = 0;
 static s16 lbl_1_bss_6D848 = 0;
 static s8 lbl_1_bss_6D84A = 0;
@@ -2608,7 +2604,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
         list = sorted;
         for (i = 0, n = 0; i < count; i++) {
             if (list[i].unk_C & 0x04000000) {
-                lbl_1_bss_6D83C[i].unk_3A0 = (CarPart *)(lbl_1_bss_6D840 + n++ * 0xA20);
+                lbl_1_bss_6D83C[i].unk_3A0 = lbl_1_bss_6D840[n++];
                 lbl_1_bss_6D83C[i].kind = list[i].unk_2;
                 lbl_1_bss_6D83C[i].unk_390 |= 0x04000000;
             }
@@ -2633,7 +2629,7 @@ void fn_1_818BC(Entry818BC *entries, u32 count, s32 mode) {
     qsort(work, count, 0x20, fn_1_81860);
     for (i = 0, n = 0; i < count; i++) {
         if (work[i].unk_C & 0x04000000) {
-            lbl_1_bss_6D83C[i].unk_3A0 = (CarPart *)(lbl_1_bss_6D840 + n++ * 0xA20);
+            lbl_1_bss_6D83C[i].unk_3A0 = lbl_1_bss_6D840[n++];
             lbl_1_bss_6D83C[i].kind = sorted[i].unk_2;
             lbl_1_bss_6D83C[i].unk_390 |= 0x04000000;
         }
@@ -2771,7 +2767,7 @@ void fn_1_82724(TaskManager *arg0, TaskManager *arg1, CarInitInput *input, u32 c
             lbl_1_bss_6D848++;
     }
     if (lbl_1_bss_6D848 != 0) {
-        lbl_1_bss_6D840 = fn_1_4630(__OSCurrHeap, lbl_1_bss_6D848 * 0xa20, (const char *)(data + 0xe18), 0x7aa);
+        lbl_1_bss_6D840 = fn_1_4630(__OSCurrHeap, lbl_1_bss_6D848 * sizeof(MachineParts), (const char *)(data + 0xe18), 0x7aa);
     }
     fn_1_818BC((void *)input, count, arg4);
     qsort(lbl_1_bss_6D83C, count, 0x440, fn_1_818AC);

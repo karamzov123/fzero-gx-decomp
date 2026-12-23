@@ -138,16 +138,6 @@ typedef struct fn_14_2590_Obj110 {
     u32 unk_4C;
 } fn_14_2590_Obj110;
 
-/* one machine part record (0xA20 bytes) */
-typedef struct PPPart {
-    s16 id;
-    u8 pad_2[0x35E];
-} PPPart;
-
-struct PilotPoint {
-    PPPart part[3];
-};
-
 typedef struct fn_14_2C80_Rec {
     Rob unk_0[3];
 } fn_14_2C80_Rec;
@@ -229,7 +219,6 @@ extern void fn_1_13D02C(void);
 extern s32 fn_1_12F228(void);
 extern s32 lbl_1_bss_7180C;
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_14DC68(void *, s16);
 
 /* one ticket reward: kind -1 ends the list; 0 machine part, 1 character, 2-4 parts, 5 BGM, 6 tickets */
 typedef struct PPReward {
@@ -528,8 +517,8 @@ s16 lbl_14_bss_162;
 s16 lbl_14_bss_164;
 s16 lbl_14_bss_166;
 MachineRecord lbl_14_bss_180 __attribute__((aligned(32)));
-void *lbl_14_bss_8340; /* struct PilotPoint records */
-struct PilotPoint *lbl_14_bss_8344;
+void *lbl_14_bss_8340; /* MachineParts records */
+MachineParts *lbl_14_bss_8344;
 RenderView *lbl_14_bss_8348;
 RenderView *lbl_14_bss_834C;
 fn_14_2C80_Rec *lbl_14_bss_8350;
@@ -1552,7 +1541,7 @@ void fn_14_2590(void) {
 /* The allocated record table, typed.
  * REVIEW NOTE: inferred accessor. The pointer is void * like the two beside it; fn_14_2AFC and fn_14_6758 read it
  * through this and fn_14_4008 casts it in place, which is the only combination found that matches all three. */
-static inline struct PilotPoint *pilotpoint_records(void) {
+static inline MachineParts *pilotpoint_records(void) {
     return lbl_14_bss_8340;
 }
 /* fzgx:begin fn_14_2AFC */
@@ -1564,19 +1553,19 @@ void fn_14_2AFC(void) {
     s16 loc_8;
     u8 * t9;
     fn_14_316C(loc_C, &loc_A, &loc_8);
-    loc_C[0] = pilotpoint_records()[loc_C[0]].part[0].id;
-    loc_A = pilotpoint_records()[loc_A].part[1].id;
-    loc_8 = pilotpoint_records()[loc_8].part[2].id;
+    loc_C[0] = pilotpoint_records()[loc_C[0]][0].index;
+    loc_A = pilotpoint_records()[loc_A][1].index;
+    loc_8 = pilotpoint_records()[loc_8][2].index;
     fn_14_342C();
     fn_14_3230(loc_C, &loc_A, &loc_8);
     if (loc_C[0] != 15) {
-        loc_C[0] = pilotpoint_records()[loc_C[0]].part[0].id;
+        loc_C[0] = pilotpoint_records()[loc_C[0]][0].index;
     }
     if (loc_A != 15) {
-        loc_A = pilotpoint_records()[loc_A].part[1].id;
+        loc_A = pilotpoint_records()[loc_A][1].index;
     }
     if (loc_8 != 15) {
-        loc_8 = pilotpoint_records()[loc_8].part[2].id;
+        loc_8 = pilotpoint_records()[loc_8][2].index;
     }
     fn_14_34A8();
     loc_10[0] = 75;
@@ -1620,8 +1609,8 @@ void fn_14_2C80(void) {
     Rob *elem;
 
     mask = lbl_14_data_2F30;
-    lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x888);
-    lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * 0xA20, "pilotpoint.c", 0x889);
+    lbl_14_bss_8340 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * sizeof(MachineParts), "pilotpoint.c", 0x888);
+    lbl_14_bss_8344 = fn_1_4630(__OSCurrHeap, lbl_14_bss_164 * sizeof(MachineParts), "pilotpoint.c", 0x889);
     lbl_14_bss_8348 = fn_1_4630(__OSCurrHeap, lbl_14_bss_160 * (3 * sizeof(RenderView)), "pilotpoint.c", 0x88A);
     lbl_14_bss_834C = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(RenderView), "pilotpoint.c", 0x88B);
     lbl_14_bss_8350 = fn_1_4630(__OSCurrHeap, lbl_14_bss_162 * sizeof(fn_14_2C80_Rec), "pilotpoint.c", 0x88D);
@@ -1652,8 +1641,8 @@ void fn_14_2C80(void) {
             np++;
         }
     }
-    fn_1_14D8DC(slots, (CarPart *)lbl_14_bss_8340, lbl_14_bss_164);
-    fn_1_14D8DC(slots, (CarPart *)lbl_14_bss_8344, lbl_14_bss_164);
+    fn_1_14D8DC(slots, *(MachineParts *)lbl_14_bss_8340, lbl_14_bss_164);
+    fn_1_14D8DC(slots, *lbl_14_bss_8344, lbl_14_bss_164);
 
     {
         char name[8] = "CAR_SEL";
@@ -2053,13 +2042,13 @@ s32 fn_14_3AE8(s16 *arg0) {
 
         switch (kind) {
         case 0:
-            fn_1_14DE80(&lbl_14_bss_8344[slot], &zc, &z8, lbl_14_data_2F36, 1.0f);
+            fn_1_14DE80(lbl_14_bss_8344[slot], &zc, &z8, lbl_14_data_2F36, 1.0f);
             break;
         case 1:
-            fn_1_14E054(&lbl_14_bss_8344[slot], &rot, lbl_14_data_2F36, 1.0f);
+            fn_1_14E054(lbl_14_bss_8344[slot], &rot, lbl_14_data_2F36, 1.0f);
             break;
         case 2:
-            fn_1_14E198(&lbl_14_bss_8344[slot], &rot, lbl_14_data_2F36, 1.0f);
+            fn_1_14E198(lbl_14_bss_8344[slot], &rot, lbl_14_data_2F36, 1.0f);
             break;
         }
     }
@@ -2162,28 +2151,28 @@ s32 fn_14_4008(void) {
     sel1 = 0;
     fn_14_316C(&a, &b, &c);
 
-    if (((struct PilotPoint *)lbl_14_bss_8340)[a].part[0].id == fn_1_14F270(fn_1_128B00(0), 0, 0x80000000)) {
+    if (((MachineParts *)lbl_14_bss_8340)[a][0].index == fn_1_14F270(fn_1_128B00(0), 0, 0x80000000)) {
         fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14DE80(&((struct PilotPoint *)lbl_14_bss_8340)[a], &sel0, &sel1, lbl_14_data_2F36, 1.0f);
+    fn_1_14DE80(((MachineParts *)lbl_14_bss_8340)[a], &sel0, &sel1, lbl_14_data_2F36, 1.0f);
     lbl_8006DAEC();
 
-    if (((struct PilotPoint *)lbl_14_bss_8340)[b].part[1].id == fn_1_14F270(fn_1_128B00(1), 1, 0x80000000)) {
+    if (((MachineParts *)lbl_14_bss_8340)[b][1].index == fn_1_14F270(fn_1_128B00(1), 1, 0x80000000)) {
         fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14E054(&((struct PilotPoint *)lbl_14_bss_8340)[b], sel0, lbl_14_data_2F36, 1.0f);
+    fn_1_14E054(((MachineParts *)lbl_14_bss_8340)[b], sel0, lbl_14_data_2F36, 1.0f);
     lbl_8006DBE4();
 
-    if (((struct PilotPoint *)lbl_14_bss_8340)[c].part[2].id == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
+    if (((MachineParts *)lbl_14_bss_8340)[c][2].index == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
         fn_1_151BDC(fn_1_36AD0() + fn_14_DC2C());
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14E198(&((struct PilotPoint *)lbl_14_bss_8340)[c], sel1, lbl_14_data_2F36, 1.0f);
+    fn_1_14E198(((MachineParts *)lbl_14_bss_8340)[c], sel1, lbl_14_data_2F36, 1.0f);
     lbl_8006DC20();
     return 0;
 }
@@ -2832,9 +2821,9 @@ static inline void draw_selected_graph(s16 x, s16 y, MachineParameterRecord *rec
     s16 a, b, c;
 
     fn_14_316C(&a, &b, &c);
-    a = pilotpoint_records()[a].part[0].id;
-    b = pilotpoint_records()[b].part[1].id;
-    c = pilotpoint_records()[c].part[2].id;
+    a = pilotpoint_records()[a][0].index;
+    b = pilotpoint_records()[b][1].index;
+    c = pilotpoint_records()[c][2].index;
     fn_1_13EF64(x + 0x4B, y + 0x4B, 10, fn_1_14F6F8(a, b, c, rec), 0x8401, color, 0, 0.3f);
 }
 
@@ -2851,14 +2840,14 @@ void fn_14_6758(s16 x, s16 y) {
     s16 a1, b1, c1;
 
     fn_14_316C(&a0, &b0, &c0);
-    a0 = pilotpoint_records()[a0].part[0].id;
-    b0 = pilotpoint_records()[b0].part[1].id;
-    c0 = pilotpoint_records()[c0].part[2].id;
+    a0 = pilotpoint_records()[a0][0].index;
+    b0 = pilotpoint_records()[b0][1].index;
+    c0 = pilotpoint_records()[c0][2].index;
 
     fn_14_6758_GetActive(&a1, &b1, &c1);
-    a1 = pilotpoint_records()[a1].part[0].id;
-    b1 = pilotpoint_records()[b1].part[1].id;
-    c1 = pilotpoint_records()[c1].part[2].id;
+    a1 = pilotpoint_records()[a1][0].index;
+    b1 = pilotpoint_records()[b1][1].index;
+    c1 = pilotpoint_records()[c1][2].index;
 
     fn_1_49410();
     fn_1_495FC();
@@ -3028,9 +3017,9 @@ void fn_14_6758(s16 x, s16 y) {
 
     draw_selected_graph(x, y, &disp);
     fn_14_6758_GetActive(&a1, &b1, &c1);
-    a1 = pilotpoint_records()[a1].part[0].id;
-    b1 = pilotpoint_records()[b1].part[1].id;
-    c1 = pilotpoint_records()[c1].part[2].id;
+    a1 = pilotpoint_records()[a1][0].index;
+    b1 = pilotpoint_records()[b1][1].index;
+    c1 = pilotpoint_records()[c1][2].index;
     fn_1_13EF64(x + 0x4B, y + 0x4B, 11, fn_1_14F6F8(a1, b1, c1, &disp), 0x8401, active_color, 0, 0.3f);
 }
 /* fzgx:end fn_14_6758 */
@@ -3295,8 +3284,8 @@ void fn_14_80B4(void) {
             lbl_14_data_2F4C[i] = -1;
         }
     }
-    fn_1_14DC68(lbl_14_bss_8340, lbl_14_bss_164);
-    fn_1_14DC68(lbl_14_bss_8344, lbl_14_bss_164);
+    fn_1_14DC68(*(MachineParts *)lbl_14_bss_8340, lbl_14_bss_164);
+    fn_1_14DC68(*lbl_14_bss_8344, lbl_14_bss_164);
     elems_free();
     fn_1_12C000(lbl_14_bss_8348, lbl_14_bss_160 * 3);
     fn_1_12C000(lbl_14_bss_834C, lbl_14_bss_162);

@@ -213,8 +213,8 @@ s16 lbl_10_bss_4938C;
 s8 lbl_10_bss_4938E;
 u8 lbl_10_bss_4938F;
 u8 lbl_10_bss_49390[0x10];
-u8 lbl_10_bss_493A0[0x5B20];
-u8 lbl_10_bss_4EEC0[0x2880];
+MachineParts lbl_10_bss_493A0[9];
+MachineParts lbl_10_bss_4EEC0[4];
 /* ---- private types of the TU1 blocks */
 
 /* fn_10_D2C */
@@ -375,7 +375,7 @@ typedef struct fn_10_3DE0_SelObject {
     u8 pad000[0x390];
     u32 flags390;               /* 0x390 */
     u8 pad394[0xc];
-    void *data3a0;              /* 0x3a0 */
+    CarPart *data3a0;             /* 0x3a0 */
     u32 result3a4;              /* 0x3a4 */
     u8 pad3a8[0x12];
     s16 slot3ba;                /* 0x3ba */
@@ -426,7 +426,7 @@ typedef struct {
     Rob *unk_4;
     Rob (*unk_8)[2];
     void *unk_C;
-    u8 *unk_10;
+    MachineParts *unk_10;
     s16 unk_14;
     s16 unk_16;
     u32 unk_18;
@@ -449,7 +449,7 @@ typedef struct {
     Rob *unk_4;
     Rob (*unk_8)[2];
     u32 unk_C;
-    u8 *unk_10;
+    MachineParts *unk_10;
     s16 unk_14;
     s16 unk_16;
     u32 unk_18;
@@ -621,9 +621,9 @@ void fn_10_8F0C(void);
 void fn_10_9154(void);
 int fn_10_91E8(void);
 void fn_10_924C(SelCarEntry *arg0);
-void fn_10_948C(void *context, void *arg);
+void fn_10_948C(MachineParts *context, MachineParts *arg);
 void fn_10_95A0(fn_10_95A0_SelBlock *data);
-void fn_10_96F8(void *first, void *second);
+void fn_10_96F8(MachineParts *first, MachineParts *second);
 void fn_10_9788(RaceSelect *menu);
 s16 fn_10_A0E8(RaceSelect *state);
 void fn_10_A25C(SelObjA25C *obj);
@@ -792,7 +792,7 @@ extern void fn_1_12E0B8(s16, s16, void *, void *, s32, const char * *, u32);
 extern void fn_800713E0(uintptr_t, uintptr_t);
 extern void fn_1_8019C(uintptr_t);
 extern void fn_1_12B3F8(void *, void *, void *, void *, void *, void *);
-extern void fn_1_12C6BC(uintptr_t);
+extern void fn_1_12C6BC(MachineParts *parts);
 extern void fn_10_1B658(void);
 #include "game/scene_models.h"
 extern void fn_1_12AB38(void *);
@@ -827,11 +827,9 @@ extern void fn_1_12A2B8(u32);
 extern void fn_1_80270(void *, void *);
 extern void fn_1_80058(s8, u8 *);
 extern void fn_1_80C18(u8 *, u8 *, s8);
-extern void fn_1_14DB48(MachineRecord *, void *, u32);
 extern void fn_1_12A2D0(intptr_t);
 extern void fn_1_12C5E4(void *);
 extern void fn_1_12A734(s32);
-extern void fn_1_14DBCC(void *);
 extern void sound_stream_fade(u32 arg0, s32 arg1);
 extern int bg_lig_const_zero_a(void);
 extern void bg_lig_noop_b(void);
@@ -2513,7 +2511,7 @@ void fn_10_3DE0(u8 index, MachineRecord *entries, s16 slot) {
 
     if (entry->flags & 0x40000000) {
         object->flags390 |= 0x04000000;
-        object->data3a0 = &lbl_10_bss_493A0[i * 0xa20];
+        object->data3a0 = lbl_10_bss_493A0[i];
     } else {
         entry->entrant.car = value;
         *(CopyData *)object =
@@ -3878,7 +3876,7 @@ void fn_10_7130(void) {
                 (*(u8 (*)[0x20])&lbl_10_bss_51768),
                 &lbl_10_bss_51740);
     {
-        fn_1_12C6BC(((u32 *)(*(u8 (*)[0x14])&lbl_10_bss_51B14))[4]);
+        fn_1_12C6BC(lbl_10_bss_51B14.unk_10);
     }
     if ((lbl_1_bss_8B3A0.flags & 0x40000000) != 0) {
         fn_1_13F8C4();
@@ -4838,7 +4836,7 @@ void fn_10_924C(SelCarEntry *arg0) {
 /* fzgx:end fn_10_924C */
 
 /* fzgx:begin fn_10_948C */
-void fn_10_948C(void *context, void *arg) {
+void fn_10_948C(MachineParts *context, MachineParts *arg) {
     MachineRecord *entry;
     s16 i;
     u32 one;
@@ -4853,7 +4851,7 @@ void fn_10_948C(void *context, void *arg) {
         entry = &lbl_10_bss_3C0[i];
         if ((entry->flags & ((u32)1 << 31)) &&
             (entry->flags & ((u32)1 << 30))) {
-            fn_1_14DB48(entry, (u8 *)context + i * 0xa20, one << lbl_10_data_456);
+            fn_1_14DB48(entry, context[i], one << lbl_10_data_456);
         }
         i++;
     }
@@ -4865,7 +4863,7 @@ void fn_10_948C(void *context, void *arg) {
             entry = &fn_1_36AD0()[i];
             if ((entry->flags & ((u32)1 << 31)) &&
                 (entry->flags & ((u32)1 << 30))) {
-                fn_1_14DB48(entry, (u8 *)arg + i * 0xa20, one << lbl_10_data_456);
+                fn_1_14DB48(entry, arg[i], one << lbl_10_data_456);
             }
             i++;
         }
@@ -4926,22 +4924,22 @@ void fn_10_95A0(fn_10_95A0_SelBlock *data) {
 /* fzgx:end fn_10_95A0 */
 
 /* fzgx:begin fn_10_96F8 */
-void fn_10_96F8(void *first, void *second) {
+void fn_10_96F8(MachineParts *first, MachineParts *second) {
     s16 i;
-    u8 *ptr;
+    MachineParts *ptr;
 
     ptr = first;
     for (i = 0; i < 9U; i++) {
-        fn_1_14DBCC(ptr);
-        ptr += 0xa20;
+        fn_1_14DBCC(*ptr);
+        ptr++;
     }
 
     if (second != 0) {
         ptr = second;
         i = 0;
         for (; i < 4; i++) {
-            fn_1_14DBCC(ptr);
-            ptr += 0xa20;
+            fn_1_14DBCC(*ptr);
+            ptr++;
         }
     }
 }

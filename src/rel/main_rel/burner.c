@@ -464,9 +464,8 @@ void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
 void fn_1_988D8(void) {
 }
 
+extern Car *fn_1_868C0(s8 index);
 extern void fn_1_8645C(int index, void *arg);
-extern void *fn_1_868C0(s8 arg0);
-extern void *fn_1_14DDF4(uintptr_t arg0);
 extern u32 fn_1_584AC(void);
 #include "game/mode.h"
 #include "mathutil_data.h"
@@ -493,8 +492,8 @@ void fn_1_988DC(BurnerObj *obj) {
     s32 c100;
     s32 c20;
     s32 i;
-    void *obj1;
-    void *obj2;
+    Car *obj1;
+    Car *obj2;
     s16 id;
     f32 old;
     f32 v;
@@ -588,8 +587,8 @@ void fn_1_988DC(BurnerObj *obj) {
     if (p->unk_6 > 0x28) {
         obj1 = fn_1_868C0((s8)p->index);
         if (obj1 != NULL) {
-            if (*(u32 *)((u8 *)obj1 + 928) != 0) {
-                lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj1 + 928)));
+            if (obj1->unk_3A0 != NULL) {
+                lbl_8006E0A4(fn_1_14DDF4(obj1->unk_3A0));
             }
         }
     }
@@ -650,9 +649,9 @@ void fn_1_988DC(BurnerObj *obj) {
     obj->worldDir = mtx;
     if (p->unk_6 > 0x28) {
         obj2 = fn_1_868C0((s8)p->index);
-        if ((obj2 != NULL) && (*(u32 *)((u8 *)obj2 + 928) != 0)) {
+        if ((obj2 != NULL) && (obj2->unk_3A0 != NULL)) {
             lbl_8006DBAC((u8 *)p->mtx);
-            lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj2 + 928)));
+            lbl_8006E0A4(fn_1_14DDF4(obj2->unk_3A0));
             lbl_8006DB74(obj->mtx);
         }
     } else {
@@ -682,8 +681,6 @@ extern void *ord_tbl_get_entry_for_pos(fn_1_98E18_Vec *pos);
 
 
 
-extern void *fn_1_868C0(s8 index);
-extern void *fn_1_14DDF4(uintptr_t arg0);
 extern u32 fn_1_584AC(void);
 
 extern void * ord_tbl_alloc_node(u32 amount);
