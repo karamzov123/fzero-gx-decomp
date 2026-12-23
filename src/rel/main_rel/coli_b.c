@@ -53,12 +53,6 @@ typedef struct Fn_1_2A678_Dest {
 /* fn_1_17098 */
 typedef struct { f32 x, y, z, w; } Quat;
 
-/* fn_1_22F90 */
-typedef struct { unsigned char *field00; unsigned char *field04; unsigned char data[0xb8]; } Sig_fn_1_235C8_Fn_1_235C8;
-
-/* fn_1_22F90 */
-struct fn_1_22F90_Copy16 { u32 a[4]; };
-
 
 /* fn_1_236CC */
 /* fn_1_239C4 */
@@ -227,9 +221,9 @@ void fn_1_2277C(CarBody *obj, MachineParameterRecord *desc);
 void fn_1_229EC(MachineParameterRecord *ctrl, f32 *out_pos, f32 *out_mag);
 void fn_1_22B10(MachineParameterRecord *p, f32 speed);
 void fn_1_22E8C(CarBody *self, MachineParameterRecord *source);
-void fn_1_22F90(CarBody *arg0, int arg1);
+void fn_1_22F90(CarBody *self, int keep);
 void fn_1_23500(CarBody *self, f32 value);
-void fn_1_235C8(Sig_fn_1_235C8_Fn_1_235C8 *self);
+void fn_1_235C8(TrackQuery *self);
 void fn_1_23610(void *self);
 void fn_1_23640(CarProgress *self, int value);
 void fn_1_236CC(CarBody *b);
@@ -360,7 +354,7 @@ void fn_1_2277C(CarBody *obj, MachineParameterRecord *desc)
     obj->unk_5DA = 100;
     lbl_8006DAEC();
     lbl_8006D758();
-    fn_1_22F90((void *)obj, 1);
+    fn_1_22F90((CarBody *)obj, 1);
     lbl_8006DB30();
 }
 /* fzgx:end fn_1_2277C */
@@ -610,115 +604,199 @@ void fn_1_22E8C(CarBody *self, MachineParameterRecord *source) {
 
 /* fzgx:begin fn_1_22F90 */
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_get_translate_vec.h"
 /* Unknown retail object: .rodata 918, 0.57f (the float twin of the 0.57 that fn_1_22E8C reads), no retail reader */
 const f32 stcoli_unknown_918 = 0.57f;
 
-void fn_1_22F90(CarBody *arg0, int arg1) {
-    f32 v0;
-    f32 v1;
-    f32 v2;
-    f32 v5;
-    f32 v6;
-    f32 v7;
-    f32 v10;
-    f32 v11;
-    f32 v12;
-    f32 v13;
-    v0 = (0.0f); v1 = (1.0f);
-    arg0->vel.x=0.0f; arg0->vel.y=0.0f; arg0->vel.z=0.0f;
-    arg0->unk_CC=0.0f; arg0->unk_D0=0.0f; arg0->unk_D4=0.0f;
-    arg0->unk_B8=0.0f; arg0->unk_BC=0.0f; arg0->unk_C0=0.0f;
-    arg0->unk_A0.x=0.0f; arg0->unk_A0.y=0.0f; arg0->unk_A0.z=0.0f;
-    arg0->unk_1B0.x=0.0f; arg0->unk_1B0.y=0.0f; arg0->unk_1B0.z=0.0f;
-    arg0->unk_1A4.x=0.0f; arg0->unk_1A4.y=0.0f; arg0->unk_1A4.z=0.0f;
-    arg0->unk_198.x=0.0f; arg0->unk_198.y=0.0f; arg0->unk_198.z=0.0f;
-    arg0->unk_E0=0.0f; arg0->unk_E4=0.0f; arg0->unk_E8=0.0f;
-    arg0->unk_4E4.x=0.0f; arg0->unk_4E4.y=0.0f; arg0->unk_4E4.z=0.0f;
-    arg0->unk_4F0.x=0.0f; arg0->unk_4F0.y=0.0f; arg0->unk_4F0.z=0.0f;
-    lbl_8006E1F0(&arg0->unk_1BC,0.0f,1.0f,0.0f);
-    psvec_set((u8 *)arg0+124,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
-    psvec_set((u8 *)arg0+136,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
-    psvec_set((u8 *)arg0+1224,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
+void fn_1_22F90(CarBody *self, int keep) {
+    s32 i;
+    f32 zero;
+
+    self->vel.x = 0.0f;
+    self->vel.y = 0.0f;
+    self->vel.z = 0.0f;
+    self->unk_CC = 0.0f;
+    self->unk_D0 = 0.0f;
+    self->unk_D4 = 0.0f;
+    self->unk_B8 = 0.0f;
+    self->unk_BC = 0.0f;
+    self->unk_C0 = 0.0f;
+    self->unk_A0.x = 0.0f;
+    self->unk_A0.y = 0.0f;
+    self->unk_A0.z = 0.0f;
+    self->unk_1B0.x = 0.0f;
+    self->unk_1B0.y = 0.0f;
+    self->unk_1B0.z = 0.0f;
+    self->unk_1A4.x = 0.0f;
+    self->unk_1A4.y = 0.0f;
+    self->unk_1A4.z = 0.0f;
+    self->unk_198.x = 0.0f;
+    self->unk_198.y = 0.0f;
+    self->unk_198.z = 0.0f;
+    self->unk_E0 = 0.0f;
+    self->unk_E4 = 0.0f;
+    self->unk_E8 = 0.0f;
+    self->unk_4E4.x = 0.0f;
+    self->unk_4E4.y = 0.0f;
+    self->unk_4E4.z = 0.0f;
+    self->unk_4F0.x = 0.0f;
+    self->unk_4F0.y = 0.0f;
+    self->unk_4F0.z = 0.0f;
+    lbl_8006E1F0(&self->unk_1BC, 0.0f, 1.0f, 0.0f);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->pos);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->unk_88);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->unk_4C8);
+
     lbl_8006DAEC();
-    v2=(0.0f); lbl_8006E0B4(v2,(-0.100000001f),v2);
-    psvec_set((u8 *)arg0+468,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
+    lbl_8006E0B4(0.0f, -0.1f, 0.0f);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->unk_1D4);
     lbl_8006DB30();
-{
-    f32 v3;
-    psvec_set((u8 *)arg0+480,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->unk_1E0);
 
-    v3=(0.0f);
-    v5=(200.0f);
-    v6=(1.0f); v7=(2.0f);
-    arg0->unk_1FC=0.0f; arg0->unk_20C=0.0f; arg0->unk_478=0.0f;
-    arg0->unk_200=0.0f; arg0->unk_204=0.0f; arg0->unk_1F8=0.0f; arg0->unk_1F4=0.0f;
-    arg0->unk_1C8=0.0f; arg0->unk_1CC=0; arg0->unk_1D0=0.0f;
-    arg0->unk_C4=0.0f; arg0->unk_188=0; arg0->unk_C8=0.0f;
-arg0->unk_184 = (f32)arg0->unk_5DA;
-    arg0->unk_18B=0; arg0->unk_180=0.0f; arg0->unk_18A=0;
-    arg0->unk_1EC=0.0f; arg0->unk_1F0=0.0f; arg0->unk_481=0;
-    arg0->unk_17C=0.0f; arg0->unk_DC=0.0f; arg0->unk_590=0;
-    arg0->unk_18C=0.0f; arg0->unk_476=0; arg0->unk_483=0;
-    arg0->unk_190=0; arg0->unk_194=0; arg0->unk_196=0;
-    arg0->unk_208=v5; arg0->unk_4AC=0.0f; arg0->unk_47C=0;
-    arg0->unk_480=0; arg0->unk_197=0; arg0->unk_212=0;
-    arg0->unk_210=0; arg0->unk_214=0; arg0->unk_216=0;
-    arg0->unk_218=0; arg0->unk_21C=0; arg0->unk_61C=0;
-    arg0->unk_4B2=0; arg0->unk_4C0=0; arg0->unk_4C1=255;
-    arg0->unk_4C4=0; arg0->unk_4E0=0; arg0->unk_580=0.0f;
-    arg0->unk_4B3=0; arg0->unk_4C6=0; arg0->unk_4C5=0;
-    arg0->unk_5D9=0; arg0->unk_4C3=0; arg0->unk_4FC=0;
-    arg0->unk_50C=4; arg0->unk_51C=0.0f; arg0->unk_518=0.0f;
-    arg0->unk_4D4=0.0f; arg0->unk_4D8=0.0f; arg0->unk_5D4=0.0f;
-}
-    arg0->unk_50D=0; arg0->unk_4DC=v6; arg0->unk_591=0;
-    arg0->unk_592=0; arg0->unk_593=0; arg0->unk_50F=0;
-    arg0->unk_510=v7;
-    { struct fn_1_22F90_Copy16 init_c = {{0, 0, 0, 0x3F800000}}; *(struct fn_1_22F90_Copy16 *)((u8 *)arg0+1476) = init_c; }
-    arg0->unk_514=-1; arg0->unk_5D8=0;
-    lbl_8006DAEC(); v10=(0.0f);
-    mathutilData->mtxA[0][3]=v10; mathutilData->mtxA[1][3]=v10; mathutilData->mtxA[2][3]=v10;
-    lbl_8006DB74((void *)(((u8 *)arg0+236))); lbl_8006DB74((void *)(((u8 *)arg0+284))); fn_1_29968((CarBody *)arg0);
-    lbl_8006DC34(arg0->unk_520);
-    arg0->unk_520[0][3]=arg0->pos.x;
-    arg0->unk_520[1][3]=arg0->pos.y;
-    arg0->unk_520[2][3]=arg0->pos.z;
-    lbl_8006DD14((void *)arg0->unk_520,((u8 *)arg0+1428)); lbl_8006DB30(); lbl_8006DAEC();
-    if (arg0->unk_6>40) { v11=(0.0f); lbl_8006E0B4(v11,(0.5f),v11); }
-    lbl_8006DB74((void *)((u8 *)arg0 + 332)); lbl_8006DB74((void *)((u8 *)arg0 + 1360)); lbl_8006DB30();
-    v12=(0.0f); arg0->unk_224=0.0f; arg0->unk_228=0.0f;
-    arg0->unk_240=0; arg0->unk_241=0;
-    *(f32 *)&arg0->unk_4A0=0.0f; *(f32 *)&arg0->unk_4A4=0.0f; *(f32 *)&arg0->unk_4A8=0.0f;
-    if (arg1) { arg0->unk_0&= 0x24000300; *((u8 *)arg0+1218)=0; arg0->unk_D8=0.0f;
-      arg0->unk_482=0; arg0->unk_213=0; arg0->unk_217=0;
-    } else { arg0->unk_0&= 0x24010300; arg0->unk_58C &= 1; }
-    v13=(0.0f); arg0->unk_58C &= -945;
+    self->unk_1FC = 0.0f;
+    self->unk_20C = 0.0f;
+    self->unk_478 = 0.0f;
+    self->unk_200 = 0.0f;
+    self->unk_204 = 0.0f;
+    self->unk_1F8 = 0.0f;
+    self->unk_1F4 = 0.0f;
+    self->unk_1C8 = 0.0f;
+    self->unk_1CC = 0;
+    self->unk_1D0 = 0.0f;
+    self->unk_C4 = 0.0f;
+    self->unk_188 = 0;
+    self->unk_C8 = 0.0f;
+    self->unk_184 = (f32)self->unk_5DA;
+    self->unk_18B = 0;
+    self->unk_180 = 0.0f;
+    self->unk_18A = 0;
+    self->unk_1EC = 0.0f;
+    self->unk_1F0 = 0.0f;
+    self->unk_481 = 0;
+    self->unk_17C = 0.0f;
+    self->unk_DC = 0.0f;
+    self->unk_590 = 0;
+    self->unk_18C = 0.0f;
+    self->unk_476 = 0;
+    self->unk_483 = 0;
+    self->unk_190 = 0;
+    self->unk_194 = 0;
+    self->unk_196 = 0;
+    self->unk_208 = 200.0f;
+    self->unk_4AC = 0.0f;
+    self->unk_47C = 0;
+    self->unk_480 = 0;
+    self->unk_197 = 0;
+    self->unk_212 = 0;
+    self->unk_210 = 0;
+    self->unk_214 = 0;
+    self->unk_216 = 0;
+    self->unk_218 = 0;
+    self->unk_21C = 0;
+    self->unk_61C = 0;
+    self->unk_4B2 = 0;
+    self->unk_4C0 = 0;
+    self->unk_4C1 = 255;
+    self->unk_4C4 = 0;
+    self->unk_4E0 = 0;
+    self->unk_580 = 0.0f;
+    self->unk_4B3 = 0;
+    self->unk_4C6 = 0;
+    self->unk_4C5 = 0;
+    self->unk_5D9 = 0;
+    self->unk_4C3 = 0;
+    self->unk_4FC = 0;
+    self->unk_50C = 4;
+    self->unk_51C = 0.0f;
+    self->unk_518 = 0.0f;
+    self->unk_4D4 = 0.0f;
+    self->unk_4D8 = 0.0f;
+    self->unk_5D4 = 0.0f;
+    self->unk_50D = 0;
+    self->unk_4DC = 1.0f;
+    self->unk_591 = 0;
+    self->unk_592 = 0;
+    self->unk_593 = 0;
+    self->unk_50F = 0;
+    self->unk_510 = 2.0f;
     {
-      u8 *a = (u8 *)arg0;
-      u8 *b = (u8 *)arg0;
-      u8 *p2;
-      s32 i2;
-      s32 i1;
-      u8 *c;
-      for (i1 = 0; i1 < 4; i1++, a += 0x5c, b += 0x30, v13 = v13) {
-        c = b + 0x3b4;
-        *(u32 *)(a+0x244)=0; *(f32 *)(a+0x288)=v13; *(f32 *)(a+0x29c)=v13;
-        lbl_8006E1B0(a+0x24c,a+0x258); lbl_8006E1B0(a+0x24c,a+0x264);
+        Quat identity = {0.0f, 0.0f, 0.0f, 1.0f};
 
-        *(f32 *)(a+0x290)=v13;
-        *(f32 *)(a+0x294)=v13; *(f32 *)(a+0x298)=v13;
-        lbl_8006E1F0(a+0x27c,v13,1.0f,v13);
-        lbl_8006E1F0(a+0x270,0.0f,1.0f,0.0f);
-        lbl_8006E1D8((void *)(c + 0xc), 0.0f, 0.100000001f, 0.0f);
-        lbl_8006E1B0(c,c+0x18);
-        *(f32 *)(c+0x24)=v13; *(f32 *)(c+0x28)=v13; *(f32 *)(c+0x2c)=v13;
-      }
-      for (i2 = 0, p2 = (u8 *)arg0; i2 < 4; i2++, p2 += 4) {
-        fn_1_235C8((void *)(*(Sig_fn_1_235C8_Fn_1_235C8 **)(p2 + 0x488)));
-      }
+        *(Quat *)self->unk_5C4 = identity;
     }
-    fn_1_23610(arg0->unk_498);
-    fn_1_23640((CarProgress *)arg0->unk_49C, arg1);
+    self->unk_514 = -1;
+    self->unk_5D8 = 0;
+
+    lbl_8006DAEC();
+    mathutilData->mtxA[0][3] = 0.0f;
+    mathutilData->mtxA[1][3] = 0.0f;
+    mathutilData->mtxA[2][3] = 0.0f;
+    lbl_8006DB74(self->unk_EC);
+    lbl_8006DB74(self->unk_11C);
+    fn_1_29968(self);
+    lbl_8006DC34(self->unk_520);
+    self->unk_520[0][3] = self->pos.x;
+    self->unk_520[1][3] = self->pos.y;
+    self->unk_520[2][3] = self->pos.z;
+    lbl_8006DD14(self->unk_520, self->unk_594);
+    lbl_8006DB30();
+
+    lbl_8006DAEC();
+    if (self->unk_6 > 40) {
+        lbl_8006E0B4(0.0f, 0.5f, 0.0f);
+    }
+    lbl_8006DB74(self->mtx);
+    lbl_8006DB74(self->unk_550);
+    lbl_8006DB30();
+
+    self->unk_224 = 0.0f;
+    self->unk_228 = 0.0f;
+    self->unk_240 = 0;
+    self->unk_241 = 0;
+    self->unk_4A0.x = 0.0f;
+    self->unk_4A0.y = 0.0f;
+    self->unk_4A0.z = 0.0f;
+    if (keep) {
+        self->unk_0 &= 0x24000300;
+        self->unk_4C2 = 0;
+        self->unk_D8 = 0.0f;
+        self->unk_482 = 0;
+        self->unk_213 = 0;
+        self->unk_217 = 0;
+    } else {
+        self->unk_0 &= 0x24010300;
+        self->unk_58C &= 1;
+    }
+    self->unk_58C &= ~0x3B0;
+
+    /* WARNING: compiler-diff device, not original code: `zero = zero` keeps the variable from being replaced by a
+     * hoisted constant, which would take f31 instead of retail's f22. */
+    zero = 0.0f;
+    for (i = 0; i < 4; i++, zero = zero) {
+        CarCorner *corner = &self->unk_244[i];
+        CarSub3B4 *sub = &self->unk_3B4[i];
+
+        corner->unk_0 = 0;
+        corner->unk_44 = zero;
+        corner->unk_58 = zero;
+        lbl_8006E1B0(&corner->unk_8, &corner->unk_14);
+        lbl_8006E1B0(&corner->unk_8, &corner->unk_20);
+        corner->unk_4C.x = zero;
+        corner->unk_4C.y = zero;
+        corner->unk_4C.z = zero;
+        lbl_8006E1F0(&corner->unk_38, zero, 1.0f, zero);
+        lbl_8006E1F0(&corner->unk_2C, 0.0f, 1.0f, 0.0f);
+        lbl_8006E1D8(&sub->unk_C, 0.0f, 0.1f, 0.0f);
+        lbl_8006E1B0(&sub->unk_0, &sub->unk_18);
+        sub->unk_24.x = zero;
+        sub->unk_24.y = zero;
+        sub->unk_24.z = zero;
+    }
+    for (i = 0; i < 4; i++) {
+        fn_1_235C8(self->unk_488[i]);
+    }
+    fn_1_23610(self->unk_498);
+    fn_1_23640(self->unk_49C, keep);
 }
 /* fzgx:end fn_1_22F90 */
 
@@ -744,11 +822,11 @@ void fn_1_23500(CarBody *self, f32 value) {
 /* fzgx:end fn_1_23500 */
 
 /* fzgx:begin fn_1_235C8 */
-void fn_1_235C8(Sig_fn_1_235C8_Fn_1_235C8 *self) {
+void fn_1_235C8(TrackQuery *self) {
     if (self != 0) {
-        memset(self, 0, 0xc0);
-        self->field00 = &self->data[0];
-        self->field04 = &self->data[0x5c];
+        memset(self, 0, sizeof(*self));
+        self->cur = &self->results[0];
+        self->prev = &self->results[1];
     }
 }
 /* fzgx:end fn_1_235C8 */

@@ -55,7 +55,6 @@ struct fn_1_6AF70_lbl_1_bss_6F3A4 {
     f32 unk_0[30];
 };
 
-struct Sig_fn_1_867CC_fn_1_867CC_Arg1 { u32 unk_0; u32 unk_4; u32 unk_8; };
 
 #include "game/game_main.h"
 extern f32 fn_1_8652C(int index);
@@ -108,7 +107,7 @@ extern void fn_1_7099C(EffectObject *arg0, Vec3 *arg1, u32 arg2, f32 arg3, f32 a
 extern void *fn_1_E54A8(s16 type, s16 index);
 extern s16 fn_1_E5430(s16 index);
 extern void fn_1_A2FC8(s32, f32);
-extern void fn_1_867CC(s16 arg0, void *arg1);
+extern void fn_1_867CC(u32 index, Vec3 *out);
 extern u8 fn_1_86634(int index);
 extern s16 fn_1_59078(void *arg0);
 extern void mathutil_mtxA_rotate_y(s16);
@@ -1716,9 +1715,9 @@ static void effect_car_stripped_1(f32 *f, f64 *d) {
 void fn_1_6D488(EffectObject *arg0) {
     u16 count;
     EffectObject loc_20;
-    struct Sig_fn_1_867CC_fn_1_867CC_Arg1 loc_14;
+    Vec3 loc_14;
 
-    fn_1_867CC(arg0->id, (struct Sig_fn_1_867CC_fn_1_867CC_Arg1 *)(&loc_14));
+    fn_1_867CC(arg0->id, &loc_14);
     memset( &loc_20, 0, 232);
     loc_20.id = arg0->id;
     loc_20.type = 17;
@@ -1733,7 +1732,7 @@ void fn_1_6D488(EffectObject *arg0) {
         loc_20.rot_vel.y = (s32)(768.0f + (f32)(768.0f * ((f32)(u16)fn_1_584AC() / 32767.0f)));
         if (!fn_1_66B8(&loc_14, 4.0f)) break;
         lbl_8006DC6C(arg0->mtx);
-        mathutil_mtxA_set_translate((Vec3 *)&loc_14);
+        mathutil_mtxA_set_translate(&loc_14);
         mathutil_mtxA_rotate_y(loc_20.rot.y);
         mathutil_mtxA_rotate_x(loc_20.rot.x);
         {
@@ -1759,7 +1758,7 @@ void fn_1_6D6A8(EffectObject *car) {
     work.view_mask = 0xffff;
     work.model = lbl_1_bss_38458->entries[EFFECT_MODEL_17].model;
     work.flags |= 0x40000;
-    fn_1_867CC(car->id, &work.pos.x);
+    fn_1_867CC(car->id, &work.pos);
     work.scale = 4.0f;
     work.unk_B0 = 0;
 
@@ -2432,12 +2431,12 @@ void fn_1_6ED40(EffectObject *arg0, void *arg1) {
 }
 void fn_1_6F288(EffectObject *arg0) {
     s32 result;
-    u8 temp[0xc];
+    Vec3 temp;
     EffectObject data;
     f32 scale;
 
     result = fn_1_864E8(arg0->id);
-    fn_1_867CC(arg0->id, temp);
+    fn_1_867CC(arg0->id, &temp);
     memset(&data, 0, 0xe8);
     data.id = arg0->id;
     data.type = 0x1c;
@@ -3169,11 +3168,11 @@ void fn_1_71D0C(EffectObject *car) {
 s16 fn_1_72318(arg0)
 EffectObject *arg0;
 {
-    f32 vec[3];
+    Vec3 vec;
     EffectObject data;
     f32 v0, v1, v2;
 
-    fn_1_867CC(arg0->id, vec);
+    fn_1_867CC(arg0->id, &vec);
     memset(&data, 0, sizeof(data));
 
     data.id = arg0->id;
@@ -3182,7 +3181,7 @@ EffectObject *arg0;
     data.view_mask = 0xffff;
     lbl_8006DC6C(&arg0->mtx);
 
-    mathutil_mtxA_set_translate((Vec3 *)vec);
+    mathutil_mtxA_set_translate(&vec);
 
     {
         Vec3 offset = {0.0f, 5.0f, 0.0f};

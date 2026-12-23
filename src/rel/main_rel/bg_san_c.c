@@ -8,6 +8,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
@@ -18,11 +19,9 @@ extern void fn_1_DAF94();
 extern void *fn_1_9D260();
 extern s16 fn_1_7B054();
 extern s16 fn_1_3F0C8(void);
-extern void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2);
 extern void *ord_tbl_alloc_node(s32);
 extern void ord_tbl_insert_node(void *, void *);
 extern void fn_1_DB53C(void *, f32);
-extern void fn_1_105AB8(u8 *base, s32 value);
 
 // fn_1_DAD68: empty in retail (single blr).
 void fn_1_DAD68(void) {
@@ -43,44 +42,39 @@ void fn_1_DAD6C(void) {
 extern void fn_1_627C();
 
 void fn_1_DADA8(void) {
-    u8 *object = (u8 *)lbl_1_data_2A7E0.unk_3C;
+    BgSanRainWork *work = (BgSanRainWork *)lbl_1_data_2A7E0.unk_3C;
     s32 index;
     s32 count = fn_1_58C4();
 
     for (index = 0; index < count; index++) {
         fn_1_5948(index);
-        fn_1_105AB8(object + 0x142A0, index);
+        fn_1_105AB8(&work->rain, index);
         fn_1_627C(index);
     }
 }
 
 
-extern void fn_1_106084(u8 *target, s32 index, f32 x, f32 y, f32 z);
 extern void fn_1_627C();
 extern void fn_1_DB138();
 
 void fn_1_DAE24(void) {
     s32 count;
-    f32 *value;
     s32 index;
-    u8 *object;
+    BgSanRainWork *work;
 
-    object = (u8 *)lbl_1_data_2A7E0.unk_3C;
+    work = (BgSanRainWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
     count = fn_1_58C4();
-    value = (f32 *)object;
     for (index = 0; index < count; index++) {
         fn_1_5948(index);
         if (fn_1_7B054() == 42) {
             if (fn_1_3F0C8() != 39) {
-                fn_1_106084(object + 0x142a0, index,
-                    0.0f, *value, 30.0f);
+                fn_1_106084(&work->rain, index, 0.0f, work->view_distance[index], 30.0f);
             }
         }
         fn_1_627C(index);
-        value++;
     }
-    fn_1_DB138(object);
+    fn_1_DB138(work);
 }
 
 // fn_1_DAEF8: empty in retail (single blr).
@@ -92,17 +86,17 @@ extern void fn_1_DB198();
 // Initializes the current background object and updates it for the active state.
 void fn_1_DAEFC(void) {
     s32 slot;
-    Obj_1_data_2A7E0_At3C *background;
+    BgSanRainWork *work;
 
     slot = fn_1_5910();
-    background = lbl_1_data_2A7E0.unk_3C;
-    fn_1_DB198(background, fn_1_9D260(&lbl_1_data_2A7E0));
+    work = (BgSanRainWork *)lbl_1_data_2A7E0.unk_3C;
+    fn_1_DB198(work, fn_1_9D260(&lbl_1_data_2A7E0));
     fn_1_9AD88();
     if (fn_1_7B054() == 42) {
         if (fn_1_3F0C8() != 39) {
             fn_1_1067A8(
-                (u8 *)background + 0x142a0,
-                ((f32 *)background)[slot],
+                &work->rain,
+                work->view_distance[slot],
                 30.0f
             );
         }

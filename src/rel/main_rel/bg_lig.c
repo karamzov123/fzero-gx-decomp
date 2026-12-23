@@ -14,16 +14,14 @@
 
 
 
-#define SB0 (*(s16 *)(p - 0x1888))
-#define SB1 (*(s16 *)(p - 0x1886))
 
 s32 bg_lig_select_light(u32 arg0, CourseObject *arg1) {
     BgLigWork *work;
-    u8 *p;
+    RainRippleWork *ripples;
     CourseObject *scan;
 
     work = (BgLigWork *)lbl_1_data_2A7E0.unk_3C;
-    p = (u8 *)work + 0x10000;
+    ripples = &work->ripples;
 
     switch (arg0) {
     case 0:
@@ -70,8 +68,8 @@ s32 bg_lig_select_light(u32 arg0, CourseObject *arg1) {
     case 6:
         if ((s32)fn_1_58C4() <= 2) {
             arg1->flags |= 0x02000000;
-            SB0 = 0x1b;
-            SB1 = 0x28;
+            ripples->scale_s = 0x1b;
+            ripples->scale_t = 0x28;
         } else {
             arg1->flags &= ~0x02000000;
         }
@@ -81,18 +79,18 @@ s32 bg_lig_select_light(u32 arg0, CourseObject *arg1) {
     case 9:
         if ((s32)fn_1_58C4() <= 2) {
             arg1->flags |= 0x02000000;
-            SB0 = 0x18;
-            SB1 = 0x18;
+            ripples->scale_s = 0x18;
+            ripples->scale_t = 0x18;
         } else {
             arg1->flags &= ~0x02000000;
         }
         break;
     case 10:
         scan = lbl_1_bss_3BE0->objects;
-        *(s32 *)(p - 0x29c) = 0;
+        work->object_index = 0;
         while (scan != arg1) {
             scan++;
-            *(s32 *)(p - 0x29c) = *(s32 *)(p - 0x29c) + 1;
+            work->object_index++;
         }
         arg1->flags |= 0x80000000;
         break;

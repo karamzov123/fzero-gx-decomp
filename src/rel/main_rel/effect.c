@@ -694,7 +694,6 @@ struct fn_1_63858_Event {
 /* fn_1_63858 */
 
 /* fn_1_638E8 */
-struct Sig_fn_1_867CC_fn_1_867CC_Arg1 { u32 unk_0, unk_4, unk_8; };
 
 /* fn_1_638E8 */
 struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0_638E8 {
@@ -1006,7 +1005,7 @@ extern u32 fn_1_86514(int);
 extern f32 fn_1_8652C(int);
 extern void fn_1_8658C(int, void *);
 extern s8 fn_1_86634(int);
-extern u32 fn_1_867CC(u32, void *);
+extern void fn_1_867CC(u32, Vec3 *);
 extern void *fn_1_868C0(s8);
 extern s32 fn_1_8C66C(s16 index);
 extern void *fn_1_9CE1C(const char *, s32);
@@ -3701,6 +3700,13 @@ static inline EffectObject *find_effect(EffectObject *p, s32 count, s32 key) {
     return p;
 }
 
+/* Takes the given part of the colour away. */
+static inline void fade_color(Vec3 *color, f32 amount) {
+    color->x *= 1.0f - amount;
+    color->y *= 1.0f - amount;
+    color->z *= 1.0f - amount;
+}
+
 void fn_1_5E4D8(EffectObject *arg0) {
 EffectObject *obj;
 s32 active=0;
@@ -3753,14 +3759,12 @@ lbl_8006E1B0(&offset,&arg0->pos);
 if(!active) {arg0->unk_94.x+=arg0->unk_A0.x;arg0->unk_94.y+=arg0->unk_A0.y;arg0->unk_94.z+=arg0->unk_A0.z;}
 arg0->unk_B4=0.5f*(arg0->timer<0.0f ? 0.0f : arg0->timer>15.0f ? 15.0f : arg0->timer);
 if(arg0->timer<20 && !active) {
-x=*(f32 *)((u8 *)arg0+0x1c);
-f=1.0f-(1.0f+(-0.05f*arg0->timer));
-*(f32 *)((u8 *)arg0+0x1c)=x*f;arg0->color.y*=f;arg0->color.z*=f;
+fade_color(&arg0->color, 1.0f+(-0.05f*arg0->timer));
 }
 if(!active) {
 t=lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&pos, &arg0->end));
 if(t>50.0f) arg0->state=3;
-else if(t>10.0f) {x=*(f32 *)((u8 *)arg0+0x1c);f=1.0f-(0.025f*(t-10.0f));*(f32 *)((u8 *)arg0+0x1c)=x*f;arg0->color.y*=f;arg0->color.z*=f;}
+else if(t>10.0f) fade_color(&arg0->color, 0.025f*(t-10.0f));
 }
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -4060,7 +4064,7 @@ void fn_1_5F654(EffectObject *effect) {
 
 /* fzgx:begin fn_1_5F9B8 */
 void fn_1_5F9B8(EffectObject *effect) {
-    u8 camera[12];
+    Vec3 camera;
     Vec3 pos;
     EffectBillboard data;
     u8 mtx[0x30];
@@ -4081,7 +4085,7 @@ void fn_1_5F9B8(EffectObject *effect) {
     f32 half;
     f32 dist;
 
-    fn_1_867CC(effect->id, camera);
+    fn_1_867CC(effect->id, &camera);
     players = ((Fn59EE4Racer *)fn_1_868C0(effect->id))->mode;
     player = fn_1_86254(effect->id);
     if (players >= 3 && (s8)player->camera == -1) {
@@ -4090,7 +4094,7 @@ void fn_1_5F9B8(EffectObject *effect) {
 
     pos = effect->pos;
     model = EFFECT_MODEL(EFFECT_MODEL_36);
-    lbl_8006D9D8(camera);
+    lbl_8006D9D8(&camera);
     lbl_8006D95C(effect->rot.y);
     mathutil_mtxA_rotate_x(effect->rot.x);
     memset(&data, 0, sizeof(data));
@@ -4200,7 +4204,7 @@ void fn_1_5FE30(EffectObject *object) {
 
 /* fzgx:begin fn_1_5FEBC */
 void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
-    u8 result[12];
+    Vec3 result;
     EffectBillboard data;
     EffectObject *effect;
     void *owner;
@@ -4208,9 +4212,9 @@ void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
     f32 size;
 
     effect = object->data;
-    fn_1_867CC(effect->id, result);
+    fn_1_867CC(effect->id, &result);
     owner = effect->model;
-    lbl_8006D9D8(result);
+    lbl_8006D9D8(&result);
     lbl_8006D7B0();
     mathutil_mtxA_rotate_y(effect->rot.y);
     mathutil_mtxA_rotate_x(effect->rot.x);
@@ -5742,7 +5746,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     struct { f32 a[12]; } loc_80;
     struct { u32 a[12]; } loc_50;
     struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0_638E8 loc_38;
-    struct Sig_fn_1_867CC_fn_1_867CC_Arg1 loc_2C;
+    Vec3 loc_2C;
     Vec3 loc_20;
     Vec3 loc_14;
     u8 loc_10, loc_C, loc_8;
@@ -6390,7 +6394,7 @@ void fn_1_65268(EffectObject *object) {
 
 /* fzgx:begin fn_1_652F4 */
 void fn_1_652F4(fn_1_652F4_Effect *effect) {
-    u8 temp[0xc];
+    Vec3 temp;
     ParticleData data;
     EffectObject *object;
     Fn59EE4Owner *owner;
@@ -6398,14 +6402,14 @@ void fn_1_652F4(fn_1_652F4_Effect *effect) {
     s16 level;
 
     object = effect->unk_08;
-    fn_1_867CC(object->id, temp);
+    fn_1_867CC(object->id, &temp);
     level = ((Fn59EE4Racer *)fn_1_868C0(object->id))->mode;
     owner = fn_1_86254(object->id);
     if (level >= 3 && (s8)owner->camera == -1) {
         return;
     }
     manager = EFFECT_MODEL(EFFECT_MODEL_36);
-    lbl_8006D9D8(temp);
+    lbl_8006D9D8(&temp);
     lbl_8006D95C(object->rot.y);
     mathutil_mtxA_rotate_x(object->rot.x);
     memset(&data, 0, 0x40);

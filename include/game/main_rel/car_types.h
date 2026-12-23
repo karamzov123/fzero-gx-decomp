@@ -288,9 +288,7 @@ typedef struct CarBody {
     TrackQuery *unk_488[4];  /* one per corner */
     CurveCache *unk_498;
     CarProgress *unk_49C;
-    u32 unk_4A0;
-    u32 unk_4A4;
-    u32 unk_4A8;
+    Vec3 unk_4A0;
     f32 unk_4AC;
     s16 unk_4B0;
     u8 unk_4B2;

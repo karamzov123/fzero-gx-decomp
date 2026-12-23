@@ -295,12 +295,6 @@ struct fn_1_862A8_Arg1 {
 };
 
 
-/* fn_1_8677C */
-struct fn_1_867CC_Arg1 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-};
 
 /* fn_1_892CC */
 typedef struct { u32 a, b, c; } V3;
@@ -670,7 +664,7 @@ u8 fn_1_86678(int index);
 s8 fn_1_86690(s8 index);
 s32 fn_1_866B4(u32 arg0);
 u32 fn_1_8677C(u32 arg0);
-u32 fn_1_867CC(u32 arg0, struct fn_1_867CC_Arg1 *arg1);
+void fn_1_867CC(u32 index, Vec3 *out);
 f32 fn_1_867F8(int index);
 u8 fn_1_86810(int index);
 u8 fn_1_8682C(int index);
@@ -4479,17 +4473,8 @@ u32 fn_1_8677C(u32 arg0) {
 /* fzgx:end fn_1_8677C */
 
 /* fzgx:begin fn_1_867CC */
-u32 fn_1_867CC(u32 arg0, struct fn_1_867CC_Arg1 *arg1) {
-    CarBody *v0;
-    u32 v1;
-    u32 v2;
-    v0 = &lbl_1_bss_6D838[arg0];
-    v1 = v0->unk_4A0;
-    v2 = v0->unk_4A4;
-    arg1->unk_0 = v1;
-    arg1->unk_4 = v2;
-    arg1->unk_8 = v0->unk_4A8;
-    return v1;
+void fn_1_867CC(u32 index, Vec3 *out) {
+    *out = lbl_1_bss_6D838[index].unk_4A0;
 }
 /* fzgx:end fn_1_867CC */
 

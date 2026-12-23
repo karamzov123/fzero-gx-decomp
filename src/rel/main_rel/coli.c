@@ -487,7 +487,7 @@ void fn_1_2277C(CarBody *obj, MachineParameterRecord *desc);
 void fn_1_229EC(MachineParameterRecord *ctrl, f32 *out_pos, f32 *out_mag);
 void fn_1_22B10(MachineParameterRecord *p, f32 speed);
 void fn_1_22E8C(CarBody *self, MachineParameterRecord *source);
-void fn_1_22F90(u8 *arg0, int arg1);
+void fn_1_22F90(CarBody *self, int keep);
 void fn_1_23500(CarBody *self, f32 value);
 void fn_1_23610(void *self);
 void fn_1_23640(CarProgress *self, int value);

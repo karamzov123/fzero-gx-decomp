@@ -53,6 +53,8 @@ extern ClothPartRule lbl_1_data_3F244[8];
 extern ClothBoxFace lbl_1_data_3F28C[6];
 extern ClothBoxVertex lbl_1_data_3F2EC[8];
 
+#include "game/main_rel/rain.h"
+
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
    debug calls below (their __LINE__ arguments). */
 #if VERSION == VERSION_JPN
@@ -62,18 +64,6 @@ extern ClothBoxVertex lbl_1_data_3F2EC[8];
 #endif
 
 
-typedef struct {
-    Vec3 unk_0;
-    u8 unk_C;
-    u8 pad_D[3];
-} Fn106084Entry;
-
-typedef struct {
-    Vec3 unk_0;
-    u8 unk_C[4];
-    Vec3 unk_10;
-    u8 unk_1C[4];
-} Fn106084Slot;
 
 typedef struct {
     u8 r, g, b, a;
@@ -1520,53 +1510,42 @@ void fn_1_10576C(void) {
     }
 }
 
-extern void fn_1_105BD8(u32, u32 *, u32 *, u32 *, u32 *);
-extern void fn_1_105CC8(Fn106084Entry *, Fn106084Slot *, Color, Color, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
+extern void fn_1_105BD8(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side);
+extern void fn_1_105CC8(RainMotion *, RainLine *, GXColor, GXColor, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 
-typedef struct {
-    u32 word[3];
-} Work;
 
-typedef struct Fn105AB8State {
-    u8 pad_00[0xC000];
-    s32 limit;          /* 0xC000 */
-    Color color0;       /* 0xC004 */
-    Color color1;       /* 0xC008 */
-} Fn105AB8State;
-
-void fn_1_105AB8(u8 *base, s32 value) {
-    Fn105AB8State *state = (Fn105AB8State *)base;
+/* fn_1_58C4 returns the number of viewports: the entry count per viewport */
+static inline u32 entries_per_view(void) {
     u32 limit;
-    u8 *entry;
-    u8 *other;
-    s32 i;
-    Work w1;
-    Work w2;
-    Work w3;
-    Work w4;
 
     fn_1_58C4();
-    limit = 0x400 / (u32)fn_1_58C4();
-    if (0x200 / (u32)fn_1_58C4() > limit) {
-        limit = 0x400 / (u32)fn_1_58C4();
+    limit = 0x400U / fn_1_58C4();
+    if (0x200U / fn_1_58C4() > limit) {
+        limit = 0x400U / fn_1_58C4();
     } else {
-        limit = 0x200 / (u32)fn_1_58C4();
+        limit = 0x200U / fn_1_58C4();
     }
+    return limit;
+}
 
-    state->limit = limit;
-    state->color0 = (Color){ 0x60, 0x60, 0x60, 0xA0 };
-    state->color1 = (Color){ 0x80, 0x80, 0x80, 0xC0 };
+void fn_1_105AB8(RainWork *rain, s32 view) {
+    u8 *line;
+    s32 i;
+    Vec3 pos;
+    Vec3 up;
+    Vec3 dir;
+    Vec3 side;
 
-    i = value * state->limit;
-    other = base + i * 32;
-    entry = base + i * 16;
-    while (i < (value + 1) * state->limit) {
-        fn_1_105BD8(value, &w1.word[0], &w2.word[0], &w3.word[0], &w4.word[0]);
-        fn_1_105CC8((Fn106084Entry *)entry, (Fn106084Slot *)(other + 0x4000),
-                    state->color0, state->color1,
-                    (Vec3 *)&w1.word[0], (Vec3 *)&w2.word[0], (Vec3 *)&w3.word[0], (Vec3 *)&w4.word[0]);
-        other += 0x20;
-        entry += 0x10;
+    rain->lines_per_view = entries_per_view();
+    rain->start_color = (GXColor){0x60, 0x60, 0x60, 0xA0};
+    rain->end_color = (GXColor){0x80, 0x80, 0x80, 0xC0};
+
+    i = view * rain->lines_per_view;
+    line = (u8 *)rain + i * sizeof(RainLine);
+    while (i < (view + 1) * rain->lines_per_view) {
+        fn_1_105BD8(view, &pos, &up, &dir, &side);
+        fn_1_105CC8(&rain->motions[i], (RainLine *)(line + sizeof(rain->motions)), rain->start_color, rain->end_color, &pos, &up, &dir, &side);
+        line += sizeof(RainLine);
         i++;
     }
 }
@@ -1578,19 +1557,18 @@ void fn_1_105AB8(u8 *base, s32 value) {
 extern void fn_1_6914(u8, void *);
 extern void fn_1_6990(u8, void *);
 extern s32 camera_get_state(void);
-void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
-    fn_1_681C(id, a);
-    fn_1_6914(id, c);
-    fn_1_6990(id, b);
+void fn_1_105BD8(u32 view, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3 *side) {
+    fn_1_681C(view, pos);
+    fn_1_6914(view, dir);
+    fn_1_6990(view, up);
     if ((s8)camera_get_state() == 9) {
-        f32 zero = 0.0f;
-        ((f32 *)b)[0] = zero;
-        ((f32 *)b)[1] = 1.0f;
-        ((f32 *)b)[2] = zero;
+        up->x = 0.0f;
+        up->y = 1.0f;
+        up->z = 0.0f;
     }
-    psvec_sub(c, a, c);
-    lbl_8006D668(c);
-    mathutil_vec_cross_prod((Vec3 *)c, (Vec3 *)b, (Vec3 *)d);
+    psvec_sub(dir, pos, dir);
+    lbl_8006D668(dir);
+    mathutil_vec_cross_prod(dir, up, side);
 }
 
 #include "psvec_madd.h"
@@ -1609,7 +1587,7 @@ static inline f32 spread(s32 k) {
     return 2.5f * (k / 32767.0f) - 1.25f;
 }
 
-void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, Vec3 *pos,
+void fn_1_105CC8(RainMotion *entry, RainLine *p, GXColor col, GXColor col2, Vec3 *pos,
                  Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
     if ((s32)fn_1_58C4() <= 2) {
@@ -1627,20 +1605,20 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
         m = b * s;
         scale_side = m * spread(k);
         psvec_madd(&acc, side, scale_side);
-        entry->unk_0.x = 0.0f;
-        entry->unk_0.y = -0.5f;
-        entry->unk_0.z = 0.0f;
-        entry->unk_C = 45.0f - dist;
-        p->unk_0 = acc;
+        entry->velocity.x = 0.0f;
+        entry->velocity.y = -0.5f;
+        entry->velocity.z = 0.0f;
+        entry->life = 45.0f - dist;
+        p->start = acc;
         s = 1.0f - 0.3f * r;
-        p->unk_C[0] = col.r * s;
-        p->unk_C[1] = col.g * s;
-        p->unk_C[2] = col.b * s;
-        p->unk_C[3] = col.a;
-        p->unk_1C[0] = col2.r * s;
-        p->unk_1C[1] = col2.g * s;
-        p->unk_1C[2] = col2.b * s;
-        p->unk_C[3] = col.a;
+        p->start_color[0] = col.r * s;
+        p->start_color[1] = col.g * s;
+        p->start_color[2] = col.b * s;
+        p->start_color[3] = col.a;
+        p->end_color[0] = col2.r * s;
+        p->end_color[1] = col2.g * s;
+        p->end_color[2] = col2.b * s;
+        p->start_color[3] = col.a;
     }
 }
 
@@ -1673,7 +1651,7 @@ static inline void fn_1_105BD8_body(u32 id, Vec3 *pos, Vec3 *up, Vec3 *dir, Vec3
 }
 
 /* the body of fn_1_105CC8, which retail inlines here */
-static inline void fn_1_105CC8_body(Fn106084Entry *entry, Fn106084Slot *p, u8 *col, u8 *col2, Vec3 *pos,
+static inline void fn_1_105CC8_body(RainMotion *entry, RainLine *p, u8 *col, u8 *col2, Vec3 *pos,
                                     Vec3 *up, Vec3 *dir, Vec3 *side) {
     f32 b;
     f32 c;
@@ -1704,49 +1682,28 @@ static inline void fn_1_105CC8_body(Fn106084Entry *entry, Fn106084Slot *p, u8 *c
         m = b * s;
         scale_side = m * (2.5f * (k / 32767.0f) - 1.25f);
         psvec_scale_add(&acc, side, scale_side, &acc);
-        entry->unk_0.x = 0.0f;
-        entry->unk_0.y = -0.5f;
-        entry->unk_0.z = 0.0f;
-        entry->unk_C = 45.0f - dist;
-        p->unk_0 = acc;
+        entry->velocity.x = 0.0f;
+        entry->velocity.y = -0.5f;
+        entry->velocity.z = 0.0f;
+        entry->life = 45.0f - dist;
+        p->start = acc;
         s = 1.0f - 0.3f * r;
-        p->unk_C[0] = col[0] * s;
-        p->unk_C[1] = col[1] * s;
-        p->unk_C[2] = col[2] * s;
-        p->unk_C[3] = col[3];
-        p->unk_1C[0] = col2[0] * s;
-        p->unk_1C[1] = col2[1] * s;
-        p->unk_1C[2] = col2[2] * s;
+        p->start_color[0] = col[0] * s;
+        p->start_color[1] = col[1] * s;
+        p->start_color[2] = col[2] * s;
+        p->start_color[3] = col[3];
+        p->end_color[0] = col2[0] * s;
+        p->end_color[1] = col2[1] * s;
+        p->end_color[2] = col2[2] * s;
         /* retail stores byte 0xF a second time here (stb at 0xF(r24)); byte 0x1F is never written */
-        p->unk_C[3] = col[3];
+        p->start_color[3] = col[3];
     }
 }
 
-/* fn_1_58C4 returns the number of viewports: the entry count per viewport */
-static inline u32 entries_per_view(void) {
-    u32 limit;
 
-    fn_1_58C4();
-    limit = 0x400U / fn_1_58C4();
-    if (0x200U / fn_1_58C4() > limit) {
-        limit = 0x400U / fn_1_58C4();
-    } else {
-        limit = 0x200U / fn_1_58C4();
-    }
-    return limit;
-}
 
-typedef struct Fn106084State {
-    u8 pad_0000[0xC000];
-    u32 count;
-    u8 col1[4];
-    u8 col2[4];
-} Fn106084State;
-
-void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
-    Fn106084State *state = (Fn106084State *)base;
+void fn_1_106084(RainWork *rain, s32 view, f32 t, f32 num, f32 den) {
     s32 dist_test;
-    u8 *other;
     Vec3 pos;
     Vec3 up;
     Vec3 dir;
@@ -1759,74 +1716,54 @@ void fn_1_106084(u8 *base, s32 index, f32 t, f32 num, f32 den) {
     s32 start;
     s32 i;
     s32 end;
-    Fn106084Entry *entry;
-    Fn106084Slot *p;
-    u32 col;
-    u32 col2;
+    RainMotion *entry;
+    RainLine *p;
+    GXColor col;
+    GXColor col2;
 
     if ((s32)fn_1_58C4() <= 2) {
-        state->count = entries_per_view();
-        state->col1[0] = state->col1[1] = state->col1[2] = 32.0f * t + 96.0f * (1.0f - t);
-        state->col1[3] = (48.0f * t) + 160.0f * (1.0f - t);
-        state->col2[0] = state->col2[1] = state->col2[2] = 64.0f * t + 128.0f * (1.0f - t);
-        state->col2[3] = (48.0f * t) + 192.0f * (1.0f - t);
-        fn_1_105BD8_body(index, &pos, &up, &dir, &side);
-        fn_1_6898(index, &target);
+        rain->lines_per_view = entries_per_view();
+        rain->start_color.r = rain->start_color.g = rain->start_color.b = 32.0f * t + 96.0f * (1.0f - t);
+        rain->start_color.a = (48.0f * t) + 160.0f * (1.0f - t);
+        rain->end_color.r = rain->end_color.g = rain->end_color.b = 64.0f * t + 128.0f * (1.0f - t);
+        rain->end_color.a = (48.0f * t) + 192.0f * (1.0f - t);
+        fn_1_105BD8_body(view, &pos, &up, &dir, &side);
+        fn_1_6898(view, &target);
         psvec_sub(&pos, &target, &delta);
         s = 0.5f + 0.25f * num / den;
         lbl_8006DCA4();
-        start = index * (s32)state->count;
-        end = start + (s32)state->count;
-        dist_test = !fn_1_6EC0(index);
-        entry = (Fn106084Entry *)(base + start * 16);
-        other = base + start * 32;
+        start = view * rain->lines_per_view;
+        end = start + rain->lines_per_view;
+        dist_test = !fn_1_6EC0(view);
+        entry = &rain->motions[start];
         for (i = start; i < end; i++, entry++) {
-            p = (Fn106084Slot *)(other + 0x4000);
+            p = &rain->lines[i];
             psvec_add(p, entry, p);
-            if (entry->unk_C == 0 || test_sphere_in_frustum(p, 5.0f) == 0 ||
-                (dist_test != 0 && mathutil_vec_distance_sq(&p->unk_0, &pos) > 100.0f)) {
-                col2 = *(u32 *)state->col2;
-                col = *(u32 *)state->col1;
-                fn_1_105CC8_body(entry, p, (u8 *)&col, (u8 *)&col2, &pos, &up, &dir, &side);
+            if (entry->life == 0 || test_sphere_in_frustum(p, 5.0f) == 0 ||
+                (dist_test != 0 && mathutil_vec_distance_sq(&p->start, &pos) > 100.0f)) {
+                col2 = rain->end_color;
+                col = rain->start_color;
+                fn_1_105CC8_body(entry, p, &col.r, &col2.r, &pos, &up, &dir, &side);
             } else {
-                entry->unk_C--;
+                entry->life--;
             }
             psvec_scale_add(entry, &delta, -0.5f, &half);
             lbl_8006D5F0(&half, &move, s);
-            psvec_add(p, &move, &p->unk_10);
-            other += 0x20;
+            psvec_add(p, &move, &p->end);
         }
     }
 }
 
-typedef struct {
-    u8 pad_0000[0x4000];
-    u8 unk_4000[0x8000];
-    s32 unk_C000;
-} Fn1067A8Buf;
 
-void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
-    s32 result;
-    s32 value;
-    s32 count;
-    s32 stride;
-    Fn1067A8Buf *base;
-    f32 scale;
-    f32 offset;
+void fn_1_1067A8(RainWork *rain, f32 distance, f32 limit) {
+    s32 view = fn_1_5910();
+    s32 depth = 4.0f * distance / limit + 12.0f;
 
-    scale = arg1;
-    offset = arg2;
-    result = fn_1_5910();
-
-    value = (4.0f * scale / offset + 12.0f);
-    count = fn_1_58C4();
-    if (count <= 2) {
+    if ((s32)fn_1_58C4() <= 2) {
         lbl_8006DCA4();
-        avline_set_zmode(value);
+        avline_set_zmode(depth);
         avline_set_blend(1, 4, 5, 0);
-        base = arg0;
-        stride = base->unk_C000;
-        avline_queue_strip((stride & 0x7FFF) << 1, base->unk_4000 + (result * stride << 5));
+        avline_queue_strip((u16)(rain->lines_per_view * 2), &rain->lines[view * rain->lines_per_view]);
         avline_set_zmode(6);
     }
 }
