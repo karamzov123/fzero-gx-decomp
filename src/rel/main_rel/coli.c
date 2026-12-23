@@ -391,7 +391,11 @@ extern void fn_8006E2B0(void *, Vec3 *);
 extern CourseCellState *lbl_1_bss_3BE4;
 extern f32 lbl_1_data_4;
 extern f32 lbl_8006D0E8(f32);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
 extern s32 lbl_8006D24C(f32, f32);
 extern s16 lbl_8006D2AC(f32);
@@ -419,7 +423,11 @@ extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 

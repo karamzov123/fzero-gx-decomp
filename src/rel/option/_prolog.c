@@ -245,7 +245,11 @@ extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_479F0(s16 index);
+#ifdef __MWERKS__
 extern void fn_1_47A60(u32);
+#else
+extern void fn_1_47A60(s16);
+#endif
 extern void fn_1_48418(int);
 extern void fn_1_484CC(u32);
 extern void fn_1_49514(GXColor);
@@ -272,7 +276,11 @@ extern void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, 
 void sound_bgm_play_new(void *h, s32 track);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_A6840(u32);
-extern void fn_1_AA6D8(u32, u32, MemcardRequest *);
+#ifdef __MWERKS__
+extern void fn_1_AA6D8(u8, u32, MemcardRequest *);
+#else
+extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
+#endif
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
 extern int fn_1_B7CD4(void);
@@ -294,7 +302,7 @@ extern void RumbleSetEnableMask(u8);
 extern u8 RumbleGetEnableMask(void);
 extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
-extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
+extern u32 fn_80007F70(GXColor *, GXColor *, s32, f32);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void GXSetTevColor(s32, GXColor);
 extern void ADXT_SetOutVol(void *, s32);
@@ -319,7 +327,11 @@ extern PadConfig lbl_1_rodata_108[3];
 extern const u8 lbl_1_rodata_108[88];
 #endif
 
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern s32 lbl_8006D24C(f32, f32);
 #include "game/game_main.h"
 void fn_4_250(void);

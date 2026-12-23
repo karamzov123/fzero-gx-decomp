@@ -484,7 +484,11 @@ extern void fn_1_59290(void);
 extern void fn_1_627C(u32);
 extern void fn_1_6400(void);
 extern void fn_1_6BC0(void);
-extern void fn_1_7269C(u32, u32, void *);
+#ifdef __MWERKS__
+extern void fn_1_7269C(u8, u32, void *);
+#else
+extern void fn_1_7269C(u8, u8, void *);
+#endif
 #ifdef __MWERKS__
 extern u32 fn_1_76504(s32, const void *, s32);
 #else
@@ -772,7 +776,11 @@ extern const u16 lbl_1_rodata_DCD4[];
 extern const u16 lbl_1_rodata_DCDC[4][5][2];
 extern const u16 lbl_1_rodata_DD2C[4];
 extern const u16 lbl_1_rodata_DD34[6][3];
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16 angle);
+#else
+extern f32 lbl_8006D188(s32 angle);
+#endif
 #ifdef __MWERKS__
 extern u32 lbl_8006D24C(f32, f32);
 #else

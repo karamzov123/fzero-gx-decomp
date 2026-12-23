@@ -603,7 +603,11 @@ extern u16 fn_1_584AC(void);
 extern void fn_80073A58(int, void *, s8);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
+#ifdef __MWERKS__
 extern void fn_80073D60(s32, s32, s32, s32, s32);
+#else
+extern void fn_80073D60(s32, s32, u8, u8, s32);
+#endif
 
 typedef struct {
     s32 unk_0;

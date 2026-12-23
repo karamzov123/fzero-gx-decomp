@@ -149,7 +149,7 @@ extern f32 StaffRollInit(u32, u32, f32);
 extern void StaffRollMain(void);
 extern void StaffRollDisp(void);
 extern void fn_1_479F0(s16);
-extern void fn_1_47A60(u32);
+extern void fn_1_47A60(s16);
 extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32);
 extern void sound_scene_begin(void);

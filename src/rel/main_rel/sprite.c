@@ -172,14 +172,22 @@ extern void GXSetTevColor(u32, GXColor);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_800737E4(void *, s32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern void lbl_8006DD7C(void);
 #include "game/game_main.h"
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(s32 angle);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 
 void fn_1_48D80(FontDrawPacket *packet);

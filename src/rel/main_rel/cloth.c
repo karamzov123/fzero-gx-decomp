@@ -67,7 +67,7 @@ extern void *fn_80077B14(void *);
 extern void *fn_80077B64(void *);
 extern void fn_1_A8EB0(s32, s32);
 extern void fn_1_A8DD4(const char *, ...);
-extern void avline_set_zmode(u32);
+extern void avline_set_zmode(u8);
 extern void avline_set_blend(u32, u32, u32, u32);
 extern void avline_queue_seg(fn_1_1018BC_Vertex *, fn_1_1018BC_Vertex *);
 extern void *camera_get_state_object(void);

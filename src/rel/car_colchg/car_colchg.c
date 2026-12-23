@@ -78,7 +78,11 @@ typedef struct ColchgScene {
 extern ColorEntry *lbl_1_data_1FB6C[];
 
 
-extern u32 light_calc_buf_size(u32, u32, u32);
+#ifdef __MWERKS__
+extern u32 light_calc_buf_size(u16, u32, u32);
+#else
+extern u32 light_calc_buf_size(u16, u16, u16);
+#endif
 extern void light_init_buf(void *);
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_407C(void);
@@ -92,7 +96,7 @@ extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_4B83C(char *, const char *, const char *, const char *);
-extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s32, u8, f32);
+extern void fn_1_870BC(ColchgCar *, s8, ColchgCar *, s16, u8, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void lbl_8006E1D8(Vec3 *, f32, f32, f32);

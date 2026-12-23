@@ -46,7 +46,11 @@ typedef struct PPScene {
 
 
 #include "game/pad.h"
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern s16 fn_1_12C710(u32);
 
 /* sprite tint, copied as one word into a packet's color */
@@ -68,15 +72,27 @@ typedef struct PPCamera {
 extern void fn_8006F038(PPVec *, PPVec *, s16);
 extern void CalcSingleLight(LightDef *);
 extern void fn_1_151BDC(void *);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
 extern void fn_1_A514C(s32);
 #include "game/mode.h"
 
 #include "game/sound_streams.h"
 
 
+#ifdef __MWERKS__
 extern u32 light_calc_buf_size(u32, u32, u32);
+#else
+extern u32 light_calc_buf_size(u16, u16, u16);
+#endif
 extern void light_init_buf(void *);
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
@@ -207,7 +223,11 @@ typedef struct PPRect {
     s16 x, y, w, h;
 } PPRect;
 
+#ifdef __MWERKS__
 extern void fn_1_14E9E4(int, PPMachineInfo *);
+#else
+extern void fn_1_14E9E4(s16, PPMachineInfo *);
+#endif
 extern char *fn_1_14EA74(s16, char *, s16);
 extern s16 fn_1_14F344(s16);
 extern u16 fn_1_A5DB0(void);
@@ -4207,7 +4227,11 @@ typedef struct PPRecord {
 } PPRecord;
 
 extern u8 fn_1_128DD8(u8);
+#ifdef __MWERKS__
 extern void fn_1_128E8C(u8, PPRecord *);
+#else
+extern void fn_1_128E8C(u32, PPRecord *);
+#endif
 extern void fn_1_159AE0(void);
 void fn_14_DC90(f32);
 extern void fn_1_53B14(u8 *, f32, f32, f32, f32, f32);

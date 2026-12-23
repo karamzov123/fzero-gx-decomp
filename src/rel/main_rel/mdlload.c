@@ -38,7 +38,11 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
-extern void fn_80073E8C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifdef __MWERKS__
+extern void fn_80073E8C(s32, s32, u16, s32, s32, s32, s32, s32, s32, s32);
+#else
+extern void fn_80073E8C(s32, s32, u16, u16, u16, u16, s32, s32, s32, s32);
+#endif
 extern void fn_1_627C(s32 index);
 extern s32 fn_1_66B8(void *pos, f32 radius);
 extern void fn_1_6898(u8 index, void *out);

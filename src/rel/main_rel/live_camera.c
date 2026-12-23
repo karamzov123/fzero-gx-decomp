@@ -509,7 +509,11 @@ extern void fn_80006E10(const char *path);
 extern u32 lbl_1_bss_F5C;
 extern s32 fn_80008E30(u32);
 extern u32 lbl_801A63C0;
-extern s8 fn_1_5370(s32 arg0, s16 arg1);
+#ifdef __MWERKS__
+extern s8 fn_1_5370(s8 arg0, s16 arg1);
+#else
+extern s8 fn_1_5370(s8 arg0, s32 arg1);
+#endif
 extern void lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_862A8(int index, void *out);
@@ -525,8 +529,16 @@ extern f32 lbl_1_bss_17F4;
 extern void fn_1_8645C(int index, void *arg);
 extern void fn_8006FA24(f32 arg0, void *arg1, void *arg2, void *arg3);
 extern void fn_8006ED0C(Vec3 *arg0, Vec3 *arg1, s16 *arg2);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
 /* one livecam_N.bin record (0x28 bytes); fn_1_F6A8 loads them to lbl_1_bss_17C8 */
 typedef struct {
     u32 unk_0;

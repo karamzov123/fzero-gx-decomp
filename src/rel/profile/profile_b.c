@@ -66,7 +66,11 @@ extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
 extern void fn_1_138120(void *);
 extern void fn_1_13ABA8(u32);
-extern void fn_1_870BC(void *, u32, void *, u32, u32, f32);
+#ifdef __MWERKS__
+extern void fn_1_870BC(void *, s8, void *, u32, u32, f32);
+#else
+extern void fn_1_870BC(void *, s8, void *, s16, u8, f32);
+#endif
 extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);

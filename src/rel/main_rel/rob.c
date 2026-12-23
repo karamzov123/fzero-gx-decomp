@@ -98,7 +98,7 @@ extern MotaList *motasglist_eval_node(void *file);
 #ifdef __MWERKS__
 extern void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u16 motion, s32 blend, u16 flags);
 #else
-extern void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u32 motion, s32 blend, u16 flags);
+extern void fn_1_42AD0(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
 #endif
 extern void fn_1_43120(Skeleton *skeleton, u32 joint, Vec3 *target);
 extern void *ord_tbl_get_entry_for_pos(Vec3 *);

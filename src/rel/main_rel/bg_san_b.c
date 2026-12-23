@@ -174,10 +174,22 @@ typedef struct {
 } Fn1DABB4_Vec;
 
 
-extern void lbl_8006D91C(s16);
+extern void lbl_8006D91C(s32);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 
 
 

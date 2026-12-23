@@ -72,7 +72,11 @@ void CD_PartsShopDisp(void); /* rel/customize/toolkit_b.c */
 s16 fn_1_F7B80(void); /* rel/main_rel/spline_d.c */
 void fn_80008BA8(void *, void *, u32); /* dol/render/render_util.c */
 s16 fn_1_14F118(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
+#ifdef __MWERKS__
 s32 fn_1_F809C(s16); /* rel/main_rel/spline_d.c */
+#else
+s32 fn_1_F809C(s32); /* rel/main_rel/spline_d.c */
+#endif
 s16 fn_1_14F090(s16, s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 fn_1_14F01C(s16); /* rel/main_rel/sel_static_disp_c.c */
 s32 fn_1_8D690(s16); /* rel/main_rel/car.c */

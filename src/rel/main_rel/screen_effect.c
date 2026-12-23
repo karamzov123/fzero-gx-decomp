@@ -186,7 +186,11 @@ extern void fn_800736C0(u32,void *);
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
+#ifdef __MWERKS__
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
+extern void fn_80073D60(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
+#endif
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern u16 fn_1_A5DB0(void);
 extern void fn_1_76448(ScreenEffect *, u32);
@@ -194,7 +198,11 @@ extern void fn_1_7880C(void);
 extern void fn_1_788B0();
 extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_80074300();
+#ifdef __MWERKS__
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+#else
+extern void fn_80074438(u16 arg0, u16 arg1, u32 arg2, u32 arg3);
+#endif
 extern void fn_1_76DC0(s32);
 extern f32 fn_1_76704(ScreenEffect *effect, const ScreenCaptureRect *rect);
 extern void fn_1_76964(ScreenEffect *obj);

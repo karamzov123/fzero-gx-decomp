@@ -321,7 +321,11 @@ extern s16 lbl_8006D24C(f32, f32);
 #else
 extern s32 lbl_8006D24C(f32, f32);
 #endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 
 
 

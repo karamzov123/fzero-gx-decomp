@@ -71,7 +71,7 @@ extern s32 fn_1_4CAC(void);
 extern void fn_1_4FEC(void);
 extern s32 fn_1_509C(void);
 extern void fn_1_5104(void);
-extern s8 fn_1_5370(s32, s32);
+extern s8 fn_1_5370(s8, s32);
 extern void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
@@ -89,7 +89,7 @@ extern void game_b_load_efcmdl(void);
 extern void game_b_load_stage_by_index(u32);
 extern void fn_1_46A60(void);
 extern void fn_1_4706C(void);
-extern void fn_1_479F0(s32);
+extern void fn_1_479F0(s16);
 extern void fn_1_47A60(s16);
 extern void fn_1_47E54(s32 index);
 extern u16 fn_1_486C4(u32);
@@ -107,7 +107,11 @@ extern void fn_1_53BD8(GXColor *, f32, f32, f32, f32, f32);
 extern void fn_1_53C9C(GXColor *, char *, f32, f32, f32, f32, f32);
 extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
-extern u32 light_calc_buf_size(s32, s32, s32);
+#ifdef __MWERKS__
+extern u32 light_calc_buf_size(u16, s32, s32);
+#else
+extern u32 light_calc_buf_size(u16, u16, u16);
+#endif
 extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern void fn_1_7B084(s32, s32);

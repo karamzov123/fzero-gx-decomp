@@ -151,8 +151,12 @@ extern void fn_8006E978(void *, void *, void *);
 extern void fn_8006EB4C(Quat_29A0C *, Quat_29A0C *, Quat_29A0C *, f32);
 #include "game/story_progress.h"
 extern const f32 lbl_1_rodata_3508[4];
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
-extern void lbl_8006D1B8(s16, f32 *);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
+extern void lbl_8006D1B8(s32, f32 *);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern void lbl_8006DA50(void);

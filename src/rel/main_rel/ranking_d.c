@@ -12,8 +12,8 @@ extern void fn_1_9AD54(void);
 
 
 extern s16 fn_1_159804(s16 value, RankingArchive *entry);
-extern void fn_1_4811C(s16 value);
-extern void fn_1_48004(s16 value, u32 arg);
+extern void fn_1_4811C(s32 value);
+extern void fn_1_48004(s32 value, u32 arg);
 extern void fn_1_9A508(void);
 
 extern u8 lbl_1_bss_8F588[0x2F0];

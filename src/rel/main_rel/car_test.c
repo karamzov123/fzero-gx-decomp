@@ -57,7 +57,7 @@ typedef struct Line3 {
 extern u32 timer_slot_elapsed_us(u32);
 extern void timer_slot_start(u32);
 extern void fn_1_55210(void *);
-extern void avline_set_zmode(s32);
+extern void avline_set_zmode(u8);
 extern void avline_draw_seg_color(Vec3 *, Vec3 *, GXColor *);
 extern void fn_1_87238(Car *, s8, f32);
 extern void fn_1_87610(Car *, Car *);
@@ -80,7 +80,7 @@ extern void fn_1_8CC04(CarModel *, u8, s16, s16, u32, f32);
 extern u32 fn_80077D40(CarTexList *);
 extern u32 fn_80077BD4(CarModelInfo *);
 
-extern void fn_1_7F954(void *, s32);
+extern void fn_1_7F954(void *, s8);
 void fn_1_7ECB8(void *arg0, u32 arg1, u32 arg2, f32 arg3);
 
 /* degrees to the 0x10000-per-turn angle unit; folds to an int constant (315 gives 0xE000) */
@@ -94,7 +94,7 @@ extern u32 lbl_801A6CE0;
 
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void avline_set_blend(s32, s32, s32, s32);
-extern void avline_draw_strip_color(s32 n, Vec3 *pts, GXColor *c);
+extern void avline_draw_strip_color(u16 n, Vec3 *pts, GXColor *c);
 extern void fn_80077F8C(void *);
 extern void light_load_spec(Vec3 *v);
 extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);

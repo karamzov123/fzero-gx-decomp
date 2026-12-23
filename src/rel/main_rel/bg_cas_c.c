@@ -77,7 +77,11 @@ CasView *lbl_1_data_3EFA8[2] = {0};
 u8 lbl_1_data_3EFB0[4] = {0};
 
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
+#ifdef __MWERKS__
 extern void GXInitTexObj(void *, void *, u32, u32, u32, u32, u32, u32);
+#else
+extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
+#endif
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void PSMTXScale(void *, f32, f32, f32);
 extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
@@ -90,12 +94,24 @@ extern void fn_80072270(void *);
 extern void fn_800736C0(s32 index, CasColor color);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
-extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+#ifdef __MWERKS__
+extern void fn_80074438(u16 arg0, u32 arg1, u32 arg2, u32 arg3);
+#else
+extern void fn_80074438(u16 arg0, u16 arg1, u32 arg2, u32 arg3);
+#endif
 extern void fn_800744F8(CasColor color, u32 z);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DFFC(void *, void *, void *);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
 #include "mathutil_data.h"
 extern s16 camera_get_output(void);
 extern s32 camera_get_state(void);

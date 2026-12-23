@@ -12,7 +12,11 @@ extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, 
 extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
 extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
 extern void fn_80073A58(int index, void *arg, s8 value);
+#ifdef __MWERKS__
 extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
+extern void fn_80073D60(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
+#endif
 extern void bg_cas_reset_slot_flags(u8);
 extern void bg_cas_init_slot_textures(u8);
 extern void bg_cas_init_slot_parts(u8);
@@ -47,7 +51,11 @@ extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, 
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
 extern void fn_80073A58(int index, void *arg, s8 value);
+#ifdef __MWERKS__
 extern void fn_80073D60(s32, s32, s32, s32, s32);
+#else
+extern void fn_80073D60(s32, s32, u8, u8, s32);
+#endif
 void bg_cas_reset_slot_flags(u8 index);
 void bg_cas_init_slot_textures(u8 index);
 void bg_cas_init_slot_parts(u8 index);

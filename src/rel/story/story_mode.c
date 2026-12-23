@@ -198,14 +198,18 @@ extern void LightMain(u8 *buf);
 #ifdef __MWERKS__
 extern u32 light_calc_buf_size(s32, s32, s32);
 #else
-extern u32 light_calc_buf_size(u16, s32, s32);
+extern u32 light_calc_buf_size(u16, u16, u16);
 #endif
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
 extern void fn_1_9A770(void);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
+#ifdef __MWERKS__
 extern void sound_bgm_play(void *, u32);
+#else
+extern void sound_bgm_play(void *, u8);
+#endif
 extern void fn_1_A8F78(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);

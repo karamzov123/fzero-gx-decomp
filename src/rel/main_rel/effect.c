@@ -886,7 +886,11 @@ extern void fn_80073B50(u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void fn_80074300(u16, u16, u16, u16);
 extern void fn_80074438(u16, u16, u32, u32);
 extern f32 lbl_8006D188(s32);
+#ifdef __MWERKS__
 extern void lbl_8006D1B8(s16,void *);
+#else
+extern void lbl_8006D1B8(s32,void *);
+#endif
 #ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32, f32);
 #else
@@ -896,7 +900,11 @@ extern void lbl_8006D5A4(void *, void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
+#ifdef __MWERKS__
 extern void lbl_8006D8D8(s16);
+#else
+extern void lbl_8006D8D8(s32);
+#endif
 extern void lbl_8006D95C(s32);
 extern void lbl_8006DA50(void);
 extern void lbl_8006DF44(void);
@@ -906,9 +914,21 @@ extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16 value);
+#else
+extern void mathutil_mtxA_rotate_x(s32 value);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16 value);
+#else
+extern void mathutil_mtxA_rotate_y(s32 value);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16 value);
+#else
+extern void mathutil_mtxA_rotate_z(s32 value);
+#endif
 extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 
 void fn_1_584D4(void);

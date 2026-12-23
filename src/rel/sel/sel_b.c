@@ -659,7 +659,7 @@ extern void SelModeDisp(void);
 extern s16 fn_10_C258(RaceSelect *self, s32 index);
 extern s32 fn_1_12F228(void);
 extern u8 fn_1_B7C00(void);
-extern void fn_1_12EF80(u32, void *, void *);
+extern void fn_1_12EF80(s16, void *, void *);
 extern int fn_1_B7E98(int index);
 extern void *fn_1_13F8B0(u8 slot);
 extern MachineRecord *fn_1_36AD0(void);
@@ -830,14 +830,22 @@ extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void fn_800738E0(s32, s32, s32);
+#ifdef __MWERKS__
 extern void fn_80073D60(s32, s32, s32, s32, s32);
+#else
+extern void fn_80073D60(s32, s32, u8, u8, s32);
+#endif
 #ifdef __MWERKS__
 extern void fn_80073A58(s32, void *, s32);
 #else
 extern void fn_80073A58(s32, void *, s8);
 #endif
 extern void fn_800739E0(s32, s32, s32);
+#ifdef __MWERKS__
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
+#else
+extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s16, u8, f32);
+#endif
 extern s16 lbl_10_data_458;
 extern MachineParts lbl_10_bss_4EEC0[4];
 extern void mathutil_mtxA_rotate_x(s32);

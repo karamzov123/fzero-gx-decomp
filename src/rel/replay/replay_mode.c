@@ -69,7 +69,7 @@ extern void fn_1_154CC4(u32);
 extern void game_b_load_extra_by_index(u32);
 extern void fn_1_479F0(s16);
 extern void sound_scene_begin(void);
-extern void sound_bgm_play(void *, u32);
+extern void sound_bgm_play(void *, u8);
 extern void fn_1_48418(u32);
 extern void fn_1_159440(u32, u32);
 extern void fn_1_133DBC(void *);

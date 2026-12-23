@@ -71,7 +71,11 @@ extern void fn_1_1380F0(const void *);
 extern void fn_1_13ABA8(u32 arg0);
 extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_49514(MenuColor value);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern void *fn_800793D4(void *, s32, u32);
 extern char *strncat(char *, const char *, size_t);
 const char lbl_4_rodata_410[] = "\211p\220\224";

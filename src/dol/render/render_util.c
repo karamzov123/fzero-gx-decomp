@@ -49,7 +49,7 @@ extern void fn_800725DC(GXColor color);
 extern void fn_80072614(GXColor color);
 extern void fn_800736C0(s32 index, GXColor color);
 extern void fn_800744F8(GXColor color, u32 z);
-extern void fn_800746A8(u32, u32);
+extern void fn_800746A8(u8, u32);
 extern void fn_800791E8(void *, void *, u32);
 extern void fn_800793D4(void *, int, u32);
 extern void fn_800794F0(void *, void *, u32);

@@ -6,7 +6,11 @@
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
 #include "game/game_main.h"
+#ifdef __MWERKS__
 extern int fn_1_866B4(s8);
+#else
+extern int fn_1_866B4(u32);
+#endif
 extern int fn_1_864FC(s8);
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val);

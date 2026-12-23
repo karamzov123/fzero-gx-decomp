@@ -166,7 +166,11 @@ extern void fn_1_51990(FontDrawPacket *);
 extern void fn_1_13EF64(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern void fn_1_50164(void *, f32, f32, f32, f32);
 extern void fn_8006F038(Vec3 *, Vec3 *, s16);
 extern void CalcSingleLight(void *);
@@ -174,7 +178,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void fn_3_1F81C(void);
 extern void fn_1_55FF0(f32);
-extern void fn_1_870BC(void *, s8, void *, s32, u8, f32);
+extern void fn_1_870BC(void *, s8, void *, s16, u8, f32);
 extern s16 fn_1_F22E4(s32 arg);
 extern u32 fn_1_56018(s32);
 extern void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale);

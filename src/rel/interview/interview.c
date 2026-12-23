@@ -93910,10 +93910,18 @@ void fn_17_2D24(void) {
 
 extern void sound_scene_begin(void);
 extern void game_b_init_effect_archive(void);
+#ifdef __MWERKS__
 extern u32 light_calc_buf_size(u32,u32,u32);
+#else
+extern u32 light_calc_buf_size(u16,u16,u16);
+#endif
 extern void light_init_buf(u8 *buf);
 extern void LightMain(u8 *buf);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
@@ -94194,7 +94202,11 @@ void fn_17_3410(void) {
     }
 }
 
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
 void tv_logo_disp(void) {
     void *object;
     s16 i;
@@ -94820,7 +94832,11 @@ void fn_17_4E50(void) {
 typedef struct InterviewValue { void *value_0; } InterviewValue;
 typedef struct fn_17_4E54_InterviewEntry { InterviewValue *value_0; u8 pad_4[8]; } fn_17_4E54_InterviewEntry;
 
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
 void fn_17_4E54(void) {
     f32 angle = lbl_17_bss_2C;
     u8 matrix[0x30];

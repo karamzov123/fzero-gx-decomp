@@ -41,7 +41,11 @@ extern u32 fn_1_76504(s32, void *, s32);
 #else
 extern u8 fn_1_76504(s32, void *, s32);
 #endif
+#ifdef __MWERKS__
 extern void fn_1_7269C(u32, s32, void *);
+#else
+extern void fn_1_7269C(u8, u8, void *);
+#endif
 extern void fn_1_D8388(void *obj, s32 unused);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
@@ -137,7 +141,11 @@ extern u32 fn_1_76504(s32, void *, s32);
 #else
 extern u8 fn_1_76504(s32, void *, s32);
 #endif
+#ifdef __MWERKS__
 extern void fn_1_7269C(u32, s32, void *);
+#else
+extern void fn_1_7269C(u8, u8, void *);
+#endif
 extern void fn_1_D8388(void *obj, s32 unused);
 extern void fn_1_627C(s32 index);
 struct LigDrawEntry;
@@ -432,7 +440,11 @@ typedef struct LigEvt {
 	LigSrc *unk_8;
 } LigEvt;
 
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16 angle);
+#else
+extern void mathutil_mtxA_rotate_z(s32 angle);
+#endif
 /* Retail emits this conversion inline at each of its three call sites: fn_1_D7C44's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -796,7 +808,11 @@ typedef struct {
     LigSource *source;
 } LigObject;
 
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16 angle);
+#else
+extern void mathutil_mtxA_rotate_z(s32 angle);
+#endif
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 typedef struct BgSanModelHeader {

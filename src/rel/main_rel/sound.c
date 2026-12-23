@@ -188,7 +188,11 @@ extern void ARQInit(void);
 extern void fn_1_A2DF4(s32, u32, s32);
 extern void sound_scene_begin(void);
 extern s32 fn_80067898(u32 value);
+#ifdef __MWERKS__
 extern s32 fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
+#else
+extern s32 fn_800674FC(u32 arg0, u32 arg1, s16 arg2);
+#endif
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_A5470(s32 value);
 #ifdef __MWERKS__
@@ -259,13 +263,21 @@ extern s32 fn_80006354(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offs
 extern u32 fn_80066C14(void *, u32);
 extern s32 fn_1_F2F34(void);
 extern void ADXT_StartFname(void *, const char *);
+#ifdef __MWERKS__
 extern SoundObject *fn_1_86854(s8 arg0);
+#else
+extern SoundObject *fn_1_86854(s32 arg0);
+#endif
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_3EF14(RaceState *);
 extern u32 fn_1_3F854(void);
 extern u32 fn_1_86514(int index);
 extern f32 fn_1_8652C(s32 index);
+#ifdef __MWERKS__
 extern void fn_1_14E9E4(int arg0, void *arg1);
+#else
+extern void fn_1_14E9E4(s16 arg0, void *arg1);
+#endif
 extern void *fn_1_86254(s32 index);
 extern void fn_1_A4DF4(void);
 extern s32 fn_800672E4(u32 arg0, s32 arg1);

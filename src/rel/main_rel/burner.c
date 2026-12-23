@@ -683,7 +683,11 @@ extern u16 fn_1_584AC(void);
 extern int fn_1_6EC0(u8);
 extern void bg_draw_sprite_list(s32, fn_1_98F28_Sprite *);
 extern void bg_draw_sprite(fn_1_98F28_Sprite *);
+#ifdef __MWERKS__
 extern void fn_1_6A0C(u8, void *);
+#else
+extern void fn_1_6A0C(u32, void *);
+#endif
 extern void lbl_8006D7B0(void);
 extern void lbl_8006DF44(void);
 

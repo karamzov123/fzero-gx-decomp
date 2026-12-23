@@ -112,7 +112,11 @@ extern s16 lbl_8006D24C(f32 y, f32 x);
 extern s32 lbl_8006D24C(f32 y, f32 x);
 #endif
 extern void fn_8006E294(BgAurVec *pos);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16 angle);
+#else
+extern void mathutil_mtxA_rotate_z(s32 angle);
+#endif
 extern void fn_800736C0(s32 index, BgAurColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);

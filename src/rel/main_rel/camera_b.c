@@ -217,7 +217,11 @@ extern void *fn_1_868C0(s8 index);
 extern s8 fn_1_A5DC4(void);
 extern f32 camera_update_clearance_lerp(void *arg0);
 extern s32 fn_1_F2F34(void);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
 extern u8 fn_1_FA4C0(void);
 extern void fn_1_862D4(s32, void *);
 extern void fn_1_8636C(int index, void *arg);
@@ -241,7 +245,11 @@ extern s16 fn_1_8683C(int index);
 extern void fn_1_869E0(int index, u32 *out);
 extern f32 fn_1_86574(int index);
 extern s16 fn_1_7B054(void);
+#ifdef __MWERKS__
 extern void fn_1_FA450(s32 value);
+#else
+extern void fn_1_FA450(u8 value);
+#endif
 extern void camera_update_spring_offset(LiveCamera_fn_1_B4D4 *camera);
 extern void camera_reset_transition(camera_reset_transition_Camera *);
 extern void camera_update_transition(camera_update_transition_Camera *);
@@ -262,7 +270,11 @@ extern void lbl_8006D5A4(void *,void *,void *,f32);
 extern s32 fn_80007D58(f32 *arg0);
 extern s32 fn_80007CDC(f32 *arg0);
 extern void fn_8006EDBC(void *,void *,s16 *,s16 *);
+#ifdef __MWERKS__
 extern void lbl_8006D1BC(s16,f32 *,f32 *);
+#else
+extern void lbl_8006D1BC(s32,f32 *,f32 *);
+#endif
 extern void lbl_8006D8E4(f32,f32);
 extern void mathutil_mtxA_rotate_x_s_c(f32,f32);
 extern s32 lbl_8006D24C(f32,f32);
@@ -279,7 +291,11 @@ extern s32 fn_1_40BB4(void);
 #else
 extern u8 fn_1_40BB4(void);
 #endif
+#ifdef __MWERKS__
 extern void fn_1_8658C(u8 index, camera_get_position_delta_Vec3 *out);
+#else
+extern void fn_1_8658C(s32 index, camera_get_position_delta_Vec3 *out);
+#endif
 extern void camera_load_transition_preset(void *camera);
 extern void camera_blend_transition_preset(fn_1_AFC8_Camera *cam);
 extern void fn_1_863E4(int index, void *arg);

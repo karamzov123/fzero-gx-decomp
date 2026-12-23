@@ -31,7 +31,11 @@ extern u8 fn_1_3F864(void);
 extern void fn_1_3FF90(void);
 extern int fn_1_8623C(void);
 extern void sound_se_play_always(u32 arg0);
+#ifdef __MWERKS__
 extern void fn_1_A52B0(u8 value);
+#else
+extern void fn_1_A52B0(s32 value);
+#endif
 extern u8 fn_1_B7C00(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);

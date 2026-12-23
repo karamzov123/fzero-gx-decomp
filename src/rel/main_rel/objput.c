@@ -102,7 +102,7 @@ extern void fn_80074CF4(f32 r, f32 g, f32 b);
 extern void fn_80074B40(ObjPutColor *color);
 extern void fn_80074C74(ObjPutColor *color);
 extern void fn_80077B04(f32 value);
-extern void fn_80077BBC(u8 value);
+extern void fn_80077BBC(s32 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
 extern void (*fn_80074A7C(void (*)(void)))(void);
 #ifdef __MWERKS__

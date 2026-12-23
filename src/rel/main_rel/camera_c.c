@@ -60,9 +60,21 @@ extern void fn_8006EDBC(CamVec *, CamVec *, s16 *, s16 *);
 extern void fn_8006F3E4(s16 *, s16 *, s16 *);
 extern void fn_8006FB20(f32 arg0, void *arg1);
 extern void fn_80008C20(void *arg0, void *arg1, void *arg2);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
 extern void fn_1_49514(CamColor);
 extern void fn_1_55210(void *value);

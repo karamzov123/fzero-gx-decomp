@@ -561,7 +561,11 @@ extern void fn_1_54278(s32 arg0, s32 arg1);
 extern void fn_1_5428C(f32 arg0);
 extern void fn_1_7F49C(u8, s16, u32 *);
 extern void sound_se_play_always(u32);
+#ifdef __MWERKS__
 extern void fn_1_A6840(u8 value);
+#else
+extern void fn_1_A6840(u32 value);
+#endif
 extern u32 fn_1_A6F1C(void);
 extern void fn_1_F4810(void *arg0, void *arg1, u8 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, u8 *arg7, u8 *arg8);
 extern void RumbleSetEnableMask(u8 value);
@@ -608,7 +612,11 @@ extern s32 CARDRename(s32 chan, void *oldName, void *newName);
 extern s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback);
 #include "game/name_tables.h"
 
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 #include "game/game_main.h"
 
 extern char *strncat(char *, const char *, unsigned long);

@@ -826,7 +826,11 @@ extern void fn_1_134AD4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_1380F0(const void *);
 extern void fn_1_13ABA8(u32 arg0);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 static inline f32 name_entry_pulse_scale(u8 c) {
     if (c > 9) {
         return (0.5 + (f32)(c - 10) / 6.0);

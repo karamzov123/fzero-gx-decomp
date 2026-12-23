@@ -49,7 +49,7 @@ extern s32 fn_1_1318D4(void);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32 arg0);
-extern s32 fn_1_F7BE4(u32);
+extern s32 fn_1_F7BE4(s16);
 extern void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 extern void fn_8006CE1C(f32);
 extern void fn_3_1857C(void);

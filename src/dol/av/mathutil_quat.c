@@ -19,7 +19,11 @@ extern f64 acos(f64);
 
 extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 
 static int vec_is_zero(f32 length_squared) { return length_squared < 1.1920929e-07f; }
 

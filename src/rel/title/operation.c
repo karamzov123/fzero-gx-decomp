@@ -95,8 +95,13 @@ extern void (*lbl_1_bss_26C60)(void);
 extern void fn_1_2C688(void *);
 extern void pad_update_connections(void);
 extern MachineRecord *fn_1_36AD0(void);
+#ifdef __MWERKS__
 extern void fn_1_3EB78(s32, void *, void *, u32 *);
 extern void fn_1_3EC88(s32, void *);
+#else
+extern void fn_1_3EB78(u8, void *, void *, u32 *);
+extern void fn_1_3EC88(u8, void *);
+#endif
 extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_3EF08(u8);
 extern void fn_1_3EF14(RaceState *);
@@ -151,7 +156,11 @@ extern void GXSetProjectionv(f32 *);
 extern void fn_80072270(f32 *);
 #endif
 extern void fn_800737E4(f32 (*)[4], s32);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern void mathutil_mtxA_from_quat(f32 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);

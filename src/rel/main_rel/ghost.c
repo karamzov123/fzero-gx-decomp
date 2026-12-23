@@ -338,7 +338,11 @@ extern void fn_1_80294(void *, void *, s32);
 extern void fn_1_984F0(void *);
 extern int fn_1_B7E98(int index);
 extern void fn_1_B9BE0(void);
-extern void fn_1_AA6D8(s32, s32, MemcardRequest *);
+#ifdef __MWERKS__
+extern void fn_1_AA6D8(u8, s32, MemcardRequest *);
+#else
+extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
+#endif
 void fn_1_F1D70(void);
 extern u8 fn_1_B7C00(void);
 extern int fn_1_B7CD4(void);
@@ -357,7 +361,11 @@ void fn_1_F1E30(s32 index);
 void fn_1_F1ED0(s32 index);
 extern void fn_1_49514(void *);
 s32 fn_1_F2280(s32 arg);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 void ghost_reset(void);
 void fn_1_ECE00(void);
 void fn_1_ECF68(void);
@@ -421,9 +429,21 @@ extern f32 spline_eval(f32, intptr_t, f32 *, f32 *, f32 *);
 extern f32 spline_eval(s32 count, f32 *x, f32 *z, f32 *y, f32 value);
 #define spline_eval(value, count, x, z, y) (spline_eval)((s32)(count), (x), (z), (y), (value))
 #endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16 value);
+#else
+extern void mathutil_mtxA_rotate_z(s32 value);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16 value);
+#else
+extern void mathutil_mtxA_rotate_y(s32 value);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16 value);
+#else
+extern void mathutil_mtxA_rotate_x(s32 value);
+#endif
 extern void fn_8006E5FC(void *);
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
 extern void spline_squad_eval(void *arg0, u32 count, f32 value, f32 *samples, void *table);

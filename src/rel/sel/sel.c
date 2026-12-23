@@ -677,7 +677,7 @@ extern void fn_1_3FCD4(u32);
 #ifdef __MWERKS__
 extern void fn_1_3ED8C(void *, u32, u32, u32, u32, u32, u32);
 #else
-extern void fn_1_3ED8C(void *, u8, u32, u32, u32, u32, u32);
+extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 #endif
 extern void fn_1_52E0(u8);
 extern void fn_1_5328(u8);
@@ -934,7 +934,11 @@ void *lbl_10_bss_5565C;
 s32 lbl_10_bss_55660;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
-extern void fn_1_AA6D8(int, int, MemcardRequest *);
+#ifdef __MWERKS__
+extern void fn_1_AA6D8(u8, int, MemcardRequest *);
+#else
+extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
+#endif
 extern void load_game_progress_from_save(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);

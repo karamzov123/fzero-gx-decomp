@@ -27,8 +27,13 @@ typedef struct FogColor {
 struct CourseFile;
 extern struct CourseFile *lbl_1_bss_3BE0;
 
+#ifdef __MWERKS__
 extern void fn_1_5634C(u32);
 extern void fn_1_5635C(s32, f32, f32);
+#else
+extern void fn_1_5634C(u8);
+extern void fn_1_5635C(u8, f32, f32);
+#endif
 extern void fn_1_56374(u8, u8, u8);
 extern void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
 extern void fn_80072014(FogColor color);

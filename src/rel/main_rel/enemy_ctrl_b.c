@@ -525,7 +525,11 @@ typedef struct fn_1_CD6C0_target {
 extern s32 camera_get_flags(void);
 extern s32 camera_get_state(void);
 extern u32 fn_1_101C0(void);
+#ifdef __MWERKS__
 extern void fn_1_128E8C(u8, fn_1_D0428_Record *);
+#else
+extern void fn_1_128E8C(u32, fn_1_D0428_Record *);
+#endif
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2);
 extern f32 fn_1_15E1D0(u32 arg0);

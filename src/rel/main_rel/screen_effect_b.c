@@ -122,13 +122,25 @@ extern void fn_1_7A9B8(void);
 extern void fn_1_862D4(int index, Vec3 *out);
 extern u32 fn_1_56018(s32 enable);
 extern intptr_t fn_1_7A648(void *arg0);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
 extern void fn_1_556F8(Sig_fn_1_556F8_Fn1_556F8Object *);
 extern void fn_1_5575C(Sig_fn_1_5575C_Fn1_5575CObject *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51990(void *obj);
@@ -164,7 +176,11 @@ extern void *fn_1_D35D4(void *name, void *user);
 #include "game/game_main.h"
 extern s8 fn_1_A5DC4(void);
 extern void save_perspective(void);
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void CalcSingleLight(void *value);
 extern void fn_1_55FF0(f32 scale);

@@ -60,8 +60,16 @@ extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetDstAlpha(u8 enable, u8 alpha);
 extern void fn_80071D30(void);
-extern void fn_8007423C(u32, u32, u32, u32);
-extern void fn_800743C4(s32, u32);
+#ifdef __MWERKS__
+extern void fn_8007423C(u16, u32, u32, u32);
+#else
+extern void fn_8007423C(u16, u16, u16, u16);
+#endif
+#ifdef __MWERKS__
+extern void fn_800743C4(u16, u32);
+#else
+extern void fn_800743C4(u16, u16);
+#endif
 typedef struct GXColor {
     u8 r, g, b, a;
 } GXColor;

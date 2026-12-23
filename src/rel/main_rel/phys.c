@@ -78,7 +78,7 @@ typedef struct {
 
 
 extern void avline_set_zmode(u8 zMode);
-extern void avline_draw_strip_color(u32, void *, void *);
+extern void avline_draw_strip_color(u16, void *, void *);
 extern void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void fn_1_56298(f32 r, f32 g, f32 b, f32 a);
 extern void fn_8006EE70(const Vec3 *input, s16 *output);

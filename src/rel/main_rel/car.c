@@ -497,7 +497,7 @@ extern void fn_1_560F0(s32, void *);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_5631C(GXColor *);
 extern void fn_1_5634C(u32);
-extern void fn_1_566EC(s32, s32);
+extern void fn_1_566EC(s32, u8);
 extern void shadowmap_init(void *, int);
 extern void shadowmap_free(void *, int);
 extern void shadowmap_set_target(void *, void *, void *);
@@ -506,7 +506,7 @@ extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(void *, GXColor *);
 extern void fn_1_591A0(s32 id);
 extern void fn_1_68B6C(s8, s8);
-extern void fn_1_6914(u32 index, u32 *output);
+extern void fn_1_6914(u8 index, u32 *output);
 extern u32 fn_1_6EC0(u8);
 extern s16 fn_1_7B054(void);
 void car_test_init_cars(Car *cars);
@@ -566,7 +566,11 @@ extern void fn_80071718(void *);
 extern void fn_80072270(void *);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
+#ifdef __MWERKS__
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+#else
+extern void fn_80074438(u16 arg0, u16 arg1, u32 arg2, u32 arg3);
+#endif
 extern void (*fn_80074A7C(void (*)(void)))(void);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
@@ -574,7 +578,11 @@ extern void *fn_800793D4(void *, u32, u32);
 extern u8 lbl_1_bss_8CA28;
 #include "game/story_progress.h"
 #include "game/pad_state.h"
+#ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
+#else
+extern f32 lbl_8006D188(s32);
+#endif
 extern s16 lbl_8006D46C(f32 x);
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
 extern void lbl_8006D848(f32);

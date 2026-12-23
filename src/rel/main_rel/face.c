@@ -796,16 +796,36 @@ extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
 extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
 extern void fn_80074CF4(f32, f32, f32);
-extern void fn_80074300(u32, u32, u32, u32);
-extern void fn_80074438(s32, s32, s32, s32);
+#ifdef __MWERKS__
+extern void fn_80074300(u16, u32, u32, u32);
+#else
+extern void fn_80074300(u16, u16, u16, u16);
+#endif
+#ifdef __MWERKS__
+extern void fn_80074438(u16, s32, s32, s32);
+#else
+extern void fn_80074438(u16, u16, s32, u8);
+#endif
 extern void fn_800744F8(FaceColor color, u32 z);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_80007C2C(void);
 extern void fn_80077A18(void);
 extern void *fn_80071268(void *, void *);
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
+#else
+extern void mathutil_mtxA_rotate_x(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
+#else
+extern void mathutil_mtxA_rotate_y(s32);
+#endif
+#ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_z(s16);
+#else
+extern void mathutil_mtxA_rotate_z(s32);
+#endif
 extern void fn_80072270(f32 *);
 
 
