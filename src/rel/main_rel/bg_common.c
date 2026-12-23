@@ -106,11 +106,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_zmode(u8 arg0);
 #endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#ifdef __MWERKS__
-extern void avline_queue_strip(s32 arg0, void *arg1);
-#else
 extern void avline_queue_strip(u16 arg0, void *arg1);
-#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -583,11 +579,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_zmode(u8 arg0);
 #endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#ifdef __MWERKS__
-extern void avline_queue_strip(s32 arg0, void *arg1);
-#else
 extern void avline_queue_strip(u16 arg0, void *arg1);
-#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -986,11 +978,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_zmode(u8 arg0);
 #endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#ifdef __MWERKS__
-extern void avline_queue_strip(s32 arg0, void *arg1);
-#else
 extern void avline_queue_strip(u16 arg0, void *arg1);
-#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1130,11 +1118,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_zmode(u8 arg0);
 #endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#ifdef __MWERKS__
-extern void avline_queue_strip(s32 arg0, void *arg1);
-#else
 extern void avline_queue_strip(u16 arg0, void *arg1);
-#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1433,11 +1417,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_zmode(u8 arg0);
 #endif
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#ifdef __MWERKS__
-extern void avline_queue_strip(s32 arg0, void *arg1);
-#else
 extern void avline_queue_strip(u16 arg0, void *arg1);
-#endif
 extern u8 lbl_1_bss_86EC4;
 extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
@@ -1801,7 +1781,7 @@ void fn_1_1067A8(RainWork *rain, f32 distance, f32 limit) {
         lbl_8006DCA4();
         avline_set_zmode(depth);
         avline_set_blend(1, 4, 5, 0);
-        avline_queue_strip((u16)(rain->lines_per_view * 2), &rain->lines[view * rain->lines_per_view]);
+        avline_queue_strip((s32)((u16)(rain->lines_per_view * 2)), &rain->lines[view * rain->lines_per_view]);
         avline_set_zmode(6);
     }
 }

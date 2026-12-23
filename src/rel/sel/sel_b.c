@@ -620,11 +620,7 @@ struct fn_10_1D314_Arg0 {
     u8 unk_43[1];
 };
 extern f32 lbl_8006D188(s32);
-#ifdef __MWERKS__
-extern s16 fn_10_91E8(void);
-#else
 extern int fn_10_91E8(void);
-#endif
 extern RenderView lbl_10_bss_51788[1];
 extern s32 lbl_1_bss_7180C;
 extern s16 lbl_1_bss_8CA26;
@@ -1736,7 +1732,7 @@ void fn_10_E45C(void) {
 
         index = item->unk_14;
         if (item->unk_0[index].value == 0 &&
-            fn_10_91E8() < 2 &&
+            (s16)fn_10_91E8() < 2 &&
             found == 1) {
             fn_1_13ABA8(0);
             fn_1_49410();

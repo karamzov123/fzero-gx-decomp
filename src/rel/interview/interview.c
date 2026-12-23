@@ -93501,11 +93501,7 @@ extern void fn_1_154F98(s32);
 extern void fn_1_154FD8(void);
 extern void fn_1_154ED0(void *);
 extern void sound_stream_fade(s32, s32);
-#ifdef __MWERKS__
-extern void sound_bgm_play(void *, u32);
-#else
 extern void sound_bgm_play(void *, u8);
-#endif
 extern void fn_1_A2E24(u32, u32, s32);
 extern void fn_1_15B654(void);
 extern void ADXT_SetOutVol(void *, s32);
@@ -93628,7 +93624,7 @@ void fn_17_1798(void) {
     if (lbl_17_bss_20 == iv_time(&lbl_17_data_63058.unk_24)) {
         lbl_17_bss_5C = 9;
         fn_1_154F1C();
-        sound_bgm_play(lbl_1_bss_6EAD0->bgm, 19);
+        sound_bgm_play(lbl_1_bss_6EAD0->bgm, (u32)19);
         lbl_17_bss_D4 = -75;
         lbl_1_bss_6EAB4 &= ~4;
         ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, -75);
@@ -93986,21 +93982,13 @@ extern void game_b_init_effect_archive(void);
 extern u32 light_calc_buf_size(u16,u16,u16);
 extern void light_init_buf(u8 *buf);
 extern void LightMain(u8 *buf);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16);
-#else
 extern void mathutil_mtxA_rotate_y(s32);
-#endif
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80051E64(void *adxt, void *work, u32 size);
-#ifdef __MWERKS__
-extern void sound_bgm_play(void *, u32);
-#else
 extern void sound_bgm_play(void *, u8);
-#endif
 extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
 extern void fn_1_C2454(void);
@@ -94038,7 +94026,7 @@ void fn_17_2D5C(TaskManager *arg0, TaskManager *arg1) {
     lbl_17_bss_16C = -0x2000;
     lbl_17_bss_16E = 0x2000;
     lbl_8006D758();
-    mathutil_mtxA_rotate_y(lbl_17_bss_16E);
+    mathutil_mtxA_rotate_y((s16)lbl_17_bss_16E);
     mathutil_mtxA_rotate_x(lbl_17_bss_16C);
     lbl_8006E1B0(&lbl_17_bss_154, &lbl_17_bss_160);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
@@ -94054,7 +94042,7 @@ void fn_17_2D5C(TaskManager *arg0, TaskManager *arg1) {
     }
     fn_80051E64(lbl_1_bss_6EAD0->voice, lbl_1_bss_6EAD0->unk_944A0, 0x3000);
     lbl_1_bss_6EAB4 &= 0xFFFFFFD3;
-    sound_bgm_play(lbl_1_bss_6EAD0->bgm, 0x12);
+    sound_bgm_play(lbl_1_bss_6EAD0->bgm, (u32)0x12);
     ADXT_SetOutVol(lbl_1_bss_6EAD0->bgm, lbl_17_bss_D4);
     ADXT_SetOutVol(lbl_1_bss_6EAD0->voice, lbl_17_bss_D6);
     memset(&lbl_17_bss_60, 0, 0x74);
@@ -94271,11 +94259,7 @@ void fn_17_3410(void) {
     }
 }
 
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16);
-#else
 extern void mathutil_mtxA_rotate_y(s32);
-#endif
 void tv_logo_disp(void) {
     void *object;
     s16 i;
@@ -94301,19 +94285,19 @@ void tv_logo_disp(void) {
 
             switch (i) {
             case 2:
-                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_1E);
+                mathutil_mtxA_rotate_y((s16)lbl_17_bss_170.unk_1E);
                 break;
             case 3:
-                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_20);
+                mathutil_mtxA_rotate_y((s16)lbl_17_bss_170.unk_20);
                 mathutil_mtxA_rotate_z(lbl_17_bss_170.unk_22);
                 break;
             case 4:
-                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_24);
+                mathutil_mtxA_rotate_y((s16)lbl_17_bss_170.unk_24);
                 mathutil_mtxA_rotate_z(lbl_17_bss_170.unk_26);
                 break;
             case 0:
             case 1:
-                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_1C);
+                mathutil_mtxA_rotate_y((s16)lbl_17_bss_170.unk_1C);
                 break;
             }
 
@@ -94896,11 +94880,7 @@ void fn_17_4E50(void) {
 typedef struct InterviewValue { void *value_0; } InterviewValue;
 typedef struct fn_17_4E54_InterviewEntry { InterviewValue *value_0; u8 pad_4[8]; } fn_17_4E54_InterviewEntry;
 
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16);
-#else
 extern void mathutil_mtxA_rotate_y(s32);
-#endif
 void fn_17_4E54(void) {
     f32 angle = lbl_17_bss_2C;
     u8 matrix[0x30];
@@ -94908,8 +94888,8 @@ void fn_17_4E54(void) {
 
     lbl_8006DCA4();
     lbl_8006E0B4(0.0f, -1.7f, -24.0f);
-    if (lbl_17_bss_2C > 2.0f) mathutil_mtxA_rotate_y(0x3000);
-    else mathutil_mtxA_rotate_y(0x2000);
+    if (lbl_17_bss_2C > 2.0f) mathutil_mtxA_rotate_y((s16)0x3000);
+    else mathutil_mtxA_rotate_y((s16)0x2000);
     lbl_8006E14C(angle);
     fn_1_55FC4(angle);
     fn_80072558();

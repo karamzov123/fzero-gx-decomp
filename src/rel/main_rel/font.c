@@ -214,11 +214,7 @@ extern int vsprintf(char *buf, const char *format, __va_list args);
 #include "game/mode.h"
 #include "game/pad_state.h"
 extern u8 __ctype_map[];
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
 #include "msl/stdlib.h"
 void fn_1_487EC(void);
 int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad);
@@ -846,7 +842,7 @@ void fn_1_48D80(const fn_1_48D80_Sprite *sprite) {
     } else {
         lbl_8006D7F4(x, y, 0.0f);
     }
-    mathutil_mtxA_rotate_z(-sprite->rot);
+    mathutil_mtxA_rotate_z((s16)-sprite->rot);
     lbl_8006E15C(sprite->scaleX, sprite->scaleY, 1.0f);
     lbl_8006E1B0(&v[0], &v[0]);
     lbl_8006E1B0(&v[1], &v[1]);

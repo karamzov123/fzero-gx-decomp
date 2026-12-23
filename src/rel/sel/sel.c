@@ -700,13 +700,8 @@ extern int fn_1_F89E4(u8);
 u16 lbl_10_bss_5174E;
 u8 lbl_10_bss_51750;
 u16 lbl_10_bss_51752;
-#ifdef __MWERKS__
-extern u8 bg_lig_const_zero_b(void);
-extern u8 bg_lig_const_zero_c(void);
-#else
 extern int bg_lig_const_zero_b(void);
 extern int bg_lig_const_zero_c(void);
-#endif
 extern s32 fn_1_12F228(void);
 extern u32 fn_1_EB4BC(void);
 extern u8 fn_1_B7C00(void);
@@ -1889,7 +1884,7 @@ void fn_10_21EC(void) {
                             lbl_1_bss_8B3A0.courses->unk_1A = 1;
                         }
                         fn_1_12F1E8(0);
-                        if (bg_lig_const_zero_c() != 0 || bg_lig_const_zero_b() == 0) {
+                        if ((u8)bg_lig_const_zero_c() != 0 || (u8)bg_lig_const_zero_b() == 0) {
                             if (lbl_10_bss_51752 == 1) {
                                 fn_1_7B2E8(lbl_1_bss_8B3A0.unk_90);
                                 lbl_10_bss_5174E = 180;
@@ -1976,7 +1971,7 @@ void fn_10_21EC(void) {
                 }
                 if (count > 0) {
                     fn_1_12F1E8(0);
-                    if (bg_lig_const_zero_c() != 0 || bg_lig_const_zero_b() == 0) {
+                    if ((u8)bg_lig_const_zero_c() != 0 || (u8)bg_lig_const_zero_b() == 0) {
                         if (lbl_10_bss_51752 == 1) {
                             fn_1_7B2E8(lbl_1_bss_8B3A0.unk_90);
                             lbl_10_bss_5174E = 180;
@@ -3620,7 +3615,7 @@ void fn_10_6518(void) {
         sound_se_play(0xA9120500);
     }
     gs = &lbl_1_bss_8B3A0;
-    if ((gs->flags & 0x40000000) && !bg_lig_const_zero_c()) {
+    if ((gs->flags & 0x40000000) && !(u8)bg_lig_const_zero_c()) {
         for (j = 0; j < 4; j++) {
             if (!bg_lig_const_one_b(j)) {
                 continue;

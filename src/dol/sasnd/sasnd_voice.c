@@ -120,11 +120,7 @@ extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
 
 extern void fn_80064A30(u16, u32);
-#ifdef __MWERKS__
-extern void fn_800643F4(u16);
-#else
 extern void fn_800643F4(u32);
-#endif
 extern void fn_800622B0(void);
 extern u32 AXGetMode(void);
 extern void AXSetMode(u32);
@@ -483,7 +479,7 @@ void fn_8005FDE0(u32 arg0) {
             case 2:
                 {
                     u32 id = event + 0xb000;
-                    fn_800643F4(id);
+                    fn_800643F4((u16)id);
                     fn_80064A30(id, 0x0f00000f);
                 }
                 break;

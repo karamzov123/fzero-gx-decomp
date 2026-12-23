@@ -417,11 +417,7 @@ extern f32 spline_eval(f32, intptr_t, f32 *, f32 *, f32 *);
 extern f32 spline_eval(s32 count, f32 *x, f32 *z, f32 *y, f32 value);
 #define spline_eval(value, count, x, z, y) (spline_eval)((s32)(count), (x), (z), (y), (value))
 #endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16 value);
-#else
 extern void mathutil_mtxA_rotate_z(s32 value);
-#endif
 extern void mathutil_mtxA_rotate_y(s32 value);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16 value);

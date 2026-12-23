@@ -151,11 +151,7 @@ extern void fn_8006E978(void *, void *, void *);
 extern void fn_8006EB4C(Quat_29A0C *, Quat_29A0C *, Quat_29A0C *, f32);
 #include "game/story_progress.h"
 extern const f32 lbl_1_rodata_3508[4];
-#ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
-#else
 extern f32 lbl_8006D188(s32);
-#endif
 extern void lbl_8006D1B8(s16, f32 *);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void lbl_8006D5F0(void *, void *, f32);
@@ -3475,8 +3471,8 @@ void fn_1_29A0C(CarBody *m)
     }
     m->unk_5D4 = m->unk_5D4 + (0.05f * (sway - m->unk_5D4));
     a = m->unk_5D4;
-    t = (s16)(182.04444885253906f * (0.5f * (a * lbl_8006D188((lbl_801A66A0 * 0x109)))));
-    bounce = 0.006f * (a * lbl_8006D188((lbl_801A66A0 * 0x1A3)));
+    t = (s16)(182.04444885253906f * (0.5f * (a * lbl_8006D188((s16)(lbl_801A66A0 * 0x109)))));
+    bounce = 0.006f * (a * lbl_8006D188((s16)(lbl_801A66A0 * 0x1A3)));
     if (m->unk_481 < 90 && m->unk_6 > 40) {
         bounce = bounce + (0.5f * (1.0f - m->unk_481 / 90.0f));
     }

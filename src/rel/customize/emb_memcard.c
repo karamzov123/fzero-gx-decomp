@@ -32,11 +32,7 @@ extern s32 fn_1_B7CD4(void);
 extern void fn_1_B9BE0(void);
 extern void fn_1_B9C0C(void);
 extern void fn_1_B9DE8(MemcardWork *);
-#ifdef __MWERKS__
-extern s8 fn_1_BA144(MemcardWork *);
-#else
 extern s32 fn_1_BA144(MemcardWork *);
-#endif
 extern void fn_1_BC29C(MemcardWork *);
 extern void fn_1_BC310(MemcardWork *);
 extern void fn_1_C0510(MemcardWork *);
@@ -152,7 +148,7 @@ void emb_memcard_wait_ready(void) {
     s16 result;
 
     lbl_3_bss_A179C = 0;
-    result = fn_1_BA144(&lbl_3_bss_7ED58);
+    result = (s8)fn_1_BA144(&lbl_3_bss_7ED58);
     if (result == 0) {
         lbl_3_data_1A18 = 1;
     } else if (result == 1) {

@@ -126,11 +126,7 @@ int fn_1_159588(int arg) {
 #include "game/rand.h"
 
 #include "game/game_main.h"
-#ifdef __MWERKS__
-extern s8 fn_1_46DC4(void *object);
-#else
 extern s32 fn_1_46DC4(void *object);
-#endif
 
 void fn_1_1596DC(int index) {
     RankingArchive *entry;
@@ -155,7 +151,7 @@ void fn_1_1596DC(int index) {
             if (entry->ids[i] == -1) {
                 break;
             }
-            if (fn_1_46DC4(lbl_1_data_FCD4[entry->ids[i]].paths[lbl_801A66B4]) != 0) {
+            if ((s8)fn_1_46DC4(lbl_1_data_FCD4[entry->ids[i]].paths[lbl_801A66B4]) != 0) {
                 lbl_1_bss_8F588[entry->ids[i]] = count;
             }
         }

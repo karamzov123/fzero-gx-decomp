@@ -526,11 +526,7 @@ extern BOOL DVDOpen(const char *, DVDFileInfo *);
 extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern void fn_1_14FEAC(u8, u8, u8, u32 *, s16);
 extern void *fn_1_154E34(s32 *);
-#ifdef __MWERKS__
-extern u32 fn_1_1563E8(const u8 *, u32);
-#else
 extern u16 fn_1_1563E8(const u8 *, u32);
-#endif
 extern void fn_1_1596DC(u32);
 extern void pad_init_state(void);
 
@@ -581,11 +577,7 @@ extern s32 CARDRename(s32 chan, void *oldName, void *newName);
 extern s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback);
 #include "game/name_tables.h"
 
-#ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
-#else
 extern f32 lbl_8006D188(s32);
-#endif
 #include "game/game_main.h"
 
 extern char *strncat(char *, const char *, unsigned long);
@@ -4945,7 +4937,7 @@ void fn_1_AECCC(CardTask *arg0) {
                 case -1:
                     break;
                 case 0: {
-                    u16 sum = fn_1_1563E8(&card->buffer->type, card->size - 2);
+                    u16 sum = (u32)fn_1_1563E8(&card->buffer->type, card->size - 2);
                     CardWork *card2 = arg0->work;
                     if (card2->buffer->checksum != sum) {
                         card2->result = -0x7C;
@@ -6920,7 +6912,7 @@ void fn_1_B277C(CardTask *ctx) {
             case 0: {
                 u16 r;
                 w = ctx->work;
-                r = fn_1_1563E8(&w->buffer->type, w->size - 2);
+                r = (u32)fn_1_1563E8(&w->buffer->type, w->size - 2);
                 if (ctx->work->buffer->checksum != r ||
                     (ctx->work->buffer->type == 5 &&
                      ctx->work->buffer->version != lbl_1_rodata_4AE0[5].unk_3E)) {
@@ -10347,7 +10339,7 @@ void fn_1_BC29C(void *unused) {
 
 /* |sin| of the frame timer, scaled to a 16-bit angle */
 
-#define WAVE(shift) PPC_FABS(lbl_8006D188(lbl_1_bss_718BC << (shift)))
+#define WAVE(shift) PPC_FABS(lbl_8006D188((s16)(lbl_1_bss_718BC << (shift))))
 
 /* top of list row i: rows are 19 units apart */
 

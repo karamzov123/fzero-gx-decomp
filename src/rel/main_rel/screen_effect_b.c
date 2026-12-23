@@ -122,11 +122,7 @@ extern void fn_1_7A9B8(void);
 extern void fn_1_862D4(int index, Vec3 *out);
 extern u32 fn_1_56018(s32 enable);
 extern intptr_t fn_1_7A648(void *arg0);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16);
-#else
 extern void mathutil_mtxA_rotate_x(s32);
-#endif
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
 #else
@@ -136,11 +132,7 @@ extern void fn_1_556F8(Sig_fn_1_556F8_Fn1_556F8Object *);
 extern void fn_1_5575C(Sig_fn_1_5575C_Fn1_5575CObject *);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_5616C(s32 index, f32 x, f32 y);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
 
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51990(void *obj);
@@ -1277,17 +1269,17 @@ void fn_1_7A6B4(void) {
             lbl_8006D7DC(&dst->pos);
             mathutil_mtxA_rotate_z(dst->rot_z);
             mathutil_mtxA_rotate_y(dst->rot_y);
-            mathutil_mtxA_rotate_x(dst->rot_x - src->rot_x);
+            mathutil_mtxA_rotate_x((s16)(dst->rot_x - src->rot_x));
             mathutil_mtxA_rotate_y(-src->rot_y);
-            mathutil_mtxA_rotate_z(-src->rot_z);
+            mathutil_mtxA_rotate_z((s16)-src->rot_z);
             lbl_8006E0C8(src);
             lbl_8006DB74(dst->matrix);
             lbl_8006D7DC(&dst->previous_offset);
             mathutil_mtxA_rotate_z(dst->previous_rot_z);
             mathutil_mtxA_rotate_y(dst->previous_rot_y);
-            mathutil_mtxA_rotate_x(dst->previous_rot_x - src->rot_x);
+            mathutil_mtxA_rotate_x((s16)(dst->previous_rot_x - src->rot_x));
             mathutil_mtxA_rotate_y(-src->rot_y);
-            mathutil_mtxA_rotate_z(-src->rot_z);
+            mathutil_mtxA_rotate_z((s16)-src->rot_z);
             lbl_8006E0C8(src);
             lbl_8006DB74(dst->previous_matrix);
         }

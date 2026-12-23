@@ -532,11 +532,7 @@ extern void camera_set_selected_value(u8 value);
 #endif
 extern u8 fn_1_86810(s32);
 extern struct GameCar *fn_1_868C0(s8 index);
-#ifdef __MWERKS__
-extern struct GameCar *fn_1_86900(s8);
-#else
 extern struct GameCar *fn_1_86900(s32);
-#endif
 extern void fn_1_87074(void);
 extern u32 fn_1_8C884(s32);
 extern u32 fn_1_8D5F0(s16);
@@ -571,11 +567,7 @@ extern void fn_1_A2210(u8);
 extern void sound_se_play_always(u32 arg0);
 extern void fn_1_A2DF4(int arg0, u32 arg1, int arg2);
 extern void fn_1_A2E24(int arg0, u32 arg1, int arg2);
-#ifdef __MWERKS__
-extern void sound_countdown_play(u8);
-#else
 extern void sound_countdown_play(s32);
-#endif
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
 extern void fn_1_A75DC(struct GameCar *, s32);
@@ -723,11 +715,7 @@ extern const u16 lbl_1_rodata_DCD4[];
 extern const u16 lbl_1_rodata_DCDC[4][5][2];
 extern const u16 lbl_1_rodata_DD2C[4];
 extern const u16 lbl_1_rodata_DD34[6][3];
-#ifdef __MWERKS__
-extern f32 lbl_8006D188(s16 angle);
-#else
 extern f32 lbl_8006D188(s32 angle);
-#endif
 extern s32 lbl_8006D24C(f32, f32);
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
@@ -2231,7 +2219,7 @@ static void game_draw_sprite_strip(void)
     packet.flags = 13;
     packet.scale_x = 0.0625f;
     for (n = 0, i = 0; n < 16; n++, i += 0x800) {
-        s = 1.0f + lbl_8006D188(value - i);
+        s = 1.0f + lbl_8006D188((s16)(value - i));
         {
             f32 dx = 10.0f * n;
             packet.x = 14.0f + dx;
@@ -3355,7 +3343,7 @@ static void game_goto_setting(void)
     lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_4DE04();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        car = fn_1_86900(fn_1_8623C());
+        car = fn_1_86900((s8)fn_1_8623C());
         if (car == NULL) {
             car = fn_1_868C0(0);
         }
@@ -3451,7 +3439,7 @@ static void game_goto_next_stage(void)
     lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_4DE04();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        car = fn_1_86900(fn_1_8623C());
+        car = fn_1_86900((s8)fn_1_8623C());
         if (car == NULL) {
             car = fn_1_868C0(0);
         }
@@ -3552,7 +3540,7 @@ static void game_restart(s32 mode)
     lbl_1_bss_6EAB4 |= 0x2C;
     fn_1_4DE04();
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        car = fn_1_86900(fn_1_8623C());
+        car = fn_1_86900((s8)fn_1_8623C());
         if (car == NULL) {
             car = fn_1_868C0(0);
         }
@@ -4698,7 +4686,7 @@ void start_countdown(u16 *timer) {
                 lbl_1_bss_26B48 = 1;
             }
         }
-        sound_countdown_play(*timer / 60);
+        sound_countdown_play((u8)(*timer / 60));
     } else {
         fn_1_4060();
         lbl_1_bss_25E7C = -1;
@@ -6140,7 +6128,7 @@ void fn_1_3867C(void) {
     fn_1_12F194();
     fn_80008BA8(records, lbl_1_bss_718C0->players, sizeof(records));
     for (i = 0; i < 4; i++) {
-        car = fn_1_86900(i);
+        car = fn_1_86900((s8)i);
         fn_1_12C0EC(&lbl_1_bss_26C70.unk_1C[i]);
         if (car != NULL) {
             if (car->unk_328 == records[i].unk_2 && lbl_1_bss_960 != 9) {
@@ -6289,7 +6277,7 @@ void fn_1_38CF4(void) {
     }
 
     for (i = 0; i < 4; i++) {
-        drv = fn_1_86900(i);
+        drv = fn_1_86900((s8)i);
         if (drv != NULL && !(drv->unk_390 & 0x04000000)) {
             lbl_1_bss_2A7E0[drv->unk_328].unk_3B8 = drv->unk_3B8;
             for (k = 0; k < 6; k++) {
@@ -6308,7 +6296,7 @@ void fn_1_38CF4(void) {
     OSSetCurrentHeap(save);
 
     for (i = 0; i < 4; i++) {
-        car = fn_1_86900(i);
+        car = fn_1_86900((s8)i);
         if (car != NULL) {
             if (lbl_1_bss_8B3A0.players[i].unk_8 != (u8)(1 << car->unk_3B8)) {
                 if (car->unk_390 & 0x04000000) {
@@ -7050,7 +7038,7 @@ void fn_1_3B11C(void)
         }
     }
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && fn_1_485A8(0x97) == 0) {
-        car = fn_1_86900(fn_1_8623C());
+        car = fn_1_86900((s8)fn_1_8623C());
         if (car == NULL) {
             car = fn_1_868C0(0);
         }

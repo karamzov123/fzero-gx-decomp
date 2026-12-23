@@ -40,11 +40,7 @@ extern void *fn_1_12F118(void);
 extern void fn_1_14F6F8(u8 arg0, u8 arg1, u8 arg2, void *arg3);
 
 #include "game/scene_work.h"
-#ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
-#else
 extern u16 fn_1_584AC(void);
-#endif
 extern void fn_1_862D4(u32 arg0, void *arg1);
 extern u32 fn_1_1FB80(void *arg0, s32 arg1);
 extern int game_b_strtable_find(StringTable *table, const char *value);
@@ -316,7 +312,7 @@ void fn_1_9885C(BurnerObj *obj) {
 
     obj->state = 0;
     obj->curColor = obj->color;
-    obj->frame = fn_1_584AC() & 1;
+    obj->frame = (u32)fn_1_584AC() & 1;
     lbl_8006D7DC(&owner->pos);
     lbl_8006DFC4(owner->unk_EC);
     lbl_8006E1B0(&obj->pos, &obj->worldPos);
@@ -328,11 +324,7 @@ void fn_1_988D8(void) {
 
 extern Car *fn_1_868C0(s8 index);
 extern void fn_1_8645C(int index, void *arg);
-#ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
-#else
 extern u16 fn_1_584AC(void);
-#endif
 #include "game/mode.h"
 #include "mathutil_data.h"
 
@@ -547,11 +539,7 @@ extern void *ord_tbl_get_entry_for_pos(fn_1_98E18_Vec *pos);
 
 
 
-#ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
-#else
 extern u16 fn_1_584AC(void);
-#endif
 
 extern void * ord_tbl_alloc_node(u32 amount);
 void fn_1_98F28();
@@ -672,11 +660,7 @@ typedef struct {
 extern f32 fn_1_9A0A8(fn_1_98F28_Owner *owner);
 extern f32 get_perspective_tan(void);
 extern f32 lbl_8006D534(void *, void *);
-#ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
-#else
 extern u16 fn_1_584AC(void);
-#endif
 extern int fn_1_6EC0(u8);
 extern void bg_draw_sprite_list(s32, fn_1_98F28_Sprite *);
 extern void bg_draw_sprite(fn_1_98F28_Sprite *);

@@ -440,11 +440,7 @@ typedef struct LigEvt {
 	LigSrc *unk_8;
 } LigEvt;
 
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16 angle);
-#else
 extern void mathutil_mtxA_rotate_z(s32 angle);
-#endif
 /* Retail emits this conversion inline at each of its three call sites: fn_1_D7C44's
    172 instructions contain no call to a scaling helper, and the symbol does not exist in
    symbols.txt. A plain `static` would emit it out of line and add 28 bytes of .text,
@@ -465,7 +461,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	lbl_8006DCA4();
 	lbl_8006E1B0(src, stackbuf);
 	lbl_8006D7DC(stackbuf);
-	mathutil_mtxA_rotate_z(src->unk_28);
+	mathutil_mtxA_rotate_z((s16)src->unk_28);
 	memset(&obj, 0, 0x40);
 	lbl_8006DB74(obj.mtx);
 	obj.width = 0.70710677f * src->unk_24;
@@ -808,11 +804,7 @@ typedef struct {
     LigSource *source;
 } LigObject;
 
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16 angle);
-#else
 extern void mathutil_mtxA_rotate_z(s32 angle);
-#endif
 #define LIG_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 typedef struct BgSanModelHeader {
@@ -841,7 +833,7 @@ void fn_1_D8878(LigSource *src) {
     lbl_8006DCA4();
     lbl_8006E1B0(&src->pos, &tmp);
     lbl_8006D7DC(&tmp);
-    mathutil_mtxA_rotate_z(src->angle);
+    mathutil_mtxA_rotate_z((s16)src->angle);
 
     dist = lig_camera_dist(&src->pos, &cam);
 

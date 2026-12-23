@@ -228,11 +228,7 @@ extern u32 fn_1_F47AC(void);
 extern void enemy_ctrl_d_update_mode(Machine *m);
 extern void enemy_ctrl_d_update_formation(Machine *car);
 extern void fn_80006E10(const char *path);
-#ifdef __MWERKS__
-extern s16 lbl_8006D24C(f32 x, f32 y);
-#else
 extern s32 lbl_8006D24C(f32 x, f32 y);
-#endif
 extern void *fn_800793D4(void *arg0, u32 arg1, u32 arg2);
 extern size_t fread(void *dst, size_t size, size_t count, void *file);
 extern EnemyFile *fopen(const char *name, const char *mode);
@@ -1425,7 +1421,7 @@ void enemy_ctrl_update_ai(Machine *car) {
                 } else {
                     tmp = tmp - prog->unk_108;
                 }
-                if (abs(lbl_8006D24C(tmp, z->end - prog->unk_100)) > 0x1000) {
+                if (abs((s16)lbl_8006D24C(tmp, z->end - prog->unk_100)) > 0x1000) {
                     continue;
                 }
                 tmp = 0.5 * (z->right + z->left);
@@ -1838,7 +1834,7 @@ void enemy_ctrl_update_ai(Machine *car) {
             f32 tilt;
 
             fn_8006E2B0(car->unk_1BC, v);
-            tilt = lbl_8006D24C(-v[2], v[1]) / 2048.0f;
+            tilt = (s16)lbl_8006D24C(-v[2], v[1]) / 2048.0f;
             ai->unk_8 = CLAMP(tilt, -1.0, 1.0);
             ai->throttle = cpu_level.unk_4;
         }

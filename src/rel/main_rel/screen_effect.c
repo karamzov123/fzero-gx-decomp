@@ -216,11 +216,7 @@ extern s32 lbl_8006D2AC(f32);
 extern s16 lbl_8006D2AC(f32);
 #endif
 extern f32 lbl_8006D188(s32);
-#ifdef __MWERKS__
-extern s32 lbl_8006D3D0(f32 x);
-#else
 extern s16 lbl_8006D3D0(f32 x);
-#endif
 extern u32 GXGetTexObjFmt(void *arg0);
 extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
@@ -1935,7 +1931,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
                 f32 kb = k * ((x + 1) - 32.0f);
                 f32 h1 = depth + kb * ((x + 1) - 32.0f);
                 s32 a = lbl_8006D2AC(h1 - h0);
-                dx = -h0 * lbl_8006D21C((s16)(a - lbl_8006D3D0(1.46f * lbl_8006D188(a))));
+                dx = -h0 * lbl_8006D21C((s16)(a - (s32)lbl_8006D3D0(1.46f * lbl_8006D188(a))));
                 dy = 0;
                 break;
             }

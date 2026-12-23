@@ -70,11 +70,7 @@ void fn_1_933D8(Rob *rob, RobSlot *slot, s32 motion); /* see game/rob_motion.h *
 extern void ADXT_Stop(struct ADXTHandle *);
 extern void *camera_get_state_object(void);
 extern void camera_update_state(void *);
-#ifdef __MWERKS__
-extern u8 fn_15_5864(void);
-#else
 extern s32 fn_15_5864(void);
-#endif
 extern void *fn_1_12A290(s32);
 extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(intptr_t value);
@@ -3665,7 +3661,7 @@ void fn_1_95950(Rob *rob) {
             if (v4 == 34 && rob->lod == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) {
                 if (v18 != 1 && v18 != 5 && v18 != 9 && v18 != 11 && v18 != 13 && v18 != 15) continue;
             } else if (v4 == 34 && rob->lod == 1 && lbl_1_bss_960 == 14) {
-                if (v18 - 1 > 3 && fn_15_5864() == 4) continue;
+                if (v18 - 1 > 3 && (u8)fn_15_5864() == 4) continue;
             } else if (v4 == 19 && rob->lod == 2 && lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
             name = findPart(rob->character, v18);
             sprintf(path, "%s.skl", name);

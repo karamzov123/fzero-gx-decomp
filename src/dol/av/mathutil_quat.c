@@ -19,11 +19,7 @@ extern f64 acos(f64);
 
 extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D0E8(f32);
-#ifdef __MWERKS__
-extern f32 lbl_8006D188(s16);
-#else
 extern f32 lbl_8006D188(s32);
-#endif
 
 static int vec_is_zero(f32 length_squared) { return length_squared < 1.1920929e-07f; }
 
@@ -71,7 +67,7 @@ void fn_8006E5FC(f32 *arg0) {
     }
 }
 
-static inline f32 mathutil_cos(s16 angle) { return lbl_8006D188(angle + 0x4000); }
+static inline f32 mathutil_cos(s16 angle) { return lbl_8006D188((s16)(angle + 0x4000)); }
 
 /* Rotation by angle about axis (SMB1: mathutil_quat_from_axis_angle). The squared length is the mathutil kernel. */
 void fn_8006E7E4(Vec4 *quat, Vec3 *axis, s32 angle) {
@@ -85,7 +81,7 @@ void fn_8006E7E4(Vec4 *quat, Vec3 *axis, s32 angle) {
     } else {
         s32 half = (s16)angle;
 
-        scale = lbl_8006D0E8(scale) * lbl_8006D188(half >> 1);
+        scale = lbl_8006D0E8(scale) * lbl_8006D188((s16)(half >> 1));
         half >>= 1;
         quat->x = axis->x * scale;
         quat->y = axis->y * scale;

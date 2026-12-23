@@ -144,11 +144,7 @@ extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
 extern void camera_set_entry_field_0xa8(u8,s16);
 extern s32 fn_1_3F1AC(void);
-#ifdef __MWERKS__
-extern void sound_bgm_play(void *, u32);
-#else
 extern void sound_bgm_play(void *, u8);
-#endif
 extern u32 lbl_1_bss_6F23C;
 #include "game/story_progress.h"
 // lbl_1_bss_6EAD0: .bss size 0x708, 6 refs from game.c (its first word is used here)
@@ -1142,7 +1138,7 @@ for(i=first;i<=end;i++) {
 #if VERSION != VERSION_JPN
             if(!lbl_7_bss_198C && !fn_1_3F1AC())
 #endif
-                sound_bgm_play(handle,(u8)value);
+                sound_bgm_play(handle, (u32)((u8)value));
             break;
         case 2: lbl_1_bss_6EAB4|=value;break;
         }

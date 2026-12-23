@@ -189,11 +189,7 @@ extern s32 fn_1_6F84(void);
 extern u32 fn_1_20A5C(void *, void *);
 extern void *fn_1_79E54(CourseModelSet *arg0, u32 *outId, f32 *outF, s32 advance, f32 scale);
 extern void *fn_1_7A240(CourseModelSet *arg0, u32 *outId, f32 *outF, CourseModelSet *arg3, f32 scale);
-#ifdef __MWERKS__
-extern void lbl_8006D1BC(s16, f32 *, f32 *);
-#else
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
-#endif
 extern void lbl_8006D9E8(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void fn_1_566EC(int enable, u8 alpha);
@@ -1857,7 +1853,7 @@ void fn_1_9BBE4(CourseObject *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
             v20 = 1.0f;
         } else {
             if ((v17 & 0x100000) != 0) {
-                lbl_8006D1BC((v16 + (STATE.unk_44 << 8)), &loc_24, &loc_20);
+                lbl_8006D1BC((s16)(v16 + (STATE.unk_44 << 8)), &loc_24, &loc_20);
                 lbl_8006D9E8(loc_24, 0.0f, loc_20);
             } else {
                 lbl_8006DCA4();

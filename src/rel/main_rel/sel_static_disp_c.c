@@ -27,11 +27,7 @@ extern s32 fn_1_3F864(void);
 extern void fn_1_3FF90(void);
 extern int fn_1_8623C(void);
 extern void sound_se_play_always(u32 arg0);
-#ifdef __MWERKS__
-extern void fn_1_A52B0(u8 value);
-#else
 extern void fn_1_A52B0(s32 value);
-#endif
 extern u8 fn_1_B7C00(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);
@@ -571,7 +567,7 @@ void fn_1_14A284(void) {
         if (lbl_1_bss_3C30.unk_5 == 2) {
             value = fn_1_149FB4(index);
             if (value + 1 > 30 ? 0 : value + 1 >= 1) {
-                fn_1_A52B0(value + 1);
+                fn_1_A52B0((u8)(value + 1));
             }
         } else {
             sound_se_play(0xA9071F00);

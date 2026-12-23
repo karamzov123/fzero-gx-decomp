@@ -67,13 +67,8 @@ extern void lbl_8006E0C8(Vec3 *value);
 extern void lbl_8006E1B0(void *p0, void *p1);
 extern void lbl_8006E1C0(void *, void *);
 extern void mathutil_mtxA_from_quat(void *p0);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16 p0);
-extern void mathutil_mtxA_rotate_y(s16 angle);
-#else
 extern void mathutil_mtxA_rotate_x(s32 p0);
 extern void mathutil_mtxA_rotate_y(s32 angle);
-#endif
 
 void fn_8006ED0C(Vec3 *arg0, Vec3 *arg1, s16 *arg2) {
     f32 dx;
@@ -179,8 +174,8 @@ void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2) {
     angle_x = lbl_8006D24C(dy, distance);
     angle_y = lbl_8006D24C(dx, dz);
     lbl_8006D91C(-arg2);
-    mathutil_mtxA_rotate_x(-angle_x);
-    mathutil_mtxA_rotate_y(-angle_y);
+    mathutil_mtxA_rotate_x((s16)-angle_x);
+    mathutil_mtxA_rotate_y((s16)-angle_y);
     lbl_8006E0C8(arg0);
 }
 
@@ -201,7 +196,7 @@ void fn_8006F120(Vec3 *arg0, Vec3 *arg1) {
     angle_x = lbl_8006D24C(dy, distance);
     angle_y = lbl_8006D24C(dx, dz);
     lbl_8006D890(-angle_x);
-    mathutil_mtxA_rotate_y(-angle_y);
+    mathutil_mtxA_rotate_y((s16)-angle_y);
     lbl_8006E0C8(arg0);
 }
 

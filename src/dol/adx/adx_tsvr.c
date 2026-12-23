@@ -44,13 +44,8 @@ extern s32 ADXSJD_GetTotalNumSmpl(void *);
 extern s32 ADXSJD_GetOutBps(void *);
 extern s32 ADXSJD_GetFormat(void *);
 extern void *ADXSJD_GetSpsdInfo(void *);
-#ifdef __MWERKS__
-extern s16 ADXSJD_GetDefPan(void *, s32);
-extern s16 ADXSJD_GetDefOutVol(void *);
-#else
 extern s32 ADXSJD_GetDefPan(void *, s32);
 extern s32 ADXSJD_GetDefOutVol(void *);
-#endif
 extern void ADXSJD_RestoreSnapshot(void *);
 extern void ADXSJD_TakeSnapshot(AdxSjdHandle *arg0);
 extern void ADXSJD_SetTrapNumSmpl(void *, s32);
@@ -302,7 +297,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
     ADXRNA_SetSfreq(adxt->rna, sfreq);
     ADXRNA_SetNumChan(adxt->rna, nch);
     ADXRNA_SetTotalNumSmpl(adxt->rna, nsmpl);
-    ADXRNA_SetOutVol(adxt->rna, adxt->output_volume + ADXSJD_GetDefOutVol(adxt->decoder));
+    ADXRNA_SetOutVol(adxt->rna, adxt->output_volume + (s16)ADXSJD_GetDefOutVol(adxt->decoder));
     ADXT_GetTranspose(adxt, &lvol, &rvol);
     if (lvol != 0 || rvol != 0) {
         ADXT_SetTranspose(adxt, lvol, rvol);
@@ -393,7 +388,7 @@ void adxt_set_outpan(ADXTHandle *handle) {
     s32 pan;
     channel_count = ADXSJD_GetNumChan(handle->decoder);
     for (channel = 0; channel < 2; channel++) {
-        default_pan[channel] = ADXSJD_GetDefPan(handle->decoder, channel);
+        default_pan[channel] = (s16)ADXSJD_GetDefPan(handle->decoder, channel);
     }
     if (channel_count == 1) {
         pan = handle->output_pan[0];

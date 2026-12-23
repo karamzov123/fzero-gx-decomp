@@ -44,8 +44,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     - *Never index a struct with pointers by byte or word offset.* `gx[0x204 / 4]` (`avdisp.c`) and `(u8 *)&progress + 0x1FC * i`
       read the wrong field on a 64-bit host; include the real type (`GXData`, `CarProgress`).
     - *A definition may take parameters it ignores*: the code is the same, so declare the ones callers pass.
-    - *Collapse prototype pairs* (`#ifdef __MWERKS__` / `#else`, `proto_pairs.py`: 287 -> 116). Try the host form alone first; then give the
-      definition the type its callers were compiled with (`s16` angles, `u8` flags) and check every file that names the function.
+    - *Collapse prototype pairs* (`#ifdef __MWERKS__` / `#else`, `proto_pairs.py`: 287 -> 75). In order: the host form alone; the definition
+      with the type its callers were compiled with (`u8` flags); the host form with the narrowing written at the call, `f((s16)x)`.
+    - *The 75 left are evidence, do not search them again* (2026-12-23, every cast form at every call). Retail passes `0xC000` to
+      `mathutil_mtxA_rotate_x` whole in some files, so the prototype there took an `int`; in others an explicit cast adds a compiler
+      temporary that moves registers or schedules differently, so the prototype there took an `s16`. Both compute the same on a host.
     - Left, 12: narrowing the callers do not show (`fn_1_14FEAC`, `fn_1_7F49C`, `fn_8003A3D4`, `fn_80074438`, `__CARDGetFontEncode`), handles
       as integers (`fn_1_46B44`), structs by hidden reference (`CARDSetDiskID`, `__open_file`), `OSReport` in `usr_put.c` (retail call has
       no varargs setup), and entries whose declarations read the same (`mbtowc`, `wcstombs`, `lbl_12_bss_7C64`); rerun `--types` for the list.

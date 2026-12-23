@@ -6,11 +6,7 @@
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
 #include "game/game_main.h"
-#ifdef __MWERKS__
-extern int fn_1_866B4(s8);
-#else
 extern int fn_1_866B4(u32);
-#endif
 extern u32 fn_1_864FC(u32);
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
@@ -95,7 +91,7 @@ void RumbleEnd(void) {
 void RumbleSetIfEnabled(int arg0, void *arg1, void *arg2) {
     s8 value;
 
-    value = fn_1_866B4(arg0);
+    value = fn_1_866B4((s8)arg0);
     if (value >= 0) {
         switch (fn_1_864FC(value) & 0x10) {
         case 0:
