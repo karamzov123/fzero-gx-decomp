@@ -1025,11 +1025,11 @@ cas_draw_nested(ref, ctx);
 }
 
 
-void fn_1_FE5C4(u8 arg0, u32 arg1, u32 arg2, u8 arg3) {
+void fn_1_FE5C4(u8 arg0, u8 *arg1, CasSelEntry *arg2, u8 arg3) {
     lbl_1_bss_850C4 = arg3;
     lbl_1_bss_850C5 = arg0;
-    lbl_1_bss_850C8 = (CasSelEntry *)arg2;
-    lbl_1_bss_850CC = (u8 *)arg1;
+    lbl_1_bss_850C8 = arg2;
+    lbl_1_bss_850CC = arg1;
 }
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.

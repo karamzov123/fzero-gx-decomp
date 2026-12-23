@@ -17,7 +17,7 @@ extern ARCHeader *fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2);
 extern void *fn_1_D38A4(void *data, void *base);
 extern void *fn_1_D3884(void *name);
 extern uintptr_t fn_1_12A350(char *name, u32 arg1);
-extern void *fn_1_12AC28(void *arg0, void **arg1, void **arg2);
+extern void *fn_1_12AC28(void *arg0, void **arg1, u32 *arg2);
 
 extern void fn_80006E10(const char *path);
 extern void fn_1_12A2D0(intptr_t value);
@@ -352,7 +352,7 @@ void *fn_1_12AC00(void *arg0) {
 /* fzgx:end fn_1_12AC00 */
 
 /* fzgx:begin fn_1_12AC28 */
-void *fn_1_12AC28(void *arg0, void **arg1, void **arg2) {
+void *fn_1_12AC28(void *arg0, void **arg1, u32 *arg2) {
     void *ret;
     void *lookup;
     void *archive;
@@ -371,11 +371,11 @@ void *fn_1_12AC28(void *arg0, void **arg1, void **arg2) {
                 if (ARCOpen(&lbl_1_bss_897AC.entries[lbl_1_bss_897A0].handle, arg0, &info2) == 0) {
                     OSPanic(lbl_1_data_40608, 0x1be, lbl_1_data_4076C);
                 }
-                *arg2 = (void *)ARCGetLength(&info2);
+                *arg2 = ARCGetLength(&info2);
                 if (*arg2 != 0) {
-                    *arg1 = fn_1_4630(__OSCurrHeap, (u32)*arg2,
+                    *arg1 = fn_1_4630(__OSCurrHeap, *arg2,
                         lbl_1_data_40608, 0x1fc);
-                    fn_80008BA8(*arg1, lookup, (u32)*arg2);
+                    fn_80008BA8(*arg1, lookup, *arg2);
                     archive = *arg1;
                 }
                 ret = fn_1_D38A4(archive, 0);
@@ -401,7 +401,7 @@ void *fn_1_12ADA0(const char *path, void *texture) {
 /* fzgx:end fn_1_12ADA0 */
 
 /* fzgx:begin fn_1_12ADC8 */
-void *fn_1_12ADC8(const char *path, void *texture, u32 *copy, u32 *size) {
+void *fn_1_12ADC8(const char *path, void *texture, void **copy, u32 *size) {
     ARCFileInfo loc_14;
     ARCFileInfo loc_8;
     void *v0;
@@ -421,9 +421,9 @@ void *fn_1_12ADC8(const char *path, void *texture, u32 *copy, u32 *size) {
                 }
                 *size = (u32)ARCGetLength(&loc_8);
                 if (*size != 0) {
-                    *copy = (u32)fn_1_4630(__OSCurrHeap, *size, lbl_1_data_40608, 0x22A);
-                    fn_80008BA8((void *)*copy, v0, *size);
-                    v26 = (void *)*copy;
+                    *copy = fn_1_4630(__OSCurrHeap, *size, lbl_1_data_40608, 0x22A);
+                    fn_80008BA8(*copy, v0, *size);
+                    v26 = *copy;
                 }
                 return fn_1_D35B0(v26, 0, texture);
             }

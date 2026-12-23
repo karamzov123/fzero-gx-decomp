@@ -827,9 +827,9 @@ void CameraDisp(void) {
 
 
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
+    void *unk_0;
+    void *unk_4;
+    void *unk_8;
 } fn_1_6400_F68State;
 
 // Report and clear the three pending camera state values.
@@ -837,9 +837,9 @@ void fn_1_6400(void) {
     fn_1_6400_F68State *state;
 
     state = (fn_1_6400_F68State *)&lbl_1_bss_F68;
-    fn_1_46B4(__OSCurrHeap, (void *)state->unk_8, "camera.c", 0x396);
-    fn_1_46B4(__OSCurrHeap, (void *)state->unk_4, "camera.c", 0x397);
-    fn_1_46B4(__OSCurrHeap, (void *)state->unk_0, "camera.c", 0x398);
+    fn_1_46B4(__OSCurrHeap, state->unk_8, "camera.c", 0x396);
+    fn_1_46B4(__OSCurrHeap, state->unk_4, "camera.c", 0x397);
+    fn_1_46B4(__OSCurrHeap, state->unk_0, "camera.c", 0x398);
     state->unk_8 = 0;
     state->unk_4 = 0;
     state->unk_0 = 0;

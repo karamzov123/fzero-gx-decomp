@@ -146,7 +146,7 @@ void fn_1_80270(void *arg0, void *arg1);
 void fn_1_80C18(u8 *arg0, u8 *arg1, s8 arg2);
 s32 fn_1_80CC4(s32 id, s32 mode, s32 suffix, void *arg3);
 void fn_1_80F1C(s32 arg0, void *arg1);
-void fn_1_80F80(u32 *p, s16 idx, s16 mask);
+void fn_1_80F80(void **p, s16 idx, s16 mask);
 void fn_1_810E4(uintptr_t arg0);
 s32 fn_1_8171C(s32 value);
 void fn_1_81778(void);

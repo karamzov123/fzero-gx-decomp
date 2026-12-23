@@ -94,7 +94,7 @@ void bg_cas_reset_splines(void) {
     s32 spline_index;
     Obj_1_data_2A7E0_At3C *obj;
     u8 *status;
-    u32 saved_entry;
+    void *saved_entry;
 
     spline_index = fn_1_58C4();
     obj = lbl_1_data_2A7E0.unk_3C;
@@ -370,7 +370,7 @@ done:
                     lbl_8006E13C(&record_2->scale);
                     fn_80072558();
                     fn_1_55FF0((0.5f));
-                    fn_1_556B8((void *)obj->unk_170);
+                    fn_1_556B8(obj->unk_170);
                     fn_1_55FF0((1.0f));
                 }
             }
@@ -570,7 +570,7 @@ void bg_cas_update_spline_obj(void) {
     }
 }
 
-int bg_cas_event_a(int flag, u32 *value) {
+int bg_cas_event_a(int flag, void **value) {
     Obj_1_data_2A7E0_At3C *object = lbl_1_data_2A7E0.unk_3C;
 
     switch (flag) {

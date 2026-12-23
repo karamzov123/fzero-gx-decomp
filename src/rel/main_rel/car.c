@@ -432,8 +432,8 @@ extern void fn_1_12A2D0(intptr_t);
 extern s32 fn_1_12A32C(char *);
 extern void fn_1_12A734(s32 value);
 extern void fn_1_12AB38(void *);
-extern void *fn_1_12AC00(unsigned char *value);
-extern void *fn_1_12AC28(const char *path, u32 *arg1, u32 *arg2);
+extern void *fn_1_12AC00(void *arg0);
+extern void *fn_1_12AC28(const char *path, void **arg1, u32 *arg2);
 extern void fn_1_14DBCC(CarPart *);
 extern void *fn_1_14DD68(CarPart *parts);
 extern void *fn_1_14DDF4(CarPart *parts);
@@ -607,7 +607,7 @@ void fn_1_80294(Fn80294Entry *entry, Car *car, s32 arg2);
 void fn_1_80C18(Car *arg0, u8 *arg1, s8 arg2);
 s32 fn_1_80CC4(s32 id, s32 mode, s32 suffix, void *arg3);
 void fn_1_80F1C(s32 arg0, void *arg1);
-void fn_1_80F80(u32 *p, s16 idx, s16 mask);
+void fn_1_80F80(void **p, s16 idx, s16 mask);
 void fn_1_810E4(uintptr_t arg0);
 void fn_1_81164(Car *car, s16 from, s16 to);
 void fn_1_81408(Car *car, u8 fromMask, u8 toMask);
@@ -1705,7 +1705,7 @@ static inline void fn_1_7F658_freeE2(Car *car) {
 }
 
 void fn_1_7F658(Car *arg0) {
-    uintptr_t v0;
+    void *v0;
     s8 flag;
     s16 v1;
 
@@ -1716,7 +1716,7 @@ void fn_1_7F658(Car *arg0) {
             while (v1 < 8) {
                 v0 = arg0->unk_3C0[v1];
                 if (v0 != 0) {
-                    fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x27D);
+                    fn_1_46B4(__OSCurrHeap, v0, (const char *)lbl_1_data_1FFF0, 0x27D);
                     arg0->unk_3C0[v1] = 0;
                     arg0->unk_3E0[v1] = 0;
                 }
@@ -1726,7 +1726,7 @@ void fn_1_7F658(Car *arg0) {
             while (v1 < 5) {
                 v0 = arg0->unk_400[v1];
                 if (v0 != 0) {
-                    fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x284);
+                    fn_1_46B4(__OSCurrHeap, v0, (const char *)lbl_1_data_1FFF0, 0x284);
                     arg0->unk_400[v1] = 0;
                     arg0->unk_414[v1] = 0;
                 }
@@ -1734,9 +1734,9 @@ void fn_1_7F658(Car *arg0) {
             }
             fn_1_7F658_freeE(arg0);
             fn_1_7F658_freeE2(arg0);
-            v0 = (uintptr_t)arg0->parts;
+            v0 = arg0->parts;
             if (v0 != 0) {
-                fn_1_46B4(__OSCurrHeap, (void *)v0, (const char *)lbl_1_data_1FFF0, 0x292);
+                fn_1_46B4(__OSCurrHeap, v0, (const char *)lbl_1_data_1FFF0, 0x292);
                 arg0->parts = 0;
             }
             /* always true: drivers is an array, so this tests its address (retail addic.), not drivers[0] */
@@ -2330,14 +2330,14 @@ void fn_1_80F1C(s32 arg0, void *arg1) {
 /* fzgx:end fn_1_80F1C */
 
 /* fzgx:begin fn_1_80F80 */
-void fn_1_80F80(u32 *p, s16 idx, s16 mask)
+void fn_1_80F80(void **p, s16 idx, s16 mask)
 {
     char buf[0x40];
     char name[0x40];
 
     char **tbl = (char **)lbl_1_data_1F4FC;
     s32 off = idx;
-    u32 *q;
+    void **q;
     s16 i;
 
     strcpy(name, tbl[off]);
@@ -2353,7 +2353,7 @@ void fn_1_80F80(u32 *p, s16 idx, s16 mask)
                 strcpy(name, tbl[off]);
                 sprintf(buf, (char *)(((u8 *)lbl_1_data_2062C)), name);
             }
-            q[1] = (u32)fn_1_12AC00((void *)buf);
+            q[1] = fn_1_12AC00(buf);
             if (i != 0) {
                 strcpy(name, tbl[off]);
                 sprintf(buf, (char *)(((u8 *)lbl_1_data_20638)), name, j + 1);
@@ -2361,7 +2361,7 @@ void fn_1_80F80(u32 *p, s16 idx, s16 mask)
                 strcpy(name, tbl[off]);
                 sprintf(buf, (char *)(((u8 *)lbl_1_data_20648)), name);
             }
-            q[0] = ((u32)fn_1_12ADA0((void *)buf, (void *)q[1]));
+            q[0] = fn_1_12ADA0(buf, q[1]);
         }
     }
     fn_1_12AB38(((u8 *)lbl_1_data_1FFF8));
@@ -2370,14 +2370,14 @@ void fn_1_80F80(u32 *p, s16 idx, s16 mask)
 
 /* fzgx:begin fn_1_810E4 */
 typedef struct Fn1810E4Slot {
-    u32 unk_00;
+    void *unk_00;
     void *unk_04;
 } Fn1810E4Slot;
 
 void fn_1_810E4(uintptr_t arg0) {
     Fn1810E4Slot *v1;
     void *v2;
-    u32 v3;
+    void *v3;
     {
         s32 v0;
         v0 = 0;
@@ -2390,7 +2390,7 @@ void fn_1_810E4(uintptr_t arg0) {
             }
             v3 = v1->unk_00;
             if (v3 != 0) {
-                fn_800711A8((void *)v3);
+                fn_800711A8(v3);
                 v1->unk_00 = 0;
             }
             v1++;

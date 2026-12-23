@@ -384,9 +384,9 @@ typedef struct Car {
     s16 cv;
     s16 lod;
     s32 unk_3BC;
-    u32 unk_3C0[8];
+    void *unk_3C0[8];
     u32 unk_3E0[8];
-    u32 unk_400[5];
+    void *unk_400[5];
     u32 unk_414[5];
     u8 pad_428[0x18];
 } Car;

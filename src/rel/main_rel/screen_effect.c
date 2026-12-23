@@ -156,7 +156,7 @@ typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
 
 typedef struct fn_1_77384_Work {
     u8 pad_0[0xA0];
-    u32 unk_A0[2];
+    uintptr_t unk_A0[2]; /* two texture buffers, as integers: retail adds the offset to the address */
     u8 pad_A8[0x38];
     s32 unk_E0;
 } fn_1_77384_Work;

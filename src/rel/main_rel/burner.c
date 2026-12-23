@@ -445,19 +445,19 @@ struct fn_1_9885C_Arg0 {
     u8 pad_34[0xC];
     u32 unk_40;
     u32 unk_44;
-    u32 unk_48;
+    u8 *unk_48;
     u8 pad_4C[0x41C];
     fn_1_9885C_Triple unk_468;
 };
 
 void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
-    u32 v0 = arg0->unk_48;
+    u8 *v0 = arg0->unk_48;
     arg0->unk_40 = 0;
     arg0->unk_468 = arg0->unk_28;
     arg0->unk_44 = fn_1_584AC() & 1;
-    lbl_8006D7DC((void *)(v0 + 124));
-    lbl_8006DFC4((void *)(v0 + 236));
-    lbl_8006E1B0((void *)((uintptr_t)arg0 + 12), (void *)((uintptr_t)arg0 + 88));
+    lbl_8006D7DC(v0 + 124);
+    lbl_8006DFC4(v0 + 236);
+    lbl_8006E1B0((u8 *)arg0 + 12, (u8 *)arg0 + 88);
 }
 
 // fn_1_988D8: empty in retail (single blr).

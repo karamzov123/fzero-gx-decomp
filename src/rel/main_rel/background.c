@@ -212,7 +212,7 @@ extern void fn_8006E294(fn_1_9CCE8_Vec3 *);
 extern u8 * fn_1_14F04(void);
 extern void fn_1_85C58(s32 index, f32 arg1);
 extern void fn_80006E10(const char *path);
-extern s32 fn_1_9D93C(s32 arg0, u32 *arg1);
+extern s32 fn_1_9D93C(s32 arg0, void **arg1);
 extern void fn_1_555D0(Sig_fn_1_555D0_Object *);
 extern void fn_80077F8C(Burner *);
 extern f32 (**fn_80077A18(void))[4];
@@ -1109,8 +1109,8 @@ void fn_1_9A1E8(void)
     Obj_1_data_2A7E0_At3C *s3c = lbl_1_data_2A7E0.unk_3C;
     u32 seed = lbl_1_data_2A7E0.unk_40;
     u8 *matrices = lbl_1_data_2A7E0.unk_78;
-    u32 s7c = lbl_1_data_2A7E0.unk_7C;
-    u32 s80 = lbl_1_data_2A7E0.unk_80;
+    void *s7c = lbl_1_data_2A7E0.unk_7C;
+    void *s80 = lbl_1_data_2A7E0.unk_80;
     u8 s70 = lbl_1_data_2A7E0.unk_70;
     u32 next;
     s16 course;
@@ -2654,7 +2654,7 @@ void fn_1_9D77C(CourseObject *items, s32 count) {
     }
 }
 
-s32 fn_1_9D93C(s32 arg0, u32 *arg1) {
+s32 fn_1_9D93C(s32 arg0, void **arg1) {
     if (arg0 == 0) {
         lbl_1_data_2A7E0.unk_80 = *arg1;
     } else {
@@ -2780,7 +2780,7 @@ void fn_1_9DB04(void) {
         f32 cmp;
         lbl_8006DFE8(lbl_1_data_2A7E0.unk_78 + i * 0x30);
         if (lbl_1_data_2A7E0.unk_7C != 0) {
-            lbl_8006E1B0((void *)(lbl_1_data_2A7E0.unk_7C + 8), v);
+            lbl_8006E1B0((u8 *)lbl_1_data_2A7E0.unk_7C + 8, v);
             cmp = ((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_7C)->unk_14;
         } else {
             cmp = 0.0f;
@@ -2800,7 +2800,7 @@ void fn_1_9DB04(void) {
             if (lbl_1_data_2A7E0.unk_7C != 0) {
                 fn_1_55FF0(arr[i]);
                 fn_1_566EC(1, 0x80);
-                fn_1_555D0((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_7C);
+                fn_1_555D0(lbl_1_data_2A7E0.unk_7C);
                 fn_1_566EC(0, 0);
             }
         }
@@ -2815,7 +2815,7 @@ void fn_1_9DB04(void) {
             lbl_8006E0B4(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
             fn_1_55FF0(arr[i]);
-            fn_1_555D0((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_80);
+            fn_1_555D0(lbl_1_data_2A7E0.unk_80);
         }
     }
 }

@@ -171,7 +171,7 @@ void * fn_1_D3884(void *); /* rel/main_rel/mdlload.c */
 void fn_1_12A2C4(u32); /* rel/main_rel/archive.c */
 int memcmp(const void *, const void *, size_t); /* dol/runtime/mem.c */
 void fn_1_151BDC(void *); /* rel/main_rel/bg_aur_b.c */
-void fn_1_FE5C4(s16, void *, void *, u8); /* rel/main_rel/bg_cas_c.c (defined with u32 pointers) */
+void fn_1_FE5C4(s16, void *, void *, u8); /* rel/main_rel/bg_cas_c.c */
 void fn_1_4D494(void); /* rel/main_rel/font.c */
 void fn_1_49514(GXColor); /* rel/main_rel/font.c */
 void fn_1_49528(GXColor); /* rel/main_rel/font.c */

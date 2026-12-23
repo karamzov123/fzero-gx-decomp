@@ -99,7 +99,7 @@ typedef struct {
     u32 unk_164;  // 0 loads, 1 stores
     u32 unk_168;  // 0 loads, 1 stores
     u32 unk_16C;  // 3 loads, 2 stores
-    u32 unk_170;  // 4 loads, 3 stores
+    void *unk_170;  // 4 loads, 3 stores
     u32 unk_174;  // 0 loads, 1 stores
     u32 unk_178;  // 0 loads, 1 stores
     u32 unk_17C;  // 0 loads, 1 stores
@@ -202,7 +202,7 @@ typedef struct {
     u32 unk_C[4];  // 0 loads, 0 stores
     f32 unk_1C[4];  // 6 loads, 0 stores
     void *unk_2C[3];  // 0 loads, 4 stores
-    u32 unk_38;  // 1 loads, 0 stores
+    void *unk_38;  // 1 loads, 0 stores
     Obj_1_data_2A7E0_At3C *unk_3C;  // 75 loads, 0 stores
     u32 unk_40;  // 0 loads, 0 stores
     u32 unk_44;  // 0 loads, 0 stores
@@ -220,8 +220,8 @@ typedef struct {
     u8 pad_71[0x3];
     u32 unk_74;  // 2 loads, 2 stores
     u8 *unk_78;  // 3 loads, 0 stores
-    u32 unk_7C;  // 5 loads, 1 stores
-    u32 unk_80;  // 3 loads, 1 stores
+    void *unk_7C;  // 5 loads, 1 stores
+    void *unk_80;  // 3 loads, 1 stores
     s32 unk_84;  // 0 loads, 0 stores
     u32 unk_88;  // 3 loads, 0 stores
     BackgroundFog unk_8C;

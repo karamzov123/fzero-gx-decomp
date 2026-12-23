@@ -116,7 +116,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void avline_queue_strip(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern u32 lbl_1_data_3F284[2];
+extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
 extern void fn_1_469BC(void);
@@ -291,7 +291,7 @@ ClothPartRule lbl_1_data_3F244[8] __attribute__((aligned(4))) = {
     { 0, lbl_1_data_3F238 },
     { 3, 0 }
 };
-u32 lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
+void *lbl_1_data_3F284[0x2] __attribute__((aligned(4))) = {
     0x00000000U, 0x00000000U
 };
 ClothBoxFace lbl_1_data_3F28C[6] __attribute__((aligned(4))) = {
@@ -585,7 +585,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void avline_queue_strip(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern u32 lbl_1_data_3F284[2];
+extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
 extern void fn_1_469BC(void);
@@ -980,7 +980,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void avline_queue_strip(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern u32 lbl_1_data_3F284[2];
+extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
 extern void fn_1_469BC(void);
@@ -1116,7 +1116,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void avline_queue_strip(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern u32 lbl_1_data_3F284[2];
+extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
 extern void fn_1_469BC(void);
@@ -1411,7 +1411,7 @@ extern void avline_set_zmode(s32 arg0);
 extern void avline_set_blend(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void avline_queue_strip(s32 arg0, void *arg1);
 extern u8 lbl_1_bss_86EC4;
-extern u32 lbl_1_data_3F284[2];
+extern void *lbl_1_data_3F284[2];
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSCancelThread(void *arg0);
 extern void fn_1_469BC(void);
@@ -1900,9 +1900,9 @@ void fn_1_10688C(void) {
     if (lbl_1_data_3F284[0] != 0 || lbl_1_data_3F284[1] != 0 || lbl_1_bss_85280 != 0) {
         OSReport("already allocated jpeg_buff!\n");
     } else {
-        lbl_1_data_3F284[0] = (u32)fn_1_4630(__OSCurrHeap, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
+        lbl_1_data_3F284[0] = fn_1_4630(__OSCurrHeap, size, lbl_1_data_3F34C, BG_COMMON_LINE(0x84F));
         lbl_1_data_3F284[1] =
-            (u32)fn_1_4630(__OSCurrHeap, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
+            fn_1_4630(__OSCurrHeap, lbl_1_bss_85B84, lbl_1_data_3F34C, BG_COMMON_LINE(0x850));
         lbl_1_bss_85280 = (uintptr_t)fn_1_4630(__OSCurrHeap, 0x4000, lbl_1_data_3F34C, BG_COMMON_LINE(0x851));
     }
     lbl_1_bss_85B88 = 0;
@@ -1917,7 +1917,7 @@ void fn_1_10688C(void) {
         for (k = 0; k < model->unk_18; k++) {
             if (tex->unk_D == 1) {
                 lbl_1_bss_85B8C[lbl_1_bss_85B89++] = (uintptr_t)tex->unk_8;
-                GXInitTexObj(tex->unk_8, (void *)lbl_1_data_3F284[lbl_1_bss_85B88], 0x80,
+                GXInitTexObj(tex->unk_8, lbl_1_data_3F284[lbl_1_bss_85B88], 0x80,
                              0x80, 6, 0, 0, 0);
             }
             tex++;
@@ -1926,7 +1926,8 @@ void fn_1_10688C(void) {
 }
 
 void fn_1_106B68(void) {
-    u32 *data;
+    u32 *addr;
+    void **data;
     s32 i;
 
     lbl_1_bss_854C8 = 2;
@@ -1935,8 +1936,8 @@ void fn_1_106B68(void) {
     }
 
     data = lbl_1_data_3F284;
-    fn_1_46B4(__OSCurrHeap, (void *)data[1], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a5));
-    fn_1_46B4(__OSCurrHeap, (void *)data[0], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a6));
+    fn_1_46B4(__OSCurrHeap, data[1], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a5));
+    fn_1_46B4(__OSCurrHeap, data[0], (const char *)((*(u8 (*)[12])&lbl_1_data_3F34C)), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
@@ -1948,10 +1949,10 @@ void fn_1_106B68(void) {
     fn_1_469BC();
 
     i = 0;
-    data = lbl_1_bss_85834;
+    addr = lbl_1_bss_85834;
     for (; i < 0xd2; i++) {
-        fn_1_466B0(*data, 1);
-        data++;
+        fn_1_466B0(*addr, 1);
+        addr++;
     }
     fn_1_466B0(lbl_1_bss_85B7C, 1);
 }
@@ -1964,7 +1965,7 @@ s32 fn_1_106CAC(void) {
         return 0;
     }
 
-    fn_1_151AF0((void *)lbl_1_bss_85284, 0, (void *)((u32 *)&lbl_1_data_3F284)[lbl_1_bss_85B88], 0, 0, (void *)lbl_1_bss_85280);
+    fn_1_151AF0((void *)lbl_1_bss_85284, 0, lbl_1_data_3F284[lbl_1_bss_85B88], 0, 0, (void *)lbl_1_bss_85280);
     lbl_1_bss_85B88 = 1 - lbl_1_bss_85B88;
     lbl_1_bss_854C8 = 1;
     return 0;
