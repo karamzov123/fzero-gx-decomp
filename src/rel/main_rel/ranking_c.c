@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distance of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
 #include "mathutil.h"
@@ -47,9 +48,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u8 r, g, b, a;
-} RankingColor;
 
 extern void fn_1_9A508(void);
 extern void fn_1_9A7A8(void *);
@@ -246,7 +244,7 @@ no_wrap:
         if ((s32)data->next >= data->count) data->next = 0;
     }
     {
-        RankingColor color = {100, 100, 100, 0};
+        GXColor color = {100, 100, 100, 0};
         fn_1_9A7A8(&color);
     }
 }

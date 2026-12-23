@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/course_background.h"
 #include "game/game_progress.h"
 #include "game/save_data.h"
@@ -49,24 +50,23 @@ extern int fn_1_B7E98(int);
 extern void sync_game_progress_save(void);
 extern void fn_1_B7CE4(int, void *);
 extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
-typedef struct { u8 r, g, b, a; } Color;
-extern void GXSetTevColor(s32 id, Color color);
+extern void GXSetTevColor(s32 id, GXColor color);
 #ifdef __MWERKS__
-extern Color fn_800081C8(Color, Color, f32);
+extern GXColor fn_800081C8(GXColor, GXColor, f32);
 #else
 extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
-static inline Color fn_800081C8_host(Color from, Color to, f32 speed) {
+static inline GXColor fn_800081C8_host(GXColor from, GXColor to, f32 speed) {
     GXColor gfrom = {from.r, from.g, from.b, from.a};
     GXColor gto = {to.r, to.g, to.b, to.a};
-    union { Color c; u32 word; } out;
+    union { GXColor c; u32 word; } out;
     out.word = (fn_800081C8)(gfrom, gto, speed);
     return out.c;
 }
 #define fn_800081C8 fn_800081C8_host
 #endif
-extern void fn_1_49514(Color);
-extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
-extern void fn_1_49528(Color);
+extern void fn_1_49514(GXColor);
+extern void fn_1_4D4C8(GXColor color, f32 z, f32 ofs);
+extern void fn_1_49528(GXColor);
 
 #if VERSION == VERSION_JPN
 static
@@ -280,9 +280,9 @@ static void record_draw_dialog_box(const char *str, s32 y) {
 static
 #endif
 void record_draw_yes_no(s32 arg0, u8 arg1) {
-    Color from = {0xA0, 0x50, 0x50, 0x00};
-    Color to = {0xA0, 0xA0, 0xA0, 0x00};
-    Color col = fn_800081C8(from, to, 1.0f);
+    GXColor from = {0xA0, 0x50, 0x50, 0x00};
+    GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
+    GXColor col = fn_800081C8(from, to, 1.0f);
 
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);
@@ -296,23 +296,23 @@ void record_draw_yes_no(s32 arg0, u8 arg1) {
     fn_1_495C8(10);
     if (!arg1) {
         fn_1_4D494();
-        fn_1_49514((Color){0xFF, 0xFF, 0xFF, 0x00});
+        fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         fn_1_4AE0C("%s", sEraseYes[lbl_801A66B4]);
         fn_1_4D4C8(col, 0.09f, 10.0f);
     } else {
-        fn_1_49514((Color){0x70, 0x70, 0x70, 0x00});
-        fn_1_49528((Color){0x00, 0x00, 0x00, 0x00});
+        fn_1_49514((GXColor){0x70, 0x70, 0x70, 0x00});
+        fn_1_49528((GXColor){0x00, 0x00, 0x00, 0x00});
         fn_1_4AE0C("%s", sEraseYes[lbl_801A66B4]);
     }
     fn_1_496FC(352.0f, arg0);
     fn_1_495C8(8);
     if (!arg1) {
-        fn_1_49514((Color){0x70, 0x70, 0x70, 0x00});
-        fn_1_49528((Color){0x00, 0x00, 0x00, 0x00});
+        fn_1_49514((GXColor){0x70, 0x70, 0x70, 0x00});
+        fn_1_49528((GXColor){0x00, 0x00, 0x00, 0x00});
         fn_1_4AE0C("%s", sEraseNo[lbl_801A66B4]);
     } else {
         fn_1_4D494();
-        fn_1_49514((Color){0xFF, 0xFF, 0xFF, 0x00});
+        fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         fn_1_4AE0C("%s", sEraseNo[lbl_801A66B4]);
         fn_1_4D4C8(col, 0.09f, 10.0f);
     }
@@ -389,7 +389,7 @@ void record_erase_course(void) {
 
 void record_draw(void) {
     FontDrawPacket packet;
-    Color color;
+    GXColor color;
     const char *str;
 
     if (fn_1_B7C00() != 0 || lbl_10_bss_55CE1 != 0) {
@@ -409,7 +409,7 @@ void record_draw(void) {
         fn_800728A8(1, 4, 5, 0);
         fn_80072864(2);
         fn_8007245C(512);
-        color = (Color){0x00, 0x00, 0x00, 0xA0};
+        color = (GXColor){0x00, 0x00, 0x00, 0xA0};
         GXSetTevColor(1, color);
         GXBegin(128, 7, 4);
         GXPosition3f32(0.0f, 0.0f, -1.0f);

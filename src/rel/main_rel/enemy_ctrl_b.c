@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "msl/math.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -324,9 +325,6 @@ struct fn_1_CA440_5D70 {
 };
 
 /* _prologue */
-typedef struct {
-    u8 r, g, b, a;
-} CB028Color;
 
 /* _prologue */
 struct fn_1_CB6D8_lbl_1_rodata_5E28 {
@@ -431,8 +429,8 @@ typedef struct {
     f32 alpha;
     u32 image;
     s32 index;
-    CB028Color color;
-    CB028Color color2;
+    GXColor color;
+    GXColor color2;
 } CB028Sprite;
 
 /* fn_1_CB028 */
@@ -1988,15 +1986,15 @@ void fn_1_CAEBC(s32 arg0, s32 arg1, s32 arg2) {
 /* fzgx:end fn_1_CAEBC */
 
 /* fzgx:begin fn_1_CB028 */
-static const CB028Color lbl_1_rodata_5DF0 = {0xFF, 0xFF, 0xFF, 0};
-static const CB028Color lbl_1_rodata_5DF4 = {0, 0, 0, 0};
-static const CB028Color lbl_1_rodata_5DF8 = {0xFF, 0xFF, 0xFF, 0};
-static const CB028Color lbl_1_rodata_5DFC = {0xFF, 0xFF, 0, 0};
-static const CB028Color lbl_1_rodata_5E00 = {0xFF, 0xFF, 0, 0};
-static const CB028Color lbl_1_rodata_5E04 = {0xFF, 0xFF, 0xFF, 0};
+static const GXColor lbl_1_rodata_5DF0 = {0xFF, 0xFF, 0xFF, 0};
+static const GXColor lbl_1_rodata_5DF4 = {0, 0, 0, 0};
+static const GXColor lbl_1_rodata_5DF8 = {0xFF, 0xFF, 0xFF, 0};
+static const GXColor lbl_1_rodata_5DFC = {0xFF, 0xFF, 0, 0};
+static const GXColor lbl_1_rodata_5E00 = {0xFF, 0xFF, 0, 0};
+static const GXColor lbl_1_rodata_5E04 = {0xFF, 0xFF, 0xFF, 0};
 
 void fn_1_CB028(int x, int y) {
-    CB028Color color;
+    GXColor color;
     CB028Sprite sprite;
     CB028List *list;
     CB028Entry *entry;

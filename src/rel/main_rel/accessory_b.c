@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
+#include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -55,8 +56,7 @@ extern u8 fn_1_3F7E0(void);
 #endif
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32);
-typedef struct { u8 r, g, b, a; } AccColor;
-extern void fn_1_49514(AccColor);
+extern void fn_1_49514(GXColor value);
 extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
@@ -673,7 +673,7 @@ void accessory_b_draw_tag_text(DisplayData *arg0)
     fn_1_49410();
     fn_1_494DC(5);
     if (strcmp((void *)arg0->unk_3C, (void *)("STAFF")) == 0) {
-        AccColor color = {0xFF, 0xFF, 0x10, 0xFF};
+        GXColor color = {0xFF, 0xFF, 0x10, 0xFF};
         fn_1_49514(color);
     }
     z = mathutilData->mtxA[2][3];

@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
@@ -114,7 +115,6 @@ u16 ms;
 } GhostPlayer;
 typedef Vec3 V3;
 typedef V3 GVec;
-typedef struct { u8 r, g, b, a; } GColor;
 typedef struct {
     f32 x;
     f32 y;
@@ -2787,24 +2787,24 @@ void fn_1_ED540(void) {
             fn_1_495B0(0x80000000);
             if (lbl_1_bss_7C854 != 0) {
                 if (lbl_1_bss_7C93C > 0) {
-                    GColor color = {0xBF, 0x40, 0x40, 0x00};
+                    GXColor color = {0xBF, 0x40, 0x40, 0x00};
                     fn_1_49514(&color);
                 } else if (lbl_1_bss_7C93C == 0) {
-                    GColor color = {0xBF, 0xBF, 0xBF, 0x00};
+                    GXColor color = {0xBF, 0xBF, 0xBF, 0x00};
                     fn_1_49514(&color);
                 } else {
-                    GColor color = {0x40, 0x40, 0xBF, 0x00};
+                    GXColor color = {0x40, 0x40, 0xBF, 0x00};
                     fn_1_49514(&color);
                 }
             } else {
                 if (lbl_1_bss_7C93C > 0) {
-                    GColor color = {0xFF, 0x80, 0x80, 0x00};
+                    GXColor color = {0xFF, 0x80, 0x80, 0x00};
                     fn_1_49514(&color);
                 } else if (lbl_1_bss_7C93C == 0) {
-                    GColor color = {0xFF, 0xFF, 0xFF, 0x00};
+                    GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
                     fn_1_49514(&color);
                 } else {
-                    GColor color = {0x80, 0x80, 0xFF, 0x00};
+                    GXColor color = {0x80, 0x80, 0xFF, 0x00};
                     fn_1_49514(&color);
                 }
             }
@@ -2829,13 +2829,13 @@ void fn_1_ED540(void) {
             fn_1_494DC(10);
             fn_1_495B0(0x80000000);
             if (lbl_1_bss_7ECB0 > 0) {
-                GColor color = {0xFF, 0x80, 0x80, 0x00};
+                GXColor color = {0xFF, 0x80, 0x80, 0x00};
                 fn_1_49514(&color);
             } else if (lbl_1_bss_7ECB0 == 0) {
-                GColor color = {0xFF, 0xFF, 0xFF, 0x00};
+                GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
                 fn_1_49514(&color);
             } else {
-                GColor color = {0x80, 0x80, 0xFF, 0x00};
+                GXColor color = {0x80, 0x80, 0xFF, 0x00};
                 fn_1_49514(&color);
             }
             fn_1_4955C(alpha * SCREEN_SCALE, SCREEN_SCALE);

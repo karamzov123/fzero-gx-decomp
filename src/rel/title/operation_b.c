@@ -1,11 +1,11 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/race_state.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "font.h"
 
-typedef struct { u8 r, g, b, a; } Color8;
 
 
 #include "game/mode.h"
@@ -29,7 +29,7 @@ extern void fn_1_1554D0(void);
 extern void fn_1_14BCBC(void *, s16);
 extern void fn_1_144F40(s32 mode, u8 *arg1);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D0D4(Color8 *, f32);
+extern void fn_1_4D0D4(GXColor *, f32);
 extern int fn_1_3F038(void);
 extern void fn_8006CE1C(f32);
 extern void fn_1_3F894(void);
@@ -91,7 +91,7 @@ void title_operation_update(void) {
     f64 curve;
     f32 alpha;
     f64 t;
-    Color8 c2;
+    GXColor c2;
 
     if (lbl_8_bss_544 == 1) {
         n = lbl_8_data_A0C0 + 1;
@@ -147,7 +147,7 @@ void title_operation_update(void) {
         fn_1_49748(5.0f);
         fn_1_4A0D8(msgs[lbl_801A66B4]);
         {
-            Color8 c = { 0xFF, 0xFF, 0xFF, 0x00 };
+            GXColor c = { 0xFF, 0xFF, 0xFF, 0x00 };
             c.a = 255.0f * alpha;
             c2 = c;
             fn_1_4D0D4(&c2, 20.0f);

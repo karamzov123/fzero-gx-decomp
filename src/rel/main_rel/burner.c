@@ -618,16 +618,13 @@ void fn_1_98E18(fn_1_98E18_Burner *b) {
 
 typedef Vec3 fn_1_98F28_Vec;
 
-typedef struct {
-    u8 r, g, b, a;
-} fn_1_98F28_Color;
 
 typedef struct {
     fn_1_98F28_Vec pos;
     f32 size;
     s16 rot;
     u16 flags;
-    fn_1_98F28_Color color;
+    GXColor color;
 } fn_1_98F28_Sprite;
 
 typedef struct {
@@ -898,7 +895,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         fa = 0.11313709f * (10.0f + 80.0f * edge);
         fa = -(fa * size / (pos.z * dist));
         if (fa > 0.05f) {
-            fn_1_98F28_Color col;
+            GXColor col;
             fn_1_98F28_Vec c;
             s32 n;
             fn_1_98F28_Sprite *pp;
@@ -982,7 +979,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
 
                     for (i = 0; i < 4; i++) {
                         fn_1_98F28_Sprite buf2[21];
-                        fn_1_98F28_Color col;
+                        GXColor col;
                         fn_1_98F28_Vec c;
                         s32 n;
                         fn_1_98F28_Sprite *pp;

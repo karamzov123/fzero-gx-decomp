@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -44,7 +45,6 @@ typedef struct {
     void *unk_3C; /* 4 loads, 2 stores */
 } Obj_4_bss_5680_Target;
 
-typedef struct { u8 r, g, b, a; } MenuColor;
 
 /* One page of the character table: the cursor, the character count, up to three character rows and the page name. */
 typedef struct {
@@ -70,7 +70,7 @@ extern void fn_1_133DBC(void *);
 extern void fn_1_1380F0(const void *);
 extern void fn_1_13ABA8(u32 arg0);
 extern int fn_1_4F734(FontDrawPacket *);
-extern void fn_1_49514(MenuColor value);
+extern void fn_1_49514(GXColor value);
 #ifdef __MWERKS__
 extern f32 lbl_8006D188(s16);
 #else
@@ -308,14 +308,14 @@ u16 unk_6;
 u16 unk_8;
 u16 unk_A;
 u8 unk_C;
-MenuColor color;
+GXColor color;
 };
 static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void option_name_entry_fixed_letter_task(struct fn_8_D630_obj *arg0)
 {
 struct fn_8_D630_obj *p;
 u8 name[4];
-MenuColor ph;
+GXColor ph;
 FontDrawPacket loc_20;
 f32 f;
 f32 scale;
@@ -456,7 +456,7 @@ p->unk_1--;
 /* fzgx:end option_name_entry_fixed_letter_task */
 
 /* fzgx:begin option_name_entry_line_task */
-typedef MenuColor Sig_fn_800081C8_Color;
+typedef GXColor Sig_fn_800081C8_Color;
 #ifdef __MWERKS__
 extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
 #else
@@ -508,7 +508,7 @@ void option_name_entry_line_task(NameEntryLine *line) {
     f32 size;
     char *left;
     char *right;
-    MenuColor color;
+    GXColor color;
     FontDrawPacket packet;
 
     fn_800793D4(lbl_801A63D0, 0, 1024);
@@ -558,28 +558,28 @@ void option_name_entry_line_task(NameEntryLine *line) {
     }
     switch (diff) {
     case 0: {
-        MenuColor white = {255, 255, 255, 0};
+        GXColor white = {255, 255, 255, 0};
         target_y = 178;
         size = name_entry_glyph_size(0);
         color = white;
         break;
     }
     case 1: {
-        MenuColor cyan = {0, 255, 255, 0};
+        GXColor cyan = {0, 255, 255, 0};
         target_y = 276;
         size = name_entry_glyph_size(1);
         color = cyan;
         break;
     }
     case 2: {
-        MenuColor cyan = {0, 255, 255, 0};
+        GXColor cyan = {0, 255, 255, 0};
         target_y = 313;
         size = name_entry_glyph_size(2);
         color = cyan;
         break;
     }
     case 3: {
-        MenuColor cyan = {0, 255, 255, 0};
+        GXColor cyan = {0, 255, 255, 0};
         target_y = 84;
         size = name_entry_glyph_size(1);
         color = cyan;
@@ -625,8 +625,8 @@ void option_name_entry_line_task(NameEntryLine *line) {
         packet.flags = 10;
         packet.scale_x = packet.scale_y = line->scale / 24.0;
         {
-            MenuColor black = {0, 0, 0, 255};
-            MenuColor white = {255, 255, 255, 255};
+            GXColor black = {0, 0, 0, 255};
+            GXColor white = {255, 255, 255, 255};
             packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
@@ -642,7 +642,7 @@ void option_name_entry_line_task(NameEntryLine *line) {
 
 /* fzgx:begin option_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
-static inline void name_entry_fly_letter(u8 index, const char *letter, MenuColor color) {
+static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor color) {
     struct fn_8_D630_obj *e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
 
     e->unk_8 = index * 56 + 0x7E;
@@ -855,7 +855,7 @@ void option_name_entry_main_task(void) {
         lbl_4_bss_5680->unk_17 = 8;
     }
     if (added) {
-        MenuColor color = {0, 255, 255, 0};
+        GXColor color = {0, 255, 255, 0};
 
         name_entry_fly_letter(pos, letter, color);
     }
@@ -1133,7 +1133,7 @@ void option_name_entry_disp_main_task(void) {
         fn_1_494DC(0x2A);
         fn_1_496FC((140.0f), (118.0f));
         {
-            MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
+            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         if (lbl_801A66B4 == 5) {
@@ -1171,7 +1171,7 @@ u32 unk_3c;
 } Node;
 
 /* Creates the letter object for one character of the name. */
-static inline void name_entry_add_letter(u8 index, u8 *ch, MenuColor *color) {
+static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
     struct fn_8_D630_obj *e;
 
     e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -1199,7 +1199,7 @@ static void name_entry_set_default_name(void) {
             strcpy((char *)lbl_4_bss_5680->name, "\202e\201|\202y\202d\202q\202n");
         }
         {
-            MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
+            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             fn_1_435C(lbl_4_bss_5680->unk_8);
             i = 0;
@@ -1292,7 +1292,7 @@ s32 option_name_entry_update(void) {
     res = 0;
     if (FLAG_BIT(lbl_4_bss_5680->unk_0, 30)) {
         {
-            MenuColor color = {0x00, 0xFF, 0xFF, 0x00};
+            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             fn_1_435C(lbl_4_bss_5680->unk_8);
             i = 0;

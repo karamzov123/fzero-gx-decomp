@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/fog_channel.h"
 #include "rel/main_rel/camera_view.h"
@@ -17,12 +18,6 @@ typedef struct FogState {
     u8 pad_10[0x1C];
 } FogState;
 
-typedef struct FogColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} FogColor;
 
 struct CourseFile;
 extern struct CourseFile *lbl_1_bss_3BE0;
@@ -36,7 +31,7 @@ extern void fn_1_5635C(u8, f32, f32);
 #endif
 extern void fn_1_56374(u8, u8, u8);
 extern void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
-extern void fn_80072014(FogColor color);
+extern void fn_80072014(GXColor color);
 void FogApply(void);
 
 u8 lbl_1_bss_6D7F0;
@@ -89,8 +84,8 @@ void FogOff(void) {
 }
 
 void FogApply(void) {
-    FogColor color;
-    FogColor copy;
+    GXColor color;
+    GXColor copy;
 
     color.r = lbl_1_bss_6D7F4.r;
     color.g = lbl_1_bss_6D7F4.g;

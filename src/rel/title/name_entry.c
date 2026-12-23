@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -52,9 +53,6 @@ typedef struct NameEntryAlphabet {
     const char *label;
 } NameEntryAlphabet;
 
-typedef struct NameEntryRGBA {
-    u8 r, g, b, a;
-} NameEntryRGBA;
 
 #include "game/mode.h"
 #include "game/game_main.h"
@@ -63,7 +61,7 @@ typedef struct NameEntryRGBA {
 
 
 extern TaskNode *fn_1_4060(void);
-extern void fn_1_49514(NameEntryRGBA value);
+extern void fn_1_49514(GXColor value);
 extern void *fn_800793D4(void *, s32, u32);
 void title_name_entry_fixed_letter_task();
 /* Character pages of the name entry screen: the page title, then the letters of each case
@@ -239,14 +237,14 @@ u16 unk_6;
 u16 unk_8;
 u16 unk_A;
 u8 unk_C;
-NameEntryRGBA color;
+GXColor color;
 };
 static inline s32 fn_4_ADF4_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void title_name_entry_fixed_letter_task(struct NameEntryLetter *arg0)
 {
 struct NameEntryLetter *p;
 u8 name[4];
-NameEntryRGBA ph;
+GXColor ph;
 FontDrawPacket loc_20;
 f32 f;
 f32 scale;
@@ -399,10 +397,10 @@ typedef struct NameEntryLine {
 #include "dol/boot_picture.h"
 extern char *strncat(char *, const char *, size_t);
 #ifdef __MWERKS__
-extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
+extern GXColor fn_800081C8(GXColor, GXColor, f32);
 #else
 extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
-static inline GXColor fn_800081C8_host(NameEntryRGBA from, NameEntryRGBA to, f32 speed) {
+static inline GXColor fn_800081C8_host(GXColor from, GXColor to, f32 speed) {
     GXColor gfrom = {from.r, from.g, from.b, from.a};
     GXColor gto = {to.r, to.g, to.b, to.a};
     union { GXColor c; u32 word; } out;
@@ -436,7 +434,7 @@ void title_name_entry_line_task(NameEntryLine *line) {
     f32 size;
     char *left;
     char *right;
-    NameEntryRGBA color;
+    GXColor color;
     FontDrawPacket packet;
 
     fn_800793D4(lbl_801A63D0, 0, 1024);
@@ -486,28 +484,28 @@ void title_name_entry_line_task(NameEntryLine *line) {
     }
     switch (diff) {
     case 0: {
-        NameEntryRGBA white = {255, 255, 255, 0};
+        GXColor white = {255, 255, 255, 0};
         target_y = 178;
         size = name_entry_glyph_size(0);
         color = white;
         break;
     }
     case 1: {
-        NameEntryRGBA cyan = {0, 255, 255, 0};
+        GXColor cyan = {0, 255, 255, 0};
         target_y = 276;
         size = name_entry_glyph_size(1);
         color = cyan;
         break;
     }
     case 2: {
-        NameEntryRGBA cyan = {0, 255, 255, 0};
+        GXColor cyan = {0, 255, 255, 0};
         target_y = 313;
         size = name_entry_glyph_size(2);
         color = cyan;
         break;
     }
     case 3: {
-        NameEntryRGBA cyan = {0, 255, 255, 0};
+        GXColor cyan = {0, 255, 255, 0};
         target_y = 84;
         size = name_entry_glyph_size(1);
         color = cyan;
@@ -553,8 +551,8 @@ void title_name_entry_line_task(NameEntryLine *line) {
         packet.flags = 10;
         packet.scale_x = packet.scale_y = line->scale / 24.0;
         {
-            NameEntryRGBA black = {0, 0, 0, 255};
-            NameEntryRGBA white = {255, 255, 255, 255};
+            GXColor black = {0, 0, 0, 255};
+            GXColor white = {255, 255, 255, 255};
             packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
@@ -570,7 +568,7 @@ void title_name_entry_line_task(NameEntryLine *line) {
 
 /* fzgx:begin title_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
-static inline void name_entry_fly_letter(u8 index, const char *letter, NameEntryRGBA color) {
+static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor color) {
     struct NameEntryLetter *e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
 
     e->unk_8 = index * 56 + 0x7E;
@@ -783,7 +781,7 @@ void title_name_entry_main_task(void) {
         lbl_8_bss_550->unk_17 = 8;
     }
     if (added) {
-        NameEntryRGBA color = {0, 255, 255, 0};
+        GXColor color = {0, 255, 255, 0};
 
         name_entry_fly_letter(pos, letter, color);
     }
@@ -1079,7 +1077,7 @@ void title_name_entry_disp_task(void) {
         fn_1_494DC(0x2A);
         fn_1_496FC((140.0f), (118.0f));
         {
-            struct NameEntryRGBA color = {0x00, 0xFF, 0xFF, 0x00};
+            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         if (lbl_801A66B4 == 5) {
@@ -1097,7 +1095,7 @@ void title_name_entry_disp_task(void) {
 
 /* fzgx:begin title_name_entry_init */
 /* Creates the letter object for one character of the name. */
-static void name_entry_add_letter(u8 index, u8 *ch, NameEntryRGBA *color) {
+static void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
     struct NameEntryLetter *e;
 
     e = fn_1_45D0(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
@@ -1125,7 +1123,7 @@ static void name_entry_set_default_name(void) {
             strcpy((char *)lbl_8_bss_550->name, "\x82\x65\x81|\x82y\x82\x64\x82q\x82n");
         }
         {
-            NameEntryRGBA color = {0x00, 0xFF, 0xFF, 0x00};
+            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             fn_1_435C(lbl_8_bss_550->unk_8);
             i = 0;
@@ -1255,7 +1253,7 @@ s32 title_name_entry_update(void) {
     res = 0;
         if (FLAG_BIT(lbl_8_bss_550->unk_0, 30)) {
         {
-            NameEntryRGBA color = {0x00, 0xFF, 0xFF, 0x00};
+            GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             fn_1_435C(lbl_8_bss_550->unk_8);
             i = 0;

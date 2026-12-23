@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -312,10 +313,9 @@ struct fn_1_F65A0_Arg0 {
     F65Node nodes[36]; /* 0x14 */
 };
 
-typedef struct F65Color { u8 r, g, b, a; } F65Color;
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
-extern void fn_800736C0(s32 index, F65Color color);
+extern void fn_800736C0(s32 index, GXColor color);
 #ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32, f32);
 #else
@@ -363,8 +363,8 @@ void spline_b_draw_obj(struct fn_1_F65A0_Arg0 *obj) {
     F65Vec dir;
     f32 snap[3];
     f32 offset[3];
-    F65Color cur;
-    F65Color newColor;
+    GXColor cur;
+    GXColor newColor;
     s32 n;
     F65Node *node;
     s32 k;

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
@@ -7,12 +8,6 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} AvColor;
 
 typedef struct {
     f32 x;
@@ -25,7 +20,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-    AvColor color;
+    GXColor color;
 } AvVertex;
 
 /* The line render state (0x1C bytes). */
@@ -83,8 +78,8 @@ void avline_set_blend(u32 type, u32 src, u32 dst, u32 op) {
     lbl_1_data_1C670.blendOp = op;
 }
 
-void avline_draw_seg_color(AvVec *a, AvVec *b, AvColor *color) {
-    AvColor c;
+void avline_draw_seg_color(AvVec *a, AvVec *b, GXColor *color) {
+    GXColor c;
 
     avline_apply_state();
     c = *color;
@@ -96,8 +91,8 @@ void avline_draw_seg_color(AvVec *a, AvVec *b, AvColor *color) {
     GXColor4u8(c.r, c.g, c.b, c.a);
 }
 
-void avline_draw_strip_color(u16 n, AvVec *verts, AvColor *color) {
-    AvColor c;
+void avline_draw_strip_color(u16 n, AvVec *verts, GXColor *color) {
+    GXColor c;
     int i;
     AvVec *p;
 

@@ -1,4 +1,5 @@
 /* Game entry: boot, module loading and the variables every module shares. */
+#include "dolphin/gx/GXStruct.h"
 #include "dol/avfile.h"
 #include "game/game_main.h"
 #include "types.h"
@@ -22,9 +23,6 @@ typedef struct Module {
     void *(*entry)(void);
 } Module;
 
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
 
 #if VERSION == VERSION_JPN
 extern u16 OSGetFontEncode(void);

@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
@@ -23,14 +24,11 @@ typedef f32 ObjPutMtx[3][4];
 
 
 
-typedef struct {
-    u8 r, g, b, a;
-} ObjPutColor;
 
 /* Render state applied to every queued draw (0x28 bytes). */
 typedef struct {
-    ObjPutColor color;
-    ObjPutColor color2;
+    GXColor color;
+    GXColor color2;
     f32 scale;
     s8 zCompareEnable; /* z mode (fn_80074918, called with 1, 3, 1 = enable, LEQUAL, update) */
     u8 zCompareFunc;
@@ -40,7 +38,7 @@ typedef struct {
     u8 dstAlpha;
     u8 fogEnable;
     u8 fogType;
-    ObjPutColor fogColor;
+    GXColor fogColor;
     f32 fogStart;
     f32 fogEnd;
     uintptr_t unk_20;
@@ -99,8 +97,8 @@ extern void fn_80077E7C(ObjPutObject *obj);
 extern void fn_80077F8C(ObjPutObject *obj);
 extern void fn_800781B8(ObjPutObject *obj);
 extern void fn_80074CF4(f32 r, f32 g, f32 b);
-extern void fn_80074B40(ObjPutColor *color);
-extern void fn_80074C74(ObjPutColor *color);
+extern void fn_80074B40(GXColor *color);
+extern void fn_80074C74(GXColor *color);
 extern void fn_80077B04(f32 value);
 extern void fn_80077BBC(s32 value);
 extern void GXSetDstAlpha(u8 enable, u8 alpha); /* GXSetDstAlpha */
@@ -118,7 +116,7 @@ extern void fn_80071ED4(u8 type, f32 start, f32 end); /* fog parameters (avdisp)
 extern void fn_80071ED4(f32 start, f32 end, s32 type); /* fog parameters (avdisp) */
 #define fn_80071ED4(type, start, end) (fn_80071ED4)((start), (end), (s32)(type))
 #endif
-extern void fn_80072014(ObjPutColor color);
+extern void fn_80072014(GXColor color);
 
 void fn_1_55210(ObjPutObject *obj);
 void fn_1_556B8(ObjPutObject *obj);
@@ -614,7 +612,7 @@ void fn_1_56298(f32 r, f32 g, f32 b, f32 a) {
     fn_80074C74(&lbl_1_bss_6C7A4.color2);
 }
 
-void fn_1_5631C(ObjPutColor *color) {
+void fn_1_5631C(GXColor *color) {
     lbl_1_bss_6C7A4.color2 = *color;
     fn_80074C74(color);
 }
@@ -649,7 +647,7 @@ uintptr_t fn_1_563B8(uintptr_t callback) {
 
 /* Applies part of a render state (scale, z mode and, when unk_24 is 0, the fog). */
 void fn_1_563E4(ObjPutState *state) {
-    ObjPutColor color;
+    GXColor color;
 
     fn_80077B04(state->scale);
     fn_80074918(state->zCompareEnable, state->zCompareFunc, state->zUpdateEnable);
@@ -667,7 +665,7 @@ void fn_1_563E4(ObjPutState *state) {
 
 /* Applies a whole render state. */
 void fn_1_56470(ObjPutState *state) {
-    ObjPutColor color;
+    GXColor color;
 
     fn_80077B04(state->scale);
     fn_80074B40(&state->color);

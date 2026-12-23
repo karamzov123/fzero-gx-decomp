@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/gx/GXFunc.h"
@@ -26,12 +27,6 @@ typedef struct {
 
 /* A controller state (0x14 bytes). */
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} ProgColor;
 
 extern u8 lbl_801A66B0[4];
 #include "game/game_main.h"
@@ -59,7 +54,7 @@ extern void fn_800743C4(u16 w, u16 h);
 #endif
 extern void pad_update_connections(void);
 #include "rel/main_rel/task_manager.h"
-extern void fn_1_49514(ProgColor value);
+extern void fn_1_49514(GXColor value);
 #if VERSION == VERSION_PAL
 extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
@@ -71,7 +66,7 @@ extern u32 savedEuRgb60Mode;
 extern void frustum_set_camera(void *mtx, void *pos, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void frustum_get(u8 *buf);
 extern void debug_draw_begin(void);
-extern void debug_draw_line(s16 x0, s16 y0, s16 x1, s16 y1, ProgColor color);
+extern void debug_draw_line(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color);
 extern void debug_draw_end(void);
 
 extern f32 get_aspect_ratio(void);
@@ -213,13 +208,13 @@ static char s_prog_mode_english[] = "progressive scan mode.";
 static char s_interlace_english[] = "interlace mode.";
 
 void fn_1_A5F44(void) {
-    ProgColor color;
+    GXColor color;
 
     fn_1_49410();
     fn_1_494DC(42);
     fn_1_495B0(0x80000000);
     fn_1_4965C(0);
-    color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
+    color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
     fn_1_49514(color);
     fn_1_4954C(0.1f);
     fn_1_495C8(9);
@@ -374,13 +369,13 @@ void fn_1_A5F44(void) {
                           "\203C\203\223\203^\201[\203\214\201[\203X\203\202\201[\203h\202\311"};
     char *wasSet[6] = {"", "", "", "", "", "\203Z\203b\203g\202\263\202\352\202\334\202\265\202\275\201B"};
 #endif
-    ProgColor color;
+    GXColor color;
 
     fn_1_49410();
     fn_1_494DC(42);
     fn_1_495B0(0x80000000);
     fn_1_4965C(0);
-    color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
+    color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
     fn_1_49514(color);
 #if VERSION == VERSION_PAL
     fn_1_49590(0.5f);
@@ -745,11 +740,11 @@ void fn_1_A6E68(void) {
     {
         debug_draw_begin();
         {
-            ProgColor color = {0xFF, 0x00, 0x00, 0xFF};
+            GXColor color = {0xFF, 0x00, 0x00, 0xFF};
             debug_draw_line(0, 25, 640, 25, color);
         }
         {
-            ProgColor color = {0xFF, 0x00, 0x00, 0xFF};
+            GXColor color = {0xFF, 0x00, 0x00, 0xFF};
             debug_draw_line(0, 454, 640, 454, color);
         }
         debug_draw_end();
@@ -815,14 +810,14 @@ s16 rgn_fn_1_A728C(void) {
     s16 move = 0;
     s32 answer;
     s32 rate;
-    ProgColor color;
+    GXColor color;
 
     fn_1_49410();
     fn_1_494DC(42);
     fn_1_495B0(0x80000000);
     fn_1_4965C(0);
     fn_1_495C8(9);
-    color = (ProgColor){0xFF, 0xFF, 0xFF, 0x00};
+    color = (GXColor){0xFF, 0xFF, 0xFF, 0x00};
     fn_1_49514(color);
     fn_1_4954C(0.1f);
     fn_1_49590(0.5f);
@@ -836,19 +831,19 @@ s16 rgn_fn_1_A728C(void) {
         fn_1_4AE0C("%d\n", (600 - rgn_lbl_1_bss_7031C.timer) / 60 + 1);
         fn_1_4955C(1.0f, 1.0f);
         if (rgn_lbl_1_bss_7031C.use60) {
-            ProgColor color = {0xF0, 0xF0, 0x00, 0x00};
+            GXColor color = {0xF0, 0xF0, 0x00, 0x00};
             fn_1_49514(color);
         } else {
-            ProgColor color = {0x80, 0x80, 0x80, 0x00};
+            GXColor color = {0x80, 0x80, 0x80, 0x00};
             fn_1_49514(color);
         }
         fn_1_496FC(160.0f, 360.0f);
         fn_1_4AE0C("%s", tv_mode_text(1, tv_mode_language));
         if (!rgn_lbl_1_bss_7031C.use60) {
-            ProgColor color = {0xF0, 0xF0, 0x00, 0x00};
+            GXColor color = {0xF0, 0xF0, 0x00, 0x00};
             fn_1_49514(color);
         } else {
-            ProgColor color = {0x80, 0x80, 0x80, 0x00};
+            GXColor color = {0x80, 0x80, 0x80, 0x00};
             fn_1_49514(color);
         }
         fn_1_496FC(480.0f, 360.0f);

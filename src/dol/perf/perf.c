@@ -1,4 +1,5 @@
 /* dol/perf is built with the default flags: no per-unit extra_cflags. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSInterrupt.h"
@@ -6,15 +7,12 @@
 #include "dolphin/os/OSError.h"
 #include "dolphin/hw_regs.h"
 
-typedef struct PerfColor {
-    u8 r, g, b, a;
-} PerfColor;
 
 typedef struct PerfEvent {
     u32 unk00;
     s32 unk04;
     s32 unk08;
-    PerfColor unk0C;
+    GXColor unk0C;
 } PerfEvent;
 
 typedef struct PerfEntry {
@@ -286,7 +284,7 @@ u32 PERFInit(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, void (*ar
 }
 
 void PERFSetEvent(u8 arg0, u32 arg1, s32 arg2) {
-    PerfColor c = {255, 25, 0, 200};
+    GXColor c = {255, 25, 0, 200};
 
     lbl_801A6C48[arg0].unk00 = arg1;
     lbl_801A6C48[arg0].unk04 = arg2;

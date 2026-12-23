@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/bitmap_resource.h"
@@ -62,11 +63,8 @@ extern void reset_exec(void);
 extern void timer_slot_start(u32 arg0);
 extern uintptr_t lbl_1_bss_958[2];
 
-typedef struct Color {
-    u8 r, g, b, a;
-} Color;
 
-extern void GXSetTevColor(s32 id, Color color);
+extern void GXSetTevColor(s32 id, GXColor color);
 extern void fn_1_47EE4(s32 index);
 extern void fn_1_485C8(u32 arg0);
 extern void fn_1_48004(s32 index, s32 image);
@@ -1130,7 +1128,7 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     fn_80072864(2);
     fn_8007245C(512);
     {
-        Color color = { 0x00, 0x00, 0x00, 0xFF };
+        GXColor color = { 0x00, 0x00, 0x00, 0xFF };
         GXSetTevColor(1, color);
     }
     GXBegin(128, 7, 4);
@@ -1143,7 +1141,7 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     pos->x += 1.0f;
     pos->y += 1.0f;
     {
-        Color color = { 0x7F, 0x7F, 0x7F, 0xFF };
+        GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
         GXSetTevColor(1, color);
     }
     GXBegin(128, 7, 4);
@@ -1152,7 +1150,7 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     VERT(pos->x + width, pos->y + height, pos->z - 0.001f);
     VERT(pos->x, pos->y + height, pos->z - 0.001f);
     {
-        Color color = { 0x00, 0x00, 0xFF, 0xFF };
+        GXColor color = { 0x00, 0x00, 0xFF, 0xFF };
         GXSetTevColor(1, color);
     }
     GXBegin(128, 7, 4);
@@ -1165,39 +1163,39 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     for (i = 0; i < 0x400; i++, slot++) {
         draw = 0;
         if (slot->flags == 0x40000000) {
-            Color color = { 0xFF, 0x00, 0x00, 0xFF };
+            GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x50000000) {
-            Color color = { 0xFF, 0x7F, 0xFF, 0xFF };
+            GXColor color = { 0xFF, 0x7F, 0xFF, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x20000000) {
-            Color color = { 0x7F, 0x00, 0x00, 0xFF };
+            GXColor color = { 0x7F, 0x00, 0x00, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x30000000) {
-            Color color = { 0x7F, 0x3F, 0x7F, 0xFF };
+            GXColor color = { 0x7F, 0x3F, 0x7F, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x80000000) {
-            Color color = { 0xFF, 0xFF, 0x00, 0xFF };
+            GXColor color = { 0xFF, 0xFF, 0x00, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x04000000) {
-            Color color = { 0x7F, 0x7F, 0x7F, 0xFF };
+            GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x14000000) {
-            Color color = { 0xFF, 0xFF, 0xFF, 0xFF };
+            GXColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x48000000) {
-            Color color = { 0x4F, 0xFF, 0x4F, 0xFF };
+            GXColor color = { 0x4F, 0xFF, 0x4F, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         } else if (slot->flags == 0x58000000) {
-            Color color = { 0xAF, 0xFF, 0x4F, 0xFF };
+            GXColor color = { 0xAF, 0xFF, 0x4F, 0xFF };
             GXSetTevColor(1, color);
             draw = 1;
         }

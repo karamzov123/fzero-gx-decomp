@@ -55,7 +55,6 @@ struct fn_1_E252C_lbl_801A63C0 {
     u32 unk_0;
 };
 
-typedef struct { u8 r; u8 g; u8 b; u8 a; } E7F88Color;
 
 
 typedef struct {
@@ -3470,10 +3469,9 @@ void fn_1_E5AD8(void *base, f32 value) {
 }
 
 /* fzgx-tu: fn_1_E5AE0 */
-typedef struct { u8 r, g, b, a; } PhysColor;
 
 void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
-    PhysColor color = {0xFF, 0xFF, 0xFF, 0xFF};
+    GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     Vec3 o1;
     Vec3 o2;
     s16 i;
@@ -3829,7 +3827,7 @@ void fn_1_E7524(PhysDebugObj *obj) {
 
     for (i = 0; i < 5; i++) {
         if (i == lbl_1_bss_7B14C) {
-            PhysColor green = {0x00, 0xFF, 0x00, 0x00};
+            GXColor green = {0x00, 0xFF, 0x00, 0x00};
             fn_1_49514(&green);
         }
         fn_1_4AE0C("%3s: ", words[i]);
@@ -3854,7 +3852,7 @@ void fn_1_E7524(PhysDebugObj *obj) {
             break;
         }
         {
-            PhysColor white = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(&white);
         }
     }
@@ -3880,7 +3878,7 @@ static inline void phys_test_place(PhysObj *e, s16 count) {
 }
 
 void fn_1_E7764(void) {
-    PhysColor magenta = {0x00, 0xFF, 0x00, 0xFF}; /* unused; retail keeps its image */
+    GXColor magenta = {0x00, 0xFF, 0x00, 0xFF}; /* unused; retail keeps its image */
     s16 mode;
     s16 v;
     s16 i;
@@ -3951,9 +3949,9 @@ void fn_1_E7F88(void) {
     fn_80072558();
     fn_1_E5AE0(100, 100, 1000.0f, 1000.0f);
     {
-        E7F88Color c1 = {0x00, 0xFF, 0xFF, 0x00};
-        E7F88Color c2 = {0xFF, 0x00, 0x00, 0x00};
-        E7F88Color *color;
+        GXColor c1 = {0x00, 0xFF, 0xFF, 0x00};
+        GXColor c2 = {0xFF, 0x00, 0x00, 0x00};
+        GXColor *color;
         lbl_8006DCA4();
         color = &c2;
         if (lbl_1_bss_7B14E == 2) {
@@ -3961,7 +3959,7 @@ void fn_1_E7F88(void) {
         }
         {
             Vec3 origin = {0.0f, 0.0f, 0.0f};
-            avline_draw_seg_color( (Vec3 *)(&origin), (Vec3 *)(&lbl_1_bss_7B15C), (u8 *)(E7F88Color *)(color));
+            avline_draw_seg_color( (Vec3 *)(&origin), (Vec3 *)(&lbl_1_bss_7B15C), (u8 *)(GXColor *)(color));
         }
     }
     PhysObjDisp();
@@ -4367,9 +4365,9 @@ void PhysShadowPreRend(void) {
  * STRIPPED-FUNCTION STAND-IN, not original code: stripped-function stand-ins. Retail's .rodata ends with a
  * {0, 0, 1} vector, six green colours, 200.0f and a yellow colour that no function of the TU reads: the locals of
  * functions the linker stripped after PhysShadowPreRend. These stand-ins create them in place and are stripped too. */
-static void phys_stripped_axis(Vec3 *axis, PhysColor *colors, f32 *size) {
+static void phys_stripped_axis(Vec3 *axis, GXColor *colors, f32 *size) {
     Vec3 z = {0.0f, 0.0f, 1.0f};
-    PhysColor green[6] = {{0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00},
+    GXColor green[6] = {{0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00},
                           {0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00}, {0x00, 0xFF, 0x00, 0x00}};
     s32 i;
 
@@ -4380,7 +4378,7 @@ static void phys_stripped_axis(Vec3 *axis, PhysColor *colors, f32 *size) {
     *size = 200.0f;
 }
 
-static void phys_stripped_yellow(PhysColor *color) {
-    PhysColor yellow = {0xFF, 0xFF, 0x00, 0x00};
+static void phys_stripped_yellow(GXColor *color) {
+    GXColor yellow = {0xFF, 0xFF, 0x00, 0x00};
     *color = yellow;
 }

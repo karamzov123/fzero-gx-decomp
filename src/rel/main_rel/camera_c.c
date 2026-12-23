@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "dol/gxutil.h"
@@ -48,7 +49,6 @@ typedef struct {
 } CamEase;
 
 
-typedef struct { u8 r, g, b, a; } CamColor;
 
 #include "game/pad_state.h"
 extern u32 lbl_801A6CE0;
@@ -76,7 +76,7 @@ extern void mathutil_mtxA_rotate_z(s16);
 extern void mathutil_mtxA_rotate_z(s32);
 #endif
 extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
-extern void fn_1_49514(CamColor);
+extern void fn_1_49514(GXColor);
 extern void fn_1_55210(void *value);
 extern void fn_1_55FC4(f32 scale);
 extern void fn_1_55FF0(f32 scale);
@@ -574,7 +574,7 @@ void camera_c_editor_input(void) {
     } else fn_1_4A0D8(fmt)
 
 void camera_c_editor_draw(void) {
-    CamColor colors[3] = { { 0x00, 0xFF, 0x00, 0xFF }, { 0x80, 0x80, 0x80, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF } };
+    GXColor colors[3] = { { 0x00, 0xFF, 0x00, 0xFF }, { 0x80, 0x80, 0x80, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF } };
     u8 idx;
     u16 x;
     u16 y;

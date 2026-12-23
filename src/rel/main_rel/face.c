@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
@@ -741,12 +742,6 @@ typedef struct FaceVec_2 {
     f32 z;
 } FaceVec_2;
 
-typedef struct FaceColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} FaceColor;
 
 typedef struct FaceEntry_2 {
     u32 flags;
@@ -806,7 +801,7 @@ extern void fn_80074438(u16, s32, s32, s32);
 #else
 extern void fn_80074438(u16, u16, s32, u8);
 #endif
-extern void fn_800744F8(FaceColor color, u32 z);
+extern void fn_800744F8(GXColor color, u32 z);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_80007C2C(void);
 extern void fn_80077A18(void);
@@ -882,7 +877,7 @@ static void face_draw_model(void *model, u32 id) {
 }
 
 static inline void face_set_color(void) {
-    FaceColor c = { 0, 0, 0, 0 };
+    GXColor c = { 0, 0, 0, 0 };
     fn_800744F8(c, 0xFFFFFF);
 }
 

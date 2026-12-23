@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/frustum.h"
 #include "dolphin/gx/GXFunc.h"
@@ -18,12 +19,6 @@
 
 typedef Vec3 ShadowVec;
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} ShadowColor;
 
 /* The object that casts the shadow. */
 typedef struct {
@@ -65,7 +60,7 @@ typedef struct ShadowQuad {
     ShadowVec p2;
     ShadowVec p3;
     void *texObj; /* 0x38 */
-    ShadowColor color; /* 0x3C */
+    GXColor color; /* 0x3C */
     u32 mode; /* 0x40 */
 } ShadowQuad;
 
@@ -83,7 +78,7 @@ extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80007C2C(void);
 extern void GXCopyTex(void* dest, u8 clear);
-extern void GXSetTevColor(s32 id, ShadowColor color);
+extern void GXSetTevColor(s32 id, GXColor color);
 extern void lbl_8006D848(f32);
 extern void lbl_8006D89C(f32, f32);
 extern void lbl_8006DF44(void);
@@ -92,8 +87,8 @@ extern void lbl_8006E0D8(f32, f32, f32);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void fn_8006F1F0(void *, void *, void *);
 extern void fn_80072270(void *);
-extern void fn_800725DC(ShadowColor color);
-extern void fn_80072614(ShadowColor color);
+extern void fn_800725DC(GXColor color);
+extern void fn_80072614(GXColor color);
 extern void fn_800737E4(void *, s32);
 #ifdef __MWERKS__
 extern void fn_80074300(u32, u32, u32, u32);
@@ -105,7 +100,7 @@ extern void fn_80074438(u32, u32, u32, u32);
 #else
 extern void fn_80074438(u16, u16, u32, u32);
 #endif
-extern void fn_800744F8(ShadowColor color, u32 z);
+extern void fn_800744F8(GXColor color, u32 z);
 extern void fn_80077BAC(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32 size);
@@ -119,7 +114,7 @@ extern void fn_1_870BC(void *, s8, void *, s16, u8, f32);
 #endif
 void shadowmap_draw_quad(ShadowQuad *quad);
 
-static const ShadowColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
+static const GXColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
 
 void shadowmap_init(ShadowMap *maps, int count) {
     u32 size;
@@ -161,7 +156,7 @@ void shadowmap_set_target(ShadowMap *map, ShadowTarget *target, ShadowModel *mod
     map->model = model;
 }
 
-static inline void shadow_set_chan(ShadowColor color) {
+static inline void shadow_set_chan(GXColor color) {
     fn_80074788(1);
     fn_80074660(0);
     fn_80073678(1);
@@ -242,7 +237,7 @@ void shadowmap_render(ShadowMap *map) {
     fn_80074188(0, 0, 128, 128);
     fn_80074300(0, 0, 128, 128);
     fn_80074438(64, 64, 0, 1);
-    fn_800744F8((ShadowColor){0, 0, 0, 0}, 0x00FFFFFF);
+    fn_800744F8((GXColor){0, 0, 0, 0}, 0x00FFFFFF);
     GXCopyTex(map->texBuf, 1);
     fn_80007C2C();
 
@@ -254,7 +249,7 @@ void shadowmap_render(ShadowMap *map) {
     }
 
     fn_80072558();
-    shadow_set_chan((ShadowColor){0x00, 0xFF, 0x00, 0xFF});
+    shadow_set_chan((GXColor){0x00, 0xFF, 0x00, 0xFF});
     fn_80072614(lbl_1_rodata_28B0);
     fn_800747D0(4, 0, 0, 0, 1, 2, 1);
     fn_80073C6C(0);
@@ -397,7 +392,7 @@ void shadowmap_update(ShadowMap *entry) {
 }
 
 void shadowmap_draw_quad(ShadowQuad *quad) {
-    ShadowColor color;
+    GXColor color;
 
     fn_80073778(quad->texObj, 0);
     fn_800724C8();
@@ -441,7 +436,7 @@ void shadowmap_draw_quad(ShadowQuad *quad) {
 /* The two FLAG_BIT tests: F-Zero AX (disc GFZJ8P Rev C, main.dol, address 800b4a00) tests the same two bits as
  * one-bit fields compared as signed, next to ordinary mask tests. With plain shifts 5 rows differ: the flag word and
  * the literal pool's base change registers. */
-void shadowmap_queue_quad(ShadowMap *src, ShadowColor *color) {
+void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     u32 flags;
     void *list;
     ShadowQuad *quad;

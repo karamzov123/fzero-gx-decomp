@@ -1,6 +1,7 @@
 #ifndef DOL_GX_STATE_CACHE_H
 #define DOL_GX_STATE_CACHE_H
 
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 
 /* Shadow of the GX state set through the fn_800727xx..fn_800749xx setters, which skip redundant GX
@@ -17,9 +18,7 @@ typedef enum GXStateTevWrap {
     GX_STATE_WRAP_0 = 6
 } GXStateTevWrap;
 
-typedef struct GXStateColor {
-    u8 r, g, b, a;
-} GXStateColor;
+typedef GXColor GXStateColor;
 
 typedef struct GXStateSwapTable {
     s32 red, green, blue, alpha;

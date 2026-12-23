@@ -1,4 +1,5 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
@@ -70,9 +71,6 @@ extern void fn_800743C4(u16, u32);
 #else
 extern void fn_800743C4(u16, u16);
 #endif
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
 
 extern void fn_800744F8(GXColor color, u32 z);
 extern void GXSetPixelFmt(u32 pix_fmt, u32 z_fmt);

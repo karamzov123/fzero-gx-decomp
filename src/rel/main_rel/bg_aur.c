@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/spot_light.h"
 #include "game/scene_models.h"
@@ -22,12 +23,6 @@
 typedef Vec3 BgAurVec;
 
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} BgAurColor;
 
 /* Elevator stop (fn_1_15176C types 4-8, "ELEV STOP OVER!"): a model object moved along its
  * animation parameters. */
@@ -117,7 +112,7 @@ extern void mathutil_mtxA_rotate_z(s16 angle);
 #else
 extern void mathutil_mtxA_rotate_z(s32 angle);
 #endif
-extern void fn_800736C0(s32 index, BgAurColor color);
+extern void fn_800736C0(s32 index, GXColor color);
 void fn_1_150C8C(BgAurWork *work);
 void fn_1_150CEC(BgAurWork *work);
 void fn_1_150D3C(BgAurWork *work, u32 arg);
@@ -502,8 +497,8 @@ static void bg_aur_motes_draw(BgAurMotes *motes) {
     BgAurVec corner;
     BgAurVec offset;
     BgAurVec path;
-    BgAurColor color;
-    BgAurColor new_color;
+    GXColor color;
+    GXColor new_color;
     BgAurMote *mote;
     f32 fade;
     f32 alpha;

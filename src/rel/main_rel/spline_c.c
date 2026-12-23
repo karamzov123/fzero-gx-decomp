@@ -1,5 +1,6 @@
 /* main_rel spline_c.c (original name unknown): CalcLights..load_game_progress_from_save.
    Owns .text 0xF75D8..0xF7A20, .rodata 0x6E20..0x6E38 and .bss 0x7F050..0x7F0A0. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/game_progress.h"
 #include "game/save_data.h"
@@ -33,9 +34,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u8 r, g, b, a;
-} LightColor_F75D8;
 
 typedef struct {
     f32 x, y, z;
@@ -48,8 +46,8 @@ typedef struct {
 typedef struct {
     LightVec_F75D8 pos;       /* 0x00 */
     LightVec_F75D8 dir;       /* 0x0C */
-    LightColor_F75D8 ambient; /* 0x18 */
-    LightColor_F75D8 color;   /* 0x1C */
+    GXColor ambient; /* 0x18 */
+    GXColor color;   /* 0x1C */
     s8 distFn;                /* 0x20 */
     u8 pad_21[3];
     f32 refDist;              /* 0x24 */
@@ -61,16 +59,16 @@ typedef struct {
 
 /* Per-player light overrides, read by CalcLights. Their writers are not in retail. */
 s32 lbl_1_bss_7F050[4];
-LightColor_F75D8 lbl_1_bss_7F060[4];
+GXColor lbl_1_bss_7F060[4];
 s32 lbl_1_bss_7F070[4];
-LightColor_F75D8 lbl_1_bss_7F080[4];
+GXColor lbl_1_bss_7F080[4];
 s32 lbl_1_bss_7F090[4];
 
 extern void light_load_obj(LightObj_F75D8 *, s32);
 extern void light_load_spec(Triple_80074D28 *);
 extern void light_set_mask(s32);
 extern void lbl_8006D5F0(LightVec_F75D8 *, LightVec_F75D8 *, f32);
-extern void GXInitLightColor(void *lt_obj, LightColor_F75D8 color);
+extern void GXInitLightColor(void *lt_obj, GXColor color);
 extern void GXInitLightPos(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightDir(LightObj_F75D8 *, f32, f32, f32);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
@@ -82,7 +80,7 @@ void CalcLights(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused)
     LightDesc_F75D8 *light;
     s32 idx;
     s32 lightId = 1;
-    LightColor_F75D8 ambient;
+    GXColor ambient;
     LightVec_F75D8 pos;
     LightVec_F75D8 dir;
     LightObj_F75D8 obj;
@@ -122,10 +120,10 @@ void CalcLights(LightDesc_F75D8 **lights, s32 useOverride, s32 mode, s32 unused)
         }
         lbl_8006E1C0(&dir, &dir);
         if (useOverride && lbl_1_bss_7F070[idx] != 0) {
-            LightColor_F75D8 color = lbl_1_bss_7F080[idx];
+            GXColor color = lbl_1_bss_7F080[idx];
             GXInitLightColor(&obj, color);
         } else {
-            LightColor_F75D8 color = light->color;
+            GXColor color = light->color;
             GXInitLightColor(&obj, color);
         }
         GXInitLightPos(&obj, pos.x, pos.y, pos.z);

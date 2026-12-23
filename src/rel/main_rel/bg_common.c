@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "fpscr.h"
 #include "game/scene_models.h"
 #include "dol/av_model.h"
@@ -65,9 +66,6 @@ extern ClothBoxVertex lbl_1_data_3F2EC[8];
 
 
 
-typedef struct {
-    u8 r, g, b, a;
-} Color;
 
 typedef struct {
     f32 x;

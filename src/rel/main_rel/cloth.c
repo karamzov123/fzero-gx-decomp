@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/objput_api.h"
@@ -26,8 +27,7 @@ typedef Vec3 CasVec;
 typedef struct { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; } CasObj;
 typedef struct { CasVec v; u8 pad_C[0x34]; } CasMtx;
 typedef Vec3 fn_1_1018BC_Vec;
-typedef struct { u8 r, g, b, a; } fn_1_1018BC_Color;
-typedef struct { fn_1_1018BC_Vec unk_0; fn_1_1018BC_Color unk_C; } fn_1_1018BC_Vertex;
+typedef struct { fn_1_1018BC_Vec unk_0; GXColor unk_C; } fn_1_1018BC_Vertex;
 typedef struct { u8 pad_0[0x10]; fn_1_1018BC_Vec unk_10; } fn_1_1018BC_Camera;
 typedef struct { u32 unk_0; char unk_4[0x100]; } fn_1_1018BC_Entry;
 
@@ -248,15 +248,15 @@ void cloth_disp_task(void) {
     for (i = 0; i < lbl_1_bss_85274; i++) {
         v[0].unk_0 = lbl_1_bss_85270[i].unk_0->unk_10;
         if (lbl_1_bss_85270[i].unk_0->unk_0 & 1) {
-            { static const fn_1_1018BC_Color c = { 0xFF, 0x00, 0x00, 0xFF }; v[0].unk_C = c; }
+            { static const GXColor c = { 0xFF, 0x00, 0x00, 0xFF }; v[0].unk_C = c; }
         } else {
-            { static const fn_1_1018BC_Color c = { 0x00, 0xFF, 0x00, 0xFF }; v[0].unk_C = c; }
+            { static const GXColor c = { 0x00, 0xFF, 0x00, 0xFF }; v[0].unk_C = c; }
         }
         v[1].unk_0 = lbl_1_bss_85270[i].unk_4->unk_10;
         if (lbl_1_bss_85270[i].unk_4->unk_0 & 1) {
-            { static const fn_1_1018BC_Color c = { 0xFF, 0x00, 0x00, 0xFF }; v[1].unk_C = c; }
+            { static const GXColor c = { 0xFF, 0x00, 0x00, 0xFF }; v[1].unk_C = c; }
         } else {
-            { static const fn_1_1018BC_Color c = { 0x00, 0xFF, 0x00, 0xFF }; v[1].unk_C = c; }
+            { static const GXColor c = { 0x00, 0xFF, 0x00, 0xFF }; v[1].unk_C = c; }
         }
         avline_queue_seg(&v[0], &v[1]);
     }

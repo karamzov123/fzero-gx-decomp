@@ -18,6 +18,7 @@
 #define lbl_1_data_3D108 hdr_data_3D108
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
+#include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/course_background.h"
 #include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
@@ -279,9 +280,6 @@ typedef struct UnkOut16_1_B277C {
 
 /* fn_1_B3900 */
 /* fn_1_B5310 */
-typedef struct {
-    u8 r, g, b, a;
-} Color;
 
 
 /* fn_1_B6B28 */
@@ -540,14 +538,14 @@ extern void pad_init_state(void);
 extern void fn_1_484CC(u32);
 extern s32 fn_1_485A8(s32);
 extern u16 fn_1_486C4(u32);
-extern void fn_1_49528(Color);
+extern void fn_1_49528(GXColor);
 extern void fn_1_4CE48(f32, const char *);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
-extern void fn_1_4D274(Color color, f32 value);
+extern void fn_1_4D274(GXColor color, f32 value);
 extern void fn_1_4D2AC(void *, f32, f32);
 extern void fn_1_4D494(void);
-extern void fn_1_4D4C8(Color color, f32 z, f32 ofs);
+extern void fn_1_4D4C8(GXColor color, f32 z, f32 ofs);
 #ifdef __MWERKS__
 extern s32 fn_1_4FC50(FontDrawPacket *, s32, s32, s32, void *);
 #else
@@ -560,7 +558,7 @@ extern void fn_1_52070(u32);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
 extern void fn_1_52270(const FontDrawPacket *packet);
-extern void fn_1_53BD8(Color *, f32, f32, f32, f32, f32);
+extern void fn_1_53BD8(GXColor *, f32, f32, f32, f32, f32);
 extern void fn_1_54278(s32 arg0, s32 arg1);
 extern void fn_1_5428C(f32 arg0);
 extern void fn_1_7F49C(u8, s16, u32 *);
@@ -578,24 +576,24 @@ extern s32 sync_game_progress_save(void);
 extern void load_game_progress_from_save(void);
 extern s32 fn_80006354(void *, void *, u32, u32);
 #ifdef __MWERKS__
-extern Color fn_80007F70(Color, Color, f32, u32);
-extern Color fn_800081C8(Color, Color, f32);
+extern GXColor fn_80007F70(GXColor, GXColor, f32, u32);
+extern GXColor fn_800081C8(GXColor, GXColor, f32);
 #else
 extern u32 fn_80007F70(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3);
 extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
-static inline Color fn_80007F70_host(Color from, Color to, f32 speed, u32 counter) {
+static inline GXColor fn_80007F70_host(GXColor from, GXColor to, f32 speed, u32 counter) {
     union {
-        Color c;
+        GXColor c;
         u32 word;
     } out;
     out.word = (fn_80007F70)((u8 *)&from, (u8 *)&to, (s32)counter, speed);
     return out.c;
 }
-static inline Color fn_800081C8_host(Color from, Color to, f32 speed) {
+static inline GXColor fn_800081C8_host(GXColor from, GXColor to, f32 speed) {
     GXColor gfrom = {from.r, from.g, from.b, from.a};
     GXColor gto = {to.r, to.g, to.b, to.a};
     union {
-        Color c;
+        GXColor c;
         u32 word;
     } out;
     out.word = (fn_800081C8)(gfrom, gto, speed);
@@ -8034,23 +8032,23 @@ void fn_1_B5258(char *destination, void *unused, const char *source, const char 
 /* a black-to-white pulse (fn_80007F70), fast or slow; defined here so its colours land at .rodata 0x4CD4,
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
-static Color pulse_color(s32 fast) {
+static GXColor pulse_color(s32 fast) {
     if (fast) {
-        Color from = {0x00, 0x00, 0x00, 0x00};
-        Color to = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor from = {0x00, 0x00, 0x00, 0x00};
+        GXColor to = {0xFF, 0xFF, 0xFF, 0x00};
         return fn_80007F70(from, to, 10.0f, lbl_1_bss_71808);
     } else {
-        Color from = {0x00, 0x00, 0x00, 0x00};
-        Color to = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor from = {0x00, 0x00, 0x00, 0x00};
+        GXColor to = {0xFF, 0xFF, 0xFF, 0x00};
         return fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
     }
 }
 
 void fn_1_B5310(void) {
-    Color from = {0xA0, 0x50, 0x50, 0x00};
-    Color to = {0xA0, 0xA0, 0xA0, 0x00};
-    Color color;
-    Color pulse;
+    GXColor from = {0xA0, 0x50, 0x50, 0x00};
+    GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
+    GXColor color;
+    GXColor pulse;
 
     color = fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
     fn_1_49410();
@@ -8058,7 +8056,7 @@ void fn_1_B5310(void) {
     fn_1_495C8(9);
     fn_1_4954C(0.0010000000474974513f);
     {
-        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(white);
     }
     fn_1_49614();
@@ -8084,11 +8082,11 @@ void fn_1_B5310(void) {
         fn_1_4D4C8(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
     } else {
         {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(grey);
         }
         {
-            Color black = {0x00, 0x00, 0x00, 0x00};
+            GXColor black = {0x00, 0x00, 0x00, 0x00};
             fn_1_49528(black);
         }
         fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(37)][lbl_801A66B4]);
@@ -8097,11 +8095,11 @@ void fn_1_B5310(void) {
     fn_1_495C8(8);
     if (lbl_1_bss_718B2 == 0) {
         {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(grey);
         }
         {
-            Color black = {0x00, 0x00, 0x00, 0x00};
+            GXColor black = {0x00, 0x00, 0x00, 0x00};
             fn_1_49528(black);
         }
         fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(38)][lbl_801A66B4]);
@@ -8112,11 +8110,11 @@ void fn_1_B5310(void) {
         fn_1_4D4C8(color, VERSION_SELECT(0.10500000417232513f, 0.10500000417232513f, 0.095f), 10.0f);
     }
     {
-        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(white);
     }
     {
-        Color black = {0x00, 0x00, 0x00, 0x00};
+        GXColor black = {0x00, 0x00, 0x00, 0x00};
         fn_1_49528(black);
     }
     fn_1_495C8(9);
@@ -8136,10 +8134,10 @@ void fn_1_B5310(void) {
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
 void fn_1_B5654(void) {
-    Color from = {0xA0, 0x50, 0x50, 0x00};
-    Color to = {0xA0, 0xA0, 0xA0, 0x00};
-    Color color;
-    Color pulse;
+    GXColor from = {0xA0, 0x50, 0x50, 0x00};
+    GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
+    GXColor color;
+    GXColor pulse;
     CardTask *card;
     char buf[0x400];
 
@@ -8151,7 +8149,7 @@ void fn_1_B5654(void) {
     fn_1_495C8(9);
     fn_1_4954C(0.001f);
     {
-        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(white);
     }
     fn_1_49614();
@@ -8184,11 +8182,11 @@ void fn_1_B5654(void) {
         fn_1_4D4C8(color, 0.095f, 10.0f);
     } else {
         {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(grey);
         }
         {
-            Color black = {0x00, 0x00, 0x00, 0x00};
+            GXColor black = {0x00, 0x00, 0x00, 0x00};
             fn_1_49528(black);
         }
         fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(39)][lbl_801A66B4]);
@@ -8197,11 +8195,11 @@ void fn_1_B5654(void) {
     fn_1_495C8(8);
     if (card->work->selection == 0) {
         {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(grey);
         }
         {
-            Color black = {0x00, 0x00, 0x00, 0x00};
+            GXColor black = {0x00, 0x00, 0x00, 0x00};
             fn_1_49528(black);
         }
         fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(40)][lbl_801A66B4]);
@@ -8212,11 +8210,11 @@ void fn_1_B5654(void) {
         fn_1_4D4C8(color, 0.095f, 10.0f);
     }
     {
-        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(white);
     }
     {
-        Color black = {0x00, 0x00, 0x00, 0x00};
+        GXColor black = {0x00, 0x00, 0x00, 0x00};
         fn_1_49528(black);
     }
     fn_1_495C8(9);
@@ -8236,10 +8234,10 @@ void fn_1_B5654(void) {
  * where fn_1_B5310 and fn_1_B5654 read the same pairs */
 
 void fn_1_B5A3C(void) {
-    Color from = {0xA0, 0x50, 0x50, 0x00};
-    Color to = {0xA0, 0xA0, 0xA0, 0x00};
-    Color color;
-    Color pulse;
+    GXColor from = {0xA0, 0x50, 0x50, 0x00};
+    GXColor to = {0xA0, 0xA0, 0xA0, 0x00};
+    GXColor color;
+    GXColor pulse;
     CardTask *card;
     char buf[0x400];
 
@@ -8251,7 +8249,7 @@ void fn_1_B5A3C(void) {
     fn_1_495C8(9);
     fn_1_4954C(0.001f);
     {
-        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(white);
     }
     fn_1_49614();
@@ -8297,11 +8295,11 @@ void fn_1_B5A3C(void) {
         fn_1_4D4C8(color, 0.095f, 10.0f);
     } else {
         {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(grey);
         }
         {
-            Color black = {0x00, 0x00, 0x00, 0x00};
+            GXColor black = {0x00, 0x00, 0x00, 0x00};
             fn_1_49528(black);
         }
         fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(39)][lbl_801A66B4]);
@@ -8310,11 +8308,11 @@ void fn_1_B5A3C(void) {
     fn_1_495C8(8);
     if (card->work->selection == 0) {
         {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             fn_1_49514(grey);
         }
         {
-            Color black = {0x00, 0x00, 0x00, 0x00};
+            GXColor black = {0x00, 0x00, 0x00, 0x00};
             fn_1_49528(black);
         }
         fn_1_4AE0C("%s", lbl_1_data_3B74C[MC_RAW(40)][lbl_801A66B4]);
@@ -8325,11 +8323,11 @@ void fn_1_B5A3C(void) {
         fn_1_4D4C8(color, 0.095f, 10.0f);
     }
     {
-        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(white);
     }
     {
-        Color black = {0x00, 0x00, 0x00, 0x00};
+        GXColor black = {0x00, 0x00, 0x00, 0x00};
         fn_1_49528(black);
     }
     fn_1_495C8(9);
@@ -8445,7 +8443,7 @@ void fn_1_B5F20(void) {
             fn_1_496FC(center_x, 225.0f);
             fn_1_4954C(0.09f);
             {
-                Color color = {0xF0, 0xF0, 0xF0, 0x00};
+                GXColor color = {0xF0, 0xF0, 0xF0, 0x00};
                 fn_1_49514(color);
             }
             fn_1_4AE0C(lbl_1_data_3B74C[msg][lbl_801A66B4]);
@@ -8470,7 +8468,7 @@ void fn_1_B5F20(void) {
         fn_1_495A0(alpha);
         fn_1_4954C(0.09f);
         {
-            Color color = {0x90, 0x90, 0xFF, 0x00};
+            GXColor color = {0x90, 0x90, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4955C(1.0f, alpha);
@@ -8494,7 +8492,7 @@ void fn_1_B5F20(void) {
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4954C(0.09f);
     {
-        Color color = {0xFF, 0xFF, 0x60, 0x00};
+        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
         fn_1_49514(color);
     }
     fn_1_496FC(center_x - 125.0 - 45.0, 310.0f);
@@ -8526,25 +8524,25 @@ void fn_1_B5F20(void) {
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(0.09f);
     {
-        Color color = {0xFF, 0xFF, 0x60, 0x00};
+        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
         fn_1_49514(color);
     }
     fn_1_496FC(center_x + 125.0 + 40.0, 310.0f);
     if (phase1 == 0.0f) {
         {
-            Color color = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("WAIT");
     } else if (phase1 < 1.0f) {
         {
-            Color color = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("NOW");
     } else {
         {
-            Color color = {0xFF, 0xA0, 0xA0, 0x00};
+            GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("OK");
@@ -8562,7 +8560,7 @@ void fn_1_B5F20(void) {
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4954C(0.09f);
     {
-        Color color = {0xFF, 0xFF, 0x60, 0x00};
+        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
         fn_1_49514(color);
     }
     fn_1_496FC(center_x - 125.0 - 45.0, 340.0f);
@@ -8594,25 +8592,25 @@ void fn_1_B5F20(void) {
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(0.09f);
     {
-        Color color = {0xFF, 0xFF, 0x60, 0x00};
+        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
         fn_1_49514(color);
     }
     fn_1_496FC(center_x + 125.0 + 40.0, 340.0f);
     if (phase2 == 0.0f) {
         {
-            Color color = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("WAIT");
     } else if (phase2 < 1.0f) {
         {
-            Color color = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("NOW");
     } else {
         {
-            Color color = {0xFF, 0xA0, 0xA0, 0x00};
+            GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("OK");
@@ -8630,7 +8628,7 @@ void fn_1_B5F20(void) {
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4954C(0.09f);
     {
-        Color color = {0xFF, 0xFF, 0x60, 0x00};
+        GXColor color = {0xFF, 0xFF, 0x60, 0x00};
         fn_1_49514(color);
     }
     fn_1_496FC(center_x - 125.0 - 45.0, 370.0f);
@@ -8664,19 +8662,19 @@ void fn_1_B5F20(void) {
     fn_1_496FC(center_x + 125.0 + 40.0, 370.0f);
     if (phase3 == 0.0f) {
         {
-            Color color = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("WAIT");
     } else if (phase3 < 1.0f) {
         {
-            Color color = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("NOW");
     } else {
         {
-            Color color = {0xFF, 0xA0, 0xA0, 0x00};
+            GXColor color = {0xFF, 0xA0, 0xA0, 0x00};
             fn_1_49514(color);
         }
         fn_1_4AE0C("OK");
@@ -8696,14 +8694,14 @@ void fn_1_B5F20(void) {
 
 /* Tint colour for the overlay text: pool colour with full alpha. */
 
-static inline Color tint_color(u32 rgb) {
-Color c;
+static inline GXColor tint_color(u32 rgb) {
+GXColor c;
 *(u32 *)&c = rgb;
 c.a = 0xff;
 return c;
 }
 
-#define draw_tint(rgb, scale) do { Color tint; *(u32 *)&tint = (rgb); tint.a = 0xff; fn_1_4D274(tint, (scale)); } while (0)
+#define draw_tint(rgb, scale) do { GXColor tint; *(u32 *)&tint = (rgb); tint.a = 0xff; fn_1_4D274(tint, (scale)); } while (0)
 
 #define SLOT_TEXT_A (((CardSlotStrings_1_B6B28 *)((char **)lbl_1_data_3B74C + lbl_801A66B4))->slot_a)
 
@@ -8738,13 +8736,13 @@ static inline s32 memcard_ready(CardTask *cards) {
     return ready;
 }
 void fn_1_B6B28(void) {
-static const Color white_0 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E70 */
-static const Color white_1 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E74 */
-static const Color white_2 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E78 */
-static const Color white_3 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E7C */
-static const Color white_4 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E80 */
-static const Color white_5 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E84 */
-static const Color white_6 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E88 */
+static const GXColor white_0 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E70 */
+static const GXColor white_1 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E74 */
+static const GXColor white_2 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E78 */
+static const GXColor white_3 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E7C */
+static const GXColor white_4 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E80 */
+static const GXColor white_5 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E84 */
+static const GXColor white_6 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E88 */
 
 char buf[0x400];
 char line[0x400];
@@ -8753,7 +8751,7 @@ char num2[0x10];
 s32 ids[2];
 s32 subs[2];
 s32 names[2];
-Color color;
+GXColor color;
 u32 cardmask;
 s32 nameidx;
 u32 avail;
@@ -9437,15 +9435,15 @@ void fn_1_B8E84(s32 card, u8 *out_flags, u32 *out_a, u32 *out_b) {
 
 s32 fn_1_B8EDC(s32 index)
 {
-    static const Color header_color = {0xFF, 0x40, 0x20, 0x00};
-    static const Color fade_color = {0xFF, 0xFF, 0xFF, 0x00};
+    static const GXColor header_color = {0xFF, 0x40, 0x20, 0x00};
+    static const GXColor fade_color = {0xFF, 0xFF, 0xFF, 0x00};
 
     s32 y;
     s32 slide;
-    Color fade;
+    GXColor fade;
     f32 t;
     f32 alpha;
-    Color color;
+    GXColor color;
     s32 count;
     s32 old;
     t = lbl_1_bss_77334 / 15.0f;
@@ -10413,7 +10411,7 @@ static void draw_question(const char *question) {
 /* the Yes / No prompt drawn over the file list; the highlighted answer pulses */
 
 static void draw_confirm(f32 z) {
-    Color pulse = fn_800081C8((Color){0xA0, 0x50, 0x50, 0x00}, (Color){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
+    GXColor pulse = fn_800081C8((GXColor){0xA0, 0x50, 0x50, 0x00}, (GXColor){0xA0, 0xA0, 0xA0, 0x00}, 1.0f);
 
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);
@@ -10423,23 +10421,23 @@ static void draw_confirm(f32 z) {
     fn_1_495C8(10);
     if (lbl_1_bss_7AB8C == 0) {
         fn_1_4D494();
-        fn_1_49514((Color){0xFF, 0xFF, 0xFF, 0x00});
+        fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         fn_1_4AE0C("%s", MSG(39));
         fn_1_4D4C8(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
     } else {
-        fn_1_49514((Color){0x70, 0x70, 0x70, 0x00});
-        fn_1_49528((Color){0x00, 0x00, 0x00, 0x00});
+        fn_1_49514((GXColor){0x70, 0x70, 0x70, 0x00});
+        fn_1_49528((GXColor){0x00, 0x00, 0x00, 0x00});
         fn_1_4AE0C("%s", MSG(39));
     }
     fn_1_496FC(352.0f, 270.0f);
     fn_1_495C8(8);
     if (lbl_1_bss_7AB8C == 0) {
-        fn_1_49514((Color){0x70, 0x70, 0x70, 0x00});
-        fn_1_49528((Color){0x00, 0x00, 0x00, 0x00});
+        fn_1_49514((GXColor){0x70, 0x70, 0x70, 0x00});
+        fn_1_49528((GXColor){0x00, 0x00, 0x00, 0x00});
         fn_1_4AE0C("%s", MSG(40));
     } else {
         fn_1_4D494();
-        fn_1_49514((Color){0xFF, 0xFF, 0xFF, 0x00});
+        fn_1_49514((GXColor){0xFF, 0xFF, 0xFF, 0x00});
         fn_1_4AE0C("%s", MSG(40));
         fn_1_4D4C8(pulse, VERSION_SELECT(z + 0.00005f, z + 0.00005f, z), 10.0f);
     }
@@ -10485,7 +10483,7 @@ static inline void sort_listings(void) {
 
 /* pulse a colour's red and green with the frame timer */
 
-static inline Color pulse_red_green(Color c) {
+static inline GXColor pulse_red_green(GXColor c) {
     c.r = 255.0 * WAVE(9);
     c.g = 255.0 * WAVE(9);
     return c;
@@ -10495,16 +10493,16 @@ void fn_1_BC310(McMenu *menu) {
     char text[VERSION_SELECT(0x104, 0xFC, 0x104)];
     FontDrawPacket packet;
     OSCalendarTime date;
-    Color tab_on = {0x32, 0x00, 0x00, 0x00};
-    Color tab_off = {0x00, 0x32, 0x00, 0x00};
-    Color frame = {0x00, 0x00, 0x00, 0x00};
-    Color lit;
+    GXColor tab_on = {0x32, 0x00, 0x00, 0x00};
+    GXColor tab_off = {0x00, 0x32, 0x00, 0x00};
+    GXColor frame = {0x00, 0x00, 0x00, 0x00};
+    GXColor lit;
     McFile *file;
     s32 index;
     u8 busy;
     s8 state;
     McFile *list;
-    Color *tab;
+    GXColor *tab;
     s32 i;
     s32 first;
 #if VERSION == VERSION_JPN
@@ -10547,7 +10545,7 @@ void fn_1_BC310(McMenu *menu) {
     }
     if (state == 7) {
         {
-            Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
             fn_1_53BD8(&white, 320.0f, 240.0f, 300.0f, 200.0f, 0.021f);
         }
         draw_confirm(0.0204999987f);
@@ -10595,10 +10593,10 @@ void fn_1_BC310(McMenu *menu) {
     fn_1_496FC(54.0f, 80.0f);
 #endif
     if (menu->card == 0) {
-        Color yellow = {0xFF, 0xFF, 0xA0, 0x00};
+        GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
         fn_1_49514(yellow);
     } else {
-        Color grey = {0x80, 0x80, 0x80, 0x00};
+        GXColor grey = {0x80, 0x80, 0x80, 0x00};
         fn_1_49514(grey);
     }
     fn_1_4CF3C(73.0f, MSG(37));
@@ -10612,10 +10610,10 @@ void fn_1_BC310(McMenu *menu) {
     fn_1_496FC(164.0f, 80.0f);
 #endif
     if (menu->card == 1) {
-        Color yellow = {0xFF, 0xFF, 0xA0, 0x00};
+        GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
         fn_1_49514(yellow);
     } else {
-        Color grey = {0x80, 0x80, 0x80, 0x00};
+        GXColor grey = {0x80, 0x80, 0x80, 0x00};
         fn_1_49514(grey);
     }
     fn_1_4CF3C(73.0f, MSG(38));
@@ -10648,7 +10646,7 @@ void fn_1_BC310(McMenu *menu) {
             }
             fn_1_496FC(280.0f, 80.0f);
             {
-                Color white = {0xFF, 0xFF, 0xFF, 0x00};
+                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                 fn_1_49514(white);
             }
             if (lbl_1_bss_716C8[menu->card].freeBlocks >= 0) {
@@ -10661,7 +10659,7 @@ void fn_1_BC310(McMenu *menu) {
         } else {
             fn_1_496FC(300.0f, 80.0f);
             {
-                Color white = {0xFF, 0xFF, 0xFF, 0x00};
+                GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                 fn_1_49514(white);
             }
             if (lbl_1_bss_716C8[menu->card].freeBlocks >= 0) {
@@ -10696,7 +10694,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
             fn_1_495FC();
             {
-                Color yellow = {0xFF, 0xFF, 0xA0, 0x00};
+                GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
                 fn_1_49514(yellow);
             }
             fn_1_4955C(0.75f, 0.75f);
@@ -10760,7 +10758,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
             fn_1_495FC();
             {
-                Color yellow = {0xFF, 0xFF, 0xA0, 0x00};
+                GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
                 fn_1_49514(yellow);
             }
             fn_1_4955C(0.75f, 0.75f);
@@ -10790,7 +10788,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
             fn_1_495FC();
             {
-                Color yellow = {0xFF, 0xFF, 0xA0, 0x00};
+                GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
                 fn_1_49514(yellow);
             }
             fn_1_4955C(0.75f, 0.75f);
@@ -10854,19 +10852,19 @@ void fn_1_BC310(McMenu *menu) {
                     lit.b = 112.0 + (f64)(64.0 * WAVE(9));
                     lit.a = 0;
                 } else {
-                    Color grey = {0x70, 0x70, 0x70, 0x00};
+                    GXColor grey = {0x70, 0x70, 0x70, 0x00};
                     lit = grey;
                 }
                 fn_1_BF600(0x3C, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
             }
             {
-                Color pink = {0xA0, 0x80, 0x80, 0x00};
+                GXColor pink = {0xA0, 0x80, 0x80, 0x00};
                 fn_1_49514(pink);
             }
             fn_1_496FC(86.0f, ROW_Y(i));
             fn_1_4CF3C(100.0f, MSG(111));
             {
-                Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+                GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                 fn_1_49514(white);
             }
             if (file->type != 0) {
@@ -10895,31 +10893,31 @@ void fn_1_BC310(McMenu *menu) {
             lit.b = 112.0 + (f64)(64.0 * WAVE(9));
             lit.a = 0;
         } else {
-            Color grey = {0x70, 0x70, 0x70, 0x00};
+            GXColor grey = {0x70, 0x70, 0x70, 0x00};
             lit = grey;
         }
         if (menu->state == 5) {
             if (i + first == menu->count[menu->card] - 1) {
                 fn_1_BF600(0x40, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
                 {
-                    Color yellow = {0xFF, 0xFF, 0x40, 0x00};
+                    GXColor yellow = {0xFF, 0xFF, 0x40, 0x00};
                     fn_1_49514(yellow);
                 }
             } else if (menu->mark_index == index && menu->card == menu->mark_card) {
-                Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                 fn_1_49514(cyan);
             } else {
-                Color grey = {0x80, 0x80, 0x80, 0x00};
+                GXColor grey = {0x80, 0x80, 0x80, 0x00};
                 fn_1_49514(grey);
             }
         } else if (menu->cursor == index) {
             fn_1_BF600(0x3C, ROW_Y(i) - 3, 0x222, 0x18, (void *)&lit, 0.09f);
             {
-                Color yellow = {0xFF, 0xFF, 0x40, 0x00};
+                GXColor yellow = {0xFF, 0xFF, 0x40, 0x00};
                 fn_1_49514(yellow);
             }
         } else {
-            Color white = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(white);
         }
 
@@ -10931,7 +10929,7 @@ void fn_1_BC310(McMenu *menu) {
         if (file->type == 2) {
             fn_1_4955C(0.7f, 0.7f);
             {
-                Color tint = {0xFF, 0xFF, 0xA0, 0xFF};
+                GXColor tint = {0xFF, 0xFF, 0xA0, 0xFF};
                 fn_1_49514(tint);
             }
             fn_1_4CF3C(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(83));
@@ -10954,7 +10952,7 @@ void fn_1_BC310(McMenu *menu) {
             }
         } else if (file->type == 4) {
             {
-                Color tint = {0xA0, 0xA0, 0xFF, 0xFF};
+                GXColor tint = {0xA0, 0xA0, 0xFF, 0xFF};
                 fn_1_49514(tint);
             }
             fn_1_4955C(0.7f, 0.7f);
@@ -10971,7 +10969,7 @@ void fn_1_BC310(McMenu *menu) {
         } else if (file->type == 5) {
             fn_1_4955C(0.7f, 0.7f);
             {
-                Color tint = {0xFF, 0xA0, 0xA0, 0xFF};
+                GXColor tint = {0xFF, 0xA0, 0xA0, 0xFF};
                 fn_1_49514(tint);
             }
             fn_1_4CF3C(VERSION_SELECT(55.0f, 115.0f, 55.0f), MSG(81));
@@ -10983,14 +10981,14 @@ void fn_1_BC310(McMenu *menu) {
             fn_1_496FC(64.0f, ROW_Y(i));
             if (!(menu->options & 1)) {
                 if ((menu->options & 4) && menu->state == 5) {
-                    Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+                    GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                     fn_1_49514(white);
                 } else {
-                    Color grey = {0x80, 0x80, 0x80, 0xFF};
+                    GXColor grey = {0x80, 0x80, 0x80, 0xFF};
                     fn_1_49514(grey);
                 }
             } else {
-                Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+                GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                 fn_1_49514(white);
             }
 #if VERSION == VERSION_JPN
@@ -11001,7 +10999,7 @@ void fn_1_BC310(McMenu *menu) {
         }
 
         {
-            Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
             fn_1_49514(white);
         }
         if (file->type != 0) {
@@ -11023,7 +11021,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
         }
         {
-            Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
             fn_1_49514(white);
         }
         fn_1_496FC(460.0f, ROW_Y(i) + 2);
@@ -11049,7 +11047,7 @@ void fn_1_BC310(McMenu *menu) {
         if (*top != 0) {
             fn_1_496FC(60.0 - (f64)(6.0 * WAVE(9)), (110.0 - (f64)(10.0 * WAVE(10))));
             {
-                Color black = {0x00, 0x00, 0x00, 0x00};
+                GXColor black = {0x00, 0x00, 0x00, 0x00};
 
                 fn_1_49514((pulse_red_green(black)));
             }
@@ -11059,7 +11057,7 @@ void fn_1_BC310(McMenu *menu) {
         if (*top != menu->count[menu->card] - 10) {
             fn_1_496FC(60.0 + (f64)(6.0 * WAVE(9)), (320.0 + (f64)(10.0 * WAVE(10))));
             {
-                Color black = {0x00, 0x00, 0x00, 0x00};
+                GXColor black = {0x00, 0x00, 0x00, 0x00};
 
                 fn_1_49514((pulse_red_green(black)));
             }
@@ -11078,7 +11076,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
     fn_1_495FC();
     {
-        Color yellow = {0xFF, 0xFF, 0xA0, 0x00};
+        GXColor yellow = {0xFF, 0xFF, 0xA0, 0x00};
         fn_1_49514(yellow);
     }
     fn_1_4955C(0.75f, 0.75f);
@@ -11113,21 +11111,21 @@ void fn_1_BC310(McMenu *menu) {
                     if (menu->option_lit & (1 << i)) {
                         fn_1_BF600(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
                         {
-                            Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                            GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                             fn_1_49514(cyan);
                         }
                     } else {
-                        Color grey = {0x80, 0x80, 0x80, 0x00};
+                        GXColor grey = {0x80, 0x80, 0x80, 0x00};
                         fn_1_49514(grey);
                     }
                 } else if (menu->option_lit & (1 << i)) {
                     fn_1_BF600(0x17A, y, 0x38, 0x12, (void *)&lit, 0.065f);
                     {
-                        Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                        GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                         fn_1_49514(cyan);
                     }
                 } else {
-                    Color white = {0xFF, 0xFF, 0xFF, 0x00};
+                    GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                     fn_1_49514(white);
                 }
 #else
@@ -11136,28 +11134,28 @@ void fn_1_BC310(McMenu *menu) {
                         if (menu->option_lit & (1 << i)) {
                             fn_1_BF600(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                             {
-                                Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                                GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                                 fn_1_49514(cyan);
                             }
                         } else if (MC_USED(lbl_1_bss_77380[menu->card][menu->cursor]) != 0 &&
                                    menu->cursor < menu->count[menu->card] - 1) {
-                            Color grey = {0x80, 0x80, 0x80, 0x00};
+                            GXColor grey = {0x80, 0x80, 0x80, 0x00};
                             fn_1_49514(grey);
                         } else if (lbl_1_bss_960 == 2 && (menu->flags & 0x20)) {
-                            Color grey = {0x80, 0x80, 0x80, 0x00};
+                            GXColor grey = {0x80, 0x80, 0x80, 0x00};
                             fn_1_49514(grey);
                         } else {
-                            Color white = {0xFF, 0xFF, 0xFF, 0x00};
+                            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                             fn_1_49514(white);
                         }
                     } else if (menu->option_lit & (1 << i)) {
                         fn_1_BF600(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                         {
-                            Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                            GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                             fn_1_49514(cyan);
                         }
                     } else {
-                        Color grey = {0x80, 0x80, 0x80, 0x00};
+                        GXColor grey = {0x80, 0x80, 0x80, 0x00};
                         fn_1_49514(grey);
                     }
                 } else
@@ -11166,35 +11164,35 @@ void fn_1_BC310(McMenu *menu) {
                     if (menu->option_lit & (1 << i)) {
                         fn_1_BF600(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
                         {
-                            Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                            GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                             fn_1_49514(cyan);
                         }
                     } else if (MC_USED(lbl_1_bss_77380[menu->card][menu->cursor]) != 0) {
-                        Color grey = {0x80, 0x80, 0x80, 0x00};
+                        GXColor grey = {0x80, 0x80, 0x80, 0x00};
                         fn_1_49514(grey);
                     } else {
-                        Color white = {0xFF, 0xFF, 0xFF, 0x00};
+                        GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                         fn_1_49514(white);
                     }
                 } else if (menu->option_lit & (1 << i)) {
                     fn_1_BF600(0x17A, y, 78, 0x12, (void *)&lit, 0.065f);
                     {
-                        Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                        GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                         fn_1_49514(cyan);
                     }
                 } else {
-                    Color grey = {0x80, 0x80, 0x80, 0x00};
+                    GXColor grey = {0x80, 0x80, 0x80, 0x00};
                     fn_1_49514(grey);
                 }
 #else
                 if (menu->option_lit & (1 << i)) {
                     fn_1_BF600(0x17A, y, VERSION_SELECT(0x38, 78, 0x38), 0x12, (void *)&lit, 0.065f);
                     {
-                        Color cyan = {0x00, 0xFF, 0xFF, 0x00};
+                        GXColor cyan = {0x00, 0xFF, 0xFF, 0x00};
                         fn_1_49514(cyan);
                     }
                 } else {
-                    Color white = {0xFF, 0xFF, 0xFF, 0x00};
+                    GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                     fn_1_49514(white);
                 }
 #endif
@@ -11250,7 +11248,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
         fn_1_495FC();
         {
-            Color white = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(white);
         }
         fn_1_4955C(0.75f, 0.75f);
@@ -11270,7 +11268,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
         fn_1_495FC();
         {
-            Color white = {0xFF, 0xFF, 0xFF, 0x00};
+            GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
             fn_1_49514(white);
         }
         fn_1_4955C(0.75f, 0.75f);
@@ -11350,7 +11348,7 @@ void fn_1_BC310(McMenu *menu) {
         } else if (!(menu->options & 1)) {
             if ((menu->options & 4) && menu->state == 5) {
                 {
-                    Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+                    GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                     fn_1_49514(white);
                 }
 #if VERSION == VERSION_JPN
@@ -11360,7 +11358,7 @@ void fn_1_BC310(McMenu *menu) {
 #endif
             } else {
                 {
-                    Color grey = {0x80, 0x80, 0x80, 0xFF};
+                    GXColor grey = {0x80, 0x80, 0x80, 0xFF};
                     fn_1_49514(grey);
                 }
 #if VERSION == VERSION_JPN
@@ -11371,7 +11369,7 @@ void fn_1_BC310(McMenu *menu) {
             }
         } else {
             {
-                Color white = {0xFF, 0xFF, 0xFF, 0xFF};
+                GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
                 fn_1_49514(white);
             }
 #if VERSION == VERSION_JPN
@@ -11833,7 +11831,7 @@ void fn_1_BF9C4(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
 /* parameter order from the callers (BC310 passes the two ints in r4/r5 and the floats in f1/f2) */
 void fn_1_BFBF4(s32 arg0, s32 arg3, s32 arg4, f32 arg1, f32 arg2)
 {
-    Color color = {0xB0, 0xFF, 0xB0, 0x00};
+    GXColor color = {0xB0, 0xFF, 0xB0, 0x00};
 
     fn_1_49514(&color);
 
@@ -11964,7 +11962,7 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
     if (a <= 2 && b <= 3) {
         fn_1_496FC(x, y);
         {
-            Color color = {0xFF, 0xB0, 0xB0, 0xFF};
+            GXColor color = {0xFF, 0xB0, 0xB0, 0xFF};
             fn_1_49514(&color);
         }
         fn_1_4955C(scale, scale);
@@ -11981,7 +11979,7 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
 #undef X
 
 void fn_1_C023C(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused) {
-    Color color = {0xFF, 0xFF, 0xA0, 0xFF};
+    GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
     Fn1C023CBuf local_b;
 
     fn_1_49514(&color);
@@ -12017,7 +12015,7 @@ void fn_1_C0374(s32 arg0, s32 arg1, f32 value, u32 arg2, u32 arg3, u32 arg4, u32
     fn_1_49738(fn_1_5233C);
     fn_1_49748((1.0f));
     {
-        Color color = {0xFF, 0xFF, 0xA0, 0xFF};
+        GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
         fn_1_49514(&color);
     }
     fn_1_495C8(9);

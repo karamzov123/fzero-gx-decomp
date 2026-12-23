@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "layout_check.h"
 #include "game/scene_models.h"
@@ -29,7 +30,6 @@ typedef struct {
 } fn_1_9CCE8_Vec3;
 
 
-typedef struct F65Color { u8 r, g, b, a; } F65Color;
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
@@ -77,7 +77,7 @@ extern void fn_1_FFA0C(void *);
 extern void fn_1_FFC60(void *);
 extern void fn_1_FFE7C(void *);
 extern void fn_1_10069C(void *);
-extern void fn_800736C0(s32 index, F65Color color);
+extern void fn_800736C0(s32 index, GXColor color);
 extern void fn_1_9A508();
 extern const f32 lbl_1_rodata_76A8;
 
@@ -113,17 +113,11 @@ typedef struct {
     s16 unk_1B1E4;
 } Obj_1_FE644_Ext;
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Obj_1_FE644_Color;
 
 void fn_1_FE644(void) {
     Obj_1_FE644_Ext *ext;
     Obj_1_data_2A7E0_At3C *obj;
-    Obj_1_FE644_Color out;
+    GXColor out;
     f32 fade;
 
     obj = lbl_1_data_2A7E0.unk_3C;
@@ -141,7 +135,7 @@ void fn_1_FE644(void) {
         fade = BG_CAS_CLAMP(0.0f, 1.0f, (s16)(ext->unk_1B1E4 - 0x4B0) / 6600.0f);
     }
     {
-        Obj_1_FE644_Color color = {0, 0, 0, 0};
+        GXColor color = {0, 0, 0, 0};
 
         color.r = (110.0f * fade);
         color.g = (60.0f * fade);
@@ -937,8 +931,8 @@ void fn_1_10069C(void *obj_raw) {
     F65Vec dir;
     f32 snap[3];
     f32 offset[3];
-    F65Color cur;
-    F65Color newColor;
+    GXColor cur;
+    GXColor newColor;
     f32 sn;
     f32 cs;
     s32 n;

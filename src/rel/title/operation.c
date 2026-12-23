@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "dolphin/gx/GXStruct.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/race_state.h"
@@ -28,9 +29,6 @@
 #include "dolphin/gx.h"
 #include "game/rand.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} OpColor;
 
 /* A 2D sprite of the card pages: angle, scale and position. */
 typedef struct {
@@ -147,7 +145,7 @@ extern void CalcSingleLight(void *);
 extern void camera_init(void);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void fn_80006E10(uintptr_t);
-extern void GXSetTevColor(s32 id, OpColor color);
+extern void GXSetTevColor(s32 id, GXColor color);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
 #if VERSION == VERSION_JPN
@@ -203,7 +201,7 @@ void fn_8_B840(void);
 void fn_8_BAEC(void);
 void fn_8_BC04(void);
 void fn_8_BD08(void);
-void fn_8_C7B0(OpColor *color, f32 top, f32 bottom, f32 left, f32 right);
+void fn_8_C7B0(GXColor *color, f32 top, f32 bottom, f32 left, f32 right);
 void fn_8_C9A8(s32 x, s32 y, f32 alpha);
 void fn_8_CC2C(void *state, void *value);
 void fn_8_CC4C(s32 x, s32 y);
@@ -686,7 +684,7 @@ void fn_8_6C90(void) {
     f64 sq;
     f32 t;
     f32 k;
-    OpColor c;
+    GXColor c;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 0x1e) {
         sound_se_play(0xA9120E00);
@@ -723,7 +721,7 @@ void fn_8_6C90(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_81F0[lbl_801A66B4]);
     {
-        OpColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
         base.a = 255.0f * (f32)sq;
         c = base;
         fn_1_4D0D4(&c, 20.0f);
@@ -731,7 +729,7 @@ void fn_8_6C90(void) {
 }
 
 void fn_8_6F1C(void) {
-    OpColor c;
+    GXColor c;
     f32 temp_f0;
     f32 temp_f2;
     f32 temp_f31;
@@ -773,7 +771,7 @@ void fn_8_6F1C(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8258[lbl_801A66B4]);
     {
-        OpColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
         base.a = 255.0f * temp_f31;
         c = base;
         fn_1_4D0D4(&c, 20.0f);
@@ -785,7 +783,7 @@ void fn_8_71A8(void) {
     f32 t;
     f32 sq;
     s32 end;
-    OpColor c2;
+    GXColor c2;
 
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         sound_se_play(0xA9120A00);
@@ -828,7 +826,7 @@ void fn_8_71A8(void) {
     fn_1_4AE0C(lbl_8_data_82E4[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8344[lbl_801A66B4]);
     {
-        OpColor c = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor c = { 0xFF, 0xFF, 0xFF, 0x00 };
         c.a = 255.0f * sq;
         c2 = c;
         fn_1_4D0D4(&c2, 20.0f);
@@ -875,8 +873,8 @@ void fn_8_7484(void) {
     fn_1_4AE0C(lbl_8_data_83E4[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8420[lbl_801A66B4]);
     {
-        OpColor arg;
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor arg;
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
 
         color.a = 255.0f * alpha;
         arg = color;
@@ -888,7 +886,7 @@ void fn_8_7734(void) {
     s32 x;
     f32 t;
     f32 a;
-    OpColor c;
+    GXColor c;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
         sound_se_play(0xA9120600);
     }
@@ -922,7 +920,7 @@ void fn_8_7734(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_84B8[lbl_801A66B4]);
     {
-        OpColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
         base.a = 255.0f * a;
         c = base;
         fn_1_4D0D4(&c, 20.0f);
@@ -930,7 +928,7 @@ void fn_8_7734(void) {
 }
 
 void fn_8_79C0(void) {
-    OpColor c;
+    GXColor c;
     f32 temp_f31;
     f32 var_f2;
     f32 tmp;
@@ -971,7 +969,7 @@ void fn_8_79C0(void) {
     fn_1_49738(0);
     fn_1_4AE0C(lbl_8_data_8554[lbl_801A66B4]);
     {
-        OpColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor base = { 0xFF, 0xFF, 0xFF, 0x00 };
         base.a = 255.0f * temp_f31;
         c = base;
         fn_1_4D0D4(&c, 20.0f);
@@ -979,7 +977,7 @@ void fn_8_79C0(void) {
 }
 
 void fn_8_7C4C(void) {
-    OpColor arg;
+    GXColor arg;
     f32 t;
     s32 x;
 
@@ -1017,7 +1015,7 @@ void fn_8_7C4C(void) {
     fn_1_4AE0C(lbl_8_data_8600[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8674[lbl_801A66B4]);
     {
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
         color.a = 255.0f * t;
         arg = color;
         fn_1_4D0D4(&arg, 20.0f);
@@ -1028,7 +1026,7 @@ void fn_8_7EFC(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    OpColor color;
+    GXColor color;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
         sound_se_play(0xA9120100);
     if (lbl_8_bss_3CC < 15.0) {
@@ -1059,7 +1057,7 @@ void fn_8_7EFC(void) {
     fn_1_4AE0C(lbl_8_data_8704[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8770[lbl_801A66B4]);
     {
-        OpColor white = {255, 255, 255, 0};
+        GXColor white = {255, 255, 255, 0};
         white.a = (255.0f * alpha);
         color = white;
         fn_1_4D0D4(&color, 20.0f);
@@ -1100,8 +1098,8 @@ void fn_8_81AC(void) {
     fn_1_4AE0C(lbl_8_data_87DC[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8840[lbl_801A66B4]);
     {
-        OpColor c2;
-        OpColor init = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor c2;
+        GXColor init = { 0xFF, 0xFF, 0xFF, 0x00 };
         init.a = 255.0f * alpha;
         c2 = init;
         fn_1_4D0D4(&c2, 20.0f);
@@ -1115,7 +1113,7 @@ void fn_8_8440(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    OpColor color;
+    GXColor color;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1)
         sound_se_play(0xA9120200);
     if (lbl_8_bss_3CC < 15.0) {
@@ -1146,7 +1144,7 @@ void fn_8_8440(void) {
     fn_1_4AE0C(lbl_8_data_88D0[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_88FC[lbl_801A66B4]);
     {
-        OpColor white = {255, 255, 255, 0};
+        GXColor white = {255, 255, 255, 0};
         white.a = (255.0f * alpha);
         color = white;
         fn_1_4D0D4(&color, 20.0f);
@@ -1188,8 +1186,8 @@ void fn_8_86FC(void) {
     fn_1_4AE0C(lbl_8_data_8974[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_89CC[lbl_801A66B4]);
     {
-        OpColor copy;
-        OpColor c = {255, 255, 255, 0};
+        GXColor copy;
+        GXColor c = {255, 255, 255, 0};
         c.a = 255.0f * alpha;
         copy = c;
         fn_1_4D0D4(&copy, 20.0f);
@@ -1201,7 +1199,7 @@ void fn_8_89B8(void) {
     s32 x;
     f32 t;
     f32 alpha;
-    OpColor color;
+    GXColor color;
     if (lbl_8_bss_3CC < 15.0) {
         t = 1.0 - (f32)lbl_8_bss_3CC / 15.0;
         x = 320.0f + (640.0f * t);
@@ -1230,7 +1228,7 @@ void fn_8_89B8(void) {
     fn_1_4AE0C(lbl_8_data_8A58[lbl_801A66B4]);
     fn_1_4AE0C(lbl_8_data_8ABC[lbl_801A66B4]);
     {
-        OpColor white = {255, 255, 255, 0};
+        GXColor white = {255, 255, 255, 0};
         white.a = (255.0f * alpha);
         color = white;
         fn_1_4D0D4(&color, 20.0f);
@@ -1849,8 +1847,8 @@ void fn_8_9B44(void) {
     fn_1_4AE0C(lbl_8_data_96AC[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor arg;
-        OpColor color = {255, 255, 255, 0};
+        GXColor arg;
+        GXColor color = {255, 255, 255, 0};
         color.a = 255.0f * alpha;
         arg = color;
         fn_1_4D0D4(&arg, 20.0f);
@@ -1923,8 +1921,8 @@ void fn_8_9FB4(void) {
     fn_1_4AE0C(lbl_8_data_9778[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor arg;
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor arg;
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
         color.a = 255.0f * sq;
         arg = color;
         fn_1_4D0D4(&arg, 20.0f);
@@ -1987,8 +1985,8 @@ void fn_8_A3A4(void) {
     fn_1_4AE0C(lbl_8_data_982C[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor arg;
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor arg;
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
         color.a = 255.0f * t;
         arg = color;
         fn_1_4D0D4(&arg, 20.0f);
@@ -2004,7 +2002,7 @@ void fn_8_A3A4(void) {
     fn_1_4954C(0.0900000036f);
     fn_1_4955C(1.0f, 1.11111116f);
     {
-        OpColor red = { 0xFF, 0x40, 0x40, 0xFF };
+        GXColor red = { 0xFF, 0x40, 0x40, 0xFF };
         fn_1_49514(&red);
     }
     if (lbl_8_bss_3CC <= lbl_8_bss_3D0 && lbl_8_bss_3CC > lbl_8_bss_3D0 * 2 / 3) {
@@ -2065,8 +2063,8 @@ void fn_8_A954(void) {
     fn_1_4AE0C(lbl_8_data_990C[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor copy;
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor copy;
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
         color.a = 255.0f * opacity;
         copy = color;
         fn_1_4D0D4(&copy, 20.0f);
@@ -2108,8 +2106,8 @@ void fn_8_ABBC(void) {
     fn_1_4AE0C(lbl_8_data_99BC[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor color2;
-        OpColor color = { 255, 255, 255, 0 };
+        GXColor color2;
+        GXColor color = { 255, 255, 255, 0 };
         color.a = 255.0f * alpha;
         color2 = color;
         fn_1_4D0D4(&color2, 20.0f);
@@ -2123,7 +2121,7 @@ void fn_8_ADF4(void) {
     f32 t;
     f32 alpha;
     f32 inv;
-    OpColor color2;
+    GXColor color2;
     s32 ca;
     s32 x;
     if (lbl_8_bss_3CC == lbl_8_bss_3D0 - 1) {
@@ -2154,7 +2152,7 @@ void fn_8_ADF4(void) {
     fn_1_4AE0C(lbl_8_data_9AB8[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
         color.a = 255.0f * alpha;
         color2 = color;
         fn_1_4D0D4(&color2, 20.0f);
@@ -2219,8 +2217,8 @@ void fn_8_B138(void) {
     fn_1_4AE0C(lbl_8_data_9B8C[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor copy;
-        OpColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
+        GXColor copy;
+        GXColor color = { 0xFF, 0xFF, 0xFF, 0x00 };
         color.a = 255.0f * alpha;
         copy = color;
         fn_1_4D0D4(&copy, 20.0f);
@@ -2281,7 +2279,7 @@ void fn_8_B380(void) {
     fn_1_49738(0);
 
 {
-    OpColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
+    GXColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
     color.a = 255.0f * fade;
     fn_1_53B14(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
 }
@@ -2348,7 +2346,7 @@ void fn_8_B840(void) {
     fn_1_4AE0C(lbl_8_data_9E04[lbl_801A66B4]);
     fn_1_49738(0);
     {
-        OpColor color = {255, 255, 255, 255};
+        GXColor color = {255, 255, 255, 255};
         color.a = 255.0f * opacity;
         fn_1_53B14(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
     }
@@ -2571,7 +2569,7 @@ void OperationCardDisp(void) {
     lbl_8006D758();
     fn_80072558();
     {
-        OpColor shade = { 0x00, 0x00, 0x00, 0x80 };
+        GXColor shade = { 0x00, 0x00, 0x00, 0x80 };
         fn_8_C7B0(&shade, -1.0f, 481.0f, -1.0f, 641.0f);
     }
 #if VERSION == VERSION_JPN
@@ -2635,8 +2633,8 @@ void OperationCardDisp(void) {
 #define GX_PIPE (*(volatile PPCWGPipe *)GX_FIFO_BASE)  /* volatile: hardware port */
 #define GXPosition3f32(x, y, z) (GX_PIPE.f32 = (x), GX_PIPE.f32 = (y), GX_PIPE.f32 = (z))
 
-void fn_8_C7B0(OpColor *color, f32 top, f32 bottom, f32 left, f32 right) {
-    OpColor c;
+void fn_8_C7B0(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
+    GXColor c;
     fn_80074918(1, 7, 1);
     fn_80074788(1);
     fn_80074660(0);
@@ -2663,7 +2661,7 @@ void fn_8_C7B0(OpColor *color, f32 top, f32 bottom, f32 left, f32 right) {
 }
 
 void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
-    OpColor copy;
+    GXColor copy;
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
@@ -2674,7 +2672,7 @@ void fn_8_C9A8(s32 x, s32 y, f32 alpha) {
     fn_1_49738(fn_1_5233C);
     fn_1_49748(3.0f);
     {
-        OpColor color = { 0xFF, 0xC8, 0x00, 0x00 };
+        GXColor color = { 0xFF, 0xC8, 0x00, 0x00 };
         color.a = 255.0f * alpha;
         copy = color;
         fn_1_49514(&copy);

@@ -1,10 +1,8 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "sdk_addresses.h"
 
-typedef struct PerfColor {
-    u8 r, g, b, a;
-} PerfColor;
 
 typedef struct PerfLines {
     f32 unk_0[3];
@@ -69,7 +67,7 @@ typedef struct PerfDescriptor {
     u32 unk0;
     s32 type;
     u32 unk8;
-    PerfColor color;
+    GXColor color;
 } PerfDescriptor;
 
 typedef struct PerfFrame {
@@ -98,28 +96,28 @@ PerfLines lbl_8012B658 = {
 PerfDrawState lbl_80178C18;
 u32 lbl_801A6590 = 3;
 f32 lbl_801A6594 = 205.333328f;
-PerfColor lbl_801A6598 = {200, 200, 200, 200};
-PerfColor lbl_801A659C = {25, 25, 25, 200};
-PerfColor lbl_801A65A0 = {255, 0, 255, 200};
-PerfColor lbl_801A65A4 = {0, 100, 255, 200};
-PerfColor lbl_801A65A8 = {0, 150, 0, 200};
-PerfColor lbl_801A65AC = {0, 0, 0, 200};
-PerfColor lbl_801A65B0 = {50, 50, 50, 200};
-PerfColor lbl_801A65B4 = {0, 0, 90, 170};
-PerfColor lbl_801A65B8 = {90, 0, 0, 170};
-PerfColor lbl_801A65BC = {200, 100, 0, 170};
-PerfColor lbl_801A65C0 = {200, 0, 200, 200};
-PerfColor lbl_801A65C4 = {0, 200, 0, 200};
-PerfColor lbl_801A65C8 = {255, 255, 0, 200};
-PerfColor lbl_801A65CC = {0, 100, 100, 200};
-PerfColor lbl_801A65D0 = {200, 0, 0, 200};
-PerfColor lbl_801A65D4 = {150, 150, 50, 200};
-PerfColor lbl_801A65D8 = {255, 255, 255, 200};
-PerfColor lbl_801A65DC = {0, 0, 200, 200};
-PerfColor lbl_801A65E0 = {0, 255, 255, 200};
-PerfColor lbl_801A65E4 = {200, 100, 100, 200};
-PerfColor lbl_801A65E8 = {0, 200, 0, 170};
-PerfColor lbl_801A65EC = {200, 200, 0, 170};
+GXColor lbl_801A6598 = {200, 200, 200, 200};
+GXColor lbl_801A659C = {25, 25, 25, 200};
+GXColor lbl_801A65A0 = {255, 0, 255, 200};
+GXColor lbl_801A65A4 = {0, 100, 255, 200};
+GXColor lbl_801A65A8 = {0, 150, 0, 200};
+GXColor lbl_801A65AC = {0, 0, 0, 200};
+GXColor lbl_801A65B0 = {50, 50, 50, 200};
+GXColor lbl_801A65B4 = {0, 0, 90, 170};
+GXColor lbl_801A65B8 = {90, 0, 0, 170};
+GXColor lbl_801A65BC = {200, 100, 0, 170};
+GXColor lbl_801A65C0 = {200, 0, 200, 200};
+GXColor lbl_801A65C4 = {0, 200, 0, 200};
+GXColor lbl_801A65C8 = {255, 255, 0, 200};
+GXColor lbl_801A65CC = {0, 100, 100, 200};
+GXColor lbl_801A65D0 = {200, 0, 0, 200};
+GXColor lbl_801A65D4 = {150, 150, 50, 200};
+GXColor lbl_801A65D8 = {255, 255, 255, 200};
+GXColor lbl_801A65DC = {0, 0, 200, 200};
+GXColor lbl_801A65E0 = {0, 255, 255, 200};
+GXColor lbl_801A65E4 = {200, 100, 100, 200};
+GXColor lbl_801A65E8 = {0, 200, 0, 170};
+GXColor lbl_801A65EC = {200, 200, 0, 170};
 u32 lbl_801A65F0 = 1;
 s32 lbl_801A65F4 = 1;
 s32 lbl_801A65F8 = 1;

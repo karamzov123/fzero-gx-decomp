@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/camera_view.h"
@@ -102,8 +103,7 @@ s32 bg_lig_select_light(u32 arg0, CourseObject *arg1) {
 
 #include "dolphin/GXVert.h"
 extern s32 *fn_8000961C(s32);
-typedef struct HeapColor { u8 r, g, b, a; } HeapColor;
-extern void GXSetTevColor(s32 id, HeapColor color);
+extern void GXSetTevColor(s32 id, GXColor color);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
@@ -140,7 +140,7 @@ fn_800728A8(1, 4, 5, 0);
 fn_80072864(2);
 fn_8007245C(512);
 {
-HeapColor color = { 0x00, 0x00, 0x00, 0xFF };
+GXColor color = { 0x00, 0x00, 0x00, 0xFF };
 GXSetTevColor(1, color);
 }
 GXBegin(128, 7, 4);
@@ -153,7 +153,7 @@ height -= 1.0f;
 pos->x += 1.0f;
 pos->y += 1.0f;
 {
-HeapColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
+GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
 GXSetTevColor(1, color);
 }
 GXBegin(128, 7, 4);
@@ -162,7 +162,7 @@ VERT(pos->x+width, pos->y, pos->z-0.001f);
 VERT(pos->x+width, pos->y+height, pos->z-0.001f);
 VERT(pos->x, pos->y+height, pos->z-0.001f);
 {
-HeapColor color = { 0x00, 0xFF, 0x00, 0xFF };
+GXColor color = { 0x00, 0xFF, 0x00, 0xFF };
 GXSetTevColor(1, color);
 }
 GXBegin(128, 7, 4);
@@ -174,7 +174,7 @@ VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-dep
 if (head) {
 block = (HeapBlock *)head->size;
 while (block) {
-HeapColor color = { 0xFF, 0x00, 0x00, 0xFF };
+GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
 GXSetTevColor(1, color);
 GXBegin(128, 7, 4);
 VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
@@ -194,11 +194,11 @@ count++;
 }
 index = 0;
 while (head) {
-HeapColor color = { 0x00, 0x00, 0xFF, 0xFF };
+GXColor color = { 0x00, 0x00, 0xFF, 0xFF };
 GXSetTevColor(1, color);
 if (head->next) {
 if (index == (lbl_801A66C8 >> 7) % count) {
-HeapColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
+GXColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
 GXSetTevColor(1, blink);
 }
 index++;

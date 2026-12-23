@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "game/machine_record.h"
@@ -11,9 +12,6 @@
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_translate_col.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} CasColor;
 
 typedef struct {
     f32 m[12];
@@ -95,7 +93,7 @@ extern void GXSetTevColor(s32, void *);
 #endif
 extern void fn_8006F1F0(Vec3 *, Vec3 *, Vec3 *);
 extern void fn_80072270(void *);
-extern void fn_800736C0(s32 index, CasColor color);
+extern void fn_800736C0(s32 index, GXColor color);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
 #ifdef __MWERKS__
@@ -103,7 +101,7 @@ extern void fn_80074438(u16 arg0, u32 arg1, u32 arg2, u32 arg3);
 #else
 extern void fn_80074438(u16 arg0, u16 arg1, s32 arg2, u8 arg3);
 #endif
-extern void fn_800744F8(CasColor color, u32 z);
+extern void fn_800744F8(GXColor color, u32 z);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DFFC(void *, void *, void *);
 #ifdef __MWERKS__
@@ -165,8 +163,8 @@ void fn_1_FC4E0(void *arg0, int arg1) {
     }
 }
 
-static inline void cas_set_white(CasColor *c) {
-    CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
+static inline void cas_set_white(GXColor *c) {
+    GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
 
     *c = white;
 }
@@ -226,7 +224,7 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
     f32 loc_40[6];
     f32 loc_24[7];
     u32 loc_20, loc_1C, loc_18, loc_14;
-    CasColor loc_10;
+    GXColor loc_10;
 
     GXGetViewportv(loc_40);
     GXGetScissor(&loc_20, &loc_1C, &loc_18, &loc_14);
@@ -255,7 +253,7 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
     fn_80074300(0, 0, 128, 128);
     fn_80074438(128, 128, 17, 0);
     {
-        CasColor black = {0, 0, 0, 0};
+        GXColor black = {0, 0, 0, 0};
         loc_10 = black;
     }
     fn_800744F8(loc_10, 0xffffff);
@@ -276,7 +274,7 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
 #define CAS_VIEW (lbl_1_data_3EFA8[0])
 
 void fn_1_FCA10(void) {
-    CasColor color = {0xFF, 0xFF, 0xFF, 0xFF};
+    GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     u16 j;
     s32 i;
 
@@ -389,7 +387,7 @@ void fn_1_FCFA4(CasManager *m) {
     u8 lim;
     CasRacer *p;
     u8 ok;
-    CasColor c;
+    GXColor c;
     s32 i;
 
     if (m == 0) {
@@ -450,7 +448,7 @@ allowed:
     fn_8007245C(0x2200);
     {
         /* REVIEW NOTE: the initial value is inferred from the unread colour at .rodata 0x7638; cas_set_white overwrites it. */
-        CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
+        GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
 
         cas_set_white(&white);
         fn_80074788(1);
@@ -570,7 +568,7 @@ void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     f32 v5;
     f32 v6;
     CasMtx loc_78, loc_48, loc_18;
-    CasColor loc_10[2];
+    GXColor loc_10[2];
 
     v0 = arg0->unk_40;
     v1 = arg0->unk_44;
@@ -590,7 +588,7 @@ void fn_1_FD3A8(MachineEmblem *arg0, f32 arg1) {
     GXInitTexObjLOD(lbl_1_data_3EFA8[0]->texobj2, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     fn_800724C8(); fn_8007245C(0x2200);
     {
-        CasColor grey = {0x80, 0x80, 0x80, 0x80};
+        GXColor grey = {0x80, 0x80, 0x80, 0x80};
         loc_10[0] = grey;
     }
     fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; GXSetTevColor(1, &loc_10[1]);
@@ -1067,11 +1065,11 @@ static void bg_cas_c_stripped_1(Vec3 *v, f32 *f, u32 n) {
 
 /* LOST CODE (docs/LOST_CODE.md): the function that used this colour and vector is gone. Nothing shows what it did.
  * STRIPPED-FUNCTION STAND-IN, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x7688..0x76A8 in retail order (strip_allow.txt). */
-static void bg_cas_c_stripped_2(CasColor *c, Vec3 *v) {
-    CasColor white = {0xFF, 0xFF, 0xFF, 0xFF};
+static void bg_cas_c_stripped_2(GXColor *c, Vec3 *v) {
+    GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
     Vec3 a = {0.0f, 0.0f, 0.0f};
     Vec3 b = {0.0f, 0.0f, 0.0f};
-    CasColor black = {0, 0, 0, 0};
+    GXColor black = {0, 0, 0, 0};
 
     c[0] = white;
     v[0] = a;

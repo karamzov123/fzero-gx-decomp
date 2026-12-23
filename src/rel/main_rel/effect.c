@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
+#include "dolphin/gx/GXStruct.h"
 #include "game/effect.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -226,14 +227,11 @@ typedef struct {
 /* fn_1_5B7F8 */
 
 /* fn_1_5B7F8 */
-typedef struct {
-    u8 r, g, b, a;
-} fn_1_5B7F8_Color;
 
 /* fn_1_5B7F8 */
 typedef struct {
     Vec3 pos;
-    fn_1_5B7F8_Color color;
+    GXColor color;
 } fn_1_5B7F8_Point;
 
 /* fn_1_5B7F8 */
@@ -360,10 +358,9 @@ typedef struct {
 } Fn5EB98Obj;
 
 /* fn_1_5EB98 */
-typedef struct { u8 r, g, b, a; } Fn5EB98Color;
 
 /* fn_1_5EB98 */
-typedef struct { Vec3 pos; Fn5EB98Color color; } Fn5EB98Vertex;
+typedef struct { Vec3 pos; GXColor color; } Fn5EB98Vertex;
 
 /* fn_1_5F5C8 */
 
@@ -426,17 +423,11 @@ typedef struct {
 /* fn_1_60C88 */
 
 /* fn_1_60D54 */
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} fn_1_60D54_Color;
 
 /* fn_1_60D54 */
 typedef struct {
     u8 pad[0x3c];
-    fn_1_60D54_Color color;
+    GXColor color;
 } fn_1_60D54_Light;
 
 /* fn_1_60D54 */
@@ -2726,7 +2717,7 @@ void fn_1_5B7F8(EffectObject *e) {
     fn_1_5B7F8_Point seg[2];
     Vec3 origin;
     Vec3 off;
-    fn_1_5B7F8_Color color;
+    GXColor color;
     f32 mtx[3][4];
     f32 t;
     f32 r;
@@ -3713,7 +3704,7 @@ BgSprite loc_54;
 Vec3 loc_48;
 Vec3 loc_3C, loc_30;
 f32 loc_24[3];
-Fn5EB98Color loc_20;
+GXColor loc_20;
 Vec3 origin;
 uintptr_t v30,v29,v23;
 v0 = arg0->unk_8;
@@ -4514,7 +4505,7 @@ void fn_1_60D54(fn_1_60D54_Obj *arg0) {
     f32 scale;
     f32 b;
     f32 intensity;
-    fn_1_60D54_Color color;
+    GXColor color;
     fn_1_60D54_Light light;
 
     obj = arg0->obj;

@@ -1,4 +1,5 @@
 /* Boot picture: drawn for a few frames at start-up. */
+#include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "dol/boot_picture.h"
 #include "dolphin/gx/GXFunc.h"
@@ -7,9 +8,6 @@
 #include "dol/mathutil.h"
 #include "dolphin/gx.h"
 
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
 
 typedef f32 Mtx44[4][4];
 
