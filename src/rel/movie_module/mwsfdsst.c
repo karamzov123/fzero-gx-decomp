@@ -3,7 +3,7 @@
 /* mwsfdsst.c (CRI MWPLY): the sound stream of a player. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. */
 
-extern int SFD_SetElementOutSj(SfdHandle *sfd, int element_id, SJ *stream, int channel, int flags); /* SFD_SetElementOutSj */
+extern int SFD_SetElementOutSj(SfdHandle *sfd, int element_id, SJ *stream, void (*callback)(void *, int), void *argument); /* SFD_SetElementOutSj */
 
 MwsStManager lbl_12_data_E90 = {0, 0}; /* mwsstmng */
 

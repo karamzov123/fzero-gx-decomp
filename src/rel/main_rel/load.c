@@ -273,7 +273,7 @@ void fn_1_451E4(void) {
     case 8:
     transfer:
         file = lbl_1_bss_3DD2C + HALF * (lbl_1_bss_3DD34.index & 1);
-        block = (LoadSlot *)(lbl_1_bss_3DD34.slot->addr + lbl_1_bss_3DD34.index * HALF);
+        block = (LoadSlot *)(uintptr_t)(lbl_1_bss_3DD34.slot->addr + lbl_1_bss_3DD34.index * HALF);
         lbl_1_bss_384CC = 1;
         ARQPostRequest(&lbl_1_bss_3DD94, 0, 0, 1, (uintptr_t)file, (uintptr_t)block, lbl_1_bss_3DD34.chunk, fn_1_451D4);
         lbl_1_bss_3DD34.index++;

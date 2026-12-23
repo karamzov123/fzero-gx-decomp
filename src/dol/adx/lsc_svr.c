@@ -9,7 +9,6 @@ extern s32 lbl_8018AE14[];
 
 extern void LSC_LockCrs(void);
 extern void LSC_Destroy(void *);
-extern void LSC_EntryErrFunc(int, int);
 extern void LSC_UnlockCrs();
 extern void LSC_CallErrFunc(const char *format, ...);
 extern void LSC_CallStatFunc(void);

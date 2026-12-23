@@ -112,8 +112,8 @@ s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback) {
     return result;
 }
 
-extern u16 __CARDGetFontEncode(s32 chan, CARDCallback callback);
+extern u16 __CARDGetFontEncode(void);
 
 s32 CARDFormatAsync(s32 chan, CARDCallback callback) {
-    return __CARDFormatRegionAsync(chan, __CARDGetFontEncode(chan, callback), callback);
+    return __CARDFormatRegionAsync(chan, __CARDGetFontEncode(), callback);
 }

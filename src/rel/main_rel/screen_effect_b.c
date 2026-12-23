@@ -573,7 +573,7 @@ void fn_1_7926C(s32 arg0) {
         packet2.format = format;
         packet2.width = width;
         packet2.height = height;
-        packet2.pixels = (void *)texture2;
+        packet2.pixels = (void *)(uintptr_t)texture2;
     }
 
     GXGetTexObjAll((const Sig_fn_80036070_Fn80036070Data *)s_bss_6D778->unk_24,
@@ -606,7 +606,7 @@ void fn_1_7926C(s32 arg0) {
     packet.format = format;
     packet.width = width;
     packet.height = height;
-    packet.pixels = (void *)texture;
+    packet.pixels = (void *)(uintptr_t)texture;
     { GXColor white = {0xFF, 0xFF, 0xFF, 0xFF}; packet.color = white; }
 
     if (s_bss_6D778->unk_18 > 1) {

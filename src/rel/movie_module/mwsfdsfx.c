@@ -12,7 +12,7 @@
 
 extern u8 *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
-extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, int value);        /* SFD_SetUsrSj */
+extern int SFD_SetUsrSj(SfdHandle *sfd, int index, SJ *sj, void (*callback)(SfdHandle *, int));        /* SFD_SetUsrSj */
 
 void MWSFSFX_CnvFrmInfToSfx(void *object, MwsFrame *frame, void *sfx_frame);
 void mwsftag_GetAinfFromSj(MwsPlayer *player);
