@@ -17,6 +17,12 @@
  "lbl_1_bss_6EA80": {
   "type": "PeekZNode *"
  },
+ "lbl_1_bss_6EA88": {
+  "type": "BackgroundQuad *"
+ },
+ "lbl_1_bss_6EA8C": {
+  "type": "AvModel *"
+ },
  "lbl_1_bss_6EA84": {
   "type": "PeekZNode **"
  },

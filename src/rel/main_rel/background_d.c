@@ -9,17 +9,7 @@
 
 #include "game/main_rel/background_types.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} BgColor;
 
-typedef struct {
-    u8 unk_0[0xC];
-    f32 size;
-    s16 rotZ;
-    u16 flags;
-    BgColor color;
-} BgSprite;
 
 #include "mathutil_data.h"
 /* The color is passed by value: MWCC copies it to the stack and passes the copy's address. */
@@ -35,7 +25,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
     BgSprite *sprites;
     s32 remaining;
     f32 v[4][3];
-    BgColor col;
+    GXColor col;
     s32 i;
     BgSprite *start;
     BgSprite *last;
@@ -139,7 +129,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
 
 void bg_draw_sprite(BgSprite *sprite) {
     f32 v[4][3];
-    BgColor col;
+    GXColor col;
     f32 neg;
     f32 size;
 
@@ -326,7 +316,7 @@ void bg_draw_quad_nostate(BackgroundQuad *quad) {
 
 void bg_draw_sprite_nostate(BgSprite *sprite) {
     f32 v[4][3];
-    BgColor col;
+    GXColor col;
     f32 neg;
     f32 size;
 

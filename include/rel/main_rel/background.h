@@ -2,20 +2,10 @@
 #define REL_MAIN_REL_BACKGROUND_H
 
 #include "types.h"
+#include "game/main_rel/sprites.h"
 #include "game/spot_light.h"
 #include "rel/main_rel/background_curve.h"
 #include "rel/main_rel/globals.h"
-
-typedef struct {
-    f32 width;
-    f32 height;
-    f32 mtx[3][4];
-    u32 flags;
-    union {
-        u8 bytes[4];
-        u32 word;
-    } color;
-} BackgroundQuad;
 
 void bg_draw_quad(BackgroundQuad *quad);
 

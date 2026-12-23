@@ -29,8 +29,7 @@ typedef struct GamePlayer {
     u32 unk_38[5];
     u16 unk_4C[5];
     u8 pad_56[0x2];
-    u32 unk_58;
-    u8 pad_5C[0x1C];
+    u32 lap_times[8]; /* 0x58 */
     u32 unk_78;
     u8 unk_7C;
     u8 unk_7D;

@@ -699,7 +699,7 @@ void fn_1_107F74(Rob *obj, int flag) {
 
 void fn_1_108128(Accessory *context, u32 stride) {
     u32 i;
-    intptr_t base;
+    AccessoryVertex *vertices;
     AccessoryNode *e;
     u32 odd;
     u32 j;
@@ -716,7 +716,7 @@ void fn_1_108128(Accessory *context, u32 stride) {
     mathutil_vec_cross_prod(&a, &b, &n)
 
     if (context != NULL && context->model != NULL) {
-        base = ((intptr_t)fn_80077B14(context->model));
+        vertices = fn_80077B14(context->model);
         e = context->nodes;
         odd = (lbl_801A66A0 & 1) ^ 1;
         for (i = 0; i < context->node_count; i++, e++) {
@@ -740,7 +740,7 @@ void fn_1_108128(Accessory *context, u32 stride) {
                 }
             }
             for (j = 0; j < e->vertex_count; j++) {
-                *(Vec3 *)(base + e->vertices[j] * 0x40 + 0xC) = n;
+                vertices[e->vertices[j]].normal = n;
             }
         }
     }

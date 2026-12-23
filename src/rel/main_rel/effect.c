@@ -21,6 +21,8 @@
 #include "dolphin/os/OSCache.h"
 #include "dolphin/os/OSFastCast.h"
 #include "game/vec3.h"
+#include "game/main_rel/sprites.h"
+#include "dol/av_model.h"
 #include "mathutil.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_sum_of_sq_2.h"
@@ -104,17 +106,6 @@ typedef struct {
 /* fn_1_5962C */
 
 /* fn_1_59770 */
-typedef struct {
-    f32 scale;
-    u32 unk4;
-    f32 mtx[3][4];
-    u32 unk38;
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} fn_1_59770_Sprite;
-
 /* fn_1_59770 */
 
 /* fn_1_59A74 */
@@ -145,27 +136,14 @@ typedef struct {
 
 
 
-/* fn_1_59EE4 */
-typedef struct {
-    u8 r, g, b, a;
-} Fn59EE4Color;
 
 /* fn_1_59EE4 */
 typedef struct {
     Vec3 pos;
-    Fn59EE4Color color;
+    GXColor color;
 } Fn59EE4Vertex;
 
 /* fn_1_59EE4 */
-typedef struct {
-    Vec3 pos;
-    f32 radius;
-    u16 unk_10;
-    u16 unk_12;
-    Fn59EE4Color color;
-} Fn59EE4Glow;
-
-
 /* fn_1_59EE4 */
 
 
@@ -289,8 +267,6 @@ typedef struct { Vec3 pos; s32 color; } Fn5C058Vertex;
 /* fn_1_5CA00 */
 
 /* fn_1_5CA00 */
-struct Draw5CA { f32 width,height; u32 mtx[12]; u32 flags; u8 color[4]; };
-
 /* fn_1_5D014 */
 
 /* fn_1_5D020 */
@@ -298,10 +274,6 @@ struct Draw5CA { f32 width,height; u32 mtx[12]; u32 flags; u8 color[4]; };
 /* fn_1_5D1B8 */
 
 /* fn_1_5D1B8 */
-typedef struct { f32 x; f32 y; Vec3 pos; u8 pad_14[0x28]; u8 r; u8 g; u8 b; u8 a; } Quad;
-
-/* fn_1_5D1B8 */
-typedef struct { u8 pad_00[0x14]; f32 f_14; } Obj;
 
 /* fn_1_5D1B8 */
 
@@ -317,21 +289,7 @@ struct Fn15D718Tmp {
 };
 
 /* fn_1_5D718 */
-struct Fn15D718Sub {
-	u8 data[0x34];
-};
-
 /* fn_1_5D718 */
-struct Fn15D718Work {
-	f32 alpha;
-	f32 alpha2;
-	struct Fn15D718Sub sub;
-	u8 red;
-	u8 green;
-	u8 blue;
-	u8 alphaByte;
-};
-
 /* fn_1_5D88C */
 
 /* fn_1_5D91C */
@@ -352,13 +310,6 @@ typedef struct {
 } Fn5DFA4Point;
 
 /* fn_1_5DFA4 */
-typedef struct {
-    f32 scale;
-    f32 unk_4;
-    u8 unk_8[0x34];
-    u8 color[4];
-} Fn5DFA4Draw;
-
 /* fn_1_5E3C4 */
 
 
@@ -378,8 +329,6 @@ typedef struct FnNode {
 
 /* fn_1_5EB98 */
 
-/* fn_1_5EB98 */
-struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 { u8 pad_0[0xC]; f32 unk_C; };
 
 /* fn_1_5EB98 */
 struct fn_1_5EB98_Arg0 { u8 pad_0[8]; void *unk_8; };
@@ -431,23 +380,7 @@ typedef struct {
 
 /* fn_1_5F9B8 */
 
-/* fn_1_5F9B8 */
-typedef struct {
-    Vec3 pos;
-    f32 radius;
-    s16 flags;
-    u8 pad_12[0x2];
-    u8 color[4];
-} fn_1_5F9B8_Light;
 
-/* fn_1_5F9B8 */
-typedef struct {
-    f32 scaleX;
-    f32 scaleY;
-    u8 mtx[0x30];
-    u8 pad_38[4];
-    u8 color[4];
-} EffectBillboard;
 
 /* fn_1_5F9B8 */
 typedef struct {
@@ -537,13 +470,6 @@ typedef struct {
 /* fn_1_61070 */
 
 
-/* fn_1_61070 */
-typedef struct EfxData {
-    f32 field0;
-    f32 field4;
-    u8 mtx[0x34];
-    u8 color[4];
-} EfxData;
 
 /* fn_1_61070 */
 typedef struct Fade {
@@ -628,29 +554,11 @@ typedef struct { u32 dummy[8]; } TexObj62794;
 
 /* fn_1_62E9C */
 
-/* fn_1_62E9C */
-struct EffPacket62E9C {
-    f32 unk_0;
-    f32 unk_4;
-    f32 mtx[12];
-    u8 pad_38[0x4];
-    u8 color[4];
-};
 
 /* fn_1_63130 */
 
 /* fn_1_632D4 */
 
-/* fn_1_632D4 */
-struct fn_1_632D4_data {
-    f32 unk_00;
-    f32 unk_04;
-    u8 unk_08[0x34];
-    u8 red;
-    u8 green;
-    u8 blue;
-    u8 alpha;
-};
 
 /* fn_1_633C0 */
 
@@ -695,14 +603,6 @@ struct fn_1_63858_Event {
 
 /* fn_1_638E8 */
 
-/* fn_1_638E8 */
-struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0_638E8 {
-    Vec3 unk_0;
-    f32 unk_C;
-    u16 unk_10;
-    u8 pad_12[2];
-    u8 color[4];
-};
 
 /* fn_1_638E8 */
 struct fn_1_638E8_row { Vec3 a[8]; };
@@ -780,13 +680,6 @@ typedef struct {
 
 /* fn_1_652F4 */
 
-/* fn_1_652F4 */
-typedef struct {
-    f32 value;
-    f32 value2;
-    u8 pad_08[0x34];
-    u8 color[4];
-} ParticleData;
 
 /* fn_1_65424 */
 
@@ -811,14 +704,6 @@ typedef struct {
     EffectObject *unk_8;
 } fn_1_65748_Event;
 
-/* fn_1_65748 */
-typedef struct {
-    Vec3 pos;
-    f32 radius;
-    s16 flags;
-    u8 pad_12[0x2];
-    u8 color[4];
-} fn_1_65748_Light;
 
 /* fn_1_65748 */
 typedef struct {
@@ -840,21 +725,7 @@ struct Fn1_65CDCTmp {
 };
 
 /* fn_1_65CDC */
-struct Fn1_65CDCSub {
-	u8 data[0x34];
-};
-
 /* fn_1_65CDC */
-struct Fn1_65CDCWork {
-	f32 alpha;
-	f32 alpha2;
-	struct Fn1_65CDCSub sub;
-	u8 red;
-	u8 green;
-	u8 blue;
-	u8 alphaByte;
-};
-
 /* fn_1_65E58 */
 
 /* fn_1_65E8C */
@@ -900,21 +771,7 @@ typedef struct {
 	u8 pad_0[0x30];
 } VecObj;
 
-/* fn_1_67294 */
-typedef struct {
-	u8 pad_0[0x34];
-} Inner_67294;
 
-/* fn_1_67294 */
-typedef struct {
-	f32 unk_0;
-	f32 unk_4;
-	Inner_67294 unk_8;
-	u8 unk_3C;
-	u8 unk_3D;
-	u8 unk_3E;
-	u8 unk_3F;
-} Buf;
 
 /* fn_1_67294 */
 
@@ -1009,12 +866,10 @@ extern void fn_1_867CC(u32, Vec3 *);
 extern void *fn_1_868C0(s8);
 extern s32 fn_1_8C66C(s16 index);
 extern void *fn_1_9CE1C(const char *, s32);
-extern void bg_draw_sprite(void *);
+extern void bg_draw_sprite(BgSprite *sprite);
 extern void ptclput_init(void);
 extern void ptclput_free(void);
 extern void ptclput_reset(void);
-extern int ptclput_add_pair(const void *, const void *);
-extern s32 ptclput_add_entry(void *);
 extern f32 get_perspective_tan(void);
 extern void fn_1_A8E78(const char *);
 extern void GXCopyTex(void* dest, u8 clear);
@@ -2081,7 +1936,7 @@ void fn_1_59770(EffectObject *effect)
     f32 s;
     f32 ox, oy;
     f32 mtx[3][4];
-    fn_1_59770_Sprite sprite;
+    BackgroundQuad sprite;
     Vec3 head;
     Vec3 tail;
     Vec3 mid;
@@ -2138,14 +1993,14 @@ void fn_1_59770(EffectObject *effect)
         }
         memset(&sprite, 0, sizeof(sprite));
         lbl_8006DB74(sprite.mtx);
-        sprite.scale = 8.0f * size;
+        sprite.width = 8.0f * size;
         if ((effect->flags >> 14) & 1) {
-            sprite.scale = sprite.scale / 2.0f;
+            sprite.width = sprite.width / 2.0f;
         }
-        sprite.r = 255.0f * effect->color.x;
-        sprite.g = 255.0f * effect->color.y;
-        sprite.b = 255.0f * effect->color.z;
-        sprite.a = 0xff;
+        sprite.color.bytes[0] = 255.0f * effect->color.x;
+        sprite.color.bytes[1] = 255.0f * effect->color.y;
+        sprite.color.bytes[2] = 255.0f * effect->color.z;
+        sprite.color.bytes[3] = 0xff;
         ptclput_add_pair(&sprite, target);
     }
 }
@@ -2295,7 +2150,7 @@ static inline f32 fn_1_59EE4_jitter(f32 amount) {
     return amount * ((fn_1_584AC() / 32767.0f) - 0.5f);
 }
 
-static inline void fn_1_59EE4_to_color(Fn59EE4Color *c, Vec3 *v) {
+static inline void fn_1_59EE4_to_color(GXColor *c, Vec3 *v) {
     c->r = __OSf32tou8(v->x);
     c->g = __OSf32tou8(v->y);
     c->b = __OSf32tou8(v->z);
@@ -2307,7 +2162,7 @@ static inline void fn_1_59EE4_to_color(Fn59EE4Color *c, Vec3 *v) {
 void fn_1_59EE4(EffectObject *effect) {
     Fn59EE4Vertex verts[12];
     Vec3 pts[2];
-    Fn59EE4Glow glow;
+    BgSprite glow;
     Vec3 target;
     Vec3 delta;
     Vec3 mid;
@@ -2315,7 +2170,7 @@ void fn_1_59EE4(EffectObject *effect) {
     Vec3 cur;
     Vec3 start;
     f32 radii[2];
-    Fn59EE4Color color;
+    GXColor color;
     f32 dist;
     f32 len;
     f32 k;
@@ -2431,7 +2286,7 @@ void fn_1_59EE4(EffectObject *effect) {
 
     size = 0.25f * effect->unk_B4;
     spark = 255.0f * ((0.125f + (0.5f * size)) * (1.0f + (fn_1_584AC() / 32767.0f)));
-    glow.unk_12 = 0;
+    glow.flags = 0;
     psvec_scale(&effect->color, spark, &lbl_801A66CC->scratchVec);
     fn_1_59EE4_to_color(&glow.color, &lbl_801A66CC->scratchVec);
 
@@ -2454,8 +2309,8 @@ void fn_1_59EE4(EffectObject *effect) {
                 radius = radii[i];
             }
             glow.pos = pts[i];
-            glow.radius = radius;
-            glow.unk_10 = 0;
+            glow.size = radius;
+            glow.rotZ = 0;
             ptclput_add_entry(&glow);
         }
     }
@@ -3157,23 +3012,23 @@ static inline void load_car_matrix(EffectObject *car) {
 
 #define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
-#define COLORS(R) { d.color[0]=(u8)CLAMP255(1.5*(u32)(R)); d.color[1]=(u8)CLAMP255(1.5*(u32)d.color[1]); d.color[2]=(u8)CLAMP255(1.5*(u32)d.color[2]); }
+#define COLORS(R) { d.color.bytes[0]=(u8)CLAMP255(1.5*(u32)(R)); d.color.bytes[1]=(u8)CLAMP255(1.5*(u32)d.color.bytes[1]); d.color.bytes[2]=(u8)CLAMP255(1.5*(u32)d.color.bytes[2]); }
 
 void fn_1_5CA00(EffectObject *arg0) {
  void *model;
  u8 mode;
- u32 *draw_mtx;
+ f32 (*draw_mtx)[4];
  u8 i;
  f32 zero,scale,length,half;
- struct Draw5CA d;
+ BackgroundQuad d;
  Vec3 loc_3C,loc_30,mid,diff;
- Triple loc_C;
+ Vec3 loc_C;
  s16 ax,ay;
  f32 z,y,x,t;
  fn_1_862D4(arg0->id,&loc_C);
  model=arg0->model;
  lbl_8006DC6C(arg0->mtx);
- x=*(f32 *)((u8 *)&loc_C); y=*(f32 *)((u8 *)&loc_C+4); z=*(f32 *)((u8 *)&loc_C+8);
+ x=loc_C.x; y=loc_C.y; z=loc_C.z;
  mtx_set_translate((void *)LC_BASE, x, y, z);
  lbl_8006E1B0(&arg0->pos,&loc_3C);
  lbl_8006E1B0(&arg0->unk_94,&loc_30);
@@ -3185,12 +3040,12 @@ void fn_1_5CA00(EffectObject *arg0) {
  memset(&d,0,64);
  scale=arg0->scale;
  d.width=0.7071067690849304f*scale;
- d.color[0]=255.0f*arg0->color.x;
- d.color[1]=255.0f*arg0->color.y;
- d.color[2]=255.0f*arg0->color.z;
- d.color[3]=255;
+ d.color.bytes[0]=255.0f*arg0->color.x;
+ d.color.bytes[1]=255.0f*arg0->color.y;
+ d.color.bytes[2]=255.0f*arg0->color.z;
+ d.color.bytes[3]=255;
  d.flags|=2;
- if(mode==1) COLORS(d.color[0]) else COLORS(d.color[0])
+ if(mode==1) COLORS(d.color.bytes[0]) else COLORS(d.color.bytes[0])
  zero=0.0f; half=0.5f;
  draw_mtx=d.mtx;
  for(i=mode;i!=0;i--) {
@@ -3275,8 +3130,8 @@ void fn_1_5D020(EffectObject *p) {
 void fn_1_5D1B8(EffectObject *self)
 {
 Vec3 v;
-Quad out;
-Obj *obj;
+BackgroundQuad out;
+AvModel *obj;
 EffectObject *s;
 f32 cr;
 f32 cg;
@@ -3290,7 +3145,7 @@ scale = s->scale;
 lbl_8006DCA4();
 lbl_8006E1B0(&s->pos, &v);
 if (v.z > -0.00000011920929f) { return; }
-d = 240.0f * ((2.0f * obj->f_14) * scale) / (-v.z * get_perspective_tan());
+d = 240.0f * ((2.0f * obj->radius) * scale) / (-v.z * get_perspective_tan());
 fade = 1.0f;
 if (d < 100.0f) { return; }
 if (d < 300.0f) { f32 range = 200.0f; fade = fade * ((d - 100.0f) / range); }
@@ -3298,17 +3153,17 @@ if (d > 10000.0f) { return; }
 if (d > 5000.0f) { fade = fade * (1.0f - (d - 5000.0f) / 5000.0f); }
 lbl_8006D7DC(&v);
 mathutil_mtxA_rotate_z(s->unk_AE);
-memset(&out, 0, 0x40);
-lbl_8006DB74(&out.pos);
-out.x = 0.70710677f * scale;
+memset(&out, 0, sizeof(out));
+lbl_8006DB74(out.mtx);
+out.width = 0.70710677f * scale;
 cr = 255.0f * (s->color.x);
-out.r = cr * fade;
+out.color.bytes[0] = cr * fade;
 cg = 255.0f * s->color.y;
-out.g = cg * fade;
+out.color.bytes[1] = cg * fade;
 cb = 255.0f * s->color.z;
-out.b = cb * fade;
-out.a = 255.0f * fade;
-out.y = 0.70710677f * scale;
+out.color.bytes[2] = cb * fade;
+out.color.bytes[3] = 255.0f * fade;
+out.height = 0.70710677f * scale;
 ptclput_add_pair(&out, obj);
 }
 /* fzgx:end fn_1_5D1B8 */
@@ -3395,7 +3250,7 @@ void fn_1_5D500(EffectObject *arg0)
 /* Fixed engine address; three floats at 0xc, 0x1c, 0x2c. */
 
 void fn_1_5D718(EffectObject *self) {
-struct Fn15D718Work work;
+BackgroundQuad work;
 struct Fn15D718Tmp tmp;
 void *object;
 f32 radius;
@@ -3413,15 +3268,15 @@ lbl_8006DB74(&tmp);
 lbl_8006D848((distance - radius) / distance);
 lbl_8006DFC4(&tmp);
 }
-memset(&work, 0, 0x40);
-lbl_8006DB74(&work.sub);
+memset(&work, 0, sizeof(work));
+lbl_8006DB74(work.mtx);
 alpha = 0.70710677f * self->scale;
-work.alpha = alpha;
-work.red = (255.0f * self->color.x);
-work.green = (255.0f * self->color.y);
-work.blue = (255.0f * self->color.z);
-work.alphaByte = 0xff;
-work.alpha2 = alpha;
+work.width = alpha;
+work.color.bytes[0] = (255.0f * self->color.x);
+work.color.bytes[1] = (255.0f * self->color.y);
+work.color.bytes[2] = (255.0f * self->color.z);
+work.color.bytes[3] = 0xff;
+work.height = alpha;
 ptclput_add_pair(&work, object);
 }
 /* fzgx:end fn_1_5D718 */
@@ -3586,7 +3441,7 @@ static inline f32 effect_clamped_len_sq(Vec3 *v) {
 }
 
 void fn_1_5DFA4(EffectObject *effect) {
-    Fn5DFA4Draw draw;
+    BackgroundQuad draw;
     Fn5DFA4Point b;
     Fn5DFA4Point a;
     Fn5DFA4Point *bp;
@@ -3621,15 +3476,15 @@ void fn_1_5DFA4(EffectObject *effect) {
             alpha *= 0.083333336f * timer;
         }
         memset(&draw, 0, sizeof(draw));
-        lbl_8006DB74(draw.unk_8);
+        lbl_8006DB74(draw.mtx);
         red = 255.0f * alpha;
         green = 51.0f * alpha;
         blue = 0.0f;
-        draw.color[0] = __OSf32tou8(red);
-        draw.color[1] = __OSf32tou8(green);
-        draw.color[2] = __OSf32tou8(blue);
-        draw.color[3] = 0xFF;
-        draw.scale = 0.70710677f * (2.0f * len2);
+        draw.color.bytes[0] = __OSf32tou8(red);
+        draw.color.bytes[1] = __OSf32tou8(green);
+        draw.color.bytes[2] = __OSf32tou8(blue);
+        draw.color.bytes[3] = 0xFF;
+        draw.width = 0.70710677f * (2.0f * len2);
         ptclput_add_pair(&draw, model);
     } else {
         lbl_8006DBAC((Vec3 *)lbl_801A66CC->unk_0);
@@ -3817,8 +3672,8 @@ fn_1_5F9B8_Model *v54; void *v76;
 Fn5EB98Vertex verts[16];
 struct { u32 a[12]; } loc_DC;
 struct { u32 a[12]; } loc_AC;
-struct { u8 a[64]; } loc_6C;
-struct { u8 a[24]; } loc_54;
+BackgroundQuad loc_6C;
+BgSprite loc_54;
 Vec3 loc_48;
 Vec3 loc_3C, loc_30;
 f32 loc_24[3];
@@ -3913,9 +3768,9 @@ fn_80072C24(0,15,15,15,14); fn_80072D64(0,0,0,0,1,0);
 fn_80072CC4(0,7,6,4,7); fn_80072E20(0,0,0,0,1,0);
 fn_80073678(1); fn_80074660(1); fn_80074918(1,3,0);
 fn_800720B0(0); fn_800728A8(1,4,1,0); fn_80073778(v54->tex,0);
-memset(&loc_54,0,24);
+memset(&loc_54,0,sizeof(loc_54));
 colorR=v63*v0->unk_1C.x; colorG=v63*v0->unk_1C.y; colorB=v63*v0->unk_1C.z;
-loc_54.a[20]=__OSf32tou8(colorR); loc_54.a[21]=__OSf32tou8(colorG); loc_54.a[22]=__OSf32tou8(colorB); loc_54.a[23]=255;
+loc_54.color.r=__OSf32tou8(colorR); loc_54.color.g=__OSf32tou8(colorG); loc_54.color.b=__OSf32tou8(colorB); loc_54.color.a=255;
 lbl_8006D9D8((CamEntry *)&loc_30); lbl_8006D7B0();
 if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
 psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
@@ -3923,9 +3778,9 @@ t33=length((Vec3 *)loc_24);
 if(t33>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t33-v61)/t33); lbl_8006DFC4(&loc_AC);
 }
-*(Vec3 *)&loc_54=v54->pos;
-(*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
-bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
+loc_54.pos=v54->pos;
+loc_54.size =0.7071067690849304f*v61; loc_54.rotZ =0;
+bg_draw_sprite(&loc_54);
 }
 lbl_8006D9D8((CamEntry *)&loc_3C); lbl_8006D7B0();
 if(test_sphere_in_frustum(&v54->pos,v61)!=0) {
@@ -3934,23 +3789,23 @@ t41=length((Vec3 *)loc_24);
 if(t41>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
 }
-*(Vec3 *)&loc_54=v54->pos;
-(*(f32 *)((u8 *)(&loc_54)+(12))) =0.7071067690849304f*v61; (*(u16 *)((u8 *)(&loc_54)+(16))) =0;
-bg_draw_sprite((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
+loc_54.pos=v54->pos;
+loc_54.size =0.7071067690849304f*v61; loc_54.rotZ =0;
+bg_draw_sprite(&loc_54);
 }
 if(v0->unk_B2 == 1) {
 v76=EFFECT_MODEL(EFFECT_MODEL_36) ;
 lbl_8006D9D8((CamEntry *)&loc_48);
 lbl_8006D95C(v0->unk_56); mathutil_mtxA_rotate_x(v0->unk_54);
-memset(&loc_6C,0,64); lbl_8006DB74(&loc_6C.a[8]);
+memset(&loc_6C,0,sizeof(loc_6C)); lbl_8006DB74(loc_6C.mtx);
 v27=2.5f*v0->unk_28;
 v28=0.7071067690849304f*v27;
-(*(f32 *)((&loc_6C)+(0))) =v28;
+loc_6C.width =v28;
 lbl_1_data_1D628 =lbl_1_data_1D628 *0x41C64E6D+12345;
-loc_6C.a[60]=(255.0f*v0->unk_1C.x);
-loc_6C.a[61]=(255.0f*v0->unk_1C.y);
-loc_6C.a[62]=(255.0f*v0->unk_1C.z);
-loc_6C.a[63]=255; (*(f32 *)((u8 *)(&loc_6C)+(4))) =v28;
+loc_6C.color.bytes[0]=(255.0f*v0->unk_1C.x);
+loc_6C.color.bytes[1]=(255.0f*v0->unk_1C.y);
+loc_6C.color.bytes[2]=(255.0f*v0->unk_1C.z);
+loc_6C.color.bytes[3]=255; loc_6C.height =v28;
 ptclput_add_pair(&loc_6C,v76);
 }
 }
@@ -4066,9 +3921,9 @@ void fn_1_5F654(EffectObject *effect) {
 void fn_1_5F9B8(EffectObject *effect) {
     Vec3 camera;
     Vec3 pos;
-    EffectBillboard data;
+    BackgroundQuad data;
     u8 mtx[0x30];
-    fn_1_5F9B8_Light light;
+    BgSprite light;
     Vec3 axis;
     fn_1_5F9B8_Model *glow;
     void *model;
@@ -4100,13 +3955,13 @@ void fn_1_5F9B8(EffectObject *effect) {
     memset(&data, 0, sizeof(data));
     lbl_8006DB74(data.mtx);
     size = 0.70710677f * effect->scale;
-    data.scaleX = size;
+    data.width = size;
     color_scale = 255.0f;
-    data.color[0] = (color_scale * effect->color.x);
-    data.color[1] = (color_scale * effect->color.y);
-    data.color[2] = (color_scale * effect->color.z);
-    data.color[3] = 0xff;
-    data.scaleY = size;
+    data.color.bytes[0] = (color_scale * effect->color.x);
+    data.color.bytes[1] = (color_scale * effect->color.y);
+    data.color.bytes[2] = (color_scale * effect->color.z);
+    data.color.bytes[3] = 0xff;
+    data.height = size;
     ptclput_add_pair(&data, model);
 
     glow = EFFECT_MODEL(EFFECT_MODEL_20);
@@ -4138,10 +3993,10 @@ void fn_1_5F9B8(EffectObject *effect) {
     red = brightness * effect->color.x;
     green = brightness * effect->color.y;
     blue = brightness * effect->color.z;
-    light.color[0] = __OSf32tou8(red);
-    light.color[1] = __OSf32tou8(green);
-    light.color[2] = __OSf32tou8(blue);
-    light.color[3] = 0xff;
+    light.color.r = __OSf32tou8(red);
+    light.color.g = __OSf32tou8(green);
+    light.color.b = __OSf32tou8(blue);
+    light.color.a = 0xff;
     lbl_8006D9D8(&pos);
     lbl_8006D7B0();
     if (test_sphere_in_frustum(&glow->pos, radius) != 0) {
@@ -4154,8 +4009,8 @@ void fn_1_5F9B8(EffectObject *effect) {
             lbl_8006DFC4(mtx);
         }
         light.pos = glow->pos;
-        light.radius = 0.70710677f * radius;
-        light.flags = 0;
+        light.size = 0.70710677f * radius;
+        light.rotZ = 0;
         bg_draw_sprite(&light);
     }
 }
@@ -4205,7 +4060,7 @@ void fn_1_5FE30(EffectObject *object) {
 /* fzgx:begin fn_1_5FEBC */
 void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
     Vec3 result;
-    EffectBillboard data;
+    BackgroundQuad data;
     EffectObject *effect;
     void *owner;
     f32 color_scale;
@@ -4222,13 +4077,13 @@ void fn_1_5FEBC(fn_1_5FEBC_EffectObject *object) {
     lbl_8006DB74(data.mtx);
     size = 0.70710677f;
     size = size * effect->scale;
-    data.scaleX = size;
+    data.width = size;
     color_scale = 255.0f;
-    data.color[0] = (color_scale * effect->color.x);
-    data.color[1] = (color_scale * effect->color.y);
-    data.color[2] = (color_scale * effect->color.z);
-    data.color[3] = 0xff;
-    data.scaleY = size;
+    data.color.bytes[0] = (color_scale * effect->color.x);
+    data.color.bytes[1] = (color_scale * effect->color.y);
+    data.color.bytes[2] = (color_scale * effect->color.z);
+    data.color.bytes[3] = 0xff;
+    data.height = size;
     ptclput_add_pair(&data, owner);
 }
 /* fzgx:end fn_1_5FEBC */
@@ -4704,7 +4559,7 @@ void fn_1_60F84(EffectObject *obj)
 
 /* fzgx:begin fn_1_61070 */
 void fn_1_61070(EffectObject *self) {
-    EfxData data;
+    BackgroundQuad data;
     Fade fade;
     Vec3 vector;
     void *id = self->model;
@@ -4724,15 +4579,15 @@ void fn_1_61070(EffectObject *self) {
         lbl_8006DFC4(&fade);
     }
 
-    memset((u8 *)&data, 0, 0x40);
+    memset(&data, 0, sizeof(data));
     lbl_8006DB74(data.mtx);
     scale = 0.70710677f * self->scale;
-    data.field0 = scale;
-    data.color[0] = (255.0f * self->color.x);
-    data.color[1] = (255.0f * self->color.y);
-    data.color[2] = (255.0f * self->color.z);
-    data.color[3] = 0xff;
-    data.field4 = scale;
+    data.width = scale;
+    data.color.bytes[0] = (255.0f * self->color.x);
+    data.color.bytes[1] = (255.0f * self->color.y);
+    data.color.bytes[2] = (255.0f * self->color.z);
+    data.color.bytes[3] = 0xff;
+    data.height = scale;
     ptclput_add_pair(&data, id);
 }
 /* fzgx:end fn_1_61070 */
@@ -4922,7 +4777,7 @@ f32 len;
 f32 s;
 f32 dx, dz, dy;
 f32 ox, oy;
-fn_1_619E4_DrawParam param;
+BackgroundQuad param;
 Vec3 end;
 Vec3 start;
 Vec3 mid;
@@ -4971,11 +4826,11 @@ fn_8006E294(&dir);
 mathutil_mtxA_rotate_y(lbl_8006D24C(dir.x, dir.z));
 }
 lbl_8006DB74(param.mtx);
-param.scale = 2.0f * size;
-param.r = 255.0f * obj->color.x;
-param.g = 255.0f * obj->color.y;
-param.b = 255.0f * obj->color.z;
-param.a = 0xFF;
+param.width = 2.0f * size;
+param.color.bytes[0] = 255.0f * obj->color.x;
+param.color.bytes[1] = 255.0f * obj->color.y;
+param.color.bytes[2] = 255.0f * obj->color.z;
+param.color.bytes[3] = 0xFF;
 ptclput_add_pair(&param, model);
 }
 }
@@ -5443,7 +5298,7 @@ static inline f32 nearest_camera(Vec3 *pos) {
 }
 
 void fn_1_62E9C(EffectObject *e) {
-    struct EffPacket62E9C pkt;
+    BackgroundQuad pkt;
     Vec3 tpos;
     f32 alpha;
     f32 dist;
@@ -5468,15 +5323,15 @@ void fn_1_62E9C(EffectObject *e) {
     }
     memset(&pkt, 0, sizeof(pkt));
     lbl_8006DB74(pkt.mtx);
-    pkt.unk_0 = 0.70710677f * e->scale;
+    pkt.width = 0.70710677f * e->scale;
     if (e->timer < 12) {
         alpha *= 0.083333336f * e->timer;
     }
-    pkt.color[0] = (dist * (255.0f * e->color.x * alpha));
-    pkt.color[1] = (dist * (255.0f * e->color.y * alpha));
-    pkt.color[2] = (dist * (255.0f * e->color.z * alpha));
-    pkt.color[3] = 255.0f * dist;
-    pkt.unk_4 = pkt.unk_0;
+    pkt.color.bytes[0] = (dist * (255.0f * e->color.x * alpha));
+    pkt.color.bytes[1] = (dist * (255.0f * e->color.y * alpha));
+    pkt.color.bytes[2] = (dist * (255.0f * e->color.z * alpha));
+    pkt.color.bytes[3] = 255.0f * dist;
+    pkt.height = pkt.width;
     ptclput_add_pair(&pkt, e->model);
 }
 #undef MIN
@@ -5529,7 +5384,7 @@ void fn_1_6313C(EffectObject *p) {
 /* fzgx:begin fn_1_632D4 */
 void fn_1_632D4(EffectObject *obj) {
     struct fn_1_632D4_value { s32 a, b, c; } value;
-    struct fn_1_632D4_data data;
+    BackgroundQuad data;
     void *id;
     s32 red;
     s32 green;
@@ -5542,21 +5397,21 @@ void fn_1_632D4(EffectObject *obj) {
     lbl_8006E1B0(&obj->pos.x, &value);
     lbl_8006D7DC(&value);
     mathutil_mtxA_rotate_z(obj->unk_AE);
-    memset(&data, 0, 0x40);
-    lbl_8006DB74(&data.unk_08);
+    memset(&data, 0, sizeof(data));
+    lbl_8006DB74(data.mtx);
 
     size = 0.70710677f;
     size = size * obj->scale;
-    data.unk_00 = size;
+    data.width = size;
     color_scale = 255.0f;
     red = color_scale * obj->color.x;
-    data.red = red;
+    data.color.bytes[0] = red;
     green = color_scale * obj->color.y;
-    data.green = green;
+    data.color.bytes[1] = green;
     blue = color_scale * obj->color.z;
-    data.alpha = 0xff;
-    data.unk_04 = size;
-    data.blue = blue;
+    data.color.bytes[3] = 0xff;
+    data.height = size;
+    data.color.bytes[2] = blue;
 
     ptclput_add_pair(&data, id);
 }
@@ -5745,7 +5600,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
     f32 v61;
     struct { f32 a[12]; } loc_80;
     struct { u32 a[12]; } loc_50;
-    struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0_638E8 loc_38;
+    BgSprite loc_38;
     Vec3 loc_2C;
     Vec3 loc_20;
     Vec3 loc_14;
@@ -5873,12 +5728,12 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v58 = v55 * v0->color.y;
         v59 = v55 * v0->color.z;
         loc_10 = __OSf32tou8(v57);
-        loc_38.color[0] = loc_10;
+        loc_38.color.r = loc_10;
         loc_C = __OSf32tou8(v58);
-        loc_38.color[1] = loc_C;
+        loc_38.color.g = loc_C;
         loc_8 = __OSf32tou8(v59);
-        loc_38.color[3] = 255;
-        loc_38.color[2] = loc_8;
+        loc_38.color.a = 255;
+        loc_38.color.b = loc_8;
         loc_14 = *(Vec3 *)v52;
         lbl_8006D7B0();
         mathutil_mtxA_set_translate((Vec3 *)&loc_14);
@@ -5892,9 +5747,9 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
                 lbl_8006D848((v61 - v54) / v61);
                 lbl_8006DFC4(&loc_50);
             }
-            loc_38.unk_0 = v42->unk_8;
-            loc_38.unk_C = 0.7071067690849304f * v54;
-            loc_38.unk_10 = 0;
+            loc_38.pos = v42->unk_8;
+            loc_38.size = 0.7071067690849304f * v54;
+            loc_38.rotZ = 0;
             bg_draw_sprite(&loc_38);
         }
         v35++;
@@ -6095,7 +5950,7 @@ void fn_1_645D4(EffectObject *arg0) {
 /* Fixed engine address; three floats at 0xc, 0x1c, 0x2c. */
 
 void fn_1_64760(EffectObject *self) {
-struct Fn15D718Work work;
+BackgroundQuad work;
 struct Fn15D718Tmp tmp;
 void *object;
 f32 radius;
@@ -6113,15 +5968,15 @@ lbl_8006DB74(&tmp);
 lbl_8006D848((distance - radius) / distance);
 lbl_8006DFC4(&tmp);
 }
-memset(&work, 0, 0x40);
-lbl_8006DB74(&work.sub);
+memset(&work, 0, sizeof(work));
+lbl_8006DB74(work.mtx);
 alpha = 0.70710677f * self->scale;
-work.alpha = alpha;
-work.red = (255.0f * self->color.x);
-work.green = (255.0f * self->color.y);
-work.blue = (255.0f * self->color.z);
-work.alphaByte = 0xff;
-work.alpha2 = alpha;
+work.width = alpha;
+work.color.bytes[0] = (255.0f * self->color.x);
+work.color.bytes[1] = (255.0f * self->color.y);
+work.color.bytes[2] = (255.0f * self->color.z);
+work.color.bytes[3] = 0xff;
+work.height = alpha;
 ptclput_add_pair(&work, object);
 }
 /* fzgx:end fn_1_64760 */
@@ -6395,7 +6250,7 @@ void fn_1_65268(EffectObject *object) {
 /* fzgx:begin fn_1_652F4 */
 void fn_1_652F4(fn_1_652F4_Effect *effect) {
     Vec3 temp;
-    ParticleData data;
+    BackgroundQuad data;
     EffectObject *object;
     Fn59EE4Owner *owner;
     void *manager;
@@ -6412,15 +6267,15 @@ void fn_1_652F4(fn_1_652F4_Effect *effect) {
     lbl_8006D9D8(&temp);
     lbl_8006D95C(object->rot.y);
     mathutil_mtxA_rotate_x(object->rot.x);
-    memset(&data, 0, 0x40);
-    lbl_8006DB74((u8 *)&data + 8);
+    memset(&data, 0, sizeof(data));
+    lbl_8006DB74(data.mtx);
 
-    data.value = 0.70710677f * object->scale;
-    data.color[0] = 255.0f * object->color.x;
-    data.color[1] = 255.0f * object->color.y;
-    data.color[2] = 255.0f * object->color.z;
-    data.color[3] = 0xff;
-    data.value2 = data.value;
+    data.width = 0.70710677f * object->scale;
+    data.color.bytes[0] = 255.0f * object->color.x;
+    data.color.bytes[1] = 255.0f * object->color.y;
+    data.color.bytes[2] = 255.0f * object->color.z;
+    data.color.bytes[3] = 0xff;
+    data.height = data.width;
     ptclput_add_pair(&data, manager);
 }
 /* fzgx:end fn_1_652F4 */
@@ -6524,7 +6379,7 @@ void fn_1_656C8(EffectObject *object) {
 
 void fn_1_65748(fn_1_65748_Event *event) {
     Vec3 axis;
-    fn_1_65748_Light light;
+    BgSprite light;
     u8 mtx[0x30];
     EffectObject *effect;
     fn_1_65748_Model *model;
@@ -6565,11 +6420,11 @@ void fn_1_65748(fn_1_65748_Event *event) {
     red = brightness * effect->color.x;
     green = brightness * effect->color.y;
     blue = brightness * effect->color.z;
-    light.color[0] = __OSf32tou8(red);
-    light.color[1] = __OSf32tou8(green);
+    light.color.r = __OSf32tou8(red);
+    light.color.g = __OSf32tou8(green);
     b = __OSf32tou8(blue); /* retail stores the alpha byte before blue's */
-    light.color[3] = 0xff;
-    light.color[2] = b;
+    light.color.a = 0xff;
+    light.color.b = b;
     lbl_8006D9D8(&effect->pos);
     lbl_8006D7B0();
     radius = 2.0 * effect->scale;
@@ -6582,8 +6437,8 @@ void fn_1_65748(fn_1_65748_Event *event) {
             lbl_8006DFC4(mtx);
         }
         light.pos = model->pos;
-        light.radius = 0.70710677f * radius;
-        light.flags = 0;
+        light.size = 0.70710677f * radius;
+        light.rotZ = 0;
         bg_draw_sprite(&light);
     }
 }
@@ -6655,7 +6510,7 @@ void fn_1_65B5C(EffectObject *p) {
 
 /* fzgx:begin fn_1_65CDC */
 void fn_1_65CDC(EffectObject *self) {
-	struct Fn1_65CDCWork work;
+	BackgroundQuad work;
 	struct Fn1_65CDCTmp tmp;
 	void *object;
 	f32 radius;
@@ -6674,15 +6529,15 @@ if (distance > 0.1f + radius) {
 		lbl_8006D848((distance - radius) / distance);
 		lbl_8006DFC4(&tmp);
 	}
-	memset(&work, 0, 0x40);
-	lbl_8006DB74(&work.sub);
+	memset(&work, 0, sizeof(work));
+	lbl_8006DB74(work.mtx);
 	alpha = 0.70710677f * self->scale;
-	work.alpha = alpha;
-	work.red = (255.0f * self->color.x);
-	work.green = (255.0f * self->color.y);
-	work.blue = (255.0f * self->color.z);
-	work.alphaByte = 0xff;
-	work.alpha2 = alpha;
+	work.width = alpha;
+	work.color.bytes[0] = (255.0f * self->color.x);
+	work.color.bytes[1] = (255.0f * self->color.y);
+	work.color.bytes[2] = (255.0f * self->color.z);
+	work.color.bytes[3] = 0xff;
+	work.height = alpha;
 	ptclput_add_pair(&work, object);
 }
 /* fzgx:end fn_1_65CDC */
@@ -6844,7 +6699,7 @@ void fn_1_662D8(EffectObject *arg0) {
     struct { u32 a[12]; } loc_5C;
     Vec3 loc_50;
     struct Sig_fn_1_862A8_fn_1_862A8_Arg1 loc_44;
-    Triple loc_38;
+    Vec3 loc_38;
     Sig_fn_1_8658C_Vec3U32 loc_2C;
     Vec3 loc_20;
     Vec3 loc_14;
@@ -6871,9 +6726,9 @@ void fn_1_662D8(EffectObject *arg0) {
     else if (v2 > 0.7f) v2 = 0.7f;
     lbl_8006D5F0(&arg0->unk_94, &loc_50, v2);
     lbl_8006DC6C(&loc_5C);
-    tx = *(f32 *)(&loc_38);
-    ty = *(f32 *)((u8 *)&loc_38 + 4);
-    tz = *(f32 *)((u8 *)&loc_38 + 8);
+    tx = loc_38.x;
+    ty = loc_38.y;
+    tz = loc_38.z;
     mtx_set_translate((void *)LC_BASE, tx, ty, tz);
     lbl_8006E1B0(&loc_50, &loc_50);
     arg0->pos = loc_50;
@@ -6966,9 +6821,9 @@ void fn_1_662D8(EffectObject *arg0) {
     lbl_8006DC6C(&loc_5C);
     {
         f32 z, y, x;
-        x = *(f32 *)(&loc_38);
-        y = *(f32 *)((u8 *)&loc_38 + 4);
-        z = *(f32 *)((u8 *)&loc_38 + 8);
+        x = loc_38.x;
+        y = loc_38.y;
+        z = loc_38.z;
         mtx_set_translate((void *)LC_BASE, x, y, z);
     }
     mathutil_mtxA_rotate_y(effect.rot.y);
@@ -7016,7 +6871,7 @@ void fn_1_662D8(EffectObject *arg0) {
 void fn_1_67294(EffectObject *arg0)
 {
 	Vec3 v;
-	Buf buf;
+	BackgroundQuad buf;
 	VecObj o;
 	f32 a;
 	f32 d;
@@ -7035,15 +6890,15 @@ void fn_1_67294(EffectObject *arg0)
 		lbl_8006D848((d - a) / d);
 		lbl_8006DFC4(&o);
 	}
-	memset(&buf, 0, 0x40);
-	lbl_8006DB74(&buf.unk_8);
+	memset(&buf, 0, sizeof(buf));
+	lbl_8006DB74(buf.mtx);
 	s = 0.70710677f * t->scale;
-	buf.unk_0 = s;
-	buf.unk_3C = (255.0f * t->color.x);
-	buf.unk_3D = (255.0f * t->color.y);
-	buf.unk_3E = (255.0f * t->color.z);
-	buf.unk_3F = 0xFF;
-	buf.unk_4 = s;
+	buf.width = s;
+	buf.color.bytes[0] = (255.0f * t->color.x);
+	buf.color.bytes[1] = (255.0f * t->color.y);
+	buf.color.bytes[2] = (255.0f * t->color.z);
+	buf.color.bytes[3] = 0xFF;
+	buf.height = s;
 	ptclput_add_pair(&buf, g);
 }
 /* fzgx:end fn_1_67294 */
@@ -7097,7 +6952,7 @@ void fn_1_67430(EffectObject *p)
 /* fzgx:begin fn_1_6755C */
 void fn_1_6755C(EffectObject *obj) {
     u8 temp[0x30];
-    Buf buf;
+    BackgroundQuad buf;
     f32 s;
     void *manager;
 
@@ -7107,15 +6962,15 @@ void fn_1_6755C(EffectObject *obj) {
     lbl_8006DFC4(temp);
     lbl_8006D95C(0);
     mathutil_mtxA_rotate_x(0x4000);
-    memset(&buf, 0, 0x40);
-    lbl_8006DB74(&buf.unk_8);
+    memset(&buf, 0, sizeof(buf));
+    lbl_8006DB74(buf.mtx);
     s = 0.70710677f * obj->scale;
-    buf.unk_0 = s;
-    buf.unk_3C = 255.0f * obj->color.x * obj->unk_B4;
-    buf.unk_3D = 255.0f * obj->color.y * obj->unk_B4;
-    buf.unk_3E = 255.0f * obj->color.z * obj->unk_B4;
-    buf.unk_3F = 0xFF;
-    buf.unk_4 = s;
+    buf.width = s;
+    buf.color.bytes[0] = 255.0f * obj->color.x * obj->unk_B4;
+    buf.color.bytes[1] = 255.0f * obj->color.y * obj->unk_B4;
+    buf.color.bytes[2] = 255.0f * obj->color.z * obj->unk_B4;
+    buf.color.bytes[3] = 0xFF;
+    buf.height = s;
     ptclput_add_pair(&buf, manager);
 }
 /* fzgx:end fn_1_6755C */
@@ -7213,7 +7068,7 @@ void fn_1_67680(void *arg0) {
 void fn_1_67D0C(EffectObject *arg0)
 {
 	Vec3 v;
-	Buf buf;
+	BackgroundQuad buf;
 	VecObj o;
 	f32 a;
 	f32 d;
@@ -7232,15 +7087,15 @@ void fn_1_67D0C(EffectObject *arg0)
 		lbl_8006D848((d - a) / d);
 		lbl_8006DFC4(&o);
 	}
-	memset(&buf, 0, 0x40);
-	lbl_8006DB74(&buf.unk_8);
+	memset(&buf, 0, sizeof(buf));
+	lbl_8006DB74(buf.mtx);
 	s = 0.70710677f * a;
-	buf.unk_0 = s;
-	buf.unk_3C = (255.0f * t->color.x);
-	buf.unk_3D = (255.0f * t->color.y);
-	buf.unk_3E = (255.0f * t->color.z);
-	buf.unk_3F = 0xFF;
-	buf.unk_4 = s;
+	buf.width = s;
+	buf.color.bytes[0] = (255.0f * t->color.x);
+	buf.color.bytes[1] = (255.0f * t->color.y);
+	buf.color.bytes[2] = (255.0f * t->color.z);
+	buf.color.bytes[3] = 0xFF;
+	buf.height = s;
 	ptclput_add_pair(&buf, g);
 }
 /* fzgx:end fn_1_67D0C */

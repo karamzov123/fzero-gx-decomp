@@ -28,6 +28,15 @@ typedef struct {
     CourseObject *model;
 } RankingSlot;
 
+/* the course object's work (Obj_1_data_2A7E0.unk_3C): the floating objects and the grid cells they stand in */
+typedef struct RankingWork {
+    s32 count;
+    s32 lap; /* of the car the camera follows */
+    s32 next; /* the slot that starts to move next */
+    u32 grid[20][20][40];
+    RankingSlot slots[400];
+} RankingWork;
+
 typedef struct {
     u8 pad_0[0x118];
     u32 unk_118;
@@ -85,17 +94,17 @@ void ranking_c_noop_1586A8(void) {
 }
 
 void ranking_c_init(void) {
-    Obj_1_data_2A7E0_At3C *manager;
+    RankingWork *manager;
     s32 record_index;
     RankingSlot *record;
     s32 x;
     s32 y;
     s32 z;
 
-    manager = lbl_1_data_2A7E0.unk_3C;
-    manager->unk_0 = 0;
+    manager = (RankingWork *)lbl_1_data_2A7E0.unk_3C;
+    manager->count = 0;
     /* The 400-record effect pool follows the 20-by-20-by-40 occupancy grid. */
-    record = (RankingSlot *)((u8 *)manager + 0xFA0C);
+    record = manager->slots;
     for (record_index = 0; record_index < 400; record_index++, record++) {
         record->active = 0;
         {
@@ -111,7 +120,7 @@ void ranking_c_init(void) {
     for (x = 0; x < 20; x++) {
         for (y = 0; y < 20; y++) {
             for (z = 0; z < 20; z++) {
-                *(u32 *)((u8 *)manager + x * 3200 + y * 160 + z * 4 + 12) = 0;
+                manager->grid[x][y][z] = 0;
             }
         }
     }
@@ -122,7 +131,7 @@ void ranking_c_noop_158980(void) {
 }
 
 void ranking_c_update(void) {
-    Obj_1_data_2A7E0_At3C *data;
+    RankingWork *data;
     s32 count;
     s32 i;
     RankingSlot *slot;
@@ -139,7 +148,7 @@ void ranking_c_update(void) {
     f64 damp;
     f32 spin_y, spin_z;
 
-    data = lbl_1_data_2A7E0.unk_3C;
+    data = (RankingWork *)lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
     count = fn_1_58C4();
     for (i = 0; i < count; i++) {
@@ -148,15 +157,15 @@ void ranking_c_update(void) {
         if (mode >= 0) {
             camera = fn_1_8627C(mode);
             if (camera != 0) {
-                data->unk_4 = camera->unk_118 + 1;
+                data->lap = camera->unk_118 + 1;
                 break;
             }
         }
         fn_1_627C(i);
     }
-    slot = (RankingSlot *)((u8 *)data + 0xFA0C);
-    for (i = 0; i < (s32)data->unk_0; i++, slot++) {
-        if ((s32)data->unk_4 == 2) {
+    slot = data->slots;
+    for (i = 0; i < data->count; i++, slot++) {
+        if (data->lap == 2) {
             slot->spin.x = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 300) / 300.0f));
             slot->spin.y = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 600) / 600.0f));
             slot->spin.z = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 900) / 900.0f));
@@ -172,7 +181,7 @@ void ranking_c_update(void) {
             slot->model->rot_z = (slot->model->rot_z + damp * -slot->model->rot_z);
         }
         slot->model->flags &= 0xFEFFFFFF;
-        if (slot->active != 0 && ((s32)data->unk_4 == 1 || (s32)data->unk_4 >= 3)) {
+        if (slot->active != 0 && (data->lap == 1 || data->lap >= 3)) {
             if (slot->cooldown != 0) {
                 slot->cooldown--;
             }
@@ -215,9 +224,9 @@ void ranking_c_update(void) {
             if (wrap_z > wrap_upper_z) slot->model->pos.z = wrap_center_z - wrap_width_z;
             else if (wrap_z < wrap_center_z - wrap_width_z) slot->model->pos.z = wrap_upper_z;
 no_wrap:
-            other = (RankingSlot *)(&data->unk_2724 + 0x34BA);
+            other = data->slots;
             collided = 0;
-            for (j = 0; j < (s32)data->unk_0; j++, other++) {
+            for (j = 0; j < data->count; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
                     if (mathutil_vec_distance_sq((Vec3 *)&slot->model->pos, (Vec3 *)&other->model->pos) <= 40000.0f) {
                         lbl_801A66CC->scratchVec = slot->velocity;
@@ -229,12 +238,12 @@ no_wrap:
             }
             if (collided) {
                 slot->active = 0;
-                *(s32 *)((u8 *)data + data->unk_8 * 0x3C + 0xFA0C) = 1;
-                *(s32 *)((u8 *)data + data->unk_8 * 0x3C + 0xFA10) = 60;
-                data->unk_8++;
+                data->slots[data->next].active = 1;
+                data->slots[data->next].cooldown = 60;
+                data->next++;
             }
         }
-        if ((s32)data->unk_8 >= (s32)data->unk_0) data->unk_8 = 0;
+        if ((s32)data->next >= data->count) data->next = 0;
     }
     {
         RankingColor color = {100, 100, 100, 0};
@@ -280,20 +289,20 @@ static inline void set_direction_z(RankingSlot *record, f32 magnitude) {
 }
 
 s8 ranking_c_spawn_object(u32 arg0, CourseObject *arg1, f32 arg2) {
-    Obj_1_data_2A7E0_At3C *effects;
+    RankingWork *effects;
     RankingSlot *record;
     f32 magnitude;
     s32 axis;
 
-    effects = lbl_1_data_2A7E0.unk_3C;
+    effects = (RankingWork *)lbl_1_data_2A7E0.unk_3C;
     switch (arg0) {
     case 0:
         if (arg1 == 0) break;
         arg1->matrix = 0;
-        record = (RankingSlot *)((u8 *)effects + effects->unk_0 * 60 + 0xFA0C);
+        record = &effects->slots[effects->count];
         record->model = arg1;
         clear_record_copy(record);
-        if ((s32)effects->unk_0 < 50) {
+        if (effects->count < 50) {
             record->active = 1;
             record->cooldown = 60;
         } else {
@@ -318,14 +327,9 @@ s8 ranking_c_spawn_object(u32 arg0, CourseObject *arg1, f32 arg2) {
             record->velocity.z *= -1.0f;
         }
         snap_to_grid(record);
-        /* The grid begins after the three-word effect-manager header. */
-        {
-            struct RankingGridRow { u32 cell[20][40]; };
-            ((struct RankingGridRow *)((u8 *)effects + 12))[record->ix]
-                .cell[record->iy][record->iz] = 1;
-        }
-        effects->unk_0++;
-        effects->unk_8 = 50;
+        effects->grid[record->ix][record->iy][record->iz] = 1;
+        effects->count++;
+        effects->next = 50;
         break;
     default:
         break;

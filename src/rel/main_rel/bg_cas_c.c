@@ -1,6 +1,7 @@
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "game/machine_record.h"
+#include "game/main_rel/parts.h"
 #include "dol/gxutil.h"
 #include "dolphin/os/OSCache.h"
 #include "dol/mathutil.h"
@@ -601,17 +602,16 @@ typedef struct {
     u8 pad_38C[4];
     u32 unk_390;
     u8 pad_394[0xC];
-    u32 unk_3A0;         /* table base, 0x360-byte entries */
+    CarPart *unk_3A0;
     u8 pad_3A4[0x16];
     s16 unk_3BA;
 } CasObj;
 
 int fn_1_FD844(MachineRecord *src, CasManager *ctx) {
     u8 i;
-    u32 table;
+    CarPart *table;
     u8 j;
     CasObj *obj;
-    u32 off;
     u8 *texobj;
     Vec3 target;
     Vec3 eye;
@@ -628,13 +628,10 @@ int fn_1_FD844(MachineRecord *src, CasManager *ctx) {
     }
     if (obj->unk_390 & 0x4000000) {
         for (j = 0; j < 3; j++) {
-            table = obj->unk_3A0;
-            if (table == 0) {
+            if (obj->unk_3A0 == 0) {
                 return 0;
             }
-            off = obj->unk_3BA << 2;
-            off += j * 0x360;
-            if (*(u32 *)(table + off + 0x344) == 0) {
+            if (obj->unk_3A0[j].unk_344[obj->unk_3BA] == 0) {
                 return 0;
             }
         }

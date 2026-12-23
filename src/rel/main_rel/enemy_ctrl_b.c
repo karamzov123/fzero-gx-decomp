@@ -1001,12 +1001,12 @@ void fn_1_C7874(void) {
     packet = lbl_1_rodata_26F8;
     packet.image = HUD_IMAGE(0x9457);
     fn_1_51678(&packet, HUD_IMAGE(0x9457), 0, 0, 4, 8);
-    *(f32 *)((u8 *)&packet + 0x10) *= 120.0f;
+    packet.scale_x *= 120.0f;
     packet.x = 320.0f;
     packet.y = 240.0f;
-    *(f32 *)((u8 *)&packet + 0xC) = 11.0f;
-    *(u16 *)((u8 *)&packet + 0x28) = 0x4000;
-    *(u32 *)((u8 *)&packet + 0x30) = 10;
+    packet.z = 11.0f;
+    packet.rotation_z = 0x4000;
+    packet.flags = 10;
     fn_1_4F734(&packet);
     for (i = 0; i < 12; i++) {
         packet = lbl_1_rodata_26F8;
@@ -1014,9 +1014,9 @@ void fn_1_C7874(void) {
         fn_1_51678(&packet, packet.image, 4, 0, 4, 8);
         packet.x = 320.0f;
         packet.y = ((s32 *)&positions)[i];
-        *(f32 *)((u8 *)&packet + 0xC) = 10.0f;
-        *(u16 *)((u8 *)&packet + 0x28) = 0x4000;
-        *(u32 *)((u8 *)&packet + 0x30) = 10;
+        packet.z = 10.0f;
+        packet.rotation_z = 0x4000;
+        packet.flags = 10;
         fn_1_4F734(&packet);
     }
 }
@@ -1033,11 +1033,11 @@ void fn_1_C7AA0(void) {
     packet = lbl_1_rodata_26F8;
     packet.image = HUD_IMAGE(0x9457);
     fn_1_51678(&packet, HUD_IMAGE(0x9457), 0, 0, 4, 8);
-    *(f32 *)((u8 *)&packet + 0x10) *= 160.0f;
+    packet.scale_x *= 160.0f;
     packet.x = 320.0f;
     packet.y = 240.0f;
-    *(f32 *)((u8 *)&packet + 0xC) = 13.0f;
-    *(u32 *)((u8 *)&packet + 0x30) = 10;
+    packet.z = 13.0f;
+    packet.flags = 10;
     fn_1_4F734(&packet);
     for (i = 0; i < 12; i++) {
         packet = lbl_1_rodata_26F8;
@@ -1045,8 +1045,8 @@ void fn_1_C7AA0(void) {
         fn_1_51678(&packet, packet.image, 4, 0, 4, 8);
         packet.x = ((s32 *)&positions)[i];
         packet.y = 240.0f;
-        *(f32 *)((u8 *)&packet + 0xC) = 12.0f;
-        *(u32 *)((u8 *)&packet + 0x30) = 10;
+        packet.z = 12.0f;
+        packet.flags = 10;
         fn_1_4F734(&packet);
     }
 }
@@ -3347,15 +3347,12 @@ void fn_1_CFB28(s16 unused, f32 value) {
     fn_1_51678(&packet, packet.image, 0, (36 * index), fn_1_48690(packet.image), 36);
 
     d = (232.0f - lbl_1_data_3D554) * 0.04;
-    cur = lbl_1_data_3D554 + d;
-    /* byte-offset stores, in this order: named members (y, alpha, z, flags, x) reschedule the
-     * fadd ahead of the stores and cost a register swap */
-    *(f32 *)((u8 *)&packet + 0x8) = 188.0f;
-    *(f32 *)((u8 *)&packet + 0x2C) = value;
-    *(f32 *)((u8 *)&packet + 0xC) = 1.0f;
-    *(u32 *)((u8 *)&packet + 0x30) = 10;
-    lbl_1_data_3D554 = cur;
-    *(f32 *)((u8 *)&packet + 0x4) = lbl_1_data_3D554;
+    lbl_1_data_3D554 += d;
+    packet.x = lbl_1_data_3D554;
+    packet.y = 188.0f;
+    packet.alpha = value;
+    packet.z = 1.0f;
+    packet.flags = 10;
     fn_1_4F734(&packet);
 }
 

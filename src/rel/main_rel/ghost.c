@@ -450,7 +450,7 @@ s32 lbl_1_bss_7EA08;
 u8 lbl_1_bss_7EA0C;
 s32 lbl_1_bss_7EA10;
 u32 lbl_1_bss_7EA14;
-void *lbl_1_bss_7EA18;
+CarProgress *lbl_1_bss_7EA18;
 f32 lbl_1_bss_7EA1C;
 f32 lbl_1_bss_7EA20;
 s8 lbl_1_bss_7EA24;
@@ -2473,7 +2473,7 @@ packed_flag:
         loc_10 = fn_1_F17B4(&loc_1C[2][3]);
         ghost_pack_bits(&((GhostFrame *)lbl_1_bss_7EA2C)->packed, &loc_18, &loc_14, &loc_10);
 
-        v14 = *(f32 *)(((uintptr_t)lbl_1_bss_7EA18) + 256) / *(f32 *)(((uintptr_t)lbl_1_bss_7EA18) + 252);
+        v14 = lbl_1_bss_7EA18->unk_100 / lbl_1_bss_7EA18->unk_FC;
         lbl_1_bss_7EA20 = v14;
         if (0.8 < v14 &&lbl_1_bss_7EA1C < 0.2) {
             lbl_1_bss_7EA24--;

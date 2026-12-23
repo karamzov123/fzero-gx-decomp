@@ -68,7 +68,6 @@ static s8 stcoli_debug_course = -1;
 u8 lbl_1_bss_3BE8[24];
 
 static inline AvModel *fn_1_1384C_find(CourseModelLod *elem, Fn1_1384C_List **list) {
-    u32 boff;
     u8 *str;
     Fn1_1384C_List **tab;
     u8 *name;
@@ -80,9 +79,8 @@ static inline AvModel *fn_1_1384C_find(CourseModelLod *elem, Fn1_1384C_List **li
             continue;
         }
         k = 0;
-        boff = 0;
-        for (; k < (s32)tab[0]->unk_0->count; boff += 8, k++) {
-            name = *(u8 **)((u8 *)tab[0]->unk_0->entries + boff + 4);
+        for (; k < (s32)tab[0]->unk_0->count; k++) {
+            name = (u8 *)tab[0]->unk_0->entries[k].name;
             isMV = 0;
             if (name[0] == 'M' && name[1] == 'V' && name[2] == '_') {
                 isMV = 1;

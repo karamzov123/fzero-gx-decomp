@@ -3350,7 +3350,7 @@ n = *(u32 *)(cfg + counts[i]);
 if (minV > t) {
 minV = t;
 }
-t = *(f32 *)((u8 *)shape + n * 20 - 16);
+t = shape[n - 1].unk_4;
 if (maxV < t) {
 maxV = t;
 }

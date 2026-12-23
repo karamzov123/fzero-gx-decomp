@@ -10,20 +10,20 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ptclput.h"
 #include "psvec.h"
+#include "rel/main_rel/background.h"
+#include "dol/av_model.h"
 #include "dolphin/hw_regs.h"
 
 
 
 
-u8 *lbl_1_bss_6EA88;
-u8 *lbl_1_bss_6EA8C;
-u8 *lbl_1_bss_6EA90;
+BackgroundQuad *lbl_1_bss_6EA88;
+AvModel *lbl_1_bss_6EA8C;
+BgSprite *lbl_1_bss_6EA90;
 u16 lbl_1_bss_6EA94;
 u16 lbl_1_bss_6EA96;
 
 #include "mathutil_data.h"
-extern void bg_draw_quad_nostate(void *);
-extern void bg_draw_sprite_nostate(void *);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
 
@@ -53,32 +53,23 @@ void ptclput_reset(void) {
 /* fzgx:end ptclput_reset */
 
 /* fzgx:begin ptclput_add_pair */
-int ptclput_add_pair(const void *src0, const void *src1) {
+int ptclput_add_pair(const BackgroundQuad *quad, const AvModel *model) {
     if (lbl_1_bss_6EA94 == 0x100) {
         return 0;
     }
-    fn_80008BA8(lbl_1_bss_6EA88 + (((s16)lbl_1_bss_6EA94 & 0xffff) << 6), src0, 0x40);
-    fn_80008BA8(lbl_1_bss_6EA8C + (lbl_1_bss_6EA94 << 6), src1, 0x40);
+    fn_80008BA8(&lbl_1_bss_6EA88[lbl_1_bss_6EA94], quad, sizeof(*quad));
+    fn_80008BA8(&lbl_1_bss_6EA8C[lbl_1_bss_6EA94], model, sizeof(*model));
     lbl_1_bss_6EA94 = lbl_1_bss_6EA94 + 1;
     return 1;
 }
 /* fzgx:end ptclput_add_pair */
 
 /* fzgx:begin ptclput_add_entry */
-struct fn_1_9F9A4_Blk {
-    u32 w0;
-    u32 w1;
-    u32 w2;
-    u32 w3;
-    u32 w4;
-    u32 w5;
-};
-
-s32 ptclput_add_entry(void *entry) {
+s32 ptclput_add_entry(BgSprite *sprite) {
     if (lbl_1_bss_6EA96 == 256) {
         return 0;
     }
-    *(struct fn_1_9F9A4_Blk *)(lbl_1_bss_6EA90 + lbl_1_bss_6EA96 * 24) = *(struct fn_1_9F9A4_Blk *)entry;
+    lbl_1_bss_6EA90[lbl_1_bss_6EA96] = *sprite;
     lbl_1_bss_6EA96++;
     return 1;
 }
@@ -86,37 +77,13 @@ s32 ptclput_add_entry(void *entry) {
 
 /* fzgx:begin ptclput_draw */
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} fn_1_9FA18_Vec;
-
-typedef struct {
-    fn_1_9FA18_Vec pos;
-    f32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-} fn_1_9FA18_Entry;
-
-typedef struct {
-    u8 pad_0[0x8];
-    fn_1_9FA18_Vec pos;
-    u8 pad_14[0x10];
-    void *unk_24;
-} fn_1_9FA18_Model;
-
-
-
-
 void ptclput_draw(void) {
     s32 i;
-    s32 off;
-    fn_1_9FA18_Model *model;
+    AvModel *model;
     f32 radius;
     f32 len;
-    fn_1_9FA18_Vec v;
-    fn_1_9FA18_Entry e;
+    Vec3 v;
+    BgSprite e;
     f32 m[3][4];
 
     fn_80074788(0);
@@ -140,9 +107,9 @@ void ptclput_draw(void) {
     GXLoadPosMtxImm(lbl_801A6D00->mtxA, 0);
     fn_800724C8();
     fn_8007245C(0x2200);
-    for (i = 0, off = 0; i < lbl_1_bss_6EA94; off += 0x40, i++) {
-        fn_80073778(*(void **)(lbl_1_bss_6EA8C + off + 0x24), 0);
-        bg_draw_quad_nostate((void *)(lbl_1_bss_6EA88 + off));
+    for (i = 0; i < lbl_1_bss_6EA94; i++) {
+        fn_80073778(lbl_1_bss_6EA8C[i].textureObjects, 0);
+        bg_draw_quad_nostate(&lbl_1_bss_6EA88[i]);
     }
     lbl_1_bss_6EA94 = 0;
 
@@ -164,12 +131,12 @@ void ptclput_draw(void) {
     fn_800720B0(0);
     fn_800728A8(1, 4, 1, 0);
     if (lbl_1_bss_6EA96 != 0) {
-        model = (fn_1_9FA18_Model *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
-        fn_80073778(model->unk_24, 0);
+        model = (AvModel *)lbl_1_bss_38458->entries[EFFECT_MODEL_20].model;
+        fn_80073778(model->textureObjects, 0);
     }
-    for (i = 0, off = 0; i < lbl_1_bss_6EA96; off += 0x18, i++) {
-        e = *(fn_1_9FA18_Entry *)(lbl_1_bss_6EA90 + off);
-        radius = e.unk_C;
+    for (i = 0; i < lbl_1_bss_6EA96; i++) {
+        e = lbl_1_bss_6EA90[i];
+        radius = e.size;
         lbl_8006D9D8(&e);
         lbl_8006D7B0();
         /* translation column of the current matrix in the locked cache */
@@ -183,8 +150,8 @@ void ptclput_draw(void) {
             lbl_8006D848((len - radius) / len);
             lbl_8006DFC4(m);
         }
-        e.pos = model->pos;
-        e.unk_C = 0.70710677f * radius;
+        e.pos = model->center;
+        e.size = 0.70710677f * radius;
         bg_draw_sprite_nostate(&e);
     }
     lbl_1_bss_6EA96 = 0;

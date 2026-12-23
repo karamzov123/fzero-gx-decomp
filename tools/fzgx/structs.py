@@ -380,7 +380,8 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "PadConfig": "game/save_data.h", "GameProgress": "game/game_progress.h",
                  "ProgressExtra": "game/game_progress.h",
                  "RaceResult": "game/race_result.h", "RaceState": "game/race_state.h", "TicketMessage": "game/race_result.h", "GridSlot": "game/race_result.h", "MachineRecord": "game/machine_record.h", "ReplayState": "game/replay_state.h", "MachineParameterTable": "game/machine_parameters.h",
-                 "AvModelArchive": "dol/av_model_archive.h",
+                 "AvModelArchive": "dol/av_model_archive.h", "AvModel": "dol/av_model.h",
+                 "BackgroundQuad": "game/main_rel/sprites.h",
                  "MachineParts": "game/main_rel/parts.h", "CustomizeStockParts": "game/main_rel/parts.h", "CarPart": "game/main_rel/parts.h",
                  "ScreenImageFormat": "game/main_rel/screen_effect_images.h", "ScreenEffectImages": "game/main_rel/screen_effect_images.h"}
 

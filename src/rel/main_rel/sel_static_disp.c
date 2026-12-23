@@ -1956,9 +1956,9 @@ void fn_1_13354C(s32 arg0, s32 arg1, u32 arg2) {
         acc += entry[3];
         packet.z = 2.5e2f;
         if (sel == 1) {
-            *(u32 *)((u8 *)&packet + 0x30) = 7;
+            packet.flags = 7;
         } else {
-            *(u32 *)((u8 *)&packet + 0x30) = 5;
+            packet.flags = 5;
         }
         fn_1_4F734(&packet);
         entry += 4;
@@ -2334,45 +2334,45 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     set_perspective(loc_14, loc_10, loc_C, loc_8);
     if (arg0 != 0) {
     loc_90 = lbl_1_rodata_26F8;
-    *(f32 *)((u8 *)&loc_90 + 4) = 3.2e2f;
+    loc_90.x = 3.2e2f;
     v50 = (0x10000 - 26085);
     v51 = (0x100000 + 7);
-    *(u32 *)((u8 *)&loc_90 + 0) = v50;
-    *(f32 *)((u8 *)&loc_90 + 8) = 44.0f;
-    *(f32 *)((u8 *)&loc_90 + 12) = 4.0e2f;
+    loc_90.image = v50;
+    loc_90.y = 44.0f;
+    loc_90.z = 4.0e2f;
     loc_90.flags = v51;
-    *(GXColor *)((u8 *)&loc_90 + 56) = lbl_1_rodata_8794;
-    *(f32 *)((u8 *)&loc_90 + 44) = 0.5f;
+    loc_90.color = lbl_1_rodata_8794;
+    loc_90.alpha = 0.5f;
     fn_1_4E724( (void *)((FontDrawPacket *)&loc_90));
     loc_90 = lbl_1_rodata_26F8;
     v54 = (0x10000 - 26085);
-    *(u32 *)((u8 *)&loc_90 + 0) = v54;
-    *(f32 *)((u8 *)&loc_90 + 4) = 3.2e2f;
-    *(f32 *)((u8 *)&loc_90 + 8) = 44.0f;
-    *(f32 *)((u8 *)&loc_90 + 12) = 4.0e2f;
+    loc_90.image = v54;
+    loc_90.x = 3.2e2f;
+    loc_90.y = 44.0f;
+    loc_90.z = 4.0e2f;
     loc_90.flags = 0x180000;
-    *(GXColor *)((u8 *)&loc_90 + 56) = lbl_1_rodata_8798;
-    *(f32 *)((u8 *)&loc_90 + 44) = 0.5f;
+    loc_90.color = lbl_1_rodata_8798;
+    loc_90.alpha = 0.5f;
     fn_1_4E724( (void *)((FontDrawPacket *)&loc_90));
     loc_90 = lbl_1_rodata_26F8;
     v58 = (0x10000 - 26085);
-    *(u32 *)((u8 *)&loc_90 + 0) = v58;
-    *(f32 *)((u8 *)&loc_90 + 4) = 3.2e2f;
-    *(f32 *)((u8 *)&loc_90 + 8) = 388.0f;
-    *(f32 *)((u8 *)&loc_90 + 12) = 4.0e2f;
+    loc_90.image = v58;
+    loc_90.x = 3.2e2f;
+    loc_90.y = 388.0f;
+    loc_90.z = 4.0e2f;
     loc_90.flags = 7;
-    *(GXColor *)((u8 *)&loc_90 + 56) = lbl_1_rodata_879C;
-    *(f32 *)((u8 *)&loc_90 + 44) = 0.5f;
+    loc_90.color = lbl_1_rodata_879C;
+    loc_90.alpha = 0.5f;
     fn_1_4E724( (void *)((FontDrawPacket *)&loc_90));
     loc_90 = lbl_1_rodata_26F8;
     v62 = (0x10000 - 26085);
-    *(u32 *)((u8 *)&loc_90 + 0) = v62;
-    *(f32 *)((u8 *)&loc_90 + 4) = 3.2e2f;
-    *(f32 *)((u8 *)&loc_90 + 8) = 388.0f;
-    *(f32 *)((u8 *)&loc_90 + 12) = 4.0e2f;
+    loc_90.image = v62;
+    loc_90.x = 3.2e2f;
+    loc_90.y = 388.0f;
+    loc_90.z = 4.0e2f;
     loc_90.flags = 0x80000;
-    *(GXColor *)((u8 *)&loc_90 + 56) = lbl_1_rodata_87A0;
-    *(f32 *)((u8 *)&loc_90 + 44) = 0.5f;
+    loc_90.color = lbl_1_rodata_87A0;
+    loc_90.alpha = 0.5f;
     fn_1_4E724( (void *)((FontDrawPacket *)&loc_90));
     }
     t77 = ((s32)fn_1_A5DC4());
@@ -2501,14 +2501,14 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
         packet.x = ((s8)fn_1_A5DC4() ? 0x48 : 0x58);
         packet.y = 366.0f;
         packet.z = 65.0f;
-        *(u32 *)((u8 *)&packet + 0x30) = 0xA;
+        packet.flags = 0xA;
         fn_1_4F734(&packet);
         packet = lbl_1_rodata_26F8;
         packet.image = 0x9C03;
         packet.x = 6.4e2f - ((s8)fn_1_A5DC4() ? 0x48 : 0x58);
         packet.y = 366.0f;
         packet.z = 65.0f;
-        *(u32 *)((u8 *)&packet + 0x30) = 0xA;
+        packet.flags = 0xA;
         fn_1_4F734(&packet);
         if (farg0 < 0.5f) {
             packet = lbl_1_rodata_26F8;
@@ -2516,14 +2516,14 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
             packet.x = (((s8)fn_1_A5DC4() ? 0x48 : 0x58) - 0x39);
             packet.y = 366.0f;
             packet.z = 75.0f;
-            *(u32 *)((u8 *)&packet + 0x30) = 9;
+            packet.flags = 9;
             fn_1_4F734(&packet);
             packet = lbl_1_rodata_26F8;
             packet.image = 0x9C01;
             packet.x = (((s8)fn_1_A5DC4() ? 0x48 : 0x58) + 0x3A);
             packet.y = 366.0f;
             packet.z = 76.0f;
-            *(u32 *)((u8 *)&packet + 0x30) = 0xB;
+            packet.flags = 0xB;
             fn_1_4F734(&packet);
             packet = lbl_1_rodata_26F8;
             packet.image = 0x9C00;
@@ -2532,7 +2532,7 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
                         84.0f);
             packet.y = 366.0f;
             packet.z = 75.0f;
-            *(u32 *)((u8 *)&packet + 0x30) = 9;
+            packet.flags = 9;
             fn_1_4F734(&packet);
             packet = lbl_1_rodata_26F8;
             packet.image = 0x9C01;
@@ -2541,7 +2541,7 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
                         84.0f);
             packet.y = 366.0f;
             packet.z = 76.0f;
-            *(u32 *)((u8 *)&packet + 0x30) = 0xB;
+            packet.flags = 0xB;
             fn_1_4F734(&packet);
         }
     }
@@ -2570,7 +2570,7 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
             packet.x = 747.0f;
             packet.y = 309.0f;
             packet.z = 78.0f;
-            *(u32 *)((u8 *)&packet + 0x30) = 7;
+            packet.flags = 7;
             fn_1_4F734(&packet);
             packet = lbl_1_rodata_26F8;
             packet.image = 0x9B02;
@@ -2578,7 +2578,7 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
             packet.x = 6.4e2f;
             packet.y = 309.0f;
             packet.z = 78.0f;
-            *(u32 *)((u8 *)&packet + 0x30) = 7;
+            packet.flags = 7;
             fn_1_4F734(&packet);
         }
 {
@@ -2602,7 +2602,7 @@ void fn_1_134EE4(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
             packet.x = 747.0f;
             packet.y = var_r25;
             packet.z = 2.2e2f;
-            *(u32 *)((u8 *)&packet + 0x30) = 7;
+            packet.flags = 7;
             fn_1_4F734(&packet);
             var_r25 += sp8[var_r26];
         }
@@ -5101,7 +5101,7 @@ void fn_1_13D460(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     total = arg0 + arg2;
     packet.x = total;
     fn_1_51678(&packet, setup.image, 0, 0, 0xC, 4);
-    *(u32 *)((u8 *)&packet + 0x30) = 0x80007;
+    packet.flags = 0x80007;
     fn_1_4F734(&packet);
 
     i = 0;

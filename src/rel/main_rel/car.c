@@ -4739,17 +4739,10 @@ void fn_1_86E08(CarBody *car) {
 
 /* fzgx:begin fn_1_87074 */
 void fn_1_87074(void) {
-    u32 zero;
     u8 i;
 
-    zero = 0;
-    for (i = 0; i < 30; i += 6) {
-        *(u32 *)((u8 *)lbl_1_bss_6D8F4 + ((i & 0xFF) << 2)) = zero;
-        *(u32 *)((u8 *)lbl_1_bss_6D8F4 + ((i & 0xFF) << 2) + 4) = zero;
-        *(u32 *)((u8 *)lbl_1_bss_6D8F4 + ((i & 0xFF) << 2) + 8) = zero;
-        *(u32 *)((u8 *)lbl_1_bss_6D8F4 + ((i & 0xFF) << 2) + 12) = zero;
-        *(u32 *)((u8 *)lbl_1_bss_6D8F4 + ((i & 0xFF) << 2) + 16) = zero;
-        *(u32 *)((u8 *)lbl_1_bss_6D8F4 + ((i & 0xFF) << 2) + 20) = zero;
+    for (i = 0; i < 30; i++) {
+        lbl_1_bss_6D8F4[i] = 0;
     }
 }
 /* fzgx:end fn_1_87074 */

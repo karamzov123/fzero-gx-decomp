@@ -490,8 +490,6 @@ void fn_1_DD4DC(PhysObj *obj) {
 
 
 #define FLAGS (arg0->unk_138)
-#define F(off) (*(f32 *)((u8 *)arg0 + (off)))
-#define S(off) (*(s16 *)((u8 *)arg0 + (off)))
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
 
 
@@ -544,38 +542,38 @@ void fn_1_DD890(PhysObj *arg0) {
     lbl_8006DFE8(&arg0->unk_C4);
     if ((FLAGS & 0x2000000ULL) != 0) {
         v17 = lbl_1_bss_3BE0->objects;
-        v18 = &v17[S(14)];
+        v18 = &v17[arg0->unk_E];
         v18->flags &= 0x7FFFFFFF;
         t6 = fn_1_E5734(arg0);
         v18->alpha = 1.0f - t6;
         lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
-        if (S(10) == 5 || S(10) == 1) {
+        if (arg0->unk_A == 5 || arg0->unk_A == 1) {
             v19 = (lbl_801A66A0 * 6) % 360;
             v20 = 182.04444885253906f;
             mathutil_mtxA_rotate_y((v20 * (u32)v19));
         }
         lbl_8006DB74(&mtx);
-        fn_1_9BBE4(lbl_1_bss_3BE0->objects, S(14), S(14), (Vec3 *)&mtx);
+        fn_1_9BBE4(lbl_1_bss_3BE0->objects, arg0->unk_E, arg0->unk_E, (Vec3 *)&mtx);
         v18->flags |= 0x80000000;
         for (i = 0; i < 4; i++) {
-            if (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) != -1) {
-                v18 = &lbl_1_bss_3BE0->objects[*(s16 *)((u8 *)arg0 + i * 2 + 0x10)];
+            if (arg0->unk_10[i] != -1) {
+                v18 = &lbl_1_bss_3BE0->objects[arg0->unk_10[i]];
                 v18->flags &= 0x7FFFFFFF;
                 t6 = fn_1_E5734(arg0);
                 v18->alpha = 1.0f - t6;
                 lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
                 lbl_8006DB74(&mtx);
-                fn_1_9BBE4(lbl_1_bss_3BE0->objects, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Vec3 *)&mtx);
+                fn_1_9BBE4(lbl_1_bss_3BE0->objects, arg0->unk_10[i], arg0->unk_10[i], (Vec3 *)&mtx);
                 v18->flags |= 0x80000000;
             }
         }
     } else {
         FLAGS |= 0x400000000ULL;
-        if (test_scaled_sphere_in_frustum(&arg0->model->center, arg0->model->radius, MAX(MAX(F(0xF4), F(0xF8)), F(0xFC))) != 0) {
+        if (test_scaled_sphere_in_frustum(&arg0->model->center, arg0->model->radius, MAX(MAX(arg0->unk_F4.x, arg0->unk_F4.y), arg0->unk_F4.z)) != 0) {
             if (fn_1_E5734(arg0) != 0.0f) {
                 FLAGS &= ~0x400000000ULL;
                 fn_80072558();
-                fn_1_55FF0(F(4));
+                fn_1_55FF0(arg0->unk_4);
                 if (*(u32 *)arg0 == 0) {
                     return;
                 }
@@ -589,17 +587,17 @@ void fn_1_DD890(PhysObj *arg0) {
     }
     if ((FLAGS & 0x100000ULL) != 0) {
         lbl_8006DFE8((u8 *)arg0 + 196);
-        switch (S(12)) {
+        switch (arg0->unk_C) {
         case 1:
-            v1 = F(0x1a0);
-            lbl_8006E15C(v1, F(0x1a4), v1);
+            v1 = arg0->unk_1A0;
+            lbl_8006E15C(v1, arg0->unk_1A4, v1);
             fn_80072558();
             fn_1_55FF0(0.5f);
             fn_1_556B8(lbl_1_bss_38454->entries[3].model);
             break;
         case 0:
         default:
-            lbl_8006E14C(F(0x84));
+            lbl_8006E14C(arg0->unk_84);
             fn_80072558();
             fn_1_55FF0(0.5f);
             fn_1_556B8(lbl_1_bss_38454->entries[4].model);

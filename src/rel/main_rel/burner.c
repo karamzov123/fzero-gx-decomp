@@ -64,7 +64,7 @@ typedef struct BurnerObj {
     Vec3 boostColor;    /* 0x34: boost colour */
     u32 state;          /* 0x40: 0 normal, 1 boost, 2 burst */
     s32 frame;
-    u8 *owner;          /* 0x48 */
+    void *owner;        /* 0x48 */
     Vec3 worldDir;
     Vec3 worldPos;
     Vec3 vel;
@@ -87,8 +87,8 @@ typedef struct {
 typedef struct BurnerType {
     void (*init)(BurnerObj *obj);
     void (*remove)(BurnerObj *obj, struct BurnerType *type);
-    void (*f8)(void);
-    void (*draw)(void);
+    void (*update)(BurnerObj *obj, struct BurnerType *type);
+    void (*draw)(BurnerObj *obj, struct BurnerType *type);
     void (*f10)(void);
 } BurnerType;
 
@@ -120,33 +120,15 @@ void fn_1_981C4(void) {
     lbl_1_bss_6EA0C = 0;
 }
 
-typedef struct BurnerNode BurnerNode;
-typedef struct BurnerEntry BurnerEntry;
-typedef void (*BurnerCallback)(BurnerNode *, BurnerEntry *);
-
-struct BurnerNode {
-    u8 pad_0[0x4];
-    BurnerNode *next;
-    u32 index;
-};
-
-struct BurnerEntry {
-    u8 pad_0[0x8];
-    BurnerCallback callback;
-    u8 pad_C[0x8];
-};
-
 /* Dispatchs each queued burner callback, then advances the burner frame. */
 void fn_1_98230(void) {
-    BurnerNode *node = (BurnerNode *)lbl_1_bss_6EA04->next;
+    BurnerObj *obj = lbl_1_bss_6EA04->next;
 
-    while (node != 0) {
-        BurnerNode *next = node->next;
-        BurnerEntry *entry =
-            (BurnerEntry *)((u8 *)&lbl_1_data_27DE0 + node->index * 0x14);
+    while (obj != NULL) {
+        BurnerObj *next = obj->next;
 
-        entry->callback(node, entry);
-        node = next;
+        lbl_1_data_27DE0[obj->type].update(obj, &lbl_1_data_27DE0[obj->type]);
+        obj = next;
     }
 
     lbl_1_bss_6EA08 += 1;
@@ -155,190 +137,96 @@ void fn_1_98230(void) {
     }
 }
 
-  // array of 0x4AC-byte records
-
-typedef struct Fn1982C4Node Fn1982C4Node;
-
-struct Fn1982C4Node {
-    u8 pad_0[0x4];
-    Fn1982C4Node *next;
-    u32 index;
-};
-
-typedef struct {
-    u8 pad_0[0x4];
-    void (*callback)(Fn1982C4Node *);
-    u8 pad_8[0xC];
-} Fn1982C4Entry;
-
 void fn_1_982C4(void) {
-    Fn1982C4Node *node = (Fn1982C4Node *)lbl_1_bss_6EA04->next;
+    BurnerObj *obj = lbl_1_bss_6EA04->next;
 
-    while (node != 0) {
-        Fn1982C4Node *next = node->next;
-        Fn1982C4Entry *entry = (Fn1982C4Entry *)&lbl_1_data_27DE0;
-        entry = entry + node->index;
-        entry->callback(node);
-        node = next;
+    while (obj != NULL) {
+        BurnerObj *next = obj->next;
+
+        lbl_1_data_27DE0[obj->type].remove(obj, &lbl_1_data_27DE0[obj->type]);
+        obj = next;
     }
 
     fn_1_46B4(__OSCurrHeap, lbl_1_bss_6EA04, "burner.c", 0x1d0);
 }
 
-typedef struct BurnerNode_9835C BurnerNode_9835C;
-typedef struct BurnerEntry_9835C BurnerEntry_9835C;
-
-struct BurnerNode_9835C {
-    u8 pad_0[0x4];
-    BurnerNode_9835C *next;
-    u32 index;
-};
-
-typedef void (*BurnerCallback_9835C)(BurnerNode_9835C *, BurnerEntry_9835C *);
-
-struct BurnerEntry_9835C {
-    u8 pad_0[0xC];
-    BurnerCallback_9835C callback;
-    u8 pad_10[0x4];
-};
-
 void BurnerDisp(void) {
-    BurnerNode_9835C *node = (BurnerNode_9835C *)lbl_1_bss_6EA04->next;
+    BurnerObj *obj = lbl_1_bss_6EA04->next;
 
-    while (node != 0) {
-        BurnerNode_9835C *next = node->next;
-        BurnerEntry_9835C *entry =
-            (BurnerEntry_9835C *)((u8 *)&lbl_1_data_27DE0 + node->index * 0x14);
-        entry->callback(node, entry);
-        node = next;
+    while (obj != NULL) {
+        BurnerObj *next = obj->next;
+
+        lbl_1_data_27DE0[obj->type].draw(obj, &lbl_1_data_27DE0[obj->type]);
+        obj = next;
     }
 }
 
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} Fn1983CCVec3;
+/* One burner of a machine part, in the part's data file. */
+typedef struct BurnerEmitter {
+    s8 type;
+    u8 pad_1[3];
+    Vec3 pos;
+    Vec3 dir;
+    f32 radius;
+    Vec3 color;
+    Vec3 boostColor;
+} BurnerEmitter;
 
-typedef struct {
-    u8 unk_00[0x03];
-    s8 unk_03;
-    u8 unk_04[0x3C];
-    s8 unk_40;
-    u8 unk_41[0x03];
-    Fn1983CCVec3 unk_44;
-    Fn1983CCVec3 unk_50;
-    f32 unk_5C;
-    f32 unk_60;
-    f32 unk_64;
-    f32 unk_68;
-    f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-} Fn1983CCEntry;
+typedef struct BurnerPartData {
+    u8 pad_0[3];
+    s8 emitter_count;
+    u8 pad_4[0x3C];
+    BurnerEmitter emitters[1];
+} BurnerPartData;
 
-typedef struct {
-    u8 unk_00[0x08];
-    s32 unk_08;
-    Fn1983CCVec3 unk_0C;
-    Fn1983CCVec3 unk_18;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    f32 unk_3C;
-    u8 unk_40[0x08];
-    void *unk_48;
-    u8 unk_4C[0x458];
-    f32 unk_4A4;
-} Fn1983CCWorkData;
-
-typedef union {
-    Fn1983CCWorkData data;
-    u8 raw[0x4B0];
-} Fn1983CCWork;
-
-
-void fn_1_983CC(void *arg0, Fn1983CCEntry *entries) {
-    Fn1983CCWork work;
-    Fn1983CCEntry *entry;
+void fn_1_983CC(void *owner, BurnerPartData *part) {
+    BurnerObj obj;
     s32 i;
 
-    memset(&work, 0, 0x4AC);
-    work.data.unk_48 = arg0;
-    entry = entries;
-    for (i = 0; i < entries->unk_03; i++) {
-        work.data.unk_08 = entry->unk_40;
-        work.data.unk_18 = entry->unk_50;
-        work.data.unk_0C = entry->unk_44;
-        work.data.unk_24 = entry->unk_5C / 14.0f;
-        work.data.unk_28 = entry->unk_60;
-        work.data.unk_2C = entry->unk_64;
-        work.data.unk_30 = entry->unk_68;
-        work.data.unk_34 = entry->unk_6C;
-        work.data.unk_38 = entry->unk_70;
-        work.data.unk_3C = entry->unk_74;
-        work.data.unk_4A4 = lbl_1_bss_6EA00;
-        fn_1_98640((BurnerObj *)&work);
-        entry = (Fn1983CCEntry *)((u8 *)entry + 0x38);
+    memset(&obj, 0, sizeof(obj));
+    obj.owner = owner;
+    for (i = 0; i < part->emitter_count; i++) {
+        obj.type = part->emitters[i].type;
+        obj.dir = part->emitters[i].dir;
+        obj.pos = part->emitters[i].pos;
+        obj.unk_24 = part->emitters[i].radius / 14.0f;
+        obj.color.x = part->emitters[i].color.x;
+        obj.color.y = part->emitters[i].color.y;
+        obj.color.z = part->emitters[i].color.z;
+        obj.boostColor.x = part->emitters[i].boostColor.x;
+        obj.boostColor.y = part->emitters[i].boostColor.y;
+        obj.boostColor.z = part->emitters[i].boostColor.z;
+        obj.unk_4A4 = lbl_1_bss_6EA00;
+        fn_1_98640(&obj);
     }
 }
 
-typedef struct BurnerNode_984F0 BurnerNode_984F0;
+void fn_1_984F0(void *owner) {
+    BurnerObj *obj = lbl_1_bss_6EA04->next;
 
-struct BurnerNode_984F0 {
-    u8 pad_0[0x4];
-    BurnerNode_984F0 *next;
-    u32 index;
-    u8 pad_C[0x3C];
-    u32 key;
-};
+    while (obj != NULL) {
+        BurnerObj *next = obj->next;
 
-typedef void (*BurnerCallback_984F0)(BurnerNode_984F0 *, void *);
-
-
-void fn_1_984F0(void *object) {
-    BurnerNode_984F0 *node = (BurnerNode_984F0 *)lbl_1_bss_6EA04->next;
-    u8 *table = (u8 *)&lbl_1_data_27DE0;
-
-    while (node != 0) {
-        BurnerNode_984F0 *next = node->next;
-
-        if (node->key == (uintptr_t)object) {
-            BurnerCallback_984F0 callback = *(BurnerCallback_984F0 *)(table + node->index * 0x14 + 0x4);
-            callback(node, table + node->index * 0x14);
-            fn_1_98840((BurnerObj *)node);
-            fn_1_987D0((BurnerObj *)node);
+        if (obj->owner == owner) {
+            lbl_1_data_27DE0[obj->type].remove(obj, &lbl_1_data_27DE0[obj->type]);
+            fn_1_98840(obj);
+            fn_1_987D0(obj);
         }
 
-        node = next;
+        obj = next;
     }
 }
-
-typedef struct Fn198590Node Fn198590Node;
-
-struct Fn198590Node {
-    u8 unk_00[0x04];
-    Fn198590Node *next;
-    u8 unk_08[0x6C];
-    f32 unk_74;
-    u8 unk_78[0x42C];
-    f32 unk_4A4;
-};
 
 // Reset each linked burner's timing values and advance the shared update slot.
 void fn_1_98590(void) {
-    Fn198590Node *node = (Fn198590Node *)lbl_1_bss_6EA04->next;
-    f32 value = 0.0f;
+    BurnerObj *obj = lbl_1_bss_6EA04->next;
 
-    while (node != 0) {
-        Fn198590Node *next = node->next;
+    while (obj != NULL) {
+        BurnerObj *next = obj->next;
 
-        node->unk_74 = value;
-        node->unk_4A4 = value;
-        node = next;
+        obj->scale = 0.0f;
+        obj->unk_4A4 = 0.0f;
+        obj = next;
     }
 
     lbl_1_bss_6EA08 += 1;
@@ -347,32 +235,18 @@ void fn_1_98590(void) {
     }
 }
 
-typedef struct BurnerEntry_985EC BurnerEntry_985EC;
+// Reset the burners of one owner while walking the global entry list.
+void fn_1_985EC(void *owner) {
+    BurnerObj *obj = lbl_1_bss_6EA04->next;
 
-struct BurnerEntry_985EC {
-    u8 unk_00[0x04];
-    BurnerEntry_985EC *next;
-    u8 unk_08[0x40];
-    u32 key;
-    u8 unk_4C[0x28];
-    f32 value;
-    u8 unk_78[0x430];
-    u32 flags;
-};
+    while (obj != NULL) {
+        BurnerObj *next = obj->next;
 
-// Reset matching burner entries while walking the global entry list.
-void fn_1_985EC(u32 key) {
-    BurnerEntry_985EC *node = (BurnerEntry_985EC *)lbl_1_bss_6EA04->next;
-    f32 value = 0.0f;
-    u32 zero = 0;
-
-    while (node != 0) {
-        BurnerEntry_985EC *next = node->next;
-        if (node->key == key) {
-            node->value = value;
-            node->flags = zero;
+        if (obj->owner == owner) {
+            obj->scale = 0.0f;
+            obj->burstTimer = 0;
         }
-        node = next;
+        obj = next;
     }
 }
 
@@ -433,31 +307,15 @@ void fn_1_98840(BurnerObj *obj) {
     }
 }
 
-typedef struct {
-    u32 unk_0;
-    s32 unk_4;
-    u32 unk_8;
-} fn_1_9885C_Triple;
+void fn_1_9885C(BurnerObj *obj) {
+    CarBody *owner = obj->owner;
 
-struct fn_1_9885C_Arg0 {
-    u8 pad_0[0x28];
-    fn_1_9885C_Triple unk_28;
-    u8 pad_34[0xC];
-    u32 unk_40;
-    u32 unk_44;
-    u8 *unk_48;
-    u8 pad_4C[0x41C];
-    fn_1_9885C_Triple unk_468;
-};
-
-void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
-    u8 *v0 = arg0->unk_48;
-    arg0->unk_40 = 0;
-    arg0->unk_468 = arg0->unk_28;
-    arg0->unk_44 = fn_1_584AC() & 1;
-    lbl_8006D7DC(v0 + 124);
-    lbl_8006DFC4(v0 + 236);
-    lbl_8006E1B0((u8 *)arg0 + 12, (u8 *)arg0 + 88);
+    obj->state = 0;
+    obj->curColor = obj->color;
+    obj->frame = fn_1_584AC() & 1;
+    lbl_8006D7DC(&owner->pos);
+    lbl_8006DFC4(owner->unk_EC);
+    lbl_8006E1B0(&obj->pos, &obj->worldPos);
 }
 
 // fn_1_988D8: empty in retail (single blr).
