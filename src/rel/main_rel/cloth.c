@@ -400,7 +400,7 @@ void cloth_build_mesh(void *arg0) {
             if ((v14 + 0x10000U) != 65535) {
                 v17 = v10 + v14 * 68;
                 v0 = ((CasNode *)v17)->unk_2 << 1;
-                *(u16 *)(v17 + v0 + 4) = v4;
+                ((CasNode *)v17)->unk_4[((CasNode *)v17)->unk_2] = v4;
                 ((CasNode *)((u8 *)lbl_1_bss_85268 + v14 * 68))->unk_2++;
             } else {
                 v20 = v0 * 68;

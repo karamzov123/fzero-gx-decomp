@@ -28,21 +28,21 @@ typedef struct GcCiObject {
     unsigned char reserved_03;
     unsigned char reserved_04[4];
     void *transfer_buffer;
-    long dvd_status;
-    long sector_length;
-    long file_size;
-    long sector_count;
-    long sector_position;
-    long transfer_length;
-    long request_sectors;
+    s32 dvd_status;
+    s32 sector_length;
+    s32 file_size;
+    s32 sector_count;
+    s32 sector_position;
+    s32 transfer_length;
+    s32 request_sectors;
     DVDFileInfo file_info;
 } GcCiObject;
 
 typedef struct GcCiDebug {
-    long dvd_status;
+    s32 dvd_status;
     signed char transfer_status;
     unsigned char reserved_05[3];
-    long canceling;
+    s32 canceling;
 } GcCiDebug;
 
 GcCiDebug lbl_801878B8;
@@ -156,8 +156,8 @@ static inline void gcci_update_transfer(GcCiObject *handle) {
     }
 }
 
-static inline long gcci_is_any_transferring(GcCiObject *table) {
-    long index;
+static inline s32 gcci_is_any_transferring(GcCiObject *table) {
+    s32 index;
 
     for (index = 0; index < GCCI_MAX_HANDLES; index++) {
         if (table[index].used == 1 && table[index].status == GCCI_STATUS_TRANSFERRING) {
@@ -168,7 +168,7 @@ static inline long gcci_is_any_transferring(GcCiObject *table) {
 }
 
 static inline void gcci_update_table(GcCiObject *table) {
-    long index;
+    s32 index;
 
     for (index = 0; index < GCCI_MAX_HANDLES; index++) {
         gcci_update_transfer(&table[index]);
@@ -179,9 +179,9 @@ static inline void gcci_update_table(GcCiObject *table) {
 static inline void gcci_StopTr(void *object) {
     GcCiObject *handle;
     int cancel_result;
-    unsigned long start;
-    unsigned long current;
-    unsigned long elapsed;
+    u32 start;
+    u32 current;
+    u32 elapsed;
 
     handle = object;
     if (handle == 0) {
@@ -218,8 +218,8 @@ static inline void gcci_StopTr(void *object) {
 }
 static inline void gcci_make_path(char *path, const char *filename) {
     char *current;
-    unsigned long length;
-    unsigned long index;
+    u32 length;
+    u32 index;
 
     strcpy(path, lbl_80188870);
     strcat(path, filename);
@@ -326,9 +326,9 @@ CvFsStatus gcCiGetStat(void *object) {
 void gcCiStopTr(void *object) {
     GcCiObject *handle;
     int cancel_result;
-    unsigned long start;
-    unsigned long current;
-    unsigned long elapsed;
+    u32 start;
+    u32 current;
+    u32 elapsed;
 
     handle = object;
     if (handle == 0) {

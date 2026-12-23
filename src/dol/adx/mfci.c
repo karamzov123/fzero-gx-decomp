@@ -13,15 +13,15 @@ typedef struct MfCiObject {
     signed char used;
     signed char status;
     unsigned char reserved_02[2];
-    long sector_length;
-    long file_size;
-    long sector_count;
-    long sector_position;
-    long transfer_length;
-    long request_sectors;
+    s32 sector_length;
+    s32 file_size;
+    s32 sector_count;
+    s32 sector_position;
+    s32 transfer_length;
+    s32 request_sectors;
     char filename[20];
-    long source_offset;
-    long request_length;
+    s32 source_offset;
+    s32 request_length;
 } MfCiObject;
 
 // Hardware or OS state can change asynchronously.
@@ -207,10 +207,10 @@ int mfCiReqRd(void *mfci, int nsct, void *buf) {
     MfCiObject *handle = mfci;
     unsigned char *address;
     int file_size;
-    long length;
-    long offset;
-    long remaining;
-    long rest;
+    s32 length;
+    s32 offset;
+    s32 remaining;
+    s32 rest;
 
     if (handle == 0) {
         if (lbl_80190178 != 0) {

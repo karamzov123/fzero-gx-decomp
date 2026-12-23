@@ -218,8 +218,8 @@ void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6,
     }
 
     ((struct fn_1_1598C4_lbl_1_bss_8F878 *)&lbl_1_bss_8F878)->pad_38[0] = arg10;
-    *(s32 *)((u8 *)(&lbl_1_bss_8F878) + 20) = (s32)arg8;
-    *(s32 *)((u8 *)(&lbl_1_bss_8F878) + 16) = (s32)(arg8 >> 32);
+    lbl_1_bss_8F878.unk_14 = (u32)arg8;
+    lbl_1_bss_8F878.unk_10 = (u32)(arg8 >> 32);
     ((struct fn_1_1598C4_lbl_1_bss_8F878 *)&lbl_1_bss_8F878)->unk_34 = arg0 & 0x3FFFF;
     ((struct fn_1_1598C4_lbl_1_bss_8F878 *)&lbl_1_bss_8F878)->unk_39 = arg1;
     ((struct fn_1_1598C4_lbl_1_bss_8F878 *)&lbl_1_bss_8F878)->unk_3D = arg6;
