@@ -456,20 +456,7 @@ p->unk_1--;
 /* fzgx:end option_name_entry_fixed_letter_task */
 
 /* fzgx:begin option_name_entry_line_task */
-typedef GXColor Sig_fn_800081C8_Color;
-#ifdef __MWERKS__
-extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
-#else
-extern u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2);
-static inline GXColor fn_800081C8_host(Sig_fn_800081C8_Color from, Sig_fn_800081C8_Color to, f32 speed) {
-    GXColor gfrom = {from.r, from.g, from.b, from.a};
-    GXColor gto = {to.r, to.g, to.b, to.a};
-    union { GXColor c; u32 word; } out;
-    out.word = (fn_800081C8)(gfrom, gto, speed);
-    return out.c;
-}
-#define fn_800081C8 fn_800081C8_host
-#endif
+extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 #include "dol/boot_picture.h"
 
 /* One line of letters on the screen (one per character page), created in option_name_entry_init. */

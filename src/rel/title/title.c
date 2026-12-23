@@ -60,7 +60,7 @@ extern s16 rgn_fn_1_A728C(void);
 #endif
 extern void fn_80005E0C(void);
 extern void fn_80007AB4(GXColor color);
-extern GXColor fn_800081C8(GXColor, GXColor, f32);
+extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 extern void fn_8006CE1C(f32);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_1_37E98(void);

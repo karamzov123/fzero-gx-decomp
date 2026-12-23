@@ -158,43 +158,38 @@ u32 fn_80007D58(f32 *arg0) {
     return flags[0];
 }
 
-u32 fn_80007F70(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
-    RenderColor result;
+GXColor fn_80007F70(GXColor from, GXColor to, f32 speed, s32 counter) {
+    GXColor result;
     f32 blend;
     f32 r, g, b, a;
     u8 temp;
 
-    blend = 0.5f * (1.0f + lbl_8006D188((s16)(arg3 * ((arg2 & 63) << 10))));
-    if (arg0[0] < arg1[0]) {
-        temp = arg1[0]; arg1[0] = arg0[0]; arg0[0] = temp;
+    blend = 0.5f * (1.0f + lbl_8006D188((s16)(speed * ((counter & 63) << 10))));
+    if (from.r < to.r) {
+        temp = to.r; to.r = from.r; from.r = temp;
         r = 1.0 - blend;
     } else r = blend;
-    if (arg0[1] < arg1[1]) {
-        temp = arg1[1]; arg1[1] = arg0[1]; arg0[1] = temp;
+    if (from.g < to.g) {
+        temp = to.g; to.g = from.g; from.g = temp;
         g = 1.0 - blend;
     } else g = blend;
-    if (arg0[2] < arg1[2]) {
-        temp = arg1[2]; arg1[2] = arg0[2]; arg0[2] = temp;
+    if (from.b < to.b) {
+        temp = to.b; to.b = from.b; from.b = temp;
         b = 1.0 - blend;
     } else b = blend;
-    if (arg0[3] < arg1[3]) {
-        temp = arg1[3]; arg1[3] = arg0[3]; arg0[3] = temp;
+    if (from.a < to.a) {
+        temp = to.a; to.a = from.a; from.a = temp;
         a = 1.0 - blend;
     } else a = blend;
-    result.c.r = arg0[0] - (u8)(r * ((f32)arg0[0] - arg1[0]));
-    result.c.g = arg0[1] - (u8)(g * ((f32)arg0[1] - arg1[1]));
-    result.c.b = arg0[2] - (u8)(b * ((f32)arg0[2] - arg1[2]));
-    result.c.a = arg0[3] - (u8)(a * ((f32)arg0[3] - arg1[3]));
-    return result.word;
+    result.r = from.r - (u8)(r * ((f32)from.r - to.r));
+    result.g = from.g - (u8)(g * ((f32)from.g - to.g));
+    result.b = from.b - (u8)(b * ((f32)from.b - to.b));
+    result.a = from.a - (u8)(a * ((f32)from.a - to.a));
+    return result;
 }
 
-u32 fn_800081C8(GXColor arg0, GXColor arg1, f32 arg2) {
-    GXColor color0;
-    GXColor color1;
-
-    color1 = arg1;
-    color0 = arg0;
-    return fn_80007F70((u8 *)&color0, (u8 *)&color1, lbl_801A66A0, arg2);
+GXColor fn_800081C8(GXColor from, GXColor to, f32 speed) {
+    return fn_80007F70(from, to, speed, lbl_801A66A0);
 }
 
 static inline void RenderPosition(f32 x, f32 y, f32 z) {

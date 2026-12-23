@@ -306,8 +306,8 @@ extern void RumbleSetEnableMask(u8);
 extern u8 RumbleGetEnableMask(void);
 extern s32 sync_game_progress_save(void);
 extern void fn_1_F7A20(void);
-extern u32 fn_80007F70(GXColor *, GXColor *, s32, f32);
-extern GXColor fn_800081C8(GXColor, GXColor, f32);
+extern GXColor fn_80007F70(GXColor from, GXColor to, f32 speed, s32 counter);
+extern GXColor fn_800081C8(GXColor from, GXColor to, f32 speed);
 extern void GXSetTevColor(s32, GXColor);
 extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
@@ -3320,8 +3320,8 @@ static inline u32 fn_4_4DF8_get(s32 kind, s32 field) {
     }
 
 /* Blends two colours with the cursor blink timer. */
-static u32 option_blink_color(GXColor from, GXColor to, f32 t) {
-    return fn_80007F70(&from, &to, lbl_4_bss_2, t);
+static GXColor option_blink_color(GXColor from, GXColor to, f32 t) {
+    return fn_80007F70(from, to, t, lbl_4_bss_2);
 }
 
 void fn_4_4DF8(void) {
@@ -3573,7 +3573,7 @@ void fn_4_4DF8(void) {
         {
             static const GXColor from = {0x00, 0xFF, 0xFF, 0x00};
             static const GXColor to = {0x00, 0x80, 0x80, 0x00};
-            *(u32 *)&p.color = option_blink_color(from, to, 1.0f);
+            p.color = option_blink_color(from, to, 1.0f);
         }
         if (lbl_4_bss_11A < 4) {
             switch (n) {
@@ -3749,7 +3749,7 @@ void fn_4_4DF8(void) {
         {
             static const GXColor from = {0x00, 0xFF, 0xFF, 0x00};
             static const GXColor to = {0x00, 0x80, 0x80, 0x00};
-            *(u32 *)&p.color = option_blink_color(from, to, 1.0f);
+            p.color = option_blink_color(from, to, 1.0f);
         }
         if (lbl_4_bss_11A < 4) {
             switch (n) {
