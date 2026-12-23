@@ -14,7 +14,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from .project import ROOT, Project
+from .project import ROOT, Project, default_compiler
 from . import oracle, tufile
 
 def compile_tu(p: Project, tu_source: str, extra_blocks: Optional[Dict[str, str]] = None) -> tuple:
@@ -23,7 +23,7 @@ def compile_tu(p: Project, tu_source: str, extra_blocks: Optional[Dict[str, str]
     module = tu_source.split("/")[1] if tu_source.startswith("rel/") else "main"
     units = [u for u in p.load_units() if u.get("tu") == tu_source]
     flags = ' '.join(units[0].get('extra_cflags') or []) if units else None
-    mw = (units[0].get("mw_version") if units else None) or ("GC/1.2.5n" if module == "main" else "GC/1.3.2")
+    mw = (units[0].get("mw_version") if units else None) or default_compiler(module)
     tf = tufile.load(p, tu_source)
     text = tf.render()
     if extra_blocks:

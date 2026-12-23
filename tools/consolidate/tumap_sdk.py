@@ -82,7 +82,9 @@ RANGES = [
     ('dolphin_trk.c', 'trk', 0x8008CEB0, 0x8008D1CC, 'sdk-order'),
     ('main_TRK.c', 'Portable', 0x8008D1CC, 0x8008D224, 'sdk-order'),
     ('dolphin_trk_glue.c', 'trk_minnow_dolphin', 0x8008D224, 0x8008D77C, 'sdk-order'),
-    ('UDP_Stubs.c', 'trk_minnow_dolphin', 0x8008D7B0, 0x8008DDD0, 'sdk-order'),
+    ('target_options.c', 'trk_minnow_dolphin', 0x8008D7B0, 0x8008D7CC, 'sdk-order'),
+    ('mslsupp.c', 'trk_minnow_dolphin', 0x8008D7CC, 0x8008DD88, 'sdk-order'),
+    ('UDP_Stubs.c', 'trk_minnow_dolphin', 0x8008DD88, 0x8008DDD0, 'sdk-order'),
     ('AmcExi2Stubs.c', 'amcstubs', 0x8008FED4, 0x8008FEDC, 'sdk-order'),
     ('odenotstub.c', 'odenotstub', 0x8008FEDC, 0x8008FEE4, 'sdk-order'),
 ]

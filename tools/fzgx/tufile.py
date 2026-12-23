@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from .project import ROOT, STATE_DIR, Project, Symbol
+from .project import ROOT, STATE_DIR, Project, Symbol, default_compiler
 
 BEGIN_RE = re.compile(r"^/\* fzgx:begin (?P<name>[A-Za-z_]\w*)(?P<flags>(?: [a-z]+)*) \*/\s*$")
 END_RE = re.compile(r"^/\* fzgx:end (?P<name>[A-Za-z_]\w*) \*/\s*$")
@@ -327,7 +327,7 @@ def tu_check(p: Project, tu_source: str) -> Tuple[bool, str]:
     meta = p.objdiff_units().get(p.objdiff_unit_name(module, units[0]["source"]), {})
     flags = meta.get("scratch", {}).get("c_flags", "").replace(" -lang=c", "")
     flags += f" -i include -i build/{p.version}/include"
-    mw = units[0].get("mw_version") or ("GC/1.2.5n" if module == "main" else "GC/1.3.2")
+    mw = units[0].get("mw_version") or default_compiler(module)
     out = p.build_dir / "gen" / "tu_check" / (Path(tu_source).stem + ".o")
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers" / mw / "mwcceppc.exe")]

@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from . import poolfix
-from .project import ROOT, STATE_DIR, Project, Symbol
+from .project import ROOT, STATE_DIR, Project, Symbol, default_compiler
 
 OBJDIFF = ROOT / "build" / "tools" / "objdiff-cli"
 
@@ -1052,7 +1052,7 @@ _FLAGS_CACHE: Dict[tuple, Tuple[str, str]] = {}
 # pair and the best one is its build
 STMW = "-use_lmw_stmw on"
 VERSION_CANDIDATES = {"main": [("GC/1.2.5n", None), ("GC/1.3.2", None), ("GC/1.3.2", STMW)],
-                      "movie_module": [("GC/1.3.2", None), ("GC/1.3.2", STMW)]}
+                      "movie_module": [("GC/2.0", None), ("GC/2.0", STMW)]}
 
 
 def version_candidates(project: Project, module: str) -> List[Tuple[str, Optional[str]]]:
@@ -1123,13 +1123,13 @@ def _module_flags(project: Project, module: str) -> Tuple[str, str]:
             if unit is None or unit.get('extra_cflags'):
                 continue
             flags = meta["scratch"]["c_flags"].replace(" -lang=c", "") + f" -i include -i build/{project.version}/include"
-            return flags, ("GC/1.2.5n" if module == "main" else "GC/1.3.2")
+            return flags, default_compiler(module)
     flags = ("-nodefaults -proc gekko -align powerpc -enum int -fp hardware -Cpp_exceptions off -O4,p -inline auto "
              '-pragma "cats off" -pragma "warn_notinlined off" -maxerrors 1 -nosyspath -RTTI off -fp_contract on '
              f"-str reuse -multibyte -i include -i build/{project.version}/include -DBUILD_VERSION=0 -DVERSION_{project.version} -DNDEBUG=1")
     if module != "main":
         flags += " -sdata 0 -sdata2 0"
-    return flags, ("GC/1.2.5n" if module == "main" else "GC/1.3.2")
+    return flags, default_compiler(module)
 
 
 def compile_many(project: Project, module: str, sources: List[Path], out_dir: Path,
@@ -1430,7 +1430,7 @@ def compile_unit(project: Project, unit: str, unit_src: str,
     if meta.get("scratch", {}).get("c_flags"):
         flags = meta["scratch"]["c_flags"].replace(" -lang=c", "")
         flags += f" -i include -i build/{project.version}/include"
-        mw = ucfg.get("mw_version") or ("GC/1.2.5n" if unit.startswith("main/") else "GC/1.3.2")
+        mw = ucfg.get("mw_version") or default_compiler(ucfg.get("module") or unit.split("/", 1)[0])
     else:
         flags, mw = _module_flags(project, ucfg.get("module") or unit.split("/", 1)[0])
         mw = ucfg.get("mw_version") or mw

@@ -28,6 +28,15 @@ VERSIONS = ["GFZE01", "GFZP01", "GFZJ01"]
 
 def unit_matches(u: dict, version: str) -> bool:
     return u.get("status") == "matching" and version in u.get("matching_for", VERSIONS)
+
+
+def default_compiler(module: str) -> str:
+    """The module compiler a unit without its own mw_version uses (configure.py's DOL library
+    and REL_COMPILERS/GAME_REL_COMPILER): GC/1.2.5n for the DOL, GC/2.0 for CRI's
+    movie_module, GC/2.5 for the game RELs."""
+    if module == "main":
+        return "GC/1.2.5n"
+    return "GC/2.0" if module == "movie_module" else "GC/2.5"
 # Ledger, locks, saved attempts and caches: outside build/ on purpose (a build wipe must not lose state).
 STATE_DIR = ROOT / ".fzgx"
 

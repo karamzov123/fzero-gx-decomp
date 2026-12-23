@@ -1,0 +1,36 @@
+{
+ "ADXF_GetNumCmd": {
+  "changes": "body transcribed by hand with this project's names for the work areas (ADX 7.17 donor; GX is ADX 7.07)",
+  "kind": "stripped-function stand-in (docs/LOST_CODE.md); not in the retail link, kept for .bss/.rodata order",
+  "license": {
+   "path": "LICENSE",
+   "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+   "spdx": "CC0-1.0"
+  },
+  "repository": "https://github.com/ShulkMaster/mk-deception.git",
+  "revision": "6d8eea3edfb4aa8e3af4a4ffe83ef44c73449094",
+  "sdk": "mk-deception",
+  "sdk_symbol": "ADXF_GetNumCmd",
+  "source": "src/libadxgca/crimw/dev/adx/src/adxf/adx_fini.c",
+  "source_sha256": "9e7a2a1c1c0b836b18a49a89217f6f8c37f28fa556b4313589a6b549e8ea89fe",
+  "symbol": "ADXF_GetNumCmd",
+  "unit": "src/dol/adx/adx_fini.c"
+ },
+ "cvFsGetFileSize": {
+  "changes": "body transcribed by hand with this project's names (resolveDevice for the donor's variousProc, no device_name local)",
+  "kind": "stripped-function stand-in (docs/LOST_CODE.md); not in the retail link, kept for .bss/.rodata order",
+  "license": {
+   "path": "LICENSE",
+   "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+   "spdx": "CC0-1.0"
+  },
+  "repository": "https://github.com/ShulkMaster/mk-deception.git",
+  "revision": "6d8eea3edfb4aa8e3af4a4ffe83ef44c73449094",
+  "sdk": "mk-deception",
+  "sdk_symbol": "cvFsGetFileSize",
+  "source": "src/libadxgca/crimw/dev/adx/src/cvfs/cri_cvfs.c",
+  "source_sha256": "9aa47d79f7173bd253a09747ace6c2f795e3cffd221a1e54445b31a0caa542f7",
+  "symbol": "cvFsGetFileSize",
+  "unit": "src/dol/adx/cri_cvfs.c"
+ }
+}

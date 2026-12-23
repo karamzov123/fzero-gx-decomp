@@ -3,7 +3,7 @@
 name_entry_glyph_size        # name_entry.c, inlined four times in title_name_entry_line_task
 name_entry_set_default_name  # name_entry.c, inlined in title_name_entry_update
 name_entry_add_letter        # name_entry.c, inlined in title_name_entry_update (two times)
-# Layout stub of operation.c (marked compiler-diff device): code is stripped, its literals
+# Layout stub of operation.c (lost-code stand-in, docs/LOST_CODE.md): code is stripped, its literals
 # fix the retail .rodata 0x160..0x18F first-use order.
 op_layout_rodata_page        # operation.c, .rodata 0x160..0x18F literal order
 # title.c: static helpers of the scenes, inlined at every call.
