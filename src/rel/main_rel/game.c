@@ -463,11 +463,7 @@ extern void fn_1_49F0(GXColor value);
 extern void fn_1_4CC0(void);
 extern void fn_1_4DE04(void);
 extern void fn_1_50A90(void *, u32, u32, u32, u32);
-#ifdef __MWERKS__
-extern s8 fn_1_5370(u32 arg0, u32 arg1);
-#else
 extern s8 fn_1_5370(s8 arg0, u32 arg1);
-#endif
 extern void DrawOrdSys(void);
 extern void fn_1_55A84(void (*callback)(void), void *arg0, void *arg1, void *arg2);
 extern void fn_1_55FF0(f32);
@@ -484,11 +480,7 @@ extern void fn_1_59290(void);
 extern void fn_1_627C(u32);
 extern void fn_1_6400(void);
 extern void fn_1_6BC0(void);
-#ifdef __MWERKS__
-extern void fn_1_7269C(u8, u32, void *);
-#else
 extern void fn_1_7269C(u8, u8, void *);
-#endif
 #ifdef __MWERKS__
 extern u32 fn_1_76504(s32, const void *, s32);
 #else
@@ -521,18 +513,10 @@ extern void fn_1_81808(s8 *);
 extern void fn_1_81834(s8, s8, s8);
 extern void fn_1_82724(void *arg0, void *arg1, void *input, u32 count, u32 arg4);
 extern void *fn_1_82EDC(s16, s16, void *);
-#ifdef __MWERKS__
-extern CarBody *fn_1_83070(TaskManager *, TaskManager *, GameEntry *, u8);
-#else
 extern CarBody *fn_1_83070(TaskManager *, TaskManager *, GameEntry *, u32);
-#endif
 extern void fn_1_835E0(void *, TaskManager *, void *);
 extern f32 fn_1_84038(void *, s16, u8, f32);
-#ifdef __MWERKS__
 extern u8 fn_1_84794(s16);
-#else
-extern u8 fn_1_84794(s32);
-#endif
 extern void fn_1_85878(void);
 extern void fn_1_8589C(RaceState *);
 extern void fn_1_8616C(void);
@@ -561,16 +545,8 @@ extern s16 fn_1_8D7C8(void);
 extern void fn_1_8D894(CarBody *);
 extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
-#ifdef __MWERKS__
 extern s32 fn_1_8DB94(void);
-#else
-extern u8 fn_1_8DB94(void);
-#endif
-#ifdef __MWERKS__
-extern void fn_1_8DBA4(s32);
-#else
 extern void fn_1_8DBA4(u8);
-#endif
 extern void fn_1_8DBB0(void);
 extern void SetAllCarLOD(void);
 extern void fn_1_981C4(void);
@@ -644,11 +620,7 @@ extern void fn_1_EB074(s32);
 extern void fn_1_EB080(int mode);
 extern s32 fn_1_EB200(void);
 extern s32 fn_1_EB248(void);
-#ifdef __MWERKS__
 extern s32 fn_1_F1B84(void);
-#else
-extern u8 fn_1_F1B84(void);
-#endif
 extern void fn_1_F2008(s32 arg);
 extern void fn_1_F220C(s32);
 extern s32 fn_1_F2280(s32);
@@ -677,11 +649,7 @@ extern void ReplayInfoDecode(void *state);
 extern void fn_1_F3BC0(void);
 extern u32 fn_1_F4594(void);
 extern u32 fn_1_F45A4(void);
-#ifdef __MWERKS__
 extern u8 fn_1_F45B4(void);
-#else
-extern u32 fn_1_F45B4(void);
-#endif
 extern void RumbleInit(void);
 extern void RumbleMain(void);
 extern void RumbleEnd(void);
@@ -693,25 +661,15 @@ extern s32 fn_1_F7EDC(s16);
 extern void fn_1_F7F48(s16 value);
 extern int fn_1_F8334(s16);
 extern void fn_1_F83F0(s16 arg0);
-#ifdef __MWERKS__
 extern int fn_1_F8A38(u8);
-#else
-extern u32 fn_1_F8A38(u32);
-#endif
 extern void fn_1_F8A58(u32 value);
 extern void fn_1_F8C00(s32 value);
 extern u8 fn_1_F8C50(s32 arg0);
 extern u32 fn_1_F8D10(void);
 extern void fn_1_F8D38(u32 value);
-#ifdef __MWERKS__
-extern s32 fn_1_F9D44(u32 arg);
-extern void fn_1_F9D68(u32 arg);
-extern void fn_1_F9DE8(u32 param);
-#else
 extern s32 fn_1_F9D44(u8 arg);
 extern void fn_1_F9D68(u8 arg);
 extern void fn_1_F9DE8(u8 param);
-#endif
 extern void fn_1_F9F2C(u8, u8, u8, u8);
 extern void fn_1_F9FB4(void);
 extern u32 fn_1_F9FEC(void);
@@ -770,11 +728,7 @@ extern f32 lbl_8006D188(s16 angle);
 #else
 extern f32 lbl_8006D188(s32 angle);
 #endif
-#ifdef __MWERKS__
-extern u32 lbl_8006D24C(f32, f32);
-#else
 extern s32 lbl_8006D24C(f32, f32);
-#endif
 #include "dol/boot_picture.h"
 extern u32 lbl_801A63C0;
 /* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
@@ -838,7 +792,7 @@ void fn_1_3522C(void);
 void fn_1_359B8(void);
 void fn_1_35BC4(void);
 void fn_1_36330(void);
-void fn_1_36A94(u32 arg0, void *arg1);
+void fn_1_36A94(u8 arg0, void *arg1);
 MachineRecord *fn_1_36AD0(void);
 void fn_1_36ADC(void);
 void fn_1_36B10(void);
@@ -888,14 +842,14 @@ int fn_1_3F038(void);
 s16 fn_1_3F0C8(void);
 CarProgress *fn_1_3F0D8(u32 index, f32 *value, u8 *flag);
 u8 fn_1_3F114(void);
-u8 fn_1_3F13C(void);
+u32 fn_1_3F13C(void);
 s32 fn_1_3F164(void);
 u32 fn_1_3F1AC(void);
 s32 fn_1_3F1D4(void);
 u8 fn_1_3F1F8(void);
-u8 fn_1_3F23C(u32 index);
-u8 fn_1_3F250(u32 index);
-u8 fn_1_3F264(u32 index);
+u8 fn_1_3F23C(u8 index);
+u8 fn_1_3F250(u8 index);
+u8 fn_1_3F264(u8 index);
 void fn_1_3F2A0(void);
 s32 fn_1_3F440(u8 index);
 void fn_1_3F4B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5);
@@ -904,19 +858,19 @@ void fn_1_3F5F8(void);
 void fn_1_3F75C(void);
 void fn_1_3F7A0(u32* self);
 u32 fn_1_3F7D0(void);
-u8 fn_1_3F7E0(void);
+u32 fn_1_3F7E0(void);
 void fn_1_3F800(u32 value);
 void fn_1_3F810(u8 value, u32 input);
 void fn_1_3F834(u8 value);
 void fn_1_3F844(u16 value);
 u32 fn_1_3F854(void);
-u8 fn_1_3F864(void);
+s32 fn_1_3F864(void);
 void fn_1_3F894(void);
 u32 fn_1_3F8C0(void);
 void fn_1_3F8D0(void);
 void yajirushi_disp(f32 arg0);
 void fn_1_3FBF4(u32 arg0);
-u16 fn_1_3FC18(void);
+s32 fn_1_3FC18(void);
 u32 fn_1_3FC28(void);
 u8 fn_1_3FC38(void);
 u32 fn_1_3FC48(void);
@@ -939,7 +893,7 @@ void fn_1_40710(Fn40710Object *obj);
 void GameMenuWidgetDisp(Fn40710Object *obj);
 u8 *fn_1_40B14(void);
 s32 fn_1_40B20(void);
-u8 fn_1_40BB4(void);
+s32 fn_1_40BB4(void);
 void fn_1_40BD4(void);
 void game_capture(void);
 void fn_1_40D44(void);
@@ -947,7 +901,7 @@ void fn_1_40E08(u32 arg0);
 u8 fn_1_40ED4(void);
 u32 fn_1_40EE4(void);
 u32 fn_1_40F34(void);
-u8 fn_1_40F44(void);
+int fn_1_40F44(void);
 void *game_b_alloc_state(u32 size);
 void game_b_init_resources(void);
 void game_b_load_efcmdl(void);
@@ -5545,7 +5499,7 @@ void fn_1_36330(void) {
 /* fzgx:begin fn_1_36A94 */
 // Clears one indexed 0x81c0-byte entry in the shared buffer.
 
-void fn_1_36A94(u32 arg0, void *arg1) {
+void fn_1_36A94(u8 arg0, void *arg1) {
     fn_80008BA8(&lbl_1_bss_5480[arg0 & 0xFF], arg1, sizeof(MachineRecord));
 }
 /* fzgx:end fn_1_36A94 */
@@ -7983,7 +7937,7 @@ u8 fn_1_3F114(void) {
 /* fzgx:end fn_1_3F114 */
 
 /* fzgx:begin fn_1_3F13C */
-u8 fn_1_3F13C(void) {
+u32 fn_1_3F13C(void) {
     if (lbl_1_bss_3C12 != 0) {
         return lbl_1_bss_3C30.unk_5;
     }
@@ -8038,13 +7992,13 @@ u8 fn_1_3F1F8(void) {
 /* fzgx:begin fn_1_3F23C */
 // Reads the byte selected by the low eight bits of the index.
 
-u8 fn_1_3F23C(u32 index) {
+u8 fn_1_3F23C(u8 index) {
     return lbl_1_bss_2625C[index & 0xff];
 }
 /* fzgx:end fn_1_3F23C */
 
 /* fzgx:begin fn_1_3F250 */
-u8 fn_1_3F250(u32 index) {
+u8 fn_1_3F250(u8 index) {
     return lbl_1_bss_523C[index & 0xff];
 }
 /* fzgx:end fn_1_3F250 */
@@ -8052,7 +8006,7 @@ u8 fn_1_3F250(u32 index) {
 /* fzgx:begin fn_1_3F264 */
 // Return the stored entry byte, or the indexed fallback when no entry exists.
 
-u8 fn_1_3F264(u32 index) {
+u8 fn_1_3F264(u8 index) {
     u32 masked = index & 0xff;
     MachineEntrant *entry = lbl_1_bss_53F8[masked];
 
@@ -8260,7 +8214,7 @@ u32 fn_1_3F7D0(void) {
 /* fzgx:begin fn_1_3F7E0 */
 // Selects the mode-specific byte from the shared game state.
 
-u8 fn_1_3F7E0(void) {
+u32 fn_1_3F7E0(void) {
     if (lbl_1_bss_3C30.unk_0 & 0x00008000) {
         return lbl_1_bss_3C30.unk_9;
     }
@@ -8312,7 +8266,7 @@ u32 fn_1_3F854(void) {
 /* fzgx:begin fn_1_3F864 */
 // Reports whether the game is in the guarded state or mode 0x000c.
 
-u8 fn_1_3F864(void) {
+s32 fn_1_3F864(void) {
     if ((lbl_1_bss_3C30.unk_0 & 0x00100000) != 0 ||
         lbl_1_bss_960 == 0x000c) {
         return 1;
@@ -8431,7 +8385,7 @@ void fn_1_3FBF4(u32 arg0) {
 /* fzgx:end fn_1_3FBF4 */
 
 /* fzgx:begin fn_1_3FC18 */
-u16 fn_1_3FC18(void) {
+s32 fn_1_3FC18(void) {
     return lbl_1_bss_26C68;
 }
 /* fzgx:end fn_1_3FC18 */
@@ -8932,7 +8886,7 @@ s32 fn_1_40B20(void) {
 /* fzgx:end fn_1_40B20 */
 
 /* fzgx:begin fn_1_40BB4 */
-u8 fn_1_40BB4(void) {
+s32 fn_1_40BB4(void) {
     return (s8)lbl_1_bss_5104 != -1;
 }
 /* fzgx:end fn_1_40BB4 */
@@ -9073,7 +9027,7 @@ u32 fn_1_40F34(void) {
 
 /* fzgx:begin fn_1_40F44 */
 #if VERSION != VERSION_JPN
-u8 fn_1_40F44(void) {
+int fn_1_40F44(void) {
     return lbl_1_bss_25E90;
 }
 #endif

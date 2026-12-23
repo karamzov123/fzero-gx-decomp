@@ -601,11 +601,7 @@ extern u16 fn_1_584AC(void);
 extern void fn_80073A58(int, void *, s8);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
-#ifdef __MWERKS__
-extern void fn_80073D60(s32, s32, s32, s32, s32);
-#else
 extern void fn_80073D60(s32, s32, u8, u8, s32);
-#endif
 
 typedef struct {
     s32 unk_0;
@@ -658,7 +654,7 @@ void fn_1_103B00(BgTexObj *obj) {
     obj->state = s;
 }
 
-extern void lbl_8006D91C(s32 arg0);
+extern void lbl_8006D91C(s16 arg0);
 
 
 void fn_1_103D28(CourseFlare *flare, f32 target, u32 num) {
@@ -742,11 +738,7 @@ extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void fn_1_5621C(f32, f32, f32, f32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
-#ifdef __MWERKS__
-extern void fn_80072B7C(u32);
-#else
 extern void fn_80072B7C(u8);
-#endif
 
 
 void fn_1_103FCC(void *arg0) {

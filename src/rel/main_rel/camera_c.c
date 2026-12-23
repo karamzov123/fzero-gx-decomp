@@ -65,16 +65,8 @@ extern void mathutil_mtxA_rotate_x(s16);
 #else
 extern void mathutil_mtxA_rotate_x(s32);
 #endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16);
-#else
 extern void mathutil_mtxA_rotate_y(s32);
-#endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
 extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
 extern void fn_1_49514(GXColor);
 extern void fn_1_55210(void *value);
@@ -749,7 +741,7 @@ u8 *camera_get_extended_state_storage(void) {
     return lbl_1_bss_108C;
 }
 
-u8 camera_get_state_flag(void) {
+int camera_get_state_flag(void) {
     return lbl_1_bss_1014;
 }
 

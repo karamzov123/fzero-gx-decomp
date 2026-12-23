@@ -55,17 +55,9 @@ extern s32 lbl_8006D24C(f32 p0, f32 p1);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern f32 lbl_8006D668(void *p0);
 extern void lbl_8006D7DC(void *p0);
-#ifdef __MWERKS__
 extern void lbl_8006D890(s16 angle);
-#else
-extern void lbl_8006D890(s32 angle);
-#endif
 extern void lbl_8006D8D8();
-#ifdef __MWERKS__
 extern void lbl_8006D91C(s16 angle);
-#else
-extern void lbl_8006D91C(s32 angle);
-#endif
 extern void lbl_8006DAEC();
 extern void lbl_8006DB30(void);
 extern void lbl_8006DBAC(void *p0);

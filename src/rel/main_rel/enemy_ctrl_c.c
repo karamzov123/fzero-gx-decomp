@@ -90,11 +90,7 @@ extern void debug_draw_rect_outline(s16 x, s16 y, s16 w, s16 h, GXColor color);
 extern void debug_draw_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
 extern void debug_draw_end(void);
 /* The result is signed for its caller: fn_1_C8294 tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
-#ifdef __MWERKS__
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
-#else
-extern void GXPeekARGB(u32 x, u32 y, u32 *color);
-#endif
 void enemy_ctrl_cleanup(void);
 void enemy_ctrl_reset_ai_wrapper(void *arg0);
 u8 *enemy_ctrl_get_line_data(void);

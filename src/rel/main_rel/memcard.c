@@ -546,11 +546,7 @@ extern void fn_1_4D274(GXColor color, f32 value);
 extern void fn_1_4D2AC(GXColor color, f32 arg1, f32 arg2);
 extern void fn_1_4D494(void);
 extern void fn_1_4D4C8(GXColor color, f32 z, f32 ofs);
-#ifdef __MWERKS__
-extern s32 fn_1_4FC50(FontDrawPacket *, s32, s32, s32, void *);
-#else
 extern s32 fn_1_4FC50(FontDrawPacket *, u32, u16, u16, void *);
-#endif
 extern void fn_1_4FD64(void);
 
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
@@ -563,11 +559,7 @@ extern void fn_1_54278(s32 arg0, s32 arg1);
 extern void fn_1_5428C(f32 arg0);
 extern void fn_1_7F49C(u8, s16, u32 *);
 extern void sound_se_play_always(u32);
-#ifdef __MWERKS__
 extern void fn_1_A6840(u8 value);
-#else
-extern void fn_1_A6840(u32 value);
-#endif
 extern u32 fn_1_A6F1C(void);
 extern void fn_1_F4810(void *arg0, void *arg1, u8 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, u8 *arg7, u8 *arg8);
 extern void RumbleSetEnableMask(u8 value);
@@ -723,7 +715,7 @@ void fn_1_B7FDC(u8 unused);
 int fn_1_B800C(s32 index);
 void fn_1_B80F0(s32 index);
 u32 fn_1_B8170(s32 card);
-s32 fn_1_B8338(s32 chan);
+u8 fn_1_B8338(s32 chan);
 int fn_1_B88C4(void);
 void fn_1_B8E84(s32 card, u8 *out_flags, s32 *out_a, s32 *out_b);
 s32 fn_1_B8EDC(s32 index);
@@ -9291,7 +9283,7 @@ static inline s32 fileBlocks(CardTask *c, s32 i)
     return -n;
 }
 
-s32 fn_1_B8338(s32 chan)
+u8 fn_1_B8338(s32 chan)
 {
     CardTask *c;
     s32 result;

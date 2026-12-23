@@ -5,11 +5,7 @@
 extern void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context);
 extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
-#ifdef __MWERKS__
-extern void fn_8005C298(u32, u32);
-#else
 extern void fn_8005C298(s32, u8);
-#endif
 extern void fn_8005C478(u32);
 extern void fn_8005C5C8(u32);
 extern void fn_8005C7C0(u32);
@@ -409,7 +405,7 @@ void fn_80064A30(u16 event, u32 mask) {
     }
 }
 
-s32 fn_8006496C(u32 priority) {
+s32 fn_8006496C(u8 priority) {
     s32 result_index;
     u8 i;
     void *result;

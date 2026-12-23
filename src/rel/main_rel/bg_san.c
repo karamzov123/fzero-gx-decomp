@@ -284,7 +284,7 @@ typedef struct {
 } Rec;
 
 extern u32 lbl_801A63C0;
-extern void lbl_8006D8D8(s32);
+extern void lbl_8006D8D8(s16);
 /* one step of the executable's random generator, lbl_801A63C0 */
 void fn_1_D7758(Vec *pos, f32 scale) {
     f32 size = 100.0f * scale;

@@ -219,7 +219,7 @@ int bg_lig_const_zero_a(void) {
 }
 
 // bg_lig_const_one_a: returns a constant.
-int bg_lig_const_one_a(void) {
+u8 bg_lig_const_one_a(void) {
     return 1;
 }
 
@@ -244,7 +244,7 @@ int bg_lig_const_zero_e(void) {
 }
 
 // bg_lig_const_zero_f: returns a constant.
-int bg_lig_const_zero_f(void) {
+u8 bg_lig_const_zero_f(void) {
     return 0;
 }
 
@@ -253,7 +253,7 @@ u8 bg_lig_noop_a(u8 value) {
     return value;
 }
 
-int bg_lig_callback_a(u8 unused, void *arg)
+u8 bg_lig_callback_a(u8 unused, void *arg)
 {
     /* Shift-JIS: アミューズメント. The caller gets the 16 encoded bytes. */
     static char label[] __attribute__((aligned(8))) =
@@ -275,6 +275,6 @@ void bg_lig_map_index(u8 arg0, u8 *arg1, s8 *arg2) {
 }
 
 // bg_lig_const_one_b: returns a constant.
-int bg_lig_const_one_b(u8 index) {
+u8 bg_lig_const_one_b(u8 index) {
     return 1;
 }

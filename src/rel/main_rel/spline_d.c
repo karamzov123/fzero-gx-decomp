@@ -626,7 +626,7 @@ void fn_1_F8A18(void) {
     fn_1_F8A7C();
 }
 // Tests the spline flag selected by the low byte of the input.
-u32 fn_1_F8A38(u32 value) {
+int fn_1_F8A38(u8 value) {
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return PPC_RLWNM(lbl_1_bss_7F0C0.courses_in_shop, ((value & 0xff) + 1) & 0x1f, 31, 31);
 }
@@ -902,11 +902,7 @@ void fn_1_F946C(s16 arg0) {
     }
 }
 extern s32 fn_1_F9DC4(u8 index);
-#ifdef __MWERKS__
-extern s32 fn_1_F210C(s16 value);
-#else
 extern u32 fn_1_F210C(s32 value);
-#endif
 
 s32 fn_1_F965C(s16 arg0) {
     s32 ret = 0;
@@ -1281,7 +1277,7 @@ void fn_1_FA1D8(u32 arg0, u32 arg1, CourseRecords *table) {
     }
 }
 // Store the value when initialization permits the update.
-void fn_1_FA450(u8 value) {
+void fn_1_FA450(s32 value) {
     RaceState race;
 
     if (lbl_1_bss_960 == 2) {

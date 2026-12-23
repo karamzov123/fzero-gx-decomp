@@ -87,11 +87,7 @@ extern f32 AXARTNoise[];
 
 extern u32 rand(void);
 extern s32 fn_80063EF4(u8, u8, u8);
-#ifdef __MWERKS__
 extern s32 fn_8006496C(u8);
-#else
-extern s32 fn_8006496C(u32);
-#endif
 extern void AXARTInitSound(void *, void *, u32);
 extern f64 log10(f64);
 extern void AXSetVoiceAdpcmLoop(void *, u16 *);
@@ -134,11 +130,7 @@ extern u32 AXGetMode(void);
 extern void AXSetMode(u32);
 extern u32 MIXGetSoundMode(void);
 extern void MIXSetSoundMode(u32);
-#ifdef __MWERKS__
-extern void fn_800647B8(u32);
-#else
 extern void fn_800647B8(u16);
-#endif
 extern void fn_80069AE0(void);
 extern void fn_80064230(u16, u16);
 extern void fn_800641A8(u16);

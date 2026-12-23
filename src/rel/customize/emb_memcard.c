@@ -41,11 +41,7 @@ extern void fn_1_BC29C(MemcardWork *);
 extern void fn_1_BC310(MemcardWork *);
 extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
-#ifdef __MWERKS__
-extern u32 fn_3_1307C(void);
-#else
 extern u8 fn_3_1307C(void);
-#endif
 extern void GXSetTevColor(s32, GXColor);
 void emb_memcard_wait_ready(void);
 void emb_memcard_prepare_buffer(void);

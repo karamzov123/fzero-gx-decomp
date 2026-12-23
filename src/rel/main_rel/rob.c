@@ -114,11 +114,7 @@ extern void get_perspective(f32 *fovy, f32 *aspect, f32 *near, f32 *far);
 extern void fn_1_A8DD4(const char *format, ...);
 extern void fn_1_A8EB0(int, int);
 extern void fn_1_A8F40(u8 arg0);
-#ifdef __MWERKS__
-extern void camera_c_set_view(Vec3 *, Vec3 *, s32);
-#else
 extern void camera_c_set_view(Vec3 *, Vec3 *, s16);
-#endif
 extern void fn_80007AB4(GXColor color);
 extern void fn_80009CAC(void *, u32);
 extern long fn_80009FB4(void *);
@@ -173,7 +169,7 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2);
 void fn_1_835E0(void *car_context, void *initial_state, void *callback_context);
 void fn_1_8365C(s32 enabled);
 void fn_1_83694(u8 *car);
-u8 fn_1_84794(s32 index);
+u8 fn_1_84794(s16 index);
 s16 fn_1_847A8(s16 value, s16 divisor);
 void fn_1_854D4(void);
 void fn_1_85688(void);
@@ -280,7 +276,7 @@ s16 fn_1_8D7C8(void);
 void fn_1_8D894(Obj_1_bss_6D838_Target *car);
 void fn_1_8D988(void);
 void fn_1_8DAB4(void);
-u8 fn_1_8DB94(void);
+s32 fn_1_8DB94(void);
 void fn_1_8DBA4(u8 value);
 void fn_1_8DBB0(void);
 void SetAllCarLOD(void);
@@ -330,7 +326,7 @@ void fn_1_97288(Rob *rob);
 void fn_1_977BC(Rob *rob, Skeleton *skeleton);
 u8 fn_1_97F80(Rob *rob, const char *name);
 s16 fn_1_98104(Rob *rob);
-s32 fn_1_9818C(u32 arg0);
+s32 fn_1_9818C(s16 arg0);
 
 /* lbl_1_bss_6EAD0 (sound/stcoli object, rel/main_rel/stcoli.h layout) */
 #include "game/sound_streams.h"
@@ -4512,7 +4508,7 @@ s16 fn_1_98104(Rob *rob) {
 /* fzgx:end fn_1_98104 */
 
 /* fzgx:begin fn_1_9818C */
-s32 fn_1_9818C(u32 arg0) {
+s32 fn_1_9818C(s16 arg0) {
     s16 id = arg0;
 
     if (id != -1) {

@@ -537,11 +537,7 @@ typedef struct {
     u32 state;     /* 0x3C */
 } FaceObj;
 
-#ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
-#else
 extern u16 fn_1_584AC(void);
-#endif
 
 void fn_1_D2110(FaceObj *o) {
     FaceVec d = { 0.0f, 0.0f, 0.0f };
@@ -790,16 +786,8 @@ extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void fn_800737E4(f32 (*)[4], s32);
 extern void fn_8006F120(FaceVec_2 *, FaceVec_2 *);
 extern void fn_80074CF4(f32, f32, f32);
-#ifdef __MWERKS__
-extern void fn_80074300(u16, u32, u32, u32);
-#else
 extern void fn_80074300(u16, u16, u16, u16);
-#endif
-#ifdef __MWERKS__
-extern void fn_80074438(u16, s32, s32, s32);
-#else
 extern void fn_80074438(u16, u16, s32, u8);
-#endif
 extern void fn_800744F8(GXColor color, u32 z);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void fn_80007C2C(void);

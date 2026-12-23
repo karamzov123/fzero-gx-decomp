@@ -126,7 +126,7 @@ s32 fn_1_152970(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_au
 int fn_1_4C10(void); /* rel/main_rel/alloc.c */
 void mode_set_draw_flag(u32); /* rel/main_rel/mode.c */
 int fn_1_FD324(void *); /* rel/main_rel/bg_cas_c.c */
-int fn_1_FD844(void *, void *); /* rel/main_rel/bg_cas_c.c */
+u8 fn_1_FD844(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void * fn_1_7F254(void *, s16); /* rel/main_rel/car.c */
 void fn_1_FD27C(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FDC00(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
@@ -149,7 +149,7 @@ void fn_1_F7D6C(void); /* rel/main_rel/spline_d.c */
 void fn_1_F7E24(void); /* rel/main_rel/spline_d.c */
 void fn_1_F7D18(void); /* rel/main_rel/spline_d.c */
 void fn_1_F7DC0(void); /* rel/main_rel/spline_d.c */
-s32 fn_1_F8A38(u32); /* rel/main_rel/spline_d.c (defined returning u32) */
+int fn_1_F8A38(u8); /* rel/main_rel/spline_d.c (defined returning u32) */
 void fn_1_F8AD4(u32); /* rel/main_rel/spline_d.c */
 void fn_1_F8A58(u32); /* rel/main_rel/spline_d.c */
 void fn_1_F83F0(s16); /* rel/main_rel/spline_d.c */
@@ -158,7 +158,7 @@ void fn_1_F8C00(s32); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
 u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #else
-u16 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
+u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #endif
 void fn_1_FDFF4(void); /* rel/main_rel/bg_cas_c.c */
 void fn_1_FC4E0(void *, int); /* rel/main_rel/bg_cas_c.c */
@@ -197,7 +197,7 @@ int fn_1_B7EC4(int); /* rel/main_rel/memcard.c */
 int fn_1_B800C(s32); /* rel/main_rel/memcard.c */
 void fn_1_B80F0(s32); /* rel/main_rel/memcard.c */
 s32 fn_1_B7C6C(u32); /* rel/main_rel/memcard.c */
-s32 fn_1_B8338(s32); /* rel/main_rel/memcard.c */
+u8 fn_1_B8338(s32); /* rel/main_rel/memcard.c */
 void fn_1_B8E84(s32, u8 *, s32 *, s32 *); /* rel/main_rel/memcard.c */
 void fn_1_131084(void *, s32); /* rel/main_rel/custom_memcard.c */
 int fn_1_B7E98(int); /* rel/main_rel/memcard.c */

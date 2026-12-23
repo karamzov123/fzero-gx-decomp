@@ -149,11 +149,7 @@ extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void fn_1_A5AA0(const char *, void *);
 extern void rel_unlink_module(void *);
-#ifdef __MWERKS__
-extern s32 fn_1_A5DC4(void);
-#else
 extern s8 fn_1_A5DC4(void);
-#endif
 extern u8 fn_1_FA638(void);
 extern void fn_1_FA650(void);
 extern void fn_1_49514(GXColor value);
@@ -193,11 +189,7 @@ extern f32 fn_8006CD40(f32);
 extern void fn_8006CD50(void);
 extern void fn_80070704(s32);
 extern void GXInitTexObjData(GXTexObj *, void *);
-#ifdef __MWERKS__
-extern void GXSetTevColorS10(s32 id, GXColorS10 color);
-#else
 extern void GXSetTevColorS10(u32 id, GXColorS10 color);
-#endif
 extern void fn_800736C0(s32 index, GXColor color);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_8007264C(u32, s32, s32, s32, u8);

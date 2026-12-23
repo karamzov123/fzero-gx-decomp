@@ -42,16 +42,8 @@ extern void OSSetProgressiveMode(s32 mode);
 extern void GXCopyDisp(void* dest, u8 clear);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
-#ifdef __MWERKS__
-extern void fn_8007423C(u32 x, u32 y, u32 w, u32 h);
-#else
 extern void fn_8007423C(u16 x, u16 y, u16 w, u16 h);
-#endif
-#ifdef __MWERKS__
-extern void fn_800743C4(s32 w, u32 h);
-#else
 extern void fn_800743C4(u16 w, u16 h);
-#endif
 extern void pad_update_connections(void);
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_49514(GXColor value);
@@ -562,7 +554,7 @@ void fn_1_A67E8(void) {
     fn_1_A6870(&lbl_1_bss_6F5F0);
 }
 
-void fn_1_A6840(u32 value) {
+void fn_1_A6840(u8 value) {
     u32 *value_ptr;
 
     value_ptr = &lbl_1_bss_6F5F0;

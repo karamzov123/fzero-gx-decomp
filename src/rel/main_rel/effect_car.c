@@ -112,16 +112,8 @@ extern void fn_1_A2FC8(s32, f32);
 extern void fn_1_867CC(u32 index, Vec3 *out);
 extern u8 fn_1_86634(int index);
 extern s16 fn_1_59078(void *arg0);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16);
-#else
 extern void mathutil_mtxA_rotate_y(s32);
-#endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16);
-#else
 extern void mathutil_mtxA_rotate_x(s32);
-#endif
 extern void fn_8006E2B0(void *, void *);
 extern void fn_8006F1F0(void *arg0, void *arg1, void *arg2);
 extern u32 lbl_801A63C0;

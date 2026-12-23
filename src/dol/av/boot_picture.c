@@ -17,11 +17,7 @@ s32 fn_80005E0C(void);
 extern void fn_8006FD1C(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
-#ifdef __MWERKS__
-extern void GXInitTexObj(void *, void *, u16, u32, u32, u32, u32, u32);
-#else
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
-#endif
 extern void fn_800723F8(void);
 extern void GXSetTevColor(s32, GXColor);
 extern void GXSetFog(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);

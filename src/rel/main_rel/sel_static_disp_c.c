@@ -23,11 +23,7 @@ extern u32 lbl_1_bss_3C04;
 extern u16 lbl_1_bss_50EC[4];
 extern void fn_1_320A4(void);
 extern void fn_1_3F2A0(void);
-#ifdef __MWERKS__
 extern s32 fn_1_3F864(void);
-#else
-extern u8 fn_1_3F864(void);
-#endif
 extern void fn_1_3FF90(void);
 extern int fn_1_8623C(void);
 extern void sound_se_play_always(u32 arg0);

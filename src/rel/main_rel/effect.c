@@ -842,11 +842,7 @@ extern void fn_1_68B68(void *effect);
 extern void fn_1_69BBC(void *effect);
 extern void fn_1_69BCC(void *effect);
 extern s32 fn_1_6EC0(u8);
-#ifdef __MWERKS__
-extern u32 fn_1_707C(u32);
-#else
 extern s32 fn_1_707C(u8);
-#endif
 extern void *fn_1_86254(int);
 extern u32 fn_1_862A8(u32, struct Sig_fn_1_862A8_fn_1_862A8_Arg1 *);
 extern void fn_1_862D4(int, void *);
@@ -859,11 +855,7 @@ extern void fn_1_8658C(int, void *);
 extern s8 fn_1_86634(int);
 extern void fn_1_867CC(u32, Vec3 *);
 extern void *fn_1_868C0(s8);
-#ifdef __MWERKS__
-extern s32 fn_1_8C66C(s16 index);
-#else
 extern u32 fn_1_8C66C(u32 index);
-#endif
 extern void *fn_1_9CE1C(const char *, s32);
 extern void bg_draw_sprite(BgSprite *sprite);
 extern void ptclput_init(void);
@@ -881,19 +873,11 @@ extern void fn_8006F9A4(f32, Vec3 *, Vec3 *, void *);
 extern void fn_8006FA24(f32 arg0, void *arg1, void *arg2, void *arg3);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_80073A58(int, void *, s8);
-#ifdef __MWERKS__
-extern void fn_80073B50(u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-#else
 extern void fn_80073B50(s32, s32, s32, s32, s32, s32, s32, u8, u8, s32);
-#endif
 extern void fn_80074300(u16, u16, u16, u16);
 extern void fn_80074438(u16, u16, s32, u8);
 extern f32 lbl_8006D188(s32);
-#ifdef __MWERKS__
 extern void lbl_8006D1B8(s16,void *);
-#else
-extern void lbl_8006D1B8(s32,void *);
-#endif
 #ifdef __MWERKS__
 extern s16 lbl_8006D24C(f32, f32);
 #else
@@ -903,11 +887,7 @@ extern void lbl_8006D5A4(void *, void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
-#ifdef __MWERKS__
 extern void lbl_8006D8D8(s16);
-#else
-extern void lbl_8006D8D8(s32);
-#endif
 extern void lbl_8006D95C(s32);
 extern void lbl_8006DA50(void);
 extern void lbl_8006DF44(void);
@@ -917,21 +897,13 @@ extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16 value);
-#else
 extern void mathutil_mtxA_rotate_x(s32 value);
-#endif
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16 value);
 #else
 extern void mathutil_mtxA_rotate_y(s32 value);
 #endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16 value);
-#else
 extern void mathutil_mtxA_rotate_z(s32 value);
-#endif
 extern void u_gxutil_upload_some_mtx(void *matrix, s32 id);
 
 void fn_1_584D4(void);

@@ -123,11 +123,7 @@ typedef struct {
 typedef struct { u8 pad[0x390]; u32 flags390; } Racer;
 
 extern int fn_1_4CAC(void);
-#ifdef __MWERKS__
 extern int fn_1_40F44(void);
-#else
-extern u8 fn_1_40F44(void);
-#endif
 extern void fn_1_3ED8C(void *setup, u8 unk_4, u8 unk_1404, u8 course, u8 unk_7, u8 racers, u32 flags);
 extern void fn_1_3F4B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5);
 extern void fn_1_3EB78(u8 count, u8 *names, u8 *codes, u32 *values);

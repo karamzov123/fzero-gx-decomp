@@ -711,11 +711,7 @@ extern void fn_1_4CDE4(f32 *x, f32 *y);
 extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern void fn_10_FBEC(RaceSelect *slots, f32 x, f32 y, f32 sx, f32 sy);
 extern void fn_1_133968(void);
-#ifdef __MWERKS__
-extern s16 fn_10_0(s16 *col, s16 *row, int id, int mode);
-#else
 extern s16 fn_10_0(s16 *col, s16 *row, s16 id, int mode);
-#endif
 extern void fn_10_10E34(void);
 extern s8 fn_1_A5DC4(void);
 extern void fn_1_13A848(s16 x, s16 y, s32 arg2, s16 arg3, s32 arg4, f32 arg5, f32 arg6);
@@ -763,7 +759,7 @@ extern s32 vsprintf(void *arg0, const void *arg1, void *arg2);
 extern int vsprintf(char *buf, const char *format, va_list args);
 #endif
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
-extern int bg_lig_const_zero_f(void);
+extern u8 bg_lig_const_zero_f(void);
 extern u8 fn_1_128DD8(u8 value);
 extern char *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
 extern void fn_1_53FE4(void *arg, u8 idx);
@@ -800,11 +796,7 @@ extern void fn_10_10D2C(void);
 extern void fn_10_1615C(RaceSelect *arg0,s32 arg1);
 extern void fn_10_14FDC(RaceSelect *state);
 extern void fn_10_15B20(RaceSelect *input, u32 arg1);
-#ifdef __MWERKS__
-extern u32 fn_1_F8CF0(u32);
-#else
 extern u8 fn_1_F8CF0(u32);
-#endif
 extern s32 fn_1_EC900(void);
 extern s32 fn_1_EB85C(void);
 extern void fn_1_EB8F4(void);
@@ -817,22 +809,10 @@ extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void fn_800738E0(s32, s32, s32);
-#ifdef __MWERKS__
-extern void fn_80073D60(s32, s32, s32, s32, s32);
-#else
 extern void fn_80073D60(s32, s32, u8, u8, s32);
-#endif
-#ifdef __MWERKS__
-extern void fn_80073A58(s32, void *, s32);
-#else
 extern void fn_80073A58(s32, void *, s8);
-#endif
 extern void fn_800739E0(s32, s32, s32);
-#ifdef __MWERKS__
-extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
-#else
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s16, u8, f32);
-#endif
 extern s16 lbl_10_data_458;
 extern MachineParts lbl_10_bss_4EEC0[4];
 extern void mathutil_mtxA_rotate_x(s32);
@@ -855,7 +835,7 @@ extern void fn_1_141754(s32, s32);
 extern void fn_1_1418EC(s32, s32);
 extern s32 fn_1_4E724(FontDrawPacket *arg);
 extern s32 fn_1_156218(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
-extern void fn_1_128E8C(u32, fn_10_17E44_Sig_fn_1_128E8C_FnData *);
+extern void fn_1_128E8C(u8, fn_10_17E44_Sig_fn_1_128E8C_FnData *);
 extern void fn_10_1772C(void);
 extern void fn_10_17814(s32 arg0);
 extern void fn_10_17E44(const RaceSelect *arg0, s32 arg1, s32 arg2);
@@ -885,11 +865,7 @@ extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 extern s32 CARDProbeEx(s32, s32 *, s32 *);
 extern int fn_1_B7EC4(int);
 extern s32 fn_10_C684(void);
-#ifdef __MWERKS__
-extern s32 fn_10_C694;
-#else
 extern u8 fn_10_C694(void);
-#endif
 extern u8 lbl_1_bss_8E52C;
 extern u32 lbl_1_bss_8E55C;
 extern u32 lbl_1_bss_8E560;

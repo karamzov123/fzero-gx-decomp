@@ -94,11 +94,7 @@ extern void fn_1_49514(GXColor value);
 extern s16 fn_1_12C930(s16);
 extern void fn_1_13A9B8(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void fn_1_4CF3C(f32, const char *, ...);
-#ifdef __MWERKS__
-extern void fn_1_14E9E4(int arg0, void *arg1);
-#else
 extern void fn_1_14E9E4(s16 arg0, void *arg1);
-#endif
 extern const f32 lbl_1_rodata_8A30;
 
 extern void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector);
@@ -119,16 +115,12 @@ extern void fn_1_229EC(MachineParameterRecord *, f32 *, f32 *);
 extern void debug_draw_begin(void);
 extern void debug_draw_points(s16 *x, s16 *y, GXColor *color, u32 n);
 extern void debug_draw_end(void);
-#ifdef __MWERKS__
 extern u8 bg_lig_const_one_b(u8);
-#else
-extern int bg_lig_const_one_b(u8);
-#endif
 extern int bg_lig_const_zero_c(void);
 extern void bg_lig_map_index(u8 arg0, u8 *arg1, s8 *arg2);
 extern void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index);
 extern s32 lbl_1_bss_8E3D0[];
-extern int bg_lig_const_zero_f(void);
+extern u8 bg_lig_const_zero_f(void);
 #if VERSION == VERSION_PAL
 #endif
 #if VERSION == VERSION_PAL
@@ -1337,11 +1329,7 @@ typedef struct fn_1_568F8_Data {
     s16 light_param;             // 0x3b8
 } fn_1_568F8_Data;
 
-#ifdef __MWERKS__
-extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
-#else
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s16, u8, f32);
-#endif
 
 
 struct fn_1_131C08_Arg0 {
@@ -5391,11 +5379,7 @@ typedef struct {
 } RecordTime;
 
 
-#ifdef __MWERKS__
 extern void fn_1_128E8C(u8, RecordTime *);
-#else
-extern void fn_1_128E8C(u32, RecordTime *);
-#endif
 extern void fn_1_52250(const FontDrawPacket *, FontVertex *);
 /* retail evaluates the scales before the language argument, so they precede it (same registers);
  * sel_static_disp.c's definitions list them later. Both callees still match with this order. */
@@ -5871,7 +5855,7 @@ void fn_1_13F81C(void) {
 }
 
 // Load the selected display resource, store its handle, and activate it.
-void fn_1_13F848(u32 arg0) {
+void fn_1_13F848(u8 arg0) {
     u32 selected_slot = arg0 & 0xFF;
 
     lbl_1_bss_8E3E4[selected_slot] =
@@ -5914,7 +5898,7 @@ void fn_1_13F948(void) {
 }
 
 // Allocate and initialize the static-display resource for a byte-sized slot.
-void fn_1_13F974(u32 slot_arg) {
+void fn_1_13F974(u8 slot_arg) {
     u32 slot = slot_arg & 0xFF;
     void **resource_slots = lbl_1_bss_8E404;
 
@@ -5924,7 +5908,7 @@ void fn_1_13F974(u32 slot_arg) {
 }
 
 // Look up the static-display object stored in the caller-selected byte slot.
-void *fn_1_13F9DC(u32 slot) {
+void *fn_1_13F9DC(u8 slot) {
     return lbl_1_bss_8E404[slot & 0xFF];
 }
 

@@ -78,11 +78,7 @@ typedef struct ColchgScene {
 extern ColorEntry *lbl_1_data_1FB6C[];
 
 
-#ifdef __MWERKS__
-extern u32 light_calc_buf_size(u16, u32, u32);
-#else
 extern u32 light_calc_buf_size(u16, u16, u16);
-#endif
 extern void light_init_buf(void *);
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_407C(void);

@@ -49,7 +49,7 @@ void cmd_code_init(void *value) {
     lbl_1_bss_8FD66 = unk_486;
 }
 
-u16 cmd_code_update(void) {
+u32 cmd_code_update(void) {
     s32 i;
     u16 pos;
     u16 *row;

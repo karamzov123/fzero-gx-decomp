@@ -245,11 +245,7 @@ extern void game_b_load_extra_by_index(u32);
 extern void game_b_free_extra(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_479F0(s16 index);
-#ifdef __MWERKS__
-extern void fn_1_47A60(u32);
-#else
 extern void fn_1_47A60(s16);
-#endif
 extern void fn_1_48418(int);
 extern void fn_1_484CC(u32);
 extern void fn_1_49514(GXColor);
@@ -275,12 +271,8 @@ extern void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, 
 #endif
 void sound_bgm_play_new(void *h, s32 track);
 extern s8 fn_1_A5DC4(void);
-extern void fn_1_A6840(u32);
-#ifdef __MWERKS__
-extern void fn_1_AA6D8(u8, u32, MemcardRequest *);
-#else
+extern void fn_1_A6840(u8);
 extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
-#endif
 extern u8 fn_1_B7C00(void);
 extern s32 fn_1_B7C5C(void);
 extern int fn_1_B7CD4(void);
@@ -291,11 +283,7 @@ extern int fn_1_B7F58(Sig_fn_1_B7F58_Result *);
 extern s32 fn_1_B800C(u32);
 extern void fn_1_B80F0(s32 index);
 extern u32 fn_1_B8170(u32);
-#ifdef __MWERKS__
-extern void fn_1_B9904(u32, u32, u32, u32);
-#else
 extern void fn_1_B9904(s32, u8, u32, u32);
-#endif
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
 extern void RumbleInit(void);

@@ -60,11 +60,7 @@ extern fn_1_6BC0_2_CameraObject *fn_1_86254(s32 index);
 #include "game/scene_work.h"
 extern u8 lbl_1_bss_6EAC6;
 extern u8 lbl_1_bss_6F244;
-#ifdef __MWERKS__
 extern s32 fn_1_3F864(void);
-#else
-extern u8 fn_1_3F864(void);
-#endif
 extern s16 fn_1_3F0C8(void);
 extern void fn_1_739C(Vec *pos, u8 count, u8 max);
 extern void fn_1_862D4(s32, Vec *);
@@ -1193,7 +1189,7 @@ void fn_1_6990(u8 index, u32 *output) {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-void fn_1_6A0C(u32 value, void *output) {
+void fn_1_6A0C(u8 value, void *output) {
     
     u8 *ptr;
 

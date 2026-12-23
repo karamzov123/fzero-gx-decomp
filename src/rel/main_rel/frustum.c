@@ -38,11 +38,7 @@ extern s16 lbl_8006D2AC(f32 x);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
-#ifdef __MWERKS__
 extern void lbl_8006D1B8(s16 angle, f32 *sincos);
-#else
-extern void lbl_8006D1B8(s32 angle, f32 *sincos);
-#endif
 extern void fn_800794F0(void *dst, void *src, u32 size);
 
 /* The frustum saved by frustum_save. */

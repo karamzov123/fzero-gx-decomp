@@ -55,18 +55,10 @@ extern void lbl_8006D1BC(s32, f32 *, f32 *);
 extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006D7B0(void);
 extern void lbl_8006D848(f32);
-#ifdef __MWERKS__
 extern void lbl_8006D8D8(s16 angle);
-#else
-extern void lbl_8006D8D8(s32 angle);
-#endif
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 extern void fn_1_FEC7C(void *);
 extern void fn_1_FED34(void *);

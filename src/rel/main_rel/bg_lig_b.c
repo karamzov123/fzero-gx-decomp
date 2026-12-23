@@ -18,11 +18,7 @@
 extern u32 lbl_801A63C0;
 
 extern s32 fn_1_66B8(void *arg0, f32 arg1);
-#ifdef __MWERKS__
-extern u32 fn_1_584AC(void);
-#else
 extern u16 fn_1_584AC(void);
-#endif
 /* one step of the executable's random generator, lbl_801A63C0 */
 /* a random number in 0..1 */
 #define RAND() ((u16)fn_1_584AC() / 32767.0f)

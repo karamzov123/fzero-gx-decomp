@@ -11,11 +11,7 @@ extern int fn_1_866B4(s8);
 #else
 extern int fn_1_866B4(u32);
 #endif
-#ifdef __MWERKS__
-extern int fn_1_864FC(s8);
-#else
 extern u32 fn_1_864FC(u32);
-#endif
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 void RumbleStopAll(void);

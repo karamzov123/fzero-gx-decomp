@@ -20,11 +20,7 @@ extern void OSResetSystem(int reset, u32 reset_code, int force);
 extern u8 lbl_801A66B0[4];
 extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);
-#ifdef __MWERKS__
 extern int fn_80006AF4(void);
-#else
-extern u8 fn_80006AF4(void);
-#endif
 extern int fn_1_A6F6C(void);
 extern void fn_1_A6FA0(void);
 
@@ -162,7 +158,7 @@ void reset_force(void) {
 /* fzgx:end reset_force */
 
 /* fzgx:begin reset_is_requested */
-u8 reset_is_requested(void) {
+s32 reset_is_requested(void) {
     return lbl_1_bss_7AD48.unk_0;
 }
 /* fzgx:end reset_is_requested */

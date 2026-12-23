@@ -42,11 +42,7 @@ extern MachineRecord *fn_1_36AD0(void);
 extern void fn_1_F47A0(u32);
 extern void fn_1_F4794(u16 count);
 extern void fn_1_12F10C(MachineRecord *);
-#ifdef __MWERKS__
-extern void fn_1_3EF8C(int);
-#else
 extern void fn_1_3EF8C(u8);
-#endif
 extern void fn_1_3ED8C(RaceState *setup, u8 unk_4, u8 unk_1404, u8 course, u8 unk_7, u8 racers, u32 flags);
 #ifdef __MWERKS__
 extern void fn_1_3EB78(int, u8 *, u8 *, u32 *);

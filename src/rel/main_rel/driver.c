@@ -85,7 +85,7 @@ extern void fn_1_12A2B8(u32 value);
 extern void fn_1_12A2D0(intptr_t value);
 extern void fn_1_12A2C4(u32 value);
 extern void fn_1_A7B5C(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat);
-extern void lbl_8006D91C(s32 angle);
+extern void lbl_8006D91C(s16 angle);
 extern void lbl_8006D998(s32 angle);
 extern void **fn_80077A18(void);
 extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);

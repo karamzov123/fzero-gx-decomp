@@ -677,11 +677,7 @@ extern void fn_1_3ED8C(void *, u8, u8, u8, u8, u8, u32);
 extern void fn_1_52E0(u8);
 extern void fn_1_5328(u8);
 extern MachineRecord *fn_1_36AD0(void);
-#ifdef __MWERKS__
-extern void fn_1_3EC88(u32, TitleSlotInfo *);
-#else
 extern void fn_1_3EC88(u8, TitleSlotInfo *);
-#endif
 extern void fn_1_3F4B8(s32, s32, s32, s32, s32, u8);
 extern void fn_1_3F800(u32);
 extern void fn_1_3F810(u8, u32);
@@ -714,11 +710,7 @@ extern int bg_lig_const_zero_c(void);
 extern s32 fn_1_12F228(void);
 extern u32 fn_1_EB4BC(void);
 extern u8 fn_1_B7C00(void);
-#ifdef __MWERKS__
-extern void fn_1_12EF80(u32, void *, void *);
-#else
 extern void fn_1_12EF80(s16, void *, void *);
-#endif
 extern void fn_1_7B218(s32);
 extern void fn_1_7B2E8(u32);
 extern void fn_1_A51C8(s16);
@@ -744,24 +736,15 @@ extern void fn_1_FE004(void);
 extern void fn_10_2324C(void);
 extern s32 lbl_1_bss_7180C;
 extern int fn_1_B7E98(int);
-#ifdef __MWERKS__
 extern void fn_1_13F848(u8);
 extern void fn_1_13F974(u8);
-#else
-extern void fn_1_13F848(u32);
-extern void fn_1_13F974(u32);
-#endif
 extern SelResult *fn_1_13F8B0(u8);
-#ifdef __MWERKS__
 extern fn_10_3DE0_SelObject *fn_1_13F9DC(u8);
-#else
-extern fn_10_3DE0_SelObject *fn_1_13F9DC(u32);
-#endif
 extern void *fn_1_7F254(MachineRecord *, s16);
 extern int fn_1_FD324(void *);
 extern void fn_1_FDC00(void *, void *, f32);
 extern void fn_1_FD27C(void *, void *);
-extern u32 fn_1_FD844(MachineRecord *, void *);
+extern u8 fn_1_FD844(MachineRecord *, void *);
 extern void fn_10_2323C(void);
 extern void mode_set_draw_flag(u32);
 extern void fn_1_FDFF4(void);
@@ -777,11 +760,7 @@ extern void SelRecordDisp(void);
 extern void record_init(void);
 extern void cmd_code_init(void *value);
 extern u8 lbl_10_bss_55CE0;
-#ifdef __MWERKS__
 extern u32 cmd_code_update(void);
-#else
-extern u16 cmd_code_update(void);
-#endif
 extern u8 record_update(void);
 extern void fn_1_14BD44(u8 *sel, s16 port);
 extern void record_cleanup(void);
@@ -805,16 +784,8 @@ extern int fn_1_13FB24(u32);
 extern u32 fn_1_F9FEC(void);
 extern void fn_1_12F128(s16);
 extern u32 fn_1_13FA88(s16);
-#ifdef __MWERKS__
 extern u8 bg_lig_const_one_b(u8);
-#else
-extern int bg_lig_const_one_b(u8);
-#endif
-#ifdef __MWERKS__
 extern u8 bg_lig_const_zero_f(void);
-#else
-extern int bg_lig_const_zero_f(void);
-#endif
 extern void bg_lig_map_index(u8, s8 *, s8 *);
 extern u8 bg_lig_noop_a(u8);
 extern void fn_1_12B5B4(s16, s16);
@@ -832,11 +803,7 @@ extern void fn_1_12AB38(void *);
 extern void *fn_1_D3884(void *);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12CCB0(s16, s16);
-#ifdef __MWERKS__
-extern s32 fn_1_12CB04(s16);
-#else
 extern s16 fn_1_12CB04(s16);
-#endif
 extern void SelMagCardDataDisp(void);
 Rob lbl_10_bss_51B7C[4];    /* the character of each player */
 extern u32 fn_1_12F258(void);
@@ -848,11 +815,7 @@ extern void name_entry_confirm_default(void);
 extern s32 name_entry_update(void);
 extern void name_entry_finish(void);
 extern void SelChallengerStandbyDisp(void);
-#ifdef __MWERKS__
 extern u8 bg_lig_const_one_a(void);
-#else
-extern int bg_lig_const_one_a(void);
-#endif
 Rob lbl_10_bss_52EFC[4][2]; /* and the ones that come with it */
 s32 lbl_10_bss_555FC;
 #ifdef __MWERKS__
@@ -890,27 +853,15 @@ extern const char *lbl_1_data_407BC[];
 extern s16 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 extern s16 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 #else
-#ifdef __MWERKS__
-extern s32 fn_1_152FAC(s16, s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
-#else
 extern s32 fn_1_152FAC(s16, s32, s16, s16, fn_10_B2C8_Cell *, s16, s16);
-#endif
 extern s32 fn_1_152A28(s16, s16, s16, fn_10_B2C8_Cell *, s16, s16);
 #endif
 extern void fn_1_12ECA8(s16, s16, void *, void *, void *);
 extern void fn_1_A50C8(s32);
-#ifdef __MWERKS__
-extern void * fn_1_12D254(s16, u32);
-#else
 extern void * fn_1_12D254(s32, u32);
-#endif
 extern void fn_80006E10(const char *);
 extern char *fn_1_7F58C(s16 car_type, char *name, u8 suffix, s32 initialize);
-#ifdef __MWERKS__
 extern void fn_1_36A94(u8, MachineRecord *);
-#else
-extern void fn_1_36A94(u32, MachineRecord *);
-#endif
 u32 lbl_10_bss_55604;
 s16 lbl_10_bss_55608;
 extern void fn_1_130EE8(void *, void *);
@@ -930,11 +881,7 @@ void *lbl_10_bss_5565C;
 s32 lbl_10_bss_55660;
 extern s32 fn_1_B7C6C(u32);
 extern u32 fn_1_B7CD4(void);
-#ifdef __MWERKS__
-extern void fn_1_AA6D8(u8, int, MemcardRequest *);
-#else
 extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
-#endif
 extern void load_game_progress_from_save(void);
 u32 lbl_10_bss_55668;
 extern void fn_10_1B660(void);

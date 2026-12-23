@@ -365,7 +365,7 @@ void fn_1_1317C4(void) {
     custom_memcard_set_loaded(1);
 }
 
-u8 fn_1_1318B8(void) {
+s32 fn_1_1318B8(void) {
     return lbl_1_bss_8E380 != 0;
 }
 

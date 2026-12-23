@@ -1035,7 +1035,7 @@ s32 fn_80067898(u32 value) {
     return result;
 }
 
-s32 fn_800674FC(u32 id, s32 command, s16 value) {
+s32 fn_800674FC(u16 id, s32 command, s16 value) {
     s32 result;
     u32 message;
     s32 i;

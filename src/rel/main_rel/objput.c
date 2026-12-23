@@ -617,11 +617,11 @@ void fn_1_5631C(GXColor *color) {
     fn_80074C74(color);
 }
 
-void fn_1_5634C(u8 enable) {
+void fn_1_5634C(u32 enable) {
     lbl_1_bss_6C7A4.fogEnable = enable;
 }
 
-void fn_1_5635C(u8 type, f32 start, f32 end) {
+void fn_1_5635C(s32 type, f32 start, f32 end) {
     lbl_1_bss_6C7A4.fogType = type;
     lbl_1_bss_6C7A4.fogStart = start;
     lbl_1_bss_6C7A4.fogEnd = end;

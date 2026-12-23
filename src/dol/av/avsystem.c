@@ -61,16 +61,8 @@ extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void GXSetDstAlpha(u8 enable, u8 alpha);
 extern void fn_80071D30(void);
-#ifdef __MWERKS__
-extern void fn_8007423C(u16, u32, u32, u32);
-#else
 extern void fn_8007423C(u16, u16, u16, u16);
-#endif
-#ifdef __MWERKS__
-extern void fn_800743C4(u16, u32);
-#else
 extern void fn_800743C4(u16, u16);
-#endif
 
 extern void fn_800744F8(GXColor color, u32 z);
 extern void GXSetPixelFmt(u32 pix_fmt, u32 z_fmt);

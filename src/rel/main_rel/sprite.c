@@ -183,11 +183,7 @@ extern void lbl_8006DD7C(void);
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 extern void mathutil_mtxA_rotate_y(s32 angle);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
 #include "msl/stdlib.h"
 
 void fn_1_48D80(FontDrawPacket *packet);

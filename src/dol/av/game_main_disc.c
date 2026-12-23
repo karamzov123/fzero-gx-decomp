@@ -1013,7 +1013,7 @@ void fn_80006AEC(s32 (*arg0)(void)) {
 }
 
 #if VERSION != VERSION_JPN
-u8 fn_80006AF4(void) {
+int fn_80006AF4(void) {
     return lbl_801A66D8;
 }
 #endif

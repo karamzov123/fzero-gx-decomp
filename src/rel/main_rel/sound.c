@@ -188,18 +188,10 @@ extern void ARQInit(void);
 extern void fn_1_A2DF4(s32, u32, s32);
 extern void sound_scene_begin(void);
 extern s32 fn_80067898(u32 value);
-#ifdef __MWERKS__
 extern s32 fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
-#else
-extern s32 fn_800674FC(u32 arg0, u32 arg1, s16 arg2);
-#endif
 extern s32 fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void fn_1_A5470(s32 value);
-#ifdef __MWERKS__
 extern u32 fn_1_3F13C(void);
-#else
-extern u8 fn_1_3F13C(void);
-#endif
 extern u32 fn_1_EB0B0(void);
 extern s32 fn_1_F1B94(void);
 extern s8 fn_1_86690(s8 index);
@@ -230,11 +222,7 @@ extern s32 lbl_1_data_34628[16];
 extern u32 ARFree(u32 *arg0);
 extern void ADXT_SetOutVol(ADXTHandle *arg0, s32 arg1);
 extern void ADXT_Stop(ADXTHandle *handle);
-#ifdef __MWERKS__
 extern s32 reset_is_requested(void);
-#else
-extern u8 reset_is_requested(void);
-#endif
 extern void ADXT_Destroy(ADXTHandle *arg0);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
@@ -244,11 +232,7 @@ extern void AXQuit(void);
 extern void sound_load_mode_bank(void);
 extern u32 lbl_1_bss_6F5C0;
 extern void *lbl_1_bss_6F5C4[11];
-#ifdef __MWERKS__
 extern s32 fn_1_3F864();
-#else
-extern u8 fn_1_3F864();
-#endif
 extern void fn_1_A3A1C(void);
 extern void fn_1_A31E4(void);
 extern u32 fn_1_864E8(s32 arg0);
@@ -273,11 +257,7 @@ extern void fn_1_3EF14(RaceState *);
 extern u32 fn_1_3F854(void);
 extern u32 fn_1_86514(int index);
 extern f32 fn_1_8652C(s32 index);
-#ifdef __MWERKS__
-extern void fn_1_14E9E4(int arg0, void *arg1);
-#else
 extern void fn_1_14E9E4(s16 arg0, void *arg1);
-#endif
 extern void *fn_1_86254(s32 index);
 extern void fn_1_A4DF4(void);
 extern s32 fn_800672E4(u32 arg0, s32 arg1);

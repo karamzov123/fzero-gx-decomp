@@ -341,7 +341,7 @@ int fn_80050F90(AhxDecoder *obj, char *left, char *right, int count) {
     return 0x60;
 }
 
-u32 fn_800510C4(AhxDecoder *decoder) {
+s32 fn_800510C4(AhxDecoder *decoder) {
     return (u32)PPC_CNTLZW(12 - decoder->unk_348) >> 5;
 }
 

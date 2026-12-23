@@ -98,11 +98,7 @@ extern f32 lbl_8006D188(s32);
 extern u32 lbl_801A63C0;
 #include "game/game_main.h"
 extern void mathutil_mtxA_from_quat(void *);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16);
-#else
 extern void mathutil_mtxA_rotate_x(s32);
-#endif
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
 #else
@@ -201,7 +197,7 @@ f32 fn_1_128AAC(s32 exponent, f32 value);
 void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7, u8 *a8, u8 *a9);
 u8 fn_1_128DD8(u8 value);
 u8 fn_1_128E10(u8 value);
-void fn_1_128E8C(u32 unused, FnData *data);
+void fn_1_128E8C(u8 unused, FnData *data);
 void accessory_b_reset(void);
 void Check(void);
 void CheckDisp(void);
@@ -8984,7 +8980,7 @@ u8 fn_1_128E10(u8 value) {
     return i;
 }
 
-void fn_1_128E8C(u32 unused, FnData *data) {
+void fn_1_128E8C(u8 unused, FnData *data) {
     data->field_0 = 1;
     data->field_1 = 2;
     data->field_2 = 3;

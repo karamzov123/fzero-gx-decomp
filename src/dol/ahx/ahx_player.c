@@ -32,11 +32,7 @@ extern u32 lbl_801873DC[4];
 extern AhxPlayer *lbl_801873EC[16];
 
 extern s32 fn_80050180(void *bits);
-#ifdef __MWERKS__
 extern s32 fn_800501EC(void *bits);
-#else
-extern s32 fn_800501EC(void *bits);
-#endif
 extern void fn_800504BC(void *bits);
 extern void *fn_800504EC(SJ *);
 #ifdef __MWERKS__
@@ -50,11 +46,7 @@ extern int fn_80050F6C(void);
 #endif
 extern s32 fn_80050F74(void *decoder);
 extern s32 fn_80050F90(uintptr_t, uintptr_t, uintptr_t, s32);
-#ifdef __MWERKS__
 extern s32 fn_800510C4(uintptr_t);
-#else
-extern u32 fn_800510C4(uintptr_t);
-#endif
 extern s32 fn_800510D8(void *obj);
 extern void fn_80051448(void *dec);
 extern void fn_80051594(void *decoder, void *bits);

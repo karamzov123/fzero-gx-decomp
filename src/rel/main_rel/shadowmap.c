@@ -67,11 +67,7 @@ typedef struct ShadowQuad {
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 
-#ifdef __MWERKS__
-extern u32 GXGetTexBufferSize(u16, int, int, int, int);
-#else
 extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
-#endif
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
@@ -90,16 +86,8 @@ extern void fn_80072270(void *);
 extern void fn_800725DC(GXColor color);
 extern void fn_80072614(GXColor color);
 extern void fn_800737E4(void *, s32);
-#ifdef __MWERKS__
-extern void fn_80074300(u32, u32, u32, u32);
-#else
 extern void fn_80074300(u16, u16, u16, u16);
-#endif
-#ifdef __MWERKS__
-extern void fn_80074438(u32, u32, u32, u32);
-#else
 extern void fn_80074438(u16, u16, u32, u32);
-#endif
 extern void fn_800744F8(GXColor color, u32 z);
 extern void fn_80077BAC(void *);
 extern void ord_tbl_insert_node(void *, void *);
@@ -107,11 +95,7 @@ extern void *ord_tbl_alloc_node(u32 size);
 extern void *ord_tbl_get_entry_for_z(f32);
 extern int fn_1_56724(void);
 extern s32 fn_1_66B8(void *arg0, f32 arg1);
-#ifdef __MWERKS__
-extern void fn_1_870BC(void *, s8, void *, s32, s32, f32);
-#else
 extern void fn_1_870BC(void *, s8, void *, s16, u8, f32);
-#endif
 void shadowmap_draw_quad(ShadowQuad *quad);
 
 static const GXColor lbl_1_rodata_28B0 = {0, 0, 0, 0};

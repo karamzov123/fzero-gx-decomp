@@ -52,21 +52,9 @@ extern u32 lbl_801A63C0;
 #include "mathutil_data.h"
 extern void lbl_8006DD7C(void);
 extern void fn_8006F1F0(BgTowVec *a, BgTowVec *b, BgTowVec *out);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16 angle);
-#else
 extern void mathutil_mtxA_rotate_z(s32 angle);
-#endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16 angle);
-#else
 extern void mathutil_mtxA_rotate_y(s32 angle);
-#endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16 angle);
-#else
 extern void mathutil_mtxA_rotate_x(s32 angle);
-#endif
 extern void fn_1_627C(int index);
 extern void fn_1_55210(void *model);
 extern void fn_1_560F0(s32 index, void *mtx);

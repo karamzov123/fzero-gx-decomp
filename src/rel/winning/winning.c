@@ -159,11 +159,7 @@ extern u8 lbl_1_bss_25E98;
 extern void fn_1_407C(void);
 extern void timer_set_flag_da6(void);
 extern void fn_1_41A8(void);
-#ifdef __MWERKS__
-extern s8 fn_1_5370(s32, s32);
-#else
 extern s8 fn_1_5370(s8, s32);
-#endif
 extern void fn_1_627C(s32);
 extern void fn_1_6400(void);
 extern void fn_1_3FDA8(TaskManager *, TaskManager *);
@@ -174,11 +170,7 @@ extern void fn_1_469BC(void);
 extern s32 fn_1_467F4(void);
 extern void fn_1_4706C(void);
 extern void fn_1_479F0(s16);
-#ifdef __MWERKS__
-extern void fn_1_47A60(u32);
-#else
 extern void fn_1_47A60(s16);
-#endif
 extern void fn_1_49514(GXColor value);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_52070(u32);
@@ -188,11 +180,7 @@ extern char *fn_1_5415C(s32, s32);
 extern void fn_1_584D4(void);
 extern void fn_1_58854(void);
 extern void light_init_buf(void *);
-#ifdef __MWERKS__
-extern u32 light_calc_buf_size(u32, u32, u32);
-#else
 extern u32 light_calc_buf_size(u16, u16, u16);
-#endif
 extern void LightMain(u8 *buf);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
@@ -214,11 +202,7 @@ extern void fn_1_86194(f32);
 extern void fn_1_861B4(void);
 extern void *fn_1_86254(u32);
 extern RaceCar *fn_1_868C0(s8);
-#ifdef __MWERKS__
 extern s32 fn_1_8DB94(void);
-#else
-extern u8 fn_1_8DB94(void);
-#endif
 extern void fn_1_981C4(void);
 extern void fn_1_982C4(void);
 extern void fn_1_98230(void);
@@ -229,11 +213,7 @@ extern void fn_1_9A770(void);
 extern void BackGroundDisp(void);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
-#ifdef __MWERKS__
-extern void sound_bgm_play(void *, u32);
-#else
 extern void sound_bgm_play(void *, u8);
-#endif
 #ifdef __MWERKS__
 extern void sound_stream_fade(s32, s16);
 #else
@@ -279,7 +259,7 @@ extern void fn_80007AB4(GXColor color);
 extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void fn_80051E64(void *, void *, u32);
-extern void fn_800674FC(u32, u32, s16);
+extern void fn_800674FC(u16, u32, s16);
 extern void fn_80067898(u32);
 extern void fn_8006CE1C(f32);
 extern void fn_80074CF4(f32, f32, f32);

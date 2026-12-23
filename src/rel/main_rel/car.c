@@ -467,20 +467,12 @@ extern void fn_1_250F8(CarBody *);
 extern void fn_1_266A8(CarBody *);
 extern MachineRecord *fn_1_36AD0(void);
 extern void timer_slot_start(s32);
-#ifdef __MWERKS__
-extern s16 timer_slot_elapsed_us(s32);
-#else
 extern u32 timer_slot_elapsed_us(s32);
-#endif
 extern void fn_1_3EF14(RaceState *);
 extern s32 fn_1_3EFA8(void);
 extern s16 fn_1_3F0C8(void);
 extern u32 fn_1_3F854(void);
-#ifdef __MWERKS__
 extern s32 fn_1_3FC18(void);
-#else
-extern u16 fn_1_3FC18(void);
-#endif
 extern void motasglist_for_each_type(void *, s32, void (*arg2)(void), void *arg3);
 extern s32 fn_1_46C70();
 extern s32 fn_1_4FC50(const FontDrawPacket *, u32, u16, u16, void *);
@@ -538,11 +530,7 @@ extern int fn_1_F7BE4(s16 arg0);
 extern void fn_1_FC414(void *, u32);
 extern void fn_1_FCF74(void);
 extern void fn_1_FCFA4(void *);
-#ifdef __MWERKS__
 extern u8 fn_1_FD844(MachineRecord *record, Fn1_82C70_Work *work);
-#else
-extern int fn_1_FD844(MachineRecord *record, Fn1_82C70_Work *work);
-#endif
 extern s32 fn_1_FDB40(void **);
 extern void fn_1_FDC00(void *, void *, f32);
 extern void fn_1_FDD7C(void *, void *);
@@ -566,11 +554,7 @@ extern void fn_80071718(void *);
 extern void fn_80072270(void *);
 extern void fn_800737E4(void *, s32);
 extern void fn_80074300();
-#ifdef __MWERKS__
 extern void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap);
-#else
-extern void fn_80074438(u16 width, u16 height, s32 format, u8 mipmap);
-#endif
 extern void (*fn_80074A7C(void (*)(void)))(void);
 extern u32 fn_80077BD4(void *);
 extern u32 fn_80077D40(void *);
@@ -654,7 +638,7 @@ f32 fn_1_843BC(Car *obj);
 s8 fn_1_84408(Car *arg0);
 s8 fn_1_84644(CarBody *obj);
 void *fn_1_8472C(Fn18472CObject *obj);
-u8 fn_1_84794(s32 index);
+u8 fn_1_84794(s16 index);
 s16 fn_1_847A8(s16 value, s16 divisor);
 void fn_1_84860(Car *car);
 void fn_1_850C4(struct Race8B9B8 *racer);
@@ -822,7 +806,7 @@ s16 fn_1_8D7C8(void);
 void fn_1_8D894(CarBody *car);
 void fn_1_8D988(void);
 void fn_1_8DAB4(void);
-u8 fn_1_8DB94(void);
+s32 fn_1_8DB94(void);
 void fn_1_8DBA4(u8 value);
 void fn_1_8DBB0(void);
 void SetAllCarLOD(void);
@@ -3575,7 +3559,7 @@ void *fn_1_8472C(Fn18472CObject *obj) {
 /* fzgx:end fn_1_8472C */
 
 /* fzgx:begin fn_1_84794 */
-u8 fn_1_84794(s32 index) {
+u8 fn_1_84794(s16 index) {
     return lbl_1_bss_6D868[(s16)index];
 }
 /* fzgx:end fn_1_84794 */
@@ -8412,7 +8396,7 @@ void fn_1_8DAB4(void) {
 /* fzgx:end fn_1_8DAB4 */
 
 /* fzgx:begin fn_1_8DB94 */
-u8 fn_1_8DB94(void) {
+s32 fn_1_8DB94(void) {
     return lbl_1_bss_6D820;
 }
 /* fzgx:end fn_1_8DB94 */

@@ -181,18 +181,10 @@ extern void fn_80007AB4(GXColor color);
 extern void fn_1_56000(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void save_perspective(void);
 extern void fn_1_55FC4(f32);
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
 extern void fn_1_55FF0(f32);
 extern void restore_perspective(void);
-#ifdef __MWERKS__
 extern s32 fn_1_9818C(s16 value);
-#else
-extern s32 fn_1_9818C(u32 value);
-#endif
 extern void StageCalc(void);
 extern void BackGroundCalc(void);
 extern void FogMain(void);
@@ -232,11 +224,7 @@ extern void camera_save_parameters(f32, f32);
 extern void fn_1_520A0(void);
 extern void fn_1_52070(u32);
 extern void fn_1_520CC(void);
-#ifdef __MWERKS__
-extern void fn_1_141360(u32, s32, s32, s32, f32, f32);
-#else
 extern void fn_1_141360(u8, s32, s32, s32, f32, f32);
-#endif
 
 
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
@@ -93995,11 +93983,7 @@ void fn_17_2D24(void) {
 
 extern void sound_scene_begin(void);
 extern void game_b_init_effect_archive(void);
-#ifdef __MWERKS__
-extern u32 light_calc_buf_size(u32,u32,u32);
-#else
 extern u32 light_calc_buf_size(u16,u16,u16);
-#endif
 extern void light_init_buf(u8 *buf);
 extern void LightMain(u8 *buf);
 #ifdef __MWERKS__
@@ -94782,13 +94766,8 @@ typedef struct fn_17_49DC_Projector {
 extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
-#ifdef __MWERKS__
-extern void fn_1_81164(fn_17_49DC_Model *, s32, s16);
-extern void *fn_1_7F254(MachineRecord *, s32);
-#else
 extern void fn_1_81164(fn_17_49DC_Model *, s16, s16);
 extern void *fn_1_7F254(MachineRecord *, s16);
-#endif
 extern void fn_1_FD844(MachineRecord *, fn_17_49DC_Projector *);
 
 static inline s32 fn_17_49DC_lod(u8 flags) {
@@ -95207,11 +95186,7 @@ typedef struct GXColors {
 GXColor c[3];
 } GXColors;
 
-#ifdef __MWERKS__
 extern int camera_get_state_flag(void);
-#else
-extern u8 camera_get_state_flag(void);
-#endif
 extern void fn_1_49514(GXColor);
 extern char *game_b_strtable_get(StringTable *table, u32 index);
 

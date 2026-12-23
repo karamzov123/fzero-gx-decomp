@@ -262,21 +262,9 @@ typedef struct {
 } Fn1DB268_Effect;
 
 #include "game/game_main.h"
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_z(s16);
-#else
 extern void mathutil_mtxA_rotate_z(s32);
-#endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16);
-#else
 extern void mathutil_mtxA_rotate_y(s32);
-#endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_x(s16);
-#else
 extern void mathutil_mtxA_rotate_x(s32);
-#endif
 void fn_1_DB268(Fn1DB268_Effect *effect) {
     Fn1DB268_Trail *slot; /* the trail shifted to the head entry: slot->upper[0] is upper[head] */
     Fn1DB268_Source *source;

@@ -148,11 +148,7 @@ extern f32 lbl_8006D188(s32);
 extern void fn_1_12F28C(TaskManager *manager, s32 *task, u32 priority, u8 *course);
 extern void fn_1_12F30C(TaskManager *manager, s32 *task);
 extern void fn_1_12F10C(MachineRecord *value);
-#ifdef __MWERKS__
-extern char *fn_1_12D254(s16, u32);
-#else
 extern char *fn_1_12D254(s32, u32);
-#endif
 extern void timer_set_flag_da6(void);
 extern void timer_clear_flag_da4(void);
 extern void fn_1_41A8(void);
@@ -160,17 +156,9 @@ extern void fn_1_407C(void);
 extern u32 fn_1_4404(void);
 extern void fn_1_4CC0(void);
 extern void fn_1_4E060(void);
-#ifdef __MWERKS__
-extern s8 fn_1_5370(s32, s32);
-#else
 extern s8 fn_1_5370(s8, s32);
-#endif
 extern void fn_1_627C(u32);
-#ifdef __MWERKS__
-extern void fn_1_3EF8C(s32);
-#else
 extern void fn_1_3EF8C(u8);
-#endif
 extern void fn_1_3EFF0(void (*)(RaceState *), u8);
 extern s32 fn_1_3F038(void);
 extern s16 fn_1_3F0C8(void);
@@ -191,21 +179,13 @@ extern void fn_1_47E54(u32);
 extern s32 som_is_thread_running(void);
 extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
-#ifdef __MWERKS__
-extern u32 light_calc_buf_size(s32, s32, s32);
-#else
 extern u32 light_calc_buf_size(u16, u16, u16);
-#endif
 extern void fn_1_7FD7C(void *);
 extern s32 fn_1_8623C(void);
 extern void fn_1_9A770(void);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
-#ifdef __MWERKS__
-extern void sound_bgm_play(void *, u32);
-#else
 extern void sound_bgm_play(void *, u8);
-#endif
 extern void fn_1_A8F78(void);
 extern void fn_1_C2454(void);
 extern s32 fn_1_C24A4(void);

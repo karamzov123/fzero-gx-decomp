@@ -49,11 +49,7 @@ extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s32 camera_get_state(void);
 extern void fn_1_3EF14(RaceState *);
 extern s16 fn_1_3F0C8(void);
-#ifdef __MWERKS__
 extern u32 fn_1_3F7E0(void);
-#else
-extern u8 fn_1_3F7E0(void);
-#endif
 extern s32 fn_1_40B20(void);
 extern s32 fn_1_485A8(s32);
 extern void fn_1_49514(GXColor value);
@@ -72,25 +68,13 @@ extern void fn_1_862A8(s32, struct Vec3 *);
 extern void fn_1_862D4(s32, Vec3 *);
 extern u32 fn_1_864E8(s32);
 extern s8 fn_1_86624(void);
-#ifdef __MWERKS__
-extern s32 fn_1_86678(s32 arg);
-#else
 extern u8 fn_1_86678(s32 arg);
-#endif
-#ifdef __MWERKS__
-extern u32 fn_1_86810(s32);
-#else
 extern u8 fn_1_86810(s32);
-#endif
 extern f32 fn_1_8CAF4(u32, s32);
 extern void get_perspective(f32 *, f32 *, f32 *, f32 *);
 extern f32 get_perspective_tan(void);
 extern f32 get_perspective_inv_tan(void);
-#ifdef __MWERKS__
 extern u8 bg_lig_callback_a(u8, void *);
-#else
-extern int bg_lig_callback_a(u8, void *);
-#endif
 extern u32 fn_1_EB0B0(void);
 extern u8 *fn_1_F1C54(u32);
 extern s32 fn_1_F1D60(void);

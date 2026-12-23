@@ -355,7 +355,7 @@ static void host_sin_cos(s32 angle, f32 *s, f32 *c) {
 }
 
 void lbl_8006D1BC(s32 angle, f32 *s, f32 *c) { host_sin_cos(angle, s, c); }
-void lbl_8006D1B8(s32 angle, f32 *sc) { host_sin_cos(angle, &sc[0], &sc[1]); }
+void lbl_8006D1B8(s16 angle, f32 *sc) { host_sin_cos(angle, &sc[0], &sc[1]); }
 #endif
 
 #ifdef __MWERKS__
@@ -981,7 +981,7 @@ void lbl_8006D89C(f32 s, f32 c) {
     host_set_3x3(MTXA, 1, 0, 0, 0, c, -s, 0, s, c);
     host_set_translation(MTXA, 0, 0, 0);
 }
-void lbl_8006D890(s32 angle) { f32 s, c; host_sin_cos(angle, &s, &c); lbl_8006D89C(s, c); }
+void lbl_8006D890(s16 angle) { f32 s, c; host_sin_cos(angle, &s, &c); lbl_8006D89C(s, c); }
 #endif
 
 #ifdef __MWERKS__
@@ -1012,7 +1012,7 @@ void lbl_8006D8E4(f32 s, f32 c) {
     host_set_3x3(MTXA, c, 0, s, 0, 1, 0, -s, 0, c);
     host_set_translation(MTXA, 0, 0, 0);
 }
-void lbl_8006D8D8(s32 angle) { f32 s, c; host_sin_cos(angle, &s, &c); lbl_8006D8E4(s, c); }
+void lbl_8006D8D8(s16 angle) { f32 s, c; host_sin_cos(angle, &s, &c); lbl_8006D8E4(s, c); }
 #endif
 
 #ifdef __MWERKS__
@@ -1037,7 +1037,7 @@ asm void lbl_8006D91C(register s16 angle) {
 }
 #else
 /* A = rotation about z */
-void lbl_8006D91C(s32 angle) {
+void lbl_8006D91C(s16 angle) {
     f32 s, c;
 
     host_sin_cos(angle, &s, &c);

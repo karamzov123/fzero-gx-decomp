@@ -107,11 +107,7 @@ extern void fn_1_53BD8(GXColor *, f32, f32, f32, f32, f32);
 extern void fn_1_53C9C(GXColor *, char *, f32, f32, f32, f32, f32);
 extern void fn_1_54278(s32, s32);
 extern void fn_1_5428C(f32);
-#ifdef __MWERKS__
-extern u32 light_calc_buf_size(u16, s32, s32);
-#else
 extern u32 light_calc_buf_size(u16, u16, u16);
-#endif
 extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern void fn_1_7B084(s32, s32);

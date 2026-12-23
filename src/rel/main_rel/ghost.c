@@ -330,11 +330,7 @@ extern void fn_1_80294(void *, void *, s32);
 extern void fn_1_984F0(void *);
 extern int fn_1_B7E98(int index);
 extern void fn_1_B9BE0(void);
-#ifdef __MWERKS__
-extern void fn_1_AA6D8(u8, s32, MemcardRequest *);
-#else
 extern void fn_1_AA6D8(u8, u8, MemcardRequest *);
-#endif
 void fn_1_F1D70(void);
 extern u8 fn_1_B7C00(void);
 extern int fn_1_B7CD4(void);
@@ -426,11 +422,7 @@ extern void mathutil_mtxA_rotate_z(s16 value);
 #else
 extern void mathutil_mtxA_rotate_z(s32 value);
 #endif
-#ifdef __MWERKS__
-extern void mathutil_mtxA_rotate_y(s16 value);
-#else
 extern void mathutil_mtxA_rotate_y(s32 value);
-#endif
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16 value);
 #else
@@ -5554,7 +5546,7 @@ void fn_1_F1B78(u32 value) {
 
 /* fzgx-tu: fn_1_F1B84 */
 
-u8 fn_1_F1B84(void) {
+s32 fn_1_F1B84(void) {
     return lbl_1_bss_7C8CD;
 }
 

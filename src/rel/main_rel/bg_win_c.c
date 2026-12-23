@@ -83,12 +83,8 @@ extern f32 fn_1_519FC(f32);
 extern f32 fn_1_51AC0(f32);
 extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
-extern void fn_1_128E8C(u32, Time *);
-#ifdef __MWERKS__
+extern void fn_1_128E8C(u8, Time *);
 extern s32 fn_1_3F864(void);
-#else
-extern u8 fn_1_3F864(void);
-#endif
 extern u32 fn_1_149FB4(s32);
 extern void fn_1_A5244(u8);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
