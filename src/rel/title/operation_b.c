@@ -13,27 +13,21 @@
 extern GamePad pad_buttons[4];
 extern u8 result_mode;
 #include "game/game_main.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
-extern void hud_hide_all(void);
-extern s8 camera_set_type(s8, u32);
-extern void game_set_player_cars(u8 count, u8 *names, u8 *codes, u32 *values);
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
-extern void game_set_demo_player_car_count(u8);
-extern void game_set_race_mode(u8);
 extern void game_request_start(void (*setup)(RaceState *), u8 hosted);
 extern void game_set_exit_callback(void (*setup)(RaceState *gs));
-extern s32 ranking_load_course(s32);
 extern void result_list_set_page_rows(u8);
 extern void result_ranking_init(void);
-extern void ranking_alloc(void);
 extern void result_ranking_update(void *, s16);
 extern void result_draw_list(s32 mode, u8 *course);
 extern void font_begin_text_bounds(void);
 extern void font_draw_frame(GXColor color, f32 value);
-extern int game_run_frame(void);
 extern void screen_fade_set_alpha(f32);
-extern void game_request_immediate_exit(void);
-extern void ranking_free(void);
 extern void result_ranking_exit(void);
 
 u8 title_ranking_last_course = 36;

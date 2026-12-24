@@ -31,6 +31,9 @@ extern u32 game_rand_seed;
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/game_api.h"
 extern u8 som_lz_header[32];
 
 extern f32 mathutil_sin(s32 angle);
@@ -46,16 +49,8 @@ extern void camera_get_view_up(u8 index, void *out);
 extern s32 camera_is_view_driving(u8 index);
 extern s32 camera_is_live_stage_shot(void);
 extern s32 coli_get_trigger_area_flags(void *data, s32 mode);
-extern s16 game_get_submode(void);
 extern void car_get_ground_normal(s32 car_index, Vec3 *out);
-extern void car_get_body_mtx(s32 car_index, void *out);
-extern u32 car_get_flags(s32 car_index);
-extern f32 car_get_speed(s32 car_index);
-extern void background_init_common(void);
 extern void background_set_add_color(GXColor *color);
-extern void background_update_common(void);
-extern void background_draw_common(void);
-extern u32 background_get_view_count_mask(void);
 extern void bg_lig_spawn_thunder(Vec3 *a, Vec3 *b, s16 kind);
 
 void *mdlload_count_archive_models(AvModelArchive *model);

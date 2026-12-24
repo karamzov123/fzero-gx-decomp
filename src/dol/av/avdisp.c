@@ -15,6 +15,7 @@
 #include "dol/av_material.h"
 #include "dol/av_model_archive.h"
 #include "dol/gx_state_cache.h"
+#include "dol/avload.h"
 
 #if VERSION == VERSION_PAL
 /* The PAL build waits for the write-gather pipe to drain around FIFO work. */
@@ -92,10 +93,6 @@ extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 m
 extern void GXSetCurrentMtx(u32 id);
 extern void GXResetWriteGatherPipe(void);
 extern void __GXSetDirtyState(void);
-extern void av_load_reset_file_funcs(void);
-extern void av_load_reset_mem_funcs(void);
-extern void *av_load_alloc(u32 size);
-extern u32 av_load_calc_max_lod(u32 width, u32 height);
 extern void av_support_init_layer_texture(AvTexture *texture, AvTextureList *list);
 extern void gxutil_begin_display_list(void *list, u32 size);
 extern u32 gxutil_end_display_list(void);

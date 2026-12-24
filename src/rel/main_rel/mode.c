@@ -7,25 +7,19 @@ typedef void (*Fn)(void);
 typedef struct { u32 name[8]; Fn init; Fn main; Fn exit; } T28;
 typedef struct { u32 name[8]; Fn init; Fn update; Fn draw; Fn exit; } T30;
 
-extern void sels_clear_screen_times(void);
 extern void timer_set_main_done(void);
 extern void timer_set_main_events_done(void);
-extern void camera_set_wide_pers_level(u8 value);
 extern void window_call_hook_3(void);
 #include "game/game_main.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/ranking_api.h"
 
 extern void rel_loader_load(void);
 extern void rel_loader_call_mode_main(void);
 extern void rel_loader_call_mode_draw(void);
 extern void rel_loader_unload(void);
-extern void game_init(void);
-extern void game_mode_main(void);
-extern void game_mode_draw(void);
-extern void game_exit(void);
-extern void ac_setup_init(void);
-extern void ac_setup_main(void);
-extern void ac_setup_draw(void);
-extern void ac_setup_exit(void);
 extern void error_disp_init(void);
 extern void error_disp_main(void);
 extern void error_disp_draw(void);
@@ -36,51 +30,6 @@ extern void mode_submode_noop_exit(void);
 extern void rel_loader_call_submode_init(void);
 extern void rel_loader_call_submode_main(void);
 extern void rel_loader_call_submode_exit(void);
-extern void game_course_intro_init(void);
-extern void game_course_intro_main(void);
-extern void game_course_intro_exit(void);
-extern void game_customize_init(void);
-extern void game_customize_main(void);
-extern void game_customize_exit(void);
-extern void game_course_view_init(void);
-extern void game_course_view_main(void);
-extern void game_course_view_exit(void);
-extern void game_race_start_init(void);
-extern void game_race_start_main(void);
-extern void game_race_start_exit(void);
-extern void game_race_init(void);
-extern void game_race_main(void);
-extern void game_race_exit(void);
-extern void game_race_result_init(void);
-extern void game_race_result_main(void);
-extern void game_race_result_exit(void);
-extern void game_fail_result_init(void);
-extern void game_fail_result_main(void);
-extern void game_fail_result_exit(void);
-extern void game_pilotpoint_init(void);
-extern void game_pilotpoint_main(void);
-extern void game_pilotpoint_exit(void);
-extern void game_over_init(void);
-extern void game_over_main(void);
-extern void game_over_exit(void);
-extern void game_ticket_init(void);
-extern void game_ticket_main(void);
-extern void game_ticket_exit(void);
-extern void ac_setup_motor_init(void);
-extern void ac_setup_motor_main(void);
-extern void ac_setup_motor_exit(void);
-extern void ac_setup_com_init(void);
-extern void ac_setup_com_main(void);
-extern void ac_setup_com_exit(void);
-extern void ac_setup_magcard_init(void);
-extern void ac_setup_magcard_main(void);
-extern void ac_setup_magcard_exit(void);
-extern void ac_setup_dimmclear_init(void);
-extern void ac_setup_dimmclear_main(void);
-extern void ac_setup_dimmclear_exit(void);
-extern void ac_setup_calibration_init(void);
-extern void ac_setup_calibration_main(void);
-extern void ac_setup_calibration_exit(void);
 
 void mode_reset_camera_window(void);
 

@@ -24,10 +24,6 @@ void bg_san_init_flag(CourseFlag *flag, void *model);
 void bg_san_update_flag(CourseFlag *flag, void *model, s32 index);
 void bg_san_calc_flag_normals(CourseFlag *flag);
 void bg_san_free_flag(CourseFlag *flag, void *model);
-extern void background_update_common(void);
-extern void background_draw_common(void);
-extern void background_init_common(void);
-extern u32 background_get_view_count_mask(void);
 extern void screen_effect_free_heap(void);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
@@ -58,6 +54,7 @@ extern void bg_san_update_dust(struct BgSanDustView *obj);
 extern void phys_append_shadow_tev_stage(void *obj);
 #include "game/game_main.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/background_api.h"
 extern s32 alloc_switch_to_main_heap(void);
 extern void alloc_restore_heap(void);
 extern void screen_effect_free_all(void);

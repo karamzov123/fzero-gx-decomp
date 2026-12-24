@@ -12,14 +12,14 @@ extern GamePad pad_buttons[4];
 #include "rel/main_rel/ranking.h"
 
 extern void alloc_recreate_main_heap(void);
-extern void sound_mode_init(void);
 #include "game/mode.h"
 #include "font_color.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/ranking_api.h"
 
-extern void sound_mode_main(void);
-extern void sound_mode_exit(void);
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect();
 extern s32 LGDestroyForceEffect(u32 value);
@@ -27,19 +27,13 @@ extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
 extern void event_finish_current(void);
-extern void background_draw_common(void);
 extern void bitmap_cache_setup(int index, int flag);
-extern void background_update_common(void);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s16 value);
 extern void bitmap_load_to_heap(s16 index, u32 heap_id);
 extern u32 bg_win_gx_cleared_work[16];
-extern void background_init_common(void);
 
 extern CreditLine staff_credit_lines_gx[];
 extern CreditLine staff_credit_lines_ax[];
@@ -145,13 +139,9 @@ void StaffRollStop(void) {
 #include "font.h"
 
 extern void alloc_recreate_main_heap(void);
-extern void sound_mode_init(void);
 
 
-extern void sound_mode_main(void);
-extern void sound_mode_exit(void);
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect();
 extern s32 LGDestroyForceEffect(u32 value);
@@ -159,19 +149,13 @@ extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
 extern void event_finish_current(void);
-extern void background_draw_common(void);
 extern void bitmap_cache_setup(int index, int flag);
-extern void background_update_common(void);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s16 value);
 extern void bitmap_load_to_heap(s16 index, u32 heap_id);
 extern u32 bg_win_gx_cleared_work[16];
-extern void background_init_common(void);
 
 
 enum { FONT_DRAW_FLAGS = 3u << 30 };
@@ -322,13 +306,9 @@ font_set_color(line->color);
 #include "font.h"
 
 extern void alloc_recreate_main_heap(void);
-extern void sound_mode_init(void);
 
 
-extern void sound_mode_main(void);
-extern void sound_mode_exit(void);
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect();
 extern s32 LGDestroyForceEffect(u32 value);
@@ -336,19 +316,13 @@ extern void StaffRollDispScroll(void);
 extern void StaffRollDispPage(void);
 extern u32 StaffRollIsActive(void);
 extern void event_finish_current(void);
-extern void background_draw_common(void);
 extern void bitmap_cache_setup(int index, int flag);
-extern void background_update_common(void);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s16 value);
 extern void bitmap_load_to_heap(s16 index, u32 heap_id);
 extern u32 bg_win_gx_cleared_work[16];
-extern void background_init_common(void);
 
 
 #define FONT_DRAW_TEXT_FLAGS ((1U << 31) | (1U << 30))

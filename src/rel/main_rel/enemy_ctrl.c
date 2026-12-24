@@ -13,6 +13,8 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 #include "mathutil_distance_2d.h"
 #include "rel/main_rel/globals.h"
 #include "dol/avfile.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/replay_api.h"
 
 typedef struct EnemyFile EnemyFile;
 
@@ -211,8 +213,6 @@ extern u32 coli_find_sect_at_distance(f32 *out, f32 pos, u32 prev);
 extern s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
 #define coli_find_sect_at_distance(out, pos, prev) (coli_find_sect_at_distance)((out), (s32)(prev), (pos))
 #endif
-extern s32 game_is_paused2(void);
-extern u8 game_get_course_id(void);
 extern Machine *car_get_body(s32 index);
 extern Progress *car_get_progress(s32 index);
 extern f32 car_get_speed(s32 index);
@@ -225,7 +225,6 @@ extern f32 car_get_worst_player_race_distance(void);
 extern f32 car_get_side_gap(u32 a, s32 b);
 extern f32 car_get_course_gap(s32 a, s32 b);
 extern s32 car_is_debug_enabled(void);
-extern u32 replay_pick_random_seed(void);
 extern void enemy_ctrl_update_scripted_mode(Machine *m);
 extern void enemy_ctrl_update_formation(Machine *car);
 extern s32 mathutil_atan2(f32 y, f32 x);

@@ -25,6 +25,7 @@
 
 #include "font_color.h"
 #include "version.h"
+#include "rel/main_rel/driver_api.h"
 
 /* Debug switches, named after the table in alloc.c. The release build tests none of them. */
 #define DIP_DISP (1 << 1)
@@ -182,8 +183,6 @@ extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
 extern s32 screen_get_mode(void);
 extern void debug_text_printf(const char *, ...);
-extern void debug_text_puts(const char *);
-extern void debug_text_set_pos_in_cells(int, int);
 extern void ARQSetChunkSize(u32 size);
 extern u32 ARQGetChunkSize(void);
 extern void GXSetTevColor(s32 id, GXColor color);

@@ -11,6 +11,7 @@
 #include "dolphin/dvd.h"
 #include "dol/avfile.h"
 #include "sdk_addresses.h"
+#include "rel/main_rel/sprite_api.h"
 
 /* ARAM DMA request queue (ARQ), Dolphin SDK names */
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
@@ -68,8 +69,6 @@ extern void GXSetTevColor(s32 id, GXColor color);
 extern void bitmap_load_to_arena(s32 index);
 extern void bitmap_store_images_ptr(u32 index);
 extern void bitmap_load_to_heap(s32 index, s32 heap_id);
-extern void sprite_init_objects(void);
-extern void sprite_clear_buffer(void);
 
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];

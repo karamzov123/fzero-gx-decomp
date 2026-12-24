@@ -53,6 +53,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "font.h"
+#include "rel/main_rel/sound_api.h"
 #undef memcard_buffers_swapped
 #undef memcard_slots
 #undef memcard_draw_count
@@ -422,7 +423,6 @@ extern void car_get_name(u8, s16, u32 *);
 extern char *car_get_name(s16, s16, char *);
 #define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
-extern void sound_se_play_always(u32);
 extern void screen_set_mode(u8 value);
 extern u32 screen_get_mode(void);
 extern void replay_unpack_header(void *stream, void *course_id, u8 *cars, void *human_count, void *race_mode, void *class_id, void *racer_count, u8 *has_records, u8 *part_ids);

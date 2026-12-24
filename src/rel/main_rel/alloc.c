@@ -9,6 +9,7 @@
 #define live_camera _cam_live_camera
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/task_manager.h"
+#include "rel/main_rel/objput_api.h"
 #undef LiveCamera
 #undef live_camera
 
@@ -31,7 +32,6 @@ extern void event_finish_current(void);
 extern long OSGetHeapSize(int heap);
 extern void *OSAllocFromHeapFileLine(int heap, s32 size, const char *file, int line);
 extern void bitmap_free_and_reset_sprites(int index);
-extern u32 objput_get_mtx_buffer_count(void);
 extern void av_disp_clear_mtx_buffers(void);
 extern void **av_disp_alloc_mtx_buffers(u32 count, s32 useArena);
 extern uintptr_t av_system_extra_mem_top;

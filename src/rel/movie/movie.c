@@ -20,6 +20,12 @@
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/mode_api.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -131,9 +137,6 @@ typedef struct ARQRequest {
 extern struct ProfileState profile_state;
 
 
-extern void mode_submode_error_init(void);
-extern void mode_submode_noop_main(void);
-extern void mode_submode_noop_exit(void);
 #include "rel/main_rel/task_manager.h"
 extern void timer_set_main_events_done(void);
 extern void event_exec(void);
@@ -149,29 +152,14 @@ extern void load_mode_bitmaps(s16);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
-extern void sound_scene_begin(void);
-extern void sound_scene_end(void);
 extern void rel_load_module(const char *, void *);
 extern void RelDest(void *);
-extern u8 game_progress_is_subtitles_on(void);
-extern void game_progress_toggle_subtitles(void);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern void sound_bgm_play(void *h, u8 track);
-extern void sound_stream_fade(u32, s32);
-extern void sels_disp_button_guide(u32 buttons);
-extern void SelS_DispPolygonBG(void *);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_message_bar(const char *);
-extern void sprite_set_wide_anchor(u32);
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
 extern s32 sprite_draw_now(FontDrawPacket *);
 extern s32 sprite_draw_pixels_now(FontDrawPacket *, u32, s16, s16, void *);
-extern u8 game_get_capture_count(void);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
 extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, void (*)(u32));

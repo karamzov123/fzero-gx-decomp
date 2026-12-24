@@ -49,16 +49,14 @@ typedef struct {
 
 
 
-extern void background_init_common(void);
 extern void background_set_add_color(void *);
-extern void background_update_common(void);
-extern void background_draw_common(void);
 extern f32 mathutil_sin(u32);
-extern void camera_reset_viewport(s32 index);
 extern void *car_get_progress(s32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/scene_work.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/camera_api.h"
 
 /* Auto-inlined into bg_rai_register_entry; -inline auto also emits an out-of-line copy
  * whose literals land at the head of .rodata (0xD958..0xD977) and whose code

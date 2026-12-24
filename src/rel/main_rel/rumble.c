@@ -6,8 +6,7 @@
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
 #include "game/game_main.h"
-extern int car_get_port_car_index(u32);
-extern u32 car_get_flags2(u32);
+#include "rel/main_rel/car_api.h"
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 void RumbleStopAll(void);

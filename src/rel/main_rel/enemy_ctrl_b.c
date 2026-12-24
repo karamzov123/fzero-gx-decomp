@@ -12,6 +12,13 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
 #include "font_color.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/phys_api.h"
+#include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/ghost_api.h"
 
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -490,20 +497,13 @@ extern s32 camera_is_free_active(void);
 extern s32 camera_get_mode(void);
 extern u32 live_camera_get_table_duration(void);
 extern void ax_get_dummy_course_record(u8, HudCourseRecord *);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern f32 game_result_get_lap_list_rows(u32 view);
 extern void *game_result_get_player_ptr(s32 index);
 extern void game_get_race_state(void *out);
-extern s16 game_get_submode(void);
 extern u8 *game_get_goal_record(u8 index, f32 *max_speed, u8 *destroy_count);
-extern u8 game_get_lap_count(void);
-extern s32 game_get_machine_stock(void);
-extern u32 game_get_submode_timer(void);
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
-extern u32 game_get_surviving_racer_count(void);
-extern s32 game_get_rival_car_index(void);
 extern s32 bitmap_is_loaded(s32 index);
 extern u16 bitmap_get_image_height(u32 value);
 extern Sprite *sprite_alloc_object(void);
@@ -529,25 +529,12 @@ extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, .
 #endif
 extern u8 camera_get_3p_layout(void);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
-extern u16 effect_rand15(void);
-extern s16 stage_get_course_id(void);
-extern int car_get_own_player_index(void);
 extern Progress *car_get_progress(s32 index);
-extern u32 car_get_flags(int index);
-extern f32 car_get_speed(int index);
-extern u16 car_get_restart_timer(int index);
-extern f32 car_get_energy(int index);
-extern u8 car_get_rank(int index);
-extern u8 car_get_destroy_count(u32 index);
 extern EnemyCtrlFace *face_get_entry(s32);
 /* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 extern s32 face_is_players_only(void);
 extern u8 face_get_entry_count(void);
 extern FaceListEntry *face_find_by_rank(s32 player);
-extern s16 phys_get_obj_count(s16 type);
-extern s16 phys_count_remaining_objs(s16 type);
-extern int ghost_get_count(void);
-extern void *ghost_get_pos(u32 i);
 extern void mathutil_mtxA_project_to_screen(HudWorldPos *, HudScreenPos *, f32);
 extern f64 pow(f64, f64);
 

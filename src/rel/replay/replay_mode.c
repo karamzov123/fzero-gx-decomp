@@ -36,11 +36,12 @@ extern void (*game_replay_event_reader)(void);
 #include "game/system_cursor.h"
 #include "game/sound_streams.h"
 #include "font.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/driver_api.h"
 
 extern u32 replay_read_bits(u8 *stream, u32 *pos, u32 bits);
 extern MachineRecord *game_get_machine_records_ptr(void);
-extern void replay_set_random_seed(u32);
-extern void replay_set_input_end(u16 count);
 extern void sels_set_machine_records(MachineRecord *);
 extern void game_set_race_mode(u8);
 extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course, u8 next_game_mode, u8 racers, u32 flags);
@@ -55,31 +56,24 @@ extern void game_request_start(void (*)(RaceState *), u8);
 extern void game_set_start_flags(s32);
 extern void game_clear_start_flags(s32);
 extern void game_get_race_state(RaceState *);
-extern void hud_hide_all(void);
-extern void debug_text_clear(void);
 extern u32 game_run_frame(void);
 #include "rel/main_rel/task_manager.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/replay_api.h"
 extern void fade_set_color(GXColor color);
 extern void rep_memcard_init(TaskManager *);
 extern void rep_memcard_set_next_state(u32);
 extern void scene_models_load(u32);
 extern void load_mode_bitmaps(s16);
-extern void sound_scene_begin(void);
-extern void sound_bgm_play(void *, u8);
 extern void bitmap_create_heap(u32);
 extern void bitmap_cache_open(u32, u32);
-extern void SelS_DispPolygonBG(void *);
-extern void SelS_DispSpriteBG(void);
 
-extern void sels_disp_message_bar(char *);
-extern void sels_disp_button_guide(u32);
 extern void event_exec(void);
 extern s32 rep_memcard_is_busy(void);
 extern u8 rep_memcard_is_canceled(void);
 extern void timer_set_main_events_done(void);
 extern void bitmap_cache_close(u32);
 extern void bitmap_destroy_heap(s32 index);
-extern void sound_scene_end(void);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_free(u32);
 extern u32 rep_memcard_take_data(void *);

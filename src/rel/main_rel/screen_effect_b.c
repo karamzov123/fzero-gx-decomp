@@ -24,6 +24,10 @@
 #include "fpscr.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/coli_api.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
 
 
@@ -87,13 +91,10 @@ typedef struct {
 } LoadArgs;
 
 typedef ObjputModelView ScreenEffectModelView;
-extern void sprite_set_projection(s32 perspective);
 extern s32 av_frame_wait_draw_done(void);
 extern void stage_init_objects(void);
 extern void stage_init_fog(void);
 extern void stage_find_course_map_model(void);
-extern void background_init(void);
-extern void background_unload(void);
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(void *);
 extern void av_load_free_model_archive(void *);
@@ -106,7 +107,6 @@ extern void live_camera_preload_data(s32 course_id);
 extern s32 load_unlock_file(const char *path);
 extern s16 camera_get_view_car(s32 index);
 extern s32 camera_is_live_course_shot(void);
-extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 extern void stage_update_object_anims(void);
 extern void stage_calc_fog_anim(f32 time);
 extern void stage_calc_object_centers(void);
@@ -127,7 +127,6 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 extern void sprite_add_mask(const FontDrawPacket *src);
 extern void sprite_use_mask(void *obj);
-extern void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
 extern void GXGetTexObjAll(const CourseMapTexObj *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target);
 extern f32 mathutil_set_screen_size(f32 width, f32 height);
@@ -150,7 +149,6 @@ extern u32 av_disp_calc_tex_size();
 extern u32 av_disp_calc_vtx_num();
 extern void stcoli_load(s32 course, s32 load_skeletons);
 extern void live_camera_load_data(void);
-extern void background_load(int course_id);
 extern void stcoli_bind_groups(void *);
 extern u16 sels_get_cup_course(s16 cup, s16 index);
 extern void stage_unload_select(void);

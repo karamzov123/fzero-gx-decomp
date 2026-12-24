@@ -22,12 +22,10 @@
 #include "game/rand.h"
 #include "game/motes.h"
 #include "dol/gx_state_cache.h"
+#include "rel/main_rel/background_api.h"
 
 typedef MOTES(36) BgFirMotes;
 
-extern void background_init_common(void);
-extern void background_update_common(void);
-extern void background_draw_common(void);
 
 void bg_fir_init_motes(BackgroundWork *arg0_in);
 void bg_fir_update_motes(void *motes);

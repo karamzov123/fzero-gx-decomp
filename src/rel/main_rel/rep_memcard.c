@@ -34,6 +34,8 @@ typedef struct {
 } SubtitleScript;
 
 #include "game/mode.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/driver_api.h"
 
 extern s32 atoi(u8 *text);
 #if VERSION == VERSION_PAL
@@ -42,10 +44,6 @@ extern s32 tv_scale_frame_count(u32); /* GFZP01: frame-rate conversion; the USA 
 extern f64 atof(u8 *text);
 extern void bitmap_create_heap(s32 index);
 extern void bitmap_destroy_heap(s32 index);
-extern void debug_text_set_pos_in_cells(s32 x, s32 y);
-extern u8 memcard_get_busy_slots(void);
-extern void memcard_init_file_lists(void);
-extern void memcard_free_file_lists(void);
 #ifdef __MWERKS__
 extern s32 game_progress_is_subtitles_on(void);
 #else

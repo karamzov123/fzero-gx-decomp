@@ -19,9 +19,7 @@ typedef struct {
 
 #include "game/font_info.h"
 #include "font_color.h"
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
+#include "rel/main_rel/sprite_api.h"
 extern char *strchr(const char *, int);
 extern char *strrchr(const char *, int);
 extern void debug_print_set_font_color(u32 color_code);

@@ -29,9 +29,7 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
-extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
-extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
@@ -39,7 +37,6 @@ extern void *sels_get_machine_records(void);
 extern void parts_calc_car_parameters(u8 body, u8 cockpit, u8 booster, void *out);
 
 #include "game/scene_work.h"
-extern u16 effect_rand15(void);
 extern void car_get_pos(u32 index, void *out);
 extern u32 coli_get_trigger_area_flags(void *pos, s32 mask);
 extern int strtable_find(StringTable *table, const char *value);
@@ -47,6 +44,10 @@ extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "font.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/effect_api.h"
 extern void sprite_draw_now(void *);
 
 typedef struct BurnerObj {
@@ -319,8 +320,6 @@ void burner_flame_remove(void) {
 }
 
 extern Car *car_get_data(s8 index);
-extern void car_get_model_mtx(int index, void *mtx);
-extern u16 effect_rand15(void);
 #include "game/mode.h"
 #include "mathutil_data.h"
 
@@ -535,7 +534,6 @@ extern void *ord_tbl_get_entry_for_pos(BurnerQueueVec *pos);
 
 
 
-extern u16 effect_rand15(void);
 
 extern void * ord_tbl_alloc_node(u32 amount);
 void burner_flame_draw_node();
@@ -547,9 +545,7 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
-extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
-extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
@@ -650,7 +646,6 @@ typedef struct {
 
 extern f32 burner_calc_near_camera_fade(BurnerCarBody *owner);
 extern f32 mathutil_vec_cos_between(void *, void *);
-extern u16 effect_rand15(void);
 extern int camera_is_view_driving(u8);
 extern void bg_draw_sprite_list(s32, BurnerSprite *);
 extern void bg_draw_sprite(BurnerSprite *);

@@ -22,6 +22,8 @@
 #include "rel/customize/globals.h"
 #include "rel/main_rel/game.h"
 #include "version.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/spline_api.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
@@ -129,10 +131,6 @@ extern void parts_set_color_record(void *);
 extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void gx_cache_set_projection(void *, s32);
-extern void SelS_DispPolygonBG(void *context);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_button_guide(u32);
-extern void sels_disp_message_bar_full(char *);
 extern void camera_setup_view_mtx(__typeof__(camera_manager) state);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
@@ -163,7 +161,6 @@ extern void customize_draw_dialog_yes_no(void *);
 extern void sound_bgm_play_new(void *, u32);
 extern s32 car_load_from_archive(u32, u32, u32, void *);
 extern void *car_load_emblem_models(void *, s16);
-extern s32 game_progress_is_car_owned(s16);
 extern void car_free_emblem_models(Car *);
 extern void car_free_with_archive(s32, void *);
 

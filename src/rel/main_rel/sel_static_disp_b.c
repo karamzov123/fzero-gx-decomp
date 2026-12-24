@@ -39,6 +39,11 @@ extern u8 game_goal_view_mask;
 #include "fpscr_trunc.h"
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -346,38 +351,23 @@ struct SelStaticUnusedWordView {
 
 
 extern void C_MTXOrtho(ResultMtx44 *, f32, f32, f32, f32, f32, f32);
-extern s16 sels_get_car_chara_id(s16);
-extern void sels_find_cup_course(s16, void *, void *);
-extern void sels_disp_separator_bar(s32, s32, s32, s32);
 extern char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
 extern void parts_set_color_record(void *);
 extern s32 ranking_has_new_record(void);
 extern s32 ranking_get_new_record_index(void);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
-extern u8 game_get_lap_count(void);
 extern u16 bitmap_get_image_height(u32);
 extern void font_set_add_color(GXColor value);
 extern void font_print_fit_width(f32, FontStateView *);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
-extern void sprite_draw_nine_slice_tiled(FontDrawPacket *packet, u32 border_width, u32 border_height, u32 width, u32 height);
-extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_add_mask(FontDrawPacket *);
-extern void sprite_set_wide_anchor(int);
-extern void sprite_clear_wide_anchor(void);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
-extern f32 sprite_get_wide_x(s32 value);
-extern f32 sprite_get_wide_width(s32 value);
 extern void sprite_calc_pulse_colors(u32 period, f32 x, u8 val, void *a, void *b);
-extern void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
-extern void sprite_draw_text_in_frame(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 extern char *car_get_name(s16 car, s16 language, char *name);
 extern s8 car_get_loaded_lod(void *car, s8 level);
 extern void *car_get_garage_record(CarBody *);
 extern void *car_get_data(s8);
-extern void *car_get_port_data(s32 port);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 #ifdef __MWERKS__
 extern u32 screen_get_fb_width(void);

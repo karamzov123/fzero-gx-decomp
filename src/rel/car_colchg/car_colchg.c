@@ -11,6 +11,7 @@
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
+#include "rel/main_rel/driver_api.h"
 
 /* car_colchg.c: the machine color-change test scene (fze.car_colchg.rel, one translation unit) */
 
@@ -82,7 +83,6 @@ extern void car_free_stock_array(void *);
 extern void LightMain(u8 *buf);
 extern void screen_fade_set_alpha(f32);
 extern void av_material_set_ambient_color(f32, f32, f32);
-extern void debug_text_set_pos_in_cells(int, int);
 extern void debug_text_printf(const char *, ...);
 extern void font_make_pad_format(char *, const char *, const char *, const char *);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);

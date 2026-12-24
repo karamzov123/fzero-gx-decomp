@@ -13,6 +13,11 @@
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "font.h"
+#include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/coli_api.h"
+#include "rel/main_rel/phys_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/ghost_api.h"
 
 
 typedef struct Vec {
@@ -91,13 +96,9 @@ extern s16 game_get_submode(void);
 extern u8 car_get_rank(int);
 extern StoryVehicle *car_get_body(int);
 extern CarProgress *car_get_progress(s32);
-extern s16 phys_count_remaining_objs(s16);
 extern StoryEventObject *phys_get_obj(s16, s16);
-extern u32 phys_get_obj_hit_car_mask(void *);
-extern s16 phys_get_obj_count(s16);
 extern s32 car_get_sect(u32);
 extern f32 car_get_sect_ratio(u32);
-extern u32 ghost_get_result(void);
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger);
 void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
@@ -129,16 +130,12 @@ extern void car_set_override_color(void *,u32);
 extern u32 car_get_flags(int);
 extern void car_place_on_course(void *, f32, f32, f32, f32, int);
 extern void car_init_ranking_without_race(void);
-extern s32 coli_find_sect_at_distance(f32 *, s32, f32);
-extern void coli_calc_road_frames(s32, f32, void *);
 extern u8 *coli_get_state(void);
 extern void coli_get_road_point(void *,f32,void *);
 extern void car_phys_crash(void *);
 extern void car_set_all_cpu_control(void);
 extern void car_restore_all_player_control(void);
-extern void camera_set_view_state(u8,s16);
 extern s32 game_is_pause_flag_set(void);
-extern void sound_bgm_play(void *, u8);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
 // sound_streams: .bss size 0x708, 6 refs from game.c (its first word is used here)

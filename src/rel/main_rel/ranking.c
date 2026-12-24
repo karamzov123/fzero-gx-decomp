@@ -11,11 +11,10 @@
 #include "rel/main_rel/credit_line.h"
 
 extern void alloc_recreate_main_heap(void);
-extern void sound_mode_init(void);
 #include "game/mode.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sound_api.h"
 
-extern void sound_mode_main(void);
-extern void sound_mode_exit(void);
 extern u8 ac_setup_magcard_state[8];
 extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
@@ -25,7 +24,6 @@ extern s32 LGDestroyForceEffect(u32 handle);
 extern void force_effect_start_spring(void *entry);
 
 extern void force_effect_stop_all_but_spring(void *entry);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern TimeRecord ranking_top_record;
 
@@ -677,7 +675,6 @@ s32 ranking_load_course(s32 value) {
     return 1;
 }
 
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern void game_get_race_state(RaceState *);
 
 static inline s32 ranking_clamp_count(s32 n) {

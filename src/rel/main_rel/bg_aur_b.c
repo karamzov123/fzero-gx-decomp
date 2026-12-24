@@ -4,6 +4,7 @@
 #include "dol/mem_util.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/part_display.h"
+#include "rel/main_rel/spline_api.h"
 
 extern int JpegDecReadInfo(void *data, void *info);
 extern int JpegDecReadHeader(void *ctx, void *status, void *work, void *data, void *info);
@@ -38,8 +39,6 @@ extern void av_material_set_callback(void (*func)(MenuModel *));
 extern u32 car_get_kind_flags(s16 id);
 extern s32 car_is_owned(s16 id);
 extern s32 car_is_available_as_rival(s16 id);
-extern s32 game_progress_is_car_owned(s16 id);
-extern s32 game_progress_is_car_owned_or_in_shop(s16 id);
 
 void parts_color_callback(MenuModel *model);
 

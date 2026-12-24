@@ -56,10 +56,10 @@ typedef struct Tool {
 extern GamePad pad_buttons[4];
 #include "game/game_main.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sprite_api.h"
 extern s32 emblem_maker_memcard_visible;
 extern s32 emb_memcard_done;
 
-extern void sprite_draw_nine_slice_tiled(FontDrawPacket *packet, u32 border_width, u32 border_height, u32 width, u32 height);
 extern s32 sprite_add_pixels(const FontDrawPacket *packet, u32 format, u16 width, u16 height, void *pixels);
 extern f32 mathutil_sin(s32 angle);
 extern f32 mathutil_rsqrt_and_sqrt(f32 x, f32 *root);

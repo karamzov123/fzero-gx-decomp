@@ -26,6 +26,10 @@
 #include "rel/main_rel/selection_text.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/objput_api.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 extern RenderView customize_render_views[4];
 typedef struct {
@@ -134,14 +138,10 @@ extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
-extern void objput_set_alpha(f32);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 extern s16 ghost_get_staff_car_type(s32 course);
-extern u32 objput_load_or_clear_tex_mtxs(s32);
-extern void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
-extern void objput_set_tex_mtx(s32, void *);
 extern void parts_set_color_record(void *);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 s32 customize_color_change_view_callback(void);
@@ -161,7 +161,6 @@ extern void sprite_set_offset(s32, s32);
 extern void sprite_set_alpha_scale(f32);
 extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
 void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected);
-extern void objput_set_mul_color(f32, f32, f32, f32);
 s32 customize_parts_shop_view_callback(void);
 void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void customize_draw_parts_shop_list(s16 x, s16 y, s16 z);
@@ -170,14 +169,12 @@ extern void draw2d_begin(void);
 extern void draw2d_rect_grad(s16 x, s16 y, s16 w, s16 h, GXColor top_left, GXColor top_right, GXColor bottom_right, GXColor bottom_left);
 extern void draw2d_end(void);
 extern void sprite_setup_gx(void);
-extern u8 memcard_get_busy_slots(void);
 extern s32 game_progress_is_part_new(s32);
 extern s32 game_progress_is_part_owned(s32);
 extern s32 game_progress_is_item_new(s16);
 extern s32 game_progress_is_item_owned(s16);
 extern char *game_progress_get_item_kind_name(s16, s16, char *);
 extern char * game_progress_get_item_name(s16, s16, char *);
-extern s16 sels_get_car_chara_id(s16);
 s32 customize_parts_select_view_callback(void);
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
 extern s16 game_progress_count_owned_cars(void);

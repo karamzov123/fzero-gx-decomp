@@ -18,6 +18,8 @@
 #include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 
 
@@ -157,9 +159,6 @@ typedef enum ScreenEffectAnisotropyTag {
 
 
 extern void screen_effect_reset(ScreenEffect *effect);
-extern void sprite_begin_draw(void);
-extern void sprite_set_projection(s32 perspective);
-extern void sprite_end_draw(void);
 extern void screen_effect_load_tex_objs(ScreenEffect *effect);
 extern void * screen_effect_draw(ScreenEffect *);
 #include "mathutil_data.h"
@@ -227,7 +226,6 @@ extern void av_frame_begin(void);
 extern void stage_init_objects(void);
 extern void stage_init_fog(void);
 extern void stage_find_course_map_model(void);
-extern void background_init(void);
 
 /* Japan's screen_effect_draw is seven source lines shorter (cases 29 and 32), so every later assert line is seven lower. */
 #define SCREEN_EFFECT_LINE(usa) ((usa) - VERSION_SELECT(0, 0, 7))

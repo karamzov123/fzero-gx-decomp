@@ -50,6 +50,8 @@ typedef struct {
 
 extern u32 game_rand_seed;
 #include "mathutil_data.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/objput_api.h"
 extern void mathutil_mtxA_invert(void);
 extern void mathutil_mtxA_from_view_look_at_up(BgTowVec *eye, BgTowVec *up_vec, BgTowVec *target);
 extern void mathutil_mtxA_rotate_z(s32 angle);
@@ -57,15 +59,10 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void camera_reset_viewport(int index);
 extern void objput_draw_model(void *model);
-extern void objput_set_tex_mtx(s32 index, void *mtx);
 extern void car_get_pos(s32 car, BgTowVec *out);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void car_get_road_forward(s32 car, BgTowVec *out);
-extern void background_init_common(void);
-extern void background_update_common(void);
-extern void background_draw_common(void);
 extern void background_draw_object_range(void *objects, u32 first, u32 last, void *mtx);
-extern void background_get_view_count_mask(void);
 
 void bg_tow_init_windows(BgTowWork *work);
 void bg_tow_update_windows(BgTowWork *work);

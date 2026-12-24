@@ -57,6 +57,9 @@ extern StarterBoxVertex starter_box_vertices[8];
 #include "game/main_rel/rain.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/game_api.h"
 
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
    debug calls below (their __LINE__ arguments). */
@@ -346,9 +349,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_queue_model(void *);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void objput_set_add_color(f32, f32, f32, f32);
 static inline f32 bg_common_vec_len_sq(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -591,7 +591,6 @@ extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
 
-extern u16 effect_rand15(void);
 
 typedef struct {
     s32 tev_stage;
@@ -724,9 +723,6 @@ extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void objput_set_add_color(f32, f32, f32, f32);
 
 
 void sun_flare_draw_node(void *ord_node) {
@@ -989,7 +985,6 @@ extern s32 starter_path_random;
 
 extern void camera_reset_viewport(int);
 extern void car_get_pos(s32, StarterVec *);
-extern void car_get_body_mtx(s32, void *);
 extern u32 game_rand_seed;
 extern s32 camera_get_view_kind(s32);
 extern void camera_reset_viewport(int);
@@ -1129,9 +1124,7 @@ extern u32 bg_common_marker_object_ids[2];
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 extern u32 game_rand_seed;
-extern s16 game_get_submode(void);
 extern s32 camera_get_view_kind(s32);
-extern u32 car_get_flags(s32);
 extern s32 replay_is_playing(void);
 extern u8 sound_starter_se_played;
 extern void starter_calc_path(int, int);
@@ -1239,8 +1232,6 @@ extern void light_apply_set(u16 index);
 extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_tex_mtx(s32, void *);
 extern void av_disp_set_cull_flip(s32);
 typedef struct StarterState {
     Vec pos;            /* 0x00 (0) */
@@ -1420,9 +1411,6 @@ extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
 struct StartGateLapEntries { u32 a[10]; };
-extern s16 game_get_submode(void);
-extern uintptr_t car_get_bodies(void);
-extern u8 game_get_lap_count(void);
 extern void *car_get_progress(s32);
 
 typedef struct StartGateProgress {

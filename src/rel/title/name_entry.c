@@ -58,6 +58,8 @@ typedef struct NameEntryPage {
 #include "game/game_main.h"
 
 #include "game/name_tables.h"
+#include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
 #include "font_color.h"
 
 
@@ -820,10 +822,6 @@ struct NameEntryColor {
 
 
 
-extern void SelS_DispSpriteBG(void);
-extern void SelS_DispPolygonBG(void *);
-extern void sels_disp_message_bar(const void *);
-extern void sels_disp_button_guide(u32 buttons);
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -1277,7 +1275,6 @@ s32 title_name_entry_update(void) {
 /* fzgx:end title_name_entry_update */
 
 /* fzgx:begin title_name_entry_exit */
-extern void debug_text_clear(void);
 extern void scene_models_free(int value);
 void title_name_entry_exit(void) {
     title_name_entry_closing = 1;

@@ -53,6 +53,7 @@ typedef Vec3 DriverVec;
 #include "game/skeleton.h"
 #include "dol/avfile.h"
 #include "rel/main_rel/archive.h"
+#include "rel/main_rel/sel_static_api.h"
 
 typedef DriverVaListState VsprintfVaList;
 
@@ -61,8 +62,6 @@ typedef void (*VIRetraceCallback)(u32 retraceCount);
 extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
 extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void pad_poll_in_retrace(void);
-extern s16 sels_get_car_chara_id(s16 car);
-extern s16 sels_get_partner_chara_id(s16 car, s16 partner);
 extern void driver_load(s8 car_kind, s8 chara_id, Driver *driver, s32 arc, Vec3 *seat);
 extern void *mdlload_texture_list(void *name);
 extern u32 av_disp_calc_tex_size();
@@ -85,7 +84,6 @@ extern void mathutil_mtxA_from_rotate_z(s16 angle);
 extern void mathutil_mtxA_set_3x3_rotate_z(s32 angle);
 extern void **av_disp_get_mtx_table(void);
 extern void av_disp_reset_model_mtxs(struct DriverDrawModel *, void *);
-extern void objput_set_cull_radius_scale(f32 scale);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void debug_print_set_kind(u8 value);

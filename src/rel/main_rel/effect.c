@@ -37,6 +37,9 @@
 #include "game/main_rel/car_types.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/avline_api.h"
 
 #define EFFECT_MODEL(index) ((void *)effect_models->entries[index].model)
 
@@ -801,19 +804,8 @@ extern void objput_draw_model(void *);
 extern void objput_draw_model_culled(void *object);
 extern void objput_draw_model_culled_mtxA(void *object);
 extern void objput_queue_model(void *);
-extern void objput_set_cull_radius_scale(f32);
-extern void objput_set_alpha(f32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern u32 objput_load_or_clear_tex_mtxs(s32);
-extern void objput_set_tex_mtx(s32, void *);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void avline_set_line_width(u8);
-extern void avline_set_blend(u32, u32, u32, u32);
 extern void avline_draw_seg_vtx(void *, void *);
 extern void avline_draw_strip_vtx(u16, void *);
-extern void avline_init_pool(void);
-extern void avline_free_pool(void);
-extern void avline_reset_pool(void);
 extern s32 avline_add_buffered(u16, u16, void *);
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_init(void *effect);
@@ -837,12 +829,10 @@ extern s8 car_get_camera_slot(int);
 extern void car_get_effect_pos(u32, Vec3 *);
 extern void *car_get_data(s8);
 extern u32 car_get_sect(u32 index);
-extern void *background_find_model(const char *, s32);
 extern void bg_draw_sprite(BgSprite *sprite);
 extern void ptclput_init(void);
 extern void ptclput_free(void);
 extern void ptclput_reset(void);
-extern void debug_text_puts(const char *);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);

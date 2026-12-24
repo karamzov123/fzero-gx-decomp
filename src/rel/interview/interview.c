@@ -42,6 +42,7 @@
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/driver_api.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* interview_state while the result panels are up */
@@ -93255,9 +93256,6 @@ extern u8 game_menu_ports[4];
 
 
 
-extern void debug_text_set_pos_in_cells(s32, s32);
-extern void debug_text_puts(const char *);
-extern void debug_text_set_color(u8);
 extern void debug_text_printf(const char *, ...);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_chara_car(s32);
