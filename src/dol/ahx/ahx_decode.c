@@ -602,7 +602,7 @@ void AhxDecoderFinish(void) {
     count = *counter - 1;
     *counter = count;
     if (count == 0) {
-        memset(ahxDecoderSlots, 0, 64);
+        memset(ahxDecoderSlots, 0, sizeof(ahxDecoderSlots));
         AhxSynthFinish();
     }
 }
@@ -612,7 +612,7 @@ u32 AhxDecoderInit(const char *version) {
 
     if (ahxDecoderRefs == 0) {
         AhxSynthInit();
-        memset(ahxDecoderSlots, 0, 64);
+        memset(ahxDecoderSlots, 0, sizeof(ahxDecoderSlots));
     }
     count = ahxDecoderRefs;
     ahxDecoderRefs = count + 1;

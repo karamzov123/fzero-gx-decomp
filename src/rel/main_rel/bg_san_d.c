@@ -222,7 +222,7 @@ void bg_for_queue_green_light(void *context) {
     BgForGreenLightNode *handler;
 
     value = ord_tbl_get_entry(0);
-    handler = ord_tbl_alloc_node(12);
+    handler = ord_tbl_alloc_node(sizeof(BgForGreenLightNode));
     if (handler != 0) {
         handler->drawFunc = bg_for_draw_green_light;
         handler->work = context;

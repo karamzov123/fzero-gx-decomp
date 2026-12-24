@@ -998,7 +998,7 @@ int SprToBuf(FontDrawPacket *input) {
             return 0;
         }
         dst = &sprite_buf[count];
-        mem_util_copy(dst, input, 0x58);
+        mem_util_copy(dst, input, sizeof(FontDrawPacket));
         dst->x += sprite_get_offset_x();
         dst->y += sprite_get_offset_y();
         dst->alpha *= sprite_get_alpha_scale();
@@ -1026,7 +1026,7 @@ s32 sprite_add_pixels(const FontDrawPacket *obj, u32 format, u16 width, u16 heig
     }
 
     entry = &sprite_buf[index];
-    mem_util_copy(entry, obj, 0x58);
+    mem_util_copy(entry, obj, sizeof(FontDrawPacket));
     entry->flags |= (u32)1 << 23;
     entry->format = format;
     entry->width = width;

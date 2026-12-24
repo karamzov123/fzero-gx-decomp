@@ -20,6 +20,8 @@
 
 #include "game/vec3.h"
 
+#include "game/motes.h"
+
 typedef Vec3 BgAurVec;
 
 
@@ -42,25 +44,7 @@ typedef struct {
     u8 is_box;
 } BgAurElev;
 
-/* One of the glowing motes that drift around the camera. */
-typedef struct {
-    BgAurVec pos;
-    BgAurVec prev;
-    BgAurVec vel;
-    f32 alpha;
-    f32 size;
-    f32 base_size;
-    s32 life;
-} BgAurMote;
-
-typedef struct {
-    void *texture;
-    void *texture2;
-    f32 camera_speed;
-    f32 density;
-    s32 active;
-    BgAurMote motes[10];
-} BgAurMotes;
+typedef MOTES(10) BgAurMotes;
 
 typedef struct {
     s32 setup;
@@ -351,12 +335,8 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
  * was already pooled leaves no trace, so the 0.05f drift, the 0.0005f pull, the 15 frames of fade and the texture are the
  * siblings' or the nearest pooled value. */
 static void bg_aur_init_motes(BgAurMotes *motes) {
-    struct BgAurMoteModel {
-        u8 pad_00[0x24];
-        void *texture;
-    };
     s32 i;
-    BgAurMote *mote;
+    Mote *mote;
     void *texture;
 
     if (camera_get_view_count() < 2) {
@@ -367,7 +347,7 @@ static void bg_aur_init_motes(BgAurMotes *motes) {
     }
 
     motes->density = 0.0f;
-    texture = ((struct BgAurMoteModel *)effect_models->entries[EFFECT_MODEL_20].model)->texture;
+    texture = ((MoteModel *)effect_models->entries[EFFECT_MODEL_20].model)->texture;
     motes->texture = texture;
     motes->texture2 = texture;
 
@@ -399,7 +379,7 @@ static inline void bg_aur_mote_wrap(f32 *value) {
 static void bg_aur_update_motes(BgAurMotes *motes) {
     BgAurVec camera;
     BgAurVec last_camera;
-    BgAurMote *mote;
+    Mote *mote;
     s32 count;
     s32 i;
     f32 speed;
@@ -499,7 +479,7 @@ static void bg_aur_draw_motes(BgAurMotes *motes) {
     BgAurVec path;
     GXColor color;
     GXColor new_color;
-    BgAurMote *mote;
+    Mote *mote;
     f32 fade;
     f32 alpha;
     f32 size;

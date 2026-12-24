@@ -94795,8 +94795,8 @@ void interview_load_car(void) {
             entry.parts.lod_mask = entry.lod_mask;
         }
     }
-    mem_util_set(&interview_car, 0, 4);
-    mem_util_set(&interview_car_parts, 0, 4);
+    mem_util_set(&interview_car, 0, sizeof(interview_car));
+    mem_util_set(&interview_car_parts, 0, sizeof(interview_car_parts));
     if (entry.flags & 0x04000000) {
         interview_car_parts = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(MachineParts), "interview.c", IV_LINE(2936, 2881));
         av_file_change_dir("vehicle_parts/");

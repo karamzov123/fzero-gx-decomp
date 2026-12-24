@@ -942,7 +942,7 @@ void _prolog(void) {
     rel_loader_mode_main = customize_mode_main;
     rel_loader_mode_draw = customize_mode_draw;
     rel_loader_submode_init = customize_submode_init;
-    customize_car_models = alloc_from_heap(__OSCurrHeap, 0xAE40, "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3D4));
+    customize_car_models = alloc_from_heap(__OSCurrHeap, 41 * sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3D4));
     for (i = 0; i < 0x29; i++) {
         memset(&customize_car_models[i], 0, sizeof(CustomizeEntry));
         customize_car_models[i].archive_id = -1;
@@ -4186,7 +4186,7 @@ void customize_colch_menu_init(void) {
     parts_set_color_record(&customize_garage[customize_state.garage_slot]);
     customize_next_submode = -1;
     i = customize_state.garage_slot;
-    customize_emb_car_entry = alloc_from_heap(__OSCurrHeap, 0x440, "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
+    customize_emb_car_entry = alloc_from_heap(__OSCurrHeap, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
     customize_emb_car_parts = alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
     customize_clear_emb_car();
     mem_util_copy(customize_emb_car_entry->parts, customize_garage_part_models[i], sizeof(MachineParts));

@@ -8478,7 +8478,7 @@ void game_reset_standings(void) {
         p->players[5].prev_rank = 0;
         p->players[5].rank = 0;
         p->players[5].total_points = 0;
-        p = (RaceState *)((u8 *)p + 6 * sizeof(GamePlayer));
+        p = (RaceState *)((GamePlayer *)p + 6);
     }
     mmu_set_write_protect(0x80000000, 8192, 1);
 }

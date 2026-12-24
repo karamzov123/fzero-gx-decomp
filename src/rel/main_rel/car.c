@@ -2762,7 +2762,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     if (car_records == 0 && car_shadows == 0) {
     car_total_tex_size = 0;
     car_total_vtx_num = 0;
-    car_records = alloc_zeroed_from_heap(__OSCurrHeap, count * 0x440, (const char *)(data + 0xe18), 0x7a1);
+    car_records = alloc_zeroed_from_heap(__OSCurrHeap, count * sizeof(Car), (const char *)(data + 0xe18), 0x7a1);
     for (i = 0; i < count; i++)
         car_records[i].archive_id = -1;
     car_custom_car_count = 0;
@@ -2774,7 +2774,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
         car_part_buffers = alloc_zeroed_from_heap(__OSCurrHeap, car_custom_car_count * sizeof(MachineParts), (const char *)(data + 0xe18), 0x7aa);
     }
     car_load_race_cars((void *)input, count, load_mode);
-    qsort(car_records, count, 0x440, (int (*)(const void *, const void *))car_compare_index);
+    qsort(car_records, count, sizeof(Car), (int (*)(const void *, const void *))car_compare_index);
     runtime = car_bodies;
     object = car_records;
     for (i = 0; i < count; i++, runtime++, object++) {
@@ -3007,7 +3007,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup
             car->track_queries[j] = alloc_from_heap(__OSCurrHeap, sizeof(TrackQuery), car_str_file, 0x8EE);
         }
         car->curve_cache = alloc_from_heap(__OSCurrHeap, sizeof(CurveCache), car_str_file, 0x8EF);
-        car->progress = alloc_from_heap(__OSCurrHeap, 0x1FC, car_str_file, 0x8F0);
+        car->progress = alloc_from_heap(__OSCurrHeap, sizeof(CarProgress), car_str_file, 0x8F0);
         machine_records = game_get_machine_records_ptr();
         port = 0;
         car_get_port_cars(selection);
@@ -5087,7 +5087,7 @@ void car_calc_part_mtxs_fsting(Car *object) {
     u8 first_pos[12];
     u8 second_pos[12];
 
-    mem_util_copy(first_pos, (u8 *)object + 0x208, 12);
+    mem_util_copy(first_pos, &object->joints[0], 12);
     mathutil_mtxA_from_translate((void *)first_pos);
 
     if (object->body != 0) {

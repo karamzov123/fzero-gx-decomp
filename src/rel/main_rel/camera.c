@@ -2255,8 +2255,8 @@ s32 camera_get_viewport_scale(s32 view, f32 *scale_x, f32 *scale_y) {
         *scale_y = 1.0f;
         return 1;
     }
-    *scale_x = ((f32 (*)[2])((u8 *)obj + 0x58))[view][0];
-    *scale_y = ((f32 (*)[2])((u8 *)*pp + 0x58))[view][1];
+    *scale_x = ((f32 (*)[2])&obj->viewport_scale_x)[view][0];
+    *scale_y = ((f32 (*)[2])&(*pp)->viewport_scale_x)[view][1];
     return 1;
 }
 

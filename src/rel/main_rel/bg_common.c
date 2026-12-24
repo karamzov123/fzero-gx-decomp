@@ -707,7 +707,7 @@ void sun_flare_draw(CourseFlare *flare) {
 
     if (flare->object != NULL) {
         value = ord_tbl_get_entry(0);
-        object = ord_tbl_alloc_node(12);
+        object = ord_tbl_alloc_node(sizeof(OrdTblCallbackNode));
         if (object != 0) {
             object->callback = sun_flare_draw_node;
             object->context = flare;

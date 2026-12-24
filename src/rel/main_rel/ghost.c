@@ -803,7 +803,7 @@ void ghost_init(void) {
     int i;
 
     mem_util_set(ghost_list, 0, 0x13d8);
-    mem_util_set(ghost_list_frames, 0, 0x1fc);
+    mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 
     frame_time_ptr = (u32*)ghost_frame_times;
     pos_x_ptr = (u32*)ghost_xs;
@@ -914,8 +914,8 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         ghost_state_id = 0x10;
     }
     mem_util_set(ghost_positions, 0, 0x3C);
-    mem_util_set(ghost_cars, 0, 0x14);
-    mem_util_set(ghost_parts_cars, 0, 0x14);
+    mem_util_set(ghost_cars, 0, sizeof(ghost_cars));
+    mem_util_set(ghost_parts_cars, 0, sizeof(ghost_parts_cars));
     ghost_time_diff = 0;
     ghost_last_is_own_run = 0;
     ghost_race_setup_mode = 1;
@@ -1297,7 +1297,7 @@ void ghost_setup_race(s32 is_replay) {
                 if (ghost_parts_cars[i] != NULL) {
                     continue;
                 }
-                ghost_parts_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0xA20, "ghost.c", GHOST_LINE(1245));
+                ghost_parts_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, 3 * sizeof(CarPart), "ghost.c", GHOST_LINE(1245));
                 DCInvalidateRange(ghost_parts_cars[i], 0xA20);
                 sprintf(pcarobj, "pcarobj[%d]\n", i);
                 if (ghost_count <= 1) {
@@ -1578,7 +1578,7 @@ void ghost_start_list_load(void) {
     ghost_menu_course = -1;
     ghost_list_requested = 1;
     mem_util_set(ghost_list, 0, 0x13d8);
-    mem_util_set(ghost_list_frames, 0, 0x1fc);
+    mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 
     if (memcard_is_card_inserted(0) == 0 && memcard_is_card_inserted(1) == 0) {
         ghost_list_load_pending = 0;
@@ -2886,54 +2886,21 @@ void ghost_disp_race(void) {
 /* fzgx-tu: ghost_calc_play */
 
 void ghost_calc_play(void) {
-    u8 *base;
-    void *matrix_cursor;
-    void *car_position_cursor;
-    void *time_diff_cursor;
-    f32 **frame_time_cursor;
-    u32 *frame_num_cursor;
-    u16 *playback_frame_cursor;
-    void *body_matrix_cursor;
-    void *body_position_cursor;
-    void *car_body_cursor;
     s32 i;
-    u16 value;
-    f32 converted;
-    base = (u8 *)&ghost_run_time;
-    i = 0;
-    matrix_cursor = (u8 *)ghost_matrices;
-    car_position_cursor = (u8 *)ghost_car_positions;
-    time_diff_cursor = (u8 *)ghost_time_diffs;
-    frame_time_cursor = (f32 **)(u8 *)ghost_frame_times;
-    frame_num_cursor = (u32 *)ghost_frame_nums;
-    playback_frame_cursor = (u16 *)ghost_playback_frames;
-    body_matrix_cursor = (u8 *)ghost_body_matrices;
-    body_position_cursor = (u8 *)ghost_body_positions;
-    car_body_cursor = (u8 *)ghost_car_bodies;
 
+    i = 0;
     while ((u32)i < ghost_count) {
-        ghost_eval_mtx(i, matrix_cursor);
-        ghost_eval_pos(i, (V3 *)(void *)((V3 *)(void *)(car_position_cursor)));
-        ghost_eval_time_diff(i, (s32 *)(void *)((s32 *)(void *)(time_diff_cursor)));
+        ghost_eval_mtx(i, &ghost_matrices[i]);
+        ghost_eval_pos(i, (V3 *)&ghost_car_positions[i]);
+        ghost_eval_time_diff(i, &ghost_time_diffs[i]);
         if (!game_is_paused2()) {
-            value = *playback_frame_cursor;
-            converted = value;
-            if (converted < (*frame_time_cursor)[*frame_num_cursor - 1]) {
-                *playback_frame_cursor = value + 1;
+            if (ghost_playback_frames[i] < ghost_frame_times[i][ghost_frame_nums[i] - 1]) {
+                ghost_playback_frames[i]++;
             }
         }
-        ghost_eval_mtx(i, body_matrix_cursor);
-        ghost_eval_pos(i, (V3 *)(void *)((V3 *)(void *)(body_position_cursor)));
-        ghost_update_car_body( (FnObject *)(void *)(car_body_cursor), i, (f32 *)(void *)(body_position_cursor), (f32 *)(void *)(car_position_cursor), body_matrix_cursor);
-        matrix_cursor = (u8 *)matrix_cursor + 0x30;
-        car_position_cursor = (u8 *)car_position_cursor + 0xc;
-        time_diff_cursor = (u8 *)time_diff_cursor + 4;
-        frame_time_cursor++;
-        frame_num_cursor++;
-        playback_frame_cursor++;
-        body_matrix_cursor = (u8 *)body_matrix_cursor + 0x30;
-        body_position_cursor = (u8 *)body_position_cursor + 0xc;
-        car_body_cursor = (u8 *)car_body_cursor + 0x620;
+        ghost_eval_mtx(i, ghost_body_matrices[i]);
+        ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
+        ghost_update_car_body((FnObject *)&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
         i++;
     }
 }

@@ -218,7 +218,7 @@ void bg_por_queue_ship_trails(BgPorShipTrailHead *object, u32 view_count_mask) {
         position.z = (((f32 *)object->first_src)[5] + object->lower_first_z) * 0.5f;
         mathutil_mtxA_from_mtxB();
         result = ord_tbl_get_entry_for_pos(&position);
-        allocation = (BgPorTrailNode *)ord_tbl_alloc_node(12);
+        allocation = (BgPorTrailNode *)ord_tbl_alloc_node(sizeof(BgPorTrailNode));
         if (allocation != 0) {
             allocation->drawFunc = (void (*)(void))bg_por_draw_ship_trails;
             allocation->view_count_mask = view_count_mask;

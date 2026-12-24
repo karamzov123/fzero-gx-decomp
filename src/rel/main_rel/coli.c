@@ -482,7 +482,7 @@ void car_phys_apply_drive(CarBody *p, void *vel, f32 rate);
 void car_phys_update_drift_flags(CarBody *self);
 s32 car_phys_calc_course_push(CarBody *m);
 void car_phys_collide_course(CarBody *obj);
-f32 car_phys_calc_drive_force(uintptr_t car, f32 forward, f32 side, f32 slip);
+f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip);
 f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum);
 void car_phys_move_ground_point(CarBody *obj);
 s32 car_phys_probe_ground(CarBody *car);

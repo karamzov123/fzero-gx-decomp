@@ -261,7 +261,7 @@ u32 PERFInit(u32 max_samples, u32 num_frames, u32 num_events, PerfAllocFn alloc,
     perf_max_samples = max_samples;
     size = num_frames * 16 + num_frames * (max_samples * 0xb0);
     size += num_events * 16;
-    perf_frames = (PerfFrame *)alloc(num_frames * 16);
+    perf_frames = (PerfFrame *)alloc(num_frames * sizeof(PerfFrame));
     for (i = 0; i < perf_num_frames[0]; i++) {
         perf_frames[i].entries = (PerfEntry *)perf_alloc_func(max_samples * 0xb0);
         perf_frames[i].count = 0;

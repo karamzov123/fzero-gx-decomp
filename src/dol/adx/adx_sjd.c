@@ -391,7 +391,7 @@ void ADXSJD_Destroy(AdxSjdHandle *handle) {
             ADXB_Destroy(decoder);
         }
         ADXCRS_Lock();
-        memset(handle, 0, 156);
+        memset(handle, 0, sizeof(AdxSjdHandle));
         ADXCRS_Unlock();
     }
 }

@@ -379,12 +379,12 @@ AdxSjeHandle* ADXSJE_Create(s32 input_count, struct SJ** input, struct SJ* outpu
 
 void ADXSJE_Finish(void) {
     skg_init_count--;
-    memset(adxsje_obj, 0, 6016);
+    memset(adxsje_obj, 0, 8 * sizeof(AdxSjeHandle));
 }
 
 void ADXSJE_Init(void) {
     skg_init_count++;
-    memset(adxsje_obj, 0, 6016);
+    memset(adxsje_obj, 0, 8 * sizeof(AdxSjeHandle));
 }
 
 static const char s_cri_sig[7] __attribute__((aligned(8))) = "(c)CRI";
