@@ -31,9 +31,7 @@ volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
 #define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
 #define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
 
-/* The same port through a pointer, which can alias other memory: MWCC then reloads values between the writes. */
-#define GX_WRITE_ALIASED_U8(v) (*(volatile u8 *)GX_FIFO_BASE = (u8)(v))    /* volatile: hardware port */
-#define GX_WRITE_ALIASED_U32(v) (*(volatile u32 *)GX_FIFO_BASE = (u32)(v)) /* volatile: hardware port */
+/* The same port through a pointer instead of the named object: gx_pos3 in coli.c needs it to match. */
 #define GX_WRITE_ALIASED_F32(v) (*(volatile f32 *)GX_FIFO_BASE = (f32)(v)) /* volatile: hardware port */
 #else
 /* Other compilers (ports): the platform layer defines this one function, and every graphics command comes through it:
@@ -54,8 +52,6 @@ static inline void GXPortWriteF32(f32 value) {
 #define GX_WRITE_U16(v) GXPortWrite((u16)(v), 2)
 #define GX_WRITE_U32(v) GXPortWrite((u32)(v), 4)
 #define GX_WRITE_F32(v) GXPortWriteF32(v)
-#define GX_WRITE_ALIASED_U8(v) GX_WRITE_U8(v)
-#define GX_WRITE_ALIASED_U32(v) GX_WRITE_U32(v)
 #define GX_WRITE_ALIASED_F32(v) GX_WRITE_F32(v)
 #endif
 

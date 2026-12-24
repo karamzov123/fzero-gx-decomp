@@ -1,4 +1,5 @@
 #include "minmax.h"
+#include "game/screen_capture_rect.h"
 #include "game/main_rel/car_types.h"
 #include "game/light.h"
 #include "game/machine_parameters.h"
@@ -8712,15 +8713,6 @@ void game_reset_capture_count(void) {
 /* fzgx:end game_reset_capture_count */
 
 /* fzgx:begin game_capture */
-typedef struct GameCaptureRect {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-    s32 offset;
-    s32 half_size;
-} GameCaptureRect;
-
 void game_capture(void) {
     u8 ok = 1;
     u32 n;
@@ -8743,7 +8735,7 @@ void game_capture(void) {
         return;
     }
     {
-        GameCaptureRect rect = {0, 0, 640, 480, 0, 1};
+        ScreenCaptureRect rect = {0, 0, 640, 480, 0, 0, 1};
 
         sel = ScrefcSetMode(0x25, &rect, 0);
     }

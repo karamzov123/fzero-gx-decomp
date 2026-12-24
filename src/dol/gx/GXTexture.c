@@ -444,11 +444,11 @@ void __GXFlushTextureState(void);
 void GXInvalidateTexAll(void) {
     u32 reg;
     __GXFlushTextureState();
-    GX_WRITE_ALIASED_U8(97);
+    GX_WRITE_U8(97);
     reg = (0x66000000 + 4096);
-    GX_WRITE_ALIASED_U32(reg);
-    GX_WRITE_ALIASED_U8(97);
-    GX_WRITE_ALIASED_U32(0x66000000 + 4352);
+    GX_WRITE_U32(reg);
+    GX_WRITE_U8(97);
+    GX_WRITE_U32(0x66000000 + 4352);
     __GXFlushTextureState();
 }
 

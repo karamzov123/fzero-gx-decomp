@@ -2,6 +2,7 @@
 #include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "game/mode.h"
+#include "game/screen_capture_rect.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -57,10 +58,10 @@ extern void screen_effect_set_callback(u8, void *);
 extern void bg_cas_draw_dice(void);
 
 void bg_cas_load(void) {
-    u32 local[4] = {0, 0x028001E0, 0, 1};
+    ScreenCaptureRect capture = {0, 0, 640, 480, 0, 0, 1};
     BgCasWork *obj = (BgCasWork *)current_background.work;
 
-    obj->dice.effect_slot = (u8)ScrefcSetMode(35, local, 0);
+    obj->dice.effect_slot = (u8)ScrefcSetMode(35, &capture, 0);
     screen_effect_set_image(obj->dice.effect_slot, 0, boot_picture_image_ptr);
     screen_effect_set_callback(obj->dice.effect_slot, bg_cas_draw_dice);
 }

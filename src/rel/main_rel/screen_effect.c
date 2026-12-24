@@ -12,6 +12,7 @@
 #include "game/spot_light.h"
 #include "layout_check.h"
 #include "game/vec3.h"
+#include "game/screen_capture_rect.h"
 #include "font.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
@@ -24,14 +25,6 @@
 
 
 
-typedef struct {
-    s16 x, y;
-    s16 width, height;
-    s16 offset_x, offset_y;
-    s32 half_size;
-} ScreenCaptureRect;
-
-CHECK_SIZE(ScreenCaptureRect, 0x10);
 
 
 typedef struct ScreenQuadRect {

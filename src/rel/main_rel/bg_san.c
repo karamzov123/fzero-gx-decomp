@@ -1,6 +1,7 @@
 #include "minmax.h"
 #include "version.h"
 #include "game/scene_models.h"
+#include "game/screen_capture_rect.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
@@ -57,10 +58,10 @@ extern void alloc_restore_heap(void);
 extern void screen_effect_free_all(void);
 
 void bg_san_load(void) {
-    u32 local[4] = {0, 0x0280012C, 0, 1};
+    ScreenCaptureRect capture = {0, 0, 640, 300, 0, 0, 1};
     u32 result;
 
-    result = ScrefcSetMode(0x1d, local, 0);
+    result = ScrefcSetMode(0x1d, &capture, 0);
     screen_effect_set_image(result, 0, boot_picture_image_ptr);
 }
 

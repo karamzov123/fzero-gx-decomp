@@ -5670,6 +5670,8 @@ void coli_draw_no_road(void *self, void *frame, f32 t) {
 /* fzgx:begin coli_draw_road_line */
 #include "dolphin/gx.h"
 
+/* Written through a pointer: with GX_WRITE_F32 MWCC loads the coordinates of coli_draw_road_line in another order.
+   How the original spelled it is not known. */
 static inline void gx_pos3(f32 x, f32 y, f32 z) {
     GX_WRITE_ALIASED_F32(x);
     GX_WRITE_ALIASED_F32(y);
@@ -5715,12 +5717,12 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
     mathutil_mtxA_from_mtxB();
     gxutil_load_pos_nrm_mtxA();
     GXBegin(0xb0, 0, 2);
-    GX_WRITE_ALIASED_F32(a.x);
-    GX_WRITE_ALIASED_F32(a.y);
-    GX_WRITE_ALIASED_F32(a.z);
-    GX_WRITE_ALIASED_F32(b.x);
-    GX_WRITE_ALIASED_F32(b.y);
-    GX_WRITE_ALIASED_F32(b.z);
+    GX_WRITE_F32(a.x);
+    GX_WRITE_F32(a.y);
+    GX_WRITE_F32(a.z);
+    GX_WRITE_F32(b.x);
+    GX_WRITE_F32(b.y);
+    GX_WRITE_F32(b.z);
     if (hasLeft) {
         GXBegin(0xb0, 0, 2);
         gx_pos3(c.x, c.y, c.z);

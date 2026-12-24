@@ -1230,6 +1230,13 @@ s32 font_parse_char_code(const u8 *value) {
     return result;
 }
 
+/* The tag's digits are 0xRRGGBBAA in a word; FontColor has the four as bytes in that order. */
+#ifdef __MWERKS__
+#define FONT_TAG_COLOR(word) (*(FontColor *)&(word))
+#else
+#define FONT_TAG_COLOR(word) ((FontColor){(word) >> 24, (word) >> 16, (word) >> 8, (word)})
+#endif
+
 s32 font_parse_tag(u8 *text, FontState *state) {
     u32 hex_value;
     u32 tag_char;
@@ -1344,12 +1351,12 @@ s32 font_parse_tag(u8 *text, FontState *state) {
     switch (mode) {
     case 0:
         if (state != NULL) {
-            state->color = *(FontColor *)&hex_value;
+            state->color = FONT_TAG_COLOR(hex_value);
         }
         break;
     case 1:
         if (state != NULL) {
-            state->color_add = *(FontColor *)&hex_value;
+            state->color_add = FONT_TAG_COLOR(hex_value);
         }
         break;
     case 2:

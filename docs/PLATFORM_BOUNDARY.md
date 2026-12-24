@@ -8,13 +8,13 @@ SDK files that use them. The list is measured, not kept by hand:
 python3 tools/consolidate/hostlink.py --undefined   # one copy at a time: it writes build/hostlink/
 ```
 
-58 symbols on 2026-12-23. The link test uses `-nostdlib`, so the C library's own functions (libm) appear too. This says that the names
+57 symbols on 2026-12-23. The link test uses `-nostdlib`, so the C library's own functions (libm) appear too. This says that the names
 resolve, not that the game runs: it has never been run whole on a host (see "What has run on a host").
 
 | Group | Symbols | Used by | What a port does |
 |---|---|---|---|
 | Hardware registers | `__AIRegs` `__DIRegs` `__DSPRegs` `__DVDRegs` `__EXIRegs` `__MEMRegs` `__PIRegs` `__SIRegs` `__VIRegs` `OSResetPIRegs` | SDK files only (`dolphin/hw_regs.h`) | Replace the SDK file with the platform's own AI, DVD, DSP, EXI, PAD and VI layer. Do not emulate the registers. |
-| Graphics FIFO | `GXWGFifo` `__GXWGFifo` | `dolphin/gx.h` `GX_WRITE_*`, `GXVert.h`, the GX library, `gxutil.c`, `avdisp.c`, `psvec_fifo.h`, `perfdraw.c`; written directly in `effect.c`, `movie.c`, `option/_prolog.c` | Send every write to the port's command stream. `coli.c`, `title/operation.c` and `GXTev.c` write through the constant address `GX_FIFO_BASE` instead, so the link does not report them. |
+| Graphics FIFO | `GXPortWrite` | The `GX_WRITE_*` macros in `dolphin/gx.h`, which every write to the FIFO goes through | Define `GXPortWrite(bits, size)`: append the low `size` bytes of `bits` to the port's command stream, most significant byte first |
 | OS low memory | `__OSActiveThreadQueue` `__OSBusClock` `__OSCoreClock` `__OSCurrentContext` `__OSCurrentThread` `__OSDeviceCode` `__OSFPUContext` `__OSModuleInfoList` `__OSStringTable` `__OSTVMode` `__OSWirelessPadFixMode` `__EXIProbeStartTime` `PADGameChoice` `OSResetRebootFlag` `OS_REBOOT_BOOL` `GameChoice` | SDK files | Ordinary variables: `AT_EXTERN T x AT_ADDRESS(a);` is a plain `extern` on a host, so define each once. `OSResetRebootFlag` and `OS_REBOOT_BOOL` are the same byte. |
 | Boot and reset | `BOOT_REGION_START` `BOOT_REGION_END` `OSRebootClearedWord` `OSRebootHotResetCode` | `OS.c`, `OSReboot.c` | Not needed: a port does not reboot into the IPL. |
 | Linker symbols | `__ArenaLo` `__ArenaHi` `_stack_addr` `_stack_end` `_ctors` `_dtors` `_rom_copy_info` `_bss_init_info` | `__start.c`, `OS.c`, `OSThread.c`, runtime | The host's loader does this work. Give `OSInit` an arena from the host allocator. |
@@ -92,6 +92,7 @@ this library and the `force_effect_*` functions together.
 `python3 tools/consolidate/hostrun.py` compiles pieces of the game with gcc and sanitizers for 64-bit little-endian Linux and calls them
 from a test program. Nothing has run on another system. Some areas need the Japanese disc image and ffmpeg.
 It fails on a sanitizer report that `hostrun.py` does not list, and on a known fault that shows itself differently or not at all.
+`hostmodel.py` and `hostgx.py` in the same folder do this for the two graphics rows.
 
 | Piece | Compared with | Result |
 |---|---|---|
@@ -105,9 +106,11 @@ It fails on a sanitizer report that `hostrun.py` does not list, and on a known f
 | Replay record, pack, read and play back | What was recorded | Right |
 | Card checksum, ghost positions, staff ghosts | Known values, the ghosts' own goal times | Right, except the packing of 0 |
 | Collision helpers | Numeric references | Right |
+| Models and textures of the retail discs (`hostmodel.py`) | A second reading of the files | Right after a converter; the drawing code walks them but nothing is drawn |
+| GX library, sprites, glyphs, models, performance bars (`hostgx.py`) | A recorder behind `GXPortWrite`: registers and vertices | Right, except the faults listed below; no picture was made |
 
-Never run: start-up, the main loop, any game mode, conversion or use of models, textures, courses and motions, everything that draws,
-splitting `.sfd` files, the sound driver, memory card access, pad input.
+Never run: start-up, the main loop, any game mode, courses and motions beyond the areas of `hostrun.py`, a renderer behind the graphics commands,
+the drawing code outside those rows, splitting `.sfd` files, the sound driver, memory card access, pad input.
 
 ## Faults of the original game that a port has to guard
 
@@ -117,13 +120,13 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 |---|---|---|
 | `accessory_create_for_rob` (`accessory.c`) | Uses the accessory after the pool returned NULL | Skip when the pool is full |
 | `car_load_data` (`car.c`) | `texture` is unset when no texture file was found | Start it at NULL and test it |
-| `av_disp_draw_model_translucent` (`avdisp.c`) | On a skinned model it draws the opaque materials' strips with the translucent materials | Step over the opaque materials' strips first |
-| `av_disp_draw_effective_material` (`avdisp.c`) | When the draw callback skips a material, the next one draws the skipped one's strips | Advance `list` on that path too |
-| `av_material_setup` (`avmaterial.c`) | With both a multiply and an add colour, a material with one more stage than the last loses the multiply colour | Store the stage in `addStage` |
-| `av_material_append_texture_layers` (`avmaterial.c`) | A layer without a texture object also drops the layers after it | Advance `index` on that path |
-| `gxutil_set_fog` (`gxutil.c`) | Set while fog is off, it turns fog on, and `gxutil_set_fog_enable(0)` then does nothing | Note the fog kind in `fog_reg` |
+| `av_disp_draw_model_translucent` (`avdisp.c`) | On a skinned model it draws the opaque materials' strips with the translucent materials. No shipped model on the discs looked at has both kinds and is skinned | Step over the opaque materials' strips first |
+| `av_disp_draw_effective_material` (`avdisp.c`) | When the draw callback skips a material, the next one draws the skipped one's strips. No callback the game installs skips a material of a skinned model | Advance `list` on that path too |
+| `av_material_setup` (`avmaterial.c`) | With both a multiply and an add colour, a material that has exactly one stage more than the one before it loses the multiply colour: the add branch notes its stage in `multiplyStage` | Note it in `addStage` |
+| `av_material_append_texture_layers` (`avmaterial.c`) | A layer without a texture object also drops the layers after it | Advance `index` and `source` on that path |
+| `gxutil_set_fog` (`gxutil.c`) | Set while fog is off, it turns fog on, and `gxutil_set_fog_enable(0)` and `gxutil_set_material_fog_enable(0)` then do nothing | Note the fog kind in `fog_reg` |
 | `gxutil_get_vertex_size` (`gxutil.c`) | Counts 4 bytes for the fourth texture coordinate of vertex format 1, which has 8; the game asks only for format 0 | Correct the size table |
-| `TEXSprPut_Sub` (`font.c`) | Colour plus added colour wraps above 255; `sprite_draw_quad` limits it | Limit it to 255 |
+| `TEXSprPut_Sub` (`font.c`) | Colour plus added colour wraps above 255; `sprite_draw_quad` limits it. The console's picture shows the wrap (a new record name reaches it) | Optional: limit it to 255, which changes that picture |
 | `memcard_draw` (`memcard.c`) | With both slots selected it reads `memcard_slots[2]` and follows `work` untested | Test the slot and `work` |
 | `sample_lz_decode_impl` (`sample/_prolog.c`) | Returns the address of its own local | Return the value |
 | `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |

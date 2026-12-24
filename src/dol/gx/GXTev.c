@@ -49,11 +49,11 @@ void GXSetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     u32 reg = gx->tevc[stage];
 
     SET_REG_FIELD_RLWIMI(reg, 4, 12, a);
-    GX_WRITE_ALIASED_U8(0x61);
+    GX_WRITE_U8(0x61);
     SET_REG_FIELD_RLWIMI(reg, 4, 8, b);
     SET_REG_FIELD_RLWIMI(reg, 4, 4, c);
     SET_REG_FIELD_RLWIMI(reg, 4, 0, d);
-    GX_WRITE_ALIASED_U32(reg);
+    GX_WRITE_U32(reg);
     gx->tevc[stage] = reg;
     gx->bpSentNot = 0;
 }

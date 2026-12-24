@@ -3,11 +3,14 @@
 
 Compiles the GX library and the game's drawing code (gxutil, avdisp, avmaterial, sprite, font, perfdraw) with
 the host's gcc, AddressSanitizer and UndefinedBehaviorSanitizer, links them with hostgx.c, which records what goes
-through GXPortWrite and decodes it, and prints per group "ok", "DIFF" (with the first differences) or "CRASH". A group
-that fails for an understood reason says which after "known:"; any other DIFF or CRASH makes the exit status 1. Needs a
-configured build (build/GFZE01/include); uses no retail data. It checks the command stream, not a picture.
+through GXPortWrite and decodes it, and prints per group "ok", "DIFF" (with the first differences) or "CRASH". A DIFF, a
+CRASH or a sanitizer report makes the exit status 1. Known faults of the original are checks marked "retail:" in
+hostgx.c. Needs a configured build (build/GFZE01/include); uses no retail data. It checks the commands, not a picture.
 """
-import concurrent.futures as cf, pathlib, re, subprocess
+import concurrent.futures as cf, pathlib, subprocess, sys
+
+sys.path[:0] = ['tools/consolidate']
+import hostrun
 
 # The library builds registers with shifts into the sign bit, which every compiler in use defines: no shift reports.
 FLAGS = ('-std=c11 -fno-common -O1 -g -fno-strict-aliasing -fsanitize=address,undefined -fno-sanitize=shift -DBUILD_VERSION=0 -DVERSION_GFZE01 '
@@ -15,6 +18,7 @@ FLAGS = ('-std=c11 -fno-common -O1 -g -fno-strict-aliasing -fsanitize=address,un
 SOURCES = sorted(map(str, pathlib.Path('src/dol/gx').glob('*.c'))) + (
     [f'src/dol/av/{n}.c' for n in 'gxutil gxcache avdisp avmaterial avsupport avframe mathutil mathutil_vec'.split()] +
     ['src/dol/mtx/mtx44.c', 'src/rel/main_rel/sprite.c', 'src/rel/main_rel/font.c'])
+KNOWN, ALLOWED = {}, []     # as in hostrun.py: groups that fail for an understood reason, accepted sanitizer reports
 OUT = pathlib.Path('build/hostgx')
 
 
@@ -37,18 +41,7 @@ def main():
     p = subprocess.run(['gcc', *FLAGS, '-no-pie', '-Wl,--unresolved-symbols=ignore-all', *objs, '-lm', '-o', str(exe)], capture_output=True, text=True)
     if p.returncode:
         raise SystemExit(p.stderr[:4000])
-    p = subprocess.run([str(exe)], capture_output=True, text=True, errors='replace',
-                       env={'ASAN_OPTIONS': 'detect_leaks=0:exitcode=99', 'UBSAN_OPTIONS': 'print_stacktrace=0'})
-    lines = p.stdout.splitlines()
-    reports = [l[:200] for l in p.stderr.splitlines() if 'runtime error:' in l]
-    for m in re.finditer(r'ERROR: (AddressSanitizer.*?)(?: on .*)?\n(.*?)(?=\n\n)', p.stderr, re.S):
-        frame = next((l.split(' in ', 1)[-1] for l in m.group(2).splitlines() if ' src/' in l or 'hostgx.c' in l), '')
-        reports.append(f'{m.group(1)[:120]} at {frame}')
-    print('\n'.join(lines + ['    sanitizer: ' + r for r in dict.fromkeys(reports)]))
-    ok, differ, crash = (sum(l.startswith(k) for l in lines) for k in ('ok ', 'DIFF ', 'CRASH '))
-    known = sum(l.startswith('    known:') for l in lines)
-    print(f'{ok} groups ok, {differ} differ, {crash} crash; {known} of those are known')
-    if crash or differ != known or reports or p.returncode:
+    if hostrun.judge(hostrun.execute(exe), KNOWN, ALLOWED):
         raise SystemExit(1)
 
 

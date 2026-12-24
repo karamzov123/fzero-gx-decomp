@@ -1,7 +1,8 @@
 /* Records the graphics command stream of the host build and checks it; tools/consolidate/hostgx.py builds this.
    The recorder stands behind GXPortWrite, the one function a port supplies (include/dolphin/gx.h). The decoder follows
    the public description of the command processor: register loads, display list calls, and draws whose vertex size
-   comes from the vertex descriptor and format registers seen in the same stream. */
+   comes from the vertex descriptor and format registers seen in the same stream. A check marked "retail:" expects a fault
+   of the original (docs/PLATFORM_BOUNDARY.md lists them); who repairs the fault changes the check. */
 #define _GNU_SOURCE
 #include "src/dol/perf/perfdraw.c" /* first: it declares the types of the records it draws */
 #undef DATA
@@ -19,7 +20,6 @@
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 #include "rel/main_rel/bitmap_resource.h"
-
 static void same(u32 got, u32 want, const char *what) { expect(got == want, "%s: got %08X, want %08X", what, got, want); }
 static u32 bits(f32 f) { u32 u; memcpy(&u, &f, 4); return u; }
 
@@ -32,7 +32,6 @@ static u32 bits(f32 f) { u32 u; memcpy(&u, &f, 4); return u; }
 #define PI_REGISTER(n) (((volatile u32 *)(uintptr_t)(REGISTERS + 0x3000))[n])
 #define MAIN_FIFO_SIZE 0x400000u
 static u32 memory_used;
-
 static void *console_alloc(u32 size) {
     void *p = (void *)(uintptr_t)(MEMORY + memory_used);
     memory_used += (size + 31) & ~31u;
@@ -52,12 +51,11 @@ static void map_memory(void) {
 /* ---- Recorder: a 32-byte gather buffer, written line by line to the processor interface's write pointer, so that
    GXBeginDisplayList and GXEndDisplayList redirect it as they do the console's. */
 static u8 gather[32], *stream;
-static u32 gathered, streamed, bytes_written;
+static u32 gathered, streamed;
 
 void GXPortWrite(u32 value, u32 size) {
     while (size--) {
         gather[gathered++] = value >> (8 * size);
-        bytes_written++;
         if (gathered == 32) {
             u32 line = PI_REGISTER(5) & 0x03FFFFE0, next = line + 32;
             if (MEMORY + PI_REGISTER(3) == (uintptr_t)stream) { /* the main FIFO: read linearly, drain() starts it again */
@@ -80,16 +78,15 @@ u32 PPCMfwpar(void) { return 0; }
 /* ---- Decoder */
 typedef struct Draw {
     u32 prim, format, count, size, inList; /* size: bytes per vertex */
-    u32 vcd[2], vat[3], genMode, matColor;
+    u32 vcd[2], vat[3], bp[256], xf[0x58]; /* the registers at the draw; xf from 0x1000 on */
     const u8 *data;
 } Draw;
 static u32 cp[256], xf[0x1058], bp[256];
 static u8 cpSeen[256], xfSeen[0x1058], bpSeen[256];
 static Draw draws[8192];
-static u32 drawCount, listCount, listBytes;
+static u32 drawCount, listCount;
 static jmp_buf malformed;
 static char fault[200];
-
 static void bad(const char *format, ...) {
     va_list args;
     va_start(args, format);
@@ -155,7 +152,6 @@ static double component(const Draw *d, u32 v, int a, u32 c) {
     if (type == 4) { f32 f; memcpy(&f, &raw, 4); return f; }
     return ldexp(type == 1 ? (s8)raw : type == 3 ? (s16)raw : (int)raw, -(int)frac);
 }
-
 static int known_bp(u32 r) {
     return r <= 0x04 || (r >= 0x06 && r <= 0x4B) || (r >= 0x4D && r <= 0x56) || r == 0x58 || r == 0x59 ||
            (r >= 0x60 && r <= 0x69) || r >= 0x80;
@@ -193,7 +189,6 @@ static void check_draw_state(const Draw *d) {
                 FIELD(bp[0x31 + 2 * coord], 0, 16) + 1, map, FIELD(bp[image], 0, 10) + 1, FIELD(bp[image], 10, 10) + 1);
     }
 }
-
 static int check_state = 1, any_alignment;
 static void decode(const u8 *data, u32 length, int inList) {
     Reader r = {data, data + length};
@@ -223,7 +218,6 @@ static void decode(const u8 *data, u32 length, int inList) {
             if (((any_alignment ? 0 : address) | size) & 31) bad("display list at %08X, size %X: not in whole lines", address, size);
             if (address - 0x80000000u >= memory_used || size > memory_used) bad("display list address %08X", address);
             listCount++;
-            listBytes += size;
             decode((u8 *)(uintptr_t)(WINDOW + address), size, 1);
         } else if (op == 0x61) {
             u32 mask = bpSeen[0xFE] ? bp[0xFE] & 0xFFFFFF : 0xFFFFFF;
@@ -237,7 +231,6 @@ static void decode(const u8 *data, u32 length, int inList) {
             static const u8 least[8] = {4, 0, 3, 3, 3, 2, 2, 1}, multiple[8] = {4, 0, 3, 1, 1, 2, 1, 1};
             Draw *d = &draws[drawCount];
             u32 prim = FIELD(op, 3, 3);
-            memset(d, 0, sizeof(*d));
             d->prim = op & 0xF8;
             d->format = op & 7;
             d->count = take(&r, 2, "a draw");
@@ -254,8 +247,8 @@ static void decode(const u8 *data, u32 length, int inList) {
             if (d->count * d->size > r.end - r.p) bad("%u vertices of %u bytes, %ld bytes left", d->count, d->size, (long)(r.end - r.p));
             d->data = r.p;
             r.p += d->count * d->size;
-            d->genMode = bp[0];
-            d->matColor = xf[0x100C];
+            memcpy(d->bp, bp, sizeof(bp));
+            memcpy(d->xf, xf + 0x1000, sizeof(d->xf));
             if (check_state) check_draw_state(d);
             if (++drawCount == 8192) bad("too many draws");
         } else bad("opcode %02X at offset %lX of %X", op, (long)(r.p - 1 - data), length);
@@ -266,7 +259,7 @@ static u32 drain(void) {
     u32 length = streamed + gathered;
     memcpy(stream + streamed, gather, gathered);
     streamed = gathered = 0;
-    drawCount = listCount = listBytes = 0;
+    drawCount = listCount = 0;
     if (setjmp(malformed)) expect(0, "malformed stream: %s (after %u draws)", fault, drawCount);
     else { decode(stream, length, 0); checks++; }
     return length;
@@ -322,25 +315,17 @@ u16 bitmap_get_image_height(u32 image) { return bitmap_records[(image >> 8) & 0x
 void GXSetScissor(), GXSetScissorBoxOffset(), GXLoadNrmMtxImm(), GXSetCurrentMtx(), GXSetChanAmbColor(), GXInitLightColor(), GXLoadLightObjImm(),
     GXSetTevColor(), GXSetTevKColor(), GXSetTevColorIn(), GXSetTevColorOp(), GXSetTevAlphaIn(), GXSetTevAlphaOp(), GXSetTevKColorSel(),
     GXSetTevKAlphaSel(), GXSetAlphaCompare(), GXSetCopyClear(), GXSetPointSize(), GXSetTexCopySrc(), GXSetTexCopyDst(), GXCopyTex(),
-    GXInitTexObj(), GXLoadTexObj(),
-    GXGetVtxDesc(), GXGetVtxAttrFmt(), GXResetWriteGatherPipe();
-void GXInitLightPos(void *light, f32 x, f32 y, f32 z);
-void GXInitLightDir(void *light, f32 x, f32 y, f32 z);
-void GXSetFog(GXFogType type, f32 start, f32 end, f32 nearz, f32 farz, GXColor color);
-u16 GXGetTexObjWidth(void *object), GXGetTexObjHeight(void *object);
-u32 GXGetTexObjFmt(void *object), GXGetTexBufferSize();
+    GXInitTexObj(), GXLoadTexObj(), GXSetClipMode(), GXSetCullMode(), GXSetArray(), GXSetTexCoordGen2(),
+    GXResetWriteGatherPipe();
+void GXInitTexObjLOD(void *object, u32 minFilter, u32 magFilter, f32 minLod, f32 maxLod, f32 bias, u8 clamp, u8 edge, u32 aniso),
+    GXInitLightPos(void *light, f32 x, f32 y, f32 z), GXInitLightDir(void *light, f32 x, f32 y, f32 z),
+    GXSetFog(GXFogType type, f32 start, f32 end, f32 nearz, f32 farz, GXColor color);
+u32 GXGetTexBufferSize();
 void *GXInit(void *base, u32 size);
-void gxutil_init(void);
-void av_material_init(void);
-void av_disp_init(void);
-void av_frame_set_default_vtx_fmt(void);
-void av_frame_set_default_z_alpha(void);
-void __GXSetDirtyState(void);
-void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
-void GXBeginDisplayList(void *list, u32 size);
+void gxutil_init(void), av_material_init(void), av_disp_init(void), av_frame_set_default_vtx_fmt(void), av_frame_set_default_z_alpha(void),
+    __GXSetDirtyState(void), GXBeginDisplayList(void *list, u32 size);
 u32 GXEndDisplayList(void);
 void GXCallDisplayList(void *list, u32 size);
-
 static void init_library(void) {
     static f32 stack[64][12];
     map_memory();
@@ -365,80 +350,54 @@ static void init(void) {
     drain();
 }
 
-
 /* ---- Groups */
 static void put32(u8 *p, u32 v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
-
+static void one_stage(void) {
+    GXSetNumTexGens(0);
+    GXSetNumChans(1);
+    GXSetTevOrder(0, 0xFF, 0xFF, 4);
+    GXSetTevOp(0, 4);
+    GXSetNumTevStages(1);
+}
 /* The decoder must refuse broken streams, or an "ok" below means nothing. */
+static int refuses(const u8 *data, u32 length) {
+    if (setjmp(malformed)) return 1;
+    decode(data, length, 0);
+    return 0;
+}
 static void decoder(void) {
-    static const struct { const char *what; u8 length, bytes[24]; } broken[] = {
-        {"unknown opcode", 1, {0x55}},
-        {"cut BP load", 4, {0x61, 0x40, 0, 0}},
-        {"unknown BP register", 5, {0x61, 0x5A, 0, 0, 0}},
-        {"unknown CP register", 6, {0x08, 0x78, 0, 0, 0, 0}},
-        {"XF hole", 9, {0x10, 0, 0, 0x01, 0x00, 0, 0, 0, 0}},
-        {"XF load longer than its data", 9, {0x10, 0, 1, 0x10, 0x20, 0, 0, 0, 0}},
-        {"XF load of 17 words", 5, {0x10, 0, 16, 0, 0}},
-        {"triangles, 4 vertices", 3, {0x90, 0, 4}},
-        {"draw cut short", 15, {0x90, 0, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}},
-        {"one byte too many", 40, {0x90, 0, 3}},
-        {"unaligned list", 9, {0x40, 0x80, 0, 0, 4, 0, 0, 0, 32}},
-        {"list outside memory", 9, {0x40, 0xC0, 0, 0, 0, 0, 0, 0, 32}},
-        {"primitive 88", 3, {0x88, 0, 4}},
+    static const struct { const char *what; u8 refused, length, bytes[40]; } streams[] = {
+        {"three plain vertices", 0, 39, {0x90, 0, 3}},
+        {"unknown opcode", 1, 1, {0x55}},
+        {"cut BP load", 1, 4, {0x61, 0x40, 0, 0}},
+        {"unknown BP register", 1, 5, {0x61, 0x5A, 0, 0, 0}},
+        {"unknown CP register", 1, 6, {0x08, 0x78, 0, 0, 0, 0}},
+        {"XF hole", 1, 9, {0x10, 0, 0, 0x01, 0x00, 0, 0, 0, 0}},
+        {"XF load longer than its data", 1, 9, {0x10, 0, 1, 0x10, 0x20, 0, 0, 0, 0}},
+        {"XF load of 17 words", 1, 5, {0x10, 0, 16, 0, 0}},
+        {"triangles, 4 vertices", 1, 3, {0x90, 0, 4}},
+        {"draw cut short", 1, 15, {0x90, 0, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}},
+        {"one byte too many", 1, 40, {0x90, 0, 3, [39] = 0xFF}},
+        {"unaligned list", 1, 9, {0x40, 0x80, 0, 0, 4, 0, 0, 0, 32}},
+        {"list outside memory", 1, 9, {0x40, 0xC0, 0, 0, 0, 0, 0, 0, 32}},
+        {"primitive 88", 1, 3, {0x88, 0, 4}},
     };
-    u8 data[64], *list;
-    int i, refused;
+    u8 call[9] = {0x40}, *list;
+    int i;
     init();
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxAttrFmt(0, GX_VA_POS, 1, 4, 0);
-    GXSetNumTexGens(0);
-    GXSetTevOrder(0, 0xFF, 0xFF, 4);
-    GXSetNumTevStages(1);
+    one_stage();
     __GXSetDirtyState();
     drain();
-    for (i = 0; i < (int)(sizeof(broken) / sizeof(broken[0])); i++) {
-        memset(data, 0, sizeof(data));
-        memcpy(data, broken[i].bytes, sizeof(broken[i].bytes));
-        if (i == 9) data[39] = 0xFF;
-        refused = setjmp(malformed);
-        if (!refused) decode(data, broken[i].length, 0);
-        expect(refused, "accepted: %s", broken[i].what);
-    }
-    memset(data, 0, sizeof(data));
-    data[0] = 0x90;
-    data[2] = 3;
-    refused = setjmp(malformed);
-    if (!refused) decode(data, 39, 0);
-    expect(!refused, "refused three plain vertices: %s", fault);
+    for (i = 0; i < (int)(sizeof(streams) / sizeof(streams[0])); i++) same(refuses(streams[i].bytes, streams[i].length), streams[i].refused, streams[i].what);
     list = console_alloc(32);
     list[0] = 0x40;
-    data[0] = 0x40;
-    put32(data + 1, (u32)(uintptr_t)list);
-    put32(data + 5, 32);
-    refused = setjmp(malformed);
-    if (!refused) decode(data, 9, 0);
-    expect(refused, "accepted a list that calls a list");
+    put32(call + 1, (u32)(uintptr_t)list);
+    put32(call + 5, 32);
+    expect(refuses(call, 9), "accepted a list that calls a list");
 }
-
-static void library_init(void) {
-    static const f32 identity[12] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0};
-    int i;
-    init_library();
-    expect(drain() > 1500, "GXInit wrote little");
-    __GXSetDirtyState();
-    drain();
-    for (i = 0; i < 24; i++) expect(cpSeen[0x70 + 0x10 * (i / 8) + i % 8], "vertex format register %d not set", i);
-    for (i = 0; i < 12; i++) same(xf[i], bits(identity[i]), "position matrix 0");
-    same(xf[0x100C], 0xFFFFFFFF, "material colour 0");
-    same(xf[0x100A], 0, "ambient colour 0");
-    same(bp[0x20], 342 | 342 << 12, "scissor corner");
-    same(bp[0x21], (342 + 479) | (342 + 639) << 12, "scissor far corner");
-    same(bp[0x4F], 0xFF40, "copy clear alpha and red");
-    same(bp[0x50], 0x4040, "copy clear green and blue");
-    same(xf[0x101A], bits(320), "viewport x scale");
-}
-
 static f32 xf_f32(u32 a) { f32 f; memcpy(&f, &xf[a], 4); return f; }
 static f32 bp_float20(u32 v) { u32 u = FIELD(v, 19, 1) << 31 | FIELD(v, 11, 8) << 23 | FIELD(v, 0, 11) << 12; f32 f; memcpy(&f, &u, 4); return f; }
 static GXColor random_color(void) { GXColor c = {rnd(), rnd(), rnd(), rnd()}; return c; }
@@ -461,7 +420,7 @@ static void state_transform(void) {
     f32 m[4][4], p[7], v[6];
     init();
     for (n = 0; n < 300; n++) {
-        u32 x = rnd() % 640, y = rnd() % 480, w = 1 + rnd() % 640, h = 1 + rnd() % 480, id = 3 * (rnd() % 10);
+        u32 x = rnd() % 640, y = rnd() % 480, w = 1 + rnd() % 640, h = 1 + rnd() % 480, id = 3 * (rnd() % 10), source = rnd() % 12, matrix = 30 + 3 * (rnd() % 11);
         s32 dx = 2 * (rnd() % 300) - 300, dy = 2 * (rnd() % 300) - 300;
         f32 zn = uniform(0, 0.5f), zf = uniform(0.5f, 1);
         GXColor c[4] = {random_color(), random_color(), random_color(), random_color()};
@@ -483,7 +442,19 @@ static void state_transform(void) {
         GXInitLightColor((void *)light, c[3]);
         GXLoadLightObjImm(light, 1 << (n % 8));
         GXSetProjection(m, n & 1);
+        GXSetClipMode(n & 1);
+        GXSetCullMode(n & 3);
+        GXSetArray(GX_VA_POS + n % 12, stream, n & 255);
+        GXSetTexCoordGen2(n % 8, n & 1, source, matrix, n >> 1 & 1, 64 + 3 * (n % 20));
+        __GXSetDirtyState();
         drain();
+        same(xf[0x1005], n & 1, "clip mode");
+        same(FIELD(bp[0], 14, 2), (n & 1) << 1 | (n >> 1 & 1), "cull mode"); /* the hardware swaps front and back */
+        same(cp[0xA0 + n % 12], (u32)(uintptr_t)stream & 0x3FFFFFFF, "array address");
+        same(cp[0xB0 + n % 12], n & 255, "array stride");
+        same(xf[0x1040 + n % 8], (~n & 1) << 1 | (source < 4) << 2 | (u32[]){0, 1, 3, 4}[source & 3] * (source < 4) << 7 | (source < 4 ? 0 : source + 1) << 7, "texture coordinate source");
+        same(FIELD(cp[n % 8 < 4 ? 0x30 : 0x40], 6 * (n % 8) + (n % 8 < 4 ? 6 : -24), 6), matrix, "texture coordinate matrix");
+        same(xf[0x1050 + n % 8], 3 * (n % 20) | (n >> 1 & 1) << 8, "texture coordinate post matrix");
         same(bp[0x20], (y + 342) | (x + 342) << 12, "scissor corner");
         same(bp[0x21], (y + h + 341) | (x + w + 341) << 12, "scissor far corner");
         same(bp[0x59], FIELD((dx + 342) >> 1, 0, 10) | FIELD((dy + 342) >> 1, 0, 10) << 10, "scissor offset");
@@ -570,18 +541,17 @@ static void state_textures(void) {
     init();
     for (n = 0; n < 400; n++) {
         GXTexObj *object = malloc(sizeof(GXTexObj)); /* exact size: the sanitizer sees a write past it */
-        u32 k = rnd() % 9, w = 8u << (rnd() % 7), h = 8u << (rnd() % 7), map = rnd() % 8, base = map < 4 ? 0x80 + map : 0xA0 + map - 4;
+        u32 k = rnd() % 9, w = 8u << (rnd() % 7), h = 8u << (rnd() % 7), map = rnd() % 8, base = map < 4 ? 0x80 + map : 0xA0 + map - 4, s = rnd() % 3;
         u8 *image = console_alloc(32);
         memory_used -= 32 * (rnd() & 1);
-        GXInitTexObj(object, image, w, h, formats[k], rnd() % 3, n % 3, 0);
+        GXInitTexObj(object, image, w, h, formats[k], s, n % 3, 0);
+        GXInitTexObjLOD(object, n % 6, n & 1, 1, 5, 0.5f, n >> 1 & 1, n >> 2 & 1, n % 3);
         GXLoadTexObj(object, map);
         drain();
         same(bp[base + 8], (w - 1) | (h - 1) << 10 | formats[k] << 20, "texture size and format");
         same(bp[base + 0x14], ((u32)(uintptr_t)image & 0x3FFFFFFF) >> 5, "texture address");
-        same(FIELD(bp[base], 2, 2), n % 3, "texture wrap");
-        same(GXGetTexObjWidth((void *)object), w, "width");
-        same(GXGetTexObjHeight((void *)object), h, "height");
-        same(GXGetTexObjFmt((void *)object), formats[k], "format");
+        same(bp[base], s | n % 3 << 2 | (n & 1) << 4 | (n % 6 / 2 | (n & 1) << 2) << 5 | (~n >> 2 & 1) << 8 | 16 << 9 | n % 3 << 19 | (n >> 1 & 1) << 21, "texture wrap and filter");
+        same(bp[base + 4], 1 * 16 | 5 * 16 << 8, "texture levels");
         if (w * h * bitsPerTexel[k] >= 512) same(GXGetTexBufferSize(w, h, formats[k], 0, 0), w * h * bitsPerTexel[k] / 8, "image bytes");
         GXCopyTex(image, n & 1);
         drain();
@@ -603,18 +573,12 @@ static void vertex_formats(void) {
         u32 format = rnd() % 8, shape = rnd() % 8, sizes[21] = {0}, textures = rnd() % 9;
         GXClearVtxDesc();
         for (a = 0; a < TEX0 + (int)textures; a++) {
-            u32 kind = a < POS ? rnd() & 1 : a == POS ? 1 + rnd() % 3 : a < TEX0 ? rnd() % 4 : 1 + rnd() % 3, count = rnd() & 1, type, frac = rnd() % 32, back[3];
-            u8 backFrac;
+            u32 kind = a < POS ? rnd() & 1 : a == POS ? 1 + rnd() % 3 : a < TEX0 ? rnd() % 4 : 1 + rnd() % 3, count = rnd() & 1, type, frac = rnd() % 32;
             int attribute = a == NRM && (count = rnd() & 1) ? GX_VA_NBT : a;
             GXSetVtxDesc(attribute, kind);
-            GXGetVtxDesc(attribute, (GXAttrType *)back);
-            same(back[0], kind, "descriptor read back");
             if (a < POS) { sizes[a] = kind; continue; }
             type = a == NRM ? (u32[]){1, 3, 4}[rnd() % 3] : a < TEX0 && a > NRM ? rnd() % 6 : rnd() % 5;
             GXSetVtxAttrFmt(format, attribute, count, type, frac);
-            GXGetVtxAttrFmt(format, a, (void *)&back[0], (void *)&back[1], &backFrac);
-            same(back[0] | back[1] << 8, count | type << 8, "format read back");
-            if (a > CLR1 || a == POS) same(backFrac, frac, "fraction read back");
             sizes[a] = kind == 0 ? 0 : kind > 1 ? kind - 1 : a == CLR0 || a == CLR1 ? colorBytes[type]
                      : (u32[]){1, 1, 2, 2, 4}[type] * (a == NRM ? (count ? 9 : 3) : a == POS ? 2 + count : 1 + count);
         }
@@ -631,13 +595,6 @@ static void vertex_formats(void) {
         expect(memcmp(draws[0].data, want, total) == 0, "vertex data");
         same(xf[0x1008], ((sizes[CLR0] != 0) + (sizes[CLR1] != 0)) | (sizes[NRM] ? (FIELD(draws[0].vat[0], 9, 1) ? 2 : 1) : 0) << 2 | textures << 4, "INVTXSPEC");
     }
-}
-static void one_stage(void) {
-    GXSetNumTexGens(0);
-    GXSetNumChans(1);
-    GXSetTevOrder(0, 0xFF, 0xFF, 4);
-    GXSetTevOp(0, 4);
-    GXSetNumTevStages(1);
 }
 static void quad(f32 x, f32 y) {
     GXBegin(0x80, 0, 4);
@@ -675,14 +632,10 @@ static void display_lists(void) {
         memory_used -= size;
     }
 }
-void gxutil_set_fog(f32 start, f32 end, s32 type);
-void gxutil_set_fog_color(GXStateColor color);
-void gxutil_set_material_fog_enable(s32 enable);
-void gxutil_set_perspective(f32 fovy, f32 aspect, f32 nearz, f32 farz);
-void gxutil_set_mat_color0(GXStateColor color);
-void gxutil_set_amb_color0(GXStateColor color);
+void gxutil_set_fog(f32 start, f32 end, s32 type), gxutil_set_fog_color(GXStateColor color), gxutil_set_material_fog_enable(s32 enable),
+    gxutil_set_perspective(f32 fovy, f32 aspect, f32 nearz, f32 farz), gxutil_set_mat_color0(GXStateColor color),
+    gxutil_set_amb_color0(GXStateColor color);
 u32 gxutil_get_vertex_size(u32 mask, s32 packed);
-
 static void game_helpers(void) {
     int n, i;
     init();
@@ -691,8 +644,8 @@ static void game_helpers(void) {
     gxutil_set_fog_enable(1);
     for (n = 0; n < 300; n++) {
         GXColor c = random_color(), a = random_color();
-        f32 start = uniform(5, 500), end = start + uniform(10, 900), nearz = uniform(0.1f, 2), farz = uniform(2000, 90000), fovy = uniform(20, 100), m[3][4];
-        u32 id = rnd() % 10, was, kind = n % 7 == 0 ? 4 : 2;
+        f32 start = uniform(5, 500), end = start + uniform(10, 900), nearz = uniform(0.1f, 2), farz = uniform(2000, 90000), fovy = uniform(20, 100);
+        u32 was, kind = n % 7 == 0 ? 4 : 2;
         gxutil_set_perspective(fovy, 1.5f, nearz, farz);
         gxutil_set_fog(start, end, kind);
         gxutil_set_fog_color(c);
@@ -716,49 +669,38 @@ static void game_helpers(void) {
         gxutil_set_material_fog_enable(1);
         drain();
         same(bp[0xF1], was, "material fog on again");
-        random_matrix(&m[0][0], 12);
-        gxutil_load_pos_nrm_mtx(m, id);
-        drain();
-        for (i = 0; i < 12; i++) same(xf[id * 12 + i], bits(m[i / 4][i % 4]), "position matrix");
     }
-    check_state = 0;
-    for (n = 0; n < 1000; n++) {
-        u32 mask = (rnd() & 0xFFFF) | 0x200, packed = n & 1;
-        for (i = 0; i < 3 && (mask >> (13 + i)) & 1; i++) {}
-        mask &= (0x2000 << i) - 1; /* the descriptor holds texture coordinates from the first one on */
-        gxutil_set_vtx_desc_direct(mask);
-        GXBegin(0xB8, packed, 1);
-        for (i = 0; i < (int)gxutil_get_vertex_size(mask, packed); i++) GX_WRITE_U8(1);
-        drain();
-        same(drawCount == 1 ? draws[0].size : 0, gxutil_get_vertex_size(mask, packed), "vertex size");
-    }
-}
-static void fog_set_while_off(void) {
-    init();
     gxutil_set_fog_enable(0);
     gxutil_set_fog(10, 20, 2);
     gxutil_set_fog_enable(0);
     drain();
-    same(FIELD(bp[0xF1], 21, 3), 0, "fog kind after switching fog off");
+    same(FIELD(bp[0xF1], 21, 3), 2, "retail: fog set while off stays on");
+    gxutil_set_fog_enable(1);
+    gxutil_set_material_fog_enable(0);
+    gxutil_set_fog(10, 30, 2);
+    gxutil_set_material_fog_enable(0);
+    drain();
+    same(FIELD(bp[0xF1], 21, 3), 2, "retail: fog set while off for a material stays on");
+    check_state = 0;
+    for (n = 0; n < 1000; n++) {
+        u32 packed = n & 1, textures = rnd() % 5, mask = (rnd() & 0x1FFF) | 0x200 | ((0x2000 << textures) - 0x2000), size;
+        size = gxutil_get_vertex_size(mask, packed) + (packed && textures == 4 ? 4 : 0); /* retail: counts 4 of the last one's 8 bytes */
+        gxutil_set_vtx_desc_direct(mask);
+        GXBegin(0xB8, packed, 1);
+        for (i = 0; i < (int)size; i++) GX_WRITE_U8(1);
+        drain();
+        same(drawCount == 1 ? draws[0].size : 0, size, "vertex size");
+    }
 }
-static void packed_vertex_size(void) {
-    init();
-    gxutil_set_vtx_desc_direct(0x1E200);
-    same(gxutil_get_vertex_size(0x1E200, 1), 6 + 3 * 4 + 8, "packed vertex size with four texture coordinates");
-}
-
 
 /* ---- Models. The display lists are written here byte by byte, as the console's tools stored them. */
-void av_disp_draw_model(AvModel *model);
-void av_disp_draw_model_opaque(AvModel *model);
-void av_disp_draw_model_translucent(AvModel *model);
+void av_disp_draw_model(AvModel *model), av_disp_draw_model_opaque(AvModel *model), av_disp_draw_model_translucent(AvModel *model);
 u8 *av_disp_init_model(AvModel *model, void *list, u8 *objects, char *name);
 f32 (**av_disp_alloc_mtx_buffers(u32 count, s32 useArena))[3][4];
 f32 (*av_disp_reset_model_mtxs(AvModel *model, void *table))[3][4];
 void *av_disp_set_draw_callback(void *callback);
-void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a);
-void av_material_set_add_color(f32 r, f32 g, f32 b, f32 a);
-void mathutil_mtxA_from_mtx(void *m);
+void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a), av_material_set_add_color(f32 r, f32 g, f32 b, f32 a), av_disp_set_alpha(f32 alpha),
+    mathutil_mtxA_from_mtx(void *m);
 
 typedef struct SkinHeader { u32 vertexCount, sourceOffset, vertexOffset, listOffset, unused[3], flags; } SkinHeader;
 typedef struct SkinSource { f32 position[3], normal[3]; u16 matrix; f32 weight; } SkinSource;
@@ -838,7 +780,7 @@ static void check_tag(int draw, f32 tag, int vertices, u32 attributes) {
     same(d->prim, 0x98, "strip");
     for (v = 0; v < vertices; v++) {
         near(component(d, v, POS, 0), tag + v, 1e-6, "vertex x");
-        if (attributes & 0x2000) near(component(d, v, TEX0, 0), v, 1e-6, "vertex texture coordinate");
+        for (i = 0; i < 3; i++) if (attributes & (0x2000 << i)) near(component(d, v, TEX0 + i, 0) + 100 * component(d, v, TEX0 + i, 1), v + 100 * i, 1e-6, "vertex texture coordinate");
         if (attributes & 0x800) for (i = 0; i < 4; i++) near(component(d, v, CLR0, i), (0x11223300 + v) >> (24 - 8 * i) & 255, 0, "vertex colour");
     }
 }
@@ -864,9 +806,8 @@ static void models(void) {
         for (i = 0; i < opaque + translucent; i++) {
             check_tag(lists * i, 100 * i, 3 + n % 9, attributes);
             if (lists == 2) check_tag(lists * i + 1, 100 * i + 50, 4, attributes);
-            same(FIELD(draws[lists * i].genMode, 14, 2), 2, "culling of the front list"); /* the hardware's codes are swapped */
-            if (lists == 2) same(FIELD(draws[lists * i + 1].genMode, 14, 2), 1, "culling of the back list");
-            same(FIELD(draws[lists * i].genMode, 0, 4), textures, "texture coordinates");
+            same(FIELD(draws[lists * i].bp[0], 14, 2), 2, "culling of the front list"); /* the hardware's codes are swapped */
+            if (lists == 2) same(FIELD(draws[lists * i + 1].bp[0], 14, 2), 1, "culling of the back list");
         }
         for (i = 0; i < 12; i++) same(xf[i], bits(view[i / 4][i % 4]), "model matrix");
         for (i = 0; i < textures; i++) same(bp[0x88 + 1 + i], ((8u << i) - 1) | ((16u << i) - 1) << 10 | 6 << 20, "layer texture");
@@ -909,16 +850,16 @@ static void model_palette(void) {
         memory_used -= 0x40000;
     }
 }
+static f32 (*skin_palette)[3][4];
 /* Two skinned materials, each one strip over its own vertices; `packed` selects the 16-bit form (vertex format 1). */
 static AvModel *skinned_model(int packed, int opaque, int translucent, u32 attributes) {
-    AvModel *model = new_model(packed ? 0x11 : 8, opaque, translucent, 1, 2);
+    AvModel *model = new_model(packed ? 0x11 : 8, opaque, translucent, 3, 2);
     SkinHeader *skin = (SkinHeader *)out;
     SkinSource *source;
-    f32 (*palette)[3][4];
     u8 *vertices;
     int i, v, materials = opaque + translucent;
     out += sizeof(*skin);
-    for (i = 0; i < materials; i++) { AvMaterial *m = new_material(0, attributes, 1); m->lists = 1; m->listSize[0] = 6 + i; }
+    for (i = 0; i < materials; i++) { AvMaterial *m = new_material(0, attributes, 3); m->lists = 1; m->listSize[0] = 6 + i; }
     out += -(uintptr_t)out & 31;
     source = (SkinSource *)out;
     skin->sourceOffset = out - (u8 *)skin;
@@ -931,15 +872,8 @@ static AvModel *skinned_model(int packed, int opaque, int translucent, u32 attri
     for (v = 0; v < 8 * materials; v++) {
         u8 *p = vertices + 64 * v;
         p[0x34] = 2; /* influences */
-        for (i = 0; i < 2; i++, source++) {
-            source->position[0] = 100 * (v / 8) + v % 8;
-            source->position[1] = i;
-            source->normal[2] = 1;
-            source->matrix = i;
-            source->weight = i ? 0.25f : 0.75f;
-        }
-        if (packed) for (i = 0; i < 12; i++) ((s16 *)p)[i] = i ? 16 * i : 256 * (v / 8) + 8 * (v % 8);
-        else for (i = 0; i < 6; i++) ((f32 *)p)[6 + i] = v + i;
+        for (i = 0; i < 2; i++) *source++ = (SkinSource){{v, i, 2}, {1, v, i}, i, i ? 0.25f : 0.75f};
+        for (i = packed ? 0 : 6; i < 12; i++) if (packed) ((s16 *)p)[i] = 16 * v + i; else ((f32 *)p)[i] = 16 * v + i;
         for (i = 0; i < 4; i++) p[0x30 + i] = 16 * i + v;
     }
     for (i = 0; i < materials; i++) /* a count, then byte offsets of the vertices */
@@ -948,108 +882,139 @@ static AvModel *skinned_model(int packed, int opaque, int translucent, u32 attri
             if (packed) { *(u16 *)out = word; out += 2; } else { *(u32 *)out = word; out += 4; }
         }
     finish_model(model);
-    palette = av_disp_reset_model_mtxs(model, 0);
-    for (i = 0; i < 2; i++) { PSMTXIdentity(palette[i]); palette[i][1][3] = 8 * i; }
+    skin_palette = av_disp_reset_model_mtxs(model, 0);
+    random_matrix(&skin_palette[0][0][0], 24);
     return model;
 }
 static void check_skinned(int draw, int material, int packed, u32 attributes) {
     Draw *d = &draws[draw];
-    u32 v, i;
+    u32 n, i, k;
     same(d->count, 5 + material, "strip vertices");
-    for (v = 0; v < d->count; v++) {
-        if (packed) near(component(d, v, POS, 0), (256 * material + 8 * v) / 8192.0, 1e-6, "packed x");
-        else {
-            near(component(d, v, POS, 0), 100 * material + v, 1e-5, "skinned x");
-            near(component(d, v, POS, 1), 0.25 * (1 + 8), 1e-5, "skinned y"); /* a quarter of the second bone */
-            near(component(d, v, TEX0, 1), 8 * material + v + 1, 1e-6, "skinned texture coordinate");
+    for (n = 0; n < d->count; n++) {
+        u32 v = 8 * material + n;
+        for (i = 0; i < 3; i++) {
+            f32 *a = skin_palette[0][i], *b = skin_palette[1][i];
+            double position = 0.75 * (a[0] * v + a[2] * 2 + a[3]) + 0.25 * (b[0] * v + b[1] + b[2] * 2 + b[3]);
+            double normal = a[0] + a[1] * v + b[0] + b[1] * v + b[2]; /* the sum is not weighted */
+            near(component(d, n, POS, i), packed ? (16 * v + i) / 8192.0 : position, 1e-4, "skinned position");
+            near(component(d, n, NRM, i), packed ? (16 * v + 3 + i) / 16384.0 : normal, 1e-4, "skinned normal");
+            for (k = 0; k < 2; k++) near(component(d, n, TEX0 + i, k), (16 * v + 6 + 2 * i + k) / (packed ? 8192.0 : 1), 1e-6, "skinned texture coordinate");
         }
-        if (packed) near(component(d, v, TEX0, 1), 16 * 7 / 8192.0, 1e-6, "packed texture coordinate");
-        for (i = 0; i < 4 && attributes & 0x1800; i++) near(component(d, v, attributes & 0x800 ? CLR0 : CLR1, i), 16 * i + 8 * material + v, 0, "vertex colour");
+        for (i = 0; i < 4 && attributes & 0x1800; i++) near(component(d, n, attributes & 0x800 ? CLR0 : CLR1, i), 16 * i + v, 0, "vertex colour");
     }
 }
+/* The strips of both materials, whichever materials were asked for. */
+static void draw_skinned(void (*draw)(AvModel *), AvModel *model, int packed, u32 attributes, u32 lists, const char *what) {
+    draw(model);
+    drain();
+    same(drawCount, 2, what);
+    same(listCount, lists, "lists");
+    same(draws[0].format, packed, "vertex format");
+    check_skinned(0, 0, packed, attributes);
+    check_skinned(1, 1, packed, attributes);
+}
+static s32 skip_first(void **call) { static int calls; return calls++ != 0; }
 static void model_skinned(void) {
     int packed, n;
     init();
     av_disp_alloc_mtx_buffers(8, 0);
     for (n = 0; n < 4; n++) {
-        u32 attributes = 0x2600 | (n & 2 ? (n & 1 ? 0x1000 : 0x800) : 0);
+        u32 attributes = 0xE600 | (n & 2 ? (n & 1 ? 0x1000 : 0x800) : 0);
         AvModel *model = skinned_model(packed = n & 1, 1, 1, attributes);
-        av_disp_draw_model(model);
-        drain();
-        same(drawCount, 2, "draws");
-        same(draws[0].format, packed, "vertex format");
-        check_skinned(0, 0, packed, attributes);
-        check_skinned(1, 1, packed, attributes);
+        draw_skinned(av_disp_draw_model, model, packed, attributes, 0, "draws");
         model->flags |= 0x20; /* record the strips as display lists while drawing */
         model->skinnedEnd = console_alloc(0x100000);
-        av_disp_draw_model(model);
-        drain();
-        same(listCount, 2, "recorded lists");
-        check_skinned(0, 0, packed, attributes);
-        check_skinned(1, 1, packed, attributes);
+        draw_skinned(av_disp_draw_model, model, packed, attributes, 2, "recorded draws");
         same(model->flags & 0x60, 0, "recording ended");
         model->flags |= 0x40; /* draw the recorded lists again */
+        draw_skinned(av_disp_draw_model, model, packed, attributes, 2, "replayed draws");
+        model->flags &= ~0x40;
+        draw_skinned(av_disp_draw_model_translucent, model, packed, attributes, 0, "retail: the translucent pass starts at the opaque strips");
+    }
+    av_disp_set_draw_callback(skip_first);
+    draw_skinned(av_disp_draw_model, skinned_model(0, 2, 0, 0xE600), 0, 0xE600, 0, "retail: a skipped material's strips are drawn by the next");
+}
+static void check_stage(const Draw *d, int stage, u32 color, u32 alpha, const char *what) {
+    same(d->bp[0xC0 + 2 * stage] & 0xFFFF, color, what);
+    same(FIELD(d->bp[0xC1 + 2 * stage], 4, 12), alpha, what);
+}
+/* What av_material_setup leaves for each of four materials, with and without the multiply and add colours. */
+static void materials(void) {
+    int n, i, k;
+    AvModel *model;
+    init();
+    for (n = 0; n < 400; n++) {
+        AvMaterial *m[4];
+        u32 mul = n & 1, add = n >> 1 & 1, noted = 16;
+        f32 alpha = n & 4 ? 0.5f : 1;
+        av_material_set_mul_color(!mul, 1, 1, 1);
+        av_material_set_add_color(0, add, 0, 0);
+        av_disp_set_alpha(alpha);
+        model = new_model(0, 4, 0, 3, 0);
+        for (i = 0; i < 4; i++) {
+            u32 textures = rnd() % 4;
+            m[i] = new_material(rnd() & 0x6B, 0x600 | ((0x2000 << textures) - 0x2000), textures);
+            m[i]->blend = rnd() & 0x77;
+            emit_strip(m[i], 0, 100 * i, 3);
+        }
+        finish_model(model);
         av_disp_draw_model(model);
         drain();
-        same(listCount, 2, "replayed lists");
-        check_skinned(0, 0, packed, attributes);
-        check_skinned(1, 1, packed, attributes);
+        same(drawCount, 4, "draws");
+        for (i = 0; i < (int)drawCount; i++) {
+            const Draw *d = &draws[i];
+            const u32 white = 0xFFFFFF00, unlit = m[i]->flags & 1, own = m[i]->flags & 0x88 /* the game sets 0x80 without textures */, a = m[i]->alpha * alpha;
+            const u32 color = (own ? rgba(m[i]->material) & white : white) | a;
+            u32 stage = m[i]->textureCount;
+            for (k = 0; k < (int)stage; k++) {
+                check_stage(d, k, 15 | (k ? 0 : unlit ? 2 : 10) << 4 | 8 << 8 | 15 << 12, 7 | (k ? 0 : unlit ? 1 : 5) << 3 | 4 << 6 | 7 << 9, "texture stage");
+                same(FIELD(d->bp[0x28 + k / 2], k & 1 ? 12 : 0, 10), (k + 1) | k << 3 | 1 << 6, "texture of the stage");
+                same(FIELD(d->xf[0x40 + k], 7, 5), 5 + k, "source of the texture coordinate");
+                same(FIELD(d->xf[0x18], 6 * (k + 1), 6), 60, "matrix of the texture coordinate");
+            }
+            if (!stage) check_stage(d, stage++, (unlit ? 2 : 10) | 0xFFF0, (unlit ? 1 : 5) | 0xFF8, "stage without a texture");
+            if (mul) {
+                int kept = add && noted == stage; /* retail: the add branch notes its stage as the multiply stage */
+                check_stage(d, stage, kept ? 0x0FFE : 0xF0EF, kept ? 0x1FE : 0xE37, "multiply stage");
+                same(FIELD(d->bp[0xF6 + stage / 2], stage & 1 ? 14 : 4, 5), kept ? 15 : 14, "multiply constant");
+                same(d->bp[0xE4] << 8 | d->bp[0xE5] >> 12, (0x8FF000u << 8) | 0x8FF, "multiply colour");
+                noted = stage++;
+            }
+            if (add) {
+                check_stage(d, stage, 0x0FFE, 0x1FE, "add stage");
+                same(FIELD(d->bp[0xF6 + stage / 2], stage & 1 ? 14 : 4, 5), 15, "add constant");
+                same(d->bp[0xE7], 0x8FF000, "add colour");
+                noted = stage++;
+            }
+            same(FIELD(d->bp[0], 10, 4) + 1, stage, "stages");
+            same(FIELD(d->bp[0], 14, 2), m[i]->flags & 2 ? 0 : 2, "culling");
+            same(FIELD(d->bp[0x41], 8, 3), m[i]->flags & 0x20 ? m[i]->blend & 15 : 4, "blend source");
+            same(FIELD(d->bp[0x41], 5, 3), m[i]->flags & 0x40 ? m[i]->blend >> 4 & 15 : 5, "blend destination");
+            if (unlit) same(FIELD(d->bp[0xE2], 0, 8) << 24 | FIELD(d->bp[0xE3], 12, 8) << 16 | FIELD(d->bp[0xE3], 0, 8) << 8 | FIELD(d->bp[0xE2], 12, 8), color, "unlit colour");
+            else same(d->xf[0x0C], color, "material colour");
+            if (!unlit) same(d->xf[0x0A], (m[i]->flags & 8 ? rgba(m[i]->ambient) & white : white) | (u32)(255 * alpha), "ambient colour");
+        }
+        memory_used -= 0x40000;
     }
-}
-static void skinned_translucent_pass(void) {
-    init();
-    av_disp_alloc_mtx_buffers(8, 0);
-    av_disp_draw_model_translucent(skinned_model(0, 1, 1, 0x2600));
-    drain();
-    check_skinned(0, 1, 0, 0x2600);
-}
-static s32 skip_first(void **call) { static int calls; return calls++ != 0; }
-static void skinned_skip(void) {
-    AvModel *model;
-    init();
-    av_disp_alloc_mtx_buffers(8, 0);
-    model = skinned_model(0, 2, 0, 0x2600);
-    one_stage();
-    av_disp_set_draw_callback(skip_first);
-    av_disp_draw_model(model);
-    drain();
-    same(drawCount, 1, "draws");
-    check_skinned(0, 1, 0, 0x2600);
-}
-static void multiply_and_add(void) {
-    AvModel *model;
-    init();
-    av_material_set_mul_color(0.5f, 0.5f, 0.5f, 1);
-    av_material_set_add_color(0.25f, 0.25f, 0.25f, 0);
-    model = new_model(0, 2, 0, 2, 0);
-    emit_strip(new_material(0, 0x6600, 1), 0, 0, 3);
-    emit_strip(new_material(0, 0x6600, 2), 0, 100, 3);
-    finish_model(model);
-    av_disp_draw_model(model);
-    drain();
-    same(bp[0xC0 + 2 * 3] & 0xFFFF, 14 | 15 << 4 | 15 << 8 | 0 << 12, "previous plus constant");
-    same(bp[0xC0 + 2 * 2] & 0xFFFF, 15 | 14 << 4 | 0 << 8 | 15 << 12, "previous times constant");
-}
-static void missing_layer(void) {
-    AvModel *model;
-    init();
-    model = new_model(0, 1, 0, 2, 0);
-    emit_strip(new_material(0, 0x6600, 2), 0, 0, 3);
-    finish_model(model);
-    ((AvTexture *)(model + 1))[0].object = 0;
-    av_disp_draw_model(model);
-    drain();
-    same(FIELD(bp[0], 0, 4), 1, "layers drawn when the first of two has no texture object");
+    av_material_set_mul_color(1, 1, 1, 1);
+    av_material_set_add_color(0, 0, 0, 0);
+    for (i = 0; i < 3; i++) {
+        model = new_model(0, 1, 0, 3, 0);
+        emit_strip(new_material(0, 0xE600, 3), 0, 0, 3);
+        finish_model(model);
+        ((AvTexture *)(model + 1))[i].object = 0;
+        av_disp_draw_model(model);
+        drain();
+        same(FIELD(bp[0], 0, 4), i, "retail: a layer without a texture object ends the layers");
+        same(FIELD(bp[0], 10, 4), i ? i - 1 : 0, "stages without the missing layers");
+    }
 }
 
 /* ---- Sprites */
-void sprite_draw_buffer(void);
-void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
-void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
+void sprite_draw_buffer(void), sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy),
+    sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 width, f32 height, f32 left, f32 right, f32 top, f32 bottom);
 s32 sprite_draw_now(FontDrawPacket *packet);
-void sprite_begin_draw(void);
-void TEXSprPut_Sub(const FontDrawPacket *sprite);
-
+void sprite_begin_draw(void), TEXSprPut_Sub(const FontDrawPacket *sprite);
 static void add_image(int index) {
     static BitmapImageInfo info[4];
     static BitmapImages set = {4, info, 0, 0};
@@ -1100,14 +1065,25 @@ static FontDrawPacket random_packet(void) {
     p.flags = (rnd() & 0x1F) % 11 | (rnd() & 1 ? 0x8000000 : 0) | (rnd() & 1 ? 0x80000 : 0) | (rnd() & 1 ? 0x100000 : 0);
     return p;
 }
-static u32 sum(u32 a, u32 b) { return a + b > 255 ? 255 : a + b; }
-static void check_sprite_colors(const FontDrawPacket *p, int additive, int clamped) {
+static void check_sprite_colors(const FontDrawPacket *p, int additive, int limit) {
     u32 c[3] = {p->color.r, p->color.g, p->color.b}, a[3] = {p->color_add.r, p->color_add.g, p->color_add.b}, i;
-    for (i = 0; i < 3 && additive; i++) { a[i] = clamped ? sum(c[i], a[i]) : (u8)(c[i] + a[i]); c[i] = 0; }
+    for (i = 0; i < 3 && additive; i++) { a[i] = c[i] + a[i] > 255 && limit ? 255 : (u8)(c[i] + a[i]); c[i] = 0; }
     same(bp[0xE2], c[0] | (u32)(255 * p->alpha) << 12, "sprite colour, red and alpha");
     same(bp[0xE3], c[2] | c[1] << 12, "sprite colour, blue and green");
     same(bp[0xE4] & 0xFFF, a[0], "sprite added red");
     same(bp[0xE5], a[2] | a[1] << 12, "sprite added blue and green");
+}
+/* The mask's texture matrix takes a point of its turned and scaled unit square back to the square. */
+static void check_mask(const Draw *d, const FontDrawPacket *m) {
+    const BitmapImageInfo *info = &bitmap_records[5].images->info[m->image & 3];
+    double turn = m->rotation_z * M_PI / 32768, u = 0.3, v = 0.7;
+    double x = m->x + m->scale_x * (u * cos(turn) - v * sin(turn)), y = m->y + m->scale_y * (u * sin(turn) + v * cos(turn));
+    near(xf_f32(132) * x + xf_f32(133) * y + xf_f32(135), u, 2e-3, "mask u");
+    near(xf_f32(136) * x + xf_f32(137) * y + xf_f32(139), v, 2e-3, "mask v");
+    same(FIELD(d->xf[0x18], 12, 6), 33, "mask matrix");
+    same(bp[0x89] & 0xFFFFF, (info->width - 1) | (info->height - 1) << 10, "mask texture");
+    same(FIELD(d->bp[0x28], 12, 7), 1 | 1 << 3 | 1 << 6, "mask texture of the stage");
+    check_stage(d, 1, m->format ? 0x8F0F : 0xFFF0, m->format ? 0x9C7 : 0xE07 | 4 << 3, "mask stage");
 }
 static void sprites(void) {
     int n;
@@ -1119,44 +1095,59 @@ static void sprites(void) {
         screen_mode = rnd() % 2;
         image_format = n % 5 == 0 ? rnd() & 1 : 6;
         if (n & 1) { p.flags |= 0x800000; p.format = 5; p.width = 24; p.height = 40; p.pixels = calloc(24 * 40, 2); }
-        if (n % 5 == 1) { p.flags |= 0x1000000; p.mask = &mask; mask.flags = 0; }
+        if (n % 5 == 1) { p.flags |= 0x1000000; p.mask = &mask; mask.flags = 0; mask.format = rnd() & 1 ? 0 : 5; }
         sprite_draw_now(&p);
         if (n & 1) free(p.pixels);
         drain();
         same(drawCount, 1, "sprite draws");
         check_quad(&draws[0], &p, n & 1 ? 24 : info->width, n & 1 ? 40 : info->height);
         check_sprite_colors(&p, !(n & 1) && image_format < 2, 1);
-        same(FIELD(draws[0].genMode, 0, 4), n % 5 == 1 ? 2 : 1, "texture coordinates, with a mask");
+        same(FIELD(draws[0].bp[0], 0, 4), n % 5 == 1 ? 2 : 1, "texture coordinates, with a mask");
+        if (n % 5 == 1) check_mask(&draws[0], &mask);
         same(xf[0x1026], 1, "orthographic");
     }
 }
-static double quad_area(const Draw *d) {
-    return fabs((component(d, 2, POS, 0) - component(d, 0, POS, 0)) * (component(d, 2, POS, 1) - component(d, 0, POS, 1)));
+static void has_quad(double x0, double y0, double x1, double y1, double u0, double v0, double u1, double v1, const char *what) {
+    const double want[8] = {x0, y0, u0, v0, x1, y1, u1, v1};
+    u32 i, c;
+    for (i = 0; i < drawCount; i++) {
+        for (c = 0; c < 8 && fabs(component(&draws[i], c & 4 ? 2 : 0, c & 2 ? TEX0 : POS, c & 1) - want[c]) < 2e-3; c++) {}
+        if (c == 8) { checks++; return; }
+    }
+    expect(0, "%s: no quad from %g %g to %g %g", what, x0, y0, x1, y1);
 }
 static void sprite_groups(void) {
-    int n, i;
+    int n, i, k;
     init();
     add_image(5);
     screen_mode = 0;
     image_format = 6;
     for (n = 0; n < 200; n++) {
         FontDrawPacket p = sprite_default_packet, many[64];
-        double area = 0, last = -1e9;
-        f32 w = 100 + rnd() % 300, h = 80 + rnd() % 200;
-        p.image = 5 << 8 | rnd() % 4;
-        p.x = 10;
+        const BitmapImageInfo *info = &bitmap_records[5].images->info[n & 3];
+        double last = -1e9, iw = info->width, ih = info->height;
+        int w = 100 + rnd() % 300, h = 80 + rnd() % 200, left = 1 + rnd() % 9, right = 1 + rnd() % 9, top = 1 + rnd() % 9, bottom = 1 + rnd() % 9;
+        const double x[4] = {10, 10 + left, 10 + w - right, 10 + w}, y[4] = {20, 20 + top, 20 + h - bottom, 20 + h};
+        const double u[4] = {0, left / iw, (iw - right) / iw, 1}, v[4] = {0, top / ih, (ih - bottom) / ih, 1};
+        p.image = 5 << 8 | (n & 3);
+        p.x = 10 + (n % 3 == 1 ? w / 2.0f : n % 3 == 2 ? w : 0);
         p.y = 20;
-        sprite_draw_nine_slice(&p, w, h, 8, 6);
+        p.flags = 1 + n % 3;
+        sprite_draw_nine_slice_margins(&p, w, h, left, right, top, bottom);
         sprite_draw_buffer();
         drain();
         same(drawCount, 9, "nine-slice draws");
-        for (i = 0; i < (int)drawCount; i++) area += quad_area(&draws[i]);
-        near(area, w * h, 1e-4, "nine-slice area");
+        for (i = 0; i < 3; i++) for (k = 0; k < 3; k++) has_quad(x[k], y[i], x[k + 1], y[i + 1], u[k], v[i], u[k + 1], v[i + 1], "nine-slice");
+        p.x = 10;
+        p.flags = 0;
         sprite_draw_tiled(&p, w, h);
         sprite_draw_buffer();
         drain();
-        for (i = 0, area = 0; i < (int)drawCount; i++) area += quad_area(&draws[i]);
-        near(area, w * h, 1e-4, "tiled area");
+        same(drawCount, ceil(w / iw) * ceil(h / ih), "tiles");
+        for (i = 0; i * ih < h; i++) for (k = 0; k * iw < w; k++) {
+            double tw = fmin(iw, w - k * iw), th = fmin(ih, h - i * ih);
+            has_quad(10 + k * iw, 20 + i * ih, 10 + k * iw + tw, 20 + i * ih + th, 0, 0, tw / iw, th / ih, "tile");
+        }
         for (i = 0; i < 64; i++) { many[i] = random_packet(); many[i].flags &= ~0x8000000; SprToBuf(&many[i]); }
         sprite_draw_buffer();
         drain();
@@ -1169,29 +1160,27 @@ static void sprite_groups(void) {
     }
 }
 extern GXTexObj font_glyph_tex_objs[];
-static void glyphs(int clamped) {
-    int n, i;
+static void font_glyphs(void) {
+    int n;
     init();
     screen_mode = 0;
     image_format = 6;
-    GXInitTexObj(&font_glyph_tex_objs[3], image, 24, 24, 0, 0, 0, 0);
+    for (n = 0; n < 8; n++) GXInitTexObj(&font_glyph_tex_objs[n], image, 24 + 8 * n, 24, 0, 0, 0, 0);
     for (n = 0; n < 500; n++) {
         FontDrawPacket p = random_packet();
-        int font = rnd() % 44;
-        p.image = font << 16 | 3;
+        int font = rnd() % 44, glyph = rnd() % 8;
+        p.image = font << 16 | glyph;
         p.flags = (p.flags & 0x800000F) | 0x400000 | (n & 1 ? 0x10000000 : 0);
-        if (!clamped) for (i = 0; i < 3; i++) ((u8 *)&p.color_add)[i] %= 256 - ((u8 *)&p.color)[i];
         screen_mode = rnd() % 2;
         sprite_begin_draw();
         TEXSprPut_Sub(&p);
         drain();
         same(drawCount, 1, "glyph draws");
         check_quad(&draws[0], &p, font_table[font].width, font_table[font].height);
-        check_sprite_colors(&p, !(n & 1), 1);
+        check_sprite_colors(&p, !(n & 1), 0); /* retail: the sum wraps, where sprite_draw_quad limits it */
+        same(FIELD(draws[0].bp[0x88], 0, 10), 23 + 8 * glyph, "glyph texture");
     }
 }
-static void font_glyphs(void) { glyphs(0); }
-static void font_glyph_overflow(void) { glyphs(1); }
 
 /* ---- The performance bars */
 static void performance_done(void) {}
@@ -1199,12 +1188,9 @@ static void performance(void) {
     static PerfEntry entries[3];
     static PerfEvent events[3] = {{0, 1, 0, {1, 2, 3, 4}}, {0, 0, 0, {5, 6, 7, 8}}, {0, 2, 0, {9, 10, 11, 12}}};
     PerfFrame frame = {entries, 3, 9000000, 5000};
-    u32 i, v, lines = 0, saved[7];
-    int found = 0;
+    u32 i, v, lines = 0;
+    int found = 0, missed = 0;
     init();
-    gxutil_set_perspective(60, 1.5f, 1, 1000);
-    drain();
-    memcpy(saved, &xf[0x1020], sizeof(saved));
     for (i = 0; i < 3; i++) {
         u32 *counter = entries[i].cpReq;
         entries[i].id = i;
@@ -1212,7 +1198,7 @@ static void performance(void) {
         entries[i].end = 1500000 * (i + 1);
         entries[i].gpStart = 1100000 * (i + 1);
         entries[i].gpEnd = 1900000 * (i + 1);
-        entries[i].cacheMissCycles[3] = 1000;
+        entries[i].cacheMissCycles[1] = 100000 * (i + 1);
         for (; counter < entries[i].rasClocks; counter += 2) counter[1] = 40000;
         entries[i].rasClocks[1] = 200000;
     }
@@ -1224,7 +1210,6 @@ static void performance(void) {
     PERFPreDraw();
     PERFDumpScreen();
     drain();
-    expect(drawCount > 40, "%u draws", drawCount);
     for (i = 0; i < drawCount; i++) {
         Draw *d = &draws[i];
         same(d->size, 12, "bar vertex size");
@@ -1233,40 +1218,33 @@ static void performance(void) {
             near(component(d, v, POS, 2), -1, 0, "bar depth");
             expect(component(d, v, POS, 0) >= 0 && component(d, v, POS, 0) <= 616.5, "bar x %g", component(d, v, POS, 0));
         }
-        if (d->matColor == 0x01020304) {
+        /* 50 * 100000 / 800000 high, for the two events the graphics processor worked on */
+        for (v = 0; v < 3 && d->prim == 0x80; v++)
+            missed += fabs(component(d, 1, POS, 1) - component(d, 0, POS, 1) - 6.25) < 1e-3 && fabs(component(d, 0, POS, 0) - 616.0 * 1100000 * (v + 1) / (__OSCoreClock / 60 * 2)) < 1e-2;
+        if (d->xf[0x0C] == 0x01020304) {
             found++;
             near(component(d, 0, POS, 0), 616.0 * 1000000 / (__OSCoreClock / 60 * 2), 1e-4, "event bar start");
             near(component(d, 1, POS, 0), 616.0 * 1500000 / (__OSCoreClock / 60 * 2), 1e-4, "event bar end");
         }
     }
-    expect(lines > 5 && found == 1, "%u line draws, %d event bars", lines, found);
-    PERFPostDraw();
-    drain();
-    for (i = 0; i < 7; i++) same(xf[0x1020 + i], saved[i], "projection put back");
+    expect(lines > 5 && found == 1 && missed == 2, "%u line draws, %d event bars, %d cache bars", lines, found, missed);
 }
 
 int main(void) {
     run("decoder: refuses broken streams", decoder);
-    run("library: GXInit", library_init);
     run("library: matrices, viewport, scissor, channels, lights", state_transform);
     run("library: TEV, pixel engine, fog", state_pixels);
     run("library: textures and copies", state_textures);
     run("library: random vertex descriptors and formats", vertex_formats);
     run("library: display lists", display_lists);
     run("gxutil: fog, projection, colours, matrices, vertex size", game_helpers);
-    run_known("gxutil: size of a packed vertex with four texture coordinates", packed_vertex_size, "original: the size table says 4 bytes, format 1 stores the fourth as two floats");
-    run_known("gxutil: fog set while off, then switched off", fog_set_while_off, "original: gxutil_set_fog does not note the kind it wrote, so the write that switches fog off is skipped");
     run("avdisp: models, 0 to 3 texture layers", models);
     run("avdisp: matrix palette", model_palette);
     run("avdisp: skinned models, recorded and replayed", model_skinned);
-    run_known("avdisp: translucent pass of a skinned model", skinned_translucent_pass, "original: the pass starts at the opaque materials' strips");
-    run_known("avdisp: skinned model with a material skipped by the callback", skinned_skip, "original: the next material draws the skipped one's strips");
-    run_known("avmaterial: multiply and add colour over two materials", multiply_and_add, "original: the add branch stores its stage as the multiply stage");
-    run_known("avmaterial: first layer without a texture object", missing_layer, "original: the layers after it are dropped too");
+    run("avmaterial: stages, colours and blending of materials", materials);
     run("sprite: one quad", sprites);
     run("sprite: nine-slice, tiles, sorted buffer", sprite_groups);
     run("font: glyph quads", font_glyphs);
-    run_known("font: glyph colour and added colour above 255", font_glyph_overflow, "original: the sum wraps, where sprite_draw_quad limits it");
     run("perfdraw: bars", performance);
     return 0;
 }

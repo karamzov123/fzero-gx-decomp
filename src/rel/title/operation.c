@@ -2494,8 +2494,7 @@ void OperationCardDisp(void) {
     restore_perspective();
 }
 
-/* Retail reloads the z constant for every vertex. */
-#define GXPosition3f32(x, y, z) (GX_WRITE_ALIASED_F32(x), GX_WRITE_ALIASED_F32(y), GX_WRITE_ALIASED_F32(z))
+#define GXPosition3f32(x, y, z) (GX_WRITE_F32(x), GX_WRITE_F32(y), GX_WRITE_F32(z))
 
 void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     GXColor c;
