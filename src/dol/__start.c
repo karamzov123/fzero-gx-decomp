@@ -8,6 +8,8 @@
 #include "types.h"
 #include "msl/string.h"
 
+extern void main(int argc, char **argv);
+
 extern void __init_registers(void);
 extern void __init_data(void);
 extern char _stack_addr[], _SDA2_BASE_[], _SDA_BASE_[];
