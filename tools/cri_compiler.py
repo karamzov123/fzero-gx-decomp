@@ -3,8 +3,8 @@
 
     python3 tools/cri_compiler.py COMPILERS/GC/1.3.2 COMPILERS/GC/1.3.2cri
 
-CRI's version strings name `MW2407 GC05Sep2002Patch3`, a patched build between GC/1.3.2 and 2.0 that nobody
-has. This is NOT that binary: it is the stock compiler with one alias rule changed, inferred from retail. The home
+CRI's version strings give only `MW2407` for the compiler (the rest names the Dolphin SDK), and no known build
+behaves like retail. This is NOT CRI's binary: it is the stock compiler with one alias rule changed, inferred from retail. The home
 slot of a stack-passed parameter counts as reachable through any pointer, so its load is not moved across a store.
 Evidence and scope: docs/CRI_COMPILER.md. Both files are checked by sha256; nothing here is redistributed.
 """

@@ -2,7 +2,9 @@
 
 ## Build settings
 
-Retail's version strings date every CRI library to 9 May 2003 and name the compiler `MW2407 GC05Sep2002Patch3`. 0x2407 is
+Retail's version strings date every CRI library to 9 May 2003 and carry `MW2407 GC05Sep2002Patch3`. The second part is almost certainly
+the Dolphin SDK, not the compiler: the game's own SDK libraries are stamped `Sep  5 2002`, and the ADX library says
+`ADXGCSDK Ver.05Sep2002Patch2`. Only `MW2407` describes the compiler. 0x2407 is
 `__MWERKS__` of GC/1.3.2 to 2.7; 2.6 and 2.7 are dated later, which leaves 1.3.2, 2.0 and 2.5.
 
 Sofdec (movie_module, 79 files; `_prolog.c` is the game's) is built with `-str reuse,readonly -use_lmw_stmw on -inline auto,deferred`.
@@ -29,7 +31,7 @@ The different compiler is likely, not proven.
 ## The compiler model: GC/1.3.2cri
 
 `tools/cri_compiler.py` makes GC/1.3.2cri from the stock GC/1.3.2 by changing one alias rule. **It is a model inferred from
-retail, not CRI's binary.** `GC05Sep2002Patch3` lies between GC/1.3.2 (7 May 2002) and GC/2.0 (16 September 2002), and no copy of it is known.
+retail, not CRI's binary.** Which build CRI used is unknown: `MW2407` fits GC/1.3.2 to 2.7, and none of the known ones behaves like retail here.
 
 The rule: the home slot of a stack-passed parameter belongs to MWCC's `worst_case` alias set, as a global's does. The stock compiler
 puts a local there only once its address escapes, so its scheduler moves the load of a stack parameter across a store through a
@@ -49,6 +51,19 @@ Evidence (2026-12-24):
 What it does not prove: where the rule sat in CRI's compiler, or that nothing else differed. Sofdec keeps GC/2.0, because no Sofdec function
 tells the two apart. Earlier attempts to explain the loads (all stock compilers from GC/1.0 to Wii/1.7, 11 `-proc` values, about 235 options
 and pragmas, 341 scheduling values, other declarations) all failed.
+
+**Test on another game (Sonic Heroes, USA, 2026-12-24).** Heroes links the same CRI libraries: all build stamps the two games share are
+equal, and 447 of our 528 ADX and AHX functions are in it byte for byte. Those are no new evidence. Heroes also keeps CRI functions that F-Zero's link
+dropped, and one of them takes a parameter on the stack while another parameter has its address taken (file offset 0x20DC80 of its
+main.dol, 592 bytes, a partition loader of adx_fs.c). The rule had not been derived from it. Written in C with the flags of adx_fs.c:
+
+- GC/1.3, 1.3.2, 2.0, 2.0p1, 2.0p2, 2.5, 2.6 and 2.7 all load the stack parameter as instruction 6; Heroes loads it as instruction 14,
+  after the store of the parameter whose address is taken.
+- GC/1.3.2cri loads it as instruction 14. The size is equal and everything else agrees except the two instructions that form the string
+  table's address, which Heroes places later. 162 source variants do not move them, and none makes GC/1.3.2 match.
+
+So the rule predicts new code, but one function is a small test, and the two instructions show that either our C or the model is
+not exact. No byte of Heroes is in this repository.
 
 ## Constructs
 
