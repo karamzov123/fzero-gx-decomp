@@ -1,3 +1,6 @@
+#include "dol/gx_state_cache.h"
+#include "dol/mtx.h"
+#include "dol/av.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/os/OSFont.h"
 #include "dolphin/gx/GXInternal.h"
@@ -19,21 +22,6 @@
 #include "version.h"
 #include "dolphin/gx.h"
 #include "game/language.h"
-
-struct Mtx44Struct {
-    f32 m00;
-    u8 pad_4[0x4];
-    f32 m02;
-    f32 m03;
-    u8 pad_10[0x4];
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    u8 pad_20[0x8];
-    f32 m22;
-    f32 m23;
-    u8 pad_30[0x10];
-};
 
 
 typedef struct {
@@ -68,15 +56,9 @@ u8 disc_error_reset_hold_frames;
 u8 disc_error_in_poll_callback;
 #endif
 
-extern void gxutil_set_fog(s32 type, f32 start, f32 end);
-extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void gx_cache_set_projection(struct Mtx44Struct *, s32);
 extern BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 extern u32 OSLoadFont(OSFontHeader *, void *);
 extern void *OSAllocFromArenaLo(u32, u32);
-extern s32 av_frame_wait_draw_done(void);
-extern void av_frame_show_buffer(void);
-extern void av_frame_begin(void);
 extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
 s32 disc_error_is_wide_char(u8 *str);
 void disc_error_check(void);
@@ -503,7 +485,7 @@ static void InitFontCache(void) {
 
 void disc_error_setup_draw(void) {
     GXColor color = {0, 255, 0, 255};
-    struct Mtx44Struct mtx;
+    Mtx44 mtx;
 
     gxutil_set_vtx_desc_direct(8704);
     gx_cache_set_num_chans(0);
@@ -526,8 +508,8 @@ void disc_error_setup_draw(void) {
     gx_cache_set_cull_mode(2);
     mathutil_mtxA_from_identity();
     GXLoadPosMtxImm(av_system_mathutil_data->mtxA, 0);
-    C_MTXOrtho(&mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
-    gx_cache_set_projection(&mtx, 1);
+    C_MTXOrtho(mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
+    gx_cache_set_projection(mtx, 1);
     color.r = 255;
     color.g = 255;
     color.b = 255;

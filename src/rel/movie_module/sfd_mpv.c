@@ -934,13 +934,13 @@ static inline void sfmpv_SaveSeeInf(SfdHandle *handle, SJCK *chunk, int bit_rate
 
 static inline void sfmpv_SetHdrInf(SfdPlaybackSettings *settings, MPVPictureAttributes *picture, int bit_rate,
                                    int buffer_size) {
-    settings->video_values[0] = picture->width;
-    settings->video_values[1] = picture->height;
-    settings->video_values[2] = picture->macroblocks_per_row;
-    settings->video_values[3] = picture->macroblock_rows;
+    settings->width = picture->width;
+    settings->height = picture->height;
+    settings->macroblocks_per_row = picture->macroblocks_per_row;
+    settings->macroblock_rows = picture->macroblock_rows;
     settings->frame_rate_code = picture->frame_rate_code;
-    settings->video_values[4] = bit_rate;
-    settings->stream_values[2] = buffer_size;
+    settings->bit_rate = bit_rate;
+    settings->vbv_buffer_size = buffer_size;
 }
 
 static inline void sfmpv_ReformTc(SfdHandle *handle, MPVPictureAttributes *picture, int pts, int changed) {
@@ -966,7 +966,7 @@ static inline int sfmpv_FirstHeader(SfdHandle *handle, MPVContext *decoder, MPVP
 
     settings = &handle->playback_settings;
     work = SFMPV_WORK(handle);
-    if (settings->video_values[4] != 0) {
+    if (settings->bit_rate != 0) {
         return 0;
     }
     if (MPV_GetBitRate(decoder, &bit_rate) != 0) {
@@ -1255,8 +1255,8 @@ int sfmpv_InitFrmBuf(SfdHandle *handle, SfdPlaybackSettings *settings) {
     u8 *reference_buffer;
     SfdMpvFrame *frames = work->frames;
 
-    width = settings->video_values[0];
-    height = settings->video_values[1];
+    width = settings->width;
+    height = settings->height;
     aligned_width = ((width + 15) / 16) * 16;
     aligned_height = ((height + 15) / 16) * 16;
     luma_stride = ((aligned_width + 31) / 32) * 32;
@@ -1360,7 +1360,7 @@ static inline int sfmpv_IsEmptyBpic(SfdHandle *handle, SJCK *chunk, int picture_
         return 0;
     }
     result = MPV_CheckEmptyMacroblocks(chunk->data, chunk->len,
-                                       handle->playback_settings.video_values[2] * handle->playback_settings.video_values[3]);
+                                       handle->playback_settings.macroblocks_per_row * handle->playback_settings.macroblock_rows);
     if (0 != result) {
         handle->playback_runtime.empty_macroblock_pictures++;
     }

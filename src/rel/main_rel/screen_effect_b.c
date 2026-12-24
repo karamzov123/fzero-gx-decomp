@@ -488,7 +488,7 @@ static inline void stage_find_course_map_in_archive(AvModelArchive *models) {
     const u8 *name;
     AvModelEntry *entries;
 
-    for (i = 0; i < (s32)models->count; i++) {
+    for (i = 0; i < models->count; i++) {
         entries = models->entries;
         name = (const u8 *)entries[i].name;
         if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' && name[5] == 'A' && name[6] == 'P' &&
@@ -1310,7 +1310,7 @@ static void stage_calc_select_bounds(void) {
     AvModel *model;
 
     count = 0;
-    for (i = 0; i < (s32)stage_model_archive->count; i++) {
+    for (i = 0; i < stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
         if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
             radius = MAX(model->radius, radius);
@@ -1489,7 +1489,7 @@ static inline void stage_draw_select_models(void) {
     s32 i;
     AvModel *model;
 
-    for (i = 0; i < stage_model_archive->count; i++) {
+    for (i = 0; i < (u32)stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
         if (mode_current == MD_CUSTOMIZE) {
             if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {

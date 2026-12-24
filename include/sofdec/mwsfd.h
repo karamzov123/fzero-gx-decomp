@@ -30,7 +30,7 @@ void mwPlyInitSfdFx(MwsInitParam *parameter);
 int MWSFD_GetUsePicUsr(void);
 int MWSFD_GetPauseBdr(void);
 void mwPlyFinishSfdFx(void);
-void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error);
+void MWSFLIB_SfdErrFunc(void *object, int error);
 /* rel/movie_module/mwsfdply.c */
 int mwPlySfdStart(MwsPlayer *player);
 int mwPlyIsPaused(MwsPlayer *player);
@@ -70,7 +70,7 @@ void mwPlySetSyncMode(MwsPlayer *player, int mode);
 int mwPlyGetSyncMode(MwsPlayer *player);
 int mwPlyGetNumDecPool(MwsPlayer *player);
 int mwPlyGetNumTotalDec(MwsPlayer *player);
-void mwSfdGetTime(MwsPlayer *player, int *value, int *scale);
+void mwSfdGetTime(MwsPlayer *player, s32 *value, s32 *scale);
 void mwSfdSetOutVol(MwsPlayer *player, int volume);
 int mwSfdGetOutVol(MwsPlayer *player);
 void mwSfdSetOutPan(MwsPlayer *player, int channel, int pan);

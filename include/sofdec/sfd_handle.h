@@ -77,9 +77,19 @@ typedef struct SfdCreateConfig {
 
 /* SFD_GetHdrInf: what the stream headers say. */
 typedef struct SfdPlaybackSettings {
-    int video_values[5];
+    int width;
+    int height;
+    int macroblocks_per_row;
+    int macroblock_rows;
+    int bit_rate;
     int frame_rate_code;
-    int stream_values[10];
+    int mux_rate;
+    int fixed_flag;
+    int vbv_buffer_size;
+    int audio_element_count;   /* -1 until a header says it, like the next two */
+    int video_element_count;
+    int private_element_count;
+    int unused[4];
 } SfdPlaybackSettings;
 
 /* SFD_GetPlyInf: counters of the playback. */

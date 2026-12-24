@@ -715,17 +715,17 @@ static inline void sfmps_GetHeaders(SfdHandle *handle) {
     decoder = work->decoder;
     MPS_GetPackHd(decoder, &pack);
     if (pack.mux_rate != -1 && pack.mux_rate > 0) {
-        handle->playback_settings.stream_values[0] = pack.mux_rate;
+        handle->playback_settings.mux_rate = pack.mux_rate;
     }
     MPS_GetSysHd(decoder, &system, 1);
     if (system.fixed_flag != -1) {
-        handle->playback_settings.stream_values[1] = system.fixed_flag;
+        handle->playback_settings.fixed_flag = system.fixed_flag;
     }
-    if (handle->playback_settings.stream_values[3] == -1) {
-        handle->playback_settings.stream_values[3] = work->max_audio_bound;
+    if (handle->playback_settings.audio_element_count == -1) {
+        handle->playback_settings.audio_element_count = work->max_audio_bound;
     }
-    if (handle->playback_settings.stream_values[4] == -1) {
-        handle->playback_settings.stream_values[4] = work->max_video_bound;
+    if (handle->playback_settings.video_element_count == -1) {
+        handle->playback_settings.video_element_count = work->max_video_bound;
     }
 }
 
@@ -741,8 +741,8 @@ static inline void sfmps_SaveSeekSystem(SfdHandle *handle) {
         if (audio_pts != 0x7FFFFFFF) {
             handle->timer_state.audio_start_pts = audio_pts - system->pts_baseline;
             if (system->active == 0) {
-                system->byte_rate = handle->playback_settings.stream_values[0] * 50;
-                system->fixed_flag = handle->playback_settings.stream_values[1];
+                system->byte_rate = handle->playback_settings.mux_rate * 50;
+                system->fixed_flag = handle->playback_settings.fixed_flag;
                 system->video_bound = work->max_video_bound;
                 system->audio_bound = work->max_audio_bound;
                 system->scr_base = handle->timer_state.scr_base;

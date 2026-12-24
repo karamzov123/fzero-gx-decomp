@@ -12,8 +12,8 @@ typedef struct AvModelEntry {
 
 /* Loaded state, not the on-disc archive layout. */
 typedef struct AvModelArchive {
-    u32 count;
-    u8 *models;
+    s32 count;
+    struct AvModel *models;
     AvModelEntry *entries;
     char *names;
     u32 flags;

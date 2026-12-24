@@ -603,18 +603,18 @@ SfdHandle *sfply_InitHn(SfdCreateConfig *create, const void *setup) {
     SFHDS_InitFhd(&handle->header_state);
 
     UTY_MemsetDword((u32 *)&handle->playback_settings, 0, sizeof(handle->playback_settings) / sizeof(u32));
-    handle->playback_settings.video_values[0] = 0;
-    handle->playback_settings.video_values[1] = 0;
-    handle->playback_settings.video_values[2] = 0;
-    handle->playback_settings.video_values[3] = 0;
-    handle->playback_settings.video_values[4] = 0;
+    handle->playback_settings.width = 0;
+    handle->playback_settings.height = 0;
+    handle->playback_settings.macroblocks_per_row = 0;
+    handle->playback_settings.macroblock_rows = 0;
+    handle->playback_settings.bit_rate = 0;
     handle->playback_settings.frame_rate_code = 0;
-    handle->playback_settings.stream_values[0] = 0;
-    handle->playback_settings.stream_values[1] = 1;
-    handle->playback_settings.stream_values[2] = 0;
-    handle->playback_settings.stream_values[3] = -1;
-    handle->playback_settings.stream_values[4] = -1;
-    handle->playback_settings.stream_values[5] = -1;
+    handle->playback_settings.mux_rate = 0;
+    handle->playback_settings.fixed_flag = 1;
+    handle->playback_settings.vbv_buffer_size = 0;
+    handle->playback_settings.audio_element_count = -1;
+    handle->playback_settings.video_element_count = -1;
+    handle->playback_settings.private_element_count = -1;
 
     UTY_MemsetDword((u32 *)&handle->playback_runtime, 0, sizeof(handle->playback_runtime) / sizeof(u32));
     handle->playback_runtime.decoded_pictures = 0;

@@ -34,7 +34,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream);
 /* rel/movie_module/mpv_deli.c */
 int MPV_CheckDelim(const u8 *data);
 char *MPV_BsearchDelim(char *end, s32 length, u32 mask);
-u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask);
+u8 *MPV_SearchDelim(const u8 *data, s32 size, u32 mask);
 /* rel/movie_module/mpv_emp.c */
 s32 MPV_CheckEmptyMacroblocks(const u8 *data, intptr_t length, s32 macroblock_count);
 /* rel/movie_module/mpv_err.c */

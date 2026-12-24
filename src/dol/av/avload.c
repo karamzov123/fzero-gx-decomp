@@ -163,7 +163,7 @@ void av_load_free_model_archive(AvModelArchive *archive) {
     AvModel *model;
     s32 i;
 
-    for (i = 0; i < (s32)archive->count; i++) {
+    for (i = 0; i < archive->count; i++) {
         model = archive->entries[i].model;
         if (archive->textureObjects == NULL && model != NULL) {
             void *objects = model->textureObjects;
@@ -183,7 +183,7 @@ void av_load_free_model_archive(AvModelArchive *archive) {
 AvModel *av_load_find_model(AvModelArchive *archive, const char *name) {
     s32 i;
 
-    for (i = 0; i < (s32)archive->count; i++) {
+    for (i = 0; i < archive->count; i++) {
         AvModelEntry *entry = &archive->entries[i];
         if (strstr(entry->name, name) != 0) {
             return entry->model;
@@ -220,7 +220,7 @@ void av_load_init_external_textures(AvModelArchive *archive, struct AvTextureLis
     AvModel *model;
     u16 index;
 
-    for (i = 0; i < (s32)archive->count; i++) {
+    for (i = 0; i < archive->count; i++) {
         model = archive->entries[i].model;
         if (model != NULL) {
             layers = (AvTexture *)(model + 1);
@@ -241,7 +241,7 @@ void av_load_init_archive_textures(AvModelArchive *archive, struct AvTextureList
     s32 j;
     AvModel *model;
 
-    for (i = 0; i < (s32)archive->count; i++) {
+    for (i = 0; i < archive->count; i++) {
         model = archive->entries[i].model;
         if (model != NULL) {
             layers = (AvTexture *)(model + 1);

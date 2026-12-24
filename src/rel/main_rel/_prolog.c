@@ -1,3 +1,4 @@
+#include "rel/main_rel/memcard_api.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -92,11 +93,9 @@ extern u32 game_rand_seed;
 
 extern void CARDInit(void);
 extern void disc_error_set_poll_callback(void (*)(void));
-extern void disc_error_set_skip_callback(void (*)(void));
+extern void disc_error_set_skip_callback(s32 (*callback)(void));
 extern void (*disc_error_set_begin_callback(void (*callback)(void)))(void);
 extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);
-extern void memcard_is_writing(void);
-extern void memcard_init(void);
 extern void av_material_set_ambient_color(f32, f32, f32);
 extern void *CARDGetDiskID(s32);
 #ifdef __MWERKS__
@@ -109,13 +108,11 @@ extern void av_frame_show_buffer(void);
 extern void av_frame_set_retrace_interval(s32);
 extern void av_frame_begin(void);
 extern void disc_error_check(void);
-extern void memcard_update(void);
 #ifdef __MWERKS__
 extern u32 av_frame_set_draw_sync(void);
 #else
 extern u16 av_frame_set_draw_sync(void);
 #endif
-extern void memcard_draw(void);
 extern s32 av_frame_wait_draw_done(void);
 extern u32 av_frame_get_fifo_used(void);
 extern void parts_init_name_codes(void *data, s16 value);

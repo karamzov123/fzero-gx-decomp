@@ -414,13 +414,6 @@ typedef enum _GXCompType {
     GX_COMP_NULL = 0,
 } GXCompType;
 
-typedef struct GXVtxAttrFmt {
-    u32 attr;
-    GXCompCnt cnt;
-    GXCompType type;
-    u8 frac;
-} GXVtxAttrFmt;
-
 typedef enum _GXBPRegs {
     GX_BP_REG_GENMODE = 0x0,
     GX_BP_REG_DISPCOPYFILTER0 = 0x1,

@@ -1,3 +1,4 @@
+#include "rel/main_rel/car_api.h"
 #include "rel/sel/sel_api.h"
 #include "game/main_rel/ax_course_record.h"
 #include "rel/main_rel/ghost_api.h"
@@ -438,7 +439,6 @@ extern int sels_get_player_by_order(u32);
 #else
 extern int sels_get_player_by_order(u8);
 #endif
-extern u32 car_get_own_player_index(void);
 extern u32 game_rand_seed;
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
@@ -2637,7 +2637,7 @@ void sel_disp_car_cursors(void) {
             packet.alpha = alpha;
             packet.color_add = color;
             if ((race_select.flags & 0x40000000) && sels_use_normal_car_map == 0) {
-                sprite_set_cell(&packet, packet.image, car_get_own_player_index() % 2, car_get_own_player_index() / 2);
+                sprite_set_cell(&packet, packet.image, (u32)car_get_own_player_index() % 2, (u32)car_get_own_player_index() / 2);
             } else {
                 sprite_set_cell(&packet, packet.image, slot % 2, slot / 2);
             }
@@ -2666,7 +2666,7 @@ void sel_disp_car_cursors(void) {
             packet.alpha = alpha;
             packet.color_add = color;
             if ((race_select.flags & 0x40000000) && sels_use_normal_car_map == 0) {
-                sprite_set_cell(&packet, packet.image, car_get_own_player_index() % 2, car_get_own_player_index() / 2);
+                sprite_set_cell(&packet, packet.image, (u32)car_get_own_player_index() % 2, (u32)car_get_own_player_index() / 2);
             } else {
                 sprite_set_cell(&packet, packet.image, slot % 2, slot / 2);
             }

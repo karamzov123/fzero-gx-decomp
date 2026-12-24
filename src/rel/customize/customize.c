@@ -2097,13 +2097,13 @@ void customize_fzcar_sel_init(void) {
     }
     customize_garage[customize_state.garage_slot].flags |= 0x80000000;
     customize_garage[customize_state.garage_slot].flags &= ~0x40000000;
-    car_map_init_fzcar_sel(customize_fzcar_sel_map, 42, customize_car_map_cells, 7, 7);
+    car_map_init_fzcar_sel(customize_fzcar_sel_map, 42, customize_car_map_cells[0], 7, 7);
     race_select.port = controller;
     if (customize_cursor_car == -1) {
         customize_cursor_car = 6;
     } else {
         do {
-            car_map_find_car(&value, &unused, customize_cursor_car, 0, customize_car_map_cells, 7, 7);
+            car_map_find_car(&value, &unused, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
             customize_get_visible_range(&lower, &upper, 3);
             if (value < lower || value > upper) {
                 customize_panel.scroll--;
@@ -2152,7 +2152,7 @@ s32 customize_update_fzcar_sel(void) {
         dx++;
     }
     if (dx != 0 || dy != 0) {
-        customize_cursor_car = car_map_move_cursor_no_wrap(customize_cursor_car, dy, dx, customize_car_map_cells, 7, 7);
+        customize_cursor_car = car_map_move_cursor_no_wrap(customize_cursor_car, dy, dx, customize_car_map_cells[0], 7, 7);
         if (!found) {
             if (((u16)(customize_cursor_car - 24) <= 2 || customize_cursor_car == 27) && dy > 0 && prev == customize_cursor_car) {
                 customize_cursor_car = 30;
@@ -2166,7 +2166,7 @@ s32 customize_update_fzcar_sel(void) {
     if (prev != customize_cursor_car) {
         sound_se_play(0xA9010000);
     }
-    car_map_find_car(&row, &col, customize_cursor_car, 0, customize_car_map_cells, 7, 7);
+    car_map_find_car(&row, &col, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
     customize_get_visible_range(&lo, &hi, 3);
     if (row < lo || row > hi) {
         customize_start_anim(dy, 0, dy * 10, 0x800000);
@@ -4332,14 +4332,14 @@ void customize_car_shop_menu_init(void) {
     }
     fade_begin(1, 15, customize_disp_event_manager);
     customize_cleared_u32 = 0;
-    car_map_init_car_shop(customize_car_shop_map, 42, customize_car_map_cells, 7, 7);
+    car_map_init_car_shop(customize_car_shop_map, 42, customize_car_map_cells[0], 7, 7);
     race_select.port = port;
     customize_panel.scroll = 0;
     if (customize_cursor_car == -1) {
         customize_cursor_car = 1;
     } else {
         do {
-            car_map_find_car(&a, &b, customize_cursor_car, 0, customize_car_map_cells, 7, 7);
+            car_map_find_car(&a, &b, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
             lo = -customize_panel.scroll;
             hi = lo + 2;
             if (a < lo || a > hi) {
@@ -4437,7 +4437,7 @@ s16 customize_update_car_shop_menu(void) {
     }
 
     if (dx != 0 || dy != 0) {
-        customize_cursor_car = car_map_move_cursor_no_wrap(customize_cursor_car, dy, dx, customize_car_map_cells, 7, 7);
+        customize_cursor_car = car_map_move_cursor_no_wrap(customize_cursor_car, dy, dx, customize_car_map_cells[0], 7, 7);
         if (!found) {
             if (customize_cursor_car == 24 && dy > 0 && prev == customize_cursor_car) {
                 customize_cursor_car = 30;
@@ -4452,7 +4452,7 @@ s16 customize_update_car_shop_menu(void) {
     if (prev != customize_cursor_car) {
         sound_se_play(0xA9010000);
     }
-    car_map_find_car(&row, &col, customize_cursor_car, 0, customize_car_map_cells, 7, 7);
+    car_map_find_car(&row, &col, customize_cursor_car, 0, customize_car_map_cells[0], 7, 7);
     lo = -customize_panel.scroll;
     hi = lo + 2;
     if (row < lo || row > hi) {
@@ -4468,7 +4468,7 @@ s16 customize_update_car_shop_menu(void) {
             game_progress.tickets = money - cost;
             game_progress_set_car_owned(id);
             customize_game_save_requested = 1;
-            car_map_find_car(&row2, &col2, id, 0, customize_car_map_cells, 7, 7);
+            car_map_find_car(&row2, &col2, id, 0, customize_car_map_cells[0], 7, 7);
             customize_car_map_cells[row2][col2].flags |= 0x8000000;
             sound_se_play(0xA9010100);
             customize_shop_purchase_done = 1;

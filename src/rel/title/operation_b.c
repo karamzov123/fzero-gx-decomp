@@ -60,7 +60,7 @@ void title_ranking_race_setup(RaceState *race) {
     camera_set_type(1, 0);
 }
 
-void title_ranking_race_exit(void) {
+void title_ranking_race_exit(RaceState *state) {
 }
 
 void title_ranking_screen_init(void) {
@@ -89,7 +89,7 @@ void title_ranking_screen_update(void) {
         game_init_race_state(0, 3, 1, title_ranking_last_course, 10, 10, 0);
         game_set_player_cars(0, 0, 0, 0);
         game_request_start(title_ranking_race_setup, 1);
-        game_set_exit_callback((void *)title_ranking_race_exit);
+        game_set_exit_callback(title_ranking_race_exit);
         game_set_demo_player_car_count(0);
         result_list_set_page_rows(result_mode);
         result_ranking_init();

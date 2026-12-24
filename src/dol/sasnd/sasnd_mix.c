@@ -1,9 +1,9 @@
+#include "dol/mix.h"
 #include "msl/math_functions.h"
 #include "sasnd/sasnd.h"
 #include "dolphin/os/OSInterrupt.h"
 
 extern void AXFreeVoice(void *);
-extern void MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);
 
 s32 SndCalcNoteLevel(SndNote *note, u8 bankIndex);

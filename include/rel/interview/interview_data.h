@@ -3,7 +3,6 @@
 
 #include "types.h"
 #include "rel/interview/camera_track.h"
-#include "rel/interview/cam_params.h"
 
 /* seventeen s32 frame/state thresholds, read by name at their offsets */
 typedef struct {
@@ -40,7 +39,7 @@ typedef struct {
 extern InterviewThresholds interview_timeline;
 extern u8 *interview_place_motion_names[4];
 extern u8 *interview_question_motion_names[16];
-extern u8 *interview_camera_tracks[656];
+extern InterviewCameraMove *interview_camera_tracks[656];
 extern InterviewCameraMove interview_camera_opening[4];
 extern InterviewCameraMove interview_camera_closing[3];
 extern InterviewSubmodeTable interview_submodes;

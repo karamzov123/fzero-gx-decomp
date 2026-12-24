@@ -59,7 +59,7 @@ PerfFrame *perf_frames;
 PerfEvent *perf_events;
 u32 perf_current_frame;
 volatile s32 perf_sample_count; /* fzgx-allow: S2 SDK asynchronous state */
-void (*perf_draw_sync_callback)(u32);
+void (*perf_draw_sync_callback)(u16);
 u32 perf_unread_init_argument;
 PerfAllocFn perf_alloc_func;
 volatile u8 perf_frame_sync_id; /* fzgx-allow: S2 SDK asynchronous state */
@@ -67,14 +67,14 @@ u8 perf_sampling_alarm[40];
 
 extern void GXReadXfRasMetric(u32 *, u32 *, u32 *, u32 *);
 extern void GXClearGPMetric(void);
-extern void GXSetDrawSyncCallback(void (*func)(u32));
+extern void (*GXSetDrawSyncCallback(void (*callback)(u16 token)))(u16 token);
 extern void GXSetDrawSync(u16 token);
 extern void GXInitXfRasMetric(void);
 extern void OSSetPeriodicAlarm(void *, u64, u64, void (*)(void));
 extern void OSCancelAlarm(void *);
 
 void PERFGetAllMemMetrics(PerfEntry *s, u32 i);
-void PERFTokenCallback(u32 token);
+void PERFTokenCallback(u16 token);
 void PERFStartAutoSample(void);
 void PERFEndAutoSample(void);
 
@@ -148,28 +148,28 @@ void PERFGetAllMemMetrics(PerfEntry *s, u32 i) {
     s->fiReq[i] = ((ctrh << 16) | ctrl);
 }
 
-void PERFSetDrawSyncCallback(void (*callback)(u32)) {
+void PERFSetDrawSyncCallback(void (*callback)(u16)) {
     perf_draw_sync_callback = callback;
 }
 
-void PERFTokenCallback(u32 token) {
+void PERFTokenCallback(u16 token) {
     s32 idx;
     s32 cur;
 
-    if (((token & 0xFFFF) < 0xe000) ||
-        (((s32)((token & 0xFFFF) >> 8) & 0xf) != perf_frame_sync_id) || (s32)perf_sample_count == 0) {
+    if ((token < 0xe000) ||
+        (((token >> 8) & 0xf) != perf_frame_sync_id) || (s32)perf_sample_count == 0) {
         if (perf_draw_sync_callback != 0) {
             perf_draw_sync_callback(token);
         }
         return;
     }
-    if ((token & 0xFFFF) >= 0xf000) {
+    if (token >= 0xf000) {
         if (CurrToken == 0xffff) {
             PERFEndAutoSample();
             PERFStartAutoSample();
             return;
         }
-        idx = (u8)(token & 0xFFFF);
+        idx = token & 0xFF;
         if ((u8)CurrToken != idx) {
             idx = (u8)CurrToken;
         }
@@ -192,13 +192,13 @@ void PERFTokenCallback(u32 token) {
         } else {
             PERFEndAutoSample();
         }
-        cur = (u8)(token & 0xFFFF);
+        cur = token & 0xFF;
         perf_frames[perf_current_frame].entries[cur].gpStartCacheMissCycles = PPCMfpmc3();
         perf_frames[perf_current_frame].entries[cur].gpStartInstructions = PPCMfpmc1();
         perf_frames[perf_current_frame].entries[cur].gpStart =
             perf_frames[perf_current_frame].entries[cur].firstGpStart = PPCMfpmc4();
         PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[cur], 0);
-        CurrToken = (u16)token;
+        CurrToken = token;
     }
 }
 

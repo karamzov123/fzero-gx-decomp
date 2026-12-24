@@ -2,6 +2,7 @@
 #define REL_INTERVIEW_CAMERA_TRACK_H
 
 #include "types.h"
+#include "game/vec3.h"
 
 /* Interview camera tracks, recovered from interview_calc_camera (the per-frame camera step) and
  * interview_start_camera_move, which read the same records. interview_camera_tracks holds 41 sets of 16 track
@@ -13,8 +14,8 @@
  * interview_calc_camera copies eye, target, fov and roll from it into the live camera. */
 typedef struct {
     u32 frame;     /* 0x00: zero in every retail move */
-    f32 eye[3];    /* 0x04: interpolated into the live camera position */
-    f32 target[3]; /* 0x10: interpolated into the live look-at point */
+    Vec3 eye;      /* 0x04: interpolated into the live camera position */
+    Vec3 target;   /* 0x10: interpolated into the live look-at point */
     f32 fov;       /* 0x1C */
     s16 roll;      /* 0x20 */
 } InterviewCameraKey;

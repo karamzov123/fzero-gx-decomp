@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/mwsfd.h"
 #include "sofdec/mwply.h"
 #include "sofdec/sfd_mpv.h"
@@ -6,30 +7,9 @@
  * with deferred inlining, so this file is in the opposite order of the retail code. The calls that
  * retail does not keep are marked; their messages are in the retail .rodata of this file. */
 
-typedef struct SfdPlyInf {
-    int decoded;
-    int skip_decode;
-    u8 mpv_decoded_and_skipped[8];
-    int skip_empty_b;
-    u8 frame_outstanding_and_buffer_pause[8];
-    int buffer_pause_count;
-    u8 input_short_to_copied_words[0x20];
-} SfdPlyInf;
-
-typedef struct SfdHdrInf {
-    u8 unused_before_audio_count[0x24];
-    int audio_element_count;
-    int video_element_count;
-    u8 unused_tail[0x14];
-} SfdHdrInf;
-
-
-extern int SFD_GetPlyInf(SfdHandle *sfd, SfdPlyInf *inf);              /* SFD_GetPlyInf */
-extern int SFD_GetStreamInf(SfdHandle *sfd, SfdHdrInf *inf);              /* SFD_GetHdrInf */
 extern int SFD_GetCond(SfdHandle *sfd, int condition, intptr_t *value);   /* SFD_GetCond */
 extern int SFD_SetCond(SfdHandle *sfd, int condition, intptr_t value);    /* SFD_SetCond */
 extern int SFD_GetHnStat(SfdHandle *sfd);                              /* SFD_GetHnStat */
-extern int SFD_GetTime(SfdHandle *sfd, int *value, int *scale);      /* SFD_GetTime */
 extern int SFD_SetVideoCh(SfdHandle *sfd, int channel);                 /* SFD_SetVideoCh */
 extern int SFD_SetAudioCh(SfdHandle *sfd, int channel);                 /* SFD_SetAudioCh */
 
@@ -73,14 +53,14 @@ int mwPlyGetNumDropFrm(MwsPlayer *player) {
 }
 
 int mwPlyGetNumSkipDec(MwsPlayer *player) {
-    SfdPlyInf inf;
+    SfdPlaybackRuntime inf;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122619: mwPlyGetNumSkipDec: handle is invalid.");
         return 0;
     }
     SFD_GetPlyInf(mwPlyGetSfdHn(player), &inf);
-    return inf.skip_decode - inf.skip_empty_b;
+    return inf.skipped_pictures - inf.empty_macroblock_pictures;
 }
 
 void mwPlySetBpicSkip(MwsPlayer *player, int enabled) {
@@ -105,7 +85,7 @@ void mwPlySetAudioCh(MwsPlayer *player, int channel) {
 }
 
 int mwPlyGetNumAudioCh(MwsPlayer *player) {
-    SfdHdrInf inf;
+    SfdPlaybackSettings inf;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2080801 mwPlyGetNumAudioCh: handle is invalid.");
@@ -126,7 +106,7 @@ void mwPlySetVideoCh(MwsPlayer *player, int channel) {
 }
 
 int mwPlyGetNumVideoCh(MwsPlayer *player) {
-    SfdHdrInf inf;
+    SfdPlaybackSettings inf;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E2080802 mwPlyGetNumVideoCh: handle is invalid.");
@@ -240,17 +220,17 @@ int mwPlyGetNumDecPool(MwsPlayer *player) {
 }
 
 int mwPlyGetNumTotalDec(MwsPlayer *player) {
-    SfdPlyInf inf;
+    SfdPlaybackRuntime inf;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122620: mwPlyGetNumTotalDec: handle is invalid.");
         return 0;
     }
     SFD_GetPlyInf(player->sfd, &inf);
-    return inf.decoded;
+    return inf.decoded_pictures;
 }
 
-void mwSfdGetTime(MwsPlayer *player, int *value, int *scale) {
+void mwSfdGetTime(MwsPlayer *player, s32 *value, s32 *scale) {
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122603 mwSfdGetTime; handle is invalid.");
         *value = 0;
@@ -302,14 +282,14 @@ int mwSfdGetOutPan(MwsPlayer *player, int channel) {
 }
 
 int mwPlyGetNumSkipEmptyB(MwsPlayer *player) {
-    SfdPlyInf inf;
+    SfdPlaybackRuntime inf;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122623: mwPlyGetNumSkipEmptyB: handle is invalid.");
         return 0;
     }
     SFD_GetPlyInf(player->sfd, &inf);
-    return inf.skip_empty_b;
+    return inf.empty_macroblock_pictures;
 }
 
 void mwPlySetEmptyBpicSkip(MwsPlayer *player, int enabled) {
@@ -332,7 +312,7 @@ SJ *mwPlyGetInputSj(MwsPlayer *player) {
 }
 
 void mwPlyGetPlyInf(MwsPlayer *player, MwsPlyInf *inf) {
-    SfdPlyInf sfd_inf;
+    SfdPlaybackRuntime sfd_inf;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E202191: mwPlyGetPlyInf: handle is invalid.");

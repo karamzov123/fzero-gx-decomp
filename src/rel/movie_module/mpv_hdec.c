@@ -106,12 +106,12 @@ static inline int mpvhdec_DetectDecoderMode(MPVContext *context, const u8 *data,
     if (context->stream_type != 0) {
         return context->stream_type;
     }
-    delimiter = MPV_SearchDelim((u8 *)data, length, 0x40);
+    delimiter = MPV_SearchDelim(data, length, 0x40);
     if (delimiter == 0) {
         return context->stream_type;
     }
     delimiter += 4;
-    delimiter = MPV_SearchDelim((u8 *)delimiter, length - (delimiter - data), -1);
+    delimiter = MPV_SearchDelim(delimiter, length - (delimiter - data), -1);
     if (delimiter == 0) {
         return context->stream_type;
     }
@@ -806,14 +806,14 @@ int MPV_GoNextDelimSj(SJ *stream) {
             delimiter_type = 0;
             break;
         }
-        delimiter = ((const unsigned char *)MPV_SearchDelim( (u8 *)(const unsigned char *)(chunk.data), chunk.len, -1));
+        delimiter = MPV_SearchDelim(chunk.data, chunk.len, -1);
         if (delimiter == 0) {
             SJ_SplitChunk( &chunk, chunk.len - 3, &chunk, &remainder);
             stream->interface->put_chunk(stream, 0, &chunk);
             stream->interface->unget_chunk(stream, 1, &remainder);
             continue;
         }
-        delimiter_type = ((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(delimiter)));
+        delimiter_type = MPV_CheckDelim(delimiter);
         SJ_SplitChunk( &chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1, &remainder);

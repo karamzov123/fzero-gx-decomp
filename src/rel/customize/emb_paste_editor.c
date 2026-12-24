@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/sprite_api.h"
 #include "dol/mathutil_angle.h"
@@ -147,7 +148,6 @@ extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
 extern void GXInitLightColor(GXLightObj *lt_obj, GXColor color);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 extern void light_load_obj(GXLightObj *, int);
-extern void av_material_set_ambient_color(f32, f32, f32);
 #include "rel/main_rel/task_manager.h"
 extern void car_free_emblem_models(Car *);
 

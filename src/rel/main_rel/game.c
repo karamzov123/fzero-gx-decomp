@@ -1,3 +1,4 @@
+#include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/som_api.h"
@@ -278,11 +279,6 @@ extern void sels_update_player_wait(PlayerWait *);
 extern void sels_set_machine_records(void *);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *task);
 extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
-extern void event_set_free_func(u32 task, void *func);
-extern void event_set_current_func(void (*func)(void));
-extern void *event_finish_current(void);
-extern void event_exec(void);
-extern void event_exit(void);
 extern u32 load_queue_set_aram_cursor(u32);
 extern void bitmap_preload(s32);
 extern void bitmap_destroy_heap(s32);
@@ -461,9 +457,9 @@ void game_update_pause_menu(void);
 void start_countdown(void *context);
 void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select);
 void game_preload_car_archives(void);
-void sound_init(SoundStreams *obj);
-void game_update_sound(void);
-void game_free_sound(void* context, int reason);
+void sound_init(void *context);
+void game_update_sound(void *context);
+void game_free_sound(void *context, int reason);
 void game_free_sound_noop(void);
 void time_count_dec(void *context);
 void game_init_race_objects(void);
@@ -574,7 +570,7 @@ s32 game_get_rival_car_index(void);
 s32 game_is_menu_open(void);
 void game_reset_capture_count(void);
 void game_capture(void *context);
-void game_store_capture(void);
+void game_store_capture(void *context);
 void game_start_capture(u32 frames);
 u8 game_get_capture_count(void);
 u32 game_get_capture_aram_addr(void);
@@ -4474,8 +4470,8 @@ static inline void sound_slot_pick(s32 i)
     }
 }
 
-void sound_init(SoundStreams *obj)
-{
+void sound_init(void *context) {
+    SoundStreams *obj = context;
     s8 i;
 
     if (obj != NULL) {
@@ -4506,7 +4502,7 @@ void sound_init(SoundStreams *obj)
 /* fzgx:end sound_init */
 
 /* fzgx:begin game_update_sound */
-void game_update_sound(void) {
+void game_update_sound(void *context) {
     OSGetTick();
     sound_update_race();
     OSGetTick();
@@ -4514,7 +4510,7 @@ void game_update_sound(void) {
 /* fzgx:end game_update_sound */
 
 /* fzgx:begin game_free_sound */
-void game_free_sound(void* context, int reason) {
+void game_free_sound(void *context, int reason) {
     if (reason == 1) {
         game_free_sound_noop();
     }
@@ -4963,8 +4959,8 @@ void game_init(void) {
     game_save_heap_free(heap);
     event_set_manager(game_main_event_manager);
     sound_scene_begin();
-    game_sound_init_event = event_set("sound_init", (TaskCallback)sound_init, sound_streams, 5);
-    event_set_free_func(game_sound_init_event, game_free_sound);
+    game_sound_init_event = event_set("sound_init", sound_init, sound_streams, 5);
+    event_set_free_func(game_sound_init_event, (void (*)(void *, u32))game_free_sound);
     alloc_get_system_heap();
     if (game_race_mode == 5) {
         game_first_sub_heap_size = game_chapter_first_sub_heap_extra[story_progress.chapter] + 0x630000;
@@ -8541,7 +8537,7 @@ void game_capture(void *context) {
 /* fzgx:end game_capture */
 
 /* fzgx:begin game_store_capture */
-void game_store_capture(void) {
+void game_store_capture(void *context) {
     u32 result;
     void *buffer;
     void *source;

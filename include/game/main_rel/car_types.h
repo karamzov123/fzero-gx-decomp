@@ -31,21 +31,10 @@ enum {
 /* one model of a machine */
 typedef AvModel CarModel;
 
-typedef struct CarModelEntry {
-    CarModel *model;
-    char *name;
-} CarModelEntry;
-
-typedef struct CarModelInfo {
-    s32 count;
-    CarModel *model;
-    CarModelEntry *entries;
-} CarModelInfo;
-
 /* one level of detail of a machine */
 typedef struct CarLod {
     CarModel **models;
-    CarModelInfo *info;
+    AvModelArchive *info;
     s16 min_screen_size;
     u8 pad_A[0x2];
 } CarLod;

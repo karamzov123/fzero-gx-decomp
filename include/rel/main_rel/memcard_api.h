@@ -13,7 +13,7 @@ s32 memcard_get_probe_result(u32 chan);
 int memcard_has_succeeded(void);
 void memcard_make_file_comment(s32 file_type, char *comment);
 void memcard_set_game_comment(void *comment);
-int memcard_is_writing(void);
+s32 memcard_is_writing(void);
 int memcard_is_card_inserted(s32 index);
 s32 memcard_is_card_available(s32 index);
 s32 memcard_has_error(void);

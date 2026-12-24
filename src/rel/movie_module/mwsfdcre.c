@@ -1,3 +1,5 @@
+#include "sofdec/mwsfd.h"
+#include "sofdec/sfd_lib.h"
 #include "sofdec/sfd_handle.h"
 #include "sofdec/lsc.h"
 #include "sofdec/mwply.h"
@@ -34,8 +36,6 @@ extern SJ *SJMEM_Create(void *buffer, int size);                              /*
 extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
 extern void LSC_Destroy(LSCObject *loader);                                        /* LSC_Destroy */
 extern void SFD_SetAdxtPara(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
-extern void SFD_GetHdrInf(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
-extern int SFD_SetErrFn(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
 extern int SFD_SetSupplySj(SfdHandle *sfd, SfdBufferSupply *supply);             /* SFD_SetSupplySj */
 extern int SFD_Stop(SfdHandle *sfd);                                      /* SFD_Stop */
 extern int SFD_Destroy(SfdHandle *sfd);                                      /* SFD_Destroy */
@@ -53,7 +53,6 @@ extern void MWSFSFX_SetCompoMode(MwsPlayer *player, int mode);                  
 extern void MWSFSFX_Destroy(SFXHandle *sfx);                                     /* MWSFSFX_Destroy */
 extern SFXHandle *MWSFSFX_Create(void *buffer, int size, int width, int height); /* MWSFSFX_Create */
 extern int MWSFSFX_CalcHnWorkSiz(int width, int height);                               /* MWSFSFX_CalcHnWorkSiz */
-extern void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error);                       /* MWSFLIB_SfdErrFunc */
 extern int MWSFD_GetUsePicUsr(void);                                                /* MWSFD_GetUsePicUsr */
 extern void MWSFPLY_SetFlowLimit(MwsPlayer *player);                                  /* MWSFPLY_SetFlowLimit */
 extern void MWSFSVR_SetHnSfdSvrFlg(MwsPlayer *player, int enabled);                     /* MWSFSVR_SetHnSfdSvrFlg */
@@ -844,7 +843,7 @@ void mwPlyGetHdrInf(const void *data, int size, MwsHeaderInf *output) {
         return;
     }
     memset(&inf, 0, sizeof(inf));
-    SFD_GetHdrInf(data, size, &header);
+    SFD_GetHdrInf((u8 *)data, size, &header);
     if (header.is_sofdec == 0 || header.is_valid == 0) {
         *output = inf;
         output->is_playable = 0;

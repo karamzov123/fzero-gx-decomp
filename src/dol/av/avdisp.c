@@ -996,7 +996,7 @@ void av_disp_init_model_archive(AvModelArchive *archive, AvModelFile *file, AvTe
     u8 *objects;
 
     archive->count = file->count;
-    archive->models = (u8 *)file + file->modelOffset;
+    archive->models = (AvModel *)((u8 *)file + file->modelOffset);
     archive->entries = file->entries;
     archive->names = (char *)&archive->entries[file->count];
     archive->flags = 0;
@@ -1007,7 +1007,7 @@ void av_disp_init_model_archive(AvModelArchive *archive, AvModelFile *file, AvTe
             entry->model = 0;
             entry->name = av_disp_str_invalid_model;
         } else {
-            model = (AvModel *)(archive->models + (uintptr_t)entry->model);
+            model = (AvModel *)((u8 *)archive->models + (uintptr_t)entry->model);
             entry->model = model;
             entry->name = archive->names + (uintptr_t)entry->name;
             total += model->textureCount;

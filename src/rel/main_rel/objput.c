@@ -54,14 +54,6 @@ typedef struct {
 
 
 #include "game/scene_work.h"
-extern void av_disp_init(void);
-extern void av_material_set_tex_mtx(s32 index, void *mtx);
-extern void av_material_set_ambient_color(f32 r, f32 g, f32 b);
-extern void av_material_set_mul_color_u8(GXColor *color);
-extern void av_material_set_add_color_u8(GXColor *color);
-extern void av_disp_set_alpha(f32 value);
-extern void av_disp_set_cull_flip(s32 value);
-extern void gxutil_set_fog_color(GXColor color);
 
 void objput_draw_model(AvModel *obj);
 void objput_draw_model_immediate(AvModel *obj);

@@ -111,8 +111,8 @@ extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 extern void game_set_demo_player_car_count(u8);
 extern void game_get_race_state(RaceState *);
 extern void game_set_race_mode(u8);
-extern void game_request_start(void *, u8);
-extern void game_set_exit_callback(void *);
+extern void game_request_start(void (*setup)(RaceState *), u8 hosted);
+extern void game_set_exit_callback(void (*callback)(RaceState *gs));
 extern int game_run_frame(void);
 extern void game_request_immediate_exit(void);
 extern u32 game_get_race_heap(void);
@@ -133,10 +133,10 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 void operation_read_replay(s32 starts_race);
 void operation_read_replay_events(void);
-void operation_race_setup(void *race_state);
-void license_card_race_setup(void *race_state);
-void operation_race_exit(void);
-void license_card_race_exit(void);
+void operation_race_setup(RaceState *race_state);
+void license_card_race_setup(RaceState *race_state);
+void operation_race_exit(RaceState *state);
+void license_card_race_exit(RaceState *state);
 void operation_show_page_accelerator(void);
 void operation_show_page_air_brake(void);
 void operation_show_page_steering(void);
@@ -445,7 +445,7 @@ s32 operation_race_start(RaceState *race) {
 }
 
 
-void operation_race_setup(void *race_state) {
+void operation_race_setup(RaceState *race_state) {
     RaceState *race = race_state;
     u32 previous_heap;
     race->race_update = operation_race_update;
@@ -461,7 +461,7 @@ void operation_race_setup(void *race_state) {
     OSSetCurrentHeap(previous_heap);
 }
 
-void license_card_race_setup(void *race_state) {
+void license_card_race_setup(RaceState *race_state) {
     RaceState *race = race_state;
     PartSelection parts1;
     PartSelection parts0;
@@ -495,7 +495,7 @@ void license_card_race_setup(void *race_state) {
     OSSetCurrentHeap(previous_heap);
 }
 
-void operation_race_exit(void) {
+void operation_race_exit(RaceState *state) {
     u32 race_heap, previous_heap;
     race_heap = game_get_race_heap();
     previous_heap = OSSetCurrentHeap(race_heap);
@@ -504,7 +504,7 @@ void operation_race_exit(void) {
     operation_watch_exit();
 }
 
-void license_card_race_exit(void) {
+void license_card_race_exit(RaceState *state) {
     u32 race_heap, previous_heap;
 
     race_heap = game_get_race_heap();

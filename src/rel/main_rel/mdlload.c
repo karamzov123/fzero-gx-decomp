@@ -250,7 +250,7 @@ void *mdlload_count_archive_models(AvModelArchive *model) {
     s32 index;
 
     if (model != 0 && model > OSGetArenaHi()) {
-        for (index = 0; index < (s32)model->count; index++) {
+        for (index = 0; index < model->count; index++) {
             mdlload_count_model(model->entries[index].name);
         }
     }

@@ -53,7 +53,7 @@ extern char *car_code_names[];
 extern void car_print_tex_list(struct AvTextureList *);
 extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
 extern u32 av_disp_calc_tex_size(struct AvTextureList *);
-extern u32 av_disp_calc_vtx_num(CarModelInfo *);
+extern u32 av_disp_calc_vtx_num(AvModelArchive *);
 
 extern void car_free_array(void *, s8);
 void car_draw_emblem_part_common(void *car, u32 part, u32 flags, f32 alpha);
@@ -160,7 +160,7 @@ void car_test_init_lights(CarTestLight *lights) {
 /* The model and texture statistics of the selected machine. MWCC inlines the two functions in
    car_test_draw_hud and the link removes these copies. Their strings are made here: they are in .data
    after "car_test.c" and before the strings of car_test_draw_car. */
-static void disp_model_info(CarTest *test, CarModelInfo *info) {
+static void disp_model_info(CarTest *test, AvModelArchive *info) {
     s8 n;
     s8 i;
     s8 m;
@@ -174,7 +174,7 @@ static void disp_model_info(CarTest *test, CarModelInfo *info) {
         for (i = 0; i < m; i++) {
             debug_text_printf("%s\n", info->entries[i].name);
         }
-        model = info->model;
+        model = info->models;
         debug_text_printf("center    :%2.2f %2.2f %2.2f\n", model->center.x, model->center.y, model->center.z);
         debug_text_printf("radius    :%2.2f\n", model->radius);
         debug_text_printf("ntex      :%d\n", model->textureCount);
@@ -397,7 +397,7 @@ void car_test_draw_hud(CarTest *test) {
         font_printf("Pad2 C-STICK,L,R\n");
         font_set_scale(1.0f, 1.0f);
         if (PAD_BIT(pad_buttons[1].held.analog, 3)) {
-            CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
+            AvModelArchive *info = test->cars[test->car].lods[test->lod].info;
             disp_model_info(test, info);
         }
         if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
@@ -444,7 +444,7 @@ void car_test_draw_hud(CarTest *test) {
         font_set_scale(1.0f, 1.0f);
         break;
     case CAR_TEST_MODE_SELECT: {
-        CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
+        AvModelArchive *info = test->cars[test->car].lods[test->lod].info;
         struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
 
         font_set_align(0);
@@ -496,7 +496,7 @@ void car_test_draw_hud(CarTest *test) {
         font_printf("VtxNum :%7d\n", av_disp_calc_vtx_num(info));
         font_set_scale(1.0f, 1.0f);
         if (PAD_BIT(pad_buttons[1].held.analog, 3)) {
-            CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
+            AvModelArchive *info = test->cars[test->car].lods[test->lod].info;
             disp_model_info(test, info);
         }
         if (PAD_BIT(pad_buttons[1].held.analog, 2)) {

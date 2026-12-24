@@ -1,13 +1,10 @@
+#include "dolphin/si.h"
 #include "dolphin/os.h"
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
 
 /* --- dol/SIReadSteering.c --- */
 #include "dolphin/SISteering.h"
-extern s32 SIIsChanBusy(u32);
-extern u32 SIGetStatus(u32);
-extern s32 SIGetResponse(u32, void *);
-extern u32 SIDisablePolling(u32);
 
 struct SIResponse {
     u32 input_high;
@@ -70,7 +67,7 @@ u32 SIReadSteering(u32 channel, struct SIOutput *response) {
 /* --- dol/SamplingHandler.c --- */
 /* --- dol/SamplingHandler.c --- */
 
-void SamplingHandler(u32 unused, void *context) {
+void SamplingHandler(__OSInterrupt interrupt, OSContext *context) {
     OSContext local_context;
 
     if (si_steering_sampling_callback != 0) {
@@ -84,24 +81,20 @@ void SamplingHandler(u32 unused, void *context) {
 
 /* --- dol/PADSetSamplingCallback.c --- */
 /* --- dol/PADSetSamplingCallback.c --- */
-extern BOOL SIRegisterPollingHandler(void (*)(s16, void *));
-extern BOOL SIUnregisterPollingHandler(void (*)(s16, void *));
 
 uintptr_t SISetSteeringSamplingCallback(uintptr_t callback) {
     uintptr_t previous;
     previous = si_steering_sampling_callback;
     si_steering_sampling_callback = callback;
     if (callback != 0) {
-    SIRegisterPollingHandler((void (*)(s16, void *))SamplingHandler);
+    SIRegisterPollingHandler(SamplingHandler);
     } else {
-    SIUnregisterPollingHandler((void (*)(s16, void *))SamplingHandler);
+    SIUnregisterPollingHandler(SamplingHandler);
     }
     return previous;
 }
 
 /* --- dol/SIControlSteering.c --- */
-extern void SISetCommand(u32 channel, u32 command);
-extern void SITransferCommands(void);
 
 void SIControlSteering(u32 channel, u32 command, s32 repeat) {
     u32 state;

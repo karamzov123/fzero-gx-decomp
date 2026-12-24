@@ -995,7 +995,7 @@ static inline f32 car_clampf(f32 x, f32 low, f32 high) {
 }
 
 typedef struct {
-    CarModelInfo *set;
+    AvModelArchive *set;
     u32 tex;
 } CarModelSetRef;
 
@@ -1725,7 +1725,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     u8 slot;
     void *texture;
     s32 common;
-    CarModelInfo *model;
+    AvModelArchive *model;
     CarModel **list;
     s8 count;
     s8 m;
@@ -4389,7 +4389,7 @@ void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 f
     s32 k;
     CarModel **row;
     s32 n;
-    CarModelInfo *tab;
+    AvModelArchive *tab;
     s32 below;
     CarModel *p;
     s16 lim;

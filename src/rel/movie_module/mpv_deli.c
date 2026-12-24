@@ -80,8 +80,8 @@ char *MPV_BsearchDelim(char *end, s32 length, u32 mask) {
     return 0;
 }
 
-u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask) {
-    u8 *end = data + size;
+u8 *MPV_SearchDelim(const u8 *data, s32 size, u32 mask) {
+    const u8 *end = data + size;
     int c;
     s32 state = 0;
 
@@ -109,7 +109,7 @@ u8 *MPV_SearchDelim(u8 *data, s32 size, u32 mask) {
             break;
         case 3:
             if (MPV_CheckDelim(data - 4) & mask) {
-                return data - 4;
+                return (u8 *)data - 4;
             }
             state = 0;
             break;

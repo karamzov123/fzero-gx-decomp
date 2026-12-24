@@ -1,5 +1,6 @@
 /* Built with -inline auto,deferred, like sasnd_ctrl.c: functions are in reverse source order, and callers inline
  * functions that come after them in .text (SndKillVoices inlines SndKillVoice). */
+#include "dol/mix.h"
 #include "msl/stdlib.h"
 #include "dolphin/ax.h"
 #include "msl/float_limits.h"
@@ -91,21 +92,13 @@ extern void AXSetVoiceSrcType(void *, s32);
 #if VERSION == VERSION_PAL
 extern void AXSetVoiceLpf(void *, SndLpf *);
 #endif
-extern void MIXAuxAPreFader(void *);
-extern void MIXAuxAPostFader(void *);
-extern void MIXAuxBPreFader(void *);
-extern void MIXAuxBPostFader(void *);
-extern uintptr_t MIXSetFader(void *voice, u32 fader);
 extern void AXSetVoiceState(void *, u16);
 extern void AXSetVoicePriority(void *, u32);
-extern void MIXReleaseChannel(void *);
 extern void AXFreeVoice(void *);
 
 extern void SndUpdateMatchingVoices(u16, u32);
 extern void SndExecPartEvent(u32);
 extern void SndReleaseAllTracks(void);
-extern u32 MIXGetSoundMode(void);
-extern void MIXSetSoundMode(u32);
 extern void SndUpdateTargetVoices(u16);
 extern void SndForwardSeqCommand(void);
 extern void SndSetBankParam(u16, u16);

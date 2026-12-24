@@ -17,9 +17,9 @@ static inline SfdHeaderState *sfhds_GetSeekHeader(SfdHandle *handle) {
 }
 
 static inline void sfhds_PublishElementCounts(SfdHandle *handle) {
-    handle->playback_settings.stream_values[3] = handle->header_state.audio_element_count;
-    handle->playback_settings.stream_values[4] = handle->header_state.video_element_count;
-    handle->playback_settings.stream_values[5] = handle->header_state.private_element_count;
+    handle->playback_settings.audio_element_count = handle->header_state.audio_element_count;
+    handle->playback_settings.video_element_count = handle->header_state.video_element_count;
+    handle->playback_settings.private_element_count = handle->header_state.private_element_count;
 }
 
 static inline s32 sfhds_IsSfdHeader(const u8 *data, s32 size) {

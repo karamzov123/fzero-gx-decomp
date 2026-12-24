@@ -1,3 +1,4 @@
+#include "sofdec/sfd_lib.h"
 #include "sofdec/sfd_config.h"
 #include "sofdec/sfd_handle.h"
 #include "sofdec/adx_lib.h"
@@ -29,7 +30,6 @@ extern void LSC_EntryErrFunc(void (*callback)(void *object, const char *message)
 extern int SFD_IsVersionCompatible(const char *version, int handle_size);                   /* SFD_IsVersionCompatible */
 extern int SFD_Init(SfdLibraryConfig *config);                               /* SFD_Init */
 extern int SFD_Finish(void);                                                   /* SFD_Finish */
-extern int SFD_SetErrFn(SfdHandle *handle, void (*callback)(MwsPlayer *object, int error), MwsPlayer *object); /* SFD_SetErrFn */
 extern void MWSFSVM_EntryIdVfunc(int id, int (*function)(void *object), void *object); /* MWSFSVM_EntryIdVfunc */
 extern void MWSFSVM_EntryMainFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryMainFunc */
 extern void MWSFSVM_EntryIdleFunc(int (*function)(void *object), void *object);         /* MWSFSVM_EntryIdleFunc */
@@ -55,7 +55,7 @@ SfdHandle *mwsfd_err_sfdhn;
 int mwsfd_init_flag; /* mwsfd_init_flag */
 int mwsfd_init_cnt; /* mwsfd_init_cnt */
 
-void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error);
+void MWSFLIB_SfdErrFunc(void *object, int error);
 static void mwsflib_InitLibWork(MwsInitParam *parameter);
 static int mwPlySfdInit(int vsync_frequency);
 
@@ -191,10 +191,10 @@ int MWSFLIB_SetErrCode(int error) {
     return error;
 }
 
-void MWSFLIB_SfdErrFunc(MwsPlayer *player, int error) {
-    if (player != 0) {
-        SfdHandle *sfd = mwPlyGetSfdHn(player);
-        mwsfd_err_mwsfdhn = player;
+void MWSFLIB_SfdErrFunc(void *object, int error) {
+    if (object != 0) {
+        SfdHandle *sfd = mwPlyGetSfdHn(object);
+        mwsfd_err_mwsfdhn = object;
         mwsfd_err_sfdhn = sfd;
     } else {
         mwsfd_err_mwsfdhn = 0;

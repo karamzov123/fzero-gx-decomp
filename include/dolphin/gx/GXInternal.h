@@ -16,7 +16,7 @@ void GXClearVtxDesc(void);
 void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
 void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, const GXVtxAttrFmtList* list);
 void __GXSetVAT(void);
-void GXGetVtxAttrFmtv(GXVtxFmt vat, GXVtxAttrFmt *fmt);
+void GXGetVtxAttrFmtv(GXVtxFmt vat, GXVtxAttrFmtList *fmt);
 void GXSetArray(GXAttr attr, void *base_ptr, u8 stride);
 void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 pt_texmtx);
 void GXSetNumTexGens(u8 nTexGens);

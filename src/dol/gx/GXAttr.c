@@ -492,7 +492,7 @@ void GXGetVtxAttrFmt(GXVtxFmt fmt, int attr, GXCompCnt *cnt, GXCompType *type, u
     }
 }
 
-void GXGetVtxAttrFmtv(GXVtxFmt vat, GXVtxAttrFmt *fmt) {
+void GXGetVtxAttrFmtv(GXVtxFmt vat, GXVtxAttrFmtList *fmt) {
     int attr;
 
     for (attr = 9; attr <= 20; attr++) {

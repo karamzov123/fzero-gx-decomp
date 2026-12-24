@@ -1,3 +1,4 @@
+#include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/game_api.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
@@ -20,9 +21,7 @@ extern void fade_stop(void);
 extern f32 fade_calc_alpha(FadeWork *);
 extern void fade_set_transparent(void);
 extern void fade_ctrl(void *context);
-extern void fade_ctrl_free_func(FadeWork *, u32);
-extern void event_set_free_func(s32, void (*)(FadeWork *, u32));
-extern void event_finish_current(void);
+extern void fade_ctrl_free_func(void *context, u32 reason);
 
 
 extern void **av_disp_alloc_mtx_buffers(u32 count, s32 useArena);
@@ -332,7 +331,9 @@ f32 fade_calc_alpha(FadeWork *obj) {
     return alpha;
 }
 
-void fade_ctrl_free_func(FadeWork *obj, u32 reason) {
+void fade_ctrl_free_func(void *context, u32 reason) {
+    FadeWork *obj = context;
+
     if (reason == 1) {
         obj->flags &= 0xFE;
         if (obj->flags & 2) {

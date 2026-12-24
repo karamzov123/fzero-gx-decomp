@@ -1,9 +1,11 @@
 /* AV system: locked-cache blocks, arenas, render mode and GX start-up. */
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/av.h"
 #include "dolphin/os/OSRtc.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
+#include "dolphin/gx/GXPriv.h"
 #include "types.h"
 #include "dolphin/gx/GXFunc.h"
 #include "dolphin/vi.h"
@@ -54,16 +56,7 @@ typedef enum AvSysZFmt16 {
 } AvSysZFmt16;
 
 
-extern void *GXInit(void *, u32);
-extern u32 GXSetDispCopyYScale(f32);
-extern void GXInitFifoBase(void *, void *, u32);
-extern void GXInitFifoPtrs(void *, void *, void *);
-extern void GXSetDispCopyGamma(u32 gamma);
-extern void GXCopyDisp(void* dest, u8 clear);
-extern void GXSetDstAlpha(u8 enable, u8 alpha);
 
-extern void GXSetPixelFmt(u32 pix_fmt, u32 z_fmt);
-extern void GXSetDither(u8);
 void av_system_init_math_constants(void);
 void *av_system_alloc_from_arena(u32 size);
 
@@ -84,7 +77,7 @@ u32 av_system_flags;
 
 u8 av_system_lc_block_table[16];
 GXRenderModeObj av_system_render_mode;
-u8 av_system_second_fifo[0x80]; /* GXFifoObj */
+GXFifoObj av_system_second_fifo;
 
 static inline uintptr_t av_system_reserve_lc(u32 size) {
     uintptr_t p = av_system_lc_base + av_system_lc_used;
@@ -292,10 +285,10 @@ void av_system_init_gx(u32 use_second_fifo, u32 fifo_size, u32 use_dst_alpha) {
     av_system_display->fifos[0] = fifo_obj;
     if ((s32)use_second_fifo != 0) {
         av_system_flags = (av_system_flags | 4);
-        av_system_display->fifos[1] = av_system_second_fifo;
+        av_system_display->fifos[1] = &av_system_second_fifo;
         fifo_mem = av_system_alloc_from_arena(fifo_size);
-        GXInitFifoBase(av_system_second_fifo, fifo_mem, fifo_size);
-        GXInitFifoPtrs(av_system_second_fifo, fifo_mem, fifo_mem);
+        GXInitFifoBase(&av_system_second_fifo, fifo_mem, fifo_size);
+        GXInitFifoPtrs(&av_system_second_fifo, fifo_mem, fifo_mem);
     }
     av_system_display->frameBuffers[0] = front_buffer;
     if ((av_system_flags & 0x10) != 0) {
