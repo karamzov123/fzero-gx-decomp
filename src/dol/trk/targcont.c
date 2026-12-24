@@ -3,20 +3,6 @@
 
 
 /* --- dol/InitMetroTRKCommTable.c --- */
-struct InitMetroTRKCommTable_gDBCommTable {
-    u32 initialize;
-    u32 initialize_interrupts;
-    u32 shutdown;
-    u32 peek;
-    u32 read;
-    u32 write;
-    u32 open;
-    u32 close;
-    u32 pre_continue;
-    u32 post_stop;
-};
-
-extern struct InitMetroTRKCommTable_gDBCommTable gDBCommTable[];
 extern u8 EndofProgramInstruction[];
 extern u8 TRK_Use_BBA[];
 extern int Hu_IsStub(void);

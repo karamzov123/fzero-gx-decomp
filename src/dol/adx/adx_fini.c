@@ -37,7 +37,8 @@ s32 ADXF_GetNumCmd(s32 *calls) {
         total += adxf_history[index].command;
     }
     adxf_ocbi_flag = 0;
-    adxf_partitions[0] = (AdxfPartitionEntry *)adxf_obj;
+    adxf_partitions[0] = NULL;
+    total += adxf_obj[0].state;
     return total;
 }
 

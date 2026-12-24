@@ -550,23 +550,6 @@ typedef struct { u32 dummy[8]; } HboardScreenTexObj;
 
 /* effect_reset_car_spin_atk_trail */
 
-/* effect_reset_car_spin_atk_trail */
-typedef struct SpinAtkEffect {
-    u8 state_to_timer[0x14];
-    u32 segment_count;
-    u8 car_index_to_model[0x20];
-    Vec3 *trail;
-    Vec3 pos;
-    u8 vel_to_rot_y[0x10];
-    u16 trail_head3;
-    u8 rot_vel[0x06];
-    Vec3 prev_pos;
-    u8 dir_to_per_type_vec_b[0x40];
-    u16 trail_head0;
-    u16 trail_head1;
-    u16 trail_head2;
-} SpinAtkEffect;
-
 /* effect_update_car_spin_atk */
 
 /* effect_update_car_spin_atk */
@@ -1036,7 +1019,7 @@ void effect_draw_car_water_smoke(EffectObject *obj);
 void effect_exit_car_water_smoke(void);
 void effect_init_car_spin_atk(EffectObject *obj);
 void effect_exit_car_spin_atk(void);
-void effect_reset_car_spin_atk_trail(SpinAtkEffect *effect);
+void effect_reset_car_spin_atk_trail(EffectObject *effect);
 void effect_update_car_spin_atk(EffectObject *e);
 void effect_draw_car_spin_atk(EffectObject *object);
 void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node);
@@ -1450,7 +1433,7 @@ void EffectDisp(void) {
                                 entry->prev_pos = entry->pos;
                             }
                             if (entry->type == 28) {
-                                effect_reset_car_spin_atk_trail((SpinAtkEffect *)entry);
+                                effect_reset_car_spin_atk_trail(entry);
                             }
                             effect_draw_funcs[entry->type](entry);
                         }
@@ -1474,7 +1457,7 @@ void EffectDisp(void) {
                                 entry->prev_pos = entry->pos;
                             }
                             if (entry->type == 28) {
-                                effect_reset_car_spin_atk_trail((SpinAtkEffect *)entry);
+                                effect_reset_car_spin_atk_trail(entry);
                             }
                             effect_draw_funcs[entry->type](entry);
                         }
@@ -5443,18 +5426,18 @@ void effect_exit_car_spin_atk(void) {
 /* fzgx:end effect_exit_car_spin_atk */
 
 /* fzgx:begin effect_reset_car_spin_atk_trail */
-void effect_reset_car_spin_atk_trail(SpinAtkEffect *effect) {
+void effect_reset_car_spin_atk_trail(EffectObject *effect) {
     Vec3 *dst;
     u32 i;
 
-    effect->segment_count = 0;
-    effect->trail_head0 = 0;
-    effect->trail_head1 = 0;
-    effect->trail_head2 = 0;
-    effect->trail_head3 = 0;
+    effect->per_type_int = 0;
+    effect->per_type_short_a = 0;
+    effect->per_type_short_b = 0;
+    effect->per_type_short_c = 0;
+    effect->rot.z = 0;
 
     effect->prev_pos = effect->pos;
-    dst = effect->trail;
+    dst = (Vec3 *)effect->user_data;
 
     for (i = 0; i < camera_get_view_count() * 8; i++) {
         *dst++ = effect->pos;

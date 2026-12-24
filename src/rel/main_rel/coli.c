@@ -33,14 +33,6 @@
 #include "rel/main_rel/car_test.h"
 
 /* stcoli_unload */
-typedef struct Node {
-    u32 flags;
-    u8 pad_4[0x8];
-    s32 count;
-    struct Node *children;
-    u8 pad_14[0x50 - 0x14];
-} Node;
-
 typedef struct StcoliNode StcoliNode;
 
 struct StcoliNode {
@@ -140,15 +132,6 @@ typedef struct {
 } ColiTouchPoly;
 
 /* coli_sweep_road */
-struct ColiSweepNode {
-    u32 flags;
-    u8 pad_4[0x8];
-    s32 count;
-    struct ColiSweepNode *entries;
-    u8 pad_14[0x38];
-    s32 branch;
-};
-
 struct ColiSweepScale { u32 x, y, z; };
 
 struct ColiTestNode {
@@ -419,7 +402,7 @@ void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
 s32 coli_find_nearest_branch(Vec3 *pos);
 int coli_is_sect_range_joined_within(int a, int b, int count, f32 threshold);
 int coli_is_sect_range_joined(int current, int next, int limit);
-void coli_collect_node_flags(Node *node, u32 *acc);
+void coli_collect_node_flags(CourseTrackNode *node, u32 *acc);
 int coli_is_sect_range_without_cylinder_change(int a, int b, int c);
 int coli_is_branch_count_monotonic(int first, int second, int count, int no_rise);
 int coli_is_sect_range_without_split(int a, int b, int c);
@@ -1635,7 +1618,7 @@ f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch) {
  * inline function the folded amount is created after inlining and takes r0 (7 words). */
 #define coli_bit(flags, bit) PPC_RLWNM((flags), ((bit) + 1) & 31, 31, 31)
 
-static inline void coli_dispatch(void *end, void *start, u32 flags, struct ColiSweepNode *obj, struct ColiSweepScale *vector, TrackQuery *ctx, void *curve_cache, s32 index, f32 t) {
+static inline void coli_dispatch(void *end, void *start, u32 flags, CourseTrackNode *obj, struct ColiSweepScale *vector, TrackQuery *ctx, void *curve_cache, s32 index, f32 t) {
     ((f32 *)vector)[0] = 1.0f;
     ((f32 *)vector)[1] = 1.0f;
     ((f32 *)vector)[2] = 1.0f;
@@ -1667,7 +1650,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
     s32 missed = 0;
     s32 index;
     void *point;
-    struct ColiSweepNode *obj;
+    CourseTrackNode *obj;
     s32 *list = sects;
     f32 ratio;
     f32 t;
@@ -1740,7 +1723,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
         branch = item;
         entry = &stcoli_data->segments[index];
         range = entry->checkpoints;
-        obj = (struct ColiSweepNode *)entry->track;
+        obj = entry->track;
         t = range->curve_start + (ratio * (range->curve_end - range->curve_start));
         if (branch != 0 && obj->branch != 0 && obj->branch != branch) continue;
         if (obj->flags & 2) continue;
@@ -2033,73 +2016,73 @@ int coli_is_sect_range_joined(int current, int next, int limit) {
 /* fzgx:end coli_is_sect_range_joined */
 
 /* fzgx:begin coli_collect_node_flags */
-void coli_collect_node_flags(Node *node, u32 *acc) {
-    Node *root;
+void coli_collect_node_flags(CourseTrackNode *node, u32 *acc) {
+    CourseTrackNode *root;
     s32 child_idx;
-    Node *child;
-    Node *grandchild;
+    CourseTrackNode *child;
+    CourseTrackNode *grandchild;
     s32 grandchild_idx;
-    Node *great_grandchild;
+    CourseTrackNode *great_grandchild;
     s32 great_grandchild_idx;
-    Node *fourth_level;
+    CourseTrackNode *fourth_level;
     s32 fourth_level_idx;
-    Node *fifth_level;
+    CourseTrackNode *fifth_level;
     s32 fifth_level_idx;
-    Node *sixth_level;
+    CourseTrackNode *sixth_level;
     s32 sixth_level_idx;
-    Node *seventh_level;
+    CourseTrackNode *seventh_level;
     s32 seventh_level_idx;
-    Node *eighth_level;
+    CourseTrackNode *eighth_level;
     s32 eighth_level_idx;
-    Node *ninth_level;
+    CourseTrackNode *ninth_level;
     s32 ninth_level_idx;
 
     root = node;
     *acc |= root->flags;
-    if (root->count > 0) {
+    if (root->child_count > 0) {
         child_idx = 0;
         child = root->children;
-        while (child_idx < root->count) {
+        while (child_idx < root->child_count) {
             *acc |= child->flags;
-            if (child->count > 0) {
+            if (child->child_count > 0) {
                 grandchild = child->children;
                 grandchild_idx = 0;
-                while (grandchild_idx < child->count) {
+                while (grandchild_idx < child->child_count) {
                     *acc |= grandchild->flags;
-                    if (grandchild->count > 0) {
+                    if (grandchild->child_count > 0) {
                         great_grandchild = grandchild->children;
                         great_grandchild_idx = 0;
-                        while (great_grandchild_idx < grandchild->count) {
+                        while (great_grandchild_idx < grandchild->child_count) {
                             *acc |= great_grandchild->flags;
-                            if (great_grandchild->count > 0) {
+                            if (great_grandchild->child_count > 0) {
                                 fourth_level = great_grandchild->children;
                                 fourth_level_idx = 0;
-                                while (fourth_level_idx < great_grandchild->count) {
+                                while (fourth_level_idx < great_grandchild->child_count) {
                                     *acc |= fourth_level->flags;
-                                    if (fourth_level->count > 0) {
+                                    if (fourth_level->child_count > 0) {
                                         fifth_level = fourth_level->children;
                                         fifth_level_idx = 0;
-                                        while (fifth_level_idx < fourth_level->count) {
+                                        while (fifth_level_idx < fourth_level->child_count) {
                                             *acc |= fifth_level->flags;
-                                            if (fifth_level->count > 0) {
+                                            if (fifth_level->child_count > 0) {
                                                 sixth_level = fifth_level->children;
                                                 sixth_level_idx = 0;
-                                                while (sixth_level_idx < fifth_level->count) {
+                                                while (sixth_level_idx < fifth_level->child_count) {
                                                     *acc |= sixth_level->flags;
-                                                    if (sixth_level->count > 0) {
+                                                    if (sixth_level->child_count > 0) {
                                                         seventh_level = sixth_level->children;
                                                         seventh_level_idx = 0;
-                                                        while (seventh_level_idx < sixth_level->count) {
+                                                        while (seventh_level_idx < sixth_level->child_count) {
                                                             *acc |= seventh_level->flags;
-                                                            if (seventh_level->count > 0) {
+                                                            if (seventh_level->child_count > 0) {
                                                                 eighth_level = seventh_level->children;
                                                                 eighth_level_idx = 0;
-                                                                while (eighth_level_idx < seventh_level->count) {
+                                                                while (eighth_level_idx < seventh_level->child_count) {
                                                                     *acc |= eighth_level->flags;
-                                                                    if (eighth_level->count > 0) {
+                                                                    if (eighth_level->child_count > 0) {
                                                                         ninth_level = eighth_level->children;
                                                                         ninth_level_idx = 0;
-                                                                        while (ninth_level_idx < eighth_level->count) {
+                                                                        while (ninth_level_idx < eighth_level->child_count) {
                                                                             coli_collect_node_flags(ninth_level, acc);
                                                                             ninth_level_idx++;
                                                                             ninth_level++;
@@ -2177,8 +2160,8 @@ int coli_is_sect_range_without_cylinder_change(int a, int b, int c) {
         entry = stcoli_data->segments + b;
         fb = 0;
         fa = 0;
-        coli_collect_node_flags( (Node *)(last->track), &fa);
-        coli_collect_node_flags( (Node *)(entry->track), &fb);
+        coli_collect_node_flags(last->track, &fa);
+        coli_collect_node_flags(entry->track, &fb);
         if ((fa & 0x01000000) != 0 && (fb & 0x00800000) != 0) {
             break;
         }

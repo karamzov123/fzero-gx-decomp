@@ -65,29 +65,6 @@
 typedef struct { u32 dummy[8]; } GXTexObj;
 
 
-/* TEXSprPut_Sub */
-typedef struct FontDrawPacketView {
-    u32 id;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 scaleX;
-    f32 scaleY;
-    f32 u0;
-    f32 v0;
-    f32 u1;
-    f32 v1;
-    s16 rot;
-    u8 pad_2A[2];
-    f32 alpha;
-    u32 flags;
-    f32 wide_anchor_x;
-    FontColor color;
-    FontColor addColor;
-    u8 pad_40[0x10];
-    void (*vertex_callback)(const struct FontDrawPacketView *, Vec3 *);
-} FontDrawPacketView;
-
 /* font_apply_style */
 typedef struct ShapeParams {
     u32 image;
@@ -219,7 +196,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 void font_init(void);
 int font_load_glyph(int glyph_index, s32 idx, FontInfo *font, int from_arena);
 void font_free_glyphs(int index);
-void TEXSprPut_Sub(const FontDrawPacketView *sprite);
+void TEXSprPut_Sub(const FontDrawPacket *sprite);
 void font_apply_style(ShapeParams *params, f32 out[4][3]);
 void font_reset(void);
 void font_set_buffered(u8 value);
@@ -760,7 +737,7 @@ char font_str_ascii_chars[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklm
 
 /* F-Zero AX (GFZJ8P Rev C, main.dol, 80051cc8) reads the flags again after the last vertex. Retail reads them during
  * the vertices because `sprite` points to const: the scheduler moves a load from a const object past volatile stores. */
-void TEXSprPut_Sub(const FontDrawPacketView *sprite) {
+void TEXSprPut_Sub(const FontDrawPacket *sprite) {
     /* the font data block also holds the texture table and the assert strings */
     u32 texId;
     u32 flags = sprite->flags;
@@ -788,7 +765,7 @@ void TEXSprPut_Sub(const FontDrawPacketView *sprite) {
     v[2] = initialV2;
     v[3] = initialV3;
     sprite_set_projection(flags & 0x40000);
-    id = sprite->id;
+    id = sprite->image;
     z = -sprite->z;
 {
     FontInfo *font;
@@ -842,8 +819,8 @@ void TEXSprPut_Sub(const FontDrawPacketView *sprite) {
     } else {
         mathutil_mtxA_from_translate_xyz(x, y, 0.0f);
     }
-    mathutil_mtxA_rotate_z((s16)-sprite->rot);
-    mathutil_mtxA_scale_xyz(sprite->scaleX, sprite->scaleY, 1.0f);
+    mathutil_mtxA_rotate_z((s16)-sprite->rotation_z);
+    mathutil_mtxA_scale_xyz(sprite->scale_x, sprite->scale_y, 1.0f);
     mathutil_mtxA_tf_point(&v[0], &v[0]);
     mathutil_mtxA_tf_point(&v[1], &v[1]);
     mathutil_mtxA_tf_point(&v[2], &v[2]);
@@ -857,15 +834,15 @@ void TEXSprPut_Sub(const FontDrawPacketView *sprite) {
         color.b = sprite->color.b;
         color.a = 255.0f * sprite->alpha;
         GXSetTevColor(1, color);
-        GXSetTevColor(2, sprite->addColor);
+        GXSetTevColor(2, sprite->color_add);
     } else {
         color.r = 0;
         color.g = 0;
         color.b = 0;
         color.a = 255.0f * sprite->alpha;
-        addColor.r = sprite->color.r + sprite->addColor.r;
-        addColor.g = sprite->color.g + sprite->addColor.g;
-        addColor.b = sprite->color.b + sprite->addColor.b;
+        addColor.r = sprite->color.r + sprite->color_add.r;
+        addColor.g = sprite->color.g + sprite->color_add.g;
+        addColor.b = sprite->color.b + sprite->color_add.b;
         addColor.a = 0;
         GXSetTevColor(1, color);
         GXSetTevColor(2, addColor);
@@ -877,7 +854,7 @@ void TEXSprPut_Sub(const FontDrawPacketView *sprite) {
     t1 = sprite->v1;
     if (sprite->flags & 0x4000000) {
         if (sprite->vertex_callback != NULL) {
-            sprite->vertex_callback(sprite, v);
+            sprite->vertex_callback(sprite, (FontVertex *)v);
         } else {
             OSPanic("font.c", FONT_LINE(740, 739, 815), "TEXSprPut_Sub : No registration of CALL_BACK.\n");
         }

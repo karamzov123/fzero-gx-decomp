@@ -8373,7 +8373,6 @@ void game_clear_start_flags(u32 mask) {
 /* fzgx:begin game_reset_standings */
 void game_reset_standings(void) {
     u32 i;
-    RaceState *p;
     game_race_state.vs_points[0] = 0;
     game_race_state.vs_win_counts[0] = 0;
     game_race_state.vs_points[1] = 0;
@@ -8382,27 +8381,10 @@ void game_reset_standings(void) {
     game_race_state.vs_win_counts[2] = 0;
     game_race_state.vs_points[3] = 0;
     game_race_state.vs_win_counts[3] = 0;
-    p = &game_race_state;
-    for (i = 5; i != 0; i--) {
-        p->players[0].prev_rank = 0;
-        p->players[0].rank = 0;
-        p->players[0].total_points = 0;
-        p->players[1].prev_rank = 0;
-        p->players[1].rank = 0;
-        p->players[1].total_points = 0;
-        p->players[2].prev_rank = 0;
-        p->players[2].rank = 0;
-        p->players[2].total_points = 0;
-        p->players[3].prev_rank = 0;
-        p->players[3].rank = 0;
-        p->players[3].total_points = 0;
-        p->players[4].prev_rank = 0;
-        p->players[4].rank = 0;
-        p->players[4].total_points = 0;
-        p->players[5].prev_rank = 0;
-        p->players[5].rank = 0;
-        p->players[5].total_points = 0;
-        p = (RaceState *)((GamePlayer *)p + 6);
+    for (i = 0; i < 30; i++) {
+        game_race_state.players[i].prev_rank = 0;
+        game_race_state.players[i].rank = 0;
+        game_race_state.players[i].total_points = 0;
     }
     mmu_set_write_protect(0x80000000, 8192, 1);
 }

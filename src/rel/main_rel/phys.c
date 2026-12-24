@@ -2671,17 +2671,6 @@ void PhysObjDisp(void) {
 #include "game/main_rel/phys_types.h"
 
 
-typedef struct PhysObjPostDispView {
-    u8 pad_0[0xA];
-    s16 type;
-    u8 pad_C[2];
-    s16 placed_object_index;
-    u8 pad_10[0x128];
-    u64 flags;
-    u8 pad_140[0x1A8 - 0x140];
-} PhysObjPostDispView;
-
-
 void PhysObjPostDisp(void) {
 
     if (phys_shadow.flags & (1U << 31)) {
@@ -2708,7 +2697,7 @@ void PhysObjPostDisp(void) {
         s16 i;
         for (i = 0; i < 6; i++) {
             s16 count = phys_get_obj_count(i);
-            PhysObjPostDispView *obj = phys_get_obj(i, 0);
+            PhysObj *obj = phys_get_obj(i, 0);
             if (obj != NULL && obj->type == 4 &&
                 (obj->flags & (0x800ULL << 32))) {
                 CourseObject *arr = stcoli_data->objects;
@@ -2720,7 +2709,7 @@ void PhysObjPostDisp(void) {
                 s16 j;
                 for (j = 0; j < count; j++, obj++) {
                     if (obj->flags & (0x800ULL << 32)) {
-                        phys_draw_obj((PhysObj *)obj);
+                        phys_draw_obj(obj);
                     }
                 }
             }
