@@ -17,7 +17,19 @@ sys.path[:0] = ['tools/consolidate', 'tools']
 import devprobe as d, pragma_prune as pp, objsig
 REG = ('GFZE01', 'GFZP01', 'GFZJ01')
 ROOT = pathlib.Path.cwd()
-HOST = ['-std=c11', '-DBUILD_VERSION=0', '-DVERSION_GFZE01', '-Iinclude', '-Ibuild/r2/GFZE01/build/GFZE01/include',
+def _region_root(v):
+    r2 = ROOT / f'build/r2/{v}'
+    if (r2 / 'build.ninja').exists():
+        return r2
+    if (ROOT / f'build/{v}/build.ninja').exists():
+        return ROOT / f'build/{v}'
+    if v == 'GFZE01' and (ROOT / 'build.ninja').exists():
+        return ROOT
+    return None
+
+
+HOST = ['-std=c11', '-DBUILD_VERSION=0', '-DVERSION_GFZE01', '-Iinclude',
+        '-Ibuild/r2/GFZE01/build/GFZE01/include' if (ROOT / 'build/r2/GFZE01/build/GFZE01/include').exists() else '-Ibuild/GFZE01/include',
         '-Ibuild/hostc', '-ffreestanding', '-w']
 
 
@@ -25,7 +37,11 @@ def profiles():
     """{region: {ninja input: (compiler, flags)}} from the region checkouts."""
     out = {}
     for v in REG:
-        txt = (ROOT / f'build/r2/{v}/build.ninja').read_text().replace('$\n', '')
+        root = _region_root(v)
+        if root is None:
+            out[v] = {}
+            continue
+        txt = (root / 'build.ninja').read_text().replace('$\n', '')
         res = {}
         for st in re.split(r'\n(?=build )', txt):
             m = re.match(r'build (.*?):\s+(mwcc\w*)\s(.*?)(?:\||\n)', st)
@@ -60,7 +76,7 @@ class Unit:
             if op.exists(): op.unlink()
             r = subprocess.run(['build/tools/wibo', f'build/compilers/{mv}/mwcceppc.exe'] + self.first + shlex.split(fl) +
                                ['-c', str(cp), '-o', str(op)], capture_output=True, text=True, errors='replace',
-                               cwd=ROOT / f'build/r2/{v}')
+                               cwd=_region_root(v) or ROOT)
             out[v] = objsig.sig(op) if r.returncode == 0 and op.exists() else None
             if base and (out[v] is None or objsig.canon(out[v])[0] != objsig.canon(base[v])[0]): break
         return out
