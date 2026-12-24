@@ -25,5 +25,8 @@
  },
  "pilotpoint_next_submode": {
   "type": "s32"
+ },
+ "pilotpoint_disp_event_manager": {
+  "type": "TaskManager *"
  }
 }

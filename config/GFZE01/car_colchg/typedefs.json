@@ -8,5 +8,11 @@
  },
  "colchg_cars": {
   "type": "Car *"
+ },
+ "colchg_disp_event_manager": {
+  "type": "TaskManager *"
+ },
+ "colchg_exec_event_manager": {
+  "type": "TaskManager *"
  }
 }

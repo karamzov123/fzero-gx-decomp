@@ -13,5 +13,11 @@
  },
  "option_pcust_configs": {
   "type": "PadConfig [3]"
+ },
+ "option_event_manager": {
+  "type": "TaskManager *"
+ },
+ "option_main_event_manager": {
+  "type": "TaskManager *"
  }
 }

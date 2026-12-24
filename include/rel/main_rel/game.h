@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GAME_H
 
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/story_progress.h"
 #include "game/motion_list.h"
 #include "game/machine_record.h"
@@ -31,22 +32,14 @@ extern u8 game_standings_reset_enabled;
 // game_submode_timer: .bss size 0x4, 5 refs from game.c
 extern s32 game_submode_timer;
 
-// game_main_event_manager: .bss size 0x10, 5 refs from game.c
-typedef struct {
-    u32 manager;  // 11 loads, 4 stores
-    u8 pad_4[0xC];
-} GameMainEventManagerRef;
-extern GameMainEventManagerRef game_main_event_manager;
+// game_main_event_manager: .bss size 0x4, 5 refs from game.c
+extern TaskManager *game_main_event_manager;
 
 // rumble_event_id: .bss size 0x4, 5 refs from game.c
 extern u32 rumble_event_id;
 
-// game_draw_event_manager: .bss size 0x2C, 4 refs from game.c
-typedef struct {
-    u32 manager;  // 11 loads, 4 stores
-    u8 pad_4[0x28];
-} GameDrawEventManagerRef;
-extern GameDrawEventManagerRef game_draw_event_manager;
+// game_draw_event_manager: .bss size 0x4, 4 refs from game.c
+extern TaskManager *game_draw_event_manager;
 
 // game_race_mode: .data size 0x1, 4 refs from game.c
 extern u8 game_race_mode;
@@ -79,7 +72,7 @@ extern volatile u32 game_save_aram_cursors[8];
 extern s8 game_menu_cursor;
 
 // game_ui_event_manager: .bss size 0x4, 2 refs from game.c
-extern void *game_ui_event_manager;
+extern TaskManager *game_ui_event_manager;
 
 // scene_model_names: .data size 0x20, 0 refs from game.c
 extern char *scene_model_names[8];

@@ -146,14 +146,6 @@ struct LinesegStart { u32 x; u32 y; u32 z; };
 
 struct LinesegClosest { u32 x; u32 y; u32 z; };
 
-/* coli_draw_no_road */
-typedef struct RoadDrawFrame {
-    u32 flags;
-    unsigned char pad04[0x38];
-    f32 right_height;
-    f32 left_height;
-} RoadDrawFrame;
-
 typedef struct {
     u8 pad_0[0xc];
     s32 count;
@@ -256,9 +248,9 @@ s32 coli_follow_sect(Vec3 *pos, f32 *ratio, intptr_t index);
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch);
 void coli_draw_no_road(void *self, void *frame, f32 t);
 void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right);
-void coli_draw_flat_road(RoadDrawFrame *self, void *frame, f32 t);
+void coli_draw_flat_road(CourseTrackNode *self, void *frame, f32 t);
 void coli_draw_surface_strip(void *self, void *frame, f32 t);
-void coli_draw_modulated_road(RoadDrawFrame *self, void *frame);
+void coli_draw_modulated_road(CourseTrackNode *self, void *frame);
 void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t);
 void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time);
 void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t);
@@ -5672,7 +5664,7 @@ void coli_draw_road_line(uintptr_t road_scale, f32 left, f32 right) {
 /* fzgx:end coli_draw_road_line */
 
 /* fzgx:begin coli_draw_flat_road */
-void coli_draw_flat_road(RoadDrawFrame *self, void *frame, f32 t) {
+void coli_draw_flat_road(CourseTrackNode *self, void *frame, f32 t) {
     f32 right_height;
     f32 left_height;
 
@@ -5699,7 +5691,7 @@ void coli_draw_surface_strip(void *self, void *frame, f32 t) {
 /* fzgx:end coli_draw_surface_strip */
 
 /* fzgx:begin coli_draw_modulated_road */
-void coli_draw_modulated_road(RoadDrawFrame *self, void *frame) {
+void coli_draw_modulated_road(CourseTrackNode *self, void *frame) {
     f32 right_height;
     f32 left_height;
 

@@ -10,5 +10,8 @@
  },
  "story_mode_scenario_ended": {
   "type": "s32"
+ },
+ "story_mode_draw_event_manager": {
+  "type": "TaskManager *"
  }
 }

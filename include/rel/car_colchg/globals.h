@@ -2,6 +2,7 @@
 #define REL_CAR_COLCHG_GLOBALS_H
 
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/main_rel/car_types.h"
 #include "game/render_view.h"
 
@@ -10,7 +11,7 @@
 // offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.
 
 // colchg_disp_event_manager: .bss size 0x4, referenced by 11 functions, shape {'object': 13}
-extern void *colchg_disp_event_manager;
+extern TaskManager *colchg_disp_event_manager;
 
 // colchg_disp_event: .bss size 0x2, referenced by 10 functions, shape {'object': 10}
 extern s16 colchg_disp_event;
@@ -36,7 +37,7 @@ extern s16 colchg_car_name_language;
 extern RenderView colchg_views[2];
 
 // colchg_exec_event_manager: .bss size 0x4, referenced by 1 functions, shape {'object': 1}
-extern void *colchg_exec_event_manager;
+extern TaskManager *colchg_exec_event_manager;
 
 // colchg_saved_color: .bss size 0x8, referenced by 1 functions, shape {'object': 2}
 extern u32 colchg_saved_color;

@@ -3,6 +3,7 @@
 
 #include "game/rob.h"
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/car_map.h"
 #include "game/main_rel/car_types.h"
 #include "game/render_view.h"
@@ -159,8 +160,8 @@ typedef struct {
 } SelAfterMemcardFlags;
 extern SelAfterMemcardFlags sel_after_memcard_flags;
 
-// sel_main_event_manager: .bss size 0x4, 2 refs from sel.c
-extern void *sel_main_event_manager;
+// sel_main_event_manager: .bss size 0x4, 3 refs from sel.c
+extern TaskManager *sel_main_event_manager;
 
 extern u16 sel_course_enlarge_timer;
 

@@ -2,6 +2,7 @@
 #define REL_STORY_STORY_MODE_H
 
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/story_progress.h"
 #include "rel/story/globals.h"
 
@@ -35,12 +36,8 @@ extern StoryChapterView *story_mode_chapter;
 // story_mode_mini_stage_bitmaps: .data size 0x28, 2 refs from story_mode.c
 extern u32 story_mode_mini_stage_bitmaps[10];
 
-// story_mode_draw_event_manager: .bss size 0x2C, 2 refs from story_mode.c
-typedef struct {
-    u32 manager;  // 2 loads, 0 stores
-    u8 pad_4[0x28];
-} StoryEventManagerView;
-extern StoryEventManagerView story_mode_draw_event_manager;
+// story_mode_draw_event_manager: .bss size 0x4, 2 refs from story_mode.c
+extern TaskManager *story_mode_draw_event_manager;
 
 // story_mode_scenario_ended: .bss size 0x4, 2 refs from story_mode.c
 extern s32 story_mode_scenario_ended;

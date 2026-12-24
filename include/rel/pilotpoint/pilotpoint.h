@@ -2,6 +2,7 @@
 #define REL_PILOTPOINT_PILOTPOINT_H
 
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/rob.h"
 #include "rel/pilotpoint/globals.h"
 
@@ -32,12 +33,8 @@ extern PPExchangeView pilotpoint_exchange;
 // pilotpoint_offer_part_set_count: .bss size 0x2, 5 refs from pilotpoint.c
 extern s16 pilotpoint_offer_part_set_count;
 
-// pilotpoint_disp_event_manager: .bss size 0xEC, 4 refs from pilotpoint.c
-typedef struct {
-    u32 manager;  // 4 loads, 0 stores
-    u8 pad_4[0xE8];
-} PPDispEventManager;
-extern PPDispEventManager pilotpoint_disp_event_manager;
+// pilotpoint_disp_event_manager: .bss size 0x4, 4 refs from pilotpoint.c
+extern TaskManager *pilotpoint_disp_event_manager;
 
 // pilotpoint_camera: .bss size 0x24, 4 refs from pilotpoint.c
 typedef struct {

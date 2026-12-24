@@ -90,5 +90,8 @@
  },
  "customize_car_map_cells": {
   "type": "CarMapCell[7][7]"
+ },
+ "customize_disp_event_manager": {
+  "type": "TaskManager *"
  }
 }

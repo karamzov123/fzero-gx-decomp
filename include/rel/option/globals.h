@@ -2,6 +2,7 @@
 #define REL_OPTION_GLOBALS_H
 
 #include "types.h"
+#include "rel/main_rel/task_types.h"
 #include "game/memcard_menu.h"
 #include "game/save_data.h"
 
@@ -13,7 +14,7 @@
 extern u16 option_disp_event;
 
 // option_event_manager: .bss size 0x4, referenced by 14 functions, shape {'object': 14}
-extern void *option_event_manager;
+extern TaskManager *option_event_manager;
 
 // option_name_entry_work: .bss size 0x4, referenced by 8 functions, shape {'object': 112, 'pointer': 28}
 typedef struct {
@@ -62,7 +63,7 @@ extern s32 option_card_files_next_state;
 extern u8 option_name_entry_closing;
 
 // option_main_event_manager: .bss size 0x4, referenced by 2 functions, shape {'object': 2}
-extern void *option_main_event_manager;
+extern TaskManager *option_main_event_manager;
 
 // option_next_submode: .bss size 0x2, referenced by 2 functions, shape {'object': 8}
 extern u16 option_next_submode;

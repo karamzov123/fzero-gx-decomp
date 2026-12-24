@@ -641,5 +641,17 @@
  },
  "fog_state": {
   "type": "CourseFogState"
+ },
+ "game_main_event_manager": {
+  "type": "TaskManager *"
+ },
+ "game_draw_event_manager": {
+  "type": "TaskManager *"
+ },
+ "game_ui_event_manager": {
+  "type": "TaskManager *"
+ },
+ "load_slots": {
+  "type": "LoadSlot [0x400]"
  }
 }

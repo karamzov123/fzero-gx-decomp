@@ -1,5 +1,11 @@
 {
  "title_str_non": {
   "type": "char [4]"
+ },
+ "title_event_manager": {
+  "type": "TaskManager *"
+ },
+ "title_main_event_manager": {
+  "type": "TaskManager *"
  }
 }

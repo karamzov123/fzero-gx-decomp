@@ -43,5 +43,11 @@
  },
  "sel_opponent_wait_texts": {
   "type": "char *[2]"
+ },
+ "sel_draw_event_manager": {
+  "type": "TaskManager *"
+ },
+ "sel_main_event_manager": {
+  "type": "TaskManager *"
  }
 }

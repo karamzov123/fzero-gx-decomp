@@ -402,7 +402,8 @@ CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32":
 
 
 # hand-owned types a typedefs.json `"type"` may name -> the header that defines them
-OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h", "RaceSelect": "game/race_select.h",
+OWNED_HEADERS = {"TaskManager": "rel/main_rel/task_types.h", "LoadSlot": "game/load_handle.h",
+                 "GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h", "RaceSelect": "game/race_select.h",
                  "PadPortAxes": "game/pad_state.h", "PadControl": "game/pad_state.h", "LightDef": "game/light.h", "LightPair": "game/light.h", "RenderView": "game/render_view.h", "DriverPose": "game/driver_pose.h", "EffectObject": "game/effect.h", "HudSource": "game/hud_source.h", "FogChannel": "game/fog_channel.h", "PeekZNode": "game/spot_light.h", "CourseFlag": "game/main_rel/course_work.h", "CourseFile": "game/course_data.h", "CourseCellState": "game/course_data.h",
                  "McFile": "game/card_file.h", "BgForCamera": "game/bg_for_camera.h",
                  "SaveData": "game/save_data.h", "SaveRaceSelect": "game/save_data.h", "StickPoint": "game/save_data.h", "StickRange": "game/save_data.h",

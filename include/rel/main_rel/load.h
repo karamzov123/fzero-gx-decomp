@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_LOAD_H
 
 #include "types.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/bitmap_resource.h"
 #include "rel/main_rel/globals.h"
 
@@ -11,16 +12,8 @@
 // load_queue_write_index: .bss size 0x4, 18 refs from load.c
 extern s32 load_queue_write_index;
 
-// load_slots: .bss size 0x5800, 8 refs from load.c
-typedef struct {
-    u32 flags;  // 6 loads, 8 stores
-    u32 id;  // 12 loads, 0 stores
-    u32 addr;  // 12 loads, 0 stores
-    u32 size;  // 24 loads, 0 stores
-    u32 next_flags;  // 26 loads, 0 stores
-    u8 pad_14[0x57EC];
-} LoadSlotWords;
-extern LoadSlotWords load_slots;
+// load_slots: .bss size 0x4000, 8 refs from load.c
+extern LoadSlot load_slots[0x400];
 
 // load_aram_start: .bss size 0x8, 4 refs from load.c
 extern u32 load_aram_start;
