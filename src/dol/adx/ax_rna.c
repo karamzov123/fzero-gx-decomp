@@ -377,7 +377,11 @@ void axrna_end_trans(uintptr_t request_address) {
 
 
 static inline u32 axrna_get_voice_address(const AXVPB *voice) {
+#ifdef __MWERKS__
     return *(const u32 *)&voice->pb.addr.currentAddressHi;
+#else
+    return ((u32)voice->pb.addr.currentAddressHi << 16) | voice->pb.addr.currentAddressLo;
+#endif
 }
 
 void axrna_update_play(AXRNAHandle *handle) {

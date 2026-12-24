@@ -44,5 +44,4 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |
 | `SndReleaseVoice` (`sasnd_voice.c`) | Divides by a release count that can be 0; PowerPC does not trap | Use 1 for 0, as the PAL build does |
 | `SndExecSeqCommand` (`sasnd_core.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
-| `axrna_get_voice_address` (`ax_rna.c`) | Reads two halfwords as one word; little endian gets a wrong position and `axrna_update_play` loops forever | Build the word from both halves |
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
