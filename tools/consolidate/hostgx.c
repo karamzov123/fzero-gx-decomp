@@ -290,7 +290,7 @@ void *OSAllocFromArenaLo(u32 size, u32 align) { return calloc(1, size); }
 void av_load_reset_mem_funcs(void) {}
 void av_load_reset_file_funcs(void) {}
 void *av_load_alloc(u32 size) { return malloc(size); }
-void *av_copy_memset_lc(u8 *dest, u32 fill_byte, u32 size) { return memset(dest, fill_byte, size); }
+void *av_copy_memset_lc(void *dest, s32 fill_byte, u32 size) { return memset(dest, fill_byte, size); }
 void PSMTXIdentity(void *m) { int i; for (i = 0; i < 12; i++) ((f32 *)m)[i] = i % 5 == 0; }
 void mem_util_copy(void *to, const void *from, u32 size) { memcpy(to, from, size); }
 void mem_util_set(void *p, int value, u32 size) { memset(p, value, size); }
@@ -689,7 +689,6 @@ void av_disp_draw_model(AvModel *model), av_disp_draw_model_opaque(AvModel *mode
 u8 *av_disp_init_model(AvModel *model, void *list, u8 *objects, char *name);
 f32 (**av_disp_alloc_mtx_buffers(u32 count, s32 useArena))[3][4];
 f32 (*av_disp_reset_model_mtxs(AvModel *model, void *table))[3][4];
-void *av_disp_set_draw_callback(void *callback);
 void av_material_set_mul_color(f32 r, f32 g, f32 b, f32 a), av_material_set_add_color(f32 r, f32 g, f32 b, f32 a), av_disp_set_alpha(f32 alpha),
     mathutil_mtxA_from_mtx(f32 (*m)[4]);
 
@@ -904,7 +903,7 @@ static void draw_skinned(void (*draw)(AvModel *), AvModel *model, int packed, u3
     check_skinned(0, 0, packed, attributes);
     check_skinned(1, 1, packed, attributes);
 }
-static s32 skip_first(void **call) { static int calls; return calls++ != 0; }
+static s32 skip_first(AvDrawCall *call) { static int calls; return calls++ != 0; }
 static void model_skinned(void) {
     int packed, n;
     init();
