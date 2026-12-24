@@ -11544,6 +11544,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/relocation.c",
     "symbols": [
+      "rel_load_module",
       "RelDest"
     ],
     "status": "matching",
@@ -12396,8 +12397,7 @@
       "sound_is_command_received",
       "sound_set_command_received",
       "sound_streams_pause",
-      "sound_streams_resume",
-      "rel_load_module"
+      "sound_streams_resume"
     ],
     "status": "matching",
     "split_next_for": {
@@ -12405,7 +12405,7 @@
         ".bss": "rel_loaded_count"
       },
       "GFZP01": {
-        ".text": "RelDest",
+        ".text": "rel_load_module",
         ".data": "rel_load_module_strings",
         ".bss": "rel_loaded_count"
       }
