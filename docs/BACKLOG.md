@@ -43,6 +43,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     - `msl/float_limits.h` holds NAN, HUGE_VAL and the `<float.h>` limits; the host form is real floating point.
     - *Never index a struct with pointers by byte or word offset.* `gx[0x204 / 4]` (`avdisp.c`) and `(u8 *)&progress + 0x1FC * i`
       read the wrong field on a 64-bit host; include the real type (`GXData`, `CarProgress`).
+    - *Size objects with `sizeof`, never a number.* `alloc_from_heap(__OSCurrHeap, 0x200, ...)` for 128 pointers is half the room a 64-bit
+      host needs. `tools/consolidate/sizes64.py` lists such literals (2026-12-23: about 65 replaced). What it still prints is not an object
+      size: the `SJMEM_Create` and `avload.c` arguments, the `bitmap.c` alignments, the `ptclput.c` heap, `trk/support.c`.
+      It cannot see objects behind `void *` or a partial private view: the `0x440` cars
+      of `ghost.c`, `interview.c` and `emb_paste_editor.c` need the shared `Car` type first, and `car.c` still steps by `j * 0x440`.
     - *A definition may take parameters it ignores*: the code is the same, so declare the ones callers pass.
     - *Collapse prototype pairs* (`#ifdef __MWERKS__` / `#else`, `proto_pairs.py`: 287 -> 76). In order: the host form alone; the definition
       with the type its callers were compiled with (`u8` flags); the host form with the narrowing written at the call, `f((s16)x)`.
