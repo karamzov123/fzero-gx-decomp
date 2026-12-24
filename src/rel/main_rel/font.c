@@ -157,8 +157,8 @@ s32 font_get_line_count(const char *text);
 s32 font_get_char_count(const char *text);
 f32 font_measure(s32 mode, const char *str);
 void font_make_pad_format(char *out, const char *format, const char *text, const char *prefix);
-void font_file_dma_done_callback(void);
-void font_glyph_dma_done_callback(void);
+void font_file_dma_done_callback(u32 request);
+void font_glyph_dma_done_callback(u32 request);
 void font_load_file_to_aram(void);
 void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer);
 void font_test_init(void);
@@ -2490,11 +2490,11 @@ void font_make_pad_format(char *out, const char *format, const char *text, const
     sprintf(out, format, length + extra_count);
 }
 
-void font_file_dma_done_callback(void) {
+void font_file_dma_done_callback(u32 request) {
     font_file_dma_busy = 0;
 }
 
-void font_glyph_dma_done_callback(void) {
+void font_glyph_dma_done_callback(u32 request) {
     font_glyph_dma_busy = 0;
 }
 
@@ -2530,7 +2530,7 @@ void font_load_file_to_aram(void)
     font_file_dma_busy = 1;
     DCFlushRange(p, size);
     ARQPostRequest(&font_aram_request, 1, 0, 1, (uintptr_t)p, 0xF96000,
-        size, (ARQCallback)font_file_dma_done_callback);
+        size, font_file_dma_done_callback);
 
     while (flag == 1 && font_file_dma_busy != 0) {
     }
@@ -2563,7 +2563,7 @@ void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)
 
     DCInvalidateRange(buffer, len);
     ARQPostRequest(&font_aram_request, 1, 1, 1, (uintptr_t)dest, (uintptr_t)buffer,
-        len, (ARQCallback)font_glyph_dma_done_callback);
+        len, font_glyph_dma_done_callback);
 
     while (font_glyph_dma_busy != 0) {
     }

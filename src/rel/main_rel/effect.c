@@ -829,7 +829,7 @@ EffectHandler effect_draw_funcs[69] = {
     effect_draw_car_belt, effect_draw_car_smoke, effect_draw_car_repair,
     effect_draw_car_spark, effect_draw_car_thunder02, effect_draw_car_thunder03,
     effect_draw_car_emergency, effect_draw_bg_thunder01, (EffectHandler)effect_draw_car_leaf,
-    (EffectHandler)effect_draw_car_hitmark, effect_draw_car_hitmark2, effect_draw_car_turbo_end,
+    effect_draw_car_hitmark, effect_draw_car_hitmark2, effect_draw_car_turbo_end,
     effect_draw_car_jump_ptcl, effect_draw_hboard_plane, effect_draw_car_water,
     effect_draw_car_water_smoke, effect_draw_car_spin_atk, effect_draw_car_break_smoke,
     effect_draw_car_break_start_ptcl, effect_draw_car_break_ptcl, effect_draw_car_break_ball,

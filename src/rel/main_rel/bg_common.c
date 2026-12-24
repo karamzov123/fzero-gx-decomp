@@ -1057,7 +1057,7 @@ extern s32 camera_get_view_kind(s32);
 extern u8 sound_starter_se_played;
 extern void starter_calc_path(int, int);
 extern void camera_reset_viewport(int);
-extern void starter_compo_read_done_callback(void);
+extern void starter_compo_read_done_callback(u32 request);
 
 
 void Starter(void *countdown) {
@@ -1143,7 +1143,7 @@ void Starter(void *countdown) {
         index = CLAMP_LOW_FIRST(compo_frame, 0, 209);
         DCInvalidateRange(dest, starter_compo_sizes[index]);
         ARQPostRequest(&starter_compo_arq_request, 0, 1, 1, starter_compo_aram_addrs[index],
-            starter_compo_jpeg, starter_compo_sizes[index], (ARQCallback)starter_compo_read_done_callback);
+            starter_compo_jpeg, starter_compo_sizes[index], starter_compo_read_done_callback);
     }
 }
 
@@ -1783,7 +1783,7 @@ s32 starter_compo_decode_thread(void) {
 
 extern s32 starter_compo_decode_thread(void);
 
-void starter_compo_read_done_callback(void) {
+void starter_compo_read_done_callback(u32 request) {
     if (OSIsThreadTerminated(&starter_compo_thread) == 0 || starter_compo_state == 2) {
         return;
     }
