@@ -163,7 +163,7 @@ void CFTFX_YToArgb8888Alpha(CFTYcc420Planar *source, CFTArgb8888Output *destinat
     s32 y_step = source->y_stride / sizeof(u32);
     s32 height_in_blocks = destination->plane.height / 4;
     s32 output_skip = (u32)(destination->plane.pitch - destination->plane.width) / 4 * 16;
-    u32 *output = (u32 *)destination->plane.pixels;
+    u32 *output = destination->plane.pixels;
     u32 *y = (u32 *)source->y;
     u32 pixels;
     uintptr_t low = 0;
@@ -172,8 +172,8 @@ void CFTFX_YToArgb8888Alpha(CFTYcc420Planar *source, CFTArgb8888Output *destinat
             pixels = BE32(*y);
             y += y_step;
             (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
-            (output)[0] &= BE32((((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF);
-            (output)[1] &= BE32((low) | 0x00FF00FF);
+            output[0] &= BE32((((pixels) & 0xFF000000) | (((pixels) >> 8) & 0x0000FF00)) | 0x00FF00FF);
+            output[1] &= BE32((low) | 0x00FF00FF);
             pixels = BE32(*y);
             y += y_step;
             (low) = (((pixels) << 16) & 0xFF000000) | (((pixels) & 0xFF) << 8);
@@ -217,7 +217,7 @@ u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
     s32 width_in_blocks = destination->plane.width / 4;
     s32 height_in_blocks = destination->plane.height / 4;
     s32 y_stride = source->y_stride;
-    u32 *output = (u32 *)destination->plane.pixels;
+    u32 *output = destination->plane.pixels;
     const u8 *row2;
     s32 y_skip;
     u32 alpha01;
@@ -230,30 +230,30 @@ u32 CFTFX_YToArgb8888AlphaTbl(CFTYcc420Planar *source, CFTArgb8888Output *destin
             row2 = (u8 *)(y_stride - 4);
             row3 = row2;
             row4 = row2;
-            alpha01 = (((u32)(table)[(y)[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[(y)[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[(y)[2] & 0xFF] & 0xFF) << 24);
+            alpha01 = (((u32)(table)[y[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= (u32)(table)[y[1] & 0xFF] << 8;
+            alpha23 = (((u32)(table)[y[2] & 0xFF] & 0xFF) << 24);
             alpha23 |= (u32)(table)[((y) += 4)[-1] & 0xFF] << 8;
-            (output)[0] &= BE32(alpha01 | 0x00FF00FF);
-            (output)[1] &= BE32(alpha23 | 0x00FF00FF);
+            output[0] &= BE32(alpha01 | 0x00FF00FF);
+            output[1] &= BE32(alpha23 | 0x00FF00FF);
             row2 += (uintptr_t)(y + 4) - 4;
-            alpha01 = (((u32)(table)[(row2)[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[(row2)[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[(row2)[2] & 0xFF] & 0xFF) << 24);
+            alpha01 = (((u32)(table)[row2[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= (u32)(table)[row2[1] & 0xFF] << 8;
+            alpha23 = (((u32)(table)[row2[2] & 0xFF] & 0xFF) << 24);
             alpha23 |= (u32)(table)[((row2) += 4)[-1] & 0xFF] << 8;
             (output + 2)[0] &= BE32(alpha01 | 0x00FF00FF);
             (output + 2)[1] &= BE32(alpha23 | 0x00FF00FF);
             row3 += (uintptr_t)(row2 + 4) - 4;
-            alpha01 = (((u32)(table)[(row3)[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[(row3)[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[(row3)[2] & 0xFF] & 0xFF) << 24);
+            alpha01 = (((u32)(table)[row3[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= (u32)(table)[row3[1] & 0xFF] << 8;
+            alpha23 = (((u32)(table)[row3[2] & 0xFF] & 0xFF) << 24);
             alpha23 |= (u32)(table)[((row3) += 4)[-1] & 0xFF] << 8;
             (output + 4)[0] &= BE32(alpha01 | 0x00FF00FF);
             (output + 4)[1] &= BE32(alpha23 | 0x00FF00FF);
             row4 += (uintptr_t)(row3 + 4) - 4;
-            alpha01 = (((u32)(table)[(row4)[0] & 0xFF] & 0xFF) << 24);
-            alpha01 |= (u32)(table)[(row4)[1] & 0xFF] << 8;
-            alpha23 = (((u32)(table)[(row4)[2] & 0xFF] & 0xFF) << 24);
+            alpha01 = (((u32)(table)[row4[0] & 0xFF] & 0xFF) << 24);
+            alpha01 |= (u32)(table)[row4[1] & 0xFF] << 8;
+            alpha23 = (((u32)(table)[row4[2] & 0xFF] & 0xFF) << 24);
             alpha23 |= (u32)(table)[((row4) += 4)[-1] & 0xFF] << 8;
             (output + 6)[0] &= BE32(alpha01 | 0x00FF00FF);
             (output + 6)[1] &= BE32(alpha23 | 0x00FF00FF);
@@ -361,7 +361,7 @@ void CFTFX_NoopB(void) {
 
 void CFT_MakeYcc422ColAdjTbl(void* table)
 {
-    u32* y_high = (u32*)table;
+    u32* y_high = table;
     u32* y_low = y_high + 0x100;
     u32* chroma_high = y_low + 0x100;
     u32* chroma_low = chroma_high + 0x100;
@@ -410,7 +410,7 @@ void CFT_MakeArgb8888ColAdjTbl(void* buffer)
 {
     s32 index;
 
-    cft_ptr_y__rgb = (float*)buffer;
+    cft_ptr_y__rgb = buffer;
     cft_ptr_cb_rgb = (float*)((u8*)buffer + 0x1000);
     cft_ptr_cr_rgb = (float*)((u8*)buffer + 0x2000);
     CFT_BuildColorAdjTables(cft_conv_y_itbl, cft_conv_u_itbl,

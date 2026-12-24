@@ -827,7 +827,7 @@ void _prolog(void) {
     for (i = 0; i < 41; i++) {
         sel_car_models[i].archive_id = -1;
     }
-    sel_light_buf = (void *)alloc_from_heap(__OSCurrHeap, light_calc_buf_size(32, 32, 64), sel_str_file_sel, 0x2AC);
+    sel_light_buf = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(32, 32, 64), sel_str_file_sel, 0x2AC);
     light_init_buf(sel_light_buf);
     sel_main_event_manager = alloc_from_heap(__OSCurrHeap, TASK_MANAGER_SIZE(0x80), sel_str_file_sel, 0x2AD);
     event_init(sel_main_event_manager, 0x80);
@@ -865,7 +865,7 @@ void _prolog(void) {
     if (!(state->flags & 0x02000000) && !(state->flags & 0x80000000)) {
         heap = alloc_switch_to_main_heap();
         size = OSCheckHeap(__OSCurrHeap) - 0x10000;
-        sel_stream_buffer = (void *)alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, 0x2ED);
+        sel_stream_buffer = alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, 0x2ED);
         load_queue_set_stream_buffer((uintptr_t)sel_stream_buffer, size);
         load_queue_set_aram_cursor((load_get_aram_end() & ~0x1F) - sel_vehicle_archive_size);
         load_queue_file("vehicle/vehicle_sel.arc.lz", 2);
@@ -1428,7 +1428,7 @@ void sel_mode_main(void) {
     menu = &race_select;
     mode = menu->mode;
     if (mode == -1) {
-        sel_update_mode_menu( (RaceSelect *)(menu));
+        sel_update_mode_menu( menu);
         return;
     }
     delta = 0;
@@ -1437,7 +1437,7 @@ void sel_mode_main(void) {
         if (menu->flags & 0x200) {
             switch (step) {
             case 0:
-                sel_update_class_menu( (RaceSelect *)(menu));
+                sel_update_class_menu( menu);
                 SCAN_PLAYERS(i, 2);
                 if (delta > 0) {
                     sel_advance_screen_step( &race_select, mode_current_submode);
@@ -2331,7 +2331,7 @@ void sel_init_custom_car_cells(void) {
     for (i = 0x29; i <= 0x30; i++) {
         s16 idx;
 
-        car_map_find_car(&row, &col, i, 0, (SelCell *)((SelFnEntry *)(*(u32 (*)[233])&sel_car_map)),
+        car_map_find_car(&row, &col, i, 0, (SelCell *)((*(u32 (*)[233])&sel_car_map)),
                     sel_car_map_row_num, sel_car_map_col_num);
         idx = i - 0x29;
         ((SelCarMapCellFlags (*)[19])(*(u32 (*)[233])&sel_car_map))[row][col].flags |= 0x20000000;
@@ -2707,7 +2707,7 @@ void sel_record_init(void) {
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
     record_init();
-    cmd_code_init((u8 *)&sel_record_codes);
+    cmd_code_init(&sel_record_codes);
     race_select.screen_states->show_password = 0;
 }
 /* fzgx:end sel_record_init */
@@ -3074,7 +3074,7 @@ void sel_config_init(void) {
     }
     heap = alloc_switch_to_main_heap();
     size = OSCheckHeap(__OSCurrHeap) - 0x10000;
-    sel_stream_buffer = (void *)alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, VERSION_SELECT(0xC60, 0xC60, 0xC59));
+    sel_stream_buffer = alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, VERSION_SELECT(0xC60, 0xC60, 0xC59));
     load_queue_set_stream_buffer((uintptr_t)sel_stream_buffer, size);
     if (gs->flags & 0x02000000) {
         s32 kinds[10] = {0, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D};
@@ -3536,7 +3536,7 @@ void sel_config_main(void) {
     if (!(gs->flags & 0x40000000) && race_select.mode == 0) {
         switch (sel_get_screen_step( &race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config( (SelMachineConfigParams *)&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+            result = sels_update_machine_config( &sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
                                  sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                                  &sel_disp_event, 1);
             if (result == 1) {
@@ -3596,7 +3596,7 @@ void sel_config_main(void) {
                         if ((pads[i].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            sels_set_player_rob_motion(i, players->players[i].car, ((SelMachineConfigParams *)&sel_machine_config)->robs + i, ((SelMachineConfigParams *)&sel_machine_config)->partner_robs[i], 0,
+                            sels_set_player_rob_motion(i, players->players[i].car, (&sel_machine_config)->robs + i, (&sel_machine_config)->partner_robs[i], 0,
                                         names, 1);
                             sels_clear_player_state(&race_select.screen_states[mode_current_submode - 14].player_states[i]);
                         }
@@ -3611,7 +3611,7 @@ void sel_config_main(void) {
     } else if (!(gs->flags & 0x40000000) && race_select.mode == 3) {
         switch (sel_get_screen_step( &race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config( (SelMachineConfigParams *)&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+            result = sels_update_machine_config( &sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
                                  sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                                  &sel_disp_event, 1);
             if (result == 1) {
@@ -3671,7 +3671,7 @@ void sel_config_main(void) {
                         if ((pads[k].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            sels_set_player_rob_motion(k, players->players[k].car, ((SelMachineConfigParams *)&sel_machine_config)->robs + k, ((SelMachineConfigParams *)&sel_machine_config)->partner_robs[k], 0,
+                            sels_set_player_rob_motion(k, players->players[k].car, (&sel_machine_config)->robs + k, (&sel_machine_config)->partner_robs[k], 0,
                                         names, 1);
                             sels_clear_player_state(&race_select.screen_states[mode_current_submode - 14].player_states[k]);
                         }
@@ -3684,7 +3684,7 @@ void sel_config_main(void) {
             break;
         }
     } else {
-        result = sels_update_machine_config( (SelMachineConfigParams *)&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+        result = sels_update_machine_config( &sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
                              sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                              &sel_disp_event, 0);
         if (result == 1) {
@@ -3755,7 +3755,7 @@ void sel_config_exit(void) {
     sels_exit_machine_config((*(u8 (*)[0x14])&sel_machine_config),
                 sel_main_event_manager,
                 sel_draw_event_manager,
-                (u8 *)sel_machine_config_rob_events,
+                sel_machine_config_rob_events,
                 (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                 &sel_disp_event);
     {
@@ -4560,9 +4560,9 @@ void sel_card_all_main(void) {
 
     mode_next_submode = 14;
     st = &race_select;
-    if ((((SelCardScreenView *)st->screen_states))->sound_delay != 0) {
+    if (((st->screen_states))->sound_delay != 0) {
         st->screen_states->sound_delay--;
-        if ((((SelCardScreenView *)st->screen_states))->sound_delay == 0) {
+        if (((st->screen_states))->sound_delay == 0) {
             sound_se_play(0xA9121E00);
         }
     }
@@ -4597,12 +4597,12 @@ void sel_card_all_main(void) {
                 }
             }
             if (count != 0 || sels_is_time_over() != 0) {
-                (((SelCardScreenView *)st->screen_states))->confirmed = 1;
+                ((st->screen_states))->confirmed = 1;
                 sels_set_time_limit(0);
             }
             if (count != 0 || sels_is_time_over() != 0) {
                 sels_set_time_limit(0);
-                flag = (((SelCardScreenView *)st->screen_states))->alt_next_screen;
+                flag = ((st->screen_states))->alt_next_screen;
                 sel_next_screen = (0x19 + ((-flag | flag) >> 31));
                 fade_begin(0, sel_fade_frames, sel_draw_event_manager);
                 sel_screen_frame_counter = 0;
@@ -5705,7 +5705,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
             if (sel_stream_buffer == (void *)-1) {
                 heap = alloc_switch_to_main_heap();
                 size = OSCheckHeap(__OSCurrHeap) - 0x10000;
-                sel_stream_buffer = (void *)alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, SEL_LATE_LINE(0x16AD));
+                sel_stream_buffer = alloc_from_heap(__OSCurrHeap, size, sel_str_file_sel, SEL_LATE_LINE(0x16AD));
                 if (size > 0x1E000) {
                     load_queue_set_stream_buffer((uintptr_t)sel_stream_buffer, size);
                     sel_stream_buffer_free_queued = 0;
@@ -6153,7 +6153,7 @@ void memcard_load_calc(void *context) {
                     mem_util_set(&request, 0, sizeof(request));
                     request.file_type = 3;
                     request.flags = 0xA004;
-                    request.buffer = (u8 *)&sel_custom_car_records[4];
+                    request.buffer = &sel_custom_car_records[4];
                     memcard_start_request(2, 4, &request);
                     sel_memcard_load_flags &= 0xDFFFFFFF;
                     sel_memcard_load_flags |= 0x10000000;

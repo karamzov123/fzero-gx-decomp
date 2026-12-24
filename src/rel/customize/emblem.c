@@ -474,7 +474,7 @@ u32 emblem_maker_load_samples(const char *path, u8 **out) {
     u32 count;
     u32 size;
 
-    if (load_open((void *)path, &file) != 0) {
+    if (load_open(path, &file) != 0) {
         size = load_get_size(&file);
         count = size >> 13;
         if (count >= 0xc2) {
@@ -502,7 +502,7 @@ u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
     u32 size;
 
     count = 0;
-    if (load_open((void *)path, &file) != 0) {
+    if (load_open(path, &file) != 0) {
         size = load_get_size(&file);
         limit = size >> 13;
         if (limit >= 0x2c) {

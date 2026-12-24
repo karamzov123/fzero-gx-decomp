@@ -26,8 +26,8 @@ void __OSInitAudioSystem(void) {
     u32 start_tick;
     u16 dsp_status;
     u32 padding;
-    memcpy((void *)((u8 *)OSGetArenaHi() - 128), (void *)FZGX_ADDR___OSAudioInitBuffer, 128);
-    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, (void *)DSPInitCode, 128);
+    memcpy(((u8 *)OSGetArenaHi() - 128), (void *)FZGX_ADDR___OSAudioInitBuffer, 128);
+    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, DSPInitCode, 128);
     DCFlushRange((void *)FZGX_ADDR___OSAudioInitBuffer, 128);
     __DSPRegs[9] = 0x43;
     __DSPRegs[5] = 0x8AC;
@@ -72,7 +72,7 @@ void __OSInitAudioSystem(void) {
     __DSPRegs[5] |= 1;
     while (__DSPRegs[5] & 1)
         ;
-    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, (void *)((u8 *)OSGetArenaHi() - 128), 128);
+    memcpy((void *)FZGX_ADDR___OSAudioInitBuffer, ((u8 *)OSGetArenaHi() - 128), 128);
 }
 
 void __OSStopAudioSystem(void) {

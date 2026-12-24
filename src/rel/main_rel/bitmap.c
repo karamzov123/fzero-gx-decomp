@@ -71,12 +71,12 @@ s32 bitmap_load_common(BitmapResource *record,s32 heap_id,s32 to_arena,s32 alloc
  name=record->paths[main_language];
 #if VERSION == VERSION_PAL
  /* PAL falls back to the first language's file when the selected one is missing. */
- if(load_open((void *)name,&info)==0) {
+ if(load_open(name,&info)==0) {
   name=record->paths[0];
-  if(load_open((void *)name,&info)==0) return 0;
+  if(load_open(name,&info)==0) return 0;
  }
 #else
- if(load_open((void *)name,&info)==0) return 0;
+ if(load_open(name,&info)==0) return 0;
 #endif
  if(heap_id==0) bitmap_heaps[heap_id].heap=__OSCurrHeap;
  handle=bitmap_heaps[heap_id].heap;
@@ -383,19 +383,19 @@ void *bitmap_get_image_name(s32 index, s32 value) {
     while (((s16 **)bitmap_image_ids)[index][entry] != -1) {
         if (((s16 **)bitmap_image_ids)[index][entry] == value) {
             strcpy((char *)bitmap_image_name_buf,
-                        ((const char ***)bitmap_image_names)[index][entry]);
+                        bitmap_image_names[index][entry]);
             return bitmap_image_name_buf;
         }
         entry++;
     }
 
-    strcpy((char *)bitmap_image_name_buf, (const char *)bitmap_str_none);
+    strcpy((char *)bitmap_image_name_buf, bitmap_str_none);
     return bitmap_image_name_buf;
 }
 
 // Return the width of an image, 8 when it is not loaded.
 u16 bitmap_get_image_width(u32 image) {
-    BitmapImageView *bitmap = (BitmapImageView *)bitmap_get_image_info(image);
+    BitmapImageView *bitmap = bitmap_get_image_info(image);
 
     if (bitmap != 0) {
         return bitmap->width;
@@ -406,7 +406,7 @@ u16 bitmap_get_image_width(u32 image) {
 
 // Return the height of an image, 8 when it is not loaded.
 u16 bitmap_get_image_height(u32 value) {
-    BitmapImageView *bitmap = (BitmapImageView *)bitmap_get_image_info(value);
+    BitmapImageView *bitmap = bitmap_get_image_info(value);
 
     if (bitmap != 0) {
         return bitmap->height;

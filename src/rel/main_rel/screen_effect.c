@@ -288,7 +288,7 @@ void screen_effect_set_image(u8 slot, u8 index, void *image) {
     screen_effect_check_image_index(slot, index);
     object->images[index] = image;
     object->image_borrowed[index] = 1;
-    screen_effect_init_tex_obj((ScreenEffect *)object, index);
+    screen_effect_init_tex_obj(object, index);
     screen_effect_image_noop();
 }
 
@@ -1631,7 +1631,7 @@ void screen_effect_free(ScreenEffect *effect) {
     screen_effect_prev_heap = OSSetCurrentHeap(screen_effect_heap);
     for (i = 0; i < screen_effect_mode_images[effect->mode].count; i++) {
         if (effect->image_borrowed[i] == 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)effect->images[i], (const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2465));
+            alloc_free_to_heap(__OSCurrHeap, effect->images[i], (const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2465));
             effect->images[i] = 0;
         }
     }
@@ -1745,7 +1745,7 @@ void screen_effect_draw_glow(void) {
     tex_t0 = half-half_height;
     tex_s1 = half+half_width;
     tex_t1 = half+half_height;
-    GXGetViewportv((f32 *)viewport);
+    GXGetViewportv(viewport);
     raw_efb_height = screen_get_efb_height();
     efb_height = raw_efb_height & 0xFFFF;
     zero = 0.0f;

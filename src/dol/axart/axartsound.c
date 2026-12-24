@@ -35,7 +35,7 @@ void AXARTServiceSound(AXART_SOUND* sound) {
     src = 1;
     itdL = itdR = 0;
 
-    for (articulator = sound->articulators; articulator != 0; articulator = (AXART_ART*)articulator->next) {
+    for (articulator = sound->articulators; articulator != 0; articulator = articulator->next) {
         switch (articulator->type) {
         case AXART_TYPE_3D:
             AXART3DSound((AXART_3D*)articulator);

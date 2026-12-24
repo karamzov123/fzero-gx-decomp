@@ -928,7 +928,7 @@ u8 JpegDecDecodeMcuRowTiled(THPDecoder *dec) {
                         psq_st f2, 0x8(lower_half_out), 0, 6
                     }
 #else
-                    host_idct((u8 *)in + stride * y + xoff, (s16 *)dec->blocks[blk + col], q, 8, stride * 4);
+                    host_idct(in + stride * y + xoff, dec->blocks[blk + col], q, 8, stride * 4);
 #endif
                     xoff += 32;
                 }
@@ -1000,7 +1000,7 @@ void JpegDecDecodeBlock(THPDecoder *decoder, u8 idx, s16 *out) {
                 w = (-1 << m) + w;
                 w++;
             }
-            out[(jpeg_dec_zigzag_order)[i]] = w;
+            out[jpeg_dec_zigzag_order[i]] = w;
         } else {
             if (t == 15) {
                 i += 15;

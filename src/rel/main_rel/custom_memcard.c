@@ -191,7 +191,7 @@ void custom_memcard_save_init(void) {
     } else if (custom_memcard_slot == -1) {
         custom_memcard_state = -1;
     } else {
-        buf = (void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
+        buf = alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0xFF);
         custom_memcard_work_buffer = buf;
         mem_util_copy(buf, custom_memcard_save_data, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -238,7 +238,7 @@ void custom_memcard_load_init(void) {
     } else if (custom_memcard_slot == -1) {
         custom_memcard_state = -1;
     } else {
-        buf = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
+        buf = alloc_zeroed_from_heap(__OSCurrHeap, 0x20700, "custom_memcard.c", 0x154);
         custom_memcard_work_buffer = buf;
         mem_util_set(buf, 0, 0x20700);
         OSTicksToCalendarTime(OSGetTime(), &cal);
@@ -381,7 +381,7 @@ s32 custom_memcard_update_garage_load(void) {
     }
 
     if (custom_memcard_garage_buffer.buffer != 0) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)custom_memcard_garage_buffer.buffer, "custom_memcard.c", 0x22b);
+        alloc_free_to_heap(__OSCurrHeap, custom_memcard_garage_buffer.buffer, "custom_memcard.c", 0x22b);
         custom_memcard_garage_buffer.buffer = 0;
     }
 

@@ -204,7 +204,7 @@ u32 som_decode_file_sync(char *path, u8 *out, u8 *read_buffer) {
     hdr[1] |= som_read_byte_sync(&file, read_buffer);
 #else
     for (i = 0; i < 8; i++) {
-        ((u8 *)hdr)[i] = som_read_byte_sync(&file, read_buffer);
+        hdr[i] = som_read_byte_sync(&file, read_buffer);
     }
 #endif
     end = PPC_LWBRX(hdr, 0) + 8;
@@ -372,7 +372,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const void *handle) {
     header[1] |= som_read_byte_async(&file, buffers);
 #else
     for (i = 0; i < 8; i++) {
-        ((u8 *)header)[i] = som_read_byte_async(&file, buffers);
+        header[i] = som_read_byte_async(&file, buffers);
     }
 #endif
 
@@ -525,7 +525,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
     }
 
     {
-        u8 *buf = (u8 *)buffers[som_read_buffer_index];
+        u8 *buf = buffers[som_read_buffer_index];
         u8 ret = buf[som_read_index];
         som_read_index += 1;
         if (som_read_index >= som_async_buffer_size) som_read_index = 0;

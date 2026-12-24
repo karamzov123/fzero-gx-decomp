@@ -356,11 +356,11 @@ void StageCalc(void *context) {
                 idx = camera_get_view_car(idx);
                 if (idx >= 0) {
                     if (camera_is_live_course_shot() != 0) {
-                        camera_get_view_pos((u8)i, (u32 *)&pos);
+                        camera_get_view_pos((u8)i, &pos);
                     } else {
-                        car_get_pos(idx, (Vec3 *)((Triple *)&pos));
+                        car_get_pos(idx, (Vec3 *)(&pos));
                     }
-                    if (coli_get_trigger_area_flags( (void *)(Vec3f *)(&pos), 0x4000) & 0x4000) {
+                    if (coli_get_trigger_area_flags( (Vec3f *)(&pos), 0x4000) & 0x4000) {
                         src = &stage_area_fog;
                     } else {
                         src = &stage_course_fog;
@@ -1159,7 +1159,7 @@ void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags,
 
 
 intptr_t stage_select_lod_model_unit_scale(void *lod_table) {
-    return stage_select_lod_model((CourseModelSet *)lod_table, 0, 0, 1.0f);
+    return stage_select_lod_model(lod_table, 0, 0, 1.0f);
 }
 
 
@@ -1180,7 +1180,7 @@ void *stage_get_last_lod_model(ModelLodTable *table) {
     if ((table->flags & 0x40) != 0) {
         index -= 2;
     }
-    entry = (LodEntry *)table->entries;
+    entry = table->entries;
     entry += index;
     return entry->value;
 }
@@ -1677,7 +1677,7 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     psvec_sub(&eye, &at, &game_scene_work->scratchVec);
     mathutil_vec_normalize_len(&game_scene_work->scratchVec);
     psvec_scale_add(&at, &game_scene_work->scratchVec, dist, &eye);
-    mathutil_mtxA_from_view_look_at((Vec3 *)&eye, (Vec3 *)&at);
+    mathutil_mtxA_from_view_look_at(&eye, &at);
     mathutil_mtxA_to_mtxB();
     if (lit != 0) {
         CalcSingleLight(&light_menu_def);

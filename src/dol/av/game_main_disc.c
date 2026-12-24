@@ -492,7 +492,7 @@ static void InitFontCache(void) {
     arena = OSGetArenaHi();
     font = OSAllocFromArenaHi(0x10120, 32);
     font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
-    OSLoadFont((OSFontHeader *)font, font_load_buffer);
+    OSLoadFont(font, font_load_buffer);
     for (language = 0; language <= 4; language++) {
         switch (language) {
         case 0:
@@ -795,7 +795,7 @@ static inline void InitFontCache(void) {
         font = OSAllocFromArenaHi(0x10120, 32);
         font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
     }
-    OSLoadFont((OSFontHeader *)font, font_load_buffer);
+    OSLoadFont(font, font_load_buffer);
     group = disc_message_groups;
     for (groupIndex = 0; groupIndex < (s32)disc_message_group_count; groupIndex++, group++) {
         strings = group->lines;

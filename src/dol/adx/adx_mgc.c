@@ -156,7 +156,7 @@ void adxm_lock(void) {
         adxm_set_prio = 0;
         OSEnableScheduler();
         OSRestoreInterrupts(interrupts);
-        OSResumeThread((OSThread *)&adxm_safe_thread);
+        OSResumeThread(&adxm_safe_thread);
     }
     adxm_lock_count++;
 }
@@ -167,7 +167,7 @@ void adxm_unlock(void) {
     adxm_lock_count--;
     if (adxm_lock_count == 0) {
         value = (OSThread *)OSGetCurrentThread();
-        OSSuspendThread((OSThread *)&adxm_safe_thread);
+        OSSuspendThread(&adxm_safe_thread);
         OSSetThreadPriority(value, adxm_saved_priority);
     }
 }
@@ -182,7 +182,7 @@ void adxm_goto_mwidle_border(void) {
 
         limit = (s32)0x0bebc200;
         for (i = 0; i < limit; i += 1) {
-            OSResumeThread((OSThread *)&adxm_mwidle_thread);
+            OSResumeThread(&adxm_mwidle_thread);
             if (adxm_goto_border_flag == 0) {
                 break;
             }
@@ -210,7 +210,7 @@ void adxm_vsync_proc(void) {
         adxt_vsync_cnt += 1;
         SVM_ExecSvrVsync();
         if (adxm_mwidle_end == 0) {
-            OSResumeThread((OSThread *)&adxm_mwidle_thread);
+            OSResumeThread(&adxm_mwidle_thread);
             if (adxm_mwidle_callback.function != 0) {
                 adxm_mwidle_callback.function(adxm_mwidle_callback.object);
             }
@@ -241,7 +241,7 @@ void adxm_mwidle_proc(void) {
             if (adxm_mwidle_callback.function != 0) {
                 adxm_mwidle_callback.function(adxm_mwidle_callback.object);
             }
-            OSSuspendThread((OSThread *)&adxm_mwidle_thread);
+            OSSuspendThread(&adxm_mwidle_thread);
         }
     }
     adxm_mwidle_end = 1;
@@ -270,19 +270,19 @@ void ADXM_SetupThrd(ADXMThreadParams *params) {
             adxm_save_tprm = *params;
         }
 
-        OSCreateThread((OSThread *)&adxm_safe_thread, (void *(*)(void *))adxm_safe_proc, 0,
+        OSCreateThread(&adxm_safe_thread, (void *(*)(void *))adxm_safe_proc, 0,
                        adxm_stack_safe + sizeof(adxm_stack_safe),
                        sizeof(adxm_stack_safe),
                        adxm_save_tprm.safe_priority, 1);
-        OSCreateThread((OSThread *)&adxm_vsync_thread, (void *(*)(void *))adxm_vsync_proc, 0,
+        OSCreateThread(&adxm_vsync_thread, (void *(*)(void *))adxm_vsync_proc, 0,
                        adxm_stack_vsync + sizeof(adxm_stack_vsync),
                        sizeof(adxm_stack_vsync),
                        adxm_save_tprm.vsync_priority, 1);
-        OSCreateThread((OSThread *)&adxm_fs_thread, (void *(*)(void *))adxm_fs_proc, 0,
+        OSCreateThread(&adxm_fs_thread, (void *(*)(void *))adxm_fs_proc, 0,
                        adxm_stack_fs + sizeof(adxm_stack_fs),
                        sizeof(adxm_stack_fs),
                        adxm_save_tprm.fs_priority, 1);
-        OSCreateThread((OSThread *)&adxm_mwidle_thread, (void *(*)(void *))adxm_mwidle_proc, 0,
+        OSCreateThread(&adxm_mwidle_thread, (void *(*)(void *))adxm_mwidle_proc, 0,
                        adxm_stack_mwidle + sizeof(adxm_stack_mwidle),
                        sizeof(adxm_stack_mwidle),
                        adxm_save_tprm.mwidle_priority, 1);
@@ -298,9 +298,9 @@ void ADXM_SetupThrd(ADXMThreadParams *params) {
         adxm_safe_end = 0;
         adxm_set_prio = 0;
 
-        OSResumeThread((OSThread *)&adxm_vsync_thread);
-        OSResumeThread((OSThread *)&adxm_fs_thread);
-        OSResumeThread((OSThread *)&adxm_mwidle_thread);
+        OSResumeThread(&adxm_vsync_thread);
+        OSResumeThread(&adxm_fs_thread);
+        OSResumeThread(&adxm_mwidle_thread);
         SVM_SetCbBdr(6, (SVMCallbackFunction)adxm_goto_mwidle_border, 0);
     }
     adxm_init_level++;

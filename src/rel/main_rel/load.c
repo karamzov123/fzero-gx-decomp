@@ -712,7 +712,7 @@ void load_get_archive_entry_path(ArcInfo *info, u32 index, char *name, u32 size)
 
     base = info->entries;
     entry = &base[index];
-    path = (char *)alloc_zeroed_from_heap(__OSCurrHeap, size, "load.c", 0x3f4);
+    path = alloc_zeroed_from_heap(__OSCurrHeap, size, "load.c", 0x3f4);
     value = entry->name;
     strcpy(name, info->strings + (value & 0x00ffffff));
 

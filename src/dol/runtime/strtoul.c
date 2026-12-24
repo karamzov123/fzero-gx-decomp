@@ -258,7 +258,7 @@ unsigned long strtoul(const char *str, char **end, int base) {
     input.NextChar = (char *)str;
     input.NullCharDetected = 0;
     value =
-        __strtoul(base, 0x7FFFFFFF, &__StringRead, (void *)&input, &count, &negative, &overflow);
+        __strtoul(base, 0x7FFFFFFF, &__StringRead, &input, &count, &negative, &overflow);
     if (end != 0) {
         *end = (char *)str + count;
     }
@@ -281,7 +281,7 @@ long strtol(const char *str, char **end, int base) {
     input.NextChar = (char *)str;
     input.NullCharDetected = 0;
     uvalue =
-        __strtoul(base, 0x7FFFFFFF, &__StringRead, (void *)&input, &count, &negative, &overflow);
+        __strtoul(base, 0x7FFFFFFF, &__StringRead, &input, &count, &negative, &overflow);
     if (end != 0) {
         *end = (char *)str + count;
     }

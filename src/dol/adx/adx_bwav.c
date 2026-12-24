@@ -35,7 +35,7 @@ void ADXB_ExecOneWav(AdxBasicDecoder *decoder) {
 s32 ADXB_CheckWav(const u8 *input) {
     u32 is_match;
     if (memcmp(input, "RIFF", 4) == 0 &&
-        memcmp((const u8 *)input + 8, "WAVE", 4) == 0) {
+        memcmp(input + 8, "WAVE", 4) == 0) {
         is_match = 1;
     } else {
         is_match = 0;
@@ -179,8 +179,8 @@ s32 ADXB_DecodeHeaderWav(AdxBasicDecoder *decoder, u8 *input, s32 length) {
 
     decoder->header_decoded = 1;
     result = ADX_DecodeInfoWav(input, length, &local, &decoder->encoding, &decoder->bits_per_sample,
-                         &decoder->block_length, &decoder->channel_count, (s32 *)&decoder->sample_rate,
-                         (s32 *)&decoder->total_samples, (s32 *)&decoder->samples_per_block,
+                         &decoder->block_length, &decoder->channel_count, &decoder->sample_rate,
+                         &decoder->total_samples, &decoder->samples_per_block,
                          &decoder->codec_type);
     if (result < 0) {
         return 0;

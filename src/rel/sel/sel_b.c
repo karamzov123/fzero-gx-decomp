@@ -2062,7 +2062,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
             } else if (flags & 0x20000000) {
                 font_printf("MemCard%d\n", cell->id - 0x29);
             } else {
-                font_printf("%s\n", ((char *)car_get_name(cell->id, (s16)main_language, buf)));
+                font_printf("%s\n", (car_get_name(cell->id, (s16)main_language, buf)));
             }
         }
     }
@@ -2088,7 +2088,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
         } else if (flags & 0x20000000) {
             font_printf("MemCard%d\n", cell->id - 0x29);
         } else {
-            font_printf("%s\n", ((char *)car_get_name(cell->id, (s16)main_language, buf)));
+            font_printf("%s\n", (car_get_name(cell->id, (s16)main_language, buf)));
         }
     }
     font_set_color(white);
@@ -2206,7 +2206,7 @@ void sel_disp_car_map(void) {
         x = 1.0f;
         y *= 0.1f;
         for (i = 0; i < 41; i++) {
-            name_width = font_get_width((const char *)car_get_name(i, (s16)main_language, &scratch));
+            name_width = font_get_width(car_get_name(i, (s16)main_language, &scratch));
             if (width < name_width) width = name_width;
         }
         #define XS ((620.0f - (f32)((count - 1.0f)*x)) / (width * count))
@@ -3214,7 +3214,7 @@ s32 sel_car_map_view_callback(void *context) {
             }
             mathutil_mtxA_scale_uniform(0.6f);
             mathutil_mtxA_to_mtx(mtx);
-            mathutil_mtxA_from_mtxB_mult_right((SelMtxMultArg *)mtx);
+            mathutil_mtxA_from_mtxB_mult_right(mtx);
             gxutil_load_pos_nrm_mtxA();
 
             if (cell->flags & 0x20000000) {
@@ -3265,10 +3265,10 @@ s32 sel_car_map_view_callback(void *context) {
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
                     }
-                    mathutil_mtxA_from_mtxB_mult_right((SelMtxMultArg *)mtx);
+                    mathutil_mtxA_from_mtxB_mult_right(mtx);
                     gxutil_load_pos_nrm_mtxA();
-                    if (((void *)sels_get_emb_projection(idx)) != NULL) {
-                        EmbProjectionDummyObjPutMain((void *)sels_get_emb_projection(idx));
+                    if ((sels_get_emb_projection(idx)) != NULL) {
+                        EmbProjectionDummyObjPutMain(sels_get_emb_projection(idx));
                     }
                 } else {
                     model = (u8 *)&sel_car_models[obj->car];
@@ -3277,10 +3277,10 @@ s32 sel_car_map_view_callback(void *context) {
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
                     }
-                    mathutil_mtxA_from_mtxB_mult_right((SelMtxMultArg *)mtx);
+                    mathutil_mtxA_from_mtxB_mult_right(mtx);
                     gxutil_load_pos_nrm_mtxA();
-                    if (((void *)sels_get_emb_projection(idx)) != NULL) {
-                        EmbProjectionDummyObjPutMain((void *)sels_get_emb_projection(idx));
+                    if ((sels_get_emb_projection(idx)) != NULL) {
+                        EmbProjectionDummyObjPutMain(sels_get_emb_projection(idx));
                     }
                 }
                 if (flag == 1) {
@@ -3921,7 +3921,7 @@ void sel_disp_cup_menu(RaceSelect *state) {
             packet.flags = 10;
             packet.color = color;
             packet.color_add = flash;
-            sprite_draw_nine_slice((void *)(FontDrawPacket *)(&packet), barWidth[count], 92.0f, 32.0f, 28.0f);
+            sprite_draw_nine_slice((FontDrawPacket *)(&packet), barWidth[count], 92.0f, 32.0f, 28.0f);
 
             found = 0;
             for (j = 3; j >= 0; j--) {
@@ -4116,7 +4116,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
         sels_disp_course_difficulty(select->course);
     }
     }
-    sel_disp_left_right_arrows( (RaceSelect *)(RaceSelect *)(select), 232);
+    sel_disp_left_right_arrows( (RaceSelect *)(select), 232);
     if ((s32)draw_model != 0) {
         sel_disp_course_model( (const SelCourseModelView *)(RaceSelect *)(select), 0);
     }
@@ -5151,7 +5151,7 @@ void sel_disp_pilot_view_ac(void) {
     if (tab[idx * 0x14] == 4) {
         render_view_init(p, bitmap_get_image_width(pkt.image), bitmap_get_image_height(pkt.image));
         p->fov_y = 30.0f;
-        render_view_draw_to_image(p, sel_pilot_view_callback_ac, (void *)&idx);
+        render_view_draw_to_image(p, sel_pilot_view_callback_ac, &idx);
     }
 
     if (sel_half_size_views[0]) {
@@ -6099,7 +6099,7 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     packet.x = f;
     packet.y = (f32)(s32)y;
     packet.z = 20.0f;
-    sprite_draw_nine_slice((void *)&packet, 216.0f, 27.0f, 8.0f, 8.0f);
+    sprite_draw_nine_slice(&packet, 216.0f, 27.0f, 8.0f, 8.0f);
 
     packet = sprite_default_packet;
     packet.image = 0x9E2B;
@@ -7821,7 +7821,7 @@ s32 sel_has_record_course_in_dir(s32 direction) {
     current = 0;
     result = -1;
 
-    sels_find_cup_course(sel_record_course_id, (void *)(s16 *)(&cup), (void *)(s16 *)(&current));
+    sels_find_cup_course(sel_record_course_id, (s16 *)(&cup), (s16 *)(&current));
 
     if (direction != 0) {
         current += direction;
@@ -7882,7 +7882,7 @@ void sel_disp_record_password(void) {
 
 /* fzgx:begin sel_disp_record_password_panel */
 static inline void sel_disp_record_car_name(f32 x, f32 y, s16 id, TimeRecord *obj) {
-    sels_disp_car_name_by_parts(x, y, 10, id, 0.9f, 0.9f, (s16)(*((u32 *)&main_language)), obj->body, obj->cockpit, obj->booster, 0.1f);
+    sels_disp_car_name_by_parts(x, y, 10, id, 0.9f, 0.9f, (s16)(*(&main_language)), obj->body, obj->cockpit, obj->booster, 0.1f);
 }
 
 /* gauge needle offset: maps 0..100 onto -15..+15 */
@@ -7962,7 +7962,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     else font_printf("Enter your password at the F-ZERO official website\n(/bcffff00/http://f-zero.jp/bcff8000/) to join the Internet Ranking! ");
 #else
     footer_text = sel_messages[27][(s16)main_language];
-    font_printf((const char *)footer_text);
+    font_printf(footer_text);
 #endif
     sprite_draw_frame( NULL, (3.2e+02f), 426.0f, 504.0f, 32.0f, 0.101f);
     font_reset();
@@ -7977,7 +7977,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     sprite_draw_frame( NULL, (3.2e+02f), 148.0f, 504.0f, (4e+01f), 0.101f);
     font_set_scale((0.625f), 0.7083333f);
     font_set_pos((3.2e+02f), 192.0f);
-    font_printf("ID: %s", ((u8 *)(password_get_player_id_string())));
+    font_printf("ID: %s", ((password_get_player_id_string())));
     sprite_draw_frame( NULL, (3.2e+02f), 192.0f, 504.0f, (4e+01f), 0.101f);
     font_reset();
     font_enable_shadow();
@@ -7987,7 +7987,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     font_set_z(0.09f);
     font_set_pos((3.1e+02f), 278.0f);
     font_set_scale((1.25f), 1.0833334f);
-    sels_find_cup_course(sel_record_course_id, (void *)&loc_A, (void *)&index_in_cup);
+    sels_find_cup_course(sel_record_course_id, &loc_A, &index_in_cup);
     time_class = 0;
     switch (loc_A) {
     case 3:
@@ -8015,7 +8015,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
         font_printf("\x83" "f\x81[\x83^\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81" "B");
 #else
         no_data_text = sel_messages[28][(s16)main_language];
-        font_print_fit_width((5.2e+02f), (FontStateView *)no_data_text);
+        font_print_fit_width((5.2e+02f), no_data_text);
 #endif
         return;
     }
@@ -8026,7 +8026,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
         font_printf("\x95s\x90\xB3\x82\xC8\x83" "f\x81[\x83^\x82\xC5\x82\xB7\x81" "B");
 #else
         bad_data_text = sel_messages[29][(s16)main_language];
-        font_print_fit_width((5.2e+02f), (FontStateView *)bad_data_text);
+        font_print_fit_width((5.2e+02f), bad_data_text);
 #endif
         return;
     }
@@ -8037,7 +8037,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
         font_printf("\x8BK\x92\xE8\x83^\x83" "C\x83\x80\x82\xC9\x92" "B\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B");
 #else
         over_time_text = sel_messages[30][(s16)main_language];
-        font_print_fit_width((5.2e+02f), (FontStateView *)over_time_text);
+        font_print_fit_width((5.2e+02f), over_time_text);
 #endif
         return;
     }

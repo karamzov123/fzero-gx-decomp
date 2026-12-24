@@ -904,7 +904,7 @@ void GhostDisp(void *context) {
 
 static inline void ghost_free_ptr(void **p, int line) {
     if (*p != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(*p), "ghost.c", line);
+        alloc_free_to_heap(__OSCurrHeap, (*p), "ghost.c", line);
         *p = NULL;
     }
 }
@@ -940,7 +940,7 @@ void ghost_free(void) {
     for (i = 0; i < 5; i++) {
         if (ghost_parts_cars[i] != NULL) {
             parts_free_car(ghost_parts_cars[i]);
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_parts_cars[i]), "ghost.c", GHOST_LINE(0x369));
+            alloc_free_to_heap(__OSCurrHeap, ghost_parts_cars[i], "ghost.c", GHOST_LINE(0x369));
             sprintf(pcarobj_name, "pcarobj[%d]\n", i);
             ghost_parts_cars[i] = NULL;
         }
@@ -950,14 +950,14 @@ void ghost_free(void) {
                 ghost_cars[i]->archive_id = -1;
             }
             car_free(ghost_cars[i]);
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_cars[i]), "ghost.c", GHOST_LINE(0x378));
+            alloc_free_to_heap(__OSCurrHeap, ghost_cars[i], "ghost.c", GHOST_LINE(0x378));
             sprintf(carobj_name, "carobj[%d]\n", i);
             ghost_cars[i] = NULL;
         }
-        ghost_free_ptr((void **)&ghost_x_spline[i], GHOST_LINE(0x381));
-        ghost_free_ptr((void **)&ghost_y_spline[i], GHOST_LINE(0x382));
-        ghost_free_ptr((void **)&ghost_z_spline[i], GHOST_LINE(0x383));
-        ghost_free_ptr((void **)&ghost_quats[i], GHOST_LINE(0x384));
+        ghost_free_ptr(&ghost_x_spline[i], GHOST_LINE(0x381));
+        ghost_free_ptr(&ghost_y_spline[i], GHOST_LINE(0x382));
+        ghost_free_ptr(&ghost_z_spline[i], GHOST_LINE(0x383));
+        ghost_free_ptr(&ghost_quats[i], GHOST_LINE(0x384));
         ghost_free_ptr((void **)&ghost_frame_times[i], GHOST_LINE(0x385));
         ghost_free_ptr((void **)&ghost_xs[i], GHOST_LINE(0x386));
         ghost_free_ptr((void **)&ghost_ys[i], GHOST_LINE(0x387));
@@ -1115,39 +1115,39 @@ void ghost_setup_race(s32 is_replay) {
                     }
                     idx = ghost_count;
                     if (ghost_frame_times[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_frame_times[idx]), "ghost.c", GHOST_LINE(1089));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_frame_times[idx], "ghost.c", GHOST_LINE(1089));
                         ghost_frame_times[idx] = NULL;
                     }
                     if (ghost_xs[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_xs[idx]), "ghost.c", GHOST_LINE(1090));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_xs[idx], "ghost.c", GHOST_LINE(1090));
                         ghost_xs[idx] = NULL;
                     }
                     if (ghost_ys[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_ys[idx]), "ghost.c", GHOST_LINE(1091));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_ys[idx], "ghost.c", GHOST_LINE(1091));
                         ghost_ys[idx] = NULL;
                     }
                     if (ghost_zs[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_zs[idx]), "ghost.c", GHOST_LINE(1092));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_zs[idx], "ghost.c", GHOST_LINE(1092));
                         ghost_zs[idx] = NULL;
                     }
                     if (ghost_pitches[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_pitches[idx]), "ghost.c", GHOST_LINE(1093));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_pitches[idx], "ghost.c", GHOST_LINE(1093));
                         ghost_pitches[idx] = NULL;
                     }
                     if (ghost_yaws[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_yaws[idx]), "ghost.c", GHOST_LINE(1094));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_yaws[idx], "ghost.c", GHOST_LINE(1094));
                         ghost_yaws[idx] = NULL;
                     }
                     if (ghost_rolls[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_rolls[idx]), "ghost.c", GHOST_LINE(1095));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_rolls[idx], "ghost.c", GHOST_LINE(1095));
                         ghost_rolls[idx] = NULL;
                     }
                     if (ghost_laps[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_laps[idx]), "ghost.c", GHOST_LINE(1096));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_laps[idx], "ghost.c", GHOST_LINE(1096));
                         ghost_laps[idx] = NULL;
                     }
                     if (ghost_lap_progress[idx] != NULL) {
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(1097));
+                        alloc_free_to_heap(__OSCurrHeap, ghost_lap_progress[idx], "ghost.c", GHOST_LINE(1097));
                         ghost_lap_progress[idx] = NULL;
                     }
                     sprintf(save1, "save_???[%d]\n", idx);
@@ -1546,7 +1546,7 @@ s32 ghost_update_list_load(void) {
 	}
 
 	if (memcard_has_succeeded() == 0) {
-		OSReport((const char*)"result_code: %d\n", memcard_get_result());
+		OSReport("result_code: %d\n", memcard_get_result());
 		ghost_list_load_pending = 0;
 		return 1;
 	}
@@ -1559,17 +1559,17 @@ s32 ghost_update_list_load(void) {
 			mem_util_copy(&ghost_list[i], src, 0x28);
 
 			if (ghost_list_frames[i] != 0) {
-				alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_list_frames[i]), "ghost.c", GHOST_LINE(0x67c));
+				alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0x67c));
 			}
 
 			buf = alloc_zeroed_from_heap(__OSCurrHeap, 0x3e80, "ghost.c", GHOST_LINE(0x67e));
 			mem_util_copy(buf, (u8*)src + 0x28, 0x3e80);
-			alloc_free_to_heap(__OSCurrHeap, (void *)(memcard_files[0][i].info), "ghost.c", GHOST_LINE(0x682));
+			alloc_free_to_heap(__OSCurrHeap, memcard_files[0][i].info, "ghost.c", GHOST_LINE(0x682));
 			memcard_files[0][i].info = 0;
 
 			ghost_list_frames[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x3e80, "ghost.c", GHOST_LINE(0x685));
 			mem_util_copy(ghost_list_frames[i], buf, 0x3e80);
-			alloc_free_to_heap(__OSCurrHeap, (void *)buf, "ghost.c", GHOST_LINE(0x689));
+			alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x689));
 		} else {
 			mem_util_set(&ghost_list[i], 0, sizeof(GhostSlot));
 			ghost_list_frames[i] = 0;
@@ -2141,12 +2141,12 @@ void ghost_store_selected(void)
             ghost_car_numbers[n] = rec->car;
             ghost_has_own_parts[n] = rec->has_parts;
             ghost_part_ids.parts[n][2] = rec->booster_part;
-            p = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, (const char *)ghostFile, GHOST_LINE(0x87f));
+            p = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, ghostFile, GHOST_LINE(0x87f));
             mem_util_set(p, 0, 0x3ea8);
             *(GhostRecord *)p = *rec;
             mem_util_copy(p + 0x28, ghostData[i], rec->frame_num << 4);
             ghost_write_aram(0xf24000 + ghostCount * 0x3ec0, p, 0x3ec0);
-            alloc_free_to_heap(__OSCurrHeap, (void *)p, (const char *)ghostFile, GHOST_LINE(0x895));
+            alloc_free_to_heap(__OSCurrHeap, p, ghostFile, GHOST_LINE(0x895));
             ghostCount++;
         }
     }
@@ -2158,7 +2158,7 @@ void ghost_store_selected(void)
 
     for (i = 0; i < 127; i++) {
         if (ghostData[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghostData[i]), (const char *)ghostFile, GHOST_LINE(0x8b0));
+            alloc_free_to_heap(__OSCurrHeap, ghostData[i], ghostFile, GHOST_LINE(0x8b0));
             sprintf(textC, "ghost_data[%d]\n", i);
             ghostData[i] = NULL;
         }
@@ -2254,7 +2254,7 @@ void ghost_disp_start(void) {
 /* fzgx-tu: ghost_calc_race */
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
-   8-byte (*(GV_ECF68_lbl_1_bss_7B180 *)&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
+   8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
 
 /* game/vec3.h: inlined above */
@@ -2284,7 +2284,7 @@ void ghost_calc_race(void) {
         ghost_too_big_to_save = 1;
     } else {
         ghost_buffer_free_ratio = 1.0f - record_size / 1.6e+04f;
-        car = (CarBody *)car_get_body(0);
+        car = car_get_body(0);
         if ((car->flags & 4) != 0) {
             ghost_airborne_frames++;
         } else {
@@ -2336,7 +2336,7 @@ packed_flag:
             ghost_run_kept_num++;
         }
         car_get_model_mtx(0, model_mtx);
-        mathutil_mtxA_from_mtx((Vec3 *)model_mtx);
+        mathutil_mtxA_from_mtx(model_mtx);
         mathutil_mtxA_to_roll_yaw_pitch(&roll, &yaw, &pitch);
         ((GhostFrame *)ghost_run_next_frame)->pitch = pitch >> 8;
         ((GhostFrame *)ghost_run_next_frame)->yaw = yaw;
@@ -2366,7 +2366,7 @@ packed_flag:
         if (ghost_state_id == 2) {
             for (i = 0; i < ghost_count; i++) {
                 ghost_eval_mtx(i, &ghost_matrices[i]);
-                ghost_eval_pos(i, (V3 *)&ghost_car_positions[i]);
+                ghost_eval_pos(i, &ghost_car_positions[i]);
                 ghost_eval_time_diff(i, &ghost_time_diffs[i]);
                 if (game_is_paused2() == 0) {
                     if (ghost_playback_frames[i] < ghost_frame_times[i][ghost_frame_nums[i] - 1]) {
@@ -2810,7 +2810,7 @@ void ghost_calc_play(void) {
 
     for (i = 0; (u32)i < ghost_count; i++) {
         ghost_eval_mtx(i, &ghost_matrices[i]);
-        ghost_eval_pos(i, (V3 *)&ghost_car_positions[i]);
+        ghost_eval_pos(i, &ghost_car_positions[i]);
         ghost_eval_time_diff(i, &ghost_time_diffs[i]);
         if (!game_is_paused2()) {
             if (ghost_playback_frames[i] < ghost_frame_times[i][ghost_frame_nums[i] - 1]) {
@@ -2844,7 +2844,7 @@ void ghost_calc_play(void) {
 /* fzgx-tu: ghost_draw_cars */
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
-   8-byte (*(GV_EE530_lbl_1_bss_7B180 *)&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
+   8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
 #define eeclamp(x,lo,hi) ((x)<(lo)?(lo):((x)>(hi)?(hi):(x)))
 
@@ -2969,7 +2969,7 @@ void ghost_draw_cars(void) {
 /* fzgx-tu: ghost_calc_finish */
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
-   8-byte (*(GV_EEB44_lbl_1_bss_7B180 *)&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
+   8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
 #ifndef FZGX_TYPEDEF_Vec3
 
@@ -3028,9 +3028,9 @@ void ghost_calc_finish(void)
             if (mode_current == 9) {
                 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
-                    ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
+                    ptime = (goal_record->min * 60000 + goal_record->sec * 1000 + goal_record->ms) ;
                     rec = (GhostRecordTimeView *)ghost_records[0];
-                    if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
+                    if (ptime >= (rec->min * 60000 + rec->sec * 1000 + rec->ms) ) {
                         ghost_result = 3;
                     } else {
                         ghost_result = 1;
@@ -3043,13 +3043,13 @@ void ghost_calc_finish(void)
             } else {
                 if (ghost_count != 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
-                    ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
+                    ptime = (goal_record->min * 60000 + goal_record->sec * 1000 + goal_record->ms) ;
                     count = ghost_count;
                     ghost_result = 1;
                     recs = (GhostRecordTimeView **)ghost_records;
                     for (j = 0; j < count; j++) {
                         rec = recs[j];
-                        if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
+                        if (ptime >= (rec->min * 60000 + rec->sec * 1000 + rec->ms) ) {
                             ghost_result = 3;
                         }
                     }
@@ -3061,17 +3061,17 @@ void ghost_calc_finish(void)
             }
             if (ghost_staff_course[0] != 0xff) {
                 goal_record = game_get_goal_record(0, &speed, &destroy_count);
-                ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
+                ptime = (goal_record->min * 60000 + goal_record->sec * 1000 + goal_record->ms) ;
                 if ((s32)ghost_last_is_own_run != 0) {
                     recs = (GhostRecordTimeView **)ghost_records;
                     recs += ghost_count;
                     rec = recs[-2];
-                    rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
+                    rtime = (rec->min * 60000 + rec->sec * 1000 + rec->ms) ;
                 } else {
                     recs = (GhostRecordTimeView **)ghost_records;
                     recs += ghost_count;
                     rec = recs[-1];
-                    rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
+                    rtime = (rec->min * 60000 + rec->sec * 1000 + rec->ms) ;
                 }
                 if (rtime > ptime) {
                     ghost_staff_result = 1;
@@ -3085,11 +3085,11 @@ void ghost_calc_finish(void)
             car_get_model_mtx(0, mtx);
             for (f = ghost_run_time - 3; f < ghost_run_time; f++) {
                 if (f > 0 && f < 0x7080) {
-                    keep_flags = (u8 *)ghost_run_keep_flags;
+                    keep_flags = ghost_run_keep_flags;
                     keep_flags[f] = 1;
                 }
             }
-            mathutil_mtxA_from_mtx((Vec3 *)mtx);
+            mathutil_mtxA_from_mtx(mtx);
             mathutil_mtxA_to_roll_yaw_pitch(&roll, &yaw, &pitch);
             ((GhostFrame *)ghost_run_next_frame)->pitch = pitch >> 8;
             ((GhostFrame *)ghost_run_next_frame)->yaw = yaw;
@@ -3113,7 +3113,7 @@ void ghost_calc_finish(void)
             if (body != ((void *)0) ) {
                 ghost_run_car = body[3];
             }
-            cursor.objs = (Car **)ghost_cars;
+            cursor.objs = ghost_cars;
             otherCursor.items = ghost_parts_cars;
             {
                 for (i = 0; i < 5; i++) {
@@ -3123,13 +3123,13 @@ void ghost_calc_finish(void)
                             cursor.objs[i]->archive_id = -1;
                         }
                         car_free(cursor.objs[i]);
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(cursor.objs[i]), "ghost.c", GHOST_LINE(0xd89));
+                        alloc_free_to_heap(__OSCurrHeap, cursor.objs[i], "ghost.c", GHOST_LINE(0xd89));
                         sprintf(objName, "carobj[%d]\n", i);
                         cursor.objs[i] = ((void *)0) ;
                     }
                     if (otherCursor.items[i] != ((void *)0) ) {
                         parts_free_car(otherCursor.items[i]);
-                        alloc_free_to_heap(__OSCurrHeap, (void *)(otherCursor.items[i]), "ghost.c", GHOST_LINE(0xd93));
+                        alloc_free_to_heap(__OSCurrHeap, otherCursor.items[i], "ghost.c", GHOST_LINE(0xd93));
                         sprintf(itemName, "pcarobj[%d]\n", i);
                         otherCursor.items[i] = ((void *)0) ;
                     }
@@ -3285,7 +3285,7 @@ void ghost_disp_save_start(void) {
 
     for (i = 0; i < ghost_count; i++) {
         ghost_eval_mtx(i, &ghost_matrices[i]);
-        ghost_eval_pos(i, (V3 *)&ghost_car_positions[i]);
+        ghost_eval_pos(i, &ghost_car_positions[i]);
         ghost_eval_time_diff(i, &ghost_time_diffs[i]);
         if (game_is_paused2() == 0) {
             if (ghost_playback_frames[i] <
@@ -3327,7 +3327,7 @@ void ghost_disp_save_start(void) {
                 sum = 0;
                 dst++;
             }
-            sum += ((GhostFrameDelta *)ghost_run_frames)[i].frame_delta;
+            sum += ghost_run_frames[i].frame_delta;
         }
         for (i = 0; i < ghost_run_frame_num; i++) {
             ghost_run_keep_flags[i] = 0;
@@ -3400,7 +3400,7 @@ void ghost_disp_save_menu(void) {
     memcard_free_file_lists();
     for (i = 0; i < 0x7F; i++) {
         if (ghost_list_frames[i] != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)ghost_list_frames[i], "ghost.c", GHOST_LINE(0xEBA));
+            alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0xEBA));
             ghost_list_frames[i] = 0;
         }
     }
@@ -3561,10 +3561,10 @@ void ghost_disp_save_fill(void) {
     if (ghost_active != 0 && ghost_run_finished != 0) {
         ghost_draw_cars();
         if (ghost_list_frames[0] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_list_frames[0]), "ghost.c", GHOST_LINE(0xEDD));
+            alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[0], "ghost.c", GHOST_LINE(0xEDD));
         }
-        buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, "ghost.c", GHOST_LINE(0xEE0)));
-        mem_util_copy(buffer, ((void *)ghost_run_frames), 0x3E80);
+        buffer = (alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, "ghost.c", GHOST_LINE(0xEE0)));
+        mem_util_copy(buffer, (ghost_run_frames), 0x3E80);
         record = game_get_goal_record(0, &a, &b);
         value = ghost_run_car;
         ghost_list[0].init.car = value;
@@ -4146,39 +4146,39 @@ void ghost_disp_decode_selected(void) {
 
     for (i = 0; i < ghost_loaded_count[0]; i++) {
         if (ghost_frame_times[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_frame_times[i]), "ghost.c", GHOST_LINE(0xFA4));
+            alloc_free_to_heap(__OSCurrHeap, ghost_frame_times[i], "ghost.c", GHOST_LINE(0xFA4));
             ghost_frame_times[i] = NULL;
         }
         if (ghost_xs[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_xs[i]), "ghost.c", GHOST_LINE(0xFA5));
+            alloc_free_to_heap(__OSCurrHeap, ghost_xs[i], "ghost.c", GHOST_LINE(0xFA5));
             ghost_xs[i] = NULL;
         }
         if (ghost_ys[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_ys[i]), "ghost.c", GHOST_LINE(0xFA6));
+            alloc_free_to_heap(__OSCurrHeap, ghost_ys[i], "ghost.c", GHOST_LINE(0xFA6));
             ghost_ys[i] = NULL;
         }
         if (ghost_zs[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_zs[i]), "ghost.c", GHOST_LINE(0xFA7));
+            alloc_free_to_heap(__OSCurrHeap, ghost_zs[i], "ghost.c", GHOST_LINE(0xFA7));
             ghost_zs[i] = NULL;
         }
         if (ghost_pitches[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_pitches[i]), "ghost.c", GHOST_LINE(0xFA8));
+            alloc_free_to_heap(__OSCurrHeap, ghost_pitches[i], "ghost.c", GHOST_LINE(0xFA8));
             ghost_pitches[i] = NULL;
         }
         if (ghost_yaws[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_yaws[i]), "ghost.c", GHOST_LINE(0xFA9));
+            alloc_free_to_heap(__OSCurrHeap, ghost_yaws[i], "ghost.c", GHOST_LINE(0xFA9));
             ghost_yaws[i] = NULL;
         }
         if (ghost_rolls[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_rolls[i]), "ghost.c", GHOST_LINE(0xFAA));
+            alloc_free_to_heap(__OSCurrHeap, ghost_rolls[i], "ghost.c", GHOST_LINE(0xFAA));
             ghost_rolls[i] = NULL;
         }
         if (ghost_laps[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_laps[i]), "ghost.c", GHOST_LINE(0xFAB));
+            alloc_free_to_heap(__OSCurrHeap, ghost_laps[i], "ghost.c", GHOST_LINE(0xFAB));
             ghost_laps[i] = NULL;
         }
         if (ghost_lap_progress[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_lap_progress[i]), "ghost.c", GHOST_LINE(0xFAC));
+            alloc_free_to_heap(__OSCurrHeap, ghost_lap_progress[i], "ghost.c", GHOST_LINE(0xFAC));
             ghost_lap_progress[i] = NULL;
         }
         sprintf(msg, "save_???[%d]\n", i);
@@ -4186,15 +4186,15 @@ void ghost_disp_decode_selected(void) {
 
     for (idx = 0; idx < ghost_loaded_count[0]; idx++) {
         ghost_frame_nums[idx] = ((GhostHeader *)ghost_records[idx])->frame_num;
-        ghost_xs[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB8)));
-        ghost_ys[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB9)));
-        ghost_zs[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBA)));
-        ghost_frame_times[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBB)));
-        ghost_pitches[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBC)));
-        ghost_yaws[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0xFBD)));
-        ghost_rolls[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBE)));
-        ghost_laps[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBF)));
-        ghost_lap_progress[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0xFC0)));
+        ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB8)));
+        ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB9)));
+        ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBA)));
+        ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBB)));
+        ghost_pitches[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBC)));
+        ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0xFBD)));
+        ghost_rolls[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBE)));
+        ghost_laps[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0xFBF)));
+        ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0xFC0)));
         sprintf(msg2, "save_???[%d]\n", idx);
     }
 
@@ -4464,60 +4464,60 @@ void ghost_decode_file(void) {
     char msg2[0x100];
 
     idx = (mode_current == 9) ? 0 : ghost_count - 1;
-    src = ((u8 *)ghost_file_buffer);
-    mem_util_copy(((GhostHeader *)ghost_records[idx]), src, 0x28);
-    buf = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, "ghost.c", GHOST_LINE(0x106E)));
+    src = (ghost_file_buffer);
+    mem_util_copy((ghost_records[idx]), src, 0x28);
+    buf = (alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, "ghost.c", GHOST_LINE(0x106E)));
     mem_util_copy(buf, src + 0x28, 0x3E80);
     ghost_car_numbers[idx] = ((GhostHeader *)ghost_records[idx])->car;
 
     if (ghost_frame_times[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_frame_times[idx]), "ghost.c", GHOST_LINE(0x1078));
+        alloc_free_to_heap(__OSCurrHeap, ghost_frame_times[idx], "ghost.c", GHOST_LINE(0x1078));
         ghost_frame_times[idx] = NULL;
     }
     if (ghost_xs[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_xs[idx]), "ghost.c", GHOST_LINE(0x1079));
+        alloc_free_to_heap(__OSCurrHeap, ghost_xs[idx], "ghost.c", GHOST_LINE(0x1079));
         ghost_xs[idx] = NULL;
     }
     if (ghost_ys[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_ys[idx]), "ghost.c", GHOST_LINE(0x107A));
+        alloc_free_to_heap(__OSCurrHeap, ghost_ys[idx], "ghost.c", GHOST_LINE(0x107A));
         ghost_ys[idx] = NULL;
     }
     if (ghost_zs[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_zs[idx]), "ghost.c", GHOST_LINE(0x107B));
+        alloc_free_to_heap(__OSCurrHeap, ghost_zs[idx], "ghost.c", GHOST_LINE(0x107B));
         ghost_zs[idx] = NULL;
     }
     if (ghost_pitches[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_pitches[idx]), "ghost.c", GHOST_LINE(0x107C));
+        alloc_free_to_heap(__OSCurrHeap, ghost_pitches[idx], "ghost.c", GHOST_LINE(0x107C));
         ghost_pitches[idx] = NULL;
     }
     if (ghost_yaws[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_yaws[idx]), "ghost.c", GHOST_LINE(0x107D));
+        alloc_free_to_heap(__OSCurrHeap, ghost_yaws[idx], "ghost.c", GHOST_LINE(0x107D));
         ghost_yaws[idx] = NULL;
     }
     if (ghost_rolls[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_rolls[idx]), "ghost.c", GHOST_LINE(0x107E));
+        alloc_free_to_heap(__OSCurrHeap, ghost_rolls[idx], "ghost.c", GHOST_LINE(0x107E));
         ghost_rolls[idx] = NULL;
     }
     if (ghost_laps[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_laps[idx]), "ghost.c", GHOST_LINE(0x107F));
+        alloc_free_to_heap(__OSCurrHeap, ghost_laps[idx], "ghost.c", GHOST_LINE(0x107F));
         ghost_laps[idx] = NULL;
     }
     if (ghost_lap_progress[idx] != NULL) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_lap_progress[idx]), "ghost.c", GHOST_LINE(0x1080));
+        alloc_free_to_heap(__OSCurrHeap, ghost_lap_progress[idx], "ghost.c", GHOST_LINE(0x1080));
         ghost_lap_progress[idx] = NULL;
     }
 
     sprintf(msg, (("save_\?\?\?[%d]\n")), idx);
     ghost_frame_nums[idx] = ((GhostHeader *)ghost_records[idx])->frame_num;
-    ghost_xs[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108A)));
-    ghost_ys[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108B)));
-    ghost_zs[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108C)));
-    ghost_frame_times[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108D)));
-    ghost_pitches[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x108E)));
-    ghost_yaws[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0x108F)));
-    ghost_rolls[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1090)));
-    ghost_laps[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1091)));
-    ghost_lap_progress[idx] = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0x1092)));
+    ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108A)));
+    ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108B)));
+    ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108C)));
+    ghost_frame_times[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108D)));
+    ghost_pitches[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x108E)));
+    ghost_yaws[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0x108F)));
+    ghost_rolls[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1090)));
+    ghost_laps[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx], "ghost.c", GHOST_LINE(0x1091)));
+    ghost_lap_progress[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 2, "ghost.c", GHOST_LINE(0x1092)));
     sprintf(msg2, (("save_\?\?\?[%d]\n")), idx);
 
     t = 0.0f;
@@ -4569,9 +4569,9 @@ s32 ghost_eval_pos(s32 i, V3 *out) {
     s32 *counts;
     V3 def = {0.0f, 10000.0f, 0.0f};
     frames = ghost_playback_frames;
-    out->x = spline_eval(frames[i], (counts = ghost_frame_nums)[i], ghost_frame_times[i], ghost_xs[i], ((f32 *)ghost_x_spline[i]));
-    out->y = spline_eval(frames[i], counts[i], ghost_frame_times[i], ghost_ys[i], ((f32 *)ghost_y_spline[i]));
-    out->z = spline_eval(frames[i], counts[i], ghost_frame_times[i], ghost_zs[i], ((f32 *)ghost_z_spline[i]));
+    out->x = spline_eval(frames[i], (counts = ghost_frame_nums)[i], ghost_frame_times[i], ghost_xs[i], (ghost_x_spline[i]));
+    out->y = spline_eval(frames[i], counts[i], ghost_frame_times[i], ghost_ys[i], (ghost_y_spline[i]));
+    out->z = spline_eval(frames[i], counts[i], ghost_frame_times[i], ghost_zs[i], (ghost_z_spline[i]));
     if (frames[i] >= ghost_frame_times[i][counts[i] - 1]) {
         *out = def;
         return 0;
@@ -4920,7 +4920,7 @@ void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, v
         body->accel = 2.5f;
     }
 
-    mathutil_mtxA_from_translate((void *)pos);
+    mathutil_mtxA_from_translate(pos);
     mathutil_mtxA_mult_right(mtx);
     mathutil_mtxA_to_mtx(body->mtx_and_following);
 }
@@ -5526,7 +5526,7 @@ s16 ghost_get_staff_car_type(s32 course) {
 
     sels_find_cup_course(course, &group, &entry);
     index = (group - 1) * 6 + entry;
-    return ((s32 *)ghost_staff_car_types)[index];
+    return ghost_staff_car_types[index];
 }
 
 /* fzgx-tu: ghost_is_staff_ghost_earned */
@@ -5600,13 +5600,13 @@ void StoryGhostStartDisp(void) {
 
     if (mode_current == 9 && ghost_story_index != -1) {
         lab_t4_ = 0.0f;
-        spline_squad_eval((void *)(&quat), (u32)(ghostFrameNum), lab_t4_, (f32 *)(ghost_frame_times[0]), (void *)(ghost_quats[0]));
+        spline_squad_eval(&quat, (u32)(ghostFrameNum), lab_t4_, ghost_frame_times[0], ghost_quats[0]);
         lab_t4 = 0.0f;
-        pos.x = spline_eval(lab_t4, ghostFrameNum, (f32 *)ghost_frame_times[0], (f32 *)ghost_xs[0], (f32 *)ghost_x_spline[0]);
+        pos.x = spline_eval(lab_t4, ghostFrameNum, ghost_frame_times[0], ghost_xs[0], ghost_x_spline[0]);
         lab_t4 = 0.0f;
-        pos.y = spline_eval(lab_t4, ghostFrameNum, (f32 *)ghost_frame_times[0], (f32 *)ghost_ys[0], (f32 *)ghost_y_spline[0]);
+        pos.y = spline_eval(lab_t4, ghostFrameNum, ghost_frame_times[0], ghost_ys[0], ghost_y_spline[0]);
         lab_t4 = 0.0f;
-        pos.z = spline_eval(lab_t4, ghostFrameNum, (f32 *)ghost_frame_times[0], (f32 *)ghost_zs[0], (f32 *)ghost_z_spline[0]);
+        pos.z = spline_eval(lab_t4, ghostFrameNum, ghost_frame_times[0], ghost_zs[0], ghost_z_spline[0]);
 
         if (ghostTimer > 180 && ghostTimer < 300) {
             height = ghostTimer - 180;
@@ -5674,6 +5674,6 @@ u32 ghost_get_staff_time(u32 cup, u32 index) {
     if (index >= 6) {
         return 0;
     }
-    return ((u32 *)ghost_staff_times)[(cup - 1) * 6 + index];
+    return ghost_staff_times[(cup - 1) * 6 + index];
 }
 

@@ -342,7 +342,7 @@ void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
         packet.z = 0.13f;
         packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
         packet.flags = 0xA;
-        SprToBuf((FontDrawPacket *)&packet);
+        SprToBuf(&packet);
         if (p->timer == 1) {
             p->state = 3;
             if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
@@ -427,7 +427,7 @@ void title_name_entry_line_task(NameEntryLine *line) {
     FontDrawPacket packet;
 
     av_copy_memset_lc(boot_picture_image_ptr, 0, 1024);
-    text = (char *)boot_picture_image_ptr;
+    text = boot_picture_image_ptr;
     if (title_name_entry_closing != 0) {
         alloc_free_to_heap(__OSCurrHeap, line, "name_entry.c", VERSION_SELECT(465, 566, 465));
         event_finish_current();
@@ -601,7 +601,7 @@ void title_name_entry_main_task(void *context) {
 #if VERSION != VERSION_JPN
             title_name_entry_work->row = 0;
 #endif
-            page_iter = (NameEntryPage *)title_name_entry_work->pages;
+            page_iter = title_name_entry_work->pages;
             for (i = 0; i < title_name_entry_work->page_count; i++, page_iter++) {
                 page_iter->cursor = page_iter->count - 1;
             }
@@ -637,7 +637,7 @@ void title_name_entry_main_task(void *context) {
             if (title_name_entry_work->letter_index < 7) {
                 title_name_entry_work->letter_index++;
             } else {
-                NameEntryPage *page_iter = (NameEntryPage *)title_name_entry_work->pages;
+                NameEntryPage *page_iter = title_name_entry_work->pages;
                 s32 j;
 
                 for (j = 0; j < title_name_entry_work->page_count; j++, page_iter++) {
@@ -1146,7 +1146,7 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     NameEntryLineInit *n;
     u32 i;
     u16 *clear;
-    title_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
+    title_name_entry_work = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
     av_copy_memset_lc(title_name_entry_work, 0, sizeof(*title_name_entry_work));
     title_name_entry_work->main_manager = main_manager;
     title_name_entry_work->disp_manager = disp_manager;
@@ -1173,7 +1173,7 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     }
 #endif
     for (i = 0; i < title_name_entry_work->page_count; i++) {
-        n = (NameEntryLineInit *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
+        n = alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
         av_copy_memset_lc(n, 0, 0xc);
         n->page = i;
         switch ((u8)i) {
@@ -1197,7 +1197,7 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
         event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
     }
     title_name_entry_work->port = port;
-    clear = (u16 *)title_name_entry_work->pages;
+    clear = title_name_entry_work->pages;
     for (i = 0; i < title_name_entry_work->page_count; i++) {
         *clear = 0;
     }

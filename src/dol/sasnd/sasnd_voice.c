@@ -279,7 +279,7 @@ static inline SndWave *GetBankWave(u16 sample) {
 
 /* 1.30 lets a note choose its voice's resampling filter. */
 #if VERSION == VERSION_PAL
-#define SRC_TYPE(note) ((note)->srcType)
+#define SRC_TYPE(note) (note->srcType)
 #else
 #define SRC_TYPE(note) 1
 #endif
@@ -1004,9 +1004,9 @@ void SndStartLayerVoice(u16 *layerOffset, u8 slotIndex) {
     }
 
     if (note->fader & 0x80) {
-        fader = ((s16 *)snd_layer_fader_table)[sndState->slot[slotIndex].fader];
+        fader = snd_layer_fader_table[sndState->slot[slotIndex].fader];
     } else {
-        fader = ((s16 *)snd_layer_fader_table)[note->fader];
+        fader = snd_layer_fader_table[note->fader];
     }
 
     p = program[0];

@@ -13,7 +13,7 @@ void ADXT_StartFname(ADXTHandle *adxt, char *filename) {
         ADXERR_CallErrFunc1("E02080807 ADXT_StartFname: parameter error");
     } else {
         ADXT_Stop(adxt);
-        strcpy((char *)adxt->filename_buffer, (const char *)filename);
+        strcpy((char *)adxt->filename_buffer, filename);
         adxt->pending_filename = (const char *)adxt->filename_buffer;
         adxt->pending_directory = 0;
         adxt->pending_offset_sectors = 0;

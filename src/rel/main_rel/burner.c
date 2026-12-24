@@ -351,7 +351,7 @@ void burner_flame_update(BurnerObj *obj) {
     f32 old;
     f32 v;
 
-    p = (CarBody *)obj->owner;
+    p = obj->owner;
     i = 0;
     flags = p->flags;
     short_burst_flag = flags & 0x80000;
@@ -436,7 +436,7 @@ void burner_flame_update(BurnerObj *obj) {
         }
         break;
     }
-    mathutil_mtxA_from_mtx((u8 *)p->mtx);
+    mathutil_mtxA_from_mtx(p->mtx);
     if (p->kind > 0x28) {
         car = car_get_data((s8)p->index);
         if (car != NULL) {
@@ -503,12 +503,12 @@ void burner_flame_update(BurnerObj *obj) {
     if (p->kind > 0x28) {
         booster_car = car_get_data((s8)p->index);
         if ((booster_car != NULL) && (booster_car->parts != NULL)) {
-            mathutil_mtxA_from_mtx((u8 *)p->mtx);
+            mathutil_mtxA_from_mtx(p->mtx);
             mathutil_mtxA_translate(parts_get_booster_point(booster_car->parts));
             mathutil_mtxA_to_mtx(obj->mtx);
         }
     } else {
-        mathutil_mtx_copy((u8 *)p->mtx, obj->mtx);
+        mathutil_mtx_copy(p->mtx, obj->mtx);
     }
 }
 
@@ -579,14 +579,14 @@ void burner_flame_queue(BurnerQueueView *b) {
     r += 1.7f;
 
     mathutil_mtxA_from_mtxB();
-    if (test_sphere_in_frustum( (BurnerQueueVec *)(&p), r)) {
+    if (test_sphere_in_frustum( &p, r)) {
         mathutil_mtxA_from_mtxB();
         data = ord_tbl_get_entry_for_pos(&b->pos);
-        event = (BurnerQueueNode *)ord_tbl_alloc_node(0xc);
+        event = ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->callback = burner_flame_draw_node;
             event->entry = b;
-            ord_tbl_insert_node( (void **)(data), (void **)(event));
+            ord_tbl_insert_node( data, (void **)(event));
         }
     }
 }

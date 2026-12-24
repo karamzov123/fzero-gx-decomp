@@ -116,7 +116,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)cloth_test_models) + 4, ((u8 *)cloth_test_models) + 4);
     cloth_test_textures = av_load_texture_list(buf);
     sprintf(buf, "test_model/%s/%s.gma", ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4, ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4);
-    cloth_test_archive = (ClothTable *)av_load_model_archive(buf, (void *)cloth_test_textures);
+    cloth_test_archive = (ClothTable *)av_load_model_archive(buf, cloth_test_textures);
     GXInvalidateTexAll();
     event_set_manager(calc_manager);
     event_set("ClothCalc", cloth_calc_task, 0, 5);
@@ -126,7 +126,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = (u32 *)((ClothTable *)cloth_test_archive)->entries;
+    obj = (u32 *)(cloth_test_archive)->entries;
     obj = *(u32 **)((u8 *)obj + idx * 8);
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
@@ -149,7 +149,7 @@ void cloth_calc_task(void *context) {
     if (obj == ((void *)0) ) {
         return;
     }
-    vertices = (ClothCalcVertex *)av_disp_get_effective_vertices(obj);
+    vertices = av_disp_get_effective_vertices(obj);
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
         cloth_test_state ^= 1;
     }
@@ -215,7 +215,7 @@ void cloth_disp_task(void *context) {
     if (model == NULL) {
         return;
     }
-    av_disp_get_effective_vertices( (ClothObj *)(ClothObj *)(model));
+    av_disp_get_effective_vertices( (ClothObj *)(model));
     font_reset();
     font_set_pos(20.0f, 50.0f);
     font_printf("%s", cloth_test_mode_names[cloth_test_mode]);
@@ -531,7 +531,7 @@ void cloth_update_dangle_mode(void) {
     if (model == NULL) {
         return;
     }
-    out = (ClothDangleVertex *)av_disp_get_effective_vertices( model);
+    out = av_disp_get_effective_vertices( model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
         if (n->region == 1 && (n->flags & 1) == 0) {
             n->prev_pos = n->pos;
@@ -667,7 +667,7 @@ void cloth_update_spin_mode(void) {
     if (model == NULL) {
         return;
     }
-    out = (ClothSpinVertex *)av_disp_get_effective_vertices( model);
+    out = av_disp_get_effective_vertices( model);
     for (i = 0, n = cloth_nodes; i < cloth_node_count; i++, n++) {
         if (n->region == 1 && (n->flags & 1) == 0) {
             n->prev_pos = n->pos;

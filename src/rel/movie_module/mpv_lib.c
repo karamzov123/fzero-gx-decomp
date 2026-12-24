@@ -195,7 +195,7 @@ void MPV_Finish(void) {
     void *buffer;
 
     MPVM2V_Finish();
-    buffer = (void *)mpv_library_work.cache;
+    buffer = mpv_library_work.cache;
     if ((mpv_library_work.hid2 & 0x10000000) != 0) {
         offset = 0;
         for (i = 91; i != 0; i--) {
@@ -357,7 +357,7 @@ s32 MPV_Destroy(MPVContext *handle) {
     if ((mpv_library_work.hid2 & 0x10000000) != 0) {
         offset = 0;
         for (i = 256; i != 0; i--) {
-            ppc_dcbi((void *)movie, offset);
+            ppc_dcbi(movie, offset);
             offset += 32;
         }
     }

@@ -41,7 +41,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream) {
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
 
     ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
-    sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+    sh = (context->chunk.data - (u8 *)ptr) * 8;
     bit_window = BE32(ptr[0]) << sh;
     next_word = BE32(ptr[1]);
     ptr += 2;
@@ -151,7 +151,7 @@ void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream) {
         stream->interface->unget_chunk(stream, 1, &rest_chunk_a);
         stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
         ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
-        sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+        sh = (context->chunk.data - (u8 *)ptr) * 8;
         bit_window = BE32(ptr[0]) << sh;
         next_word = BE32(ptr[1]);
         ptr += 2;
@@ -423,7 +423,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         words = context->bit_reader.words;
         residual_offset = 7 & (bit_offset);
         consumed = ((const u8 *)(words - 2) + ((bit_offset - residual_offset + 7) >> 3)) -
-                   (const u8 *)context->chunk.data;
+                   context->chunk.data;
         if (context->chunk.len - consumed <=
             0x800) {
             SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &refill_remainder);
@@ -442,7 +442,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
     context->chunk_bit_offset = 7 & (bit_offset);
     consumed = ((const u8 *)(words - 2) +
                 ((bit_offset - context->chunk_bit_offset + 7) >> 3)) -
-               (const u8 *)context->chunk.data;
+               context->chunk.data;
     SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &final_remainder);
     stream->interface->put_chunk(
         stream, 0, &context->chunk);
@@ -760,7 +760,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
         words = context->bit_reader.words;
         residual_offset = 7 & (bit_offset);
         consumed = ((const u8 *)(words - 2) + ((bit_offset - residual_offset + 7) >> 3)) -
-                   (const u8 *)context->chunk.data;
+                   context->chunk.data;
         if (context->chunk.len - consumed <=
             0x800) {
             SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &refill_remainder);
@@ -779,7 +779,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
     context->chunk_bit_offset = 7 & (bit_offset);
     consumed = ((const u8 *)(words - 2) +
                 ((bit_offset - context->chunk_bit_offset + 7) >> 3)) -
-               (const u8 *)context->chunk.data;
+               context->chunk.data;
     SJ_SplitChunk( &context->chunk, consumed, &context->chunk, &final_remainder);
     stream->interface->put_chunk(
         stream, 0, &context->chunk);
@@ -808,7 +808,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
 
     ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
-    sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+    sh = (context->chunk.data - (u8 *)ptr) * 8;
     bit_window = BE32(ptr[0]) << sh;
     next_word = BE32(ptr[1]);
     ptr += 2;
@@ -925,7 +925,7 @@ void mpvdec_DecodeIMacroblocks(MPVContext *context, SJ *stream) {
         stream->interface->unget_chunk(stream, 1, &rest_chunk_a);
         stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
         ptr = (const u32 *)((uintptr_t)context->chunk.data & ~3);
-        sh = ((u8 *)context->chunk.data - (u8 *)ptr) * 8;
+        sh = (context->chunk.data - (u8 *)ptr) * 8;
         bit_window = BE32(ptr[0]) << sh;
         next_word = BE32(ptr[1]);
         ptr += 2;

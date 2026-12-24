@@ -388,7 +388,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         factor = 1.0f / beam_length;
         beam_radius = object->scale.z;
         inv_beam_model_radius = 1.0f / beam_model->radius;
-        mathutil_mtxA_from_mtxB_translate((CamEntry *)&object->pos);
+        mathutil_mtxA_from_mtxB_translate(&object->pos);
         mathutil_mtxA_rotate_z(object->rot_z);
         mathutil_mtxA_rotate_y(object->rot_y);
         mathutil_mtxA_rotate_x(object->rot_x);
@@ -397,7 +397,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         factor = 1.0f / beam_length;
         beam_radius = light->radius;
         inv_beam_model_radius = 1.0f / beam_model->radius;
-        mathutil_mtxA_from_mtxB_translate((CamEntry *)&light->pos);
+        mathutil_mtxA_from_mtxB_translate(&light->pos);
         mathutil_mtxA_rotate_z(light->rot_z);
         mathutil_mtxA_rotate_y(light->rot_y);
         mathutil_mtxA_rotate_x(light->rot_x);
@@ -615,7 +615,7 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     f32 v;
 
     s = obj->state;
-    gx_cache_load_tex_obj(((AvModel *)effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
+    gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
 
     scale = 2.0f * bg_noise_level;
     v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0);
@@ -799,7 +799,7 @@ void sun_flare_draw_node(void *ord_node) {
     mathutil_mtxA_translate(&sun_model->center);
     zero = 0.0f;
     objput_set_add_color(zero, zero, zero, zero);
-    GXGetProjectionv((f32 *)proj_params);
+    GXGetProjectionv(proj_params);
     unit = 1.0f;
     inv_proj_y = unit / proj_params[3];
     view_z = mathutilData->mtxA[2][3];
@@ -902,7 +902,7 @@ void sun_flare_draw_node(void *ord_node) {
                 mathutil_mtxA_scale_uniform((inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale));
                 gx_cache_set_alpha_update(0);
                 gxutil_load_pos_nrm_mtxA();
-                objput_draw_model_immediate((void *)ray_model);
+                objput_draw_model_immediate(ray_model);
                 gx_cache_set_alpha_update(1);
                 mathutil_mtxA_pop();
             }
@@ -932,7 +932,7 @@ void sun_flare_draw_node(void *ord_node) {
             mathutil_mtxA_scale_uniform(halo_scale);
             gx_cache_set_alpha_update(0);
             gxutil_load_pos_nrm_mtxA();
-            objput_draw_model_immediate((void *)halo_model);
+            objput_draw_model_immediate(halo_model);
             gx_cache_set_alpha_update(1);
             objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
             objput_set_z_mode(1, 3, 1);
@@ -1425,7 +1425,7 @@ void start_gate_update_view(void) {
     f32 slow_speed;
     f32 normal_speed;
     car = camera_get_current_view_car();
-    gate = (StartGateState *)&start_gate_state;
+    gate = &start_gate_state;
     panel1 = gate->panel1_object;
     if (panel1 != 0) {
         if (game_get_submode() == 39) {
@@ -1441,11 +1441,11 @@ void start_gate_update_view(void) {
 #if VERSION == VERSION_JPN
     /* GFZJ01 has no car_get_bodies gate and no null check on the result. */
     if (car == -1 || car < 0) return;
-    progress = (StartGateProgress *)car_get_progress(car);
+    progress = car_get_progress(car);
 #else
     if (car_get_bodies() == 0) return;
     if (car == -1 || car < 0) car = 0;
-    progress = (StartGateProgress *)car_get_progress(car);
+    progress = car_get_progress(car);
     if (progress == 0) return;
 #endif
     panel1 = gate->panel1_object;

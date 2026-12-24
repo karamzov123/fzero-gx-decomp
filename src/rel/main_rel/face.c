@@ -88,7 +88,7 @@ s32 face_load(u8 car_index) {
     av_file_change_dir("chara");
     sid = (s8)car_index;
     stock_car = sels_get_stock_car(car_get_kind(sid));
-    ptr = (Car *)car_get_data(sid);
+    ptr = car_get_data(sid);
     chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id(stock_car)];
     f = ptr->cv;
     color_variant = f;
@@ -130,7 +130,7 @@ s32 face_load(u8 car_index) {
     }
     size = load_get_size(&res);
     if (face_textures[car_index] != 0) {
-        entry = (u32 *)face_textures[car_index];
+        entry = face_textures[car_index];
     } else {
         entry = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size) + 0x20, "face.c", 0xD2);
     }
@@ -170,7 +170,7 @@ s32 face_load(u8 car_index) {
     }
     size2 = load_get_size(&res);
     if (face_models[car_index] != 0) {
-        archive = (AvModelArchive *)face_models[car_index];
+        archive = face_models[car_index];
     } else {
         archive = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + 0x20, "face.c", 0x121);
     }
@@ -218,12 +218,12 @@ void face_init(void) {
 
     
     face_switch_to_heap();
-    face_entries = (FaceListEntry *)alloc_zeroed_from_heap(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
+    face_entries = alloc_zeroed_from_heap(__OSCurrHeap, 6 * sizeof(*obj), "face.c", 0x15F);
     face_players_only = 0;
     idx = car_get_count();
     face_car_num = idx;
-    face_models = (void **)alloc_zeroed_from_heap(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
-    face_textures = (void **)alloc_zeroed_from_heap(__OSCurrHeap, face_car_num * sizeof(void *), "face.c", 0x174);
+    face_models = alloc_zeroed_from_heap(__OSCurrHeap, idx * sizeof(void *), "face.c", 0x173);
+    face_textures = alloc_zeroed_from_heap(__OSCurrHeap, face_car_num * sizeof(void *), "face.c", 0x174);
     texsize = GXGetTexBufferSize(0x40, 0x40, 5, 0, 0);
     obj = face_entries;
     for (i = 0; i < 6; i++) {

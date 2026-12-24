@@ -162,11 +162,11 @@ struct PrintEntryPos {
 
 void debug_print_set_pos_in_cells(u32 col, u32 row) {
     u8 flags;
-    flags = (*((struct PrintEntryPos *)&debug_print_entry)).flags;
-    (*((struct PrintEntryPos *)&debug_print_entry)).x = col;
-    (*((struct PrintEntryPos *)&debug_print_entry)).y = row;
-    (*((struct PrintEntryPos *)&debug_print_entry)).cursor_x = 0;
-    (*((struct PrintEntryPos *)&debug_print_entry)).flags = (flags & 0xFFFFFFFD);
+    flags = (*(&debug_print_entry)).flags;
+    (*(&debug_print_entry)).x = col;
+    (*(&debug_print_entry)).y = row;
+    (*(&debug_print_entry)).cursor_x = 0;
+    (*(&debug_print_entry)).flags = (flags & 0xFFFFFFFD);
 }
 
 // Set the two values and mark the shared state as ready.

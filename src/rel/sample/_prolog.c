@@ -107,8 +107,8 @@ u32 *sample_lz_decode_impl(SampleLzArgs *args);
 
 u32 sample_lz_decode(void *src, void *dst) {
     SampleLzArgs args;
-    args.src = (u8 *)src;
-    args.dst = (u8 *)dst;
+    args.src = src;
+    args.dst = dst;
     args.callback = 0;
     return *sample_lz_decode_impl(&args);
 }

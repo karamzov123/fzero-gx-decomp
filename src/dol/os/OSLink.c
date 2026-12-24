@@ -144,8 +144,8 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
             (&__OSModuleInfoList)->head = newModule;
         else
             __prev->link.next = newModule;
-        (newModule)->link.prev = __prev;
-        (newModule)->link.next = ((void *)0);
+        newModule->link.prev = __prev;
+        newModule->link.next = ((void *)0);
         (&__OSModuleInfoList)->tail = newModule;
     } while (0);
     newModule->sectionInfoOffset += (u32)moduleHeader;
@@ -155,7 +155,7 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
         moduleHeader->fixSize += (u32)moduleHeader;
     }
     for (i = 1; i < newModule->numSections; i++) {
-        si = &((OSSectionInfo *)(((OSModuleInfo *)(newModule))->sectionInfoOffset))[i];
+        si = &((OSSectionInfo *)(newModule->sectionInfoOffset))[i];
         if (si->offset != 0) {
             si->offset += (u32)moduleHeader;
         } else if (si->size != 0) {
@@ -169,21 +169,21 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
     }
     if (moduleHeader->prologSection != 0) {
         moduleHeader->prolog +=
-            ((((OSSectionInfo *)(((OSModuleInfo *)(newModule))
+            ((((OSSectionInfo *)((newModule)
                                      ->sectionInfoOffset))[moduleHeader->prologSection]
                   .offset) &
              ~0x1);
     }
     if (moduleHeader->epilogSection != 0) {
         moduleHeader->epilog +=
-            ((((OSSectionInfo *)(((OSModuleInfo *)(newModule))
+            ((((OSSectionInfo *)((newModule)
                                      ->sectionInfoOffset))[moduleHeader->epilogSection]
                   .offset) &
              ~0x1);
     }
     if (moduleHeader->unresolvedSection != 0) {
         moduleHeader->unresolved +=
-            ((((OSSectionInfo *)(((OSModuleInfo *)(newModule))
+            ((((OSSectionInfo *)((newModule)
                                      ->sectionInfoOffset))[moduleHeader->unresolvedSection]
                   .offset) &
              ~0x1);
@@ -202,7 +202,7 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
         for (imp = (OSImportInfo *)moduleHeader->impOffset;
              imp < (OSImportInfo *)(moduleHeader->impOffset + moduleHeader->impSize); imp++) {
             if (imp->id == 0 || imp->id == newModule->id) {
-                moduleHeader->impSize = (u32)((u8 *)imp - (u8 *)moduleHeader->impOffset);
+                moduleHeader->impSize = (u32)((u8 *)imp - moduleHeader->impOffset);
                 break;
             }
         }
@@ -328,8 +328,8 @@ BOOL OSUnlink(OSModuleInfo *oldModule) {
     do {
         OSModuleInfo *__next;
         OSModuleInfo *__prev;
-        __next = (oldModule)->link.next;
-        __prev = (oldModule)->link.prev;
+        __next = oldModule->link.next;
+        __prev = oldModule->link.prev;
         if (__next == ((void *)0))
             (&__OSModuleInfoList)->tail = __prev;
         else
@@ -348,21 +348,21 @@ BOOL OSUnlink(OSModuleInfo *oldModule) {
     }
     if (moduleHeader->prologSection != 0) {
         moduleHeader->prolog -=
-            ((((OSSectionInfo *)(((OSModuleInfo *)(oldModule))
+            ((((OSSectionInfo *)((oldModule)
                                      ->sectionInfoOffset))[moduleHeader->prologSection]
                   .offset) &
              ~0x1);
     }
     if (moduleHeader->epilogSection != 0) {
         moduleHeader->epilog -=
-            ((((OSSectionInfo *)(((OSModuleInfo *)(oldModule))
+            ((((OSSectionInfo *)((oldModule)
                                      ->sectionInfoOffset))[moduleHeader->epilogSection]
                   .offset) &
              ~0x1);
     }
     if (moduleHeader->unresolvedSection != 0) {
         moduleHeader->unresolved -=
-            ((((OSSectionInfo *)(((OSModuleInfo *)(oldModule))
+            ((((OSSectionInfo *)((oldModule)
                                      ->sectionInfoOffset))[moduleHeader->unresolvedSection]
                   .offset) &
              ~0x1);
@@ -372,7 +372,7 @@ BOOL OSUnlink(OSModuleInfo *oldModule) {
         imp->offset -= (u32)moduleHeader;
     }
     for (i = 1; i < oldModule->numSections; i++) {
-        si = &((OSSectionInfo *)(((OSModuleInfo *)(oldModule))->sectionInfoOffset))[i];
+        si = &((OSSectionInfo *)(oldModule->sectionInfoOffset))[i];
         if (i == moduleHeader->bssSection) {
             moduleHeader->bssSection = 0;
             si->offset = 0;

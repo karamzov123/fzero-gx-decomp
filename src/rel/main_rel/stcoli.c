@@ -134,7 +134,7 @@ void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base) {
         node->curves = (CourseTrackCurves *)((u8 *)node->curves + base);
     }
     if (node->relocated_ptr != 0) {
-        node->relocated_ptr = (void *)((u8 *)node->relocated_ptr + base);
+        node->relocated_ptr = ((u8 *)node->relocated_ptr + base);
     }
     if (node->children != 0) {
         node->children = (CourseTrackNode *)((u8 *)node->children + base);
@@ -273,7 +273,7 @@ void stcoli_load(s32 course, s32 load_skeletons) {
         course = stcoli_debug_course;
         stcoli_debug_course = -1;
     }
-    sprintf((void *)path, "stage/COLI_COURSE%02d.lz", course);
+    sprintf(path, "stage/COLI_COURSE%02d.lz", course);
     if (load_open(path, &file) == 0) {
         load_open("stage/COLI_COURSE01.lz", &file);
     }

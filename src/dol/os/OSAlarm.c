@@ -41,9 +41,9 @@ static inline void SetTimer(OSAlarm *alarm) {
 }
 
 void OSInitAlarm(void) {
-    if (__OSGetExceptionHandler(8) != (void *)DecrementerExceptionHandler) {
+    if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
         AlarmQueue.head = AlarmQueue.tail = 0;
-        __OSSetExceptionHandler(8, (void *)DecrementerExceptionHandler);
+        __OSSetExceptionHandler(8, DecrementerExceptionHandler);
 #if VERSION == VERSION_PAL
         OSRegisterResetFunction(&ResetFunctionInfo_OSAlarm);
 #endif

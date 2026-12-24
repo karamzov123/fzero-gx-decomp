@@ -185,7 +185,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
     level = story_progress.difficulty;
     self = car_get_progress(m->id);
     ai = m->cpu_driver;
-    player_body = ((CarBody *)car_get_body(0));
+    player_body = (car_get_body(0));
     player = car_get_progress(0);
 
     switch (ai->mode) {

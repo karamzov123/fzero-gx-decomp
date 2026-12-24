@@ -430,43 +430,43 @@ void SndRunSeqs(void) {
     u32 second_byte;
 
     for (i = 0; i < 16; i++) {
-        flags = ((i)[sndState->seq]).flags;
+        flags = (i[sndState->seq]).flags;
         if (flags == 0) {
             continue;
         }
         if (flags & 2) {
-            ((i)[sndState->seq]).vol += ((i)[sndState->seq]).volStep;
-            if (((i)[sndState->seq]).vol < 0) {
-                ((i)[sndState->seq]).vol = 0;
-            } else if (((i)[sndState->seq]).vol > 0x7F0000) {
-                ((i)[sndState->seq]).vol = 0x7F0000;
+            (i[sndState->seq]).vol += (i[sndState->seq]).volStep;
+            if ((i[sndState->seq]).vol < 0) {
+                (i[sndState->seq]).vol = 0;
+            } else if ((i[sndState->seq]).vol > 0x7F0000) {
+                (i[sndState->seq]).vol = 0x7F0000;
             }
         }
-        if (((i)[sndState->seq]).flags & 2) {
-            ((i)[sndState->seq]).vol &= 0x7F0000;
-            if (((i)[sndState->seq]).vol != ((i)[sndState->seq]).prevVol) {
-                ((i)[sndState->seq]).prevVol = ((i)[sndState->seq]).vol;
-                SndPushOutCommand((((i)[sndState->seq]).vol << 8) | 0xA01C0000 | ((i)[sndState->seq]).bank);
-                if (((i)[sndState->seq]).vol == 0) {
-                    SndPushOutCommand(((i)[sndState->seq]).bank | 0xA0000000 | 0x1200);
-                    ((i)[sndState->seq]).flags = 0;
-                } else if (((i)[sndState->seq]).vol == 0x7F0000) {
-                    ((i)[sndState->seq]).flags &= 0xF9;
+        if ((i[sndState->seq]).flags & 2) {
+            (i[sndState->seq]).vol &= 0x7F0000;
+            if ((i[sndState->seq]).vol != (i[sndState->seq]).prevVol) {
+                (i[sndState->seq]).prevVol = (i[sndState->seq]).vol;
+                SndPushOutCommand(((i[sndState->seq]).vol << 8) | 0xA01C0000 | (i[sndState->seq]).bank);
+                if ((i[sndState->seq]).vol == 0) {
+                    SndPushOutCommand((i[sndState->seq]).bank | 0xA0000000 | 0x1200);
+                    (i[sndState->seq]).flags = 0;
+                } else if ((i[sndState->seq]).vol == 0x7F0000) {
+                    (i[sndState->seq]).flags &= 0xF9;
                 }
             }
         }
-        if ((((i)[sndState->seq]).wait >> 16) > 0) {
+        if (((i[sndState->seq]).wait >> 16) > 0) {
             continue;
         }
-        p = ((i)[sndState->seq]).cur;
+        p = (i[sndState->seq]).cur;
     top:
         /* labels: the event parser restarts from two nested loops */
         q = p;
         c = *p;
         if (c == 0xFF) {
-            p = (u8 *)((i)[sndState->seq]).order;
+            p = (u8 *)(i[sndState->seq]).order;
             if ((uintptr_t)p == SEQ_NO_ORDER) {
-                ((i)[sndState->seq]).flags = 0;
+                (i[sndState->seq]).flags = 0;
                 continue;
             }
             for (;;) {
@@ -478,40 +478,40 @@ void SndRunSeqs(void) {
                     break;
                 }
                 if (cmd != 0x80) {
-                    p = ((i)[sndState->seq]).base + operand;
+                    p = (i[sndState->seq]).base + operand;
                     if (cmd != 0x90) {
                         if (operand == 0) {
-                            ((i)[sndState->seq]).flags = 0;
+                            (i[sndState->seq]).flags = 0;
                             goto next; /* leave both loops */
                         }
-                        ((i)[sndState->seq]).order = SEQ_NO_ORDER;
+                        (i[sndState->seq]).order = SEQ_NO_ORDER;
                         goto top; /* resume parsing at p */
                     }
                 } else {
-                    SndPushOutCommand((operand << 8) | ((i)[sndState->seq]).bank | 0x80);
-                    if (((i)[sndState->seq]).flags & 0x18) {
+                    SndPushOutCommand((operand << 8) | (i[sndState->seq]).bank | 0x80);
+                    if ((i[sndState->seq]).flags & 0x18) {
                         msg = 0xA01C0000;
-                        if (((i)[sndState->seq]).flags & 8) {
-                            ((i)[sndState->seq]).flags &= 0xF5;
+                        if ((i[sndState->seq]).flags & 8) {
+                            (i[sndState->seq]).flags &= 0xF5;
                         } else {
-                            ((i)[sndState->seq]).flags &= 0xEF;
+                            (i[sndState->seq]).flags &= 0xEF;
                             msg |= 0x7F00;
                         }
-                        msg |= ((i)[sndState->seq]).bank;
+                        msg |= (i[sndState->seq]).bank;
                         SndPushOutCommand(msg);
                     }
                 }
             }
             /* command 0: call, the return address goes to order */
-            ((i)[sndState->seq]).order = (uintptr_t)p;
-            p = ((i)[sndState->seq]).base + operand;
+            (i[sndState->seq]).order = (uintptr_t)p;
+            p = (i[sndState->seq]).base + operand;
             goto top; /* resume parsing at p */
         }
         if (c & 0x80) {
-            ((i)[sndState->seq]).status = *q;
+            (i[sndState->seq]).status = *q;
             s = *q++;
         } else {
-            s = ((i)[sndState->seq]).status;
+            s = (i[sndState->seq]).status;
         }
         b = *q++;
         lo = b & 0x7F;
@@ -530,9 +530,9 @@ void SndRunSeqs(void) {
             msg = (msg & 0xFF00FFFF) | (lo << 8);
             break;
         case 0xD0:
-            if (((i)[sndState->seq]).headerFlags & 0x80) {
-                second_byte = ((1)[q]);
-                first_byte = ((0)[q]);
+            if ((i[sndState->seq]).headerFlags & 0x80) {
+                second_byte = (1[q]);
+                first_byte = (0[q]);
                 q += 2;
                 msg &= 0xBFFFFFFF;
                 msg |= ((first_byte & 0x7F) << 8) | ((second_byte & 0x7F) << 4);
@@ -540,7 +540,7 @@ void SndRunSeqs(void) {
             }
             break;
         }
-        msg |= ((i)[sndState->seq]).bank;
+        msg |= (i[sndState->seq]).bank;
         SndPushOutCommand(msg);
         if (more & 0x80) {
             p = q;
@@ -552,8 +552,8 @@ void SndRunSeqs(void) {
             msg = ((msg & 0x7F) << 7) | (b & 0x7F);
             msg &= 0x3FFF;
         }
-        ((i)[sndState->seq]).wait += msg << 16;
-        ((i)[sndState->seq]).cur = q;
+        (i[sndState->seq]).wait += msg << 16;
+        (i[sndState->seq]).cur = q;
     next:;
     }
 }
@@ -614,7 +614,7 @@ s32 SndInit(u32 externalMemory, u32 bankRamSize, u32 waveRamSize, u32 bankRam, u
         OSRestoreInterrupts(enabled);
     }
     aram_base = OSDisableInterrupts();
-    buffer = (u32 *)OSAllocFromHeap(__OSCurrHeap,0x100);
+    buffer = OSAllocFromHeap(__OSCurrHeap,0x100);
     OSRestoreInterrupts(aram_base);
     for (i = 0; i < 64; i++) buffer[i] = 0;
     sndArqBusy = 1;

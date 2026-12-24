@@ -290,7 +290,7 @@ typedef struct SelExitCtx {
 } SelExitCtx;
 
 void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
-    SelExitCtx *obj = (SelExitCtx *)ctx;
+    SelExitCtx *obj = ctx;
     s16 view_num;
 
     if ((*disp_event) != -1) {
@@ -1320,9 +1320,9 @@ void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, 
     p = sels_decide_robs + (player << 3);
     ((DecideRobs *)p)->first = rob;
     ((DecideRobs *)p)->partner_robs = partners;
-    ((PlayerDecideWait *)wait)->wait_test = (void *)sels_is_rob_motion_over;
+    ((PlayerDecideWait *)wait)->wait_test = sels_is_rob_motion_over;
     ((PlayerDecideWait *)wait)->rob = rob;
-    ((PlayerDecideWait *)wait)->wait_done = (void *)sels_start_rob_end_motion;
+    ((PlayerDecideWait *)wait)->wait_done = sels_start_rob_end_motion;
     ((PlayerDecideWait *)wait)->wait_done_arg = p;
     ((PlayerDecideWait *)wait)->waiting = 1;
     ((PlayerDecideWait *)wait)->wait_frames = 0;

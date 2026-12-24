@@ -253,7 +253,7 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
 void *mdlload_count_archive_models(AvModelArchive *model) {
     s32 index;
 
-    if (model != 0 && model > (AvModelArchive *)OSGetArenaHi()) {
+    if (model != 0 && model > OSGetArenaHi()) {
         for (index = 0; index < (s32)model->count; index++) {
             mdlload_count_model(model->entries[index].name);
         }
@@ -624,7 +624,7 @@ void bg_lig_init_rain_road_textures(BgLigWork *work) {
     }
     }
     GXInvalidateTexAll();
-    current_background.material_callbacks[0] = (void *)bg_lig_append_rain_road_stages;
+    current_background.material_callbacks[0] = bg_lig_append_rain_road_stages;
 }
 
 void bg_lig_select_rain_road_drops(BgLigWork *work, u32 view) {

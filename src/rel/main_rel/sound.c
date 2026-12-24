@@ -1519,7 +1519,7 @@ void sound_ax_frame_callback(void) {
 }
 
 void sound_aram_init(void) {
-    ARInit( (u32 *)sound_aram_stack, 2);
+    ARInit( sound_aram_stack, 2);
     ARQInit();
     sound_is_initialized = 0;
 }
@@ -1575,7 +1575,7 @@ void sound_system_init(void) {
     system_heap = alloc_get_system_heap();
     SndSetFxHeap(system_heap);
 #endif
-    sound_streams = (SoundStreams *)alloc_from_heap(__OSCurrHeap, sizeof(SoundStreams), sound_str_file, SOUND_LINE(0x10b, 0x107, 305));
+    sound_streams = alloc_from_heap(__OSCurrHeap, sizeof(SoundStreams), sound_str_file, SOUND_LINE(0x10b, 0x107, 305));
     mem_util_set(sound_streams, 0, sizeof(SoundStreams));
     sound_streams->bgm = ADXT_Create(2, sound_streams->bgm_work, sizeof(sound_streams->bgm_work));
     sound_streams->voice = ADXT_Create(2, sound_streams->voice_work, sizeof(sound_streams->voice_work));
@@ -1960,13 +1960,13 @@ static inline void sound_load_bank_files(const char *bin_path, const char *tbl_p
     DVDOpen(tbl_path, &info_tbl);
     len_bin = info_bin.length;
     len_tbl = OSRoundUp32B(info_tbl.length);
-    buf_bin = (void *)alloc_from_heap(__OSCurrHeap, OSRoundUp32B(len_bin), sound_str_file, SOUND_LINE(766, 757, 815));
-    buf_tbl = (void *)alloc_from_heap(__OSCurrHeap, len_tbl, sound_str_file, SOUND_LINE(766, 757, 816));
+    buf_bin = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(len_bin), sound_str_file, SOUND_LINE(766, 757, 815));
+    buf_tbl = alloc_from_heap(__OSCurrHeap, len_tbl, sound_str_file, SOUND_LINE(766, 757, 816));
     if (buf_bin && buf_tbl) {
         disc_read_sync(&info_bin, buf_bin, OSRoundUp32B(len_bin), 0);
         disc_read_sync(&info_tbl, buf_tbl, len_tbl, 0);
-        DVDClose((DVDCommandBlock *)&info_bin);
-        DVDClose((DVDCommandBlock *)&info_tbl);
+        DVDClose(&info_bin);
+        DVDClose(&info_tbl);
         SndLoadBankAndWaves(buf_tbl, buf_bin, slot);
         alloc_free_to_heap(__OSCurrHeap, buf_bin, sound_str_file, SOUND_LINE(791, 782, 849));
         alloc_free_to_heap(__OSCurrHeap, buf_tbl, sound_str_file, SOUND_LINE(791, 782, 850));
@@ -1977,25 +1977,25 @@ static inline void sound_load_bank_files(const char *bin_path, const char *tbl_p
 void sound_load_mode_bank(void) {
     switch (mode_current) {
     case 7:
-        sound_load_bank_files((const char *)sound_pack_bin_paths.pack0, (const char *)sound_pack_tbl_paths.pack0, 0);
+        sound_load_bank_files(sound_pack_bin_paths.pack0, sound_pack_tbl_paths.pack0, 0);
         SndSendFxCommand(0xA4000000, 0);
         break;
     case 10:
-        sound_load_bank_files((const char *)sound_pack_bin_paths.pack0, (const char *)sound_pack_tbl_paths.pack0, 0);
+        sound_load_bank_files(sound_pack_bin_paths.pack0, sound_pack_tbl_paths.pack0, 0);
         SndSendFxCommand(0xA4000000, 0);
         break;
     case 2: case 8: case 9: case 12:
-        sound_load_bank_files((const char *)sound_pack_bin_paths.pack1, (const char *)sound_pack_tbl_paths.pack1, 1);
+        sound_load_bank_files(sound_pack_bin_paths.pack1, sound_pack_tbl_paths.pack1, 1);
         break;
     case 1: case 5: case 13:
-        sound_load_bank_files((const char *)sound_pack_bin_paths.pack2, (const char *)sound_pack_tbl_paths.pack2, 1);
+        sound_load_bank_files(sound_pack_bin_paths.pack2, sound_pack_tbl_paths.pack2, 1);
         break;
     case 4:
         if (mode_current_submode == 61) break;
-        sound_load_bank_files((const char *)sound_pack_bin_paths.pack3, (const char *)sound_pack_tbl_paths.pack3, 1);
+        sound_load_bank_files(sound_pack_bin_paths.pack3, sound_pack_tbl_paths.pack3, 1);
         break;
     case 14: case 16:
-        sound_load_bank_files((const char *)sound_pack_bin_paths.pack3, (const char *)sound_pack_tbl_paths.pack3, 1);
+        sound_load_bank_files(sound_pack_bin_paths.pack3, sound_pack_tbl_paths.pack3, 1);
         break;
     }
 }
@@ -2021,70 +2021,70 @@ void sound_load_mode_bank(void) {
     void *pack3_buffer;
     switch (mode_current) {
     case 7:
-        DVDOpen((const char *)sound_pack_bin_paths.pack0, &mode7_pack0_file);
+        DVDOpen(sound_pack_bin_paths.pack0, &mode7_pack0_file);
         mode7_pack0_length = mode7_pack0_file.length;
-        mode7_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        mode7_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode7_pack0_length = OSRoundUp32B(mode7_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (mode7_pack0_buffer) {
             disc_read_sync(&mode7_pack0_file, mode7_pack0_buffer, mode7_pack0_length, 0);
-            DVDClose((DVDCommandBlock *)&mode7_pack0_file);
+            DVDClose(&mode7_pack0_file);
             SndLoadBank(mode7_pack0_buffer, 0);
             alloc_free_to_heap(__OSCurrHeap, mode7_pack0_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         SndSendFxCommand(0xA4000000, 0);
         break;
     case 10:
-        DVDOpen((const char *)sound_pack_bin_paths.pack0, &mode10_pack0_file);
+        DVDOpen(sound_pack_bin_paths.pack0, &mode10_pack0_file);
         mode10_pack0_length = mode10_pack0_file.length;
-        mode10_pack0_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        mode10_pack0_buffer = alloc_from_heap(__OSCurrHeap, mode10_pack0_length = OSRoundUp32B(mode10_pack0_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (mode10_pack0_buffer) {
             disc_read_sync(&mode10_pack0_file, mode10_pack0_buffer, mode10_pack0_length, 0);
-            DVDClose((DVDCommandBlock *)&mode10_pack0_file);
+            DVDClose(&mode10_pack0_file);
             SndLoadBank(mode10_pack0_buffer, 0);
             alloc_free_to_heap(__OSCurrHeap, mode10_pack0_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         SndSendFxCommand(0xA4000000, 0);
         break;
     case 2: case 8: case 9: case 12:
-        DVDOpen((const char *)sound_pack_bin_paths.pack1, &pack1_file);
+        DVDOpen(sound_pack_bin_paths.pack1, &pack1_file);
         pack1_length = pack1_file.length;
-        pack1_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack1_length = OSRoundUp32B(pack1_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        pack1_buffer = alloc_from_heap(__OSCurrHeap, pack1_length = OSRoundUp32B(pack1_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (pack1_buffer) {
             disc_read_sync(&pack1_file, pack1_buffer, pack1_length, 0);
-            DVDClose((DVDCommandBlock *)&pack1_file);
+            DVDClose(&pack1_file);
             SndLoadBank(pack1_buffer, 1);
             alloc_free_to_heap(__OSCurrHeap, pack1_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         break;
     case 1: case 5: case 13:
-        DVDOpen((const char *)sound_pack_bin_paths.pack2, &pack2_file);
+        DVDOpen(sound_pack_bin_paths.pack2, &pack2_file);
         pack2_length = pack2_file.length;
-        pack2_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack2_length = OSRoundUp32B(pack2_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        pack2_buffer = alloc_from_heap(__OSCurrHeap, pack2_length = OSRoundUp32B(pack2_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (pack2_buffer) {
             disc_read_sync(&pack2_file, pack2_buffer, pack2_length, 0);
-            DVDClose((DVDCommandBlock *)&pack2_file);
+            DVDClose(&pack2_file);
             SndLoadBank(pack2_buffer, 2);
             alloc_free_to_heap(__OSCurrHeap, pack2_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         break;
     case 4:
         if (mode_current_submode == 61) break;
-        DVDOpen((const char *)sound_pack_bin_paths.pack3, &mode4_pack3_file);
+        DVDOpen(sound_pack_bin_paths.pack3, &mode4_pack3_file);
         mode4_pack3_length = mode4_pack3_file.length;
-        mode4_pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        mode4_pack3_buffer = alloc_from_heap(__OSCurrHeap, mode4_pack3_length = OSRoundUp32B(mode4_pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (mode4_pack3_buffer) {
             disc_read_sync(&mode4_pack3_file, mode4_pack3_buffer, mode4_pack3_length, 0);
-            DVDClose((DVDCommandBlock *)&mode4_pack3_file);
+            DVDClose(&mode4_pack3_file);
             SndLoadBank(mode4_pack3_buffer, 3);
             alloc_free_to_heap(__OSCurrHeap, mode4_pack3_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
         break;
     case 14: case 16:
-        DVDOpen((const char *)sound_pack_bin_paths.pack3, &pack3_file);
+        DVDOpen(sound_pack_bin_paths.pack3, &pack3_file);
         pack3_length = pack3_file.length;
-        pack3_buffer = (void *)alloc_from_heap(__OSCurrHeap, pack3_length = OSRoundUp32B(pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
+        pack3_buffer = alloc_from_heap(__OSCurrHeap, pack3_length = OSRoundUp32B(pack3_length), sound_str_file, SOUND_LINE(766, 757, 766));
         if (pack3_buffer) {
             disc_read_sync(&pack3_file, pack3_buffer, pack3_length, 0);
-            DVDClose((DVDCommandBlock *)&pack3_file);
+            DVDClose(&pack3_file);
             SndLoadBank(pack3_buffer, 3);
             alloc_free_to_heap(__OSCurrHeap, pack3_buffer, sound_str_file, SOUND_LINE(791, 782, 791));
         }
@@ -2336,7 +2336,7 @@ void sound_play_course_bgm(u8 course_id) {
     if (course_id > 45) track = -1;
     else if (sel_secret_course_music || sels_music_0_on) track = 44;
     else if (sels_music_1_on) track = 43;
-    else track = ((sound_course_tracks)[course_id]);
+    else track = (sound_course_tracks[course_id]);
     if (track == -1) {
         if (++S_CYCLE > 5) S_CYCLE = 0;
         sound_bgm_play(S_HANDLES->bgm, sound_fallback_tracks[S_CYCLE]);
@@ -2933,13 +2933,13 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
     row = (u8 *)&sound_car_slots[0];
     entry = counter_entry + 1;
     for (i = 0; i < sound_car_slot_count; row += 0x14, i++) {
-        if (car == ((1)[row])) {
+        if (car == (1[row])) {
             if (count > 2) {
                 return;
             }
-            if (((2)[row]) != 0) {
-                if ((s8)((0)[counter_entry]) == 0) {
-                    SndSendControlChange(1, 0x10, 0xB0270000, ((2)[row]));
+            if ((2[row]) != 0) {
+                if ((s8)(0[counter_entry]) == 0) {
+                    SndSendControlChange(1, 0x10, 0xB0270000, (2[row]));
                     if (intensity <= 0.100000001f) {
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(0xA9090200);
@@ -2958,7 +2958,7 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
             }
             counter_entry[0]++;
             entry[0] = 0;
-            if ((s8)((0)[counter_entry]) > 6) {
+            if ((s8)(0[counter_entry]) > 6) {
                 counter_entry[0] = 0;
             }
         }
@@ -3026,7 +3026,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
             PLAY_SE(0xA9091600);
         }
 
-        obj = (SoundCar *)car_get_body(car);
+        obj = car_get_body(car);
         if (ABS((s32)obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             sound_prev_roll_angles[slot] = obj->slide_roll_angle;
@@ -3167,7 +3167,7 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
 
     other = camera_get_current_view_car();
     car_get_pos(index, &pos);
-    camera_get_view_pos((u8)camera_get_current_view(), (u32 *)(SndVec *)(&cam));
+    camera_get_view_pos((u8)camera_get_current_view(), (SndVec *)(&cam));
     {
         f32 dz, dy, dx;
         /* load-then-subtract keeps each load in its difference's register (retail: fsubs f3, f3, f0) */
@@ -3189,7 +3189,7 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
     }
 
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_tf_point( (TfVec3 *)(SndVec *)(&pos), (TfVec3 *)(SndVec *)(&local));
+    mathutil_mtxA_tf_point( (SndVec *)(&pos), (SndVec *)(&local));
     mathutil_vec_to_pitch_yaw(&local, &pitch, &yaw);
 
     speed_gain = car_get_speed(index);
@@ -3469,7 +3469,7 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     car_get_pos((u8)id, (SndVec *)&pos);
     car_get_prev_pos(id, &prev_pos);
     speed = car_get_speed((u8)id);
-    camera_get_view_pos(view, (u32 *)(Vec3 *)(&cam));
+    camera_get_view_pos(view, (Vec3 *)(&cam));
     camera_get_view_prev_pos(view, (u32 *)(Vec3 *)(&prev_cam));
 
     cam_speed = 216.0 * mathutil_sqrt(mathutil_vec_distance_sq(&cam, &prev_cam));
@@ -3865,7 +3865,7 @@ void sound_play_se_at_pos(u32 sound_id, TfVec3 *pos)
     s8 raw;
     s8 pan;
 
-    camera_get_view_pos((u8)camera_get_current_view(), (u32 *)listener);
+    camera_get_view_pos((u8)camera_get_current_view(), listener);
     dx = listener[0];
     dx -= pos->x;
     dy = listener[1] - pos->y;
@@ -4007,7 +4007,7 @@ void rel_load_module(const char *path, RelModuleHandle *handle) {
         av_file_close(&file);
 
         if (result != 0) {
-            s = (RelModuleHeader *)handle->module;
+            s = handle->module;
             bss = (((0x1f) + ((uintptr_t)s)) + s->fix_size) & ~0x1f;
             sz = (u32)((bss + s->bss_size) - (uintptr_t)s);
 

@@ -178,8 +178,8 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
     u8 *output;
     card = &__CARDBlock[chan];
     task = &card->task;
-    param = (DecodeParameters *)card->workArea;
-    input = (u8 *)((u8 *)param + sizeof(DecodeParameters));
+    param = card->workArea;
+    input = ((u8 *)param + sizeof(DecodeParameters));
     input = (u8 *)OSRoundUp32B(input);
     output = input + 32;
     fsts = 0;
@@ -245,7 +245,7 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
     DCInvalidateRange(output, 4);
     DCFlushRange(param, sizeof(DecodeParameters));
     task->priority = 255;
-    task->iram_mmem_addr = (u16 *)OSPhysicalToCached(card_dsp_data);
+    task->iram_mmem_addr = OSPhysicalToCached(card_dsp_data);
     task->iram_length = 0x160;
     task->iram_addr = 0;
     task->dsp_init_vector = 0x10;
@@ -272,11 +272,11 @@ void InitCallback(void *_task) {
     task = _task;
     for (chan = 0; chan < 2; ++chan) {
         card = &__CARDBlock[chan];
-        if ((DSPTaskInfo *)&card->task == task) {
+        if (&card->task == task) {
             break;
         }
     }
-    param = (DecodeParameters *)card->workArea;
+    param = card->workArea;
     DSPSendMailToDSP(0xff000000);
     while (DSPCheckMailToDSP())
         ;
@@ -306,12 +306,12 @@ void DoneCallback(void *_task) {
     task = _task;
     for (chan = 0; chan < 2; ++chan) {
         card = &__CARDBlock[chan];
-        if ((DSPTaskInfo *)&card->task == task) {
+        if (&card->task == task) {
             break;
         }
     }
-    param = (DecodeParameters *)card->workArea;
-    input = (u8 *)((u8 *)param + sizeof(DecodeParameters));
+    param = card->workArea;
+    input = ((u8 *)param + sizeof(DecodeParameters));
     input = (u8 *)OSRoundUp32B(input);
     output = input + 32;
     Ans2 = *(u32 *)output;

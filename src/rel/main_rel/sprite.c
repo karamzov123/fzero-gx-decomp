@@ -632,7 +632,7 @@ void sprite_begin_draw(void) {
 void sprite_set_projection(s32 perspective) {
 
     if (perspective != 0) {
-        C_MTXPerspective( (void *)((f32 *)(av_system_mathutil_data->projection)),
+        C_MTXPerspective( (av_system_mathutil_data->projection),
                     55.0f, get_aspect_ratio(), 0.1f, 90000.0f);
         gx_cache_set_projection(av_system_mathutil_data->projection, 0);
     } else {
@@ -712,7 +712,7 @@ s32 sprite_draw_image(const FontDrawPacket *self) {
     info = &bitmap_records[index].images->info[self->image & 0xff];
     x = info->width;
     y = info->height;
-    gx_cache_load_tex_obj((void *)(bitmap_records[index].images->textures[self->image & 0xff]), 0);
+    gx_cache_load_tex_obj((bitmap_records[index].images->textures[self->image & 0xff]), 0);
     sprite_draw_quad((FontDrawPacket *)self, x, y);
     return 1;
 }
@@ -785,7 +785,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     if ((flags & 0x1000000) && packet->mask) {
         gx_cache_set_num_tex_gens(2);
         gx_cache_set_num_tev_stages(2);
-        sprite_load_mask_stage((void *)packet->mask, 1, 1, 1, 0x21);
+        sprite_load_mask_stage(packet->mask, 1, 1, 1, 0x21);
     } else {
         gx_cache_set_num_tev_stages(1);
     }
@@ -860,10 +860,10 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     if (packet->angle_y)
         mathutil_mtxA_rotate_y((s16)-packet->angle_y);
     mathutil_mtxA_scale_xyz(packet->scale_x, packet->scale_y, 1.0f);
-    mathutil_mtxA_tf_point((void *)&corners[0], (void *)&corners[0]);
-    mathutil_mtxA_tf_point((void *)&corners[1], (void *)&corners[1]);
-    mathutil_mtxA_tf_point((void *)&corners[2], (void *)&corners[2]);
-    mathutil_mtxA_tf_point((void *)&corners[3], (void *)&corners[3]);
+    mathutil_mtxA_tf_point(&corners[0], &corners[0]);
+    mathutil_mtxA_tf_point(&corners[1], &corners[1]);
+    mathutil_mtxA_tf_point(&corners[2], &corners[2]);
+    mathutil_mtxA_tf_point(&corners[3], &corners[3]);
     font_apply_style((void *)sprite_packet, (void *)corners);
     if (perspective) {
         f32 scratch;
@@ -1267,7 +1267,7 @@ typedef struct NineSlicePacket {
 } NineSlicePacket;
 
 void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height) {
-    NineSlicePacket *obj = (NineSlicePacket *)sprite_packet;
+    NineSlicePacket *obj = sprite_packet;
     f32 texBottom;
     u32 dst_height;
     f32 ratioX;
@@ -1505,7 +1505,7 @@ void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y)
         }
         y = coordinate;
     }
-    sprite_set_image_rect((void *)packet, image, sprite_cell_origin_x + x * sprite_cell_width,
+    sprite_set_image_rect(packet, image, sprite_cell_origin_x + x * sprite_cell_width,
         sprite_cell_origin_y + y * sprite_cell_height,
         sprite_cell_width, sprite_cell_height);
 }
@@ -1902,7 +1902,7 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
         mathutil_mtxA_scale_xyz(state->scale_x, state->scale_y, 1.0f);
         mathutil_mtxA_rotate_z(state->rotation_z);
         mathutil_mtxA_invert();
-        mathutil_mtxA_to_mtx((void *)&scratch[0]);
+        mathutil_mtxA_to_mtx(&scratch[0]);
         gx_cache_set_tex_coord_gen2(1, 1, 4, 0x21, 0, 0x7d);
         GXLoadTexMtxImm(&scratch[0], 0x21, 1);
         value = state->image;
@@ -1915,7 +1915,7 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
             obj == 0) {
             return;
         }
-        gx_cache_load_tex_obj((void *)(((u8 *)obj->textures + ((value & 0xff) << 5))), 1);
+        gx_cache_load_tex_obj((((u8 *)obj->textures + ((value & 0xff) << 5))), 1);
     }
     gx_cache_set_num_tex_gens(2);
     gx_cache_set_num_tev_stages(2);
@@ -2139,7 +2139,7 @@ void sprite_round_outline_bottom_callback(const FontDrawPacket *packet, FontVert
 
 /* font.h declares the packet colour as u8[4]; it holds a GXColor */
 
-#define SPRITE_PACKET_COLOR(packet) ((packet).color)
+#define SPRITE_PACKET_COLOR(packet) (packet.color)
 
 void sprite_draw_rect_outline(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness) {
     FontDrawPacket packet;
@@ -2372,7 +2372,7 @@ void sprite_draw_rank_icon(void *packet, u8 idx) {
     obj->v0 = y * ih;
     obj->u1 = iw * (x + 20);
     obj->v1 = ih * (y + 20);
-    SprToBuf((void *)((FontDrawPacket *)obj));
+    SprToBuf(((FontDrawPacket *)obj));
 }
 
 /* fzgx:end sprite_draw_rank_icon */

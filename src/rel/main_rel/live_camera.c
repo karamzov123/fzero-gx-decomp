@@ -1737,7 +1737,7 @@ void live_camera_init(struct LiveCamInitState *camera, s32 car_index, u32 use_ta
     s16 course_id;
     live_camera_cleared_s16 = 0;
     live_camera_table_duration = -1;
-    course_ids = (u8 *)live_camera_course_ids;
+    course_ids = live_camera_course_ids;
     live_camera_bgm_change_delay = 60;
     live_camera_bgm_scroll_x = 0.0f;
     live_camera_hud_active = 0;
@@ -2153,8 +2153,8 @@ void live_camera_load_data(void) {
 
     live_camera_table_num = load_get_size(&file) / 84;
     size = ALIGN32(load_get_size(&file));
-    live_camera_table = (LiveCamTableEntry *)alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x58D));
-    load_read(&file, (void *)live_camera_table, size, 0);
+    live_camera_table = alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x58D));
+    load_read(&file, live_camera_table, size, 0);
     load_close(&file);
 
     if (stage_get_course_id() == 50) {
@@ -2169,8 +2169,8 @@ void live_camera_load_data(void) {
     }
     live_camera_course_record_num = load_get_size(&file) / 40;
     size = ALIGN32(load_get_size(&file));
-    live_camera_course_records = (LiveCamRecord *)alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5A5));
-    load_read(&file, (void *)live_camera_course_records, size, 0);
+    live_camera_course_records = alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5A5));
+    load_read(&file, live_camera_course_records, size, 0);
     load_close(&file);
 
     sprintf(path, live_camera_str_ball_bin_format, game_get_course_id());
@@ -2180,8 +2180,8 @@ void live_camera_load_data(void) {
     }
     live_camera_ball_point_num = load_get_size(&file) / 12;
     size = ALIGN32(load_get_size(&file));
-    live_camera_ball_points = (Vec3 *)alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5B6));
-    load_read(&file, (void *)live_camera_ball_points, size, 0);
+    live_camera_ball_points = alloc_zeroed_from_heap(__OSCurrHeap, size, (const char *)live_camera_str_live_camera_c, LIVECAM_SRC_LINE(0x5B6));
+    load_read(&file, live_camera_ball_points, size, 0);
     load_close(&file);
 
     av_file_change_dir(live_camera_str_parent_dir);
@@ -2598,7 +2598,7 @@ void live_camera_init_course_shot(LiveCamCourseInit *cam) {
         cam->flags |= 0x200000;
     }
     car_get_pos(cam->car_index, &target);
-    car_get_ground_normal(cam->car_index, (V3 *)(Vec3 *)(&cam->up_vec));
+    car_get_ground_normal(cam->car_index, (Vec3 *)(&cam->up_vec));
     cam->pos = rec->pos;
     if (rec->kind == 3) {
         cam->intr = rec->target_pos;
@@ -3064,9 +3064,9 @@ void live_camera_update_sweep_shot(LiveCamSweepUpdate *cam) {
     car_get_ground_normal(cam->car_index, (V3 *)(void *)(&up));
     live_camera_ease_vec_by_rate(&cam->up_vec, &up.x, 0.05f, live_camera_time_step);
     mathutil_mtxA_push();
-    id = ((u32)coli_find_nearest_sect( (Vec3 *)(LiveCamSweepVec *)(&cam->pos), (f32 *)(u32 *)(&buf)));
+    id = ((u32)coli_find_nearest_sect( (LiveCamSweepVec *)(&cam->pos), (f32 *)(u32 *)(&buf)));
     target = cam->intr;
-    coli_sweep_course( (void *)(LiveCamSweepVec *)(&cam->pos), (LiveCamColiVec *)(LiveCamSweepVec *)(&target), (void *)(u32 *)(&buf), (void *)(LiveCamSweepVec *)(&hit), 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
+    coli_sweep_course( (LiveCamSweepVec *)(&cam->pos), (LiveCamSweepVec *)(&target), (void *)(u32 *)(&buf), (LiveCamSweepVec *)(&hit), 0x40005, (void *)(u32 *)(&id), 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 
@@ -3079,7 +3079,7 @@ void live_camera_update_sweep_shot(LiveCamSweepUpdate *cam) {
 
 // live_camera_rival_car: .bss size 0x8, 2 refs from live_camera.c
 
-// (((u8 *)&live_camera_shot_init_funcs)): .data size 0x44, 2 refs from live_camera.c (own data block)
+// ((&live_camera_shot_init_funcs)): .data size 0x44, 2 refs from live_camera.c (own data block)
 
 #endif  // REL_MAIN_REL_LIVE_CAMERA_H
 
@@ -3134,7 +3134,7 @@ void live_camera_init_rival_shot(LiveCamRivalInit *cam) {
     if (best > 5000.0f) {
         cam->next_shot = 0;
         cam->shot_changed = 1;
-        ((LiveCamRivalShotFunc *)(((u8 *)&live_camera_shot_init_funcs)))[cam->next_shot](cam, (((u8 *)&live_camera_shot_init_funcs)));
+        ((LiveCamRivalShotFunc *)((&live_camera_shot_init_funcs)))[cam->next_shot](cam, ((&live_camera_shot_init_funcs)));
         return;
     }
     car_get_body_mtx(live_camera_rival_car, mtx);
@@ -3145,7 +3145,7 @@ void live_camera_init_rival_shot(LiveCamRivalInit *cam) {
     {
         LiveCamRivalInitVec up = {0.0f, 1.5f, 0.0f};
 
-        mathutil_mtxA_tf_point( (void *)(LiveCamRivalInitVec *)(&up), (void *)(LiveCamRivalInitVec *)(&cam->pos));
+        mathutil_mtxA_tf_point( (LiveCamRivalInitVec *)(&up), (LiveCamRivalInitVec *)(&cam->pos));
     }
     cam->intr = target;
 }
@@ -3230,7 +3230,7 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
             LiveCamRivalVec v = {0.0f, 2.5f, 5.0f};
             offset = v;
         }
-        mathutil_mtxA_tf_point( (void *)(LiveCamRivalVec *)(&offset), (void *)(LiveCamRivalVec *)(&cam->pos));
+        mathutil_mtxA_tf_point( (LiveCamRivalVec *)(&offset), (LiveCamRivalVec *)(&cam->pos));
         cam->pers = 45.0f;
         break;
     case 1:
@@ -3260,7 +3260,7 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
             LiveCamRivalVec v = {0.0f, -0.3f, 1.0f};
             offset = v;
         }
-        mathutil_mtxA_tf_point( (void *)(LiveCamRivalVec *)(&offset), (void *)(LiveCamRivalVec *)(&cam->pos));
+        mathutil_mtxA_tf_point( (LiveCamRivalVec *)(&offset), (LiveCamRivalVec *)(&cam->pos));
         cam->pers = 55.0f;
         break;
     default:
@@ -3277,7 +3277,7 @@ void live_camera_update_rival_shot(LiveCamRivalUpdate *cam) {
     mathutil_mtxA_push();
     handle = ((u32)coli_find_nearest_sect( (Vec3 *)(void *)(&cam->pos), (f32 *)(void *)(&info)));
     pos = live_camera_get_point_or_interest(cam, &pt);
-    coli_sweep_course(&cam->pos, (LiveCamColiVec *)(LiveCamRivalVec *)(&pos), &info, &out, 0x40005, &handle, 1, 0, 0, 0);
+    coli_sweep_course(&cam->pos, (LiveCamRivalVec *)(&pos), &info, &out, 0x40005, &handle, 1, 0, 0, 0);
     mathutil_mtxA_pop();
 }
 

@@ -967,7 +967,7 @@ static inline u8 cft_clamp_u8(f32 v) {
 void CFT_Ycc420plnToArgb8888Tbl(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table) {
     s32 w = dst->plane.width;
     s32 h = dst->plane.height;
-    u8 *out_row = (u8 *)dst->plane.pixels;
+    u8 *out_row = dst->plane.pixels;
     const u8 *y_row = src->y;
     const u8 *cb_row = src->cb;
     const u8 *cr_row = src->cr;
@@ -1331,7 +1331,7 @@ extern f32 cft_ycc_cr_r[256];
 void CFT_Ycc420plnToArgb8888(const CFTYcc420Planar *src, CFTArgb8888Output *dst) {
     s32 w = dst->plane.width;
     s32 h = dst->plane.height;
-    u8 *out_row = (u8 *)dst->plane.pixels;
+    u8 *out_row = dst->plane.pixels;
     const u8 *y_row = src->y;
     const u8 *cb_row = src->cb;
     const u8 *cr_row = src->cr;

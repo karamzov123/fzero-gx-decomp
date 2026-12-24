@@ -227,7 +227,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
     u32 *out;
     uintptr_t address;
 
-    out = (u32 *)output;
+    out = output;
     address = (uintptr_t)data + 4;
     words = (const u32 *)(address & ~3);
     bits = (int)((address - (uintptr_t)words) * 8);
@@ -253,8 +253,8 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
         SKIP_BITS(24);
     }
     end = (const u8 *)(words - 2) + ((bits + 7) >> 3);
-    *count = end - (const u8 *)data;
-    if (MPS_ClassifyStartCode( (const u8 *)end) == 0 && MPS_ClassifyStartCode( (const u8 *)(const void *)(end + 1)) == 0x40000) {
+    *count = end - data;
+    if (MPS_ClassifyStartCode( end) == 0 && MPS_ClassifyStartCode( (const void *)(end + 1)) == 0x40000) {
         (*count)++;
     }
 }
@@ -293,7 +293,7 @@ void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *length)
 {
     const u8 *start = data + 4;
     const u32 *p = (const u32 *)((uintptr_t)start & ~3);
-    int bits = ((u8 *)start - (u8 *)p) * 8;
+    int bits = (start - (u8 *)p) * 8;
     u32 word = BE32(*p++);
     u32 next = BE32(*p++);
     u32 a, c, e, g, j;
@@ -346,7 +346,7 @@ int MPS_DecHd(MpsHandle *handle, const u8 *data, int size, int *offset, int *fla
 
     while (size >= 4) {
         count = processed = 0;
-        kind = MPS_ClassifyStartCode( (const u8 *)data);
+        kind = MPS_ClassifyStartCode( data);
         switch (kind) {
         case 0x10000:
             mps_parse_pack_header(&handle->pack_header, data, (u32 *)&count);

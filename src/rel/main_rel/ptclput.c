@@ -131,7 +131,7 @@ void ptclput_draw(void) {
     gxutil_set_fog_enable(0);
     gx_cache_set_blend_mode(1, 4, 1, 0);
     if (ptclput_entry_count != 0) {
-        model = (AvModel *)effect_models->entries[EFFECT_MODEL_20].model;
+        model = effect_models->entries[EFFECT_MODEL_20].model;
         gx_cache_load_tex_obj(model->textureObjects, 0);
     }
     for (i = 0; i < ptclput_entry_count; i++) {

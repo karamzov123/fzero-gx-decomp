@@ -1239,7 +1239,7 @@ asm void mathutil_mtxA_push() {
 /* Push A on the matrix stack; pop, peek and drop follow. */
 void mathutil_mtxA_push(void) {
     mathutilData->mtx_stack_ptr -= sizeof(HostMtx);
-    host_copy(MTXA, (void *)mathutilData->mtx_stack_ptr);
+    host_copy(MTXA, mathutilData->mtx_stack_ptr);
 }
 #endif
 
@@ -1266,7 +1266,7 @@ asm void mathutil_mtxA_pop(void) {
 }
 #else
 void mathutil_mtxA_pop(void) {
-    host_copy((void *)mathutilData->mtx_stack_ptr, MTXA);
+    host_copy(mathutilData->mtx_stack_ptr, MTXA);
     mathutilData->mtx_stack_ptr += sizeof(HostMtx);
 }
 #endif
@@ -1335,7 +1335,7 @@ asm void mathutil_mtxA_peek(void) {
     blr
 }
 #else
-void mathutil_mtxA_peek(void) { host_copy((void *)mathutilData->mtx_stack_ptr, MTXA); }
+void mathutil_mtxA_peek(void) { host_copy(mathutilData->mtx_stack_ptr, MTXA); }
 #endif
 
 #ifdef __MWERKS__

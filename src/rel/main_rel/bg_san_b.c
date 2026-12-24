@@ -70,7 +70,7 @@ void bg_big_init(void) {
         bg_big_activate_water(2);
         bg_big_activate_water(4);
     }
-    current_background.material_callbacks[0] = (void *)bg_big_setup_water_tev;
+    current_background.material_callbacks[0] = bg_big_setup_water_tev;
     sun_flare_init(&obj->flare, 0.6f, 10);
 }
 

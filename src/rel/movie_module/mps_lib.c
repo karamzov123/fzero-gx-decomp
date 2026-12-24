@@ -216,7 +216,7 @@ static inline s32 initialize_entries(s32 count, void *memory) {
     mps_version_pointer = mps_version_string;
     mps_library_work[0] = memory;
     word_count = (u32)((count - 1) * sizeof(MpsHandle) + sizeof(MpsLibWork)) >> 2;
-    UTY_MemsetDword((u32 *)memory, 0, word_count);
+    UTY_MemsetDword(memory, 0, word_count);
     work = mps_library_work[0];
     work->error_callback = 0;
     work->error_object = 0;

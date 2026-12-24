@@ -1686,7 +1686,7 @@ void hud_draw_rank_split(s32 car_index, s32 x, s32 y) {
 
     if (((hud_flags[camera_get_current_view()] >> 29) & 1) != 0) {
         t = car_get_rank(car_index) + 1;
-        tbl = *(const struct HudRankSuffixImages *)&hud_rank_suffix_images;
+        tbl = *&hud_rank_suffix_images;
         font_reset();
         font_set_type(12);
         font_set_scale(0.72727275f, 0.73214287f);
@@ -1892,7 +1892,7 @@ void hud_draw_speed_split(s32 car_index, s32 x, s32 y) {
         packet.image = 0x9401;
         packet.x = (x + 0x45);
         packet.y = (y + 0xA);
-        SprToBuf((FontDrawPacket *)(&packet));
+        SprToBuf(&packet);
     }
 }
 /* fzgx:end hud_draw_speed_split */
@@ -2321,9 +2321,9 @@ void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
     s32 lap_number;
     s32 lap_total;
 
-    lap_number = ((HudLapCountProgress *)car_get_progress(car_index))->lap + 1;
+    lap_number = (car_get_progress(car_index))->lap + 1;
     lap_total = game_get_lap_count();
-    if (((hud_flags)[camera_get_current_view()] >> 26) & 1) {
+    if ((hud_flags[camera_get_current_view()] >> 26) & 1) {
         if (lap_total < 10) {
             packet = sprite_default_packet;
             packet.image = digit_images[lap_number % 10];
@@ -2676,7 +2676,7 @@ void hud_draw_story_gauges(void) {
     }
     hud_draw_time_left(n);
 
-    if (((hud_flags)[camera_get_current_view()] >> 14) & 1) {
+    if ((hud_flags[camera_get_current_view()] >> 14) & 1) {
         if (camera_get_view_count() == 1) {
             sprite_set_wide_anchor(0xA0);
         }
@@ -2750,7 +2750,7 @@ void hud_draw_story_gauges(void) {
         sprite_clear_wide_anchor();
     }
 
-    if (((hud_flags)[camera_get_current_view()] >> 13) & 1) {
+    if ((hud_flags[camera_get_current_view()] >> 13) & 1) {
         n = 0;
         m = 800;
         if (camera_get_view_count() == 1) {
@@ -2856,7 +2856,7 @@ void hud_draw_story_gauges(void) {
         sprite_clear_wide_anchor();
     }
 
-    if (((hud_flags)[camera_get_current_view()] >> 12) & 1) {
+    if ((hud_flags[camera_get_current_view()] >> 12) & 1) {
         v = 0.0f;
         if (camera_get_view_count() == 1) {
             sprite_set_wide_anchor(0xA0);
@@ -3197,7 +3197,7 @@ void hud_draw_live_icon(u32 x, u32 y) {
     packet.y = icon_y;
     packet.z = 7.0f;
     packet.flags = 7;
-    SprToBuf((FontDrawPacket *)&packet);
+    SprToBuf(&packet);
     sprite_restore_wide_anchor();
 }
 /* fzgx:end hud_draw_live_icon */
@@ -3404,7 +3404,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
     packet.x = (529 - (s16)image_offset_x);
     packet.y = (((360) + offset_y));
     packet.z = 3.0f;
-    SprToBuf((FontDrawPacket *)&packet);
+    SprToBuf(&packet);
 #if VERSION == VERSION_JPN
     text_offset_x = lap_count >= 10 ? 27 : 0;
 #else
@@ -3647,16 +3647,16 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             packet.x = marker_x;
             packet.y = (y + mark_screen_pos.y);
             if (i == 4) {
-                sprite_set_cell( (FontDrawPacket *)(FontDrawPacket *)(&packet), packet.image, 1, 4);
+                sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, 1, 4);
             } else {
-                sprite_set_cell( (FontDrawPacket *)(FontDrawPacket *)(&packet), packet.image, (i % 2), (i / 2));
+                sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, (i % 2), (i / 2));
             }
             SprToBuf( &packet);
         }
         i++;
     } while (i < 5);
     for (ghost_index = 0; ghost_index < ghost_get_count(); ghost_index++) {
-        point = ((HudWorldPos *)ghost_get_pos(ghost_index));
+        point = (ghost_get_pos(ghost_index));
         if (point) {
             phase = ((game_frame_count - ((ghost_index * 60U) >> 1)) % ((((u32)ghost_get_count()) * 60U) >> 1));
             phase /= ((((u32)ghost_get_count()) * 60U) >> 1);
@@ -3664,7 +3664,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             sprite_set_cell_grid(0, 0, 8, 14, 4, 5);
             packet = sprite_default_packet;
             packet.image = HUD_IMAGE(0x9425);
-            sprite_set_cell( (FontDrawPacket *)(FontDrawPacket *)(&packet), packet.image, 2, 2);
+            sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, 2, 2);
             packet.z = sprite_default_packet.z - phase;
             mathutil_mtxA_project_to_screen(point, &ghost_screen_pos, tan_half_fov);
             packet.x = (x + ghost_screen_pos.x) - 4.0f;
@@ -3676,7 +3676,7 @@ void hud_draw_course_map_marks(f32 fov, f32 x, f32 y) {
             packet.image = HUD_IMAGE(0x9425);
             cell_x = cell_index & 3;
             cell_y = (cell_index >> 2) + 2;
-            sprite_set_cell( (FontDrawPacket *)(FontDrawPacket *)(&packet), packet.image, cell_x, cell_y);
+            sprite_set_cell( (FontDrawPacket *)(&packet), packet.image, cell_x, cell_y);
             packet.z = sprite_default_packet.z - phase;
             mathutil_mtxA_project_to_screen(point, &ghost_screen_pos, tan_half_fov);
             packet.x = 4.0f + (x + ghost_screen_pos.x);

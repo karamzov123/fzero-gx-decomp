@@ -496,7 +496,7 @@ void accessory_create_for_rob(Rob *rob) {
     e = list->entries;
     for (i = 0; i < list->count; i++, e++) {
         if (!e) continue;
-        if (!strstr((char *)e->name, "_vtx")) continue;
+        if (!strstr(e->name, "_vtx")) continue;
         if (strcmp(e->name, "DAI_SCARF_vtx") == 0 && mode_current == 1 && state->player_num == 4) continue;
         if (strcmp(e->name, "SAN_SCARF_vtx") == 0 && mode_current == 1 && state->player_num == 4) continue;
         if (strcmp(e->name, "GEN_SCARF_vtx") == 0 && mode_current == 1 && state->player_num == 4) continue;
@@ -1113,7 +1113,7 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
 }
 
 /* the bone that accessory `w` hangs on */
-#define ROPE_BASE(w) (&(w)->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[(w)->part]])
+#define ROPE_BASE(w) (&w->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[w->part]])
 
 void accessory_write_vertices(Accessory *self) {
     u8 *base;
@@ -2610,9 +2610,9 @@ void accessory_init_james_hair(Accessory *list) {
     list->nodes[groups * 3].weight = -1.0f;
 }
 
-#define BASE(r) (&(r)->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[(r)->part]])
+#define BASE(r) (&r->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[r->part]])
 
-#define SETMAT(b) mathutil_mtxA_from_mtx((b)->mtx)
+#define SETMAT(b) mathutil_mtxA_from_mtx(b->mtx)
 
 #define TRANS(a,b) mathutil_mtxA_tf_point((a),(b))
 
@@ -2731,7 +2731,7 @@ void accessory_update_james_hair(Accessory *acc) {
  for(k=0;k<acc->node_count;k++,q++) {
  link=(u16 *)q;
  for(l=0;l<q->vertex_count;link++,l++) {
- mathutil_mtxA_rigid_inv_tf_point(&q->pos,((Vec3 *)(vertices+(link[2]<<6))));
+ mathutil_mtxA_rigid_inv_tf_point(&q->pos,((vertices+(link[2]<<6))));
  }
  }
  }
@@ -4423,7 +4423,7 @@ void accessory_update_earring(Accessory *acc) {
             Vec3 world_point;
             current=original;
             n=0;
-            mathutil_mtxA_from_mtx(((acc)->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[(acc)->part]].mtx) );
+            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
             for(i=0,p=acc->nodes;i<acc->node_count;i++,p++) {
                 if(!(p->flags&1)) {
                     current.x+=p->pos.x; current.y+=p->pos.y; current.z+=p->pos.z;
@@ -4440,7 +4440,7 @@ void accessory_update_earring(Accessory *acc) {
             mathutil_quat_from_two_vecs(quat,&original,&current);
             mathutil_mtxA_from_quat(quat);
             mathutil_mtxA_to_mtx(matrix);
-            mathutil_mtxA_from_mtx(((acc)->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[(acc)->part]].mtx) );
+            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
             for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)
                 if(!(p->flags&1)) mathutil_mtxA_tf_point(&p->rest,&p->pos);
             mathutil_mtxA_from_identity();
@@ -4460,7 +4460,7 @@ void accessory_update_earring(Accessory *acc) {
                 p->vel.y+=noise*random.y;
                 p->vel.z+=noise*random.z;
             }
-            mathutil_mtxA_from_mtx(((acc)->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[(acc)->part]].mtx) );
+            mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
             for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)
                 for(j=0;j<p->vertex_count;j++) mathutil_mtxA_rigid_inv_tf_point(&p->pos,vertices+(p->vertices[j]<<6));
         }
@@ -6705,7 +6705,7 @@ void accessory_update_neelsen_camera(Accessory *acc) {
         mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
         for (fi = 0, fn = acc->nodes; fi < acc->node_count; fi++, fn++) {
             for (fj = 0, lp = (u16 *)fn; fj < fn->vertex_count; lp++, fj++) {
-                mathutil_mtxA_rigid_inv_tf_point(&fn->pos, ((Vec3 *)(vertices + (lp[2] << 6))));
+                mathutil_mtxA_rigid_inv_tf_point(&fn->pos, ((vertices + (lp[2] << 6))));
             }
         }
     }
@@ -7523,11 +7523,11 @@ void accessory_init_spade_mant(Accessory *rope) {
 
 #define mathutil_rsqrt_and_sqrt(p) (mathutil_rsqrt_and_sqrt)(*(p), (p))
 
-#define BONE(r, n) ((r)->owner->slots[ROB_BODY].skeleton->joints[(n)].mtx)
+#define BONE(r, n) (r->owner->slots[ROB_BODY].skeleton->joints[(n)].mtx)
 
-#define MODELROOT(r) ((r)->owner->slots[ROB_BODY].skeleton->joints)
+#define MODELROOT(r) (r->owner->slots[ROB_BODY].skeleton->joints)
 
-#define BONEID(r) (accessory_joint_ids[(r)->part])
+#define BONEID(r) (accessory_joint_ids[r->part])
 
 static inline f32 accessory_vec_len_sq(const Vec3 *v) {
     f32 x = v->x;

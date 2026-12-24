@@ -193,10 +193,10 @@ void rep_memcard_state_action(void) {
         }
         if ((s32)rep_memcard_menu.size != 0) {
             buf = alloc_zeroed_from_heap(__OSCurrHeap, rep_memcard_menu.size, "rep_memcard.c", 0xdf);
-            mem_util_copy(buf, (void *)rep_memcard_menu.buffer, rep_memcard_menu.size);
+            mem_util_copy(buf, rep_memcard_menu.buffer, rep_memcard_menu.size);
             memcard_free_file_lists();
             if (rep_memcard_menu.buffer != 0) {
-                alloc_free_to_heap(__OSCurrHeap, (void *)rep_memcard_menu.buffer, "rep_memcard.c", 0xe9);
+                alloc_free_to_heap(__OSCurrHeap, rep_memcard_menu.buffer, "rep_memcard.c", 0xe9);
                 rep_memcard_menu.buffer = 0;
             }
             rep_memcard_data = alloc_zeroed_from_heap(__OSCurrHeap, rep_memcard_menu.size, "rep_memcard.c", 0xee);

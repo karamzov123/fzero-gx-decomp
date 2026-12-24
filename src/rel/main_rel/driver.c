@@ -533,7 +533,7 @@ void driver_draw(Driver *self, s32 enlarged) {
 	s32 ok;
 
 	model = self->model;
-	out = (void **)av_disp_get_mtx_table();
+	out = av_disp_get_mtx_table();
 	mathutil_mtxA_push();
 	for (i = 0; i < self->part_count; i++) {
 		part = &self->parts[i];

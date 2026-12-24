@@ -119,33 +119,33 @@ void bg_san_init(void) {
     alloc_switch_to_main_heap();
 
     if (bg_san_flags[0].nodes != NULL) {
-        bg_san_free_flag(&bg_san_flags[0], ((BgSanWork *)obj)->flag_model_a);
+        bg_san_free_flag(&bg_san_flags[0], obj->flag_model_a);
         mem_util_set(&bg_san_flags[0], 0, sizeof(CourseFlag));
     }
 
     if (bg_san_flags[1].nodes != NULL) {
-        bg_san_free_flag(&bg_san_flags[1], ((BgSanWork *)obj)->flag_model_b);
+        bg_san_free_flag(&bg_san_flags[1], obj->flag_model_b);
         mem_util_set(&bg_san_flags[1], 0, sizeof(CourseFlag));
     }
 
-    if (((BgSanWork *)obj)->flag_model_a != 0) {
+    if (obj->flag_model_a != 0) {
         mem_util_set(&bg_san_flags[0], 0, sizeof(CourseFlag));
-        bg_san_init_flag(&bg_san_flags[0], ((BgSanWork *)obj)->flag_model_a);
+        bg_san_init_flag(&bg_san_flags[0], obj->flag_model_a);
     }
 
-    if (((BgSanWork *)obj)->flag_model_b) {
+    if (obj->flag_model_b) {
         mem_util_set(&bg_san_flags[1], 0, sizeof(CourseFlag));
-        bg_san_init_flag(&bg_san_flags[1], ((BgSanWork *)obj)->flag_model_b);
+        bg_san_init_flag(&bg_san_flags[1], obj->flag_model_b);
     }
 
     alloc_restore_heap();
     for (i = 0; i < 0x78; i++) {
-        if (((BgSanWork *)obj)->flag_model_a != 0) {
-            bg_san_update_flag(&bg_san_flags[0], ((BgSanWork *)obj)->flag_model_a, 0);
+        if (obj->flag_model_a != 0) {
+            bg_san_update_flag(&bg_san_flags[0], obj->flag_model_a, 0);
             bg_san_calc_flag_normals(&bg_san_flags[0]);
         }
-        if (((BgSanWork *)obj)->flag_model_b != 0) {
-            bg_san_update_flag(&bg_san_flags[1], ((BgSanWork *)obj)->flag_model_b, 1);
+        if (obj->flag_model_b != 0) {
+            bg_san_update_flag(&bg_san_flags[1], obj->flag_model_b, 1);
             bg_san_calc_flag_normals(&bg_san_flags[1]);
         }
     }
@@ -202,16 +202,16 @@ void bg_san_update(void) {
 
     bg_san_update_dust((BgSanDustWork *)obj);
     bg_san_update_spot_lights((BgSanWork *)obj, view_count_mask);
-    if (((BgSanWork *)obj)->flag_model_a != 0) {
-        bg_san_update_flag(&bg_san_flags[0], ((BgSanWork *)obj)->flag_model_a, 0);
+    if (obj->flag_model_a != 0) {
+        bg_san_update_flag(&bg_san_flags[0], obj->flag_model_a, 0);
         bg_san_calc_flag_normals(&bg_san_flags[0]);
     }
-    if (((BgSanWork *)obj)->flag_model_b != 0) {
+    if (obj->flag_model_b != 0) {
         second_flag = &bg_san_flags[1];
-        bg_san_update_flag(second_flag, ((BgSanWork *)obj)->flag_model_b, 1);
+        bg_san_update_flag(second_flag, obj->flag_model_b, 1);
         bg_san_calc_flag_normals(second_flag);
     }
-    current_background.material_callbacks[0] = (void *)phys_append_shadow_tev_stage;
+    current_background.material_callbacks[0] = phys_append_shadow_tev_stage;
 }
 
 
@@ -239,7 +239,7 @@ void bg_san_exit(void) {
     alloc_restore_heap();
     screen_effect_free_all();
     screen_effect_free_heap();
-    bg_san_exit_spot_lights((BgSanWork *)work);
+    bg_san_exit_spot_lights(work);
 }
 
 void bg_san_draw(void) {
@@ -735,7 +735,7 @@ void bg_san_draw_sand_clouds(BgSanCloudWork *obj) {
         if (test_sphere_in_frustum(callback_data, factor * entry->size) != 0) {
             owner = ord_tbl_get_entry(0);
             {
-                BgSanSandCloudDrawNode *callback = (BgSanSandCloudDrawNode *)ord_tbl_alloc_node(0xc);
+                BgSanSandCloudDrawNode *callback = ord_tbl_alloc_node(0xc);
                 if (callback != 0) {
                     callback->callback = bg_san_draw_sand_cloud;
                     callback->data = callback_data;
@@ -948,13 +948,13 @@ u32 bg_san_register_model(s32 index, FnInput *input) {
         state->unread_model_1_textures = value;
         break;
     case 2:
-        if (((BgSanWork *)state)->flag_model_a == 0) {
-            ((BgSanWork *)state)->flag_model_a = data;
+        if (state->flag_model_a == 0) {
+            state->flag_model_a = data;
         }
         break;
     case 3:
-        if (((BgSanWork *)state)->flag_model_b == 0) {
-            ((BgSanWork *)state)->flag_model_b = data;
+        if (state->flag_model_b == 0) {
+            state->flag_model_b = data;
         }
         break;
     }
@@ -1085,7 +1085,7 @@ void bg_san_init_flag(CourseFlag *flag, void *model) {
             CourseFlagNode *g = nodes;
 
             for (j = 0; j < m; j++, g++) {
-                if (mathutil_vec_distance_sq((Vec3 *)&g->pos, (Vec3 *)&verts->position) < 1e-05) {
+                if (mathutil_vec_distance_sq(&g->pos, (Vec3 *)&verts->position) < 1e-05) {
                     found = j;
                     break;
                 }
@@ -1299,7 +1299,7 @@ void bg_san_update_flag(CourseFlag *flag, void *model, s32 index) {
     f32 fb;
 
     if (flag != NULL && model != NULL) {
-        verts = (FlagUpdateVertex *)av_disp_get_effective_vertices(model);
+        verts = av_disp_get_effective_vertices(model);
 
         for (i = 0, node = flag->nodes; i < flag->node_count; i++, node++) {
             if (!(node->fixed & 1)) {
@@ -1386,7 +1386,7 @@ void bg_san_calc_flag_normals(CourseFlag *flag) {
     if (flag != NULL) {
         model = flag->model;
         if (model != NULL) {
-            vertices = (struct VertexLocal *)av_disp_get_effective_vertices(model);
+            vertices = av_disp_get_effective_vertices(model);
             node = &flag->nodes[31];
             for (i = 0; i < flag->node_count - 31; i++, node++) {
                 if (i > flag->node_count - 12) {

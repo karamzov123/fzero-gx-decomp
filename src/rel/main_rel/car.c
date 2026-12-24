@@ -1291,7 +1291,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
             if ((s16)part == 1) {
                 model = parts_get_cockpit_point(car->parts);
             } else if ((s16)part == 2) {
-                model = (void *)parts_get_booster_point(car->parts);
+                model = parts_get_booster_point(car->parts);
             }
             mathutil_mtxA_translate(model);
         }
@@ -1319,7 +1319,7 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
         car_scale_mtxA(car_calc_emblem_part_depth_scale(mathutilData->mtxA[2][3], 0.15000000074505807, 0.05000000074505806f));
         gxutil_load_pos_nrm_mtxA();
         gxutil_load_pos_nrm_mtxA();
-        objput_draw_model_immediate((void *)models[0][car->lod].set->entries[0].model);
+        objput_draw_model_immediate(models[0][car->lod].set->entries[0].model);
     } else if (car->kind == 40) {
         if (flags & 0xC0000000) {  /* fzgx-allow: A1 flag bits, not an address */
             Vec3 pos;
@@ -1360,19 +1360,19 @@ void car_draw_emblem_part_common(Car *car, u32 part, u32 flags, f32 alpha) {
 
 /* fzgx:begin car_draw_emblem_part_animated */
 void car_draw_emblem_part_animated(void *car, u32 part, f32 alpha) {
-    car_draw_emblem_part_common((void *)car, part, 0x80000000, alpha); // retail sentinel
+    car_draw_emblem_part_common(car, part, 0x80000000, alpha); // retail sentinel
 }
 /* fzgx:end car_draw_emblem_part_animated */
 
 /* fzgx:begin car_draw_emblem_part_placed */
 void car_draw_emblem_part_placed(void *car, u32 part, f32 alpha) {
-    car_draw_emblem_part_common((void *)car, part, 0x40000000, alpha); // retail sentinel
+    car_draw_emblem_part_common(car, part, 0x40000000, alpha); // retail sentinel
 }
 /* fzgx:end car_draw_emblem_part_placed */
 
 /* fzgx:begin car_draw_emblem_part */
 void car_draw_emblem_part(void *car, u32 part, f32 alpha) {
-    car_draw_emblem_part_common((void *)car, part, 0, alpha);
+    car_draw_emblem_part_common(car, part, 0, alpha);
 }
 /* fzgx:end car_draw_emblem_part */
 
@@ -1595,7 +1595,7 @@ static inline void car_free_lod_models(Car *car) {
         }
         ptr = car->lods[i].models;
         if (ptr != 0) {
-            alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x290);
+            alloc_free_to_heap(__OSCurrHeap, ptr, car_str_file, 0x290);
             car->lods[i].models = 0;
         }
     }
@@ -1612,7 +1612,7 @@ void car_free_data(Car *car) {
             for (i = 0; i < 8; i++) {
                 ptr = car->tex_copies[i];
                 if (ptr != 0) {
-                    alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x27D);
+                    alloc_free_to_heap(__OSCurrHeap, ptr, car_str_file, 0x27D);
                     car->tex_copies[i] = 0;
                     car->tex_copy_sizes[i] = 0;
                 }
@@ -1620,7 +1620,7 @@ void car_free_data(Car *car) {
             for (i = 0; i < 5; i++) {
                 ptr = car->gma_copies[i];
                 if (ptr != 0) {
-                    alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x284);
+                    alloc_free_to_heap(__OSCurrHeap, ptr, car_str_file, 0x284);
                     car->gma_copies[i] = 0;
                     car->gma_copy_sizes[i] = 0;
                 }
@@ -1629,7 +1629,7 @@ void car_free_data(Car *car) {
             car_free_lod_models(car);
             ptr = car->part_mtxs;
             if (ptr != 0) {
-                alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x292);
+                alloc_free_to_heap(__OSCurrHeap, ptr, car_str_file, 0x292);
                 car->part_mtxs = 0;
             }
             /* always true: drivers is an array, so this tests its address (retail addic.), not drivers[0] */
@@ -1654,7 +1654,7 @@ void car_free_data(Car *car) {
 // Frees one car.
 
 void car_free(void *car) {
-    car_free_data((void *)car);
+    car_free_data(car);
 }
 /* fzgx:end car_free */
 
@@ -1725,7 +1725,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
         }
         strcpy(buf, names[id]);
         if (flag == 1) {
-            car_get_common_file_name(id, (void *)buf);
+            car_get_common_file_name(id, buf);
         }
         av_file_change_dir(buf);
         for (j = 0; j < 8; j++) {
@@ -1733,7 +1733,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
             if (entry->color_mask & (1 << bit)) {
                 strcpy(buf, names[id]);
                 if (flag == 1) {
-                    car_get_common_file_name(id, (void *)buf);
+                    car_get_common_file_name(id, buf);
                 }
                 if (j != 0) {
                     if (j >= 4) {
@@ -1755,7 +1755,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
             if (entry->lod_mask & (1 << slot)) {
                 strcpy(buf, names[id]);
                 if (flag == 1) {
-                    car_get_common_file_name(id, (void *)buf);
+                    car_get_common_file_name(id, buf);
                 }
                 if (k == 0) {
                     sprintf(buf, car_str_fmt_gma, buf);
@@ -1772,7 +1772,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
         }
         strcpy(buf, names[id]);
         if (flag == 1) {
-            car_get_common_file_name(id, (void *)buf);
+            car_get_common_file_name(id, buf);
         }
         sprintf(buf, car_str_fmt_fmi, buf);
         if (load_open(buf, &res)) {
@@ -1948,13 +1948,13 @@ extern void *OSGetArenaHi(void);
 extern void *OSGetArenaLo(void);
 
 static f32 car_calc_arena_percent(u32 *size) {
-    return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - (u8 *)OSGetArenaLo());
+    return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - OSGetArenaLo());
 }
 
 static inline void car_init_model_common_textures(CarModelInfo *model) {
     CarTexRemapTable table = car_tex_remap;
 
-    av_load_init_external_textures((void *)model, car_common_textures, table.entries);
+    av_load_init_external_textures(model, car_common_textures, table.entries);
 }
 
 static inline void car_load_custom_parts(CarLoadEntry *entry, Car *car) {
@@ -1962,27 +1962,27 @@ static inline void car_load_custom_parts(CarLoadEntry *entry, Car *car) {
     s16 k;
     u8 n;
 
-    archive_change_dir((void *)car_str_parent_dir);
-    archive_change_dir((void *)car_str_vehicle_parts_dir);
+    archive_change_dir(car_str_parent_dir);
+    archive_change_dir(car_str_vehicle_parts_dir);
     car->lod_mask = entry->parts.lod_mask = entry->lod_mask;
     parts_load_car(&entry->parts, car->parts);
     car->tex_size = 0;
     car->vtx_num = 0;
     for (j = 0; j < 3U; j++) {
         if (car->parts[j].textures != NULL) {
-            car->tex_size += av_disp_calc_tex_size((void *)car->parts[j].textures);
+            car->tex_size += av_disp_calc_tex_size(car->parts[j].textures);
         }
         for (k = 0; k < 6; k++) {
             if ((1 << k) & entry->parts.lod_mask) {
-                car_total_vtx_num += av_disp_calc_vtx_num((void *)car->parts[j].lods[k]);
+                car_total_vtx_num += av_disp_calc_vtx_num(car->parts[j].lods[k]);
             }
         }
     }
     car_total_tex_size += car->tex_size;
     car->tex_percent = car_calc_arena_percent(&car->tex_size);
     car->vtx_percent = car_calc_arena_percent(&car->vtx_num);
-    archive_change_dir((void *)car_str_parent_dir);
-    archive_change_dir((void *)car_str_vehicle_dir);
+    archive_change_dir(car_str_parent_dir);
+    archive_change_dir(car_str_vehicle_dir);
     for (n = 0; n < 8; n++) {
         if ((entry->color_mask & (1 << n)) && !(car->flags & 0x400000)) {
             car->cv = n;
@@ -2033,14 +2033,14 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         return;
     }
     if (car_common_textures == 0) {
-        car_common_textures = archive_load_tpl((void *)car_str_common_tex_file);
+        car_common_textures = archive_load_tpl(car_str_common_tex_file);
     }
     if (entry->flags & 0x100000) {
         car->flags |= 0x100000;
         common = 1;
     }
     car_get_file_name(id, name, common);
-    archive_change_dir((void *)name);
+    archive_change_dir(name);
     for (n = 0; n < 8; n++) {
         slot = n % 4;
         if (entry->color_mask & (1 << n)) {
@@ -2054,20 +2054,20 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
             car_get_file_name(id, buf, common);
             if (n != 0) {
                 if (n >= 4) {
-                    sprintf((void *)buf, (void *)car_str_fmt_sv_tpl, buf, n - 4);
+                    sprintf(buf, car_str_fmt_sv_tpl, buf, n - 4);
                 } else {
-                    sprintf((void *)buf, (void *)car_str_fmt_cv_tpl, buf, n);
+                    sprintf(buf, car_str_fmt_cv_tpl, buf, n);
                 }
             } else {
-                sprintf((void *)buf, (void *)car_str_fmt_tpl, buf);
+                sprintf(buf, car_str_fmt_tpl, buf);
             }
             if (keep_copies != 0) {
                 texture = archive_load_tpl_copy(buf, &car->tex_copies[n], &car->tex_copy_sizes[n]);
             } else {
                 car->tex_copies[n] = 0;
-                texture = ((void *)archive_load_tpl((void *)buf));
+                texture = (archive_load_tpl(buf));
             }
-            car_total_tex_size += car->tex_size = av_disp_calc_tex_size((void *)texture);
+            car_total_tex_size += car->tex_size = av_disp_calc_tex_size(texture);
             car->tex_percent = car_calc_arena_percent(&car->tex_size);
             car->tex[slot] = texture;
         }
@@ -2082,11 +2082,11 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         }
         car_get_file_name(id, buf, common);
         if (i == 0) {
-            sprintf((void *)buf, (void *)car_str_fmt_gma, buf);
+            sprintf(buf, car_str_fmt_gma, buf);
         } else if (i == 4) {
-            sprintf((void *)buf, (void *)car_str_fmt_crash_gma, buf);
+            sprintf(buf, car_str_fmt_crash_gma, buf);
         } else {
-            sprintf((void *)buf, (void *)car_str_fmt_lod_gma, buf, i + 1);
+            sprintf(buf, car_str_fmt_lod_gma, buf, i + 1);
         }
         if (keep_copies != 0) {
             model = archive_load_gma_copy(buf, texture, &car->gma_copies[i], &car->gma_copy_sizes[i]);
@@ -2094,11 +2094,11 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
             car->gma_copies[i] = 0;
             model = archive_load_gma(buf, texture);
         }
-        car_total_vtx_num += av_disp_calc_vtx_num((void *)model);
-        car->vtx_num = av_disp_calc_vtx_num((void *)model);
+        car_total_vtx_num += av_disp_calc_vtx_num(model);
+        car->vtx_num = av_disp_calc_vtx_num(model);
         car->vtx_percent = car_calc_arena_percent(&car->vtx_num);
         count = model->count;
-        list = alloc_from_heap(__OSCurrHeap, count * sizeof(*list), (const char *)car_str_file, 0x49B);
+        list = alloc_from_heap(__OSCurrHeap, count * sizeof(*list), car_str_file, 0x49B);
         for (m = 0; m < count; m++) {
             list[m] = model->entries[m].model;
         }
@@ -2109,13 +2109,13 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
     }
     if (!(car->flags & 0x400000)) {
         car_get_file_name(id, fmi, common);
-        sprintf((void *)fmi, (void *)car_str_fmt_fmi, fmi);
+        sprintf(fmi, car_str_fmt_fmi, fmi);
         archive_copy_file(fmi, car, 0x320);
     }
     if (car->part_count != 0 && car->part_mtxs == NULL) {
-        car->part_mtxs = alloc_from_heap(__OSCurrHeap, car->part_count * 0x30, (const char *)car_str_file, 0x4C0);
+        car->part_mtxs = alloc_from_heap(__OSCurrHeap, car->part_count * 0x30, car_str_file, 0x4C0);
     }
-    archive_change_dir((void *)car_str_parent_dir);
+    archive_change_dir(car_str_parent_dir);
     car->flags |= 0x400000;
 }
 /* fzgx:end car_load_data */
@@ -2130,7 +2130,7 @@ void car_load_array(Car *cars, CarLoadEntry *entries, s8 count) {
     car_ptr = cars;
     entry_ptr = entries;
     if (car_common_textures == 0) {
-        car_common_textures = archive_load_tpl((u8 *)car_str_common_tex_file);
+        car_common_textures = archive_load_tpl(car_str_common_tex_file);
     }
 
     for (i = 0; i < count; i++) {
@@ -2165,7 +2165,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
         mem_util_copy(&info, &info_init, sizeof(info_init));
         info.car = id;
         car_get_file_name(id, name, use_common_name);
-        sprintf((void *)path, car_str_fmt_e_arc, name);
+        sprintf(path, car_str_fmt_e_arc, name);
     } else {
         CarLoadEntry info_init;
         mem_util_set(&info_init, 0, sizeof(info_init));
@@ -2174,12 +2174,12 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
         mem_util_copy(&info, &info_init, sizeof(info_init));
         info.car = id;
         car_get_file_name(id, name, use_common_name);
-        sprintf((void *)path, car_str_fmt_p_arc, name);
+        sprintf(path, car_str_fmt_p_arc, name);
     }
     result = archive_load(path);
     if (car_common_textures == 0) {
         archive_change_dir(car_str_vehicle_dir);
-        car_common_textures = archive_load_tpl(((u8 *)car_str_common_tex_file));
+        car_common_textures = archive_load_tpl((car_str_common_tex_file));
         archive_change_dir(car_str_parent_dir);
     }
     archive_set_enabled(1);
@@ -2193,7 +2193,7 @@ s32 car_load_from_archive(s32 id, s32 mode, s32 use_common_name, void *car)
 
 /* fzgx:begin car_free_with_archive */
 void car_free_with_archive(s32 arc, void *car) {
-    car_free_data((void *)car);
+    car_free_data(car);
     if ((s16)arc != -1) {
         ArchiveFreeARC((s16)arc);
     }
@@ -2239,7 +2239,7 @@ void car_load_stock_emblem_models(void **p, s16 idx, s16 mask)
             q[0] = archive_load_gma(buf, q[1]);
         }
     }
-    archive_change_dir(((u8 *)car_str_parent_dir));
+    archive_change_dir((car_str_parent_dir));
 }
 /* fzgx:end car_load_stock_emblem_models */
 
@@ -2305,7 +2305,7 @@ void car_set_color(Car *car, s16 from, s16 to) {
     av_file_change_dir(car_get_file_name(car->kind, buf, flag));
     model = mdlload_texture_list(car_get_tex_file_name(car->kind, buf, to, flag));
     av_file_change_dir(car_str_two_dirs_up);
-    car->tex_size = av_disp_calc_tex_size((void *)model);
+    car->tex_size = av_disp_calc_tex_size(model);
     a = av_load_get_texture_data((void *)model->file, 0);
     mem_util_copy((void *)(av_load_get_texture_data((void *)car->tex[from]->file, 0)), (void *)a, car->tex_size);
     av_load_free_texture_list(model);
@@ -2440,7 +2440,7 @@ static inline void car_load_entry_list(Car *car, CarLoadEntry **entry, s8 count)
 
     archive_change_dir(car_str_vehicle_dir);
     if (car_common_textures == 0) {
-        car_common_textures = archive_load_tpl((void *)car_str_common_tex_file);
+        car_common_textures = archive_load_tpl(car_str_common_tex_file);
     }
     for (i = 0; i < count; i++) {
         if (car == NULL) {
@@ -2475,7 +2475,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     char name2[0x20];
 
     if (mode == 0) {
-        mem_util_copy((void *)sorted, (void *)entries, count << 5);
+        mem_util_copy(sorted, entries, count << 5);
         qsort(sorted, count, 0x20, (int (*)(const void *, const void *))car_compare_load_entry);
         list = sorted;
         for (i = 0, n = 0; i < count; i++) {
@@ -2489,8 +2489,8 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
         return;
     }
 
-    mem_util_copy((void *)sorted, (void *)entries, count << 5);
-    mem_util_copy((void *)work, (void *)entries, count << 5);
+    mem_util_copy(sorted, entries, count << 5);
+    mem_util_copy(work, entries, count << 5);
     for (i = 0; i < count; i++) {
         work[i].lod_mask = 0xE;
         work[i].color_mask = 0x10;
@@ -2512,7 +2512,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
     }
     archive_change_dir(car_str_vehicle_dir);
     if (car_common_textures == 0) {
-        car_common_textures = archive_load_tpl((void *)car_str_common_tex_file);
+        car_common_textures = archive_load_tpl(car_str_common_tex_file);
     }
     archive_change_dir(car_str_parent_dir);
 
@@ -2542,7 +2542,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
             if (car == NULL) {
                 break;
             }
-            car_load_data(&work[i], (void *)car, 0);
+            car_load_data(&work[i], car, 0);
             archive_change_dir(car_str_parent_dir);
             archive_set_enabled(0);
             archive_set_disc_fallback(0);
@@ -2581,7 +2581,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
             if (car == NULL) {
                 break;
             }
-            car_load_data(&work[i], (void *)car, 0);
+            car_load_data(&work[i], car, 0);
             archive_change_dir(car_str_parent_dir);
             archive_set_enabled(0);
             archive_set_disc_fallback(0);
@@ -2626,7 +2626,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
         car_uses_story_model = 0;
     }
     if (car_crash_model.tex == 0) {
-        car_crash_model.model = archive_load_gma(car_str_crash_model_gma, (void *)(car_crash_model.tex = archive_load_tpl((u8 *)car_str_crash_model_tpl)));
+        car_crash_model.model = archive_load_gma(car_str_crash_model_gma, (car_crash_model.tex = archive_load_tpl(car_str_crash_model_tpl)));
     }
     if (count > 30)
         count = 30;
@@ -2704,7 +2704,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
             } else if (mode_current != 12 && i >= 4) {
                 continue;
             }
-            car_init_emblem_projection((void *)draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
+            car_init_emblem_projection(draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
         }
     }
     }
@@ -2791,7 +2791,7 @@ void car_init_emblem_projection(void *manager, u8 index, Car *car, EmbProjection
         car->lod = 1;
         lod_mask = 6;
     }
-    car->emblem_models = car_load_emblem_models((void *)record, lod_mask);
+    car->emblem_models = car_load_emblem_models(record, lod_mask);
     if (car->emblem_models == NULL) {
         return;
     }
@@ -2859,7 +2859,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry
     car_grid_race_state = 0;
     car_body_count = count;
     for (i = 0; i < 4; i++) {
-        ((u8 *)car_port_cpu_car_indexes)[i] = 0xFF;
+        car_port_cpu_car_indexes[i] = 0xFF;
     }
     size = count * sizeof(CarBody);
     car_bodies = alloc_from_heap(__OSCurrHeap, size, car_str_file, 0x8DC);
@@ -3012,9 +3012,9 @@ void car_apply_wheel_input(CarBody *car)
         }
     }
     if (slide_input > 0.1f) {
-        car_ramp_slide_up((CarBody *)car, car->slide, 0.12f, 1.0f);
+        car_ramp_slide_up(car, car->slide, 0.12f, 1.0f);
     } else if (slide_input < -0.1f) {
-        car_ramp_slide_down((CarBody *)car, car->slide, 0.12f, -1.0f);
+        car_ramp_slide_down(car, car->slide, 0.12f, -1.0f);
     } else {
         car->slide *= 0.9f;
     }
@@ -3120,20 +3120,20 @@ void CarCalc(CarBody *car) {
                 break;
             case 2:
                 if (pad_wheel_steering_on[car->port] != 0) {
-                    car_apply_wheel_input((CarBody *)car);
+                    car_apply_wheel_input(car);
                 } else {
                     car_apply_pad_input(car);
                 }
                 break;
             case 3:
                 if (pad_wheel_steering_on[car->port] != 0) {
-                    car_apply_wheel_input((CarBody *)car);
+                    car_apply_wheel_input(car);
                 } else {
                     car_apply_pad_input(car);
                 }
                 break;
             case 4:
-                car_apply_wheel_input((CarBody *)car);
+                car_apply_wheel_input(car);
                 break;
             default:
                 car_clear_input(car);
@@ -3390,15 +3390,15 @@ s8 car_is_seen_from_behind(CarBody *obj) {
     f32 result;
 
     index = (u8)(camera_get_current_view());
-    camera_get_view_pos( (u8)(index), (void *)((u32 *)(Vec3 *)(&view_pos)));
+    camera_get_view_pos( (u8)(index), ((Vec3 *)(&view_pos)));
     camera_get_view_interest( (u8)(index), (u32 *)(Vec3 *)(&interest));
 
     psvec_sub(&interest.x, &view_pos.x, &delta0.x);
-    mathutil_mtxA_from_mtx((void *)obj->mtx);
+    mathutil_mtxA_from_mtx(obj->mtx);
 
     {
         Vec3 basis = {0.0f, 0.0f, -1.0f};
-        mathutil_mtxA_tf_point(&basis, (Vec3 *)(&front_point));
+        mathutil_mtxA_tf_point(&basis, &front_point);
     }
 
     psvec_sub(&front_point.x, &obj->pos.x, &delta1.x);
@@ -3607,14 +3607,14 @@ void CarDisp(Car *car) {
     if (car_fade_disabled != 0) {
         scale = 1.0f;
     } else {
-        scale = car_calc_fade_alpha((void *)body);
+        scale = car_calc_fade_alpha(body);
     }
     if (car_uses_story_model != 0 && body->index == 0 && !(body->flags & 0x80)) {
-        car_draw_story_model((void *)body->mtx);
+        car_draw_story_model(body->mtx);
     }
     if (0.0f != scale) {
-        mathutil_mtxA_from_mtxB_mult_right((void *)body->mtx);
-        if (test_sphere_in_frustum((void *)&target->center, target->radius) != 0) {
+        mathutil_mtxA_from_mtxB_mult_right(body->mtx);
+        if (test_sphere_in_frustum(&target->center, target->radius) != 0) {
             objput_set_dst_alpha(1, 0xff);
             if (!(car->flags & 0x200000) && 1.0f == scale) {
                 if (game_is_paused() == 0) {
@@ -3698,10 +3698,10 @@ void CarUpdate(struct RaceRanking *race) {
                 a = car_get_data(car_bodies[i].index);
                 b = car_get_data(car_bodies[j].index);
                 if (a->flags & 0x200000) {
-                    car_phys_crash((void *)&car_bodies[i]);
+                    car_phys_crash(&car_bodies[i]);
                 }
                 if (b->flags & 0x200000) {
-                    car_phys_crash((void *)&car_bodies[j]);
+                    car_phys_crash(&car_bodies[j]);
                 }
                 effect_car_spawn_car_hit(i, j);
             }
@@ -3709,7 +3709,7 @@ void CarUpdate(struct RaceRanking *race) {
     }
     for (car = car_bodies, j = 0; j < car_body_count; j++, car++) {
         if (car->flags2 & 8) {
-            mathutil_mtxA_from_mtx((void *)car->body_mtx);
+            mathutil_mtxA_from_mtx(car->body_mtx);
             mathutil_mtxA_set_translate(&car->pos);
             car_phys_collide_course(car);
         }
@@ -3779,43 +3779,43 @@ void car_free_bodies(void) {
     CarBody *car;
     u32 j;
     u32 t;
-    (car_pending_port_cars)[0] = -1;
-    (car_pending_camera_cars)[0] = -1;
-    (car_port_car_indexes)[0] = -1;
-    (car_pending_port_cars)[1] = -1;
-    (car_pending_camera_cars)[1] = -1;
-    (car_port_car_indexes)[1] = -1;
-    (car_pending_port_cars)[2] = -1;
-    (car_pending_camera_cars)[2] = -1;
-    (car_port_car_indexes)[2] = -1;
-    (car_pending_port_cars)[3] = -1;
-    (car_pending_camera_cars)[3] = -1;
-    (car_port_car_indexes)[3] = -1;
+    car_pending_port_cars[0] = -1;
+    car_pending_camera_cars[0] = -1;
+    car_port_car_indexes[0] = -1;
+    car_pending_port_cars[1] = -1;
+    car_pending_camera_cars[1] = -1;
+    car_port_car_indexes[1] = -1;
+    car_pending_port_cars[2] = -1;
+    car_pending_camera_cars[2] = -1;
+    car_port_car_indexes[2] = -1;
+    car_pending_port_cars[3] = -1;
+    car_pending_camera_cars[3] = -1;
+    car_port_car_indexes[3] = -1;
     car = car_bodies;
     for (i = 0; i < car_body_count; i++, car++) {
         if (car->cpu_driver != 0) {
             t = OSSetCurrentHeap(((CarUnk484 *)car->cpu_driver)->heap);
-            alloc_free_to_heap(__OSCurrHeap, car->cpu_driver, (const char *)car_str_file, 0xdd2);
+            alloc_free_to_heap(__OSCurrHeap, car->cpu_driver, car_str_file, 0xdd2);
             car->cpu_driver = 0;
             OSSetCurrentHeap(t);
         }
         for (j = 0; j < 4; j++) {
             if (car->track_queries[j] != 0) {
-                alloc_free_to_heap(__OSCurrHeap, car->track_queries[j], (const char *)car_str_file, 0xdd9);
+                alloc_free_to_heap(__OSCurrHeap, car->track_queries[j], car_str_file, 0xdd9);
                 car->track_queries[j] = 0;
             }
         }
         if (car->curve_cache != 0) {
-            alloc_free_to_heap(__OSCurrHeap, car->curve_cache, (const char *)car_str_file, 0xddf);
+            alloc_free_to_heap(__OSCurrHeap, car->curve_cache, car_str_file, 0xddf);
             car->curve_cache = 0;
         }
         if (car->progress != 0) {
-            alloc_free_to_heap(__OSCurrHeap, car->progress, (const char *)car_str_file, 0xde4);
+            alloc_free_to_heap(__OSCurrHeap, car->progress, car_str_file, 0xde4);
             car->progress = 0;
         }
     }
     get_line_clear();
-    alloc_free_to_heap(__OSCurrHeap, car_bodies, (const char *)car_str_file, 0xdeb);
+    alloc_free_to_heap(__OSCurrHeap, car_bodies, car_str_file, 0xdeb);
     car_bodies = 0;
     car_body_count = 0;
     car_player_count = 0;
@@ -3828,7 +3828,7 @@ void car_free_models(void) {
     void *emb_buffer;
     void *t;
 
-    shadowmap_free((void *)car_shadows, car_body_count);
+    shadowmap_free(car_shadows, car_body_count);
     alloc_free_to_heap(__OSCurrHeap, car_shadows, car_str_file, 0xdfa);
 
     for (i = 0; i < car_body_count; i++) {
@@ -3849,8 +3849,8 @@ void car_free_models(void) {
     car_shadows = 0;
     car_records = 0;
     if (car_crash_model.tex) {
-        av_load_free_texture_list((void *)car_crash_model.tex);
-        av_load_free_model_archive((void *)car_crash_model.model);
+        av_load_free_texture_list(car_crash_model.tex);
+        av_load_free_model_archive(car_crash_model.model);
         car_crash_model.tex = 0;
         car_crash_model.model = 0;
     }
@@ -3926,7 +3926,7 @@ void car_place_on_start_grid_common(f32 speed) {
     }
 
     if (stcoli_data != 0) {
-        result = (CarGridColiState *)coli_get_state();
+        result = coli_get_state();
         count = stcoli_data->segment_count;
         if (count > 0) {
             count--;
@@ -4003,7 +4003,7 @@ void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width) {
         px[2] = z = start + offset;
         hit = coli_find_sect_near_start(&pos, &height);
         coli_calc_road_frames(height, hit, 0);
-        mathutil_mtxA_from_mtx((void *)((Vec3 *)p));
+        mathutil_mtxA_from_mtx((p));
         if (stcoli_data->is_loop != 0 && hit == 0 && height < 0.0f) {
             mathutil_mtxA_translate_xyz(0.0f, 0.0f, z);
         }
@@ -4059,12 +4059,12 @@ void car_place_on_course(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
         if (stcoli_data->is_loop != 0 && ((0) == result) && value < 0.0f) {
             p = ((u8 *)coli_get_state()) + 0x400;
             coli_calc_road_frames(0.0f, 0, 0);
-            mathutil_mtxA_from_mtx( (void *)((Vec3 *)(p)));
+            mathutil_mtxA_from_mtx( (p));
             mathutil_mtxA_translate(p + 0x70);
             mathutil_mtxA_translate_xyz(b, (mode_current == 9 && !(*(u32 *)obj & (1 << 10))) ? 0.1f : 1.0f, d);
             active = 0;
         } else {
-            car_calc_mtxA_from_course_pos((void *)obj, &b, &d);
+            car_calc_mtxA_from_course_pos(obj, &b, &d);
             if (0 != stcoli_data->is_loop) {
                 active = 1;
             } else {
@@ -4498,7 +4498,7 @@ f32 car_calc_fade_alpha(CarBody *car) {
                 }
                 obj = entry->drivers[0];
                 if (obj == NULL) {
-                    camera_get_view_pos(car->camera_slot, (void *)((u32 *)view_pos));
+                    camera_get_view_pos(car->camera_slot, (view_pos));
                     dx = view_pos[0] - car->pos.x;
                     dy = view_pos[1];
                     dy -= car->pos.y;
@@ -4523,8 +4523,8 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     mathutilData->mtxA[0][3] = x;
                     mathutilData->mtxA[1][3] = y;
                     mathutilData->mtxA[2][3] = z;
-                    mathutil_mtxA_tf_point((void *)((Vec3 *)ofs), (void *)((Vec3 *)ofs));
-                    camera_get_view_pos(car->camera_slot, (void *)((u32 *)cam));
+                    mathutil_mtxA_tf_point((ofs), (ofs));
+                    camera_get_view_pos(car->camera_slot, (cam));
                     x = cam[0] - ofs[0];
                     dy2 = cam[1];
                     dy2 -= ofs[1];
@@ -4584,10 +4584,10 @@ void car_set_flash_add_color(CarBody *car) {
                 objput_set_add_color(t < 0.1f ? 0.1f : (t > 0.3f ? 0.3f : t), 0.0f, 0.0f, 0.0f);
             }
             if (car->flags & 0x2800000) {
-                timer = (s32 *)car_hit_flash_timers;
+                timer = car_hit_flash_timers;
                 timer[car->index] = 18;
             }
-            timer = (s32 *)car_hit_flash_timers;
+            timer = car_hit_flash_timers;
             if (timer[car->index] != 0) {
                 d = car->damage < 0.2 ? 0.2 : (car->damage > 0.4f ? 0.4f : car->damage);
                 v = d;
@@ -4687,21 +4687,21 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
             av_system_mathutil_data->scratchMtx[0][3] = (u8)game_frame_count / 255.0f;
-            objput_set_tex_mtx(0, (void *)(av_system_mathutil_data->scratchMtx));
+            objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
         } else if (flag) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
             av_system_mathutil_data->scratchMtx[1][3] = mathutil_sin(((int)((game_frame_count % 180) * 182.04445f) + 0x4000));
-            objput_set_tex_mtx(0, (void *)(av_system_mathutil_data->scratchMtx));
+            objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
         }
     }
 
     gxutil_load_pos_nrm_mtxA();
     if (is_one) {
-        objput_draw_model_immediate((void *)model);
+        objput_draw_model_immediate(model);
     } else {
         objput_set_alpha(alpha);
-        objput_draw_model((void *)model);
+        objput_draw_model(model);
     }
     objput_load_or_clear_tex_mtxs(0);
 }
@@ -4732,7 +4732,7 @@ void car_draw_parts_common(Car *self, CarJointSource *joint_source, s8 lod, int 
         if (n > lim - 1) {
             break;
         }
-        if (((u8 *)strstr((void *)((*((k) + tab->entries)).name), "pos_")) != (u8 *)tab->entries[k].name) {
+        if (((u8 *)strstr(((*((k) + tab->entries)).name), "pos_")) != (u8 *)tab->entries[k].name) {
             row = self->lods[lod].models;
             p = row[k];
             if (p == 0) {
@@ -4743,7 +4743,7 @@ void car_draw_parts_common(Car *self, CarJointSource *joint_source, s8 lod, int 
                 objput_set_alpha(f);
             }
             mathutil_mtxA_peek();
-            mathutil_mtxA_mult_right((void *)(self->part_mtxs + n * 0x30));
+            mathutil_mtxA_mult_right((self->part_mtxs + n * 0x30));
             gxutil_load_pos_nrm_mtxA();
             if (flag != 0) {
                 objput_draw_model_immediate(p);
@@ -4832,8 +4832,8 @@ void car_calc_part_mtxs_from_joints(Car *object, Car *data) {
             }
 
             mem_util_copy(value, &data->joints[i], 12);
-            mathutil_mtxA_from_translate((void *)value);
-            mathutil_mtxA_to_mtx((void *)(object->part_mtxs + result * 0x30));
+            mathutil_mtxA_from_translate(value);
+            mathutil_mtxA_to_mtx((object->part_mtxs + result * 0x30));
         }
     }
 }
@@ -4854,13 +4854,13 @@ void car_calc_part_mtxs_rgaze(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_rgaze */
 
@@ -4879,13 +4879,13 @@ void car_calc_part_mtxs_wcat(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_wcat */
 
@@ -4904,13 +4904,13 @@ void car_calc_part_mtxs_gfox(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_gfox */
 
@@ -4929,13 +4929,13 @@ void car_calc_part_mtxs_itiger(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_itiger */
 
@@ -4947,21 +4947,21 @@ void car_calc_part_mtxs_fsting(Car *object) {
     u8 second_pos[12];
 
     mem_util_copy(first_pos, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)first_pos);
+    mathutil_mtxA_from_translate(first_pos);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_y(182.04445f * CLAMP(-30.0f * object->body->angular_momentum.y / 256.0f, -30.0f, 30.0f));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 
     if (object != 0 && object->lod == 0 && object->part_count - 1 >= 1) {
         mem_util_copy(second_pos, (u8 *)object + 0x21c, 12);
-        mathutil_mtxA_from_translate((void *)second_pos);
+        mathutil_mtxA_from_translate(second_pos);
         if (object->body != 0) {
             mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
         }
-        mathutil_mtxA_to_mtx((void *)(object->part_mtxs + 0x30));
+        mathutil_mtxA_to_mtx((object->part_mtxs + 0x30));
     }
 }
 /* fzgx:end car_calc_part_mtxs_fsting */
@@ -4983,13 +4983,13 @@ void car_calc_part_mtxs_wgoose(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_wgoose */
 
@@ -5008,13 +5008,13 @@ void car_calc_part_mtxs_bfalcon(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_bfalcon */
 
@@ -5033,13 +5033,13 @@ void car_calc_part_mtxs_dclaw(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_dclaw */
 
@@ -5058,13 +5058,13 @@ void car_calc_part_mtxs_gstar(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_gstar */
 
@@ -5083,13 +5083,13 @@ void car_calc_part_mtxs_lwy(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_lwy */
 
@@ -5108,13 +5108,13 @@ void car_calc_part_mtxs_mwolf(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_mwolf */
 
@@ -5133,13 +5133,13 @@ void car_calc_part_mtxs_spira(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_spira */
 
@@ -5158,13 +5158,13 @@ void car_calc_part_mtxs_danc(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_danc */
 
@@ -5183,13 +5183,13 @@ void car_calc_part_mtxs_arobin(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_arobin */
 
@@ -5208,13 +5208,13 @@ void car_calc_part_mtxs_bfang(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_bfang */
 
@@ -5233,13 +5233,13 @@ void car_calc_part_mtxs_sphan(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_sphan */
 
@@ -5258,13 +5258,13 @@ void car_calc_part_mtxs_gpan(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_gpan */
 
@@ -5283,13 +5283,13 @@ void car_calc_part_mtxs_hspeed(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_hspeed */
 
@@ -5308,13 +5308,13 @@ void car_calc_part_mtxs_sang(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_sang */
 
@@ -5333,13 +5333,13 @@ void car_calc_part_mtxs_kmete(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_kmete */
 
@@ -5358,13 +5358,13 @@ void car_calc_part_mtxs_qmete(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_qmete */
 
@@ -5375,24 +5375,24 @@ void car_calc_part_mtxs_tnori(Car *object) {
 
     if (object != 0 && object->lod == 0 && object->part_count - 1 >= 0) {
         mem_util_copy(first_pos, &object->joints[0], 12);
-        mathutil_mtxA_from_translate((void *)first_pos);
+        mathutil_mtxA_from_translate(first_pos);
 
         if (object->body != 0) {
             mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
         }
 
-        mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+        mathutil_mtxA_to_mtx(object->part_mtxs);
     }
 
     if (object != 0 && object->lod == 0 && object->part_count - 1 >= 1) {
         mem_util_copy(second_pos, &object->joints[1], 12);
-        mathutil_mtxA_from_translate((void *)second_pos);
+        mathutil_mtxA_from_translate(second_pos);
 
         if (object->body != 0) {
             mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
         }
 
-        mathutil_mtxA_to_mtx((void *)(object->part_mtxs + 0x30));
+        mathutil_mtxA_to_mtx((object->part_mtxs + 0x30));
     }
 }
 /* fzgx:end car_calc_part_mtxs_tnori */
@@ -5412,13 +5412,13 @@ void car_calc_part_mtxs_nthun(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_nthun */
 
@@ -5437,13 +5437,13 @@ void car_calc_part_mtxs_wboar(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_wboar */
 
@@ -5462,13 +5462,13 @@ void car_calc_part_mtxs_hhawk(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_hhawk */
 
@@ -5487,13 +5487,13 @@ void car_calc_part_mtxs_wwasp(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_wwasp */
 
@@ -5512,13 +5512,13 @@ void car_calc_part_mtxs_mty(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_mty */
 
@@ -5537,13 +5537,13 @@ void car_calc_part_mtxs_mhurr(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_mhurr */
 
@@ -5562,13 +5562,13 @@ void car_calc_part_mtxs_cbear(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_cbear */
 
@@ -5587,13 +5587,13 @@ void car_calc_part_mtxs_bbull(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_bbull */
 
@@ -5612,13 +5612,13 @@ void car_calc_part_mtxs_darks(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_darks */
 
@@ -5637,13 +5637,13 @@ void car_calc_part_mtxs_fats(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_fats */
 
@@ -5662,13 +5662,13 @@ void car_calc_part_mtxs_scarp(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_scarp */
 
@@ -5687,13 +5687,13 @@ void car_calc_part_mtxs_pinks(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_pinks */
 
@@ -5712,13 +5712,13 @@ void car_calc_part_mtxs_mgull(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_mgull */
 
@@ -5737,13 +5737,13 @@ void car_calc_part_mtxs_srat(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_srat */
 
@@ -5762,13 +5762,13 @@ void car_calc_part_mtxs_smoon(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_smoon */
 
@@ -5787,13 +5787,13 @@ void car_calc_part_mtxs_prabbit(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_prabbit */
 
@@ -5812,13 +5812,13 @@ void car_calc_part_mtxs_gtaxi(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_gtaxi */
 
@@ -5837,13 +5837,13 @@ void car_calc_part_mtxs_rrock(Car *object) {
     }
 
     mem_util_copy(value, &object->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)value);
+    mathutil_mtxA_from_translate(value);
 
     if (object->body != 0) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx((void *)object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs);
 }
 /* fzgx:end car_calc_part_mtxs_rrock */
 
@@ -5885,17 +5885,17 @@ void car_calc_part_mtxs_rainp(Car *car) {
         c = 2;
         break;
     }
-    mem_util_copy((void *)&v, (void *)&car->joints[0], 12);
-    mathutil_mtxA_from_translate((void *)&v);
+    mem_util_copy(&v, &car->joints[0], 12);
+    mathutil_mtxA_from_translate(&v);
     mathutil_mtxA_rotate_y(DEG_TO_S16(360.0f - 60.0f * angle));
     mathutil_mtxA_to_mtx(car->part_mtxs + a * 0x30);
-    mem_util_copy((void *)&v, (void *)&car->joints[1], 12);
-    mathutil_mtxA_from_translate((void *)&v);
+    mem_util_copy(&v, &car->joints[1], 12);
+    mathutil_mtxA_from_translate(&v);
     mathutil_mtxA_rotate_y(DEG_TO_S16(60.0f * angle));
     mathutil_mtxA_to_mtx(car->part_mtxs + b * 0x30);
     if (car->body != NULL && car->lod == 0 && car->part_count - 1 >= 2) {
-        mem_util_copy((void *)&v, (void *)&car->joints[2], 12);
-        mathutil_mtxA_from_translate((void *)&v);
+        mem_util_copy(&v, &car->joints[2], 12);
+        mathutil_mtxA_from_translate(&v);
         mathutil_mtxA_rotate_z((8192.0f * -car->body->steer));
         mathutil_mtxA_to_mtx(car->part_mtxs + c * 0x30);
     }
@@ -6204,7 +6204,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         }
     }
 
-    frame = ((CarColiState *)coli_get_state());
+    frame = (coli_get_state());
     coli_calc_road_frames(frac, cp, 0);
     branch = coli_find_nearest_branch(&p->restart_pos);
     if (stage_get_course_id() == 0x1B && branch == 2) {
@@ -6548,7 +6548,7 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
             if (stage_get_course_id() == 0x2A) {
                 p->followed_sects[0] = ((s32)coli_find_nearest_sect((void *)&p->followed_pos, p->followed_ratios));
             } else {
-                p->followed_sects[0] = ((s32)coli_find_sect_near_start((void *)&p->followed_pos, (void *)p->followed_ratios));
+                p->followed_sects[0] = ((s32)coli_find_sect_near_start(&p->followed_pos, p->followed_ratios));
             }
         }
         p->needs_sect_search = 0;
@@ -6662,11 +6662,11 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
         car->flags |= 0x800;
     }
 
-    frame = ((CarColiState *)coli_get_state());
+    frame = (coli_get_state());
     if (p->nearest_sects[0] < 0 || p->nearest_sects[0] == p->followed_sects[0]) {
-        coli_calc_road_frames(p->sect_ratios[best], p->sects[best], (void *)car->curve_cache);
+        coli_calc_road_frames(p->sect_ratios[best], p->sects[best], car->curve_cache);
     } else {
-        coli_calc_road_frames(p->followed_ratios[0], p->followed_sects[0], (void *)car->curve_cache);
+        coli_calc_road_frames(p->followed_ratios[0], p->followed_sects[0], car->curve_cache);
     }
     branch = coli_find_nearest_branch(&car->pos);
     p->branch_record_count = frame->branch_record_count;
@@ -6873,7 +6873,7 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
     }
 
     if (warp != 0 && dir >= 0) {
-        car_phys_crash((void *)car);
+        car_phys_crash(car);
     }
     if (car->flags2 & 8) {
         p->prev_pos = car->pos;
@@ -7852,7 +7852,7 @@ void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 val
     cy = (y - 240.0f) / 240.0f;
 
     rect.flag = (pad_any_buttons.held.buttons >> 11) & 1;
-    mem_util_set((void *)&rect, 0, sizeof(rect));
+    mem_util_set(&rect, 0, sizeof(rect));
     mem_util_copy(&rect.value, &value, 4);
     tex_index = (tex_index < obj->count - 1) ? tex_index : obj->count - 1;
     debug_text_set_pos(x, y);
@@ -7933,7 +7933,7 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
     view->near_plane = 0.10000000149011612f;
     view->far_plane = 90000.0f;
     view->draw_ordered = 1;
-    mem_util_set((void *)view->fill_color, 0, 4);
+    mem_util_set(view->fill_color, 0, 4);
     view->fill = 1;
 }
 /* fzgx:end render_view_init */
@@ -8163,7 +8163,7 @@ void car_set_cpu_control(CarBody *car) {
     // Allocates the state of the CPU driver; without memory the car stays under player control.
     value = car->flags;
     car->flags = value | 0x04000000;
-    obj = ((intptr_t)alloc_from_heap(__OSCurrHeap, (s32)0x88, (const char *)car_str_file, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
+    obj = ((intptr_t)alloc_from_heap(__OSCurrHeap, (s32)0x88, car_str_file, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
     car->cpu_driver = (void *)obj;
     obj = (uintptr_t)car->cpu_driver;
     if (obj == 0) {
@@ -8172,7 +8172,7 @@ void car_set_cpu_control(CarBody *car) {
     } else {
         ((CarUnk484 *)obj)->heap = __OSCurrHeap;
         car->cpu_takeover = 1;
-        enemy_ctrl_reset_ai_wrapper((void *)car);
+        enemy_ctrl_reset_ai_wrapper(car);
         event_set_create_mask(1);
         obj = (u32)event_set(car_str_enemy_control_main, EnemyControlMain, car, 3);
         car_port_ai_events[(s8)car->port] = (s32)obj;
@@ -8194,7 +8194,7 @@ void car_set_all_cpu_control(void) {
             continue;
         }
         car->flags |= 0x04000000;
-        car->cpu_driver = alloc_from_heap(__OSCurrHeap, 0x88, (const char *)car_str_file, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
+        car->cpu_driver = alloc_from_heap(__OSCurrHeap, 0x88, car_str_file, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
         if (car->cpu_driver == 0) {
             car->flags &= ~0x04000000;
             continue;
@@ -8221,7 +8221,7 @@ void car_restore_all_player_control(void) {
     OSHeapHandle heap;
 
     pending = car_port_cpu_car_indexes;
-    handles = (s32 *)car_port_ai_events;
+    handles = car_port_ai_events;
     for (i = 0; i < 4; i++, pending++, handles++) {
         if (*pending != 0xff) {
             object = &car_bodies[*pending];
@@ -8231,7 +8231,7 @@ void car_restore_all_player_control(void) {
             object->port = i;
             if (object->cpu_driver != 0) {
                 heap = OSSetCurrentHeap(((CarUnk484 *)object->cpu_driver)->heap);
-                alloc_free_to_heap(__OSCurrHeap, object->cpu_driver, (const char *)car_str_file, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
+                alloc_free_to_heap(__OSCurrHeap, object->cpu_driver, car_str_file, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->cpu_driver = 0;
                 OSSetCurrentHeap(heap);
             }
@@ -8290,7 +8290,7 @@ void car_measure_lod_draw_times(void) {
             level = got;
             car->lod = level;
             timer_slot_start(0);
-            CarDisp((void *)car);
+            CarDisp(car);
             row[level] = timer_slot_elapsed_us(0);
             lod = got;
         }
@@ -8339,7 +8339,7 @@ void SetAllCarLOD(void *context) {
     }
     for (i = 0; i < info.racer_count; i++) {
         car = car_get_data(i);
-        car->lod = car_select_lod((void *)car);
+        car->lod = car_select_lod(car);
         course_or_lod = car->lod;
         if (course_or_lod != 5 && car_bodies[i].wreck_frames >= 0xf0) {
             car->lod = 3;
@@ -8360,14 +8360,14 @@ void SetAllCarLOD(void *context) {
             for (i = 0; i < info.racer_count; i++) {
                 car = car_get_data(i);
                 if (car->lod > 0 && car->lod < 3) {
-                    car_coarsen_lod((void *)car, (void *)&total, i);
+                    car_coarsen_lod(car, (void *)&total, i);
                 }
             }
             if (total > limit) {
                 for (i = 0; i < info.racer_count; i++) {
                     car = car_get_data(i);
                     if (car->lod == 0) {
-                        car_coarsen_lod((void *)car, (void *)&total, i);
+                        car_coarsen_lod(car, (void *)&total, i);
                     }
                 }
             }
@@ -8398,7 +8398,7 @@ void car_coarsen_lod(Car *car, s32 *value, s32 row) {
 void car_load_story_model(void) {
     if (car_story_models.texture == NULL) {
         car_story_models.texture = archive_load_tpl("init/storymdl.tpl");
-        car_story_models.list = (CarList *)archive_load_gma("init/storymdl.gma", car_story_models.texture);
+        car_story_models.list = archive_load_gma("init/storymdl.gma", car_story_models.texture);
     }
 }
 /* fzgx:end car_load_story_model */

@@ -146,13 +146,13 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
     if (game_camera_entries != 0) {
         OSPanic("camera.c", 0x70, "game_camera has already active. by teramoto\n");
     }
-    game_camera_entries = (GameCameraEntry *)alloc_from_heap(__OSCurrHeap, 0x7f0, "camera.c", 0x72);
+    game_camera_entries = alloc_from_heap(__OSCurrHeap, 0x7f0, "camera.c", 0x72);
     av_copy_memset_lc((CameraManager *)game_camera_entries, 0, 0x7f0);
 
     if (live_camera != 0) {
         OSPanic("camera.c", 0x78, "live_camera has already active. by teramoto\n");
     }
-    allocated = (LiveCamera *)alloc_from_heap(__OSCurrHeap, 0x1e0, "camera.c", 0x7a);
+    allocated = alloc_from_heap(__OSCurrHeap, 0x1e0, "camera.c", 0x7a);
     live_camera = allocated;
     av_copy_memset_lc((CameraManager *)allocated, 0, 0x1e0);
 
@@ -258,20 +258,20 @@ s8 camera_set_type(s8 type, s32 car_index) {
     u32 mode;
     f32 f;
 
-    if (((Target *)camera_manager) == 0) {
+    if ((camera_manager) == 0) {
         return -1;
     }
     t = event_get_manager();
     car_get_count();
-    old = ((Target *)camera_manager)->type;
-    ((Target *)camera_manager)->type = type;
-    event_set_manager(((Target *)camera_manager)->exec_event_manager);
+    old = camera_manager->type;
+    camera_manager->type = type;
+    event_set_manager(camera_manager->exec_event_manager);
 
     for (i = 0; i < ((Target *)camera_manager)->num0; i++) {
         event_remove(((Target *)camera_manager)->list0[i]);
     }
     ((Target *)camera_manager)->num0 = 0;
-    event_set_manager(((Target *)camera_manager)->disp_event_manager);
+    event_set_manager(camera_manager->disp_event_manager);
 
     for (i = 0; i < ((Target *)camera_manager)->num1; i++) {
         event_remove(((Target *)camera_manager)->list1[i]);
@@ -325,12 +325,12 @@ s8 camera_set_type(s8 type, s32 car_index) {
         flag = 0;
         break;
     }
-    ((Target *)camera_manager)->view_count = num + flag;
+    camera_manager->view_count = num + flag;
 
     for (i = 0, item = (Item *)game_camera_entries; i < num;
          i++, item++) {
         f = get_aspect_ratio();
-        mode = (u8)(((Target *)camera_manager)->mode);
+        mode = (u8)(camera_manager->mode);
         if ((s8)mode == 1 || (i == 0 && (s8)mode == 3) ||
             (i == 1 && (s8)mode == 4) || (i == 2 && (s8)mode == 5)) {
             f *= 2.0;
@@ -342,7 +342,7 @@ s8 camera_set_type(s8 type, s32 car_index) {
             item->car_index = car_index;
         }
         camera_reset_view(item, f);
-        event_set_manager(((Target *)camera_manager)->exec_event_manager);
+        event_set_manager(camera_manager->exec_event_manager);
         add_exec_event(((Target *)camera_manager), event_set("GameCameraExec", GameCameraExec, item, 0x14));
     }
 
@@ -353,7 +353,7 @@ s8 camera_set_type(s8 type, s32 car_index) {
         } else {
             live_camera_init(live_camera, car_index, 0, f);
         }
-        event_set_manager(((Target *)camera_manager)->exec_event_manager);
+        event_set_manager(camera_manager->exec_event_manager);
         add_exec_event(((Target *)camera_manager), event_set("LiveCameraExec", (TaskCallback)LiveCameraExec, live_camera, 0x14));
     }
 
@@ -448,9 +448,9 @@ void camera_reset_all_views(void) {
         live_camera_init(live, 0, 0, scale);
         ((LiveCameraResetView *)live_camera)->mode = s->mode;
         ((LiveCameraResetView *)live_camera)->type_select = s->type_select;
-        ((LiveCameraResetView *)live_camera)->shot = s->shot;
+        live_camera->shot = s->shot;
         ((LiveCameraResetView *)live_camera)->shot_preset = s->shot_preset;
-        ((LiveCameraResetView *)live_camera)->car_index = s->car_index;
+        live_camera->car_index = s->car_index;
         ((LiveCameraResetView *)live_camera)->selected_car_index = s->selected_car_index;
         ((LiveCameraResetView *)live_camera)->next_shot = s->next_shot;
         ((LiveCameraResetView *)live_camera)->next_shot_preset = s->next_shot_preset;
@@ -1239,7 +1239,7 @@ s16 camera_get_view_car(s32 index) {
     switch ((s8)state->mode) {
     case 9:
     case 10:
-        return ((ViewCarLiveView *)live_camera)->car_index;
+        return live_camera->car_index;
     case 11:
         return -1;
     default:
@@ -2100,10 +2100,10 @@ void camera_setup_live_views(s8 mode) {
     s32 i;
 
     camera_live_car_count = car_get_count();
-    ((LiveCameraSetupView *)live_camera)->car_index = -1;
+    live_camera->car_index = -1;
     for (i = 0; i < camera_live_car_count; i++) {
         if (car_get_camera_slot(i) == 0) {
-            ((LiveCameraSetupView *)live_camera)->car_index = i;
+            live_camera->car_index = i;
             break;
         }
     }
@@ -2114,7 +2114,7 @@ void camera_setup_live_views(s8 mode) {
         camera_manager->mode = 9;
     } else if (mode == 2) {
         camera_manager->mode = 10;
-        game_camera_entries->car_index = ((LiveCameraSetupView *)live_camera)->car_index;
+        game_camera_entries->car_index = live_camera->car_index;
     } else if (mode == 4) {
         camera_manager->mode = 9;
     }

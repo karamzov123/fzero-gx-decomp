@@ -681,9 +681,9 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  window_args.x=x; window_args.y=y; window_args.frame_width=192; window_args.frame_height=278; window_args.fill_width=180; window_args.fill_height=270;
  window_args.list0=x_spans; window_args.count0=4; window_args.list1=y_spans; window_args.count1=6;
  result_draw_window((void *)&window_args);
- car_view=(Car *)car_get_port_data((s8)view);
+ car_view=car_get_port_data((s8)view);
  if (!car_view) {
-  for(port=0;port<4;port++) { car_view=(Car *)car_get_port_data((s8)port); if(car_view) break; }
+  for(port=0;port<4;port++) { car_view=car_get_port_data((s8)port); if(car_view) break; }
   if(!car_view) return;
  }
  car_id=car_view->kind;
@@ -729,7 +729,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
   mathutil_mtxA_rotate_z(32768); mathutil_mtxA_rotate_x(-16384);
   gxutil_load_pos_nrm_mtxA(); gx_cache_set_z_mode(1,3,0);
   parts_set_color_record(car_get_garage_record(car_view->body));
-  car_draw((void *)car_view,lod,(void *)car_view,0,car_view->cv,1.0f);
+  car_draw(car_view,lod,car_view,0,car_view->cv,1.0f);
   gx_cache_set_scissor(scissor_x,scissor_y,scissor_width,scissor_height);
 #if VERSION == VERSION_JPN
   GXSetProjectionv((f32 *)&saved_projection);
@@ -790,7 +790,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 upper_x = 140.0f;
                 packet.x = upper_x;
                 packet.y = 224.0f;
-                SprToBuf((void *)&packet);
+                SprToBuf(&packet);
                 packet = sprite_default_packet;
                 image = SEL_IMAGE(0x9730);
                 packet.flags = 6;
@@ -799,7 +799,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 lower_x = 140.0f;
                 packet.x = lower_x;
                 packet.y = 254.0f;
-                SprToBuf((void *)&packet);
+                SprToBuf(&packet);
             } else {
                 packet = sprite_default_packet;
                 single_image = SEL_IMAGE(0x9730);
@@ -809,7 +809,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 single_x = 140.0f;
                 packet.x = single_x;
                 packet.y = 256.0f;
-                SprToBuf((void *)&packet);
+                SprToBuf(&packet);
             }
             rank_x = arg0_local + 70;
             rank_y = pos_y - 3;
@@ -849,18 +849,18 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             packet.x = suffix_x;
             packet.y = suffix_y;
             packet.z = 5.0f;
-            sprite_set_cell((FontDrawPacket *)&packet, packet.image,
+            sprite_set_cell(&packet, packet.image,
                        ((s32)record_suffix_cell % 2),
                        ((record_suffix_cell >> 1) & 0x7F));
-            SprToBuf((void *)((FontDrawPacket *)&packet));
+            SprToBuf((&packet));
             packet = sprite_default_packet;
             label_image = SEL_IMAGE(0x9730);
             packet.image = label_image;
-            sprite_set_image_rect((FontDrawPacket *)&packet, label_image, 116, 0, 44, 32);
+            sprite_set_image_rect(&packet, label_image, 116, 0, 44, 32);
             label_x = (s32)(rank_x + 26);
             packet.x = label_x;
             packet.y = rank_y + 6;
-            SprToBuf((void *)((FontDrawPacket *)&packet));
+            SprToBuf((&packet));
         } else {
             font_reset();
             font_set_type(19);
@@ -896,10 +896,10 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             packet.x = (s32)rank_x + rank_width - 4.0f;
             packet.y = (s32)(pos_y + 7);
             packet.z = 5.0f;
-            sprite_set_cell((FontDrawPacket *)&packet, packet.image,
+            sprite_set_cell(&packet, packet.image,
                        ((s32)suffix_cell % 2),
                        ((suffix_cell >> 1) & 0x7F));
-            SprToBuf((void *)((FontDrawPacket *)&packet));
+            SprToBuf((&packet));
         }
     }
 }
@@ -1298,7 +1298,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 font_set_style(2);
                 font_enable_flags(0x40000000);
                 font_set_space_scale(0.5f);
-                font_print_fit_width(80.0f, (FontStateView *)name);
+                font_print_fit_width(80.0f, name);
                 font_reset();
                 font_set_pos(center_x, 12.0f + (14.0f + center_y));
                 font_set_align(1);
@@ -1695,7 +1695,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         result_draw_row_value(list_kind, (void *)row);
         result_draw_row_win_count(list_kind, (void *)row);
     }
-    result_draw_course_records(list_kind, (void *)row);
+    result_draw_course_records(list_kind, row);
     if (mode_current != 10) {
         result_draw_scroll_arrows(list_kind, row->scroll_target, result_page_rows, row->row_height, row->top, row->up_arrow_offset, row->down_arrow_offset);
     }
@@ -1783,7 +1783,7 @@ void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row) {
             }
             width += font_get_max_width(text);
         }
-        sels_find_cup_course(row->course, (void *)&cup, (void *)&index);
+        sels_find_cup_course(row->course, &cup, &index);
         packet = sprite_default_packet;
         packet.image = 0x9800;
         sprite_set_cell_grid(0, 0, 36, 36, 6, 1);
@@ -2065,7 +2065,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
         packet.y = y;
         packet.z = 46.0f;
         packet.flags |= 10;
-        SprToBuf((void *)&packet);
+        SprToBuf(&packet);
     }
 
     packet = obj->icon_packet;
@@ -2074,7 +2074,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
     packet.y = y;
     packet.z = 45.0f;
     packet.flags |= 10;
-    SprToBuf((void *)&packet);
+    SprToBuf(&packet);
 
     packet = obj->icon_packet;
     packet.image = SEL_IMAGE(0x9717);
@@ -2082,7 +2082,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
     packet.y = y;
     packet.z = 40.0f;
     packet.flags |= 10;
-    SprToBuf((void *)&packet);
+    SprToBuf(&packet);
 
     {
         ResultImageIds pilot_images = {{SEL_IMAGE(0x9736), SEL_IMAGE(0x9737), SEL_IMAGE(0x9738), SEL_IMAGE(0x9739)}};
@@ -2117,7 +2117,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
         }
         sprite_set_cell(&packet, packet.image, n % 6, n / 6);
         packet.flags |= 10;
-        SprToBuf((void *)&packet);
+        SprToBuf(&packet);
     }
 }
 /* fzgx:end result_draw_row_monitor */
@@ -2259,13 +2259,13 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
         font_set_color(color);
     }
     if (result_show_pilots != 0) {
-        if (mathutil_str_equal((void *)(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]), "GOMAR & SHIOH")) {
+        if (mathutil_str_equal((rob_chara_names[sels_get_car_chara_id(entry->stock_car)]), "GOMAR & SHIOH")) {
             font_print("GOMAR , SHIOH");
         } else {
             font_print(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]);
         }
     } else if (entry->car < 41) {
-        font_print((char *)car_get_name(entry->car, 0, (void *)buf));
+        font_print(car_get_name(entry->car, 0, buf));
     } else if (IS_VALID_PART_ID(entry->body) && IS_VALID_PART_ID(entry->cockpit) && IS_VALID_PART_ID(entry->booster)) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
@@ -2302,7 +2302,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
         font_set_scale(0.75f, 0.75f);
         font_set_z(48.0f);
         name_buf[16] = 0;
-        strncpy(name_buf, ((const ResultNameRow *)row)->record_name, 16);
+        strncpy(name_buf, row->record_name, 16);
         if (result_mode == 6 && row->index == (s32)((u32)ranking_get_new_record_index())) {
             if (result_name_entry_full != 0) {
                 length = strlen(name_buf);
@@ -2316,7 +2316,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
         for (list_kind = 0; list_kind < length; list_kind += 2) {
             if (strncmp(ptr, "\201\347", 2) == 0) {
                 strncpy(ptr, "  ", 2);
-                strcpy((void *)(ptr + 1), (void *)(ptr + 2));
+                strcpy((ptr + 1), (ptr + 2));
                 ptr += 1;
             } else {
                 ptr += 2;
@@ -2442,7 +2442,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
             font_set_color(highlight_color);
         }
         if (result_show_pilots != 0) {
-            if (mathutil_str_equal((void *)rob_chara_names[sels_get_car_chara_id(row->stock_car)], "GOMAR & SHIOH") != 0) {
+            if (mathutil_str_equal(rob_chara_names[sels_get_car_chara_id(row->stock_car)], "GOMAR & SHIOH") != 0) {
                 font_print_fit_width(170.0f, (FontStateView *)"GOMAR , SHIOH");
             } else {
                 font_print_fit_width(170.0f, (FontStateView *)rob_chara_names[sels_get_car_chara_id(row->stock_car)]);
@@ -2823,7 +2823,7 @@ void result_set_right_scissor_outline(const FontDrawPacket *packet, FontVertex *
     u32 width;
 
     result_set_scissor(result_right_scissor_x, result_scissor_y, result_right_scissor_width, result_scissor_height);
-    sprite_outline_callback((void *)packet, vertices);
+    sprite_outline_callback(packet, vertices);
 
     height = screen_get_xfb_height() & 0xffff;
     width = screen_get_fb_width() & 0xffff;

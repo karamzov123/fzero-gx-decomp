@@ -2544,7 +2544,7 @@ void effect_draw_rstart_e3scn_ring(EffectObject *p)
     if (test_sphere_in_frustum(&child->vec, p->scale) == 0) {
         return;
     }
-    entity = (RingDrawModel *)EFFECT_MODEL(EFFECT_MODEL_14);
+    entity = EFFECT_MODEL(EFFECT_MODEL_14);
     mathutil_mtxA_set_3x3_identity();
     d = p->scale / entity->radius;
     mathutil_mtxA_scale_uniform(d * t);
@@ -2677,7 +2677,7 @@ void effect_draw_car_front_thunder(EffectObject *e) {
                 off.z += (f64)(3.0 * (effect_rand15() / 32767.0f));
             }
             mathutil_mtxA_set_3x3(mtx);
-            mathutil_mtxA_set_translate((Vec3 *)&position);
+            mathutil_mtxA_set_translate(&position);
             mathutil_mtxA_tf_point(&off, &p->pos);
             p->color = color;
             ++wave;
@@ -2818,7 +2818,7 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
             point_offset.z = point_offset.z + (f64)(3.0 * EFFECT_RAND01());
         }
         mathutil_mtxA_set_3x3(&mtx);
-        mathutil_mtxA_set_translate((Vec3 *)&position);
+        mathutil_mtxA_set_translate(&position);
         mathutil_mtxA_tf_point(&point_offset, &point->pos);
         point->color = *(u32 *)rgba;
         jitter = 0.1 * i;
@@ -2987,7 +2987,7 @@ void effect_draw_car_belt(EffectObject *effect) {
  mid.x=0.5f*(head.x+tail.x);
  mid.y=0.5f*(head.y+tail.y);
  mid.z=0.5f*(head.z+tail.z);
- length=0.9*mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&head,(Vec3 *)&tail));
+ length=0.9*mathutil_sqrt(mathutil_vec_distance_sq(&head,&tail));
  mathutil_calc_look_at_pitch_yaw(&head,&tail,&ax,&ay);
  mathutil_mtxA_from_translate(&mid);mathutil_mtxA_rotate_y(ay);mathutil_mtxA_rotate_x(ax);
  mathutil_mtxA_scale_xyz(1.0f,1.0f,length/scale);
@@ -3263,7 +3263,7 @@ void effect_update_car_spark(EffectObject *obj) {
         up.z = 0.0f;
         mathutil_mtxA_tf_vec(&up, &up);
         length(&obj->vel);
-        len = -0.03f * mathutil_vec_dot_prod((Vec3 *)&up, (Vec3 *)&obj->vel);
+        len = -0.03f * mathutil_vec_dot_prod(&up, &obj->vel);
         obj->vel.x += up.x * len;
         obj->vel.y += up.y * len;
         obj->vel.z += up.z * len;
@@ -3383,7 +3383,7 @@ void effect_draw_car_spark(EffectObject *effect) {
     }
     if (effect->model != NULL) {
         len2 = effect_clamped_len_sq(&effect->vel);
-        mathutil_mtxA_from_mtxB_translate((CamEntry *)&effect->pos);
+        mathutil_mtxA_from_mtxB_translate(&effect->pos);
         mathutil_mtxA_rotate_y(effect->rot.y);
         mathutil_mtxA_rotate_x(effect->rot.x);
         mathutil_mtxA_rotate_z(effect->rot.z);
@@ -3405,10 +3405,10 @@ void effect_draw_car_spark(EffectObject *effect) {
         draw.half_size = 0.70710677f * (2.0f * len2);
         ptclput_add_quad(&draw, model);
     } else {
-        mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
-        mathutil_mtxA_tf_point((Vec3 *)&effect->prev_pos, (Vec3 *)&prev);
+        mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
+        mathutil_mtxA_tf_point(&effect->prev_pos, &prev);
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_tf_point((Vec3 *)&effect->pos, (Vec3 *)&a.pos);
+        mathutil_mtxA_tf_point(&effect->pos, &a.pos);
         bp = &b;
         effect_extrapolate(&b.pos, &prev, &a.pos);
         mathutil_mtxA_from_identity();
@@ -3556,7 +3556,7 @@ void effect_draw_car_thunder02(EffectObject *object) {
         if (allocated != 0) {
             allocated->callback = (void *)effect_draw_car_thunder02_node;
             allocated->object = object;
-            ord_tbl_insert_node( (void **)(node), (void **)(allocated));
+            ord_tbl_insert_node( node, allocated);
         }
     }
 }
@@ -3624,9 +3624,9 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     mathutil_vec_normalize_len(vec);
     tan_x=vec[0]*tan_len; tan_y=vec[1]*tan_len; tan_z=vec[2]*tan_len;
     vec[0]=tan_x; vec[1]=tan_y; vec[2]=tan_z;
-    curve_x=(uintptr_t)((u8 *)effect_car_thunder02_curve_x);
-    curve_y=(uintptr_t)((u8 *)effect_car_thunder02_curve_y);
-    curve_z=(uintptr_t)((u8 *)effect_car_thunder02_curve_z);
+    curve_x=(uintptr_t)(effect_car_thunder02_curve_x);
+    curve_y=(uintptr_t)(effect_car_thunder02_curve_y);
+    curve_z=(uintptr_t)(effect_car_thunder02_curve_z);
     (*(f32 *)((curve_x)+(8))) =curve_start.x; (*(f32 *)((curve_x)+(12))) =tan_x; (*(f32 *)((curve_x)+(16))) =vec[0]; (*(f32 *)((curve_x)+(28))) =curve_end.x;
     end_tan_x=effect->dir.x *bend;
     (*(f32 *)((curve_y)+(8))) =curve_start.y; (*(f32 *)((curve_y)+(12))) =tan_y;
@@ -3667,7 +3667,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     seed*=0x41C64E6D;
     seed+=12345;
     random=((seed>>16)&0x7FFF)/32767.0f;
-    model=(ThunderModel *)EFFECT_MODEL(EFFECT_MODEL_20);
+    model=EFFECT_MODEL(EFFECT_MODEL_20);
     base=0.25f*effect->intensity;
     effect_rand_seed =seed;
     radius=1.0f+base;
@@ -3684,7 +3684,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     memset(&sprite,0,sizeof(sprite));
     colorR=brightness*effect->color.x; colorG=brightness*effect->color.y; colorB=brightness*effect->color.z;
     sprite.color.r=__OSf32tou8(colorR); sprite.color.g=__OSf32tou8(colorG); sprite.color.b=__OSf32tou8(colorB); sprite.color.a=255;
-    mathutil_mtxA_from_mtxB_translate((CamEntry *)&curve_end); mathutil_mtxA_set_3x3_identity();
+    mathutil_mtxA_from_mtxB_translate(&curve_end); mathutil_mtxA_set_3x3_identity();
     if(test_sphere_in_frustum(&model->pos,radius)!=0) {
         psvec_set(vec,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
         end_dist=length((Vec3 *)vec);
@@ -3695,7 +3695,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
         sprite.size =0.7071067690849304f*radius; sprite.rotZ =0;
         bg_draw_sprite(&sprite);
     }
-    mathutil_mtxA_from_mtxB_translate((CamEntry *)&curve_start); mathutil_mtxA_set_3x3_identity();
+    mathutil_mtxA_from_mtxB_translate(&curve_start); mathutil_mtxA_set_3x3_identity();
     if(test_sphere_in_frustum(&model->pos,radius)!=0) {
         psvec_set(vec,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
         start_dist=length((Vec3 *)vec);
@@ -3708,7 +3708,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     }
     if(effect->is_ufo == 1) {
         quad_model=EFFECT_MODEL(EFFECT_MODEL_36) ;
-        mathutil_mtxA_from_mtxB_translate((CamEntry *)&car_pos);
+        mathutil_mtxA_from_mtxB_translate(&car_pos);
         mathutil_mtxA_set_3x3_rotate_y(effect->rot_y); mathutil_mtxA_rotate_x(effect->rot_x);
         memset(&quad,0,sizeof(quad)); mathutil_mtxA_to_mtx(quad.mtx);
         size=2.5f*effect->scale;
@@ -3958,7 +3958,7 @@ void effect_draw_car_emergency(EffectObject *object) {
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
         entry = ord_tbl_get_entry_for_pos(result);
-        event = (FZeroEvent *)ord_tbl_alloc_node(12);
+        event = ord_tbl_alloc_node(12);
         if (event != 0) {
             event->callback = (void *)effect_draw_car_emergency_node;
             event->owner = object;
@@ -4085,7 +4085,7 @@ static inline f32 effect_bg_thunder01_orient(EffectObject *effect, Vec3 *startAr
     mid.x = 0.5f * (end.x + start.x);
     mid.y = 0.5f * (end.y + start.y);
     mid.z = 0.5f * (end.z + start.z);
-    len = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&end, (Vec3 *)&start));
+    len = mathutil_sqrt(mathutil_vec_distance_sq(&end, &start));
     mathutil_mtxA_from_mtxB_translate(&mid);
     mathutil_mtxA_rotate_y((s16)-yaw);
     mathutil_mtxA_rotate_z((s16)((s32)(4096.0f * effect->roll_factor) - 0x1000));
@@ -4270,10 +4270,10 @@ void effect_update_car_leaf(EffectObject *obj) {
     up.z = 0.0f;
     mathutil_mtxA_tf_vec(&up, &up);
 
-    len = mathutil_sqrt(effect_len_sq((Vec3 *)&obj->vel));
+    len = mathutil_sqrt(effect_len_sq(&obj->vel));
     drag = effect_clampd((f64)(0.141 * len) - 0.7f, -0.7f, -0.03f);
 
-    scale = (f32)drag * mathutil_vec_dot_prod((Vec3 *)&up, (Vec3 *)&obj->vel);
+    scale = (f32)drag * mathutil_vec_dot_prod(&up, &obj->vel);
     obj->vel.x += up.x * scale;
     obj->vel.y += up.y * scale;
     obj->vel.z += up.z * scale;
@@ -4543,7 +4543,7 @@ void effect_update_car_turbo_end(EffectObject *p) {
     mathutil_mtxA_tf_vec(&up, &up);
 
     /* take away 90% of the velocity along the up axis */
-    s = -0.9f * mathutil_vec_dot_prod((Vec3 *)&up, (Vec3 *)&p->vel);
+    s = -0.9f * mathutil_vec_dot_prod(&up, &p->vel);
     p->vel.x += up.x * s;
     p->vel.y += up.y * s;
     p->vel.z += up.z * s;
@@ -4786,7 +4786,7 @@ int effect_init_hboard_plane_impl(HboardPlaneEffect *obj) {
     f32 value;
 
     obj->tex = alloc_from_heap(__OSCurrHeap, sizeof(EffectChild), "effect.c", 0x17a6);
-    child = (EffectChild *)obj->tex;
+    child = obj->tex;
     size = GXGetTexBufferSize(0x14, 0xe, 0, 0, 0);
     child->image = alloc_from_heap(__OSCurrHeap, size, "effect.c", 0x17ab);
 
@@ -4852,11 +4852,11 @@ int effect_update_hboard_plane_impl(HboardPlaneEffectView *self) {
     self->local_pos[0] += self->vel_x;
     self->local_pos[1] += self->vel_y;
     self->local_pos[2] += self->vel_z;
-    mathutil_mtxA_tf_point( (Vec3 *)(self->local_pos), (Vec3 *)(self->pos));
+    mathutil_mtxA_tf_point( self->local_pos, self->pos);
     mathutil_mtxA_from_mtx((u8 *)self + 0xb8);
     mathutil_mtxA_normalize_axes();
     mathutil_mtxA_rigid_invert();
-    mathutil_mtxA_tf_point( (Vec3 *)(self->pos), (Vec3 *)(self->pos));
+    mathutil_mtxA_tf_point( self->pos, self->pos);
     self->rot_vel_x = 0.98f * self->rot_vel_x;
     self->rot_x += self->rot_vel_x;
     self->scale_speed *= 1.06f;
@@ -4906,7 +4906,7 @@ typedef struct HboardDistortEffect {
 
 void effect_draw_hboard_plane_distort_tex(void *effect)
 {
-    HboardDistortEffect *self = (HboardDistortEffect *)effect;
+    HboardDistortEffect *self = effect;
     s32 w;
     s32 h;
     s32 hw;
@@ -4942,7 +4942,7 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
     gx_cache_set_tex_copy_src((s32)vp[0], (s32)vp[1], w, h);
     gx_cache_set_tex_copy_dst(hw, hh, 0, 1);
     GXCopyTex(tex->image_buffer, 1);
-    GXInitTexObj((HboardTexObj *)tex, tex->image_buffer, hw, hh, 0, 0, 0, 0);
+    GXInitTexObj(tex, tex->image_buffer, hw, hh, 0, 0, 0, 0);
     GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     gx_cache_set_scissor((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
@@ -4962,7 +4962,7 @@ typedef struct HboardRingEffect {
 } HboardRingEffect;
 
 void effect_draw_hboard_plane_distort_ring(void *effect) {
-    HboardRingEffect *self = (HboardRingEffect *)effect;
+    HboardRingEffect *self = effect;
     s32 inneralpha;
     void * obj;
     f32 radius, middle, outer;
@@ -5035,9 +5035,9 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
 
     buf = boot_picture_image_ptr;
     GXGetViewportv(viewport);
-    w = (s32)((2)[viewport]) >> 1;
-    h = (s32)((3)[viewport]) >> 1;
-    gx_cache_set_tex_copy_src((s32)((0)[viewport]), (s32)((1)[viewport]), (s32)((2)[viewport]), (s32)((3)[viewport]));
+    w = (s32)(2[viewport]) >> 1;
+    h = (s32)(3[viewport]) >> 1;
+    gx_cache_set_tex_copy_src((s32)(0[viewport]), (s32)(1[viewport]), (s32)(2[viewport]), (s32)(3[viewport]));
     gx_cache_set_tex_copy_dst(w, h, 4, 1);
     GXCopyTex(buf, 0);
     GXInitTexObj(&screen_tex, buf, w, h, 4, 0, 0, 0);
@@ -5051,12 +5051,12 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     mathutil_mtxA_from_identity();
     {
         f32 hh = -0.5f;
-        f32 t = hh * ((1)[proj]);
+        f32 t = hh * (1[proj]);
         hh = 0.5f;
         av_system_mathutil_data->mtxA[0][0] = t;
-        av_system_mathutil_data->mtxA[0][2] = hh + (hh * ((2)[proj]));
-        av_system_mathutil_data->mtxA[1][1] = hh * ((3)[proj]);
-        av_system_mathutil_data->mtxA[1][2] = hh + (hh * ((4)[proj]));
+        av_system_mathutil_data->mtxA[0][2] = hh + (hh * (2[proj]));
+        av_system_mathutil_data->mtxA[1][1] = hh * (3[proj]);
+        av_system_mathutil_data->mtxA[1][2] = hh + (hh * (4[proj]));
     }
     mathutil_mtxA_to_mtx(mtx);
     mathutil_mtxA_pop();
@@ -5380,7 +5380,7 @@ void effect_reset_car_spin_atk_trail(EffectObject *effect) {
     effect->rot.z = 0;
 
     effect->prev_pos = effect->pos;
-    dst = (Vec3 *)effect->user_data;
+    dst = effect->user_data;
 
     for (i = 0; i < camera_get_view_count() * 8; i++) {
         *dst++ = effect->pos;
@@ -5465,11 +5465,11 @@ void effect_draw_car_spin_atk(EffectObject *object) {
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&local, 6.0f) != 0) {
         target = ord_tbl_get_entry_for_pos(&local);
-        event = (struct SpinAtkDrawNode *)ord_tbl_alloc_node(sizeof(struct SpinAtkDrawNode));
+        event = ord_tbl_alloc_node(sizeof(struct SpinAtkDrawNode));
         if (event != 0) {
             event->callback = (void *)effect_draw_car_spin_atk_node;
             event->owner = object;
-            ord_tbl_insert_node( (void **)(target), (void **)(event));
+            ord_tbl_insert_node( target, event);
         }
     }
 }
@@ -5546,7 +5546,7 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         trail = effect->user_data;
         trail_points = &trail->a[head] + camera_get_current_view() * 8;
         mathutil_mtxA_from_mtxB();
-        mathutil_mtxA_tf_point((Vec3 *)&effect->pos, trail_points + 1);
+        mathutil_mtxA_tf_point(&effect->pos, trail_points + 1);
         half = 0.5;
         prev_view_mtx = game_scene_work->prev_view_mtx;
         mid.x = half * (effect->pos.x + effect->prev_pos.x);
@@ -5559,8 +5559,8 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         mtx[3] = tx;
         mtx[7] = ty;
         mtx[11] = tz;
-        mathutil_mtxA_from_mtx((Vec3 *)mtx);
-        mathutil_mtxA_tf_point(&mid, (Vec3 *)trail_points);
+        mathutil_mtxA_from_mtx(mtx);
+        mathutil_mtxA_tf_point(&mid, trail_points);
         segment_count = effect->per_type_int;
         if ((s32)segment_count < 8) {
             effect->per_type_int = segment_count + 2;
@@ -5595,7 +5595,7 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         base_size = tenth * effect->intensity;
         trail_ratio = i / effect->per_type_int;
         faded_size = base_size * (unit - trail_ratio);
-        model = (EffectModel *)EFFECT_MODEL(EFFECT_MODEL_14);
+        model = EFFECT_MODEL(EFFECT_MODEL_14);
         seed = effect_rand_seed * rand_mul + 12345;
         random = (seed >> 16) & 0x7FFF;
         effect_rand_seed = seed;
@@ -5637,10 +5637,10 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         blue = __OSf32tou8(blue_f);
         sprite.color.a = 255;
         sprite.color.b = blue;
-        point_pos = *(Vec3 *)point;
+        point_pos = *point;
         mathutil_mtxA_set_3x3_identity();
-        mathutil_mtxA_set_translate((Vec3 *)&point_pos);
-        if (test_sphere_in_frustum((void *)&model->center, radius) != 0) {
+        mathutil_mtxA_set_translate(&point_pos);
+        if (test_sphere_in_frustum(&model->center, radius) != 0) {
             f32 x = point_pos.x;
             f32 y = point_pos.y;
             f32 z = point_pos.z;
@@ -5670,7 +5670,7 @@ void effect_init_car_break_smoke(EffectObject *object) {
 
 /* fzgx:begin effect_update_car_break_smoke */
 void effect_update_car_break_smoke(EffectObject *effect) {
-    EffectObject *o = (EffectObject *)effect;
+    EffectObject *o = effect;
     f32 delta;
     f32 accel_x;
     f32 factor;
@@ -5750,7 +5750,7 @@ void effect_draw_car_break_smoke(EffectObject *self) {
         if (node != 0) {
             node->callback = (void *)effect_draw_smoke_node;
             node->owner = self;
-            ord_tbl_insert_node( (void **)(entry), (void **)(node));
+            ord_tbl_insert_node( entry, node);
         }
     }
 }
@@ -5953,12 +5953,12 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
         effect->vel.y *= 0.96;
         effect->vel.z *= 0.96;
     }
-    dot = mathutil_vec_dot_prod((Vec3 *)&normal, (Vec3 *)&d);
+    dot = mathutil_vec_dot_prod(&normal, &d);
     if (dot < 0.025) {
         depth = (model->radius * effect->scale) - dot;
         effect->per_type_vec_b = normal;
         effect->scale_target = depth;
-        vdot = mathutil_vec_dot_prod((Vec3 *)&effect->vel, (Vec3 *)&normal);
+        vdot = mathutil_vec_dot_prod(&effect->vel, &normal);
         if (vdot < 0.0) {
             push = vdot;
             push *= -1.0;
@@ -6139,7 +6139,7 @@ void effect_draw_car_break_ball(EffectObject *object) {
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos.x, object->scale) != 0) {
         result = ord_tbl_get_entry_for_pos(local);
-        event = (Event *)ord_tbl_alloc_node(0xc);
+        event = ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->callback = (void *)effect_draw_car_break_ball_node;
             event->owner = object;
@@ -6263,11 +6263,11 @@ void effect_draw_car_break_ball_bomb(EffectObject *object) {
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
         result = ord_tbl_get_entry_for_pos(&object->pos);
-        event = (EffectEvent *)ord_tbl_alloc_node(0xc);
+        event = ord_tbl_alloc_node(0xc);
         if (event != 0) {
             event->callback = (void *)effect_draw_car_break_ball_bomb_node;
             event->owner = object;
-            ord_tbl_insert_node( (void **)(result), (void **)(event));
+            ord_tbl_insert_node( result, event);
         }
     }
 }
@@ -6478,7 +6478,7 @@ void effect_update_car_ufo(EffectObject *eff) {
             eff->timer = t + 1;
         }
     }
-    car_get_pos(eff->car_index, (Triple *)&pos);
+    car_get_pos(eff->car_index, &pos);
     car_get_body_mtx(eff->car_index, mtx);
     if (moving != 0) {
         bob = 0.3 * mathutil_sin(182.04444885253906f * game_frame_count);
@@ -6622,7 +6622,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     }
     old_scale = ctrl->scale;
     ctrl->scale = old_scale + (0.01f * (ctrl->scale_target - old_scale));
-    vec_len = mathutil_sqrt(effect_len_sq((Vec3 *)&ctrl->per_type_vec_a));
+    vec_len = mathutil_sqrt(effect_len_sq(&ctrl->per_type_vec_a));
     offset_len = vec_len;
     if (offset_len < 0.0f) offset_len = 0.0f;
     else if (offset_len > 0.7f) offset_len = 0.7f;
@@ -6735,9 +6735,9 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         off = back;
         mathutil_mtxA_tf_point(&off, &effect.pos);
     }
-    effect.per_type_vec_a.x = 0.5f * (effect.pos.x + ((Vec3 *)&car_pos)->x);
-    effect.per_type_vec_a.y = 0.5f * (effect.pos.y + ((Vec3 *)&car_pos)->y);
-    effect.per_type_vec_a.z = 0.5f * (effect.pos.z + ((Vec3 *)&car_pos)->z);
+    effect.per_type_vec_a.x = 0.5f * (effect.pos.x + (&car_pos)->x);
+    effect.per_type_vec_a.y = 0.5f * (effect.pos.y + (&car_pos)->y);
+    effect.per_type_vec_a.z = 0.5f * (effect.pos.z + (&car_pos)->z);
     effect.per_type_vec_b.x = ctrl->vel.x;
     effect.per_type_vec_b.y = ctrl->vel.y;
     effect.per_type_vec_b.z = ctrl->vel.z;
@@ -6753,12 +6753,12 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     }
 
     {
-        mathutil_vec_cross_prod((Vec3 *)&ctrl->vel, (Vec3 *)&effect.per_type_vec_b, (Vec3 *)&cross);
+        mathutil_vec_cross_prod(&ctrl->vel, &effect.per_type_vec_b, &cross);
         effect.dir.x = cross.x + (0.4f * (EFFECT_RAND01() - 0.5f));
         effect.dir.y = cross.y + (0.4f * (EFFECT_RAND01() - 0.5f));
         effect.dir.z = cross.z + (0.4f * (EFFECT_RAND01() - 0.5f));
     }
-    mathutil_vec_normalize_len((EffectPaddedVecTriple *)&effect.dir);
+    mathutil_vec_normalize_len(&effect.dir);
     effect.per_type_short_a = 24;
     effect_spawn(&effect);
 }
@@ -7040,14 +7040,14 @@ void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
     }
 
     entry = ord_tbl_get_entry_for_pos(&effect->pos);
-    node = (SmokeDrawNode *)ord_tbl_alloc_node(sizeof(SmokeDrawNode));
+    node = ord_tbl_alloc_node(sizeof(SmokeDrawNode));
     if (node == 0) {
         return;
     }
 
     node->callback = (void *)effect_draw_smoke_node;
     node->owner = effect;
-    ord_tbl_insert_node( (void **)(entry), (void **)(node));
+    ord_tbl_insert_node( entry, node);
 }
 /* fzgx:end effect_draw_car_bomb_missile_smoke */
 

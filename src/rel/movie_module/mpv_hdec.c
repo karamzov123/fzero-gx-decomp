@@ -296,7 +296,7 @@ int MPVHDEC_DecPicture(MPVContext *context, SJ *stream) {
     for (;;) {
         SJCK chunk;
 
-        error = mpvhdec_SeekDelim((MPVContext *)context, stream, -1);
+        error = mpvhdec_SeekDelim(context, stream, -1);
         if (error != 0) {
             return MPV_ReportError(context, error);
         }
@@ -329,7 +329,7 @@ int MPV_GoNextDelimSj(SJ *stream) {
             stream->interface->unget_chunk(stream, 1, &remainder);
             continue;
         }
-        delimiter_type = ((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(delimiter)));
+        delimiter_type = ((int)MPV_CheckDelim( (const unsigned char *)(delimiter)));
         SJ_SplitChunk( &chunk, delimiter - chunk.data, &chunk, &remainder);
         stream->interface->put_chunk(stream, 0, &chunk);
         stream->interface->unget_chunk(stream, 1, &remainder);
@@ -357,7 +357,7 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
             context->stc_code_1 = atoi((const char *)current + 0x18);
             context->stc_code_2 = atoi((const char *)current + 0x20);
         }
-        if (((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(current))) != 0) {
+        if (((int)MPV_CheckDelim( (const unsigned char *)(current))) != 0) {
             break;
         }
     }
@@ -406,9 +406,9 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     }
     copy_size = delimiter_offset;
     if (index == 1) {
-        sequence_result = mpvhdec_ParseSeqUserData( (MPVContext *)(MPVContext *)(context), data, delimiter_offset);
+        sequence_result = mpvhdec_ParseSeqUserData( (MPVContext *)(context), data, delimiter_offset);
     }
-    user_sj = ((index)[context->user_streams]).stream;
+    user_sj = (index[context->user_streams]).stream;
     if (user_sj != 0) {
         (user_sj->interface)->get_chunk(
             user_sj, 0, copy_size, &first);
@@ -423,10 +423,10 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
             (user_sj->interface)->put_chunk(user_sj, 1,
                                                                                       &second);
         }
-        if (((index)[context->user_streams]).callback !=
+        if ((index[context->user_streams]).callback !=
             0) {
-            ((index)[context->user_streams]).callback(
-                ((index)[context->user_streams])
+            (index[context->user_streams]).callback(
+                (index[context->user_streams])
                     .callback_argument,
                 index);
         }
@@ -494,7 +494,7 @@ s32 mpvhdec_DecPicHeader(MPVContext *ctx, SJ *stream) {
     ctx->user_data_index = 3;
     stream->interface->get_chunk(stream, 1, 0x7fffffff, &ctx->chunk);
     p = (u32 *)((uintptr_t)ctx->chunk.data & ~3);
-    shift = ((u8 *)ctx->chunk.data - (u8 *)p) * 8;
+    shift = (ctx->chunk.data - (u8 *)p) * 8;
     word = BE32(p[1]);
     p += 2;
     if (shift >= 32) { word = BE32(*p++); shift -= 32; }
@@ -702,7 +702,7 @@ int mpvhdec_DecSeqHeader(MPVContext *context, SJ *stream) {
     context->user_data_index = 1;
     stream->interface->get_chunk(stream, 1, 0x7FFFFFFF, &context->chunk);
     p = (u32 *)((uintptr_t)context->chunk.data & ~3);
-    shift = ((u8 *)context->chunk.data - (u8 *)p) * 8;
+    shift = (context->chunk.data - (u8 *)p) * 8;
     word = BE32(p[1]);
     p += 2;
     if (shift >= 32) {
@@ -838,7 +838,7 @@ static inline void mpvhdec_ConsumeDelim(MPVContext *context, SJ *stream) {
         stream, 1, 0x7FFFFFFF, &context->chunk);
     p = (u32 *)((uintptr_t)context->chunk.data & ~3);
     initial = BE32(p[1]);
-    bits = ((u8 *)context->chunk.data - (u8 *)p) * 8;
+    bits = (context->chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -867,7 +867,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
         stream, 1, 0x7FFFFFFF, &context->chunk);
     p = (u32 *)((uintptr_t)context->chunk.data & ~3);
     initial = BE32(p[1]);
-    bits = ((u8 *)context->chunk.data - (u8 *)p) * 8;
+    bits = (context->chunk.data - (u8 *)p) * 8;
     p += 2;
     if (bits >= 32) {
         bits -= 32;
@@ -876,7 +876,7 @@ static inline void mpvhdec_ConsumeUserData(MPVContext *context, SJ *stream) {
     if (bits) {
         initial <<= bits;
     }
-    mpvhdec_ReadUserData((MPVContext *)context, context->chunk.data,
+    mpvhdec_ReadUserData(context, context->chunk.data,
                context->chunk.len);
     context->chunk_bit_offset = bits & 7;
     cnt = (bits - context->chunk_bit_offset + 7) >> 3;

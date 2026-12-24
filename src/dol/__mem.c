@@ -87,8 +87,8 @@ FZGX_SECTION(".init") void *memcpy(void *dest, const void *src, size_t n) {
     const u8 *s;
     u8 *d;
 
-    d = (u8 *)dest;
-    s = (const u8 *)src;
+    d = dest;
+    s = src;
     if (s >= d) {
         s--;
         d--;

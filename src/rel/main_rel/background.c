@@ -1874,18 +1874,18 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 lod_table = &background_lod_table_multiview;
                 if (view_count == 2) lod_table = &background_lod_table_2view;
             }
-            selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
+            selected_lod_model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, lod_table, max_scale);
         } else if (STATE.view_count >= 3) {
             if (use_view_lod != 0 && (OBJ->flags & 0x200000) == 0 && (model_set->flags & 0x40) == 0) {
-                selected_lod_model = (struct AvModel *)stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
+                selected_lod_model = stage_select_lod_model_by_table(model_set, &lod_id, &draw_alpha, &background_lod_table_view_lod, max_scale);
             } else if ((model_set->flags & 0x41) != 0) {
-                selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
+                selected_lod_model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
             } else {
                 selected_lod_model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
                 draw_alpha = 1.0f;
             }
         } else if ((model_set->flags & 0x41) != 0) {
-            selected_lod_model = (struct AvModel *)stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
+            selected_lod_model = stage_select_lod_model_with_fade(model_set, &lod_id, &draw_alpha, STATE.multi_view, max_scale);
         } else {
             selected_lod_model = (struct AvModel *)stage_select_lod_model(model_set, &lod_id, STATE.multi_view, max_scale);
             draw_alpha = 1.0f;
@@ -1910,7 +1910,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                     mathutil_mtxA_mult_right(OBJ->skeleton->skeleton->joints[29].mtx);
                     psvec_set(&creature_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     mathutil_mtxA_from_mtxB();
-                    mathutil_mtxA_rigid_inv_tf_point((Vec3f *)&creature_pos, (Vec3f *)&creature_pos);
+                    mathutil_mtxA_rigid_inv_tf_point(&creature_pos, &creature_pos);
                     bg_san_get_creature_prev_pos(&creature_prev_pos, creature_count);
                     creature_sect = coli_find_nearest_sect(&creature_pos, &sweep_ratio);
                     if (coli_sweep_course(&creature_pos, (BackgroundSweepPrevPos *)&creature_prev_pos, &sweep_ratio, sweep_normal, 0x440200, &creature_sect, 1, 0, 0, 0) != 0)
@@ -1938,7 +1938,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             object_skeleton = OBJ->skeleton;
             center_joint = object_skeleton->skeleton->joints;
             center_joint = (SkeletonJoint *)center_joint + background_anim_models[object_skeleton->kind].center_joint;
-            mathutil_mtxA_mult_right(((SkeletonJoint *)center_joint)->mtx);
+            mathutil_mtxA_mult_right(center_joint->mtx);
             frustum_visible = test_scaled_sphere_in_frustum(&model->center, model->radius, max_scale);
             mathutil_mtxA_pop();
         } else {
@@ -2004,7 +2004,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 game_scene_work->depthOffset = -90000.0f;
             if (skinned_flags != 0) {
                 object_skeleton = OBJ->skeleton;
-                background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
+                background_draw_joint_model(model, object_skeleton->skeleton, background_anim_models[object_skeleton->kind].joints);
             } else objput_draw_model(model);
             objput_set_dst_alpha(1, 255);
             previous = 0;
@@ -2018,7 +2018,7 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
                 previous = model;
             } else if (skinned_flags != 0) {
                 object_skeleton = OBJ->skeleton;
-                background_draw_joint_model(model, object_skeleton->skeleton, (void *)background_anim_models[object_skeleton->kind].joints);
+                background_draw_joint_model(model, object_skeleton->skeleton, background_anim_models[object_skeleton->kind].joints);
                 previous = 0;
             } else if ((OBJ->flags & 0x200000) != 0) {
                 objput_draw_model_immediate(model);
@@ -2123,9 +2123,9 @@ void background_setup_view(void) {
     if ((current_background.view_lod.keep_draw_areas == 0 && current_background.view_count >= 3) || camera_is_live_stage_shot() != 0 || target == -1) {
         draw_mask = 0x80000000;
     } else if (stcoli_data != NULL && target >= 0) {
-        car = ((CarBodyRestartView *)car_get_body(target));
-        progress = ((CarProgressSectView *)car_get_progress(target));
-        car_get_pos(target, (void *)(ViewSetupVec *)(&pos));
+        car = (car_get_body(target));
+        progress = (car_get_progress(target));
+        car_get_pos(target, (ViewSetupVec *)(&pos));
         flags = car_get_flags(target);
         restart_timer = car != NULL ? car->restart_timer : 0;
         if (progress != NULL && progress->followed_sect >= 0) {
@@ -2149,7 +2149,7 @@ void background_setup_view(void) {
                 pos = (((ViewSetupVec *)&background_last_car_pos))[slot];
                 group = background_last_draw_areas[slot];
             } else {
-                background_last_draw_areas[slot] |= coli_get_draw_area_flags( (void *)(ViewSetupVec *)(&pos), 0x7FFFFFFF);
+                background_last_draw_areas[slot] |= coli_get_draw_area_flags( (ViewSetupVec *)(&pos), 0x7FFFFFFF);
                 background_last_draw_areas[slot] |= group;
                 stored = background_last_draw_areas[slot];
             }
@@ -2163,7 +2163,7 @@ void background_setup_view(void) {
             (((ViewSetupVec *)&background_last_car_pos))[slot] = pos;
             background_last_draw_areas[slot] = group;
         }
-        draw_mask = coli_get_draw_area_flags( (void *)(ViewSetupVec *)(&pos), 0x7FFFFFFF);
+        draw_mask = coli_get_draw_area_flags( (ViewSetupVec *)(&pos), 0x7FFFFFFF);
         if (current_background.index == 4) {
             if (stage_get_course_id() == 27) {
                 draw_mask &= 0x7FFFFFF9;
@@ -2366,7 +2366,7 @@ void background_for_each_named_model(void *name_rules, FilterCallback callback) 
         for (; n > 0; n--, e++) {
             s = e->name;
             slen = strlen(s);
-            q = (NameFilter *)name_rules;
+            q = name_rules;
             for (idx = 0; q->str != 0; idx++, q++) {
                 switch (q->type) {
                 case 0:
@@ -2638,7 +2638,7 @@ void background_free_skeletons(CourseObject *items, s32 count) {
         if ((items->flags & 0x1000) != 0 &&
             items->skeleton != 0 &&
             items->skeleton->skeleton != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)items->skeleton->skeleton, "background.c", 0x92b);
+            alloc_free_to_heap(__OSCurrHeap, items->skeleton->skeleton, "background.c", 0x92b);
             items->skeleton->skeleton = 0;
         }
         i++;

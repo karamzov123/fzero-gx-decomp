@@ -270,12 +270,12 @@ void ClearArena(void) {
     }
     if ((uintptr_t)OSGetArenaLo() < (uintptr_t)__OSSavedRegionStart) {
         if ((uintptr_t)OSGetArenaHi() <= (uintptr_t)__OSSavedRegionStart) {
-            memset((void *)OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+            memset(OSGetArenaLo(), 0U, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
             return;
         }
         memset(OSGetArenaLo(), 0U, (u32)__OSSavedRegionStart - (u32)OSGetArenaLo());
         if ((uintptr_t)OSGetArenaHi() > (uintptr_t)__OSSavedRegionEnd) {
-            memset((void *)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
+            memset(__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - (u32)__OSSavedRegionEnd);
         }
     }
 }
@@ -424,10 +424,10 @@ void OSExceptionInit(void) {
     oldOpCode = *opCodeAddr;
     handlerStart = (u8 *)__OSEVStart;
     handlerSize = (u32)((u8 *)__OSEVEnd - (u8 *)__OSEVStart);
-    destAddr = (void *)OSPhysicalToCached(0x60);
+    destAddr = OSPhysicalToCached(0x60);
     if (*(u32 *)destAddr == 0) {
         DBPrintf("Installing OSDBIntegrator\n");
-        memcpy(destAddr, (void *)__OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
+        memcpy(destAddr, __OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         DCFlushRangeNoSync(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
         PPC_SYNC();
         ICInvalidateRange(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
@@ -441,7 +441,7 @@ void OSExceptionInit(void) {
         *opCodeAddr = oldOpCode | exception;
         if (__DBIsExceptionMarked(exception)) {
             DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
-            memcpy((void *)__DBVECTOR, (void *)__OSDBINTEND,
+            memcpy(__DBVECTOR, __OSDBINTEND,
                    (u32)__OSDBJUMPEND - (u32)__OSDBINTEND);
         } else {
             u32 *ops = (u32 *)__DBVECTOR;
@@ -451,7 +451,7 @@ void OSExceptionInit(void) {
             }
         }
         destAddr =
-            (void *)OSPhysicalToCached(__OSExceptionLocations[(u32)exception]);
+            OSPhysicalToCached(__OSExceptionLocations[(u32)exception]);
         memcpy(destAddr, handlerStart, handlerSize);
         DCFlushRangeNoSync(destAddr, handlerSize);
         PPC_SYNC();

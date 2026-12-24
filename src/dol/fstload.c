@@ -83,7 +83,7 @@ void __fstLoad() {
     static DVDCommandBlock block;
     void *arenaHi;
     arenaHi = OSGetArenaHi();
-    bootInfo = (OSBootInfo *)OSPhysicalToCached(0);
+    bootInfo = OSPhysicalToCached(0);
     idTmp = (DVDDiskID *)OSRoundUp32B(idTmpBuf);
     bb2 = (DVDBB2 *)OSRoundUp32B(bb2Buf);
     DVDReset();

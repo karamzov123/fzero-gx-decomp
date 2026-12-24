@@ -532,7 +532,7 @@ static inline void *CourseData(u8 course) {
 }
 
 static inline void SetFlags(CpuLevel *p, void *v) {
-    enemy_ctrl_current_ranges = (f32 *)v;
+    enemy_ctrl_current_ranges = v;
     p->ignore_dash_plates = 0;
     p->ignore_recharge = 0;
     switch (p->course_id) {
@@ -581,7 +581,7 @@ static inline void cpu_init_slots(s32 index) {
         dest = ((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
         sublane = e->group;
         coli_calc_road_frames(coli_find_sect_at_distance(&sect_param, e->start, 0), sect_param, 0);
-        t = (EnemyTrack *)coli_get_state();
+        t = coli_get_state();
         if (sublane == 0 && t->laneCount > 1) {
             sublane = 1;
         }
@@ -606,13 +606,13 @@ void enemy_ctrl_init(Machine *cars) {
     f32 sect_ratio;
 
     loaded = 0;
-    enemy_ctrl_cpu_pairs = (CpuPairs *)alloc_from_heap(__OSCurrHeap, 540, "enemy_ctrl.c", 0x297);
-    enemy_ctrl_line_data = (s8 *)alloc_from_heap(__OSCurrHeap, 0x800, "enemy_ctrl.c", 0x298);
+    enemy_ctrl_cpu_pairs = alloc_from_heap(__OSCurrHeap, 540, "enemy_ctrl.c", 0x297);
+    enemy_ctrl_line_data = alloc_from_heap(__OSCurrHeap, 0x800, "enemy_ctrl.c", 0x298);
     enemy_ctrl_line_points = (f32 (*)[3])alloc_from_heap(__OSCurrHeap, 0x6000, "enemy_ctrl.c", 0x299);
     sprintf(name, "line%02d.bin", game_get_course_id());
     fp = fopen(name, "rb");
     if (fp != NULL) {
-        fread(enemy_ctrl_line_data, 0x800, 1, (void *)fp);
+        fread(enemy_ctrl_line_data, 0x800, 1, fp);
         fflush(fp);
         fclose(fp);
         loaded = 1;
@@ -635,7 +635,7 @@ void enemy_ctrl_init(Machine *cars) {
         av_file_change_dir("..");
     }
 
-    track = (EnemyTrack *)coli_get_state();
+    track = coli_get_state();
     prev = 0;
     for (i = 0; i < 512; i++) {
         prev = coli_find_sect_at_distance(&sect_ratio, i * enemy_ctrl_line_step, prev);
@@ -650,7 +650,7 @@ void enemy_ctrl_init(Machine *cars) {
         }
     }
 
-    enemy_ctrl_cpu_zones = (CpuZone *)stcoli_get_cpu_zones();
+    enemy_ctrl_cpu_zones = stcoli_get_cpu_zones();
     {
         s32 mode = mode_current;
         if (mode == 9) {
@@ -682,7 +682,7 @@ void enemy_ctrl_init(Machine *cars) {
     }
     enemy_ctrl_cpu_slot_count = count;
     if (count != 0) {
-        CpuSlot *slots = (CpuSlot *)alloc_from_heap(__OSCurrHeap, count * sizeof(CpuSlot), "enemy_ctrl.c", 0x369);
+        CpuSlot *slots = alloc_from_heap(__OSCurrHeap, count * sizeof(CpuSlot), "enemy_ctrl.c", 0x369);
         enemy_ctrl_cpu_slots = slots;
         cpu_init_slots(0);
     }
@@ -869,7 +869,7 @@ static inline f64 clamp_value(f32 x) {
 }
 
 void enemy_ctrl_reset_ai(void *body) {
-    Machine *car = (Machine *)body;
+    Machine *car = body;
     CpuBlock *ai;
     u32 saved_heap;
     s16 id;

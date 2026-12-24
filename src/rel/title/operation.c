@@ -561,7 +561,7 @@ void operation_update(void) {
         if (operation_stream != 0) {
             alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1152);
         }
-        operation_stream = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
+        operation_stream = alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
         if (main_language == 5) {
             scene_models_load(4);
         } else {

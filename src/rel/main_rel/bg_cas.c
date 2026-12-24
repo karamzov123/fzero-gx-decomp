@@ -582,7 +582,7 @@ int bg_cas_register_entry(int rule, CourseObject *value) {
     case 1: {
         u8 *p = (u8 *)entry + 4;
         ((CourseObject **)(p + 4))[*p] = value;
-        *(u8 *)p = *(u8 *)p + 1;
+        *p = *p + 1;
         value->flags |= 0x80000000;
         if (*p >= 0x10) {
             OSPanic("bg_cas.c", 0x2f2, "DICE OVER!");

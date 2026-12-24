@@ -1709,7 +1709,7 @@ void RobExec(void *context) {
     }
     for (i = 0; i < 20; i++) {
         if (rob->accessories[i].skeleton != NULL && rob->accessories[i].motions != NULL
-            && ((char *)strstr(strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion),
+            && (strstr(strtable_get(&rob->accessories[i].motions->names, rob->accessories[i].motion),
                            strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion))) != NULL) {
             match[i] = 1;
         } else {
@@ -2738,7 +2738,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         mathutil_mtxA_rotate_y(182.04445f * part->rot_y);
         mathutil_mtxA_rotate_x(182.04445f * part->rot_x);
         if (strstr(part->model_name, rob_acce_suffix_str_katana) != NULL &&
-            ((char *)strstr(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
+            (strstr(strtable_get(&rob->slots[ROB_BODY].motions->names, rob->slots[ROB_BODY].motion), "INT_")) != NULL) {
             av_disp_reset_model_mtxs(node, 0);
             mathutil_mtxA_mult_right(rob->slots[ROB_BODY].skeleton->joints[1].mtx);
             mathutil_mtxA_translate_xyz(0.2025f, 0.065f, 0.085f);
@@ -3061,7 +3061,7 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
             MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             rob_apply_root_motion(rob); \
             if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
+                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -3073,11 +3073,11 @@ static inline char *rob_get_acce_motion_suffix(PartEntry *tbl, u32 n, u32 chara_
                 } \
                 group->current = (u16)value; \
             } \
-            rob_set_part_motions(rob, strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
+            rob_set_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff)); \
         } \
-        skl_set_motion((S)->skeleton, 0, (ID) & 0xffff); \
-        (S)->motion = ID; \
-        (S)->own_motion = F; \
+        skl_set_motion(S->skeleton, 0, (ID) & 0xffff); \
+        S->motion = ID; \
+        S->own_motion = F; \
     } while (0)
 
 void rob_set_part_motions(Rob *rob, const char *name) {
@@ -3190,7 +3190,7 @@ void rob_set_part_motions(Rob *rob, const char *name) {
             MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             rob_apply_root_motion(rob); \
             if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
+                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -3202,11 +3202,11 @@ void rob_set_part_motions(Rob *rob, const char *name) {
                 } \
                 group->current = (u16)value; \
             } \
-            rob_set_part_motions(rob, strtable_get(&(S)->motions->names, (ID) & 0xffff)); \
+            rob_set_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff)); \
         } \
-        skl_set_motion((S)->skeleton, 0, (ID) & 0xffff); \
-        (S)->motion = ID; \
-        (S)->own_motion = F; \
+        skl_set_motion(S->skeleton, 0, (ID) & 0xffff); \
+        S->motion = ID; \
+        S->own_motion = F; \
     } while (0)
 
 #define APPLYF(S, ID, F) \
@@ -3214,7 +3214,7 @@ void rob_set_part_motions(Rob *rob, const char *name) {
         if (S == &rob->slots[ROB_BODY]) { \
             MotaList *list = rob->motion_list; s32 value; MotaGroup *group; \
             if (list != 0) { \
-                value = rob_find_motasglist_item(list, 0, strtable_get(&(S)->skeleton->motions->names, (ID) & 0xffff)); \
+                value = rob_find_motasglist_item(list, 0, strtable_get(&S->skeleton->motions->names, (ID) & 0xffff)); \
                 if (value < 0) { \
                     value = 0; \
                 } \
@@ -3226,12 +3226,12 @@ void rob_set_part_motions(Rob *rob, const char *name) {
                 } \
                 group->current = (u16)value; \
             } \
-            rob_blend_part_motions(rob, strtable_get(&(S)->motions->names, (ID) & 0xffff), blend); \
+            rob_blend_part_motions(rob, strtable_get(&S->motions->names, (ID) & 0xffff), blend); \
         } \
         if (blend > 50.0f) flags |= 0xc0; else flags |= 0x60; \
-        skl_blend_to_motion((S)->skeleton, 0, ID, blend, flags); \
-        (S)->motion = ID; \
-        (S)->own_motion = F; \
+        skl_blend_to_motion(S->skeleton, 0, ID, blend, flags); \
+        S->motion = ID; \
+        S->own_motion = F; \
     } while (0)
 
 void rob_blend_part_motions(Rob *rob, const char *name, f32 blend) {
@@ -4128,7 +4128,7 @@ void rob_test_focus_camera(Rob *rob) {
     }
 
     mathutil_mtxA_rigid_inv_tf_vec_xyz(&look_offset, 0.0f, 0.0f, mtx_z - eye_view.z);
-    mathutil_mtxA_rigid_inv_tf_point((void *)&eye_view, (void *)&eye);
+    mathutil_mtxA_rigid_inv_tf_point(&eye_view, &eye);
 
     at.x = eye.x + look_offset.x;
     at.y = eye.y + look_offset.y;

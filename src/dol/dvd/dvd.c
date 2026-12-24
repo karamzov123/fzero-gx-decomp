@@ -199,7 +199,7 @@ void DVDInit() {
     __DVDFSInit();
     __DVDClearWaitingQueue();
     __DVDInitWA();
-    bootInfo = (OSBootInfo *)OSPhysicalToCached(0x0000);
+    bootInfo = OSPhysicalToCached(0x0000);
     IDShouldBe = &(bootInfo->DVDDiskID);
     __OSSetInterruptHandler(21, __DVDInterruptHandler);
     __OSUnmaskInterrupts(0x400);
@@ -255,7 +255,7 @@ void cbForStateError(u32 intType) {
         __DVDPrintFatalMessage();
         block = executing;
         FatalErrorFlag = 1;
-        executing = (DVDCommandBlock *)&DummyCommandBlock;
+        executing = &DummyCommandBlock;
         if (block->callback != 0) {
             block->callback(-1, block);
         }
@@ -727,7 +727,7 @@ void stateBusy(DVDCommandBlock *block) {
             block->currTransferSize = block->length - block->transferredSize > 0x80000
                                           ? 0x80000
                                           : block->length - block->transferredSize;
-            DVDLowRead((void *)((u8 *)block->addr + block->transferredSize),
+            DVDLowRead(((u8 *)block->addr + block->transferredSize),
                         block->currTransferSize, block->offset + block->transferredSize,
                         cbForStateBusy);
         }

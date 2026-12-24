@@ -1982,7 +1982,7 @@ s32 game_update_finish_wait(void)
         ADXT_Stop(sound_streams->voice);
         sound_race_bgm_pending = 0;
         if (game_race_mode == 1) {
-            saved = (void *)event_set_manager(game_main_event_manager);
+            saved = event_set_manager(game_main_event_manager);
             game_start_capture(0x12C);
             event_set_manager(saved);
         }
@@ -4613,7 +4613,7 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
         for (j = 0; j < 41; j++) {
             if ((car_get_kind_flags(j) & 0x10000000) && k < total) {
                 if (flag ? 1 : (mask & (1ULL << j)) == 0) {
-                    ((u32 *)game_racer_car_flags)[k] = 0;
+                    game_racer_car_flags[k] = 0;
                     arr[k] = j;
                     mask |= 1ULL << j;
                     k++;
@@ -4636,7 +4636,7 @@ void game_pick_rival_cars(s8 *arr, s8 start, s8 total, s32 from_select) {
         do {
             r = rand15() % 41;
         } while ((flag ? 0 : (mask & (1ULL << r))) != 0 || car_is_available_as_rival(r) == 0);
-        ((u32 *)game_racer_car_flags)[k] = 0;
+        game_racer_car_flags[k] = 0;
         arr[k] = r;
         mask |= 1ULL << r;
     }
@@ -5190,7 +5190,7 @@ void game_init(void) {
     game_heap_report(__OSCurrHeap);
     if (game_race_mode == 1) {
         game_capture_buffer_size = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
-        game_capture_buffer = (void *)alloc_from_heap(__OSCurrHeap, game_capture_buffer_size, "game.c", VERSION_SELECT(6564, 6577, 6517));
+        game_capture_buffer = alloc_from_heap(__OSCurrHeap, game_capture_buffer_size, "game.c", VERSION_SELECT(6564, 6577, 6517));
         DCInvalidateRange(game_capture_buffer, game_capture_buffer_size);
     }
     heap = alloc_get_system_heap();
@@ -7881,7 +7881,7 @@ u8 game_get_racer_balance(u8 index) {
 /* fzgx:begin game_calc_standings */
 void game_calc_standings(void)
 {
-    s32 lim = !((StandingsRaceState *)&game_race_state)->mode ? (s32)((StandingsRaceState *)&game_race_state)->player_count : ((StandingsRaceState *)&game_race_state)->racer_count;
+    s32 lim = !((StandingsRaceState *)&game_race_state)->mode ? (s32)(&game_race_state)->player_count : (&game_race_state)->racer_count;
     u8 mode;
     s32 kid;
     s32 j;
@@ -7895,33 +7895,33 @@ void game_calc_standings(void)
 
     for (j = 0; j < lim; i++, j++) {
         if (!((StandingsRaceState *)&game_race_state)->mode) {
-            while (((StandingsRaceState *)&game_race_state)->rank_order[i] >= lim) {
+            while ((&game_race_state)->rank_order[i] >= lim) {
                 i++;
             }
         }
-        id = ((StandingsRaceState *)&game_race_state)->rank_order[i];
+        id = (&game_race_state)->rank_order[i];
         cnt = 0;
         p = &((StandingsRaceState *)&game_race_state)->players[id];
         if (!((StandingsRaceState *)&game_race_state)->mode) {
-            score = ((StandingsRaceState *)&game_race_state)->vs_points[id];
+            score = (&game_race_state)->vs_points[id];
             p->total_points = score;
-            p->win_count = ((StandingsRaceState *)&game_race_state)->vs_win_counts[id];
+            p->win_count = (&game_race_state)->vs_win_counts[id];
         } else {
             score = p->total_points;
         }
         mode = ((StandingsRaceState *)&game_race_state)->mode;
-        for (k = 0; k < ((StandingsRaceState *)&game_race_state)->racer_count; k++) {
+        for (k = 0; k < (&game_race_state)->racer_count; k++) {
             if (i == k) {
                 continue;
             }
-            kid = ((StandingsRaceState *)&game_race_state)->rank_order[k];
+            kid = (&game_race_state)->rank_order[k];
             if (!mode) {
                 if (kid >= lim) {
                     continue;
                 }
-                other = ((StandingsRaceState *)&game_race_state)->vs_points[kid];
+                other = (&game_race_state)->vs_points[kid];
             } else {
-                other = ((StandingsRaceState *)&game_race_state)->players[kid].total_points;
+                other = (&game_race_state)->players[kid].total_points;
             }
             if (score < other) {
                 cnt++;
@@ -7929,9 +7929,9 @@ void game_calc_standings(void)
                 cnt++;
             }
         }
-        ((StandingsRaceState *)&game_race_state)->standings[cnt] = id;
+        (&game_race_state)->standings[cnt] = id;
         p->rank = cnt;
-        if (!((StandingsRaceState *)&game_race_state)->race_index && ((StandingsRaceState *)&game_race_state)->mode) {
+        if (!(&game_race_state)->race_index && ((StandingsRaceState *)&game_race_state)->mode) {
             p->prev_rank = cnt;
         }
     }
@@ -8177,9 +8177,9 @@ void yajirushi_disp(void *context) {
         id = camera_get_current_view();
         e = camera_get_game_view_car((u8)id);
         if (e != -1) {
-            a = (CarBody *)car_get_body(e);
+            a = car_get_body(e);
             if (a != 0 && (a->flags & 0x800) == 0) {
-                b = (CarProgress *)car_get_progress(e);
+                b = car_get_progress(e);
                 if (b != 0) {
                     mathutil_mtxA_from_mtx(&a->body_mtx[0][0]);
                     mathutil_mtxA_z_axis_scaled(&vec, -1.0f);

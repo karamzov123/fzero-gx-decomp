@@ -138,7 +138,7 @@ void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz) {
 void GXInitLightColor(GXLightObj *lt_obj, GXColor color) {
     struct __GXLightObjInt_struct *obj = (struct __GXLightObjInt_struct *)lt_obj;
 
-    *(u32 *)&obj->Color = *(u32 *)&color;
+    *&obj->Color = *(u32 *)&color;
 }
 
 void GXLoadLightObjImm(void *light_obj, u32 light_id) {

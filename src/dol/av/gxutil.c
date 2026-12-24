@@ -532,7 +532,7 @@ wait3:
     blr
 }
 #else
-void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx((void *)LC_BASE, 0); }
+void gxutil_load_pos_nrm_mtxA(void) { gxutil_load_pos_nrm_mtx(LC_BASE, 0); }
 #endif
 
 void gxutil_set_mat_color0(GXStateColor color) {

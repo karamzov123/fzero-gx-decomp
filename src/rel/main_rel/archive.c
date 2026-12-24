@@ -86,7 +86,7 @@ void ArchiveSetCurrent(intptr_t value) {
 
 /* fzgx:begin archive_load */
 s32 archive_load(void *path) {
-    return ArchiveAllocARC( (char *)path, 0);
+    return ArchiveAllocARC( path, 0);
 }
 /* fzgx:end archive_load */
 
@@ -246,7 +246,7 @@ s32 alloc_read(const char *path, void *out_data) {
     if (archive_enabled != 0) {
         intptr_t id = archive_current_id;
         if (ARCOpen(&archive_table.entries[id].handle,
-                        (void *)path, &work) != 0) {
+                        path, &work) != 0) {
             result = ARCGetStartAddrInMem(&work);
         } else {
             result = 0;
@@ -256,7 +256,7 @@ s32 alloc_read(const char *path, void *out_data) {
             return 0;
         }
     } else {
-        if (load_open((void *)path, &info) != 0) {
+        if (load_open(path, &info) != 0) {
             s32 aligned;
             aligned = OSRoundUp32B(load_get_size(&info));
             *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,

@@ -39,7 +39,7 @@ void WriteCallback_CARDWrite(s32 chan, s32 result) {
         fat = __CARDGetFatBlock(card);
         fileInfo->offset += card->sectorSize;
         fileInfo->iBlock = fat[fileInfo->iBlock];
-        if (!(5 <= (fileInfo->iBlock) && (fileInfo->iBlock) < (card)->cBlock)) {
+        if (!(5 <= (fileInfo->iBlock) && (fileInfo->iBlock) < card->cBlock)) {
             result = -6;
             goto error; // fzgx-allow: S1 SDK error cleanup path
         }
@@ -104,9 +104,9 @@ s32 CARDWriteAsync(CARDFileInfo *fileInfo, const void *buf, s32 length, s32 offs
     if (result < 0) {
         return __CARDPutControlBlock(card, result);
     }
-    DCStoreRange((void *)buf, (u32)length);
+    DCStoreRange(buf, (u32)length);
     card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
-    card->buffer = (void *)buf;
+    card->buffer = buf;
     result = __CARDEraseSector(fileInfo->chan, card->sectorSize * (u32)fileInfo->iBlock,
                                EraseCallback_CARDWrite);
     if (result < 0) {

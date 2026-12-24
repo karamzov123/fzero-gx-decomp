@@ -636,7 +636,7 @@ void ranking_alloc(void) {
 
     if (ranking_entries[0] == 0) {
         ranking_entries[0] =
-            (RankEntry *)alloc_zeroed_from_heap(__OSCurrHeap, 0x230, ranking_str_file_name, 0xD55);
+            alloc_zeroed_from_heap(__OSCurrHeap, 0x230, ranking_str_file_name, 0xD55);
     }
 }
 
@@ -686,7 +686,7 @@ static inline void ranking_fill_blank_entries(s32 count, u8 car_filter, RankEntr
         for (i = ranking_clamp_count(count); i < 10; i++) {
             dst[i].total_time = 0x0633B3E7;
             dst[i].best_lap_time = 0x0633B3E7;
-            strncpy(dst[i].name, (char *)ranking_str_asterisks, strlen((char *)ranking_str_asterisks));
+            strncpy(dst[i].name, ranking_str_asterisks, strlen(ranking_str_asterisks));
             dst[i].max_speed = 0;
             if (car_filter == 0x29) {
                 dst[i].car = 0x29;
@@ -1271,7 +1271,7 @@ extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect();
 
 void force_effect_start_spring(void *wheel) {
-    SpringWheelState *state = (SpringWheelState *)wheel;
+    SpringWheelState *state = wheel;
     u32 value;
     s32 success;
     SpringForceParams config;
@@ -1308,7 +1308,7 @@ typedef struct {
 } SpringStopState;
 
 void force_effect_stop_spring(void *wheel) {
-    SpringStopState *state = (SpringStopState *)wheel;
+    SpringStopState *state = wheel;
     if (state->flags & 1) {
         LGStopForceEffect(state->data);
         state->flags &= ~1;
@@ -1331,7 +1331,7 @@ typedef struct {
 
 /* Stop every running effect of the wheel except the spring. */
 void force_effect_stop_all_but_spring(void *entry) {
-    StopAllWheelState *state = (StopAllWheelState *)entry;
+    StopAllWheelState *state = entry;
 
     if (state->flags & 4) {
         LGStopForceEffect(state->landing_effect);
@@ -1380,7 +1380,7 @@ typedef struct {
 } StopDrivingWheelState;
 
 void force_effect_stop_driving(void *wheel) {
-    StopDrivingWheelState *state = (StopDrivingWheelState *)wheel;
+    StopDrivingWheelState *state = wheel;
     if (state->flags & 4) {
         LGStopForceEffect(state->landing_effect);
         state->flags &= ~4;
@@ -1449,7 +1449,7 @@ typedef struct {
 } ConstantForceParams;
 
 void force_effect_update_cornering(void *arg0_p) {
-    CorneringWheelState *wheel = (CorneringWheelState *)arg0_p;
+    CorneringWheelState *wheel = arg0_p;
     f32 force;   f32 magnitude; s32 negative;
     ConstantForceParams params;
     force = -1.9f * wheel->angular_momentum_y;
@@ -1513,7 +1513,7 @@ typedef struct {
 
 void force_effect_update_engine(void *slot_p)
 {
-    EngineWheelState *slot = (EngineWheelState *)slot_p;
+    EngineWheelState *slot = slot_p;
     u32 digit;
     s32 idx;
     EngineForceParams entry;

@@ -116,8 +116,8 @@ int __OSCreateHeap(void *start, void *end) {
     hd = HeapArray;
     for (heap = 0; heap < NumHeaps; hd++, heap++) {
         if (hd->size < 0) {
-            hd->size = (u8 *)end - (u8 *)start;
-            cell = (Cell *)start;
+            hd->size = (u8 *)end - start;
+            cell = start;
             cell->prev = NULL;
             cell->next = NULL;
             cell->size = hd->size;

@@ -1248,7 +1248,7 @@ void pad_poll_in_retrace(void) {
                 m[2] |= out[2].val;
                 m[3] |= out[3].val;
             }
-            reset_check((u16 *)out);
+            reset_check(out);
         }
     }
 }
@@ -1270,7 +1270,7 @@ void pad_reset_configs(void) {
     mem_util_set(pad_configs, 0, sizeof(pad_configs));
     i = 0;
     do {
-        mem_util_copy(pad_configs[i], (void *)pad_default_config_block, sizeof(pad_default_config_block));
+        mem_util_copy(pad_configs[i], pad_default_config_block, sizeof(pad_default_config_block));
         i++;
     } while (i < 4);
 }

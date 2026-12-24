@@ -829,54 +829,54 @@ void Scenario_RunAction(StoryContext *context,StoryTrigger *trigger) {
         case 0:
             if(value!=-1) {
                 s32 group=(s16)index;
-                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(group,value);
+                StoryEventObject *obj=phys_get_obj(group,value);
                 obj->flags |= (u32)extra;
             } else {
     s16 k;
 for(k=0;k<phys_get_obj_count(index);k++) {
-                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(index,k); obj->flags |= (u32)extra;
+                StoryEventObject *obj=phys_get_obj(index,k); obj->flags |= (u32)extra;
             }
 }
             break;
         case 1:
             if(value!=-1) {
                 s32 group=(s16)index;
-                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(group,value);
+                StoryEventObject *obj=phys_get_obj(group,value);
                 obj->flags |= (u64)extra << 32;
             } else {
     s16 k;
 for(k=0;k<phys_get_obj_count(index);k++) {
-                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(index,k); obj->flags |= (u64)extra << 32;
+                StoryEventObject *obj=phys_get_obj(index,k); obj->flags |= (u64)extra << 32;
             }
 }
             break;
         case 2:
             if(value!=-1) {
                 s32 group=(s16)index;
-                clear_object_flags((StoryEventObject *)phys_get_obj(group,value),0,extra);
+                clear_object_flags(phys_get_obj(group,value),0,extra);
             }
             else {
                 s16 k;
                 for(k=0;k<phys_get_obj_count(index);k++)
-                    clear_object_flags((StoryEventObject *)phys_get_obj(index,k),0,extra);
+                    clear_object_flags(phys_get_obj(index,k),0,extra);
             }
             break;
         case 3:
             if(value!=-1) {
                 s32 group=(s16)index;
-                clear_object_flags((StoryEventObject *)phys_get_obj(group,value),extra,0);
+                clear_object_flags(phys_get_obj(group,value),extra,0);
             }
             else {
                 s16 k;
                 for(k=0;k<phys_get_obj_count(index);k++)
-                    clear_object_flags((StoryEventObject *)phys_get_obj(index,k),extra,0);
+                    clear_object_flags(phys_get_obj(index,k),extra,0);
             }
             break;
         case 4: {
             u32 id=(value<<4)|extra;
             s32 j;
 for(j=0;j<phys_get_obj_count(index);j++) {
-                StoryEventObject *obj=(StoryEventObject *)phys_get_obj(index,j);
+                StoryEventObject *obj=phys_get_obj(index,j);
                 if(obj->placed_object_index==id) clear_object_flags(obj,0,0x2000);
             }
             break;
@@ -1068,10 +1068,10 @@ for(i=first;i<=end;i++) {
         op=(s32)trigger->first_operand; index=(s32)trigger->second_operand;
         switch(op) {
         case 0:
-            if(index<8) hud_story_source.timer=(s32 *)&context->timers[index];
+            if(index<8) hud_story_source.timer=&context->timers[index];
             else OSReport("Action Error\n");
             break;
-        case 1: hud_story_source.speed=&((ActionCar *)car_get_body(index))->speed;break;
+        case 1: hud_story_source.speed=&(car_get_body(index))->speed;break;
         case 2: hud_story_source.progress=((ActionCar *)car_get_body(index))->progress;break;
         case 3: hud_story_source.race_state=(u8 *)scenario_race_state;break;
         case 4: hud_story_source.speed_target_or_slot=index;break;

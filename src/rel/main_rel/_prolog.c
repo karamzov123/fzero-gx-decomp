@@ -615,7 +615,7 @@ struct RaceSelectInitView {
 };
 
 void main_init_race_select(void *race_setup) {
-    struct RaceSelectInitView *data = (struct RaceSelectInitView *)race_setup;
+    struct RaceSelectInitView *data = race_setup;
     mem_util_set(data, 0, 0x14c);
     data->screen_states = 0;
     mem_util_set(data->players, 0, 0x80);
@@ -699,7 +699,7 @@ struct LanguageCode {
 };
 
 void main_load_string_table(void *raw_arg0) {
-    struct LanguageCode *language_code = (struct LanguageCode *)raw_arg0;
+    struct LanguageCode *language_code = raw_arg0;
     u32 size;
     u32 padded_size;
     uintptr_t buffer;

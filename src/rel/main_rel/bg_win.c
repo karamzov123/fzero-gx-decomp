@@ -167,7 +167,7 @@ char *bg_win_translate_string(char *name) {
     BgWinStringTable *table;
     u32 name_length;
 
-    table = (BgWinStringTable *)bg_win_strings.table;
+    table = bg_win_strings.table;
     if (table == 0) {
         return name;
     }

@@ -291,7 +291,7 @@ void bg_met_update_comets(void *work) {
     if (main_get_frame_retrace_count() > 1U) {
         target_density = 0.0f;
     }
-    camera_get_view_pos(0U, (u32 *)view_pos);
+    camera_get_view_pos(0U, view_pos);
     if (coli_get_trigger_area_flags(view_pos, 1U) != 0U) {
         max_density = 0.0f;
     } else if (coli_get_trigger_area_flags(view_pos, 2U) != 0U) {
@@ -371,7 +371,7 @@ typedef struct BgMetTrailQuad {
  * first-use order across the TU, so the earlier functions' literals come first. */
 
 void bg_met_draw_comets(void *owner_raw) {
-    BgMetCometField *owner = (BgMetCometField *)owner_raw;
+    BgMetCometField *owner = owner_raw;
     s32 i;
     BgMetComet *e;
     f32 width;
@@ -407,7 +407,7 @@ void bg_met_draw_comets(void *owner_raw) {
             mid.x = 0.5f * (a.x + b.x);
             mid.y = 0.5f * (a.y + b.y);
             mid.z = 0.5f * (a.z + b.z);
-            dist = 0.9 * mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&a, (Vec3 *)&b));
+            dist = 0.9 * mathutil_sqrt(mathutil_vec_distance_sq(&a, &b));
             if (test_sphere_in_frustum(&mid, dist)) {
                 mathutil_mtxA_tf_point(&mid, &mid);
                 mathutil_mtxA_tf_point(&a, &a);
@@ -475,7 +475,7 @@ void bg_met_draw_comets(void *owner_raw) {
 #define JITTER(v) (0.9 * (v) + 0.1 * (v) * RAND_FRAC())
 
 void bg_met_init_comet_particles(void *em_raw) {
-    BgMetComet *em = (BgMetComet *)em_raw;
+    BgMetComet *em = em_raw;
     s32 i;
     BgMetCometParticle *p;
     f32 v;
@@ -500,7 +500,7 @@ void bg_met_init_comet_particles(void *em_raw) {
 }
 
 void bg_met_update_comet_particles(void *em_raw) {
-    BgMetComet *em = (BgMetComet *)em_raw;
+    BgMetComet *em = em_raw;
     s32 i;
     BgMetCometParticle *p;
     f32 v;
@@ -563,7 +563,7 @@ typedef struct {
 } while (0)
 
 void bg_met_draw_comet_particles(void *em_raw) {
-    BgMetComet *em = (BgMetComet *)em_raw;
+    BgMetComet *em = em_raw;
     BgMetSprite params;
     f32 mtx[3][4];
     f32 vec[3];
@@ -717,13 +717,13 @@ void bg_met_update_motes(void *work) {
     f32 camera_speed;
     u32 trigger_flags;
 
-    mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
-    mathutil_mtxA_rigid_inv_tf_origin((BgMetVec *)&prev_eye);
-    mathutil_mtxA_from_mtx((Vec3 *)(av_system_mathutil_data->mtxB));
+    mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
+    mathutil_mtxA_rigid_inv_tf_origin(&prev_eye);
+    mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
     mathutil_mtxA_rigid_inv_tf_origin(&eye);
     camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&eye, (Vec3 *)&prev_eye));
     mote_field->camera_speed = camera_speed;
-    camera_get_view_pos(0, (u32 *)view_pos);
+    camera_get_view_pos(0, view_pos);
     trigger_flags = coli_get_trigger_area_flags(view_pos, 4096);
     if (trigger_flags != 0) {
         target_density = 0.0;
@@ -918,8 +918,8 @@ void bg_met_draw_motes(void *obj_raw) {
     GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
-    mathutil_mtxA_from_mtx((Vec3 *)(av_system_mathutil_data->mtxB));
-    mathutil_mtxA_rigid_inv_tf_origin((BgMetVec *)snap);
+    mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
+    mathutil_mtxA_rigid_inv_tf_origin(snap);
     if (snap[0] < 0.0f) {
         snap[0] -= 6.0f;
     }
@@ -934,7 +934,7 @@ void bg_met_draw_motes(void *obj_raw) {
     snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
     mathutil_mtxA_translate(snap);
     mathutil_mtxA_to_mtx(&mtxA);
-    mathutil_mtxA_from_mtx((Vec3 *)game_scene_work->prev_view_mtx);
+    mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
     mathutil_mtxA_translate(snap);
     mathutil_mtxA_to_mtx(&mtxB);
 
@@ -944,10 +944,10 @@ void bg_met_draw_motes(void *obj_raw) {
             offset[1] = 6.0f * j;
             for (k = -1; k <= 1; k++) {
                 offset[0] = 6.0f * k;
-                mathutil_mtxA_from_mtx((Vec3 *)&mtxA);
+                mathutil_mtxA_from_mtx(&mtxA);
                 mathutil_mtxA_translate(offset);
                 mathutil_mtxA_to_mtx(&mtxC);
-                mathutil_mtxA_from_mtx((Vec3 *)&mtxB);
+                mathutil_mtxA_from_mtx(&mtxB);
                 mathutil_mtxA_translate(offset);
                 mathutil_mtxA_to_mtx(&mtxD);
 
@@ -959,11 +959,11 @@ void bg_met_draw_motes(void *obj_raw) {
                     size = 2.0f * node->size;
                     ratio = 3.8f * effect->camera_speed + 1.0f;
                     grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
-                    mathutil_mtxA_from_mtx((Vec3 *)&mtxC);
+                    mathutil_mtxA_from_mtx(&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
                         continue;
                     }
-                    mathutil_mtxA_tf_point((BgMetPoint *)node, (BgMetPoint *)&pos);
+                    mathutil_mtxA_tf_point(node, &pos);
                     if (pos.z >= -0.1) {
                         continue;
                     }
@@ -976,11 +976,11 @@ void bg_met_draw_motes(void *obj_raw) {
                     } else if (dist < 1.0f) {
                         alpha *= dist;
                     }
-                    mathutil_mtxA_from_mtx((Vec3 *)&mtxD);
+                    mathutil_mtxA_from_mtx(&mtxD);
                     dir.x = node->pos.x - node->vel.x;
                     dir.y = node->pos.y - node->vel.y;
                     dir.z = node->pos.z - node->vel.z;
-                    mathutil_mtxA_tf_point((BgMetPoint *)&dir, (BgMetPoint *)&dir);
+                    mathutil_mtxA_tf_point(&dir, &dir);
                     if (dir.z >= -0.1) {
                         continue;
                     }
@@ -1025,10 +1025,10 @@ void bg_met_draw_motes(void *obj_raw) {
                         mathutil_mtxA_scale_xyz(len / width, 1.0f, 1.0f);
                         mathutil_mtxA_rotate_z_s_c(-sn, cs);
                         mathutil_mtxA_translate_neg(&pos);
-                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[0], (BgMetPoint *)&quad[0]);
-                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[1], (BgMetPoint *)&quad[1]);
-                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[2], (BgMetPoint *)&quad[2]);
-                        mathutil_mtxA_tf_point((BgMetPoint *)&quad[3], (BgMetPoint *)&quad[3]);
+                        mathutil_mtxA_tf_point(&quad[0], &quad[0]);
+                        mathutil_mtxA_tf_point(&quad[1], &quad[1]);
+                        mathutil_mtxA_tf_point(&quad[2], &quad[2]);
+                        mathutil_mtxA_tf_point(&quad[3], &quad[3]);
                     }
                     newColor.r = 255.0f * alpha;
                     newColor.g = 127.5f * alpha;

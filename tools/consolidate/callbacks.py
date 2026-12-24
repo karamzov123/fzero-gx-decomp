@@ -18,6 +18,7 @@ R = ('GFZE01', 'GFZP01', 'GFZJ01')
 TYPES = {  # callback type: (parameters, their types, return type)
     'EffectHandler': ('EffectObject *effect', 'EffectObject *', 'void'),
     'TaskCallback': ('void *context', 'void *', 'void'),
+    'ARQCallback': ('u32 request', 'u32', 'void'),
     'RenderViewCallback': ('void *context', 'void *', 's32'),
     'FontVertexCallback': ('const FontDrawPacket *packet, FontVertex *vertices', 'const FontDrawPacket *, FontVertex *', 'void'),
 }

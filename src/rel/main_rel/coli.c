@@ -646,7 +646,7 @@ s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT,
         psvec_sub_vec3(&hit, v, &game_scene_work->scratchVec);
         d = &game_scene_work->scratchVec;
         if (mathutil_vec_dot_prod(d, n) < 0.0f) {
-            if (coli_calc_lineseg_lineseg_distance_sq((void *)pos, (void *)start, (void *)v, (void *)e[1], (void *)&closest_on_path, (void *)&closest_on_edge) > radius * radius) {
+            if (coli_calc_lineseg_lineseg_distance_sq(pos, start, v, e[1], &closest_on_path, &closest_on_edge) > radius * radius) {
                 return 0;
             }
         }
@@ -719,7 +719,7 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
     verts = poly->verts;
     found = 0;
     for (i = 0; i < n; i++, verts++) {
-        mathutil_mtxA_tf_point((void *)verts, (void *)&local[i]);
+        mathutil_mtxA_tf_point(verts, &local[i]);
         y = -local[i].y;
         if (lo <= y && y <= hi) {
             found = 1;
@@ -752,7 +752,7 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
     origin.x = zero;
     origin.y = zero;
     origin.z = zero;
-    mathutil_mtxA_tf_point((void *)start, (void *)&point);
+    mathutil_mtxA_tf_point(start, &point);
     zero = 0.0f;
     rr = radius * radius;
     point.y = zero;
@@ -760,7 +760,7 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
     for (j = 0; j < n; j++) {
         next = (j == n - 1) ? 0 : j + 1;
         local[next].y = zero;
-        if (coli_calc_lineseg_lineseg_distance_sq((void *)&origin, (void *)&point, (void *)&local[j], (void *)&local[next], (void *)&closest_on_path, (void *)&closest_on_edge) < rr) {
+        if (coli_calc_lineseg_lineseg_distance_sq(&origin, &point, &local[j], &local[next], &closest_on_path, &closest_on_edge) < rr) {
             return 1;
         }
     }
@@ -972,7 +972,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
                                             poly = (u8 *)cell->triangles + *p * 0x58;
                                         }
                                         if ((1 << bit) & 0x700) {
-                                            if (!coli_sweep_sphere_poly((void *)&a, (void *)&b, (void *)&d, (void *)&t, (void *)poly, type, flags, game_scene_work->coli.radius)) {
+                                            if (!coli_sweep_sphere_poly(&a, &b, &d, &t, poly, type, flags, game_scene_work->coli.radius)) {
                                                 continue;
                                             }
                                         } else if (!ray_poly(&a, &d, poly, type, &t)) {
@@ -1090,7 +1090,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             save2 = a;
             pp = model->quads;
             for (j = 0; j < model->quad_count; j++, pp += 0x70) {
-                if (coli_sweep_sphere_poly((void *)&a, (void *)&b, (void *)&ab_delta, (void *)&quad_t, (void *)pp, 4, flags, radius) && quad_t <= w->t) {
+                if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &quad_t, (void *)pp, 4, flags, radius) && quad_t <= w->t) {
                     mathutil_mtxA_tf_point(&a, hitPos);
                     mathutil_mtxA_tf_vec(pp + 4, hitNrm);
                     best = 0;
@@ -1101,7 +1101,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             }
             pp = model->triangles;
             for (j = 0; j < model->triangle_count; j++, pp += 0x58) {
-                if (coli_sweep_sphere_poly((void *)&a, (void *)&b, (void *)&ab_delta, (void *)&triangle_t, (void *)pp, 3, flags, radius) && triangle_t <= w->t) {
+                if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &triangle_t, (void *)pp, 3, flags, radius) && triangle_t <= w->t) {
                     mathutil_mtxA_tf_point(&a, hitPos);
                     mathutil_mtxA_tf_vec(pp + 4, hitNrm);
                     best = 0;
@@ -1230,7 +1230,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
                                     } else {
                                         poly = (u8 *)cell->triangles + *p * 0x58;
                                     }
-                                    if (coli_path_touches_poly((void *)&a, (void *)&b, (void *)poly, type, 2.5f)) {
+                                    if (coli_path_touches_poly(&a, &b, poly, type, 2.5f)) {
                                         result |= 1 << bit;
                                         a = save;
                                     }
@@ -1335,7 +1335,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             psvec_sub_vec3(&a, &b, &delta);
             pp = model->quads;
             for (j = 0; j < model->quad_count; j++, pp += 0x70) {
-                if (coli_path_touches_poly((void *)&a, (void *)&b, (void *)pp, 4, 2.5f)) {
+                if (coli_path_touches_poly(&a, &b, (void *)pp, 4, 2.5f)) {
                     if (obj->flags & 0x40000000) {
                         result |= 0x80;
                     } else {
@@ -1348,7 +1348,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             }
             pp = model->triangles;
             for (j = 0; j < model->triangle_count; j++, pp += 0x58) {
-                if (coli_path_touches_poly((void *)&a, (void *)&b, (void *)pp, 3, 2.5f)) {
+                if (coli_path_touches_poly(&a, &b, (void *)pp, 3, 2.5f)) {
                     if (obj->flags & 0x40000000) {
                         result |= 0x80;
                     } else {
@@ -1695,25 +1695,25 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
             continue;
         }
         if (flags & 0x80000) {
-            mathutil_vec_lerp(end, (const void *)start, &mid, 0.5f);
+            mathutil_vec_lerp(end, start, &mid, 0.5f);
             point = &mid;
         } else if (flags & 0x40000) {
-            point = (void *)start;
+            point = start;
         } else {
             point = end;
         }
         if (flags & 0x20000) {
             tmpItem = item;
-            result = ((int)coli_walk_to_sect((void *)point, (void *)&tmpRatio, index, (void *)&tmpItem, 1));
+            result = ((int)coli_walk_to_sect(point, &tmpRatio, index, &tmpItem, 1));
             if (result < 0) {
-                ratio = coli_get_sect_ratio((void *)point, index, item);
+                ratio = coli_get_sect_ratio(point, index, item);
             } else {
                 index = result;
                 ratio = tmpRatio;
                 item = tmpItem;
             }
         } else {
-            index = ((int)coli_walk_to_sect((void *)point, (void *)&ratio, index, (void *)&item, 0));
+            index = ((int)coli_walk_to_sect(point, &ratio, index, &item, 0));
         }
         if (index < 0) {
             if (ctx) coli_skip(ctx);
@@ -1751,7 +1751,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
             output = (struct ColiSweepScale *)vector;
             coli_dispatch(end, start, flags, obj, output, ctx, curve_cache, index, t);
         }
-        coli_test_child_nodes(end, (void *)start, flags, (void *)obj, (void *)((struct ColiSweepScale *)vector), item, ctx, curve_cache, t, index);
+        coli_test_child_nodes(end, start, flags, (void *)obj, (void *)(vector), item, ctx, curve_cache, t, index);
         game_scene_work->coli.branch_record_count++;
     }
     game_scene_work->coli.branch_record_count += missed;
@@ -1857,7 +1857,7 @@ void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache) {
         p[i] = 1.0f;
     }
     game_scene_work->coli.branch = 1;
-    coli_calc_node_frames((void *)node, (void *)&scale, (void *)curve_cache, pos);
+    coli_calc_node_frames(node, (void *)&scale, curve_cache, pos);
     game_scene_work->coli.branch_record_count++;
     game_scene_work->coli.branch_count = game_scene_work->coli.branch_record_count > 1 ? game_scene_work->coli.branch_record_count - 1 : game_scene_work->coli.branch_record_count;
 }
@@ -2350,9 +2350,9 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
         }
     }
     if ((a->flags & 0x600000) == 0) {
-        coli_apply_node_curves((void *)a, (void *)b, (void *)c, d);
+        coli_apply_node_curves((void *)a, (void *)b, c, d);
         if (p != 0) {
-            mathutil_mtxA_to_mtx((void *)p);
+            mathutil_mtxA_to_mtx(p);
             p->scale = *b;
             /* Locked cache: the current matrix at LC_BASE is not a data symbol. */
             mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &p->pos);
@@ -2390,9 +2390,9 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
     if (p != 0) {
         p->m_search |= mask;
         if ((a->flags & 0x800000) != 0 && a->child_count == 1) {
-            NodeCurves *child_curves = ((Src *)a->children)->curves;
+            NodeCurves *child_curves = (a->children)->curves;
             p->road_flat_width = b->x;
-            p->hcylin = (child_curves->scale_y_keys != NULL) ? bg_curve_eval(d, child_curves->scale_y_key_count, child_curves->scale_y_keys) : ((Src *)a->children)->scale_y;
+            p->hcylin = (child_curves->scale_y_keys != NULL) ? bg_curve_eval(d, child_curves->scale_y_key_count, child_curves->scale_y_keys) : (a->children)->scale_y;
         } else if ((a->flags & 0x200000) == 0) {
             p->road_flat_width = (a->flags & 0x400000) ? px : b->x;
             p->hcylin = 1.0f;
@@ -2611,10 +2611,10 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
             mathutil_mtxA_push();
             half = 0.5f;
             for (i = 0; i < game_scene_work->coli.num_volumes; i++) {
-                mathutil_mtxA_from_mtx((void *)&game_scene_work->coli.volumes[i].mtx);
+                mathutil_mtxA_from_mtx(&game_scene_work->coli.volumes[i].mtx);
                 width = half * game_scene_work->coli.volumes[i].scale.x;
                 height = game_scene_work->coli.volumes[i].height;
-                mathutil_mtxA_tf_point((void *)((Vec3 *)&position), (void *)((Vec3 *)&game_scene_work->scratchVec));
+                mathutil_mtxA_tf_point((&position), (&game_scene_work->scratchVec));
                 if (fabsf(game_scene_work->scratchVec.x) <= width - 0.1f &&
                     fabsf(game_scene_work->scratchVec.y) <= height) {
                     if (ctx != 0) ctx->cur->any = 1;
@@ -2797,7 +2797,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
     w = 0.5f;
     hit = 0;
     seen = 0;
-    coli_enter_node(search_flags, (void *)seg, (void *)scale, (void *)curve_cache, time);
+    coli_enter_node(search_flags, (void *)seg, scale, curve_cache, time);
     has_ctx = 0;
     if (ctx != NULL && stage_get_course_id() != 8) has_ctx = 1;
     mathutil_mtxA_push();
@@ -2806,13 +2806,13 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
     vol->height = seg->left_height > seg->right_height ? seg->left_height : seg->right_height;
     vol->scale = *scale;
     mathutil_mtxA_to_mtx(vol);
-    mathutil_mtxA_tf_point((void *)end, (void *)&local_end);
+    mathutil_mtxA_tf_point(end, &local_end);
     if (game_scene_work->coli.num_contacts > 0) {
         half = 0.5f * scale->x;
         c = game_scene_work->coli.contacts;
         for (i = 0; i < game_scene_work->coli.num_contacts; i++, c++) {
             if (c->flags != 0) {
-                mathutil_mtxA_tf_point((void *)&c->position, (void *)&game_scene_work->scratchVec);
+                mathutil_mtxA_tf_point(&c->position, &game_scene_work->scratchVec);
                 if (PPC_FABSF(game_scene_work->scratchVec.x) <= half - 0.1f) {
                     y = PPC_FABSF(game_scene_work->scratchVec.y);
                     if (y <= seg->left_height || y <= seg->right_height) {
@@ -2827,7 +2827,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
         }
     }
     local_end.x /= scale->x;
-    mathutil_mtxA_tf_point((void *)start, (void *)&local_start);
+    mathutil_mtxA_tf_point(start, &local_start);
     local_start.x /= scale->x;
     mathutil_mtxA_pop();
     left = search_flags & 4;
@@ -2956,15 +2956,15 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
             mathutil_mtxA_push();
             mathutil_mtxA_rigid_invert();
             scale->x = seg->wall_frame->width;
-            mathutil_mtxA_tf_point((void *)end, (void *)&local_end);
+            mathutil_mtxA_tf_point(end, &local_end);
             local_end.x /= scale->x;
-            mathutil_mtxA_tf_point((void *)start, (void *)&local_start);
+            mathutil_mtxA_tf_point(start, &local_start);
             local_start.x /= scale->x;
             mathutil_mtxA_pop();
         }
         if (-w >= local_end.x) side_mask &= 0x7FFFFFFF;
         if (right) {
-            if (coli_test_road_wall((void *)end, (void *)start, (void *)&local_end, (void *)&local_start, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, (void *)seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -2986,15 +2986,15 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
             mathutil_mtxA_push();
             mathutil_mtxA_rigid_invert();
             scale->x = seg->wall_frame->width;
-            mathutil_mtxA_tf_point((void *)end, (void *)&local_end);
+            mathutil_mtxA_tf_point(end, &local_end);
             local_end.x /= scale->x;
-            mathutil_mtxA_tf_point((void *)start, (void *)&local_start);
+            mathutil_mtxA_tf_point(start, &local_start);
             local_start.x /= scale->x;
             mathutil_mtxA_pop();
         }
         if (w <= local_end.x) side_mask &= ~0x40000000;
         if (left) {
-            if (coli_test_road_wall((void *)end, (void *)start, (void *)&local_end, (void *)&local_start, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, (void *)seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -3006,8 +3006,8 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
         }
     }
     if ((search_flags & 0x01000000) && stage_get_course_id() == 0x26 && hit == 0) {
-        if (!FLAG_BIT(side_mask, 29) && local_end.x > 0.0f) coli_test_roadside_slope((void *)end, (void *)start, (void *)seg, (void *)scale, local_end.x);
-        if (!FLAG_BIT(side_mask, 31) && local_end.x <= 0.0f) coli_test_roadside_slope((void *)end, (void *)start, (void *)seg, (void *)scale, local_end.x);
+        if (!FLAG_BIT(side_mask, 29) && local_end.x > 0.0f) coli_test_roadside_slope(end, start, (void *)seg, (void *)scale, local_end.x);
+        if (!FLAG_BIT(side_mask, 31) && local_end.x <= 0.0f) coli_test_roadside_slope(end, start, (void *)seg, (void *)scale, local_end.x);
     }
     if (((side_mask | hit) & ~0x1FFFFFFFU) == ~0x1FFFFFFFU && (search_flags & 0x01000004) == 0x01000004 &&
         game_scene_work->coli.sect == 0x6B && stage_get_course_id() == 1) {
@@ -3115,8 +3115,8 @@ void coli_test_roadside_slope(Vec3 *end, Vec3 *start, RoadsideSlopeNode *node, f
     }
     mathutil_mtxA_push();
     mathutil_mtxA_rigid_invert();
-    mathutil_mtxA_tf_point((void *)end, (void *)&a);
-    mathutil_mtxA_tf_point((void *)start, (void *)&b);
+    mathutil_mtxA_tf_point(end, &a);
+    mathutil_mtxA_tf_point(start, &b);
     mathutil_mtxA_pop();
     if (height < -5.0f) {
         c->point = *start;
@@ -3216,13 +3216,13 @@ void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity
             }
         }
         if (empty || (minV < value && value < maxV)) {
-            coli_apply_node_curves((void *)entity, (void *)out, (void *)work, value);
+            coli_apply_node_curves((void *)entity, out, work, value);
             t = *out;
             if (t < 0.0f) {
                 t = -t;
             }
             width = 2.5f + (0.5f * t);
-            mathutil_mtxA_rigid_inv_tf_point(pos, (void *)&local);
+            mathutil_mtxA_rigid_inv_tf_point(pos, &local);
             if (-5.0f < local.y && local.y < 10.0f) {
                 if (-width < local.x && local.x < width) {
                     game_scene_work->coli.surface_flags |= entity->flags & 0x1E0000;
@@ -3355,13 +3355,13 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
     int ok;
 
     if (stage_get_course_id() == 36 || stage_get_course_id() == 37) {
-        coli_test_modulated_road_tilted_walls((void *)end, (void *)start, search_flags, (void *)seg, (void *)scale, (void *)ctx, (void *)curve_cache, id, time);
+        coli_test_modulated_road_tilted_walls(end, start, search_flags, (void *)seg, (void *)scale, ctx, curve_cache, id, time);
         return;
     }
     side_mask = ~0x1FFFFFFFU;
     hit = 0;
     seen = 0;
-    coli_enter_node(search_flags, (void *)seg, (void *)scale, (void *)curve_cache, time);
+    coli_enter_node(search_flags, (void *)seg, scale, curve_cache, time);
     has_ctx = ctx != NULL;
     mathutil_mtxA_push();
     mathutil_mtxA_rigid_invert();
@@ -3369,7 +3369,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
     vol->height = seg->left_height > seg->right_height ? seg->left_height : seg->right_height;
     vol->scale = *scale;
     mathutil_mtxA_to_mtx(vol);
-    mathutil_mtxA_tf_point((void *)end, (void *)&local_end);
+    mathutil_mtxA_tf_point(end, &local_end);
     if (game_scene_work->coli.num_contacts > 0) {
         ColiContact *c;
 
@@ -3377,7 +3377,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
         c = game_scene_work->coli.contacts;
         for (i = 0; i < game_scene_work->coli.num_contacts; i++, c++) {
             if (c->flags != 0) {
-                mathutil_mtxA_tf_point((void *)&c->position, (void *)&game_scene_work->scratchVec);
+                mathutil_mtxA_tf_point(&c->position, &game_scene_work->scratchVec);
                 if (PPC_FABSF(game_scene_work->scratchVec.x) <= half - 0.1f) {
                     y = PPC_FABSF(game_scene_work->scratchVec.y);
                     if (y <= seg->left_height || y <= seg->right_height) {
@@ -3392,7 +3392,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
         }
     }
     local_end.x /= scale->x;
-    mathutil_mtxA_tf_point((void *)start, (void *)&local_start);
+    mathutil_mtxA_tf_point(start, &local_start);
     local_start.x /= scale->x;
     mathutil_mtxA_pop();
     {
@@ -3536,7 +3536,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
         local_start.y -= lift;
         if (-0.5f >= local_end.x) side_mask &= 0x7FFFFFFF;
         if (left) {
-            if (coli_test_road_wall((void *)end, (void *)start, (void *)&local_end, (void *)&local_start, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, (void *)seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), 1.0f)) {
                 hit |= 0x80000000;
             }
         }
@@ -3553,7 +3553,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, Modulate
         local_start.y -= lift2;
         if (0.5f <= local_end.x) side_mask &= ~0x40000000;
         if (right) {
-            if (coli_test_road_wall((void *)end, (void *)start, (void *)&local_end, (void *)&local_start, (void *)seg, (void *)&scale->x, (void *)ctx, id, (void *)&side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
+            if (coli_test_road_wall(end, start, &local_end, &local_start, (void *)seg, &scale->x, ctx, id, &side_mask, !FLAG_BIT(hit, 29), -1.0f)) {
                 hit |= 0x40000000;
             }
         }
@@ -3603,9 +3603,9 @@ static inline void coli_tilted_walls_to_local(Vec3 *a, Vec3 *b, Vec3 *pa,
 {
     mathutil_mtxA_push();
     mathutil_mtxA_rigid_invert();
-    mathutil_mtxA_tf_point((void *)a, (void *)pa);
+    mathutil_mtxA_tf_point(a, pa);
     pa->x = pa->x / scale[0];
-    mathutil_mtxA_tf_point((void *)b, (void *)pb);
+    mathutil_mtxA_tf_point(b, pb);
     pb->x = pb->x / scale[0];
     mathutil_mtxA_pop();
 }
@@ -3782,7 +3782,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWa
     mask = ~0x1FFFFFFFU;
     hit = 0;
     seen = 0;
-    coli_enter_node(flags, (void *)wall, (void *)scale, (void *)curve_cache, time);
+    coli_enter_node(flags, (void *)wall, (void *)scale, curve_cache, time);
     has_ctx = ctx != NULL;
     if (wall->curves->pos_y_keys != NULL) {
         keys = wall->curves->pos_y_keys;
@@ -3985,7 +3985,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWa
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
         }
-        if (coli_test_road_wall((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !FLAG_BIT(hit, 29), 1.0f)) {
+        if (coli_test_road_wall(a, b, &pa, &pb, (void *)wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), 1.0f)) {
             hit |= 0x80000000;
         }
         mathutil_mtxA_pop();
@@ -4014,7 +4014,7 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, TiltedWa
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
         }
-        if (coli_test_road_wall((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !FLAG_BIT(hit, 29), -1.0f)) {
+        if (coli_test_road_wall(a, b, &pa, &pb, (void *)wall, scale, ctx, id, &mask, !FLAG_BIT(hit, 29), -1.0f)) {
             hit |= 0x40000000;
         }
         mathutil_mtxA_pop();
@@ -4144,7 +4144,7 @@ void coli_test_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, Segment *node, V
     mask = 0x20000000;
     found = 0;
     crossed = 0;
-    coli_enter_node(flags, (void *)node, (void *)node_scale, (void *)curve_cache, time);
+    coli_enter_node(flags, (void *)node, node_scale, curve_cache, time);
     bit0 = node->flags & 1;
     test2 = 0;
     if (ctx != 0 && bit0 == 0) test2 = 1;
@@ -4431,7 +4431,7 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, OpenCylinde
         mathutil_sin_cos_split((32768.0f * half), &sn, &cs);
         half = 0.5f * cs;
     }
-    coli_enter_node(flags, (void *)node, (void *)node_scale, (void *)curve_cache, time);
+    coli_enter_node(flags, (void *)node, node_scale, curve_cache, time);
     outside = node->flags & 1;
     test_back = 0;
     if (ctx != 0 && outside == 0) test_back = 1;
@@ -4791,7 +4791,7 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec
     outer = 0xF0000000;
     edge = 0xF0000000;
     hits = 0;
-    coli_enter_node(flags, (void *)seg, (void *)scale, (void *)curve_cache, time);
+    coli_enter_node(flags, (void *)seg, scale, curve_cache, time);
     quarter = 0.25f;
     near = flags & 0x02000000;
     zero = 0.0f;
@@ -4803,10 +4803,10 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec
         mathutil_mtxA_push();
         off = flat_width * (side == 0 ? 0.5f : -0.5f);
         mathutil_mtxA_translate_x(off);
-        mathutil_mtxA_rigid_inv_tf_point((void *)end, (void *)&a);
+        mathutil_mtxA_rigid_inv_tf_point(end, &a);
         a.x /= diameter;
         a.y /= diameter;
-        mathutil_mtxA_rigid_inv_tf_point((void *)start, (void *)&b);
+        mathutil_mtxA_rigid_inv_tf_point(start, &b);
         b.x /= diameter;
         b.y /= diameter;
         psvec_sub_vec3(&a, &b, &d);
@@ -4849,14 +4849,14 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec
             c->normal.x = e.x = sgn * q.x;
             c->normal.y = e.y = sgn * q.y;
             c->normal.z = e.z = zero;
-            mathutil_mtxA_tf_vec((void *)&c->normal, (void *)&c->normal);
-            mathutil_vec_normalize_len((void *)&c->normal);
+            mathutil_mtxA_tf_vec(&c->normal, &c->normal);
+            mathutil_vec_normalize_len(&c->normal);
             depth = sgn * (0.5f - mathutil_sqrt((a.x * a.x) + (a.y * a.y)));
             if (depth > zero) {
                 mathutil_vec_set_len(&e, &e, depth);
                 e.x *= diameter;
                 e.y *= diameter;
-                mathutil_mtxA_tf_vec((void *)&e, (void *)&c->correction);
+                mathutil_mtxA_tf_vec(&e, &c->correction);
             } else {
                 c->correction.x = zero;
                 c->correction.y = zero;
@@ -4885,9 +4885,9 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec
         } else {
             mathutil_mtxA_translate_y(down);
         }
-        mathutil_mtxA_rigid_inv_tf_point((void *)end, (void *)&a);
+        mathutil_mtxA_rigid_inv_tf_point(end, &a);
         a.x /= flat_width;
-        mathutil_mtxA_rigid_inv_tf_point((void *)start, (void *)&b);
+        mathutil_mtxA_rigid_inv_tf_point(start, &b);
         b.x /= flat_width;
         inside2 = zero >= a.y;
         if (inside2) outer &= ~(0x80000000 >> side2);
@@ -5235,7 +5235,7 @@ void coli_calc_mtxA_on_road(RoadMtxFrame *obj, s32 point_only, Vec3 *out, f32 po
     }
     if (point_only) {
         mtx = MTXA;
-        psvec_set(out, ((2)[mtx])[3], ((1)[mtx])[3], ((0)[mtx])[3]);
+        psvec_set(out, (2[mtx])[3], (1[mtx])[3], (0[mtx])[3]);
     }
 }
 
@@ -5250,7 +5250,7 @@ void coli_get_road_point(struct RoadPointFrame *obj, f32 x, void *out) {
     f32 scale;
 
     scale = coli_get_road_width((void *)obj, &ratio);
-    coli_calc_mtxA_on_road((void *)obj, 1, (void *)out, x, scale, ratio);
+    coli_calc_mtxA_on_road((void *)obj, 1, out, x, scale, ratio);
 }
 /* fzgx:end coli_get_road_point */
 
@@ -5271,7 +5271,7 @@ int coli_find_sect_near_start(void *pos, f32 *out) {
             index = object->segment_count - 1;
         }
         do {
-            result = ((int)coli_find_sect_on_branch((void *)pos, (void *)&value, index--, 0, (void *)0));
+            result = ((int)coli_find_sect_on_branch(pos, &value, index--, 0, (void *)0));
         } while (result < 0 && index >= 0);
         if (result < 0) {
             result = 0;
@@ -5671,10 +5671,10 @@ s32 coli_follow_sect_or_keep(void *point, f32 *ratio, s32 index) {
     int status;
 
     local = 0;
-    status = ((int)coli_walk_to_sect((void *)point, (void *)ratio, index, (void *)&local, 0));
+    status = ((int)coli_walk_to_sect(point, ratio, index, (void *)&local, 0));
     if (status < 0) {
         local = 0;
-        *ratio = coli_get_sect_ratio((void *)point, index, 0);
+        *ratio = coli_get_sect_ratio(point, index, 0);
         return index;
     }
     return status;
@@ -5780,7 +5780,7 @@ s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch) {
 
 /* fzgx:begin coli_draw_no_road */
 void coli_draw_no_road(void *self, void *frame, f32 t) {
-    coli_apply_node_curves((void *)self, (void *)frame, (void *)0, t);
+    coli_apply_node_curves(self, frame, (void *)0, t);
 }
 /* fzgx:end coli_draw_no_road */
 
@@ -5858,7 +5858,7 @@ void coli_draw_flat_road(RoadDrawFrame *self, void *frame, f32 t) {
     f32 right_height;
     f32 left_height;
 
-    coli_apply_node_curves((void *)self, (void *)frame, (void *)0, t);
+    coli_apply_node_curves((void *)self, frame, (void *)0, t);
     if ((self->flags & 0x800) != 0) {
         right_height = self->right_height;
     } else {
@@ -5875,7 +5875,7 @@ void coli_draw_flat_road(RoadDrawFrame *self, void *frame, f32 t) {
 
 /* fzgx:begin coli_draw_surface_strip */
 void coli_draw_surface_strip(void *self, void *frame, f32 t) {
-    coli_apply_node_curves((void *)self, (void *)frame, (void *)0, t);
+    coli_apply_node_curves(self, frame, (void *)0, t);
     coli_draw_road_line( (uintptr_t)(frame), 1.0f, 1.0f);
 }
 /* fzgx:end coli_draw_surface_strip */
@@ -5912,13 +5912,13 @@ void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t) {
     s32 i;
     s32 angle;
 
-    coli_apply_node_curves((void *)entity, (void *)scale, (void *)NULL, t);
+    coli_apply_node_curves(entity, (void *)scale, NULL, t);
     point = points;
     for (i = 0, angle = 0; i < 16; i++, angle += 0x1000) {
         vec_set_xyz(point, 0.5f * mathutil_sin(angle), 0.5f * mathutil_sin(angle + 0x4000), 0.0f);
         point->x *= scale->x;
         point->y *= scale->y;
-        mathutil_mtxA_tf_point( (Vec3 *)(point), (Vec3 *)(point));
+        mathutil_mtxA_tf_point( point, point);
         point++;
     }
     mathutil_mtxA_push();
@@ -5949,13 +5949,13 @@ void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time
     StcoliChildNode *child;
     StcoliCurveSrc *src;
 
-    coli_apply_node_curves((void *)entity, (void *)scale, (void *)NULL, time);
+    coli_apply_node_curves((void *)entity, scale, NULL, time);
     p = pts;
     for (i = 0, angle = 0; i < 16; i++, angle += 0x1000) {
         vec_set_xyz(p, 0.5f * mathutil_sin(angle), 0.5f * mathutil_sin(angle + 0x4000), 0.0f);
         p->x *= scale[0];
         p->y *= scale[1];
-        mathutil_mtxA_tf_point((void *)p, (void *)p);
+        mathutil_mtxA_tf_point(p, p);
         p++;
     }
     mathutil_mtxA_push();
@@ -5983,10 +5983,10 @@ void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time
         v.x *= scale[0];
         v.y *= scale[1];
         p = pts;
-        mathutil_mtxA_tf_point((void *)&v, p);
+        mathutil_mtxA_tf_point(&v, p);
         p++;
         v.x = -v.x;
-        mathutil_mtxA_tf_point((void *)&v, p);
+        mathutil_mtxA_tf_point(&v, p);
         mathutil_mtxA_push();
         mathutil_mtxA_from_mtxB();
         gxutil_load_pos_nrm_mtxA();
@@ -6041,7 +6041,7 @@ void coli_draw_capsule_road(CapsuleDrawNode *obj, Vec3 *scale, f32 t) {
             vec_set_xyz(q, 0.5f * mathutil_sin(angle), 0.5f * mathutil_sin(angle + 0x4000), 0.0f);
             q->x *= diameter;
             q->y *= diameter;
-            mathutil_mtxA_tf_point((void *)q, (void *)q);
+            mathutil_mtxA_tf_point(q, q);
             angle += 0x1000;
             q++;
             b++;

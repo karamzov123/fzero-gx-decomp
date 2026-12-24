@@ -9,11 +9,11 @@ extern double copysign(double, double);
 static inline int classify_double(double value) {
     switch (*(int *)&value & 0x7ff00000) {
     case 0x7ff00000:
-        if ((*(int *)&value & 0x000fffff) || *(1 + (int *)&value))
+        if ((*(int *)&value & 0x000fffff) || *(1 + &value))
             return FP_NAN;
         return FP_INFINITE;
     case 0:
-        if ((*(int *)&value & 0x000fffff) || *(1 + (int *)&value))
+        if ((*(int *)&value & 0x000fffff) || *(1 + &value))
             return FP_SUBNORMAL;
         return FP_ZERO;
     }

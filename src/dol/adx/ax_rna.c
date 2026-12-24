@@ -736,19 +736,19 @@ static inline void AXRNA_Destroy_inl(AXRNAHandle *handle) {
     if (handle == 0) {
         return;
     }
-    AXRNA_SetPlaySw((AXRNAHandle *)handle, 0);
-    AXRNA_SetTransSw((AXRNAHandle *)handle, 0);
+    AXRNA_SetPlaySw(handle, 0);
+    AXRNA_SetTransSw(handle, 0);
     for (channel = 0; channel < handle->allocated_channels; channel++) {
         if (handle->buffers[channel] != 0) {
             handle->buffers[channel]->interface->destroy(handle->buffers[channel]);
         }
         if (handle->resources[channel] != 0) {
-            RNARES_Destroy((void *)(handle->resources[channel]));
+            RNARES_Destroy(handle->resources[channel]);
         }
         GCRNA_LockCs();
         if (handle->voices[channel] != 0) {
             MIXReleaseChannel(handle->voices[channel]);
-            AXFreeVoice((void *)(handle->voices[channel]));
+            AXFreeVoice(handle->voices[channel]);
         }
         GCRNA_UnlockCs();
     }
@@ -852,7 +852,7 @@ void MIXReleaseChannel(void *);
 
 
 void axrna_voice_drop(void *voice_data) {
-    AXVPB *voice = (AXVPB *)voice_data;
+    AXVPB *voice = voice_data;
     int handle_index;
     int channel;
     for (handle_index = 0; handle_index < 16; handle_index++) {

@@ -300,8 +300,8 @@ BOOL DBGEXIImm(void *buf, s32 len, u32 type) {
 #ifdef __MWERKS__
             *((u8 *)buf)++ = (u8)(data >> ((3 - i) * 8));
 #else
-            *((u8 *)buf) = (u8)(data >> ((3 - i) * 8));
-            buf = (u8 *)buf + 1;
+            *(buf) = (u8)(data >> ((3 - i) * 8));
+            buf = buf + 1;
 #endif
         }
     }

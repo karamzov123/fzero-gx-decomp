@@ -182,7 +182,7 @@ void bg_rai_update(void) {
                 slot->cooldown--;
             }
             psvec_add(&slot->model->pos, &slot->velocity, &slot->model->pos);
-            camera_get_view_pos(0, (u32 *)&game_scene_work->scratchVec);
+            camera_get_view_pos(0, &game_scene_work->scratchVec);
             half_width_x = 800.0f;
             x = slot->model->pos.x;
             center_x = game_scene_work->scratchVec.x;
@@ -224,7 +224,7 @@ no_wrap:
             collided = 0;
             for (j = 0; j < data->count; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
-                    if (mathutil_vec_distance_sq((Vec3 *)&slot->model->pos, (Vec3 *)&other->model->pos) <= 40000.0f) {
+                    if (mathutil_vec_distance_sq(&slot->model->pos, &other->model->pos) <= 40000.0f) {
                         game_scene_work->scratchVec = slot->velocity;
                         slot->velocity = other->velocity;
                         other->velocity = game_scene_work->scratchVec;

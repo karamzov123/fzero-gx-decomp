@@ -3127,7 +3127,7 @@ void customize_draw_color_slider_bar(const struct FontDrawPacket *packet, struct
     u32 value;
 
     (void)vertices;
-    mem_util_copy(&value, (void *)&packet->vertex_callback_param, 4);
+    mem_util_copy(&value, &packet->vertex_callback_param, 4);
     right.r = parts_get_color_byte(value, 0);
     right.g = parts_get_color_byte(value, 1);
     right.b = parts_get_color_byte(value, 2);

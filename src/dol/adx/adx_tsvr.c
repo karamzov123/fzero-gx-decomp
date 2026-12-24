@@ -315,7 +315,7 @@ void adxt_stat_decinfo(ADXTHandle *adxt) {
 }
 
 void adxt_nlp_trap_entry(void *object) {
-    ADXTHandle *handle = (ADXTHandle *)object;
+    ADXTHandle *handle = object;
     AdxSjdHandle *decoder = handle->decoder;
     SJ *input = handle->input_sj;
     SJCK chunk1;
@@ -426,7 +426,7 @@ void adxt_set_outpan(ADXTHandle *handle) {
 }
 
 void adxt_eos_entry(void *object) {
-    ADXTHandle *handle = (ADXTHandle *)object;
+    ADXTHandle *handle = object;
     ADXStream *stream = handle->stream;
     AdxSjdHandle *decoder = handle->decoder;
     s32 loop_start_offset;
@@ -443,7 +443,7 @@ void adxt_eos_entry(void *object) {
 }
 
 void adxt_trap_entry(void *object) {
-    ADXTHandle *handle = (ADXTHandle *)object;
+    ADXTHandle *handle = object;
     AdxSjdHandle *decoder = handle->decoder;
     SJ *input = handle->input_sj;
     SJCK chunk;
@@ -480,7 +480,7 @@ void adxt_trap_entry(void *object) {
 }
 
 void adxt_trap_entry_lps(void *object) {
-    ADXTHandle *p = (ADXTHandle *)object;
+    ADXTHandle *p = object;
     void *obj;
     u32 loop_start_pos;
     u32 loop_start_offset;

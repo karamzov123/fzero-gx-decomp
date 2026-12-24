@@ -425,7 +425,7 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     if (!(flags & 1) && !(flags & 2)) {
         return;
     }
-    quad = (ShadowQuad *)ord_tbl_alloc_node(sizeof(ShadowQuad));
+    quad = ord_tbl_alloc_node(sizeof(ShadowQuad));
     if (quad == NULL) {
         return;
     }

@@ -26,7 +26,7 @@ int __write_console(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
         }
     }
 
-    __TRK_write_console((void *)handle, buffer, count, (void *)idle);
+    __TRK_write_console((void *)handle, buffer, count, idle);
     return 0;
 }
 

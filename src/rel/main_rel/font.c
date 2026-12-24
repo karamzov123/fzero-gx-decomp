@@ -1849,16 +1849,16 @@ void font_print(const char *s) {
                         s++;
                         n = font_parse_char_code((const u8 *)s);
                         if ((u16)n >= 0x80) {
-                            mem_util_copy((void *)&buf[len], (void *)s, 2);
+                            mem_util_copy(&buf[len], s, 2);
                             s++;
                             len += 2;
                         } else if ((u16)n != ']') {
-                            buf[len++] = *(const u8 *)s;
+                            buf[len++] = *s;
                         }
                     } while ((u16)n != ']');
                     buf[len] = 0;
                     if (font_furigana_visible != 0) {
-                        mem_util_copy((void *)&saved, (void *)state, sizeof(saved));
+                        mem_util_copy(&saved, state, sizeof(saved));
                         fs = &font_table[saved.font];
                         state2->z = saved.z - 0.01f;
                         font_state.spacing = 0.0f;
@@ -1872,7 +1872,7 @@ void font_print(const char *s) {
                         font_furigana_markup = 0;
                         font_print(buf);
                         font_furigana_markup = 1;
-                        mem_util_copy((void *)state, (void *)&saved, sizeof(saved));
+                        mem_util_copy(state, &saved, sizeof(saved));
                     }
                     continue;
                 }
@@ -1962,16 +1962,16 @@ void font_print(const char *s) {
                         s++;
                         c = font_parse_char_code((const u8 *)s);
                         if ((u16)c >= 0x80) {
-                            mem_util_copy((void *)&buf[len], (void *)s, 2);
+                            mem_util_copy(&buf[len], s, 2);
                             s++;
                             len += 2;
                         } else if ((u16)c != ']') {
-                            buf[len++] = *(const u8 *)s;
+                            buf[len++] = *s;
                         }
                     } while ((u16)c != ']');
                     buf[len] = 0;
                     if (font_furigana_visible != 0) {
-                        mem_util_copy((void *)&saved, (void *)state, sizeof(saved));
+                        mem_util_copy(&saved, state, sizeof(saved));
                         fs = &font_table[saved.font];
                         state2->z = saved.z - 0.01f;
                         font_state.spacing = 0.0f;
@@ -1985,7 +1985,7 @@ void font_print(const char *s) {
                         font_furigana_markup = 0;
                         font_print(buf);
                         font_furigana_markup = 1;
-                        mem_util_copy((void *)state, (void *)&saved, sizeof(saved));
+                        mem_util_copy(state, &saved, sizeof(saved));
                     }
                     continue;
                 }
@@ -2227,7 +2227,7 @@ void font_draw_packet(FontDrawPacket *value) {
         if (font_state.skip_draw_setup == 0) {
             sprite_begin_draw();
         }
-        TEXSprPut_Sub((void *)&local);
+        TEXSprPut_Sub(&local);
         if (font_state.skip_draw_setup == 0) {
             sprite_end_draw();
         }
@@ -2615,7 +2615,7 @@ void font_load_file_to_aram(void)
     }
 
     size = OSRoundUp32B(av_file_get_size(&file));
-    p = (void *)OSAllocFromArenaHi(size, 0x20);
+    p = OSAllocFromArenaHi(size, 0x20);
     av_file_read(&file, p, size, 0);
     flag = 1;
     q = ARQGetChunkSize();
@@ -2986,7 +2986,7 @@ void font_test_draw(void) {
                     font_print("\201E");
                     font_set_type(viewer->font);
                 } else {
-                    font_print((void *)buf);
+                    font_print(buf);
                 }
                 if (i % cols == cols - 1) {
                     font_print("\n");
@@ -3004,7 +3004,7 @@ void font_test_draw(void) {
             buf[1] = font->chars[viewer->cursor];
             font_set_pos(12.0f, 150.0f);
             font_set_scale(2.0f, 2.0f);
-            font_print((void *)buf);
+            font_print(buf);
         }
         font_set_type(3);
         font_set_pos(12.0f, (font->height * 2 + 162));
@@ -3038,7 +3038,7 @@ void font_test_draw(void) {
                 font_print(" ");
             } else {
                 buf[0] = i;
-                font_print((void *)buf);
+                font_print(buf);
             }
             if (j % cols == cols - 1) {
                 font_print("\n");
@@ -3055,7 +3055,7 @@ void font_test_draw(void) {
         buf[0] = viewer->cursor;
         font_set_pos(12.0f, 150.0f);
         font_set_scale(2.0f, 2.0f);
-        font_print((void *)buf);
+        font_print(buf);
         font_set_type(3);
         font_set_pos(12.0f, (font->height * 2 + 162));
         font_set_scale(1.0f, 1.0f);

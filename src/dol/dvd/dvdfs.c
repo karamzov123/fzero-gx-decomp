@@ -52,7 +52,7 @@ OSBootInfo *DVDFSBootInfoPtr;
 
 void __DVDFSInit(void) {
     DVDFSBootInfoPtr = (OSBootInfo *)0x80000000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    FstStart = (FSTEntry *)DVDFSBootInfoPtr->FSTLocation;
+    FstStart = DVDFSBootInfoPtr->FSTLocation;
     if (FstStart) {
         MaxEntryNum = FstStart[0].nextEntryOrLength;
         FstStringStart = (char *)&FstStart[MaxEntryNum];
