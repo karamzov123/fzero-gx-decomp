@@ -363,18 +363,17 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     struct AvModel *model;
     CourseObject *object;
     struct AvModel *beam_model;
-    f32 radius_growth, radius_base, color_b, color_g, inv_flare_model_radius, beam_length, dist, scratch_size, beam_radius, t, radius, fade, inv_beam_model_radius, scratch_factor;
-    f32 zero, half_length, scratch_value, unused_float_a, old_visibility, view_z;
+    f32 radius_growth, radius_base, inv_flare_model_radius, beam_length, dist, scratch_size, beam_radius, t, radius, fade, inv_beam_model_radius, scratch_factor;
+    f32 zero, half_length, scratch_value, old_visibility, view_z;
     s32 roll_angle;
     s16 base_angle, angle, segment_count;
-    f32 remain, intensity, scratch, unused_float_b, facing, halo_intensity, unused_float_c;
-    u32 depth24, unused_word_a;
+    f32 remain, intensity, scratch, facing, halo_intensity;
+    u32 depth24;
     PeekZPoint *peek_point;
-    f32 prev_visibility, unused_float_d, visible_count;
+    f32 prev_visibility, visible_count;
     Vec3 *point;
     s32 remaining;
-    f32 distance, glow_gain, glow_excess, unused_float_e, glow_scale, unused_float_f, glow_alpha, unused_float_g, flare_excess, unit, unused_float_h, unused_float_i, flare_alpha;
-    u32 unused_word_b, unused_word_c;
+    f32 distance, glow_gain, glow_excess, glow_scale, glow_alpha, flare_excess, unit, flare_alpha;
     f32 mtx[12];
     f32 proj_params[7];
     Vec3 beam_dir;
@@ -431,7 +430,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             } else {
                 fade = 1.0f;
             }
-            objput_set_mul_color(light_color.x * fade, (color_g = light_color.y) * (intensity = fade), (color_b = light_color.z) * (scratch = fade), fade);
+            objput_set_mul_color(light_color.x * fade, light_color.y * fade, light_color.z * fade, fade);
             dist = 0.0f;
             base_angle = roll_angle;
             radius_base = 1.0f;
@@ -446,7 +445,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                     remain = 1.0f - t;
                     if (remain < 1.0f) {
                         intensity = remain * fade;
-                        objput_set_mul_color(light_color.x * intensity, color_g * intensity, color_b * intensity, intensity);
+                        objput_set_mul_color(light_color.x * intensity, light_color.y * intensity, light_color.z * intensity, intensity);
                     }
                     mathutil_mtxA_push();
                     scratch = 0.0f;

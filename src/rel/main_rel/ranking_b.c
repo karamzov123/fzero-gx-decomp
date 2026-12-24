@@ -185,7 +185,6 @@ void StaffRollDispScroll(void) {
                 alpha = staff_roll_end_wait / 30.0f;
             switch (line->style) {
             case 0: {
-                GXColor color;
                 font_enable_flags(FONT_DRAW_FLAGS);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(5.0f);
@@ -196,7 +195,6 @@ font_set_color(line->color);
                 break;
             }
             case 1: {
-                GXColor color;
                 font_set_type(5);
                 font_enable_flags(FONT_DRAW_FLAGS);
                 font_set_align((s8)line->align);
@@ -206,7 +204,6 @@ font_set_color(line->color);
                 break;
             }
             case 2: {
-                GXColor color;
                 font_enable_flags(FONT_DRAW_FLAGS);
                 font_set_vertex_callback(sprite_outline_callback);
                 font_set_vertex_callback_param(3.0f);
@@ -241,7 +238,6 @@ font_set_color(line->color);
             }
 #endif
             case 6: {
-                GXColor color;
                 font_enable_flags(FONT_DRAW_FLAGS);
                 font_set_style(2);
                 font_set_vertex_callback(sprite_outline_callback);
@@ -355,7 +351,6 @@ void StaffRollDispPage(void) {
                 font_reset();
                 switch (line->style) {
                 case 0: {
-                    GXColor color;
                     font_set_pos(x, y);
                     font_enable_flags(FONT_DRAW_TEXT_FLAGS);
                     font_set_vertex_callback(sprite_outline_callback);
@@ -367,7 +362,6 @@ void StaffRollDispPage(void) {
                     break;
                 }
                 case 1: {
-                    GXColor color;
                     font_set_type(5);
                     font_set_pos(x, y);
                     font_enable_flags(FONT_DRAW_TEXT_FLAGS);
@@ -378,7 +372,6 @@ void StaffRollDispPage(void) {
                     break;
                 }
                 case 2: {
-                    GXColor color;
                     font_set_pos(x, y);
                     font_enable_flags(FONT_DRAW_TEXT_FLAGS);
                     font_set_vertex_callback(sprite_outline_callback);
@@ -390,7 +383,6 @@ void StaffRollDispPage(void) {
                     break;
                 }
                 case 6: {
-                    GXColor color;
                     font_set_pos(x, y);
                     font_enable_flags(FONT_DRAW_TEXT_FLAGS);
                     font_set_style(2);

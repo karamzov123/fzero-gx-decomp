@@ -546,7 +546,6 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
 
 u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
     u8 i;
-    CarPart *table;
     u8 j;
     Car *obj;
     u8 *texobj;

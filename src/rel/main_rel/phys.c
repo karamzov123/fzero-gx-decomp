@@ -505,7 +505,6 @@ void phys_draw_obj(PhysObj *obj) {
     s32 degrees;
     f32 deg_to_angle;
     f32 alpha;
-    union { f64 value; u32 words[2]; } conversion;
     DDMtx mtx;
     DDMtx tempMtx;
     s16 angles[3];
@@ -1829,7 +1828,6 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     f32 etank_friction;
     f32 etank_air_drag;
     struct { u32 a[6]; } radii = {{0x3FE00000, 0x40F00000, 0x3F800000, 0x3F800000, 0x3F800000, 0x40A00000}};
-    /* frame */
     AvModelArchive *rock_archive;
     struct AvModel *rock_course_model;
     struct AvModel *rock_background_model;
@@ -2649,9 +2647,6 @@ void PhysObjCalc(void) {
 }
 
 void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
-    u32 flags_lo;
-    u32 flags_lo_hit_car;
-    u32 flags_lo_hit_stg;
     s32 i;
     s16 bit;
     u32 hit_car_mask;
@@ -2666,7 +2661,6 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
             debug_text_set_pos(x, y);
         }
     }
-    flags_lo = (u32)obj->flags;
     if ((obj->flags & PHYS_ID_SECT_DISP) != 0) {
         print("%2d\n", phys_get_obj_id(obj));
         print("%2d\n", phys_get_obj_sect(obj));
@@ -2721,15 +2715,12 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
         print("%5.3f ", obj->normal.y);
         print("%5.3f\n", obj->normal.z);
         hit_str[0] = 0;
-        flags_lo_hit_car = (u32)obj->flags;
         if ((obj->flags & PHYS_HIT_CAR) != 0) {
             strcpy(hit_str, "Car ");
         }
-        flags_lo_hit_stg = (u32)obj->flags;
         if ((obj->flags & PHYS_HIT_STG) != 0) {
             strcat(hit_str, "Stg ");
         }
-        flags_lo = (u32)obj->flags;
         if ((obj->flags & PHYS_HIT_PHYS) != 0) {
             strcat(hit_str, "Phys ");
         }
@@ -3779,8 +3770,6 @@ if ((r+b->radius*b->scale.x)*(r+b->radius*b->scale.x) >= phys_vec_sq_len(&d)) re
 return 0;
 }
 s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg) {
-s32 unread_zero_a;
-s32 unread_zero_b;
 CarBody *car;
 CarBody *fetched_body;
 PhysShadowMtx matrix;
@@ -3811,8 +3800,6 @@ f32 depth;
 f32 f;
 
 fetched_body=((CarBody *)car_get_body(race_select.port));
-unread_zero_a=0;
-unread_zero_b=0;
 car=fetched_body;
 entry=phys_find_placed_object("BIGROCK01");
 model=(PhysShadowModelView *)entry->models->lods->model;

@@ -20,7 +20,7 @@ PRAGMA_SETTINGS = (r'(?:opt_\w+|optimization_level|scheduling|peephole|global_op
                    r'defer_codegen|use_lmw_stmw|readonly_strings)')
 # a pragma counts as noted when the comment right above it carries a device marker, a CRI marker or a
 # decision/evidence reference (DECISIONS.md entry, owner ruling, SDK source evidence)
-PRAGMA_NOTE = re.compile(r'WARNING: compiler-diff device|COMPILER STAND-IN|MISSING CRI COMPILER BEHAVIOUR|DECISIONS\.md|\bowner\b|'
+PRAGMA_NOTE = re.compile(r'WARNING: compiler-diff device|COMPILER STAND-IN|DECISIONS\.md|\bowner\b|'
                          r'\bC\d{2}\b|SDK source has')
 # configure.py: the DOL library is GC/1.2.5n with cflags_base; module_defaults() reads the REL compilers.
 DOL_DEFAULT_VERSION = 'GC/1.2.5n'
@@ -34,7 +34,7 @@ PATTERNS = {
     'devices': re.compile(r'WARNING: compiler-diff device'),
     'lost_code': re.compile(r'STRIPPED-FUNCTION STAND-IN'),  # docs/LOST_CODE.md: not devices (owner, 2026-12-17)
     'stand_ins': re.compile(r'COMPILER STAND-IN'),  # steering, original form unknown
-    'cri_behaviour': re.compile(r'MISSING CRI COMPILER BEHAVIOUR'),  # docs/CRI_COMPILER.md: not devices (owner, 2026-12-19)
+    'cri_behaviour': re.compile(r'suspected CRI compiler difference'),  # subset of devices (owner, 2026-12-24)
     # every pragma that sets a code-generation or layout option (`reset` restores one and is not counted)
     'pragma_setters': re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+' + PRAGMA_SETTINGS
                                  + r'[ \t]*(?:\([ \t]*\w+[ \t]*\)|[ \t](?:on|off|\d+)\b)', re.M),

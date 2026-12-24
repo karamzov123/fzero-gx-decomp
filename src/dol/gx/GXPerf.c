@@ -310,7 +310,6 @@ void GXClearGPMetric(void) {
 u32 GXReadGP1Metric(void) {
     u32 cnt0;
     u32 cnt1;
-    /* frame */
     GXReadGPMetric(&cnt0, &cnt1);
     return cnt1;
 }

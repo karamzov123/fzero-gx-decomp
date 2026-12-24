@@ -104,6 +104,8 @@ representation union or evidenced SDK pragma is not a device merely by spelling.
   changes identify themselves in commit and PR titles.
 - Assembly inserted solely to steer the compiler, such as dead register writes,
   is not original assembly. A scoped original-assembly entry cannot legitimize it.
+- A dead compare that stands in for a suspected difference in CRI's compiler is a device too (owner, 2026-12-24). Its
+  marker says `suspected CRI compiler difference`; see [CRI_COMPILER.md](CRI_COMPILER.md).
 - Removing a device is real remaining work. Replacements still need the full
   compiler, object, relocation, lint and sixteen-target hash gates.
 

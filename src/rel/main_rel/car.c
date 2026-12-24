@@ -3224,7 +3224,6 @@ for (i = 0; i < 6; i++) {
             break;
         }
     }
-    level = i;
 }
     if (result == 5 && car->body != 0 && car->body->accel == 0.0f) {
         car_can_skip_draw[car->index] = 0;
@@ -4389,7 +4388,6 @@ Car *car_get_data(s8 index) {
 /* fzgx:begin car_get_port_data */
 void *car_get_port_data(s32 port) {
 
-    s8 i;
     s16 count = car_body_count;
     {
         s16 j;
@@ -4398,7 +4396,6 @@ void *car_get_port_data(s32 port) {
                 return &car_records[j];
             }
         }
-        i = j;
     }
     {
         s32 id;
@@ -4409,7 +4406,6 @@ void *car_get_port_data(s32 port) {
                 return &car_records[k];
             }
         }
-        i = k;
     }
     return 0;
 }

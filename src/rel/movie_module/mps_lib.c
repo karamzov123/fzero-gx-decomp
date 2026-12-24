@@ -105,7 +105,6 @@ int mps_set_error(MpsHandle *handle, int error) {
 
 static inline s32 mps_check_err_fn_handle(MpsHandle *handle) {
     s32 invalid;
-    invalid = -1;
     if (handle == NULL) {
         invalid = -1;
     } else if (handle->state == 1) {
@@ -160,7 +159,6 @@ static inline MpsHandle *mps_find_free_handle(MpsLibWork *work) {
 }
 
 MpsHandle *MPS_Create(void) {
-    s32 i;
     MpsLibWork *work;
     MpsHandle *entry;
 

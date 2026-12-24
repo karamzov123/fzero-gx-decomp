@@ -234,15 +234,12 @@ void game_main_load_string_table(void) {
 
 u8 game_main_init_pad(void) {
     u32 scratch_word;
-    u32 pad_init_result, unset_word_a, unset_word_b;
+    u32 unset_word_a;
     if (game_pad_init_count == 0) {
-        pad_init_result = PADInit();
-        scratch_word = pad_init_result;
+        PADInit();
         scratch_word = 3;
         PADSetAnalogMode(scratch_word);
-        scratch_word = unset_word_a;
         LGInit();
-        scratch_word = unset_word_b;
         scratch_word = game_pad_init_count;
         game_pad_init_count = (scratch_word + 1);
     }

@@ -559,10 +559,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     f32 bracket_scale;
     s32 cursor_x;
     uintptr_t venue_name;
- s32 x = pos_x;
- s32 y = pos_y;
     f32 venue_scale;
-    s32 name_offset;
     f32 spacing;
     f32 course_scale;
     f32 close_scale;
@@ -592,7 +589,6 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     venue_width = font_get_max_width((const void *)venue_name);
     cursor_x += venue_width;
     cursor_x += 14;
-    name_offset = race->course_id * 24;
     course_name = (uintptr_t)background_course_names_by_language[race->course_id][main_language];
     font_set_type(42);
     spacing = 0.0f;
@@ -782,7 +778,6 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     f32 suffix_y;
     FontDrawPacket packet;
     struct { u32 a[4]; } rank_text;
-    /* frame */
     s32 rank;
     f32 rank_width;
 
@@ -1003,7 +998,6 @@ void result_draw_lap_times(u32 pos_x, u32 pos_y, u32 view) {
     f32 scale;
     s32 frame;
     s32 rem;
-    u32 unused_word_a, unused_word_b, unused_word_c, unused_word_d, unused_word_e, unused_word_f;
     f32 one;
     f32 t;
     GXColor normal_color;

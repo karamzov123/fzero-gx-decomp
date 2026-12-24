@@ -94171,7 +94171,6 @@ static void interview_place(Vec3 *pos, s16 side) {
 
 
 void interview_init_tv_logo(void) {
-    f32 scale;
     f32 value;
     InterviewTvLogo *data;
 
@@ -96472,7 +96471,6 @@ extern void sprite_use_mask(void *);
 
 void interview_draw_live_header(void) {
     FontDrawPacket packet;
-    /* frame */
     packet = sprite_default_packet;
     packet.image = (0x10000 - 29689);
     sprite_add_mask(&packet);

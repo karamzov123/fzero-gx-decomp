@@ -413,7 +413,8 @@ void subtitle_type_next(void) {
         while ((ch = *state->cursor) != ']') {
             /* WARNING: compiler-diff device, not original code (circumstantial evidence; owner may downgrade). The object
              * is named here and read through `state` everywhere else, which keeps retail's second load of the cursor.
-             * The honest forms, `*state->cursor` and `ch`, are 36 and 10 rows off. */
+             * The honest forms, `*state->cursor` and `ch`, are 27 words off. A getter that returns `*subtitle_state.cursor`
+             * also matches as this argument, but not when the loop condition uses it too, so it explains nothing. */
             subtitle_put_char(state, *subtitle_state.cursor);
             state->write_pos = state->typed_len + state->row * 30;
         }

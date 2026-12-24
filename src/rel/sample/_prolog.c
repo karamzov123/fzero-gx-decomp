@@ -28,7 +28,6 @@ u32 _prolog(void) {
     struct { u8 a[121]; } name_buffer;
     u32 block_size;
     int negated_key;
-    void *memset_result;
     u8 *name;
     u32 key;
     u32 half;
@@ -49,7 +48,7 @@ u32 _prolog(void) {
     key_state = -negated_key;
     name = (u8 *)(((uintptr_t)&name_buffer.a[3] & ~0x3));
     lab_t0 = name;
-    memset_result = memset(lab_t0, 98, 40);
+    memset(lab_t0, 98, 40);
     PPC_STWBRX(BE32(*(u32 *)magic) ^ VERSION_SELECT(11566, 11566, 9508), name, 0);
     key = key_state - VERSION_SELECT(0x461CB145, 0x461CB145, 0x75417F34);
     name[2] += VERSION_SELECT(0x10, 0x10, 0x24);

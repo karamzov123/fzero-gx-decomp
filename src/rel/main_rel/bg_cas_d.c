@@ -322,7 +322,6 @@ void bg_met_draw_comets(BgMetWork *owner) {
     f32 len;
     f32 dist;
     f32 k;
-    f32 alpha;
     f32 cr;
     f32 cg;
     f32 cb;
@@ -637,10 +636,8 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     f32 max_count;
     f32 distance;
     f32 scratch_value;
-    u32 area_flags;
     f32 max_scale;
     f32 excess;
-    f64 int_bias;
     f32 inv_scale;
     s32 i;
     Mote *particle;
@@ -655,7 +652,6 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     BgMetVec eye;
     BgMetVec prev_eye;
     u32 view_pos[3];
-    /* frame */
     f32 camera_speed;
     u32 trigger_flags;
 
@@ -677,14 +673,12 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     max_count = 20.0f;
     mote_field->density = density + 0.15f * (scratch_value - density);
     distance = mote_field->camera_speed;
-    area_flags = trigger_flags;
     mote_count = (max_count * mote_field->density);
     if (distance > min_distance) {
         max_scale = 2.0f;
         scratch_value = 1.5f;
         excess = (distance - max_scale);
         scratch_value = bg_met_clamp(excess, scratch_value, max_scale);
-        int_bias = 4503601774854144.0;
         inv_scale = (1.0f / scratch_value);
         scratch_value = mote_count;
         mote_count = (scratch_value * inv_scale);

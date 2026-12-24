@@ -458,8 +458,6 @@ static inline void camera_set_viewport_scale_y(CameraManager *camera, u32 slot, 
 }
 
 void camera_setup_view(u32 view) {
-    f32 frustum_asp;
-    f32 free_asp;
     f32 fb_width, fb_height;
     f32 viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z;
     f32 view_asp, view_pers;
@@ -479,8 +477,8 @@ void camera_setup_view(u32 view) {
         camera_setup_view_mtx(free_cam);
         mathutil_mtxA_to_euler_yxz((s16 *)&angles);
         {
-            frustum_set_camera((void *)&free_cam->pos, &angles, free_cam->pers, (frustum_asp = get_aspect_ratio()), 0.0f, 0.0f);
-            set_perspective(free_cam->pers, (free_asp = get_aspect_ratio()), 0.1f, 90000.0f);
+            frustum_set_camera((void *)&free_cam->pos, &angles, free_cam->pers, get_aspect_ratio(), 0.0f, 0.0f);
+            set_perspective(free_cam->pers, get_aspect_ratio(), 0.1f, 90000.0f);
         }
         return;
     }

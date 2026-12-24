@@ -59,7 +59,8 @@ extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 m
 int JpegDecReadInfo(u8 *data, JpegInfo *info) {
     u8 hsamp[4];
     u8 vsamp[4];
-    u8 quant[8];
+    u8 compId[4];
+    u8 quantTab[4]; /* not read, like compId; their 8 bytes are in the frame of retail */
     u8 count;
     u8 i;
     u8 c;
@@ -92,9 +93,9 @@ int JpegDecReadInfo(u8 *data, JpegInfo *info) {
                 return 0;
             }
             for (i = 0; i < count; i++) {
-                data++;
+                compId[i] = *data++;
                 c = *data++;
-                data++;
+                quantTab[i] = *data++;
                 hsamp[i] = c >> 4;
                 vsamp[i] = c & 0xF;
             }

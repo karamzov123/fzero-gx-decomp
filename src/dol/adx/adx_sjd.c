@@ -39,7 +39,6 @@ s32 ADXSJD_GetDefPan(AdxSjdHandle *handle, s32 channel) {
     s32 result;
     s32 ainf_length, default_pan;
     ainf_length = ADXB_GetAinfLen(handle->decoder);
-    result = ainf_length;
     if (ainf_length > 0 && (handle->status == 2 || handle->status == 3)) {
         default_pan = ADXB_GetDefPan(handle->decoder, channel);
         result = default_pan;
@@ -53,7 +52,6 @@ s32 ADXSJD_GetDefOutVol(AdxSjdHandle *handle) {
     s32 result;
     s32 ainf_length, default_volume;
     ainf_length = ADXB_GetAinfLen(handle->decoder);
-    result = ainf_length;
     if (ainf_length > 0 && (handle->status == 2 || handle->status == 3)) {
         default_volume = ADXB_GetDefOutVol(handle->decoder);
         result = default_volume;

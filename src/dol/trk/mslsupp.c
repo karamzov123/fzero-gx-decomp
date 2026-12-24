@@ -106,7 +106,6 @@ int __open_file(const char *name, FileMode *mode, FILE *file) {
     u32 open_result;
 
     connect_status = GetTRKConnected(name);
-    scratch_word = connect_status;
     if ((s32)connect_status == 0) {
         scratch_word = 1;
     } else {
@@ -172,7 +171,6 @@ int __close_file(u32 handle) {
     u32 error;
     u32 connect_status, close_result;
     connect_status = GetTRKConnected(handle);
-    scratch_word = connect_status;
     if ((s32)connect_status == 0) {
         scratch_word = 1;
     } else {

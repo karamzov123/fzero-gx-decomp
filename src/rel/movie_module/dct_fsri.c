@@ -1,6 +1,6 @@
 #include "types.h"
 #include "sofdec/mpvidct_ppc.h"
-/* MISSING CRI COMPILER BEHAVIOUR (not a device, docs/CRI_COMPILER.md): built with GC/2.5, not the GC/2.0 of the other
+/* COMPILER VERSION NOTE (docs/CRI_COMPILER.md): built with GC/2.5, not the GC/2.0 of the other
  * CRI units. GC/2.0 does not hoist the load in DCT_FsriInitScanTbl's loop. */
 typedef struct DctFsriParams {
     s8 scan_results[0x28];

@@ -2195,7 +2195,6 @@ void font_find_glyph(const FontInfo *font, FontState *state, FontDrawPacket *pkt
 void font_draw_packet(FontDrawPacket *value) {
     FontDrawPacket local = *value;
     int x_ok;
-    int y_ok;
 
     if (font_state.viewport_relative != 0) {
         local.x = sprite_to_viewport_x(local.x);
@@ -2209,7 +2208,7 @@ void font_draw_packet(FontDrawPacket *value) {
                    ? 0
                    : ((local.x < font_state.clip_x) ? 0 : 1);
         if (x_ok == 0 ||
-            (y_ok = (local.y > (font_state.clip_y + font_state.clip_height))
+            ((local.y > (font_state.clip_y + font_state.clip_height))
                         ? 0
                         : ((local.y < font_state.clip_y) ? 0 : 1)) == 0) {
             return;

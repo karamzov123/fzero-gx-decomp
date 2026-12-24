@@ -84,7 +84,7 @@ static inline int mwPlySfdStandby(MwsPlayer *player) {
 }
 
 static inline void mw_sfd_start_ex(MwsPlayer *player) {
-    MwsLibraryWork *work = MWSFLIB_GetLibWorkPtr();
+    MWSFLIB_GetLibWorkPtr();
 
     if (player->sfd != 0) {
         if (MWSFCRE_ResetSfdHn(player) != 0) {

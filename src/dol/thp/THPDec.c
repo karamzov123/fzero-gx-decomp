@@ -67,38 +67,23 @@ u8 JpegDecReadFrameHeader(ThpDec *d) {
 }
 
 u8 JpegDecReadQuantTables(ThpDec *decoder) {
-    u16 length;
-    u8 id;
-    u32 i;
-    u16 k;
-    u16 row;
-    u16 col;
-    union { f64 alignment; f32 values[64]; } quantBuffer;
-    /* Preserve the existing MWCC stack layout; direct scale loads below match retail. */
-    const f64 *scale;
+    u16 length, id, i, row, col;
+    f32 q[64];
+
     length = (decoder->ptr[0] << 8) | decoder->ptr[1];
     decoder->ptr += 2;
-    scale = quantScale;
     length -= 2;
     do {
         id = *decoder->ptr++;
-        for (i = 0; (u16)i < 64; i += 8) {
-            quantBuffer.values[jpeg_dec_zigzag_order[i]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 1)]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 2)]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 3)]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 4)]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 5)]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 6)]] = (f32)(u32)*decoder->ptr++;
-            quantBuffer.values[jpeg_dec_zigzag_order[(u16)(i + 7)]] = (f32)(u32)*decoder->ptr++;
+        for (i = 0; i < 64; i++) {
+            q[jpeg_dec_zigzag_order[i]] = (f32)*decoder->ptr++;
         }
         decoder->validQuantTabs |= 1 << id;
-        k = 0;
+        i = 0;
         for (row = 0; row < 8; row++) {
             for (col = 0; col < 8; col++) {
-                decoder->quant[id][k] = quantScale[col] *
-                    ((f64)quantBuffer.values[k] * quantScale[row]);
-                k++;
+                decoder->quant[id][i] = q[i] * quantScale[row] * quantScale[col];
+                i++;
             }
         }
         length -= 65;

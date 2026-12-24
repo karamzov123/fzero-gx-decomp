@@ -125,12 +125,18 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **0**, `ptr_to_int`: **0** (2026-12-23).
-- **R6 (Natural C, no devices)**: `devices: 10`, `lost_code: 45`, `cri_behaviour: 12`, `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
-  The ten, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
+- **R6 (Natural C, no devices)**: `devices: 22`, `lost_code: 45`, `cri_behaviour: 11` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+  2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
+  `sound.c` `sound_stream_fade` (`volatile` local) is newly marked. The audit for unmarked devices
+  (`tools/consolidate/inert_census.py`) is not finished, so 22 is a lower bound. Removed the same day: `coli_b.c`
+  `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
+  spellings in `bg_common.c`, `accessory.c` and `effect_car.c`. Newly marked: `gxutil.c`, built with `-opt nolifetimes`
+  for `gxutil_set_fog_color` alone (12,000 forms without the flag, none matches).
+  The older ones, each with a measured floor or a known cause (2026-12-23). `adx_dcd5.c` (4): the plain source is 3, 5, 117 and
   139 words off over all compilers and 235 options (docs/CRI_COMPILER.md). `mpvabdec.c` (`always_inline`): the original
   has an inlined function above the size limits of every compiler with the right code (docs/CRI_COMPILER.md).
-  `enemy_ctrl_d.c`: 29 words over 25,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
-  in a local, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
+  `enemy_ctrl_d.c`: 29 words over 36,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
+  in a local, clamped pedal helpers, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
   only an f64 step in the last argument closes it.

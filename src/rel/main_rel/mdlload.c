@@ -583,7 +583,7 @@ void bg_lig_init_rain_road_textures(BgLigWork *work) {
     s32 slope_x[16] = {0, 0, 20, -20, 0, 0, 20, -20, 10, -10, -10, 10, 10, -10, -10, 10};
     s32 slope_y[16] = {0, 0, 20, 20, 0, 0, -20, -20, 10, 10, -10, -10, -10, -10, 10, 10};
     int block, col, row, texel, byte_index, odd, chance, intensity, slope;
-    int frame, drop, density, y, x, drop_x;
+    int frame, drop, density, y, drop_x;
     mem_util_set(ripples->noise, 0, sizeof(ripples->noise));
     noise = ripples->noise;
     for (block=0; block<16; block++) {

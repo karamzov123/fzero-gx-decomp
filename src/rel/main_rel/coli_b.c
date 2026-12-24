@@ -855,7 +855,6 @@ void car_phys_update(CarBody *b) {
     Vec3 hit;
     s32 found;
     u8 n;
-    f32 z, y, x;
     f32 zero;
 
     if (car_phys_update_restart(b) != 0) {
@@ -1227,10 +1226,6 @@ void car_phys_end_frame(CarBody *car) {
     f32 zero;
     u32 flags;
     Car *car_data;
-    union {
-        f64 d;
-        u32 w[2];
-    } cvt;
 
     if (!(car->flags2 & 8)) {
         return;
@@ -2397,7 +2392,6 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     side_move = move.x;
     full_grip = 0;
     if (sliding == 0 && (corner->flags & 0x10) != 0) full_grip = 1;
-    grip_limit = turn_or_zero;
     if (full_grip != 0 || car->grip_timer != 0) {
         grip_limit = 20.0f;
     } else {

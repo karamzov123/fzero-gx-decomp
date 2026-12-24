@@ -343,7 +343,6 @@ static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
 void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) {
 f32 (*joints)[3][4];
 DriverPose *entry;
-s32 off;
 s32 i;
 driver_init(obj, kind, type);
 if (seat != NULL) {

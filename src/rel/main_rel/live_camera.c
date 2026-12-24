@@ -1400,7 +1400,6 @@ void live_camera_init(LiveCamera *camera, s32 car_index, u32 use_table, f32 asp)
     camera->flags = (camera->flags & 0xFFF7FFFF);
     i = 0;
     entry = course_ids;
-    scratch_word = (uintptr_t)camera;
     do {
     course_id = stage_get_course_id();
     scratch_word = course_id;

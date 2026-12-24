@@ -4489,7 +4489,6 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     u32 ghost_dist;
     u32 player_dist;
     s32 i;
-    f32 *tbl;
     u16 v;
 
     if (ghost_player_progress == 0) {
@@ -4702,8 +4701,6 @@ f32 ghost_unpack_float(const u32 *value) {
     uintptr_t bits = value[0];
     s32 sign = ((bits >> 20) & 1);
     u32 exponent = (bits >> 15) & 0x1f;
-    f32 place;
-    f32 fraction;
 
     if ((bits >> 15) & 0x10) {
         exponent = ~(exponent - 16);

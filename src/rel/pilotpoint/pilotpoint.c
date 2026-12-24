@@ -1518,12 +1518,10 @@ static inline MachineParts *pilotpoint_get_preview_part_models(void) {
 }
 /* fzgx:begin pilotpoint_collect_exchange_results */
 void pilotpoint_collect_exchange_results(void) {
-    s32 unused_int;
     s16 ids[6];
     s16 loc_C[2];
     s16 loc_A;
     s16 booster_part;
-    u8 * unused_byte_ptr;
     pilotpoint_get_preview_part_slots(loc_C, &loc_A, &booster_part);
     loc_C[0] = pilotpoint_get_preview_part_models()[loc_C[0]][0].index;
     loc_A = pilotpoint_get_preview_part_models()[loc_A][1].index;
