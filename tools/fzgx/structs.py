@@ -1041,12 +1041,16 @@ def write_header(p, module: str, tu: Optional[str] = None, min_refs: int = 20, o
 def regenerate_module(p, module: str, min_refs: int = 20) -> Dict[str, str]:
     """globals.h plus every TU header of the module; returns {header: failure} for any that failed."""
     failures: Dict[str, str] = {}
-    err = write_header(p, module, None, min_refs)
-    if err:
-        failures["globals.h"] = err
+    if (Path("include") / p.module_src_prefix(module) / "globals.h").exists():
+        err = write_header(p, module, None, min_refs)
+        if err:
+            failures["globals.h"] = err
     tus_path = p.module_config_dir(module) / "tus.json"
     if tus_path.exists():
         for t in json.loads(tus_path.read_text())["tus"]:
+            # A TU whose types are written by hand has no generated header any more: do not bring it back.
+            if not (Path("include") / p.module_src_prefix(module) / f"{t['file'].rsplit('.', 1)[0]}.h").exists():
+                continue
             err = write_header(p, module, t["file"])
             if err:
                 failures[t["file"]] = err

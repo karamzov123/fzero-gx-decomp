@@ -155,7 +155,7 @@ u8 rob_load_talk(Rob *rob, const char *name);
 s16 rob_free_talk(Rob *rob);
 s32 rob_free_lip_archive(s16 archive);
 
-/* sound_streams (sound/stcoli object, rel/main_rel/stcoli.h layout) */
+/* sound_streams (sound.c) */
 #include "game/sound_streams.h"
 
 /* TU B .bss 6E960..6EA00 */

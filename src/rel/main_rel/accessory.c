@@ -3628,7 +3628,6 @@ void accessory_update_boss_mant(Accessory *acc) {
 
 /* rel/main_rel/globals.h: inlined above */
 
-/* rel/main_rel/accessory.h: inlined above */
 
 /* rel/main_rel/cloth.h: inlined above */
 
@@ -5486,7 +5485,6 @@ void accessory_update_koshi(Accessory *acc) {
 }
 
 
-/* rel/main_rel/accessory.h: inlined above */
 
 void accessory_init_baba_jacket(Accessory *obj) {
     u32 div;
@@ -5884,7 +5882,6 @@ void accessory_update_neelsen_momo(Accessory *acc) {
 
 #undef SS
 
-/* rel/main_rel/accessory.h: inlined above */
 
 void accessory_init_momo_sune(Accessory *obj) {
     u32 g;
@@ -7646,7 +7643,6 @@ void accessory_update_spade_mant(Accessory *r) {
 #undef MODELROOT
 #undef BONEID
 
-/* rel/main_rel/accessory.h: inlined above */
 
 
 void accessory_init_daigoroh_jacket(Accessory *obj) {
@@ -7831,7 +7827,6 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
 }
 
 
-/* rel/main_rel/accessory.h: inlined above */
 
 void accessory_init_lily_jacket(Accessory *obj) {
     u32 div;
@@ -8365,7 +8360,6 @@ void accessory_update_digiboy_momo(Accessory *acc) {
 
 #undef SS
 
-/* rel/main_rel/accessory.h: inlined above */
 
 void accessory_init_jacket(Accessory *obj) {
     AccessoryNode *r;
