@@ -16,9 +16,7 @@
 #include "rel/main_rel/heap.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
-#define font_state font_state_header_decl
 #include "rel/main_rel/globals.h"
-#undef font_state
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"

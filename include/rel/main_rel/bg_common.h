@@ -20,25 +20,6 @@ extern StartGateState start_gate_state;
 // get_line_samples: .bss size 0x4, 0 refs from bg_common.c
 extern u8 *get_line_samples;
 
-// accessory_mant_light: .data size 0x68, 3 refs from bg_common.c (own data block)
-extern u8 accessory_mant_light[0x68];
-
-// accessory_slots: .bss size 0x1C70, 3 refs from bg_common.c
-#ifndef FZGX_TYPEDEF_AccessorySlotHead
-#define FZGX_TYPEDEF_AccessorySlotHead
-typedef struct {
-    u8 pad_0[0x8];
-    u32 kind;  // 7 loads, 0 stores
-    u32 rob;  // 4 loads, 0 stores
-    u32 resource;  // 3 loads, 0 stores
-    u8 pad_14[0x1C5C];
-} AccessorySlotHead;
-#endif
-extern AccessorySlotHead accessory_slots;
-
-// accessory_vtx_names: .data size 0x310, 3 refs from bg_common.c (own data block)
-extern u8 accessory_vtx_names[0x310];
-
 // bg_common_str_bg_common_c: .data size 0xC, 2 refs from bg_common.c (own data block)
 extern char bg_common_str_bg_common_c[12];
 

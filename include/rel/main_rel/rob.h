@@ -11,13 +11,7 @@
 // rob_test_name_str_gazelle: .data size 0x8, 15 refs from rob.c (own data block)
 extern char rob_test_name_str_gazelle[];
 
-// rob_str_file: .data size 0xE0, 2 refs from rob.c (own data block)
-extern u8 rob_str_file[0xE0];
-
 // sound_streams: .bss size 0x708, 2 refs from rob.c
 extern SoundStreams *sound_streams;
-
-// rob_str_fmt_lip_arc: .data size 0x50, 1 refs from rob.c (own data block)
-extern u8 rob_str_fmt_lip_arc[0x50];
 
 #endif  // REL_MAIN_REL_ROB_H

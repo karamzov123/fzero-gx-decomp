@@ -517,7 +517,7 @@
   "type": "volatile s32"
  },
  "ghost_list_frames": {
-  "type": "void *[127]"
+  "type": "GhostFrame *[127]"
  },
  "debug_print_enabled": {
   "type": "s32"

@@ -15,11 +15,7 @@
 #include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
-#define accessory_joint_ids accessory_joint_ids_header_decl
-#define accessory_str_file accessory_str_file_header_decl
 #include "rel/main_rel/globals.h"
-#undef accessory_joint_ids
-#undef accessory_str_file
 #include "rel/main_rel/cloth.h"
 #include "rel/main_rel/game.h"
 #include "rel/main_rel/archive.h"

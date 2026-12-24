@@ -43,11 +43,17 @@ typedef struct CourseTrackCurves {
     /* 0x24 */ BackgroundCurveKey *keys[9];
 } CourseTrackCurves;
 
+/* Where the walls of a flat road stand. */
+typedef struct CourseWallFrame {
+    f32 mtx[3][4];
+    f32 width;
+} CourseWallFrame;
+
 /* A node of the tree that describes the surface of a segment (0x50 bytes). */
 typedef struct CourseTrackNode {
     /* 0x00 */ u32 flags;
     /* 0x04 */ CourseTrackCurves *curves;
-    /* 0x08 */ void *relocated_ptr;
+    /* 0x08 */ CourseWallFrame *wall_frame;
     /* 0x0C */ s32 child_count;
     /* 0x10 */ struct CourseTrackNode *children;
     /* 0x14 */ Vec3 scale;

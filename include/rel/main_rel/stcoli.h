@@ -18,9 +18,6 @@ extern ColiTestFn coli_test_funcs[33];
 // stcoli_cell_states: .bss size 0x1C, 3 refs from stcoli.c
 extern CourseCellState *stcoli_cell_states;
 
-// game_str_replay_exit_gap: .data size 0x10, 2 refs from stcoli.c (own data block)
-extern u8 game_str_replay_exit_gap[0x10];
-
 // sound_streams: .bss size 0x708, 2 refs from stcoli.c
 extern SoundStreams *sound_streams;
 
@@ -29,9 +26,6 @@ extern f32 main_float_max;
 
 // game_prize_message: .bss size 0x104, 2 refs from stcoli.c
 extern TicketMessage game_prize_message;
-
-// game_str_glyph_sjis_839f: .data size 0xEC, 1 refs from stcoli.c (own data block)
-extern u8 game_str_glyph_sjis_839f[0xEC];
 
 // game_face_event: .data size 0x4, 0 refs from stcoli.c
 extern s32 game_face_event;
@@ -47,9 +41,6 @@ extern s32 game_start_flags_keep_mask;
 
 // game_race_mode: .data size 0x1, 1 refs from stcoli.c (own data block)
 extern u8 game_race_mode;
-
-// stcoli_str_file: .data size 0x28, 1 refs from stcoli.c (own data block)
-extern u8 stcoli_str_file[0x28];
 
 // game_fail_record_messages: .data size 0x18, 0 refs from stcoli.c
 extern char *game_fail_record_messages[6];

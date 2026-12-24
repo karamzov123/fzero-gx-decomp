@@ -11,91 +11,16 @@
 // title_str_non: .data size 0x4, 13 refs from operation.c
 extern char title_str_non[4];
 
-// operation_page_frames_left: .bss size 0x4, 8 refs from operation.c
-extern u32 operation_page_frames_left;
-
-// operation_page_duration_frames: .bss size 0x170, 8 refs from operation.c
-#ifndef FZGX_TYPEDEF_OperationPageDuration
-#define FZGX_TYPEDEF_OperationPageDuration
-typedef struct {
-    u32 frames;  // 25 loads, 0 stores
-    u8 pad_4[0x16C];
-} OperationPageDuration;
-#endif
-extern OperationPageDuration operation_page_duration_frames;
-
 // title_name_entry_japanese_pages: .data size 0x50, 0 refs from operation.c (own data block)
 extern NameEntryPage title_name_entry_japanese_pages[4];
 
 // title_name_entry_work: .bss size 0x4, 0 refs from operation.c
 extern NameEntryWork *title_name_entry_work;
 
-// operation_start_timer: .bss size 0x10C, 2 refs from operation.c
-typedef struct {
-    u32 frames;  // 2 loads, 3 stores
-    u8 pad_4[0x108];
-} OperationStartTimer;
-extern OperationStartTimer operation_start_timer;
-
 // title_name_entry_closing: .bss size 0x1, 2 refs from operation.c
 extern u8 title_name_entry_closing;
 
-// operation_stream: .bss size 0x4, 2 refs from operation.c
-extern u32 operation_stream;
-
-// operation_captions_enter_password_on_website: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_enter_password_on_website[0x18];
-
-// operation_captions_get_password_by_time_attack: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_get_password_by_time_attack[0x18];
-
-// operation_captions_save_other_information: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_save_other_information[0x18];
-
-// operation_captions_card_variations: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_card_variations[0x18];
-
-// license_card_variations_curves: .data size 0xB0, 1 refs from operation.c (own data block)
-typedef struct {
-    u32 x_count;  // 2 loads, 0 stores
-    u32 x_keys;  // 2 loads, 0 stores
-    u32 y_count;  // 2 loads, 0 stores
-    u32 y_keys;  // 2 loads, 0 stores
-    u32 z_count;  // 2 loads, 0 stores
-    u32 z_keys;  // 2 loads, 0 stores
-    u32 scale_count;  // 1 loads, 0 stores
-    u32 scale_keys;  // 1 loads, 0 stores
-    u8 pad_20[0x90];
-} LicenseVariationsCurves;
-extern LicenseVariationsCurves license_card_variations_curves;
-
-// operation_captions_load_machine_data_from_card: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_load_machine_data_from_card[0x18];
-
-// operation_captions_keep_card_slot_clear: .data size 0xA4, 1 refs from operation.c (own data block)
-extern u8 operation_captions_keep_card_slot_clear[0xA4];
-
 // title_ranking_last_course: .data size 0x1, 1 refs from operation.c (own data block)
 extern u8 title_ranking_last_course;
-
-// operation_captions_exchange_pilot_points_for_parts: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_exchange_pilot_points_for_parts[0x18];
-
-// operation_captions_get_original_machine: .data size 0x18, 1 refs from operation.c (own data block)
-extern u8 operation_captions_get_original_machine[0x18];
-
-// license_card_original_machine_curves: .data size 0x28, 1 refs from operation.c (own data block)
-typedef struct {
-    u32 x_count;  // 2 loads, 0 stores
-    u32 x_keys;  // 2 loads, 0 stores
-    u32 y_count;  // 2 loads, 0 stores
-    u32 y_keys;  // 2 loads, 0 stores
-    u32 z_count;  // 2 loads, 0 stores
-    u32 z_keys;  // 2 loads, 0 stores
-    u32 scale_count;  // 1 loads, 0 stores
-    u32 scale_keys;  // 1 loads, 0 stores
-    u8 pad_20[0x8];
-} LicenseMachineCurves;
-extern LicenseMachineCurves license_card_original_machine_curves;
 
 #endif  // REL_TITLE_OPERATION_H

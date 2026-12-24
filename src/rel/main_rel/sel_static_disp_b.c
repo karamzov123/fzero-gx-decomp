@@ -16,11 +16,7 @@
 #include "dolphin/types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
-#define result_list_order result_list_order_header_decl
-#define result_draw_funcs result_draw_funcs_header_decl
 #include "rel/main_rel/sel_static_disp.h"
-#undef result_list_order
-#undef result_draw_funcs
 #include "game/vec3.h"
 #include "font.h"
 /* TU2b (sel_static_disp mode state) globals read here */
@@ -107,206 +103,69 @@ typedef struct ResultWindowArgs {
 
 
 /* result_draw_list */
-typedef struct {
-    s32 top;          /* 0x00 */
-    s32 row_height;          /* 0x04 */
-    s32 rows_above;      /* 0x08 */
-    s32 rows_below;      /* 0x0C */
-    s32 up_arrow_offset;     /* 0x10 */
-    s32 down_arrow_offset;     /* 0x14 */
-    f32 scroll;     /* 0x18 */
-    f32 scroll_target;     /* 0x1C */
-    s32 index;     /* 0x20 */
-    s32 stock_car;     /* 0x24 */
-    void *record_name;   /* 0x28 */
-    void *racer_name;   /* 0x2C: name of the racer */
-    u32 time;     /* 0x30 */
-    u8 course;      /* 0x34 */
-    u8 car;      /* 0x35 */
-    u8 balance;
-    u8 body;
-    u8 cockpit;
-    u8 booster;
-    u8 pad_3A[2];
-    u32 best_lap_time;     /* 0x3C */
-    u16 max_speed;     /* 0x40 */
-    u16 race_scores[5];  /* 0x42 */
-    s32 racer;     /* 0x4C */
-    u8 pad_50[4];
-    u16 total_points;     /* 0x54 */
-    u8 race_points[5];   /* 0x56 */
-    u8 pad_5B;
-    s32 place;     /* 0x5C */
-    u8 rank;
-    u8 prev_rank;
-    u16 win_count;
-    s32 draw_y;
-    s32 x_offset;
-    s32 monitor_slide_x;
-    s32 rank_slide_x;
-    s32 detail_slide_x;
-    s32 anim_frame;
-    FontDrawPacket packet[3]; /* 0x7C */
-} Row;
 
 /* result_draw_list */
 
 /* result_draw_list */
 
 /* result_draw_list_header */
-typedef struct {
-    u8 pad_0[0x34];
+/* One row of a results or records table; result_draw_list fills one and passes it to the functions that draw its cells. */
+typedef struct ResultRow {
+    s32 top;
+    s32 row_height;
+    s32 rows_above;
+    s32 rows_below;
+    s32 up_arrow_offset;
+    s32 down_arrow_offset;
+    f32 scroll;
+    f32 scroll_target;
+    s32 index;
+    s32 stock_car;
+    const char *record_name;
+    const char *racer_name;
+    u32 time;
     u8 course;
-} ResultHeaderRow;
-
-/* result_draw_row_background */
-typedef struct {
-    u8 pad_0[0x64];
+    u8 car;
+    u8 balance;
+    u8 body;
+    u8 cockpit;
+    u8 booster;
+    u8 pad_3A[2];
+    u32 best_lap_time;
+    u16 max_speed;
+    u16 race_scores[5];
+    s32 racer;
+    u8 pad_50[4];
+    u16 total_points;
+    u8 race_points[5];
+    u8 pad_5B;
+    s32 place;
+    u8 rank;
+    u8 prev_rank;
+    u16 win_count;
     s32 draw_y;
     s32 x_offset;
     s32 monitor_slide_x;
     s32 rank_slide_x;
     s32 detail_slide_x;
     s32 anim_frame;
-    FontDrawPacket packet[3]; /* 0x7C */
-} ResultBackgroundRow;
+    FontDrawPacket packet[3];
+} ResultRow;
 
+/* result_draw_row_background */
 /* result_draw_row_monitor */
-typedef struct {
-    u8 pad_0[0x24];
-    s32 stock_car;
-    u8 pad_28[0xD];
-    u8 car;
-    u8 pad_36[0x16];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    s32 x_offset;
-    s32 monitor_slide_x;
-    u8 pad_70[0xBC];
-    FontDrawPacket icon_packet;
-} ResultMonitorRow;
-
 /* result_draw_row_monitor */
 typedef struct {
     u32 a[4];
 } ResultImageIds;
 
 /* result_draw_row_player_icon */
-typedef struct {
-    u8 pad_0[0x20];
-    s32 index;
-    u8 pad_24[0x28];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    u8 pad_68[0x4];
-    s32 monitor_slide_x;
-    u8 pad_70[0xBC];
-    FontDrawPacket icon_packet;
-} ResultPlayerIconRow;
-
 /* result_draw_row_car_name */
-typedef struct ResultCarNameRow {
-    u8 pad_0[0x20];
-    s32 index;
-    s32 stock_car;
-    u8 pad_28[0xD];
-    u8 car;
-    u8 pad_36;
-    u8 body;
-    u8 cockpit;
-    u8 booster;
-    u8 pad_3A[0x12];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    u8 pad_68[0xC];
-    s32 detail_slide_x;
-    u8 pad_78[0x5C];
-    FontDrawPacket packet;
-} ResultCarNameRow;
-
-
-
-
 /* result_draw_row_name */
-typedef struct {
-    u8 pad_0[0x20];
-    s32 index;
-    s32 stock_car;
-    char *record_name;
-    const char *racer_name;
-    u8 pad_30[0x1C];
-    s32 racer;
-    u8 pad_50[0x14];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[8];
-    s32 detail_slide_x;
-    s32 anim_frame;
-} ResultNameRow;
-
 /* result_draw_row_race_points */
-typedef struct {
-    u8 pad_0[0x56];
-    u8 race_points[6];
-    s32 place;
-    u8 pad_60[0x4];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[0x8];
-    s32 detail_slide_x;
-} ResultRacePointsRow;
-
 /* result_draw_row_balance */
-typedef struct {
-    u8 pad_0[0x36];
-    u8 balance;
-    u8 pad_37[0x2D];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[0x8];
-    s32 detail_slide_x;
-} ResultBalanceRow;
-
-
-
-
-
-
-
-
 /* result_draw_row_value */
-typedef struct {
-    u8 pad_0[0x30];
-    u32 time;
-    u8 pad_34[0x8];
-    u32 best_lap_time;
-    u16 max_speed;
-    u8 pad_42[0x12];
-    u16 total_points;
-    u8 pad_56[0x6];
-    s32 place;
-    u8 rank;
-    u8 prev_rank;
-    u8 pad_62[0x2];
-    s32 draw_y;
-    s32 x_offset;
-    u8 pad_6C[0x4];
-    s32 rank_slide_x;
-    s32 detail_slide_x;
-} ResultValueRow;
-
 /* result_draw_row_win_count */
-typedef struct {
-    u8 pad_0[0x62];
-    u16 win_count;
-    s32 draw_y;
-    u8 pad_68[0xC];
-    s32 detail_slide_x;
-} ResultWinCountRow;
-
 /* result_draw_course_records */
 
 /* result_draw_course_records */
@@ -407,19 +266,19 @@ void result_draw_gp_rank(void);
 void result_draw_gp_total(void);
 void result_draw_list(s32 list_kind, u8 *course);
 BOOL result_is_row_highlighted(s32 list_kind, s32 *row);
-void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row);
+void result_draw_list_header(s32 list_kind, const ResultRow *row);
 void result_draw_title(s32 list_kind, u32 index);
-void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row);
-void result_draw_row_rank(s32 unused, u8 *row_data);
-void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj);
-void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row);
-void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry);
-void result_draw_row_name(s32 list_kind, const ResultNameRow *row);
-void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj);
-void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row);
-void result_draw_row_value(s32 list_kind, const ResultValueRow *row);
-void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row);
-void result_draw_course_records(s32 list_kind, void *row);
+void result_draw_row_background(s32 list_kind, const ResultRow *row);
+void result_draw_row_rank(s32 unused, const ResultRow *row);
+void result_draw_row_monitor(s32 list_kind, const ResultRow *obj);
+void result_draw_row_player_icon(s32 list_kind, const ResultRow *row);
+void result_draw_row_car_name(s32 list_kind, ResultRow *entry);
+void result_draw_row_name(s32 list_kind, const ResultRow *row);
+void result_draw_row_race_points(s32 list_kind, ResultRow *obj);
+void result_draw_row_balance(s32 list_kind, const ResultRow *row);
+void result_draw_row_value(s32 list_kind, const ResultRow *row);
+void result_draw_row_win_count(s32 list_kind, const ResultRow *row);
+void result_draw_course_records(s32 list_kind, const ResultRow *row);
 void result_draw_scroll_arrows(s32 list_kind, f32 scroll_target, s32 page_rows, s32 row_height, s32 top, s32 up_offset, s32 down_offset);
 void result_set_right_scissor_skew(const FontDrawPacket *packet, FontVertex *vertices);
 void result_set_right_scissor_outline(const FontDrawPacket *packet, FontVertex *vertices);
@@ -1522,7 +1381,7 @@ static inline BOOL in_0_2_7_8(s32 list_kind) {
     return r;
 }
 
-static inline BOOL in_range(const Row *row, s32 hi) {
+static inline BOOL in_range(const ResultRow *row, s32 hi) {
     return row->index > hi ? FALSE : row->index >= 0;
 }
 
@@ -1541,8 +1400,8 @@ static inline BOOL is_not_total_ranking(s32 list_kind) {
 }
 
 void result_draw_list(s32 list_kind, u8 *course) {
-    Row rowbuf;
-    Row *row = &rowbuf;
+    ResultRow rowbuf;
+    ResultRow *row = &rowbuf;
     FontDrawPacket packet;
     s32 i;
     RankEntry *e;
@@ -1685,7 +1544,7 @@ void result_draw_list(s32 list_kind, u8 *course) {
         CLIP(result_right_scissor_x, result_right_scissor_width, result_right_scissor_x, 640, 639.0f);
         CLIP(result_scissor_y, result_scissor_height, result_scissor_y, result_scissor_height, 479.0f);
         result_draw_row_background(list_kind, (void *)row);
-        result_draw_row_rank(list_kind, (void *)row);
+        result_draw_row_rank(list_kind, row);
         result_draw_row_monitor(list_kind, (void *)row);
         result_draw_row_player_icon(list_kind, (void *)row);
         result_draw_row_car_name(list_kind, (void *)row);
@@ -1731,7 +1590,7 @@ BOOL result_is_row_highlighted(s32 list_kind, s32 *row) {
 /* Results header: "[venue name] course name" centred in two passes (pass 0 measures, pass 1 draws),
  * then the four header sprites. Other modes go to result_draw_title. */
 
-void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row) {
+void result_draw_list_header(s32 list_kind, const ResultRow *row) {
     s32 pass;
     s32 width;
     s32 left;
@@ -1913,7 +1772,7 @@ void result_draw_title(s32 list_kind, u32 index) {
 /* fzgx:end result_draw_title */
 
 /* fzgx:begin result_draw_row_background */
-/* one results row (layout shared with result_draw_list's Row) */
+/* one results row (layout shared with result_draw_list's ResultRow) */
 
 static inline BOOL in_1_3(s32 list_kind) {
     BOOL r = FALSE;
@@ -1923,7 +1782,7 @@ static inline BOOL in_1_3(s32 list_kind) {
     return r;
 }
 
-void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
+void result_draw_row_background(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     FontDrawPacket sub;
     s32 j;
@@ -2007,18 +1866,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
 /* fzgx:end result_draw_row_background */
 
 /* fzgx:begin result_draw_row_rank */
-typedef struct ResultRankRow {
-    u8 pad_00[0x20];
-    s32 rank;
-    u8 pad_24[0x40];
-    s32 draw_y;
-    s32 draw_x;
-    u8 pad_6C[0x04];
-    s32 x_offset;
-} ResultRankRow;
-
-void result_draw_row_rank(s32 unused, u8 *row_data) {
-    ResultRankRow *row = (ResultRankRow *)row_data;
+void result_draw_row_rank(s32 unused, const ResultRow *row) {
     s32 c;
     s32 b;
     s32 a;
@@ -2029,9 +1877,9 @@ void result_draw_row_rank(s32 unused, u8 *row_data) {
 
     pkt = result_rank_font_packet;
 
-    v = row->rank;
-    a = row->draw_x;
-    b = row->x_offset;
+    v = row->index;
+    a = row->x_offset;
+    b = row->rank_slide_x;
     c = row->draw_y;
 
     pkt.image = SEL_IMAGE(0x973E);
@@ -2047,7 +1895,7 @@ void result_draw_row_rank(s32 unused, u8 *row_data) {
 /* fzgx:begin result_draw_row_monitor */
 /* sel_static_disp.c's .rodata, laid out as retail (base result_rank_font_packet) */
 
-void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
+void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     s32 x;
     s32 y;
     u8 idx;
@@ -2059,7 +1907,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
     y = obj->draw_y + 0x17;
 
     if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
-        packet = obj->icon_packet;
+        packet = obj->packet[2];
         packet.image = SEL_IMAGE(0x9718);
         packet.x = x;
         packet.y = y;
@@ -2068,7 +1916,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
         SprToBuf(&packet);
     }
 
-    packet = obj->icon_packet;
+    packet = obj->packet[2];
     packet.image = SEL_IMAGE(0x9719);
     packet.x = x;
     packet.y = y;
@@ -2076,7 +1924,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
     packet.flags |= 10;
     SprToBuf(&packet);
 
-    packet = obj->icon_packet;
+    packet = obj->packet[2];
     packet.image = SEL_IMAGE(0x9717);
     packet.x = x;
     packet.y = y;
@@ -2127,7 +1975,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
 
 /* retail tests the mode as this chain of flags, each set to TRUE then cleared (as in result_draw_row_balance) */
 
-void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) {
+void result_draw_row_player_icon(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     s32 show;
     show = FALSE;
@@ -2140,7 +1988,7 @@ void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) 
     if (in_8_9_10(list_kind)) {
         return;
     }
-    packet = row->icon_packet;
+    packet = row->packet[2];
     packet.image = SEL_IMAGE(0x9907);
     packet.x = row->monitor_slide_x + 0x8A;
     packet.y = row->draw_y + 3;
@@ -2210,7 +2058,7 @@ static inline void set_name_box_packet(FontDrawPacket *p, u32 image, f32 x, f32 
     p->z = 48.0f;
 }
 
-void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
+void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
     u32 x;
     u32 y;
     s32 show;
@@ -2223,7 +2071,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
     if (IS_MODE_A(list_kind) || IS_MODE_B(list_kind)) {
         s32 packetIY, packetIX;
         ImageId packetImage;
-        packet = entry->packet;
+        packet = entry->packet[1];
         packetImage = IMAGE_NAME_BOX;
         packetIX = entry->detail_slide_x + 126;
         packetIY = entry->draw_y + 32;
@@ -2278,7 +2126,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
 /* fzgx:begin result_draw_row_name */
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
+void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     char *ptr;
     u32 length;
 #if VERSION != VERSION_JPN
@@ -2464,7 +2312,7 @@ static inline BOOL in_2_3_8(s32 list_kind) {
     return r;
 }
 
-void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
+void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
     s32 x;
     s32 y;
     s32 value;
@@ -2522,7 +2370,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
 /* GC/2.5 (2.0 also matches): 1.3.2 schedules the three row loads after the mode test's first steps; the row
  * must be const for 2.x to keep retail's order */
 
-void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row) {
+void result_draw_row_balance(s32 list_kind, const ResultRow *row) {
     s32 x = 0x17F + row->x_offset + row->detail_slide_x;
     s32 y = row->draw_y + 0x10;
     FontDrawPacket packet;
@@ -2545,7 +2393,7 @@ void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row) {
 /* fzgx:end result_draw_row_balance */
 
 /* fzgx:begin result_draw_row_value */
-void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
+void result_draw_row_value(s32 list_kind, const ResultRow *row) {
     FontDrawPacket packet;
     char buf[0x100];
     s32 x;
@@ -2659,7 +2507,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
 /* GC/2.5: retail loads row->unk_74 between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
  * a const parameter */
 
-void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
+void result_draw_row_win_count(s32 list_kind, const ResultRow *row) {
     s32 n;
     s32 x = row->detail_slide_x + 0x21D;
     s32 y = row->draw_y - 4;
@@ -2700,7 +2548,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
     font_set_space_scale(0.5f);            \
     font_set_scale(0.8f, 0.8f)
 
-void result_draw_course_records(s32 list_kind, void *row) {
+void result_draw_course_records(s32 list_kind, const ResultRow *row) {
 
     char buf[256];
     FontDrawPacket packet;

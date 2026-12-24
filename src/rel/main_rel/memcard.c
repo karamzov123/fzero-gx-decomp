@@ -1,17 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
-/* the TU defines these objects; header declarations are renamed out of the way */
-#define memcard_buffers_swapped memcard_buffers_swapped_header_decl
-#define memcard_slots memcard_slots_header_decl
-#define memcard_draw_count memcard_draw_count_header_decl
-#define memcard_last_slot memcard_last_slot_header_decl
-#define memcard_last_result memcard_last_result_header_decl
-#define memcard_game_slot memcard_game_slot_header_decl
-#define memcard_menu_buffer memcard_menu_buffer_header_decl
-#define memcard_unused_u32_04040400 memcard_unused_u32_header_decl
-#define memcard_captions memcard_captions_header_decl
-#define memcard_message_slide_timer memcard_message_slide_timer_header_decl
-#define memcard_default_car_ids memcard_default_car_ids_header_decl
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/course_background.h"
 #include "game/save_data.h"
@@ -54,17 +42,6 @@
 #include "psvec.h"
 #include "font.h"
 #include "rel/main_rel/sound_api.h"
-#undef memcard_buffers_swapped
-#undef memcard_slots
-#undef memcard_draw_count
-#undef memcard_last_slot
-#undef memcard_last_result
-#undef memcard_game_slot
-#undef memcard_menu_buffer
-#undef memcard_unused_u32_04040400
-#undef memcard_captions
-#undef memcard_message_slide_timer
-#undef memcard_default_car_ids
 
 /* One kind of file the game keeps on a card. */
 typedef struct MemcardFileType {
@@ -11391,7 +11368,6 @@ void memcard_draw_frame_left(s32 x, s32 y, s32 width, s32 height, GXColor *color
     SprToBuf(&packet);
 }
 
-#undef GAME_MAIN_REL_MEMCARD_TYPES_H
 
 /* VIEWS */
 

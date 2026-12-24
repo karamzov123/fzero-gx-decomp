@@ -25,11 +25,7 @@
 #include "rel/main_rel/archive_load.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
-#define car_debug_enabled car_debug_enabled_header_decl
-#define car_bodies car_bodies_header_decl
 #include "rel/main_rel/globals.h"
-#undef car_debug_enabled
-#undef car_bodies
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
@@ -108,16 +104,6 @@ typedef struct {
 } CarLoadFileEntry;
 
 
-/* car_calc_load_size */
-typedef struct {
-    u8 index[2];
-    s16 id;
-    u32 lod_mask;
-    u8 color_mask;
-    u8 pad_9[3];
-    u32 flags;
-    u8 pad_10[0x10];
-} CarListEntry;
 
 /* car_preload */
 typedef struct {
@@ -471,7 +457,7 @@ void car_free_data(Car *car);
 void car_free(void *car);
 void car_free_array(Car *cars, s8 count);
 void car_free_stock_array(Car *cars);
-s32 car_calc_load_size(CarListEntry *list, s32 count);
+s32 car_calc_load_size(CarLoadEntry *list, s32 count);
 void car_preload(CarPreloadEntry *entry);
 void car_preload_common_textures(void);
 void car_preload_crash_models(void);
@@ -1132,41 +1118,29 @@ static f32 depth_fade_far(f32 z, f64 absZ) {
 
 #define DEG_TO_S16(deg) ((s16)(182.04445f * (deg)))
 
-#define pad_buttons pad_buttons_header_decl
 
 
-#undef pad_buttons
 
 
-#define car_test_scene car_test_scene_header_decl
 
-#undef car_test_scene
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
-#define pad_buttons pad_buttons_header_decl
 
 
-#undef pad_buttons
 
 
-#define car_test_scene car_test_scene_header_decl
 
-#undef car_test_scene
 
 // FogOff: main_rel .text:0x0007EAE8 size 0x24
 
 // Wrapper that calls objput_set_fog_enable with argument 0.
 
-#define pad_buttons pad_buttons_header_decl
 
 
-#undef pad_buttons
 
 
-#define car_test_scene car_test_scene_header_decl
 
-#undef car_test_scene
 
 
 void car_draw_body_emblem(Car *car) {
@@ -1355,15 +1329,11 @@ void car_draw_emblem_part(void *car, u32 part, f32 alpha) {
 /* fzgx:begin car_load_emblem_models */
 #include "game/pad.h"
 extern GamePad pad_buttons[4];
-#define pad_buttons pad_buttons_header_decl
 
 
-#undef pad_buttons
 
 
-#define car_test_scene car_test_scene_header_decl
 
-#undef car_test_scene
 
 void *car_load_emblem_models(void *machine_record, s16 lod_mask) {
     MachineRecord *record = machine_record;
@@ -1524,7 +1494,6 @@ char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 use_common_
     }
     return name;
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end car_get_tex_file_name */
 
 /* fzgx:begin car_free_data */
@@ -1673,13 +1642,13 @@ void car_free_stock_array(Car *cars) {
 /* Loads every listed machine's parts and returns their total size.
  * REVIEW NOTE: inferred helper. Its s8 parameter is retail's `extsb` of the count, and its own copy of the list pointer
  * and of the per-entry zero are the two register copies retail makes; written directly in car_calc_load_size, 45 words differ. */
-static inline s32 load_all(CarListEntry *list, s8 count) {
+static inline s32 load_all(CarLoadEntry *list, s8 count) {
     s32 total;
     s8 i;
     u8 j;
     s32 slot;
     char **names;
-    CarListEntry *entry;
+    CarLoadEntry *entry;
     s32 sub;
     s16 id;
     s32 bit;
@@ -1695,7 +1664,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
     for (i = 0; i < count; entry++, i++) {
         sub = 0;
         flag = 0;
-        id = entry->id;
+        id = entry->car;
         if (entry->flags & 0x100000) {
             flag = 1;
         }
@@ -1762,7 +1731,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
     return total;
 }
 
-s32 car_calc_load_size(CarListEntry *list, s32 count) {
+s32 car_calc_load_size(CarLoadEntry *list, s32 count) {
     return load_all(list, count);
 }
 /* fzgx:end car_calc_load_size */
@@ -3340,7 +3309,6 @@ s8 car_select_lod(Car *car) {
     }
     return car_get_loaded_lod(car, car_calc_lod(car, 0.5f));
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end car_select_lod */
 
 /* fzgx:begin car_is_seen_from_behind */

@@ -116,20 +116,7 @@ struct ColiNodeScale {
 };
 
 
-/* coli_test_flat_road */
-typedef struct {
-    u8 pad_0[0x30];
-    f32 width;
-} SegSub;
 
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x4];
-    SegSub *wall_frame;
-    u8 pad_C[0x30];
-    f32 right_height;
-    f32 left_height;
-} Seg;
 
 /* coli_test_surface_strip */
 typedef struct {
@@ -146,11 +133,6 @@ struct LinesegStart { u32 x; u32 y; u32 z; };
 
 struct LinesegClosest { u32 x; u32 y; u32 z; };
 
-typedef struct {
-    u8 pad_0[0xc];
-    s32 count;
-    CourseTrackNode *children;
-} StcoliDrawEntity;
 
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern CourseCellState *stcoli_cell_states;
@@ -224,7 +206,7 @@ void coli_calc_child_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_c
 void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time);
 void coli_calc_node_frames(CourseTrackNode *root, StcoliVec *vec, void *curve_cache, f32 value);
 int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local, CourseTrackNode *wall, f32 *scale_x, TrackQuery *ctx, int sect, u32 *arg9_input, int arg10_input, f32 side);
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
 void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32 *scale_x, f32 local_x);
 void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, s32 index, f32 value);
 void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
@@ -252,7 +234,7 @@ void coli_draw_flat_road(CourseTrackNode *self, void *frame, f32 t);
 void coli_draw_surface_strip(void *self, void *frame, f32 t);
 void coli_draw_modulated_road(CourseTrackNode *self, void *frame);
 void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t);
-void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time);
+void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time);
 void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t);
 s32 coli_pass_time_extension_gate(Vec3 *start, Vec3 *end, u32 *mask);
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
@@ -577,7 +559,6 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
     return 0;
 }
 
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end coli_path_touches_poly */
 
 /* fzgx:begin coli_sweep_course */
@@ -1176,7 +1157,6 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
 /* fzgx:end coli_touch_surfaces */
 
 /* fzgx:begin coli_walk_to_sect */
-#define GAME_VEC3_H
 
 
 s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
@@ -1292,7 +1272,6 @@ s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict) {
     return result;
 }
 
-#undef GAME_VEC3_H
 /* fzgx:end coli_walk_to_sect */
 
 /* fzgx:begin coli_get_sect_ratio */
@@ -1623,8 +1602,6 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
     }
     return result;
 }
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end coli_sweep_road */
 
 /* fzgx:begin coli_calc_road_frames */
@@ -2474,13 +2451,10 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
     }
     return hit;
 }
-#undef GAME_VEC3_H
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef fabsf
 /* fzgx:end coli_test_road_wall */
 
 /* fzgx:begin coli_test_flat_road */
-#define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
 
@@ -2491,7 +2465,7 @@ static inline int coli_flat_road_is_finite(f32 x)
     return (bits.u & 0x7F800000) != 0x7F800000;
 }
 
-static inline int coli_flat_road_match(TrackQuery *ctx, Seg *seg, s32 id)
+static inline int coli_flat_road_match(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
     s32 index;
     s32 count;
@@ -2520,7 +2494,7 @@ static inline int coli_flat_road_match(TrackQuery *ctx, Seg *seg, s32 id)
     return 0;
 }
 
-static inline int coli_flat_road_allowed(TrackQuery *ctx, Seg *seg, s32 id)
+static inline int coli_flat_road_allowed(TrackQuery *ctx, CourseTrackNode *seg, s32 id)
 {
     s32 index;
     s32 count;
@@ -2566,7 +2540,7 @@ static inline void coli_flat_road_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
+void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time)
 {
     int has_ctx;
     u32 hit;
@@ -2762,7 +2736,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
             left_saved_start = local_start;
             sx = scale->x;
             mathutil_mtxA_push();
-            mathutil_mtxA_from_mtx(seg->wall_frame);
+            mathutil_mtxA_from_mtx(seg->wall_frame->mtx);
             mathutil_mtxA_push();
             mathutil_mtxA_rigid_invert();
             scale->x = seg->wall_frame->width;
@@ -2792,7 +2766,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
             right_saved_start = local_start;
             sxb = scale->x;
             mathutil_mtxA_push();
-            mathutil_mtxA_from_mtx(seg->wall_frame);
+            mathutil_mtxA_from_mtx(seg->wall_frame->mtx);
             mathutil_mtxA_push();
             mathutil_mtxA_rigid_invert();
             scale->x = seg->wall_frame->width;
@@ -2871,12 +2845,10 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, Seg *seg, Vec
     }
 }
 
-#undef GAME_VEC3_H
 #undef LC
 /* fzgx:end coli_test_flat_road */
 
 /* fzgx:begin coli_test_roadside_slope */
-#define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
 
@@ -2981,7 +2953,6 @@ void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32
 }
 
 
-#undef GAME_VEC3_H
 #undef LC
 /* fzgx:end coli_test_roadside_slope */
 
@@ -3044,7 +3015,6 @@ void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity
 /* fzgx:end coli_test_surface_strip */
 
 /* fzgx:begin coli_test_modulated_road */
-#define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
 
@@ -3390,14 +3360,12 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     }
 }
 
-#undef GAME_VEC3_H
 #undef LC
 /* fzgx:end coli_test_modulated_road */
 
 /* fzgx:begin coli_test_modulated_road_tilted_walls */
 /* the current matrix (mtxA) lives in the locked cache */
 
-#define MTXA LC_MTXA
 
 /* retail evaluates the float argument first; the definition passes it through unnamed */
 
@@ -3518,9 +3486,9 @@ static inline int coli_tilted_walls_allowed(TrackQuery *ctx, CourseTrackNode *wa
 static inline void coli_tilted_walls_axis_y(Vec3 *out, f32 depth)
 {
     f32 x, y, z;
-    x = MTXA[0][1];
-    y = MTXA[1][1];
-    z = MTXA[2][1];
+    x = LC_MTXA[0][1];
+    y = LC_MTXA[1][1];
+    z = LC_MTXA[2][1];
     x *= depth;
     y *= depth;
     z *= depth;
@@ -3846,7 +3814,6 @@ void coli_test_modulated_road_tilted_walls(Vec3 *a, Vec3 *b, u32 flags, CourseTr
     }
 }
 
-#undef MTXA
 /* fzgx:end coli_test_modulated_road_tilted_walls */
 
 /* fzgx:begin coli_test_cylinder_road */
@@ -4456,7 +4423,6 @@ void coli_test_open_cylinder_road(Vec3 *end, Vec3 *start, u32 flags, CourseTrack
 /* degrees to the s16 angle unit (the float converts at the call) */
 #define COLI_DEG_TO_S16(deg) ((deg) * 65536.0f / 360.0f)
 
-#define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
 
@@ -4770,7 +4736,6 @@ void coli_test_capsule_road(Vec3 *end, Vec3 *start, u32 flags, Segment *seg, Vec
     }
 }
 
-#undef GAME_VEC3_H
 #undef LC
 /* fzgx:end coli_test_capsule_road */
 
@@ -4984,7 +4949,6 @@ f32 coli_get_road_width(CarProgress *self, f32 *out_ratio) {
 
 /* The current matrix (mtxA) lives in the locked cache. */
 
-#define MTXA LC_MTXA
 
 
 void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio) {
@@ -5044,14 +5008,12 @@ void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, 
         OSPanic("coli.c", VERSION_SELECT(0x16A5, 0x16A5, 0x1666), "???\n");
     }
     if (point_only) {
-        mtx = MTXA;
+        mtx = LC_MTXA;
         psvec_set(out, (2[mtx])[3], (1[mtx])[3], (0[mtx])[3]);
     }
 }
 
 
-#undef GAME_VEC3_H
-#undef MTXA
 /* fzgx:end coli_calc_mtxA_on_road */
 
 /* fzgx:begin coli_get_road_point */
@@ -5749,7 +5711,7 @@ void coli_draw_cylinder_road(void *entity, Vec3 *scale, f32 t) {
 
 #include "dolphin/GXVert.h"
 
-void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time) {
+void coli_draw_open_cylinder_road(CourseTrackNode *entity, f32 *scale, f32 time) {
     Vec3 v;
     Vec3 pts[16];
     Vec3 *p;
@@ -5780,7 +5742,7 @@ void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time
     GXPosition3f32(pts[0].x, pts[0].y, pts[0].z);
     mathutil_mtxA_pop();
 
-    if (entity->count == 1) {
+    if (entity->child_count == 1) {
         child = entity->children;
         src = child->curves;
         if (src->keys[1] != NULL) {
@@ -5807,7 +5769,6 @@ void coli_draw_open_cylinder_road(StcoliDrawEntity *entity, f32 *scale, f32 time
     }
 }
 
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end coli_draw_open_cylinder_road */
 
 /* fzgx:begin coli_draw_capsule_road */
@@ -5871,13 +5832,10 @@ void coli_draw_capsule_road(CourseTrackNode *obj, Vec3 *scale, f32 t) {
     GXPosition3f32(buf[0].x, buf[0].y, buf[0].z);
     mathutil_mtxA_pop();
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end coli_draw_capsule_road */
 
 /* fzgx:begin coli_pass_time_extension_gate */
-#define GAME_MAIN_REL_STCOLI_TYPES_H
 
-#define GAME_VEC3_H
 
 s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask) {
     s32 result;
@@ -5950,8 +5908,6 @@ s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask) {
     }
     return result;
 }
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 
 /* Unknown retail object: three colour tables and an offset vector after the last literal of coli.c
  * (.rodata 7C4..83F). No retail code reads them; the debug drawing that used them is not linked. */

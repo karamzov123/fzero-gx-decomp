@@ -178,7 +178,6 @@ static char cvfs_add_dev_tmp[297];
 static char cvfs_defdev[9];
 static CvFsDevice cvfs_tbl[32];
 static CvFsObject cvfs_obj[40];
-#define add_dev_tmp cvfs_add_dev_tmp
 
 void cvFsCallUsrErrFn(void *object, const char *message, void *handle);
 
@@ -203,8 +202,8 @@ static inline void toUpperStr(char* string)
 
 static void prefixDeviceName(char* file, const char* device)
 {
-    strcpy(add_dev_tmp, file);
-    sprintf(file, path_format, device, add_dev_tmp);
+    strcpy(cvfs_add_dev_tmp, file);
+    sprintf(file, path_format, device, cvfs_add_dev_tmp);
 }
 
 static inline CvFsInterface* getDevice(const char* name)

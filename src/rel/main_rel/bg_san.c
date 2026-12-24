@@ -12,6 +12,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "dol/av_model.h"
 #include "game/main_rel/course_work.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -693,17 +694,13 @@ typedef struct {
 extern void mathutil_mtxA_rotate_z(s32 angle);
 #define BG_SAN_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
-typedef struct BgSanModelHeader {
-    u8 pad_0[0x24];
-    void *textureObjects;
-} BgSanModelHeader;
 
 /* Draws one sand cloud. */
 void bg_san_draw_sand_cloud(BgSanSandCloud *src) {
     BackgroundQuad packet;
     Vec3 view_pos;
     Vec3 cam;
-    BgSanModelHeader *scene;
+    AvModel *scene;
     void *view;
     BgSanWork *env;
     f32 dist;
@@ -713,7 +710,7 @@ void bg_san_draw_sand_cloud(BgSanSandCloud *src) {
     s16 fade;
 
     env = current_background.work;
-    scene = (BgSanModelHeader *)effect_models->entries[EFFECT_MODEL_46].model;
+    scene = (AvModel *)effect_models->entries[EFFECT_MODEL_46].model;
     src = ((BgSanSandCloudNode *)src)->source;
 
     mathutil_mtxA_from_mtxB();

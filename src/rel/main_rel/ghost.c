@@ -69,36 +69,6 @@ typedef struct {
     u8 camera_slot;
 } FnObject;
 typedef unsigned short u16;
-typedef struct GhostHeader {
-    u8 car;
-    u8 pad_1[0x17];
-    u16 frame_num;
-    u8 pad_1A[0xA];
-    u8 min;
-    u8 sec;
-    u16 ms;
-} GhostHeader;
-typedef struct GhostRec {
-    u8 frame_delta;
-    u8 lap;
-    u8 pitch;
-    u8 roll;
-    s16 yaw;
-    u16 lap_progress;
-    u32 pos_packed[2];
-} GhostRec;
-typedef struct {
-    u8 pad_0[0x1D8];
-    union {
-        u32 total_time[3];
-        struct {
-            u8 pad_1D8[0x8];
-            u8 min;
-            u8 sec;
-            u16 ms;
-        };
-    };
-} GhostGoalRecord;
 typedef Vec3 V3;
 typedef V3 GVec;
 typedef struct GhostVec4 {
@@ -118,21 +88,6 @@ typedef struct GhostPartIds {
 } GhostPartIds;
 #include "game/main_rel/ghost_types.h"
 #include "game/marker_matrix.h"
-typedef struct {
-u8 frame_delta;
-u8 lap;
-u8 pitch;
-u8 roll;
-s16 yaw;
-u16 lap_progress;
-u32 pos_packed0;
-u32 pos_packed1;
-} GhostFrame;
-typedef struct {
-    u8 frame_delta;
-    u8 pad_1[0x3];
-    u32 pad_4[0x3];
-} GhostFrameDelta;
 /* GFZJ01's ghost.c has fewer source lines in places (the heap-allocation line arguments are literal
  * __LINE__ values): each J delta below is measured from retail. */
 #if VERSION == VERSION_JPN
@@ -140,13 +95,6 @@ typedef struct {
 #else
 #define GHOST_LINE(n) (n)
 #endif
-typedef struct {
-    u8 frame_delta;
-    s8 lap;
-    u8 pad2[4];
-    u16 lap_progress;
-    u8 pad8[8];
-} GhostKey;
 typedef struct {
     f32 m[3][4];
 } GhostMtx;
@@ -168,7 +116,7 @@ void ghost_set_selected(s32 index);
 void ghost_read_selected(void);
 extern void car_free(void *);
 extern void av_load_free_texture_list(void *);
-extern void *game_get_goal_record(u8, f32 *, u8 *);
+extern CarProgress *game_get_goal_record(u8, f32 *, u8 *);
 void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z);
 f32 ghost_unpack_float(const u32 *value);
 extern MachineRecord *game_get_machine_records_ptr(void);
@@ -302,8 +250,8 @@ s8 ghost_player_lap;
 u8 ghost_previous_lap;
 u8 ghost_lap_count;
 u32 ghost_lap_time_diff_timer;
-uintptr_t ghost_run_next_frame;
-uintptr_t ghost_run_next_keep_flag;
+GhostFrame *ghost_run_next_frame;
+u8 *ghost_run_next_keep_flag;
 u32 ghost_run_kept_num;
 u32 ghost_spin_attack_frames;
 f32 ghost_buffer_free_ratio;
@@ -323,119 +271,9 @@ s32 ghost_story_start_timer[158];
 
 /* fzgx-tu: ghost_init */
 
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* The TU owns its .bss run 0x7B180..0x7E9E8, in retail order (law 14): the explicit-zero scalars come first, in
  * definition order; the other objects follow in first-reference order. */
-typedef struct Rec10 {
-    u8 frame_delta;
-    u8 lap;
-    u8 pitch;
-    u8 roll;
-    s16 yaw;
-    u16 lap_progress;
-    u32 pos_packed[2];
-} Rec10;
 
 /* Unknown retail objects: the second words of the 8-byte objects and the unread 0x7B198/0x7B1A4 words. */
 
@@ -455,7 +293,7 @@ u32 ghost_run_keep_next_frame = 0;
 
 s32 ghost_save_error_cause = 0;
 
-uintptr_t ghost_save_buffer = 0;
+GhostData *ghost_save_buffer = NULL;
 
 s32 ghost_last_is_own_run = 0;
 
@@ -463,9 +301,9 @@ s32 ghost_list_requested = 0;
 
 u32 ghost_unused_u32 = 0;
 
-GhostSlot ghost_list[127];
+GhostHeader ghost_list[127];
 
-void *ghost_list_frames[127];
+GhostFrame *ghost_list_frames[127];
 
 f32 *ghost_frame_times[5];
 
@@ -485,7 +323,7 @@ u8 *ghost_laps[5];
 
 u16 *ghost_lap_progress[5];
 
-u8 *ghost_records[5];
+GhostData *ghost_records[5];
 
 s32 ghost_story_index;
 
@@ -501,7 +339,7 @@ u32 ghost_old_heap;
 
 u8 ghost_course[4];
 
-Rec10 *ghost_run_frames;
+GhostFrame *ghost_run_frames;
 
 u8 *ghost_run_keep_flags;
 
@@ -714,7 +552,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     ghost_result = 0;
     ghost_staff_result = 0;
     if (ghost_story_index >= 0) {
-        ghost_records[0] = alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x25E));
+        ghost_records[0] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0x25E));
         sprintf(path1, "story_ghost/%s", ghost_story_file_names[ghost_story_index]);
         OSReport("StoryGhost : %s  %d\n", path1, DVDConvertPathToEntrynum(path1));
         if (load_open(path1, &file1) != 0) {
@@ -729,7 +567,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     }
     if (ghost_staff_course[0] != 0xFF) {
         ghost_records[ghost_count - 1] =
-            alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x27A));
+            alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0x27A));
         sprintf(path2, "./staff_ghost/ghost%d.dat", ghost_staff_course[0]);
         if (load_open(path2, &file2) != 0) {
             size = OSRoundUp32B(load_get_size(&file2));
@@ -915,7 +753,7 @@ void ghost_free(void) {
     ghost_calc_event = 0;
     ghost_disp_event = 0;
     for (i = 0; i < 0x7F; i++) {
-        mem_util_set(&ghost_list[i], 0, sizeof(GhostSlot));
+        mem_util_set(&ghost_list[i], 0, sizeof(GhostHeader));
     }
     ghost_run_failed = 1;
     ghost_run_finished = 0;
@@ -930,11 +768,6 @@ void ghost_free(void) {
 
 /* the record game_get_goal_record returns */
 
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
 
 void ghost_setup_race(s32 is_replay) {
     char save1[0x100];
@@ -952,7 +785,7 @@ void ghost_setup_race(s32 is_replay) {
     u32 last_y_packed;
     u32 last_z_packed;
     u8 destroy_count;
-    GhostGoalRecord *rec;
+    CarProgress *rec;
     u8 slot;
     u32 idx;
     u32 time;
@@ -962,11 +795,11 @@ void ghost_setup_race(s32 is_replay) {
     u32 i;
     u32 step;
     u32 total;
-    Rec10 *dst;
+    GhostFrame *dst;
     u8 acc8;
     u32 kept;
     u32 slot2;
-    Rec10 *recs;
+    GhostFrame *recs;
     f32 acc;
     u32 last;
     MachineRecord *p;
@@ -982,7 +815,7 @@ void ghost_setup_race(s32 is_replay) {
         if (is_replay == 0 && ghost_run_finished != 0 && ghost_run_failed == 0 && mode_current != 9) {
             rec = game_get_goal_record(0, &max_speed, &destroy_count);
             slot = ghost_count;
-            time = rec->sec * 1000 + rec->min * 60000 + rec->ms;
+            time = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
             ok = 0;
             if (slot >= 5 && ghost_last_is_own_run == 0) {
                 ok = 0;
@@ -1105,7 +938,7 @@ void ghost_setup_race(s32 is_replay) {
                     ghost_rolls[slot2][last] = recs[last].roll;
                     ghost_laps[slot2][last] = recs[last].lap;
                     ghost_lap_progress[slot2][last] = recs[last].lap_progress;
-                    ghost_goal_times[slot2] = rec->sec * 1000 + rec->min * 60000 + rec->ms;
+                    ghost_goal_times[slot2] = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
                     ghost_car_numbers[slot2] = ghost_run_car;
                     if (ghost_run_car >= 41 && ghost_run_car < 58) {
                         p = game_get_machine_records_ptr();
@@ -1117,11 +950,11 @@ void ghost_setup_race(s32 is_replay) {
                         ghost_has_own_parts[slot2] = 0;
                     }
                     if (ghost_records[slot2] == NULL) {
-                        ghost_records[slot2] = alloc_zeroed_from_heap(__OSCurrHeap, 16040, "ghost.c", GHOST_LINE(1189));
+                        ghost_records[slot2] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(1189));
                     }
-                    ((GhostHeader *)ghost_records[slot2])->min = rec->min;
-                    ((GhostHeader *)ghost_records[slot2])->sec = rec->sec;
-                    ((GhostHeader *)ghost_records[slot2])->ms = rec->ms;
+                    ghost_records[slot2]->header.total_time.min = rec->total_time.min;
+                    ghost_records[slot2]->header.total_time.sec = rec->total_time.sec;
+                    ghost_records[slot2]->header.total_time.ms = rec->total_time.ms;
                     ghost_last_is_own_run = 1;
                     ghost_count++;
                     ghost_setup_playback();
@@ -1251,8 +1084,6 @@ int ghost_get_count(void) {
 /* fzgx-tu: ghost_get_pos */
 
 
-
-
 void *ghost_get_pos(u32 i) {
     u32 n;
     u32 c;
@@ -1361,30 +1192,7 @@ void ghost_clear_race_ghosts(void) {
 /* Retail .data after the group's literals: strings that later functions of this TU use. */
 
 
-
-
-
-
-
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 #undef REL_MAIN_REL_PHYS_H
-#undef GAME_MAIN_REL_PHYS_TYPES_H
 
 /* LOST CODE (docs/LOST_CODE.md): the first function that used ghost_selected is gone. Only the position of the
  * variable is left.
@@ -1399,7 +1207,7 @@ static void ghost_standin_clear_selected(void) { ghost_selected.bits_0_31 = 0; }
 
 void ghost_start_list_load(void) {
     
-    void **entry = ghost_list_frames;
+    GhostFrame **entry = ghost_list_frames;
     s32 i;
     MemcardRequest local;
 
@@ -1448,7 +1256,7 @@ void ghost_start_list_load(void) {
 s32 ghost_update_list_load(void) {
 	s32 j;
 	s32 count;
-	GhostSlot swap_slot;
+	GhostHeader swap_slot;
 	void* tmpbuf;
 	s32 i;
 
@@ -1471,22 +1279,22 @@ s32 ghost_update_list_load(void) {
 			void* src = memcard_files[0][i].info;
 			void* buf;
 
-			mem_util_copy(&ghost_list[i], src, 0x28);
+			mem_util_copy(&ghost_list[i], src, sizeof(GhostHeader));
 
 			if (ghost_list_frames[i] != 0) {
 				alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0x67c));
 			}
 
-			buf = alloc_zeroed_from_heap(__OSCurrHeap, 0x3e80, "ghost.c", GHOST_LINE(0x67e));
-			mem_util_copy(buf, (u8*)src + 0x28, 0x3e80);
+			buf = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x67e));
+			mem_util_copy(buf, (u8*)src + 0x28, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
 			alloc_free_to_heap(__OSCurrHeap, memcard_files[0][i].info, "ghost.c", GHOST_LINE(0x682));
 			memcard_files[0][i].info = 0;
 
-			ghost_list_frames[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x3e80, "ghost.c", GHOST_LINE(0x685));
-			mem_util_copy(ghost_list_frames[i], buf, 0x3e80);
+			ghost_list_frames[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x685));
+			mem_util_copy(ghost_list_frames[i], buf, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
 			alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x689));
 		} else {
-			mem_util_set(&ghost_list[i], 0, sizeof(GhostSlot));
+			mem_util_set(&ghost_list[i], 0, sizeof(GhostHeader));
 			ghost_list_frames[i] = 0;
 		}
 	}
@@ -1500,8 +1308,8 @@ s32 ghost_update_list_load(void) {
 
 	for (i = 0; i < count - 1; i++) {
 		for (j = i; j < count; j++) {
-			if (((ghost_list[i].time.ms) + ((ghost_list[i].time.sec * 1000) + (ghost_list[i].time.min * 60000))) >
-				(((ghost_list[j].time.sec * 1000) + (60000 * ghost_list[j].time.min)) + (ghost_list[j].time.ms))) {
+			if (((ghost_list[i].total_time.ms) + ((ghost_list[i].total_time.sec * 1000) + (ghost_list[i].total_time.min * 60000))) >
+				(((ghost_list[j].total_time.sec * 1000) + (60000 * ghost_list[j].total_time.min)) + (ghost_list[j].total_time.ms))) {
 				swap_slot = ghost_list[i];
 				ghost_list[i] = ghost_list[j];
 				ghost_list[j] = swap_slot;
@@ -1517,113 +1325,12 @@ s32 ghost_update_list_load(void) {
 	return 1;
 }
 
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_count_for_course */
 
 int ghost_count_for_course(void) {
     int result;
-    GhostSlot *entry;
+    GhostHeader *entry;
     int i;
 
     if (memcard_get_busy_slots() != 0) {
@@ -1637,7 +1344,7 @@ int ghost_count_for_course(void) {
     result = ghost_is_staff_ghost_owned(race_select.course) != 0;
     entry = ghost_list;
     for (i = 0; i < 0x7f; i++) {
-        if (race_select.course == entry[i].row.course) {
+        if (race_select.course == entry[i].course) {
             result++;
         }
     }
@@ -1645,23 +1352,6 @@ int ghost_count_for_course(void) {
     return result;
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_update_select_menu */
 
@@ -1671,7 +1361,6 @@ int ghost_count_for_course(void) {
 #else
 #define GHOST_STAFF_LABELS ghost_staff_labels
 #endif
-
 
 
 /* squared length of v */
@@ -1740,7 +1429,7 @@ void ghost_update_select_menu(void)
     }
     if ((ghost_list_requested) != 0) {
         for (i = 0; i < 127; i++) {
-            if (race_select.course == ghost_list[i].row.course) count++;
+            if (race_select.course == ghost_list[i].course) count++;
         }
     }
     if (count == 0) return;
@@ -1787,7 +1476,7 @@ void ghost_update_select_menu(void)
         } else {
             matches = 0;
             for (index = 0; index < 127; index++) {
-                if (race_select.course == ghost_list[index].row.course) {
+                if (race_select.course == ghost_list[index].course) {
                     if (hasStaff) {
                         if (matches == (u32)ghost_menu_cursor - 1) { index++; break; }
                     } else {
@@ -1923,7 +1612,7 @@ void ghost_update_select_menu(void)
 #endif
                     matches = 0;
                     for (index = 0; index < 127; index++) {
-                        if (race_select.course == ghost_list[index].row.course) {
+                        if (race_select.course == ghost_list[index].course) {
                             if (hasStaff) {
                                 if (matches == current - 1) { index++; break; }
                             } else {
@@ -1938,17 +1627,17 @@ void ghost_update_select_menu(void)
                         } else {
                             font_set_color((GXColor){0xC0, 0xC0, 0xC0, 0x00});
                         }
-                        if (ghost_list[index - 1].row.present) {
+                        if (ghost_list[index - 1].is_used) {
                             font_set_pos(425.0f, (row + 92));
-                            if (ghost_list[index - 1].row.car >= 0x29 && ghost_list[index - 1].row.car < 0x3a)
+                            if (ghost_list[index - 1].car >= 0x29 && ghost_list[index - 1].car < 0x3a)
                                 font_printf("%s", ghost_original_machine_labels[main_language]);
                             else
-                                font_printf("%s", car_get_name(ghost_list[index - 1].row.car, (s16)main_language, name));
+                                font_printf("%s", car_get_name(ghost_list[index - 1].car, (s16)main_language, name));
 #if VERSION != VERSION_JPN
                             font_set_spacing(-2.0f, 0.0f);
 #endif
                             font_set_pos(496.0f, (row + 105));
-                            font_printf("%02d:%02d:%03d", ghost_list[index - 1].time.min, ghost_list[index - 1].time.sec, ghost_list[index - 1].time.ms);
+                            font_printf("%02d:%02d:%03d", ghost_list[index - 1].total_time.min, ghost_list[index - 1].total_time.sec, ghost_list[index - 1].total_time.ms);
                             shown++;
                             row += 35;
                         }
@@ -1973,33 +1662,13 @@ u32 ghost_is_list_requested(void) {
 
 /* fzgx-tu: ghost_store_selected */
 
-#ifndef FZGX_TYPEDEF_GhostRecord
-
-#define FZGX_TYPEDEF_GhostRecord
-
-#endif
-
 
 /* the retail TU's .data up to this function's last string: MWCC addresses it off one section base */
 
 
-#define ghostFile    "ghost.c"
-
-#define ghostListRequested ghost_list_requested
-
-#define ghostRecords ghost_list
-
-#define ghostData    ghost_list_frames
-
-#define ghostStaffCourse      ghost_staff_course[0]
-
-#define ghostCount   ghost_count
-
-#define ghostLoadedCount  ghost_loaded_count[0]
-
 #define FREE_BUF(arr, line)                                         \
     if (arr[i] != NULL) {                                           \
-        alloc_free_to_heap(__OSCurrHeap, (void *)(arr[i]), (const char *)ghostFile, line);           \
+        alloc_free_to_heap(__OSCurrHeap, arr[i], "ghost.c", line);           \
         arr[i] = NULL;                                              \
     }
 
@@ -2009,20 +1678,20 @@ void ghost_store_selected(void)
     char textB[256];
     char textC[256];
     RaceSelect *state;
-    GhostRecord *rec;
-    u8 *p;
+    GhostHeader *rec;
+    GhostData *p;
     u32 i;
     u32 n;
 
-    if (ghostListRequested == 0) {
+    if (ghost_list_requested == 0) {
         return;
     }
     state = &race_select;
-    ghostCount = 0;
-    ghostListRequested = 0;
-    ghostStaffCourse = 0xff;
+    ghost_count = 0;
+    ghost_list_requested = 0;
+    ghost_staff_course[0] = 0xff;
     if (ghost_is_staff_ghost_owned(state->course) != 0 && ghost_is_selected(0) != 0) {
-        sprintf(textA, "./staff_ghost/ghost%d.dat", ghostStaffCourse = state->course);
+        sprintf(textA, "./staff_ghost/ghost%d.dat", ghost_staff_course[0] = state->course);
     }
 
     for (i = 0; i < 5; i++) {
@@ -2038,7 +1707,7 @@ void ghost_store_selected(void)
         sprintf(textB, "save_\?\?\?[%d]\n", i);
     }
 
-    ghostCount = 0;
+    ghost_count = 0;
     for (i = 0; i < 5; i++) {
         ghost_car_numbers[i] = -1;
         ghost_has_own_parts[i] = 0;
@@ -2049,46 +1718,38 @@ void ghost_store_selected(void)
 
     for (i = 0; i < 127; i++) {
         if (ghost_is_selected(i + 1) != 0) {
-            rec = &ghostRecords[i].rec;
-            n = ghostCount;
-            ghost_part_ids.parts[n][0] = rec->body_part;
-            ghost_part_ids.parts[n][1] = rec->cockpit_part;
+            rec = &ghost_list[i];
+            n = ghost_count;
+            ghost_part_ids.parts[n][0] = rec->body;
+            ghost_part_ids.parts[n][1] = rec->cockpit;
             ghost_car_numbers[n] = rec->car;
             ghost_has_own_parts[n] = rec->has_parts;
-            ghost_part_ids.parts[n][2] = rec->booster_part;
-            p = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, ghostFile, GHOST_LINE(0x87f));
-            mem_util_set(p, 0, 0x3ea8);
-            *(GhostRecord *)p = *rec;
-            mem_util_copy(p + 0x28, ghostData[i], rec->frame_num << 4);
-            ghost_write_aram(0xf24000 + ghostCount * 0x3ec0, p, 0x3ec0);
-            alloc_free_to_heap(__OSCurrHeap, p, ghostFile, GHOST_LINE(0x895));
-            ghostCount++;
+            ghost_part_ids.parts[n][2] = rec->booster;
+            p = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x87f));
+            mem_util_set(p, 0, sizeof(GhostData));
+            p->header = *rec;
+            mem_util_copy(p->frames, ghost_list_frames[i], rec->frame_num << 4);
+            ghost_write_aram(0xf24000 + ghost_count * 0x3ec0, p, 0x3ec0);
+            alloc_free_to_heap(__OSCurrHeap, p, "ghost.c", GHOST_LINE(0x895));
+            ghost_count++;
         }
     }
 
-    ghostLoadedCount = ghostCount;
+    ghost_loaded_count[0] = ghost_count;
     if (ghost_is_staff_ghost_owned(state->course) != 0 && ghost_is_selected(0) != 0) {
-        ghostCount++;
+        ghost_count++;
     }
 
     for (i = 0; i < 127; i++) {
-        if (ghostData[i] != NULL) {
-            alloc_free_to_heap(__OSCurrHeap, ghostData[i], ghostFile, GHOST_LINE(0x8b0));
+        if (ghost_list_frames[i] != NULL) {
+            alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[i], "ghost.c", GHOST_LINE(0x8b0));
             sprintf(textC, "ghost_data[%d]\n", i);
-            ghostData[i] = NULL;
+            ghost_list_frames[i] = NULL;
         }
     }
     ghost_clear_selected();
 }
 
-#undef FZGX_TYPEDEF_GhostRecord
-#undef ghostFile
-#undef ghostListRequested
-#undef ghostRecords
-#undef ghostData
-#undef ghostStaffCourse
-#undef ghostCount
-#undef ghostLoadedCount
 #undef FREE_BUF
 
 /* fzgx-tu: ghost_calc_idle */
@@ -2124,8 +1785,8 @@ void ghost_calc_start(void)
     ghost_lap_time_diff_timer = 0;
     if (replay_is_playing() == 0) {
         ghost_run_frame_num = 0;
-        ghost_run_next_frame = (uintptr_t)ghost_run_frames;
-        ghost_run_next_keep_flag = (uintptr_t)ghost_run_keep_flags;
+        ghost_run_next_frame = ghost_run_frames;
+        ghost_run_next_keep_flag = ghost_run_keep_flags;
         ghost_run_finished = 0;
         ghost_run_time = 0;
         ghost_run_keep_next_frame = 0;
@@ -2211,7 +1872,7 @@ void ghost_calc_race(void) {
             ghost_spin_attack_frames = 0;
         }
         if ((s32)ghost_is_spin_attack_sample_due() != 0) {
-            *(u8 *)ghost_run_next_keep_flag = 1;
+            *ghost_run_next_keep_flag = 1;
         } else {
             car_flags = car->flags;
             if ((car_flags & 4) != 0 && (s32)ghost_airborne_frames < 3) {
@@ -2221,7 +1882,7 @@ void ghost_calc_race(void) {
                     }
                 }
                 ghost_run_keep_next_frame = 1;
-                *(u8 *)ghost_run_next_keep_flag = 1;
+                *ghost_run_next_keep_flag = 1;
             } else {
                 if ((car_flags & 0x800000) != 0 || (car_flags & 0x10) != 0) {
                     momentum_len = mathutil_sqrt(ghost_vec_len_sq(&car->momentum));
@@ -2229,7 +1890,7 @@ void ghost_calc_race(void) {
                     f64 speed = momentum_len / car->mass;
                     if (216.0 * speed > 500.0) {
                         ghost_run_keep_next_frame = 1;
-                        *(u8 *)ghost_run_next_keep_flag = 1;
+                        *ghost_run_next_keep_flag = 1;
                         /* Goto: this successful speed test skips the remaining flag tests. */
                         goto packed_flag;
                     }
@@ -2237,30 +1898,30 @@ void ghost_calc_race(void) {
                 }
                 if (car->restart_timer == 60) {
                     ghost_run_keep_next_frame = 1;
-                    *(u8 *)ghost_run_next_keep_flag = 1;
+                    *ghost_run_next_keep_flag = 1;
                 } else if ((s32)ghost_run_keep_next_frame != 0) {
                     ghost_run_keep_next_frame = 0;
-                    *(u8 *)ghost_run_next_keep_flag = 1;
+                    *ghost_run_next_keep_flag = 1;
                 } else {
-                    *(u8 *)ghost_run_next_keep_flag = 0;
+                    *ghost_run_next_keep_flag = 0;
                 }
             }
         }
 packed_flag:
-        if (*(u8 *)ghost_run_next_keep_flag != 0) {
+        if (*ghost_run_next_keep_flag != 0) {
             ghost_run_kept_num++;
         }
         car_get_model_mtx(0, model_mtx);
         mathutil_mtxA_from_mtx(model_mtx);
         mathutil_mtxA_to_roll_yaw_pitch(&roll, &yaw, &pitch);
-        ((GhostFrame *)ghost_run_next_frame)->pitch = pitch >> 8;
-        ((GhostFrame *)ghost_run_next_frame)->yaw = yaw;
-        ((GhostFrame *)ghost_run_next_frame)->roll = roll >> 8;
-        ((GhostFrame *)ghost_run_next_frame)->frame_delta = ghost_run_time - ghost_run_last_sample_time;
+        ghost_run_next_frame->pitch = pitch >> 8;
+        ghost_run_next_frame->yaw = yaw;
+        ghost_run_next_frame->roll = roll >> 8;
+        ghost_run_next_frame->frame_delta = ghost_run_time - ghost_run_last_sample_time;
         packed_x = ghost_pack_float(&model_mtx[0][3]);
         packed_y = ghost_pack_float(&model_mtx[1][3]);
         packed_z = ghost_pack_float(&model_mtx[2][3]);
-        ghost_pack_pos(&((GhostFrame *)ghost_run_next_frame)->pos_packed0, &packed_x, &packed_y, &packed_z);
+        ghost_pack_pos(ghost_run_next_frame->pos_packed, &packed_x, &packed_y, &packed_z);
 
         lap_progress = ghost_player_progress->lap_distance / ghost_player_progress->course_length;
         ghost_player_lap_progress = lap_progress;
@@ -2270,9 +1931,9 @@ packed_flag:
             ghost_player_lap++;
         }
         ghost_previous_lap_progress = lap_progress;
-        ((GhostFrame *)ghost_run_next_frame)->lap = ghost_player_lap;
-        ((GhostFrame *)ghost_run_next_frame)->lap_progress = (s32)(65535.0f * ghost_player_lap_progress);
-        ghost_run_next_frame += sizeof(GhostFrame);
+        ghost_run_next_frame->lap = ghost_player_lap;
+        ghost_run_next_frame->lap_progress = (s32)(65535.0f * ghost_player_lap_progress);
+        ghost_run_next_frame++;
         ghost_run_next_keep_flag++;
         ghost_run_frame_num++;
         ghost_run_last_sample_time = ghost_run_time;
@@ -2323,31 +1984,15 @@ packed_flag:
     }
 }
 
-#undef GAME_MAIN_REL_GHOST_TYPES_H
 #undef DOLPHIN_AR_H
 #undef LAYOUT_CHECK_H
 #undef LAYOUT_CHECK_JOIN2
 #undef LAYOUT_CHECK_JOIN
 #undef CHECK_SIZE
 #undef CHECK_OFFSET
-#undef FZGX_TYPEDEF_ARQRequest
-#undef GAME_VEC3_H
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 
 /* fzgx-tu: ghost_disp_race */
 
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
 
 /* the retail TU .data ahead of the string literals */
 
@@ -2609,114 +2254,11 @@ void ghost_disp_race(void) {
     }
 }
 
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
 #undef gclamp
 #undef gfade
 #undef SCREEN_SCALE
 #undef SIGN_CHAR
 
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_calc_play */
 
@@ -2738,23 +2280,6 @@ void ghost_calc_play(void) {
     }
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_draw_cars */
 
@@ -2886,23 +2411,6 @@ void ghost_draw_cars(void) {
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
 
 void ghost_calc_finish(void)
 {
@@ -2918,8 +2426,8 @@ void ghost_calc_finish(void)
     s16 roll;
     u8 destroy_count;
     CarProgress *goal_record;
-    StoryRecord *rec;
-    StoryRecord **recs;
+    GhostData *rec;
+    GhostData **recs;
     s16 *body;
     u32 ptime;
     u32 rtime;
@@ -2944,8 +2452,8 @@ void ghost_calc_finish(void)
                 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
-                    rec = (StoryRecord *)ghost_records[0];
-                    if (ptime >= (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ) {
+                    rec = ghost_records[0];
+                    if (ptime >= (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ) {
                         ghost_result = 3;
                     } else {
                         ghost_result = 1;
@@ -2961,10 +2469,10 @@ void ghost_calc_finish(void)
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                     count = ghost_count;
                     ghost_result = 1;
-                    recs = (StoryRecord **)ghost_records;
+                    recs = ghost_records;
                     for (j = 0; j < count; j++) {
                         rec = recs[j];
-                        if (ptime >= (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ) {
+                        if (ptime >= (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ) {
                             ghost_result = 3;
                         }
                     }
@@ -2978,15 +2486,15 @@ void ghost_calc_finish(void)
                 goal_record = game_get_goal_record(0, &speed, &destroy_count);
                 ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                 if ((s32)ghost_last_is_own_run != 0) {
-                    recs = (StoryRecord **)ghost_records;
+                    recs = ghost_records;
                     recs += ghost_count;
                     rec = recs[-2];
-                    rtime = (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ;
+                    rtime = (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ;
                 } else {
-                    recs = (StoryRecord **)ghost_records;
+                    recs = ghost_records;
                     recs += ghost_count;
                     rec = recs[-1];
-                    rtime = (rec->times[7].min * 60000 + rec->times[7].sec * 1000 + rec->times[7].ms) ;
+                    rtime = (rec->header.total_time.min * 60000 + rec->header.total_time.sec * 1000 + rec->header.total_time.ms) ;
                 }
                 if (rtime > ptime) {
                     ghost_staff_result = 1;
@@ -3006,18 +2514,18 @@ void ghost_calc_finish(void)
             }
             mathutil_mtxA_from_mtx(mtx);
             mathutil_mtxA_to_roll_yaw_pitch(&roll, &yaw, &pitch);
-            ((GhostFrame *)ghost_run_next_frame)->pitch = pitch >> 8;
-            ((GhostFrame *)ghost_run_next_frame)->yaw = yaw;
-            ((GhostFrame *)ghost_run_next_frame)->roll = roll >> 8;
-            ((GhostFrame *)ghost_run_next_frame)->frame_delta = ghost_run_time - ghost_run_last_sample_time;
+            ghost_run_next_frame->pitch = pitch >> 8;
+            ghost_run_next_frame->yaw = yaw;
+            ghost_run_next_frame->roll = roll >> 8;
+            ghost_run_next_frame->frame_delta = ghost_run_time - ghost_run_last_sample_time;
             packed0 = ghost_pack_float(&mtx[0][3]);
             packed1 = ghost_pack_float(&mtx[1][3]);
             packed2 = ghost_pack_float(&mtx[2][3]);
-            ghost_pack_pos(&((GhostFrame *)ghost_run_next_frame)->pos_packed0, &packed0, &packed1, &packed2);
-            ((GhostFrame *)ghost_run_next_frame)->lap = game_get_lap_count();
-            ((GhostFrame *)ghost_run_next_frame)->lap_progress = 0;
-            *(u8 *)ghost_run_next_keep_flag = 1;
-            ghost_run_next_frame += sizeof(GhostFrame);
+            ghost_pack_pos(ghost_run_next_frame->pos_packed, &packed0, &packed1, &packed2);
+            ghost_run_next_frame->lap = game_get_lap_count();
+            ghost_run_next_frame->lap_progress = 0;
+            *ghost_run_next_keep_flag = 1;
+            ghost_run_next_frame++;
             ghost_run_next_keep_flag++;
             ghost_run_frame_num++;
             ghost_run_last_sample_time = ghost_run_time;
@@ -3060,111 +2568,6 @@ void ghost_calc_finish(void)
     return;
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_GhostObject
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_disp_finish */
 
@@ -3190,7 +2593,7 @@ void ghost_calc_save_start(void) {
 void ghost_disp_save_start(void) {
     u8 *flags;
     u32 step;
-    GhostFrameDelta *dst;
+    GhostFrame *dst;
     u32 sum;
     u32 kept;
     u32 count;
@@ -3231,13 +2634,13 @@ void ghost_disp_save_start(void) {
     if (step > 40) {
         ghost_too_big_to_save = 1;
     } else if (step != 1) {
-        dst = ((GhostFrameDelta *)ghost_run_frames);
+        dst = ghost_run_frames;
         sum = 0;
         kept = 0;
         for (i = 0; i < ghost_run_frame_num; i++) {
             if (i % step == 0 || ghost_run_keep_flags[i] != 0) {
                 kept++;
-                *dst = ((GhostFrameDelta *)ghost_run_frames)[i];
+                *dst = ghost_run_frames[i];
                 dst->frame_delta = sum;
                 sum = 0;
                 dst++;
@@ -3331,131 +2734,8 @@ void ghost_disp_save_menu(void) {
 void ghost_calc_save_fill(void) {
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_disp_save_fill */
-
-/* three words copied as one (retail loads two before storing them, MWCC's struct-copy order) */
-
-/* local view of a ghost_list entry */
 
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; its .bss primer comes first, which gives the .bss base r30 and the .data base r29 as in retail */
@@ -3469,7 +2749,7 @@ void ghost_disp_save_fill(void) {
     f32 a;
     u8 b;
     s16 value;
-    GhostGoalRecord *record;
+    CarProgress *record;
     MachineRecord *records;
     void *buffer;
 
@@ -3478,28 +2758,28 @@ void ghost_disp_save_fill(void) {
         if (ghost_list_frames[0] != NULL) {
             alloc_free_to_heap(__OSCurrHeap, ghost_list_frames[0], "ghost.c", GHOST_LINE(0xEDD));
         }
-        buffer = (alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, "ghost.c", GHOST_LINE(0xEE0)));
-        mem_util_copy(buffer, (ghost_run_frames), 0x3E80);
+        buffer = (alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0xEE0)));
+        mem_util_copy(buffer, (ghost_run_frames), sizeof(GhostFrame) * GHOST_MAX_FRAMES);
         record = game_get_goal_record(0, &a, &b);
         value = ghost_run_car;
-        ghost_list[0].init.car = value;
-        ghost_list[0].init.course = ghost_course[0];
-        ghost_list[0].init.frame_num = ghost_run_frame_num;
-        ghost_list[0].init.total_time = *(GhostTimeWords *)record->total_time;
-        ghost_list[0].init.name = 0x46;
-        ghost_list[0].init.name_second_char = 0x5A;
-        ghost_list[0].init.name_terminator = 0;
-        ghost_list[0].init.is_used = 1;
+        ghost_list[0].car = value;
+        ghost_list[0].course = ghost_course[0];
+        ghost_list[0].frame_num = ghost_run_frame_num;
+        ghost_list[0].total_time = record->total_time;
+        ghost_list[0].name[0] = 'F';
+        ghost_list[0].name[1] = 'Z';
+        ghost_list[0].name[2] = '\0';
+        ghost_list[0].is_used = 1;
         if (value >= 0x29 && value < 0x3A) {
             records = game_get_machine_records_ptr();
-            ghost_list[0].init.has_parts = 1;
-            ghost_list[0].init.body = records->parts[0].id;
-            ghost_list[0].init.cockpit = records->parts[1].id;
-            ghost_list[0].init.booster = records->parts[2].id;
+            ghost_list[0].has_parts = 1;
+            ghost_list[0].body = records->parts[0].id;
+            ghost_list[0].cockpit = records->parts[1].id;
+            ghost_list[0].booster = records->parts[2].id;
         } else {
-            ghost_list[0].init.has_parts = 0;
+            ghost_list[0].has_parts = 0;
         }
-        ghost_list[0].init.shifted_balance = race_select.balance[0] << 8;
+        ghost_list[0].shifted_balance = race_select.balance[0] << 8;
         ghost_list_frames[0] = buffer;
         ghost_state_id = 6;
     }
@@ -3512,49 +2792,26 @@ void ghost_disp_save_fill(void) {
 void ghost_calc_save_request(void) {
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_disp_save_request */
 
-#ifndef FZGX_TYPEDEF_GhostState
-
-#define FZGX_TYPEDEF_GhostState
-
-#endif
-
 
 void ghost_disp_save_request(void) {
-    void **p;
+    GhostFrame **p;
     u32 i;
-    void *v;
-    uintptr_t h;
+    GhostFrame *v;
+    GhostData *h;
     MemcardFileMenu *o;
 
     
     ghost_draw_cars();
-    h = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, 0x3ea8, "ghost.c", GHOST_LINE(0xf14));
+    h = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostData), "ghost.c", GHOST_LINE(0xf14));
     ghost_save_buffer = h;
-    mem_util_copy((void *)h, &ghost_list[0], 0x28);
-    mem_util_copy((void *)(ghost_save_buffer + 0x28), ghost_list_frames[0], 0x3e80);
+    mem_util_copy(&h->header, &ghost_list[0], sizeof(GhostHeader));
+    mem_util_copy(ghost_save_buffer->frames, ghost_list_frames[0], sizeof(ghost_save_buffer->frames));
     o = &ghost_file_menu;
-    o->buffer = (void *)ghost_save_buffer;
-    o->size = 0x3ea8;
+    o->buffer = ghost_save_buffer;
+    o->size = sizeof(GhostData);
     o->file_type = 2;
     memcard_start_file_action(o);
     p = ghost_list_frames;
@@ -3568,109 +2825,6 @@ void ghost_disp_save_request(void) {
     ghost_state_id = 7;
 }
 
-#undef FZGX_TYPEDEF_GhostState
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_calc_save_wait */
 
@@ -3691,7 +2845,7 @@ void ghost_disp_save_wait(void) {
             OSReport("result_code: %d\n", value);
         }
         if (ghost_save_buffer != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)(ghost_save_buffer),
+            alloc_free_to_heap(__OSCurrHeap, ghost_save_buffer,
                       "ghost.c", GHOST_LINE(0xf44));
             ghost_save_buffer = 0;
         }
@@ -3722,125 +2876,6 @@ void ghost_disp_save_end(void) {
     bitmap_destroy_heap(2);
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_calc_save_error */
 
@@ -3907,125 +2942,6 @@ void ghost_reset(void) {
 void ghost_calc_decode_selected(void) {
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_disp_decode_selected */
 
@@ -4034,7 +2950,7 @@ void ghost_calc_decode_selected(void) {
  * section base */
 
 
-static inline void ghost_store_frame(u32 idx, u32 i, GhostRec *rec, u32 *x, u32 *y, u32 *z) {
+static inline void ghost_store_frame(u32 idx, u32 i, GhostFrame *rec, u32 *x, u32 *y, u32 *z) {
     ghost_unpack_pos(rec->pos_packed, x, y, z);
     ghost_xs[idx][i] = ghost_unpack_float(x);
     ghost_ys[idx][i] = ghost_unpack_float(y);
@@ -4048,7 +2964,7 @@ static inline void ghost_store_frame(u32 idx, u32 i, GhostRec *rec, u32 *x, u32 
 
 void ghost_disp_decode_selected(void) {
     u32 idx;
-    GhostRec *buf;
+    GhostFrame *buf;
     GhostHeader *hdr;
     u32 i;
     u32 last;
@@ -4100,7 +3016,7 @@ void ghost_disp_decode_selected(void) {
     }
 
     for (idx = 0; idx < ghost_loaded_count[0]; idx++) {
-        ghost_frame_nums[idx] = ((GhostHeader *)ghost_records[idx])->frame_num;
+        ghost_frame_nums[idx] = ghost_records[idx]->header.frame_num;
         ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB8)));
         ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFB9)));
         ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0xFBA)));
@@ -4114,7 +3030,7 @@ void ghost_disp_decode_selected(void) {
     }
 
     for (idx = 0; idx < ghost_loaded_count[0]; idx++) {
-        buf = (GhostRec *)(((GhostHeader *)ghost_records[idx]) + 1);
+        buf = ghost_records[idx]->frames;
         t = 0.0f;
         for (i = 0; i < ghost_frame_nums[idx] - 1; i++) {
             ghost_frame_times[idx][i] = t;
@@ -4126,8 +3042,8 @@ void ghost_disp_decode_selected(void) {
         ghost_frame_times[idx][last] = t;
         ghost_store_frame(idx, last, &buf[last], &x, &y, &z);
 
-        hdr = ((GhostHeader *)ghost_records[idx]);
-        ghost_goal_times[idx] = hdr->sec * 1000 + hdr->min * 60000 + hdr->ms;
+        hdr = &ghost_records[idx]->header;
+        ghost_goal_times[idx] = hdr->total_time.sec * 1000 + hdr->total_time.min * 60000 + hdr->total_time.ms;
     }
     ghost_state_id = 0x10;
 }
@@ -4139,32 +3055,8 @@ void ghost_disp_decode_selected(void) {
 void ghost_calc_setup_playback(void) {
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_setup_playback */
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
 
 
 void ghost_setup_playback(void) {
@@ -4244,114 +3136,11 @@ void ghost_setup_playback(void) {
     ghost_state_id = -1;
 }
 
-#undef FZGX_TYPEDEF_GhostPartSelection
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_decode_file */
 
 
-static inline void ghost_unpack_frame(u32 idx, u32 i, GhostRec *rec) {
+static inline void ghost_unpack_frame(u32 idx, u32 i, GhostFrame *rec) {
     u32 z;
     u32 y;
     u32 x;
@@ -4370,7 +3159,7 @@ static inline void ghost_unpack_frame(u32 idx, u32 i, GhostRec *rec) {
 void ghost_decode_file(void) {
     u32 idx;
     u8 *src;
-    GhostRec *buf;
+    GhostFrame *buf;
     GhostHeader *hdr;
     u32 i;
     u32 last;
@@ -4380,10 +3169,10 @@ void ghost_decode_file(void) {
 
     idx = (mode_current == 9) ? 0 : ghost_count - 1;
     src = (ghost_file_buffer);
-    mem_util_copy((ghost_records[idx]), src, 0x28);
-    buf = (alloc_zeroed_from_heap(__OSCurrHeap, 0x3E80, "ghost.c", GHOST_LINE(0x106E)));
-    mem_util_copy(buf, src + 0x28, 0x3E80);
-    ghost_car_numbers[idx] = ((GhostHeader *)ghost_records[idx])->car;
+    mem_util_copy((ghost_records[idx]), src, sizeof(GhostHeader));
+    buf = (alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x106E)));
+    mem_util_copy(buf, src + 0x28, sizeof(GhostFrame) * GHOST_MAX_FRAMES);
+    ghost_car_numbers[idx] = ghost_records[idx]->header.car;
 
     if (ghost_frame_times[idx] != NULL) {
         alloc_free_to_heap(__OSCurrHeap, ghost_frame_times[idx], "ghost.c", GHOST_LINE(0x1078));
@@ -4423,7 +3212,7 @@ void ghost_decode_file(void) {
     }
 
     sprintf(msg, (("save_\?\?\?[%d]\n")), idx);
-    ghost_frame_nums[idx] = ((GhostHeader *)ghost_records[idx])->frame_num;
+    ghost_frame_nums[idx] = ghost_records[idx]->header.frame_num;
     ghost_xs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108A)));
     ghost_ys[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108B)));
     ghost_zs[idx] = (alloc_zeroed_from_heap(__OSCurrHeap, ghost_frame_nums[idx] * 4, "ghost.c", GHOST_LINE(0x108C)));
@@ -4446,37 +3235,14 @@ void ghost_decode_file(void) {
     ghost_frame_times[idx][last] = t;
     ghost_unpack_frame(idx, last, &buf[last]);
 
-    hdr = ((GhostHeader *)ghost_records[idx]);
-    ghost_goal_times[idx] = hdr->sec * 1000 + hdr->min * 60000 + hdr->ms;
+    hdr = &ghost_records[idx]->header;
+    ghost_goal_times[idx] = hdr->total_time.sec * 1000 + hdr->total_time.min * 60000 + hdr->total_time.ms;
     alloc_free_to_heap(__OSCurrHeap, buf, "ghost.c", GHOST_LINE(0x10D7));
     alloc_free_to_heap(__OSCurrHeap, ghost_file_buffer, "ghost.c", GHOST_LINE(0x10D8));
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_eval_pos */
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
 
 
 s32 ghost_eval_pos(s32 i, V3 *out) {
@@ -4495,109 +3261,6 @@ s32 ghost_eval_pos(s32 i, V3 *out) {
     return 1;
 }
 
-#undef FZGX_TYPEDEF_V3
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_eval_mtx */
 
@@ -4616,23 +3279,6 @@ s32 ghost_eval_mtx(s32 i, void *mtx) {
     return 1;
 }
 
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_GhostObject
-#undef FZGX_TYPEDEF_GhostGoalRecord
-#undef FZGX_TYPEDEF_GhostGoalTime
-#undef FZGX_TYPEDEF_Source
-#undef FZGX_TYPEDEF_LocalStruct
-#undef FZGX_TYPEDEF_E573CObj
-#undef FZGX_TYPEDEF_Camera
-#undef FZGX_TYPEDEF_V3
-#undef FZGX_TYPEDEF_GVec
-#undef FZGX_TYPEDEF_GColor
-#undef FZGX_TYPEDEF_GhostVec
-#undef FZGX_TYPEDEF_GhostPartSelection
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_GhostQuat
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_eval_time_diff */
 
@@ -4680,7 +3326,7 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     }
     player_dist = 65535.0f * (ghost_player_lap_progress + ghost_player_lap);
     if (player_dist > ghost_dist) {
-        GhostKey *keys = ((GhostKey *)ghost_run_frames);
+        GhostFrame *keys = ghost_run_frames;
         u32 n = ghost_run_frame_num;
         f32 sum = 0.0f;
         f32 key;
@@ -4736,11 +3382,6 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
 
 /* fzgx-tu: ghost_make_quats */
 
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
 
 void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch,
                 const s16 *yaw, const u8 *roll) {
@@ -4793,18 +3434,6 @@ void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch,
 }
 
 /* fzgx-tu: ghost_update_car_body */
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
 
 
 void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
@@ -4971,11 +3600,6 @@ void ghost_aram_done(void) {
 
 /* fzgx-tu: ghost_write_aram */
 
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
     u32 result;
@@ -4993,18 +3617,9 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
     ARQSetChunkSize(result);
 }
 
-#undef FZGX_TYPEDEF_GhostVec4
-#undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-#undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_read_selected */
 
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
     s8 work[0x18];
@@ -5023,21 +3638,14 @@ static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
     ARQSetChunkSize(old);
 }
 
-/* the start of a ghost's data in ARAM */
-typedef struct GhostFile {
-    u8 car_type;
-    u8 pad_1[0x7];
-    char name[0x10];
-    u16 frame;
-} GhostFile;
 
 void ghost_read_selected(void) {
-    GhostFile **entry;
+    GhostData **entry;
     u32 addr;
-    GhostFile *buffer;
+    GhostData *buffer;
     u32 i;
 
-    entry = (GhostFile **)ghost_records;
+    entry = ghost_records;
     addr = 0xf24000;
     for (i = 0; i < ghost_loaded_count[0]; i++) {
         if (*entry != NULL) {
@@ -5046,9 +3654,9 @@ void ghost_read_selected(void) {
         *entry = alloc_zeroed_from_heap(__OSCurrHeap, 0x3ec0, "ghost.c", GHOST_LINE(0x12a9));
         ghost_read_aram(*entry, addr, 0x3ec0);
         buffer = *entry;
-        OSReport("car_type1: %d\n", buffer->car_type);
-        OSReport("name1: %s\n", buffer->name);
-        OSReport("frame1: %d\n", buffer->frame);
+        OSReport("car_type1: %d\n", buffer->header.car);
+        OSReport("name1: %s\n", buffer->header.name);
+        OSReport("frame1: %d\n", buffer->header.frame_num);
         entry++;
         addr += 0x3ec0;
     }
@@ -5071,22 +3679,17 @@ s32 ghost_get_staff_result(void) {
 s32 ghost_get_result(void) {
     f32 a;
     u8 b;
-    GhostGoalRecord *rec;
-    u32 result;
-    GhostHeader *cur;
+    CarProgress *rec;
+    GhostData *cur;
     u32 goal_ms;
     u32 ghost_ms;
     if (mode_current == 9) {
         if (ghost_story_index >= 0) {
             rec = game_get_goal_record(0, &a, &b);
-            cur = (GhostHeader *)ghost_records[0];
-            result = 1;
-            goal_ms = rec->min * 60000 + rec->sec * 1000 + rec->ms;
-            ghost_ms = cur->min * 60000 + cur->sec * 1000 + cur->ms;
-            if (goal_ms >= ghost_ms) {
-                result = 3;
-            }
-            return result;
+            cur = ghost_records[0];
+            goal_ms = rec->total_time.min * 60000 + rec->total_time.sec * 1000 + rec->total_time.ms;
+            ghost_ms = cur->header.total_time.min * 60000 + cur->header.total_time.sec * 1000 + cur->header.total_time.ms;
+            return goal_ms >= ghost_ms ? 3 : 1;
         }
         return 0;
     }
@@ -5127,109 +3730,6 @@ char *ghost_get_label(s32 index) {
     return ghost_labels[index];
 }
 
-#undef FZGX_TYPEDEF_ARQRequest
-
-#ifndef FZGX_TYPEDEF_Vec3
-
-#define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostObject
-
-#define FZGX_TYPEDEF_GhostObject
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalRecord
-
-#define FZGX_TYPEDEF_GhostGoalRecord
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostGoalTime
-
-#define FZGX_TYPEDEF_GhostGoalTime
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Source
-
-#define FZGX_TYPEDEF_Source
-
-#endif
-
-#ifndef FZGX_TYPEDEF_LocalStruct
-
-#define FZGX_TYPEDEF_LocalStruct
-
-#endif
-
-#ifndef FZGX_TYPEDEF_E573CObj
-
-#define FZGX_TYPEDEF_E573CObj
-
-#endif
-
-#ifndef FZGX_TYPEDEF_Camera
-
-#define FZGX_TYPEDEF_Camera
-
-#endif
-
-#ifndef FZGX_TYPEDEF_V3
-
-#define FZGX_TYPEDEF_V3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GVec
-
-#define FZGX_TYPEDEF_GVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GColor
-
-#define FZGX_TYPEDEF_GColor
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostPartSelection
-
-#define FZGX_TYPEDEF_GhostPartSelection
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostVec4
-
-#define FZGX_TYPEDEF_GhostVec4
-
-#endif
-
-#ifndef FZGX_TYPEDEF_GhostQuat
-
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-#ifndef FZGX_TYPEDEF_ARQRequest
-
-#define FZGX_TYPEDEF_ARQRequest
-
-#endif
 
 /* fzgx-tu: ghost_is_shown */
 
@@ -5481,22 +3981,10 @@ void ghost_reset_story_start_timer(void) {
 
 /* fzgx-tu: StoryGhostStartDisp */
 
-#ifndef FZGX_TYPEDEF_GhostVec
-
-#define FZGX_TYPEDEF_GhostVec
-
-#endif
 
 /* One per-player camera record, 0x620 bytes (stride used by ghost_calc_play). */
 
-#ifndef FZGX_TYPEDEF_GhostQuat
 
-#define FZGX_TYPEDEF_GhostQuat
-
-#endif
-
-
-#define ghostCarBodies ghost_car_bodies
 
 #define ghostEntry ((Car *)ghost_cars[0])
 
@@ -5542,12 +4030,12 @@ void StoryGhostStartDisp(void) {
         mathutil_mtxA_from_quat(&quat);
         mathutil_mtxA_to_mtx(&mtx);
 
-        ghostCarBodies[1].pos = pos;
-        ghostCarBodies[1].pos.y += height;
-        mathutil_mtxA_from_translate(&ghostCarBodies[1].pos);
-        mathutil_mtxA_to_mtx(ghostCarBodies[1].mtx);
-        ghostCarBodies[1].engine_speed = 5.0f * scale;
-        ghostCarBodies[1].accel = 2.5f * scale;
+        ghost_car_bodies[1].pos = pos;
+        ghost_car_bodies[1].pos.y += height;
+        mathutil_mtxA_from_translate(&ghost_car_bodies[1].pos);
+        mathutil_mtxA_to_mtx(ghost_car_bodies[1].mtx);
+        ghost_car_bodies[1].engine_speed = 5.0f * scale;
+        ghost_car_bodies[1].accel = 2.5f * scale;
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&pos);
         mathutil_mtxA_translate_xyz(0.0f, height, 0.0f);
@@ -5559,21 +4047,21 @@ void StoryGhostStartDisp(void) {
         av_material_reset_blend_override();
 
         if (ghostTimer == 0) {
-            ghostCarBodies[1].index = -2;
+            ghost_car_bodies[1].index = -2;
             if (ghostEntry != NULL) {
-                ghostCarBodies[1].kind = ghostEntry->kind;
+                ghost_car_bodies[1].kind = ghostEntry->kind;
             }
-            ghostCarBodies[1].pos = pos;
-            ghostCarBodies[1].flags = 0x400;
+            ghost_car_bodies[1].pos = pos;
+            ghost_car_bodies[1].flags = 0x400;
             mathutil_mtxA_from_identity();
-            mathutil_mtxA_to_mtx(ghostCarBodies[1].body_mtx);
-            ghostCarBodies[1].camera_slot = 0;
-            ghostCarBodies[1].engine_speed = 5.0f;
-            ghostCarBodies[1].accel = 2.5f;
+            mathutil_mtxA_to_mtx(ghost_car_bodies[1].body_mtx);
+            ghost_car_bodies[1].camera_slot = 0;
+            ghost_car_bodies[1].engine_speed = 5.0f;
+            ghost_car_bodies[1].accel = 2.5f;
             mathutil_mtxA_from_translate(&pos);
-            mathutil_mtxA_to_mtx(ghostCarBodies[1].mtx);
+            mathutil_mtxA_to_mtx(ghost_car_bodies[1].mtx);
             burner_set_new_burner_brightness(0.3f);
-            burner_create_car_burners(&ghostCarBodies[1], ghostEntry);
+            burner_create_car_burners(&ghost_car_bodies[1], ghostEntry);
             burner_set_new_burner_brightness(0.0f);
         }
         ghostTimer++;

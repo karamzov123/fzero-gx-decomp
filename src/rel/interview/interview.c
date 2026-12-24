@@ -1,3 +1,4 @@
+#include "dol/av_model.h"
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "rel/main_rel/globals.h"
@@ -95372,18 +95373,12 @@ void interview_draw_board(void) {
 }
 
 
-typedef struct InterviewPart {
-    u32 flags;
-    u8 pad_4[0xC];
-    u32 tex_mtx_bits;
-    u8 pad_14[0xC];
-} InterviewPart;
 
 typedef struct InterviewModel {
     u8 pad_0[0x18];
     u16 part_count;
     u8 pad_1A[0x26];
-    InterviewPart parts[1];
+    AvTexture parts[1];
 } InterviewModel;
 
 extern u32 interview_board_rand_state;
@@ -95397,7 +95392,7 @@ void interview_draw_board_closeup(void) {
     void *base;
     s16 i;
     InterviewModel *model;
-    InterviewPart *first;
+    AvTexture *first;
     CharacterPart *entry;
     u32 j;
     u32 k;
@@ -95465,13 +95460,13 @@ void interview_draw_board_closeup(void) {
         for (j = 0; j < model->part_count; j++) {
             if (j == 0) {
                 first->flags |= 0x20000;
-                first->tex_mtx_bits |= 0x100;
+                first->blend |= 0x100;
             }
             if (first[j].flags & 0x20000) {
                 if (j == 2) {
-                    first[j].tex_mtx_bits |= 0x100;
+                    first[j].blend |= 0x100;
                 }
-                k = first[j].tex_mtx_bits >> 8;
+                k = first[j].blend >> 8;
                 if (j == 1) {
                     rob->texture_scroll[k & 3] += rand15() % 2 + 18;
                 } else {
@@ -95485,7 +95480,7 @@ void interview_draw_board_closeup(void) {
         objput_draw_model_immediate(model);
         objput_load_or_clear_tex_mtxs(0);
         first->flags &= ~0x20000;
-        first->tex_mtx_bits &= ~0x100;
+        first->blend &= ~0x100;
         restore_perspective();
         objput_set_z_mode(1, 3, 1);
         }

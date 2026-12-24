@@ -912,8 +912,6 @@ void car_phys_update(CarBody *b) {
     (b)->unread_reset_float = 200.0f;
     car_phys_move_ground_point(b);
 }
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 #undef BODY_VA0
 /* fzgx:end car_phys_update */
 
@@ -1163,7 +1161,6 @@ int car_phys_check_restart(CarBody *self, int force) {
     }
     return result;
 }
-#undef GAME_VEC3_H
 #undef CarBody
 #undef CLEAR_PAIR
 #undef LENGTH
@@ -1648,8 +1645,6 @@ void car_phys_update_drift_flags(CarBody *self) {
     self->corners[2].flags |= 0x10;
     self->corners[3].flags |= 0x10;
 }
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_update_drift_flags */
 
 /* fzgx:begin car_phys_calc_course_push */
@@ -1915,7 +1910,6 @@ s32 car_phys_calc_course_push(CarBody *m)
 /* fzgx:end car_phys_calc_course_push */
 
 /* fzgx:begin car_phys_collide_course */
-#define GAME_VEC3_H
 
 static inline f32 car_phys_split_momentum(f32 cos_normal, CarBody *obj,
                                   Vec3 *projected, Vec3 *remainder,
@@ -2122,11 +2116,9 @@ void car_phys_collide_course(CarBody *obj)
     }
     psvec_add(&obj->pos, &obj->course_push, &obj->pos);
 }
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_collide_course */
 
 /* fzgx:begin car_phys_calc_drive_force */
-#define GAME_VEC3_H
 
 #define K_C 0.0f
 
@@ -2330,7 +2322,6 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
  else drive_term=1000.0f*drive_term;
  return drive_term;
 }
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_calc_drive_force */
 
 /* fzgx:begin car_phys_apply_corner_grip */
@@ -2468,8 +2459,6 @@ void car_phys_move_ground_point(CarBody *obj)
         psvec_add(&obj->ground_point, &delta, &obj->ground_point);
     }
 }
-#undef GAME_MAIN_REL_CAMERA_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_move_ground_point */
 
 /* fzgx:begin car_phys_probe_ground */
@@ -2655,7 +2644,6 @@ void car_phys_hit_mine(CarBody *r) {
     }
     mathutil_mtxA_pop();
 }
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_hit_mine */
 
 /* fzgx:begin car_phys_check_surfaces */
@@ -2966,8 +2954,6 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
     }
 }
 
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_begin_frame */
 
 /* fzgx:begin car_phys_apply_angular_momentum */
@@ -3027,7 +3013,6 @@ void car_phys_apply_torque(CarBody *self, Vec3 *vec, void *force)
     mathutil_vec_cross_prod(&input, &result, &cross);
     psvec_add(&self->angular_momentum, &cross, &self->angular_momentum);
 }
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_apply_torque */
 
 /* fzgx:begin car_phys_apply_gravity_and_align */
@@ -3302,8 +3287,6 @@ void car_phys_update_air_pitch(CarBody *p) {
         p->air_pitch = 0.0f;
     }
 }
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_update_air_pitch */
 
 /* fzgx:begin car_phys_calc_tilt_mtx */
@@ -3323,7 +3306,6 @@ void car_phys_calc_tilt_mtx(CarBody *self)
 /* fzgx:end car_phys_calc_tilt_mtx */
 
 /* fzgx:begin car_phys_calc_draw_mtx */
-#define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
 
@@ -3466,7 +3448,6 @@ void car_phys_calc_draw_mtx(CarBody *m)
     mathutil_mtxA_pop();
 }
 
-#undef GAME_VEC3_H
 #undef LC
 /* fzgx:end car_phys_calc_draw_mtx */
 
@@ -4003,9 +3984,7 @@ void car_phys_apply_start_shake(CarBody *self) {
 /* fzgx:end car_phys_apply_start_shake */
 
 /* fzgx:begin car_phys_throw_wreck */
-#define GAME_MAIN_REL_STCOLI_TYPES_H
 
-#define GAME_VEC3_H
 
 static inline f32 car_phys_clamp01(f32 t) {
     if (t < 0.0f) return 0.0f;
@@ -4097,8 +4076,6 @@ void car_phys_throw_wreck(CarBody *obj) {
     }
 }
 
-#undef GAME_MAIN_REL_STCOLI_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_throw_wreck */
 
 /* fzgx:begin car_phys_update_wreck */
@@ -4248,8 +4225,6 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) 
 }
 
 
-#undef GAME_MAIN_REL_CAMERA_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end car_phys_calc_contact_axis */
 
 /* fzgx:begin car_phys_update_restart */
@@ -4409,8 +4384,6 @@ s32 car_phys_update_restart(CarBody *m) {
     return 0;
 }
 
-#undef GAME_MAIN_REL_CAMERA_TYPES_H
-#undef GAME_VEC3_H
 #undef RESTART_CLAMP
 /* fzgx:end car_phys_update_restart */
 

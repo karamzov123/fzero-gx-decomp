@@ -10,9 +10,7 @@
 #include "rel/main_rel/sprite_color.h"
 #include "version.h"
 #include "dolphin/types.h"
-#define sprite_objects sprite_objects_header_decl
 #include "rel/main_rel/globals.h"
-#undef sprite_objects
 #include "runtime/va_list.h"
 #include "font.h"
 #include "game/vec3.h"

@@ -19,35 +19,16 @@ extern u8 car_test_str_file[0x80];
 // fog_state: .bss size 0x2C, 0 refs from car_test.c
 extern CourseFogState fog_state;
 
-// car_skip_draw_screen_size: .data size 0x10, 2 refs from car_test.c (own data block)
-typedef struct {
-    f32 min_screen_size;  // 1 loads, 2 stores
-    u8 pad_4[0xC];
-} CarSkipDrawLimit;
-extern CarSkipDrawLimit car_skip_draw_screen_size;
-
 // fog_update_disabled: .bss size 0x1, 2 refs from car_test.c
 extern u8 fog_update_disabled;
 
 // stage_view_fogs: .bss size 0x138, 2 refs from car_test.c
 extern FogChannel stage_view_fogs[4];
 
-// car_unread_4_bytes: .data size 0x4, 1 refs from car_test.c (own data block)
-extern u32 car_unread_4_bytes;
-
-// car_code_str_rgaze: .data size 0x8, 1 refs from car_test.c (own data block)
-extern u32 car_code_str_rgaze;
-
-// car_part_mtx_funcs: .data size 0xA4, 1 refs from car_test.c (own data block)
-extern u8 car_part_mtx_funcs[0xA4];
-
 // car_test_str_pos_prefix: .data size 0x5, 1 refs from car_test.c (own data block)
 extern u32 car_test_str_pos_prefix;
 
 // car_test_str_fmt_cpu: .data size 0x8, 1 refs from car_test.c (own data block)
 extern u32 car_test_str_fmt_cpu;
-
-// car_file_names: .data size 0xA4, 1 refs from car_test.c (own data block)
-extern u8 car_file_names[0xA4];
 
 #endif  // REL_MAIN_REL_CAR_TEST_H

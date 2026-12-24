@@ -41,7 +41,7 @@ extern GamePad pad_buttons[4];
 // game_progress: .bss size 0x5360, referenced by 66 functions, shape {'object': 191}
 extern GameProgress game_progress;
 
-// car_bodies: .bss size 0x4, referenced by 66 functions, shape {'object': 72, 'pointer': 33}
+// car_bodies: not declared here; its types stay for the sources that name them
 typedef struct {
     u32 flags;  // 1 loads, 0 stores
     s16 index;  // 2 loads, 0 stores
@@ -91,7 +91,6 @@ typedef struct {
     u32 flags2;  // 1 loads, 0 stores
     u8 pad_590[0x90];
 } CarBodyView;
-extern CarBodyView *car_bodies;  // array of 0x620-byte records
 
 // game_player_car_count: .bss size 0x4, referenced by 58 functions, shape {'object': 2442}
 extern u8 game_player_car_count;
@@ -111,33 +110,14 @@ extern FontState font_state;
 // sound_cleared_first_word: .bss size 0x4, referenced by 33 functions, shape {'object': 584}
 extern u32 sound_cleared_first_word;
 
-// memcard_buffers_swapped: .bss size 0x8, referenced by 32 functions, shape {'object': 780}
-extern u8 memcard_buffers_swapped;
-
-// accessory_joint_ids: .data size 0x188, referenced by 31 functions, shape {'object': 114}
-extern u32 accessory_joint_ids[0x62];
-
 // ghost_run_time: .bss size 0x8, referenced by 29 functions, shape {'object': 873}
 extern u32 ghost_run_time;
 
 // hud_flags: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 extern u32 hud_flags[4];
 
-// accessory_str_file: .data size 0x6C, referenced by 26 functions, shape {}
-typedef struct {
-    u8 unused_byte;  // no field accesses recovered
-    u8 pad_0[0x6C];
-} AccessoryStrFile;
-extern AccessoryStrFile accessory_str_file;
-
-// memcard_unused_u32_04040400: .data size 0x4, referenced by 25 functions, shape {'object': 108}
-extern u32 memcard_unused_u32_04040400;
-
 // objput_state: .bss size 0x28, referenced by 23 functions, shape {'object': 84}
 extern ObjPutState objput_state;
-
-// car_debug_enabled: .bss size 0x4, referenced by 23 functions, shape {'object': 283}
-extern u8 car_debug_enabled;
 
 // replay_state: .bss size 0x44, referenced by 22 functions, shape {'object': 121}
 extern ReplayState replay_state;

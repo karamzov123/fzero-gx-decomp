@@ -66,16 +66,6 @@ extern char *rel_loader_module_names[18];
 // driver_str_fmt_100_gma: .data size 0xB, 1 refs from driver.c (own data block)
 extern u8 driver_str_fmt_100_gma[0xB];
 
-// memcard_captions: .data size 0xA98, 1 refs from driver.c (own data block)
-typedef struct {
-    u32 first_caption;  // 4 loads, 0 stores
-    u8 pad_4[0xA94];
-} MemcardCaptionTable;
-extern MemcardCaptionTable memcard_captions;
-
-// memcard_message_slide_timer: .data size 0x4, 1 refs from driver.c (own data block)
-extern u32 memcard_message_slide_timer;
-
 // driver_custom_car_offsets: .data size 0x210, 1 refs from driver.c (own data block)
 extern Vec3 driver_custom_car_offsets[44];
 

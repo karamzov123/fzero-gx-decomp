@@ -11,19 +11,6 @@
 // title_demo_is_start_pressed: .bss size 0x1, 16 refs from title.c
 extern u8 title_demo_is_start_pressed;
 
-// operation_page_duration_frames: .bss size 0x170, 5 refs from title.c
-#ifndef FZGX_TYPEDEF_OperationPageDuration
-#define FZGX_TYPEDEF_OperationPageDuration
-typedef struct {
-    u32 frames;  // 25 loads, 0 stores
-    u8 pad_4[0x16C];
-} OperationPageDuration;
-#endif
-extern OperationPageDuration operation_page_duration_frames;
-
-// operation_page_frames_left: .bss size 0x4, 5 refs from title.c
-extern u32 operation_page_frames_left;
-
 // title_event_manager: .bss size 0x4, 3 refs from title.c
 extern TaskManager *title_event_manager;
 
@@ -32,12 +19,6 @@ extern TaskManager *title_main_event_manager;
 
 // title_shows_press_start: .bss size 0x1, 2 refs from title.c
 extern u8 title_shows_press_start;
-
-// operation_stream: .bss size 0x4, 2 refs from title.c
-extern u32 operation_stream;
-
-// operation_replay_bit_position: .bss size 0x4, 2 refs from title.c
-extern u32 operation_replay_bit_position;
 
 // Each row contains English, German, French, Spanish, Italian and Japanese
 // pointers. Retail has 678 ADDR32 relocations; YES/NO consumers select rows 39/40.
@@ -48,35 +29,5 @@ extern u32 operation_replay_bit_position;
 
 // title_str_non: .data size 0x4, 1 refs from title.c (own data block)
 extern char title_str_non[4];
-
-// operation_text_accelerator: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_text_accelerator[0x18];
-
-// operation_captions_speed_up: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_speed_up[0x18];
-
-// operation_captions_air_brake: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_air_brake[0x18];
-
-// operation_captions_slow_down: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_slow_down[0x18];
-
-// operation_captions_slide_turn: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_slide_turn[0x18];
-
-// operation_captions_pull_the_paddle_while_cornering: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_pull_the_paddle_while_cornering[0x18];
-
-// operation_captions_normal_turn: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_normal_turn[0x18];
-
-// operation_captions_cornering_with_the_steering: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_cornering_with_the_steering[0x18];
-
-// operation_captions_use_the_booster_as_many_times: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_use_the_booster_as_many_times[0x18];
-
-// operation_captions_however_usage_depletes_the_energy: .data size 0x18, 1 refs from title.c (own data block)
-extern u8 operation_captions_however_usage_depletes_the_energy[0x18];
 
 #endif  // REL_TITLE_TITLE_H

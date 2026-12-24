@@ -293,31 +293,6 @@ typedef struct FnNode {
 /* effect_draw_car_thunder02_node */
 struct Thunder02DrawNode { u8 pad_0[8]; void *owner; };
 
-/* effect_draw_car_thunder02_node */
-typedef struct {
-    u8 pad_00[0x10];
-    u32 timer;
-    u8 pad_14[0x4];
-    s16 car_index;
-    u8 pad_1A[0x2];
-    Vec3 color;
-    f32 scale;
-    u8 pad_2C[0x10];
-    Vec3 pos;
-    u8 pad_48[0xC];
-    s16 rot_x;
-    s16 rot_y;
-    u8 pad_58[0x18];
-    Vec3 dir;
-    u8 pad_7C[0xC];
-    Vec3 end;
-    Vec3 ctrl_pos;
-    u8 pad_A0[0xC];
-    s16 max_line_width;
-    u8 pad_AE[0x4];
-    u16 is_ufo;
-    f32 intensity;
-} Thunder02Effect;
 
 /* effect_draw_car_thunder02_node */
 
@@ -335,13 +310,6 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 
 
-/* effect_draw_car_thunder03 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 pos;
-    u8 pad_14[0x10];
-    void *tex;
-} ThunderModel;
 
 /* effect_draw_car_emergency */
 
@@ -380,11 +348,6 @@ typedef struct {
 
 /* effect_draw_car_hitmark */
 
-/* effect_draw_car_hitmark */
-typedef struct {
-    u8 pad[0x3c];
-    GXColor color;
-} HitmarkQuad;
 
 /* effect_update_car_hitmark2 */
 
@@ -586,13 +549,6 @@ typedef struct {
 } BreakBombDrawNode;
 
 
-/* effect_draw_car_break_ball_bomb_node */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 pos;
-    u8 pad_14[0x10];
-    void *tex;
-} BreakBombModel;
 
 /* effect_init_car_bomb_fire */
 
@@ -1835,7 +1791,6 @@ void effect_draw_drift_ptcl(EffectObject *effect)
     }
 }
 
-#undef GAME_VEC3_H
 /* fzgx:end effect_draw_drift_ptcl */
 
 /* fzgx:begin effect_exit_drift_ptcl */
@@ -2613,8 +2568,6 @@ void effect_draw_car_front_thunder(EffectObject *e) {
     }
     }
 }
-#undef GAME_MAIN_REL_CAR_TYPES_H
-#undef GAME_MAIN_REL_CAR_TYPES_H
 /* fzgx:end effect_draw_car_front_thunder */
 
 /* fzgx:begin effect_exit_car_front_thunder */
@@ -2751,8 +2704,6 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
     }
 }
 
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GAME_MAIN_REL_CAR_TYPES_H
 /* fzgx:end effect_draw_car_front_thunder_out */
 
 /* fzgx:begin effect_exit_car_front_thunder_out */
@@ -2776,9 +2727,7 @@ void effect_init_car_belt(EffectObject *self) {
 /* fzgx:end effect_init_car_belt */
 
 /* fzgx:begin effect_update_car_belt */
-#define GAME_MAIN_REL_EFFECT_TYPES_H
 
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 void effect_update_car_belt(EffectObject *self) {
     f32 mtx[12];
@@ -2818,8 +2767,6 @@ void effect_update_car_belt(EffectObject *self) {
         self->color.z = self->color.z * (1.0f - 1.0f / (age + 1));
     }
 }
-#undef GAME_MAIN_REL_EFFECT_TYPES_H
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end effect_update_car_belt */
 
 /* fzgx:begin effect_draw_car_belt */
@@ -2892,9 +2839,6 @@ void effect_draw_car_belt(EffectObject *effect) {
  }
 }
 
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GAME_MAIN_REL_CAR_TYPES_H
-#undef GAME_VEC3_H
 #undef CLAMP255
 #undef COLORS
 /* fzgx:end effect_draw_car_belt */
@@ -3335,9 +3279,6 @@ void effect_draw_car_spark(EffectObject *effect) {
     }
     return;
 }
-#undef GAME_MAIN_REL_CAMERA_TYPES_H
-#undef GAME_VEC3_H
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end effect_draw_car_spark */
 
 /* fzgx:begin effect_init_car_thunder02 */
@@ -3429,9 +3370,6 @@ void effect_update_car_thunder02(EffectObject *effect) {
         else if(t>10.0f) fade_color(&effect->color, 0.025f*(t-10.0f));
     }
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GAME_MAIN_REL_CAR_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end effect_update_car_thunder02 */
 
 /* fzgx:begin effect_draw_car_thunder02 */
@@ -3459,12 +3397,11 @@ void effect_draw_car_thunder02(EffectObject *object) {
 static BackgroundCurveKey effect_car_thunder02_curve_x[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_y[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static BackgroundCurveKey effect_car_thunder02_curve_z[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
-#define GAME_MAIN_REL_CAMERA_TYPES_H
 
 
 
 void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_second_arg, u32 unused_third_arg) {
-    Thunder02Effect *effect;
+    EffectObject *effect;
     s32 i;
     Thunder02Vertex *vout;
     f32 colorR,colorG,colorB;
@@ -3474,7 +3411,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     f32 end_tan_x,end_tan_y,end_tan_z,t,rand_z,rand_y,rand_x,jitter,base,random,radius,tan_len,gain,brightness;
     f32 span_len,curve_pos_x,curve_pos_y,curve_pos_z,end_dist,start_dist;
     u32 seed;
-    ThunderModel *model; void *quad_model;
+    AvModel *model; void *quad_model;
     Thunder02Vertex verts[16];
     struct { u32 a[12]; } loc_DC;
     struct { u32 a[12]; } loc_AC;
@@ -3489,7 +3426,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
 
     car_get_body_mtx(effect->car_index, &loc_DC);
     car_get_effect_pos(effect->car_index, &car_pos);
-    if (effect->is_ufo == 1) curve_start = effect->end;
+    if (effect->per_type_state == 1) curve_start = effect->end;
     else curve_start = car_pos;
     curve_end = effect->pos;
     vec[0] = curve_end.x - curve_start.x;
@@ -3510,9 +3447,9 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     rgba.r=__OSf32tou8(colorR); rgba.g=__OSf32tou8(colorG); rgba.b=__OSf32tou8(colorB); rgba.a=255;
     bend=-2.0f*effect->intensity;
     tan_len=1.0f+effect->intensity;
-    vec[0]=effect->ctrl_pos.x -curve_start.x;
-    vec[1]=effect->ctrl_pos.y -curve_start.y;
-    vec[2]=effect->ctrl_pos.z -curve_start.z;
+    vec[0]=effect->per_type_vec_a.x -curve_start.x;
+    vec[1]=effect->per_type_vec_a.y -curve_start.y;
+    vec[2]=effect->per_type_vec_a.z -curve_start.z;
     mathutil_vec_normalize_len(vec);
     tan_x=vec[0]*tan_len; tan_y=vec[1]*tan_len; tan_z=vec[2]*tan_len;
     vec[0]=tan_x; vec[1]=tan_y; vec[2]=tan_z;
@@ -3539,7 +3476,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
         curve_pos_x=bg_curve_eval(t, 2, effect_car_thunder02_curve_x);
         curve_pos_y=bg_curve_eval(t, 2, effect_car_thunder02_curve_y);
         curve_pos_z=bg_curve_eval(t, 2, effect_car_thunder02_curve_z);
-        if(effect->is_ufo == 1) jitter=attached_jitter;
+        if(effect->per_type_state == 1) jitter=attached_jitter;
         else jitter=0.25f;
         rand_x = effect_rand_step() / 32767.0f - 0.5f;
         rand_y = effect_rand_step() / 32767.0f - 0.5f;
@@ -3550,7 +3487,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
         vout->color=rgba; vout++;
     }
     vout->pos=curve_end; vout->color=rgba;
-    if((s32)((effect->timer <<1)+3)>effect->max_line_width) avline_set_line_width(effect->max_line_width);
+    if((s32)((effect->timer <<1)+3)>effect->per_type_short_a) avline_set_line_width(effect->per_type_short_a);
     else avline_set_line_width((effect->timer <<1)+3);
     avline_set_blend(1,1,1,0);
     mathutil_mtxA_from_mtxB();
@@ -3572,36 +3509,36 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
     gx_cache_set_tev_color_in(0,15,15,15,14); gx_cache_set_tev_color_op(0,0,0,0,1,0);
     gx_cache_set_tev_alpha_in(0,7,6,4,7); gx_cache_set_tev_alpha_op(0,0,0,0,1,0);
     gx_cache_set_num_tev_stages(1); gx_cache_set_num_tex_gens(1); gx_cache_set_z_mode(1,3,0);
-    gxutil_set_fog_enable(0); gx_cache_set_blend_mode(1,4,1,0); gx_cache_load_tex_obj(model->tex,0);
+    gxutil_set_fog_enable(0); gx_cache_set_blend_mode(1,4,1,0); gx_cache_load_tex_obj(model->textureObjects,0);
     memset(&sprite,0,sizeof(sprite));
     colorR=brightness*effect->color.x; colorG=brightness*effect->color.y; colorB=brightness*effect->color.z;
     sprite.color.r=__OSf32tou8(colorR); sprite.color.g=__OSf32tou8(colorG); sprite.color.b=__OSf32tou8(colorB); sprite.color.a=255;
     mathutil_mtxA_from_mtxB_translate(&curve_end); mathutil_mtxA_set_3x3_identity();
-    if(test_sphere_in_frustum(&model->pos,radius)!=0) {
+    if(test_sphere_in_frustum(&model->center,radius)!=0) {
         psvec_set(vec,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
         end_dist=length((Vec3 *)vec);
         if(end_dist>0.1f+radius) {
             mathutil_mtxA_to_mtx(&loc_AC); mathutil_mtxA_from_scale_uniform((end_dist-radius)/end_dist); mathutil_mtxA_mult_right(&loc_AC);
         }
-        sprite.pos=model->pos;
+        sprite.pos=model->center;
         sprite.size =0.7071067690849304f*radius; sprite.rotZ =0;
         bg_draw_sprite(&sprite);
     }
     mathutil_mtxA_from_mtxB_translate(&curve_start); mathutil_mtxA_set_3x3_identity();
-    if(test_sphere_in_frustum(&model->pos,radius)!=0) {
+    if(test_sphere_in_frustum(&model->center,radius)!=0) {
         psvec_set(vec,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
         start_dist=length((Vec3 *)vec);
         if(start_dist>0.1f+radius) {
             mathutil_mtxA_to_mtx(&loc_AC); mathutil_mtxA_from_scale_uniform((start_dist-radius)/start_dist); mathutil_mtxA_mult_right(&loc_AC);
         }
-        sprite.pos=model->pos;
+        sprite.pos=model->center;
         sprite.size =0.7071067690849304f*radius; sprite.rotZ =0;
         bg_draw_sprite(&sprite);
     }
-    if(effect->is_ufo == 1) {
+    if(effect->per_type_state == 1) {
         quad_model=EFFECT_MODEL(EFFECT_MODEL_36) ;
         mathutil_mtxA_from_mtxB_translate(&car_pos);
-        mathutil_mtxA_set_3x3_rotate_y(effect->rot_y); mathutil_mtxA_rotate_x(effect->rot_x);
+        mathutil_mtxA_set_3x3_rotate_y(effect->rot.y); mathutil_mtxA_rotate_x(effect->rot.x);
         memset(&quad,0,sizeof(quad)); mathutil_mtxA_to_mtx(quad.mtx);
         size=2.5f*effect->scale;
         half_size=0.7071067690849304f*size;
@@ -3614,7 +3551,6 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
         ptclput_add_quad(&quad,quad_model);
     }
 }
-#undef GAME_MAIN_REL_CAMERA_TYPES_H
 /* fzgx:end effect_draw_car_thunder02_node */
 
 /* fzgx:begin effect_exit_car_thunder02 */
@@ -3717,7 +3653,6 @@ void effect_update_car_thunder03(EffectObject *effect) {
         effect->color.z *= fade;
     }
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end effect_update_car_thunder03 */
 
 /* fzgx:begin effect_draw_car_thunder03 */
@@ -3728,7 +3663,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     u8 mtx[0x30];
     BgSprite light;
     Vec3 view_pos;
-    ThunderModel *glow;
+    AvModel *glow;
     void *model;
     s32 lod;
     CarBody *player;
@@ -3790,7 +3725,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     gx_cache_set_z_mode(1, 3, 0);
     gxutil_set_fog_enable(0);
     gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(glow->tex, 0);
+    gx_cache_load_tex_obj(glow->textureObjects, 0);
 
     memset(&light, 0, sizeof(light));
     red = brightness * effect->color.x;
@@ -3802,7 +3737,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     light.color.a = 0xff;
     mathutil_mtxA_from_mtxB_translate(&pos);
     mathutil_mtxA_set_3x3_identity();
-    if (test_sphere_in_frustum(&glow->pos, radius) != 0) {
+    if (test_sphere_in_frustum(&glow->center, radius) != 0) {
         /* translation column of the locked-cache matrix */
         psvec_set(&view_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = mathutil_sqrt(mathutil_sum_of_sq_3(view_pos.x, view_pos.y, view_pos.z));
@@ -3811,7 +3746,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
             mathutil_mtxA_from_scale_uniform((dist - radius) / dist);
             mathutil_mtxA_mult_right(mtx);
         }
-        light.pos = glow->pos;
+        light.pos = glow->center;
         light.size = 0.70710677f * radius;
         light.rotZ = 0;
         bg_draw_sprite(&light);
@@ -3946,9 +3881,7 @@ void effect_update_bg_thunder01(EffectObject *effect) {
 /* fzgx:end effect_update_bg_thunder01 */
 
 /* fzgx:begin effect_draw_bg_thunder01 */
-#define GAME_MAIN_REL_CAMERA_TYPES_H
 
-#define GAME_VEC3_H
 
 
 static inline void effect_bg_thunder01_vec_sub(Vec3 *out, Vec3 *a, Vec3 *b)
@@ -4087,8 +4020,6 @@ void effect_draw_bg_thunder01(EffectObject *effect)
     objput_set_z_mode(1, 3, 1);
 }
 
-#undef GAME_MAIN_REL_CAMERA_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end effect_draw_bg_thunder01 */
 
 /* fzgx:begin effect_init_car_leaf */
@@ -4268,7 +4199,7 @@ void effect_draw_car_hitmark(EffectObject *effect) {
     f32 scale;
     f32 b;
     f32 intensity;
-    HitmarkQuad light;
+    BackgroundQuad light;
 
     obj = effect->model;
     intensity = 0.25f * effect->intensity;
@@ -4754,8 +4685,6 @@ int effect_update_hboard_plane_impl(HboardPlaneEffectView *self) {
     return 1;
 }
 
-#undef GAME_MAIN_REL_EFFECT_TYPES_H
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end effect_update_hboard_plane_impl */
 
 /* fzgx:begin effect_draw_hboard_plane_impl */
@@ -5335,9 +5264,6 @@ void effect_update_car_spin_atk(EffectObject *e) {
         e->color.z *= scale;
     }
 }
-#undef GAME_MAIN_REL_CAR_TYPES_H
-#undef GAME_VEC3_H
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end effect_update_car_spin_atk */
 
 /* fzgx:begin effect_draw_car_spin_atk */
@@ -5544,7 +5470,6 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         index = (index + 1) % 8;
     }
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end effect_draw_car_spin_atk_node */
 
 /* fzgx:begin effect_init_car_break_smoke */
@@ -6169,7 +6094,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
     BgSprite light;
     u8 mtx[0x30];
     EffectObject *effect;
-    BreakBombModel *model;
+    AvModel *model;
     f32 red;
     f32 green;
     f32 blue;
@@ -6201,7 +6126,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
     gx_cache_set_z_mode(1, 3, 0);
     gxutil_set_fog_enable(0);
     gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(model->tex, 0);
+    gx_cache_load_tex_obj(model->textureObjects, 0);
 
     memset(&light, 0, sizeof(light));
     red = brightness * effect->color.x;
@@ -6215,7 +6140,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
     mathutil_mtxA_from_mtxB_translate(&effect->pos);
     mathutil_mtxA_set_3x3_identity();
     radius = 2.0 * effect->scale;
-    if (test_sphere_in_frustum(&model->pos, radius) != 0) {
+    if (test_sphere_in_frustum(&model->center, radius) != 0) {
         psvec_set(&view_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = mathutil_sqrt(mathutil_sum_of_sq_3(view_pos.x, view_pos.y, view_pos.z));
         if (dist > 0.1f + radius) {
@@ -6223,7 +6148,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
             mathutil_mtxA_from_scale_uniform((dist - radius) / dist);
             mathutil_mtxA_mult_right(mtx);
         }
-        light.pos = model->pos;
+        light.pos = model->center;
         light.size = 0.70710677f * radius;
         light.rotZ = 0;
         bg_draw_sprite(&light);
@@ -6393,9 +6318,6 @@ void effect_update_car_ufo(EffectObject *eff) {
     eff->rot.z += eff->rot_vel.z;
     mathutil_mtxA_to_mtx(eff->mtx);
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GAME_MAIN_REL_CAR_TYPES_H
-#undef GAME_VEC3_H
 /* fzgx:end effect_update_car_ufo */
 
 /* fzgx:begin effect_draw_car_ufo */
@@ -6647,8 +6569,6 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     effect.per_type_short_a = 24;
     effect_spawn(&effect);
 }
-#undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GAME_MAIN_REL_CAR_TYPES_H
 #undef EFFECT_GAME_RAND01
 /* fzgx:end effect_update_car_bomb_ctrl */
 

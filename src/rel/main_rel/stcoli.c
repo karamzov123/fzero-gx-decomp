@@ -129,8 +129,8 @@ void stcoli_adjust_node_ptrs(CourseTrackNode *node, intptr_t base) {
     if (node->curves != 0) {
         node->curves = (CourseTrackCurves *)((u8 *)node->curves + base);
     }
-    if (node->relocated_ptr != 0) {
-        node->relocated_ptr = ((u8 *)node->relocated_ptr + base);
+    if (node->wall_frame != NULL) {
+        node->wall_frame = (CourseWallFrame *)((u8 *)node->wall_frame + base);
     }
     if (node->children != 0) {
         node->children = (CourseTrackNode *)((u8 *)node->children + base);

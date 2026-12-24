@@ -33,10 +33,10 @@ extern s32 ghost_list_requested;
 extern volatile s32 ghost_aram_transfer_done;
 
 // ghost_list: .bss size 0x13D8, 2 refs from ghost.c
-extern GhostSlot ghost_list[127];
+extern GhostHeader ghost_list[127];
 
 // ghost_list_frames: .bss size 0x1FC, 2 refs from ghost.c
-extern void *ghost_list_frames[127];
+extern GhostFrame *ghost_list_frames[127];
 
 // memcard_files: .bss size 0x3000, 2 refs from ghost.c
 extern McFile memcard_files[2][128];

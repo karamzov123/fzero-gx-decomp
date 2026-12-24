@@ -2202,40 +2202,31 @@ void sound_mode_exit(void) {
     sound_streams->voice = NULL;
 }
 
-#define S_FLAGS sound_fade_flags
-#define S_FADE0 sound_bgm_fade_step
-#define S_FADE1 sound_voice_fade_step
-#define S_TRACK sound_current_track
-#define S_HANDLES sound_streams
-#define S_DISABLED sound_streams_disabled
 #define S_TARGET0 sound_stream_target_volumes[0]
-#define S_VOLUME0 sound_bgm_volume
-#define S_VOLUME1 sound_voice_volume
-#define S_CYCLE sound_fallback_track_index
 
 /* sets the volume of a track on its stream; `fade` is the voice stream's rate */
 static inline void sound_track_volume(void *h, u8 track, f32 fade) {
-    SoundStreams *handles = S_HANDLES;
+    SoundStreams *handles = sound_streams;
     u32 flags;
 
     if (h == handles->bgm) {
-        flags = S_FLAGS;
-        S_FLAGS = flags & ~4;
+        flags = sound_fade_flags;
+        sound_fade_flags = flags & ~4;
         if (flags & 1) {
             S_TARGET0 = sound_track_volumes[track];
         } else {
-            S_FADE0 = 26.666666f;
-            S_VOLUME0 = sound_track_volumes[track];
+            sound_bgm_fade_step = 26.666666f;
+            sound_bgm_volume = sound_track_volumes[track];
         }
     }
     if (h == handles->voice) {
-        flags = S_FLAGS;
-        S_FLAGS = flags & ~8;
+        flags = sound_fade_flags;
+        sound_fade_flags = flags & ~8;
         if (flags & 2) {
             sound_stream_target_volumes[1] = sound_track_volumes[track];
         } else {
-            S_FADE1 = fade;
-            S_VOLUME1 = sound_track_volumes[track];
+            sound_voice_fade_step = fade;
+            sound_voice_volume = sound_track_volumes[track];
         }
     }
 }
@@ -2245,10 +2236,10 @@ static inline void sound_track_start(void *h, u8 track) {
     u32 flags;
 
     ADXT_StartFname(h, ((const char **)&sound_track_paths)[track]);
-    flags = S_FLAGS;
+    flags = sound_fade_flags;
     if (flags & 3) {
-        if (flags & 1) S_VOLUME0 = -400.0f;
-        if (flags & 2) S_VOLUME1 = -400.0f;
+        if (flags & 1) sound_bgm_volume = -400.0f;
+        if (flags & 2) sound_voice_volume = -400.0f;
         ADXT_SetOutVol(h, -400);
     } else {
         ADXT_SetOutVol(h, sound_track_volumes[track]);
@@ -2256,23 +2247,23 @@ static inline void sound_track_start(void *h, u8 track) {
 }
 
 void sound_bgm_play(void *h, u8 track) {
-    if (S_DISABLED || !h || h == (void *)-1) return;
+    if (sound_streams_disabled || !h || h == (void *)-1) return;
     sound_track_volume(h, track, 16.666666f);
     sound_track_start(h, track);
-    S_TRACK = track;
+    sound_current_track = track;
 }
 
 void sound_bgm_play_new(void *h, s32 track) {
-    if (S_DISABLED || S_TRACK == (u8)track) return;
+    if (sound_streams_disabled || sound_current_track == (u8)track) return;
     if (!h || h == (void *)-1) return;
     sound_track_volume(h, track, 10.0f);
     sound_track_start(h, track);
-    S_TRACK = track;
+    sound_current_track = track;
 }
 
 const char sound_pilot_theme_tracks[42] __attribute__((aligned(4))) = "KO^<ZUBTJN>P`M\07798=Q;:L\\SA_IYC@FHGE]DWRVX[";
 void sound_play_pilot_theme(u8 pilot) {
- SoundStreams *handles = S_HANDLES;
+ SoundStreams *handles = sound_streams;
  s8 id;
  if (!handles) return;
  if (pilot >= 41) id = -1;
@@ -2318,17 +2309,17 @@ const s8 sound_fallback_tracks[8] __attribute__((aligned(4))) = {
 void sound_play_course_bgm(u8 course_id) {
     s8 track;
     /* All guards share the retail epilogue. */
-    if (mode_current == 10 || !S_HANDLES || replay_is_playing() != 0) goto end;
-    S_TRACK = 255;
+    if (mode_current == 10 || !sound_streams || replay_is_playing() != 0) goto end;
+    sound_current_track = 255;
     if (course_id > 45) track = -1;
     else if (sel_secret_course_music || sels_music_0_on) track = 44;
     else if (sels_music_1_on) track = 43;
     else track = (sound_course_tracks[course_id]);
     if (track == -1) {
-        if (++S_CYCLE > 5) S_CYCLE = 0;
-        sound_bgm_play(S_HANDLES->bgm, sound_fallback_tracks[S_CYCLE]);
+        if (++sound_fallback_track_index > 5) sound_fallback_track_index = 0;
+        sound_bgm_play(sound_streams->bgm, sound_fallback_tracks[sound_fallback_track_index]);
     } else {
-        sound_bgm_play(S_HANDLES->bgm, track);
+        sound_bgm_play(sound_streams->bgm, track);
     }
 end:
     return;

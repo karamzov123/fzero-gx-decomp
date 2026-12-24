@@ -2491,19 +2491,14 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
     return n / 15.0f;
 }
 
-#define DIG cur
 
 #define CURSET cur = shown_count;
 
-#define CNT c
 
-#define LV j
 
-#define YV y
 
 #define YDEC
 
-#define p3_s s
 
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;
@@ -2557,11 +2552,11 @@ void hud_draw_story_gauges(void) {
         count_packet = sprite_default_packet;
         count_packet.image = 0xBA1D;
         CURSET
-        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(DIG / 10) * 18, 0, 18, 24);
+        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(cur / 10) * 18, 0, 18, 24);
         count_packet.x = 133.0f;
         count_packet.y = 36.0f;
         count_packet.flags = 9;
-        if ((s8)(DIG / 10) != (s8)(d / 10)) {
+        if ((s8)(cur / 10) != (s8)(d / 10)) {
             count_packet.scale_y = scale;
             count_packet.alpha = scale;
         }
@@ -2569,11 +2564,11 @@ void hud_draw_story_gauges(void) {
 
         count_packet = sprite_default_packet;
         count_packet.image = 0xBA1D;
-        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(DIG % 10) * 18, 0, 18, 24);
+        sprite_set_image_rect(&count_packet, count_packet.image, (s8)(cur % 10) * 18, 0, 18, 24);
         count_packet.x = 149.0f;
         count_packet.y = 36.0f;
         count_packet.flags = 9;
-        if ((s8)(DIG % 10) != (s8)(d % 10)) {
+        if ((s8)(cur % 10) != (s8)(d % 10)) {
             count_packet.scale_y = scale;
             count_packet.alpha = scale;
         }
@@ -2648,23 +2643,23 @@ void hud_draw_story_gauges(void) {
         speed_packet.scale_y = 40.5f;
         SprToBuf(&speed_packet);
 
-        YV = 430.0f - 309.0f * (n - m) / 300.0f;
-        if (YV < 116.0f) {
-            YV = 116.0f;
-        } else if (YV > 430.0f) {
-            YV = 430.0f;
+        y = 430.0f - 309.0f * (n - m) / 300.0f;
+        if (y < 116.0f) {
+            y = 116.0f;
+        } else if (y > 430.0f) {
+            y = 430.0f;
         }
 
         speed_packet = sprite_default_packet;
         speed_packet.image = 0xBA02;
         speed_packet.x = 19.0f;
-        speed_packet.y = YV - 5.0f;
+        speed_packet.y = y - 5.0f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
         speed_packet.image = 0xBA02;
         speed_packet.x = 49.0f;
-        speed_packet.y = YV - 5.0f;
+        speed_packet.y = y - 5.0f;
         speed_packet.rotation_z = -0x8000;
         speed_packet.flags = 15;
         SprToBuf(&speed_packet);
@@ -2672,14 +2667,14 @@ void hud_draw_story_gauges(void) {
         speed_packet = sprite_default_packet;
         speed_packet.image = 0xBA1B;
         speed_packet.x = 30.0f;
-        speed_packet.y = YV;
+        speed_packet.y = y;
         speed_packet.z -= 0.04f;
         SprToBuf(&speed_packet);
 
         speed_packet = sprite_default_packet;
         speed_packet.image = 0xBA07;
         speed_packet.x = 131.0f;
-        speed_packet.y = YV - 4.0f;
+        speed_packet.y = y - 4.0f;
         SprToBuf(&speed_packet);
 
         YDEC
@@ -2688,7 +2683,7 @@ void hud_draw_story_gauges(void) {
             speed_packet.image = 0xBA04;
             sprite_set_image_rect(&speed_packet, speed_packet.image, (s8)(n % 10) * 20, 0, 20, 20);
             speed_packet.x = 110.0f - 18.0f * i;
-            speed_packet.y = YV - 13.0f;
+            speed_packet.y = y - 13.0f;
             SprToBuf(&speed_packet);
             n /= 10;
         }
@@ -2729,7 +2724,7 @@ void hud_draw_story_gauges(void) {
             y0 = 128.0f;
             s = 1.5f;
         }
-        CNT = v;
+        c = v;
 
         distance_packet = sprite_default_packet;
         distance_packet.image = 0xBA13;
@@ -2747,17 +2742,17 @@ void hud_draw_story_gauges(void) {
         distance_packet.scale_y *= s;
         SprToBuf(&distance_packet);
 
-        for (LV = 0; (LV < 5 && CNT > 0) || (LV == 0 && CNT <= 0); LV++) {
+        for (j = 0; (j < 5 && c > 0) || (j == 0 && c <= 0); j++) {
             distance_packet = sprite_default_packet;
             distance_packet.image = 0xBA04;
-            sprite_set_image_rect(&distance_packet, distance_packet.image, (s8)(CNT % 10) * 20, 0, 20, 20);
+            sprite_set_image_rect(&distance_packet, distance_packet.image, (s8)(c % 10) * 20, 0, 20, 20);
             distance_packet.y = y0;
-            t = (109.0f - 19.0f * LV);
+            t = (109.0f - 19.0f * j);
             distance_packet.x = x0 + t * s;
             distance_packet.scale_x *= s;
             distance_packet.scale_y *= s;
             SprToBuf(&distance_packet);
-            CNT /= 10;
+            c /= 10;
         }
         sprite_clear_wide_anchor();
     }

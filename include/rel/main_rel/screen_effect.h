@@ -23,13 +23,6 @@ extern StageState stage_state;
 // screen_effect_image_formats: .data size 0x58, 9 refs from screen_effect.c
 extern ScreenImageFormat screen_effect_image_formats[11];
 
-// lbl_1_bss_6D600: no longer in symbols.txt; its types stay for the sources that name them
-typedef struct {
-    u8 file_load_disabled;  // 1 loads, 0 stores
-    u8 skip_background_load;  // 2 loads, 1 stores
-    u8 pad_2[0x1E];
-} StageLoadFlags;
-
 // screen_effect_str_screen_effect_c: .data size 0x10, 6 refs from screen_effect.c (own data block)
 extern u8 screen_effect_str_screen_effect_c[0x10];
 
@@ -64,18 +57,6 @@ extern AvModelArchive *stage_model_archive;
 
 // main_float_max: .data size 0x4, 3 refs from screen_effect.c
 extern f32 main_float_max;
-
-// lbl_1_bss_6D778: no longer in symbols.txt; its types stay for the sources that name them
-typedef struct {
-    u8 pad_0[0x18];
-    u16 textureCount;  // 2 loads, 0 stores
-    u8 pad_1A[0xA];
-    u8 *textureObjects;  // 2 loads, 0 stores
-} CourseMapModel;
-typedef struct {
-    CourseMapModel *model;  // 4 loads, 2 stores
-    u8 pad_4[0x2C];
-} CourseMapModelRef;
 
 // screen_effect_noise_type: .bss size 0x4, 3 refs from screen_effect.c
 extern u32 screen_effect_noise_type;

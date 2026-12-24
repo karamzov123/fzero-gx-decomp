@@ -2,6 +2,7 @@
 #include "dolphin/gx/GXPriv.h"
 #include "game/fog_channel.h"
 #include "types.h"
+#include "dol/av_model.h"
 #include "game/scene_models.h"
 #include "msl/string.h"
 #include "rel/main_rel/load_api.h"
@@ -287,7 +288,7 @@ static FogChannel stage_area_fog;
 FogChannel stage_course_fog __attribute__((aligned(8)));
 struct AvTextureList *stage_texture_list __attribute__((aligned(16)));
 AvModelArchive *stage_model_archive __attribute__((aligned(4)));
-static CourseMapModel *stage_course_map_model __attribute__((aligned(8)));
+static AvModel *stage_course_map_model __attribute__((aligned(8)));
 static f32 stage_select_bounds[4];
 static f32 stage_select_bounds_size[3];
 static s32 stage_tex_size;
@@ -527,7 +528,7 @@ static inline void stage_find_course_map_in_archive(AvModelArchive *models) {
         name = (const u8 *)entries[i].name;
         if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' && name[5] == 'A' && name[6] == 'P' &&
             name[7] == '\0') {
-            stage_course_map_model = (CourseMapModel *)entries[i].model;
+            stage_course_map_model = (AvModel *)entries[i].model;
             return;
         }
     }
@@ -581,7 +582,7 @@ void stage_draw_course_map_image(s32 large) {
     }
 
     if (stage_course_map_model->textureCount > 1) {
-        GXGetTexObjAll((const GXTexObjAllView *)(stage_course_map_model->textureObjects + 0x20),
+        GXGetTexObjAll((const GXTexObjAllView *)((GXTexObj *)stage_course_map_model->textureObjects + 1),
                     &texture2, &width, &height, &format, &unused14, &unused10, &flag);
         texture2 += 0x80000000;
         packet2 = sprite_default_packet;
@@ -1354,12 +1355,6 @@ typedef struct {
 // main_float_max: .data size 0x4, 3 refs from screen_effect.c
 
 // lbl_1_bss_6D778: .bss size 0x30, 3 refs from screen_effect.c
-typedef struct {
-    u8 pad_0[0x18];
-    u16 textureCount;  // 2 loads, 0 stores
-    u8 pad_1A[0xA];
-    u8 *textureObjects;  // 2 loads, 0 stores
-} CourseMapModel;
 
 // screen_effect_noise_type: .bss size 0x4, 3 refs from screen_effect.c
 

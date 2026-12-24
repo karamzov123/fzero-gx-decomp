@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "dol/av_model.h"
 #include "game/vec3.h"
 #include "version.h"
 #include "game/scene_models.h"
@@ -564,12 +565,6 @@ typedef struct {
     GXColor color;
 } BurnerSprite;
 
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 pos;
-    u8 pad_14[0x10];
-    void *tex;
-} BurnerFlameModel;
 
 typedef struct {
     u8 pad_0[0xC];
@@ -630,7 +625,7 @@ static inline f32 burner_clamp(f32 v, f32 lo, f32 hi) {
 void burner_flame_draw_node(BurnerDrawNode *event) {
     BurnerDrawView *b = event->burner;
     s16 ang;
-    BurnerFlameModel *em;
+    AvModel *em;
     CarBody *owner = b->owner;
     s32 i;
     Vec3 pos;
@@ -645,7 +640,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
     f32 fade;
     f32 pers_tan;
     f32 z;
-    BurnerFlameModel *emit;
+    AvModel *emit;
 
     color = b->color;
     bright = burner_calc_near_camera_fade(owner);
@@ -693,7 +688,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         }
     }
 
-    emit = (BurnerFlameModel *)effect_models->entries[EFFECT_MODEL_17].model;
+    emit = (AvModel *)effect_models->entries[EFFECT_MODEL_17].model;
     if (b->strength > 1.0f) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_mult_right(b->mtx);
@@ -702,12 +697,12 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         if (owner->kind == 4) {
             sz *= 0.6f;
         }
-        if (test_sphere_in_frustum(&emit->pos, sz)) {
+        if (test_sphere_in_frustum(&emit->center, sz)) {
             BurnerSprite p;
             Vec3 c;
-            gx_cache_load_tex_obj(emit->tex, 0);
+            gx_cache_load_tex_obj(emit->textureObjects, 0);
             p.flags = 0;
-            p.pos = emit->pos;
+            p.pos = emit->center;
             p.size = 0.70710677f * sz;
             p.rot = b->angle;
             t = b->strength - 1.0f;
@@ -724,22 +719,22 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
     }
 
     if ((1.0f + fwd.z) * b->strength > 0.0f) {
-        emit = (BurnerFlameModel *)effect_models->entries[EFFECT_MODEL_14].model;
+        emit = (AvModel *)effect_models->entries[EFFECT_MODEL_14].model;
         mathutil_mtxA_from_mtxB_translate(&b->worldPos);
         mathutil_mtxA_set_3x3_identity();
         sz = (1.7f * fade) * size;
         if (owner->kind == 4) {
             sz *= 0.6f;
         }
-        if (test_sphere_in_frustum(&emit->pos, sz)) {
+        if (test_sphere_in_frustum(&emit->center, sz)) {
             BurnerSprite p;
             Vec3 c;
             z = LC_MTX[11];
             psvec_set(&pos, z, LC_MTX[7], LC_MTX[3]);
             burner_pull_to_camera(z, 1.7f);
-            gx_cache_load_tex_obj(emit->tex, 0);
+            gx_cache_load_tex_obj(emit->textureObjects, 0);
             p.flags = 0;
-            p.pos = emit->pos;
+            p.pos = emit->center;
             p.size = 0.70710677f * sz;
             p.rot = 0;
             t = b->strength;
@@ -760,21 +755,21 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         strength = b->strength;
         if (strength > 1.2f) {
             f32 ex = strength - 1.2f;
-            emit = (BurnerFlameModel *)effect_models->entries[EFFECT_MODEL_23].model;
+            emit = (AvModel *)effect_models->entries[EFFECT_MODEL_23].model;
             mathutil_mtxA_from_mtxB_translate(&b->worldPos);
         mathutil_mtxA_set_3x3_identity();
             sz = 0.24f + 0.64f * fwd.z;
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
             if (pos.z < 0.0f) {
                 sz = pers_tan * (sz * (-0.2f * pos.z));
-                if (test_sphere_in_frustum(&emit->pos, sz)) {
+                if (test_sphere_in_frustum(&emit->center, sz)) {
                     BurnerSprite p;
                     Vec3 c;
                     z = pos.z;
                     burner_pull_to_camera(z, 2.0f);
-                    gx_cache_load_tex_obj(emit->tex, 0);
+                    gx_cache_load_tex_obj(emit->textureObjects, 0);
                     p.flags = 0;
-                    p.pos = emit->pos;
+                    p.pos = emit->center;
                     p.size = 0.70710677f * sz;
                     t = (2.0f * ex) / (-0.2f * pos.z);
                     burner_limit_max(&t, 0.5f);
@@ -831,7 +826,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
             cz = color.z;
             sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
-            em = (BurnerFlameModel *)effect_models->entries[EFFECT_MODEL_45].model;
+            em = (AvModel *)effect_models->entries[EFFECT_MODEL_45].model;
             c.x = bright * (color.x * g);
             c.y = bright * (cy * g);
             c.z = bright * (cz * g);
@@ -874,7 +869,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                 ang += 0x2345;
                 sz *= 0.95f;
             }
-            gx_cache_load_tex_obj(em->tex, 0);
+            gx_cache_load_tex_obj(em->textureObjects, 0);
             mathutil_mtxA_from_mtxB();
             if (n > 0) {
                 bg_draw_sprite_list(n, buf);
@@ -909,7 +904,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                         mathutil_mtxA_tf_point(&b->worldPos, &pos);
                         rem = b->strength;
                         g = 1.0f;
-                        em = (BurnerFlameModel *)effect_models->entries[EFFECT_MODEL_45].model;
+                        em = (AvModel *)effect_models->entries[EFFECT_MODEL_45].model;
                         sz = 0.11313709f * (1.0f + 0.9f * rem);
             sz *= size;
                         if (i < (s32)burner_trail_index) {
@@ -966,7 +961,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                                 sz *= 0.95f;
                             }
                         }
-                        gx_cache_load_tex_obj(em->tex, 0);
+                        gx_cache_load_tex_obj(em->textureObjects, 0);
                         mathutil_mtxA_from_mtxB();
                         if (n > 0) {
                             bg_draw_sprite_list(n, sprites);

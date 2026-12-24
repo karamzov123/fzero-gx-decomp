@@ -125,11 +125,6 @@ extern const struct PrologUnusedFloatView {
 
 
 
-#define resetBits pad_reset_bits
-#define recalBits pad_recalibrate_bits
-#define siType pad_si_types
-#define pending_buttons pad_retrace_pending_buttons
-#define padPolledSinceRetrace pad_polled_since_retrace
 
 /* layout primer: touches the .bss objects in retail order */
 
@@ -147,8 +142,8 @@ void pad_poll_raw(PADStatus *pads) {
     PADRead(pads);
 
     for (i = 0; i < 4; i++) {
-        siType[i] = SIProbe(i);
-        switch (siType[i]) {
+        pad_si_types[i] = SIProbe(i);
+        switch (pad_si_types[i]) {
         case 0x08000000:
             if (pad_wheel_handles[i] == LG_INVALID_HANDLE) {
                 LGOpen(i, &pad_wheel_handles[i]);
@@ -216,40 +211,40 @@ void pad_poll_raw(PADStatus *pads) {
         }
     }
 
-    padPolledSinceRetrace = 1;
+    pad_polled_since_retrace = 1;
     for (i = 0; i < 4; i++) {
-        pads[i].button |= pending_buttons[i];
-        pending_buttons[i] = 0;
+        pads[i].button |= pad_retrace_pending_buttons[i];
+        pad_retrace_pending_buttons[i] = 0;
     }
     for (i = 0; i < 4; i++) {
         if (pads[i].err == -1) {
-            resetBits |= 0x80000000 >> i;
+            pad_reset_bits |= 0x80000000 >> i;
         }
     }
 
-    if (recalBits != 0) {
-        bits = recalBits;
+    if (pad_recalibrate_bits != 0) {
+        bits = pad_recalibrate_bits;
         while (bits != 0) {
             chan = PPC_CNTLZW(bits);
             if (pads[chan].err) {
-                recalBits &= ~(0x80000000 >> chan);
+                pad_recalibrate_bits &= ~(0x80000000 >> chan);
             }
             bits &= ~(0x80000000 >> chan);
         }
-        if (recalBits != 0) {
-            r = PADRecalibrate(recalBits);
+        if (pad_recalibrate_bits != 0) {
+            r = PADRecalibrate(pad_recalibrate_bits);
             t = (s32)(-r | r) >> 31;
-            r = resetBits | recalBits;
-            recalBits = 0;
-            resetBits = r & ~t;
+            r = pad_reset_bits | pad_recalibrate_bits;
+            pad_recalibrate_bits = 0;
+            pad_reset_bits = r & ~t;
         }
     }
 
-    if (resetBits != 0) {
-        if (PADReset(resetBits)) {
-            recalBits = resetBits;
+    if (pad_reset_bits != 0) {
+        if (PADReset(pad_reset_bits)) {
+            pad_recalibrate_bits = pad_reset_bits;
         }
-        resetBits = 0;
+        pad_reset_bits = 0;
     }
 
     reset_check(pads);

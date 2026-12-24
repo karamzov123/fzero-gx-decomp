@@ -596,6 +596,11 @@ def typedef(info: Dict[str, object], name: Optional[str] = None, fields: Optiona
     return "\n".join(lines)
 
 
+def file_static(sd) -> bool:
+    """scope:local in symbols.txt: a static object of one file, which no header can declare."""
+    return sd is not None and sd.attrs.get("scope") == "local"
+
+
 def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss", ".sdata", ".sbss"),
            force: Tuple[str, ...] = ()) -> str:
     """Generate a shared header for the most-referenced globals of a module. `force` adds blocks for
@@ -618,7 +623,7 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
     # a forced name that symbols.txt no longer defines (renamed or made local) has no block: update_blocks drops it
     order += [(name, cnt[name]) for name in force if name in syms and name not in {o[0] for o in order}]
     used = used_names()
-    order = [o for o in order if o[0] in used and not (names.get(o[0]) or {}).get("omit")]  # typedefs.json "omit": a TU defines it
+    order = [o for o in order if o[0] in used and not (names.get(o[0]) or {}).get("omit") and not file_static(syms[o[0]])]  # typedefs.json "omit": a TU defines it
     for name, n in order:
         sd = syms[name]
         info = analyze(p, module, name)
@@ -780,6 +785,7 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
     picks = []
     omitted = {k for k, v in typedef_names(p, module).items() if isinstance(v, dict) and v.get("omit")}
     omitted |= set(syms) - used_names()
+    omitted |= {name for name, sd in syms.items() if file_static(sd)}
     for name, n in cnt.most_common():
         sd = syms[name]
         own = sd.section == ".data" and d_lo <= sd.addr < d_hi
@@ -905,7 +911,7 @@ def _blocks(text: str) -> Dict[str, Tuple[int, int]]:
     lines = text.split("\n")
     out: Dict[str, Tuple[int, int]] = {}
     for i, line in enumerate(lines):
-        m = re.match(r"^// (\w+): \.\w+ size 0x", line)
+        m = re.match(r"^// (\w+): (?:\.\w+ size 0x|not declared here|no longer in symbols)", line)
         if m:
             j = i
             while j < len(lines) and lines[j] != "":
@@ -940,7 +946,7 @@ def _named_typedefs(block: List[str], header: Path) -> List[str]:
         if f.resolve() == (root / header).resolve():
             continue
         text = f.read_text(errors="replace")
-        used |= {n for n in names - used if re.search(rf"\b{n}\b", text)}
+        used |= {n for n in names - used if re.search(rf"\b{n}\b", text) and not re.search(rf"^\}} {n};", text, re.M)}
     while True:  # a kept record keeps the records its fields point to
         text = "\n".join(line for n, g in groups if n in used for line in g)
         more = {n for n in names - used if re.search(rf"\b{n}\b", text)}
@@ -978,8 +984,8 @@ def update_blocks(p, module: str, tu: Optional[str], symbols, min_refs: int = 20
             old_blocks = _blocks(chr(10).join(lines))
             if sym in old_blocks:
                 oa, ob = old_blocks[sym]
-                kept = _named_typedefs(lines[oa:ob], out) if sym not in syms else []
-                lines[oa:ob + 1] = ([f"// {sym}: no longer in symbols.txt; its types stay for the sources that name them"]
+                kept = _named_typedefs(lines[oa:ob], out) if sym not in syms or file_static(syms[sym]) else []
+                lines[oa:ob + 1] = ([f"// {sym}: not declared here; its types stay for the sources that name them"]
                                     + kept + [""]) if kept else []
             continue
         a, b = new_blocks[sym]
