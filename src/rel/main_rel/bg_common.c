@@ -1324,7 +1324,6 @@ extern void *starter_compo_images[2];
 extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
-struct StartGateLapEntries { u32 a[10]; };
 extern void *car_get_progress(s32);
 
 void start_gate_update_view(void) {
@@ -1339,11 +1338,8 @@ void start_gate_update_view(void) {
     AvModel *source;
     s32 i;
     void *tex_objs;
-    AvModel *frame_model;
-    AvTexture *frame_texture;
     s32 tex_index;
     u32 index;
-    struct StartGateLapEntries lap_entries;
     f32 slow_speed;
     f32 normal_speed;
     car = camera_get_current_view_car();
@@ -1385,18 +1381,16 @@ void start_gate_update_view(void) {
     }
     frame_object = start_gate_state.frame_object;
     if (frame_object != 0) {
-        frame_model = frame_object->models->lods->model;
-        frame_texture = (AvTexture *)(frame_model + 1);
-        {
-            static const struct StartGateLapEntries table = { { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 } };
-            lap_entries = table;
-        }
+        AvModel *frame_model = frame_object->models->lods->model;
+        AvTexture *frame_texture = (AvTexture *)(frame_model + 1);
+        u32 lap_entries[10] = { 17, 15, 14, 13, 19, 20, 27, 28, 29, 30 };
+
         if (game_get_lap_count() >= 1) {
             if ((game_get_lap_count() - progress->line_cross_count - 1) < 0) index = 0;
             else if ((u32)(game_get_lap_count() - progress->line_cross_count - 1) > 9) index = 9;
             else index = game_get_lap_count() - progress->line_cross_count - 1;
-            index = lap_entries.a[index];
-        } else index = lap_entries.a[9];
+            index = lap_entries[index];
+        } else index = lap_entries[9];
         source = scene_models[SCENE_MODELS_RACE]->entries[index].model;
         tex_objs = source->textureObjects;
         for (tex_index = 0; tex_index < frame_model->textureCount; frame_texture++, tex_index++) {

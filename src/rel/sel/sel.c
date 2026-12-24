@@ -280,7 +280,6 @@ typedef double f64;
 
 /* sel_caution_main */
 /* sel_update_mode_menu */
-struct NavigationTable { s16 entry[12][8]; };
 
 /* sel_update_player_num_menu */
 typedef struct {
@@ -4515,7 +4514,9 @@ static inline s16 sel_count_controllers_inline(void) {
 }
 
 void sel_update_mode_menu(RaceSelect *menu) {
-    static const struct NavigationTable nav = {{
+    RaceSelectScreen *screen = &menu->screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
+    RaceSelectSlot *slot = &screen->cursors[screen->step];
+    s16 nav[12][8] = {
         {-1, 4, 1, 2, -1, 3, -1, 7},
         {-1, 3, -1, 0, -1, -1, -1, 4},
         {-1, 7, 0, -1, -1, 4, -1, -1},
@@ -4528,18 +4529,11 @@ void sel_update_mode_menu(RaceSelect *menu) {
         {-1, -1, -1, 10, -1, -1, -1, -1},
         {-1, -1, 9, -1, -1, -1, -1, -1},
         {-1, -1, -1, -1, -1, -1, -1, -1},
-    }};
-    struct NavigationTable nav_copy;
-    RaceSelectScreen *screen;
-    RaceSelectSlot *slot;
+    };
     s16 decide_delta;
     s16 i;
     s16 j;
     s16 direction;
-
-    screen = &menu->screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
-    slot = &screen->cursors[screen->step];
-    nav_copy = nav;
 
     for (i = 0; i < 4; i++) {
         direction = -1;
@@ -4559,7 +4553,7 @@ void sel_update_mode_menu(RaceSelect *menu) {
             if (((PAD_BIT(pad_buttons[i].repeat.buttons, 1)) || (PAD_BIT(pad_buttons[i].repeat.analog, 1))) &&
                 ((PAD_BIT(pad_buttons[i].repeat.buttons, 2)) || (PAD_BIT(pad_buttons[i].repeat.analog, 2)))) direction = 7;
             if (direction != -1) {
-                s16 next = nav_copy.entry[slot->value][direction];
+                s16 next = nav[slot->value][direction];
                 if (next != -1) {
                     slot->value = next;
                     sels_save_cursor_move_time(i);

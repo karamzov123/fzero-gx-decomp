@@ -179,9 +179,6 @@ typedef void (*MemcardChannelFunc)(CardTask *task);
 
 
 /* memcard_update_save_sector_mode */
-typedef struct MemcardPathBuf {
-    u32 w[0x13];
-} MemcardPathBuf;
 
 
 /* the game's own file on the card */
@@ -279,9 +276,6 @@ typedef struct TimeParts {
 
 
 /* memcard_draw_list_car_name */
-typedef struct {
-    u32 w[16];
-} MemcardCarNameBuf;
 
 /* memcard_start_file_save */
 typedef struct {
@@ -4938,7 +4932,7 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
 #if VERSION != VERSION_PAL
                     const MemcardFileType *kind;
                     DVDFileInfo fileInfo;
-                    MemcardPathBuf path;
+                    u32 path[0x13];
 #endif
 
                     if ((work->flags & 4) || (work->flags & 0x4000)) {
@@ -4950,13 +4944,13 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
                         card_slot->work->buffer->type = card_slot->work->file_type;
                         card_slot->work->buffer->version = kind->version;
                         strncpy(card_slot->work->buffer->title, memcard_str_fzero_gx, 0x20);
-                        strcpy(((char *)path.w), memcard_str_path_memcard_dir);
+                        strcpy(((char *)path), memcard_str_path_memcard_dir);
                         if (main_language != LANGUAGE_JAPANESE && strcmp((kind->file), memcard_str_sys_bin) == 0) {
-                            strcat(((char *)path.w), memcard_str_sys_e_bin);
+                            strcat(((char *)path), memcard_str_sys_e_bin);
                         } else {
-                            strcat(((char *)path.w), (kind->file));
+                            strcat(((char *)path), (kind->file));
                         }
-                        if (!((s32)DVDOpen((char *)path.w, &fileInfo))) {
+                        if (!((s32)DVDOpen((char *)path, &fileInfo))) {
                             OSPanic("memcard.c", MC_LINE(1290), memcard_str_dvd_cannot_open);
                         }
                         if (card_slot->work->flags & 0x20) {
@@ -11715,7 +11709,7 @@ void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale) {
 
 void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 unused) {
     GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
-    MemcardCarNameBuf name_buf;
+    u32 name_buf[16];
 
     font_set_color(color);
     font_set_align(8);
@@ -11724,11 +11718,11 @@ void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s3
     font_set_z(0.0600000024f);
 
     if ((u8)c >= 0x29 && (u8)d != 0) {
-        parts_get_car_name(e, f, g, name_buf.w, main_language);
-        font_printf_fit_width(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)name_buf.w);
+        parts_get_car_name(e, f, g, name_buf, main_language);
+        font_printf_fit_width(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)name_buf);
     } else {
-        car_get_name(c, main_language, name_buf.w);
-        font_printf_fit_width(VERSION_SELECT(100.0f, 92.0f, 100.0f), (void *)name_buf.w);
+        car_get_name(c, main_language, name_buf);
+        font_printf_fit_width(VERSION_SELECT(100.0f, 92.0f, 100.0f), (void *)name_buf);
     }
 }
 

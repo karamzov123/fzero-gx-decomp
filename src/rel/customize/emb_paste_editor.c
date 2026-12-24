@@ -54,8 +54,6 @@
 #define EMB_PASTE_EURO(de, fr, es, it) "", "", "", ""
 #endif
 
-typedef struct { f32 v[4][4]; } Matrix44;
-typedef struct { f32 v[3][4]; } Matrix34;
 
 /* emb_paste_state: the editor state (0x68 bytes). */
 typedef struct {
@@ -945,8 +943,8 @@ static inline void draw_part(void) {
  * plain member stores leave 2 diff lines in the second camera. */
 void emblem_paste_disp(void *context) {
     FontDrawPacket packet1;
-    Matrix44 projection;
-    Matrix34 matrix;
+    f32 projection[4][4];
+    f32 matrix[3][4];
     PasteCam camera;
     u32 flags;
     S16Vec3 rot;

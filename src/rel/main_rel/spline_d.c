@@ -1,6 +1,7 @@
 /* main_rel spline_d.c (original name unknown): game_progress_init..game_progress_is_ending_movie_unlocked_raw.
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
+#include "game/shop_item.h"
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "dol/av.h"
@@ -108,61 +109,7 @@ static void game_progress_print_shop_state(GameProgress *save) {
 }
 #endif
 
-typedef struct { s16 id, kind, cost, content_id, ghost_course_id; } ShopItem;
-typedef struct { ShopItem elements[44]; } ShopItemTable;
-struct Table {
-    const char *values[4][6];
-};
-typedef struct {
-    const char *entries[44][6];
-} LocalizedNames;
 
-const ShopItemTable shop_items = {{
-    {0, 0, 99, -1, -1},
-    {1, 0, 99, -1, -1},
-    {2, 0, 20, -1, -1},
-    {3, 0, 25, -1, -1},
-    {4, 0, 30, -1, -1},
-    {5, 0, 35, -1, -1},
-    {6, 0, 40, -1, -1},
-    {7, 0, 50, -1, -1},
-    {8, 0, 60, -1, -1},
-    {9, 0, 70, -1, -1},
-    {10, 1, 40, 36, -1},
-    {11, 1, 40, 31, -1},
-    {12, 1, 40, 32, -1},
-    {13, 1, 40, 33, -1},
-    {14, 1, 40, 34, -1},
-    {15, 1, 40, 35, -1},
-    {16, 2, 25, 6, 1},
-    {17, 2, 25, 31, 16},
-    {18, 2, 25, 29, 26},
-    {19, 2, 25, 30, 8},
-    {20, 2, 25, 23, 5},
-    {21, 2, 25, 4, 14},
-    {22, 2, 25, 8, 7},
-    {23, 2, 25, 14, 11},
-    {24, 2, 25, 26, 13},
-    {25, 2, 25, 24, 3},
-    {26, 2, 25, 28, 15},
-    {27, 2, 25, 40, 10},
-    {28, 2, 25, 32, 29},
-    {29, 2, 25, 2, 9},
-    {30, 2, 25, 5, 27},
-    {31, 2, 25, 1, 24},
-    {32, 2, 25, 33, 25},
-    {33, 2, 25, 34, 17},
-    {34, 2, 25, 13, 21},
-    {35, 2, 25, 12, 28},
-    {36, 2, 25, 11, 36},
-    {37, 2, 25, 11, 31},
-    {38, 2, 25, 10, 32},
-    {39, 2, 25, 0, 33},
-    {40, 2, 25, 9, 34},
-    {41, 2, 25, 7, 35},
-    {42, 3, 99, 1, -1},
-    {43, 3, 99, 4, -1},
-}};
 /* The German, French, Spanish and Italian columns are filled only in the PAL release. */
 #if VERSION == VERSION_PAL
 #define EURO(de, fr, es, it) de, fr, es, it
@@ -175,59 +122,6 @@ const ShopItemTable shop_items = {{
 #else
 #define CHAPTER_9_TITLE "Chapter 9 Finale: Enter the Creators"
 #endif
-const struct Table shop_item_kind_names = {{
-    {"Story", EURO("Story", "Aventure", "Historia", "Storia"), "\203X\203g\201[\203\212\201["},
-    {"Course", EURO("Strecke", "Course", "Circuito", "Pista"), "\203R\201[\203X"},
-    {"Ghost", EURO("Geist", "Fant\364me", "Fantasma", "Fantasma"), "\203S\201[\203X\203g"},
-    {"Sound", EURO("Sound", "Son", "Sonido", "Musica"), "\203T\203E\203\223\203h"},
-}};
-const LocalizedNames shop_item_names = {{
-    {"Prologue Black Shadow's Disgrace", EURO("Prolog Black Shadows Schande", "Prologue La disgr\342ce de Black Shadow", "Pr\363logo Black Shadow cae en desgracia", "Prologo La vergogna di Black Shadow"), "\203U\203X\203g\201[\203\212\201[\203I\203u\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223 \203v\203\215\203\215\201[\203O"},
-    {"Chapter 1 Captain Falcon Trains", EURO("Kapitel 1 Captain Falcons Training", "Chapitre 1 L'entra\356nement de Captain Falcon", "Cap\355tulo 1 El Captain Falcon se entrena", "Capitolo 1 Captain Falcon si allena"), "\221\3461\230b \203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223\202\314\223\301\214P"},
-    {"Chapter 2 Goroh: The Vengeful Samurai", EURO("Kapitel 2 Goroh: Der rachs\374chtige Samurai", "Chapitre 2 Goroh: le samoura\357 vindicatif", "Cap\355tulo 2 Goroh: el samurai rencoroso", "Capitolo 2 Goroh: il samurai vendicativo"), "\221\3462\230b \225\234\217Q\202\314\203T\203\200\203\211\203C\203S\203\215\201["},
-    {"Chapter 3 High Stakes in Mute City", EURO("Kapitel 3 Hohe Ziele in Mute City", "Chapitre 3 Rien ne va plus \340 Mute City", "Cap\355tulo 3 Doble o nada en Mute City", "Capitolo 3 Posta alta a Mute City"), "\221\3463\230b \203~\203\205\201[\203g\203V\203e\203B\202\305\221\345\217\237\225\211!"},
-    {"Chapter 4 Challenge of the Bloody Chain", EURO("Kapitel 4 Herausforderung der Bloody Chain", "Chapitre 4 Le d\351fi de Bloody Chain", "Cap\355tulo 4 El desaf\355o de Bloody Chain", "Capitolo 4 La sfida dei Bloody Chain"), "\221\3464\230b \211F\222\210\226\\\221\226\221\260\202\314\222\247\220\355"},
-    {"Chapter 5 Save Jody!", EURO("Kapitel 5 Rette Jody!", "Chapitre 5 Sauvez Jody!", "Cap\355tulo 5 Falcon salva a Jody", "Capitolo 5 Salva Jody!"), "\221\3465\230b \203W\203\207\203f\203B\202\360\213~\202\246!"},
-    {"Chapter 6 Black Shadow's Trap", EURO("Kapitel 6 Black Shadows Falle", "Chapitre 6 Le pi\350ge de Black Shadow", "Cap\355tulo 6 La trampa de Black Shadow", "Capitolo 6 La trappola di Black Shadow"), "\221\3466\230b \203u\203\211\203b\203N\203V\203\203\203h\201[\202\314\343\251"},
-    {"Chapter 7 The F-ZERO Grand Prix", EURO("Kapitel 7 Der F-ZERO Grand Prix", "Chapitre 7 Le Grand Prix F-ZERO", "Cap\355tulo 7 El Grand Prix F-ZERO", "Capitolo 7 Il Gran Premio F-ZERO"), "\221\3467\230b F-ZERO\203O\203\211\203\223\203v\203\212"},
-    {"Chapter 8 Secrets of the Champion Belt", EURO("Kapitel 8 Die Geheimnisse des Siegerg\374rtels", "Chapitre 8 Le secret des ceintures", "Cap\355tulo 8 El secreto de los cinturones", "Capitolo 8 I segreti della cintura del campione"), "\221\3468\230b \203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\314\224\351\226\247"},
-    {CHAPTER_9_TITLE, EURO("Kapitel 9 Finale: Die Sch\366pfer warten auf dich", "Chapitre 9 Finale: l'arriv\351e des cr\351ateurs", "Cap\355tulo 9 Final: los Creadores", "Capitolo 9 Finale: arrivano i creatori"), "\221\3469\230b \221n\221\242\216\345\202\306\202\314\215\305\217I\214\210\220\355"},
-    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
-    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
-    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
-    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
-    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
-    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Sounds of %s", EURO("%s Sound", "Musique de %s", "Sonidos de %s", "Suoni di %s"), "%s\202\314\203T\203E\203\223\203h"},
-    {"Sounds of %s", EURO("%s Sound", "Musique de %s", "Sonidos de %s", "Suoni di %s"), "%s\202\314\203T\203E\203\223\203h"},
-}};
-
 extern void game_progress_set_default_cars_owned(void *);
 extern void game_progress_add_default_cars_to_shop(void);
 extern void game_progress_set_default_parts_owned(void);
@@ -723,51 +617,142 @@ void game_progress_set_tickets(u32 value) {
     game_progress.tickets = value;
 }
 void game_progress_get_item(s16 index, ShopItem *dst) {
-    ShopItemTable table;
+    ShopItem items[44] = {    
+        {0, 0, 99, -1, -1},
+        {1, 0, 99, -1, -1},
+        {2, 0, 20, -1, -1},
+        {3, 0, 25, -1, -1},
+        {4, 0, 30, -1, -1},
+        {5, 0, 35, -1, -1},
+        {6, 0, 40, -1, -1},
+        {7, 0, 50, -1, -1},
+        {8, 0, 60, -1, -1},
+        {9, 0, 70, -1, -1},
+        {10, 1, 40, 36, -1},
+        {11, 1, 40, 31, -1},
+        {12, 1, 40, 32, -1},
+        {13, 1, 40, 33, -1},
+        {14, 1, 40, 34, -1},
+        {15, 1, 40, 35, -1},
+        {16, 2, 25, 6, 1},
+        {17, 2, 25, 31, 16},
+        {18, 2, 25, 29, 26},
+        {19, 2, 25, 30, 8},
+        {20, 2, 25, 23, 5},
+        {21, 2, 25, 4, 14},
+        {22, 2, 25, 8, 7},
+        {23, 2, 25, 14, 11},
+        {24, 2, 25, 26, 13},
+        {25, 2, 25, 24, 3},
+        {26, 2, 25, 28, 15},
+        {27, 2, 25, 40, 10},
+        {28, 2, 25, 32, 29},
+        {29, 2, 25, 2, 9},
+        {30, 2, 25, 5, 27},
+        {31, 2, 25, 1, 24},
+        {32, 2, 25, 33, 25},
+        {33, 2, 25, 34, 17},
+        {34, 2, 25, 13, 21},
+        {35, 2, 25, 12, 28},
+        {36, 2, 25, 11, 36},
+        {37, 2, 25, 11, 31},
+        {38, 2, 25, 10, 32},
+        {39, 2, 25, 0, 33},
+        {40, 2, 25, 9, 34},
+        {41, 2, 25, 7, 35},
+        {42, 3, 99, 1, -1},
+        {43, 3, 99, 4, -1},
+    };
 
-    table = shop_items;
-    mem_util_copy(dst, &table.elements[index], 10);
+    mem_util_copy(dst, &items[index], sizeof(ShopItem));
 }
 char *game_progress_get_item_kind_name(s16 kind, s16 language, char *buffer) {
-    struct Table table;
+    const char *names[4][6] = {    
+        {"Story", EURO("Story", "Aventure", "Historia", "Storia"), "\203X\203g\201[\203\212\201["},
+        {"Course", EURO("Strecke", "Course", "Circuito", "Pista"), "\203R\201[\203X"},
+        {"Ghost", EURO("Geist", "Fant\364me", "Fantasma", "Fantasma"), "\203S\201[\203X\203g"},
+        {"Sound", EURO("Sound", "Son", "Sonido", "Musica"), "\203T\203E\203\223\203h"},
+    };
 
-    table = shop_item_kind_names;
-    return strcpy(buffer, table.values[kind][language]);
+    return strcpy(buffer, names[kind][language]);
 }
 
 
 
 char *game_progress_get_item_name(s16 index, s16 language, char *buffer) {
-    LocalizedNames table_a = shop_item_names;
-    ShopItemTable table_b = shop_items;
-    s16 result[5];
-    int idx = index;
+    const char *names[44][6] = {    
+        {"Prologue Black Shadow's Disgrace", EURO("Prolog Black Shadows Schande", "Prologue La disgr\342ce de Black Shadow", "Pr\363logo Black Shadow cae en desgracia", "Prologo La vergogna di Black Shadow"), "\203U\203X\203g\201[\203\212\201[\203I\203u\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223 \203v\203\215\203\215\201[\203O"},
+        {"Chapter 1 Captain Falcon Trains", EURO("Kapitel 1 Captain Falcons Training", "Chapitre 1 L'entra\356nement de Captain Falcon", "Cap\355tulo 1 El Captain Falcon se entrena", "Capitolo 1 Captain Falcon si allena"), "\221\3461\230b \203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223\202\314\223\301\214P"},
+        {"Chapter 2 Goroh: The Vengeful Samurai", EURO("Kapitel 2 Goroh: Der rachs\374chtige Samurai", "Chapitre 2 Goroh: le samoura\357 vindicatif", "Cap\355tulo 2 Goroh: el samurai rencoroso", "Capitolo 2 Goroh: il samurai vendicativo"), "\221\3462\230b \225\234\217Q\202\314\203T\203\200\203\211\203C\203S\203\215\201["},
+        {"Chapter 3 High Stakes in Mute City", EURO("Kapitel 3 Hohe Ziele in Mute City", "Chapitre 3 Rien ne va plus \340 Mute City", "Cap\355tulo 3 Doble o nada en Mute City", "Capitolo 3 Posta alta a Mute City"), "\221\3463\230b \203~\203\205\201[\203g\203V\203e\203B\202\305\221\345\217\237\225\211!"},
+        {"Chapter 4 Challenge of the Bloody Chain", EURO("Kapitel 4 Herausforderung der Bloody Chain", "Chapitre 4 Le d\351fi de Bloody Chain", "Cap\355tulo 4 El desaf\355o de Bloody Chain", "Capitolo 4 La sfida dei Bloody Chain"), "\221\3464\230b \211F\222\210\226\\\221\226\221\260\202\314\222\247\220\355"},
+        {"Chapter 5 Save Jody!", EURO("Kapitel 5 Rette Jody!", "Chapitre 5 Sauvez Jody!", "Cap\355tulo 5 Falcon salva a Jody", "Capitolo 5 Salva Jody!"), "\221\3465\230b \203W\203\207\203f\203B\202\360\213~\202\246!"},
+        {"Chapter 6 Black Shadow's Trap", EURO("Kapitel 6 Black Shadows Falle", "Chapitre 6 Le pi\350ge de Black Shadow", "Cap\355tulo 6 La trampa de Black Shadow", "Capitolo 6 La trappola di Black Shadow"), "\221\3466\230b \203u\203\211\203b\203N\203V\203\203\203h\201[\202\314\343\251"},
+        {"Chapter 7 The F-ZERO Grand Prix", EURO("Kapitel 7 Der F-ZERO Grand Prix", "Chapitre 7 Le Grand Prix F-ZERO", "Cap\355tulo 7 El Grand Prix F-ZERO", "Capitolo 7 Il Gran Premio F-ZERO"), "\221\3467\230b F-ZERO\203O\203\211\203\223\203v\203\212"},
+        {"Chapter 8 Secrets of the Champion Belt", EURO("Kapitel 8 Die Geheimnisse des Siegerg\374rtels", "Chapitre 8 Le secret des ceintures", "Cap\355tulo 8 El secreto de los cinturones", "Capitolo 8 I segreti della cintura del campione"), "\221\3468\230b \203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\314\224\351\226\247"},
+        {CHAPTER_9_TITLE, EURO("Kapitel 9 Finale: Die Sch\366pfer warten auf dich", "Chapitre 9 Finale: l'arriv\351e des cr\351ateurs", "Cap\355tulo 9 Final: los Creadores", "Capitolo 9 Finale: arrivano i creatori"), "\221\3469\230b \221n\221\242\216\345\202\306\202\314\215\305\217I\214\210\220\355"},
+        {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+        {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+        {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+        {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+        {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+        {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+        {"Sounds of %s", EURO("%s Sound", "Musique de %s", "Sonidos de %s", "Suoni di %s"), "%s\202\314\203T\203E\203\223\203h"},
+        {"Sounds of %s", EURO("%s Sound", "Musique de %s", "Sonidos de %s", "Suoni di %s"), "%s\202\314\203T\203E\203\223\203h"},
+    };
+    ShopItem item;
 
-    mem_util_copy(result, &table_b.elements[idx], 10);
+    game_progress_get_item(index, &item);
 
-    switch (result[1]) {
+    switch (item.kind) {
     case 3:
         switch (language) {
         case LANGUAGE_JAPANESE:
-            sprintf(buffer, table_a.entries[idx][language],
-                    background_venue_names_jp[result[3]]);
+            sprintf(buffer, names[index][language],
+                    background_venue_names_jp[item.content_id]);
             break;
         default:
-            sprintf(buffer, table_a.entries[idx][language],
-                    background_venue_names[result[3]]);
+            sprintf(buffer, names[index][language],
+                    background_venue_names[item.content_id]);
             break;
         }
         break;
     case 1:
-        sprintf(buffer, table_a.entries[idx][language],
-                background_course_names_by_language[result[3]][language]);
+        sprintf(buffer, names[index][language],
+                background_course_names_by_language[item.content_id][language]);
         break;
     case 2:
-        sprintf(buffer, table_a.entries[idx][language],
-                background_course_names_by_language[result[4]][language]);
+        sprintf(buffer, names[index][language],
+                background_course_names_by_language[item.ghost_course_id][language]);
         break;
     default:
-        strcpy(buffer, table_a.entries[idx][language]);
+        strcpy(buffer, names[index][language]);
         break;
     }
     return buffer;

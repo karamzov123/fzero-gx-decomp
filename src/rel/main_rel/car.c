@@ -80,13 +80,6 @@ typedef struct {
 } ListEntry;
 
 /* car_free_emblem_models */
-typedef struct {
-    u32 entries[41];
-} FnTable;
-
-
-
-/* car_free_emblem_models */
 
 
 
@@ -112,9 +105,6 @@ typedef struct CarTexRemap {
     u16 value;
 } CarTexRemap;
 
-typedef struct CarTexRemapTable {
-    CarTexRemap entries[58];
-} CarTexRemapTable;
 
 
 
@@ -175,26 +165,6 @@ typedef struct CarDbgRect {
     u8 pad_1C[0x34];
 } CarDbgRect;
 
-
-/* render_view_draw_common */
-typedef struct {
-    u32 data[41];
-} Table;
-
-/* render_view_draw_common */
-typedef struct {
-    s16 values[41];
-} CarCostTable;
-
-/* car_is_available_as_rival */
-typedef struct {
-    u32 w[41];
-} Table164;
-
-/* car_count_available_as_rival */
-typedef struct {
-    u32 values[41];
-} CarKindFlagTable;
 
 extern ColiState *coli_get_state(void);
 extern void parts_load_car_emblems(void *, void *, s16);
@@ -1691,7 +1661,9 @@ void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry) {
 
 /* fzgx:begin car_init_common_textures */
 /* key -> texture slot pairs, 0xFFFF ends the list (av_load_init_external_textures); copied by car_init_common_textures, car_load_data, car_draw */
-static const CarTexRemapTable car_tex_remap = {{
+
+void car_init_common_textures(void *model) {
+    CarTexRemap remap[58] = {
         {51, 0}, {1, 1}, {2, 2}, {3, 3}, {4, 47}, {5, 4}, {6, 5}, {7, 6},
         {8, 7}, {9, 8}, {10, 42}, {11, 9}, {12, 43}, {13, 10}, {14, 44}, {15, 11},
         {16, 45}, {17, 12}, {18, 46}, {19, 13}, {20, 14}, {61, 15}, {62, 16}, {63, 17},
@@ -1700,11 +1672,9 @@ static const CarTexRemapTable car_tex_remap = {{
         {31, 30}, {32, 31}, {33, 32}, {34, 33}, {35, 34}, {36, 35}, {37, 36}, {38, 37},
         {39, 38}, {40, 39}, {41, 40}, {42, 41}, {80, 56}, {81, 48}, {82, 49}, {83, 50},
         {84, 51}, {0xFFFF, 0}
-}};
+};
 
-void car_init_common_textures(void *model) {
-    CarTexRemapTable data = car_tex_remap;
-    av_load_init_external_textures(model, car_common_textures, data.entries);
+    av_load_init_external_textures(model, car_common_textures, remap);
 }
 /* fzgx:end car_init_common_textures */
 
@@ -1735,12 +1705,6 @@ void car_load(CarLoadEntry *entry, void *car) {
 
 static f32 car_calc_arena_percent(u32 *size) {
     return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - (u8 *)OSGetArenaLo());
-}
-
-static inline void car_init_model_common_textures(CarModelInfo *model) {
-    CarTexRemapTable table = car_tex_remap;
-
-    av_load_init_external_textures(model, car_common_textures, table.entries);
 }
 
 static inline void car_load_custom_parts(CarLoadEntry *entry, Car *car) {
@@ -1888,7 +1852,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         for (m = 0; m < count; m++) {
             list[m] = model->entries[m].model;
         }
-        car_init_model_common_textures(model);
+        car_init_common_textures(model);
         car->kind = id;
         car->lods[i].info = model;
         car->lods[i].models = list;
@@ -4374,10 +4338,7 @@ void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 
             void *s;
             av_load_init_archive_textures(car->lods[signed_a].info, v);
             s = car->lods[signed_a].info;
-            {
-                CarTexRemapTable remap = car_tex_remap;
-                av_load_init_external_textures(s, car_common_textures, remap.entries);
-            }
+            car_init_common_textures(s);
         }
         car->cv = color;
     }
@@ -7720,9 +7681,6 @@ void render_view_draw(RenderView *view, RenderViewCallback callback, void *conte
 /* fzgx:end render_view_draw */
 
 /* fzgx:begin render_view_draw_common */
-/* rodata tables shared by the functions of this unit and the next ones */
-const u32 car_kind_flags[41] = {0x60000000, 0x60000000, 0xC0000000, 0x60000000, 0xC0000000, 0xC0000000, 0xC0000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x00000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000};  /* fzgx-allow: A1 bit masks, not addresses */
-static const u16 car_costs[42] = {0x000A, 0x0008, 0x0063, 0x0007, 0x0063, 0x0063, 0x0063, 0x0008, 0x0007, 0x000C, 0x0008, 0x000A, 0x0008, 0x0008, 0x0008, 0x000A, 0x0007, 0x000A, 0x0007, 0x000C, 0x000C, 0x000C, 0x000A, 0x0007, 0x000A, 0x0008, 0x000A, 0x000A, 0x0007, 0x000A, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0014, 0x0000};
 s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void *context, s32 enable) {
     f32 saved_viewport[6];
     u32 scissor_left;
@@ -7816,17 +7774,17 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
 
 /* fzgx:begin car_get_kind_flags */
 u32 car_get_kind_flags(s16 index) {
-    Table table;
+    u32 flags[41] = {0x60000000, 0x60000000, 0xC0000000, 0x60000000, 0xC0000000, 0xC0000000, 0xC0000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x00000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000, 0x10000000};
 
-    table = *(Table *)car_kind_flags;
-    return table.data[index];
+    return flags[index];
 }
 /* fzgx:end car_get_kind_flags */
 
 /* fzgx:begin car_get_cost */
 s16 car_get_cost(s16 index) {
-    CarCostTable table = *(CarCostTable *)car_costs;
-    return table.values[index];
+    s16 costs[41] = {10, 8, 99, 7, 99, 99, 99, 8, 7, 12, 8, 10, 8, 8, 8, 10, 7, 10, 7, 12, 12, 12, 10, 7, 10, 8, 10, 10, 7, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20};
+
+    return costs[index];
 }
 /* fzgx:end car_get_cost */
 
@@ -7834,13 +7792,11 @@ s16 car_get_cost(s16 index) {
 // Returns whether the player owns this car or everybody has it from the start.
 
 s32 car_is_owned(s16 car_type) {
-    FnTable table;
     u32 valid;
 
     valid = 1;
     if (!game_progress_is_car_owned(car_type)) {
-        table = *(const FnTable *)car_kind_flags;
-        if ((table.entries[car_type] & ~0x7fffffff) == 0) {
+        if ((car_get_kind_flags(car_type) & ~0x7fffffff) == 0) {
             valid = 0;
         }
     }
@@ -7850,13 +7806,11 @@ s32 car_is_owned(s16 car_type) {
 
 /* fzgx:begin car_is_available_as_rival */
 s32 car_is_available_as_rival(s16 index) {
-    Table164 table;
     s32 result;
 
     result = 1;
     if (game_progress_is_car_owned(index) == 0) {
-        table = *(const Table164 *)car_kind_flags;
-        if ((table.w[index] & 0x40000000) == 0) {
+        if ((car_get_kind_flags(index) & 0x40000000) == 0) {
             result = 0;
         }
     }
@@ -7866,24 +7820,13 @@ s32 car_is_available_as_rival(s16 index) {
 
 /* fzgx:begin car_count_available_as_rival */
 s16 car_count_available_as_rival(void) {
-    int enabled;
-    u32 *value;
     s16 index;
     s16 count;
-    CarKindFlagTable data;
 
     count = 0;
-    value = data.values;
-    for (index = 0; index < 41; value++, index++) {
-        enabled = 1;
-        if (game_progress_is_car_owned(index) == 0) {
-            data = *(CarKindFlagTable *)car_kind_flags;
-            if ((*value & 0x40000000) == 0) {
-                enabled = 0;
-            }
-        }
-        if (enabled != 0) {
-            count = (count + 1);
+    for (index = 0; index < 41; index++) {
+        if (car_is_available_as_rival(index)) {
+            count++;
         }
     }
     return count;

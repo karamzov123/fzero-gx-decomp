@@ -45,9 +45,6 @@
 
 
 
-typedef struct MomoSuneNodeRow {
-    AccessoryNode n[8];
-} MomoSuneNodeRow;
 
 
 extern void *av_disp_get_effective_vertices(AvModel *);
@@ -5886,7 +5883,7 @@ void accessory_init_momo_sune(Accessory *obj) {
     u32 g;
     AccessoryNode *front;
     AccessoryNode *back;
-    MomoSuneNodeRow reordered_row;
+    AccessoryNode reordered_row[8];
     AccessoryNode *later_node;
     u32 chain_step;
     u32 sort_index;
@@ -5939,7 +5936,7 @@ void accessory_init_momo_sune(Accessory *obj) {
                 }
             }
         }
-        front = reordered_row.n;
+        front = reordered_row;
         back = front;
         *back = row[0];
         scan = row + 1;
@@ -5953,7 +5950,7 @@ void accessory_init_momo_sune(Accessory *obj) {
                 back--;
             }
         }
-        for (copy_i = 0, dest = row, src = reordered_row.n; copy_i < 8; copy_i++, src++, dest++) {
+        for (copy_i = 0, dest = row, src = reordered_row; copy_i < 8; copy_i++, src++, dest++) {
             *dest = *src;
             if (g == (obj->node_count >> 3) - 1) {
                 dest->weight = 0.0f;

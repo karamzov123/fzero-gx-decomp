@@ -164,9 +164,6 @@ typedef struct ResultRow {
 /* result_draw_row_background */
 /* result_draw_row_monitor */
 /* result_draw_row_monitor */
-typedef struct {
-    u32 a[4];
-} ResultImageIds;
 
 /* result_draw_row_player_icon */
 /* result_draw_row_car_name */
@@ -1872,8 +1869,8 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
     SprToBuf(&packet);
 
     {
-        ResultImageIds pilot_images = {{SEL_IMAGE(0x9736), SEL_IMAGE(0x9737), SEL_IMAGE(0x9738), SEL_IMAGE(0x9739)}};
-        ResultImageIds machine_images = {{SEL_IMAGE(0x973A), SEL_IMAGE(0x973B), SEL_IMAGE(0x973C), SEL_IMAGE(0x973D)}};
+        u32 pilot_images[4] = {SEL_IMAGE(0x9736), SEL_IMAGE(0x9737), SEL_IMAGE(0x9738), SEL_IMAGE(0x9739)};
+        u32 machine_images[4] = {SEL_IMAGE(0x973A), SEL_IMAGE(0x973B), SEL_IMAGE(0x973C), SEL_IMAGE(0x973D)};
 
         if (in_4_5_6_9_10(list_kind)) {
             idx = 0;
@@ -1888,14 +1885,14 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
 
         packet = result_icon_font_packet;
         if (result_show_pilots != 0) {
-            packet.image = pilot_images.a[idx];
+            packet.image = pilot_images[idx];
             sprite_set_cell_grid(0, 0, 36, 36, 6, 7);
             packet.x = x;
             packet.y = y;
             packet.z = 42.0f;
             n = obj->stock_car;
         } else {
-            packet.image = machine_images.a[idx];
+            packet.image = machine_images[idx];
             sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
             n = MIN(41, obj->car);
             packet.x = x;

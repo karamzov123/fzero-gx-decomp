@@ -61,22 +61,10 @@ typedef Vec3 SelVec3;
 
 
 
-struct ButtonGuideGaps {
-    u32 english; u32 german; u32 french; u32 spanish; u32 italian; u32 japanese;
-};
 
-struct ButtonGuideTextSizes {
-    u32 english; u32 german; u32 french; u32 spanish; u32 italian; u32 japanese;
-};
-
-typedef struct {
-    char s[17]; } SelPlayerNameText;
-
-typedef struct { char s[29]; } SelPlayerTitleText;
 
 typedef struct { u8 r, g, b, a; } Rgba;
 
-typedef struct { Rgba e[5]; } Tbl;
 
 
 #include "game/game_main.h"
@@ -136,9 +124,6 @@ extern char *sels_get_weight_class_text(f32 farg0, s16 language, char *buffer);
 extern void sels_get_stock_car_ratings(int index, u8 *body, u8 *boost, u8 *grip, s16 player);
 
 
-typedef struct {
-    u32 v[8];
-} Word32;
 
 
 extern char sels_str_non[];
@@ -1714,12 +1699,8 @@ char sels_str_error_disp_tatebou[27] = "Error!:sels_disp_tatebou \n";
 
 char sels_str_error_disp_tatebou_kagi[32] = "Error!:sels_disp_tatebou_kagi \n";
 
-static const u32 sels_tatebou_piece_y_offsets[8] = {
-    0x0000002CU, 0x0000009EU, 0x000000F5U, 0x0000017AU, 0x00000010U, 0x0000009EU, 0x000000E4U, 0x0000017AU
-};
-
 void sels_disp_tatebou(s32 left, s32 top, u8 page) {
-    Word32 table;
+    s32 y_offsets[2][4] = {{44, 158, 245, 378}, {16, 158, 228, 378}};
     FontDrawPacket packet;
     u32 image;
     s32 y;
@@ -1727,7 +1708,6 @@ void sels_disp_tatebou(s32 left, s32 top, u8 page) {
     s32 i;
     s32 *entry;
 
-    table = *(Word32 *)&sels_tatebou_piece_y_offsets;
     if (page >= 2U) {
         OSPanic((const char *)(&sels_str_file_sel_static_disp), 0x3E9, (const char *)(&sels_str_error_disp_tatebou));
     }
@@ -1745,7 +1725,7 @@ void sels_disp_tatebou(s32 left, s32 top, u8 page) {
         y += 0x60;
     }
 
-    entry = (s32 *)((u8 *)&table + page * 0x10);
+    entry = y_offsets[page];
     for (j = 0; j < 4; j++) {
         packet = sprite_default_packet;
         packet.image = image;
@@ -1758,16 +1738,12 @@ void sels_disp_tatebou(s32 left, s32 top, u8 page) {
     }
 }
 
-typedef struct {
-    u32 v[16];
-} KagiPieceRects;
-
-static const u32 sels_tatebou_kagi_piece_rects[16] = {
-    0x00000000U, 0x000C0058U, 0x00000058U, 0x000C0058U, 0x00000058U, 0x000C0058U, 0x000000B0U, 0x000C0058U, 0x000C0000U, 0x000C0058U, 0x000C0058U, 0x000C0058U, 0x000C0058U, 0x000C0058U, 0x000C00B0U, 0x000C0058U
-};
 
 void sels_disp_tatebou_kagi(s32 x, s32 y, u32 side) {
-    KagiPieceRects rects;
+    s16 rects[2][4][4] = {
+            {{0, 0, 12, 88}, {0, 88, 12, 88}, {0, 88, 12, 88}, {0, 176, 12, 88}},
+            {{12, 0, 12, 88}, {12, 88, 12, 88}, {12, 88, 12, 88}, {12, 176, 12, 88}}
+        };
     FontDrawPacket packet;
     s16 *entry;
     u32 raw;
@@ -1777,14 +1753,13 @@ void sels_disp_tatebou_kagi(s32 x, s32 y, u32 side) {
 
     raw = side;
     acc = 0;
-    rects = *(KagiPieceRects *)sels_tatebou_kagi_piece_rects;
 
     if ((u8)side >= 2) {
         OSPanic(sels_str_file_sel_static_disp, 0x427, sels_str_error_disp_tatebou_kagi);
     }
 
     sel = raw & 0xff;
-    entry = (s16 *)((u8 *)&rects + ((raw & 0xff) << 5));
+    entry = rects[raw & 0xff][0];
 
     for (i = 0; i < 4; i++) {
         packet = sprite_default_packet;
@@ -1804,18 +1779,14 @@ void sels_disp_tatebou_kagi(s32 x, s32 y, u32 side) {
     }
 }
 
-typedef struct { s32 a[4]; } HorizontalBarOffsets;
-
-static const u32 sels_horizontal_bar_x_offsets[4] = {
-    0x0000001DU, 0x000000EEU, 0x0000014AU, 0x0000021BU
-};
 
 void sels_disp_horizontal_bar(s32 x, s32 y) {
-    HorizontalBarOffsets offs;
+    s32 offs[4] = {
+        29, 238, 330, 539
+    };
     FontDrawPacket pkt;
     s32 i;
 
-    offs = *(HorizontalBarOffsets *)sels_horizontal_bar_x_offsets;
     for (i = 0; i < 6; i++) {
         pkt = sprite_default_packet;
         pkt.image = 0x9D03;
@@ -1831,7 +1802,7 @@ void sels_disp_horizontal_bar(s32 x, s32 y) {
         pkt = sprite_default_packet;
         pkt.image = 0x9D03;
         sprite_set_image_rect(&pkt, pkt.image, 0, 96, 8, 12);
-        pkt.x = x + offs.a[i] - 85;
+        pkt.x = x + offs[i] - 85;
         pkt.y = y;
         pkt.z = 180.0f;
         pkt.rotation_z = -0x4000;
@@ -1840,26 +1811,19 @@ void sels_disp_horizontal_bar(s32 x, s32 y) {
     }
 }
 
-typedef struct {
-    s16 v[9];
-} ClaspXPositions;
 
-
-static const u16 sels_bottom_clasp_x_positions[10] = {
-    0x000FU, 0x007DU, 0x00B2U, 0x0120U, 0x0156U, 0x01C4U, 0x01FCU, 0x0253U, 0x0268U, 0x0000U
-};
 
 void sels_disp_bottom_clasps(void) {
-    ClaspXPositions x_positions;
+    s16 x_positions[9] = {
+        15, 125, 178, 288, 342, 452, 508, 595, 616};
     FontDrawPacket packet;
     u32 i;
 
-    x_positions = *(ClaspXPositions *)sels_bottom_clasp_x_positions;
 
     for (i = 0; i < 9; i++) {
         packet = sprite_default_packet;
         packet.image = 0x9A10;
-        packet.x = x_positions.v[i];
+        packet.x = x_positions[i];
         packet.y = 454.0f;
         packet.z = 141.0f;
         SprToBuf(&packet);
@@ -2435,10 +2399,6 @@ void sels_disp_car_name(s16 x, s16 y, u32 format, s16 index, s16 language, s16 s
     sels_disp_car_name_z(x, y, format, index, scale_x, scale_y, language, slot, unavailable, 6.0f);
 }
 
-static const SelImageTable sels_car_name_by_parts_image_ids = {
-    {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U}
-};
-
 
 /* The text alignment that goes with a sprite format (the packet flags), so that a label is anchored like the image
  * it stands beside. */
@@ -2459,10 +2419,9 @@ void sels_disp_car_name_by_parts(s16 x, s16 y, int format, s16 index, f32 scale_
                  s16 unused, s16 body, s16 cockpit, s16 booster, f32 z) {
     char buf[32];
     FontDrawPacket packet;
-    SelImageTable table;
+    u32 table[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
     u32 image_index;
 
-    table = sels_car_name_by_parts_image_ids;
 
     if (index >= 41 || index < 0) {
         font_reset();
@@ -2483,7 +2442,7 @@ void sels_disp_car_name_by_parts(s16 x, s16 y, int format, s16 index, f32 scale_
         } else {
             image_index = ((u32)index > 40) ? 40 : index;
         }
-        packet.image = table.image[image_index];
+        packet.image = table[image_index];
         packet.x = x;
         packet.y = y;
         packet.z = z;
@@ -2514,20 +2473,15 @@ void sels_disp_car_name_text(f32 scale, f32 scale_y, f32 z, s16 x, s16 y, u32 fo
     }
 }
 
-static const SelImageTable sels_car_name_z_image_ids = {
-    {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U}
-};
-
 void sels_disp_car_name_z(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
                  s16 language, s16 slot, int unavailable, f32 z) {
     MachineRecord* entry;
     MachineRecord *base;
     char name[32];
     FontDrawPacket packet;
-    SelImageTable images;
+    u32 images[41] = {0x00004A00U, 0x00005400U, 0x00003800U, 0x00003E00U, 0x00003700U, 0x00005500U, 0x00003000U, 0x00003500U, 0x00003A00U, 0x00004000U, 0x00004400U, 0x00005000U, 0x00003300U, 0x00002E00U, 0x00003100U, 0x00004F00U, 0x00003900U, 0x00003D00U, 0x00004C00U, 0x00003F00U, 0x00004800U, 0x00005200U, 0x00004500U, 0x00005300U, 0x00003C00U, 0x00005600U, 0x00004300U, 0x00004200U, 0x00003200U, 0x00002F00U, 0x00003400U, 0x00003600U, 0x00004D00U, 0x00004600U, 0x00004100U, 0x00005100U, 0x00004E00U, 0x00004700U, 0x00003B00U, 0x00004B00U, 0x00004900U};
     s32 i;
 
-    images = sels_car_name_z_image_ids;
 
     if (index < 0) return;
     if (unavailable != 0) return;
@@ -2543,7 +2497,7 @@ void sels_disp_car_name_z(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 
             index = entry->car;
             packet = sprite_default_packet;
             i = index < 0 ? 0 : ((u32)index > 40 ? 40 : index);
-            packet.image = images.image[i];
+            packet.image = images[i];
             packet.x = x;
             packet.y = y;
             packet.z = z;
@@ -2567,7 +2521,7 @@ void sels_disp_car_name_z(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 
     } else {
         packet = sprite_default_packet;
         i = index < 0 ? 0 : ((u32)index > 40 ? 40 : index);
-        packet.image = images.image[i];
+        packet.image = images[i];
         packet.x = x;
         packet.y = y;
         packet.z = z;
@@ -3003,30 +2957,16 @@ typedef struct {
     u32 id;
     f32 y, bgX, bgY, w, h, x, barY, barH, leftX, rightX, textX, textY;
 } PanelConfig;
-typedef struct { PanelConfig a[3]; } PanelConfigs;
-typedef struct { s32 a[6]; } PanelWidths;
-
-static const PanelConfigs sels_balance_bar_layouts = {{
-    {0x9B03, 0.0f, 16.0f, 12.0f, 246.0f, 143.0f, 0.0f, 159.0f, 147.0f, 15.0f, 245.0f, 0.0f, 0.0f},
-    {0x9D01, 3.0f, 0.0f, -4.0f, 169.0f, 98.0f, -16.0f, 108.0f, 104.0f, 0.0f, 152.0f, -6.0f, -3.0f},
-    {0x9D02, 0.0f, 0.0f, -7.0f, 139.0f, 88.0f, -16.0f, 95.0f, 95.0f, 0.0f, 122.0f, -1.0f, -16.0f},
-}};
-
-static const u32 sels_balance_bar_left_label_widths[6] = {
-    0x00000043U, 0x00000043U, 0x00000043U, 0x00000043U, 0x00000043U, 0x0000001EU
-};
-
-static const u32 sels_balance_bar_right_label_widths[6] = {
-    0x00000034U, 0x00000034U, 0x00000034U, 0x00000034U, 0x00000034U, 0x0000002BU
-};
 
 void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
-    PanelConfigs table = sels_balance_bar_layouts;
+    PanelConfig table[3] = {
+        {0x9B03, 0.0f, 16.0f, 12.0f, 246.0f, 143.0f, 0.0f, 159.0f, 147.0f, 15.0f, 245.0f, 0.0f, 0.0f},
+        {0x9D01, 3.0f, 0.0f, -4.0f, 169.0f, 98.0f, -16.0f, 108.0f, 104.0f, 0.0f, 152.0f, -6.0f, -3.0f},
+        {0x9D02, 0.0f, 0.0f, -7.0f, 139.0f, 88.0f, -16.0f, 95.0f, 95.0f, 0.0f, 122.0f, -1.0f, -16.0f},
+    };
     FontDrawPacket back;
     FontDrawPacket draw;
-    PanelWidths left;
-    PanelWidths right;
-    PanelConfig *p = &table.a[layout];
+    PanelConfig *p = &table[layout];
     f32 pulse;
     f32 fade;
     s32 position;
@@ -3096,32 +3036,35 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
     draw.flags = 14;
     draw.alpha = fade;
     SprToBuf(&draw);
-    left = *(PanelWidths *)sels_balance_bar_left_label_widths;
-    right = *(PanelWidths *)sels_balance_bar_right_label_widths;
-    draw = sprite_default_packet;
-    draw.image = 0x9A23;
-    sprite_set_image_rect(&draw, 0x9A23, 0, 0, left.a[main_language], 20);
-    draw.x = x + p->leftX;
-    draw.y = y + p->barY;
-    draw.z = 7.0f;
-    draw.flags = 5;
-    if (position < 16.0f + (x + p->x) + left.a[main_language]) draw.alpha = 0.4f;
-    SprToBuf(&draw);
-    draw = sprite_default_packet;
-    draw.image = 0x9A23;
-    sprite_set_image_rect(&draw, 0x9A23, (72 - right.a[main_language]), 20, right.a[main_language], 20);
-    draw.x = x + p->rightX;
-    draw.y = y + p->barY;
-    draw.z = 7.0f;
-    draw.flags = 7;
-    if (position > p->w + (x + p->x) - 16.0f - right.a[main_language]) draw.alpha = 0.4f;
-    SprToBuf(&draw);
-    if ((s32)layout != 0) {
-        font_reset();
-        font_set_type(4);
-        font_set_spacing(-4.0f, 0.0f);
-        font_set_pos(x + p->textX, y + p->textY);
-        font_print("BALANCE");
+    {
+        s32 left_widths[6] = { 67, 67, 67, 67, 67, 30 };
+        s32 right_widths[6] = { 52, 52, 52, 52, 52, 43 };
+
+        draw = sprite_default_packet;
+        draw.image = 0x9A23;
+        sprite_set_image_rect(&draw, 0x9A23, 0, 0, left_widths[main_language], 20);
+        draw.x = x + p->leftX;
+        draw.y = y + p->barY;
+        draw.z = 7.0f;
+        draw.flags = 5;
+        if (position < 16.0f + (x + p->x) + left_widths[main_language]) draw.alpha = 0.4f;
+        SprToBuf(&draw);
+        draw = sprite_default_packet;
+        draw.image = 0x9A23;
+        sprite_set_image_rect(&draw, 0x9A23, (72 - right_widths[main_language]), 20, right_widths[main_language], 20);
+        draw.x = x + p->rightX;
+        draw.y = y + p->barY;
+        draw.z = 7.0f;
+        draw.flags = 7;
+        if (position > p->w + (x + p->x) - 16.0f - right_widths[main_language]) draw.alpha = 0.4f;
+        SprToBuf(&draw);
+        if ((s32)layout != 0) {
+            font_reset();
+            font_set_type(4);
+            font_set_spacing(-4.0f, 0.0f);
+            font_set_pos(x + p->textX, y + p->textY);
+            font_print("BALANCE");
+        }
     }
 }
 
@@ -3980,29 +3923,14 @@ void sels_disp_pilot_name_japanese_fit(s16 x, s16 y, s32 align, s16 car, s16 lan
 
 
 
-#if VERSION != VERSION_JPN
-static const struct ButtonGuideGaps sels_button_guide_gaps = {
-    0x00000006U, 0x0000000AU, 0x0000000AU, 0x0000000AU, 0x0000000AU, 0x0000000AU
-};
-#endif
-
-#if VERSION != VERSION_JPN
-#if VERSION == VERSION_PAL
-static const struct ButtonGuideTextSizes sels_button_guide_text_widths = {13, 13, 13, 13, 13, 15};
-#endif
-static const struct ButtonGuideTextSizes sels_button_guide_text_heights = {
-    0x0000000EU, 0x0000000FU, 0x0000000FU, 0x0000000FU, 0x0000000FU, 0x0000000FU
-};
-#endif
-
 void sels_disp_button_guide(u32 buttons) {
     FontDrawPacket packet;
 #if VERSION != VERSION_JPN
-    struct ButtonGuideGaps gaps;
+    s32 gaps[6] = {6, 10, 10, 10, 10, 10};
 #if VERSION == VERSION_PAL
-    struct ButtonGuideTextSizes loc_widths;
+    s32 text_widths[6] = {13, 13, 13, 13, 13, 15};
 #endif
-    struct ButtonGuideTextSizes text_heights;
+    s32 text_heights[6] = {14, 15, 15, 15, 15, 15};
 #endif
     s32 start;
     s32 pass;
@@ -4017,13 +3945,6 @@ void sels_disp_button_guide(u32 buttons) {
     u8 nextBit;
     u32 bitMask;
     totalWidth = 0;
-#if VERSION != VERSION_JPN
-    gaps = sels_button_guide_gaps;
-#if VERSION == VERSION_PAL
-    loc_widths = sels_button_guide_text_widths;
-#endif
-    text_heights = sels_button_guide_text_heights;
-#endif
     packet = sprite_default_packet;
     packet.image = 0x9A02;
     packet.x = 0.0f;
@@ -4040,9 +3961,9 @@ void sels_disp_button_guide(u32 buttons) {
         textHeight = 15;
 #else
 #if VERSION == VERSION_PAL
-        textWidth = ((s32*)&loc_widths)[(s32)main_language];
+        textWidth = text_widths[(s32)main_language];
 #endif
-        textHeight = ((s32*)&text_heights)[(s32)main_language];
+        textHeight = text_heights[(s32)main_language];
 #endif
         start = 320 - totalWidth / 2;
         remaining = buttons;
@@ -4074,7 +3995,7 @@ void sels_disp_button_guide(u32 buttons) {
 #if VERSION == VERSION_JPN
             width += 10;
 #else
-            width += ((s32 *)&gaps)[(s32)main_language];
+            width += gaps[(s32)main_language];
 #endif
             bitMask = 0x80000000U >> bit;
             remaining &= ~bitMask;
@@ -4082,7 +4003,7 @@ void sels_disp_button_guide(u32 buttons) {
 #if VERSION == VERSION_JPN
         width -= 10;
 #else
-        width -= ((s32 *)&gaps)[(s32)main_language];
+        width -= gaps[(s32)main_language];
 #endif
         if (pass == 0) totalWidth = width;
     }
@@ -4168,9 +4089,6 @@ char sels_str_next_course_jpn[] = "\216\237\202\314\203R\201[\203X\202\315%s\202
 f32 sels_next_course_scale = 1.0f;
 char sels_str_format_1d[4] = "%1d";
 
-typedef struct {
-    const char *p[9];
-} ButtonLabels;
 
 
 #if VERSION == VERSION_PAL
@@ -4223,10 +4141,10 @@ void sels_disp_ac_button_guide(u32 buttons, s32 alternate) {
             width = 0;
             start = 320 - totalWidth / 2;
             while (remaining != 0) {
-                ButtonLabels tab = {sels_caption_letter_select_jpn, sels_caption_select_jpn, sels_caption_setting_jpn, help_change_color_japanese, help_select_ghost_japanese, help_delete_japanese, sels_str_empty, sels_caption_skip_jpn, help_enter_japanese};
+                const char *tab[9] = {sels_caption_letter_select_jpn, sels_caption_select_jpn, sels_caption_setting_jpn, help_change_color_japanese, help_select_ghost_japanese, help_delete_japanese, sels_str_empty, sels_caption_skip_jpn, help_enter_japanese};
                 width += sels_disp_ac_control_icon(pass, width + start, 0x1AC, button);
                 if (button != 6) {
-                    label = tab.p[button];
+                    label = tab[button];
                     font_set_scale(0.5833333f, 0.5833333f);
                     if (pass != 0) {
                         font_set_pos((width + start), 432.0f);
@@ -4490,58 +4408,11 @@ void sels_reset_mul_color(void) {
                1.0f, 1.0f);
 }
 
-#if VERSION == VERSION_JPN
-struct Copy200 { u32 words[10]; };  /* one language */
-#else
-struct Copy200 { u32 words[10][5]; };
-#endif
-
-static char *const sels_story_chapter_hints[][VERSION_SELECT(5, 5, 1)] = {
-#if VERSION != VERSION_JPN
-    {sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty},
-#endif
-#if VERSION == VERSION_USA
-    {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules},
-    {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders},
-    {sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps},
-    {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy},
-    {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks},
-    {sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns},
-    {sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas},
-    {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines},
-    {sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail},
-#endif
-#if VERSION == VERSION_JPN
-    {sels_str_empty},
-    {sels_hint_pick_up_all_capsules},
-    {sels_hint_dodge_falling_boulders},
-    {sels_hint_use_the_jumps},
-    {sels_hint_crash_rivals_for_energy},
-    {sels_hint_get_energy_tanks},
-    {sels_hint_use_drift_turns},
-    {sels_hint_use_pit_areas},
-    {sels_hint_avoid_deathborn_and_mines},
-    {sels_hint_no_guardrail},
-#endif
-#if VERSION == VERSION_PAL
-    {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules_ger, sels_hint_pick_up_all_capsules_fra, sels_hint_pick_up_all_capsules_spa, sels_hint_pick_up_all_capsules_ita},
-    {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders_ger, sels_hint_dodge_falling_boulders_fra, sels_hint_dodge_falling_boulders_spa, sels_hint_dodge_falling_boulders_ita},
-    {sels_hint_use_the_jumps, sels_hint_use_the_jumps_ger, sels_hint_use_the_jumps_fra, sels_hint_use_the_jumps_spa, sels_hint_use_the_jumps_ita},
-    {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy_ger, sels_hint_crash_rivals_for_energy_fra, sels_hint_crash_rivals_for_energy_spa, sels_hint_crash_rivals_for_energy_ita},
-    {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks_ger, sels_hint_get_energy_tanks_fra, sels_hint_get_energy_tanks_spa, sels_hint_get_energy_tanks_ita},
-    {sels_hint_use_drift_turns, sels_hint_use_drift_turns_ger, sels_hint_use_drift_turns_fra, sels_hint_use_drift_turns_spa, sels_hint_use_drift_turns_ita},
-    {sels_hint_use_pit_areas, sels_hint_use_pit_areas_ger, sels_hint_use_pit_areas_fra, sels_hint_use_pit_areas_spa, sels_hint_use_pit_areas_ita},
-    {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines_ger, sels_hint_avoid_deathborn_and_mines_fra, sels_hint_avoid_deathborn_and_mines_spa, sels_hint_avoid_deathborn_and_mines_ita},
-    {sels_hint_no_guardrail, sels_hint_no_guardrail_ger, sels_hint_no_guardrail_fra, sels_hint_no_guardrail_spa, sels_hint_no_guardrail_ita},
-#endif
-};
-
 void SelS_MiniStageDisp(void *context) {
     u8 *course_ptr = context;
     char buf[256];
     FontDrawPacket story_title;
     FontDrawPacket course_title;
-    struct Copy200 hints;
     s8 tempbyte;
     u32 idx;
     f32 stage_scale;
@@ -4552,7 +4423,47 @@ void SelS_MiniStageDisp(void *context) {
     sels_disp_polygon_bg_common(1, 0);
     SelS_DispSpriteBG();
     if (mode_current == MD_STORY) {
-        hints = *(struct Copy200 *)sels_story_chapter_hints;
+        /* by chapter and language; Japan has one language */
+#if VERSION == VERSION_JPN
+        const char *hints[10] = {
+            sels_str_empty,
+            sels_hint_pick_up_all_capsules,
+            sels_hint_dodge_falling_boulders,
+            sels_hint_use_the_jumps,
+            sels_hint_crash_rivals_for_energy,
+            sels_hint_get_energy_tanks,
+            sels_hint_use_drift_turns,
+            sels_hint_use_pit_areas,
+            sels_hint_avoid_deathborn_and_mines,
+            sels_hint_no_guardrail,
+        };
+#else
+        const char *hints[10][5] = {
+            {sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty},
+#if VERSION == VERSION_USA
+            {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules},
+            {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders},
+            {sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps, sels_hint_use_the_jumps},
+            {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy},
+            {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks, sels_hint_get_energy_tanks},
+            {sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns, sels_hint_use_drift_turns},
+            {sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas, sels_hint_use_pit_areas},
+            {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines},
+            {sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail, sels_hint_no_guardrail},
+#else
+            {sels_hint_pick_up_all_capsules, sels_hint_pick_up_all_capsules_ger, sels_hint_pick_up_all_capsules_fra, sels_hint_pick_up_all_capsules_spa, sels_hint_pick_up_all_capsules_ita},
+            {sels_hint_dodge_falling_boulders, sels_hint_dodge_falling_boulders_ger, sels_hint_dodge_falling_boulders_fra, sels_hint_dodge_falling_boulders_spa, sels_hint_dodge_falling_boulders_ita},
+            {sels_hint_use_the_jumps, sels_hint_use_the_jumps_ger, sels_hint_use_the_jumps_fra, sels_hint_use_the_jumps_spa, sels_hint_use_the_jumps_ita},
+            {sels_hint_crash_rivals_for_energy, sels_hint_crash_rivals_for_energy_ger, sels_hint_crash_rivals_for_energy_fra, sels_hint_crash_rivals_for_energy_spa, sels_hint_crash_rivals_for_energy_ita},
+            {sels_hint_get_energy_tanks, sels_hint_get_energy_tanks_ger, sels_hint_get_energy_tanks_fra, sels_hint_get_energy_tanks_spa, sels_hint_get_energy_tanks_ita},
+            {sels_hint_use_drift_turns, sels_hint_use_drift_turns_ger, sels_hint_use_drift_turns_fra, sels_hint_use_drift_turns_spa, sels_hint_use_drift_turns_ita},
+            {sels_hint_use_pit_areas, sels_hint_use_pit_areas_ger, sels_hint_use_pit_areas_fra, sels_hint_use_pit_areas_spa, sels_hint_use_pit_areas_ita},
+            {sels_hint_avoid_deathborn_and_mines, sels_hint_avoid_deathborn_and_mines_ger, sels_hint_avoid_deathborn_and_mines_fra, sels_hint_avoid_deathborn_and_mines_spa, sels_hint_avoid_deathborn_and_mines_ita},
+            {sels_hint_no_guardrail, sels_hint_no_guardrail_ger, sels_hint_no_guardrail_fra, sels_hint_no_guardrail_spa, sels_hint_no_guardrail_ita},
+#endif
+        };
+#endif
+
         tempbyte = story_progress.chapter;
         story_title = sprite_default_packet;
         story_title.image = 0xBA16;
@@ -4571,9 +4482,9 @@ void SelS_MiniStageDisp(void *context) {
         stage_draw_select(1, 1, left * screen_get_fb_width(), top, width * screen_get_fb_width(),
                    (screen_get_xfb_height() - top) - 1.0e1f, stage_scale);
 #if VERSION == VERSION_JPN
-        sprintf(buf, sels_str_format_s, hints.words[(s8)tempbyte]);
+        sprintf(buf, sels_str_format_s, hints[(s8)tempbyte]);
 #else
-        sprintf(buf, sels_str_format_s, hints.words[tempbyte][main_language]);
+        sprintf(buf, sels_str_format_s, hints[tempbyte][main_language]);
 #endif
         sels_disp_message_bar_sized(buf, race_select.flags & 0x40000000);
         return;
@@ -5278,18 +5189,14 @@ void sels_disp_ax_course_record_window(s32 x, s32 y, u32 image, s32 y_offset) {
 }
 
 /* Labels aligned like the player icon beside them. */
-static const SelPlayerNameText sels_str_default_name_gomiokatamaki = {"\202\262\202\335\202\250\202\251\202\275\202\334\202\253\201\232"};
-
-static const SelPlayerTitleText sels_str_default_title_kohitsuji_license = {"\202\261\202\320\202\302\202\266\202\314\202Q\202P\213\211\203\211\203C\203Z\203\223\203X\201\232"};
-
 void sels_disp_own_player_name(void *ctx) {
-    SelPlayerNameText name = sels_str_default_name_gomiokatamaki;
-    SelPlayerTitleText text = sels_str_default_title_kohitsuji_license;
+    char name[17] = {"\202\262\202\335\202\250\202\251\202\275\202\334\202\253\201\232"};
+    char text[29] = {"\202\261\202\320\202\302\202\266\202\314\202Q\202P\213\211\203\211\203C\203Z\203\223\203X\201\232"};
     FontDrawPacket packet;
     int n;
     u32 format = 9;
-    char *namep = name.s;
-    char *textp = text.s;
+    char *namep = name;
+    char *textp = text;
 
     n = car_get_own_player_index();
 
@@ -5533,49 +5440,36 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
 
 extern void car_free_emblem_models(void* object);
 
-typedef struct {
-    s16 first;
-    u16 pad;
-    const char *vals[6];
-} WeightClassRow;
-
-typedef struct {
-    WeightClassRow e[5];
-} EntryTable;
-
 /* A threshold and its label in English, German, French, Spanish, Italian, Japanese. */
 typedef struct {
-    u32 value;
+    s16 min_weight;
     char *text[6];
-} TextRow;
-
-static const TextRow sels_weight_class_text_rows[] = {
-#if VERSION != VERSION_PAL
-    {0x0AF00000U, {sels_caption_very_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_heavy_load_jpn}},
-    {0x07080000U, {sels_caption_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_heavy_load_jpn}},
-    {0x04B00000U, {sels_caption_medium_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_medium_load_jpn}},
-    {0x03200000U, {sels_caption_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_light_load_jpn}},
-    {0x00000000U, {sels_caption_very_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_light_load_jpn}},
-#else
-    {0x0AF00000U, {sels_caption_very_heavy_load, sels_caption_very_heavy_load_ger, sels_caption_very_heavy_load_fra, sels_caption_very_heavy_load_spa, sels_caption_very_heavy_load_ita, sels_caption_very_heavy_load_jpn}},
-    {0x07080000U, {sels_caption_heavy_load, sels_caption_heavy_load_ger, sels_caption_heavy_load_fra, sels_caption_heavy_load_spa, sels_caption_heavy_load_ita, sels_caption_heavy_load_jpn}},
-    {0x04B00000U, {sels_caption_medium_load, sels_caption_medium_load_ger, sels_caption_medium_load_fra, sels_caption_medium_load_spa, sels_caption_medium_load_ita, sels_caption_medium_load_jpn}},
-    {0x03200000U, {sels_caption_light_load, sels_caption_light_load_ger, sels_caption_light_load_fra, sels_caption_light_load_spa, sels_caption_light_load_ita, sels_caption_light_load_jpn}},
-    {0x00000000U, {sels_caption_very_light_load, sels_caption_very_light_load_ger, sels_caption_very_light_load_fra, sels_caption_very_light_load_spa, sels_caption_very_light_load_ita, sels_caption_very_light_load_jpn}},
-#endif
-};
+} WeightClass;
 
 char *sels_get_weight_class_text(f32 farg0, s16 language, char *buffer) {
-    EntryTable tbl;
-    WeightClassRow* p;
+    WeightClass classes[5] = {    
+#if VERSION != VERSION_PAL
+        {2800, {sels_caption_very_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_heavy_load_jpn}},
+        {1800, {sels_caption_heavy_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_heavy_load_jpn}},
+        {1200, {sels_caption_medium_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_medium_load_jpn}},
+        {800, {sels_caption_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_light_load_jpn}},
+        {0, {sels_caption_very_light_load, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_very_light_load_jpn}},
+#else
+        {2800, {sels_caption_very_heavy_load, sels_caption_very_heavy_load_ger, sels_caption_very_heavy_load_fra, sels_caption_very_heavy_load_spa, sels_caption_very_heavy_load_ita, sels_caption_very_heavy_load_jpn}},
+        {1800, {sels_caption_heavy_load, sels_caption_heavy_load_ger, sels_caption_heavy_load_fra, sels_caption_heavy_load_spa, sels_caption_heavy_load_ita, sels_caption_heavy_load_jpn}},
+        {1200, {sels_caption_medium_load, sels_caption_medium_load_ger, sels_caption_medium_load_fra, sels_caption_medium_load_spa, sels_caption_medium_load_ita, sels_caption_medium_load_jpn}},
+        {800, {sels_caption_light_load, sels_caption_light_load_ger, sels_caption_light_load_fra, sels_caption_light_load_spa, sels_caption_light_load_ita, sels_caption_light_load_jpn}},
+        {0, {sels_caption_very_light_load, sels_caption_very_light_load_ger, sels_caption_very_light_load_fra, sels_caption_very_light_load_spa, sels_caption_very_light_load_ita, sels_caption_very_light_load_jpn}},
+#endif
+    };
+    WeightClass *p;
     s16 i;
 
-    tbl = *(const EntryTable*)sels_weight_class_text_rows;
-    p = tbl.e;
+    p = classes;
     i = 0;
     while (1) {
-        if (farg0 >= p->first) {
-            strcpy(buffer, tbl.e[i].vals[language]);
+        if (farg0 >= p->min_weight) {
+            strcpy(buffer, classes[i].text[language]);
             return buffer;
         }
         p++;
@@ -5713,17 +5607,6 @@ int sels_is_practice_setting_disabled(u32 row) {
 }
 
 
-typedef struct {
-    char *text[VERSION_SELECT(9, 9, 7)][6];
-} SettingValueTextTable;
-/* the words of the settings; Japan's table has no With and Without */
-typedef SettingValueTextTable PanelWords;
-typedef struct {
-    char *text[9][6];
-} SettingLabelTextTable;
-typedef struct {
-    char *text[4][6];
-} ClassNameTextTable;
 
 #if VERSION == VERSION_USA
 char sels_caption_live_camera[12] = "Live Camera";
@@ -5963,91 +5846,86 @@ static inline s16 sels_is_vs_setting_disabled_inline(s16 row, RaceSelect *state)
 }
 /* REVIEW NOTE: PANEL_MAX is inferred. Retail evaluates the clamped quotient again at each use, which a
    macro argument does and an inline function does not; sels_disp_menu_window has the same pair. */
-#define PRINT_VALUE(n) font_printf(sels_str_format_s, values.text[n][main_language])
+#define PRINT_VALUE(n) font_printf(sels_str_format_s, values[n][main_language])
 /* PAL keeps the longer words of its languages to a width */
 #if VERSION == VERSION_PAL
 #define PRINT_FIT(width, text) font_printf_fit_width(width, sels_str_format_s, text)
 #else
 #define PRINT_FIT(width, text) font_printf(sels_str_format_s, text)
 #endif
-#define PRINT_WORD(n) PRINT_FIT(124.0f, values.text[n][main_language])
+#define PRINT_WORD(n) PRINT_FIT(124.0f, values[n][main_language])
 
 char sels_caption_master_jpn[0xc] = "\203}\203X\203^\201[";
 
-static const SettingValueTextTable sels_race_settings_value_texts = {{
+void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practice, f32 z) {
+    /* the words of the settings; Japan's table has no With and Without */
+    char *values[VERSION_SELECT(9, 9, 7)][6] = {    
 #if VERSION != VERSION_PAL
-    {sels_caption_live_camera, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_live_camera_jpn},
-    {sels_caption_course_map, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_course_map_jpn},
-    {sels_caption_on, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_on_jpn},
-    {sels_caption_off, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_off_jpn},
+        {sels_caption_live_camera, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_live_camera_jpn},
+        {sels_caption_course_map, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_course_map_jpn},
+        {sels_caption_on, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_on_jpn},
+        {sels_caption_off, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_off_jpn},
 #endif
 #if VERSION == VERSION_USA
-    {sels_caption_with, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_on_jpn},
-    {sels_caption_without, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_off_jpn},
+        {sels_caption_with, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_on_jpn},
+        {sels_caption_without, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_off_jpn},
 #endif
 #if VERSION != VERSION_PAL
-    {sels_caption_vertical, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_vertical_jpn},
-    {sels_caption_horizontal, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_horizontal_jpn},
-    {sels_caption_free_run, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_free_run_jpn},
+        {sels_caption_vertical, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_vertical_jpn},
+        {sels_caption_horizontal, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_horizontal_jpn},
+        {sels_caption_free_run, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_free_run_jpn},
 #else
-    {sels_caption_live_camera, sels_caption_live_camera_ger, sels_caption_live_camera_fra, sels_caption_live_camera_spa, sels_caption_live_camera_ita, sels_caption_live_camera_jpn},
-    {sels_caption_course_map, sels_caption_course_map_ger, sels_caption_course_map_fra, sels_caption_course_map_spa, sels_caption_course_map_ita, sels_caption_course_map_jpn},
-    {sels_caption_on, sels_caption_on_ger, sels_caption_on_fra, sels_caption_on_spa, sels_caption_on_ita, sels_caption_on_jpn},
-    {sels_caption_off, sels_caption_off_ger, sels_caption_off_fra, sels_caption_off_spa, sels_caption_off_ita, sels_caption_off_jpn},
-    {sels_caption_with, sels_caption_with_ger, sels_caption_with_fra, sels_caption_on_spa, sels_caption_on_ita, sels_caption_on_jpn},
-    {sels_caption_without, sels_caption_without_ger, sels_caption_without_fra, sels_caption_off_spa, sels_caption_off_ita, sels_caption_off_jpn},
-    {sels_caption_vertical, sels_caption_vertical_ger, sels_caption_vertical_fra, sels_caption_vertical_spa, sels_caption_vertical_fra, sels_caption_vertical_jpn},
-    {sels_caption_horizontal, sels_caption_horizontal, sels_caption_horizontal_fra, sels_caption_horizontal_spa, sels_caption_horizontal_ita, sels_caption_horizontal_jpn},
-    {sels_caption_free_run, sels_caption_free_run_ger, sels_caption_free_run_fra, sels_caption_free_run_spa, sels_caption_free_run_ita, sels_caption_free_run_jpn},
+        {sels_caption_live_camera, sels_caption_live_camera_ger, sels_caption_live_camera_fra, sels_caption_live_camera_spa, sels_caption_live_camera_ita, sels_caption_live_camera_jpn},
+        {sels_caption_course_map, sels_caption_course_map_ger, sels_caption_course_map_fra, sels_caption_course_map_spa, sels_caption_course_map_ita, sels_caption_course_map_jpn},
+        {sels_caption_on, sels_caption_on_ger, sels_caption_on_fra, sels_caption_on_spa, sels_caption_on_ita, sels_caption_on_jpn},
+        {sels_caption_off, sels_caption_off_ger, sels_caption_off_fra, sels_caption_off_spa, sels_caption_off_ita, sels_caption_off_jpn},
+        {sels_caption_with, sels_caption_with_ger, sels_caption_with_fra, sels_caption_on_spa, sels_caption_on_ita, sels_caption_on_jpn},
+        {sels_caption_without, sels_caption_without_ger, sels_caption_without_fra, sels_caption_off_spa, sels_caption_off_ita, sels_caption_off_jpn},
+        {sels_caption_vertical, sels_caption_vertical_ger, sels_caption_vertical_fra, sels_caption_vertical_spa, sels_caption_vertical_fra, sels_caption_vertical_jpn},
+        {sels_caption_horizontal, sels_caption_horizontal, sels_caption_horizontal_fra, sels_caption_horizontal_spa, sels_caption_horizontal_ita, sels_caption_horizontal_jpn},
+        {sels_caption_free_run, sels_caption_free_run_ger, sels_caption_free_run_fra, sels_caption_free_run_spa, sels_caption_free_run_ita, sels_caption_free_run_jpn},
 #endif
-}};
-
-static const SettingLabelTextTable sels_race_settings_labels = {{
+    };
+    char *labels[9][6] = {    
 #if VERSION != VERSION_PAL
-    {sels_caption_lap_s, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_lap_count_jpn},
-    {sels_caption_handicap, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_handicap_jpn},
-    {sels_caption_restore, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_restore_jpn},
-    {sels_caption_cpu, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_cpu},
+        {sels_caption_lap_s, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_lap_count_jpn},
+        {sels_caption_handicap, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_handicap_jpn},
+        {sels_caption_restore, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_restore_jpn},
+        {sels_caption_cpu, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_cpu},
 #endif
 #if VERSION == VERSION_USA
-    {sels_caption_cpu, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_cpu},
+        {sels_caption_cpu, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_cpu},
 #endif
 #if VERSION == VERSION_JPN
-    {sels_caption_enemy_num, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_cpu},
+        {sels_caption_enemy_num, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_cpu},
 #endif
 #if VERSION != VERSION_PAL
-    {sels_caption_class, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_class_jpn},
-    {sels_caption_fourth_monitor, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_fourth_monitor_jpn},
-    {sels_caption_split_screen, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_split_screen_jpn},
-    {sels_caption_ok, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_ok},
+        {sels_caption_class, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_class_jpn},
+        {sels_caption_fourth_monitor, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_fourth_monitor_jpn},
+        {sels_caption_split_screen, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_split_screen_jpn},
+        {sels_caption_ok, sels_str_empty, sels_str_empty, sels_str_empty, sels_str_empty, sels_caption_ok},
 #else
-    {sels_caption_lap_s, sels_caption_lap_s_ger, sels_caption_lap_s_fra, sels_caption_lap_s_spa, sels_caption_lap_s_ita, sels_caption_lap_count_jpn},
-    {sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap_ita, sels_caption_handicap_jpn},
-    {sels_caption_restore, sels_caption_restore_ger, sels_caption_restore_fra, sels_caption_restore_spa, sels_caption_restore_ita, sels_caption_restore_jpn},
-    {sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu},
-    {sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu},
-    {sels_caption_class, sels_caption_class_ger, sels_caption_class_fra, sels_caption_class_spa, sels_caption_class_ita, sels_caption_class_jpn},
-    {sels_caption_fourth_monitor, sels_caption_fourth_monitor_ger, sels_caption_fourth_monitor_fra, sels_caption_fourth_monitor_spa, sels_caption_fourth_monitor_ita, sels_caption_fourth_monitor_jpn},
-    {sels_caption_split_screen, sels_caption_split_screen_ger, sels_caption_split_screen_fra, sels_caption_split_screen_spa, sels_caption_split_screen_ita, sels_caption_split_screen_jpn},
-    {sels_caption_ok, sels_caption_ok_ger, sels_caption_ok, sels_caption_ok_spa, sels_caption_ok_ita, sels_caption_ok},
+        {sels_caption_lap_s, sels_caption_lap_s_ger, sels_caption_lap_s_fra, sels_caption_lap_s_spa, sels_caption_lap_s_ita, sels_caption_lap_count_jpn},
+        {sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap, sels_caption_handicap_ita, sels_caption_handicap_jpn},
+        {sels_caption_restore, sels_caption_restore_ger, sels_caption_restore_fra, sels_caption_restore_spa, sels_caption_restore_ita, sels_caption_restore_jpn},
+        {sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu},
+        {sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu, sels_caption_cpu},
+        {sels_caption_class, sels_caption_class_ger, sels_caption_class_fra, sels_caption_class_spa, sels_caption_class_ita, sels_caption_class_jpn},
+        {sels_caption_fourth_monitor, sels_caption_fourth_monitor_ger, sels_caption_fourth_monitor_fra, sels_caption_fourth_monitor_spa, sels_caption_fourth_monitor_ita, sels_caption_fourth_monitor_jpn},
+        {sels_caption_split_screen, sels_caption_split_screen_ger, sels_caption_split_screen_fra, sels_caption_split_screen_spa, sels_caption_split_screen_ita, sels_caption_split_screen_jpn},
+        {sels_caption_ok, sels_caption_ok_ger, sels_caption_ok, sels_caption_ok_spa, sels_caption_ok_ita, sels_caption_ok},
 #endif
-}};
-
-static const ClassNameTextTable sels_race_settings_class_names = {{
-    {sels_caption_novice, sels_caption_novice_ger, sels_caption_novice_fra, sels_caption_novice_spa, sels_caption_novice_ita, sels_caption_novice_jpn},
+    };
+    char *class_names[4][6] = {    
+        {sels_caption_novice, sels_caption_novice_ger, sels_caption_novice_fra, sels_caption_novice_spa, sels_caption_novice_ita, sels_caption_novice_jpn},
 #if VERSION != VERSION_PAL
-    {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard_ita, sels_caption_standard_jpn},
+        {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard_ita, sels_caption_standard_jpn},
 #else
-    {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard, sels_caption_standard_jpn},
+        {sels_caption_standard, sels_caption_standard_ger, sels_caption_standard_fra, sels_caption_standard_spa, sels_caption_standard, sels_caption_standard_jpn},
 #endif
-    {sels_caption_expert, sels_caption_expert_ger, sels_caption_expert_fra, sels_caption_expert_spa, sels_caption_expert_ita, sels_caption_expert_jpn},
-    {sels_caption_master, sels_caption_master_ger, sels_caption_master_fra, sels_caption_master_spa, sels_caption_master_ita, sels_caption_master_jpn},
-}};
-
-void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practice, f32 z) {
-    PanelWords values;
-    SettingLabelTextTable labels;
-    ClassNameTextTable choices;
+        {sels_caption_expert, sels_caption_expert_ger, sels_caption_expert_fra, sels_caption_expert_spa, sels_caption_expert_ita, sels_caption_expert_jpn},
+        {sels_caption_master, sels_caption_master_ger, sels_caption_master_fra, sels_caption_master_spa, sels_caption_master_ita, sels_caption_master_jpn},
+    };
     char *(*labelRow)[6];
     s32 value_x;
     s16 row;
@@ -6062,9 +5940,6 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
     f32 half;
     u32 old_anchor;
     RaceSelect *state;
-    values = *&sels_race_settings_value_texts;
-    labels = sels_race_settings_labels;
-    choices = sels_race_settings_class_names;
     alpha = 1.0f;
     scale = 0.8f;
     originX = x + 21 - (s16)width / 2;
@@ -6089,7 +5964,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
     font_set_scale(scale, scale);
     font_set_alpha(alpha);
     font_set_z(z);
-    labelRow = labels.text;
+    labelRow = labels;
     state = &race_select;
     arrowOffset = 12.0f * scale;
     selectedAlpha = 0.5f * alpha;
@@ -6192,7 +6067,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
             } else font_printf("%02d", state->vs_lap_num);
             break;
         case 5:
-            PRINT_FIT(124.0f, choices.text[state->class_id][main_language]);
+            PRINT_FIT(124.0f, class_names[state->class_id][main_language]);
             break;
         }
         originY += 23;
@@ -6313,24 +6188,18 @@ void sels_disp_course_background(u8 course, int is_record, int is_story) {
     sprite_draw_now(&obj);
 }
 
-typedef struct {
-    u32 words[11];
-} U32x11;
 
-
-static const u32 sels_cup_icon_image_ids[11] = {
-    0x0000A102U, 0x0000A102U, 0x0000A103U, 0x0000A104U, 0x0000A105U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A102U, 0x0000A102U
-};
 
 void sels_disp_cup_icons(s16 cup, s32 x, s32 y) {
-    U32x11 ids;
+    u32 ids[11] = {
+        0x0000A102U, 0x0000A102U, 0x0000A103U, 0x0000A104U, 0x0000A105U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A106U, 0x0000A102U, 0x0000A102U
+    };
     FontDrawPacket packet;
     f32 v;
 
-    ids = *(U32x11 *)sels_cup_icon_image_ids;
 
     packet = sprite_default_packet;
-    packet.image = ids.words[cup];
+    packet.image = ids[cup];
     packet.x = x;
     packet.y = y;
     packet.z = 5.0e1f;
@@ -6366,23 +6235,20 @@ void sels_disp_cup_glow(u8 cup, u32 x, u32 y, u32 z, f32 size_scale) {
 }
 
 
-static const Tbl sels_cup_glow_colors = {{
-    {0xFF, 0x83, 0xF2, 0x00},
-    {0x00, 0xCA, 0xFF, 0x00},
-    {0x00, 0xF0, 0xAE, 0x00},
-    {0xF0, 0xEC, 0xAA, 0x00},
-    {0xD4, 0x18, 0x93, 0x00}
-}};
-
 void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scale, f32 brightness)
 {
-    Tbl tbl;
+    Rgba tbl[5] = {
+        {0xFF, 0x83, 0xF2, 0x00},
+        {0x00, 0xCA, 0xFF, 0x00},
+        {0x00, 0xF0, 0xAE, 0x00},
+        {0xF0, 0xEC, 0xAA, 0x00},
+        {0xD4, 0x18, 0x93, 0x00}
+    };
     FontDrawPacket pkt;
     s32 idx;
     s32 j;
     f32 v;
 
-    tbl = sels_cup_glow_colors;
     j = (cup & 0xFF) - 1;
     if (j < 0) {
         idx = 0;
@@ -6400,9 +6266,9 @@ void sels_disp_cup_glow_at_brightness(u8 cup, s32 x, s32 y, s32 z, f32 size_scal
     pkt.z = z;
     pkt.scale_x *= size_scale;
     pkt.scale_y *= size_scale;
-    pkt.color.r = v * tbl.e[(u8)idx].r;
-    pkt.color.g = v * tbl.e[(u8)idx].g;
-    pkt.color.b = v * tbl.e[(u8)idx].b;
+    pkt.color.r = v * tbl[(u8)idx].r;
+    pkt.color.g = v * tbl[(u8)idx].g;
+    pkt.color.b = v * tbl[(u8)idx].b;
     pkt.flags = 0x4000000 + 0xA;
     pkt.vertex_callback = sprite_additive_callback;
     SprToBuf(&pkt);
@@ -6433,26 +6299,12 @@ void sels_disp_course_name(s16 course) {
     font_print(background_course_names_by_language[(s16)course][main_language]);
 }
 
-typedef struct {
-    u16 v[6];
-} SelsWindowDecoWidths;
 
-typedef struct {
-    u16 v[5];
-} SelsWindowDecoXSteps;
-
-static const SelsWindowDecoWidths sels_window_deco_5_courses_widths = {
-    {0x2C, 0x14, 0x14, 0x14, 0x14, 0x2C}
-};
-
-static const SelsWindowDecoXSteps sels_window_deco_5_courses_x_steps = {
-    {0x60, 0x52, 0x52, 0x52, 0x60}
-};
 
 void sels_disp_window_deco_5_courses(s32 x, s32 y) {
     FontDrawPacket packet;
-    SelsWindowDecoWidths widths;
-    SelsWindowDecoXSteps x_steps;
+    u16 widths[6] = {0x2C, 0x14, 0x14, 0x14, 0x14, 0x2C};
+    u16 x_steps[5] = {0x60, 0x52, 0x52, 0x52, 0x60};
     u16 *width_ptr;
     u16 *step_ptr;
     s32 x_offset;
@@ -6461,13 +6313,11 @@ void sels_disp_window_deco_5_courses(s32 x, s32 y) {
     u32 image;
     const FontDrawPacket *src;
 
-    widths = sels_window_deco_5_courses_widths;
-    x_steps = sels_window_deco_5_courses_x_steps;
     image = 0xA10F;
     x_offset = 0;
     src_x = 0;
-    width_ptr = widths.v;
-    step_ptr = x_steps.v;
+    width_ptr = widths;
+    step_ptr = x_steps;
     i = 0;
     src = &sprite_default_packet;
     do {
@@ -6492,17 +6342,10 @@ void sels_disp_window_deco_5_courses(s32 x, s32 y) {
 }
 
 
-typedef struct {
-    u16 v[7];
-} Copy922C;
-
-static const Copy922C sels_window_deco_6_courses_widths = {{0x2C, 0x14, 0x14, 0x14, 0x14, 0x14, 0x2C}};
-
-static const SelsWindowDecoWidths sels_window_deco_6_courses_x_steps = {{0x60, 0x52, 0x52, 0x52, 0x52, 0x60}};
 
 void sels_disp_window_deco_6_courses(s32 x, s32 y) {
-	Copy922C wid;
-	SelsWindowDecoWidths ln;
+	u16 wid[7] = {0x2C, 0x14, 0x14, 0x14, 0x14, 0x14, 0x2C};
+	u16 ln[6] = {0x60, 0x52, 0x52, 0x52, 0x52, 0x60};
 	FontDrawPacket pkt;
 	u32 xoff = 0;
 	s32 aoff = 0;
@@ -6512,38 +6355,29 @@ void sels_disp_window_deco_6_courses(s32 x, s32 y) {
 	u32 id = 0xA10F;
 	s16 w;
 
-	wid = sels_window_deco_6_courses_widths;	ln = sels_window_deco_6_courses_x_steps;
 
 	for (i = 0; i < 7; i++) {
 		pkt = sprite_default_packet;
 		pkt.image = id;
 		w = bitmap_get_image_height(pkt.image);
 		sprite_set_image_rect(&pkt, pkt.image, aoff, 0,
-			wid.v[i], w);
+			wid[i], w);
 		pkt.x = (s32)(((base_x) + 0x16) + xoff);
 		pkt.y = base_y + 0x12;
 		pkt.z = 7.0e1f;
 		pkt.flags = 10;
 		SprToBuf(&pkt);
-		xoff += ln.v[i];
-		aoff += wid.v[i];
+		xoff += ln[i];
+		aoff += wid[i];
 	}
 }
 
 
-typedef struct {
-    u8 a[111];
-} CourseDifficultyTable;
 
-
-static const CourseDifficultyTable sels_course_difficulty_stars = {
-    {0x00U, 0x01U, 0x00U, 0x04U, 0x00U, 0x04U, 0x00U, 0x02U, 0x03U, 0x04U, 0x03U, 0x03U, 0x00U, 0x03U, 0x02U, 0x02U, 0x01U, 0x04U, 0x00U, 0x00U, 0x00U, 0x05U, 0x00U, 0x00U, 0x03U, 0x04U, 0x02U, 0x05U, 0x06U, 0x03U, 0x00U, 0x02U, 0x03U, 0x04U, 0x05U, 0x06U, 0x01U, 0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U}
-};
 
 void sels_disp_course_difficulty(s16 course) {
-    CourseDifficultyTable loc;
+    u8 loc[111] = {0, 1, 0, 4, 0, 4, 0, 2, 3, 4, 3, 3, 0, 3, 2, 2, 1, 4, 0, 0, 0, 5, 0, 0, 3, 4, 2, 5, 6, 3, 0, 2, 3, 4, 5, 6, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     u8 i;
-    loc = sels_course_difficulty_stars;
     font_reset();
     font_set_vertex_callback(sprite_outline_callback);
     font_set_vertex_callback_param(0.0f);
@@ -6570,7 +6404,7 @@ void sels_disp_course_difficulty(s16 course) {
     font_set_align(0);
 #endif
 #endif
-    for (i = 1; i <= loc.a[CLAMP_LOW_FIRST(course, 0, 110)]; i++) {
+    for (i = 1; i <= loc[CLAMP_LOW_FIRST(course, 0, 110)]; i++) {
         font_set_pos((i * 18 + VERSION_SELECT(300, 300, 323)), 3.0e2f);
         font_print((const char *)&sels_str_difficulty_star);
     }

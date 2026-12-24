@@ -95012,9 +95012,6 @@ typedef signed long InterviewIndex;
 
 typedef unsigned long InterviewStringIndex;
 
-typedef struct GXColors {
-GXColor c[3];
-} GXColors;
 
 extern int free_camera_is_editor_open(void);
 
@@ -95027,7 +95024,7 @@ void interview_draw_debug(void) {
     CamParams *cam;
     const char *name;
     GXColor grey;
-    GXColors cols = { { {0x00, 0xFF, 0x00, 0xFF}, {0x80, 0x80, 0x80, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF} } };
+    GXColor cols[3] = { {0x00, 0xFF, 0x00, 0xFF}, {0x80, 0x80, 0x80, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF} };
     char label[0x20];
     char buf[0x84];
     cam = free_camera_get();
@@ -95038,8 +95035,8 @@ void interview_draw_debug(void) {
     font_set_z(2.0f );
     font_set_scale(0.5f , 0.5f );
     font_set_pos(10.0f , 100.0f );
-    white = interview_get_debug_color(cols.c, 2);
-    grey = interview_get_debug_color(cols.c, 1);
+    white = interview_get_debug_color(cols, 2);
+    grey = interview_get_debug_color(cols, 1);
     entry = interview_robs[0];
     for (i = 0; i < 12; i++) {
         if (i < 8) {
@@ -95048,7 +95045,7 @@ void interview_draw_debug(void) {
             name = "interviewer";
         }
         if (i == interview_debug_cursor) {
-            font_set_color(interview_get_debug_color(cols.c, 0));
+            font_set_color(interview_get_debug_color(cols, 0));
         } else {
             font_set_color(white);
         }

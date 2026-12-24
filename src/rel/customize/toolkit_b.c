@@ -1,3 +1,4 @@
+#include "game/shop_item.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/spline_c_api.h"
@@ -57,7 +58,7 @@ extern MachineParts customize_garage_part_models[4];
 extern CarMapCell customize_car_map_cells[7][7];
 extern s16 customize_shop_part_count;
 extern CustomizeStockParts customize_part_models;
-extern CustomizeShopItem customize_shop_items[44];
+extern ShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
 extern s16 customize_garage_anim_counter;
 extern s16 customize_cursor_car;
@@ -1222,7 +1223,7 @@ s32 customize_parts_shop_view_callback(void *context) {
 }
 
 s32 customize_item_shop_view_callback(void *context) {
-    CustomizeShopItem *item;
+    ShopItem *item;
     CustomizeShape *shape;
     Car *machine;
     s16 id;

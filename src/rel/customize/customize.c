@@ -1,3 +1,4 @@
+#include "game/shop_item.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
 #include "rel/main_rel/bg_for_api.h"
@@ -94,7 +95,6 @@ s32 game_progress_is_part_owned(s16); /* rel/main_rel/spline_d.c */
 #else
 s32 game_progress_is_part_owned(s32); /* rel/main_rel/spline_d.c */
 #endif
-void game_progress_get_item(s16, void *); /* rel/main_rel/spline_d.c */
 #ifdef __MWERKS__
 s16 car_map_move_cursor_no_wrap(s32, s16, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 #else
@@ -191,7 +191,7 @@ extern FixCamera customize_camera;
 extern CustomizeStockParts customize_part_models;
 extern CarLoadEntry customize_car_loads[41];
 extern s32 customize_cmd_code_applied;
-extern CustomizeShopItem customize_shop_items[44];
+extern ShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
 extern PartInfo customize_parts_by_kind[3][25];
 extern s16 customize_shop_part_count;
@@ -559,7 +559,7 @@ static void preload_archives(void) {
     load_queue_file("vehicle/vehicle_sel.arc.lz", 2);
     load_queue_file("vehicle_parts/parts_all.arc.lz", 2);
     for (k = 0; k < 0x2C; k++) {
-        CustomizeShopItem info;
+        ShopItem info;
         game_progress_get_item(k, &info);
         if (info.kind == 1 && (id = info.content_id) >= 0) {
             sprintf(tpl, "%s/selst%02d.tpl.lz", "stage", id);
@@ -646,7 +646,7 @@ FixCamera customize_camera;
 CustomizeStockParts customize_part_models __attribute__((aligned(32)));
 CarLoadEntry customize_car_loads[41];
 s32 customize_cmd_code_applied;
-CustomizeShopItem customize_shop_items[44];
+ShopItem customize_shop_items[44];
 s16 customize_shop_item_count;
 PartInfo customize_parts_by_kind[3][25];
 PartInfo customize_shop_parts[75];
@@ -3091,7 +3091,7 @@ s16 customize_update_item_shop(void) {
     old = customize_panel.index;
     customize_panel.index = CLAMP_LOW_FIRST(customize_panel.index + delta, 0, customize_shop_item_count - 1);
     if (old != customize_panel.index && customize_shop_item_count > 0) {
-        CustomizeShopItem *old_item = &customize_shop_items[old];
+        ShopItem *old_item = &customize_shop_items[old];
 
         if (old_item->kind == 1) {
             stage_unload_select();
@@ -3108,7 +3108,7 @@ s16 customize_update_item_shop(void) {
         }
     }
     if (PAD_BIT(pad_buttons[port].pressed.buttons, 8) && customize_shop_item_count > 0) {
-        CustomizeShopItem *entry = &customize_shop_items[customize_panel.index];
+        ShopItem *entry = &customize_shop_items[customize_panel.index];
 
         cost = entry->cost;
         id = entry->id;

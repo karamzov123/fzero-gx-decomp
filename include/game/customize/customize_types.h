@@ -2,6 +2,7 @@
 #define GAME_CUSTOMIZE_CUSTOMIZE_TYPES_H
 
 #include "types.h"
+#include "game/shop_item.h"
 #include "game/machine_record.h"
 
 typedef struct {
@@ -21,14 +22,5 @@ typedef struct {
     s16 channel;
     s16 car;
 } CustomizePanel;
-
-/* one item shop entry of any kind (10 bytes), filled by game_progress_get_item */
-typedef struct {
-    s16 id;
-    s16 kind;
-    s16 cost;
-    s16 content_id;
-    s16 ghost_course_id;
-} CustomizeShopItem;
 
 #endif

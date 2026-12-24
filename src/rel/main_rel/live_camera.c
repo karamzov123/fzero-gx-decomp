@@ -88,9 +88,6 @@ extern u32 live_camera_rival_car;
 typedef Vec3 LiveCameraVec;
 
 
-typedef struct {
-    f32 m[3][4];
-} LcMtx;
 
 
 
@@ -2460,7 +2457,7 @@ void live_camera_init_mounted_shot(LiveCamera *c)
 
 
 void live_camera_update_mounted_shot(LiveCamera *state) {
-    LcMtx mtx;
+    f32 mtx[3][4];
     Vec3 pos;
     Vec3 target;
     u32 hit_normal[3];

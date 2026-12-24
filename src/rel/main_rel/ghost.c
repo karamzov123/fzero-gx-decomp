@@ -82,9 +82,6 @@ typedef struct GhostPartIds {
 #else
 #define GHOST_LINE(n) (n)
 #endif
-typedef struct {
-    f32 m[3][4];
-} GhostMtx;
 #include "game/scene_models.h"
 
 #include "game/game_main.h"
@@ -3747,7 +3744,7 @@ void ghost_reset_story_start_timer(void) {
 #define ghostTimer ghost_story_start_timer[0]
 
 void StoryGhostStartDisp(void) {
-    GhostMtx mtx;
+    f32 mtx[3][4];
     Quat quat;
     Vec3 pos;
     f32 height;

@@ -236,7 +236,6 @@ typedef struct SelSameCarGroup {
 /* sel_car_map_view_callback */
 /* sel_car_map_view_callback */
 /* sel_disp_mode_menu */
-struct SelModeIconTable { u32 a[36]; };
 /* sel_disp_mode_menu */
 /* sel_disp_mode_menu */
 struct SelLanguageView { u32 language; };
@@ -303,7 +302,6 @@ typedef struct SelectDialog {
 } SelectDialog;
 /* sel_disp_card_all_dialog_panel */
 /* sel_disp_card_all_panel_icon */
-struct SelLanguageOffsets { s32 a[6]; };
 /* sel_disp_record_password_panel */
 /* sel_disp_car_cursors (renamed) */
 /* sel_car_map_view_callback (renamed) */
@@ -3184,7 +3182,7 @@ void sel_disp_mode_menu(void) {
     s32 label_offset;
     struct SelModeIcon *selected_icon;
     s32 name_id;
-    struct SelModeIconTable icon_table = {{
+    u32 icon_table[36] = {
         0x00010000, SEL_ICON(0xA117), SEL_ICON(0xA118), 0x00000000,
         0x00000000, SEL_ICON(0xA125), SEL_ICON(0xA126), 0x00010000,
         0x00020000, SEL_ICON(0xA123), SEL_ICON(0xA124), 0x00020000,
@@ -3194,7 +3192,7 @@ void sel_disp_mode_menu(void) {
         0x00050000, SEL_ICON(0xA115), SEL_ICON(0xA116), 0x00050000,
         0x00060000, SEL_ICON(0xA119), SEL_ICON(0xA11A), 0x00060000,
         0x00080000, SEL_ICON(0xA11D), SEL_ICON(0xA11E), 0x00040000
-    }};
+    };
     static const GXColor shadow_color = {0, 0, 0, 0};
     static const GXColor text_color = {0, 0xF0, 0xF0, 0xFF};
     FontDrawPacket packet;
@@ -6978,11 +6976,11 @@ void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
         packet.x += K(0x3A0);
         DRAW();
         if (icon == 6) {
-            struct SelLanguageOffsets offsets = { {-10, 0, 0, 0, 0, 0} };
+            s32 offsets[6] = {-10, 0, 0, 0, 0, 0};
             COPY();
             packet.image = 0x9F08;
             packet.x += K(0x814);
-            packet.x += (f32)offsets.a[main_language];
+            packet.x += (f32)offsets[main_language];
             packet.flags = 9;
             DRAW();
             font_reset();
@@ -7019,11 +7017,11 @@ void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
         packet.x += K(0x3A0);
         DRAW();
         if (icon == 7) {
-            struct SelLanguageOffsets offsets = { {-10, 0, 0, 0, 0, 0} };
+            s32 offsets[6] = {-10, 0, 0, 0, 0, 0};
             COPY();
             packet.image = 0x9F00;
             packet.x += K(0x814);
-            packet.x += (f32)offsets.a[main_language];
+            packet.x += (f32)offsets[main_language];
             packet.flags = 9;
             DRAW();
         }

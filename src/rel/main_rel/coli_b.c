@@ -59,9 +59,6 @@ typedef struct CornerQuad {
 } CornerQuad;
 
 /* car_phys_update_hover */
-typedef struct CornerQuads {
-    CornerQuad quads[5];
-} CornerQuads;
 
 /* car_phys_update_wreck */
 /* car_phys_calc_contact_axis */
@@ -3714,7 +3711,7 @@ static inline s32 car_phys_is_modulated_course(void) {
 }
 
 s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
-    CornerQuads quads = {{{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}}};
+    CornerQuad quads[5] = {{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}};
     u8 entry[4];
     Vec3 up;
     Vec3 edge;
@@ -3784,26 +3781,26 @@ s32 car_phys_update_hover(CarBody *racer, Vec3 *normal) {
         racer->branch = entry[0];
     }
     if (grounded == 15) {
-        quad = &quads.quads[0];
+        quad = &quads[0];
     } else if (grounded == 14) {
-        quad = &quads.quads[1];
+        quad = &quads[1];
     } else if (grounded == 13) {
-        quad = &quads.quads[2];
+        quad = &quads[2];
     } else if (grounded == 11) {
-        quad = &quads.quads[3];
+        quad = &quads[3];
     } else if (grounded == 7) {
-        quad = &quads.quads[4];
+        quad = &quads[4];
     } else if (modulated) {
         if (probed == 15) {
-            quad = &quads.quads[0];
+            quad = &quads[0];
         } else if (probed == 14) {
-            quad = &quads.quads[1];
+            quad = &quads[1];
         } else if (probed == 13) {
-            quad = &quads.quads[2];
+            quad = &quads[2];
         } else if (probed == 11) {
-            quad = &quads.quads[3];
+            quad = &quads[3];
         } else if (probed == 7) {
-            quad = &quads.quads[4];
+            quad = &quads[4];
         }
     }
     if (quad != NULL) {

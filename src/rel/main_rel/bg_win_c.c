@@ -47,7 +47,6 @@ struct GameResultGapView {
     u32 lap_end_total_time;
 };
 typedef struct { s32 x,y,w,h; } Strip;
-typedef struct { Strip strips[6]; } Strips;
 
 #include "rel/main_rel/task_manager.h"
 extern void ex_time_cnt(void *context);
@@ -201,7 +200,7 @@ static inline s32 game_result_get_ordinal(s32 n) {
 
 void game_result_draw_goal(s32 end_timer, s32 view) {
     FontDrawPacket p;
-    Strips strips = {{{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}}};
+    Strip strips[6] = {{0, 0, 75, 100}, {76, 0, 35, 100}, {152, 0, 75, 100}, {76, 0, 35, 100}, {228, 0, 75, 100}, {304, 0, 75, 100}};
     RankedTime rank1, rank2, rank3;
     RankedTime rank4, rank5, rank6;
     AxCourseRecord time;
@@ -289,11 +288,11 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
     } else {
         total = 0;
         for (i = 0; i < 5; i++) {
-            total += strips.strips[i].w;
+            total += strips[i].w;
             total++;
         }
-        total += strips.strips[5].w;
-        total += strips.strips[0].h * mathutil_tan(0xAAA);
+        total += strips[5].w;
+        total += strips[0].h * mathutil_tan(0xAAA);
         x = 320.0f - (total / 2);
         for (i = 0; i < 6; i++) {
             if (end_timer <= 480 - i * 5 && end_timer >= start) {
@@ -308,9 +307,9 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 }
                 p = sprite_default_packet;
                 p.image = 0x941B;
-                sprite_set_image_rect(&p, p.image, strips.strips[i].x, strips.strips[i].y,
-                           strips.strips[i].w, strips.strips[i].h);
-                p.x = x + strips.strips[i].w / 2;
+                sprite_set_image_rect(&p, p.image, strips[i].x, strips[i].y,
+                           strips[i].w, strips[i].h);
+                p.x = x + strips[i].w / 2;
                 p.y = y;
                 p.z = 100.0f - zoom;
                 p.alpha = 1.0f - (0.5f * (zoom - 1.0f)) / 5.0f;
@@ -325,10 +324,10 @@ void game_result_draw_goal(s32 end_timer, s32 view) {
                 p.scale_y *= zoom;
                 CONVERT(p);
                 p.vertex_callback = game_result_set_view_scissor_shift_x;
-                SET_VALUE(p, sprite_to_viewport_width(strips.strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000));
+                SET_VALUE(p, sprite_to_viewport_width(strips[i].h * mathutil_tan(0xAAA)) + (view * 1000000));
                 p.flags = 0x400000A;
                 SprToBuf(&p);
-                x += strips.strips[i].w;
+                x += strips[i].w;
                 x++;
             }
         }

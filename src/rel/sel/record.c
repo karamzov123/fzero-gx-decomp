@@ -47,9 +47,6 @@ void record_dialog_init(void);
 u8 record_dialog_update(void);
 void record_erase_course(void);
 
-typedef struct {
-    s16 v[14];
-} BitmapIdTable;
 
 static const char *sEraseQuestion[6] __attribute__((aligned(4))) = {
 #if VERSION == VERSION_JPN
@@ -151,11 +148,11 @@ void record_init(void) {
         course = sels_get_cup_course(state->cup, i);
         if (course != -1) {
             u8 background = background_index_by_course[course];
-            BitmapIdTable table = {{0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1}};
+            s16 table[14] = {0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1};
             s16 index = background_venue_ids[background] - 1;
 
-            if ((((u32)index > 13) ? 0 : (index >= 0)) && table.v[index] != -1) {
-                bitmap_load(table.v[index]);
+            if ((((u32)index > 13) ? 0 : (index >= 0)) && table[index] != -1) {
+                bitmap_load(table[index]);
             }
         }
     }
@@ -200,11 +197,11 @@ void record_exit(void) {
         s16 course = sels_get_cup_course(state->cup, i);
         if (course != -1) {
             u8 background = background_index_by_course[course];
-            BitmapIdTable table = {{0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1}};
+            s16 table[14] = {0xB5, 0xB6, 0xAD, 0xB3, 0xB8, 0xB2, 0xB1, 0xAE, 0xB4, 0xB9, 0xB0, 0xAF, 0xB7, -1};
             s16 index = background_venue_ids[background] - 1;
 
-            if ((((u32)index > 13) ? 0 : (index >= 0)) && table.v[index] != -1) {
-                bitmap_free(table.v[index]);
+            if ((((u32)index > 13) ? 0 : (index >= 0)) && table[index] != -1) {
+                bitmap_free(table[index]);
             }
         }
     }

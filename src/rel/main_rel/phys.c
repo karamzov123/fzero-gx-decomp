@@ -1027,7 +1027,6 @@ s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *n
 }
 
 
-typedef struct PhysCylinderMtx { f32 m[3][4]; } PhysCylinderMtx;
 
 static inline void phys_calc_plane_push(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *push, f32 scale) {
     f32 dist;
@@ -1040,8 +1039,8 @@ static inline void phys_calc_plane_push(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *pu
 
 s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal,
                Vec3 *push, Vec3 *out, f32 radius, f32 height) {
-    PhysCylinderMtx mtxB;
-    PhysCylinderMtx mtxA;
+    f32 mtxB[3][4];
+    f32 mtxA[3][4];
     Vec3 up = {0.0f, 1.0f, 0.0f};
     Vec3 nrm;
     Vec3 offset_pos;
