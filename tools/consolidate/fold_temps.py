@@ -34,8 +34,11 @@ def atom(e):
 def functions(lines):
     """(first, last) line of every function body, by brace depth: some bodies are not indented."""
     out, depth, start = [], 0, None
-    comment = False
+    comment = macro = False
     for i, l in enumerate(lines):
+        macro, was = (macro or l.lstrip().startswith('#')) and l.rstrip().endswith('\\'), macro
+        if was:
+            continue
         c = re.sub(r'"(\\.|[^"\\])*"|\'(\\.|[^\'\\])*\'|//.*|/\*.*?\*/', '', l)
         if comment:
             if '*/' not in c:
