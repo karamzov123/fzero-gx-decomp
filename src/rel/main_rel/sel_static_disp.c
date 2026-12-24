@@ -1354,13 +1354,11 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
     slot_index = ctx->player;
     car = race_select.players[slot_index].car;
     unavailable = ctx->unavailable[slot_index];
-    color_index = 0;
-    while (color_index < 8) {
+    for (color_index = 0; color_index < 8; color_index++) {
         bits = race_select.players[slot_index].color_bit;
         if (bits & (bit << color_index)) {
             break;
         }
-        color_index++;
     }
     select = &race_select;
     if ((select->flags & 0x40000000) && !(u8)link_is_off()) {
@@ -2190,8 +2188,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     period = 53.333332f;
     period_frames = period;
     spacing = 4.0f;
-    i = 0;
-    while ((f32)i < count) {
+    for (i = 0; (f32)i < count; i++) {
     frame = game_frame_count;
     base_z = (i - 5) * spacing;
     model_pos[2] = base_z - (spacing * ((frame % period_frames) / period));
@@ -2202,7 +2199,6 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[0].model);
-    i++;
     }
     {
     model_pos[0] = 4.2f;
@@ -2262,8 +2258,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     period3 = 160.0f;
     period3_frames = period3;
     v14b = 4.0f;
-    i = 0;
-    while (i < limit3) {
+    for (i = 0; i < limit3; i++) {
     model_pos[2] = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % period3_frames) / period3) * pow(v14b, 1.5);
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(model_pos);
@@ -2272,7 +2267,6 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[4].model);
-    i++;
     }
     }
     objput_set_z_mode(1, 3, 1);
@@ -5766,15 +5760,13 @@ void sels_free_emb_projections(void) {
     u8 i;
     void *proj;
 
-    i = 0;
-    while (i < 8U) {
+    for (i = 0; i < 8U; i += 1) {
         offset = (i * 4) & 0x3FC;
         proj = *(void **)((u8 *)sels_emb_projections + offset);
         if (proj != NULL) {
             alloc_free_to_heap(__OSCurrHeap, (proj), (const char *)(&sels_str_file_sel_static_disp), VERSION_SELECT(5387, 5430, 5361));
         }
         *(void **)((u8 *)sels_emb_projections + offset) = NULL;
-        i += 1;
             }
 }
 

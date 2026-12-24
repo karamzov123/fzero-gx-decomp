@@ -180,9 +180,8 @@ void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_
     pp_bits = pp & 0xFF;
     page_ea = ea;
     page_pa = pa;
-    i = 0;
     n = (((0xFFF) + ((size) + ((pa & 0xFFF))))) >> 12;
-    while (i < n) {
+    for (i = 0; i < n; i++) {
         pte = (Entry *)mmu_alloc_pte(page_ea);
         if (pte == 0) {
             OSPanic("mmu.c", 461, "MMU: can't allocate PTE.\n");
@@ -195,7 +194,6 @@ void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_
         mmu_set_pte((PTE *)pte, page_ea, page_pa);
         page_ea += 0x1000;
         page_pa += 0x1000;
-        i++;
     }
 }
 

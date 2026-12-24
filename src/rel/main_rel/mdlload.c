@@ -374,12 +374,9 @@ void bg_lig_init_spot_lights(BgLigWork *work) {
     SpotLight *light;
 
     light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         light->point_count = 1;
         spot_light_init_peek(light);
-        count--;
-        light++;
     }
 }
 
@@ -389,11 +386,8 @@ void bg_lig_exit_spot_lights(BgLigWork *work) {
     SpotLight *light;
 
     light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         spot_light_exit(light);
-        count--;
-        light++;
     }
 }
 
@@ -401,8 +395,7 @@ void bg_lig_exit_spot_lights(BgLigWork *work) {
 void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
     s32 count;
     SpotLight *light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         if ((light->flags >> 28) & 1) {
             light->color.x = 0.65f;
             light->color.y = 0.75f;
@@ -417,8 +410,6 @@ void bg_lig_update_spot_lights(BgLigWork *work, u32 view_count_mask) {
             light->color.z = PPC_FABS(mathutil_sin((2.0 * (182.04444885253906f * game_frame_count))));
         }
         spot_light_update_rot(light, view_count_mask);
-        count--;
-        light++;
     }
 }
 
@@ -428,11 +419,8 @@ void bg_lig_draw_spot_lights(BgLigWork *work, u32 view_count_mask) {
     SpotLight *light;
 
     light = work->spots.lights;
-    count = work->spots.count;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count--, light++) {
         spot_light_draw(light, view_count_mask);
-        count--;
-        light++;
     }
 }
 
@@ -447,9 +435,8 @@ void bg_lig_spawn_random_thunder(void) {
     }
 
     root = &stcoli_data;
-    i = 0;
     item = (*root)->spawns;
-    while (i < (*root)->spawn_count) {
+    for (i = 0; i < (*root)->spawn_count; i++, item++) {
         if (item->flags & 1) {
             s32 random_value;
             s32 divisor;
@@ -464,8 +451,6 @@ void bg_lig_spawn_random_thunder(void) {
                 bg_lig_spawn_thunder(&item->pos, &item->scale, item->rot_y);
             }
         }
-        i++;
-        item++;
     }
 }
 

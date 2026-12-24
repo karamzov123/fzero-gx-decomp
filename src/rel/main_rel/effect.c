@@ -1313,29 +1313,23 @@ void effect_exit(void) {
     avline_free_pool();
 
     obj = effect_pool;
-    count = 0xbe;
     index = 0;
-    while (count > 0) {
+    for (count = 0xbe; count > 0; count--, obj += 1) {
         if (obj->state != 0) {
             callback = effect_exit_funcs[obj->type];
             callback(obj);
             obj->state = index;
         }
-        count--;
-        obj += 1;
     }
 
     obj = effect_pool2;
-    count = 0xc8;
     index = 0;
-    while (count > 0) {
+    for (count = 0xc8; count > 0; count--, obj += 1) {
         if (obj->state != 0) {
             callback = effect_exit_funcs[obj->type];
             callback(obj);
             obj->state = index;
         }
-        count--;
-        obj += 1;
     }
 
     alloc_free_to_heap(__OSCurrHeap, effect_pool,
@@ -1373,8 +1367,7 @@ void EffectDisp(void) {
 
     entry = effect_pool;
     if ((camera_get_current_view_flags() & 0x80000000) == 0) {
-        count = 0xbe;
-        while (count > 0) {
+        for (count = 0xbe; count > 0; entry++, count--) {
             if (entry->state != 0) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
@@ -1382,12 +1375,9 @@ void EffectDisp(void) {
                     }
                 }
             }
-            entry++;
-            count--;
         }
         entry = effect_pool2;
-        count = 0xc8;
-        while (count > 0) {
+        for (count = 0xc8; count > 0; entry++, count--) {
             if (entry->state != 0) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
@@ -1395,12 +1385,9 @@ void EffectDisp(void) {
                     }
                 }
             }
-            entry++;
-            count--;
         }
     } else {
-        count = 0xbe;
-        while (count > 0) {
+        for (count = 0xbe; count > 0; entry++, count--) {
             if (entry->state != 0) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
@@ -1419,12 +1406,9 @@ void EffectDisp(void) {
                     }
                 }
             }
-            entry++;
-            count--;
         }
         entry = effect_pool2;
-        count = 0xc8;
-        while (count > 0) {
+        for (count = 0xc8; count > 0; entry++, count--) {
             if (entry->state != 0) {
                 if ((entry->view_count_mask & mask) != 0) {
                     if ((entry->flags & 0x80000000) == 0) {
@@ -1443,8 +1427,6 @@ void EffectDisp(void) {
                     }
                 }
             }
-            entry++;
-            count--;
         }
     }
 

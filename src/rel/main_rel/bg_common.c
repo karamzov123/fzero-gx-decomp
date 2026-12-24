@@ -660,12 +660,9 @@ void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
             flare->count[i] = (s32)count;
             offset = flare->offsets[i];
             model = flare->object->models->lods->model;
-            j = flare->count[i];
-            while (j > 0) {
+            for (j = flare->count[i]; j > 0; j--, offset++) {
                 mathutil_mtxA_from_rotate_z((4.0f * j) / flare->count[i] * 65536.0f);
                 mathutil_mtxA_tf_vec_xyz(offset, 0.3f * model->radius * (j / flare->count[i]), 0.0f, 0.0f);
-                j--;
-                offset++;
             }
         }
     }
@@ -1460,11 +1457,8 @@ void start_gate_update_view(void) {
         else
             source = scene_models[SCENE_MODELS_RACE]->entries[11].model;
         tex_objs = source->textureObjects;
-        i = 0;
-        while (i < model->textureCount) {
+        for (i = 0; i < model->textureCount; texture++, i++) {
             if (texture->replaceable == 1) texture->object = tex_objs;
-            texture++;
-            i++;
         }
     }
     frame_object = start_gate_state.frame_object;
@@ -1483,11 +1477,8 @@ void start_gate_update_view(void) {
         } else index = lap_entries.a[9];
         source = scene_models[SCENE_MODELS_RACE]->entries[index].model;
         tex_objs = source->textureObjects;
-        tex_index = 0;
-        while (tex_index < frame_model->textureCount) {
+        for (tex_index = 0; tex_index < frame_model->textureCount; frame_texture++, tex_index++) {
             if (frame_texture->replaceable == 1) frame_texture->object = tex_objs;
-            frame_texture++;
-            tex_index++;
         }
     }
     panel2 = start_gate_state.panel2_object;

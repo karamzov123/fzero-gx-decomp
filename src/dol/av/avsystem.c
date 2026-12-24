@@ -130,14 +130,11 @@ u8 *av_system_alloc_lc_blocks(u32 block_count) {
     result = 0;
     for (i = 0; i < 16; i++) {
         if (av_system_lc_block_table[i] == 0) {
-            n = block_count - 1;
             j = i + 1;
-            while (n != 0 && j < 16) {
+            for (n = block_count - 1; n != 0 && j < 16; n--, j++) {
                 if (av_system_lc_block_table[j] != 0) {
                     break;
                 }
-                n--;
-                j++;
             }
             if (n == 0) {
                 result = av_system_lc_base + (i << 10);
@@ -364,14 +361,11 @@ static inline uintptr_t alloc_blocks(u32 size) {
     for (i = 0; i < 16; i++) {
         if (av_system_lc_block_table[i] == 0) {
             count = (size + 0x3FF) >> 10;
-            n = count - 1;
             j = i + 1;
-            while (n != 0 && j < 16) {
+            for (n = count - 1; n != 0 && j < 16; n--, j++) {
                 if (av_system_lc_block_table[j] != 0) {
                     break;
                 }
-                n--;
-                j++;
             }
             if (n == 0) {
                 result = av_system_lc_base + (i << 10);

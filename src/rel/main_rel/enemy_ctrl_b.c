@@ -3655,8 +3655,7 @@ SprToBuf( &packet);
 }
 i++;
 } while (i < 5);
-ghost_index = 0;
-while (ghost_index < ghost_get_count()) {
+for (ghost_index = 0; ghost_index < ghost_get_count(); ghost_index++) {
 point = ((HudWorldPos *)ghost_get_pos(ghost_index));
 if (point) {
 phase = ((game_frame_count - ((ghost_index * 60U) >> 1)) % ((((u32)ghost_get_count()) * 60U) >> 1));
@@ -3685,7 +3684,6 @@ packet.y = y + ghost_screen_pos.y;
 packet.flags = 10;
 SprToBuf( &packet);
 }
-ghost_index++;
 }
 }
 /* fzgx:end hud_draw_course_map_marks */

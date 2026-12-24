@@ -356,14 +356,11 @@ void bitmap_destroy_heap(s32 index) {
     }
 
     av_frame_wait_draw_done();
-    texture_index = 1;
     texture_record = &bitmap_records[1];
-    while (texture_index < 188) {
+    for (texture_index = 1; texture_index < 188; texture_index++, texture_record++) {
         if (texture_record->loaded != 0 && texture_record->heap == index) {
             bitmap_free_common(texture_index, 1);
         }
-        texture_index++;
-        texture_record++;
     }
 
     OSDestroyHeap(bitmap_heap->heap);

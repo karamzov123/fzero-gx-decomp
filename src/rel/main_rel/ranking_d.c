@@ -578,12 +578,9 @@ void bg_win_gx_hide_all(void) {
     s16 i;
     CourseObject *entry;
 
-    i = 0;
     entry = stcoli_data->objects;
-    while (i < stcoli_data->object_count) {
+    for (i = 0; i < stcoli_data->object_count; i++, entry++) {
         entry->flags |= 0x80000000u;
-        i++;
-        entry++;
     }
 }
 

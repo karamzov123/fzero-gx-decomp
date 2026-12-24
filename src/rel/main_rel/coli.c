@@ -2040,14 +2040,12 @@ void coli_collect_node_flags(CourseTrackNode *node, u32 *acc) {
     root = node;
     *acc |= root->flags;
     if (root->child_count > 0) {
-        child_idx = 0;
         child = root->children;
-        while (child_idx < root->child_count) {
+        for (child_idx = 0; child_idx < root->child_count; child_idx++, child++) {
             *acc |= child->flags;
             if (child->child_count > 0) {
                 grandchild = child->children;
-                grandchild_idx = 0;
-                while (grandchild_idx < child->child_count) {
+                for (grandchild_idx = 0; grandchild_idx < child->child_count; grandchild_idx++, grandchild++) {
                     *acc |= grandchild->flags;
                     if (grandchild->child_count > 0) {
                         great_grandchild = grandchild->children;
@@ -2112,12 +2110,8 @@ void coli_collect_node_flags(CourseTrackNode *node, u32 *acc) {
                             great_grandchild++;
                         }
                     }
-                    grandchild_idx++;
-                    grandchild++;
                 }
             }
-            child_idx++;
-            child++;
         }
     }
 }
@@ -2152,8 +2146,7 @@ int coli_is_sect_range_without_cylinder_change(int a, int b, int c) {
     end = c;
     end -= 1;
     last = stcoli_data->segments + a;
-    i = 0;
-    while (i < count) {
+    for (i = 0; i < count; i++, b++) {
         if (b > end) {
             b = 0;
         }
@@ -2169,8 +2162,6 @@ int coli_is_sect_range_without_cylinder_change(int a, int b, int c) {
             break;
         }
         last = entry;
-        i++;
-        b++;
     }
     result = 0;
     if (count == 0 || i >= count) {
@@ -2515,8 +2506,7 @@ void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestN
     if (node->count > 0) {
         mathutil_mtxA_push();
         entry = node->entries;
-        i = 0;
-        while (i < node->count) {
+        for (i = 0; i < node->count; i++, entry++) {
             if (branch == 0 || entry->branch == 0 || entry->branch == branch) {
                 if ((entry->flags & 0x2) == 0) {
                     saved = *node_scale;
@@ -2526,8 +2516,6 @@ void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestN
                     *node_scale = saved;
                 }
             }
-            i++;
-            entry++;
         }
         mathutil_mtxA_pop();
     }
@@ -2543,16 +2531,13 @@ void coli_calc_child_frames(StcoliNode *node, StcoliVec *vec, void *curve_cache,
     if (node->count > 0) {
         mathutil_mtxA_push();
         child = node->items;
-        i = 0;
-        while (i < node->count) {
+        for (i = 0; i < node->count; i++, child++) {
             if ((child->flags & 0x1e0002) == 0) {
                 saved = *vec;
                 mathutil_mtxA_peek();
                 coli_calc_node_frames(child, vec, curve_cache, value);
                 *vec = saved;
             }
-            i++;
-            child++;
         }
         mathutil_mtxA_pop();
     }

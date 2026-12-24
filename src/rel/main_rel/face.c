@@ -263,8 +263,7 @@ void face_preload(u8 *racer_colors) {
 
     load_queue_file("face_gma.arc", 3);
     load_queue_file("face_tpl.arc", 3);
-    i = 0;
-    while (i < (s8)car_get_count()) {
+    for (i = 0; i < (s8)car_get_count(); i++, racer_colors++) {
         chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id((s8)sels_get_stock_car(car_get_kind(i)))];
         car_get_data(i);
         color_bit = 31 - PPC_CNTLZW((s8)*racer_colors);
@@ -274,8 +273,6 @@ void face_preload(u8 *racer_colors) {
             sprintf(path, "%s_face_cv%d.tpl", chara_name, color_variant);
             load_queue_file(path, 1);
         }
-        i++;
-        racer_colors++;
     }
 
     if (mode_current == 9) {
@@ -365,12 +362,10 @@ void face_load_all(void) {
         } else {
             face_entry_count = 0;
             mask = 0x20000880;
-            n = 0;
-            while ((u32)n < face_car_num) {
+            for (n = 0; (u32)n < face_car_num; n++) {
                 if ((car_get_flags(n) & mask) == 0) {
                     face_entry_count++;
                 }
-                n++;
             }
             if (face_entry_count > 6) {
                 face_entry_count = 6;
@@ -378,8 +373,7 @@ void face_load_all(void) {
         }
 
         obj = (Ent *)face_entries;
-        i = 0;
-        while ((u32)i < face_entry_count) {
+        for (i = 0; (u32)i < face_entry_count; i++, obj++) {
             if (obj == 0) {
                 face_restore_heap();
                 return;
@@ -395,15 +389,12 @@ void face_load_all(void) {
                     face_models[off] = NULL;
                 }
             }
-            i++;
-            obj++;
         }
 
         count = 0;
         if ((s32)face_players_only != 0) {
-            i = 0;
             obj = (Ent *)face_entries;
-            while ((u32)i < face_entry_count) {
+            for (i = 0; (u32)i < face_entry_count; i++) {
                 u8 res = face_get_rank(i);
                 if (obj == 0) {
                     face_restore_heap();
@@ -427,12 +418,10 @@ void face_load_all(void) {
                     count++;
                     obj++;
                 }
-                i++;
             }
         } else {
             obj = (Ent *)face_entries;
-            n = 0;
-            while ((u32)n < face_car_num) {
+            for (n = 0; (u32)n < face_car_num; n++) {
                 u8 res = face_get_rank(n);
                 s32 lim;
                 if (obj == 0) {
@@ -458,7 +447,6 @@ void face_load_all(void) {
                     count++;
                     obj++;
                 }
-                n++;
             }
         }
         face_restore_heap();

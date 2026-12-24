@@ -114,8 +114,7 @@ int __OSCreateHeap(void *start, void *end) {
     start = (void *)(((uintptr_t)start + ALIGNMENT - 1) & ~(ALIGNMENT - 1));
     end = (void *)((uintptr_t)end & ~(ALIGNMENT - 1));
     hd = HeapArray;
-    heap = 0;
-    while (heap < NumHeaps) {
+    for (heap = 0; heap < NumHeaps; hd++, heap++) {
         if (hd->size < 0) {
             hd->size = (u8 *)end - (u8 *)start;
             cell = (Cell *)start;
@@ -127,8 +126,6 @@ int __OSCreateHeap(void *start, void *end) {
             OSLeaveHeapContext();
             return heap;
         }
-        hd++;
-        heap++;
     }
     OSLeaveHeapContext();
     return -1;

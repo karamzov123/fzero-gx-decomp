@@ -7995,8 +7995,7 @@ void game_preload_racer_car_archives(void) {
     archive_change_dir("vehicle/");
     load_queue_file("carcmntex.tpl", 1);
 
-    i = 0;
-    while (i < game_race_state.racer_count) {
+    for (i = 0; i < game_race_state.racer_count; i++) {
         flags = game_car_entries[i].flags;
         mode = 0;
         if (flags & 0x100000) {
@@ -8010,7 +8009,6 @@ void game_preload_racer_car_archives(void) {
         }
 
         load_queue_file(buffer, 1);
-        i++;
     }
 
     archive_change_dir("..");

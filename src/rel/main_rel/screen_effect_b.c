@@ -841,13 +841,10 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
         if (origin_depth < 1.1920929e-07f) {
             index = 0;
         } else {
-            index = 0;
-            while (index < lod_table->count) {
+            for (index = 0; index < lod_table->count; index++, node++) {
                 if (origin_depth < node->threshold) {
                     break;
                 }
-                index++;
-                node++;
             }
         }
     } else {
@@ -857,13 +854,10 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
             diameter = 2.0f * data->radius;
             scale = diameter * scale;
             factor = depth * get_perspective_tan();
-            index = 0;
-            while (index < lod_table->count) {
+            for (index = 0; index < lod_table->count; index++, node++) {
                 if (scale > node->threshold / 240.0f * factor) {
                     break;
                 }
-                index++;
-                node++;
             }
         }
     }

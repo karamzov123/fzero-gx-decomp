@@ -143,13 +143,11 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
      * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation". */
     f64 weight;
 
-    index = 0;
-    while (index < count) {
+    for (index = 0; index < count; index++) {
         if (times[index] > value) {
             index -= 1;
             break;
         }
-        index++;
     }
 
     lower = times[index];

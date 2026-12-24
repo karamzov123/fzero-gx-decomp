@@ -180,14 +180,12 @@ void adxm_goto_mwidle_border(void) {
         adxm_goto_border_flag = 1;
         OSSetThreadPriority((OSThread *)&adxm_mwidle_thread, adxm_save_tprm.lock_priority);
 
-        i = 0;
         limit = (s32)0x0bebc200;
-        while (i < limit) {
+        for (i = 0; i < limit; i += 1) {
             OSResumeThread((OSThread *)&adxm_mwidle_thread);
             if (adxm_goto_border_flag == 0) {
                 break;
             }
-            i += 1;
         }
         if (i == limit) {
             SVM_CallErr1("1060102: Internal Error: adxm_goto_mwidle_border");

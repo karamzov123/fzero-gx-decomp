@@ -182,8 +182,7 @@ void bg_cas_init_dice_views(BgCasWork *work) {
     unit = 1.0f;
     work->dice.count = 0;
     work->dice.view_size_divisor = unit;
-    i = 0;
-    while (i < view_count) {
+    for (i = 0; i < view_count; i++) {
         camera_setup_view(i);
         GXGetScissor(&dice->scissor_left[i], &dice->scissor_top[i], &dice->scissor_width[i], &dice->scissor_height[i]);
         scaled_width = (dice->scissor_width[i] / dice->view_size_divisor);
@@ -205,7 +204,6 @@ void bg_cas_init_dice_views(BgCasWork *work) {
         ndc_width = ((((f32)(s16)(x + width) / center_x) - unit) - left);
         C_MTXLightPerspective(dice->view_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
         camera_reset_viewport(i);
-        i++;
     }
 }
 

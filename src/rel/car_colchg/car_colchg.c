@@ -326,9 +326,7 @@ void colchg_selmate_main(void) {
             change++;
         }
         if (change != 0) {
-            count = 0;
-            while (car_color_lists[colchg_select->car][count].id != -1) {
-                count++;
+            for (count = 0; car_color_lists[colchg_select->car][count].id != -1; count++) {
             }
             entries[colchg_select->material_index].color = colchg_saved_color[0];
             index = colchg_select->material_index + change;

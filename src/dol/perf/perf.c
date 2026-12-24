@@ -318,12 +318,9 @@ void PERFEndFrame(void) {
     perf_frames[perf_current_frame].count = perf_sample_count;
     perf_frames[perf_current_frame].cacheMissCycles = PPCMfpmc3();
     perf_sample_count = offset = 0;
-    count = 0;
     perf_current_frame = (perf_current_frame + 1) % perf_num_frames[0];
-    while (count < perf_num_events) {
+    for (count = 0; count < perf_num_events; offset += 16, count++) {
         ((PerfEvent *)((u8 *)perf_events + offset))->sample = -1;
-        offset += 16;
-        count++;
     }
     perf_frame_sync_id++;
     if (perf_frame_sync_id >= 16) {

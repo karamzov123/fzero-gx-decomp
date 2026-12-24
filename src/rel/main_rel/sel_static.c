@@ -647,12 +647,9 @@ void sels_init_views(RenderView *views, s16 count, u32 width, u32 height) {
 
     if ((race_select.flags & 0x80000000) == 0) {
         view = views;
-        i = 0;
-        while (i < count) {
+        for (i = 0; i < count; view++, i++) {
             render_view_init(view, width, height);
             render_view_alloc_image(view);
-            view++;
-            i++;
         }
     }
 }
@@ -664,11 +661,8 @@ void sels_free_views(RenderView *views, s16 count) {
     s16 i;
 
     view = views;
-    i = 0;
-    while (i < count) {
+    for (i = 0; i < count; view++, i++) {
         render_view_free_image(view);
-        view++;
-        i++;
     }
 }
 /* fzgx:end sels_free_views */
@@ -818,16 +812,14 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
     }
     entry = records;
     obj = parts;
-    i = 0;
     mask = 1 << lod;
-    while (i < 4) {
+    for (i = 0; i < 4; i++) {
         if (((entry->flags & ((u32)1 << 31)) != 0) &&
             ((entry->flags & ((u32)1 << 30)) != 0)) {
             parts_load_custom_car(entry, *obj, mask);
         }
         entry++;
         obj++;
-        i++;
     }
 }
 /* fzgx:end sels_load_custom_car_models */
@@ -838,13 +830,11 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
 static inline void sels_free_unused_textures(Car *entry) {
     s16 j;
 
-    j = 0;
-    while (j < 4) {
+    for (j = 0; j < 4; j++) {
         if (entry->cv % 4 != j && entry->tex[j] != NULL) {
             av_load_free_texture_list(entry->tex[j]);
             entry->tex[j] = NULL;
         }
-        j++;
     }
 }
 
@@ -873,11 +863,8 @@ void sels_free_custom_car_models(MachineParts *models) {
     s16 i;
 
     p = models;
-    i = 0;
-    while (i < 9) {
+    for (i = 0; i < 9; p++, i++) {
         parts_free_car(*p);
-        p++;
-        i++;
     }
 }
 /* fzgx:end sels_free_custom_car_models */
@@ -896,12 +883,10 @@ s16 sels_get_chara_car(int chara_id) {
         return 0x21;
     }
 
-    i = 0;
-    while (i < 0x29) {
+    for (i = 0; i < 0x29; i++) {
         if (chara_id == sels_get_car_chara_id(i)) {
             return i;
         }
-        i++;
     }
     return -1;
 }
@@ -1387,20 +1372,16 @@ s16 sels_get_cup_course_num(s16 value) {
 
     count = 0;
     if (value == 5) {
-        i = 0;
-        while (i < 6) {
+        for (i = 0; i < 6; i++) {
             if ((s32)game_progress_is_course_owned(i) != 0) {
                 count++;
             }
-            i++;
         }
     } else {
-        i = 0;
-        while (i < 6) {
+        for (i = 0; i < 6; i++) {
             if (table[value][i] != -1) {
                 count++;
             }
-            i++;
         }
     }
     return count;

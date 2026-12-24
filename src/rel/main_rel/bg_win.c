@@ -149,8 +149,7 @@ void bg_win_set_string_table(BgWinStringTable *obj) {
         obj->unread_swapped_14 = swap32(obj->unread_swapped_14);
         obj->unread_swapped_18 = swap32(obj->unread_swapped_18);
 
-        count = 0;
-        while (count < obj->count) {
+        for (count = 0; count < obj->count; count++) {
             BgWinStringEntry *a = (BgWinStringEntry *)((u8 *)obj + obj->entries_offset) + count;
             BgWinStringResult *b = (BgWinStringResult *)((u8 *)obj + obj->results_offset) + count;
 
@@ -159,7 +158,6 @@ void bg_win_set_string_table(BgWinStringTable *obj) {
             b->value_offset = swap32(b->value_offset);
             b->unread_swapped_word = swap32(b->unread_swapped_word);
 
-            count++;
         }
     }
 }
@@ -175,15 +173,13 @@ char *bg_win_translate_string(char *name) {
     }
 
     name_length = ((u32)strlen(name));
-    index = 0;
-    while (index < table->count) {
+    for (index = 0; index < table->count; index++) {
         BgWinStringEntry *entry = (BgWinStringEntry *)((u8 *)table + table->entries_offset) + index;
         if (name_length == entry->length &&
             mathutil_str_equal((char *)table + entry->name_offset, name) != 0) {
             u32 result_offset = ((BgWinStringResult *)((u8 *)table + table->results_offset))[index].value_offset;
             return (char *)table + result_offset;
         }
-        index++;
     }
     return name;
 }

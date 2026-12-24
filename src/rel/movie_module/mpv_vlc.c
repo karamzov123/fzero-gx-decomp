@@ -94,12 +94,10 @@ void MPVVLC_SkipBMacroblocks(MPVContext *movie, s32 count) {
 
     last_macroblock = movie->macroblock_index;
     movie->cbp_mask = 0;
-    macroblock = last_macroblock - count + 1;
     callback = movie->reconstruct_skipped;
-    while (macroblock < last_macroblock) {
+    for (macroblock = last_macroblock - count + 1; macroblock < last_macroblock; macroblock += 1) {
         movie->macroblock_index = macroblock;
         callback(movie);
-        macroblock += 1;
     }
     movie->macroblock_index = last_macroblock;
 }

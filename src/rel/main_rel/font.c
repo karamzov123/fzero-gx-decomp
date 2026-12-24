@@ -617,14 +617,11 @@ void font_init(void) {
     for (i = 0; i < FONT_SLOT_COUNT; i++) {
         key = font_chars[i];
         n = 0;
-        q = target->chars;
-        while (*q != 0) {
+        for (q = target->chars; *q != 0; n++, q++) {
             if (*q == key && font_load_glyph(n, 0x2A, target, 1) != 0) {
                 font_loaded_glyph_count++;
                 break;
             }
-            n++;
-            q++;
         }
     }
 }
@@ -3279,8 +3276,7 @@ u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *f
     vsprintf((char *)text, fmt, args);
     PPC_VA_END(args);
     q = line;
-    i = 0;
-    while ((c = *(p = text + i)) != 0) {
+    for (i = 0; (c = *(p = text + i)) != 0; i++) {
         start = i;
         hyphen = 0;
         flag = 0;
@@ -3338,7 +3334,6 @@ u8 *font_wrap_text(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *f
                 break;
             }
         }
-        i++;
     }
     strcpy((char *)out, (char *)line);
     out += strlen((char *)line);

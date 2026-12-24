@@ -1255,8 +1255,7 @@ Vec3 *side;
     dz -= prev.z;
     MATHUTIL_DOT_3(ftmp, dx, dy, dz, dx, dy, dz);
     mag = mathutil_sqrt(ftmp);
-    rest = mag;
-    while (rest > 0.0f) {
+    for (rest = mag; rest > 0.0f; rest -= 2.0f) {
     t = rest / mag;
     t_inv = 1.0f - t;
     timer = (u32)(effect_rand15() & 0xFFFF);
@@ -1287,7 +1286,6 @@ Vec3 *side;
     effect.color.y = ftmp2;
     effect.color.z = ftmp2;
     effect_spawn_for_car(&effect);
-    rest -= 2.0f;
     }
     }
     }
@@ -1552,8 +1550,7 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
     scaled_strength = 0.6 * strength;
     max_speed = 5.0f;
     spark.view_count_mask = mask;
-    count = 2;
-    while (count) {
+    for (count = 2; count; count--) {
         vel_y = source->vel.y;
         speed_sq = source->vel.x * source->vel.x;
         speed_sq = PPC_FMADDS(vel_y, vel_y, speed_sq);
@@ -1592,7 +1589,6 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
         spark.drag = 0.0005f * rnd;
         spark.drag_target = (f32)(0.003 + (f32)(car_speed / 20000.0f));
         effect_spawn_for_car(&spark);
-        count--;
     }
 }
 /* LOST CODE (docs/LOST_CODE.md): the function that used these numbers is gone. Nothing shows what it did.
@@ -2127,8 +2123,7 @@ Vec3 *side;
     dz -= prev.z;
     MATHUTIL_DOT_3(ftmp, dx, dy, dz, dx, dy, dz);
     mag = mathutil_sqrt(ftmp);
-    rest = mag;
-    while (rest > 0.0f) {
+    for (rest = mag; rest > 0.0f; rest -= 2.0f) {
     t = rest / mag;
     t_inv = 1.0f - t;
     timer = (u32)(effect_rand15() & 0xFFFF);
@@ -2164,7 +2159,6 @@ Vec3 *side;
     effect.color.y = ftmp2;
     effect.color.z = ftmp2;
     effect_spawn_for_car(&effect);
-    rest -= 2.0f;
     }
     }
     }

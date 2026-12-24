@@ -2818,8 +2818,7 @@ void ghost_disp_race(void) {
 void ghost_calc_play(void) {
     s32 i;
 
-    i = 0;
-    while ((u32)i < ghost_count) {
+    for (i = 0; (u32)i < ghost_count; i++) {
         ghost_eval_mtx(i, &ghost_matrices[i]);
         ghost_eval_pos(i, (V3 *)&ghost_car_positions[i]);
         ghost_eval_time_diff(i, &ghost_time_diffs[i]);
@@ -2831,7 +2830,6 @@ void ghost_calc_play(void) {
         ghost_eval_mtx(i, ghost_body_matrices[i]);
         ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
         ghost_update_car_body((FnObject *)&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
-        i++;
     }
 }
 
@@ -5182,8 +5180,7 @@ void ghost_read_selected(void) {
 
     entry = (GhostFile **)ghost_records;
     addr = 0xf24000;
-    i = 0;
-    while (i < ghost_loaded_count[0]) {
+    for (i = 0; i < ghost_loaded_count[0]; i++) {
         if (*entry != NULL) {
             alloc_free_to_heap(__OSCurrHeap, *entry, "ghost.c", GHOST_LINE(0x12a7));
         }
@@ -5195,7 +5192,6 @@ void ghost_read_selected(void) {
         OSReport("frame1: %d\n", buffer->frame);
         entry++;
         addr += 0x3ec0;
-        i++;
     }
 }
 

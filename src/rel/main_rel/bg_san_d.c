@@ -109,13 +109,10 @@ void bg_for_init_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
 
-    count = container->spots.count;
     entry = container->spots.lights;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         entry->point_count = 1;
         spot_light_init_peek(entry);
-        count--;
-        entry++;
     }
 }
 
@@ -126,12 +123,9 @@ void bg_for_exit_spot_lights(BgForWork *container) {
     s32 count;
     SpotLight *entry;
 
-    count = container->spots.count;
     entry = container->spots.lights;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         spot_light_exit(entry);
-        count--;
-        entry++;
     }
 }
 
@@ -147,8 +141,7 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
 
     saved_arg = view_count_mask;
     entry = container->spots.lights;
-    count = container->spots.count;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         if (((1) & ((entry->flags >> 28)))) {
             entry->color.x = 0.6499999761581421f;
             entry->color.y = 0.75f;
@@ -166,8 +159,6 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
                 (2.0 * (182.04444885253906f * game_frame_count))));
         }
         spot_light_update_rot(entry, saved_arg);
-        count--;
-        entry++;
     }
 }
 
@@ -179,11 +170,8 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     SpotLight *entry;
 
     entry = container->spots.lights;
-    count = container->spots.count;
-    while (count > 0) {
+    for (count = container->spots.count; count > 0; count--, entry++) {
         spot_light_draw(entry, view_count_mask);
-        count--;
-        entry++;
     }
 }
 
@@ -368,14 +356,11 @@ void bg_for_spawn_smoke(void) {
     CourseSpawn *entry;
 
     global = &stcoli_data;
-    i = 0;
     entry = (*global)->spawns;
-    while (i < (*global)->spawn_count) {
+    for (i = 0; i < (*global)->spawn_count; i++, entry++) {
         if (entry->flags & 2) {
             bg_lig_spawn_smoke(&entry->pos, 6.0f);
         }
-        i++;
-        entry++;
     }
 }
 

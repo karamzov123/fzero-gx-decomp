@@ -1111,10 +1111,8 @@ static void name_entry_set_name_if_empty(void) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             event_set_manager(title_name_entry_work->disp_manager);
-            i = 0;
-            while (title_name_entry_work->name[i * 2] != 0) {
+            for (i = 0; title_name_entry_work->name[i * 2] != 0; i++) {
                 name_entry_add_letter(i, &title_name_entry_work->name[i * 2], &color);
-                i++;
             }
         }
         title_name_entry_work->letter_index = i;
@@ -1174,8 +1172,7 @@ title_name_entry_work->pages = title_name_entry_latin_pages;
 title_name_entry_work->page_count = 4;
 }
 #endif
-i = 0;
-while (i < title_name_entry_work->page_count) {
+for (i = 0; i < title_name_entry_work->page_count; i++) {
 n = (NameEntryLineInit *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
 av_copy_memset_lc(n, 0, 0xc);
 n->page = i;
@@ -1198,14 +1195,11 @@ n->glyph_size.f = 24.0f;
 break;
 }
 event_set("name_entry_line", (TaskCallback)title_name_entry_line_task, n, 0xb);
-i++;
 }
 title_name_entry_work->port = port;
-i = 0;
 clear = (u16 *)title_name_entry_work->pages;
-while (i < title_name_entry_work->page_count) {
+for (i = 0; i < title_name_entry_work->page_count; i++) {
 *clear = 0;
-i++;
 }
 title_name_entry_work->cursor_x = 0x62;
 sound_se_play(0xa9100000U);
@@ -1241,10 +1235,8 @@ s32 title_name_entry_update(void) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
 
             event_set_manager(title_name_entry_work->disp_manager);
-            i = 0;
-            while (title_name_entry_work->name[i * 2] != 0) {
+            for (i = 0; title_name_entry_work->name[i * 2] != 0; i++) {
                 name_entry_add_letter(i, &title_name_entry_work->name[i * 2], &color);
-                i++;
             }
         }
         FLAG_CLEAR(title_name_entry_work->flags, 30);

@@ -989,8 +989,7 @@ void JpegDecDecodeBlock(THPDecoder *decoder, u8 idx, s16 *out) {
     v = (s16)decoder->comps[idx].pred + v;
     decoder->comps[idx].pred = v;
     out[0] = v;
-    i = 1;
-    while (i < 64) {
+    for (i = 1; i < 64; i++) {
         r = JpegDecDecodeHuffAc(decoder, table);
         m = r & 0xF;
         t = r >> 4;
@@ -1009,7 +1008,6 @@ void JpegDecDecodeBlock(THPDecoder *decoder, u8 idx, s16 *out) {
                 break;
             }
         }
-        i++;
     }
 }
 

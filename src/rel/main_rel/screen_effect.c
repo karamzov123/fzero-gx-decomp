@@ -1330,8 +1330,7 @@ void screen_effect_capture(s32 after_draw) {
 
     captured = 0;
     if (after_draw != 0) {
-        i = 0;
-        while (i < 8U) {
+        for (i = 0; i < 8U; i += 1) {
             one_shot_effect = &screen_effects[i];
             if ((s32) one_shot_effect->mode == 0x25) {
                 DCInvalidateRange(one_shot_effect->images[0], one_shot_effect->image_sizes[0]);
@@ -1339,11 +1338,9 @@ void screen_effect_capture(s32 after_draw) {
                 screen_effect_free(one_shot_effect);
                 captured = 1;
             }
-            i += 1;
                     }
     }
-    k = 0;
-    while (k < 8U) {
+    for (k = 0; k < 8U; k += 1) {
         effect = &screen_effects[k];
         mode = effect->mode;
         if ((mode != 0) && (effect->capture_disabled == 0)) {
@@ -1414,7 +1411,6 @@ void screen_effect_capture(s32 after_draw) {
             }
             captured = 1;
         }
-        k += 1;
             }
     if (captured != 0) {
         GXInvalidateTexAll();
@@ -1633,13 +1629,11 @@ void screen_effect_free(ScreenEffect *effect) {
     u16 value;
 
     screen_effect_prev_heap = OSSetCurrentHeap(screen_effect_heap);
-    i = 0;
-    while (i < screen_effect_mode_images[effect->mode].count) {
+    for (i = 0; i < screen_effect_mode_images[effect->mode].count; i++) {
         if (effect->image_borrowed[i] == 0) {
             alloc_free_to_heap(__OSCurrHeap, (void *)effect->images[i], (const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2465));
             effect->images[i] = 0;
         }
-        i++;
     }
     OSSetCurrentHeap(screen_effect_prev_heap);
     effect->capture.offset_y = 0;

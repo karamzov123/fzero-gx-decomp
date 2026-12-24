@@ -167,8 +167,7 @@ void bg_aur_update_sparks(void) {
     }
 
     point = stcoli_data->spawns;
-    i = 0;
-    while (i < stcoli_data->spawn_count) {
+    for (i = 0; i < stcoli_data->spawn_count; i += 1, point++) {
         u32 n = game_rand_seed * 0x676A4B6B + 0x33CB;
 
         game_rand_seed = n;
@@ -188,8 +187,6 @@ void bg_aur_update_sparks(void) {
                 bg_aur_spawn_sparks(&point->pos, &down);
             }
         }
-        i += 1;
-        point++;
     }
 }
 
@@ -269,13 +266,10 @@ void bg_aur_init_spot_lights(BgAurWork *work) {
     s32 count;
     SpotLight *light;
 
-    count = work->spots.count;
     light = work->spots.lights;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count -= 1, light += 1) {
         light->point_count = 1;
         spot_light_init_peek(light);
-        count -= 1;
-        light += 1;
     }
 }
 
@@ -283,12 +277,9 @@ void bg_aur_exit_spot_lights(BgAurWork *work) {
     s32 count;
     SpotLight *light;
 
-    count = work->spots.count;
     light = work->spots.lights;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count -= 1, light += 1) {
         spot_light_exit(light);
-        count -= 1;
-        light += 1;
     }
 }
 
@@ -296,9 +287,8 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
     s32 count;
     SpotLight *light;
 
-    count = work->spots.count;
     light = work->spots.lights;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count -= 1, light += 1) {
         if (((light->flags >> 28) & 1) != 0) {
             light->color.x = 0.65f;
             light->color.y = 0.75f;
@@ -313,8 +303,6 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
             light->color.z = PPC_FABS(mathutil_sin(182.044449f * game_frame_count * 2.0));
         }
         spot_light_update_rot(light, view_count_mask);
-        count -= 1;
-        light += 1;
     }
 }
 
@@ -626,12 +614,9 @@ void bg_aur_draw_spot_lights(BgAurWork *work, u32 view_count_mask) {
     s32 count;
     SpotLight *light;
 
-    count = work->spots.count;
     light = work->spots.lights;
-    while (count > 0) {
+    for (count = work->spots.count; count > 0; count -= 1, light += 1) {
         spot_light_draw(light, view_count_mask);
-        count -= 1;
-        light += 1;
     }
 }
 

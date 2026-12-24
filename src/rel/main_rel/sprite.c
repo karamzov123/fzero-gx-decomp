@@ -1390,9 +1390,8 @@ void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 bor
 
     if ((0.0f) != inner_width) {
         count = ratioX;
-        i = 0;
         bottomTexY = (s32)corner_height + src_center_height;
-        while (i < count) {
+        for (i = 0; i < count; i++) {
             COPY();
             SETUP(corner_width, 0, src_center_width, corner_height);
             posX = innerX + (f32)(i * src_center_width);
@@ -1406,7 +1405,6 @@ void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 bor
             packet.y = bottomY;
             packet.flags &= ~15;
             DRAW();
-            i++;
         }
         remainderX = inner_width - (f32)(src_center_width * count);
         COPY();
@@ -1427,9 +1425,8 @@ void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 bor
         s16 iY;
         s16 countY;
         countY = ratioY;
-        iY = 0;
         rightTexX = (s32)corner_width + src_center_width;
-        while (iY < countY) {
+        for (iY = 0; iY < countY; iY++) {
             COPY();
             SETUP(0, corner_height, corner_width, src_center_height);
             posY = innerY + (f32)(iY * src_center_height);
@@ -1443,7 +1440,6 @@ void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 bor
             packet.y = posY;
             packet.flags &= ~15;
             DRAW();
-            iY++;
         }
         remainderY = inner_height - (f32)(src_center_height * countY);
         COPY();

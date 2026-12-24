@@ -254,12 +254,9 @@ void bg_met_init_comets(void *object) {
 
     entry = group->entries;
     memset(entry, 0, sizeof(group->entries));
-    index = 0;
-    while (index < (count = stcoli_data->spawn_count)) {
+    for (index = 0; index < (count = stcoli_data->spawn_count); index++, entry++) {
         bg_met_spawn_comet(entry, 1);
         bg_met_init_comet_particles(entry);
-        index++;
-        entry++;
     }
     while (count < 0x64) {
         bg_met_spawn_comet(entry, 0);

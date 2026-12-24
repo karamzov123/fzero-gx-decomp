@@ -674,8 +674,7 @@ void ADXT_Destroy(ADXTHandle *adxt) {
             adxt->stream_sj = 0;
             sj->interface->destroy(sj);
         }
-        i = 0;
-        while (i < adxt->maximum_channels) {
+        for (i = 0; i < adxt->maximum_channels; i++) {
             if (adxt->output_sj[i] != 0) {
                 SJ *sj = adxt->output_sj[i];
                 adxt->output_sj[i] = 0;
@@ -691,7 +690,6 @@ void ADXT_Destroy(ADXTHandle *adxt) {
                 adxt->amp_output[i] = 0;
                 sj->interface->destroy(sj);
             }
-            i++;
         }
         if (adxt->amp != 0) {
             ADX_AMP *amp = adxt->amp;

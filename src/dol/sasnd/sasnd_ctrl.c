@@ -111,10 +111,7 @@ void SndSelectList(u32 force) {
         if (selected > ((*table >> 8) - 1)) {
             return;
         }
-        n = 0;
-        while (n <= selected + 1) {
-            table++;
-            n++;
+        for (n = 0; n <= selected + 1; table++, n++) {
         }
         if (!*table) {
             return;
@@ -203,9 +200,8 @@ void SndLoadListSlots(u8 bankIndex, u8 *list) {
     u8 k;
 
     record = (SndListRecord *)(list + 8);
-    n = 0;
     count = list[0];
-    while (n <= count) {
+    for (n = 0; n <= count; record++, n++) {
         index = 0xFF;
         if (record->flags & 0x80) {
             for (i = 0; i < 64; i++) {
@@ -241,8 +237,6 @@ void SndLoadListSlots(u8 bankIndex, u8 *list) {
                 }
             }
         }
-        record++;
-        n++;
     }
 }
 
@@ -433,8 +427,7 @@ s32 SndAllocVoice(u8 priority) {
 s32 SndVoiceDropCallback(AXVPB *object) {
     u8 i;
 
-    i = 0;
-    while (i < 0x40) {
+    for (i = 0; i < 0x40; i++) {
         if (sndState->voice[i].serial == object->userContext && sndState->voice[i].type != 0xFF) {
             if (sndState->voice[i].type == 3) {
                 SndDetachTrackVoice(i);
@@ -458,7 +451,6 @@ s32 SndVoiceDropCallback(AXVPB *object) {
             sndState->voice[i].link1 = 0xFF;
             break;
         }
-        i++;
     }
     return 0;
 }

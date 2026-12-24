@@ -171,12 +171,9 @@ void bg_por_update_ship_trails(BgPorShipTrailList *context) {
     s32 count;
 
     if (camera_get_view_count() < 2) {
-        count = context->count;
         entry = (u8 *)context + 0x14;
-        while (count > 0) {
+        for (count = context->count; count > 0; count -= 1, entry += 0x1020) {
             bg_por_update_ship_trail(entry);
-            count -= 1;
-            entry += 0x1020;
         }
     }
 }

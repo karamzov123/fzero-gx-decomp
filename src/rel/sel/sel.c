@@ -4128,11 +4128,8 @@ void sel_magcard_data_exit(void) {
         rob_free(rob);
         rob = sel_partner_robs[0];
         rob += index * 2;
-        i = 0;
-        while ((s16)i < (s16)sels_get_partner_num(count)) {
+        for (i = 0; (s16)i < (s16)sels_get_partner_num(count); rob++, i++) {
             rob_free(rob);
-            rob++;
-            i++;
         }
     }
 
@@ -4507,8 +4504,7 @@ void sel_caution_main(void) {
     }
     {
     s16 port_index;
-    port_index = 0;
-    while (port_index < 4) {
+    for (port_index = 0; port_index < 4; port_index++) {
         if (pad_status[port_index].err != -1 &&
             PPC_RLWNM(race_select.player_bits, (port_index + 1) & 31, 31, 31) != 0) {
             if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 8) != 0)
@@ -4516,7 +4512,6 @@ void sel_caution_main(void) {
             if (PAD_BIT(pad_buttons[race_select.port].pressed.buttons, 8) != 0)
                 sels_set_player_decision(port_index, 2, 1);
         }
-        port_index++;
     }
     }
     if ((confirm_count != 0 && sels_get_time_left() < 300) || sels_is_time_over() != 0) {
@@ -4735,27 +4730,23 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
         return;
     }
 
-    i = 0;
     one = 1;
-    while (i < 9U) {
+    for (i = 0; i < 9U; i++) {
         entry = &sel_custom_car_records[i];
         if ((entry->flags & ((u32)1 << 31)) &&
             (entry->flags & ((u32)1 << 30))) {
             parts_load_custom_car(entry, context[i], one << sel_custom_car_lod);
         }
-        i++;
     }
 
     if (records != 0) {
-        i = 0;
         one = 1;
-        while (i < 4) {
+        for (i = 0; i < 4; i++) {
             entry = &game_get_machine_records_ptr()[i];
             if ((entry->flags & ((u32)1 << 31)) &&
                 (entry->flags & ((u32)1 << 30))) {
                 parts_load_custom_car(entry, records[i], one << sel_custom_car_lod);
             }
-            i++;
         }
     }
 }

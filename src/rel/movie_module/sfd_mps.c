@@ -151,8 +151,7 @@ static inline int sfmps_ReadAll(void *object) {
     SfdHandle *handle = object;
 
     result = 0;
-    total = 0;
-    while (total < 0x7FFFFFFF) {
+    for (total = 0; total < 0x7FFFFFFF; total += consumed) {
         result = sfmps_GetRead(handle, &data, &size, &readable);
         if (result != 0) {
             break;
@@ -168,7 +167,6 @@ static inline int sfmps_ReadAll(void *object) {
         if (result != 0) {
             break;
         }
-        total += consumed;
     }
     return result;
 }

@@ -343,8 +343,7 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
     int offset;
     int result;
     result = 0;
-    offset = 0;
-    while (offset < length - 4) {
+    for (offset = 0; offset < length - 4; offset++) {
         current = data + offset;
         if (strncmp((const char *)(current += 4), "IDCPREC", 7) == 0) {
             if (atoi((const char *)current + 0x10) == 0) {
@@ -361,7 +360,6 @@ int mpvhdec_ParseSeqUserData(MPVContext *context, const u8 *data, int length) {
         if (((int)MPV_CheckDelim( (const u8 *)(const unsigned char *)(current))) != 0) {
             break;
         }
-        offset++;
     }
     if (context->intra_dc_precision == 0) {
         context->decode_intra_block = MPVABDEC_IntraBlock;
@@ -397,13 +395,11 @@ int mpvhdec_ReadUserData(MPVContext *context, const u8 *data, int length) {
     int delimiter_offset;
     sequence_result = 0;
     delimiter_result = 0;
-    delimiter_offset = 4;
     index = context->user_data_index;
-    while (delimiter_offset < length - 3) {
+    for (delimiter_offset = 4; delimiter_offset < length - 3; delimiter_offset++) {
         if ((int)MPV_CheckDelim(data + delimiter_offset) != 0) {
             break;
         }
-        delimiter_offset++;
     }
     if (delimiter_offset == length - 3) {
         delimiter_result = -1;

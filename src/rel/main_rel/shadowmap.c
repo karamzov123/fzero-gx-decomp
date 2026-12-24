@@ -100,8 +100,7 @@ void shadowmap_init(ShadowMap *maps, int count) {
     ShadowMap *map;
 
     map = maps;
-    i = 0;
-    while (i < count) {
+    for (i = 0; i < count; i++, map++) {
         size = GXGetTexBufferSize(0x40, 0x40, 0, 0, 0);
         map->flags = 0;
         map->state = 0;
@@ -112,8 +111,6 @@ void shadowmap_init(ShadowMap *maps, int count) {
         map->target = NULL;
         GXInitTexObj(map->texObj, map->texBuf, 0x40, 0x40, 0, 0, 0, 0);
         GXInitTexObjLOD(map->texObj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-        i++;
-        map++;
     }
 }
 

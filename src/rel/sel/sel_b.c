@@ -1182,8 +1182,7 @@ void sel_disp_vs_player_num_menu(void) {
     shadow_z = 4.0f;
     glow_z = 5.0f;
     glow_image = SEL_ICON(0x10000 - 24278);
-    i = 0;
-    while ((s16)i < 3) {
+    for (i = 0; (s16)i < 3; i++) {
     packet = sprite_default_packet;
     packet.image = label_image;
     packet.flags = 10;
@@ -1242,7 +1241,6 @@ void sel_disp_vs_player_num_menu(void) {
     packet.scale_y *= 0.555555582f;
     draw_result = SprToBuf(&packet);
     }
-    i++;
     }
 }
 /* fzgx:end sel_disp_vs_player_num_menu */
@@ -3520,8 +3518,7 @@ void sel_disp_mode_menu(void) {
     accent.r = 0;
     text.a = 255;
     accent.g = accent.b = (u8)(f32)(240.0f - fade_amount);
-    i = 0;
-    while ((s16)i < 6) {
+    for (i = 0; (s16)i < 6; i++) {
         packet = sprite_default_packet;
         frame_index = (s16)i;
         packet.image = 0xA10A;
@@ -3530,10 +3527,8 @@ void sel_disp_mode_menu(void) {
         packet.z = 95.0f;
         packet.flags = 10;
         SprToBuf(&packet);
-        i++;
     }
-    k = 0;
-    while ((s16)k < 6) {
+    for (k = 0; (s16)k < 6; k++) {
         packet = sprite_default_packet;
         side_index = (s16)k;
         packet.image = 0xA10A;
@@ -3543,7 +3538,6 @@ void sel_disp_mode_menu(void) {
         packet.rotation_z = 16384;
         packet.flags = 10;
         SprToBuf(&packet);
-        k++;
     }
     language_view = &(*(struct SelLanguageView *)&main_language);
     mode_id = 0;
@@ -3551,13 +3545,10 @@ void sel_disp_mode_menu(void) {
         label_offset = 0;
         if ((s32)language_view->language == 5)
             label_offset = -6;
-        entry_index = 0;
         selected_icon = (struct SelModeIcon *)&icon_table;
-        while ((s16)entry_index < 9U) {
+        for (entry_index = 0; (s16)entry_index < 9U; selected_icon++, entry_index++) {
             if ((s16)mode_id == selected_icon->mode)
                 break;
-            selected_icon++;
-            entry_index++;
         }
         if ((s16)entry_index != 9U) {
             panel_x = (s16)((s16)entry_index % 3 * 192 + 128);

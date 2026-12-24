@@ -153,15 +153,12 @@ void motasglist_free(MotaList *list) {
     list_flags = list->flags;
     if (list_flags & MOTA_ARRAY) {
         if (!(list_flags & MOTA_FILE)) {
-            i = 0;
             offset = 0;
-            while (i < list->motion_count) {
+            for (i = 0; i < list->motion_count; offset += 0x34, i += 1) {
                 entry_key_ranges = list->motions[i].key_ranges;
                 if (entry_key_ranges != NULL) {
                     alloc_free_to_heap(__OSCurrHeap, entry_key_ranges, "motasglist.c", 0x123);
                 }
-                offset += 0x34;
-                i += 1;
             }
             strings = list->names;
             if (strings != NULL) {
@@ -276,10 +273,8 @@ static inline void motasglist_step_nodes(MotaGroup *group, int n) {
     MotaMotion *motion;
     int j;
     motion = group->motions;
-    j = 0;
-    while (j < n) {
+    for (j = 0; j < n; j++) {
         motion = motion->next;
-        j++;
     }
 }
 

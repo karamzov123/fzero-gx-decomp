@@ -511,9 +511,8 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
     latest_offset = 0;
     limit = data + 0x24;
     while (offset < limit) {
-        position = offset;
         found = 0;
-        while (position < end) {
+        for (position = offset; position < end; position += 0x12) {
             if ((s8)*position < 0) {
                 int end_size;
 
@@ -524,7 +523,6 @@ static int sfadxt_SearchFrmTop(SfdHandle *handle, const u8 *data, int size) {
                 }
                 break;
             }
-            position += 0x12;
         }
         if (found == 0) {
             break;
@@ -577,14 +575,11 @@ void sfadxt_ExcludeSilence(SfdHandle *handle, const u8 *data, int size, int *con
         return;
     }
     position = data;
-    excluded = 0;
-    while (excluded < size - 0x12) {
+    for (excluded = 0; excluded < size - 0x12; position += 0x12, excluded += 0x12) {
         if (memcmp(position, sfd_adxt_zero_block, 0x12) != 0) {
             work->copy = sfadxt_ExcludeHdr;
             break;
         }
-        position += 0x12;
-        excluded += 0x12;
     }
     *consumed = excluded;
     if (sfadxt_GetAudioInf(handle, &channels, &sample_rate) == 0) {

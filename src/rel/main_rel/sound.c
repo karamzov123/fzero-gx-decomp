@@ -2748,8 +2748,7 @@ void sound_play_car_boost_se(s32 car, s32 use_common_se) {
 
     if (game_is_sound_enabled() != 0) {
         entry = (u8 *)&sound_car_slots[0];
-        i = 0;
-        while (i < sound_car_slot_count) {
+        for (i = 0; i < sound_car_slot_count; entry += 0x14, i++) {
             if (car == entry[1] && entry[2] != 0) {
                 SndSendControlChange(1, 0x10, 0xB0270000, entry[2]);
                 if (use_common_se != 0) {
@@ -2774,8 +2773,6 @@ void sound_play_car_boost_se(s32 car, s32 use_common_se) {
                     }
                 }
             }
-            entry += 0x14;
-            i++;
         }
     }
 }
@@ -2939,8 +2936,7 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
     counter_entry = (u8 *)&sound_car_hits[car];
     row = (u8 *)&sound_car_slots[0];
     entry = counter_entry + 1;
-    i = 0;
-    while (i < sound_car_slot_count) {
+    for (i = 0; i < sound_car_slot_count; row += 0x14, i++) {
         if (car == ((1)[row])) {
             if (count > 2) {
                 return;
@@ -2970,8 +2966,6 @@ void sound_play_car_hit_se(s32 car, f32 intensity) {
                 counter_entry[0] = 0;
             }
         }
-        row += 0x14;
-        i++;
     }
 }
 
@@ -2983,15 +2977,13 @@ void sound_play_car_engine_start_se(u32 car) {
     if (game_is_sound_enabled() != 0) {
         entry = (u8 *)&sound_car_slots[0];
         flags = sound_prev_car_flags;
-        i = 0;
-        while (i < sound_car_slot_count) {
+        for (i = 0; i < sound_car_slot_count; i++) {
             if (id == entry[1] && entry[2] != 0 && (car_get_flags(id) & 0x400) != 0 &&
                 (*flags & 0x400) == 0 && sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                 SndSendCommand(0xA9091000);
             }
             entry += 0x14;
             flags++;
-            i++;
         }
     }
 }
@@ -3138,16 +3130,13 @@ void sound_play_car_low_energy_se(s32 car, s32 counter) {
         case 0:
             if ((car_get_flags(car) & 0x280) == 0) {
                 entry = (u8 *)&sound_car_slots[0];
-                counter = 0;
-                while (counter < sound_car_slot_count) {
+                for (counter = 0; counter < sound_car_slot_count; entry += 0x14, counter++) {
                     if (car == *(entry + 1) && *(entry + 2) != 0) {
                         SndSendControlChange(1, 0x10, 0xB0270000, *(entry + 2));
                         if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
                             SndSendCommand(0xA9090F00);
                         }
                     }
-                    entry += 0x14;
-                    counter++;
                 }
             }
             break;

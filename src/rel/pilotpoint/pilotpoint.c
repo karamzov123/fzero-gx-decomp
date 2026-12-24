@@ -1749,12 +1749,10 @@ s16 pilotpoint_get_bought_parts(s16 *out) {
     s16 count;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if ((pilotpoint_exchange.offers[i].flags & 0x8) && (pilotpoint_exchange.offers[i].flags & 0x40)) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1766,12 +1764,10 @@ s16 pilotpoint_get_offer_parts(s16 *out) {
     s16 count;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if (pilotpoint_exchange.offers[i].flags & 0x8) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1784,13 +1780,11 @@ s16 pilotpoint_get_bought_pilots(s16 *out) {
     u32 flags;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x10) && (flags & 0x40)) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1802,12 +1796,10 @@ s16 pilotpoint_get_offer_pilots(s16 *out) {
     s16 count;
 
     count = 0;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         if (pilotpoint_exchange.offers[i].flags & 0x10) {
             out[count++] = pilotpoint_exchange.offers[i].id;
         }
-        i++;
     }
     return count;
 }
@@ -1846,14 +1838,12 @@ Rob *pilotpoint_get_pilot_not_kept(void) {
     s16 i;
 
     result = pilotpoint_offer_pilot_models->robs;
-    i = 0;
-    while (i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0])) {
+    for (i = 0; i < sizeof(pilotpoint_exchange.offers) / sizeof(pilotpoint_exchange.offers[0]); i++) {
         flags = pilotpoint_exchange.offers[i].flags;
         if ((flags & 0x10) && (flags & 0x40)) {
             result = pilotpoint_current_pilot_models;
             break;
         }
-        i++;
     }
     return result;
 }
@@ -4664,9 +4654,8 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
         total = len;
         total += 1;
         offset = 0;
-        i = 0;
         value = PPC_FABS((f32)score->cur);
-        while (i < len) {
+        for (i = 0; i < len; i++) {
             if (score->cur < 0 && i == len - 1) {
                 c = '-';
             } else {
@@ -4689,7 +4678,6 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
                 buf[1] = 0;
                 offset += font_get_max_width(buf);
             }
-            i++;
         }
     }
 }

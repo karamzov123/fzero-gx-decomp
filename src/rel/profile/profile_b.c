@@ -1256,14 +1256,12 @@ s32 profile_pilot_view_callback(void *context) {
     obj->pilot.rob.pos.z = 0.0f;
     rob_set_color(&obj->pilot.rob, profile_state.color);
     rob_draw(&obj->pilot.rob);
-    i = 0;
-    while (i < sels_get_partner_num(obj->car)) {
+    for (i = 0; i < sels_get_partner_num(obj->car); i++) {
         obj->partners[i].rob.pos.x = 0.0f;
         obj->partners[i].rob.pos.y = 0.0f;
         obj->partners[i].rob.pos.z = 0.0f;
         rob_set_color(&obj->partners[i].rob, profile_state.color);
         rob_draw(&obj->partners[i].rob);
-        i++;
     }
     return 0;
 }

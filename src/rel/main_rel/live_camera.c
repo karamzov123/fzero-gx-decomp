@@ -2371,11 +2371,8 @@ void live_camera_calc_table_duration() {
     live_camera_table_duration = 0;
     count = live_camera_table_num;
     obj = live_camera_table;
-    i = 0;
-    while (i < count) {
+    for (i = 0; i < count; i++, obj++) {
         live_camera_table_duration += LIVECAM_SCALE_FRAMES(obj->duration);
-        i++;
-        obj++;
     }
 }
 

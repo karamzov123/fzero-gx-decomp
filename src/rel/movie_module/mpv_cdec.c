@@ -159,13 +159,11 @@ void MPVCDEC_SkipBMacroblocks(MPVContext *context, s32 count) {
     void (*skip)(MPVContext *);
 
     end = context->macroblock_index;
-    current = end - count + 1;
     context->cbp_mask = 0;
     skip = context->reconstruct_skipped;
-    while (current < end) {
+    for (current = end - count + 1; current < end; current++) {
         context->macroblock_index = current;
         skip(context);
-        current++;
     }
     context->macroblock_index = end;
 }

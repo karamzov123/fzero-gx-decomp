@@ -2990,14 +2990,12 @@ void phys_print_info(PhysObj *obj, s16 x, s16 y, Cb print) {
         }
         print("HIT : %s\n", hit_str);
         print("car :");
-        i = 0;
-        while ((s16)i < 32) {
+        for (i = 0; (s16)i < 32; i++) {
             hit_car_mask = phys_get_obj_hit_car_mask(obj);
             bit = i;
             if (((1 << bit) & hit_car_mask) != 0) {
                 print("%d ", bit);
             }
-            i++;
         }
         print("\n");
     }
@@ -4076,14 +4074,12 @@ void phys_append_shadow_tev_stage(PhysShadowTevState *obj) {
     gx_cache_set_tev_op(obj->tev_stage, 1);
     gx_cache_set_tex_coord_gen2(obj->tex_coord, 0, 0, obj->tex_mtx, 0, 0x7d);
     gx_cache_load_tex_obj(phys_shadow.block.tex_obj, obj->tex_map);
-    i = 0;
-    while (i < phys_shadow.block.count) {
+    for (i = 0; i < phys_shadow.block.count; i++) {
         C_MTXLightFrustum((f32 (*)[4])work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
                     phys_shadow.block.light_left, phys_shadow.block.light_right, phys_shadow.block.light_near,
                     phys_shadow.block.light_scale_s, phys_shadow.block.light_scale_t, phys_shadow.block.light_trans_s, phys_shadow.block.light_trans_t);
         mathutil_mtx_mult(work, phys_shadow.block.mtx[i], work);
         GXLoadTexMtxImm(work, obj->tex_mtx, 0);
-        i++;
     }
 
     obj->tev_stage++;

@@ -135,9 +135,7 @@ void av_copy_memcpy_words(u8 *dst, u8 *src, s32 len) {
         src += 16;
         n--;
     }
-    m = len & 15;
-    while (m > 0) {
+    for (m = len & 15; m > 0; m--) {
         *dst++ = *src++;
-        m--;
     }
 }

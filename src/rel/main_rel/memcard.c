@@ -12393,13 +12393,10 @@ void memcard_blit_texture(void *base0, u32 stride0, u32 dst_height, void *base1,
     i = y >> 2;
     size = (stride1 & 0x7FFFFFF) << 3;
     end = y + height;
-    p = y;
-    while (p < end) {
+    for (p = y; p < end; i++, p += 4) {
         mem_util_copy((void *)((u8 *)base0 + (((dst_x + i * stride0) & 0x7FFFFFF) << 3)),
                     (void *)((u8 *)base1 + (((i * stride1) & 0x7FFFFFF) << 3)),
                     size);
-        i++;
-        p += 4;
     }
 }
 
@@ -12683,11 +12680,9 @@ s32 memcard_update_game_save(void) {
     }
     width = font_get_max_width(STR(0x8E8));
     width += 30.0f;
-    x = -width + (width - (game_frame_count % (u32)width));
-    while (x < 640.0f) {
+    for (x = -width + (width - (game_frame_count % (u32)width)); x < 640.0f; x += width) {
         font_set_pos(x, (y + 18));
         font_printf(((const char **)&memcard_captions)[main_language + MC_ROW(95) * 6]);
-        x += width;
     }
     sprite_restore_wide_anchor();
     return 0;

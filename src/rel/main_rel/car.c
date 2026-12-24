@@ -1620,14 +1620,12 @@ static inline void car_free_tex_lists(Car *car) {
     void *tex;
 
     car->body = 0;
-    i = 0;
-    while (i < 4) {
+    for (i = 0; i < 4; i++) {
         tex = car->tex[i];
         if (tex != 0) {
             av_load_free_texture_list(tex);
             car->tex[i] = 0;
         }
-        i++;
     }
 }
 
@@ -1635,8 +1633,7 @@ static inline void car_free_lod_models(Car *car) {
     s16 i;
     void *ptr;
 
-    i = 0;
-    while (i < 5) {
+    for (i = 0; i < 5; i++) {
         ptr = car->lods[i].info;
         if (ptr != 0) {
             av_load_free_model_archive(ptr);
@@ -1647,7 +1644,6 @@ static inline void car_free_lod_models(Car *car) {
             alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x290);
             car->lods[i].models = 0;
         }
-        i++;
     }
 }
 
@@ -1659,25 +1655,21 @@ void car_free_data(Car *car) {
     if (car != 0) {
         flag = car_has_data(car);
         if (flag) {
-            i = 0;
-            while (i < 8) {
+            for (i = 0; i < 8; i++) {
                 ptr = car->tex_copies[i];
                 if (ptr != 0) {
                     alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x27D);
                     car->tex_copies[i] = 0;
                     car->tex_copy_sizes[i] = 0;
                 }
-                i++;
             }
-            i = 0;
-            while (i < 5) {
+            for (i = 0; i < 5; i++) {
                 ptr = car->gma_copies[i];
                 if (ptr != 0) {
                     alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x284);
                     car->gma_copies[i] = 0;
                     car->gma_copy_sizes[i] = 0;
                 }
-                i++;
             }
             car_free_tex_lists(car);
             car_free_lod_models(car);
@@ -1733,12 +1725,9 @@ void car_free_stock_array(Car *cars) {
     s32 i;
     void *common_tex;
     void *ptr;
-    i = 0;
     car = cars;
-    while ((s8)i < 41) {
+    for (i = 0; (s8)i < 41; car++, i++) {
     car_free_data(car);
-    car++;
-    i++;
     }
     alloc_free_to_heap(__OSCurrHeap, cars, (const char *)&car_str_file, 709);
     common_tex = car_common_textures;
@@ -2198,15 +2187,13 @@ void car_load_array(Car *cars, u8 *entries, s8 count) {
         car_common_textures = archive_load_tpl((u8 *)car_str_common_tex_file);
     }
 
-    i = 0;
-    while (i < count) {
+    for (i = 0; i < count; i++) {
         if (car_ptr == 0) {
             break;
         }
         car_load_data((void *)entry_ptr, car_ptr, 0);
         car_ptr++;
         entry_ptr += 0x20;
-        i++;
     }
 
     archive_change_dir(car_str_parent_dir);
@@ -2322,9 +2309,8 @@ void car_free_stock_emblem_models(uintptr_t models) {
     void *model;
     {
         s32 i;
-        i = 0;
         emblem = (CarEmblemModel *)models;
-        while ((s16)i < 3) {
+        for (i = 0; (s16)i < 3; emblem++, i++) {
             tex = emblem->tex;
             if (tex != 0) {
                 av_load_free_texture_list(tex);
@@ -2335,8 +2321,6 @@ void car_free_stock_emblem_models(uintptr_t models) {
                 av_load_free_model_archive(model);
                 emblem->model = 0;
             }
-            emblem++;
-            i++;
         }
     }
 }
@@ -2451,10 +2435,8 @@ void car_set_calc_callback(CarHook hook) {
 /* fzgx:begin car_set_all_start_hold */
 void car_set_all_start_hold(void) {
     s32 i;
-    i = 0;
-    while (i < (s8)car_body_count) {
+    for (i = 0; i < (s8)car_body_count; i++) {
         car_bodies[i].flags |= 0x8000;
-        i++;
     }
 }
 /* fzgx:end car_set_all_start_hold */
@@ -2463,10 +2445,8 @@ void car_set_all_start_hold(void) {
 void car_clear_all_start_hold(void) {
     s32 i;
 
-    i = 0;
-    while (i < (s8)car_body_count) {
+    for (i = 0; i < (s8)car_body_count; i++) {
         car_bodies[i].flags &= 0xFFFF7FFF;
-        i++;
     }
 }
 /* fzgx:end car_clear_all_start_hold */
@@ -4179,14 +4159,11 @@ void car_reset_cpu_drivers(void) {
     u32 i;
     CarBody *car;
 
-    i = 0;
     car = car_bodies;
-    while (i < (s8)car_body_count) {
+    for (i = 0; i < (s8)car_body_count; i++, car++) {
         if (car->flags & 0x04000000) {
             enemy_ctrl_reset_ai(car);
         }
-        i++;
-        car++;
     }
     enemy_ctrl_setup_cars(car_bodies);
 }
@@ -4413,12 +4390,10 @@ u32 car_has_drifting_corner(u32 index) {
     u8 i;
 
     car = &car_bodies[index];
-    i = 0;
-    while (i < 4) {
+    for (i = 0; i < 4; i++) {
         if ((car->corners[i].flags & 0x4) != 0) {
             return 1;
         }
-        i++;
     }
     return 0;
 }
@@ -7901,13 +7876,10 @@ void car_print_tex_list(EntryTable *table) {
     s8 index;
 
     offset = 0;
-    index = 0;
-    while (index < table->count) {
+    for (index = 0; index < table->count; offset += 0x10, index++) {
         CarTexEntry *entry = (CarTexEntry *)(table->data + offset);
         debug_text_printf("%2d:%3uX%3u %u\n", index, entry->width,
                    entry->height, entry->data_offset);
-        offset += 0x10;
-        index++;
     }
 }
 /* fzgx:end car_print_tex_list */
@@ -8220,9 +8192,8 @@ s16 car_count_available_as_rival(void) {
     CarKindFlagTable data;
 
     count = 0;
-    index = 0;
     value = data.values;
-    while (index < 41) {
+    for (index = 0; index < 41; value++, index++) {
         enabled = 1;
         if (game_progress_is_car_owned(index) == 0) {
             data = *(CarKindFlagTable *)car_kind_flags;
@@ -8233,8 +8204,6 @@ s16 car_count_available_as_rival(void) {
         if (enabled != 0) {
             count = (count + 1);
         }
-        value++;
-        index++;
     }
     return count;
 }
