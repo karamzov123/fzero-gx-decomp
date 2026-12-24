@@ -980,7 +980,7 @@ void movie_mpeg_play_init(void) {
     init.display_latency = 1;
     init.server_mode = 0;
     movie_mwPlyInitSfdFx_func(&init);
-    mem_util_set(&config, 0, sizeof(config));
+    mem_util_set(&config, 0, sizeof(MovieConfig));
     config.composition_mode = 0;
     config.file_type = 1;
     config.maximum_bps = 0xC00000;

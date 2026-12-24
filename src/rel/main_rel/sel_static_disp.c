@@ -3634,7 +3634,7 @@ void sels_accel_graph_vertex_callback(const FontDrawPacket *packet, FontVertex *
 
     index = packet->vertex_callback_param;
     base = &race_select;
-    ptr = (u8 *)base + 0x9F;
+    ptr = base->balance;
     value = ptr[index] / 1.0e2f;
     car = base->players[index].car;
 

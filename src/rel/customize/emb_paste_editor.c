@@ -2217,7 +2217,7 @@ void emb_paste_init(void) {
     emb_paste_projection_work.should_skip = 0;
     emb_paste_projection_work.flags = 0x20000000;
     for (i = 0; i < 2; i++) {
-        emb_paste_emblem_banks[i].images = alloc_from_heap(__OSCurrHeap, 0x200, "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
+        emb_paste_emblem_banks[i].images = alloc_from_heap(__OSCurrHeap, 0x80 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xA87, 0xACD, 0xA6C));
         emb_paste_emblem_banks[i].present = alloc_from_heap(__OSCurrHeap, 0x80, "emb_paste_editor.c", VERSION_SELECT(0xA88, 0xACE, 0xA6D));
         for (j = 0; j < 0x80; j++) {
             emb_paste_emblem_banks[i].images[j] = 0;
@@ -2230,7 +2230,7 @@ void emb_paste_init(void) {
         if (size != 0) {
             emb_paste_emblem_banks[2].present = alloc_from_heap(__OSCurrHeap, 0x100, "emb_paste_editor.c", VERSION_SELECT(0xAA3, 0xAE9, 0xA88));
             mem_util_set(emb_paste_emblem_banks[2].present, 0, 0xEE);
-            emb_paste_emblem_banks[2].images = alloc_from_heap(__OSCurrHeap, 0x3C0, "emb_paste_editor.c", VERSION_SELECT(0xAA5, 0xAEB, 0xA8A));
+            emb_paste_emblem_banks[2].images = alloc_from_heap(__OSCurrHeap, 0xF0 * sizeof(void *), "emb_paste_editor.c", VERSION_SELECT(0xAA5, 0xAEB, 0xA8A));
             for (i = 0; i < emb_paste_emblem_banks[2].count; i++) {
                 if (emb_paste_emblem_banks[2].count > i) {
                     emb_paste_emblem_banks[2].present[i] = 1;

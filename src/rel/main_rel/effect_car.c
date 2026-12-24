@@ -142,7 +142,7 @@ void effect_car_init(EffectObject *effect) {
     base = effect->user_data;
     effect->model = alloc_zeroed_from_heap(__OSCurrHeap, 0x300, effect_car_str_effect_car_c, 0xc7);
     car_get_pos(effect->car_index, &effect->pos);
-    memset(&entry, 0, sizeof(entry));
+    memset( &entry, 0, sizeof(EffectObject));
     entry.car_index = effect->car_index;
     entry.type = 4;
     p = base;
@@ -166,9 +166,6 @@ void effect_car_exit(EffectObject *effect) {
 static inline f32 effect_car_clamp(f32 lo, f32 hi, f32 x) {
     return (x < lo) ? lo : ((x > hi) ? hi : x);
 }
-#define F32_AT(p, o) (*(f32 *)((u8 *)(p) + (o)))
-#define U32_AT(p, o) (*(u32 *)((u8 *)(p) + (o)))
-#define S16_AT(p, o) (*(s16 *)((u8 *)(p) + (o)))
 static inline f32 effect_distance(const Vec3 *a, const Vec3 *b) {
     f32 dx = a->x;
     f32 dy = a->y;
@@ -225,7 +222,7 @@ void effect_car_update(EffectObject *effect) {
     data = effect->user_data;
     is_wrecked = 0;
     state = car_get_data(id);
-    lod = S16_AT(state,0x3ba);
+    lod = ((Car *)state)->lod;
     car_get_pos(id, &car_pos);
     distance = effect_car_nearest_view_dist(&car_pos);
     prev_pos = car->pos;
@@ -268,8 +265,8 @@ void effect_car_update(EffectObject *effect) {
         effect_car_update_wreck(effect,&ground_normal);
         return;
     }
-    U32_AT(state,0x390) &= ~0x200000;
-    U32_AT(state,0x390) &= ~0x1000000;
+    ((Car *)state)->flags &= ~0x200000;
+    ((Car *)state)->flags &= ~0x1000000;
     effect->rot_vel.y = 0;
     effect->per_type_state = 0;
     if (lod >= 5 && data->camera_slot == -1) return;
@@ -292,7 +289,7 @@ void effect_car_update(EffectObject *effect) {
         if (game_frame_count & 1) effect->per_type_int++;
     }
     if (current_background.index == 10) {
-        a = PPC_FABS(F32_AT(car_get_progress(id),0x108));
+        a = PPC_FABS(car_get_progress(id)->rel_xpos);
         intensity = effect_car_clamp(0.0f, 10.0f, (f32)((a / 2.0f)) - 8.0f);
         bits = coli_get_trigger_area_flags(&effect->pos,0x1f8);
         if (bits & 8) effect_car_spawn_leaves(effect, &ground_normal,16);
@@ -753,7 +750,7 @@ void effect_car_colip_update(EffectObject *effect) {
 
     if (effect->per_type_state & 1) {
         car_get_pos(effect->car_index, &carPos);
-        memset(&thunder, 0, sizeof(thunder));
+        memset(&thunder, 0, sizeof(EffectObject));
         thunder.car_index = effect->car_index;
         thunder.type = 5;
         thunder.view_count_mask = 1;
@@ -804,7 +801,7 @@ void effect_car_colip_update(EffectObject *effect) {
     if (power > 0.0f && speed > 0.0f) {
         f32 push;
         f32 width;
-        memset(&spark, 0, sizeof(spark));
+        memset(&spark, 0, sizeof(EffectObject));
         spark.view_count_mask = 0xffff;
         spark.car_index = effect->car_index;
         car_get_body_mtx(spark.car_index, spark.mtx);
@@ -841,7 +838,7 @@ void effect_car_colip_update(EffectObject *effect) {
     }
 
     if (power > 0.3f && speed > 0.3f && (car_get_flags(effect->car_index) & 0x800000)) {
-        memset(&trail, 0, sizeof(trail));
+        memset(&trail, 0, sizeof(EffectObject));
         trail.view_count_mask = 1;
         trail.car_index = effect->car_index;
         car_get_body_mtx(trail.car_index, trail.mtx);
@@ -911,8 +908,8 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_normal) {
         }
         break;
     }
-    wheel = (CarCorner *)((u8 *)body + 0x244);
-    memset(&effect, 0, sizeof(effect));
+    wheel = body->corners;
+    memset(&effect, 0, sizeof(EffectObject));
     effect.car_index = car->car_index;
     effect.type = 5;
     effect.view_count_mask = 0xffff;
@@ -1237,7 +1234,7 @@ Vec3 *side;
     effect_car_jump_clamp_power(&power);
     {
     if (effect.view_count_mask == 0) {
-    cleared = (memset(&effect, 0, sizeof(effect)));
+    cleared = (memset( (void *)(&effect), 0, sizeof(EffectObject)));
     scratch_word = (intptr_t)(cleared);
     car_index = car->car_index;
     effect.car_index = car_index;
@@ -1443,7 +1440,7 @@ void effect_car_spawn_belt(EffectObject *car) {
         scratch_value = effect_car_nearest_view_dist(&body->pos);
         if (scratch_value > 100.0f) return;
     }
-    memset(&belt, 0, sizeof(belt));
+    memset(&belt, 0, sizeof(EffectObject));
     belt.car_index = car->car_index;
     belt.type = 12;
     belt.view_count_mask = 0xffff;
@@ -1652,7 +1649,7 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
     f32 vel_y;
 
     car_speed = car_get_speed(source->car_index);
-    memset(&spark, 0, sizeof(spark));
+    memset(&spark, 0, sizeof(EffectObject));
     car_index = source->car_index;
     spark.car_index = car_index;
     mask = (0x10000 - 1);
@@ -1720,7 +1717,7 @@ void effect_car_spawn_thunder03(EffectObject *car) {
     Vec3 effect_pos;
 
     car_get_effect_pos(car->car_index, &effect_pos);
-    memset(&thunder, 0, sizeof(thunder));
+    memset( &thunder, 0, sizeof(EffectObject));
     thunder.car_index = car->car_index;
     thunder.type = 17;
     thunder.view_count_mask = 65535;
@@ -1931,7 +1928,7 @@ void effect_car_spawn_hitmark2(Vec3 *hit_pos, Vec3 *vel, f32 size) {
     }
 {
     EffectObject x;
-    memset(&x, 0, sizeof(x));
+    memset( &x, 0, sizeof(EffectObject));
     x.view_count_mask = 3;
     x.type = 22;
     x.model = effect_models->entries[EFFECT_MODEL_29].model;
@@ -2200,7 +2197,7 @@ Vec3 *side;
     power = max_power;
     }
     if (effect.view_count_mask == 0) {
-    memset(&effect, 0, sizeof(effect));
+    memset(&effect, 0, sizeof(EffectObject));
     car_index = car->car_index;
     effect.car_index = car_index;
     effect.type = 24;
@@ -2391,7 +2388,7 @@ void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal) {
 
  speed=car_get_speed(car->car_index);
  if (speed < 300.0f) return;
- memset(&packet, 0, sizeof(packet));
+ memset(&packet,0,sizeof(EffectObject));
  packet.car_index=car->car_index;
  packet.type=27;
  packet.view_count_mask=1;
@@ -2439,7 +2436,7 @@ void effect_car_spawn_spin_atk(EffectObject *car) {
 
     result = car_get_flags(car->car_index);
     car_get_effect_pos(car->car_index, &effect_pos);
-    memset(&data, 0, sizeof(data));
+    memset(&data, 0, sizeof(EffectObject));
     data.car_index = car->car_index;
     data.type = 0x1c;
     data.view_count_mask = 0xffff;
@@ -2786,7 +2783,7 @@ void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip,
    if((effect_rand15() & 0xffff) % 4 == 0) return;
   }
  }
- memset(&smoke, 0, sizeof(smoke));
+ memset( &smoke,0,sizeof(EffectObject));
  slot=&effect_models;
  smoke.car_index=car->car_index;
  smoke.type=29;
@@ -3007,7 +3004,7 @@ void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir) {
     u32 brightness_rand;
 
     body = car->user_data;
-    memset(&missile, 0, sizeof(missile));
+    memset( &missile, 0, sizeof(EffectObject));
     car_index = car->car_index;
     type = 35;
     missile.car_index = car_index;

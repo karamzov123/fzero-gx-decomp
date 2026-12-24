@@ -698,7 +698,7 @@ void ADXT_Destroy(ADXTHandle *adxt) {
             adxt->amp = 0;
             ADXAMP_Destroy(amp);
         }
-        memset(adxt, 0, sizeof(*adxt));
+        memset(adxt, 0, sizeof(ADXTHandle));
         adxt->used = 0;
         ADXCRS_Unlock();
     }
@@ -720,7 +720,7 @@ ADXTHandle *ADXT_Create(s32 maximum_channels, void *work, s32 work_size) {
     }
     if (handle_index == 16) return 0;
     adxt = &adxt_obj[handle_index];
-    memset(adxt, 0, sizeof(*adxt));
+    memset(adxt, 0, sizeof(ADXTHandle));
     adxt->maximum_channels = channels;
     adxt->input_buffer = aligned_work + ((channels * 12384) << 1);
     adxt->input_buffer_size = ((aligned_size - ((channels * 12384) << 1) - 292) / 2048) << 11;

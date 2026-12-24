@@ -5067,7 +5067,7 @@ void car_calc_part_mtxs_fsting(Car *object) {
     u8 first_pos[12];
     u8 second_pos[12];
 
-    mem_util_copy(first_pos, (u8 *)object + 0x208, 12);
+    mem_util_copy(first_pos, &object->joints[0], 12);
     mathutil_mtxA_from_translate((void *)first_pos);
 
     if (object->body != 0) {

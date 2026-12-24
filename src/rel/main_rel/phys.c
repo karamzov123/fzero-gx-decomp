@@ -595,7 +595,7 @@ void phys_draw_obj(PhysObj *obj) {
         }
     }
     if ((FLAGS & 0x100000ULL) != 0) {
-        mathutil_mtxA_from_mtxB_mult_right((u8 *)obj + 196);
+        mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
         switch (obj->shape) {
         case 1:
             scratch_float = obj->cylinder_radius;
@@ -615,7 +615,7 @@ void phys_draw_obj(PhysObj *obj) {
     }
     if ((FLAGS & 0x400000ULL) != 0) {
         mathutil_mtx_from_identity(&tempMtx);
-        mathutil_mtxA_from_mtx((Vec3 *)((u8 *)obj + 196));
+        mathutil_mtxA_from_mtx((Vec3 *)obj->mtx);
         mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
         mathutil_mtxA_from_mtxB_mult_right(&tempMtx);
         unit_or_scale = 1.0f;
@@ -2292,7 +2292,7 @@ void phys_place_objs_on_stage(void) {
                 mem_util_copy(&obj->home_normal.x, &obj->normal.x, 12);
             }
             j++;
-            obj = (PhysPlaceObj *)((u8 *)obj + 0x1a8);
+            obj = obj + 1;
         }
         if (i == 0 && stage_get_course_id() == 6) {
             Vec3 lv = {0.0f, 1.0f, 0.0f};
@@ -2322,7 +2322,7 @@ void phys_place_objs_on_stage(void) {
                     mem_util_copy(&obj->normal.x, &lv.x, 12);
                     obj->coli_group_mask = 2;
                 }
-                obj = (PhysPlaceObj *)((u8 *)obj + 0x1a8);
+                obj = obj + 1;
                 p++;
             }
         }
@@ -2335,7 +2335,7 @@ void phys_place_objs_on_stage(void) {
                 psvec_add(&obj->prev_pos.x, &vtmp.x, &obj->prev_pos.x);
             }
             mem_util_copy(&obj->stage_hit_normal.x, &obj->normal.x, 12);
-            obj = (PhysPlaceObj *)((u8 *)obj + 0x1a8);
+            obj = obj + 1;
         }
     }
 }
@@ -3063,7 +3063,7 @@ void phys_print_info_at_obj(void *base, Cb print) {
     } locals;
 
     mathutil_mtxA_from_mtxB(base, print);
-    mathutil_mtxA_project_to_screen_culled((char *)base + 0x54, locals.values, get_perspective_tan());
+    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)base)->pos, locals.values, get_perspective_tan());
     phys_print_info(base, locals.values[0], locals.values[1], print);
 }
 
@@ -3094,7 +3094,7 @@ void phys_print_flags_at_obj(void *obj, Cb print) {
     s16 x;
 
     mathutil_mtxA_from_mtxB(obj, print);
-    mathutil_mtxA_project_to_screen_culled((u8 *)obj + 0x54, &out.screen_x, get_perspective_tan());
+    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)obj)->pos, &out.screen_x, get_perspective_tan());
     y = out.screen_y;
     x = out.screen_x;
     {
@@ -3297,17 +3297,17 @@ u32 phys_get_obj_hit_car_mask(void *base) {
 
 /* fzgx-tu: phys_get_obj_force_ptr */
 void * phys_get_obj_force_ptr(void *base) {
-    return (char *)base + 0x2c;
+    return &((PhysObj *)base)->force;
 }
 
 /* fzgx-tu: phys_get_obj_accel_ptr */
 void * phys_get_obj_accel_ptr(void *base) {
-    return (char *)base + 0x38;
+    return &((PhysObj *)base)->accel;
 }
 
 /* fzgx-tu: phys_get_obj_ang_vel_ptr */
 void * phys_get_obj_ang_vel_ptr(void *base) {
-    return (char *)base + 0x6c;
+    return &((PhysObj *)base)->ang_vel;
 }
 
 /* fzgx-tu: phys_get_obj_radius */
@@ -3329,9 +3329,9 @@ void phys_set_obj_alpha(void *base, f32 value) {
 // Initializes the object's 12-byte value, clearing it or copying from the source.
 void phys_set_obj_vel(void *object, void *source) {
     if (source == 0) {
-        mem_util_set((u8 *)object + 0x44, 0, 0xc);
+        mem_util_set(&((PhysObj *)object)->vel, 0, 0xc);
     } else {
-        mem_util_copy((u8 *)object + 0x44, source, 0xc);
+        mem_util_copy(&((PhysObj *)object)->vel, source, 0xc);
     }
 }
 
@@ -3339,9 +3339,9 @@ void phys_set_obj_vel(void *object, void *source) {
 // Clears or copies the object's 12-byte value at offset 0x78.
 void phys_set_obj_rot(void *base, const void *value) {
     if (value == 0) {
-        mem_util_set((char *)base + 0x78, 0, 0xc);
+        mem_util_set(&((PhysObj *)base)->rot, 0, 0xc);
     } else {
-        mem_util_copy((char *)base + 0x78, (void *)value, 0xc);
+        mem_util_copy(&((PhysObj *)base)->rot, (void *)value, 0xc);
     }
 }
 
@@ -3373,9 +3373,9 @@ void phys_set_obj_scale(void *base, void *value) {
 void phys_set_obj_normal(void *base, const void *value) {
     if (value == 0) {
         Vec3 up = {0.0f, 1.0f, 0.0f};
-        mem_util_copy((char *)base + 0x128, &up, 0xc);
+        mem_util_copy(&((PhysObj *)base)->normal, &up, 0xc);
     } else {
-        mem_util_copy((char *)base + 0x128, (void *)value, 0xc);
+        mem_util_copy(&((PhysObj *)base)->normal, (void *)value, 0xc);
     }
 }
 
@@ -3423,42 +3423,42 @@ void phys_set_obj_static_friction(void *base, f32 value) {
 /* fzgx-tu: phys_set_obj_pos */
 void phys_set_obj_pos(void *base, void *value) {
     if (value == NULL) {
-        mem_util_set(((char *)base + 0x54), 0, 0xC);
+        mem_util_set((&((PhysObj *)base)->pos), 0, 0xC);
     } else {
-        mem_util_copy(((char *)base + 0x54), value, 0xC);
+        mem_util_copy((&((PhysObj *)base)->pos), value, 0xC);
     }
 
     if (value == NULL) {
-        mem_util_set(((char *)base + 0x60), 0, 0xC);
+        mem_util_set((&((PhysObj *)base)->prev_pos), 0, 0xC);
     } else {
-        mem_util_copy(((char *)base + 0x60), value, 0xC);
+        mem_util_copy((&((PhysObj *)base)->prev_pos), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_force */
 void phys_set_obj_force(void *base, void *value) {
     if (value == NULL) {
-        mem_util_set(((char *)base + 0x2C), 0, 0xC);
+        mem_util_set((&((PhysObj *)base)->force), 0, 0xC);
     } else {
-        mem_util_copy(((char *)base + 0x2C), value, 0xC);
+        mem_util_copy((&((PhysObj *)base)->force), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_accel */
 void phys_set_obj_accel(void *base, void *value) {
     if (value == NULL) {
-        mem_util_set(((char *)base + 0x38), 0, 0xC);
+        mem_util_set((&((PhysObj *)base)->accel), 0, 0xC);
     } else {
-        mem_util_copy(((char *)base + 0x38), value, 0xC);
+        mem_util_copy((&((PhysObj *)base)->accel), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_ang_vel */
 void phys_set_obj_ang_vel(void *base, void *value) {
     if (value == NULL) {
-        mem_util_set(((char *)base + 0x6C), 0, 0xC);
+        mem_util_set((&((PhysObj *)base)->ang_vel), 0, 0xC);
     } else {
-        mem_util_copy(((char *)base + 0x6C), value, 0xC);
+        mem_util_copy((&((PhysObj *)base)->ang_vel), value, 0xC);
     }
 }
 

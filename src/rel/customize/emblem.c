@@ -205,7 +205,7 @@ void emblem_maker_init(void) {
     EDITOR.time = 0;
     EDITOR.port = 0;
     emblem_maker_sample_count = 0;
-    emblem_maker_samples = alloc_from_heap(__OSCurrHeap, 0x3b8, "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
+    emblem_maker_samples = alloc_from_heap(__OSCurrHeap, 0xee * sizeof(u8 *), "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
     n = emblem_maker_load_samples("./emblem/sample.bin", emblem_maker_samples);
     emblem_maker_sample_count = n + emblem_maker_load_chara_samples("./emblem/chara.bin", emblem_maker_samples + n);
     for (i = emblem_maker_sample_count; i < 0xee; i++) {
@@ -556,8 +556,8 @@ EmblemEditor *emblem_maker_get_editor(void) {
 void emblem_maker_alloc_undo(void) {
     u8 i = 0;
 
-    emblem_maker_undo_canvases = alloc_from_heap(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
-    emblem_maker_undo_unused_buffers = alloc_from_heap(__OSCurrHeap, 0x200, "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
+    emblem_maker_undo_canvases = alloc_from_heap(__OSCurrHeap, 128 * sizeof(u8 *), "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
+    emblem_maker_undo_unused_buffers = alloc_from_heap(__OSCurrHeap, 128 * sizeof(u8 *), "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
     for (; i < 128; i++) {
         emblem_maker_undo_canvases[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x2d6, 0x2db, 0x2c5));
         emblem_maker_undo_unused_buffers[i] = 0;

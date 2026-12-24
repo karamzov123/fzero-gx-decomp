@@ -2788,7 +2788,7 @@ void memcard_enter_get_serial(CardTask *task) {
 
 void memcard_update_get_serial(CardTask *task) {
     CardWork *s = task->work;
-    int result = CARDGetSerialNo(task->chan, (u64 *)((u8 *)s + 0x18));
+    int result = CARDGetSerialNo(task->chan, &s->serial);
 
     s = task->work;
     s->result = result;
@@ -6649,7 +6649,7 @@ void memcard_update_list_and_load_mode(CardTask *ctx) {
                 }
                 if (flag != 0) {
                     w = ctx->work;
-                    if (w->result == 2 || *((u8 *)w + 1) == 1) {
+                    if (w->result == 2 || w->selection == 1) {
                         w->result = -0x7e;
                         ctx->submode_request = 1;
                     } else {

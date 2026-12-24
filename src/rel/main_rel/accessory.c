@@ -926,7 +926,7 @@ void accessory_free(Accessory *acc) {
         alloc_free_to_heap(__OSCurrHeap, nodes2, "accessory.c", 1159);
         acc->spine = NULL;
     }
-    mem_util_set(acc, 0, 104);
+    mem_util_set(acc, 0, sizeof(Accessory));
 }
 
 void accessory_push_nodes_from_sphere(Accessory *self, s32 idx, f32 radius, f32 cx, f32 cy, f32 cz) {

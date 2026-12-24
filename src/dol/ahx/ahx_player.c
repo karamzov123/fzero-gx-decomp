@@ -97,7 +97,7 @@ void AhxPlayerDecodeGranule(AhxPlayer *player) {
         ahxPlayerTimes[3] = AhxGetTimeStub();
     }
     n = AhxPlayerGetChannelCount(player);
-    memset(items, 0, 0x10);
+    memset(items, 0, sizeof(items));
     byte_count = count * size;
     for (i = 0; i < n; i++) {
         list[i]->interface->get_chunk(list[i], 0, byte_count, &items[i]);

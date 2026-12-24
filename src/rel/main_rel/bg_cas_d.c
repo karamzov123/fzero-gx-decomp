@@ -18,6 +18,7 @@
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
+#include "game/motes.h"
 #include "game/vec3.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -609,41 +610,18 @@ void bg_met_draw_comet_particles(void *em_raw) {
     }
 }
 
-typedef struct {
-    Vec3 pos;
-    Vec3 prev;
-    Vec3 vel;
-    f32 alpha;
-    f32 size;
-    f32 base_size;
-    s32 life;
-} BgMetMote;
+typedef MOTES(20) BgMetMotes;
 
-typedef struct {
-    u32 tex_obj;
-    u32 unread_tex_obj;
-    f32 camera_speed;
-    f32 density;
-    u32 motes_enabled;
-    BgMetMote particles[20];
-} BgMetMoteField;
-
-CHECK_SIZE(BgMetMote, 0x34);
-CHECK_OFFSET(BgMetMoteField, particles, 0x14);
 CHECK_OFFSET(BgMetCometField, entries, 0x434);
 CHECK_SIZE(BgMetComet, 0x44C);
 
 void bg_met_init_motes(void *work) {
     s32 remaining;
-    BgMetMoteField *mote_field = work;
-    BgMetMote *particle;
+    BgMetMotes *mote_field = work;
+    Mote *particle;
     f32 rand_max;
     f32 box_size;
-    typedef struct {
-        u8 pad_00[0x24];
-        u32 textureObjects;
-    } CasEffectModel;
-    CasEffectModel *model;
+    MoteModel *model;
     f32 unit;
     f32 min_size;
     f32 max_life;
@@ -652,22 +630,22 @@ void bg_met_init_motes(void *work) {
     s32 rand_z;
     u32 rand_value;
     if ((u32)camera_get_view_count() < 2) {
-        mote_field->motes_enabled = 1;
+        mote_field->active = 1;
     } else {
-        mote_field->motes_enabled = 0;
+        mote_field->active = 0;
         return;
     }
     zero = 0.0f;
     mote_field->density = zero;
-    particle = mote_field->particles;
+    particle = mote_field->motes;
     rand_max = 32767.0f;
     box_size = 6.0f;
-    model = (CasEffectModel *)effect_models->entries[EFFECT_MODEL_20].model;
+    model = (MoteModel *)effect_models->entries[EFFECT_MODEL_20].model;
     unit = 1.0f;
     min_size = 0.02f;
     max_life = 15.0f;
-    mote_field->tex_obj = model->textureObjects;
-    mote_field->unread_tex_obj = model->textureObjects;
+    mote_field->texture = model->texture;
+    mote_field->texture2 = model->texture;
     remaining = 20;
     do {
         particle->pos.x = box_size * ((f32)(u32)((effect_rand15()) & 0xFFFF) / rand_max);
@@ -733,8 +711,8 @@ void bg_met_update_motes(void *work) {
     f64 int_bias;
     f32 inv_scale;
     s32 i;
-    BgMetMoteField *mote_field = work;
-    BgMetMote *particle;
+    BgMetMotes *mote_field = work;
+    Mote *particle;
     s32 mote_count;
     f32 zero;
     f32 fade_rate;
@@ -780,7 +758,7 @@ void bg_met_update_motes(void *work) {
         scratch_value = mote_count;
         mote_count = (scratch_value * inv_scale);
     }
-    particle = mote_field->particles;
+    particle = mote_field->motes;
     for (i = 20; i > 0; i--) {
         if (mote_count > i && particle->life == 0) {
             particle->pos.x = 6.0f * ((f32)(effect_rand15() & 0xFFFF) / 32767.0f);
@@ -870,24 +848,6 @@ typedef struct {
 
 typedef struct F65Vec { f32 x, y, z; } F65Vec;
 
-typedef struct BgMetMoteNode {
-    F65Vec pos;     /* 0x00 */
-    F65Vec prev;   /* 0x0C */
-    F65Vec vel;    /* 0x18 */
-    f32 alpha;      /* 0x24 */
-    f32 size;       /* 0x28 */
-    f32 base_size;
-    s32 life;
-} BgMetMoteNode; /* 0x34 */
-
-struct BgMetMoteDraw {
-    void *tex_obj;
-    u8 pad_4[4];
-    f32 camera_speed;
-    u8 pad_C[8];
-    BgMetMoteNode nodes[20]; /* 0x14 */
-};
-
 typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
 
 /* Eight dummy vertices that flush the previous draw state. */
@@ -911,7 +871,7 @@ static inline f32 clamped_linear_falloff(f32 distance, f32 rate, f32 low) {
 }
 
 void bg_met_draw_motes(void *obj_raw) {
-    struct BgMetMoteDraw *obj = (struct BgMetMoteDraw *)obj_raw;
+    BgMetMotes *obj = obj_raw;
     F65Vec quad[4];
     F65Mtx mtxA;
     F65Mtx mtxB;
@@ -926,7 +886,7 @@ void bg_met_draw_motes(void *obj_raw) {
     f32 sn;
     f32 cs;
     s32 n;
-    BgMetMoteNode *node;
+    Mote *node;
     s32 k;
     f32 scale;
     f32 alpha;
@@ -936,14 +896,14 @@ void bg_met_draw_motes(void *obj_raw) {
     f32 ratio;
     f32 width;
     f32 len;
-    struct BgMetMoteDraw *effect;
+    BgMetMotes *effect;
     s32 j;
     s32 i;
 
     effect = obj;
     scale = clamped_linear_falloff(effect->camera_speed, 0.049999997f, 0.8f);
 
-    gx_cache_load_tex_obj(effect->tex_obj, 0);
+    gx_cache_load_tex_obj(effect->texture, 0);
     gx_cache_set_blend_mode(1, 1, 1, 0);
     gx_cache_set_z_mode(1, 3, 0);
     gxutil_set_fog_enable(0);
@@ -1007,7 +967,7 @@ void bg_met_draw_motes(void *obj_raw) {
                 mathutil_mtxA_translate(offset);
                 mathutil_mtxA_to_mtx(&mtxD);
 
-                for (node = effect->nodes, n = 20; n > 0; n--, node++) {
+                for (node = effect->motes, n = 20; n > 0; n--, node++) {
                     alpha = node->alpha * scale;
                     if (alpha <= 0.0f) {
                         continue;
