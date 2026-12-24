@@ -1,46 +1,10 @@
-#include "types.h"
+#include "sofdec/mps.h"
 #include "byte_order.h"
 
-typedef struct MovieValues {
-    s32 header_length;
-    s32 rate_bound;
-    s32 audio_bound;
-    s32 video_bound;
-    s32 fixed_flag;
-    s32 csps_flag;
-    s32 audio_lock_flag;
-    s32 video_lock_flag;
-} MovieValues;
-
-typedef struct MpsHandleView {
-    u8 pad00[0x10];
-    int packet_length_bytes;
-    u8 pack_header[0x0c];
-    MovieValues values;
-    MovieValues slots[3];
-    u8 packet_header[0x20];
-} MpsHandleView;
-
-typedef struct {
-    u32 is_mpeg1;
-    u32 scr;
-    u32 mux_rate;
-} MpsPackHeaderView;
-
-struct MpsPacketHeaderView {
-    u32 stream_id;
-    u32 stream_type;
-    u32 stream_index;
-    u32 packet_length;
-    u32 std_buffer_size;
-    u32 pts;
-    u32 dts;
-    u32 payload_length;
-};
 extern s32 MPS_ClassifyStartCode(const u8 *data);
-extern intptr_t mps_check_handle_invalid(uintptr_t packet_header);
-extern s32 mps_set_error(void *movie, s32 value);
-extern void mps_parse_pack_header(MpsPackHeaderView *out, const u8 *data, u32 *kind);
+extern intptr_t mps_check_handle_invalid(MpsHandle *handle);
+extern int mps_set_error(MpsHandle *handle, int error);
+extern void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *kind);
 extern void mps_parse_system_header(void *, const void *, int *);
 extern void mps_parse_packet_header();
 
@@ -84,7 +48,7 @@ extern void mps_parse_packet_header();
     }
 
 void mps_parse_packet_header(packet_header, stream, header_length, length_format)
-struct MpsPacketHeaderView *packet_header;
+MpsPacketHeader *packet_header;
 const void *stream;
 int *header_length;
 int length_format;
@@ -325,7 +289,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
         word <<= (n); \
     }
 
-void mps_parse_pack_header(MpsPackHeaderView *out, const u8 *data, u32 *length)
+void mps_parse_pack_header(MpsPackHeader *out, const u8 *data, u32 *length)
 {
     const u8 *start = data + 4;
     const u32 *p = (const u32 *)((uintptr_t)start & ~3);
@@ -369,14 +333,14 @@ void mps_parse_pack_header(MpsPackHeaderView *out, const u8 *data, u32 *length)
 
 
 
-int MPS_DecHd(MpsHandleView *handle, const u8 *data, int size, int *offset, int *flags) {
+int MPS_DecHd(MpsHandle *handle, const u8 *data, int size, int *offset, int *flags) {
     int count;
     int processed;
     int kind;
 
     *offset = 0;
     *flags = 0;
-    if (mps_check_handle_invalid( (uintptr_t)(MpsHandleView *)(handle))) {
+    if (mps_check_handle_invalid(handle)) {
         return mps_set_error(0, 0xff020301);
     }
 
@@ -385,11 +349,11 @@ int MPS_DecHd(MpsHandleView *handle, const u8 *data, int size, int *offset, int 
         kind = MPS_ClassifyStartCode( (const u8 *)(const void *)(data));
         switch (kind) {
         case 0x10000:
-            mps_parse_pack_header( (MpsPackHeaderView *)(void *)(&handle->pack_header), (const u8 *)(const void *)(data), (u32 *)(int *)(&count));
+            mps_parse_pack_header(&handle->pack_header, data, (u32 *)&count);
             processed = 1;
             break;
         case 0x20000:
-            mps_parse_system_header(&handle->values, data, &count);
+            mps_parse_system_header(&handle->last_system_header, data, &count);
             processed = 1;
             break;
         case 0x40000:
@@ -408,13 +372,13 @@ int MPS_DecHd(MpsHandleView *handle, const u8 *data, int size, int *offset, int 
 
     if (*flags & 0x20000) {
         int index;
-        if (handle->values.audio_bound != 0)
+        if (handle->last_system_header.audio_bound != 0)
             index = 0;
-        else if (handle->values.video_bound != 0)
+        else if (handle->last_system_header.video_bound != 0)
             index = 1;
         else
             index = 2;
-        handle->slots[index] = handle->values;
+        handle->system_headers[index] = handle->last_system_header;
     }
     return 0;
 }

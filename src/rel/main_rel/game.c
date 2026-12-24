@@ -41,7 +41,6 @@
  * ghost_is_too_big_to_save), u8 replay_can_be_saved, s8 parameter of car_get_port_data (each call sign-extends the argument), int parameter of
  * car_get_progress, GXColor * parameter of fade_set_color and font_set_color, char * result of car_get_tex_file_name, typed parameters of
  * event_set, alloc_from_heap, sels_init_mini_stage, sels_exit_mini_stage, av_load_init_archive_textures and ADXT_Create. */
-typedef struct GameCar GameCar;
 
 /* _prologue */
 
@@ -80,7 +79,6 @@ typedef struct GameCar GameCar;
 /* game_save_race_result */
 
 /* game_save_race_result */
-/* GameCar: see the unit type at the end */
 
 /* game_update_finish_wait */
 
@@ -100,34 +98,7 @@ typedef struct GameCar GameCar;
 
 
 /* car_status_check */
-struct CarStatusProgress {
-    u8 pad_0[0x1E0];
-    u8 total_min;
-    u8 total_sec;
-    u16 total_ms;
-    u32 race_frames;
-};
 
-/* car_status_check */
-struct CarStatusBody {
-    u32 flags;
-    s16 index;
-    s16 kind;
-    f32 mass;
-    f32 grip_limit;
-    f32 grip_factor;
-    f32 steer_torque;
-    u8 pad_18[0x14];
-    f32 slip_scale;
-    u8 pad_30[0x1F0];
-    f32 accel_power;
-    u8 pad_224[0x8];
-    f32 top_speed_factor;
-    u8 pad_230[0x244];
-    s8 port;
-    u8 pad_475[0x27];
-    struct CarStatusProgress *progress;
-};
 
 /* game_init_stage */
 /* game_init_stage */
@@ -226,7 +197,7 @@ typedef struct GameLink {
     u32 port_word;
     u8 *robs;
     u8 *partner_robs;
-    struct GameCar *cars;
+    Car *cars;
     GameCarData *custom_cars;
     s16 lod;
     s16 first_color;
@@ -256,14 +227,6 @@ typedef struct GameRecord {
 /* game_customize_init */
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
-/* game_customize_exit */
-typedef struct {
-    u8 pad_0[0x8];
-    void *obj;
-} GameCarLod;
-
-/* game_customize_exit */
-/* GameCar: see struct GameCar */
 
 /* game_course_view_exit */
 /* GameEntry: see GameEntry */
@@ -503,8 +466,8 @@ extern char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 init
 extern void car_preload_crash_models(void);
 extern void car_init_load_entry(u8, GameEntry *);
 extern void car_init_common_textures(void *);
-extern void car_set_color(struct GameCar *, s16, s16);
-extern void car_set_color_by_mask(struct GameCar *, u8, u8);
+extern void car_set_color(Car *, s16, s16);
+extern void car_set_color_by_mask(Car *, u8, u8);
 extern u32 car_get_load_lod_mask(s32);
 extern void car_set_calc_callback(CarHook hook);
 extern void car_set_all_start_hold(void);
@@ -531,8 +494,8 @@ extern u8 car_get_player_count(void);
 extern void camera_set_forced_view_count(u8 value);
 #endif
 extern u8 car_get_rank(s32);
-extern struct GameCar *car_get_data(s8 index);
-extern struct GameCar *car_get_port_data(s32);
+extern Car *car_get_data(s8 index);
+extern Car *car_get_port_data(s32);
 extern void car_reset_flash_timers(void);
 extern u32 car_get_time_extension_gate_count(s32);
 extern u32 car_get_kind_flags(s16);
@@ -570,7 +533,7 @@ extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
 extern void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far);
 extern void get_perspective(f32 *a, f32 *b, f32 *c, f32 *d);
-extern void driver_set_color_for_car(struct GameCar *, s32);
+extern void driver_set_color_for_car(Car *, s32);
 extern void debug_text_clear(void);
 extern void debug_print_enable(void);
 extern void debug_print_disable(void);
@@ -752,7 +715,7 @@ s32 game_open_menu(u32 flags, u8 kind);
 s32 game_update_menu_input(void);
 void game_menu_disp(void);
 void game_update_menu(void);
-void car_status_check(struct CarStatusBody *car);
+void car_status_check(CarBody *car);
 void game_init_stage(void);
 void game_request_exit(void);
 void setting_gap(void);
@@ -901,25 +864,6 @@ void scene_models_load(u32 index);
 void scene_models_load_named(u32 index, char *name);
 void scene_models_free(u32 index);
 
-struct GameCar {
-    u8 pad_0[0x324];
-    s32 archive_id;
-    s8 kind;
-    u8 pad_329[0x7];
-    GameCarLod lods[6]; /* 0xC each, the object pointer is the last word (0x338 + k * 0xC) */
-    u8 pad_378[4];
-    void *tex[4];
-    u8 pad_38C[4];
-    u32 flags;
-    u8 pad_394[0xC];
-    void *parts;
-    u8 pad_3A4[0x14];
-    s16 cv;
-    u8 pad_3BA[0x6];
-    /* Some member needs 8-byte alignment: the known members end at 0x43C of 0x440, and the Japanese executable pads the
-       array game_customize_car_models to an 8-byte boundary. Which member it is is not known. */
-    u64 pad_3C0[0x10];
-};
 
 /* Objects of other translation units that this file reads. */
 // pad_any_buttons: .bss size 0x18, 2 refs from game.c
@@ -1213,7 +1157,7 @@ GameLink game_customize_machine_config;
 GameLinkSlot game_customize_player_states[4];
 u8 game_customize_robs[0x1380];
 u8 game_customize_partner_robs[0x2718];
-GameCar game_customize_car_models[41];
+Car game_customize_car_models[41];
 GameCarData game_customize_custom_cars[4];
 u8 game_customize_car_views[0x190];
 u8 game_customize_rob_views[0x190];
@@ -3020,7 +2964,7 @@ void game_update_menu(void) {
 /* fzgx:end game_update_menu */
 
 /* fzgx:begin car_status_check */
-void car_status_check(struct CarStatusBody *car) {
+void car_status_check(CarBody *car) {
     s32 sum;
     s32 flag;
     f32 frames;
@@ -3073,16 +3017,16 @@ void car_status_check(struct CarStatusBody *car) {
             flag = 1;
         }
     } else if (sum == 0) {
-        game_scene_work->race_min = car->progress->total_min;
-        game_scene_work->race_sec = car->progress->total_sec;
-        game_scene_work->race_ms = car->progress->total_ms;
+        game_scene_work->race_min = car->progress->total_time.min;
+        game_scene_work->race_sec = car->progress->total_time.sec;
+        game_scene_work->race_ms = car->progress->total_time.ms;
         if (game_scene_work->race_min == 0 && game_scene_work->race_sec < 20) {
             flag = 1;
         }
         frames = game_scene_work->race_sec + game_scene_work->race_min * 60;
         frames *= 60.0f;
         frames += (((game_scene_work->race_ms) * (60.0f))) / 1000.0f;
-        if (PPC_FABS(frames - car->progress->race_frames) > 20.0) {
+        if (PPC_FABS(frames - car->progress->race_time.frames) > 20.0) {
             flag = 1;
         }
     }
@@ -3332,7 +3276,7 @@ void setting_gap(void)
 static void game_goto_setting(void)
 {
     TaskManager *manager;
-    struct GameCar *car;
+    Car *car;
 
     if (game_exit_requested != 0) {
         return;
@@ -3428,7 +3372,7 @@ static inline void game_save_prev_places(RaceState *gs)
 static void game_goto_next_stage(void)
 {
     TaskManager *manager;
-    struct GameCar *car;
+    Car *car;
 
     if (game_exit_requested != 0) {
         return;
@@ -3529,7 +3473,7 @@ void GameRestart_gap(s32 is_replay)
 static void game_restart(s32 is_replay)
 {
     TaskManager *manager;
-    struct GameCar *car;
+    Car *car;
 
     if (game_exit_requested != 0) {
         return;
@@ -4019,37 +3963,17 @@ int game_check_racer_retired(CarBody* obj) {
 }
 /* fzgx:end game_check_racer_retired */
 
-/* fzgx:begin game_record_racer_lap */
-typedef struct LapTimeProgress {
-    u8 pad_000[0x115];
-    u8 rank;
-    u8 pad_116[0x02];
-    u32 lap;
-    u8 pad_11C[0x58];
-    u8 lap_time_min;
-    u8 lap_time_sec;
-    u16 lap_time_msec;
-    u8 pad_178[0x5C];
-    u8 best_lap_min;
-    u8 best_lap_sec;
-    u16 best_lap_msec;
-    u8 pad_1D8[0x08];
-    u8 total_min;
-    u8 total_sec;
-    u16 total_ms;
-} LapTimeProgress;
-
 void game_record_racer_lap(CarBody *racer, u32 port) {
-    LapTimeProgress *progress;
+    CarProgress *progress;
     s32 camera_slot;
     u32 lap;
     u32 lap_time;
     u32 total_time;
 
-    progress = (LapTimeProgress *)racer->progress;
+    progress = racer->progress;
     camera_slot = racer->camera_slot;
-    lap_time = ((progress->lap_time_min << 20) | (progress->lap_time_sec << 12)) | progress->lap_time_msec;
-    total_time = ((progress->total_min << 20) | (progress->total_sec << 12)) | progress->total_ms;
+    lap_time = ((progress->lap_times[1].min << 20) | (progress->lap_times[1].sec << 12)) | progress->lap_times[1].ms;
+    total_time = ((progress->total_time.min << 20) | (progress->total_time.sec << 12)) | progress->total_time.ms;
     lap = progress->lap;
 
     if (racer->camera_slot != -1) {
@@ -4061,7 +3985,7 @@ void game_record_racer_lap(CarBody *racer, u32 port) {
             game_result_show_final_lap(racer->camera_slot, a);
         }
         hud_set_best_lap_time((u8)racer->camera_slot,
-                   (((progress->best_lap_min << 20) | (progress->best_lap_sec << 12)) | progress->best_lap_msec));
+                   (((progress->best_lap_time.min << 20) | (progress->best_lap_time.sec << 12)) | progress->best_lap_time.ms));
         hud_start_lap_list_scroll(racer->camera_slot);
     }
     if ((s32)port != -1) {
@@ -6085,7 +6009,7 @@ void game_customize_init(void) {
     u32 lod_mask;
     s16 lod;
     s16 shift;
-    struct GameCar *car;
+    Car *car;
     s16 i;
     s16 j;
 
@@ -6138,7 +6062,7 @@ void game_customize_init(void) {
                 if (car->archive_id != -1) {
                     car_set_color(car, car->cv, game_customize_machine_config.first_color);
                 }
-                mem_util_copy(&game_customize_car_models[car->kind], car, sizeof(GameCar));
+                mem_util_copy(&game_customize_car_models[car->kind], car, sizeof(Car));
             } else {
                 for (j = 0; j < 8; j++) {
                     u8 bits = race_select.players[i].color_bit;
@@ -6249,14 +6173,14 @@ void game_customize_exit(void) {
     s16 i;
     s16 k;
     s8 single;
-    struct GameCar *drv;
+    Car *drv;
     void *obj;
     u32 save;
     s32 old;
     u32 word;
     u32 any;
     u32 save2;
-    struct GameCar *car;
+    Car *car;
 
     single = (game_race_state.player_count == 1);
     for (i = 0; i < game_race_state.player_count; i++) {
@@ -6279,7 +6203,7 @@ void game_customize_exit(void) {
         if (drv != NULL && !(drv->flags & 0x04000000)) {
             game_customize_car_models[drv->kind].cv = drv->cv;
             for (k = 0; k < 6; k++) {
-                obj = drv->lods[k].obj;
+                obj = drv->lods[k].info;
                 if (obj != NULL) {
                     av_load_init_archive_textures(obj, drv->tex[drv->cv % 4]);
                     car_init_common_textures(obj);
@@ -6954,7 +6878,7 @@ static inline void game_award_vs_points(void)
 void game_race_result_init(void)
 {
     s32 class_id;
-    struct GameCar *car;
+    Car *car;
     s16 v;
 #if VERSION != VERSION_JPN
     s32 j;

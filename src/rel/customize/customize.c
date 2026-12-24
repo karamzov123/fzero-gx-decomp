@@ -125,11 +125,7 @@ s32 game_progress_is_car_owned(s16); /* rel/main_rel/spline_d.c */
 s32 car_map_find_car(s16 *, s16 *, s16, u32, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
 int fade_is_active(void); /* rel/main_rel/alloc.c */
 void mode_set_draw_before_exit(u32); /* rel/main_rel/mode.c */
-int emb_projection_can_draw_model(void *); /* rel/main_rel/bg_cas_c.c */
-u8 emb_projection_setup_machine(void *, void *); /* rel/main_rel/bg_cas_c.c */
 void * car_load_emblem_models(void *, s16); /* rel/main_rel/car.c */
-void emb_projection_draw_part_placed(void *, void *); /* rel/main_rel/bg_cas_c.c */
-void emb_projection_draw_depth_part(void *, void *, f32); /* rel/main_rel/bg_cas_c.c */
 void car_free_emblem_models(void *); /* rel/main_rel/car.c */
 void emb_paste_set_garage_slot(u8, u8, void *); /* rel/customize/emb_paste_editor.c */
 f32 get_aspect_ratio(void); /* rel/main_rel/prog_b.c */
@@ -160,8 +156,6 @@ u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #else
 u32 cmd_code_update(void); /* rel/main_rel/bg_win.c (defined returning u16) */
 #endif
-void emb_projection_disable_draw(void); /* rel/main_rel/bg_cas_c.c */
-void emb_projection_clear_work(void *, int); /* rel/main_rel/bg_cas_c.c */
 u8 memcard_get_busy_slots(void); /* rel/main_rel/memcard.c */
 u32 memcard_get_result(void); /* rel/main_rel/memcard.c */
 #ifdef __MWERKS__
@@ -227,7 +221,6 @@ s32 custom_memcard_is_busy(void); /* rel/main_rel/custom_memcard.c */
 void custom_memcard_request_game_save(void); /* rel/main_rel/custom_memcard.c */
 void font_set_shadow(u16, u16, f32); /* rel/main_rel/font.c */
 void car_map_init_fzcar_sel(s16 *, s16, void *, s16, s16); /* rel/main_rel/bg_aur_b.c */
-void emb_projection_enable_draw(void); /* rel/main_rel/bg_cas_c.c */
 s32 car_load_from_archive(s32, s32, s32, void *); /* rel/main_rel/car.c */
 void CD_ItemShopDisp(void); /* rel/customize/toolkit_b.c */
 s32 game_progress_is_item_in_shop(s16); /* rel/main_rel/spline_d.c */
@@ -238,7 +231,6 @@ void game_progress_set_item_owned(s16); /* rel/main_rel/spline_d.c */
 void game_progress_clear_item_new(s16); /* rel/main_rel/spline_d.c */
 void game_progress_clear_new_items(void); /* rel/main_rel/spline_d.c */
 void game_progress_set_part_owned(s16); /* rel/main_rel/spline_d.c */
-void emb_projection_draw_part(void *, void *); /* rel/main_rel/bg_cas_c.c */
 u32 parts_get_color_byte(u32, s16); /* rel/main_rel/bg_aur_b.c */
 void parts_set_color_byte(u32 *, s16, int); /* rel/main_rel/bg_aur_b.c */
 void CD_CarShopDisp(void); /* rel/customize/toolkit_b.c */
@@ -247,7 +239,6 @@ s32 game_progress_is_car_owned_or_in_shop(s16); /* rel/main_rel/spline_d.c */
 s16 car_get_cost(s16); /* rel/main_rel/car.c */
 void game_progress_set_car_owned(s16); /* rel/main_rel/spline_d.c */
 void game_progress_clear_new_cars(void); /* rel/main_rel/spline_d.c */
-void emb_projection_draw_customize_part(void *, void *); /* rel/main_rel/bg_cas_c.c */
 extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 
 /* ---- the TU's .bss ---- */
@@ -359,7 +350,7 @@ extern CustomizeShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
 extern CustomizeItem customize_parts_by_kind[3][25];
 extern s16 customize_shop_part_count;
-extern CustomizeEntry *customize_emb_car_entry; /* the machine being painted, and its 0xA20-byte texture */
+extern Car *customize_emb_car_entry; /* the machine being painted, and its 0xA20-byte texture */
 extern CarPart *customize_emb_car_parts;
 extern s16 customize_owned_car_count;
 extern s16 customize_owned_cars[41];
@@ -777,8 +768,8 @@ s16 customize_shop_top_choice;
 u32 customize_parts_lod_shift;
 TaskManager *customize_calc_event_manager;
 TaskManager *customize_disp_event_manager;
-CustomizeEntry *customize_car_models;
-CustomizeEntry customize_garage_car_models[4] __attribute__((aligned(32)));
+Car *customize_car_models;
+Car customize_garage_car_models[4] __attribute__((aligned(32)));
 MachineParts customize_garage_part_models[4];
 RenderView customize_render_views[4];
 s32 customize_shown_tickets;
@@ -804,7 +795,7 @@ MachineRecord customize_record_before_edit __attribute__((aligned(32)));
 s16 customize_menu_next_submode;
 CustomizeGridCell customize_car_map_cells[7][7];
 s32 customize_car_bitmaps_loaded[45];
-CustomizeModel customize_garage_projections[4];
+EmbProjection customize_garage_projections[4];
 CustomizeItem customize_part_infos[75];
 u32 customize_cleared_garage_slots;
 u8 customize_dialog_choice;
@@ -817,7 +808,7 @@ s16 customize_shop_item_count;
 CustomizeItem customize_parts_by_kind[3][25];
 CustomizeItem customize_shop_parts[75];
 s16 customize_shop_part_count;
-CustomizeEntry *customize_emb_car_entry;
+Car *customize_emb_car_entry;
 CarPart *customize_emb_car_parts;
 s16 customize_owned_car_count;
 s16 customize_owned_cars[41];
@@ -942,9 +933,9 @@ void _prolog(void) {
     rel_loader_mode_main = customize_mode_main;
     rel_loader_mode_draw = customize_mode_draw;
     rel_loader_submode_init = customize_submode_init;
-    customize_car_models = alloc_from_heap(__OSCurrHeap, 41 * sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3D4));
+    customize_car_models = alloc_from_heap(__OSCurrHeap, 41 * sizeof(Car), "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3D4));
     for (i = 0; i < 0x29; i++) {
-        memset(&customize_car_models[i], 0, sizeof(CustomizeEntry));
+        memset(&customize_car_models[i], 0, sizeof(Car));
         customize_car_models[i].archive_id = -1;
     }
     mem_util_set(customize_garage_car_models, 0, sizeof(customize_garage_car_models));
@@ -2493,8 +2484,8 @@ void customize_load_garage_machines(void) {
     mem_util_set(customize_garage_projections, 0, sizeof(customize_garage_projections));
     for (i = 0; i < 4; i++) {
         MachineRecord *m = &customize_garage[i];
-        CustomizeModel *dst = &customize_garage_projections[i];
-        CustomizeEntry *entry = &customize_garage_car_models[i];
+        EmbProjection *dst = &customize_garage_projections[i];
+        Car *entry = &customize_garage_car_models[i];
         CarPart *src = customize_garage_part_models[i];
         u8 machine = m->entrant.car;
         dst->flags = 0x80000000;
@@ -2513,8 +2504,8 @@ void customize_load_garage_machines(void) {
         if (m->entrant.emblem_count != 0 && m->entrant.emblem_count <= 4) {
             if (entry->emblem_models == 0) entry->emblem_models = car_load_emblem_models(m, 2);
             entry->lod = 1;
-            dst->part_count = 4;
-            dst->entry = entry;
+            dst->count = 4;
+            dst->car = entry;
             dst->render = emb_projection_draw_depth_part;
             dst->draw = emb_projection_draw_part_placed;
             dst->can_draw = emb_projection_can_draw_model;
@@ -2818,7 +2809,7 @@ void customize_free_garage_machines(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        CustomizeEntry *entry = &customize_garage_car_models[i];
+        Car *entry = &customize_garage_car_models[i];
         if (entry->emblem_models != 0) {
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if (PPC_RLWNM(customize_garage[i].flags, 1, 31, 31)) {
@@ -3719,7 +3710,7 @@ void customize_load_parts_cust_data(void) {
 
 /* clears the painted machine's entry and texture */
 static void customize_clear_emb_car(void) {
-    mem_util_set(customize_emb_car_entry, 0, sizeof(CustomizeEntry));
+    mem_util_set(customize_emb_car_entry, 0, sizeof(Car));
     mem_util_set(customize_emb_car_parts, 0, sizeof(MachineParts));
     customize_emb_car_entry->parts = customize_emb_car_parts;
 }
@@ -4186,16 +4177,16 @@ void customize_colch_menu_init(void) {
     parts_set_color_record(&customize_garage[customize_state.garage_slot]);
     customize_next_submode = -1;
     i = customize_state.garage_slot;
-    customize_emb_car_entry = alloc_from_heap(__OSCurrHeap, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
+    customize_emb_car_entry = alloc_from_heap(__OSCurrHeap, sizeof(Car), "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
     customize_emb_car_parts = alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
     customize_clear_emb_car();
     mem_util_copy(customize_emb_car_entry->parts, customize_garage_part_models[i], sizeof(MachineParts));
     customize_emb_car_entry->flags = 0x04000000;
     record = &customize_garage[i];
     customize_emb_car_entry->emblem_models = car_load_emblem_models(record, 2);
-    customize_garage_projections[i].part_count = 4;
+    customize_garage_projections[i].count = 4;
     customize_emb_car_entry->lod = 1;
-    customize_garage_projections[i].entry = customize_emb_car_entry;
+    customize_garage_projections[i].car = customize_emb_car_entry;
     customize_garage_projections[i].render = emb_projection_draw_depth_part;
     customize_garage_projections[i].draw = emb_projection_draw_part;
     customize_garage_projections[i].can_draw = emb_projection_can_draw_model;
@@ -4745,7 +4736,7 @@ void customize_setup_emb_projection(void) {
     u8 i;
 
     idx = customize_state.garage_slot;
-    customize_emb_car_entry = alloc_from_heap(__OSCurrHeap, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1237));
+    customize_emb_car_entry = alloc_from_heap(__OSCurrHeap, sizeof(Car), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1237));
     customize_emb_car_parts = alloc_from_heap(__OSCurrHeap, sizeof(MachineParts), "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1238));
     customize_clear_emb_car();
     record = &customize_garage[idx];
@@ -4754,9 +4745,9 @@ void customize_setup_emb_projection(void) {
     }
     customize_emb_car_entry->flags = 0x4000000;
     customize_emb_car_entry->emblem_models = car_load_emblem_models(record, 2);
-    customize_garage_projections[idx].part_count = 4;
+    customize_garage_projections[idx].count = 4;
     customize_emb_car_entry->lod = 1;
-    customize_garage_projections[idx].entry = customize_emb_car_entry;
+    customize_garage_projections[idx].car = customize_emb_car_entry;
     customize_garage_projections[idx].render = emb_projection_draw_depth_part;
     customize_garage_projections[idx].draw = emb_projection_draw_customize_part;
     customize_garage_projections[idx].can_draw = emb_projection_can_draw_model;

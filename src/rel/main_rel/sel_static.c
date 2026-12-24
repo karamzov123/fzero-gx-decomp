@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "game/rob_motion.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
@@ -49,12 +50,6 @@ typedef struct MiniStageTask {
 } MiniStageTask;
 
 typedef struct {
-    u8 pad_0[0x324];
-    s32 archive_id;
-    u8 pad_328[0x118];
-} SelCarSlot;
-
-typedef struct {
     s16 index;
     u8 pad_2[0x2];
     u32 lod_mask;
@@ -73,8 +68,7 @@ extern void stage_load_select(u32 course);
 extern void SelS_MiniStageDisp(u8 *course_ptr);
 extern void stage_unload_select(void);
 extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
-struct SelStaticEntry;
-extern void sels_free_unused_car_textures(struct SelStaticEntry *entries);
+extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
 extern u32 game_progress_is_course_owned(u8 value);
@@ -82,7 +76,7 @@ extern const u32 sel_car_color_sets[4];
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void sels_clear_player_state(PlayerWaitClear *wait);
 extern u16 screen_get_fb_width(void);
-extern void sels_load_car_models(SelCarSlot *cars, s16 first_color, s16 lod);
+extern void sels_load_car_models(Car *cars, s16 first_color, s16 lod);
 extern MachineRecord *sels_get_machine_records(void);
 void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s32 lod);
 extern void sels_load_player_robs(Rob *, Rob (*)[2], u32, TaskManager *, s32 *, s32 (*)[2], s32, u32, s32, const char **, u32);
@@ -193,7 +187,7 @@ typedef struct {
     u8 pad_0[0x4];
     Rob *robs;
     Rob (*partner_robs)[2];
-    SelCarSlot *cars;
+    Car *cars;
     MachineParts *custom_cars;
     s16 lod;
     s16 first_color;
@@ -731,11 +725,11 @@ void sels_clear_player_state(PlayerWaitClear *wait) {
 /* fzgx:end sels_clear_player_state */
 
 /* fzgx:begin sels_load_car_models */
-void sels_load_car_models(SelCarSlot *cars, s16 first_color, s16 lod) {
+void sels_load_car_models(Car *cars, s16 first_color, s16 lod) {
     s16 found;
     s16 j;
     CarLoadRequest slot;
-    SelCarSlot *car;
+    Car *car;
     RaceSelect *menu;
     s16 i;
     MachineRecord *recs;
@@ -850,36 +844,25 @@ void sels_load_custom_car_models(MachineParts *parts, MachineRecord *records, s3
 
 /* fzgx:begin sels_free_unused_car_textures */
 
-/* One 0x440-byte entry of the 41-entry table that sels_free_unused_car_textures walks. */
-typedef struct SelStaticEntry {
-    u8 pad0[0x328];
-    s8 car;
-    u8 pad329[0x37c - 0x329];
-    void *textures[4];
-    u8 pad38c[0x3b8 - 0x38c];
-    s16 cv[4];
-    u8 pad3c0[0x440 - 0x3c0];
-} SelStaticEntry;
-
 /* Releases every item of an entry except the one its first value selects. */
-static inline void sels_free_unused_textures(SelStaticEntry *entry) {
+static inline void sels_free_unused_textures(Car *entry) {
     s16 j;
 
     j = 0;
     while (j < 4) {
-        if (entry->cv[0] % 4 != j && entry->textures[j] != NULL) {
-            av_load_free_texture_list(entry->textures[j]);
-            entry->textures[j] = NULL;
+        if (entry->cv % 4 != j && entry->tex[j] != NULL) {
+            av_load_free_texture_list(entry->tex[j]);
+            entry->tex[j] = NULL;
         }
         j++;
     }
 }
 
-void sels_free_unused_car_textures(SelStaticEntry *entries) {
+void sels_free_unused_car_textures(Car *entries) {
     s16 i;
 
     for (i = 0; i < 41; i++) {
-        if (entries[i].car >= 0 && entries[i].car <= 40) {
+        if (entries[i].kind >= 0 && entries[i].kind <= 40) {
             sels_free_unused_textures(&entries[i]);
         }
     }
@@ -888,9 +871,9 @@ void sels_free_unused_car_textures(SelStaticEntry *entries) {
 
 /* fzgx:begin sels_clear_car_models */
 
-void sels_clear_car_models(SelStaticEntry *entries) {
+void sels_clear_car_models(Car *entries) {
     sels_free_unused_car_textures(entries);
-    mem_util_set(entries, 0, sizeof(SelStaticEntry) * 41);
+    mem_util_set(entries, 0, sizeof(Car) * 41);
 }
 /* fzgx:end sels_clear_car_models */
 

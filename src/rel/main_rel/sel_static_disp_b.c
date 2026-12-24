@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "game/game_progress.h"
 #include "rel/main_rel/course_background.h"
 #include "game/light.h"
@@ -41,14 +42,6 @@ extern u8 game_goal_view_mask;
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
 /* result_draw_car_window */
-typedef struct ResultCarDrawView {
-    u8 pad_0[0x38c];
-    u8 lod_mask;               // 0x38c
-    u8 pad_38d[0x2b];
-    s16 cv;             // 0x3b8
-} ResultCarDrawView;
-
-/* result_draw_car_window */
 typedef struct ResultMtx44 {
     f32 m[4][4];
 } ResultMtx44;
@@ -59,7 +52,6 @@ typedef struct ResultCarWindowArgs {
 } ResultCarWindowArgs;
 
 /* result_draw_car_window */
-typedef struct { u8 _pad[6]; s16 kind; } ResultCarBody;
 
 /* result_draw_car_window */
 typedef struct ResultOrthoMtx { f32 f[16]; } ResultOrthoMtx;
@@ -383,10 +375,10 @@ extern void sprite_draw_frame(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 extern void sprite_draw_text_in_frame(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 extern char *car_get_name(s16 car, s16 language, char *name);
 extern s8 car_get_loaded_lod(void *car, s8 level);
-extern void *car_get_garage_record(ResultCarBody *);
+extern void *car_get_garage_record(CarBody *);
 extern void *car_get_data(s8);
 extern void *car_get_port_data(s32 port);
-extern void car_draw(ResultCarDrawView *, s8, ResultCarDrawView *, s16, u8, f32);
+extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 #ifdef __MWERKS__
 extern u32 screen_get_fb_width(void);
 extern u32 screen_get_xfb_height(void);
@@ -680,17 +672,8 @@ static const f32 result_unused_f32_528[1] = { 528.0f };
 /* fzgx:begin result_draw_car_window */
 
 
-typedef struct ResultCarView {
-    u8 pad_000[0x328];
-    s8 car;
-    u8 pad_329[0x03];
-    ResultCarBody *body;
-    u8 pad_330[0x88];
-    s16 cv;
-} ResultCarView;
-
 void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
- ResultCarView *car_view;
+ Car *car_view;
  s32 x = pos_x;
  s32 y = pos_y;
  s32 port;
@@ -713,12 +696,12 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  window_args.x=x; window_args.y=y; window_args.frame_width=192; window_args.frame_height=278; window_args.fill_width=180; window_args.fill_height=270;
  window_args.list0=x_spans; window_args.count0=4; window_args.list1=y_spans; window_args.count1=6;
  result_draw_window((void *)&window_args);
- car_view=(ResultCarView *)car_get_port_data((s8)view);
+ car_view=(Car *)car_get_port_data((s8)view);
  if (!car_view) {
-  for(port=0;port<4;port++) { car_view=(ResultCarView *)car_get_port_data((s8)port); if(car_view) break; }
+  for(port=0;port<4;port++) { car_view=(Car *)car_get_port_data((s8)port); if(car_view) break; }
   if(!car_view) return;
  }
- car_id=car_view->car;
+ car_id=car_view->kind;
  chara_id=sels_get_car_chara_id(car_id);
  font_reset(); font_set_type(4); font_enable_uppercase();
  font_set_spacing(-4.0f,0.0f);
@@ -2087,7 +2070,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
     s32 y;
     u8 idx;
     s32 n;
-    ResultCarDrawView *p;
+    Car *p;
     FontDrawPacket packet;
 
     x = (obj->x_offset + 0x78) + obj->monitor_slide_x;

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/name_tables.h"
@@ -63,11 +64,6 @@ typedef struct {
     LoadEntry entry;
 } LoadResult;
 
-typedef struct FaceCarData {
-    u8 pad_0[0x3B8];
-    s16 cv;
-} FaceCarData;
-
 extern s16 sels_get_stock_car(s16 car);
 extern s16 sels_get_car_chara_id(s16 car);
 extern s8 car_get_kind(s8 index);
@@ -80,7 +76,7 @@ s32 face_load(u8 car_index) {
     char buf[0x78];
     LoadResult res;
     s32 sid;
-    FaceCarData *ptr;
+    Car *ptr;
     s16 f;
     char *chara_name;
     u8 stock_car;
@@ -95,7 +91,7 @@ s32 face_load(u8 car_index) {
     av_file_change_dir("chara");
     sid = (s8)car_index;
     stock_car = sels_get_stock_car(car_get_kind(sid));
-    ptr = (FaceCarData *)car_get_data(sid);
+    ptr = (Car *)car_get_data(sid);
     chara_name = rob_chara_file_names[(s16)sels_get_car_chara_id(stock_car)];
     f = ptr->cv;
     color_variant = f;

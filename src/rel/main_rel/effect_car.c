@@ -30,18 +30,6 @@
 #include "game/main_rel/car_types.h"
 
 
-typedef struct CarHitRecord {
-    u8 pad0[0x390];
-    u32 flags;
-    u8 pad394[0x26];
-    s16 lod;
-} CarHitRecord;
-
-typedef struct CarFlagsRecord {
-    u8 pad0[0x390];
-    u32 flags;
-} CarFlagsRecord;
-
 
 typedef struct ColipPhysObj {
     u8 pad0[0x138];
@@ -392,8 +380,8 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
     Vec3 rel;
     CarBody *pa;
     CarBody *pb;
-    CarHitRecord *carA;
-    CarHitRecord *carB;
+    Car *carA;
+    Car *carB;
     f32 speed_sq;
     f32 intensity;
     f32 spread;
@@ -683,7 +671,7 @@ void effect_car_colip_update(EffectObject *effect) {
     if (source == NULL) {
         return;
     }
-    if (((CarFlagsRecord *)car_get_data(effect->car_index))->flags & 0x1000000) {
+    if (((Car *)car_get_data(effect->car_index))->flags & 0x1000000) {
         return;
     }
     prev = effect->pos;
@@ -2467,12 +2455,12 @@ void effect_car_update_wreck(EffectObject *car, void *ground_normal) {
     f32 ratio;
     f32 speed;
     CarBody *body;
-    CarFlagsRecord *record;
+    Car *record;
     void *unused;
 
     unused = ground_normal;
     body = car->user_data;
-    record = (CarFlagsRecord *)car_get_data(car->car_index);
+    record = (Car *)car_get_data(car->car_index);
     if (car->rot_vel.y == 0xA) {
         effect_car_spawn_bomb_fire( car, (Vec3 *)(ground_normal), (0x37U), 2.7f);
         effect_car_spawn_break_smoke( car, (Vec3 *)(ground_normal), (0U), 10.0f, 50.0f);

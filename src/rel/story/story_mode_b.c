@@ -1,3 +1,5 @@
+#include "game/main_rel/car_types.h"
+#include "game/main_rel/car_progress.h"
 #include "game/machine_parameters.h"
 #include "types.h"
 #include "game/hud_source.h"
@@ -70,13 +72,6 @@ typedef struct StoryEventObject {
     u64 flags;
 } StoryEventObject;
 
-typedef struct StoryTime {
-    u8 pad_0[0x1EC];
-    u8 race_min;
-    u8 race_sec;
-    u16 race_ms;
-} StoryTime;
-
 typedef struct StoryPlayer {
     u8 pad_0[0x115];
     u8 rank;
@@ -95,7 +90,7 @@ typedef struct StoryPlayerList {
 extern s16 game_get_submode(void);
 extern u8 car_get_rank(int);
 extern StoryVehicle *car_get_body(int);
-extern StoryTime *car_get_progress(s32);
+extern CarProgress *car_get_progress(s32);
 extern s16 phys_count_remaining_objs(s16);
 extern StoryEventObject *phys_get_obj(s16, s16);
 extern u32 phys_get_obj_hit_car_mask(void *);
@@ -120,7 +115,6 @@ typedef struct {
     u8 pad240[0x244]; CarControl *cpu_driver; u8 pad488[0x14]; void *progress;
     u8 pad4a0[0x13a]; u16 max_energy;
 } ActionCar;
-typedef struct { u8 pad[0x390]; u32 flags390; } Racer;
 
 extern int fade_is_fade_in(void);
 extern int game_is_restart_pending(void);
@@ -441,8 +435,8 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         s32 value = trigger->third_operand;
         s32 current;
         if (kind == 8) {
-            StoryTime *time = car_get_progress(scenario_player_car);
-            current = time->race_sec * 1000 + time->race_min * 60000 + time->race_ms;
+            CarProgress *progress = car_get_progress(scenario_player_car);
+            current = progress->race_time.sec * 1000 + progress->race_time.min * 60000 + progress->race_time.ms;
             value = value * 1000 / 60;
         } else {
             current = context->timers[kind];
@@ -977,13 +971,13 @@ for(i=first;i<=end;i++) {
         else if(selector==98) {end=scenario_racer_count-1;first=1;}
         else {end=selector;first=selector;}
         for(j=first;j<=end;j++) {
-            Racer *racer=(Racer *)car_get_data(j);
+            Car *racer=car_get_data(j);
             switch(op) {
-            case 0: racer->flags390=value; break;
-            case 1: racer->flags390|=0x80000000U>>value; break;
-            case 2: racer->flags390&=~(0x80000000U>>value); break;
-            case 3: racer->flags390|=value; break;
-            case 4: racer->flags390&=~value; break;
+            case 0: racer->flags=value; break;
+            case 1: racer->flags|=0x80000000U>>value; break;
+            case 2: racer->flags&=~(0x80000000U>>value); break;
+            case 3: racer->flags|=value; break;
+            case 4: racer->flags&=~value; break;
             default: OSReport("Action Error\n"); break;
             }
         }

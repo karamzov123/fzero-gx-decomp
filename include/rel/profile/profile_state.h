@@ -5,6 +5,7 @@
 #include "version.h"
 
 #include "game/rob.h"
+#include "game/main_rel/car_types.h"
 
 /* one 0x4E8-byte record per player panel: a handle and task load_index, then the character (0x74 into the state) */
 struct ProfileSub {
@@ -19,16 +20,6 @@ typedef struct {
     char engine[6][0x40];
     char maker[6][VERSION_SELECT(0x40, 0x80, 0x40)];
 } ProfileMachineText;
-
-/* one machine of the machine page */
-typedef struct {
-    u8 pad_0[0x324];
-    s32 handle;
-    u8 pad_328[0x10];
-    void *objects[5][3];
-    u8 pad_374[8];
-    void *items[49];
-} ProfileMachine;
 
 /* The profile screen state (profile_state, owned by main.rel). Each module function sees it
  * through one type; fields whose signedness differs between functions share an offset in a union. */

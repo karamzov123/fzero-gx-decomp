@@ -143,7 +143,6 @@ extern void objput_draw_model(void *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void objput_set_tex_mtx(s32, void *);
 extern void parts_set_color_record(void *);
-extern void EmbProjectionDummyObjPutMain(void *);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
 s32 customize_color_change_view_callback(void);
 extern s32 customize_is_garage_slot_changed(s16);
@@ -209,7 +208,7 @@ extern void customize_set_parts_from_garage_slot(s16 slot, s32 check);
 #endif
 extern void sprite_draw_nine_slice_tiled(void *sprite_packet, u32 border_width, u32 border_height, u32 width, u32 height);
 extern void av_disp_set_alpha(f32);
-void customize_emblem_paste_view_callback(CustomizeModel *projection);
+void customize_emblem_paste_view_callback(EmbProjection *projection);
 extern s16 parts_get_total_weight(s16, s16, s16);
 /* The two screen-mode words of sels_disp_button_guide; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
 #define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
@@ -1293,7 +1292,7 @@ s32 customize_parts_shop_view_callback(void) {
 s32 customize_item_shop_view_callback(void) {
     CustomizeShopItem *item;
     CustomizeShape *shape;
-    CustomizeEntry *machine;
+    Car *machine;
     s16 id;
 
     item = &customize_shop_items[customize_panel.index];
@@ -1536,7 +1535,7 @@ s32 customize_car_shop_view_callback(Vec3 *origin) {
     f32 depth = 3.517647f;
     f32 mtx[3][4];
     Vec3 pos;
-    CustomizeEntry *machine;
+    Car *machine;
     s16 row;
     s16 col;
     s16 id;
@@ -1596,7 +1595,7 @@ s32 customize_car_select_view_callback(Vec3 *origin) {
     f32 depth = 3.6f;
     f32 mtx[3][4];
     Vec3 pos;
-    CustomizeEntry *machine;
+    Car *machine;
     s16 first;
     s16 last;
     s16 row;
@@ -1670,7 +1669,7 @@ s32 customize_garage_view_callback(s16 *selected) {
     s16 i;
     Vec3 pos;
     MachineRecord *record;
-    CustomizeEntry *machine;
+    Car *machine;
     f32 radius;
     f32 bin_angle;
     s16 angle;
@@ -1722,7 +1721,7 @@ s32 customize_garage_view_callback(s16 *selected) {
             parts_draw_car(customize_garage_part_models[i], customize_parts_lod_shift, 1.0f);
             emblem_count = record->entrant.emblem_count;
             if (emblem_count != 0 && emblem_count <= 4) {
-                machine = customize_garage_projections[i].entry;
+                machine = customize_garage_projections[i].car;
                 if (machine != NULL && machine->emblem_models != NULL) {
                     machine->parts = customize_garage_part_models[i];
                     machine->flags |= 0x04000000;
@@ -1737,7 +1736,7 @@ s32 customize_garage_view_callback(s16 *selected) {
             car_draw(&customize_garage_car_models[i], 1, &customize_garage_car_models[i], 0, 4, 1.0f);
             emblem_count = record->entrant.emblem_count;
             if (emblem_count != 0 && emblem_count <= 4) {
-                machine = customize_garage_projections[i].entry;
+                machine = customize_garage_projections[i].car;
                 if (machine != NULL && machine->emblem_models != NULL) {
                     EmbProjectionDummyObjPutMain(&customize_garage_projections[i]);
                 }
@@ -4625,14 +4624,14 @@ s16 customize_emblem_paste_view_frame = 0;
 
 /* The machine view of customize_draw_emblem_paste_view. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel 0x90036820) calls the
    stand function here, keeps the distance in a local and places the machine from an angle wrapped at run time. */
-void customize_emblem_paste_view_callback(CustomizeModel *projection) {
-    CustomizeEntry *entry;
+void customize_emblem_paste_view_callback(EmbProjection *projection) {
+    Car *entry;
     f32 distance = 5.2117648f;
     s16 angle;
     f32 mtx[3][4];
     Vec3 pos;
 
-    entry = projection->entry;
+    entry = projection->car;
     mathutil_mtxA_from_view_look_at_roll(&customize_emblem_paste_view_eye, &customize_emblem_paste_view_target, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
@@ -4667,13 +4666,13 @@ void customize_emblem_paste_view_callback(CustomizeModel *projection) {
     }
 }
 
-void customize_draw_emblem_paste_view(void *colors, CustomizeModel *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
-    CustomizeEntry *entry;
+void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, Vec3 from, Vec3 to, S16Vec3 angles, f32 time, f32 duration) {
+    Car *entry;
     f32 t;
     f32 ratio;
     f32 rest;
 
-    entry = projection->entry;
+    entry = projection->car;
     t = CLAMP(time, 0.0f, duration);
     ratio = t / duration;
     rest = 1.0f - ratio;

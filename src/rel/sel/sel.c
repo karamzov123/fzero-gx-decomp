@@ -1,3 +1,4 @@
+#include "game/emb_projection.h"
 #include "game/rob.h"
 #include "game/machine_record.h"
 #include "game/rep_memcard_tables.h"
@@ -206,7 +207,7 @@ SelCell sel_car_map[6][19];
 /* 9 records of 0x81C0 bytes, each a multiple of 32. The buffer starts at a 32-byte boundary
    (0x3C0, after the 0x390-byte grid). */
 MachineRecord sel_custom_car_records[9] __attribute__((aligned(32)));
-SelCarEntry *sel_car_models;
+Car *sel_car_models;
 TaskManager *sel_main_event_manager;
 TaskManager *sel_draw_event_manager;
 s16 sel_fade_frames;
@@ -371,26 +372,6 @@ typedef struct {
 
 
 /* sel_setup_emblem_projection */
-typedef struct SelEmblemCar {
-    u8 pad000[0x390];
-    u32 flags;               /* 0x390 */
-    u8 pad394[0xc];
-    CarPart *parts;             /* 0x3a0 */
-    void *emblem_models;              /* 0x3a4 */
-    u8 pad3a8[0x12];
-    s16 lod;                /* 0x3ba */
-} SelEmblemCar;
-
-/* sel_setup_emblem_projection */
-typedef struct SelResult {
-    SelEmblemCar *car;          /* 0x0 */
-    u8 count;                   /* 0x4 */
-    u8 pad05[0x10420 - 0x5];
-    u32 should_skip;              /* 0x10420 */
-    int (*can_draw)(void *);      /* 0x10424 */
-    void (*render)(void *, void *, f32); /* 0x10428 */
-    void (*draw)(void *, void *);      /* 0x1042c */
-} SelResult;
 
 /* sel_setup_emblem_projection */
 typedef struct CopyData {
@@ -589,9 +570,9 @@ void sel_card_all_init(void);
 void sel_card_all_main(void);
 void sel_card_all_exit(void);
 int sel_count_controllers(void);
-void sel_load_vehicle_archive(SelCarEntry *cars);
+void sel_load_vehicle_archive(Car *cars);
 void sel_load_custom_car_parts(MachineParts *context, MachineParts *records);
-void sel_free_vehicle_archive(SelCarEntry *data);
+void sel_free_vehicle_archive(Car *data);
 void sel_free_custom_car_parts(MachineParts *first, MachineParts *second);
 void sel_update_mode_menu(RaceSelect *menu);
 s16 sel_update_time_attack_menu(RaceSelect *state);
@@ -701,22 +682,16 @@ extern void SelCarMapDisp(void);
 extern int memcard_get_game_card_serial(s64 *);
 extern void sels_clear_emb_projections(void);
 extern void sels_clear_emblem_car_models(void);
-extern void emb_projection_enable_draw(void);
 extern void sel_show_custom_car_models(void);
 extern s32 memcard_enabled;
 extern int memcard_is_card_inserted(int);
 extern void sels_alloc_emb_projection(u8);
 extern void sels_alloc_emblem_car_model(u8);
-extern SelResult *sels_get_emb_projection(u8);
-extern SelEmblemCar *sels_get_emblem_car_model(u8);
+extern EmbProjection *sels_get_emb_projection(u8);
+extern Car *sels_get_emblem_car_model(u8);
 extern void *car_load_emblem_models(MachineRecord *, s16);
-extern int emb_projection_can_draw_model(void *);
-extern void emb_projection_draw_depth_part(void *, void *, f32);
-extern void emb_projection_draw_part_placed(void *, void *);
-extern u8 emb_projection_setup_machine(MachineRecord *, void *);
 extern void sel_hide_custom_car_models(void);
 extern void mode_set_draw_before_exit(u32);
-extern void emb_projection_disable_draw(void);
 extern void fade_stop(void);
 extern void sels_init_car_color_sets(void);
 extern void sels_free_emb_projections(void);
@@ -908,7 +883,7 @@ void _prolog(void) {
     mem_util_set(sel_custom_car_records, 0, sizeof(sel_custom_car_records));
     sound_scene_begin();
     sel_screen_states = alloc_zeroed_from_heap(__OSCurrHeap, 0xC24, sel_str_file_sel, 0x2A9);
-    sel_car_models = alloc_zeroed_from_heap(__OSCurrHeap, 41 * sizeof(SelCarEntry), sel_str_file_sel, 0x2AA);
+    sel_car_models = alloc_zeroed_from_heap(__OSCurrHeap, 41 * sizeof(Car), sel_str_file_sel, 0x2AA);
     for (i = 0; i < 41; i++) {
         sel_car_models[i].archive_id = -1;
     }
@@ -2472,8 +2447,8 @@ s16 sel_get_inserted_card_mask(void) {
 void sel_setup_emblem_projection(u8 index, MachineRecord *entries, s16 lod) {
     u32 i = index & 0xff;
     MachineRecord *entry = &entries[i];
-    SelEmblemCar *object;
-    SelResult *result;
+    Car *object;
+    EmbProjection *result;
     u8 old_value;
     u8 value;
 
@@ -3836,8 +3811,8 @@ void sel_config_exit(void) {
             value = p->car;
         }
         if (sel_car_color != (s16)(sel_car_color + sel_car_models[value].cv % 4)) {
-            av_load_init_archive_textures(sel_car_models[value].models[sel_config_car_lod].archive, sel_car_models[value].color_textures[sel_car_color % 4]);
-            car_init_common_textures(sel_car_models[value].models[sel_config_car_lod].archive);
+            av_load_init_archive_textures(sel_car_models[value].lods[sel_config_car_lod].info, sel_car_models[value].tex[sel_car_color % 4]);
+            car_init_common_textures(sel_car_models[value].lods[sel_config_car_lod].info);
             sel_car_models[value].cv = sel_car_color;
         }
     }
@@ -4748,7 +4723,7 @@ int sel_count_controllers(void) {
 /* fzgx:end sel_count_controllers */
 
 /* fzgx:begin sel_load_vehicle_archive */
-void sel_load_vehicle_archive(SelCarEntry *cars) {
+void sel_load_vehicle_archive(Car *cars) {
     s16 i;
 
     if (race_select.flags & 0x2000000u) {
@@ -4843,7 +4818,7 @@ void sel_load_custom_car_parts(MachineParts *context, MachineParts *records) {
 /* fzgx:end sel_load_custom_car_parts */
 
 /* fzgx:begin sel_free_vehicle_archive */
-void sel_free_vehicle_archive(SelCarEntry *data) {
+void sel_free_vehicle_archive(Car *data) {
     s16 i;
     s32 value = sel_vehicle_archive[0];
 

@@ -1,3 +1,4 @@
+#include "game/emb_projection.h"
 #include "game/light.h"
 #include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
@@ -208,20 +209,6 @@ typedef struct CarShadow {
 #include "game/effect.h"
 
 /* car_init_emblem_projection */
-typedef struct {
-    Car *car;
-    u8 count;
-    u8 pad_5[0x3];
-    f32 unread_float;
-    u32 flags;
-    u8 pad_10[0x10410];
-    u32 should_skip;
-    s32 (*can_draw)(void **);
-    void (*render)(void *, void *, f32);
-    void (*draw)(void *, void *);
-    u8 pad_10430[0x10];
-} CarEmblemProjection;
-
 /* car_init_bodies */
 typedef struct CarBodySetup {
     s16 index;
@@ -513,15 +500,6 @@ extern void enemy_ctrl_apply_ai_output(CarBody *);
 extern void enemy_ctrl_set_enabled(u8);
 extern CarTexList *mdlload_texture_list(char *);
 extern int game_progress_is_car_owned(s16 car);
-extern void emb_projection_init(void *, u32);
-extern void emb_projection_reset_view_counts(void);
-extern void EmbProjectionDummyObjPutMain(void *);
-extern u8 emb_projection_setup_machine(MachineRecord *record, CarEmblemProjection *work);
-extern s32 emb_projection_can_draw_car(void **);
-extern void emb_projection_draw_depth_part(void *, void *, f32);
-extern void emb_projection_draw_on_car(void *, void *);
-extern void emb_projection_disable_draw(void);
-extern void emb_projection_enable_draw(void);
 extern void av_file_change_dir(const char *path);
 extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);
 extern u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
@@ -608,7 +586,7 @@ s32 car_compare_load_entry(CarPortEntry *a, CarPortEntry *b);
 s32 car_compare_index(Car *a, Car *b);
 void car_load_race_cars(CarRaceEntry *entries, u32 count, s32 mode);
 void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarInitInput *input, u32 count, u32 load_mode);
-void car_init_emblem_projection(void *manager, u8 index, Car *car, CarEmblemProjection *work_base, u8 flag);
+void car_init_emblem_projection(void *manager, u8 index, Car *car, EmbProjection *work_base, u8 flag);
 void *car_get_machine_parameters(s16 port, s16 car_type, void *out);
 CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup *items, u32 count);
 void car_create_update_event(void *race, TaskManager *manager, CarHook car_callback);
@@ -811,7 +789,7 @@ const f32 car_enlarged_scales[4] = {3.0f, 2.0f, 2.0f, 1.5f};
 /* TU A .bss (6D820..6E960), retail address order. Types from the uses in main's units (a2 fixes merged). */
 static u8 car_debug_enabled = 0;
 static Car *car_override_color_car = 0;
-static u8 *car_emb_projection_buffer;
+static EmbProjection *car_emb_projection_buffer;
 void *car_common_textures;
 static u32 car_total_vtx_num;
 static u32 car_total_tex_size;
@@ -1548,7 +1526,7 @@ uintptr_t car_get_emblem_work(u32 port) {
         return 0;
     }
 
-    return (uintptr_t)(car_emb_projection_buffer + (u8)port * (0x10000 + 0x440));
+    return (uintptr_t)car_emb_projection_buffer + (u8)port * sizeof(EmbProjection);
 }
 /* fzgx:end car_get_emblem_work */
 
@@ -2787,13 +2765,13 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
     }
     if (mode_current == 2 || mode_current == 14) {
         if (race_select.mode == 1 || race_select.mode == 3 || race_select.mode == 2) {
-            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 0x10440, car_str_file, 0x7e2), 1);
+            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7e2), 1);
         } else {
-            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 0x41100, car_str_file, 0x7e7), 4);
+            emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 4 * sizeof(EmbProjection), car_str_file, 0x7e7), 4);
         }
         emb_projection_reset_view_counts();
     } else if (mode_current == 12) {
-        emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, 0x10440, car_str_file, 0x7ee), 1);
+        emb_projection_init(car_emb_projection_buffer = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), car_str_file, 0x7ee), 1);
         emb_projection_reset_view_counts();
     }
     {
@@ -2816,7 +2794,7 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
             } else if (mode_current != 12 && i >= 4) {
                 continue;
             }
-            car_init_emblem_projection((void *)draw_manager, i, (void *)objectBase, (void *)car_emb_projection_buffer, player_count);
+            car_init_emblem_projection((void *)draw_manager, i, objectBase, car_emb_projection_buffer, player_count);
         }
     }
     }
@@ -2832,12 +2810,12 @@ void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, Car
 
 /* the car object (0x440 bytes a machine) */
 
-/* the emblem projection work area (0x10440 bytes a machine) */
+/* the emblem projection work area (sizeof(EmbProjection) bytes a machine) */
 
-void car_init_emblem_projection(void *manager, u8 index, Car *car, CarEmblemProjection *work_base, u8 player_count) {
+void car_init_emblem_projection(void *manager, u8 index, Car *car, EmbProjection *work_base, u8 player_count) {
     u8 port;
     MachineRecord *record;
-    CarEmblemProjection *work;
+    EmbProjection *work;
     s16 lod_mask;
     u8 ok;
 
@@ -2911,7 +2889,7 @@ void car_init_emblem_projection(void *manager, u8 index, Car *car, CarEmblemProj
     if (ok) {
         event_set_manager(manager);
         emb_projection_enable_draw();
-        event_set(car_str_emb_projection_dummy_obj_put_main, EmbProjectionDummyObjPutMain, work, 0x12);
+        event_set(car_str_emb_projection_dummy_obj_put_main, (TaskCallback)EmbProjectionDummyObjPutMain, work, 0x12);
     }
     car_has_emb_projection = ok;
 }

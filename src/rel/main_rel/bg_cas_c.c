@@ -13,41 +13,7 @@
 #include "mathutil_mtxA_translate_col.h"
 
 
-typedef struct {
-    f32 m[12];
-} EmbProjectionMtx;
-
-/* One view of the emblem projection (0x4100 bytes). */
-typedef struct {
-    u8 texobj[0x20];     /* 0x0 */
-    u8 texobj2[0x20];    /* 0x20 */
-    EmbProjectionMtx proj_tex_mtx;       /* 0x40 */
-    EmbProjectionMtx depth_mtx;       /* 0x70 */
-    EmbProjectionMtx view_mtx;       /* 0xA0 */
-    u8 unused_before_depth_map[0x10];
-    u8 depth_map[0x4000];   /* 0xE0 */
-    f32 car_alpha;
-    f32 size_x;
-    f32 size_y;
-    void *obj;           /* 0x40EC */
-    MachineEmblem *emblem;         /* 0x40F0 */
-    void *part;           /* 0x40F4 */
-    u8 pad_40F8[8];
-} EmbProjectionView;
-
-typedef struct EmbProjection {
-    void *car;           /* 0x0 */
-    u8 count;            /* 0x4 */
-    u8 pad_5[7];
-    u32 flags;           /* 0xC */
-    u8 pad_10[0x10];
-    EmbProjectionView views[4];    /* 0x20 */
-    s32 (*should_skip)(void *);
-    s32 (*can_draw)(void *);
-    void (*render)(struct EmbProjection *, EmbProjectionView *);    /* 0x10428 */
-    void (*draw)(struct EmbProjection *, EmbProjectionView *);      /* 0x1042C */
-    u8 pad_10430[0x10];
-} EmbProjection;            /* 0x10440 bytes */
+#include "game/emb_projection.h"
 
 /* One entry of the selection table that emb_projection_set_customize_selection installs (8 bytes). */
 typedef struct {
@@ -115,7 +81,6 @@ extern void car_draw_emblem_part(void *car, u32 part, f32 alpha);
 extern f32 car_get_alpha(void *);
 extern void car_draw_main_model(void *car, s8, f32);
 
-void emb_projection_clear_work(void *projectors, int count);
 void emb_projection_init_textures(void);
 void emb_projection_init_depth_ramp(void);
 void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *view);
@@ -123,7 +88,7 @@ void emb_projection_setup_tev(void);
 int emb_projection_draw_callback(void);
 void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale);
 
-void emb_projection_init(void *projectors, int count) {
+void emb_projection_init(EmbProjection *projectors, int count) {
     u32 size;
 
     emb_projection_near = 2.0f;
@@ -137,9 +102,9 @@ void emb_projection_init(void *projectors, int count) {
     emb_projection_init_textures();
 }
 
-void emb_projection_clear_work(void *projectors, int count) {
+void emb_projection_clear_work(EmbProjection *projectors, int count) {
     if (projectors != 0) {
-        mem_util_set(projectors, 0, (count & 0xff) * 0x10440);
+        mem_util_set(projectors, 0, (count & 0xff) * sizeof(EmbProjection));
     }
 }
 
@@ -351,21 +316,16 @@ void emb_projection_reset_view_counts(void) {
     mem_util_set(emb_projection_view_counts, 0, 4);
 }
 
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-} CasRacer;
-
 
 void EmbProjectionDummyObjPutMain(EmbProjection *m) {
     s32 live_car;
-    s32 (*should_skip_func)(void *);
-    s32 (*can_draw_func)(void *);
+    s32 (*should_skip_func)(void);
+    s32 (*can_draw_func)(EmbProjection *);
     u8 cur;
     u32 status;
     u8 state;
     u8 lim;
-    CasRacer *p;
+    Car *p;
     u8 ok;
     GXColor c;
     s32 i;
@@ -374,7 +334,7 @@ void EmbProjectionDummyObjPutMain(EmbProjection *m) {
         return;
     }
     should_skip_func = m->should_skip;
-    if (should_skip_func != 0 && should_skip_func((u8 *)m + 0x10000) != 0) {
+    if (should_skip_func != 0 && should_skip_func() != 0) {
         return;
     }
     if (emb_projection_draw_disabled != 0) {
@@ -493,28 +453,20 @@ void emb_projection_draw_part_placed(EmbProjection *projector, EmbProjectionView
     }
 }
 
-typedef struct {
-    u8 pad390[0x390];
-    u32 a;
-    u8 pad3a0[0xC];
-    u32 b;
-    u32 c;
-} EmbCanDrawCarView;
-
-int emb_projection_can_draw_model(void *projector) {
-    EmbCanDrawCarView *p;
+s32 emb_projection_can_draw_model(EmbProjection *projector) {
+    Car *p;
 
     if (projector == 0) {
         return 0;
     }
-    p = *(EmbCanDrawCarView **)projector;
+    p = projector->car;
     if (p == 0) {
         return 0;
     }
-    if ((PPC_RLWNM(p->a, 6, 31, 31) != 0 && p->b == 0)) {
+    if ((PPC_RLWNM(p->flags, 6, 31, 31) != 0 && p->parts == 0)) {
         return 0;
     }
-    if (p->c == 0) {
+    if (p->emblem_models == 0) {
         return 0;
     }
     return 1;
@@ -596,28 +548,11 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     }
 }
 
-typedef struct {
-    u32 info;
-    u8 pad_4[8];
-} CasElem12;
-
-/* the car referenced by the manager */
-typedef struct {
-    u8 pad_0[0x338];
-    CasElem12 elems[7];  /* 0x338 */
-    u8 pad_38C[4];
-    u32 flags;
-    u8 pad_394[0xC];
-    CarPart *parts;
-    u8 pad_3A4[0x16];
-    s16 lod;
-} CasObj;
-
 u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
     u8 i;
     CarPart *table;
     u8 j;
-    CasObj *obj;
+    Car *obj;
     u8 *texobj;
     Vec3 target;
     Vec3 eye;
@@ -642,7 +577,7 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
             }
         }
     } else {
-        if (obj->elems[obj->lod].info == 0) {
+        if (obj->lods[obj->lod].info == 0) {
             return 0;
         }
     }
@@ -691,40 +626,13 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
 
 
 
-typedef struct {
-    u8 pad_0[0x58C];
-    u32 flags2;
-} CasPartOwner;
-
-typedef struct {
-    CasPartOwner *body;
-    u32 part_mtxs;
-    void **models;
-} CasPart;
-
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[6];
-    s8 kind;
-    u8 pad_329[3];
-    CasPart lods[8];
-    u8 pad_38C[4];
-    u32 flags;
-    u8 pad_394[0xC];
-    void *custom_parts;
-    u32 emblem_models;
-    u8 pad_3A8[0x12];
-    s16 lod;
-} CasRacerObj;
-
-s32 emb_projection_can_draw_car(void **projector) {
-    CasRacerObj *p;
-    CasPartOwner *q;
+s32 emb_projection_can_draw_car(EmbProjection *projector) {
+    Car *p;
+    CarBody *q;
     if (projector == 0) {
         return 0;
     }
-    p = *projector;
+    p = projector->car;
     if (p == 0) {
         return 0;
     }
@@ -737,31 +645,30 @@ s32 emb_projection_can_draw_car(void **projector) {
     if (p->lod == 5) {
         return 0;
     }
-    if (PPC_RLWNM(p->flags, 6, 31, 31) && p->custom_parts == 0) {
+    if (PPC_RLWNM(p->flags, 6, 31, 31) && p->parts == 0) {
         return 0;
     }
     if ((p->flags & 0x200000) != 0) {
         return 0;
     }
-    q = p->lods[0].body;
+    q = p->body;
     if (q != 0 && (q->flags2 & 0x10) != 0) {
         return 0;
     }
     return 1;
 }
 
-struct EmbProjectionEmblemRef { u8 pad_0[0x40F0]; s16 *emblem; };
 typedef struct { u32 x; u32 y; u32 z; } CasTriple;
-void emb_projection_draw_depth_part(CasRacerObj **projector, struct EmbProjectionEmblemRef *view, f32 unused_value) {
-    CasRacerObj *car;
-    void *car_parts;
+void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView *view) {
+    Car *car;
+    CarPart *car_parts;
     s8 lod;
     s16 part;
     CasTriple origin;
     void *cockpit;
     void *booster;
     if (projector != 0) {
-        car = *projector;
+        car = projector->car;
         lod = (s8)car->lod;
         if ((car->flags & 0x4000000) != 0) {
             cockpit = 0;
@@ -770,8 +677,8 @@ void emb_projection_draw_depth_part(CasRacerObj **projector, struct EmbProjectio
                 CasTriple zero = {0, 0, 0};
                 origin = zero;
             }
-            part = *view->emblem;
-            car_parts = car->custom_parts;
+            part = view->emblem->part;
+            car_parts = car->parts;
             switch (part) {
             case 0:
                 parts_draw_body(car_parts, &cockpit, &booster, lod, 1.0f);
@@ -784,7 +691,7 @@ void emb_projection_draw_depth_part(CasRacerObj **projector, struct EmbProjectio
                 break;
             }
         } else {
-            part = *view->emblem;
+            part = view->emblem->part;
             if (part == 0) {
                 car_draw_main_model(car, lod, 1.0f);
             } else if (car->kind == 4) {
@@ -803,31 +710,15 @@ void emb_projection_draw_depth_part(CasRacerObj **projector, struct EmbProjectio
 
 
 
-typedef struct {
-    u8 pad_0[0x32C];
-    u8 *body;
-    u8 pad_330[0x60];
-    u32 flags;
-    u8 pad_394[0x26];
-    s16 lod;
-} BgCasRacer;
-
-typedef struct {
-    u8 pad_0[0x40E0];
-    f32 car_alpha;
-    u8 pad_40E4[0xC];
-    s16 *emblem;
-} EmbProjectionAlphaView;
-
-void emb_projection_draw_on_car(BgCasRacer **projector, EmbProjectionAlphaView *view) {
+void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *view) {
     s16 index;
-    BgCasRacer *racer;
+    Car *racer;
     f32 value;
     void *saved;
     s16 saved_lod;
     s32 part;
 
-    racer = *projector;
+    racer = projector->car;
     saved_lod = racer->lod;
     if (saved_lod == 3) {
         racer->lod = 2;
@@ -835,7 +726,7 @@ void emb_projection_draw_on_car(BgCasRacer **projector, EmbProjectionAlphaView *
     if (view->emblem == NULL) {
         return;
     }
-    index = *view->emblem;
+    index = view->emblem->part;
     if (racer->body == NULL) {
         value = 0.5f;
     } else {
@@ -848,7 +739,7 @@ void emb_projection_draw_on_car(BgCasRacer **projector, EmbProjectionAlphaView *
     part = index;
     objput_set_dst_alpha(1, 0xFF);
     if (racer->body != NULL) {
-        mathutil_mtxA_from_mtxB_mult_right(racer->body + 0x14C);
+        mathutil_mtxA_from_mtxB_mult_right(racer->body->mtx);
     } else {
         mathutil_mtxA_from_mtxB();
     }
@@ -865,37 +756,23 @@ void emb_projection_draw_on_car(BgCasRacer **projector, EmbProjectionAlphaView *
 }
 
 
-typedef struct {
-    u8 pad_0[0x32C];
-    u8 *body;
-    u8 pad_330[0x60];
-    u32 flags;
-    u8 pad_394[0x26];
-    s16 lod;
-} EmbPartCar;
-
-typedef struct {
-    u8 pad_0[0x40F0];
-    s16 *emblem;
-} EmbPartView;
-
-void emb_projection_draw_part(EmbPartCar **projector, EmbPartView *view) {
+void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view) {
     s16 index;
     u8 mtx[0x30];
     s32 part;
-    EmbPartCar *racer;
+    Car *racer;
     void *saved;
     s16 saved_lod;
     f32 value;
 
     mathutil_mtxA_to_mtx(mtx);
-    racer = *projector;
+    racer = projector->car;
     saved_lod = racer->lod;
     if (saved_lod == 3) {
         racer->lod = 2;
     }
     if (view->emblem != NULL) {
-        index = *view->emblem;
+        index = view->emblem->part;
         if (racer->body == NULL) {
             value = 0.5f;
         } else {
@@ -929,21 +806,6 @@ void emb_projection_disable_draw(void) {
 void emb_projection_enable_draw(void) {
     emb_projection_draw_disabled = 0;
 }
-typedef struct {
-s16 index;
-u8 pad_2[0x360 - 2];
-} CasTableEntry;
-typedef struct {
-u8 pad_0[0x32C];
-u32 body;
-u8 pad_330[0x60];
-u32 flags;
-u8 pad_394[0xC];
-CasTableEntry *parts;
-u32 emblem_models;
-u8 pad_3A8[0x12];
-s16 lod;
-} Car;
 static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
 u8 inner[0x30];
 Car *obj;
@@ -992,7 +854,7 @@ mathutil_mtxA_from_mtx(buf);
 }
 void emb_projection_draw_customize_part(EmbProjection *ref, EmbProjectionView *ctx) {
 Car *obj;
-CasTableEntry *tbl;
+CarPart *tbl;
 EmbProjectionPart *sel;
 s16 idx;
 s32 b;

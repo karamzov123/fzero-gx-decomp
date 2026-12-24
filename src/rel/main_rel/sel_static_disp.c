@@ -1,3 +1,4 @@
+#include "game/emb_projection.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/parts.h"
 #include "game/rob.h"
@@ -329,31 +330,6 @@ extern char sels_caption_master_fra[];
 extern char sels_caption_master_spa[];
 extern char sels_caption_master_ita[];
 typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0x6E];
-    u32 flags;
-    u8 pad_394[0x26];
-    s16 lod;
-} EmblemTargetCar;
-typedef struct {
-    u8 projection_and_depth_map[0x40F0];
-    u32 emblem;
-    u8 pad_40F4[0xC];
-} SelEmblemView;
-typedef struct SelEmbProjection {
-    EmblemTargetCar *car;
-    u8 count;
-    u8 pad_5[7];
-    u32 flags;
-    u8 pad_10[0x10];
-    SelEmblemView entries[4];
-    s32 (*should_skip)(void);
-    s32 (*can_draw)(struct SelEmbProjection *);
-    u8 pad_10428[4];
-    void (*draw)(struct SelEmbProjection *, SelEmblemView *);
-} SelEmbProjection;
-typedef struct {
     u8 pad0[0x20];
     RenderView *car_views;
     u8 pad24[0x14];
@@ -521,7 +497,7 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
 
 u8 sels_get_player_order(u8 player);
 void sels_disp_own_player_name(void *ctx);
-SelEmbProjection *sels_get_emb_projection(u8 slot);
+EmbProjection *sels_get_emb_projection(u8 slot);
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 
 
@@ -1172,8 +1148,8 @@ char sels_str_null[] = "NULL\n";
 char sels_str_debug_player_color[] = "%dP \x83\x4A\x83\x89\x81\x5B[%d]\n";
 
 u32 sels_music_toggle_time;
-void *sels_emblem_car_models[8];
-SelEmbProjection *sels_emb_projections[8];
+Car *sels_emblem_car_models[8];
+EmbProjection *sels_emb_projections[8];
 f32 sels_next_course_scroll;
 s32 sels_player_decided[4];
 
@@ -1320,20 +1296,13 @@ s32 sels_rob_view_callback(Obj* obj) {
 
 
 
-typedef struct CarModelView {
-    u8 pad_0[0x38c];
-    u8 lod_mask;               // 0x38c
-    u8 pad_38d[0x2b];
-    s16 cv;             // 0x3b8
-} CarModelView;
-
-extern void car_draw(CarModelView *, s8, CarModelView *, s16, u8, f32);
+extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 
 
 struct CarViewContext {
     s16 player;
     u8 pad_2[0xA];
-    CarModelView *cars;
+    Car *cars;
     CarPart *custom_cars; /* three for each machine */
     s16 lod;
     u8 pad_16[6];
@@ -1354,9 +1323,6 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern u8 link_get_record_index(u8);
 extern void parts_set_color_record(void *);
 extern uintptr_t car_get_emblem_work(u32 port);
-extern void EmbProjectionDummyObjPutMain(SelEmbProjection *);
-extern void emb_projection_draw_part_placed(SelEmbProjection *, SelEmblemView *);
-extern void emb_projection_draw_on_car(SelEmbProjection *, SelEmblemView *);
 
 /* Unsigned preview angles, indexed by player slot. */
 u16 sels_car_view_angle[4];
@@ -1388,13 +1354,13 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
     u8 link_car;
     s8 link_color;
     f32 matrix[3][4];
-    CarModelView *model;
+    Car *model;
     MachineRecord *pool;
     MachineRecord *entry;
     s16 index;
     s16 selected;
-    SelEmbProjection *object;
-    EmblemTargetCar *target;
+    EmbProjection *object;
+    Car *target;
     u8 old_lod;
     u32 flags;
     u32 bit = 1;
@@ -1469,7 +1435,7 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_to_mtx(matrix);
     if (car < 0x29) {
-        model = (CarModelView *)((u8 *)ctx->cars + car * 0x440);
+        model = &ctx->cars[car];
         if (!model) return 0;
         mathutil_mtxA_from_mtxB_mult_right(av_system_mathutil_data->scratchMtx);
         gxutil_load_pos_nrm_mtxA();
@@ -1493,7 +1459,7 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
             parts_set_color_record(entry);
             parts_draw_car(&ctx->custom_cars[index * 3], ctx->lod, 1.0f);
         } else {
-            model = (CarModelView *)((u8 *)ctx->cars + entry->car * 0x440);
+            model = &ctx->cars[entry->car];
             car_draw(model, ctx->lod, model, 0, color_index, 1.0f);
         }
     }
@@ -5776,7 +5742,6 @@ void sels_disp_param_graph(s16 x, s16 y, s16 z, MachineParameterRecord *rec, s32
     SprToBuf(&packet);
 }
 
-extern void emb_projection_init(void *projectors, int count);
 extern void car_free_emblem_models(void* object);
 
 typedef struct {
@@ -5850,12 +5815,12 @@ void sels_alloc_emb_projection(u8 slot_arg) {
     u32 selected_slot = slot_arg & 0xFF;
 
     sels_emb_projections[selected_slot] =
-        (SelEmbProjection *)alloc_from_heap(__OSCurrHeap, 0x10440, sels_str_file_sel_static_disp, VERSION_SELECT(5369, 5412, 5343));
+        (EmbProjection *)alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), sels_str_file_sel_static_disp, VERSION_SELECT(5369, 5412, 5343));
     emb_projection_init(sels_emb_projections[selected_slot], (1));
 }
 
 // The emblem projection of a slot.
-SelEmbProjection *sels_get_emb_projection(u8 slot) {
+EmbProjection *sels_get_emb_projection(u8 slot) {
     return sels_emb_projections[slot];
 }
 
@@ -5891,22 +5856,17 @@ void sels_clear_emblem_car_models(void) {
 // Allocate and initialize the static-display resource for a byte-sized slot.
 void sels_alloc_emblem_car_model(u8 slot_arg) {
     u32 slot = slot_arg & 0xFF;
-    void **car_models = sels_emblem_car_models;
+    Car **car_models = sels_emblem_car_models;
 
     car_models[slot] =
-        alloc_from_heap(__OSCurrHeap, 0x440, sels_str_file_sel_static_disp, VERSION_SELECT(5416, 5459, 5390));
-    mem_util_set(car_models[slot], 0, 0x440);
+        alloc_from_heap(__OSCurrHeap, sizeof(Car), sels_str_file_sel_static_disp, VERSION_SELECT(5416, 5459, 5390));
+    mem_util_set(car_models[slot], 0, sizeof(Car));
 }
 
 // Look up the static-display object stored in the caller-selected byte slot.
-void *sels_get_emblem_car_model(u8 slot) {
+Car *sels_get_emblem_car_model(u8 slot) {
     return sels_emblem_car_models[slot & 0xFF];
 }
-
-typedef struct {
-    char pad[0x3A4];
-    u32 emblem_models;
-} FnObject;
 
 // Free the car models that emblems are placed on.
 void sels_free_emblem_car_models(void) {
@@ -5914,7 +5874,7 @@ void sels_free_emblem_car_models(void) {
 
     for (slot = 0; slot < 8; slot++) {
         if (sels_emblem_car_models[slot] != 0) {
-            if (((FnObject *)sels_emblem_car_models[slot])->emblem_models != 0) {
+            if (sels_emblem_car_models[slot]->emblem_models != 0) {
                 car_free_emblem_models((void *)sels_emblem_car_models[slot]);
             }
             alloc_free_to_heap(__OSCurrHeap, (void *)((sels_emblem_car_models[slot])), (const char *)(sels_str_file_sel_static_disp), VERSION_SELECT(5438, 5481, 5412));

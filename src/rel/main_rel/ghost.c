@@ -91,10 +91,6 @@ typedef struct GhostRec {
     u32 pos_packed[2];
 } GhostRec;
 typedef struct {
-u8 pad0[0x324];
-s32 archive_id;
-} GhostObject;
-typedef struct {
     u8 pad_0[0x1D8];
     union {
         u32 total_time[3];
@@ -236,12 +232,6 @@ typedef struct {
     u16 lap_progress;
     u8 pad8[8];
 } GhostKey;
-typedef struct {
-    u8 before_kind[0x328];
-    s8 kind;
-    u8 body_and_part_mtxs[0x0B];
-    void ***lod_models;
-} GhostCarView;
 typedef struct {
     u32 flags;
     s16 index;
@@ -3061,7 +3051,7 @@ s16 *body;
 u32 ptime;
 u32 rtime;
 u32 i;
-union { u8 *slot; GhostObject **objs; } cursor;
+union { u8 *slot; Car **objs; } cursor;
 union { CarPart **items; u8 *ghost; } otherCursor;
 s32 j;
 s32 count;
@@ -3165,7 +3155,7 @@ body = car_get_body(0);
 if (body != ((void *)0) ) {
 ghost_run_car = body[3];
 }
-cursor.objs = (GhostObject **)ghost_cars;
+cursor.objs = (Car **)ghost_cars;
 otherCursor.items = ghost_parts_cars;
 {
 for (i = 0; i < 5; i++) {
@@ -5686,7 +5676,7 @@ void ghost_reset_story_start_timer(void) {
 
 #define ghostCarBodies ghost_car_bodies
 
-#define ghostEntry ((GhostCarView *)ghost_cars[0])
+#define ghostEntry ((Car *)ghost_cars[0])
 
 #define ghostFrameNum ghost_frame_nums[0]
 
@@ -5742,7 +5732,7 @@ void StoryGhostStartDisp(void) {
         mathutil_mtxA_mult_right(&mtx);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.5f * scale);
-        objput_draw_model_immediate(*ghostEntry->lod_models);
+        objput_draw_model_immediate(ghostEntry->lods[0].models[0]);
         objput_set_alpha(1.0f);
         av_material_reset_blend_override();
 

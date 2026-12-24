@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/frustum.h"
@@ -32,13 +33,6 @@ typedef struct {
     ShadowVec ground_point; /* 0x1D4 */
 } ShadowTarget;
 
-typedef struct {
-    u8 pad_0[0x38C];
-    u8 lod_mask; /* 0x38C */
-    u8 pad_38D[0x2B];
-    s16 cv; /* 0x3B8 */
-} ShadowModel;
-
 /* A shadow map (0x4C bytes). */
 typedef struct {
     u32 flags;
@@ -47,7 +41,7 @@ typedef struct {
     f32 mtx[3][4]; /* 0x0C */
     void *texObj; /* 0x3C */
     void *texBuf; /* 0x40 */
-    ShadowModel *model; /* 0x44 */
+    Car *model; /* 0x44 */
     ShadowTarget *target; /* 0x48 */
 } ShadowMap;
 
@@ -135,7 +129,7 @@ void shadowmap_free(ShadowMap *maps, u32 count) {
     }
 }
 
-void shadowmap_set_target(ShadowMap *map, ShadowTarget *target, ShadowModel *model) {
+void shadowmap_set_target(ShadowMap *map, ShadowTarget *target, Car *model) {
     map->target = target;
     map->model = model;
 }
@@ -150,7 +144,7 @@ static inline void shadow_set_chan(GXColor color) {
 
 void shadowmap_render(ShadowMap *map) {
     ShadowTarget *target;
-    ShadowModel *model;
+    Car *model;
     s32 flag;
     f32 scale;
     s32 i;

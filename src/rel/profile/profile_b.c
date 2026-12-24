@@ -24,7 +24,7 @@ typedef struct {
 
 extern RenderView profile_render_views[2];
 extern ProfileMachineText *profile_machine_texts[41];
-extern ProfileMachine profile_machines[41];
+extern Car profile_machines[41];
 extern s16 profile_pilot_list[41];
 extern s16 profile_pilot_count;
 extern s16 profile_bio_line_count[4];

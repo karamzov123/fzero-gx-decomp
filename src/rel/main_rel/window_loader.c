@@ -1,3 +1,4 @@
+#include "dolphin/dvd.h"
 #include "version.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -17,12 +18,6 @@ extern u32 av_system_flags;
 extern uintptr_t av_system_extra_mem_bottom;
 extern void* alloc_from_extra_mem_bottom(u32, u32);
 extern void OSLink(void*, void*);
-/* fzgx:begin window_load */
-typedef struct LocalData {
-    u8 command_block_and_start[0x34];
-    u32 size;
-} LocalData;
-
 typedef struct Allocated {
     u8 module_info[0x20];
     u32 bss_size;
@@ -30,9 +25,7 @@ typedef struct Allocated {
     void (*init)(void);
 } Allocated;
 
-extern int DVDOpen(void*, LocalData*);
-extern int disc_read_sync(LocalData*, void*, u32, u32);
-extern void DVDClose(LocalData*);
+extern int disc_read_sync(DVDFileInfo*, void*, u32, u32);
 void window_load_rel(void* path, FaceWindowModule* output);
 
 void window_load(void) {
@@ -49,7 +42,7 @@ void window_load(void) {
 
 /* fzgx:begin window_load_rel */
 void window_load_rel(void* path, FaceWindowModule* output) {
-    LocalData local;
+    DVDFileInfo local;
     Allocated* object;
     s32 size;
 
@@ -61,7 +54,7 @@ void window_load_rel(void* path, FaceWindowModule* output) {
     if (DVDOpen(path, &local) == 0) {
         return;
     }
-    size = (local.size + 0x1f) & ~0x1f;
+    size = (local.length + 0x1f) & ~0x1f;
     if (av_system_extra_mem_bottom < 0x82000000) {
         object = alloc_from_extra_mem_bottom(size, 0x20);
         output->data = object;

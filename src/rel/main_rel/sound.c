@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "game/game_main.h"
@@ -131,11 +132,6 @@ typedef struct ADXTHandle {
     s32 pending_file_sectors;
 } ADXTHandle;
 
-typedef struct {
-    u8 before_parts[0x3A0];
-    void *parts;
-} SoundObject;
-
 typedef struct SoundCar {
     u8 pad_0[0x4B0];
     s16 slide_roll_angle;
@@ -248,9 +244,9 @@ extern u32 SndLoadBank(void *, u32);
 extern s32 replay_is_playing(void);
 extern void ADXT_StartFname(void *, const char *);
 #ifdef __MWERKS__
-extern SoundObject *car_find_data_by_kind(s8 id);
+extern Car *car_find_data_by_kind(s8 id);
 #else
-extern SoundObject *car_find_data_by_kind(s32 id);
+extern Car *car_find_data_by_kind(s32 id);
 #endif
 extern s16 game_get_submode(void);
 extern void game_get_race_state(RaceState *);

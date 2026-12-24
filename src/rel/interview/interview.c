@@ -17,6 +17,7 @@
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "game/main_rel/parts.h"
+#include "game/emb_projection.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/interview/interview_data.h"
@@ -199,14 +200,9 @@ extern void archive_change_dir(const char *);
 extern void *archive_load_tpl(const char *);
 extern void ArchiveSetCurrent(intptr_t);
 extern void ArchiveFreeARC(s32 idx);
-extern void emb_projection_enable_draw(void);
-extern void emb_projection_draw_part(void **projector, void *scene);
-extern void emb_projection_draw_depth_part(void **projector, void *view, f32 unused_value);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *self, void *joint_source, s8 lod, f32 value);
-extern void EmbProjectionDummyObjPutMain(void *);
 extern void car_free(void *);
-extern void emb_projection_disable_draw(void);
 extern void av_load_free_texture_list(void *);
 extern u16 bitmap_get_image_height(s32);
 extern u32 objput_load_or_clear_tex_mtxs(s32);
@@ -92773,7 +92769,7 @@ u8 interview_pilot_wait_pending = 0;
 u8 interview_mike_raise_pending = 0;
 u8 interview_mike_lower_pending = 0;
 u8 interview_camera_is_default = 0;
-struct InterviewProjection *interview_car_projector = 0;
+EmbProjection *interview_car_projector = 0;
 void *interview_light_buffer = 0;
 RaceResult *interview_result;
 TaskManager *interview_calc_event_manager;
@@ -92830,7 +92826,7 @@ typedef struct {
 } InterviewScatterPlace;
 InterviewScatterPlace interview_scatter_places[15];
 s16 interview_cleared_s16;
-struct InterviewCarModel *interview_car;
+Car *interview_car;
 CarPart *interview_car_parts;
 u8 interview_news_index_1;
 u8 interview_news_index_2;
@@ -94713,42 +94709,13 @@ typedef struct {
     PartSelection parts;
 } InterviewCarEntry;
 
-/* local view of the 0x440-byte object interview_load_car allocates */
-typedef struct InterviewCarModel {
-    u8 pad_0[0x324];
-    s32 archive_id;
-    s8 kind;
-    u8 pad_329[0x390 - 0x329];
-    u32 flags;
-    u8 pad_394[0x3A0 - 0x394];
-    void *parts;
-    void *emblem_models;
-    u8 pad_3A8[0x3BA - 0x3A8];
-    s16 lod;
-} InterviewCarModel;
-
-/* local view of the 0x10440-byte record interview_load_car allocates */
-typedef struct InterviewProjection {
-    InterviewCarModel *car;
-    u8 count;
-    u8 pad_5[0x3];
-    f32 unread_float;
-    u32 flags;
-    u8 pad_10[0x10420 - 0x10];
-    u32 should_skip;
-    u32 can_draw;
-    void *render;
-    void *draw;
-} InterviewProjection;
-
 
 
 extern void car_init_load_entry(s8, InterviewCarEntry *);
 extern void archive_set_enabled(s32);
-extern void car_load_data(InterviewCarEntry *, InterviewCarModel *, s32);
-extern void car_set_color(InterviewCarModel *, s16, s16);
+extern void car_load_data(InterviewCarEntry *, Car *, s32);
+extern void car_set_color(Car *, s16, s16);
 extern void *car_load_emblem_models(MachineRecord *, s16);
-extern void emb_projection_setup_machine(MachineRecord *, InterviewProjection *);
 
 static inline s32 interview_get_color_index(u8 flags) {
     switch ((31 - PPC_CNTLZW(flags)) & 3) {
@@ -94802,13 +94769,13 @@ void interview_load_car(void) {
         av_file_change_dir("vehicle_parts/");
         parts_load_car(&entry.parts, interview_car_parts);
         av_file_change_dir("..");
-        interview_car = alloc_zeroed_from_heap(__OSCurrHeap, 0x440, "interview.c", IV_LINE(2942, 2887));
+        interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2942, 2887));
         interview_car->lod = 0;
         interview_car->parts = interview_car_parts;
         interview_car->flags = 0x04000000;
         interview_car->archive_id = -1;
     } else {
-        interview_car = alloc_zeroed_from_heap(__OSCurrHeap, 0x440, "interview.c", IV_LINE(2951, 2896));
+        interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2951, 2896));
         interview_car->lod = 0;
         DCFlushRange(interview_car, 0x460);
         car_get_file_name(entry.car, name, 0);
@@ -94851,7 +94818,7 @@ void interview_load_car(void) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types interview_mike_lower_pending as byte data */
-    interview_car_projector = alloc_from_heap(__OSCurrHeap, 0x10440, "interview.c", IV_LINE(3043, 2988));
+    interview_car_projector = alloc_from_heap(__OSCurrHeap, sizeof(EmbProjection), "interview.c", IV_LINE(3043, 2988));
     machine->entrant.car = machine->car;
     interview_car_projector->can_draw = 0;
     interview_car_projector->render = emb_projection_draw_depth_part;
@@ -94874,7 +94841,6 @@ void interview_update_car(void) {
 }
 
 typedef struct InterviewValue { void *model; } InterviewValue;
-typedef struct InterviewLodModels { InterviewValue *model_entry; u8 pad_4[8]; } InterviewLodModels;
 
 extern void mathutil_mtxA_rotate_y(s32);
 void interview_draw_car(void) {
@@ -94900,7 +94866,7 @@ void interview_draw_car(void) {
         } else {
             if (interview_car->kind >= 0x29)
                 OSPanic("interview.c", IV_LINE(0xc20, 0xbe9), "type is invalid\n");
-            objput_draw_model_immediate(((InterviewLodModels *)((u8 *)interview_car + 0x334) + index)->model_entry->model);
+            objput_draw_model_immediate(interview_car->lods[index].models[0]);
             mathutil_mtxA_push();
             car_calc_part_mtxs_from_joints(interview_car, interview_car);
             car_draw_parts(interview_car, interview_car, interview_car->lod, 1.0f);

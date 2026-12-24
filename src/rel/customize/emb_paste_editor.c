@@ -1,4 +1,6 @@
+#include "game/emb_projection.h"
 #include "types.h"
+#include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
 #include "game/pad_state.h"
@@ -71,27 +73,6 @@ typedef struct {
     u8 pad_52[0x16];
 } PasteState;
 
-typedef struct {
-    void **models;
-    u32 info;
-    u32 min_screen_size_and_pad;
-} CarPartSlot;
-
-/* The machine being edited (0x440 bytes). */
-typedef struct {
-    u8 pad_0[0x328];
-    s8 kind;
-    u8 pad_329[0xB];
-    CarPartSlot lod_models[7];
-    u8 pad_388[0x8];
-    u32 flags;
-    u8 pad_394[0xC];
-    void *parts;
-    void *emblem_models;
-    u8 pad_3A8[0x12];
-    s16 lod;
-    u8 pad_3BC[0x84];
-} Car;
 
 /* emb_paste_emblem_banks: the emblem banks of the library (two memory card rows and the disc). */
 typedef struct {
@@ -99,19 +80,6 @@ typedef struct {
     u8 *present;
     void **images;
 } PasteBank;
-
-typedef struct {
-    Car *car;
-    u8 count;
-    u8 pad_5[0x7];
-    u32 flags;
-    u8 pad_10[0x10410];
-    u32 should_skip;
-    int (*can_draw)(void *);
-    void (*render)(void *, void *, f32);
-    void (*draw)(void *, void *);
-    u8 pad_10430[0x10];
-} PasteWork;
 
 typedef struct {
     u32 flags;
@@ -161,11 +129,6 @@ extern void parts_set_color_record(void *);
 extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void gx_cache_set_projection(void *, s32);
-extern void emb_projection_setup_machine(void *, void *);
-extern void emb_projection_draw_part_at_origin(void *, void *);
-extern void emb_projection_draw_part_placed(void *, void *);
-extern int emb_projection_can_draw_model(void *);
-extern void emb_projection_draw_depth_part(void *, void *, f32);
 extern void SelS_DispPolygonBG(void *context);
 extern void SelS_DispSpriteBG(void);
 extern void sels_disp_button_guide(u32);
@@ -174,7 +137,6 @@ extern void camera_setup_view_mtx(__typeof__(camera_manager) state);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void objput_draw_model(void *);
-extern void EmbProjectionDummyObjPutMain(void *);
 extern void emb_projection_draw_preview(void *, f32);
 extern void customize_draw_emblem_paste_view(void *, void *, Vec3, Vec3, S16Vec3, f32, f32);
 extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
@@ -187,7 +149,6 @@ extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist
 extern void light_load_obj(GXLightObj *, int);
 extern void light_set_mask(int);
 extern void av_material_set_ambient_color(f32, f32, f32);
-extern void emb_projection_init(void *projectors, int part);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern s32 custom_memcard_is_busy(void);
 extern s32 memcard_has_error(void);
@@ -199,7 +160,6 @@ extern void custom_memcard_request_save(MachineRecord *, u32);
 extern void customize_draw_dialog_text(s32, const char *);
 extern void customize_draw_dialog_yes_no(void *);
 #include "rel/main_rel/task_manager.h"
-extern void emb_projection_disable_draw(void);
 extern void sound_bgm_play_new(void *, u32);
 extern s32 car_load_from_archive(u32, u32, u32, void *);
 extern void *car_load_emblem_models(void *, s16);
@@ -246,7 +206,7 @@ static PasteState emb_paste_state;
 MachineRecord emb_paste_record __attribute__((aligned(32)));
 static PasteBank emb_paste_emblem_banks[3] __attribute__((aligned(32)));
 static MachineRecord emb_paste_work_record __attribute__((aligned(32)));
-static PasteWork emb_paste_projection_work __attribute__((aligned(32)));
+static EmbProjection emb_paste_projection_work __attribute__((aligned(32)));
 static PasteCam emb_paste_camera;
 static u8 emb_paste_load_lists_started;
 static u8 emb_paste_load_lists_freed;
@@ -991,8 +951,8 @@ static inline void draw_part(void) {
         }
     } else {
         if (STATE.part_index == 0) car_draw_main_model(CAR, 0, 1.0f);
-        else if (CAR->kind == 4) objput_draw_model(CAR->lod_models[lod].models[STATE.part_index]);
-        else if (CAR->kind == 0x28) objput_draw_model(CAR->lod_models[lod].models[STATE.part_index + 2]);
+        else if (CAR->kind == 4) objput_draw_model(CAR->lods[lod].models[STATE.part_index]);
+        else if (CAR->kind == 0x28) objput_draw_model(CAR->lods[lod].models[STATE.part_index + 2]);
     }
 }
 
@@ -1301,7 +1261,6 @@ extern int memcard_is_card_inserted(s32);
 extern void memcard_request_file_list(s32, u32);
 extern int memcard_has_succeeded(void);
 extern void memcard_free_file_lists(void);
-extern void emb_projection_enable_draw(void);
 
 
 /* copies one card entry's 0x2000-byte block into a new allocation of its bank */
@@ -2167,8 +2126,8 @@ void emb_paste_init(void) {
     emb_paste_state.changed[3] = 0;
     event_set_manager(emb_paste_state.draw_event_manager);
     emb_paste_state.disp_event = event_set("emblem_paste_disp", (TaskCallback)emblem_paste_disp, 0, 6);
-    emb_paste_car = alloc_from_heap(__OSCurrHeap, 0x440, "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
-    mem_util_set(emb_paste_car, 0, 0x440);
+    emb_paste_car = alloc_from_heap(__OSCurrHeap, sizeof(Car), "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
+    mem_util_set(emb_paste_car, 0, sizeof(Car));
     if (!(CUR.flags & 0x40000000)) {
         emb_paste_state.car_archive = car_load_from_archive(CUR.entrant.car, 0, 0, emb_paste_car);
         lod_mask = 1;

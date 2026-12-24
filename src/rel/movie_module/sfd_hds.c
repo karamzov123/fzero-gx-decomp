@@ -1,22 +1,5 @@
-#include "types.h"
-#include "sofdec/sfd_header.h"
+#include "sofdec/sfd_handle.h"
 #include "sofdec/sfh.h"
-
-typedef struct SfdSeekWork {
-    u8 pad_00[0x0C];
-    SfdHeaderState header_state;
-} SfdSeekWork;
-
-typedef struct SfdHandle {
-    u8 pad_0000[0x78];
-    SfdHeaderState header_state;
-    u8 pad_090C[0x24];
-    s32 audio_element_count;
-    s32 video_element_count;
-    s32 private_element_count;
-    u8 pad_093C[0x2908 - 0x93C];
-    SfdSeekWork *seek_work;
-} SfdHandle;
 
 s32 SFMPS_GetConcatCnt(SfdHandle *handle);
 void *MEM_Copy(void *destination, const void *source, u32 size);
@@ -285,19 +268,19 @@ void sfhds_ParseRawHeader(SfdHeaderState *header) {
 }
 
 static inline SfdHeaderState *sfhds_GetSeekHeader(SfdHandle *handle) {
-    if (handle->seek_work == 0) {
+    if (handle->seek_state.work == 0) {
         return 0;
     }
     if (SFMPS_GetConcatCnt(handle) > 0) {
         return 0;
     }
-    return &handle->seek_work->header_state;
+    return &handle->seek_state.work->header;
 }
 
 static inline void sfhds_PublishElementCounts(SfdHandle *handle) {
-    handle->audio_element_count = handle->header_state.audio_element_count;
-    handle->video_element_count = handle->header_state.video_element_count;
-    handle->private_element_count = handle->header_state.private_element_count;
+    handle->playback_settings.stream_values[3] = handle->header_state.audio_element_count;
+    handle->playback_settings.stream_values[4] = handle->header_state.video_element_count;
+    handle->playback_settings.stream_values[5] = handle->header_state.private_element_count;
 }
 
 void SFHDS_ReprocessHdr(SfdHandle *handle) {

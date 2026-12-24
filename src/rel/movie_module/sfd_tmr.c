@@ -1,5 +1,4 @@
-#include "types.h"
-#include "sofdec/sfd.h"
+#include "sofdec/sfd_handle.h"
 
 /* --- rel/movie_module/SFTMR_AddTsum.c --- */
 void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed) {
@@ -18,22 +17,9 @@ void SFTMR_AddTsum(SfdTimerSummary *summary, long long elapsed) {
 }
 
 /* --- rel/movie_module/SFTMR_InitTsum.c --- */
-struct SfdTimerSummaryWords {
-    u32 total_hi;
-    u32 total_lo;
-    u32 minimum_hi;
-    u32 minimum_lo;
-    u32 maximum_hi;
-    u32 maximum_lo;
-    u32 count;
-};
-
-void SFTMR_InitTsum(struct SfdTimerSummaryWords *summary) {
-    summary->total_lo = 0;
-    summary->total_hi = 0;
-    summary->minimum_lo = -1;
-    summary->minimum_hi = (0x80000000 - 1);
-    summary->maximum_lo = 0;
-    summary->maximum_hi = 0;
+void SFTMR_InitTsum(SfdTimerSummary *summary) {
+    summary->total = 0;
+    summary->minimum = 0x7FFFFFFFFFFFFFFFLL;
+    summary->maximum = 0;
     summary->count = 0;
 }

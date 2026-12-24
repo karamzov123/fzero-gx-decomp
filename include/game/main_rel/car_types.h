@@ -322,7 +322,9 @@ typedef struct Car {
     u32 tex_copy_sizes[8];
     void *gma_copies[5];
     u32 gma_copy_sizes[5];
-    u8 pad_428[0x18];
+    /* Some member needs 8-byte alignment: the Japanese executable pads the array game_customize_car_models (game.c) to an
+       8-byte boundary. Which member it is is not known. */
+    u64 pad_428[3];
 } Car;
 
 #endif  // GAME_MAIN_REL_CAR_TYPES_H

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "rel/main_rel/globals.h"
 #include "game/machine_parameters.h"
 #include "rel/main_rel/course_background.h"
@@ -72,13 +73,6 @@ typedef struct WinCar {
     WinCpuDriver *cpu_driver;
     u8 pad_488[0x198];
 } WinCar;
-
-typedef struct RaceCar {
-    u8 pad_0[0x390];
-    u32 flags;
-    u8 pad_394[0x26];
-    s16 lod;
-} RaceCar;
 
 /* one machine entry for car_init_load_entry / car_init_bodies (0x20 bytes) */
 typedef struct CarEntry {
@@ -200,7 +194,7 @@ extern void car_exit(void);
 extern void car_place_on_start_grid_at_speed(f32);
 extern void car_reset_cpu_drivers(void);
 extern void *car_get_body(u32);
-extern RaceCar *car_get_data(s8);
+extern Car *car_get_data(s8);
 extern s32 car_is_debug_enabled(void);
 extern void burner_init(void);
 extern void burner_exit(void);
@@ -1870,7 +1864,7 @@ void winning_run_load_cars(void) {
     RaceResultEntry *racers;
     s16 i;
     WinCpuDriver *cpu_driver;
-    RaceCar *rcar;
+    Car *rcar;
     WinCar *car;
     s16 j;
     MachineParameterRecord *preset;

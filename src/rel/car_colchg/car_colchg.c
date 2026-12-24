@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "types.h"
 #include "game/render_view.h"
 #include "game/rel_module.h"
@@ -18,15 +19,6 @@
 
 
 
-
-/* one machine of the car table (0x440 bytes) */
-typedef struct ColchgCar {
-    u8 pad_0[0x324];
-    s32 archive_id;
-    u8 pad_328[0x90];
-    s16 cv;
-    u8 pad_3BA[0x86];
-} ColchgCar;
 
 /* one color entry of a machine's color list (car_color_lists): id -1 ends the list */
 typedef struct ColorEntry {
@@ -92,7 +84,7 @@ extern void av_material_set_ambient_color(f32, f32, f32);
 extern void debug_text_set_pos_in_cells(int, int);
 extern void debug_text_printf(const char *, ...);
 extern void font_make_pad_format(char *, const char *, const char *, const char *);
-extern void car_draw(ColchgCar *, s8, ColchgCar *, s16, u8, f32);
+extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
@@ -115,20 +107,20 @@ void colchg_mode_draw(void);
 void light_calc(void);
 void colchg_submode_init(void);
 void colchg_menu_disp(void);
-void colchg_selcar_disp(ColchgCar *cars);
-void colchg_selmate_disp(ColchgCar *cars);
-void colchg_chgcol_disp(ColchgCar *cars);
+void colchg_selcar_disp(Car *cars);
+void colchg_selmate_disp(Car *cars);
+void colchg_chgcol_disp(Car *cars);
 void colchg_ezsel_disp(void);
 void colchg_save_disp(void);
 void colchg_load_disp(void);
 void colchg_load_cars(void);
-s32 colchg_car_from_above_view_callback(ColchgCar *car);
-s32 colchg_car_from_below_view_callback(ColchgCar *car);
+s32 colchg_car_from_above_view_callback(Car *car);
+s32 colchg_car_from_below_view_callback(Car *car);
 
 s16 colchg_car_name_language = 5;
 
 void *colchg_light_buf = 0;
-ColchgCar *colchg_cars = NULL;
+Car *colchg_cars = NULL;
 ColchgSelect *colchg_select;
 TaskManager *colchg_exec_event_manager;
 TaskManager *colchg_disp_event_manager;
@@ -581,7 +573,7 @@ void colchg_menu_disp(void) {
 /* fzgx:end colchg_menu_disp */
 
 /* fzgx:begin colchg_car_from_above_view_callback */
-s32 colchg_car_from_above_view_callback(ColchgCar *car) {
+s32 colchg_car_from_above_view_callback(Car *car) {
     s16 lod = colchg_select->lod;
 
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, -10.0f);
@@ -596,7 +588,7 @@ s32 colchg_car_from_above_view_callback(ColchgCar *car) {
 /* fzgx:end colchg_car_from_above_view_callback */
 
 /* fzgx:begin colchg_car_from_below_view_callback */
-s32 colchg_car_from_below_view_callback(ColchgCar *car) {
+s32 colchg_car_from_below_view_callback(Car *car) {
     s16 lod = colchg_select->lod;
 
     mathutil_mtxA_from_translate_xyz(0.0f, 0.0f, -10.0f);
@@ -612,7 +604,7 @@ s32 colchg_car_from_below_view_callback(ColchgCar *car) {
 
 /* fzgx:begin colchg_selcar_disp */
 #include "rel/main_rel/car_name.h"
-void colchg_selcar_disp(ColchgCar *cars) {
+void colchg_selcar_disp(Car *cars) {
     char format[32];
     char longest[32];
     char text[32];
@@ -671,7 +663,7 @@ static inline s16 colchg_count_materials(ColorEntry *entry) {
     return count;
 }
 
-void colchg_selmate_disp(ColchgCar *cars) {
+void colchg_selmate_disp(Car *cars) {
     FontDrawPacket panel;
     s16 i;
     ColorEntry *entry;
@@ -700,7 +692,7 @@ void colchg_selmate_disp(ColchgCar *cars) {
 /* fzgx:end colchg_selmate_disp */
 
 /* fzgx:begin colchg_chgcol_disp */
-void colchg_chgcol_disp(ColchgCar *cars) {
+void colchg_chgcol_disp(Car *cars) {
     FontDrawPacket panel;
     s16 car_id = colchg_select->car;
     s16 i;

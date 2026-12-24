@@ -3732,7 +3732,7 @@ RenderView profile_render_views[2];
 static FontDrawPacket drawPackets[2000]; /* the profile screen's own draw packet list */
 #endif
 s32 profile_next_submode;
-ProfileMachine profile_machines[41];
+Car profile_machines[41];
 s16 profile_pilot_list[41];
 s16 profile_pilot_count;
 u32 profile_cleared_u32;
@@ -4143,7 +4143,7 @@ extern void car_load(void *,void *);
 static void profileLoadMachine(s16 index) {
     struct Params params;
 
-    profile_machines[index].handle = (s16)car_load_from_archive(index, 0, 0, &profile_machines[index]);
+    profile_machines[index].archive_id = (s16)car_load_from_archive(index, 0, 0, &profile_machines[index]);
     mem_util_set(&params, 0, sizeof(params));
     params.b = index;
     params.c = 0;
@@ -4475,8 +4475,8 @@ void profile_driver_init(void) {
     profile_disp_event_id = event_set("DriverProfileDisp", DriverProfileDisp, NULL, 8);
     profile_next_submode = -1;
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0], profile_machines[profile_state.car].items[profile_state.color]);
-    car_init_common_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0]);
+    av_load_init_archive_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profileSetPilotView();
     profile_state.anim_flags = 0;
@@ -4628,7 +4628,7 @@ static inline void profile_free_robs(s16 idx) {
 }
 
 void profile_driver_exit(void) {
-    ProfileMachine *e;
+    Car *e;
 
     if (profile_disp_event_id != -1) {
         event_set_manager(profile_disp_event_manager);
@@ -4638,7 +4638,7 @@ void profile_driver_exit(void) {
     profile_free_robs(profile_state.car);
     bitmap_free(profile_car_bitmap_ids[profile_state.car]);
     e = &profile_machines[profile_state.car];
-    car_free_with_archive((s16)e->handle, e);
+    car_free_with_archive((s16)e->archive_id, e);
 }
 
 #include "game/pad.h"
@@ -4748,8 +4748,8 @@ void profile_machine_init(void) {
     profile_next_submode = -1;
     profileSetMachineView();
     profileLoadMachine(profile_state.car);
-    av_load_init_archive_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0], profile_machines[profile_state.car].items[profile_state.color]);
-    car_init_common_textures(profile_machines[profile_state.car].objects[profile_state.rob_lod_mask_signed][0]);
+    av_load_init_archive_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info, profile_machines[profile_state.car].tex[profile_state.color]);
+    car_init_common_textures(profile_machines[profile_state.car].lods[profile_state.rob_lod_mask_signed].info);
     bitmap_load(profile_car_bitmap_ids[profile_state.car]);
     profile_state.anim_flags = 0;
     profile_state.anim_flags |= 0x80000000;
@@ -4796,7 +4796,7 @@ void profile_machine_main(void) {
 
 
 void profile_machine_exit(void) {
-    ProfileMachine *machine;
+    Car *machine;
 
     if (profile_disp_event_id != -1) {
         event_set_manager(profile_disp_event_manager);
@@ -4805,7 +4805,7 @@ void profile_machine_exit(void) {
     }
     bitmap_free(profile_car_bitmap_ids[profile_state.car]);
     machine = &profile_machines[profile_state.car];
-    car_free_with_archive((s16)machine->handle, machine);
+    car_free_with_archive((s16)machine->archive_id, machine);
 }
 
 /* --- rel/profile/profile_update_machine.c --- */

@@ -1,3 +1,6 @@
+#include "game/emb_projection.h"
+#include "game/main_rel/car_types.h"
+#include "game/main_rel/car_types.h"
 #include "game/game_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/rob.h"
@@ -296,13 +299,6 @@ typedef struct {
     f32 z;
 } SelMtxMultArg;
 /* sel_car_map_view_callback */
-typedef struct SelCarModelView {
-    u8 pad_0[0x38c];
-    u8 lod_mask;               // 0x38c
-    u8 pad_38d[0x2b];
-    s16 cv;             // 0x3b8
-} SelCarModelView;
-/* sel_car_map_view_callback */
 typedef struct SelLookAtVec {
     f32 x;
     f32 y;
@@ -385,7 +381,7 @@ typedef struct {
 typedef struct SelParam {
     s16 id;
     u8 pad_2[0xA];
-    SelCarEntry *cars;
+    Car *cars;
     MachineParts *custom_cars;
     s16 lod;
     u8 pad_16[0x6];
@@ -398,7 +394,7 @@ typedef struct SelParam {
 typedef struct {
     s16 idx;
     u8 pad_2[0xA];
-    SelCarEntry *cars;
+    Car *cars;
     MachineParts *custom_cars;
     s16 lod;
     u8 pad_16[0x6];
@@ -733,7 +729,7 @@ extern void gx_cache_set_ind_tex_order(s32, s32, s32);
 extern void gx_cache_set_tev_ind_warp(s32, s32, u8, u8, s32);
 extern void gx_cache_set_ind_tex_mtx(s32, void *, s8);
 extern void gx_cache_set_ind_tex_coord_scale(s32, s32, s32);
-extern void car_draw(SelCarModelView *, s8, SelCarModelView *, s16, u8, f32);
+extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern s16 sel_car_lod;
 extern MachineParts sel_player_custom_car_models[4];
 extern void mathutil_mtxA_rotate_x(s32);
@@ -742,7 +738,6 @@ extern void sels_set_unavailable_mul_color(void);
 extern void sels_reset_mul_color(void);
 extern void parts_set_color_record(MachineRecord *);
 extern void CalcSingleLight(void *);
-extern void EmbProjectionDummyObjPutMain(void *);
 extern void mathutil_mtxA_from_view_look_at_roll(SelLookAtVec *, SelLookAtVec *, s16);
 extern s32 game_progress_is_cup_won(u8, u8);
 extern int sel_is_course_owned(s16 value);
@@ -3342,8 +3337,8 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
                     }
                 } else {
                     model = (u8 *)&sel_car_models[obj->car];
-                    car_draw((SelCarModelView *)model, (s8)sel_car_lod,
-                               (SelCarModelView *)model, 0, (u8)sel_car_color, scale);
+                    car_draw((Car *)model, (s8)sel_car_lod,
+                               (Car *)model, 0, (u8)sel_car_color, scale);
                     if (idx >= 8 || obj->entrant.emblem_count == 0 || id >= 54) {
                         continue;
                     }
@@ -3365,8 +3360,8 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
                 if (flag == 1) {
                     sels_set_unavailable_mul_color();
                 }
-                car_draw((SelCarModelView *)model, (s8)sel_car_lod,
-                           (SelCarModelView *)model, 0, colorIdx, scale);
+                car_draw((Car *)model, (s8)sel_car_lod,
+                           (Car *)model, 0, colorIdx, scale);
                 if (flag == 1) {
                     sels_reset_mul_color();
                 }
