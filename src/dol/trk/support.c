@@ -134,7 +134,7 @@ s32 HandleCloseFileSupportRequest(void *handle, u32 *ioResult) {
     s32 result;
     void *buffer_ptr;
 
-    memset(&buffer, 0, 0x40);
+    memset(&buffer, 0, sizeof(buffer));
     buffer.type = 0xd3;
     buffer.length = 0x40;
     buffer.handle = handle;

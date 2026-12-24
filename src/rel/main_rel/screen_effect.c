@@ -155,13 +155,6 @@ typedef enum ScreenEffectAnisotropyTag {
     SCREEN_GX_MAX_ANISOTROPY,
 } ScreenEffectAnisotropy;
 
-typedef struct ScreenEffectNoiseView {
-    u8 pad_0[0xA0];
-    uintptr_t images[2]; /* two texture buffers, as integers: retail adds the offset to the address */
-    u8 pad_A8[0x38];
-    s32 frame;
-} ScreenEffectNoiseView;
-
 
 extern void screen_effect_reset(ScreenEffect *effect);
 extern void sprite_begin_draw(void);
@@ -175,7 +168,7 @@ extern void draw_quad(const f32 *pos, const ScreenQuadRect *rect, ScreenCopyRect
 extern void screen_effect_advance_frame(ScreenEffect *, u32);
 extern void screen_effect_free();
 extern void screen_effect_draw_glow(void);
-extern void screen_effect_setup_noise(void *effect);
+extern void screen_effect_setup_noise(ScreenEffect *effect);
 extern void screen_effect_draw_depth_grid(const f32 *pos, const DepthGridRect *rect, const DepthGridCopyRect *copy_rect);
 extern void sprite_load_mask_stage(FontDrawPacket *packet, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -209,7 +202,7 @@ extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, 
 extern u32 game_rand_seed;
 extern void screen_effect_setup_noise_tev(void);
 extern void screen_effect_load_noise_mtx(void);
-extern void noise_update(ScreenEffectNoiseView *work);
+extern void noise_update(ScreenEffect *work);
 #ifdef __MWERKS__
 extern s32 mathutil_atan(f32);
 #else
@@ -401,16 +394,14 @@ void screen_effect_init(void) {
 
 void screen_effect_draw_all(void) {
     u8 i;
-    u8 *base;
     ScreenEffect *obj;
     void *result;
 
     if (sSuspended == 0) {
         sprite_begin_draw();
         sprite_set_projection(0);
-        base = (u8 *)screen_effects;
         for (i = 0; i < 8; i++) {
-            obj = (ScreenEffect *)(base + i * sizeof(ScreenEffect));
+            obj = &screen_effects[i];
             if (obj->mode != 0) {
                 if (obj->mode == 0xe && obj->frame == 0) {
                     obj->frame = obj->frame + 1;
@@ -429,16 +420,16 @@ void screen_effect_draw_all(void) {
 
 void screen_effect_load_tex_objs(ScreenEffect *effect) {
     int index;
-    u8 *entry;
+    ScreenEffectTexObj *tex;
     int i;
 
-    entry = (u8 *)effect;
+    tex = effect->tex;
     i = 0;
     index = 0;
     while (i < screen_effect_mode_images[effect->mode].count) {
-        gx_cache_load_tex_obj(entry, index);
+        gx_cache_load_tex_obj(tex, index);
         index++;
-        entry += 0x20;
+        tex++;
         i++;
     }
 }
@@ -1777,8 +1768,7 @@ void screen_effect_draw_glow(void) {
     GXSetViewport(viewport.a[0],viewport.a[1],viewport.a[2],viewport.a[3],viewport.a[4],viewport.a[5]);
 }
 
-struct ScreenEffectNoiseView;
-void screen_effect_setup_noise(void *effect) {
+void screen_effect_setup_noise(ScreenEffect *effect) {
     screen_effect_setup_noise_tev();
     screen_effect_load_noise_mtx();
     noise_update(effect);
@@ -1819,7 +1809,7 @@ extern u32 screen_effect_noise_type;
 char screen_effect_str_noise_update[] = "Error!:noise_update";
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-void noise_update(ScreenEffectNoiseView *work) {
+void noise_update(ScreenEffect *work) {
     u16 shift;
     s32 i;
     s32 n;
@@ -1946,7 +1936,7 @@ void noise_update(ScreenEffectNoiseView *work) {
             ((u8 *)work->images[1])[offset + 1] = dy + 0x80;
         }
     }
-    DCFlushRange((void *)work->images[1], 0x2000);
+    DCFlushRange(work->images[1], 0x2000);
 }
 
 void screen_effect_set_distort_tex(ScreenEffectTexObj *obj) {

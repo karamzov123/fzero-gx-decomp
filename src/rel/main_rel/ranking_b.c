@@ -311,7 +311,7 @@ font_set_color(line->color);
             if ((s32)line->style != 6) font_printf_fit_width(284.0f-line->x, line->text);
             else font_printf(line->text);
         }
-        line = (StaffRollLine*)((u8*)line+0x1c);
+        line = (StaffRollLine*)((u8*)line + sizeof(CreditLine));
     }
 #if VERSION == VERSION_PAL
     if (line->duration < staff_roll_progress * staff_roll_speed / 0.75f)
@@ -473,10 +473,10 @@ void StaffRollDispPage(void) {
                 font_print(line->text);
                 x += line->next_x;
                 y += line->next_y;
-                line = (StaffRollLine *)((u8 *)line + 0x1C);
+                line = (StaffRollLine *)((u8 *)line + sizeof(CreditLine));
             } while (*(s16 *)line->pad_0 == -1);
         } else {
-            line = (StaffRollLine *)((u8 *)line + 0x1C);
+            line = (StaffRollLine *)((u8 *)line + sizeof(CreditLine));
         }
     }
     if (line->duration < staff_roll_progress) {

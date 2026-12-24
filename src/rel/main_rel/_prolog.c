@@ -718,8 +718,9 @@ void main_load_string_table(void *raw_arg0) {
     uintptr_t arena_hi;
     struct LanguageCode *path;
     struct LanguageCode *w;
+    static char gmo_name[] = "ja.gmo";
 
-    path = (struct LanguageCode *)("ja.gmo");
+    path = (struct LanguageCode *)gmo_name;
     w = path;
     w->code0 = language_code->code0;
     w->code1 = language_code->code1;

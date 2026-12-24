@@ -442,7 +442,7 @@ void mode_reset_camera_window(void) {
 void mode_submode_error_init(void) {
     s16 submode;
     submode = mode_current_submode;
-    OSReport("sub  mode: error %d:%s.\n", submode, ((u8 *)&submode_table + (submode * 44)));
+    OSReport("sub  mode: error %d:%s.\n", submode, submode_table[submode].name);
 }
 
 void mode_submode_noop_main(void) {

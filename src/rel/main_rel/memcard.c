@@ -5354,7 +5354,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
                     card_slot->flags &= ~4;
                     if ((u8 *)card_slot == slot0) {
                         memcard_last_slot = 0;
-                    } else if ((u8 *)card_slot == slot0 + 0xa0) {
+                    } else if ((u8 *)card_slot == slot0 + sizeof(CardTask)) {
                         memcard_last_slot = 1;
                     }
                 }
@@ -5415,7 +5415,7 @@ void memcard_update_load_mode(CardTask *card_slot) {
             card_slot->flags &= ~4;
             if ((u8 *)card_slot == slot0) {
                 memcard_last_slot = 0;
-            } else if ((u8 *)card_slot == slot0 + 0xa0) {
+            } else if ((u8 *)card_slot == slot0 + sizeof(CardTask)) {
                 memcard_last_slot = 1;
             }
 #endif

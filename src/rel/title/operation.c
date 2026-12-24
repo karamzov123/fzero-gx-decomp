@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "dolphin/gx/GXStruct.h"
+#include "game/main_rel/car_types.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/race_state.h"
@@ -71,11 +72,6 @@ typedef struct {
     f32 x, y, z;
 } OpVec;
 
-typedef struct {
-    u8 pad[0x484];
-    u32 cpu_driver;
-    void *b, *c, *d, *e, *f, *progress;
-} OpMachine;
 
 
 
@@ -125,7 +121,7 @@ extern void objput_set_alpha(f32);
 extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
 extern void objput_set_mul_color(f32, f32, f32, f32);
 extern void objput_set_add_color(f32, f32, f32, f32);
-extern OpMachine *car_get_body(u32);
+extern CarBody *car_get_body(u32);
 extern void burner_reset_car(void *);
 extern void sound_bgm_play(void *h, u8 track);
 extern f32 get_aspect_ratio(void);
@@ -1258,7 +1254,7 @@ void operation_watch_main(void) {
     LightDef light;
     OpVec view_axis, model_dir;
     f32 quat[4];
-    void *save_b, *save_c, *save_d, *save_e;
+    TrackQuery *save_b, *save_c, *save_d, *save_e;
     OpReplay *replay;
     u32 *size;
     u8 **data;
@@ -1267,9 +1263,10 @@ void operation_watch_main(void) {
     u8 **curve_cache;
     u8 **progress_data;
     s32 i;
-    OpMachine *machine;
-    u32 save_a;
-    void *save_f, *save_g;
+    CarBody *machine;
+    void *save_a;
+    CurveCache *save_f;
+    CarProgress *save_g;
     OpCue *cue;
     s32 j;
     void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
@@ -1292,15 +1289,15 @@ void operation_watch_main(void) {
                 mem_util_copy(operation_stream, data[0], size[0]);
                 operation_read_replay(0);
                 machine = car_get_body(0);
-                save_a = machine->cpu_driver; save_b = machine->b; save_c = machine->c; save_d = machine->d; save_e = machine->e; save_f = machine->f; save_g = machine->progress;
-                mem_util_copy(machine, machine_data[0], 0x620);
-                machine->cpu_driver = save_a; machine->b = save_b; machine->c = save_c; machine->d = save_d; machine->e = save_e; machine->f = save_f; machine->progress = save_g;
-                mem_util_copy(machine->b, track_query_data[0][0], 0xc0);
-                mem_util_copy(machine->c, track_query_data[0][1], 0xc0);
-                mem_util_copy(machine->d, track_query_data[0][2], 0xc0);
-                mem_util_copy(machine->e, track_query_data[0][3], 0xc0);
-                mem_util_copy(machine->f, curve_cache[0], 0x194);
-                mem_util_copy(machine->progress, progress_data[0], 0x1fc);
+                save_a = machine->cpu_driver; save_b = machine->track_queries[0]; save_c = machine->track_queries[1]; save_d = machine->track_queries[2]; save_e = machine->track_queries[3]; save_f = machine->curve_cache; save_g = machine->progress;
+                mem_util_copy(machine, machine_data[0], sizeof(CarBody));
+                machine->cpu_driver = save_a; machine->track_queries[0] = save_b; machine->track_queries[1] = save_c; machine->track_queries[2] = save_d; machine->track_queries[3] = save_e; machine->curve_cache = save_f; machine->progress = save_g;
+                mem_util_copy(machine->track_queries[0], track_query_data[0][0], sizeof(TrackQuery));
+                mem_util_copy(machine->track_queries[1], track_query_data[0][1], sizeof(TrackQuery));
+                mem_util_copy(machine->track_queries[2], track_query_data[0][2], sizeof(TrackQuery));
+                mem_util_copy(machine->track_queries[3], track_query_data[0][3], sizeof(TrackQuery));
+                mem_util_copy(machine->curve_cache, curve_cache[0], sizeof(CurveCache));
+                mem_util_copy(machine->progress, progress_data[0], sizeof(CarProgress));
                 car_phys_clear_course_state(machine);
                 burner_reset_car(machine);
                 game_replay_event_reader();
@@ -1512,11 +1509,11 @@ void operation_menu_init(void) {
         }
         sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
         if (load_open((const char *)buf, res) != 0) {
-            machine_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
-            progress_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x1fc, "operation.c", 2473);
-            curve_cache[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x194, "operation.c", 2474);
+            machine_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarBody), "operation.c", 2472);
+            progress_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarProgress), "operation.c", 2473);
+            curve_cache[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CurveCache), "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                track_query_data[j] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
+                track_query_data[j] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(TrackQuery), "operation.c", 2476);
             }
             load_read(res, operation_stream, (load_get_size(res) + 31) & ~31, 0);
             load_close(res);

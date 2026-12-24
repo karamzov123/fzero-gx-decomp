@@ -45,21 +45,6 @@ typedef struct {
 typedef float f32;
 typedef unsigned char u8;
 typedef signed short s16;
-typedef struct {
-    u32 flags;
-    s16 index;
-    s16 kind;
-    u8 _pad8[0x74];
-    Vec3 pos;
-    u8 _pad88[0x64];
-    u8 _pad_ec[0x60];
-    u8 mtx_and_following[0xb4];
-    f32 accel;
-    u8 _pad204[0x20];
-    f32 engine_speed;
-    u8 _pad228[0x24d];
-    u8 camera_slot;
-} FnObject;
 typedef unsigned short u16;
 typedef struct GhostHeader {
     u8 car;
@@ -222,22 +207,6 @@ typedef struct {
     u8 pad8[8];
 } GhostKey;
 typedef struct {
-    u32 flags;
-    s16 index;
-    s16 kind;
-    u8 pad_8[0x7C - 0x8];
-    GhostVec pos;
-    u8 pad_88[0xEC - 0x88];
-    u8 body_mtx[0x14C - 0xEC];
-    u8 mtx[0x200 - 0x14C];
-    f32 accel;
-    u8 pad_204[0x224 - 0x204];
-    f32 engine_speed;
-    u8 pad_228[0x475 - 0x228];
-    u8 camera_slot;
-    u8 pad_476[0x620 - 0x476];
-} GhostCarBody;
-typedef struct {
     f32 m[3][4];
 } GhostMtx;
 #include "game/scene_models.h"
@@ -325,7 +294,7 @@ void ghost_calc_race(void);
 extern void burner_set_new_burner_brightness(f32);
 extern void burner_create_car_burners(void *, void *);
 void StoryGhostStartDisp(void);
-void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
+void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
 extern s32 game_is_paused2(void);
 s32 ghost_pack_float(const void *value);
 u32 ghost_is_spin_attack_sample_due(void);
@@ -435,12 +404,6 @@ s32 ghost_story_start_timer[158];
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -674,7 +637,7 @@ GhostCarLoadEntry ghost_car_load_entry;
 
 GMtx ghost_draw_mtxs[5];
 
-GhostCarBody ghost_car_bodies[5];
+CarBody ghost_car_bodies[5];
 
 char *ghost_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
 
@@ -1476,7 +1439,6 @@ void ghost_clear_race_ghosts(void) {
 
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -1632,12 +1594,6 @@ s32 ghost_update_list_load(void) {
 
 #endif
 
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
 #ifndef FZGX_TYPEDEF_GhostObject
 
 #define FZGX_TYPEDEF_GhostObject
@@ -1755,7 +1711,6 @@ int ghost_count_for_course(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -2248,7 +2203,7 @@ void ghost_calc_start(void)
     {
         s32 *pd = ghost_has_own_parts;
         void **pa = (void **)ghost_cars;
-        u8 *pe = (u8 *)&ghost_car_bodies[0];
+        CarBody *pe = &ghost_car_bodies[0];
         CarPart **pc = ghost_parts_cars;
         u32 i;
         for (i = 0; i < ghost_count; i++) {
@@ -2263,7 +2218,7 @@ void ghost_calc_start(void)
             }
             pd++;
             pa++;
-            pe += 0x620;
+            pe++;
             pc++;
         }
     }
@@ -2399,9 +2354,9 @@ packed_flag:
                 ghost_eval_mtx(i, ghost_body_matrices[i]);
                 ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
                 if (ghost_shown != 0) {
-                    ghost_update_car_body((FnObject *)&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+                    ghost_update_car_body(&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
                 } else {
-                    mem_util_set(&ghost_car_bodies[i], 0, 1568);
+                    mem_util_set(&ghost_car_bodies[i], 0, sizeof(CarBody));
                 }
             }
             if ((*(u32 *)car & 0x40000) != 0) {
@@ -2441,8 +2396,6 @@ packed_flag:
 #undef FZGX_TYPEDEF_ARQRequest
 #undef GAME_VEC3_H
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
-
 /* fzgx-tu: ghost_disp_race */
 
 #ifndef FZGX_TYPEDEF_GVec
@@ -2517,7 +2470,7 @@ void ghost_disp_race(void) {
                 GVec up = {0.0f, 0.34f, 0.0f};
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_to_mtx(&base_mtx);
-                ghost_update_car_body((FnObject *)&ghost_car_bodies[1], 0, (f32 *)&up, (f32 *)&up, &base_mtx);
+                ghost_update_car_body(&ghost_car_bodies[1], 0, (f32 *)&up, (f32 *)&up, &base_mtx);
                 StoryGhostStartDisp();
                 burner_set_new_burner_brightness(0.3f);
                 burner_create_car_burners(&ghost_car_bodies[1], ghost_cars[0]);
@@ -2730,12 +2683,6 @@ void ghost_disp_race(void) {
 
 #endif
 
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
 #ifndef FZGX_TYPEDEF_GhostObject
 
 #define FZGX_TYPEDEF_GhostObject
@@ -2843,13 +2790,12 @@ void ghost_calc_play(void) {
         }
         ghost_eval_mtx(i, ghost_body_matrices[i]);
         ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
-        ghost_update_car_body((FnObject *)&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+        ghost_update_car_body(&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
         i++;
     }
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -3035,7 +2981,7 @@ u32 ptime;
 u32 rtime;
 u32 i;
 union { u8 *slot; Car **objs; } cursor;
-union { CarPart **items; u8 *ghost; } otherCursor;
+union { CarPart **items; CarBody *ghost; } otherCursor;
 s32 j;
 s32 count;
 s32 f;
@@ -3160,9 +3106,9 @@ otherCursor.items[i] = ((void *)0) ;
 }
 }
 }
-otherCursor.ghost = (u8 *)ghost_car_bodies;
+otherCursor.ghost = ghost_car_bodies;
 for (i = 0; i < ghost_count; i++) {
-burner_free_car_burners(otherCursor.ghost + i * 0x620);
+burner_free_car_burners(&otherCursor.ghost[i]);
 }
 ghost_next_state = 0;
 }
@@ -3177,12 +3123,6 @@ return;
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -3320,7 +3260,7 @@ void ghost_disp_save_start(void) {
         }
         ghost_eval_mtx(i, ghost_body_matrices[i]);
         ghost_eval_pos(i, (V3 *)(void *)((V3 *)(void *)(ghost_body_positions[i])));
-        ghost_update_car_body( (FnObject *)(void *)(&ghost_car_bodies[i]), i, (f32 *)(void *)(ghost_body_positions[i]), (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+        ghost_update_car_body( &ghost_car_bodies[i], i, (f32 *)(void *)(ghost_body_positions[i]), (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
     }
     ghost_draw_cars();
 
@@ -3442,7 +3382,6 @@ void ghost_calc_save_fill(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -3462,12 +3401,6 @@ void ghost_calc_save_fill(void) {
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -3623,7 +3556,6 @@ void ghost_calc_save_request(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -3683,12 +3615,6 @@ void ghost_disp_save_request(void) {
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -3833,7 +3759,6 @@ void ghost_disp_save_end(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -3853,12 +3778,6 @@ void ghost_disp_save_end(void) {
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -4018,7 +3937,6 @@ void ghost_calc_decode_selected(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -4038,12 +3956,6 @@ void ghost_calc_decode_selected(void) {
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -4250,7 +4162,6 @@ void ghost_calc_setup_playback(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -4405,12 +4316,6 @@ void ghost_setup_playback(void)
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -4609,7 +4514,6 @@ void ghost_decode_file(void) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -4656,12 +4560,6 @@ s32 ghost_eval_pos(s32 i, V3 *out) {
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -4773,7 +4671,6 @@ s32 ghost_eval_mtx(s32 i, void *mtx) {
 }
 
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_GhostObject
 #undef FZGX_TYPEDEF_GhostGoalRecord
 #undef FZGX_TYPEDEF_GhostGoalTime
@@ -4957,14 +4854,8 @@ void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch,
 
 #endif
 
-#ifndef FZGX_TYPEDEF_FnObject
 
-#define FZGX_TYPEDEF_FnObject
-
-#endif
-
-
-void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
+void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
     Car *entry;
     f32 dist_sq;
     f32 t;
@@ -4977,7 +4868,7 @@ void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, v
 
     body->pos = *(Vec3 *)pos;
     body->flags = 0x400;
-    mathutil_mtx_copy(mtx, body->_pad_ec);
+    mathutil_mtx_copy(mtx, body->body_mtx);
     body->camera_slot = 0;
 
     dist_sq = mathutil_vec_distance_sq((Vec3 *)pos, (Vec3 *)prev_pos);
@@ -4994,7 +4885,7 @@ void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, v
 
     mathutil_mtxA_from_translate((void *)pos);
     mathutil_mtxA_mult_right(mtx);
-    mathutil_mtxA_to_mtx(body->mtx_and_following);
+    mathutil_mtxA_to_mtx(body->mtx);
 }
 
 
@@ -5154,7 +5045,6 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
 
 #undef FZGX_TYPEDEF_GhostVec4
 #undef FZGX_TYPEDEF_Vec3
-#undef FZGX_TYPEDEF_FnObject
 #undef FZGX_TYPEDEF_ARQRequest
 
 /* fzgx-tu: ghost_read_selected */
@@ -5293,12 +5183,6 @@ char *ghost_get_label(s32 index) {
 #ifndef FZGX_TYPEDEF_Vec3
 
 #define FZGX_TYPEDEF_Vec3
-
-#endif
-
-#ifndef FZGX_TYPEDEF_FnObject
-
-#define FZGX_TYPEDEF_FnObject
 
 #endif
 
@@ -5668,7 +5552,7 @@ void ghost_reset_story_start_timer(void) {
 void StoryGhostStartDisp(void) {
     GhostMtx mtx;
     GhostQuat quat;
-    GhostVec pos;
+    Vec3 pos;
     f32 height;
     f32 scale;
     f32 lab_t4;

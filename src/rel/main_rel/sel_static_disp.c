@@ -185,9 +185,6 @@ extern char help_select_ghost_english[];
 extern char help_invert_english[];
 extern char help_load_garage_english[];
 extern char help_peel_off_english[];
-extern char sels_str_balance_color_ok[];
-extern char sels_str_question_marks_5[];
-extern char sels_str_question_marks_7[];
 extern char sels_hint_pick_up_all_capsules[];
 extern char sels_hint_dodge_falling_boulders[];
 extern char sels_hint_use_the_jumps[];
@@ -2777,7 +2774,7 @@ void sels_disp_car_name_translated(s16 x, s16 y, f32 scale_x, f32 scale_y, s32 a
     font_set_z(50.0f);
     font_set_align(align);
     if (unavailable) {
-        font_printf_fit_width(122.0f, "\077\077\077\077\077\n");
+        font_printf_fit_width(122.0f, "?????\n");
         return;
     }
     if (car >= 0x29) {
@@ -3291,7 +3288,7 @@ void sels_disp_balance_bar(u32 layout, s32 x, s32 y, u32 car, s32 player) {
         font_set_type(4);
         font_set_spacing(-4.0f, 0.0f);
         font_set_pos(x + p->textX, y + p->textY);
-        font_print((char *)sels_str_balance_color_ok);
+        font_print("BALANCE");
     }
 }
 
@@ -3441,19 +3438,15 @@ void sels_disp_message_bar_sized(const char *message, s32 ac_mode) {
 
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
-/* An offset into this file's .data from its button names on: the text before them differs in size. */
-#define SEL_TEXT(offset) ((offset) + VERSION_SELECT(0, 0x578, -0x90))
 
 
 void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
-    const char *data;
     s32 py;
     s16 car;
     u8 order;
     s16 w;
     FontDrawPacket pkt;
 
-    data = (const char *)&sels_str_non;
     car = race_select.players[idx].car;
     order = sels_get_player_order(idx);
 
@@ -3497,21 +3490,20 @@ void sels_disp_player_window_2p(s32 x, s32 y, s32 idx) {
     font_set_spacing(-4.0f, 0.0f);
     font_set_z(1.0f);
     font_set_pos(613.0f, py = order * 201 + 242);
-    font_print(data + SEL_TEXT(0xBA8));
+    font_print("    COLOR    OK");
     font_reset();
     font_set_align(10);
     font_set_z(1.0f);
     font_set_scale(0.75f, 0.75f);
     font_set_pos(519.0f, py);
-    font_print(data + SEL_TEXT(0xBB8));
+    font_print("\203\241\203\257");
     font_set_z(1.0f);
     font_set_pos(591.0f, py);
-    font_print(data + SEL_TEXT(0xBC0));
+    font_print("\203\237");
 }
 
 
 void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
-    const char *data = (const char *)&sels_str_non;
     u8 t;
     s32 tx;
     s32 col;
@@ -3561,17 +3553,17 @@ void sels_disp_player_window_4p(s32 x, s32 y, s32 idx) {
     font_set_z(1.0e1f);
     tx = col * 301;
     font_set_pos(tx + 312, ty = row * 201 + 242);
-    font_print(data + SEL_TEXT(0xBA8));
+    font_print("    COLOR    OK");
 
     font_reset();
     font_set_align(10);
     font_set_z(1.0f);
     font_set_scale(0.75f, 0.75f);
     font_set_pos(tx + 218, ty);
-    font_print(data + SEL_TEXT(0xBB8));
+    font_print("\203\241\203\257");
     font_set_z(1.0f);
     font_set_pos(tx + 290, ty);
-    font_print(data + SEL_TEXT(0xBC0));
+    font_print("\203\237");
 }
 
 void sels_disp_empty_window(u32 x, u32 y) {
@@ -4096,7 +4088,7 @@ void sels_disp_pilot_name(s16 x, s16 y, s32 align, s16 car, s32 unavailable, f32
     font_set_space_scale(0.5f);
     font_set_pos(x, y);
     if (unavailable == 1) {
-        font_print( (const char*)(&sels_str_question_marks_5));
+        font_print("?????");
     } else {
         font_print(rob_chara_names[sels_get_car_chara_id(car)]);
     }
@@ -4128,12 +4120,12 @@ void sels_disp_pilot_name_japanese_fit(s16 x, s16 y, s32 align, s16 car, s16 lan
 
     if (max_width != -1) {
         if (unavailable != 0) {
-            font_printf_fit_width((f32)max_width, (const char *)sels_str_question_marks_7);
+            font_printf_fit_width((f32)max_width, "???????\n");
         } else {
             font_printf_fit_width((f32)max_width, "%s\n", rob_chara_names_japanese[sels_get_car_chara_id(car)]);
         }
     } else if (unavailable != 0) {
-        font_printf((const char *)sels_str_question_marks_7);
+        font_printf("???????\n");
     } else {
         s16 index = sels_get_car_chara_id(car);
         font_printf("%s\n", rob_chara_names_japanese[index]);
@@ -4149,17 +4141,13 @@ void sels_disp_pilot_name_japanese_fit(s16 x, s16 y, s32 align, s16 car, s16 lan
 #define HELP_BIT(bit) (bit)
 #define HELP_TEXT(x, width, height, text) sels_disp_button_guide_text(pass, x, 439, height, text)
 #endif
-#define DRAW_CASE(bit,offset,id) \
+#define DRAW_CASE(bit,icon,id) \
     case bit: \
-        width += HELP_TEXT(width + start, 21, 21, (const char*)(strings + SEL_TEXT(offset))); \
+        width += HELP_TEXT(width + start, 21, 21, icon); \
         width += HELP_TEXT(width + start, textWidth, textHeight, sels_get_message_text(id, (s32)main_language)); \
         break;
 
 
-char sels_str_balance_color_ok[0x24] = "BALANCE\000    COLOR    OK\000\203\241\203\257\000\000\000\000\203\237";
-char sels_str_question_marks_5[0x6] = "\077\077\077\077\077";
-char sels_str_question_marks_7[0x18] = "\077\077\077\077\077\077\077\012\000\000\000\000\203\240\000\000\203\262\000\000\203\264";
-char sels_str_music_toggle_symbols[0x18] = "\203\244\000\000\203\255\203\265\203\320\000\000\203\255\203\265\000\000\000\000\203\260";
 
 #if VERSION != VERSION_JPN
 static const struct ButtonGuideGaps sels_button_guide_gaps = {
@@ -4192,13 +4180,11 @@ void sels_disp_button_guide(u32 buttons) {
     s32 textWidth;
 #endif
     s32 textHeight;
-    u8 *strings;
     u32 remaining;
     u32 bit;
     s32 totalWidth;
     u8 nextBit;
     u32 bitMask;
-    strings = (u8*)&sels_str_non;
     totalWidth = 0;
 #if VERSION != VERSION_JPN
     gaps = sels_button_guide_gaps;
@@ -4235,23 +4221,23 @@ void sels_disp_button_guide(u32 buttons) {
              nextBit = PPC_CNTLZW(remaining)) {
             bit = nextBit;
             switch (bit) {
-                DRAW_CASE(HELP_BIT(4), 0xBC0, 3)
-                DRAW_CASE(HELP_BIT(1), 0xBD8, 4)
-                DRAW_CASE(HELP_BIT(0), 0xBB8, 5)
-                DRAW_CASE(HELP_BIT(8), 0xBDC, 8)
-                DRAW_CASE(HELP_BIT(9), 0xBE0, 9)
-                DRAW_CASE(HELP_BIT(2), 0xBD8, 6)
-                DRAW_CASE(HELP_BIT(5), 0xBE4, 10)
-                DRAW_CASE(HELP_BIT(6), 0xBE8, 11)
-                DRAW_CASE(HELP_BIT(7), 0xBF0, 12)
-                DRAW_CASE(HELP_BIT(10), 0xBF8, 13)
-                DRAW_CASE(HELP_BIT(3), 0xBD8, 7)
-                DRAW_CASE(HELP_BIT(11), 0xBDC, 14)
-                DRAW_CASE(HELP_BIT(12), 0xBDC, 15)
-                DRAW_CASE(HELP_BIT(13), 0xBB8, 16)
-                DRAW_CASE(HELP_BIT(14), 0xBE0, 17)
+                DRAW_CASE(HELP_BIT(4), "\203\237", 3)
+                DRAW_CASE(HELP_BIT(1), "\203\240", 4)
+                DRAW_CASE(HELP_BIT(0), "\203\241\203\257", 5)
+                DRAW_CASE(HELP_BIT(8), "\203\262", 8)
+                DRAW_CASE(HELP_BIT(9), "\203\264", 9)
+                DRAW_CASE(HELP_BIT(2), "\203\240", 6)
+                DRAW_CASE(HELP_BIT(5), "\203\244", 10)
+                DRAW_CASE(HELP_BIT(6), "\203\255\203\265\203\320", 11)
+                DRAW_CASE(HELP_BIT(7), "\203\255\203\265", 12)
+                DRAW_CASE(HELP_BIT(10), "\203\260", 13)
+                DRAW_CASE(HELP_BIT(3), "\203\240", 7)
+                DRAW_CASE(HELP_BIT(11), "\203\262", 14)
+                DRAW_CASE(HELP_BIT(12), "\203\262", 15)
+                DRAW_CASE(HELP_BIT(13), "\203\241\203\257", 16)
+                DRAW_CASE(HELP_BIT(14), "\203\264", 17)
 #if VERSION == VERSION_PAL
-                DRAW_CASE(4, 0xBD8, 20)
+                DRAW_CASE(4, "\203\240", 20)
 #endif
             }
 #if VERSION == VERSION_JPN
@@ -6181,18 +6167,16 @@ static inline s16 sels_is_vs_setting_disabled_inline(s16 row, RaceSelect *state)
    macro argument does and an inline function does not; sels_disp_menu_window has the same pair. */
 #define PANEL_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define PANEL_CLAMP(v,lo,hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-/* An offset into this file's .data, whose text before here differs in size */
-#define PANEL_TEXT(offset) ((offset) + VERSION_SELECT(0, (offset) >= 0x11CC ? 0x11EC : 0xE98, (offset) >= 0x11CC ? -0x70 : -0x84))
-#define PRINT_VALUE(n) font_printf((char *)&strings[PANEL_TEXT(0xe8c)], values.text[n][main_language])
+#define PRINT_VALUE(n) font_printf(sels_str_format_s, values.text[n][main_language])
 /* PAL keeps the longer words of its languages to a width */
 #if VERSION == VERSION_PAL
-#define PRINT_FIT(width, text) font_printf_fit_width(width, (char *)&strings[PANEL_TEXT(0xe8c)], text)
+#define PRINT_FIT(width, text) font_printf_fit_width(width, sels_str_format_s, text)
 #else
-#define PRINT_FIT(width, text) font_printf((char *)&strings[PANEL_TEXT(0xe8c)], text)
+#define PRINT_FIT(width, text) font_printf(sels_str_format_s, text)
 #endif
 #define PRINT_WORD(n) PRINT_FIT(124.0f, values.text[n][main_language])
 
-char sels_caption_master_jpn[28] = "\203}\203X\203^\201[\000\000\000\000%s \000\201\243\000\000%02d";
+char sels_caption_master_jpn[0xc] = "\203}\203X\203^\201[";
 
 static const SettingValueTextTable sels_race_settings_value_texts = {{
 #if VERSION != VERSION_PAL
@@ -6265,7 +6249,6 @@ static const ClassNameTextTable sels_race_settings_class_names = {{
 }};
 
 void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practice, f32 z) {
-    u8 *strings;
     PanelWords values;
     SettingLabelTextTable labels;
     ClassNameTextTable choices;
@@ -6283,7 +6266,6 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
     f32 half;
     u32 old_anchor;
     RaceSelect *state;
-    strings = (u8 *)&sels_str_non;
     values = *(const PanelWords *)&sels_race_settings_value_texts;
     labels = sels_race_settings_labels;
     choices = sels_race_settings_class_names;
@@ -6342,7 +6324,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
         if (row == 8) {
             font_set_pos((s16)x, originY);
             font_set_align(1);
-            font_printf((char *)&strings[PANEL_TEXT(0x11cc)], (*labelRow)[main_language]);
+            font_printf("%s ", (*labelRow)[main_language]);
         } else {
             if (is_practice == 1 && sels_is_practice_setting_disabled_inline(row, state) && row == 5) {
                 GXColor disabledColor = {0x80, 0x80, 0x80, 0x00};
@@ -6351,21 +6333,21 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
             font_set_pos(originX, originY);
             font_set_align(0);
 #if VERSION == VERSION_PAL
-            font_printf_fit_width(155.0f, (char *)&strings[PANEL_TEXT(0x11cc)], (*labelRow)[main_language]);
+            font_printf_fit_width(155.0f, "%s ", (*labelRow)[main_language]);
 #else
-            font_printf((char *)&strings[PANEL_TEXT(0x11cc)], (*labelRow)[main_language]);
+            font_printf("%s ", (*labelRow)[main_language]);
 #endif
             {
                 alpha = originY + arrowOffset;
                 font_set_pos(arrowLeft, alpha);
                 old_anchor = font_set_anchor(10);
                 font_set_rotation(0x4444);
-                font_printf((char *)&strings[PANEL_TEXT(0x11d0)]);
+                font_printf("\201\243");
                 font_set_anchor(old_anchor);
                 font_set_pos(arrowRight, alpha);
                 old_anchor = font_set_anchor(10);
                 font_set_rotation(0xbbbb);
-                font_printf((char *)&strings[PANEL_TEXT(0x11d0)]);
+                font_printf("\201\243");
                 font_set_anchor(old_anchor);
                 font_set_rotation(0);
             }
@@ -6379,7 +6361,7 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
 #endif
         switch (row) {
         case 4:
-            font_printf((char *)&strings[PANEL_TEXT(0x11d4)], state->cpu_num);
+            font_printf("%02d", state->cpu_num);
             break;
         case 6:
             if (state->layout_3p == 0) PRINT_WORD(0);
@@ -6410,8 +6392,8 @@ void sels_disp_race_settings(u32 x, u32 y, s32 width, s32 height, s32 is_practic
             if (is_practice == 1) {
                 s16 count = state->practice_lap_num;
                 if (count == 0) PRINT_WORD(VERSION_SELECT(8, 8, 6));
-                else font_printf((char *)&strings[PANEL_TEXT(0x11d4)], count);
-            } else font_printf((char *)&strings[PANEL_TEXT(0x11d4)], state->vs_lap_num);
+                else font_printf("%02d", count);
+            } else font_printf("%02d", state->vs_lap_num);
             break;
         case 5:
             PRINT_FIT(124.0f, choices.text[state->class_id][main_language]);
@@ -6768,9 +6750,6 @@ static const CourseDifficultyTable sels_course_difficulty_stars = {
 void sels_disp_course_difficulty(s16 course) {
     CourseDifficultyTable loc;
     u8 i;
-#if VERSION == VERSION_JPN
-    const char *data = (const char *)&sels_str_non;
-#endif
     loc = sels_course_difficulty_stars;
     font_reset();
     font_set_vertex_callback(sprite_outline_callback);
@@ -6779,10 +6758,10 @@ void sels_disp_course_difficulty(s16 course) {
     font_set_pos(VERSION_SELECT(2.2e2f, 3.2e2f, 273.0f), 3.0e2f);
 #if VERSION == VERSION_JPN
     if ((s32)main_language == 5) {
-        font_print(data + 0x11CC);
+        font_print(sels_caption_difficulty_jpn);
     } else {
         font_enable_flags(0x80000000);
-        font_print(data + 0x11D8);
+        font_print(sels_caption_difficulty);
     }
 #else
     font_enable_flags(0x80000000);
@@ -6800,11 +6779,7 @@ void sels_disp_course_difficulty(s16 course) {
 #endif
     for (i = 1; i <= loc.a[(course < 0) ? 0 : ((course > 110) ? 110 : course)]; i++) {
         font_set_pos((i * 18 + VERSION_SELECT(300, 300, 323)), 3.0e2f);
-#if VERSION == VERSION_JPN
-        font_print(data + 0x11E4);
-#else
         font_print((const char *)&sels_str_difficulty_star);
-#endif
     }
 }
 
@@ -6891,7 +6866,7 @@ void sels_disp_course_music_toggle(u8 course) {
         bytes.r = level;
         font_set_add_color(bytes);
     }
-    font_print((const char *)sels_str_music_toggle_symbols);
+    font_print("\203\244");
 }
 
 typedef struct PlayerOrderEntry {
