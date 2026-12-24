@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "msl/file_io.h"
 #include "rel/main_rel/stcoli_api.h"
@@ -904,7 +905,7 @@ void EnemyControlMain(CarBody *car) {
     }
 
     {
-        extern void mathutil_mtxA_set_3x3(void *);
+        extern void mathutil_mtxA_set_3x3(Mtx);
         mathutil_mtxA_set_3x3(car->body_mtx);
     }
     {

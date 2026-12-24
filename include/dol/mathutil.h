@@ -4,28 +4,29 @@
 /* Out-of-line Amusement Vision mathutil matrix/vector/scalar API (dol/av/mathutil.c). */
 #include "types.h"
 #include "game/vec3.h"
+#include "game/mtx34.h"
 
 f32 mathutil_sqrt(f32 x);
 f32 mathutil_tan(s32 angle);
 f32 mathutil_vec_normalize_len(Vec3 *vec);
 f32 mathutil_vec_cos_between_unchecked(const Vec3 *a, const Vec3 *b);
 void mathutil_mtxA_from_identity(void);
-void mathutil_mtx_from_identity(void *mtx);
+void mathutil_mtx_from_identity(Mtx mtx);
 void mathutil_mtxA_from_translate(const Vec3 *vec);
 void mathutil_mtxA_from_translate_xyz(f32 x, f32 y, f32 z);
 void mathutil_mtxA_from_mtxB_translate(const Vec3 *vec);
 void mathutil_mtxA_push(void);
 void mathutil_mtxA_pop(void);
-void mathutil_mtxA_to_mtx(void *mtx);
-void mathutil_mtxA_from_mtx(void *mtx);
+void mathutil_mtxA_to_mtx(Mtx mtx);
+void mathutil_mtxA_from_mtx(Mtx mtx);
 void mathutil_mtxA_peek(void);
 void mathutil_mtx_stack_drop(void);
-void mathutil_mtxA_set_3x3(void *mtx);
+void mathutil_mtxA_set_3x3(Mtx mtx);
 void mathutil_mtxA_from_mtxB();
 void mathutil_mtxA_to_mtxB(void);
-void mathutil_mtx_copy(void *a, void *b);
-void mathutil_mtxA_mult_right(void *mtx);
-void mathutil_mtxA_from_mtxB_mult_right(void *mtx);
+void mathutil_mtx_copy(Mtx src, Mtx dst);
+void mathutil_mtxA_mult_right(Mtx mtx);
+void mathutil_mtxA_from_mtxB_mult_right(Mtx mtx);
 void mathutil_mtxA_translate(const Vec3 *vec);
 void mathutil_mtxA_translate_xyz(f32 x, f32 y, f32 z);
 void mathutil_mtxA_translate_neg(const Vec3 *vec);
@@ -52,12 +53,12 @@ void mathutil_mtxA_set_3x3_rotate_y(s32 angle);
 void mathutil_mtxA_set_3x3_rotate_z(s32 angle);
 void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 void mathutil_mtxA_normalize_axes(void);
-void *mathutil_mtxA_get_3x3(void *mtx);
-void *mathutil_mtx_copy_3x3(void *src, void *dst);
+void *mathutil_mtxA_get_3x3(Mtx mtx);
+void *mathutil_mtx_copy_3x3(Mtx src, Mtx dst);
 void mathutil_mtxA_invert(void);
 void mathutil_mtxA_rigid_invert(void);
-void mathutil_mtx_mult(void *a, void *b, void *out);
-void mathutil_mtxA_mult_left(void *mtx);
+void mathutil_mtx_mult(Mtx a, Mtx b, Mtx out);
+void mathutil_mtxA_mult_left(Mtx mtx);
 void mathutil_mtxA_translate_neg_xyz(f32 x, f32 y, f32 z);
 void mathutil_mtxA_tf_point_xyz(Vec3 *out, f32 x, f32 y, f32 z);
 void mathutil_mtxA_rigid_inv_tf_vec_xyz(Vec3 *out, f32 x, f32 y, f32 z);
@@ -80,6 +81,6 @@ void mathutil_mtxA_to_roll_yaw_pitch(s16 *roll, s16 *yaw, s16 *pitch);
 f32 mathutil_set_screen_size(f32 width, f32 height);
 void mathutil_mtxA_project_to_screen(const Vec3 *point, Vec3 *screen_pos, f32 perspective_tan);
 void mathutil_mtxA_project_to_ndc(const Vec3 *point, Vec3 *ndc_pos, f32 perspective_tan);
-void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f32 (*out)[4]);
+void mathutil_mtx_slerp_rotation(f32 t, Mtx from_mtx, Mtx to_mtx, Mtx out);
 
 #endif

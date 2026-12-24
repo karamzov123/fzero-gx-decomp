@@ -42,18 +42,6 @@
 
 
 /* stcoli_unload */
-typedef struct {
-    f32 d;
-    Vec3 n;
-    Vec3 verts[1];
-} ColiSweepPoly;
-
-typedef struct {
-    u8 pad_0[0x4];
-    Vec3 normal;
-    Vec3 verts[1];
-} ColiTouchPoly;
-
 /* coli_sweep_road */
 
 struct ColiNodeScale {
@@ -123,8 +111,8 @@ extern void mathutil_mtxA_rotate_z(s32);
 #endif
 /* rotation by (sin, cos): entry 0xC bytes into mathutil_mtxA_rotate_z */
 
-s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT, ColiSweepPoly *poly, s32 count, u32 flags, f32 radius);
-s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f32 radius);
+s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT, CoursePoly *poly, s32 count, u32 flags, f32 radius);
+s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, CoursePoly *poly, s32 n, f32 radius);
 s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
 s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect);
 s32 coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict);
@@ -272,7 +260,7 @@ static inline s32 FZGX_NONFINITE(f32 f) {
 
 
 s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT,
-               ColiSweepPoly *poly, s32 count, u32 flags, f32 radius) {
+               CoursePoly *poly, s32 count, u32 flags, f32 radius) {
     Vec3 *edges[5];
     Vec3 hit;
     Vec3 closest_on_path;
@@ -290,13 +278,13 @@ s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT,
     s32 j;
     Vec3 *verts;
 
-    denom = coli_vec_dot(&poly->n, dir);
+    denom = coli_vec_dot(&poly->normal, dir);
     if (denom > 0.0f && !(flags & 0x400000)) {
         return 0;
     }
-    n = &poly->n;
+    n = &poly->normal;
     dist = coli_vec_dot(n, pos);
-    dist += poly->d;
+    dist += poly->distance;
     tIn = dist / denom;
     if (1.0f < tIn || FZGX_NONFINITE(tIn)) {
         return 0;
@@ -310,13 +298,13 @@ s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT,
     }
     psvec_scale_add(pos, dir, -tIn, &hit);
 
-    v = poly->verts;
+    v = poly->vertices;
     initE = &edges[1];
     for (j = count; j > 1; j--) {
         *initE++ = v++;
     }
 
-    verts = poly->verts;
+    verts = poly->vertices;
     e = edges;
     e[count] = verts;
     n = verts + count;
@@ -345,7 +333,7 @@ s32 coli_sweep_sphere_poly(Vec3 *pos, void *start, Vec3 *dir, f32 *outT,
 /* fzgx:end coli_sweep_sphere_poly */
 
 /* fzgx:begin coli_path_touches_poly */
-s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f32 radius)
+s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, CoursePoly *poly, s32 n, f32 radius)
 {
     Vec3 local[4];
     Vec3 edge;
@@ -372,7 +360,7 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
         return 0;
     }
 
-    psvec_sub_vec3(&poly->verts[1], &poly->verts[0], &edge);
+    psvec_sub_vec3(&poly->vertices[1], &poly->vertices[0], &edge);
     mathutil_vec_cross_prod(&edge, &poly->normal, &side);
     mathutil_vec_cross_prod(&poly->normal, &side, &edge);
     mathutil_vec_normalize_len(&edge);
@@ -395,7 +383,7 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
 
     lo = -5.0f;
     hi = 10.0f;
-    verts = poly->verts;
+    verts = poly->vertices;
     found = 0;
     for (i = 0; i < n; i++, verts++) {
         mathutil_mtxA_tf_point(verts, &local[i]);
@@ -408,7 +396,7 @@ s32 coli_path_touches_poly(Vec3 *pos, Vec3 *start, ColiTouchPoly *poly, s32 n, f
         return 0;
     }
 
-    verts = poly->verts;
+    verts = poly->vertices;
     nrm = &verts[n];
     zero = 0.0f;
     count = 0;
@@ -495,7 +483,7 @@ static inline s32 is_nonfinite(f32 f) {
     return (*(u32 *)&f & 0x7F800000) == 0x7F800000;
 }
 
-static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, ColiSweepPoly *poly, s32 count, f32 *outT) {
+static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, CoursePoly *poly, s32 count, f32 *outT) {
     Vec3 hit;
     f32 dist;
     f32 denom;
@@ -507,9 +495,9 @@ static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, ColiSweepPoly *poly, s32 count,
     Vec3 *n;
     s32 i;
 
-    nx = poly->n.x;
-    ny = poly->n.y;
-    nz = poly->n.z;
+    nx = poly->normal.x;
+    ny = poly->normal.y;
+    nz = poly->normal.z;
     dx = dir->x;
     dy = dir->y;
     dz = dir->z;
@@ -521,12 +509,12 @@ static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, ColiSweepPoly *poly, s32 count,
     py = pos->y;
     pz = pos->z;
     dist = coli_dot(nx, ny, nz, px, py, pz);
-    t = (poly->d + dist) / denom;
+    t = (poly->distance + dist) / denom;
     if (t < 0.0f || 1.0f < t || is_nonfinite(t)) {
         return 0;
     }
     psvec_scale_add(pos, dir, -t, &hit);
-    v = poly->verts;
+    v = poly->vertices;
     n = v + count;
     for (i = 0; i < count; i++, v++, n++) {
         psvec_sub_vec3(&hit, v, &game_scene_work->scratchVec);
@@ -563,14 +551,15 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
     s32 type;
     s16 ***lists;
     s16 *p;
-    void *poly;
+    CoursePoly *poly;
     s32 slot;
     CourseObject *obj;
     CourseObjectMotion *xf;
     CourseMesh *model;
     s32 scaled;
     s32 j;
-    u8 *pp;
+    CourseTriangle *triangle;
+    CourseQuad *quad;
     f32 m;
     f32 radius;
     f32 scale;
@@ -645,9 +634,9 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
                                 if (p) {
                                     for (; *p >= 0; p++) {
                                         if (type == 4) {
-                                            poly = (u8 *)cell->quads + *p * 0x70;
+                                            poly = (CoursePoly *)&cell->quads[*p];
                                         } else {
-                                            poly = (u8 *)cell->triangles + *p * 0x58;
+                                            poly = (CoursePoly *)&cell->triangles[*p];
                                         }
                                         if ((1 << bit) & 0x700) {
                                             if (!coli_sweep_sphere_poly(&a, &b, &d, &t, poly, type, flags, game_scene_work->coli.radius)) {
@@ -660,9 +649,9 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
                                             if (t <= w->t) {
                                             *hitPos = a;
                                             if (type == 4) {
-                                                *hitNrm = ((ColiSweepPoly *)poly)->n;
+                                                *hitNrm = poly->normal;
                                             } else {
-                                                *hitNrm = ((ColiSweepPoly *)poly)->n;
+                                                *hitNrm = poly->normal;
                                             }
                                             w->t = t;
                                             best = i;
@@ -766,22 +755,22 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             mathutil_mtxA_pop();
             psvec_sub_vec3(&a, &b, &ab_delta);
             save2 = a;
-            pp = model->quads;
-            for (j = 0; j < model->quad_count; j++, pp += 0x70) {
-                if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &quad_t, (void *)pp, 4, flags, radius) && quad_t <= w->t) {
+            quad = model->quads;
+            for (j = 0; j < model->quad_count; j++, quad++) {
+                if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &quad_t, (CoursePoly *)quad, 4, flags, radius) && quad_t <= w->t) {
                     mathutil_mtxA_tf_point(&a, hitPos);
-                    mathutil_mtxA_tf_vec(&((ColiSweepPoly *)pp)->n, hitNrm);
+                    mathutil_mtxA_tf_vec(&quad->normal, hitNrm);
                     best = 0;
                     w->t = quad_t;
                     w->flags = model->flags & 0x3800;
                     a = save2;
                 }
             }
-            pp = model->triangles;
-            for (j = 0; j < model->triangle_count; j++, pp += 0x58) {
-                if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &triangle_t, (void *)pp, 3, flags, radius) && triangle_t <= w->t) {
+            triangle = model->triangles;
+            for (j = 0; j < model->triangle_count; j++, triangle++) {
+                if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &triangle_t, (CoursePoly *)triangle, 3, flags, radius) && triangle_t <= w->t) {
                     mathutil_mtxA_tf_point(&a, hitPos);
-                    mathutil_mtxA_tf_vec(&((ColiSweepPoly *)pp)->n, hitNrm);
+                    mathutil_mtxA_tf_vec(&triangle->normal, hitNrm);
                     best = 0;
                     w->t = triangle_t;
                     w->flags = model->flags & 0x3800;
@@ -845,7 +834,7 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
     s32 type;
     s16 ***lists;
     s16 *p;
-    void *poly;
+    CoursePoly *poly;
     u32 vis;
     CourseObject *obj;
     CourseMesh *model;
@@ -855,7 +844,8 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
     Vec3 *dst;
     Vec3 *src;
     s32 j;
-    u8 *pp;
+    CourseTriangle *triangle;
+    CourseQuad *quad;
     s32 start;
 
     result = 0;
@@ -904,9 +894,9 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
                             if (p) {
                                 for (; *p >= 0; p++) {
                                     if (type == 4) {
-                                        poly = (u8 *)cell->quads + *p * 0x70;
+                                        poly = (CoursePoly *)&cell->quads[*p];
                                     } else {
-                                        poly = (u8 *)cell->triangles + *p * 0x58;
+                                        poly = (CoursePoly *)&cell->triangles[*p];
                                     }
                                     if (coli_path_touches_poly(&a, &b, poly, type, 2.5f)) {
                                         result |= 1 << bit;
@@ -1011,9 +1001,9 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
             mathutil_mtxA_pop();
             save2 = a;
             psvec_sub_vec3(&a, &b, &delta);
-            pp = model->quads;
-            for (j = 0; j < model->quad_count; j++, pp += 0x70) {
-                if (coli_path_touches_poly(&a, &b, (void *)pp, 4, 2.5f)) {
+            quad = model->quads;
+            for (j = 0; j < model->quad_count; j++, quad++) {
+                if (coli_path_touches_poly(&a, &b, (CoursePoly *)quad, 4, 2.5f)) {
                     if (obj->flags & 0x40000000) {
                         result |= 0x80;
                     } else {
@@ -1024,9 +1014,9 @@ s32 coli_touch_surfaces(Vec3 *end_pos, Vec3 *start_pos, s32 mask, s32 sect) {
                     a = save2;
                 }
             }
-            pp = model->triangles;
-            for (j = 0; j < model->triangle_count; j++, pp += 0x58) {
-                if (coli_path_touches_poly(&a, &b, (void *)pp, 3, 2.5f)) {
+            triangle = model->triangles;
+            for (j = 0; j < model->triangle_count; j++, triangle++) {
+                if (coli_path_touches_poly(&a, &b, (CoursePoly *)triangle, 3, 2.5f)) {
                     if (obj->flags & 0x40000000) {
                         result |= 0x80;
                     } else {
@@ -2026,7 +2016,7 @@ void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, void *c, f32 d)
     if ((a->flags & 0x600000) == 0) {
         coli_apply_node_curves((void *)a, (void *)b, c, d);
         if (p != 0) {
-            mathutil_mtxA_to_mtx(p);
+            mathutil_mtxA_to_mtx(p->mtx);
             p->scale = *b;
             /* Locked cache: the current matrix at LC_BASE is not a data symbol. */
             mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &p->pos);
@@ -2285,7 +2275,7 @@ int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_loc
             mathutil_mtxA_push();
             half = 0.5f;
             for (i = 0; i < game_scene_work->coli.num_volumes; i++) {
-                mathutil_mtxA_from_mtx(&game_scene_work->coli.volumes[i].mtx);
+                mathutil_mtxA_from_mtx(game_scene_work->coli.volumes[i].mtx);
                 width = half * game_scene_work->coli.volumes[i].scale.x;
                 height = game_scene_work->coli.volumes[i].height;
                 mathutil_mtxA_tf_point((&position), (&game_scene_work->scratchVec));
@@ -2476,7 +2466,7 @@ void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNo
     vol = &game_scene_work->coli.volumes[game_scene_work->coli.num_volumes];
     vol->height = MAX(seg->left_height, seg->right_height);
     vol->scale = *scale;
-    mathutil_mtxA_to_mtx(vol);
+    mathutil_mtxA_to_mtx(vol->mtx);
     mathutil_mtxA_tf_point(end, &local_end);
     if (game_scene_work->coli.num_contacts > 0) {
         half = 0.5f * scale->x;
@@ -3046,7 +3036,7 @@ void coli_test_modulated_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTr
     vol = &game_scene_work->coli.volumes[game_scene_work->coli.num_volumes];
     vol->height = MAX(seg->left_height, seg->right_height);
     vol->scale = *scale;
-    mathutil_mtxA_to_mtx(vol);
+    mathutil_mtxA_to_mtx(vol->mtx);
     mathutil_mtxA_tf_point(end, &local_end);
     if (game_scene_work->coli.num_contacts > 0) {
         ColiContact *c;

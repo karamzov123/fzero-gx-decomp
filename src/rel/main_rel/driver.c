@@ -330,7 +330,7 @@ void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) 
     if (src != NULL) {
         joints = obj->joints;
         for (i = 0; i < 10; i++, joints++) {
-            mathutil_mtx_copy(src->joints[(s8)(&driver_joint_ids.root_joint_id)[i]].mtx, joints);
+            mathutil_mtx_copy(src->joints[(s8)(&driver_joint_ids.root_joint_id)[i]].mtx, *joints);
         }
         obj->hand_offset[0].x = src->joints[9].mtx[0][3];
         obj->hand_offset[0].y = src->joints[9].mtx[1][3];
@@ -346,7 +346,7 @@ void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) 
         joints = obj->joints;
         for (j = 0; j < 10; j++, joints++) {
             driver_calc_mtxA_from_pose(&driver_poses[type], j);
-            mathutil_mtxA_to_mtx(joints);
+            mathutil_mtxA_to_mtx(*joints);
         }
         entry = driver_poses;
         entry += type;
@@ -582,7 +582,7 @@ void driver_update(Driver *driver, CarBody *car) {
 
 void driver_update_torso(Driver *driver, CarBody *veh)
 {
-    mathutil_mtxA_from_mtx(driver);
+    mathutil_mtxA_from_mtx(driver->mtx[0]);
     if (veh == NULL) {
         driver->pitch = 0.0f;
         driver->yaw = 0.0f;
@@ -681,11 +681,11 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     f32 a;
     f32 b;
     f32 offset_x;
-    f32 *mtx;
+    MtxPtr mtx;
     DriverVec *ofs;
     s32 first_joint;
     s32 second_joint;
-    f32 *second_mtx;
+    MtxPtr second_mtx;
     f32 v;
     f32 r1sq;
     f32 x;
@@ -700,7 +700,7 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
         v = 0.0f;
     }
     if (side != 0) {
-        mtx = obj->mtx[1][0];
+        mtx = obj->mtx[1];
         offset_x = 0.05f;
         ofs = &obj->hand_offset[0];
         first_joint = 3;
@@ -713,7 +713,7 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
             b = v;
         }
     } else {
-        mtx = obj->mtx[2][0];
+        mtx = obj->mtx[2];
         offset_x = -0.05f;
         ofs = &obj->hand_offset[1];
         first_joint = 5;
@@ -731,7 +731,7 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     mathutil_mtxA_rotate_x((s32)(182.04445f * (25.0f * b)));
     mathutil_mtxA_mult_right(mtx);
     mathutil_mtxA_rotate_x((s32)(182.04445f * (25.0f * a)));
-    mtx = &obj->joints[first_joint][0][0];
+    mtx = obj->joints[first_joint];
     mathutil_mtxA_to_mtx(mtx);
 
     mathutil_mtxA_from_identity();
@@ -740,7 +740,7 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     mathutil_mtxA_rotate_z((182.04445f * (-60.0f * v)));
     mathutil_mtxA_translate_xyz(-offset_x, 0.0f, 0.02f);
     psvec_set(&tip.x, MTXA[2][3], MTXA[1][3], MTXA[0][3]);
-    second_mtx = &obj->joints[second_joint][0][0];
+    second_mtx = obj->joints[second_joint];
     mathutil_mtxA_from_mtx(mtx);
 
     dir.x = tip.x - av_system_mathutil_data->mtxA[0][3];
@@ -762,9 +762,9 @@ void driver_update_arm(Driver *obj, CarBody *body, s32 side) {
     }
     y = -y;
     mathutil_mtxA_tf_vec_xyz(&bend, x, y, 0.0f);
-    mid.x = mtx[3] + bend.x;
-    mid.y = mtx[7] + bend.y;
-    mid.z = mtx[11] + bend.z;
+    mid.x = mtx[0][3] + bend.x;
+    mid.y = mtx[1][3] + bend.y;
+    mid.z = mtx[2][3] + bend.z;
     mathutil_vec_normalize_len(&bend);
     skl_set_mtxA_rot_from_x_axis( (Vec3 *)(void *)(&bend));
     mathutil_mtxA_to_mtx(mtx);

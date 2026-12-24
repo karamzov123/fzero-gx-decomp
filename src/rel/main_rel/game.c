@@ -7942,7 +7942,7 @@ void yajirushi_disp(void *context) {
             if (a != 0 && (a->flags & 0x800) == 0) {
                 b = car_get_progress(e);
                 if (b != 0) {
-                    mathutil_mtxA_from_mtx(&a->body_mtx[0][0]);
+                    mathutil_mtxA_from_mtx(a->body_mtx);
                     mathutil_mtxA_z_axis_scaled(&vec, -1.0f);
                     if (a->restart_timer == 0 &&
                         mathutil_vec_cos_between_unchecked(&vec, &b->road.forward) < 0.5) {

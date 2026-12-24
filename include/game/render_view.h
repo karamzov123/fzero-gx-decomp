@@ -35,7 +35,7 @@ typedef struct RenderView {
     f32 far_plane;
     s16 draw_ordered; /* call DrawOrdSys after the callback */
     s32 fill;         /* fill the view with fill_color first */
-    u8 fill_color[4];
+    GXColor fill_color;
     void *image;
 } RenderView;
 

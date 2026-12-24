@@ -177,7 +177,7 @@ typedef struct PhysTables {
 
 /* The 0x290-byte block behind the phys_shadow flag word. */
 typedef struct PhysShadowBlock {
-    f32 mtx[10][12];
+    Mtx mtx[10];
     s16 count;
     u8 pad_1E2[0x6];
     f32 light_top;

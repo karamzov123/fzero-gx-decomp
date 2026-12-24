@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mtx.h"
 #include "dol/av.h"
 #include "minmax.h"
@@ -195,7 +196,7 @@ void bg_cas_init_dice_views(BgCasWork *work) {
 void bg_cas_draw_dice(void) {
     s32 view;
     Vec3 vertices[4];
-    f32 matrix[12];
+    Mtx matrix;
     Vec3 pos;
     Vec3 transformed;
     Vec3 center;

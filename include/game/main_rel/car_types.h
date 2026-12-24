@@ -16,6 +16,7 @@
 #include "dol/av_model.h"
 #include "layout_check.h"
 #include "game/vec3.h"
+#include "game/mtx34.h"
 
 /* Car::lod, named by the car test screen (lod_names). */
 enum {
@@ -277,7 +278,7 @@ typedef struct Car {
     s8 kind;
     u8 pad_329[3];
     CarBody *body;
-    u8 *part_mtxs;
+    Mtx *part_mtxs;
     CarLod lods[6];
     struct AvTextureList *tex[4];
     u8 lod_mask;

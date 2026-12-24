@@ -2,6 +2,7 @@
 #define GAME_MAIN_REL_BACKGROUND_STATE_H
 
 #include "types.h"
+#include "game/mtx34.h"
 
 struct OrdTblNode;
 
@@ -45,7 +46,7 @@ typedef struct BackgroundState {
     u8 grid_car_count;
     u8 pad_71[0x3];
     u32 start_board_active;
-    u8 *grid_mtxs;
+    Mtx *grid_mtxs;
     struct AvModel *grid_model;
     void *board_model;
     s32 force_4_views;

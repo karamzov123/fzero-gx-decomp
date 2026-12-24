@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "game/interview_script.h"
 #include "rel/main_rel/spline_api.h"
@@ -94732,7 +94733,7 @@ void interview_update_car(void) {
 
 void interview_draw_car(void) {
     f32 scale = interview_car_scale;
-    u8 matrix[0x30];
+    Mtx matrix;
     s16 index;
 
     mathutil_mtxA_from_mtxB();

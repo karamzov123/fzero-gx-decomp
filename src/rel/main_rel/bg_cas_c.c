@@ -1,3 +1,6 @@
+#include "dol/gx_state_cache.h"
+#include "dol/mtx.h"
+#include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "dol/render.h"
 #include "dolphin/gx/GXStruct.h"
@@ -52,13 +55,10 @@ extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void PSMTXScale(void *, f32, f32, f32);
-extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
-extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void gxutil_set_projectionv(void *);
 extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
-extern void gx_cache_set_projection(void *, s32);
 extern void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
 extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap);
 extern void gx_cache_set_copy_clear(GXColor color, u32 z);
@@ -155,9 +155,9 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     f32 half, size_x, size_y;
     f32 near, far, range;
     f32 scale, ratio;
-    f32 frustum_mtx[16];
-    EmbProjectionMtx light_mtx;
-    EmbProjectionMtx depth_mtx;
+    Mtx44 frustum_mtx;
+    Mtx34 light_mtx;
+    Mtx34 depth_mtx;
     f32 viewport[6];
     f32 proj_params[7];
     u32 scissor_x, scissor_y, scissor_width, scissor_height;
@@ -169,20 +169,20 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     half = 0.5f;
     size_x = view->size_x;
     size_y = view->size_y;
-    C_MTXLightFrustum((f32 (*)[4])light_mtx.m, -size_y, size_y, -size_x, size_x, emb_projection_near, half, half, half, half);
+    C_MTXLightFrustum(light_mtx.m, -size_y, size_y, -size_x, size_x, emb_projection_near, half, half, half, half);
     near = emb_projection_near;
     far = emb_projection_far;
     range = far - near;
     PSMTXScale(&depth_mtx, 0.0f, 0.0f, 0.0f);
     ratio = far / range;
-    depth_mtx.m[2] = ratio;
-    depth_mtx.m[3] = (far * near) / range;
+    depth_mtx.m[0][2] = ratio;
+    depth_mtx.m[0][3] = (far * near) / range;
     scale = 16.0f;
-    depth_mtx.m[6] = ratio * scale;
-    depth_mtx.m[7] = depth_mtx.m[3] * scale;
-    depth_mtx.m[10] = 1.0f;
-    mathutil_mtx_mult(&light_mtx, &view->view_mtx, &view->proj_tex_mtx);
-    mathutil_mtx_mult(&depth_mtx, &view->view_mtx, &view->depth_mtx);
+    depth_mtx.m[1][2] = ratio * scale;
+    depth_mtx.m[1][3] = depth_mtx.m[0][3] * scale;
+    depth_mtx.m[2][2] = 1.0f;
+    mathutil_mtx_mult(light_mtx.m, view->view_mtx.m, view->proj_tex_mtx.m);
+    mathutil_mtx_mult(depth_mtx.m, view->view_mtx.m, view->depth_mtx.m);
     C_MTXFrustum(frustum_mtx, view->size_y, -view->size_y, -view->size_x, view->size_x, emb_projection_near, emb_projection_far);
     gx_cache_set_projection(frustum_mtx, 0);
     GXSetViewport(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
@@ -196,7 +196,7 @@ void emb_projection_draw_depth_map(EmbProjection *projector, EmbProjectionView *
     gx_cache_set_copy_clear(clear_color, 0xffffff);
     GXCopyTex(view->depth_map, 1);
     render_apply_clear_color();
-    mathutil_mtxA_from_mtx(&view->view_mtx);
+    mathutil_mtxA_from_mtx(view->view_mtx.m);
     projector->render(projector, view);
     DCInvalidateRange(view->depth_map, emb_projection_depth_map_size);
     GXCopyTex(view->depth_map, 1);
@@ -234,7 +234,7 @@ void emb_projection_setup_tev(void) {
     mathutil_mtxA_push();
     {
         Vec3 trans = {0.0f, 0.0f, 0.0f};
-        mathutil_mtxA_from_mtx(&CAS_VIEW->view_mtx);
+        mathutil_mtxA_from_mtx(CAS_VIEW->view_mtx.m);
         mathutil_mtxA_scale_uniform(-1.0f);
 
         mathutilData->mtxA[0][3] = trans.x;
@@ -404,7 +404,7 @@ void emb_projection_draw_part_at_origin(EmbProjection *projector, EmbProjectionV
     void *value;
     void *result;
     s16 part;
-    u8 local[0x30];
+    Mtx local;
 
     persistent = view;
     value = projector->car;
@@ -427,7 +427,7 @@ void emb_projection_draw_part_placed(EmbProjection *projector, EmbProjectionView
     void *value;
     void *result;
     s16 part;
-    u8 local[0x30];
+    Mtx local;
 
     persistent = view;
     value = projector->car;
@@ -497,7 +497,7 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     f32 right;
     f32 bottom;
     f32 top;
-    EmbProjectionMtx inv_mtx, quad_mtx, light_mtx;
+    Mtx34 inv_mtx, quad_mtx, light_mtx;
     GXColor color;
 
     size_x = emblem->size_x;
@@ -505,14 +505,14 @@ void emb_projection_draw_preview_quad(MachineEmblem *emblem, f32 draw_scale) {
     right = size_x * draw_scale; left = (-size_x) * draw_scale; bottom = (-size_y) * draw_scale; top = size_y * draw_scale;
     gxutil_load_pos_nrm_mtxA();
     mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-    mathutil_mtxA_invert(); mathutil_mtxA_to_mtx(&inv_mtx); mathutil_mtxA_from_mtxB(); mathutil_mtxA_mult_right(&inv_mtx);
+    mathutil_mtxA_invert(); mathutil_mtxA_to_mtx(inv_mtx.m); mathutil_mtxA_from_mtxB(); mathutil_mtxA_mult_right(inv_mtx.m);
     gxutil_load_pos_nrm_mtxA(); avline_set_blend(1, 1, 1, 0);
     depth_scale = emb_projection_lerp_depth(0.0f);
-    mathutil_mtxA_from_mtx(&inv_mtx);
+    mathutil_mtxA_from_mtx(inv_mtx.m);
     mathutil_mtxA_translate_z(-depth_scale);
-    mathutil_mtxA_to_mtx(&quad_mtx); mathutil_mtxA_from_mtxB(); mathutil_mtxA_mult_right(&quad_mtx); gxutil_load_pos_nrm_mtxA();
-    { f32 h = 0.5f; C_MTXLightFrustum((f32 (*)[4])light_mtx.m, bottom, top, left, right, emb_projection_near, h, h, h, h); }
-    mathutil_mtxA_from_mtx(&light_mtx); mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
+    mathutil_mtxA_to_mtx(quad_mtx.m); mathutil_mtxA_from_mtxB(); mathutil_mtxA_mult_right(quad_mtx.m); gxutil_load_pos_nrm_mtxA();
+    { f32 h = 0.5f; C_MTXLightFrustum(light_mtx.m, bottom, top, left, right, emb_projection_near, h, h, h, h); }
+    mathutil_mtxA_from_mtx(light_mtx.m); mathutil_mtxA_mult_right(av_system_mathutil_data->scratchMtx);
     mathutil_mtxA_translate_z(5.0f - depth_scale);
     GXInitTexObj(&emb_projection_current_view[0]->emblem_tex, emblem->image, 64, 64, 5, 0, 0, 0);
     GXInitTexObjLOD(&emb_projection_current_view[0]->emblem_tex, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -591,7 +591,7 @@ u8 emb_projection_setup_machine(MachineRecord *src, EmbProjection *ctx) {
             mathutil_mtxA_from_view_look_at_up(&eye, &up, &target);
             mathutil_mtxA_rotate_x(ctx->views[i].emblem->rot.x);
             mathutil_mtxA_rotate_y(ctx->views[i].emblem->rot.y);
-            mathutil_mtxA_to_mtx(&ctx->views[i].view_mtx);
+            mathutil_mtxA_to_mtx(ctx->views[i].view_mtx.m);
             texobj = &ctx->views[i].emblem_tex;
             GXInitTexObj(texobj, ctx->views[i].emblem->image, 0x40, 0x40, 5, 0, 0, 0);
             GXInitTexObjLOD(texobj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -749,7 +749,7 @@ void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *vie
 
 void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view) {
     s16 index;
-    u8 mtx[0x30];
+    Mtx mtx;
     s32 part;
     Car *racer;
     void *saved;
@@ -798,7 +798,7 @@ void emb_projection_enable_draw(void) {
     emb_projection_draw_disabled = 0;
 }
 static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
-    u8 inner[0x30];
+    Mtx inner;
     Car *obj;
     void *prev;
     s16 part;
@@ -809,7 +809,7 @@ static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
     mathutil_mtxA_from_mtx(inner);
 }
 static inline void emb_projection_draw_part_on_own_body(EmbProjection *ref, EmbProjectionView *ctx) {
-    u8 outer[0x30];
+    Mtx outer;
     mathutil_mtxA_to_mtx(outer);
     gxutil_load_pos_nrm_mtxA();
     cas_draw_inner(ref, ctx);
@@ -825,7 +825,7 @@ static inline void emb_projection_draw_part_unplaced(EmbProjection *ref, EmbProj
     obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = (void *)objput_set_draw_callback((uintptr_t)emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback((uintptr_t)prev); obj->lod = saved; } ;
 }
 static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref, EmbProjectionView *ctx) {
-    u8 buf[0x30];
+    Mtx buf;
     void *res;
     s16 part;
     res = ((void *)0) ;

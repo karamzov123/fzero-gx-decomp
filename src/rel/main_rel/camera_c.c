@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/get_line_api.h"
 #include "game/game_camera.h"
 #include "minmax.h"
@@ -77,7 +78,10 @@ u8 free_camera_marker_visible;
 u8 free_camera_control_enabled;
 CamPlay free_camera_play;
 f32 free_camera_line_mtx[3][4];
-u8 free_camera_view_mtx[0x34];
+struct {
+    Mtx mtx;
+    u32 unread; /* no function touches it */
+} free_camera_view_mtx;
 CamEase free_camera_ease;
 CameraState free_camera_keys[2];
 CameraState free_camera_before_play;
@@ -243,7 +247,7 @@ void free_camera_update_on_line(void) {
     mathutil_mtxA_to_mtx(free_camera_line_mtx);
     mathutil_mtxA_to_yaw_pitch_roll(&yaw, &pitch, &free_camera.roll);
     mathutil_mtxA_rigid_invert();
-    mathutil_mtxA_to_mtx(free_camera_view_mtx);
+    mathutil_mtxA_to_mtx(free_camera_view_mtx.mtx);
 }
 
 void free_camera_draw(void) {
@@ -701,8 +705,8 @@ f32 *free_camera_get_interest_dist_ptr(void) {
     return &free_camera_interest_dist;
 }
 
-u8 *free_camera_get_view_mtx(void) {
-    return free_camera_view_mtx;
+MtxPtr free_camera_get_view_mtx(void) {
+    return free_camera_view_mtx.mtx;
 }
 
 int free_camera_is_editor_open(void) {

@@ -2,8 +2,10 @@
 #define GAME_COURSE_DATA_H
 
 #include "types.h"
+#include "layout_check.h"
 #include "game/skeleton.h"
 #include "game/vec3.h"
+#include "game/mtx34.h"
 #include "rel/main_rel/background_curve.h"
 
 /* The course file "stage/COLI_COURSE%02d.lz". stcoli.c loads it, turns its file offsets into addresses and owns the
@@ -80,6 +82,32 @@ typedef struct CourseModelLod {
     /* 0x0C */ f32 threshold;
 } CourseModelLod;
 
+/* A collision triangle. The plane is normal * p + distance = 0; an edge normal lies in it and points to the inside. */
+typedef struct CourseTriangle {
+    /* 0x00 */ f32 distance;
+    /* 0x04 */ Vec3 normal;
+    /* 0x10 */ Vec3 vertices[3];
+    /* 0x34 */ Vec3 edge_normals[3];
+} CourseTriangle;
+
+CHECK_SIZE(CourseTriangle, 0x58);
+
+typedef struct CourseQuad {
+    /* 0x00 */ f32 distance;
+    /* 0x04 */ Vec3 normal;
+    /* 0x10 */ Vec3 vertices[4];
+    /* 0x40 */ Vec3 edge_normals[4];
+} CourseQuad;
+
+CHECK_SIZE(CourseQuad, 0x70);
+
+/* What the tests see of either: count vertices, then count edge normals. */
+typedef struct CoursePoly {
+    /* 0x00 */ f32 distance;
+    /* 0x04 */ Vec3 normal;
+    /* 0x10 */ Vec3 vertices[1];
+} CoursePoly;
+
 /* Collision triangles and quads of a placed object. */
 typedef struct CourseMesh {
     /* 0x00 */ u32 flags;
@@ -87,8 +115,8 @@ typedef struct CourseMesh {
     /* 0x10 */ f32 radius;
     /* 0x14 */ s32 triangle_count;
     /* 0x18 */ s32 quad_count;
-    /* 0x1C */ u8 *triangles; /* 0x58 bytes each */
-    /* 0x20 */ u8 *quads;     /* 0x70 bytes each */
+    /* 0x1C */ CourseTriangle *triangles;
+    /* 0x20 */ CourseQuad *quads;
 } CourseMesh;
 
 typedef struct CourseModelSet {
@@ -188,7 +216,7 @@ typedef struct CourseCell {
     /* 0x012 */ u16 anim_flags; /* 1: do not repeat the animation */
     /* 0x014 */ BackgroundCurve *anim; /* rotation x, y, z, position x, y, z */
     /* 0x018 */ Vec3 origin;
-    /* 0x024 */ void *triangles; /* 0x58 bytes each */
+    /* 0x024 */ CourseTriangle *triangles;
     /* 0x028 */ s16 **triangle_grids[14]; /* per surface kind, columns * rows lists that end with -1 */
     /* 0x060 */ f32 grid_x;
     /* 0x064 */ f32 grid_z;
@@ -196,7 +224,7 @@ typedef struct CourseCell {
     /* 0x06C */ f32 grid_depth;
     /* 0x070 */ s32 columns;
     /* 0x074 */ s32 rows;
-    /* 0x078 */ void *quads; /* 0x70 bytes each */
+    /* 0x078 */ CourseQuad *quads;
     /* 0x07C */ s16 **quad_grids[14];
     /* 0x0B4 */ u8 pad_0B4[4];
     /* 0x0B8 */ void *first_relocated_ptr;
@@ -234,8 +262,8 @@ typedef struct CourseCellState {
     /* 0x26 */ s16 previous_rot_x;
     /* 0x28 */ s16 previous_rot_y;
     /* 0x2A */ s16 previous_rot_z;
-    /* 0x2C */ u8 matrix[0x30];
-    /* 0x5C */ u8 previous_matrix[0x30];
+    /* 0x2C */ Mtx matrix;
+    /* 0x5C */ Mtx previous_matrix;
     /* 0x8C */ Vec3 center;
     /* 0x98 */ f32 radius;
     /* 0x9C */ u32 kept_on_reset; /* kept when the cells are reset */

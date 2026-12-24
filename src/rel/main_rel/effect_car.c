@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/av.h"
 #include "rel/main_rel/bg_common_api.h"
 #include "minmax.h"
@@ -343,8 +344,8 @@ static inline s32 effect_car_vec_is_longer(Vec3 *a, Vec3 *b) {
 
 void effect_car_spawn_car_hit(s8 a, s8 b) {
     EffectObject effect;
-    u32 matA[12];
-    u32 matB[12];
+    Mtx matA;
+    Mtx matB;
     Vec3 posA;
     Vec3 posB;
     Vec3 prevA;
@@ -491,7 +492,7 @@ void effect_car_spawn_car_hit(s8 a, s8 b) {
 void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
     static const Vec3 zero = { 0.0f, 0.0f, 0.0f };
     EffectObject effect;
-    u32 mtx[12];
+    Mtx mtx;
     Vec3 carPos;
     Vec3 prev;
     Vec3 vel;
@@ -814,14 +815,14 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_normal) {
     f32 brightness;
     s32 count;
     u32 car_index;
-    u32 body_mtx[12];
+    Mtx body_mtx;
     EffectObject effect;
     s32 camera_count;
     Vec3 *normal = ground_normal;
     f32 z, factor, clamp, speed;
     f32 dot;
     f32 tz, ty, tx;
-    mathutil_mtx_copy(car->mtx, &body_mtx);
+    mathutil_mtx_copy(car->mtx, body_mtx);
     body = car->user_data;
     car_get_data((s8)car->car_index);
     camera_count = camera_get_view_count();
@@ -882,7 +883,7 @@ void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_normal) {
     mathutil_vec_normalize_len(&effect.dir);
     effect.per_type_short_a = 0x12;
     if (!camera_is_sphere_visible(&car->pos, 8.0f)) return;
-    mathutil_mtxA_set_3x3(&body_mtx);
+    mathutil_mtxA_set_3x3(body_mtx);
     mathutil_mtxA_set_translate(&car->pos);
     count = 4;
     do {
@@ -1144,11 +1145,11 @@ void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     f32 size;
     u32 color_rnd;
     EffectObject effect;
-    u32 car_mtx_copy[12];
+    Mtx car_mtx_copy;
     Vec3 contact;
     Vec3 prev;
     f32 speed;
-    mathutil_mtx_copy( car->mtx, &car_mtx_copy);
+    mathutil_mtx_copy( car->mtx, car_mtx_copy);
     body = car->user_data;
     effect.view_count_mask = 0;
     corner = &body->corners[0];
@@ -1531,7 +1532,7 @@ void effect_car_spawn_sparks(EffectObject *source, Vec3 *dir, f32 strength, f32 
         }
         *(&spark.pos) = source->pos;
         *(&spark.vel) = source->vel;
-        mathutil_mtx_copy(source->mtx, &spark.mtx);
+        mathutil_mtx_copy(source->mtx, spark.mtx);
         *(&spark.per_type_vec_a) = source->pos;
         life_scale = strength < 0.3f ? 0.3f : (strength > 0.6f ? 0.6f : strength);
         life = 60.0f * (0.5f + (f32)(0.5f * (effect_rand15() / 32767.0f)));
@@ -2001,7 +2002,7 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     f32 size;
     u32 color_rnd;
     EffectObject effect;
-    u32 car_mtx_copy[12];
+    Mtx car_mtx_copy;
     Vec3 contact;
     Vec3 prev;
     s32 view_count;
@@ -2009,7 +2010,7 @@ void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
 
     f32 speed;
 
-    mathutil_mtx_copy( car->mtx, &car_mtx_copy);
+    mathutil_mtx_copy( car->mtx, car_mtx_copy);
     body = car->user_data;
     effect.view_count_mask = 0;
     view_count = camera_get_view_count();
@@ -2413,7 +2414,7 @@ void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength,
     s.color.y = 136.0f;
     s.color.z = 0.0f;
     s.vel = source->vel;
-    mathutil_mtx_copy( source->mtx, &s.mtx);
+    mathutil_mtx_copy( source->mtx, s.mtx);
     for (i = 0; i < 2; i++) {
         s.pos.x = source->pos.x + (effect_rand15() / 32767.0f - 0.5);
         s.pos.y = source->pos.y + (effect_rand15() / 32767.0f - 0.5);
@@ -2933,7 +2934,7 @@ s16 effect_car_spawn_ufo(EffectObject *car) {
     data.type = ET_CAR_UFO;
     data.user_data = car->user_data;
     data.view_count_mask = 0xffff;
-    mathutil_mtxA_set_3x3(&car->mtx);
+    mathutil_mtxA_set_3x3(car->mtx);
 
     mathutil_mtxA_set_translate(&vec);
 

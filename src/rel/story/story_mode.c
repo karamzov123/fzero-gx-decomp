@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/som_api.h"
 #include "dol/av.h"
 #include "rel/main_rel/font_api.h"
@@ -5538,7 +5539,7 @@ void story_mode_disp_chapter_select(void) {
     objput_set_z_mode(0, 7, 0);
     {
         s32 courses[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0};
-        u8 mtx[0x30];
+        Mtx mtx;
         Vec3 model_pos = {0.0f, 0.8f, 0.0f};
 
         model_pos.x = 0.0f;

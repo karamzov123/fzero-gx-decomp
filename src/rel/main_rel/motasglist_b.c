@@ -924,14 +924,14 @@ void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
     src.y = p[1].x;
     src.z = p[2].x;
 
-    mathutil_mtxA_to_mtx(&m);
+    mathutil_mtxA_to_mtx(m.m);
 
     psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
         mathutilData->mtxA[0][3]);
 
     mathutil_quat_from_two_vecs(&q, &src, target);
     mathutil_mtxA_from_quat(&q);
-    mathutil_mtxA_mult_right(&m);
+    mathutil_mtxA_mult_right(m.m);
 
     mathutilData->mtxA[0][3] = v.x;
     mathutilData->mtxA[1][3] = v.y;

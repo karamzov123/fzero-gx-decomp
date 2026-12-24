@@ -270,7 +270,7 @@ void car_test_draw_car(Car *car) {
                             if (car->part_mtxs != NULL) {
                                 car_calc_part_mtxs_from_joints(car, car);
                                 mathutil_mtxA_peek();
-                                mathutil_mtxA_mult_right(car->part_mtxs + k * 0x30);
+                                mathutil_mtxA_mult_right(car->part_mtxs[k]);
                                 gxutil_load_pos_nrm_mtxA();
                                 objput_draw_model(car->lods[car_test_scene->lod].models[i]);
                             }

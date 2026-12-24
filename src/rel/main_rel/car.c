@@ -1,3 +1,5 @@
+#include "game/mtx34.h"
+#include "dol/render.h"
 #include "dol/av_material.h"
 #include "game/main_rel/shadow_map.h"
 #include "dol/mtx.h"
@@ -220,9 +222,6 @@ extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
 extern void EnemyControlMain(void *car);
-extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);
-extern u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
-extern void render_fill_view(void *);
 extern void render_draw_texture_preview(void *texture, void *rect);
 extern s16 mathutil_mtxA_get_z_axis_yaw(void);
 extern s32 av_frame_wait_draw_done(void);
@@ -1858,7 +1857,7 @@ void car_load_data(CarLoadEntry *entry, Car *car, s32 keep_copies) {
         archive_copy_file(fmi, car, 0x320);
     }
     if (car->fmi.part_count != 0 && car->part_mtxs == NULL) {
-        car->part_mtxs = alloc_from_heap(__OSCurrHeap, car->fmi.part_count * 0x30, car_str_file, 0x4C0);
+        car->part_mtxs = alloc_from_heap(__OSCurrHeap, car->fmi.part_count * sizeof(Mtx), car_str_file, 0x4C0);
     }
     archive_change_dir(car_str_parent_dir);
     car->flags |= 0x400000;
@@ -3893,7 +3892,7 @@ u32 car_get_ground_normal(u32 index, struct CarGroundNormalOut *out) {
 
 /* fzgx:begin car_get_pos */
 void car_get_pos(int index, Vec3 *out) {
-    if ((int)mathutil_vec_is_nan_or_inf((f32 *)&car_bodies[index].pos) != 0) {
+    if (mathutil_vec_is_nan_or_inf((f32 *)&car_bodies[index].pos) != 0) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
 
         *out = zero;
@@ -3908,7 +3907,7 @@ void car_get_pos(int index, Vec3 *out) {
 
 void car_get_body_mtx(int index, void *mtx) {
 
-    if ((int)mathutil_mtx_is_nan_or_inf( car_bodies[index].body_mtx[0]) != 0) {
+    if (mathutil_mtx_is_nan_or_inf( car_bodies[index].body_mtx) != 0) {
         mathutil_mtx_from_identity(mtx);
     } else {
         mathutil_mtx_copy(car_bodies[index].body_mtx, mtx);
@@ -3921,7 +3920,7 @@ void car_get_body_mtx(int index, void *mtx) {
 
 void car_get_tilt_mtx(int index, void *mtx) {
 
-    if ((int)mathutil_mtx_is_nan_or_inf( car_bodies[index].tilt_mtx[0]) != 0) {
+    if (mathutil_mtx_is_nan_or_inf( car_bodies[index].tilt_mtx) != 0) {
         mathutil_mtx_from_identity(mtx);
     } else {
         mathutil_mtx_copy(car_bodies[index].tilt_mtx, mtx);
@@ -3934,7 +3933,7 @@ void car_get_model_mtx(int index, void *out_mtx) {
     f32 (*mtx)[4] = (f32 (*)[4])out_mtx;
     f32 v;
 
-    if ((int)mathutil_mtx_is_nan_or_inf( car_bodies[index].mtx[0]) != 0) {
+    if (mathutil_mtx_is_nan_or_inf( car_bodies[index].mtx) != 0) {
         mathutil_mtx_from_identity(out_mtx);
         v = 0.0f;
         mtx[0][3] = v;
@@ -3997,7 +3996,7 @@ f32 car_get_camera_up_rate(int index) {
 
 /* fzgx:begin car_get_prev_pos */
 void car_get_prev_pos(int index, Vec3 *out) {
-    if ((int)mathutil_vec_is_nan_or_inf((f32 *)&car_bodies[index].prev_pos) != 0) {
+    if (mathutil_vec_is_nan_or_inf((f32 *)&car_bodies[index].prev_pos) != 0) {
         Vec3 zero = {0.0f, 0.0f, 0.0f};
 
         *out = zero;
@@ -4440,7 +4439,7 @@ void car_draw_parts_common(Car *self, Car *joint_source, s8 lod, int flag, f32 f
                 objput_set_alpha(f);
             }
             mathutil_mtxA_peek();
-            mathutil_mtxA_mult_right((self->part_mtxs + n * 0x30));
+            mathutil_mtxA_mult_right(self->part_mtxs[n]);
             gxutil_load_pos_nrm_mtxA();
             if (flag != 0) {
                 objput_draw_model_immediate(p);
@@ -4530,7 +4529,7 @@ void car_calc_part_mtxs_from_joints(Car *object, Car *data) {
 
             mem_util_copy(&value, &data->fmi.joints[i], sizeof(Vec3));
             mathutil_mtxA_from_translate(&value);
-            mathutil_mtxA_to_mtx((object->part_mtxs + result * 0x30));
+            mathutil_mtxA_to_mtx(object->part_mtxs[result]);
         }
     }
 }
@@ -4557,7 +4556,7 @@ void car_calc_part_mtxs_rgaze(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_rgaze */
 
@@ -4582,7 +4581,7 @@ void car_calc_part_mtxs_wcat(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_wcat */
 
@@ -4607,7 +4606,7 @@ void car_calc_part_mtxs_gfox(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_gfox */
 
@@ -4632,7 +4631,7 @@ void car_calc_part_mtxs_itiger(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_itiger */
 
@@ -4649,7 +4648,7 @@ void car_calc_part_mtxs_fsting(Car *object) {
         mathutil_mtxA_rotate_y(182.04445f * CLAMP_LOW_FIRST(-30.0f * object->body->angular_momentum.y / 256.0f, -30.0f, 30.0f));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 
     if (object != 0 && object->lod == CARLOD_HI && object->fmi.part_count - 1 >= 1) {
         mem_util_copy(&second_pos, &object->fmi.joints[1], sizeof(Vec3));
@@ -4657,7 +4656,7 @@ void car_calc_part_mtxs_fsting(Car *object) {
         if (object->body != 0) {
             mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
         }
-        mathutil_mtxA_to_mtx((object->part_mtxs + 0x30));
+        mathutil_mtxA_to_mtx(object->part_mtxs[1]);
     }
 }
 /* fzgx:end car_calc_part_mtxs_fsting */
@@ -4684,7 +4683,7 @@ void car_calc_part_mtxs_wgoose(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_wgoose */
 
@@ -4709,7 +4708,7 @@ void car_calc_part_mtxs_bfalcon(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_bfalcon */
 
@@ -4734,7 +4733,7 @@ void car_calc_part_mtxs_dclaw(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_dclaw */
 
@@ -4759,7 +4758,7 @@ void car_calc_part_mtxs_gstar(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_gstar */
 
@@ -4784,7 +4783,7 @@ void car_calc_part_mtxs_lwy(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_lwy */
 
@@ -4809,7 +4808,7 @@ void car_calc_part_mtxs_mwolf(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_mwolf */
 
@@ -4834,7 +4833,7 @@ void car_calc_part_mtxs_spira(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_spira */
 
@@ -4859,7 +4858,7 @@ void car_calc_part_mtxs_danc(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_danc */
 
@@ -4884,7 +4883,7 @@ void car_calc_part_mtxs_arobin(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_arobin */
 
@@ -4909,7 +4908,7 @@ void car_calc_part_mtxs_bfang(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_bfang */
 
@@ -4934,7 +4933,7 @@ void car_calc_part_mtxs_sphan(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_sphan */
 
@@ -4959,7 +4958,7 @@ void car_calc_part_mtxs_gpan(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_gpan */
 
@@ -4984,7 +4983,7 @@ void car_calc_part_mtxs_hspeed(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_hspeed */
 
@@ -5009,7 +5008,7 @@ void car_calc_part_mtxs_sang(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_sang */
 
@@ -5034,7 +5033,7 @@ void car_calc_part_mtxs_kmete(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_kmete */
 
@@ -5059,7 +5058,7 @@ void car_calc_part_mtxs_qmete(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_qmete */
 
@@ -5076,7 +5075,7 @@ void car_calc_part_mtxs_tnori(Car *object) {
             mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
         }
 
-        mathutil_mtxA_to_mtx(object->part_mtxs);
+        mathutil_mtxA_to_mtx(object->part_mtxs[0]);
     }
 
     if (object != 0 && object->lod == CARLOD_HI && object->fmi.part_count - 1 >= 1) {
@@ -5087,7 +5086,7 @@ void car_calc_part_mtxs_tnori(Car *object) {
             mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
         }
 
-        mathutil_mtxA_to_mtx((object->part_mtxs + 0x30));
+        mathutil_mtxA_to_mtx(object->part_mtxs[1]);
     }
 }
 /* fzgx:end car_calc_part_mtxs_tnori */
@@ -5113,7 +5112,7 @@ void car_calc_part_mtxs_nthun(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_nthun */
 
@@ -5138,7 +5137,7 @@ void car_calc_part_mtxs_wboar(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_wboar */
 
@@ -5163,7 +5162,7 @@ void car_calc_part_mtxs_hhawk(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_hhawk */
 
@@ -5188,7 +5187,7 @@ void car_calc_part_mtxs_wwasp(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_wwasp */
 
@@ -5213,7 +5212,7 @@ void car_calc_part_mtxs_mty(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_mty */
 
@@ -5238,7 +5237,7 @@ void car_calc_part_mtxs_mhurr(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_mhurr */
 
@@ -5263,7 +5262,7 @@ void car_calc_part_mtxs_cbear(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_cbear */
 
@@ -5288,7 +5287,7 @@ void car_calc_part_mtxs_bbull(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_bbull */
 
@@ -5313,7 +5312,7 @@ void car_calc_part_mtxs_darks(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_darks */
 
@@ -5338,7 +5337,7 @@ void car_calc_part_mtxs_fats(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_fats */
 
@@ -5363,7 +5362,7 @@ void car_calc_part_mtxs_scarp(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_scarp */
 
@@ -5388,7 +5387,7 @@ void car_calc_part_mtxs_pinks(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_pinks */
 
@@ -5413,7 +5412,7 @@ void car_calc_part_mtxs_mgull(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_mgull */
 
@@ -5438,7 +5437,7 @@ void car_calc_part_mtxs_srat(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_srat */
 
@@ -5463,7 +5462,7 @@ void car_calc_part_mtxs_smoon(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_smoon */
 
@@ -5488,7 +5487,7 @@ void car_calc_part_mtxs_prabbit(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_prabbit */
 
@@ -5513,7 +5512,7 @@ void car_calc_part_mtxs_gtaxi(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_gtaxi */
 
@@ -5538,7 +5537,7 @@ void car_calc_part_mtxs_rrock(Car *object) {
         mathutil_mtxA_rotate_z((8192.0f * -object->body->steer));
     }
 
-    mathutil_mtxA_to_mtx(object->part_mtxs);
+    mathutil_mtxA_to_mtx(object->part_mtxs[0]);
 }
 /* fzgx:end car_calc_part_mtxs_rrock */
 
@@ -5581,16 +5580,16 @@ void car_calc_part_mtxs_rainp(Car *car) {
     mem_util_copy(&v, &car->fmi.joints[0], 12);
     mathutil_mtxA_from_translate(&v);
     mathutil_mtxA_rotate_y(DEG_TO_S16(360.0f - 60.0f * angle));
-    mathutil_mtxA_to_mtx(car->part_mtxs + a * 0x30);
+    mathutil_mtxA_to_mtx(car->part_mtxs[a]);
     mem_util_copy(&v, &car->fmi.joints[1], 12);
     mathutil_mtxA_from_translate(&v);
     mathutil_mtxA_rotate_y(DEG_TO_S16(60.0f * angle));
-    mathutil_mtxA_to_mtx(car->part_mtxs + b * 0x30);
+    mathutil_mtxA_to_mtx(car->part_mtxs[b]);
     if (car->body != NULL && car->lod == CARLOD_HI && car->fmi.part_count - 1 >= 2) {
         mem_util_copy(&v, &car->fmi.joints[2], 12);
         mathutil_mtxA_from_translate(&v);
         mathutil_mtxA_rotate_z((8192.0f * -car->body->steer));
-        mathutil_mtxA_to_mtx(car->part_mtxs + c * 0x30);
+        mathutil_mtxA_to_mtx(car->part_mtxs[c]);
     }
 }
 #undef DEG_TO_S16
@@ -5900,7 +5899,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
     if (stage_get_course_id() == 0x1B && branch == 2) {
         branch = 1;
     }
-    mathutil_mtxA_from_mtx(&frame->probes[branch]);
+    mathutil_mtxA_from_mtx(frame->probes[branch].mtx);
     if (pos_x != NULL) {
         av_system_mathutil_data->mtxA[0][3] = *pos_x;
     }
@@ -5930,7 +5929,7 @@ void car_calc_mtxA_from_course_pos(CarBody *car, f32 *pos_x, f32 *pos_z) {
         mathutil_mtxA_pop();
 
         if (hit != 0) {
-            mathutil_mtxA_set_3x3(&frame->probes[frame->hits[3].branch]);
+            mathutil_mtxA_set_3x3(frame->probes[frame->hits[3].branch].mtx);
             mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], v[0].z, v[0].y, v[0].x);
             p->restart_sect = frame->hits[3].sect;
             p->restart_ratio = frame->hits[3].ratio;
@@ -6785,7 +6784,7 @@ void car_update_ranking(RaceState *race) {
             mathutil_mtxA_set_3x3(bodies->body_mtx);
             mathutil_mtxA_set_translate(&bodies->pos);
             mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-            mathutil_mtxA_from_mtx(q);
+            mathutil_mtxA_from_mtx(q->road.mtx);
             mathutil_mtxA_rigid_invert();
             if (q->road.m_search & 0x02200000) {
                 ratio = 1.0f;
@@ -7624,7 +7623,7 @@ void render_view_init(RenderView *view, u16 width, u16 height) {
     view->near_plane = 0.10000000149011612f;
     view->far_plane = 90000.0f;
     view->draw_ordered = 1;
-    mem_util_set(view->fill_color, 0, 4);
+    mem_util_set(&view->fill_color, 0, 4);
     view->fill = 1;
 }
 /* fzgx:end render_view_init */
@@ -7683,7 +7682,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     u32 scissor_width;
     u32 scissor_height;
     u8 saved_projection[0x1c];
-    u8 saved_mtx_b[52];
+    Mtx saved_mtx_b;
     f32 projection_mtx[4][4];
     s32 result;
 
@@ -7730,7 +7729,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     u8 saved_projection[0x1c];
     f32 saved_viewport[6];
     f32 projection_mtx[4][4];
-    u8 saved_mtx_b[0x30];
+    Mtx saved_mtx_b;
     u32 result;
 
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, saved_mtx_b);

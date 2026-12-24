@@ -254,7 +254,7 @@ static void car_phys_restart(CarBody *obj)
     bit = obj->flags& 1;
     count = obj->restart_count;
     mathutil_mtxA_push();
-    mathutil_mtxA_from_mtx((void *)((uintptr_t)obj + 0x594));
+    mathutil_mtxA_from_mtx(obj->restart_target_mtx);
     car_phys_reset(obj, 0);
     obj->restart_timer = timer;
     obj->flags|= 0x400;
@@ -2882,9 +2882,9 @@ void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
     mathutil_quat_from_axis_angle(&v, (Vec3 *)&v, 10430.378f * len);
     mathutil_mtxA_push();
     mathutil_mtxA_from_quat(&v);
-    mathutil_mtxA_to_mtx(&mtx);
+    mathutil_mtxA_to_mtx(mtx.m);
     mathutil_mtxA_pop();
-    mathutil_mtxA_mult_right(&mtx);
+    mathutil_mtxA_mult_right(mtx.m);
 }
 /* fzgx:end car_phys_apply_angular_momentum */
 
@@ -2945,7 +2945,7 @@ static void car_phys_align_in_air(CarBody *p)
     Vec3 axis;
     Vec3 dir;
     Quat q;
-    f32 m[12];
+    Mtx m;
 
     mathutil_sin_cos(182.04444885253906f * p->air_pitch, sc);
     mathutil_mtxA_tf_vec_xyz(&dir, 0.0f, sc[1], sc[0]);
@@ -2979,7 +2979,7 @@ static inline void car_phys_align_on_ground(CarBody *p)
     Vec3 up2;
     Vec3 axis2;
     Quat align_quat;
-    f32 prior_mtx[12];
+    Mtx prior_mtx;
     f32 dot;
     Vec3 *axis_p;
 
@@ -3187,7 +3187,7 @@ void car_phys_calc_tilt_mtx(CarBody *self)
     v = self->corners[2].pos.z / -self->corners[0].pos.z;
     v = CLAMP_LOW_FIRST(v - 1.0f, -0.2f, 0.2f);
     mathutil_mtxA_rotate_x(182.04444885253906f * (30.0f * v));
-    mathutil_mtxA_to_mtx(&self->tilt_mtx);
+    mathutil_mtxA_to_mtx(self->tilt_mtx);
     mathutil_mtxA_pop();
 }
 /* fzgx:end car_phys_calc_tilt_mtx */
@@ -3236,14 +3236,14 @@ void car_phys_calc_draw_mtx(CarBody *m)
     LC[3] = 0.0f;
     LC[7] = 0.0f;
     LC[11] = 0.0f;
-    mathutil_mtxA_to_mtx(&m->body_mtx);
+    mathutil_mtxA_to_mtx(m->body_mtx);
     car_phys_calc_tilt_mtx(m);
     mathutil_mtxA_rotate_z(10430.3779296875f * (m->wreck_angular_momentum_sum.z / m->inertia_z));
     mathutil_mtxA_rotate_y(10430.3779296875f * (m->wreck_angular_momentum_sum.y / m->inertia_y));
     mathutil_mtxA_rotate_x(10430.3779296875f * (m->wreck_angular_momentum_sum.x / m->inertia_x));
     mathutil_mtxA_push();
     if (m->flags2 & 0x20) {
-        mathutil_mtxA_from_mtx(&m->mtx);
+        mathutil_mtxA_from_mtx(m->mtx);
     } else {
         mathutil_mtxA_push();
         mathutil_mtxA_from_identity();
@@ -3283,9 +3283,9 @@ void car_phys_calc_draw_mtx(CarBody *m)
         mathutil_mtxA_to_quat(&q);
         mathutil_quat_slerp(&m->draw_quat, &m->draw_quat, &q, 0.2f);
         mathutil_mtxA_from_quat(&m->draw_quat);
-        mathutil_mtxA_to_mtx(&mtx);
+        mathutil_mtxA_to_mtx(mtx.m);
         mathutil_mtxA_pop();
-        mathutil_mtxA_mult_right(&mtx);
+        mathutil_mtxA_mult_right(mtx.m);
         if (m->spin_angle != 0) {
             if (m->spin_dir != 0) {
                 mathutil_mtxA_rotate_y((s16)-m->spin_angle);
@@ -3331,7 +3331,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
         index = m->kind;
         mathutil_mtxA_scale_uniform(index >= 2 ? 1.0f : car_enlarged_scales[index * 2]);
     }
-    mathutil_mtxA_to_mtx(&m->mtx);
+    mathutil_mtxA_to_mtx(m->mtx);
     mathutil_mtxA_pop();
 }
 
@@ -4022,7 +4022,7 @@ void car_phys_update_car_ahead_dir(CarBody *self, CarBody *other, f32 distance) 
 
         if (distance < car_phys_vec_len(&self->car_ahead_dir)) {
             mathutil_mtxA_push();
-            mathutil_mtxA_from_mtx(((0xec) + ((char *)self)));
+            mathutil_mtxA_from_mtx(self->body_mtx);
             mathutil_mtxA_set_translate(&self->pos);
             mathutil_mtxA_rigid_inv_tf_point(&other->pos, &vec);
             mathutil_vec_normalize_len(&vec);
@@ -4165,12 +4165,12 @@ s32 car_phys_update_restart(CarBody *m) {
         if ((m->flags & 0x10000000) != 0) {
             m->restart_timer = 0;
             mathutil_mtxA_push();
-            mathutil_mtxA_from_mtx(&m->mtx);
+            mathutil_mtxA_from_mtx(m->mtx);
             psvec_set(&m->pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
             psvec_set(&m->prev_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
             mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], 0.0f, 0.0f, 0.0f);
-            mathutil_mtxA_to_mtx(&m->body_mtx);
-            mathutil_mtxA_to_mtx(&m->prev_body_mtx);
+            mathutil_mtxA_to_mtx(m->body_mtx);
+            mathutil_mtxA_to_mtx(m->prev_body_mtx);
             mathutil_mtxA_pop();
             if (m->camera_slot != -1) {
                 if ((m->flags & 0x4000200) == 0) {
@@ -4218,9 +4218,9 @@ s32 car_phys_update_restart(CarBody *m) {
                         m->pos.x = m->restart_target_mtx[0][3];
                         m->pos.y = m->restart_target_mtx[1][3];
                         m->pos.z = m->restart_target_mtx[2][3];
-                        mathutil_mtx_copy_3x3(&m->restart_body_mtx, &m->body_mtx);
+                        mathutil_mtx_copy_3x3(m->restart_body_mtx, m->body_mtx);
                         m->body_mtx[0][3] = m->body_mtx[1][3] = m->body_mtx[2][3] = 0.0f;
-                        mathutil_mtx_copy(&m->restart_mtx, &m->mtx);
+                        mathutil_mtx_copy(m->restart_mtx, m->mtx);
                         m->mtx[0][3] = m->pos.x;
                         m->mtx[1][3] = m->pos.y;
                         m->mtx[2][3] = m->pos.z;
@@ -4241,14 +4241,14 @@ s32 car_phys_update_restart(CarBody *m) {
                     if (timer < 180) {
                         if (timer == 150.0) {
                             m->restart_blend_speed = m->restart_blend = 0.0f;
-                            mathutil_mtx_copy_3x3(&m->body_mtx, &m->restart_body_mtx);
+                            mathutil_mtx_copy_3x3(m->body_mtx, m->restart_body_mtx);
                             m->restart_body_mtx[0][3] = m->pos.x;
                             m->restart_body_mtx[1][3] = m->pos.y;
                             m->restart_body_mtx[2][3] = m->pos.z;
-                            mathutil_mtx_copy(&m->mtx, &m->restart_mtx);
+                            mathutil_mtx_copy(m->mtx, m->restart_mtx);
                             mathutil_mtxA_push();
                             car_calc_mtxA_from_restart_pos(m);
-                            mathutil_mtxA_to_mtx(&m->restart_target_mtx);
+                            mathutil_mtxA_to_mtx(m->restart_target_mtx);
                             mathutil_mtxA_pop();
 #if VERSION != VERSION_JPN
                             return 1;

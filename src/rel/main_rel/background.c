@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "game/main_rel/background_name_rule.h"
 #include "rel/main_rel/bg_san_c_api.h"
 #include "rel/main_rel/bg_lig_api.h"
@@ -1019,7 +1020,7 @@ void background_init(void)
     s16 index = current_background.index;
     void *saved_work = current_background.work;
     u32 seed = current_background.rand_seed;
-    u8 *matrices = current_background.grid_mtxs;
+    Mtx *matrices = current_background.grid_mtxs;
     void *saved_grid_model = current_background.grid_model;
     void *saved_board_model = current_background.board_model;
     u8 saved_grid_car_count = current_background.grid_car_count;
@@ -1643,7 +1644,7 @@ extern s32 coli_sweep_course(void *, BackgroundSweepPrevPos *, void *, void *, u
 
 #define STATE (*state)
 
-void background_draw_object_range(CourseObject *objects, u32 first, u32 last, DrawMtxVec *mtx) {
+void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Mtx mtx) {
     static CourseModelLod keys_a[4] = {
         {0, background_lod_empty_name, 0, 240.0f},
         {0, background_lod_empty_name, 0, 300.0f},
@@ -2607,11 +2608,9 @@ void background_init_start_grid(void) {
     }
 
     i = 0;
-    offset = 0;
     while (i < (s8)current_background.grid_car_count) {
         car_calc_mtxA_from_grid_slot(i, value);
-        mathutil_mtxA_to_mtx(current_background.grid_mtxs + offset);
-        offset += 0x30;
+        mathutil_mtxA_to_mtx(current_background.grid_mtxs[i]);
         i++;
     }
 }
@@ -2656,7 +2655,7 @@ void background_draw_start_grid(void) {
 
     for (i = 0; i < (s8)current_background.grid_car_count; i++) {
         f32 cmp;
-        mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs + i * 0x30);
+        mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs[i]);
         if (current_background.grid_model != 0) {
             mathutil_mtxA_tf_point(&current_background.grid_model->center, &v);
             cmp = current_background.grid_model->radius;
@@ -2689,7 +2688,7 @@ void background_draw_start_grid(void) {
             if (arr[i] <= 0.0f) {
                 continue;
             }
-            mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs + i * 0x30);
+            mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs[i]);
             mathutil_mtxA_translate_xyz(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
             objput_set_alpha(arr[i]);

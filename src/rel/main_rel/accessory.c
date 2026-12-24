@@ -1033,7 +1033,7 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
                 mathutil_vec_normalize_len(&b);
                 mathutil_quat_from_two_vecs(&q, &b, &c);
                 mathutil_mtxA_from_quat(&q);
-                mathutil_mtxA_to_mtx(&mtx);
+                mathutil_mtxA_to_mtx(mtx.m);
                 m = self->nodes;
                 j = 0;
                 while (j < self->node_count) {
@@ -1041,7 +1041,7 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
                     mathutil_mtxA_from_mtx(p->mtx);
                     mathutil_mtxA_rigid_inv_tf_point(&c, &c);
                     mathutil_mtxA_from_mtx(p->mtx);
-                    mathutil_mtxA_mult_right(&mtx);
+                    mathutil_mtxA_mult_right(mtx.m);
                     mathutil_mtxA_tf_point(&c, &m->pos);
                     j++;
                     m++;
@@ -4341,7 +4341,7 @@ void accessory_update_earring(Accessory *acc) {
     u32 i,j,n;
     AccessoryNode *p;
     SkeletonJoint *bone;
-    f32 matrix[12];
+    Mtx matrix;
     Vec3 random;
     f64 spring, damping, noise;
     if (acc && acc->model) {
@@ -4625,7 +4625,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
                 mathutil_mtxA_translate(&accessory_jody_hair_center);
                 mathutil_mtxA_translate_xyz(-n->pos.x, -n->pos.y, -n->pos.z);
                 mathutil_mtxA_mult_right(bone->mtx);
-                mathutil_mtxA_to_mtx(&jointMtx);
+                mathutil_mtxA_to_mtx(jointMtx);
                 root = n;
                 n->pos = accessory_jody_hair_center;
                 break;
@@ -4641,7 +4641,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
 
             count = 0;
             sum = restSum;
-            mathutil_mtxA_from_mtx(&jointMtx);
+            mathutil_mtxA_from_mtx(jointMtx);
             for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
                 if (!(n->flags & 1)) {
                     count++;
@@ -4670,8 +4670,8 @@ void accessory_update_jody_hair_b(Accessory *acc) {
             mathutil_vec_normalize_len(&restSum);
             mathutil_quat_from_two_vecs(&q, &restSum, &sum);
             mathutil_mtxA_from_quat(&q);
-            mathutil_mtxA_to_mtx(&swing);
-            mathutil_mtxA_from_mtx(&jointMtx);
+            mathutil_mtxA_to_mtx(swing);
+            mathutil_mtxA_from_mtx(jointMtx);
             for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
                 if (!(n->flags & 1)) {
                     mathutil_mtxA_tf_point(&n->rest, &n->pos);
@@ -4679,7 +4679,7 @@ void accessory_update_jody_hair_b(Accessory *acc) {
             }
             mathutil_mtxA_from_identity();
             mathutil_mtxA_translate(&root->pos);
-            mathutil_mtxA_mult_right(&swing);
+            mathutil_mtxA_mult_right(swing);
             mathutil_mtxA_translate_xyz(-root->pos.x, -root->pos.y, -root->pos.z);
             for (i = 0, n = acc->nodes; i < acc->node_count; i++, n++) {
                 if (!(n->flags & 1)) {
@@ -8564,7 +8564,7 @@ void accessory_init_kataate(Accessory *obj) {
 }
 
 void accessory_update_kataate(Accessory *self) {
-    u8 mtx[0x30];
+    Mtx mtx;
 
     if (self != 0 && self->model != 0) {
         SkeletonJoint *joint;

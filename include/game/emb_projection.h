@@ -6,21 +6,18 @@
 #include "layout_check.h"
 #include "game/main_rel/car_types.h"
 #include "game/machine_record.h"
+#include "game/mtx34.h"
 
 /* The work area that projects the emblems of one custom machine onto its parts (bg_cas_c.c): emb_projection_init clears
  * it, emb_projection_setup_machine fills it from a machine record. */
-
-typedef struct {
-    f32 m[12];
-} EmbProjectionMtx;
 
 /* One view of the emblem projection (0x4100 bytes). */
 typedef struct {
     GXTexObj depth_tex;  /* 0x0 */
     GXTexObj emblem_tex; /* 0x20 */
-    EmbProjectionMtx proj_tex_mtx;       /* 0x40 */
-    EmbProjectionMtx depth_mtx;       /* 0x70 */
-    EmbProjectionMtx view_mtx;       /* 0xA0 */
+    Mtx34 proj_tex_mtx;       /* 0x40 */
+    Mtx34 depth_mtx;       /* 0x70 */
+    Mtx34 view_mtx;       /* 0xA0 */
     u8 unused_before_depth_map[0x10];
     u8 depth_map[0x4000];   /* 0xE0 */
     f32 car_alpha;

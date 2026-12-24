@@ -999,11 +999,11 @@ void emblem_paste_disp(void *context) {
         mathutil_mtxA_rotate_x(emb_paste_state.machine_rot.x);
         mathutil_mtxA_rotate_y(emb_paste_state.machine_rot.y);
         gxutil_load_pos_nrm_mtxA();
-        mathutil_mtxA_to_mtx(&matrix);
+        mathutil_mtxA_to_mtx(matrix);
         if (BIT(emb_paste_state.state, 7)) {
             if (emb_paste_state.slide_timer <= -15 || (emb_paste_state.prev_state & 0x01000000)) {
                 draw_part();
-                mathutil_mtxA_from_mtx(&matrix);
+                mathutil_mtxA_from_mtx(matrix);
                 gxutil_load_pos_nrm_mtxA();
                 EmbProjectionDummyObjPutMain(&emb_paste_projection_work);
                 if (!BIT(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 1)) {
@@ -1024,14 +1024,14 @@ void emblem_paste_disp(void *context) {
                 customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, tick, 10.0f);
             } else {
                 emb_paste_draw_machine(&emb_paste_camera);
-                mathutil_mtxA_from_mtx(&matrix);
+                mathutil_mtxA_from_mtx(matrix);
                 gxutil_load_pos_nrm_mtxA();
                 EmbProjectionDummyObjPutMain(&emb_paste_projection_work);
             }
         }
     } else {
         rot = (S16Vec3){0, 0, 0};
-        mathutil_mtxA_from_mtx(&matrix);
+        mathutil_mtxA_from_mtx(matrix);
         gxutil_load_pos_nrm_mtxA();
         if (BIT(emb_paste_record.emblems[emb_paste_state.emblem_index].flags, 1)) rot.y = emb_paste_record.emblems[emb_paste_state.emblem_index].rot.y;
         customize_draw_emblem_paste_view(&emb_paste_record, &emb_paste_projection_work, (Vec3){0.0f, 5.0f, -15.0f}, (Vec3){0.0f, 2.5f, -15.0f}, rot, emb_paste_state.slide_timer, 10.0f);

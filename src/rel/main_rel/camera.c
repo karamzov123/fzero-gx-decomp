@@ -1,3 +1,4 @@
+#include "dol/render.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "dol/sasnd.h"
@@ -416,8 +417,6 @@ u32 camera_get_current_view(void) {
 }
 
 
-extern s32 mathutil_vec_is_nan_or_inf(f32 *);
-extern s32 mathutil_mtx_is_nan_or_inf(f32 *);
 
 
 
@@ -441,7 +440,8 @@ void camera_setup_view(u32 view) {
     f32 fb_width, fb_height;
     f32 viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z;
     f32 view_asp, view_pers;
-    f32 *cam_old_mtx, *cam_mtx, *cam_pos;
+    MtxPtr cam_old_mtx, cam_mtx;
+    f32 *cam_pos;
     void *frustum;
     f32 near_clip;
     CameraState *free_cam;
@@ -628,25 +628,25 @@ void camera_setup_view(u32 view) {
         (view == 3 && CAM_MODE == 6)) {
         LiveCamera *lc = live_camera;
         view_pers = lc->pers;
-        cam_old_mtx = lc->cam_old_mtx[0];
+        cam_old_mtx = lc->cam_old_mtx;
         view_asp = lc->asp;
-        cam_mtx = lc->cam_mtx[0];
+        cam_mtx = lc->cam_mtx;
         cam_pos = &lc->pos.x;
         frustum = &lc->frustum;
     } else if (view == 1 && CAM_MODE == 10) {
         entry = game_camera_entries;
         view_pers = entry->pers;
-        cam_old_mtx = entry->cam_old_mtx[0];
+        cam_old_mtx = entry->cam_old_mtx;
         view_asp = entry->asp;
-        cam_mtx = entry->cam_mtx[0];
+        cam_mtx = entry->cam_mtx;
         cam_pos = &entry->pos.x;
         frustum = &entry->frustum;
     } else {
         entry = &game_camera_entries[view];
         view_pers = entry->pers;
-        cam_old_mtx = entry->cam_old_mtx[0];
+        cam_old_mtx = entry->cam_old_mtx;
         view_asp = entry->asp;
-        cam_mtx = entry->cam_mtx[0];
+        cam_mtx = entry->cam_mtx;
         cam_pos = &entry->pos.x;
         frustum = &entry->frustum;
     }

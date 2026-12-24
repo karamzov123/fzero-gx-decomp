@@ -1205,7 +1205,7 @@ void stage_calc_object_centers(void) {
     cell = stcoli_data->cells;
     while (i < stcoli_data->cell_count) {
         if (cell->extra != 0) {
-            mathutil_mtxA_from_mtx(&entry->matrix);
+            mathutil_mtxA_from_mtx(entry->matrix);
             mathutil_mtxA_tf_point(&cell->extra->center, &entry->center);
         }
         i++;

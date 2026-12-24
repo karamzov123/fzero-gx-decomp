@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "game/main_rel/ax_course_record.h"
 #include "msl/math_functions.h"
 #include "dol/av.h"
@@ -1069,7 +1070,7 @@ static void sel_static_disp_stripped_head(f32 *out, s32 index, u32 count) {
 }
 
 void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode) {
-    u8 buf[60];
+    Mtx buf;
     s16 e;
     Rob *cur;
     s16 v;

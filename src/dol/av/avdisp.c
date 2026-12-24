@@ -1,4 +1,5 @@
 /* Model display: matrix palettes, display-list drawing and model archives. */
+#include "game/mtx34.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "dolphin/base/PPCArch.h"
@@ -66,12 +67,11 @@ typedef enum AvCullMode {
 } AvCullMode;
 
 typedef s32 (*AvDrawCallback)(AvDrawCall *call);
-typedef f32 AvMtx[3][4];
 
 char *av_disp_str_invalid_model = "Invalid Model";
 
-AvMtx *av_disp_mtx_buffer;
-AvMtx **av_disp_mtx_table;
+Mtx *av_disp_mtx_buffer;
+Mtx **av_disp_mtx_table;
 s32 av_disp_mtx_buffer_on_heap;
 AvCullMode av_disp_hw_cull_mode;
 u32 av_disp_cull_flip;
@@ -125,21 +125,21 @@ void av_disp_clear_mtx_buffers(void) {
     av_disp_mtx_buffer_on_heap = 0;
 }
 
-AvMtx **av_disp_alloc_mtx_buffers(u32 count, s32 useArena) {
+Mtx **av_disp_alloc_mtx_buffers(u32 count, s32 useArena) {
     u32 i;
     u8 *top;
 
     if (useArena != 0) {
         top = OSGetArenaHi();
-        top -= (count * sizeof(AvMtx)) & ~0x1F;
-        av_disp_mtx_buffer = (AvMtx *)top;
-        top -= (count * sizeof(AvMtx *)) & ~0x1F;
-        av_disp_mtx_table = (AvMtx **)top;
+        top -= (count * sizeof(Mtx)) & ~0x1F;
+        av_disp_mtx_buffer = (Mtx *)top;
+        top -= (count * sizeof(Mtx *)) & ~0x1F;
+        av_disp_mtx_table = (Mtx **)top;
         av_disp_mtx_buffer_on_heap = 0;
         OSSetArenaHi(av_disp_mtx_table);
     } else {
-        av_disp_mtx_buffer = av_load_alloc(count * sizeof(AvMtx));
-        av_disp_mtx_table = av_load_alloc(count * sizeof(AvMtx *));
+        av_disp_mtx_buffer = av_load_alloc(count * sizeof(Mtx));
+        av_disp_mtx_table = av_load_alloc(count * sizeof(Mtx *));
         av_disp_mtx_buffer_on_heap = 1;
         for (i = 0; i < count; i++) {
             av_disp_mtx_table[i] = &av_disp_mtx_buffer[i];
@@ -148,13 +148,13 @@ AvMtx **av_disp_alloc_mtx_buffers(u32 count, s32 useArena) {
     return av_disp_mtx_table;
 }
 
-AvMtx **av_disp_get_mtx_table(void) {
+Mtx **av_disp_get_mtx_table(void) {
     return av_disp_mtx_table;
 }
 
-AvMtx *av_disp_reset_model_mtxs(AvModel *model, AvMtx **table) {
-    AvMtx *entry = (AvMtx *)((AvTexture *)(model + 1) + model->textureCount);
-    AvMtx *result = entry;
+Mtx *av_disp_reset_model_mtxs(AvModel *model, Mtx **table) {
+    Mtx *entry = (Mtx *)((AvTexture *)(model + 1) + model->textureCount);
+    Mtx *result = entry;
     u8 i;
 
     if (table == 0) {
@@ -166,7 +166,7 @@ AvMtx *av_disp_reset_model_mtxs(AvModel *model, AvMtx **table) {
         }
     } else {
         for (i = 0; i < model->matrixCount; i++) {
-            mathutil_mtx_copy(entry, *table);
+            mathutil_mtx_copy(*entry, **table);
             entry++;
             table++;
         }
@@ -174,7 +174,7 @@ AvMtx *av_disp_reset_model_mtxs(AvModel *model, AvMtx **table) {
     return result;
 }
 
-u32 av_disp_set_model_mtx_array(AvModel *model, AvMtx *matrices) {
+u32 av_disp_set_model_mtx_array(AvModel *model, Mtx *matrices) {
     s32 i;
 
     for (i = 0; i < model->matrixCount; i++) {
@@ -948,7 +948,7 @@ void av_disp_calc_model_mtxs(AvModel *model) {
     u32 i;
 
     for (i = 0; i < model->matrixCount; i++) {
-        mathutil_mtx_mult(av_system_mathutil_data->mtxA, av_disp_mtx_table[i], &av_disp_mtx_buffer[i]);
+        mathutil_mtx_mult(av_system_mathutil_data->mtxA, *av_disp_mtx_table[i], av_disp_mtx_buffer[i]);
     }
     LoadMatrices(model->matrices);
 }

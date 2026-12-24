@@ -178,7 +178,7 @@ void objput_draw_model(ObjPutObject *obj) {
                 if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
                     node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->texMtxs[i] != NULL) {
-                        mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->texMtxs[i]);
+                        mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
                     } else {
                         ok = 0;
                     }
@@ -225,7 +225,7 @@ void objput_draw_model_at_entry(ObjPutObject *obj, s32 index) {
                 if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
                     node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->texMtxs[i] != NULL) {
-                        mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->texMtxs[i]);
+                        mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
                     } else {
                         ok = 0;
                     }
@@ -323,7 +323,7 @@ void objput_queue_model(ObjPutObject *obj) {
             if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
                 node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->texMtxs[i] != NULL) {
-                    mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->texMtxs[i]);
+                    mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
                 } else {
                     ok = 0;
                 }
@@ -359,7 +359,7 @@ void objput_queue_model_at_entry(ObjPutObject *obj, s32 index) {
             if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31)) {
                 node->texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                 if (node->texMtxs[i] != NULL) {
-                    mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->texMtxs[i]);
+                    mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->texMtxs[i]);
                 } else {
                     ok = 0;
                 }
@@ -396,7 +396,7 @@ void objput_draw_model_with_func(ObjPutCallback callback, ObjPutObject *obj, voi
                 if (PPC_RLWNM(objput_tex_mtx_state.texMtxMask, (i + 1) & 31, 31, 31) != 0) {
                     node->draw.texMtxs[i] = ord_tbl_alloc_node(sizeof(ObjPutMtx));
                     if (node->draw.texMtxs[i] != NULL) {
-                        mathutil_mtx_copy(&game_scene_work->texMtxs[i], node->draw.texMtxs[i]);
+                        mathutil_mtx_copy(game_scene_work->texMtxs[i], *node->draw.texMtxs[i]);
                     } else {
                         ok = 0;
                     }
@@ -553,7 +553,7 @@ u32 objput_load_or_clear_tex_mtxs(s32 enable) {
 void objput_set_tex_mtx(s32 index, void *mtx) {
     if (mtx != NULL) {
         objput_tex_mtx_state.texMtxMask |= (1u << 31) >> index;
-        mathutil_mtx_copy(mtx, &game_scene_work->texMtxs[index]);
+        mathutil_mtx_copy(mtx, game_scene_work->texMtxs[index]);
     }
     av_material_set_tex_mtx(index, mtx);
 }
@@ -561,7 +561,7 @@ void objput_set_tex_mtx(s32 index, void *mtx) {
 /* Sets texture matrix index to a move by (x, y). */
 void objput_set_tex_mtx_from_translate_xy(s32 index, f32 x, f32 y) {
     objput_tex_mtx_state.texMtxMask |= (1u << 31) >> index;
-    mathutil_mtx_from_identity(&game_scene_work->texMtxs[index]);
+    mathutil_mtx_from_identity(game_scene_work->texMtxs[index]);
     game_scene_work->texMtxs[index][0][3] = x;
     game_scene_work->texMtxs[index][1][3] = y;
     av_material_set_tex_mtx(index, &game_scene_work->texMtxs[index]);

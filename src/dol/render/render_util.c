@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "game/quat.h"
@@ -50,7 +51,7 @@ void render_fill_view(GXColor *color);
 void render_setup_texture_preview(void *texture, RenderRect *rect);
 void render_setup_preview_outline(RenderRect *rect);
 
-u32 mathutil_vec_is_nan_or_inf(f32 *vec) {
+s32 mathutil_vec_is_nan_or_inf(f32 *vec) {
     u32 flags[2];
     FloatBits bits_x;
     FloatBits bits_y;
@@ -74,7 +75,7 @@ u32 mathutil_vec_is_nan_or_inf(f32 *vec) {
     return flags[0];
 }
 
-u32 mathutil_mtx_is_nan_or_inf(f32 *mtx) {
+s32 mathutil_mtx_is_nan_or_inf(Mtx mtx) {
     u32 flags[11];
     FloatBits bits3;
     FloatBits bits7;
@@ -100,51 +101,51 @@ u32 mathutil_mtx_is_nan_or_inf(f32 *mtx) {
     flags[8] = flags[0];
     flags[9] = flags[0];
     flags[10] = flags[0];
-    bits0.f = mtx[0];
+    bits0.f = mtx[0][0];
     if ((bits0.u & 0x7F800000) != 0x7F800000) {
-        bits1.f = mtx[1];
+        bits1.f = mtx[0][1];
         if ((bits1.u & 0x7F800000) != 0x7F800000) {
             flags[10] = 0;
         }
     }
     if ((s32)flags[10] == 0) {
-        bits2.f = mtx[2];
+        bits2.f = mtx[0][2];
         if ((bits2.u & 0x7F800000) != 0x7F800000) flags[9] = 0;
     }
     if ((s32)flags[9] == 0) {
-        bits4.f = mtx[4];
+        bits4.f = mtx[1][0];
         if ((bits4.u & 0x7F800000) != 0x7F800000) flags[8] = 0;
     }
     if ((s32)flags[8] == 0) {
-        bits5.f = mtx[5];
+        bits5.f = mtx[1][1];
         if ((bits5.u & 0x7F800000) != 0x7F800000) flags[7] = 0;
     }
     if ((s32)flags[7] == 0) {
-        bits6.f = mtx[6];
+        bits6.f = mtx[1][2];
         if ((bits6.u & 0x7F800000) != 0x7F800000) flags[6] = 0;
     }
     if ((s32)flags[6] == 0) {
-        bits8.f = mtx[8];
+        bits8.f = mtx[2][0];
         if ((bits8.u & 0x7F800000) != 0x7F800000) flags[5] = 0;
     }
     if ((s32)flags[5] == 0) {
-        bits9.f = mtx[9];
+        bits9.f = mtx[2][1];
         if ((bits9.u & 0x7F800000) != 0x7F800000) flags[4] = 0;
     }
     if ((s32)flags[4] == 0) {
-        bits10.f = mtx[10];
+        bits10.f = mtx[2][2];
         if ((bits10.u & 0x7F800000) != 0x7F800000) flags[3] = 0;
     }
     if ((s32)flags[3] == 0) {
-        bits3.f = mtx[3];
+        bits3.f = mtx[0][3];
         if ((bits3.u & 0x7F800000) != 0x7F800000) flags[2] = 0;
     }
     if ((s32)flags[2] == 0) {
-        bits7.f = mtx[7];
+        bits7.f = mtx[1][3];
         if ((bits7.u & 0x7F800000) != 0x7F800000) flags[1] = 0;
     }
     if ((s32)flags[1] == 0) {
-        bits11.f = mtx[11];
+        bits11.f = mtx[2][3];
         if ((bits11.u & 0x7F800000) != 0x7F800000) flags[0] = 0;
     }
     return flags[0];

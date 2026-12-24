@@ -1,3 +1,4 @@
+#include "dol/mtx.h"
 #include "game/mtx34.h"
 #include "dol/av_material.h"
 #include "dol/av.h"
@@ -126,7 +127,6 @@ extern void phys_set_obj_flags(PhysObj *base, u64 mask);
 extern void phys_alloc_tables(void);
 extern void phys_init_shadow_view(f32, f32);
 #include "game/story_progress.h"
-extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern s32 phys_shadow_volumes_view_callback(void *context);
 extern void phys_draw_obj(PhysObj *);
 
@@ -268,8 +268,7 @@ static void phys_draw_color(u32 first) {
 }
 
 
-typedef struct PhysHitVecMtx { f32 m[3][4]; } PhysHitVecMtx;
-static inline void matrix_translation(PhysHitVecMtx *m) {
+static inline void matrix_translation(Mtx34 *m) {
     mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &m->m[0][3], &m->m[1][3], &m->m[2][3]);
 }
 static inline void draw_vec(Vec3 *v, s16 *angles) {
@@ -298,8 +297,8 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
 void phys_draw_hit_vecs(PhysObj *obj) {
     u64 flags;
     CarBody *car;
-    PhysHitVecMtx obj_mtx;
-    PhysHitVecMtx partner_mtx;
+    Mtx34 obj_mtx;
+    Mtx34 partner_mtx;
     Vec3 partner_view_pos;
     Vec3 obj_view_pos;
     Vec3 partner_pos;
@@ -334,10 +333,10 @@ void phys_draw_hit_vecs(PhysObj *obj) {
             avline_draw_strip_color(2, &obj_view_pos, &color);
         }
         psvec_sub(&partner_pos, &obj->pos, &delta1);
-        mathutil_mtx_from_identity(&obj_mtx);
-        mathutil_mtxA_from_mtx(&obj->mtx);
+        mathutil_mtx_from_identity(obj_mtx.m);
+        mathutil_mtxA_from_mtx(obj->mtx);
         matrix_translation(&obj_mtx);
-        mathutil_mtxA_from_mtxB_mult_right(&obj_mtx);
+        mathutil_mtxA_from_mtxB_mult_right(obj_mtx.m);
         phys_split_vec(&obj->vel, (&delta1), (&velocity_along), (&velocity_across),
                    obj->speed, obj->speed);
         mathutil_mtxA_push();
@@ -350,10 +349,10 @@ void phys_draw_hit_vecs(PhysObj *obj) {
         if ((obj->flags & PHYS_HIT_CAR) != 0) {
             car = obj->hit_partner;
             psvec_sub(&partner_pos, &obj->pos, &delta2);
-            mathutil_mtx_from_identity(&partner_mtx);
+            mathutil_mtx_from_identity(partner_mtx.m);
             mathutil_mtxA_from_mtx(car->mtx);
             matrix_translation(&partner_mtx);
-            mathutil_mtxA_from_mtxB_mult_right(&partner_mtx);
+            mathutil_mtxA_from_mtxB_mult_right(partner_mtx.m);
             phys_split_vec(&car->momentum, (&delta2), (&momentum_along), (&momentum_across), car->speed, car->speed);
             mathutil_mtxA_push();
             phys_draw_color(1);
@@ -367,7 +366,7 @@ void phys_draw_hit_vecs(PhysObj *obj) {
 }
 
 void phys_draw_obj_vecs(PhysObj *obj) {
-    DDMtx matrix;
+    Mtx34 matrix;
     s16 angle1[3];
     s16 angle2[3];
     s16 angle3[3];
@@ -375,10 +374,10 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     f32 scale;
     phys_set_obj_alpha(obj, 0.0f);
     if (obj->id > 100) return;
-    mathutil_mtx_from_identity(&matrix);
-    mathutil_mtxA_from_mtx(&obj->mtx);
+    mathutil_mtx_from_identity(matrix.m);
+    mathutil_mtxA_from_mtx(obj->mtx);
     mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
-    mathutil_mtxA_from_mtxB_mult_right(&matrix);
+    mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     magnitude = obj->speed;
     if (!phys_dir_tiny(magnitude)) {
         mathutil_vec_to_euler(&obj->vel, angle1);
@@ -391,7 +390,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
         objput_draw_model_immediate(common_models->entries[7].model);
     }
     objput_set_add_color(1.0f, 1.0f, 0.0f, 1.0f);
-    mathutil_mtxA_from_mtxB_mult_right(&matrix);
+    mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     {
         f32 sum;
         f32 z;
@@ -415,10 +414,10 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     }
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
     phys_draw_hit_vecs(obj);
-    mathutil_mtx_from_identity(&matrix);
-    mathutil_mtxA_from_mtx(&obj->mtx);
+    mathutil_mtx_from_identity(matrix.m);
+    mathutil_mtxA_from_mtx(obj->mtx);
     mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
-    mathutil_mtxA_from_mtxB_mult_right(&matrix);
+    mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     objput_set_add_color(0.0f, 1.0f, 0.0f, 0.0f);
     {
         f32 sum;
@@ -442,7 +441,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
         objput_draw_model_immediate(common_models->entries[7].model);
     }
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
-    mathutil_mtxA_from_mtxB_mult_right(&obj->mtx);
+    mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
     mathutil_mtxA_translate(&obj->local_hit_point);
     mathutil_mtxA_scale_uniform(0.1f);
     gxutil_load_pos_nrm_mtxA();
@@ -450,10 +449,10 @@ void phys_draw_obj_vecs(PhysObj *obj) {
     objput_set_add_color(1.0f, 0.0f, 0.0f, 0.0f);
     objput_draw_model_immediate(common_models->entries[4].model);
     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
-    mathutil_mtx_from_identity(&matrix);
+    mathutil_mtx_from_identity(matrix.m);
     mathutil_mtxA_from_translate(&obj->stage_hit_pos);
-    mathutil_mtxA_to_mtx(&matrix);
-    mathutil_mtxA_from_mtxB_mult_right(&matrix);
+    mathutil_mtxA_to_mtx(matrix.m);
+    mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     mathutil_mtxA_rotate_x(0xC000);
     mathutil_mtxA_scale_uniform(10.0f);
     gxutil_load_pos_nrm_mtxA();
@@ -478,8 +477,8 @@ void phys_draw_obj(PhysObj *obj) {
     s32 degrees;
     f32 deg_to_angle;
     f32 alpha;
-    DDMtx mtx;
-    DDMtx tempMtx;
+    Mtx34 mtx;
+    Mtx34 tempMtx;
     s16 angles[3];
     f32 length;
     obj_addr = obj;
@@ -505,20 +504,20 @@ void phys_draw_obj(PhysObj *obj) {
             objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         }
     }
-    mathutil_mtxA_from_mtxB_mult_right(&obj->mtx);
+    mathutil_mtxA_from_mtxB_mult_right(obj->mtx);
     if ((FLAGS & PHYS_OBEY_BG_OP) != 0) {
         placed_objects = stcoli_data->objects;
         placed = &placed_objects[obj->placed_object_index];
         placed->flags &= 0x7FFFFFFF;
         alpha = phys_get_obj_alpha(obj);
         placed->transparency = 1.0f - alpha;
-        mathutil_mtxA_from_mtx(&obj->mtx);
+        mathutil_mtxA_from_mtx(obj->mtx);
         if (obj->type == PHYS_TYPE_ETANK || obj->type == PHYS_TYPE_FLAG0) {
             degrees = (game_frame_count * 6) % 360;
             deg_to_angle = 182.04444885253906f;
             mathutil_mtxA_rotate_y(deg_to_angle * (u32)degrees);
         }
-        mathutil_mtxA_to_mtx(&mtx);
+        mathutil_mtxA_to_mtx(mtx.m);
         background_draw_object_range(stcoli_data->objects, obj->placed_object_index, obj->placed_object_index, (Vec3 *)&mtx);
         placed->flags |= 0x80000000;
         for (i = 0; i < 4; i++) {
@@ -527,8 +526,8 @@ void phys_draw_obj(PhysObj *obj) {
                 placed->flags &= 0x7FFFFFFF;
                 alpha = phys_get_obj_alpha(obj);
                 placed->transparency = 1.0f - alpha;
-                mathutil_mtxA_from_mtx(&obj->mtx);
-                mathutil_mtxA_to_mtx(&mtx);
+                mathutil_mtxA_from_mtx(obj->mtx);
+                mathutil_mtxA_to_mtx(mtx.m);
                 background_draw_object_range(stcoli_data->objects, obj->extra_placed_object_indices[i], obj->extra_placed_object_indices[i], (Vec3 *)&mtx);
                 placed->flags |= 0x80000000;
             }
@@ -571,10 +570,10 @@ void phys_draw_obj(PhysObj *obj) {
         }
     }
     if ((FLAGS & PHYS_DISP_NORMAL) != 0) {
-        mathutil_mtx_from_identity(&tempMtx);
+        mathutil_mtx_from_identity(tempMtx.m);
         mathutil_mtxA_from_mtx(obj->mtx);
         mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
-        mathutil_mtxA_from_mtxB_mult_right(&tempMtx);
+        mathutil_mtxA_from_mtxB_mult_right(tempMtx.m);
         objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         length = mathutil_sqrt(phys_vec_sq_len(&obj->normal));
         if (!phys_dir_tiny(length)) {
@@ -1118,11 +1117,11 @@ s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Ve
         mathutil_mtxA_rotate_x(-0x8000);
     }
     mathutil_mtxA_translate(&rot);
-    mathutil_mtxA_to_mtx(&mtxB);
+    mathutil_mtxA_to_mtx(mtxB);
     mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lpos);
-    mathutil_mtxA_get_3x3(&mtxA);
+    mathutil_mtxA_get_3x3(mtxA);
     mathutil_mtxA_from_translate(prev_pos);
-    mathutil_mtxA_mult_right(&mtxA);
+    mathutil_mtxA_mult_right(mtxA);
     mathutil_mtxA_translate(&rot);
     mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lprev);
     result = phys_calc_cylinder_end_hit(&lprev, &lpos, &mtxB, point, normal, push, out, radius);
@@ -3652,14 +3651,14 @@ void phys_init_shadow_view(f32 width, f32 height) {
 
 void phys_append_shadow_tev_stage(AvMaterialCall *call) {
     s16 i;
-    u8 work[0x30];
+    Mtx work;
 
     gx_cache_set_tev_order(call->tev.stage, call->tev.coord, call->tev.map, 4);
     gx_cache_set_tev_op(call->tev.stage, 1);
     gx_cache_set_tex_coord_gen2(call->tev.coord, 0, 0, call->tev.texMtx, 0, 0x7d);
     gx_cache_load_tex_obj(&phys_shadow.block.tex_obj, call->tev.map);
     for (i = 0; i < phys_shadow.block.count; i++) {
-        C_MTXLightFrustum((f32 (*)[4])work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
+        C_MTXLightFrustum(work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
                     phys_shadow.block.light_left, phys_shadow.block.light_right, phys_shadow.block.light_near,
                     phys_shadow.block.light_scale_s, phys_shadow.block.light_scale_t, phys_shadow.block.light_trans_s, phys_shadow.block.light_trans_t);
         mathutil_mtx_mult(work, phys_shadow.block.mtx[i], work);
@@ -3732,8 +3731,8 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     gx_cache_load_tex_obj(model->textureObjects,1);
     origin=(Vec3){0.0f, 0.0f, 0.0f};
     mathutil_mtxA_from_translate(&origin);
-    mathutil_mtxA_to_mtx(&matrix);
-    mathutil_mtxA_from_mtxB_mult_right(&matrix);
+    mathutil_mtxA_to_mtx(matrix.m);
+    mathutil_mtxA_from_mtxB_mult_right(matrix.m);
     gxutil_load_pos_nrm_mtxA();
     f=0.0f;
     objput_set_mul_color(f,f,f,f);
@@ -3758,7 +3757,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
         for(k=0;k<phys_get_obj_count(i);k++) {
             visible=0; near=0; middle=0;
             p=phys_get_obj(i,k);
-            mathutil_mtxA_from_mtxB_mult_right(&p->mtx);
+            mathutil_mtxA_from_mtxB_mult_right(p->mtx);
             if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,MAX(MAX(p->scale.x, p->scale.y), p->scale.z))) visible=1;
             difference=p->sects[0]-car->progress->sects[0];
             distance=difference < 0 ? -difference : difference;
@@ -3800,8 +3799,8 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             mathutil_mtxA_rotate_y(angles.angle_y);
             mathutil_mtxA_rotate_x(angles.angle_x);
             mathutil_mtxA_scale_xyz(size,size,depth);
-            mathutil_mtxA_to_mtx(&matrix);
-            mathutil_mtxA_from_mtxB_mult_right(&matrix);
+            mathutil_mtxA_to_mtx(matrix.m);
+            mathutil_mtxA_from_mtxB_mult_right(matrix.m);
             gxutil_load_pos_nrm_mtxA();
             if(p->id==4 && phys_objs_overlap_xz(p,&phys_rock_objs[3]) ) continue;
             if(p->id==15 && phys_objs_overlap_xz(p,&phys_rock_objs[16]) ) continue;

@@ -472,7 +472,7 @@ void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, 
         mathutil_mtxA_rotate_z(mask->rotation_z);
     }
     mathutil_mtxA_invert();
-    mathutil_mtxA_to_mtx(&mtx);
+    mathutil_mtxA_to_mtx(mtx.m);
     tex_coord_id = tex_coord & 0xFF;
     tex_mtx_id = tex_mtx & 0xFF;
     gx_cache_set_tex_coord_gen2(tex_coord_id, 1, 4, tex_mtx_id, 0, 125);
@@ -1777,7 +1777,7 @@ void sprite_additive_callback(const FontDrawPacket *packet, FontVertex *vertices
 
 /* fzgx:begin sprite_gradient_callback */
 void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices) {
-    u8 scratch[0x30];
+    Mtx scratch;
     FontDrawPacket *state;
     BitmapResource *entry;
     BitmapImages *obj;
@@ -1791,9 +1791,9 @@ void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices
         mathutil_mtxA_scale_xyz(state->scale_x, state->scale_y, 1.0f);
         mathutil_mtxA_rotate_z(state->rotation_z);
         mathutil_mtxA_invert();
-        mathutil_mtxA_to_mtx(&scratch[0]);
+        mathutil_mtxA_to_mtx(scratch);
         gx_cache_set_tex_coord_gen2(1, 1, 4, 0x21, 0, 0x7d);
-        GXLoadTexMtxImm(&scratch[0], 0x21, 1);
+        GXLoadTexMtxImm(scratch, 0x21, 1);
         value = state->image;
         index = (value >> 8) & 0xffff;
         entry = bitmap_records;

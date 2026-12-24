@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/live_camera.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
@@ -2360,7 +2361,7 @@ void live_camera_init_offset_shot(LiveCamera *c)
     }
     car_get_body_mtx(c->car_index, &c->follow_mtx);
     car_get_pos(c->car_index, &a);
-    mathutil_mtxA_set_3x3(&c->follow_mtx);
+    mathutil_mtxA_set_3x3(c->follow_mtx);
     mathutil_mtxA_set_translate((Vec3 *)(void *)&a);
     mathutil_mtxA_tf_point(&live_camera_offset_shot_positions[c->shot_preset].offset, &c->pos);
     c->intr = a;
@@ -2448,7 +2449,7 @@ void live_camera_init_mounted_shot(LiveCamera *c)
     car_get_pos(c->car_index, &pos);
     if (live_camera_mounted_shot_presets[c->shot_preset].use_model_mtx != 0) {
         car_get_model_mtx(c->car_index, &c->follow_mtx);
-        mathutil_mtxA_from_mtx(&c->follow_mtx);
+        mathutil_mtxA_from_mtx(c->follow_mtx);
         mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[c->shot_preset].pos, &c->pos);
     }
 }
@@ -2481,7 +2482,7 @@ void live_camera_update_mounted_shot(LiveCamera *state) {
     car_get_pos(state->car_index, &pos);
     if (live_camera_mounted_shot_presets[state->shot_preset].use_model_mtx != 0) {
         car_get_model_mtx(state->car_index, &mtx);
-        mathutil_mtxA_from_mtx(&mtx);
+        mathutil_mtxA_from_mtx(mtx);
         mathutil_mtxA_to_mtx(state->follow_mtx);
     } else {
         car_get_body_mtx(state->car_index, &mtx);
@@ -2616,7 +2617,7 @@ static inline f32 live_camera_dist_sq(Vec3 *a, Vec3 *b) {
 
 // Pick the car nearest to the viewed one, sit on it and look back at the viewed car.
 void live_camera_init_rival_shot(LiveCamera *cam) {
-    u8 mtx[0x30];
+    Mtx mtx;
     Vec3 target;
     Vec3 point;
     f32 best;
@@ -2652,7 +2653,7 @@ void live_camera_init_rival_shot(LiveCamera *cam) {
         return;
     }
     car_get_body_mtx(live_camera_rival_car, mtx);
-    mathutil_mtx_copy(mtx, &cam->follow_mtx);
+    mathutil_mtx_copy(mtx, cam->follow_mtx);
     car_get_pos(live_camera_rival_car, &point);
     mathutil_mtxA_set_3x3(mtx);
     mathutil_mtxA_set_translate(&point);
@@ -2679,7 +2680,7 @@ static inline Vec3 live_camera_get_point_or_interest(LiveCamera *cam, Vec3 *p) {
 }
 
 void live_camera_update_rival_shot(LiveCamera *cam) {
-    u8 mtx[0x30];
+    Mtx mtx;
     Vec3 target;
     Vec3 pt;
     Vec3 up;

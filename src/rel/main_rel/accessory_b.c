@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "rel/main_rel/replay_api.h"
 #include "dol/mtx.h"
@@ -44,7 +45,7 @@
 
 typedef struct {
     OrdTblNode node;
-    u8 mtx[0x30];
+    Mtx mtx;
     f32 scale;
     char text[1];
 } DisplayData;

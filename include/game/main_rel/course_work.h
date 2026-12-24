@@ -12,6 +12,7 @@
 #include "game/course_data.h"
 #include "game/motes.h"
 #include "game/vec3.h"
+#include "game/mtx34.h"
 #include "dol/av_model.h"
 
 /* The memory behind current_background.work. Every course lays it out its own way; the course is the one whose handlers
@@ -210,7 +211,7 @@ typedef struct BgBigWork {
 typedef struct BgCasDice {
     u8 count;
     CourseObject *objects[16];
-    f32 texture_mtx[4][12];
+    Mtx texture_mtx[4];
     u32 scissor_left[4];
     u32 scissor_top[4];
     u32 scissor_width[4];
@@ -286,11 +287,11 @@ typedef struct {
     Vec3 pos[4];
     Vec3 dir[4];
     Vec3 up[4];
-    f32 car_mtx[4][12];
+    Mtx car_mtx[4];
     Vec3 target[4];
     Vec3 road_forward[4];
-    f32 look_mtx[4][12];
-    f32 camPointMtx[16][12];
+    Mtx look_mtx[4];
+    Mtx camPointMtx[16];
 } BgTowSearch;
 
 /* The background work of the tower stage (current_background.work). */
@@ -301,7 +302,7 @@ typedef struct {
     f32 window_tex_s[64];
     f32 window_tex_t[64];
     f32 window_tex2_t[64];
-    f32 windowMtx[64][12];
+    Mtx windowMtx[64];
     void *model;
     BgTowSearch search;
 } BgTowWork;

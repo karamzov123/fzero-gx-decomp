@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dolphin/gx/GXPriv.h"
 #include "rel/main_rel/screen.h"
 #include "minmax.h"
@@ -426,9 +427,9 @@ struct ScreenCopyRect;
 void *screen_effect_draw(ScreenEffect *effect)
 {
     Vec3 corners[4]; /* top left, top right, bottom right, bottom left */
-    f32 mode15_identity_mtx[12];
-    f32 mode36_identity_mtx[12];
-    f32 mode29_tex_mtx[12];
+    Mtx mode15_identity_mtx;
+    Mtx mode36_identity_mtx;
+    Mtx mode29_tex_mtx;
     f32 mode15_ind_mtx[6];
     f32 mode36_ind_mtx[6];
     f32 mode29_ind_mtx[6];
@@ -822,11 +823,11 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_cull_mode(2);
         if (effect->mode == 15) {
             mathutil_mtx_from_identity(mode15_identity_mtx);
-            mode15_ind_mtx[0] = 0.5f * mode15_identity_mtx[0];
-            mode15_ind_mtx[1] = 0.5f * mode15_identity_mtx[1];
+            mode15_ind_mtx[0] = 0.5f * mode15_identity_mtx[0][0];
+            mode15_ind_mtx[1] = 0.5f * mode15_identity_mtx[0][1];
             mode15_ind_mtx[2] = 0.0f;
-            mode15_ind_mtx[3] = 0.5f * mode15_identity_mtx[4];
-            mode15_ind_mtx[4] = 0.5f * mode15_identity_mtx[5];
+            mode15_ind_mtx[3] = 0.5f * mode15_identity_mtx[1][0];
+            mode15_ind_mtx[4] = 0.5f * mode15_identity_mtx[1][1];
             mode15_ind_mtx[5] = 0.0f;
             gx_cache_set_ind_tex_mtx(1, mode15_ind_mtx, 1);
             gx_cache_set_num_ind_stages(1);
@@ -888,11 +889,11 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_cull_mode(2);
         if (effect->mode == 15) {
             mathutil_mtx_from_identity(mode36_identity_mtx);
-            mode36_ind_mtx[0] = 0.5f * mode36_identity_mtx[0];
-            mode36_ind_mtx[1] = 0.5f * mode36_identity_mtx[1];
+            mode36_ind_mtx[0] = 0.5f * mode36_identity_mtx[0][0];
+            mode36_ind_mtx[1] = 0.5f * mode36_identity_mtx[0][1];
             mode36_ind_mtx[2] = 0.0f;
-            mode36_ind_mtx[3] = 0.5f * mode36_identity_mtx[4];
-            mode36_ind_mtx[4] = 0.5f * mode36_identity_mtx[5];
+            mode36_ind_mtx[3] = 0.5f * mode36_identity_mtx[1][0];
+            mode36_ind_mtx[4] = 0.5f * mode36_identity_mtx[1][1];
             mode36_ind_mtx[5] = 0.0f;
             gx_cache_set_ind_tex_mtx(1, mode36_ind_mtx, 1);
             gx_cache_set_num_ind_stages(1);
@@ -1069,10 +1070,10 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_ind_tex_mtx(1, mode29_ind_mtx, 1);
         gx_cache_set_ind_tex_coord_scale(0, 0, 0);
         mathutil_mtx_from_identity(mode29_tex_mtx);
-        mode29_tex_mtx[0] = 5.0f;
-        mode29_tex_mtx[5] = 15.0f;
-        mode29_tex_mtx[3] = 0.0f;
-        mode29_tex_mtx[7] = 0.01f * game_frame_count;
+        mode29_tex_mtx[0][0] = 5.0f;
+        mode29_tex_mtx[1][1] = 15.0f;
+        mode29_tex_mtx[0][3] = 0.0f;
+        mode29_tex_mtx[1][3] = 0.01f * game_frame_count;
         GXLoadTexMtxImm(mode29_tex_mtx, 36, 1);
         gx_cache_set_tev_color_in(0, 15, 15, 15, 8);
         gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
@@ -1752,16 +1753,16 @@ void screen_effect_setup_noise_tev(void) {
 }
 
 void screen_effect_load_noise_mtx(void) {
-    f32 first[16];
-    f32 second[8];
+    Mtx first;
+    Mtx second;
     f32 values[6];
 
-    mathutil_mtx_from_identity(&first[4]);
-    values[0] = 0.5f * first[4];
-    values[1] = 0.5f * first[5];
+    mathutil_mtx_from_identity(first);
+    values[0] = 0.5f * first[0][0];
+    values[1] = 0.5f * first[0][1];
     values[2] = 0.0f;
-    values[3] = 0.5f * first[8];
-    values[4] = 0.5f * first[9];
+    values[3] = 0.5f * first[1][0];
+    values[4] = 0.5f * first[1][1];
     values[5] = 0.0f;
     gx_cache_set_ind_tex_mtx(1, values, 1);
     gx_cache_set_ind_tex_coord_scale(0, 0, 0);

@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/car_api.h"
 #include "game/main_rel/live_camera_types.h"
 #include "dol/av.h"
@@ -131,8 +132,8 @@ void bg_tow_update_windows(BgTowWork *work) {
 void bg_tow_draw_windows(BgTowWork *work) {
     s32 i;
     CourseObject *obj;
-    f32 window_tex_mtx[12];
-    f32 window_tex2_mtx[12];
+    Mtx window_tex_mtx;
+    Mtx window_tex2_mtx;
 
     for (i = 0; i < work->windowCount; i++) {
         obj = work->windows[i];
@@ -142,11 +143,11 @@ void bg_tow_draw_windows(BgTowWork *work) {
             mathutil_mtxA_translate(&((AvModel *)work->model)->center);
             gxutil_load_pos_nrm_mtxA();
             mathutil_mtx_from_identity(window_tex_mtx);
-            window_tex_mtx[3] = work->window_tex_s[i];
-            window_tex_mtx[7] = work->window_tex_t[i];
+            window_tex_mtx[0][3] = work->window_tex_s[i];
+            window_tex_mtx[1][3] = work->window_tex_t[i];
             objput_set_tex_mtx(0, window_tex_mtx);
             mathutil_mtx_from_identity(window_tex2_mtx);
-            window_tex2_mtx[7] = work->window_tex2_t[i];
+            window_tex2_mtx[1][3] = work->window_tex2_t[i];
             objput_set_tex_mtx(1, window_tex2_mtx);
             objput_draw_model(work->model);
         }
@@ -261,7 +262,7 @@ void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotatio
     CourseObject *part;
     s32 i;
     BgTowSearch *list;
-    f32 mtx[12];
+    Mtx mtx;
     CourseObject parts[17];
 
     list = &work->search;

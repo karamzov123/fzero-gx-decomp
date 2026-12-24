@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/coli_b_api.h"
@@ -80,10 +81,6 @@ typedef struct {
     char *name;
     s32 frame;
 } OpReplay;
-
-typedef struct {
-    f32 m[3][4];
-} OpMtx;
 
 
 
@@ -1217,7 +1214,7 @@ static char operation_str_guide_start_jpn[] = "\221\200\215\354\220\340\226\276\
 
 void operation_watch_main(void) {
     RaceState work;
-    OpMtx place_mtx, aim_mtx;
+    Mtx34 place_mtx, aim_mtx;
     LightDef light;
     Vec3 view_axis, model_dir;
     Quat quat;
@@ -1365,23 +1362,23 @@ void operation_watch_main(void) {
     mathutil_vec_normalize_len(&model_dir);
     mathutil_quat_from_two_vecs(&quat, &view_axis, &model_dir);
     mathutil_mtxA_from_quat(&quat);
-    mathutil_mtxA_to_mtx(&aim_mtx);
+    mathutil_mtxA_to_mtx(aim_mtx.m);
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(200.0f * scale, -120.0f * scale, -0.01f);
     mathutil_mtxA_scale_uniform(10.0f * scale);
-    mathutil_mtxA_to_mtx(&place_mtx);
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_to_mtx(place_mtx.m);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
     if (model3) objput_draw_model_immediate(model3);
     objput_set_mul_color(1.0f, 1.0 - PPC_FABS(d), 1.0 - PPC_FABS(d), 1.0f);
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_rotate_x(-10240.0f * d);
     mathutil_mtxA_translate_xyz(1.8f, 0.0f, 0.0f);
     gxutil_load_pos_nrm_mtxA();
     if (model0) objput_draw_model_immediate(model0);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     objput_set_mul_color(1.0f, 1.0 - PPC_FABS(e), 1.0 - PPC_FABS(e), 1.0f);
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_rotate_x(-10240.0f * e);
     mathutil_mtxA_translate_xyz(-1.8f, 0.0f, 0.0f);
     gxutil_load_pos_nrm_mtxA();
@@ -1400,23 +1397,23 @@ void operation_watch_main(void) {
     mathutil_vec_normalize_len(&model_dir);
     mathutil_quat_from_two_vecs(&quat, &view_axis, &model_dir);
     mathutil_mtxA_from_quat(&quat);
-    mathutil_mtxA_to_mtx(&aim_mtx);
+    mathutil_mtxA_to_mtx(aim_mtx.m);
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(200.0f * scale, 20.0f * scale, -0.01f);
     mathutil_mtxA_rotate_z(-4096.0f * a);
     mathutil_mtxA_rotate_x(-2048.0f * b);
     mathutil_mtxA_scale_uniform(10.0f * scale);
-    mathutil_mtxA_to_mtx(&place_mtx);
+    mathutil_mtxA_to_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
     if (model5) objput_draw_model_immediate(model5);
     if (c > 0.0f) objput_set_mul_color(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_translate_xyz(1.1f, 0.0f, -0.51f);
     if (c > 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model6) objput_draw_model_immediate(model6);
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
     if (c < 0.0f) objput_set_mul_color(1.0f, 1.0 - PPC_FABS(c), 1.0 - PPC_FABS(c), 1.0f);
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     mathutil_mtxA_translate_xyz(-1.1f, 0.0f, -0.51f);
     if (c < 0.0f) mathutil_mtxA_rotate_y(4096.0f * c);
     if (model7) objput_draw_model_immediate(model7);
@@ -1426,10 +1423,10 @@ void operation_watch_main(void) {
         objput_set_add_color(0.8f, 0.8f, 0.8f, 0.8f);
         operation_flash_frames--;
     }
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
     if (model1) objput_draw_model_immediate(model1);
-    mathutil_mtxA_from_mtx(&place_mtx);
+    mathutil_mtxA_from_mtx(place_mtx.m);
     gxutil_load_pos_nrm_mtxA();
     if (operation_flash_frames > 0) {
         objput_set_add_color(0.8f, 0.8f, 0.8f, 0.8f);

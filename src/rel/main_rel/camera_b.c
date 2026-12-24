@@ -1,3 +1,4 @@
+#include "dol/render.h"
 #include "dol/mathutil_angle.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/replay_api.h"
@@ -114,8 +115,6 @@ extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);
 extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
 extern void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
-extern s32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
-extern s32 mathutil_vec_is_nan_or_inf(f32 *vec);
 extern int coli_find_nearest_sect(void *, void *);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
 extern void camera_load_goal_move(GameCamera *camera);
@@ -218,7 +217,7 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
     camera_get_view_preset( cam, &out);
     car_get_pos(cam->car_index, &pos);
     car_get_body_mtx(cam->car_index, &cam->mtx);
-    mathutil_mtxA_set_3x3(&cam->mtx);
+    mathutil_mtxA_set_3x3(cam->mtx);
     mathutil_mtxA_set_translate(&pos);
     {
         Vec3 up = {0.0f, 1.0f, 0.0f};
@@ -238,10 +237,10 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
     cam->pos_drop = 0.0f;
     cam->intr_drop = 0.0f;
     cam->boost_frames = 0;
-    mathutil_mtxA_set_3x3(&cam->mtx);
+    mathutil_mtxA_set_3x3(cam->mtx);
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_tf_point( (&cam->offset), (&cam->pos));
-    mathutil_mtxA_set_3x3(&cam->mtx);
+    mathutil_mtxA_set_3x3(cam->mtx);
     mathutil_mtxA_set_translate(&cam->pos);
     mathutil_mtxA_rotate_x(cam->pitch);
     camera_update_look(cam);
@@ -277,10 +276,10 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
             half = step / 2.0;
             cam->pitch = angle + half;
         }
-        mathutil_mtxA_set_3x3(&cam->mtx);
+        mathutil_mtxA_set_3x3(cam->mtx);
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_tf_point( (&cam->offset), (&cam->pos));
-        mathutil_mtxA_set_3x3(&cam->mtx);
+        mathutil_mtxA_set_3x3(cam->mtx);
         mathutil_mtxA_set_translate(&cam->pos);
         mathutil_mtxA_rotate_x(cam->pitch);
         camera_update_look(cam);
@@ -706,8 +705,8 @@ void GameCameraExec(GameCamera *cam) {
     }
     bad = 0;
     debug_text_set_pos_in_cells(20,5);
-    if (mathutil_mtx_is_nan_or_inf((f32 *)cam->cam_mtx)) { debug_text_puts("NaN cam_mtx\n"); bad = 1; }
-    if (mathutil_mtx_is_nan_or_inf((f32 *)cam->cam_old_mtx)) { debug_text_puts("NaN cam_old_mtx\n"); bad = 1; }
+    if (mathutil_mtx_is_nan_or_inf(cam->cam_mtx)) { debug_text_puts("NaN cam_mtx\n"); bad = 1; }
+    if (mathutil_mtx_is_nan_or_inf(cam->cam_old_mtx)) { debug_text_puts("NaN cam_old_mtx\n"); bad = 1; }
     if (mathutil_vec_is_nan_or_inf((f32 *)&cam->pos)) { debug_text_puts("NaN cam_pos\n"); bad = 1; }
     if (mathutil_vec_is_nan_or_inf((f32 *)&cam->up_vec)) { debug_text_puts("NaN cam_up_vec\n"); bad = 1; }
     if (mathutil_vec_is_nan_or_inf((f32 *)&cam->intr)) { debug_text_puts("NaN cam_intr\n"); bad = 1; }
@@ -793,7 +792,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     flag = ((ent->road.m_search >> 24) & 1);
     car_get_pos(self->car_index, &pos);
     car_get_body_mtx(self->car_index, &body_mtx);
-    mathutil_mtxA_set_3x3(&body_mtx);
+    mathutil_mtxA_set_3x3(body_mtx.m);
 
     mathutil_mtxA_set_translate(&pos);
 
@@ -807,7 +806,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
 
     sect_id = coli_find_nearest_sect(&high_point, &ratio_bits);
     coli_sweep_course(&hit_point, &high_point, &ratio_bits, &hit_normal, 0x80000 + 1, &sect_id, 1, 0, 0, 0);
-    mathutil_mtxA_set_3x3(&body_mtx);
+    mathutil_mtxA_set_3x3(body_mtx.m);
 
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_rigid_inv_tf_point(&hit_point, &hit_point);
@@ -1095,7 +1094,7 @@ void camera_blend_goal_move(GameCamera *cam) {
         car_get_pos(cam->car_index, &pos);
         car_get_tilt_mtx(cam->car_index, mtx);
         mathutil_mtx_quat_slerp(&cam->mtx, 0.1f, mtx, &cam->mtx);
-        mathutil_mtxA_set_3x3(&cam->mtx);
+        mathutil_mtxA_set_3x3(cam->mtx);
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_tf_point(&cam->offset, &cam->pos);
         mathutil_mtxA_tf_point(&cam->intr_offset, &cam->intr);

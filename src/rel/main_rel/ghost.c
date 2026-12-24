@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "rel/main_rel/replay_api.h"
@@ -212,7 +213,7 @@ u32 ghost_run_kept_num;
 u32 ghost_spin_attack_frames;
 f32 ghost_buffer_free_ratio;
 u32 ghost_airborne_frames;
-GMtx ghost_matrices[5];
+Mtx34 ghost_matrices[5];
 GVec ghost_car_positions[5];
 s32 ghost_time_diffs[5];
 u8 ghost_body_matrices[5][0x30];
@@ -357,7 +358,7 @@ s32 ghost_frame_nums[5];
 
 CarLoadEntry ghost_car_load_entry[5];
 
-GMtx ghost_draw_mtxs[5];
+Mtx34 ghost_draw_mtxs[5];
 
 CarBody ghost_car_bodies[5];
 
@@ -1918,8 +1919,8 @@ void ghost_disp_race(void) {
     f32 len;
     f32 alpha;
     u16 frames;
-    GMtx mtx;
-    GMtx base_mtx;
+    Mtx34 mtx;
+    Mtx34 base_mtx;
     GVec pos;
     GVec cam;
 
@@ -1942,8 +1943,8 @@ void ghost_disp_race(void) {
     }
     best = 0x80000001;  /* fzgx-allow: A1 sentinel (INT_MIN + 1), not an address */
     for (i = 0; i < ghost_count; i++) {
-        mem_util_set(&ghost_draw_mtxs[i], 0, sizeof(GMtx));
-        mathutil_mtx_copy(&ghost_matrices[i], &mtx);
+        mem_util_set(&ghost_draw_mtxs[i], 0, sizeof(Mtx34));
+        mathutil_mtx_copy(ghost_matrices[i].m, mtx.m);
         pos = ghost_car_positions[i];
         {
             s32 t = ghost_time_diffs[i];
@@ -1955,7 +1956,7 @@ void ghost_disp_race(void) {
             if (i == 0 && ghost_playback_frames[0] <= 1) {
                 GVec up = {0.0f, 0.34f, 0.0f};
                 mathutil_mtxA_from_identity();
-                mathutil_mtxA_to_mtx(&base_mtx);
+                mathutil_mtxA_to_mtx(base_mtx.m);
                 ghost_update_car_body(&ghost_car_bodies[1], 0, &up, &up, &base_mtx);
                 StoryGhostStartDisp();
                 burner_set_new_burner_brightness(0.3f);
@@ -1991,7 +1992,7 @@ void ghost_disp_race(void) {
             objput_set_z_mode(1, 3, 1);
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&cam);
-            mathutil_mtxA_mult_right(&mtx);
+            mathutil_mtxA_mult_right(mtx.m);
             mathutil_mtxA_scale_uniform((0.05f + len) / len);
             gxutil_load_pos_nrm_mtxA();
             objput_set_alpha(0.01f);
@@ -2021,8 +2022,8 @@ void ghost_disp_race(void) {
             }
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&pos);
-            mathutil_mtxA_mult_right(&mtx);
-            mathutil_mtxA_to_mtx(&ghost_draw_mtxs[i]);
+            mathutil_mtxA_mult_right(mtx.m);
+            mathutil_mtxA_to_mtx(ghost_draw_mtxs[i].m);
             gxutil_load_pos_nrm_mtxA();
             {
                 s32 j;
@@ -2031,9 +2032,9 @@ void ghost_disp_race(void) {
                         PPC_FABS(ghost_positions[i].y - ghost_positions[j].y) < 0.0010000000474974513 &&
                         PPC_FABS(ghost_positions[i].z - ghost_positions[j].z) < 0.0010000000474974513) {
                         if (game_frame_count / 60 % 5 == i) {
-                            mem_util_set(&ghost_draw_mtxs[j], 0, sizeof(GMtx));
+                            mem_util_set(&ghost_draw_mtxs[j], 0, sizeof(Mtx34));
                         } else {
-                            mem_util_set(&ghost_draw_mtxs[i], 0, sizeof(GMtx));
+                            mem_util_set(&ghost_draw_mtxs[i], 0, sizeof(Mtx34));
                         }
                     }
                     break;
@@ -2052,7 +2053,7 @@ void ghost_disp_race(void) {
                 objput_set_mul_color(d, d, 0.7f, d);
             }
             if (ghost_cars[i] != NULL) {
-                mathutil_mtxA_to_mtx(&mtx);
+                mathutil_mtxA_to_mtx(mtx.m);
                 if (ghost_cars[i]->flags & 0x4000000) {
                     if (ghost_cars[i]->parts == NULL) {
                         return;
@@ -2194,8 +2195,8 @@ void ghost_draw_cars(void) {
     f32 len;
     f32 fade;
     s8 model;
-    GMtx mtx;
-    GMtx base_mtx;
+    Mtx34 mtx;
+    Mtx34 base_mtx;
     Vec3 pos;
     Vec3 cam;
 
@@ -2211,7 +2212,7 @@ void ghost_draw_cars(void) {
     }
     best = -32767;
     for (i = 0; i < ghost_count; i++) {
-        mathutil_mtx_copy(&ghost_matrices[i], &mtx);
+        mathutil_mtx_copy(ghost_matrices[i].m, mtx.m);
         pos = ghost_car_positions[i];
         {
             s32 t = ghost_time_diffs[i];
@@ -2233,7 +2234,7 @@ void ghost_draw_cars(void) {
             objput_set_z_mode(1, 3, 1);
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&cam);
-            mathutil_mtxA_mult_right(&mtx);
+            mathutil_mtxA_mult_right(mtx.m);
             mathutil_mtxA_scale_uniform((0.05f + len) / len);
             gxutil_load_pos_nrm_mtxA();
             objput_set_alpha(0.01f);
@@ -2263,7 +2264,7 @@ void ghost_draw_cars(void) {
             }
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&pos);
-            mathutil_mtxA_mult_right(&mtx);
+            mathutil_mtxA_mult_right(mtx.m);
             gxutil_load_pos_nrm_mtxA();
             av_material_set_blend_override(4, 1);
             if (ghost_last_is_own_run != 0 && i == ghost_count - 1) {
@@ -2275,7 +2276,7 @@ void ghost_draw_cars(void) {
             }
             if (ghost_cars[i] != NULL) {
                 model = ghost_cars[i]->lod;
-                mathutil_mtxA_to_mtx(&base_mtx);
+                mathutil_mtxA_to_mtx(base_mtx.m);
                 if (ghost_cars[i]->flags & 0x4000000) {
                     if (ghost_cars[i]->parts == NULL) {
                         return;
@@ -3778,7 +3779,7 @@ void StoryGhostStartDisp(void) {
         objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
         av_material_set_blend_override(4, 1);
         mathutil_mtxA_from_quat(&quat);
-        mathutil_mtxA_to_mtx(&mtx);
+        mathutil_mtxA_to_mtx(mtx);
 
         ghost_car_bodies[1].pos = pos;
         ghost_car_bodies[1].pos.y += height;
@@ -3789,7 +3790,7 @@ void StoryGhostStartDisp(void) {
         mathutil_mtxA_from_mtxB();
         mathutil_mtxA_translate(&pos);
         mathutil_mtxA_translate_xyz(0.0f, height, 0.0f);
-        mathutil_mtxA_mult_right(&mtx);
+        mathutil_mtxA_mult_right(mtx);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.5f * scale);
         objput_draw_model_immediate(((Car *)ghost_cars[0])->lods[0].models[0]);

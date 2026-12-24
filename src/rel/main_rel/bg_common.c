@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "game/main_rel/background_name_rule.h"
 #include "dol/av_material.h"
 #include "dol/av.h"
@@ -93,7 +94,7 @@ typedef struct {
     Vec3 mid;
     Vec3 end;
     StarterBasis basis;
-    u8 mtx[0x30];
+    Mtx mtx;
     f32 angle;
     u16 timer;
     u8 seconds_left;
@@ -359,7 +360,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
     Vec3 *point;
     s32 remaining;
     f32 distance, glow_gain, glow_excess, glow_scale, glow_alpha, flare_excess, unit, flare_alpha;
-    f32 mtx[12];
+    Mtx mtx;
     f32 proj_params[7];
     Vec3 beam_dir;
     Vec3 light_color;
@@ -704,7 +705,7 @@ void sun_flare_draw_node(OrdTblNode *ord_node) {
     f32 halo_angle_base;
     f32 max_intensity;
     f32 halo_size;
-    u32 mtx[12];
+    Mtx mtx;
     f32 proj_params[7];
     Vec3 view_pos;
     f32 fovy;
@@ -1155,7 +1156,7 @@ extern u32 camera_get_current_view_kind(void);
 typedef struct StarterState {
     Vec3 pos;            /* 0x00 (0) */
     u8 pad_0C[0x3C];
-    u8 mtx[0x30];       /* 0x48 (72) */
+    Mtx mtx;       /* 0x48 (72) */
     f32 angle;          /* 0x78 (120) */
     u8 pad_7C[3];
     u8 hidden;          /* 0x7F (127) */

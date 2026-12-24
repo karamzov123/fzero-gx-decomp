@@ -345,10 +345,10 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     snap.y = 6.0f * (s32)(0.16666667f * snap.y);
     snap.z = 6.0f * (s32)(0.16666667f * snap.z);
     mathutil_mtxA_translate(&snap);
-    mathutil_mtxA_to_mtx(&mtxA);
+    mathutil_mtxA_to_mtx(mtxA.m);
     mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
     mathutil_mtxA_translate(&snap);
-    mathutil_mtxA_to_mtx(&mtxB);
+    mathutil_mtxA_to_mtx(mtxB.m);
 
     for (i = -1; i <= 1; i++) {
         offset.z = 6.0f * i;
@@ -356,12 +356,12 @@ void bg_fir_draw_motes(BgFirWork *obj) {
             offset.y = 6.0f * j;
             for (k = -1; k <= 1; k++) {
                 offset.x = 6.0f * k;
-                mathutil_mtxA_from_mtx(&mtxA);
+                mathutil_mtxA_from_mtx(mtxA.m);
                 mathutil_mtxA_translate(&offset);
-                mathutil_mtxA_to_mtx(&mtxC);
-                mathutil_mtxA_from_mtx(&mtxB);
+                mathutil_mtxA_to_mtx(mtxC.m);
+                mathutil_mtxA_from_mtx(mtxB.m);
                 mathutil_mtxA_translate(&offset);
-                mathutil_mtxA_to_mtx(&mtxD);
+                mathutil_mtxA_to_mtx(mtxD.m);
 
                 node = effect->motes;
                 for (n = 36; n > 0; n--, node++) {
@@ -371,7 +371,7 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                     }
                     size = 2.0f * node->size;
                     grow = CLAMP_LOW_FIRST(3.8f * effect->camera_speed + 1.0f, 1.0f, 20.0f);
-                    mathutil_mtxA_from_mtx(&mtxC);
+                    mathutil_mtxA_from_mtx(mtxC.m);
                     if (test_sphere_in_frustum(&node->pos, size * grow) == 0) {
                         continue;
                     }
@@ -388,7 +388,7 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                     } else if (dist < 1.0f) {
                         alpha *= dist;
                     }
-                    mathutil_mtxA_from_mtx(&mtxD);
+                    mathutil_mtxA_from_mtx(mtxD.m);
                     prev_pos.x = node->pos.x - node->vel.x;
                     prev_pos.y = node->pos.y - node->vel.y;
                     prev_pos.z = node->pos.z - node->vel.z;

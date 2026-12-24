@@ -1,3 +1,5 @@
+#include "game/mtx34.h"
+#include "dol/mtx.h"
 #include "game/quat.h"
 #include "msl/math_functions.h"
 #include "game/vec3.h"
@@ -7,7 +9,6 @@
  * the original (psq_l/psq_st and ps_* arithmetic, no compiler frame); the light projection
  * matrices are C. */
 
-typedef f32 Mtx[3][4];
 
 
 /* C_MTXIdentity and __PSMTXRotAxisRadInternal follow zeldaret/tp (CC0, dcb97bed, libs/dolphin/src/mtx/mtx.c).
@@ -213,7 +214,7 @@ void C_MTXLightFrustum(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32
     m[2][3] = 0.0f;
 }
 
-void C_MTXLightPerspective(f32 *out, f32 fovY, f32 aspect, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
+void C_MTXLightPerspective(Mtx m, f32 fovY, f32 aspect, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
     f32 inv;
 
     fovY = 0.5f * fovY;
@@ -221,16 +222,16 @@ void C_MTXLightPerspective(f32 *out, f32 fovY, f32 aspect, f32 scaleS, f32 scale
     fovY = tanf(fovY);
 
     inv = 1.0f / fovY;
-    out[0] = scaleS * (inv / aspect);
-    out[1] = 0.0f;
-    out[2] = -transS;
-    out[3] = 0.0f;
-    out[4] = 0.0f;
-    out[5] = inv * scaleT;
-    out[6] = -transT;
-    out[7] = 0.0f;
-    out[8] = 0.0f;
-    out[9] = 0.0f;
-    out[10] = -1.0f;
-    out[11] = 0.0f;
+    m[0][0] = scaleS * (inv / aspect);
+    m[0][1] = 0.0f;
+    m[0][2] = -transS;
+    m[0][3] = 0.0f;
+    m[1][0] = 0.0f;
+    m[1][1] = inv * scaleT;
+    m[1][2] = -transT;
+    m[1][3] = 0.0f;
+    m[2][0] = 0.0f;
+    m[2][1] = 0.0f;
+    m[2][2] = -1.0f;
+    m[2][3] = 0.0f;
 }

@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "game/main_rel/shadow_map.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/render.h"
@@ -107,7 +108,7 @@ void shadowmap_render(ShadowMap *map) {
     Vec3 *vec;
     f32 ax, ay, az;
     f32 ortho[16];
-    f32 view[12];
+    Mtx view;
     f32 viewport[6];
     f32 proj[7];
     Vec3 eye;

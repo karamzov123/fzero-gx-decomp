@@ -3,9 +3,13 @@
 
 #include "types.h"
 
-/* A 3x4 matrix that can be copied by assignment. */
+/* The SDK's matrix: three rows, the translation is the last column. */
+typedef f32 Mtx[3][4];
+typedef f32 (*MtxPtr)[4];
+
+/* The same as something that can be copied by assignment. */
 typedef struct Mtx34 {
-    f32 m[3][4];
+    Mtx m;
 } Mtx34;
 
 #endif
