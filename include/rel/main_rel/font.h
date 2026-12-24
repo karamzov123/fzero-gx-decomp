@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_FONT_H
 
 #include "types.h"
+#include "dolphin/gx/GXTexObj.h"
 #include "game/main_rel/objput_types.h"
 #include "game/main_rel/font_types.h"
 #include "game/scene_work.h"
@@ -78,8 +79,8 @@ extern volatile s32 font_file_dma_busy;
 // frustum_saved: .bss size 0x84, 0 refs from font.c
 extern Frustum frustum_saved;
 
-// sprite_pixels_tex_obj: .bss size 0x20, 2 refs from font.c
-extern u8 sprite_pixels_tex_obj[0x20];
+// sprite_pixels_tex_obj: .bss size 0x20, 0 refs from font.c
+extern GXTexObj sprite_pixels_tex_obj;
 
 // font_saved_state: .bss size 0x5C, 2 refs from font.c
 extern FontState font_saved_state;

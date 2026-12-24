@@ -43,7 +43,6 @@
 #include "game/chara_id.h"
 
 
-struct VertexPosBits { u32 a[3]; };
 
 
 typedef struct MomoSuneNodeRow {
@@ -847,7 +846,7 @@ void accessory_free(Accessory *acc) {
             while (vertex_index < *(u32 *)(vertex_count_ptr)) {
                 vertex_index++;
                 source_address = (u8 *)acc->rest_vertices + source_offset;
-                *(struct VertexPosBits *)vertex_address = *(struct VertexPosBits *)source_address;
+                *(Vec3 *)vertex_address = *(Vec3 *)source_address;
                 source_offset += 12;
                 vertex_address += 64;
             }

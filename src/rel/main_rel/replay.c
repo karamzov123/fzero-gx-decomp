@@ -809,14 +809,8 @@ void replay_write_f32(u8 *out, u32 *pos, u32 limit, f32 value) {
     }
 }
 
-struct ReplayBitStream {
-    u8 bytes[1];
-};
-struct ReplayBitCursor {
-    u32 pos;
-};
 
-u32 replay_read_bits(struct ReplayBitStream *stream, struct ReplayBitCursor *bit_pos, u32 count) {
+u32 replay_read_bits(u8 *stream, u32 *bit_pos, u32 count) {
     u32 remaining;
     s32 result;
     u32 bit_index;
@@ -824,12 +818,12 @@ u32 replay_read_bits(struct ReplayBitStream *stream, struct ReplayBitCursor *bit
     remaining = count;
     result = 0;
     while (remaining != 0) {
-        bit_index = bit_pos->pos;
-        if (((1 << (bit_index & 0x7)) & stream->bytes[(bit_index >> 3)]) != 0) {
+        bit_index = *bit_pos;
+        if (((1 << (bit_index & 0x7)) & stream[bit_index >> 3]) != 0) {
             result = result | (1 << (remaining - 1));
         }
         remaining--;
-        bit_pos->pos++;
+        (*bit_pos)++;
     }
     return result;
 }
@@ -922,17 +916,11 @@ u32 replay_pick_random_seed(void) {
     return tick;
 }
 
-struct ReplayHeaderStream { u8 bytes[1]; };
-struct ReplayCourseId { u8 course_id; };
-struct ReplayHumanCount { u8 human_count; };
-struct ReplayRaceMode { u8 race_mode; };
-struct ReplayClassId { u8 class_id; };
-struct ReplayRacerCount { u8 racer_count; };
 
-static inline s32 read_bits(struct ReplayHeaderStream *src, u32 *pos, s32 count) {
+static inline s32 read_bits(u8 *src, u32 *pos, s32 count) {
     s32 value = 0;
     while (count > 0) {
-        if (src->bytes[*pos >> 3] & (1 << (*pos & 7)))
+        if (src[*pos >> 3] & (1 << (*pos & 7)))
             value |= 1 << (count - 1);
         count--;
         (*pos)++;
@@ -940,7 +928,7 @@ static inline s32 read_bits(struct ReplayHeaderStream *src, u32 *pos, s32 count)
     return value;
 }
 
-static inline s32 read_version_bits(struct ReplayHeaderStream *src, u32 *pos, s32 count) {
+static inline s32 read_version_bits(u8 *src, u32 *pos, s32 count) {
     s32 i;
     s32 n;
     s32 value;
@@ -948,7 +936,7 @@ static inline s32 read_version_bits(struct ReplayHeaderStream *src, u32 *pos, s3
     n = i = count;
     value = 0;
     for (; i > 0; i--) {
-        if (src->bytes[*pos >> 3] & (1 << (*pos & 7)))
+        if (src[*pos >> 3] & (1 << (*pos & 7)))
             value |= 1 << (n - 1);
         n--;
         (*pos)++;
@@ -966,7 +954,7 @@ static inline void replay_get_part_ids(u8 *out, void *machine_record) {
     out[2] = record->parts[2].id;
 }
 
-void replay_unpack_header(struct ReplayHeaderStream *stream, struct ReplayCourseId *course_id, u8 *cars, struct ReplayHumanCount *human_count, struct ReplayRaceMode *race_mode, struct ReplayClassId *class_id, struct ReplayRacerCount *racer_count, u8 *has_records, u8 *part_ids) {
+void replay_unpack_header(u8 *stream, u8 *course_id, u8 *cars, u8 *human_count, u8 *race_mode, u8 *class_id, u8 *racer_count, u8 *has_records, u8 *part_ids) {
     u32 pos = 8;
     u8 version;
     u8 id;
@@ -976,16 +964,16 @@ void replay_unpack_header(struct ReplayHeaderStream *stream, struct ReplayCourse
     u32 j;
     u8 human;
     version = read_version_bits(stream, &pos, 7);
-    course_id->course_id = read_bits(stream, &pos, 6);
+    *course_id = read_bits(stream, &pos, 6);
     read_bits(stream, &pos, 32);
     read_bits(stream, &pos, 32);
-    racer_count->racer_count = read_bits(stream, &pos, 5);
-    class_id->class_id = read_bits(stream, &pos, 3);
-    race_mode->race_mode = read_bits(stream, &pos, 2);
+    *racer_count = read_bits(stream, &pos, 5);
+    *class_id = read_bits(stream, &pos, 3);
+    *race_mode = read_bits(stream, &pos, 2);
     pos += 8;
     out = part_ids;
     total = 0;
-    for (index = 0; index < racer_count->racer_count; index++) {
+    for (index = 0; index < *racer_count; index++) {
         human = read_bits(stream, &pos, 1);
         id = read_bits(stream, &pos, 6);
         if (version >= 3) pos += 5;
@@ -1008,6 +996,6 @@ void replay_unpack_header(struct ReplayHeaderStream *stream, struct ReplayCourse
             cars++;
         }
     }
-    human_count->human_count = total;
+    *human_count = total;
 }
 

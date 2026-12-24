@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXTexObj.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/avline.h"
 #include "rel/main_rel/car_api.h"
@@ -57,7 +58,7 @@
 
 /* user_data of the hoverboard effects: a texture object and the image it shows */
 typedef struct HboardTexture {
-    u8 tex_obj[0x20];  /* GXTexObj */
+    GXTexObj tex_obj;
     void *image;
 } HboardTexture;
 
@@ -230,9 +231,6 @@ typedef struct { Vec3 pos; s32 color; } FrontThunderOutVertex;
 /* effect_draw_car_repair */
 
 /* effect_draw_car_repair */
-struct EffectTmpMtx {
-	u8 data[0x30];
-};
 
 /* effect_draw_car_repair */
 /* effect_draw_car_repair */
@@ -327,9 +325,6 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 
 /* effect_draw_car_hitmark2 */
-typedef struct HitmarkMtx {
-    f32 m[12];
-} HitmarkMtx;
 
 /* effect_init_car_turbo_end */
 
@@ -356,12 +351,8 @@ typedef struct HitmarkMtx {
 /* effect_update_hboard_plane_impl */
 
 /* effect_draw_hboard_plane_distort_tex */
-typedef struct HboardTexObjData {
-    u32 dummy[8];
-} HboardTexObj;
 
 /* effect_setup_hboard_plane_tev */
-typedef struct { u32 dummy[8]; } HboardScreenTexObj;
 
 /* effect_init_car_water */
 
@@ -436,7 +427,6 @@ struct SpinAtkTrailRow { Vec3 a[8]; };
 /* effect_update_car_break_ball */
 
 /* effect_update_car_break_ball */
-typedef struct { f32 values[12]; } ClosureEffectMatrix;
 
 /* effect_draw_car_break_ball */
 
@@ -468,9 +458,6 @@ typedef struct { f32 values[12]; } ClosureEffectMatrix;
 /* effect_draw_car_bomb_fire */
 
 /* effect_draw_car_bomb_fire */
-struct BombFireMtx {
-	u8 data[0x30];
-};
 
 /* effect_draw_car_bomb_fire */
 /* effect_draw_car_bomb_fire */
@@ -507,9 +494,6 @@ typedef struct {
 /* effect_draw_car_bomb_ctrl */
 
 /* effect_draw_car_bomb_ctrl */
-typedef struct {
-	u8 pad_0[0x30];
-} VecObj;
 
 
 
@@ -2858,7 +2842,7 @@ void effect_update_car_repair(EffectObject *effect)
 /* fzgx:begin effect_draw_car_repair */
 void effect_draw_car_repair(EffectObject *self) {
     BackgroundQuad work;
-    struct EffectTmpMtx original_mtx;
+    Mtx34 original_mtx;
     void *object;
     f32 radius;
     f32 distance;
@@ -4116,7 +4100,7 @@ void effect_update_car_hitmark2(EffectObject *obj)
 /* fzgx:begin effect_draw_car_hitmark2 */
 void effect_draw_car_hitmark2(EffectObject *self) {
     BackgroundQuad data;
-    HitmarkMtx mtx;
+    Mtx34 mtx;
     Vec3 vector;
     void *model = self->model;
     f32 radius = self->scale;
@@ -4570,7 +4554,7 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
     gx_cache_set_tex_copy_src((s32)vp[0], (s32)vp[1], w, h);
     gx_cache_set_tex_copy_dst(hw, hh, 0, 1);
     GXCopyTex(tex->image, 1);
-    GXInitTexObj((HboardTexObj *)tex, tex->image, hw, hh, 0, 0, 0, 0);
+    GXInitTexObj((GXTexObj *)tex, tex->image, hw, hh, 0, 0, 0, 0);
     GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     gx_cache_set_scissor((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
@@ -4646,7 +4630,7 @@ void effect_setup_hboard_plane_tev(void *distort_tex) {
     f32 half;
     f32 zero;
     u32 mtx[12];
-    HboardScreenTexObj screen_tex;
+    GXTexObj screen_tex;
     f32 viewport[6];
     f32 proj[7];
     f32 ind_mtx[6];
@@ -5461,7 +5445,7 @@ void effect_update_car_break_start_ptcl(EffectObject *effect) {
 /* fzgx:begin effect_draw_car_break_start_ptcl */
 void effect_draw_car_break_start_ptcl(EffectObject *self) {
     BackgroundQuad work;
-    struct EffectTmpMtx original_mtx;
+    Mtx34 original_mtx;
     void *object;
     f32 radius;
     f32 distance;
@@ -5681,7 +5665,7 @@ void effect_init_car_break_ball(EffectObject *obj) {
 
 /* fzgx:begin effect_update_car_break_ball */
 void effect_update_car_break_ball(EffectObject *effect) {
-    ClosureEffectMatrix matrix;
+    Mtx34 matrix;
     Vec3 position;
     Vec3 offset;
     Vec3 displacement;
@@ -6016,7 +6000,7 @@ void effect_update_car_bomb_fire(EffectObject *p) {
 /* fzgx:begin effect_draw_car_bomb_fire */
 void effect_draw_car_bomb_fire(EffectObject *self) {
 	BackgroundQuad work;
-	struct BombFireMtx original_mtx;
+	Mtx34 original_mtx;
 	void *object;
 	f32 radius;
 	f32 distance;
@@ -6369,7 +6353,7 @@ void effect_draw_car_bomb_ctrl(EffectObject *effect)
 {
 	Vec3 v;
 	BackgroundQuad buf;
-	VecObj o;
+	Mtx34 o;
 	f32 a;
 	f32 d;
 	f32 s;
@@ -6543,7 +6527,7 @@ void effect_draw_car_bomb_missile(EffectObject *effect)
 {
 	Vec3 v;
 	BackgroundQuad buf;
-	VecObj o;
+	Mtx34 o;
 	f32 a;
 	f32 d;
 	f32 s;

@@ -48,7 +48,7 @@ void car_phys_reward_boost(CarBody *self);
 f32 car_phys_get_hit_power(CarBody *self, int other_is_boosting);
 s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f32 *outF);
 int car_phys_sweep_center(CarBody *self, void *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1);
-int car_phys_sweep_point(CarBody *car, u8 *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
+int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
 void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel);
 s32 car_phys_update_hover(CarBody *racer, Vec3 *normal);
 f32 car_phys_get_road_heading_cos(void *car);

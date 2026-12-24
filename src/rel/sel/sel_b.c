@@ -1140,7 +1140,8 @@ void sel_disp_time_attack_menu(void) {
 void sel_disp_vs_debug_text(RaceSelect *select) {
     /* Unused initialized local: retail keeps its initializer (.rodata 0xB8..0xD0, the values of the cup name table). */
     s16 mode_names[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
-    s16 page = *(s16 *)((u8 *)select->screen_states + (s16)(mode_current_submode - SMD_SEL_MODE) * (s32)sizeof(RaceSelectScreen) + 0x14);
+    RaceSelectScreen *screen = &select->screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
+    s16 page = screen->step;
     s16 options[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x12, 0x13, 0x14};
     char buf[32];
     s16 i;

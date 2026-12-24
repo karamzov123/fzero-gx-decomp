@@ -360,9 +360,6 @@
  "screen_effect_mode_images": {
   "type": "ScreenEffectImages[38]"
  },
- "camera_manager": {
-  "type": "CameraManager *"
- },
  "live_camera_shot_init_funcs": {
   "type": "void (*[7])(LiveCamera *camera)"
  },
@@ -725,5 +722,11 @@
  },
  "force_effect_wheels": {
   "type": "ForceEffectWheel[4]"
+ },
+ "emb_projection_facing_mask_tex": {
+  "type": "GXTexObj"
+ },
+ "sprite_pixels_tex_obj": {
+  "type": "GXTexObj"
  }
 }

@@ -39,11 +39,6 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-typedef struct StcoliVec {
-    u32 x;
-    u32 y;
-    u32 z;
-} StcoliVec;
 
 
 /* stcoli_unload */
@@ -60,7 +55,6 @@ typedef struct {
 } ColiTouchPoly;
 
 /* coli_sweep_road */
-struct ColiSweepScale { u32 x, y, z; };
 
 struct ColiNodeScale {
     u32 x;
@@ -156,9 +150,9 @@ int coli_is_sect_range_without_merge(int a, int b, int c);
 void coli_apply_node_curves(CourseTrackNode *node, f32 *node_scale, CurveCache *curve_cache, f32 t);
 void coli_enter_node(u32 flags, CourseTrackNode *a, Vec3 *b, void *c, f32 d);
 void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
-void coli_calc_child_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_cache, f32 value);
+void coli_calc_child_frames(CourseTrackNode *node, Vec3 *vec, void *curve_cache, f32 value);
 void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time);
-void coli_calc_node_frames(CourseTrackNode *root, StcoliVec *vec, void *curve_cache, f32 value);
+void coli_calc_node_frames(CourseTrackNode *root, Vec3 *vec, void *curve_cache, f32 value);
 int coli_test_road_wall(Vec3 *end, Vec3 *start, Vec3 *end_local, Vec3 *start_local, CourseTrackNode *wall, f32 *scale_x, TrackQuery *ctx, int sect, u32 *arg9_input, int arg10_input, f32 side);
 void coli_test_flat_road(Vec3 *end, Vec3 *start, u32 search_flags, CourseTrackNode *seg, Vec3 *scale, TrackQuery *ctx, void *curve_cache, s32 id, f32 time);
 void coli_test_roadside_slope(Vec3 *end, Vec3 *start, CourseTrackNode *node, f32 *scale_x, f32 local_x);
@@ -1308,10 +1302,10 @@ f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch) {
  * inline function the folded amount is created after inlining and takes r0 (7 words). */
 #define coli_bit(flags, bit) PPC_RLWNM((flags), ((bit) + 1) & 31, 31, 31)
 
-static inline void coli_dispatch(void *end, void *start, u32 flags, CourseTrackNode *obj, struct ColiSweepScale *vector, TrackQuery *ctx, void *curve_cache, s32 index, f32 t) {
-    ((f32 *)vector)[0] = 1.0f;
-    ((f32 *)vector)[1] = 1.0f;
-    ((f32 *)vector)[2] = 1.0f;
+static inline void coli_dispatch(void *end, void *start, u32 flags, CourseTrackNode *obj, Vec3 *vector, TrackQuery *ctx, void *curve_cache, s32 index, f32 t) {
+    vector->x = 1.0f;
+    vector->y = 1.0f;
+    vector->z = 1.0f;
     coli_test_funcs[PPC_CNTLZW(obj->flags & 0x3FE0000)](end, start, flags, obj, vector, ctx, curve_cache, index, t);
 }
 
@@ -1348,7 +1342,7 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
     f32 tmpRatio;
     s32 tmpItem;
     f32 vector[3];
-    struct ColiSweepScale mid;
+    Vec3 mid;
     s32 branch;
     CourseSegment *entry;
     CourseCheckpoint *range;
@@ -1437,8 +1431,8 @@ u32 coli_sweep_road(Vec3 *end, Vec3 *start, u32 flags, s32 *sects, u32 branch_re
         }
         mathutil_mtxA_from_identity();
         {
-            struct ColiSweepScale * output;
-            output = (struct ColiSweepScale *)vector;
+            Vec3 * output;
+            output = (Vec3 *)vector;
             coli_dispatch(end, start, flags, obj, output, ctx, curve_cache, index, t);
         }
         coli_test_child_nodes(end, start, flags, obj, (void *)(vector), item, ctx, curve_cache, t, index);
@@ -2123,8 +2117,8 @@ void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode 
 /* fzgx:end coli_test_child_nodes */
 
 /* fzgx:begin coli_calc_child_frames */
-void coli_calc_child_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_cache, f32 value) {
-    StcoliVec saved;
+void coli_calc_child_frames(CourseTrackNode *node, Vec3 *vec, void *curve_cache, f32 value) {
+    Vec3 saved;
     s32 i;
     CourseTrackNode *child;
 
@@ -2151,7 +2145,7 @@ void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *node
 /* fzgx:end coli_test_no_road */
 
 /* fzgx:begin coli_calc_node_frames */
-void coli_calc_node_frames(CourseTrackNode *node, StcoliVec *vec, void *curve_cache, f32 value) {
+void coli_calc_node_frames(CourseTrackNode *node, Vec3 *vec, void *curve_cache, f32 value) {
     coli_enter_node(0x800000, (void *)node, (void *)vec, NULL, value);
     coli_calc_child_frames(node, vec, curve_cache, value);
 }

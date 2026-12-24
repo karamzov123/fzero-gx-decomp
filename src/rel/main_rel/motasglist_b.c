@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
 #include "rel/main_rel/game_b_api.h"
 #include "types.h"
@@ -28,9 +29,6 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 typedef Vec3 MotVec3;
 
 
-typedef struct TmpMtx {
-    u8 data[56];
-} TmpMtx;
 
 
 /* One joint of a motion: a bit for each track that follows. */
@@ -924,7 +922,7 @@ void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
     MotVec3 src;
     MotVec3 v;
     Quat q;
-    TmpMtx m;
+    Mtx34 m;
     Quat *p;
 
     p = (Quat *)av_system_mathutil_data;

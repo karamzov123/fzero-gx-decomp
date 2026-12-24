@@ -7739,7 +7739,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
     GXGetProjectionv( (f32*)(saved_projection));
     frustum_save();
-    C_MTXPerspective(projection_mtx[0], view->fov_y, view->aspect, view->near_plane, view->far_plane);
+    C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, 0);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
     gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
@@ -7785,7 +7785,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     GXGetScissor( &scissor_left, &scissor_top, &scissor_width, &scissor_height);
     GXGetProjectionv((f32 *)saved_projection);
     frustum_save();
-    C_MTXPerspective(projection_mtx[0], view->fov_y, view->aspect, view->near_plane, view->far_plane);
+    C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, 0);
     GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
     gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,

@@ -7,6 +7,7 @@
 #include <types.h>
 #include "version.h"
 #include "dolphin/gx/GXStruct.h"
+#include "dolphin/gx/GXTexObj.h"
 #include "dolphin/os/OSAssert.h"
 
 typedef u8 GXBool;
@@ -27,18 +28,6 @@ typedef enum _GXAnisotropy {
     GX_MAX_ANISOTROPY,
 } GXAnisotropy;
 
-typedef struct _GXTexObj {
-    u32 texture_filter;
-    u32 texture_lod;
-    u32 texture_size;
-    u32 texture_address;
-    u32 user_data;
-    u32 texture_format;
-    u32 tlut_name;
-    u16 texture_tile_count;
-    u8 texture_tile_type;
-    u8 texture_flags;
-} GXTexObj;
 
 struct GXUnusedWordCView {
     u8 pad_0[0xC];

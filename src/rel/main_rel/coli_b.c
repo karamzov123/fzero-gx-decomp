@@ -52,7 +52,6 @@
 /* car_phys_calc_draw_mtx */
 
 /* car_phys_sweep_point */
-struct PointSweepWords { u32 a[3]; };
 
 /* car_phys_update_hover */
 typedef struct CornerQuad {
@@ -160,7 +159,7 @@ s32 car_phys_sweep_course(void *self, Vec3 *end, Vec3 *start, void *a, u32 b, f3
 void car_phys_calc_corner_pos(void *car, CarCorner *self);
 void car_phys_set_sweep_start(CarBody *self, BodyPoint *dest);
 int car_phys_sweep_center(CarBody *self, void *start, TrackQuery *query, u32 mask, Vec3 *out0, Vec3 *out1);
-int car_phys_sweep_point(CarBody *car, u8 *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
+int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit);
 void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel);
 s32 car_phys_update_hover(CarBody *racer, Vec3 *normal);
 f32 car_phys_get_road_heading_cos(void *car);
@@ -1660,7 +1659,7 @@ s32 car_phys_calc_course_push(CarBody *m)
     point = m->body_points;
     for (i = 0; i < 4; i++, point++) {
         pair = m->track_queries[i];
-        car_phys_sweep_point(m, (u8 *)point, pair, flags, vecs[i], refs[i], masks, 1 << (31 - i));
+        car_phys_sweep_point(m, point, pair, flags, vecs[i], refs[i], masks, 1 << (31 - i));
     }
     for (i = 0; i < 4; i++) {
         r = m->track_queries[i]->prev;
@@ -3544,9 +3543,9 @@ int car_phys_sweep_center(CarBody *self, void *start, TrackQuery *query, u32 mas
 /* fzgx:end car_phys_sweep_center */
 
 /* fzgx:begin car_phys_sweep_point */
-int car_phys_sweep_point(CarBody *car, u8 *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit) {
+int car_phys_sweep_point(CarBody *car, BodyPoint *point, TrackQuery *query, u32 flags, Vec3 *corrections, u32 **links, u32 *masks, u32 mask_bit) {
     u32 normal[3];
-    struct PointSweepWords end;
+    Vec3 end;
     u32 hit_time;
     TrackResult *swap_result;
     u32 hit_flags;
@@ -3554,11 +3553,11 @@ int car_phys_sweep_point(CarBody *car, u8 *point, TrackQuery *query, u32 flags, 
     ColiState *coli_state;
     CarProgress *progress;
 
-    mathutil_mtxA_tf_point(point, point + 24);
+    mathutil_mtxA_tf_point(&point->pos, &point->world_pos);
     mathutil_mtxA_push();
-    end = *(struct PointSweepWords *)(point + 24);
+    end = point->world_pos;
     progress = car->progress;
-    hit = (int)coli_sweep_course((void *)&end, (void *)(point + 12), (void *)&hit_time, (void *)normal, (u32)flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, car);
+    hit = (int)coli_sweep_course((void *)&end, &point->sweep_start, (void *)&hit_time, (void *)normal, (u32)flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, car);
     mathutil_mtxA_pop();
     if (query != 0) {
         swap_result = query->cur;

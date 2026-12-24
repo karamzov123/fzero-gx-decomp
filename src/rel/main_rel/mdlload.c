@@ -610,14 +610,14 @@ void bg_lig_init_rain_road_textures(BgLigWork *work) {
         }
     }
     DCFlushRange(ripples->frames, sizeof(ripples->frames));
-    GXInitTexObj(ripples->noise_tex_obj, ripples->noise,32,32,0,1,1,0);
-    GXInitTexObjLOD(ripples->noise_tex_obj,1,1,0.0f,0.0f,0.0f,0,0,0);
+    GXInitTexObj(&ripples->noise_tex_obj, ripples->noise,32,32,0,1,1,0);
+    GXInitTexObjLOD(&ripples->noise_tex_obj,1,1,0.0f,0.0f,0.0f,0,0,0);
     {
     int tex_frame, tex_density;
     for(tex_density=0;tex_density<4;tex_density++) {
         for(tex_frame=0;tex_frame<8;tex_frame++) {
-            GXInitTexObj(ripples->frames[tex_density][tex_frame].tex_obj,ripples->frames[tex_density][tex_frame].pixels,16,16,2,1,1,0);
-            GXInitTexObjLOD(ripples->frames[tex_density][tex_frame].tex_obj,0,0,0.0f,0.0f,0.0f,0,0,0);
+            GXInitTexObj(&ripples->frames[tex_density][tex_frame].tex_obj,ripples->frames[tex_density][tex_frame].pixels,16,16,2,1,1,0);
+            GXInitTexObjLOD(&ripples->frames[tex_density][tex_frame].tex_obj,0,0,0.0f,0.0f,0.0f,0,0,0);
         }
     }
     }
@@ -701,7 +701,7 @@ void bg_lig_append_rain_road_stages(AvMaterialCall *state) {
     gx_cache_set_tev_op(tev_stage, 1);
     gx_cache_set_tev_order(tev_stage, used_tex_coord, second_tex_map, 4);
     gx_cache_set_tex_coord_gen2(used_tex_coord, 1, 4, used_tex_mtx, 0, 0x7D);
-    gx_cache_load_tex_obj(ripples->noise_tex_obj, second_tex_map);
+    gx_cache_load_tex_obj(&ripples->noise_tex_obj, second_tex_map);
     gx_cache_set_tev_swap_mode(tev_stage, 0, 0);
     mtx[0][0] = ripples->scale_s;
     mtx[0][1] = 0.0f;
@@ -715,7 +715,7 @@ void bg_lig_append_rain_road_stages(AvMaterialCall *state) {
     mtx[1][3] = ripples->offset_t;
     GXLoadTexMtxImm(mtx, used_tex_mtx, 1);
     gx_cache_set_ind_tex_order(ind_stage, used_tex_coord, first_tex_map);
-    gx_cache_load_tex_obj(ripples->frames[ripples->levels[view]][(game_frame_count >> 1) & 7].tex_obj, first_tex_map);
+    gx_cache_load_tex_obj(&ripples->frames[ripples->levels[view]][(game_frame_count >> 1) & 7].tex_obj, first_tex_map);
     gx_cache_set_tev_ind_tile(tev_stage, ind_stage, 0x10, 0x10, 0x10, 0x10, 2, 1, 0, 0);
     gx_cache_set_ind_tex_coord_scale(state->tev.indStage, 4, 4);
     state->tev.indStage = end_ind_stage;

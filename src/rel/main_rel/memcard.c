@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "rel/main_rel/replay_api.h"
 #include "game/main_rel/ghost_types.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/rep_memcard_api.h"
@@ -219,7 +220,6 @@ typedef struct McGhostInfo {
     u8 body_part;
     u8 cockpit_part;
     u8 booster_part;
-    u8 pad[2];
 } McGhostInfo;
 
 /* memcard_update_list_mode */
@@ -229,13 +229,9 @@ typedef struct McReplayHeaderFields {
     u8 human_count;
     u8 race_mode;
     u8 class_id;
-    u8 car;
-    u8 pad6[3];
-    u8 has_records;
-    u8 pad10[3];
-    u8 body_part;
-    u8 cockpit_part;
-    u8 booster_part;
+    u8 cars[4]; /* by human player, as are the next two */
+    u8 has_records[4];
+    u8 parts[4][3]; /* body, cockpit, booster */
 } McReplayHeaderFields;
 
 /* memcard_update_delete_mode */
@@ -342,7 +338,6 @@ extern void car_get_name(u8, s16, u32 *);
 extern char *car_get_name(s16, s16, char *);
 #define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
-extern void replay_unpack_header(void *stream, void *course_id, u8 *cars, void *human_count, void *race_mode, void *class_id, void *racer_count, u8 *has_records, u8 *part_ids);
 extern s32 disc_read_sync(void *, void *, u32, u32);
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
@@ -6823,16 +6818,16 @@ rec = (McFile *)ctx->work->fileBuffer + ctx->entry_count - 1;
                         mem_util_copy(rec->info, &hdr10, 0x0a);
                     } else if (rec->type == 5) {
                         if (rec->info != 0) {
-                            replay_unpack_header(&dc->ghost.car, &out.course_id, &out.car, &out.human_count, &out.race_mode,
-                                       &out.class_id, &out.racer_count, &out.has_records, &out.body_part);
+                            replay_unpack_header(&dc->ghost.car, &out.course_id, out.cars, &out.human_count, &out.race_mode,
+                                       &out.class_id, &out.racer_count, out.has_records, out.parts[0]);
                             replay_info.course_id = out.course_id;
                             replay_info.race_mode = out.race_mode;
                             replay_info.class_id = out.class_id;
-                            replay_info.car = out.car;
-                            replay_info.has_records = out.has_records;
-                            replay_info.body_part = out.body_part;
-                            replay_info.cockpit_part = out.cockpit_part;
-                            replay_info.booster_part = out.booster_part;
+                            replay_info.car = out.cars[0];
+                            replay_info.has_records = out.has_records[0];
+                            replay_info.body_part = out.parts[0][0];
+                            replay_info.cockpit_part = out.parts[0][1];
+                            replay_info.booster_part = out.parts[0][2];
                             if (ctx->work->fileBuffer != 0) {
                                 alloc_free_to_heap(__OSCurrHeap, ctx->work->fileBuffer, "memcard.c", MC_LINE(0x19cb));
                                 ctx->work->fileBuffer = 0;
@@ -9629,7 +9624,7 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
     u32 i;
     u32 pressed;
     s32 rank;
-    struct { u8 a, b, c; u8 pad[9]; } out20;
+    u8 header_parts[4][3];
     u8 header_cars[4], header_has_records[4], header_course_id[4];
     u8 header_racer_count, header_human_count, header_race_mode, header_class_id;
     s16 n;
@@ -9831,15 +9826,15 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                     if (mode_current == MD_GAME)
                         mem_util_copy(&memcard_file_keys[0][j], memcard_files[0][j].info, 8);
                     else {
-                        replay_unpack_header(memcard_files[0][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, (void *)&out20);
+                        replay_unpack_header(memcard_files[0][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
                         memcard_file_keys[0][j].course = header_course_id[0];
                         memcard_file_keys[0][j].race_mode = header_race_mode;
                         memcard_file_keys[0][j].difficulty = header_class_id;
                         memcard_file_keys[0][j].car_type = header_cars[0];
                         memcard_file_keys[0][j].is_custom = header_has_records[0];
-                        memcard_file_keys[0][j].body_id = out20.a;
-                        memcard_file_keys[0][j].cockpit_id = out20.b;
-                        memcard_file_keys[0][j].booster_id = out20.c;
+                        memcard_file_keys[0][j].body_id = header_parts[0][0];
+                        memcard_file_keys[0][j].cockpit_id = header_parts[0][1];
+                        memcard_file_keys[0][j].booster_id = header_parts[0][2];
                     }
                 }
             }
@@ -9848,15 +9843,15 @@ s32 memcard_update_file_menu(MemcardFileMenu *menu) {
                     if (mode_current == MD_GAME)
                         mem_util_copy(&memcard_file_keys[1][j], memcard_files[1][j].info, 8);
                     else {
-                        replay_unpack_header(memcard_files[1][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, (void *)&out20);
+                        replay_unpack_header(memcard_files[1][j].info, header_course_id, header_cars, &header_human_count, &header_race_mode, &header_class_id, &header_racer_count, header_has_records, header_parts[0]);
                         memcard_file_keys[1][j].course = header_course_id[0];
                         memcard_file_keys[1][j].race_mode = header_race_mode;
                         memcard_file_keys[1][j].difficulty = header_class_id;
                         memcard_file_keys[1][j].car_type = header_cars[0];
                         memcard_file_keys[1][j].is_custom = header_has_records[0];
-                        memcard_file_keys[1][j].body_id = out20.a;
-                        memcard_file_keys[1][j].cockpit_id = out20.b;
-                        memcard_file_keys[1][j].booster_id = out20.c;
+                        memcard_file_keys[1][j].body_id = header_parts[0][0];
+                        memcard_file_keys[1][j].cockpit_id = header_parts[0][1];
+                        memcard_file_keys[1][j].booster_id = header_parts[0][2];
                     }
                 }
             }

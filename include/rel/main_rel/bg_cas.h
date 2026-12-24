@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_BG_CAS_H
 
 #include "types.h"
+#include "dolphin/gx/GXTexObj.h"
 #include "game/main_rel/bg_cas_b_types.h"
 #include "game/emb_projection.h"
 #include "game/pad.h"
@@ -43,8 +44,8 @@ extern f32 emb_projection_near;
 // emb_projection_far: .bss size 0x8, 2 refs from bg_cas.c
 extern f32 emb_projection_far;
 
-// emb_projection_facing_mask_tex: .bss size 0x20, 2 refs from bg_cas.c
-extern u8 emb_projection_facing_mask_tex[0x20];
+// emb_projection_facing_mask_tex: .bss size 0x20, 0 refs from bg_cas.c
+extern GXTexObj emb_projection_facing_mask_tex;
 
 // cloth_test_models: .data size 0x108, 2 refs from bg_cas.c (own data block)
 extern u8 cloth_test_models[0x108];

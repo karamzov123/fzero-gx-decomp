@@ -21,6 +21,7 @@ void replay_write_bits(u8 *bits, u32 *position, u32 value, u32 count, u32 limit)
 void replay_write_f32(u8 *out, u32 *pos, u32 limit, f32 value);
 u32 replay_get_frame(void);
 u32 replay_get_total_frames(void);
+void replay_unpack_header(u8 *stream, u8 *course_id, u8 *cars, u8 *human_count, u8 *race_mode, u8 *class_id, u8 *racer_count, u8 *has_records, u8 *part_ids);
 u8 replay_can_be_saved(void);
 void replay_set_input_end(u16 value);
 void replay_set_random_seed(u32 value);

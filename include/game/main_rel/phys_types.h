@@ -5,6 +5,7 @@
 // see the file prologue, so each used to carry an identical private copy). Hand-owned (librarian).
 
 #include "types.h"
+#include "dolphin/gx/GXTexObj.h"
 #include "game/render_view.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
@@ -189,7 +190,7 @@ typedef struct PhysShadowBlock {
     f32 light_trans_s;
     f32 light_trans_t;
     RenderView view;
-    u8 tex_obj[0x20];
+    GXTexObj tex_obj;
 } PhysShadowBlock;
 
 /* phys_shadow: the flag word and the block, one retail object. */

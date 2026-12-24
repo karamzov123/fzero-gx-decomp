@@ -1,4 +1,5 @@
 /* Boot picture: drawn for a few frames at start-up. */
+#include "dolphin/gx/GXTexObj.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
 #include "dol/gx_state_cache.h"
@@ -18,7 +19,7 @@ typedef f32 Mtx44[4][4];
 
 s32 boot_picture_busy_wait(void);
 extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 right, f32 near, f32 far);
-void boot_picture_init_tex_obj(uintptr_t tex_obj);
+void boot_picture_init_tex_obj(GXTexObj *tex_obj);
 void boot_picture_draw(void *tex_obj);
 
 /* Boot picture, loaded as a 640x480 CMPR texture; extracted from the disc at split time. */
@@ -27,7 +28,7 @@ u8 boot_picture_image[0x8C000] __attribute__((aligned(32))) = {
 };
 
 void *boot_picture_image_ptr = boot_picture_image;
-u8 boot_picture_tex_obj[0x20]; /* GXTexObj */
+GXTexObj boot_picture_tex_obj;
 u8 boot_picture_busy_wait_buffer[8];
 
 void boot_picture_show(void) {
@@ -39,7 +40,7 @@ void boot_picture_show(void) {
 
     arena_lo = OSGetArenaLo();
     arena_hi = OSGetArenaHi();
-    boot_picture_init_tex_obj((uintptr_t)(boot_picture_tex_obj));
+    boot_picture_init_tex_obj(&boot_picture_tex_obj);
     wait_before = 0;
     do {
         boot_picture_busy_wait();
@@ -48,7 +49,7 @@ void boot_picture_show(void) {
     frame = 0;
     do {
         av_frame_begin();
-        boot_picture_draw(boot_picture_tex_obj);
+        boot_picture_draw(&boot_picture_tex_obj);
         boot_picture_busy_wait();
         boot_picture_busy_wait();
         av_frame_wait_draw_done();
@@ -64,7 +65,7 @@ void boot_picture_show(void) {
     OSSetArenaHi(arena_hi);
 }
 
-void boot_picture_init_tex_obj(uintptr_t tex_obj) {
+void boot_picture_init_tex_obj(GXTexObj *tex_obj) {
     GXInitTexObj((void *)tex_obj, boot_picture_image_ptr, 640, 480, 14, 0, 0, 0);
     GXInvalidateTexAll();
 }

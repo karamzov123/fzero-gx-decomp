@@ -67,7 +67,6 @@ typedef struct ResultCarWindowArgs {
 /* result_draw_car_window */
 
 /* result_draw_car_window */
-typedef struct ResultOrthoMtx { f32 f[16]; } ResultOrthoMtx;
 
 
 /* result_draw_car_window */
@@ -475,7 +474,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
  LightDef *q;
  FontDrawPacket packet;
  ResultCarWindowArgs window_args;
- ResultOrthoMtx ortho_mtx;
+ Mtx44 ortho_mtx;
  LightDef light;
  u32 x_spans[4] = {26, 35, 156, 165};
  u32 y_spans[6] = {24, 33, 133, 142, 242, 251};
@@ -519,8 +518,8 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
   lod=car_get_loaded_lod(car_view,0);
   GXGetProjectionv((f32 *)&saved_projection);
   GXGetScissor(&scissor_x,&scissor_y,&scissor_width,&scissor_height);
-  C_MTXOrtho((void *)&ortho_mtx,0.0f,480.0f,0.0f,640.0f,0.0f,90000.0f);
-  gx_cache_set_projection((void *)&ortho_mtx,1);
+  C_MTXOrtho(ortho_mtx,0.0f,480.0f,0.0f,640.0f,0.0f,90000.0f);
+  gx_cache_set_projection(ortho_mtx,1);
   q=&light_menu_def;
   light=*q;
   light.dir[0]=0.3f;

@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
 #include "game/main_rel/live_camera_types.h"
@@ -779,9 +780,6 @@ TransitionPreset camera_goal_move_presets[5] = {
 
 
 
-struct Big {
-    u8 pad_0[0x30];
-};
 
 
 f32 camera_update_uphill_blend(GameCamera *self) {
@@ -794,7 +792,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     struct Vec3 hit_point;
     struct Vec3 high_point;
     struct Vec3 hit_normal;
-    struct Big big;
+    Mtx34 body_mtx;
     f32 res;
     f32 cur;
     f64 scaled;
@@ -806,8 +804,8 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     }
     flag = ((ent->road.m_search >> 24) & 1);
     car_get_pos(self->car_index, &pos);
-    car_get_body_mtx(self->car_index, &big);
-    mathutil_mtxA_set_3x3(&big);
+    car_get_body_mtx(self->car_index, &body_mtx);
+    mathutil_mtxA_set_3x3(&body_mtx);
 
     mathutil_mtxA_set_translate(&pos);
 
@@ -821,7 +819,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
 
     sect_id = coli_find_nearest_sect(&high_point, &ratio_bits);
     coli_sweep_course(&hit_point, &high_point, &ratio_bits, &hit_normal, 0x80000 + 1, &sect_id, 1, 0, 0, 0);
-    mathutil_mtxA_set_3x3(&big);
+    mathutil_mtxA_set_3x3(&body_mtx);
 
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_rigid_inv_tf_point(&hit_point, &hit_point);

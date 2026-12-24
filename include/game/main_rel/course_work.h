@@ -2,6 +2,7 @@
 #define GAME_MAIN_REL_COURSE_WORK_H
 
 #include "types.h"
+#include "dolphin/gx/GXTexObj.h"
 #include "layout_check.h"
 #include "game/spot_light.h"
 #include "game/fog_channel.h"
@@ -41,11 +42,11 @@ typedef struct BgLigCloud {
 /* bg_lig's rain on the ground: a noise texture that bends an animated 16x16 dot texture (bg_lig_init_rain_road_textures draws both). */
 typedef struct RainRippleFrame {
     u8 pixels[0x100];
-    u32 tex_obj[8];
+    GXTexObj tex_obj;
 } RainRippleFrame;
 
 typedef struct RainRippleWork {
-    u32 noise_tex_obj[8];
+    GXTexObj noise_tex_obj;
     u8 noise[0x200] __attribute__((aligned(32)));
     RainRippleFrame frames[4][8]; /* by density and time */
     f32 offset_s;

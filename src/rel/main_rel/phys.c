@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "dol/av_material.h"
 #include "dol/av.h"
 #include "rel/main_rel/frustum_api.h"
@@ -3658,7 +3659,7 @@ void phys_append_shadow_tev_stage(AvMaterialCall *call) {
     gx_cache_set_tev_order(call->tev.stage, call->tev.coord, call->tev.map, 4);
     gx_cache_set_tev_op(call->tev.stage, 1);
     gx_cache_set_tex_coord_gen2(call->tev.coord, 0, 0, call->tev.texMtx, 0, 0x7d);
-    gx_cache_load_tex_obj(phys_shadow.block.tex_obj, call->tev.map);
+    gx_cache_load_tex_obj(&phys_shadow.block.tex_obj, call->tev.map);
     for (i = 0; i < phys_shadow.block.count; i++) {
         C_MTXLightFrustum((f32 (*)[4])work, phys_shadow.block.light_top, phys_shadow.block.light_bottom,
                     phys_shadow.block.light_left, phys_shadow.block.light_right, phys_shadow.block.light_near,
@@ -3677,7 +3678,6 @@ void phys_append_shadow_tev_stage(AvMaterialCall *call) {
 extern PhysShadowState phys_shadow;
 /* stcoli_data: .bss size 0x4, referenced by 77 functions, shape {'object': 259, 'pointer': 61} */
 
-typedef struct PhysShadowMtx { f32 m[12]; } PhysShadowMtx;
 static inline CourseObject *phys_find_placed_object(char *name) {
     s16 i;
     for (i=0; i < stcoli_data->object_count; i++) {
@@ -3699,7 +3699,7 @@ static inline s32 phys_objs_overlap_xz(PhysObj *a, PhysObj *b) {
 s32 phys_shadow_volumes_view_callback(void *context) {
     CarBody *car;
     CarBody *fetched_body;
-    PhysShadowMtx matrix;
+    Mtx34 matrix;
     char name[32];
     Vec3 delta;
     Vec3 base;

@@ -2,6 +2,7 @@
 #define GAME_EMB_PROJECTION_H
 
 #include "types.h"
+#include "dolphin/gx/GXTexObj.h"
 #include "layout_check.h"
 #include "game/main_rel/car_types.h"
 #include "game/machine_record.h"
@@ -15,8 +16,8 @@ typedef struct {
 
 /* One view of the emblem projection (0x4100 bytes). */
 typedef struct {
-    u8 texobj[0x20];     /* 0x0 */
-    u8 texobj2[0x20];    /* 0x20 */
+    GXTexObj depth_tex;  /* 0x0 */
+    GXTexObj emblem_tex; /* 0x20 */
     EmbProjectionMtx proj_tex_mtx;       /* 0x40 */
     EmbProjectionMtx depth_mtx;       /* 0x70 */
     EmbProjectionMtx view_mtx;       /* 0xA0 */
