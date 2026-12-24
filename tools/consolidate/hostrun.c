@@ -99,8 +99,6 @@ static float fused(float a, float b, float c) { return (float)((double)a * (doub
 #include "mathutil_vec_sq_distance.h"
 #include "../../src/dol/mtx/mtx.c"
 
-typedef struct { f32 x, y, z, w; } Quat;
-
 f32 mathutil_sqrt(f32), mathutil_rsqrt(f32), mathutil_rsqrt_and_sqrt(f32, f32 *);
 f32 mathutil_sin(s32), mathutil_tan(s32);
 void mathutil_sin_cos(s16, f32 *);
@@ -491,7 +489,7 @@ static void sdk_matrices(void) {
     int n;
     for (n = 0; n < 1000; n++) {
         f32 m[3][4], p[16], sT, cT;
-        Quaternion q = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
+        Quat q = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
         Vec3 axis = {uniform(-2, 2), uniform(-2, 2), uniform(-2, 2)};
         int angle = rnd(), i;
         double a = (s16)angle * TURN, l, x, y, z;
