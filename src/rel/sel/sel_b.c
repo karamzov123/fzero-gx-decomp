@@ -1117,7 +1117,7 @@ SelCarMapScale sel_car_map_scale;
 SelCarMapOffset sel_car_map_offset;
 /* Bytes 0x4..0x1F: unknown retail object, no function of this TU reads them. */
 struct { f32 value; u8 unused_bytes[0x1C]; } sel_noise_value;
-u16 sel_noise_texels[0x200];
+u16 sel_noise_texels[0x200] __attribute__((aligned(32)));
 u32 sel_noise_tex_obj[8];
 s16 sel_left_right_arrow_side;
 SelRect sel_window_cover_rects[4];

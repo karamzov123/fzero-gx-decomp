@@ -65,8 +65,8 @@ extern void __AXNextFrame(void *sbuffer, void *buffer);
 extern u32 __AXGetNumVoices(void);
 extern uintptr_t __AXGetCurrentProfile(void);
 
-static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320];
-static s32 __AXOutSBuffer[160];
+static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320] __attribute__((aligned(32)));
+static s32 __AXOutSBuffer[160] __attribute__((aligned(32)));
 #if VERSION != VERSION_PAL
 static DSPTaskInfo __AXDSPTask;
 #endif

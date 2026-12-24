@@ -51,8 +51,8 @@ typedef struct DVDBB2 {
     u32 padding0;
 } DVDBB2;
 
-static DVDBB2 BB2;
-static DVDDiskID CurrDiskID;
+static DVDBB2 BB2 __attribute__((aligned(32)));
+static DVDDiskID CurrDiskID __attribute__((aligned(32)));
 static DVDCommandBlock DummyCommandBlock;
 static OSAlarm ResetAlarm;
 

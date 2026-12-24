@@ -1,8 +1,8 @@
 #include "types.h"
 #include "dolphin/os/OSCache.h"
 
-static u32 __AXBufferAuxA[3][480];
-static u32 __AXBufferAuxB[3][480];
+static u32 __AXBufferAuxA[3][480] __attribute__((aligned(32)));
+static u32 __AXBufferAuxB[3][480] __attribute__((aligned(32)));
 u32 __AXAuxCpuReadWritePosition;
 u32 __AXAuxDspReadPositionDPL2;
 u32 __AXAuxDspWritePositionDPL2;

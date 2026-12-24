@@ -21,6 +21,7 @@ Run from the repository root; dry-run first.
 | `hostlink.py [--types] [--undefined]` | compiles every file for the host, links each module, and counts symbols that files declare with different types and symbols a port must supply |
 | `proto_pairs.py [FILE...]` | lists prototypes written once for MWCC and once for other compilers; `hostlink.py` sees only the second form |
 | `sizes64.py` | lists literal sizes in allocations, clears and copies of objects that contain pointers, so they are wrong where a pointer has 8 bytes |
+| `shiftable.py [--list] [--self-test]` | after a build: links the DOL and all RELs again with padding in front of every object, into `build/<VERSION>/shift/`, and lists words, register offsets, buffer alignments and REL table entries that depend on the old layout (about 5 s; `--self-test` hides addresses in copies of objects and must find them). Growing a struct needs a compile and is not covered |
 | `host64.py [--census] [--list] [--why] [--apply]` | finds 32-bit integers that hold addresses, over the whole program, and widens every declaration of each to `uintptr_t` (the same type as `u32` under CodeWarrior); `--census` counts what a 64-bit host still truncates |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |
 | `devprobe_tokens.py` | the same for `volatile` and one-member-carrier devices |
