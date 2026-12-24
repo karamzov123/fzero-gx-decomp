@@ -4,6 +4,7 @@
 #include "types.h"
 #include "game/main_rel/parts.h"
 #include "game/emb_projection.h"
+#include "game/part_info.h"
 
 /* The customize scene's shared state, defined in customize.c. */
 typedef struct CustomizeState {
@@ -21,21 +22,11 @@ typedef struct CustomizeState {
     u8 pad_2E[2];
 } CustomizeState;
 
-/* a part record of the shop, filled by parts_get_info */
-typedef struct CustomizeItem {
-    s16 id;
-    s16 kind;
-    f32 weight;
-    s16 grade;
-    s16 cost;
-    u8 pad_C[4];
-} CustomizeItem;
-
 extern CustomizeState customize_state;
 extern Car *customize_car_models;
 extern Car customize_garage_car_models[4];
 extern EmbProjection customize_garage_projections[4];
-extern CustomizeItem customize_part_infos[75];
-extern CustomizeItem customize_shop_parts[75];
+extern PartInfo customize_part_infos[75];
+extern PartInfo customize_shop_parts[75];
 
 #endif

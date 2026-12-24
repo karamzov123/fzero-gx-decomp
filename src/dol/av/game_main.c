@@ -234,7 +234,6 @@ void game_main_load_string_table(void) {
 
 u8 game_main_init_pad(void) {
     u32 scratch_word;
-    u32 unset_word_a;
     if (game_pad_init_count == 0) {
         PADInit();
         scratch_word = 3;

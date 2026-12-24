@@ -172,7 +172,6 @@ void font_printf(const char*, ...); /* rel/main_rel/font.c */
 int game_progress_is_part_in_shop(s16); /* rel/main_rel/spline_d.c */
 u32 parts_get_flags(s16); /* rel/main_rel/sel_static_disp_c.c */
 s16 parts_get_kind(s16); /* rel/main_rel/sel_static_disp_c.c */
-void parts_get_info(s16, void *); /* rel/main_rel/sel_static_disp_c.c (defined with an int index) */
 void archive_change_dir(void *); /* rel/main_rel/archive.c */
 void * mdlload_texture_list(void *); /* rel/main_rel/mdlload.c */
 void archive_set_disc_fallback(u32); /* rel/main_rel/archive.c */
@@ -321,7 +320,7 @@ extern CustomizeCarLoad customize_car_loads[41];
 extern s32 customize_cmd_code_applied;
 extern CustomizeShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
-extern CustomizeItem customize_parts_by_kind[3][25];
+extern PartInfo customize_parts_by_kind[3][25];
 extern s16 customize_shop_part_count;
 extern Car *customize_emb_car_entry; /* the machine being painted, and its 0xA20-byte texture */
 extern CarPart *customize_emb_car_parts;
@@ -769,7 +768,7 @@ s16 customize_menu_next_submode;
 CustomizeGridCell customize_car_map_cells[7][7];
 s32 customize_car_bitmaps_loaded[45];
 EmbProjection customize_garage_projections[4];
-CustomizeItem customize_part_infos[75];
+PartInfo customize_part_infos[75];
 u32 customize_cleared_garage_slots;
 u8 customize_dialog_choice;
 CustomizeCamera customize_camera;
@@ -778,8 +777,8 @@ CustomizeCarLoad customize_car_loads[41];
 s32 customize_cmd_code_applied;
 CustomizeShopItem customize_shop_items[44];
 s16 customize_shop_item_count;
-CustomizeItem customize_parts_by_kind[3][25];
-CustomizeItem customize_shop_parts[75];
+PartInfo customize_parts_by_kind[3][25];
+PartInfo customize_shop_parts[75];
 s16 customize_shop_part_count;
 Car *customize_emb_car_entry;
 CarPart *customize_emb_car_parts;
@@ -3311,7 +3310,7 @@ void customize_group_parts_by_kind(void) {
     mem_util_set(counts, 0, sizeof(counts));
     for (i = 0; i < parts_get_count(); i++) {
         row = customize_part_infos[i].kind;
-        mem_util_copy(&customize_parts_by_kind[row][counts[row]], &customize_part_infos[i], sizeof(CustomizeItem));
+        mem_util_copy(&customize_parts_by_kind[row][counts[row]], &customize_part_infos[i], sizeof(PartInfo));
         counts[row]++;
     }
 }
@@ -3323,7 +3322,7 @@ static inline void customize_group_and_count_parts(s16 *counts) {
     mem_util_set(counts, 0, 3 * sizeof(s16));
     for (i = 0; i < parts_get_count(); i++) {
         row = customize_part_infos[i].kind;
-        mem_util_copy(&customize_parts_by_kind[row][counts[row]], &customize_part_infos[i], sizeof(CustomizeItem));
+        mem_util_copy(&customize_parts_by_kind[row][counts[row]], &customize_part_infos[i], sizeof(PartInfo));
         counts[row]++;
     }
 }
@@ -3424,7 +3423,7 @@ s16 customize_update_shop_menu(void) {
         }
     }
     if (PAD_BIT(pad_buttons[port].pressed.buttons, 8)) {
-        CustomizeItem *entry = &customize_shop_parts[customize_panel.index];
+        PartInfo *entry = &customize_shop_parts[customize_panel.index];
 
         id = entry->id;
         cost = entry->cost;

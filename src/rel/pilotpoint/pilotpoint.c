@@ -171,21 +171,13 @@ extern s16 parts_get_random_flagged(s16, u32, u32);
 extern u32 parts_get_flags(s16);
 extern void sels_set_default_part_colors(s16, s16);
 
-/* a machine's catalogue entry, filled by parts_get_info */
-typedef struct PPPartInfo {
-    s16 id;
-    s16 kind;
-    f32 weight;
-    s16 grade;
-    u8 pad_A[0x6];
-} PPPartInfo;
+#include "game/part_info.h"
 
 /* a scissor rectangle for a sprite's vertex callback */
 typedef struct PPRect {
     s16 x, y, w, h;
 } PPRect;
 
-extern void parts_get_info(s16, PPPartInfo *);
 extern char *parts_get_name(s16, char *, s16);
 extern s16 parts_get_kind(s16);
 
@@ -2458,7 +2450,7 @@ static inline s16 pilotpoint_get_offer_cost(u32 flags) {
 
 void pilotpoint_draw_offer_text(s16 x, s16 y) {
     char name[0x44];
-    PPPartInfo info;
+    PartInfo info;
     s16 cur;
     u32 flags;
 
@@ -2803,8 +2795,8 @@ void pilotpoint_draw_machine_specs(s16 x, s16 y) {
     FontDrawPacket pkt;
     char text[0x40];
     char name[0x40];
-    PPPartInfo info0;
-    PPPartInfo info1;
+    PartInfo info0;
+    PartInfo info1;
     s16 weight;
     s16 preview_body, preview_cockpit, preview_booster;
     s16 bought_body, bought_cockpit, bought_booster;

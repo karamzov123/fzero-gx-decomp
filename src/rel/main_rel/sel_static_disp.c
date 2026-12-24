@@ -94,7 +94,7 @@ extern MachineRecord *sels_get_machine_records(void);
 extern MachineRecord *game_get_machine_records_ptr();
 extern void sels_disp_pilot_name_japanese_fit(s16, s16, s32, s16, s16, int, int, f32, f32);
 extern void font_printf_fit_width(f32, const char *, ...);
-extern void parts_get_info(s16 part, void *out);
+#include "game/part_info.h"
 
 extern void sels_get_car_ratings(int index, void* body, void* boost, void* grip, s16 player);
 extern void sprite_set_cell(FontDrawPacket *packet, u32 image, s16 x, s16 y);
@@ -2738,7 +2738,7 @@ static const GXColor sels_car_weight_color = {0xF0, 0xF2, 0x00, 0xFF};
 
 void sels_disp_car_weight(s16 player, s32 unavailable, s32 with_class) {
     FontDrawPacket packet;
-    f32 metrics[4];
+    PartInfo info;
     GXColor color;
     s16 value;
     s16 index;
@@ -2770,8 +2770,8 @@ void sels_disp_car_weight(s16 player, s32 unavailable, s32 with_class) {
         if (record->flags & 0x40000000) {
             value = 0;
             for (i = 0; (u32)i < 3; i++) {
-                parts_get_info(record->parts[i].id, metrics);
-                value = value + metrics[1];
+                parts_get_info(record->parts[i].id, &info);
+                value = value + info.weight;
             }
         } else {
             value = machine_parameters.entries[record->car].weight;
@@ -3058,10 +3058,7 @@ void sels_get_custom_car_ratings(s32 car, u8* body, u8* boost, u8* grip, s16 pla
     MachineRecord *base;
     s16 i;
     int level;
-    struct {
-        u8 id_to_weight[8];
-        s16 value;
-    } info;
+    PartInfo info;
 
     base = sels_get_machine_records();
     if (base == game_get_machine_records_ptr()) {
@@ -3072,7 +3069,7 @@ void sels_get_custom_car_ratings(s32 car, u8* body, u8* boost, u8* grip, s16 pla
 
     for (i = 0; i < 3u; i++) {
         parts_get_info(base->parts[i].id, &info);
-        switch (info.value) {
+        switch (info.grade) {
         case 0: level = 1; break;
         case 1: level = 1; break;
         case 2: level = 2; break;

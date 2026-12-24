@@ -3279,7 +3279,6 @@ void SelComDisp(void *task, f32 overwritten_float) {
     f32 text_scale;
     void *argument_or_result;
     f32 x;
-    u32 other_draw_result;
     font_reset();
     font_enable_flags(0x80000000);
     font_set_align((u32)(9));
@@ -3303,7 +3302,6 @@ void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float) {
     f32 text_scale;
     u32 argument_or_result;
     f32 x;
-    u32 other_draw_result;
     font_reset();
     font_enable_flags(0x80000000);
     font_set_align((u32)(9));
@@ -5977,7 +5975,6 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     FontDrawPacket packet;
 #ifdef __MWERKS__
     Sig_parse_format_va_list args;
-    u32 label_color;
     static const GXColor color = {0xA0, 0xFF, 0x00, 0xFF};
     s32 width_units = (s32)row->value_width;
     f32 f;

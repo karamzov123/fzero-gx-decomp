@@ -1205,7 +1205,7 @@ void customize_draw_garage_menu(s16 kind) {
 #undef SET_COLOR
 
 s32 customize_parts_shop_view_callback(void) {
-    CustomizeItem *item;
+    PartInfo *item;
 
     item = &customize_shop_parts[customize_panel.index];
     mem_util_set(&customize_view_camera.pos, 0, 12);

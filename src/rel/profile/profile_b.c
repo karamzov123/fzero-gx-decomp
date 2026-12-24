@@ -43,8 +43,10 @@ extern s32 sels_stock_car_ratings[41][3];
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sprite_api.h"
 
-/* Old-style declaration: profile_draw_title_bar leaves out the image argument. r3 still holds the image there, and only
- * a call without the argument gives retail's register order. A host build passes the image. */
+/* WARNING: compiler-diff device, not original code: profile_draw_title_bar calls this without its argument, through an
+ * old-style declaration. r3 still holds the image there. With the argument the code is the same but five saved registers
+ * are numbered differently (68 words; declaration orders, argument types and helpers tried, 370 forms). A host build
+ * passes the image. */
 extern u16 bitmap_get_image_height();
 #ifdef __MWERKS__
 #define TITLE_BAR_HEIGHT() bitmap_get_image_height()

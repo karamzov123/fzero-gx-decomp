@@ -38,10 +38,14 @@ void WriteCallback(s32 chan, s32 result) {
 
 static inline u16 *__card_get_fat_block_inline(CARDControl *card) { return card->currentFat; }
 
+/* Card address of a system block, from its position in the work area. */
+static inline u32 __card_get_block_addr_inline(CARDControl *card, void *block) {
+    return ((u32)block - (u32)card->workArea) / (8 * 1024) * card->sectorSize;
+}
+
 void EraseCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
-    u32 unused_words[2];
     u16 *fat;
     u32 addr;
     card = &__CARDBlock[chan];
@@ -49,7 +53,7 @@ void EraseCallback(s32 chan, s32 result) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
     }
     fat = __card_get_fat_block_inline(card);
-    addr = ((u32)fat - (u32)card->workArea) / (8 * 1024) * card->sectorSize;
+    addr = __card_get_block_addr_inline(card, fat);
     result = __CARDWrite(chan, addr, (8 * 1024), fat, WriteCallback);
     if (result < 0) {
         goto error; // fzgx-allow: S1 SDK error cleanup path
@@ -145,8 +149,7 @@ s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback) {
     __CARDCheckSum(fat + 2, 0x1FFC, fat, fat + 1);
     DCStoreRange(fat, 0x2000);
     card->eraseCallback = callback;
-    return __CARDEraseSector(chan, (((u32)fat - (u32)card->workArea) / 8192u) * card->sectorSize,
-                             EraseCallback);
+    return __CARDEraseSector(chan, __card_get_block_addr_inline(card, fat), EraseCallback);
 }
 
 CARDDir *__CARDGetDirBlock(CARDControl *card) {
