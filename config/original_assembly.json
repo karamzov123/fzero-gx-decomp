@@ -1077,13 +1077,13 @@
     {
       "symbol": "mathutil_mtxA_from_quat",
       "form": "asm-function",
-      "sha256": "03ac9c3ffa66a5cfda61ee9dad0e9c24f515083fe57bd3fc82f9b26aa4118570",
+      "sha256": "f5169939668f1de3650d0579ed2067c2173dfc3a9f89a7a775681640fa7c37d7",
       "evidence": "Assembly by evidence (docs/ASM_POLICY.md section 1). mtxA = rotation matrix of the unit quaternion q (x, y, z, w at 0, 4, 8, 12). The translation column is 0. mtxA is the engine's locked-cache matrix at 0xE0000000. The routine is a leaf with no frame. It has no asm-only instruction. The evidence is its structure, its registers and the SMB1 twin. - Duplicated products: the routine calculates each product two times, in a fused pair. y*2z, x*2z and x*2y each occur in one fmsubs and one fmadds with the same operands. x*x, y*y and z*z each occur in one fmuls and one fmadds. - Natural C at -O4 merges the duplicates (common subexpressions). It gives fmuls and then fsubs/fadds: 45 words against the 42 retail words, with 43 words different. This result is the same under GC/1.3.2 and GC/1.2.5n (measured 2026-11-13). - The 42-word shape comes from C only with optimizer pragmas off: opt_common_subs, and also opt_propagation and scheduling. These pragmas are compiler-diff devices. With one, two or three of these pragmas, 39-40 of the 42 words still differ. - Constants: the routine makes 0 and 2 from the locked-cache 1.0f at +0x19C (fsubs f4, f5, f5; fadds f6, f5, f5). It does not load them as literals. - Registers: x, y, z and w stay in f0-f3 in order. The six off-diagonal results go to f9-f13 and f2. The routine stores each result immediately. For this order, at the f10 result only x, 2y, 2z, w*2y and w*2z are live. MWCC takes the lowest free register, so it does not pick f10-f13. When C calculates all six results before the stores, MWCC gives f7, f0, f2, f4, f6, f1. - Source: Super Monkey Ball (same engine) has mathutil_mtxA_from_quat as a nofralloc asm function with the same instruction shape: https://github.com/camthesaxman/smb-decomp/blob/5cd6ffccf3f8508231c7cd9cce5b722be4465a2b/src/mathutil.c#L2328-L2407 Its C version is under `#ifdef C_ONLY`. Only the GCC build sets C_ONLY (Makefile L54), so the matching build uses the asm."
     },
     {
       "symbol": "mathutil_quat_mult",
       "form": "asm-function",
-      "sha256": "8ef0cb9efdd5693b6fced8ee76b80c33fd5c8560b1886d4be267facb3eeca4f3",
+      "sha256": "c772f13a26937a432fa046be7fa073c3f7bd4fbf3d47dd5ad055217c67e3ef16",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     },
     {

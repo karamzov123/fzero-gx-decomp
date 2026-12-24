@@ -386,7 +386,7 @@ static void two_vectors(void) {
         mathutil_vec_normalize_len(&a);
         mathutil_vec_normalize_len(&b);
         mathutil_quat_from_two_vecs((Quat *)q, &a, &b);
-        mathutil_mtxA_from_quat(q);
+        mathutil_mtxA_from_quat((Quat *)q);
         mathutil_mtxA_tf_vec(&a, o);
         for (i = 0; i < 3; i++) near(o[i], (&b.x)[i], 1e-3, "rotates from onto to");
     }
@@ -397,7 +397,7 @@ static void two_vectors_opposite(void) {
     int i;
     setup();
     mathutil_quat_from_two_vecs((Quat *)q, &c, &d);
-    mathutil_mtxA_from_quat(q);
+    mathutil_mtxA_from_quat((Quat *)q);
     mathutil_mtxA_tf_vec(&c, o);
     for (i = 0; i < 3; i++) near(o[i], (&d.x)[i], 1e-3, "rotates a vector onto its opposite");
 }
