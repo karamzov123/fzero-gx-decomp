@@ -3364,7 +3364,7 @@ void ghost_disp_save_start(void) {
     if (ghost_too_big_to_save != 0) {
         ghost_state_id = 9;
     } else {
-        mem_util_set(&ghost_file_menu, 0, 0x48);
+        mem_util_set(&ghost_file_menu, 0, sizeof(ghost_file_menu));
         ghost_clear_list(0);
         ghost_clear_list(1);
         ghost_file_menu.card = 0;

@@ -32,7 +32,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
 - **R5 (Portable game C)**:
   - **64-bit host compile+link smoke test (2026-12-23)**: **330/330 non-SDK game & middleware `.c` files compile to `.o` with 0 errors** under host 64-bit GCC `-std=c11 -ffreestanding -fno-common`; **all 16 modules (`dol` + 15 RELs) pass `ld -r` with `rc=0` and 0 duplicate strong definitions** (after removing duplicate `__OSBusClock` defs in `lg.c`/`sasnd_core.c` and wrapping `AT_ADDRESS` globals in `perfdraw.c`); **all 330 TUs pass GCC `-flto -r` merge with `rc=0`, 0 errors, 0 `float<->int/ptr`, 0 `argc`, 0 `void`-param, 0 `void`-return, 0 `uintptr_t`/`intptr_t`/`long`-vs-32-bit, 0 `array_bounds`, 0 narrow-vs-wide return-width, and 0 narrow-vs-wide parameter-width mismatches** (down from 401 to 132 total `-Wlto-type-mismatch` warnings: 13 `ret_other`, 68 `param_other`, 10 `struct_alias`, 41 `other`; also fixed `lg.c:237` `pow(f64,f64)`, 4× `color_pulse` struct-vs-`u32` return wrappers, and 6× `size_t` libc prototypes).
   - **Host link, repeatable (`tools/consolidate/hostlink.py`, 2026-12-23)**: all **506** C files, SDK included, compile and every module
-    links with 0 duplicate definitions. **58** symbols are left undefined: what a port supplies, by group in [PLATFORM_BOUNDARY.md](PLATFORM_BOUNDARY.md). **12** symbols are declared with different types in different files (`--types`;
+    links with 0 duplicate definitions. **58** symbols are left undefined: what a port supplies, by group in [PLATFORM_BOUNDARY.md](PLATFORM_BOUNDARY.md). **11** symbols are declared with different types in different files (`--types`;
     201 before): the next work list for shared headers. The entry above excluded the SDK. Fixed-address variables are `AT_EXTERN T x AT_ADDRESS(a);`.
   - **One type per symbol (2026-12-23)**. Rules from the 201 -> 127 -> 36 batches:
     - *Small structs go by value.* `GXColor` is the only colour type. MWCC passes a 4-byte struct through a hidden copy, so
@@ -44,10 +44,13 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     - *Never index a struct with pointers by byte or word offset.* `gx[0x204 / 4]` (`avdisp.c`) and `(u8 *)&progress + 0x1FC * i`
       read the wrong field on a 64-bit host; include the real type (`GXData`, `CarProgress`).
     - *Size objects with `sizeof`, never a number.* `alloc_from_heap(__OSCurrHeap, 0x200, ...)` for 128 pointers is half the room a 64-bit
-      host needs. `tools/consolidate/sizes64.py` lists such literals (2026-12-23: about 65 replaced). What it still prints is not an object
+      host needs. `tools/consolidate/sizes64.py` lists such literals (2026-12-23: about 68 replaced). What it still prints is not an object
       size: the `SJMEM_Create` and `avload.c` arguments, the `bitmap.c` alignments, the `ptclput.c` heap, `trk/support.c`.
-      It cannot see objects behind `void *` or a partial private view: the `0x440` cars
-      of `ghost.c`, `interview.c` and `emb_paste_editor.c` need the shared `Car` type first, and `car.c` still steps by `j * 0x440`.
+    - *Partial struct views (`tools/consolidate/views64.py`, 2026-12-23)*: machines (`Car`), emblem projections (`EmbProjection`), Sofdec
+      handles (`SfdHandle`/`MPVContext`/`MPVMCContext`/`MPVPlaneSet`), memory-card file menus (`MemcardFileMenu`), `OSThread`,
+      `FontDrawPacket`, `PhysObj`, `CourseTrackNode`, `EffectObject` and `GamePlayer` now use one shared type each. The 10 remaining
+      entries in 8 files are false positives: 8 trailing-object `(T *)(base + 1)` casts (`AhxSynth`/`AhxDecoder`, `AvTexture`/`AvModel`,
+      `SkeletonJoint`/`Skeleton`) and 2 `memcard.c` `CardWork.buffer` reuses (`McFile`, `MemcardCheckEntry`).
     - *A definition may take parameters it ignores*: the code is the same, so declare the ones callers pass.
     - *Collapse prototype pairs* (`#ifdef __MWERKS__` / `#else`, `proto_pairs.py`: 287 -> 76). In order: the host form alone; the definition
       with the type its callers were compiled with (`u8` flags); the host form with the narrowing written at the call, `f((s16)x)`.

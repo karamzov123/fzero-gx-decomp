@@ -9613,7 +9613,7 @@ static inline void memcard_read_serial(s32 chan, u64 *serial) {
 
 void memcard_init_file_menu(MemcardFileMenu *menu) {
     u64 *serial;
-    mem_util_set((void *)menu, 0, 0x48);
+    mem_util_set((void *)menu, 0, sizeof(*menu));
     menu->state = 3;
     menu->mark_card = -1;
     menu->mark_index = -1;

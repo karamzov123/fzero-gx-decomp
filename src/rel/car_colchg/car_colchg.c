@@ -133,7 +133,7 @@ void _prolog(void) {
     s16 i;
 
     colchg_select = alloc_zeroed_from_heap(__OSCurrHeap, 0x10, "car_colchg.c", 0x93);
-    colchg_cars = alloc_zeroed_from_heap(__OSCurrHeap, 0xAE40, "car_colchg.c", 0x94);
+    colchg_cars = alloc_zeroed_from_heap(__OSCurrHeap, 41 * sizeof(Car), "car_colchg.c", 0x94);
     for (i = 0; i < 0x29; i++) {
         colchg_cars[i].archive_id = -1;
     }
