@@ -18,15 +18,15 @@ static GXVtxDescList gx_draw_vtx_desc_save[27];
 static GXVtxAttrFmtList gx_draw_vtx_attr_fmt_save[27];
 
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
+    GX_WRITE_F32(x);
+    GX_WRITE_F32(y);
+    GX_WRITE_F32(z);
 }
 
 static inline void GXNormal3f32(f32 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
+    GX_WRITE_F32(x);
+    GX_WRITE_F32(y);
+    GX_WRITE_F32(z);
 }
 
 static inline void GXEnd(void) {}
@@ -147,26 +147,26 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
             x = cosf(c);
             y = sinf(c);
 
-            GXWGFifo.f32 = x * ring_radius1;
-            GXWGFifo.f32 = y * ring_radius1;
-            GXWGFifo.f32 = z1;
-            GXWGFifo.f32 = (x * ring_radius1) / radius;
-            GXWGFifo.f32 = (y * ring_radius1) / radius;
-            GXWGFifo.f32 = z1 / radius;
+            GX_WRITE_F32(x * ring_radius1);
+            GX_WRITE_F32(y * ring_radius1);
+            GX_WRITE_F32(z1);
+            GX_WRITE_F32((x * ring_radius1) / radius);
+            GX_WRITE_F32((y * ring_radius1) / radius);
+            GX_WRITE_F32(z1 / radius);
             if (ttype != GX_NONE) {
-                GXWGFifo.f32 = (f32)j / (f32)numMinor;
-                GXWGFifo.f32 = (f32)(i + 1) / (f32)numMajor;
+                GX_WRITE_F32((f32)j / (f32)numMinor);
+                GX_WRITE_F32((f32)(i + 1) / (f32)numMajor);
             }
 
-            GXWGFifo.f32 = x * ring_radius0;
-            GXWGFifo.f32 = y * ring_radius0;
-            GXWGFifo.f32 = z0;
-            GXWGFifo.f32 = (x * ring_radius0) / radius;
-            GXWGFifo.f32 = (y * ring_radius0) / radius;
-            GXWGFifo.f32 = z0 / radius;
+            GX_WRITE_F32(x * ring_radius0);
+            GX_WRITE_F32(y * ring_radius0);
+            GX_WRITE_F32(z0);
+            GX_WRITE_F32((x * ring_radius0) / radius);
+            GX_WRITE_F32((y * ring_radius0) / radius);
+            GX_WRITE_F32(z0 / radius);
             if (ttype != GX_NONE) {
-                GXWGFifo.f32 = (f32)j / (f32)numMinor;
-                GXWGFifo.f32 = (f32)i / (f32)numMajor;
+                GX_WRITE_F32((f32)j / (f32)numMinor);
+                GX_WRITE_F32((f32)i / (f32)numMajor);
             }
         }
     }

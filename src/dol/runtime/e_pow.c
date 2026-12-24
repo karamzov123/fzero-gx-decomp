@@ -12,14 +12,15 @@
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
+#include "msl/double_words.h"
 
 #include "msl/errno.h"
 extern double ldexp(double, int);
 
 #define NAN MSL_FLOAT_NAN
 #define INFINITY MSL_FLOAT_HUGE
-#define __HI(x) *(int *)&x
-#define __LO(x) *(1 + (int *)&x)
+#define __HI(x) DOUBLE_HI(int, x)
+#define __LO(x) DOUBLE_LO(int, x)
 
 static const double
 bp[] = {1.0, 1.5,},

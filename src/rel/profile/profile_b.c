@@ -1,5 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
+#include "minmax.h"
 #include "game/vec3.h"
 #include "game/machine_parameters.h"
 #include "types.h"
@@ -17,6 +16,8 @@
 #include "rel/main_rel/selection_text.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_shared.h"
+#include "game/language.h"
+#include "game/car_id.h"
 
 
 
@@ -158,9 +159,6 @@ u32 profile_machine_emblem_images[41] = {
 #define IMAGE_PANEL VERSION_SELECT(0x9306, 0x9306, 0x9305)
 #define IMAGE_SCROLL_ARROWS VERSION_SELECT(0x9300, 0x9300, 0x9306)
 
-#define CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-
 static inline char *profile_caption(char **row, s32 language) {
     return row[language];
 }
@@ -216,15 +214,15 @@ void profile_draw_title_bar(s16 car) {
     font_set_alpha(1.0f);
     font_set_pos(24 - shift, 46.0f);
 #if VERSION != VERSION_JPN
-    if (profile_state.language != 5) {
+    if (profile_state.language != LANGUAGE_JAPANESE) {
         font_set_pos(24 - shift, 52.0f);
     }
-    if (car == 9) {
+    if (car == CAR_LWY) {
         font_disable_uppercase();
     }
 #endif
     font_printf(rob_chara_names[sels_get_car_chara_id(car)]);
-    if (profile_state.language == 5) {
+    if (profile_state.language == LANGUAGE_JAPANESE) {
         font_reset();
         font_enable_flags(0x80000000);
         font_set_style(2);
@@ -253,9 +251,9 @@ void profile_draw_title_bar(s16 car) {
     }
     font_set_align(2);
 #if VERSION == VERSION_PAL
-    font_printf_fit_width(133.0f, "%s%02d", profile_texts[0][profile_state.language], car == 30 ? 0 : (car > 30 ? car : car + 1));
+    font_printf_fit_width(133.0f, "%s%02d", profile_texts[0][profile_state.language], car == CAR_DARKS ? 0 : (car > 30 ? car : car + 1));
 #else
-    font_printf("%s%02d", profile_texts[0][profile_state.language], car == 30 ? 0 : (car > 30 ? car : car + 1));
+    font_printf("%s%02d", profile_texts[0][profile_state.language], car == CAR_DARKS ? 0 : (car > 30 ? car : car + 1));
 #endif
 
     font_reset();
@@ -269,7 +267,7 @@ void profile_draw_title_bar(s16 car) {
     font_set_pos(x, 98.0f);
     font_set_align(2);
     switch (profile_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_printf(profile_chara_name(rob_chara_names_japanese, car));
         font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names_japanese, car)), 93.388237f);
         break;
@@ -278,7 +276,7 @@ void profile_draw_title_bar(s16 car) {
         font_printf(profile_chara_name(rob_chara_names, car));
         font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names_japanese, car)), 93.388237f);
 #else
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_printf(profile_chara_name(rob_chara_names, car));
         font_set_pos(x - font_get_max_width(profile_chara_name(rob_chara_names, car)), 93.388237f);
@@ -299,9 +297,9 @@ void profile_draw_selection_footer(s16 car) {
 
     if (profile_state.anim_flags & 0x80000000) {
         ratio = profile_state.anim_timer / (profile_state.anim_duration / 2.0f);
-        first_half_ratio = CLAMP01(ratio);
+        first_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         ratio = (profile_state.anim_timer - profile_state.anim_duration / 2.0f) / (profile_state.anim_duration / 2.0f);
-        second_half_ratio = CLAMP01(ratio);
+        second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         if (profile_state.anim_flags & 0x10000000) {
             alpha = second_half_ratio;
             height = (32.0f + 28.0f * first_half_ratio);
@@ -361,10 +359,10 @@ void profile_draw_selection_footer(s16 car) {
     font_enable_uppercase();
     font_set_alpha(alpha);
     font_set_pos(79.0f, 365.0f);
-    font_printf("%02d", (car == 30) ? 0 : ((car > 30) ? car : car + 1));
+    font_printf("%02d", (car == CAR_DARKS) ? 0 : ((car > 30) ? car : car + 1));
     font_set_pos(155.0f, 365.0f);
 #if VERSION != VERSION_JPN
-    if (car == 9) {
+    if (car == CAR_LWY) {
         font_disable_uppercase();
     }
 #endif
@@ -382,9 +380,9 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
 
     if (profile_state.anim_flags & 0x80000000) {
         ratio = profile_state.anim_timer / (profile_state.anim_duration / 2.0f);
-        first_half_ratio = CLAMP01(ratio);
+        first_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         ratio = (profile_state.anim_timer - profile_state.anim_duration / 2.0f) / (profile_state.anim_duration / 2.0f);
-        second_half_ratio = CLAMP01(ratio);
+        second_half_ratio = CLAMP_LOW_FIRST(ratio, 0.0f, 1.0f);
         if (profile_state.anim_flags & 0x10000000) {
             alpha = second_half_ratio;
             height = (32.0f + 44.0f * first_half_ratio);
@@ -429,7 +427,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     packet.x = x + 124;
     packet.y = y + 41;
 #if VERSION != VERSION_JPN
-    if (profile_state.language != 5) {
+    if (profile_state.language != LANGUAGE_JAPANESE) {
         packet.y += 6.0f;
     }
 #endif
@@ -438,7 +436,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     packet.flags = 10;
     SprToBuf(&packet);
 
-    if (profile_state.language == 5) {
+    if (profile_state.language == LANGUAGE_JAPANESE) {
         font_reset();
         font_enable_flags(0x80000000);
         font_set_style(2);
@@ -473,7 +471,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     profile_scissor_rect.x = 0;
     profile_scissor_rect.height = VERSION_SELECT(206, 206, 198);
     if ((profile_state.anim_flags & 0x80000000) && (profile_state.anim_flags & 0x02000000)) {
-        progress = CLAMP01((f32)profile_state.anim_timer / profile_state.anim_duration);
+        progress = CLAMP_LOW_FIRST((f32)profile_state.anim_timer / profile_state.anim_duration, 0.0f, 1.0f);
         if (profile_state.anim_duration > 0) {
             offset = ((profile_state.bio_scroll_line - 1) * -22) - 22.0f * progress;
         } else {
@@ -484,15 +482,15 @@ void profile_draw_pilot_bio_panel(s16 car) {
     }
     if (profile_state.anim_flags & 0x80000000) {
         if (profile_state.anim_flags & 0x10000000) {
-            t = CLAMP01(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
+            t = CLAMP_LOW_FIRST(profile_state.anim_timer / (profile_state.anim_duration / 2.0f), 0.0f, 1.0f);
             half = profile_state.anim_duration / 2.0f;
             height = 32.0f + 236.0f * t;
-            alpha = CLAMP01((profile_state.anim_timer - half) / half);
+            alpha = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
         } else if (profile_state.anim_flags & 0x08000000) {
             half = profile_state.anim_duration / 2.0f;
-            t = CLAMP01((profile_state.anim_timer - half) / half);
+            t = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
             height = 32.0f + 236.0f * (1.0f - t);
-            alpha = 1.0f - CLAMP01(profile_state.anim_timer / half);
+            alpha = 1.0f - CLAMP_LOW_FIRST(profile_state.anim_timer / half, 0.0f, 1.0f);
         } else {
             alpha = 1.0f;
             height = 268;
@@ -533,19 +531,19 @@ void profile_draw_pilot_bio_panel(s16 car) {
     font_set_scale(0.625f, 0.625f);
 #if VERSION == VERSION_PAL
     switch (profile_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_set_space_scale(0.5f);
         break;
     }
 #elif VERSION != VERSION_JPN
     switch (profile_state.language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_space_scale(0.5f);
         break;
-    case 5:
+    case LANGUAGE_JAPANESE:
     default:
         break;
     }
@@ -566,7 +564,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         packet.x = 144 - shift;
         packet.y = 134.0f;
         packet.z = 0.1f;
-        packet.alpha = CLAMP01(alpha - 0.5f * pulse);
+        packet.alpha = CLAMP_LOW_FIRST(alpha - 0.5f * pulse, 0.0f, 1.0f);
         packet.flags = 10;
         packet.scale_x *= 0.7529412f + 0.3f * pulse;
         packet.scale_y *= 0.7529412f + 0.3f * pulse;
@@ -583,7 +581,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
         packet.x = 144 - shift;
         packet.y = 360.0f;
         packet.z = 0.1f;
-        packet.alpha = CLAMP01(alpha - 0.5f * pulse);
+        packet.alpha = CLAMP_LOW_FIRST(alpha - 0.5f * pulse, 0.0f, 1.0f);
         packet.flags = 10;
         packet.scale_x *= 0.7529412f + 0.3f * pulse;
         packet.scale_y *= 0.7529412f + 0.3f * pulse;
@@ -661,8 +659,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
     labelWidth = MAX(labelWidth, font_get_max_width(LABEL(15)));
     labelWidth = MAX(labelWidth, font_get_max_width(LABEL(16)));
 #endif
-    valueWidth = MAX(font_get_max_width(profile_machine_texts[car]->maker[profile_state.language]),
-                     font_get_max_width(profile_machine_texts[car]->engine[profile_state.language]));
+    valueWidth = MAX(font_get_max_width(profile_machine_texts[car]->maker[profile_state.language]), font_get_max_width(profile_machine_texts[car]->engine[profile_state.language]));
 #if VERSION == VERSION_JPN
     shift = 0;
 #else
@@ -680,21 +677,21 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
 #endif
 #if VERSION == VERSION_PAL
     /* this maker's name takes two lines in German and Spanish */
-    if (car == 36 && (profile_state.language == 1 || profile_state.language == 3)) {
+    if (car == CAR_SMOON && (profile_state.language == LANGUAGE_GERMAN || profile_state.language == LANGUAGE_SPANISH)) {
         height += 12.0f;
     }
 #endif
     if (profile_state.anim_flags & 0x80000000) {
         if (profile_state.anim_flags & 0x10000000) {
-            t = CLAMP01(profile_state.anim_timer / (profile_state.anim_duration / 2.0f));
+            t = CLAMP_LOW_FIRST(profile_state.anim_timer / (profile_state.anim_duration / 2.0f), 0.0f, 1.0f);
             half = profile_state.anim_duration / 2.0f;
             h = 17.0f + SPEC_TEXT_HEIGHT * t;
-            alpha = CLAMP01((profile_state.anim_timer - half) / half);
+            alpha = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
         } else if (profile_state.anim_flags & 0x08000000) {
             half = profile_state.anim_duration / 2.0f;
-            t = CLAMP01((profile_state.anim_timer - half) / half);
+            t = CLAMP_LOW_FIRST((profile_state.anim_timer - half) / half, 0.0f, 1.0f);
             h = 17.0f + SPEC_TEXT_HEIGHT * (1.0f - t);
-            alpha = 1.0f - CLAMP01(profile_state.anim_timer / half);
+            alpha = 1.0f - CLAMP_LOW_FIRST(profile_state.anim_timer / half, 0.0f, 1.0f);
         } else {
             h = height;
             alpha = 1.0f;
@@ -736,7 +733,7 @@ void profile_draw_machine_specs_panel(s16 car, s16 x, s16 y)
     innerLeft = 10.0f + left;
     font_set_pos(shift + innerLeft, innerTop);
 #if VERSION == VERSION_PAL
-    if (car == 36 && (profile_state.language == 1 || profile_state.language == 3)) {
+    if (car == CAR_SMOON && (profile_state.language == LANGUAGE_GERMAN || profile_state.language == LANGUAGE_SPANISH)) {
         font_printf("%s\n\n", LABEL(11));
     } else {
         font_printf("%s\n", LABEL(11));
@@ -1378,8 +1375,7 @@ void DriverProfileDisp(void *context) {
 #else
     font_set_scale(0.5f, 0.5f);
 
-    x = 629 - (s32)MAX(font_get_max_width(profile_caption(profile_texts[6], profile_state.language)),
-                       font_get_max_width(profile_caption(profile_texts[7], profile_state.language)));
+    x = 629 - (s32)MAX(font_get_max_width(profile_caption(profile_texts[6], profile_state.language)), font_get_max_width(profile_caption(profile_texts[7], profile_state.language)));
     if (screen_is_wide()) {
         x += 94;
     }

@@ -29,24 +29,6 @@ extern void CFT_MakeInvConvTableCustom(CFTConvTable luma, CFTConvTable chroma_u,
 /* --- rel/movie_module/CFTFX_Ycc420plnToAcbycr8888.c --- */
 void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
 
-static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
-    return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
-           ((u32)chroma >> 8);
-}
-
-static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
-    return ((luma << 16) & 0xFF000000) | ((luma << 8) & 0x0000FF00) |
-           (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
-}
-
-static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 first_luma,
-                                     u32 second_luma, u16 first_chroma, u16 second_chroma) {
-    first_output[1] = cftPackOddPixels(first_luma, first_chroma);
-    second_output[1] = cftPackOddPixels(second_luma, second_chroma);
-    first_output[0] = cftPackEvenPixels(first_luma, first_chroma);
-    second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
-}
-
 void CFTFX_Ycc420plnToAcbycr8888(const void *source, void *destination, s32 width, s32 height);
 
 /* --- rel/movie_module/CFT_Mat3Mul.c --- */
@@ -54,54 +36,8 @@ typedef struct Matrix3 {
     f32 m[9];
 } Matrix3;
 
-void CFT_Mat3Mul(Matrix3 *a, Matrix3 *b, Matrix3 *out) {
-    out->m[0] = a->m[0] * b->m[0] + a->m[1] * b->m[3] + a->m[2] * b->m[6];
-    out->m[1] = a->m[0] * b->m[1] + a->m[1] * b->m[4] + a->m[2] * b->m[7];
-    out->m[2] = a->m[0] * b->m[2] + a->m[1] * b->m[5] + a->m[2] * b->m[8];
-    out->m[3] = a->m[3] * b->m[0] + a->m[4] * b->m[3] + a->m[5] * b->m[6];
-    out->m[4] = a->m[3] * b->m[1] + a->m[4] * b->m[4] + a->m[5] * b->m[7];
-    out->m[5] = a->m[3] * b->m[2] + a->m[4] * b->m[5] + a->m[5] * b->m[8];
-    out->m[6] = a->m[6] * b->m[0] + a->m[7] * b->m[3] + a->m[8] * b->m[6];
-    out->m[7] = a->m[6] * b->m[1] + a->m[7] * b->m[4] + a->m[8] * b->m[7];
-    out->m[8] = a->m[6] * b->m[2] + a->m[7] * b->m[5] + a->m[8] * b->m[8];
-}
-
 /* --- rel/movie_module/CFT_InvertMtx3D.c --- */
 void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse);
-
-void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse) {
-    float determinant;
-    float scale;
-    float a;
-    float b;
-    float c;
-    float d;
-    float e;
-    float f;
-    float g;
-    float h;
-    float i;
-    a = matrix[0][0];
-    b = matrix[0][1];
-    c = matrix[0][2];
-    d = matrix[1][0];
-    e = matrix[1][1];
-    f = matrix[1][2];
-    g = matrix[2][0];
-    h = matrix[2][1];
-    i = matrix[2][2];
-    scale = 1.0f;
-    determinant = (a * e * i + b * f * g + c * d * h) - (a * f * h + b * d * i + c * e * g);
-    inverse[0][0] = scale * ((e * i - f * h) / determinant);
-    inverse[0][1] = scale * (-(b * i - c * h) / determinant);
-    inverse[0][2] = scale * ((b * f - c * e) / determinant);
-    inverse[1][0] = scale * (-(d * i - f * g) / determinant);
-    inverse[1][1] = scale * ((a * i - c * g) / determinant);
-    inverse[1][2] = scale * (-(a * f - c * d) / determinant);
-    inverse[2][0] = scale * ((d * h - e * g) / determinant);
-    inverse[2][1] = scale * (-(a * h - b * g) / determinant);
-    inverse[2][2] = scale * ((a * e - b * d) / determinant);
-}
 
 /* --- rel/movie_module/CFT_BuildColorAdjTables.c --- */
 void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
@@ -171,4 +107,68 @@ void CFT_BuildColorAdjTables(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTa
         chroma_u[v] = t + (0xFF - t) * (v - i) / (0xFF - i);
         chroma_v[v] = t + (0xFF - t) * (v - i) / (0xFF - i);
     }
+}
+
+void CFT_InvertMtx3D(CFTMtx3D matrix, CFTMtx3D inverse) {
+    float determinant;
+    float scale;
+    float a;
+    float b;
+    float c;
+    float d;
+    float e;
+    float f;
+    float g;
+    float h;
+    float i;
+    a = matrix[0][0];
+    b = matrix[0][1];
+    c = matrix[0][2];
+    d = matrix[1][0];
+    e = matrix[1][1];
+    f = matrix[1][2];
+    g = matrix[2][0];
+    h = matrix[2][1];
+    i = matrix[2][2];
+    scale = 1.0f;
+    determinant = (a * e * i + b * f * g + c * d * h) - (a * f * h + b * d * i + c * e * g);
+    inverse[0][0] = scale * ((e * i - f * h) / determinant);
+    inverse[0][1] = scale * (-(b * i - c * h) / determinant);
+    inverse[0][2] = scale * ((b * f - c * e) / determinant);
+    inverse[1][0] = scale * (-(d * i - f * g) / determinant);
+    inverse[1][1] = scale * ((a * i - c * g) / determinant);
+    inverse[1][2] = scale * (-(a * f - c * d) / determinant);
+    inverse[2][0] = scale * ((d * h - e * g) / determinant);
+    inverse[2][1] = scale * (-(a * h - b * g) / determinant);
+    inverse[2][2] = scale * ((a * e - b * d) / determinant);
+}
+
+static inline u32 cftPackEvenPixels(u32 luma, u16 chroma) {
+    return (luma & 0xFF000000) | ((luma >> 8) & 0x0000FF00) | (((u32)chroma << 8) & 0x00FF0000) |
+           ((u32)chroma >> 8);
+}
+
+static inline u32 cftPackOddPixels(u32 luma, u16 chroma) {
+    return ((luma << 16) & 0xFF000000) | ((luma << 8) & 0x0000FF00) |
+           (((u32)chroma << 16) & 0x00FF0000) | ((u32)chroma & 0xFF);
+}
+
+static inline void cftStorePixelQuad(u32 *first_output, u32 *second_output, u32 first_luma,
+                                     u32 second_luma, u16 first_chroma, u16 second_chroma) {
+    first_output[1] = cftPackOddPixels(first_luma, first_chroma);
+    second_output[1] = cftPackOddPixels(second_luma, second_chroma);
+    first_output[0] = cftPackEvenPixels(first_luma, first_chroma);
+    second_output[0] = cftPackEvenPixels(second_luma, second_chroma);
+}
+
+void CFT_Mat3Mul(Matrix3 *a, Matrix3 *b, Matrix3 *out) {
+    out->m[0] = a->m[0] * b->m[0] + a->m[1] * b->m[3] + a->m[2] * b->m[6];
+    out->m[1] = a->m[0] * b->m[1] + a->m[1] * b->m[4] + a->m[2] * b->m[7];
+    out->m[2] = a->m[0] * b->m[2] + a->m[1] * b->m[5] + a->m[2] * b->m[8];
+    out->m[3] = a->m[3] * b->m[0] + a->m[4] * b->m[3] + a->m[5] * b->m[6];
+    out->m[4] = a->m[3] * b->m[1] + a->m[4] * b->m[4] + a->m[5] * b->m[7];
+    out->m[5] = a->m[3] * b->m[2] + a->m[4] * b->m[5] + a->m[5] * b->m[8];
+    out->m[6] = a->m[6] * b->m[0] + a->m[7] * b->m[3] + a->m[8] * b->m[6];
+    out->m[7] = a->m[6] * b->m[1] + a->m[7] * b->m[4] + a->m[8] * b->m[7];
+    out->m[8] = a->m[6] * b->m[2] + a->m[7] * b->m[5] + a->m[8] * b->m[8];
 }

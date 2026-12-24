@@ -1,6 +1,6 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-#include "game/main_rel/car_types.h"
 #include "game/game_camera.h"
+#include "minmax.h"
+#include "game/main_rel/car_types.h"
 #include "game/driver.h"
 #include "types.h"
 #include "game/pad_state.h"
@@ -58,6 +58,7 @@ typedef struct CameraOutput {
 } CameraOutput;
 
 #include "game/vec3.h"
+#include "game/mode.h"
 
 
 
@@ -232,8 +233,8 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
     cam->saved_view_preset = cam->view_preset;
     camera_get_view_preset( cam, &out);
     car_get_pos(cam->car_index, &pos);
-    car_get_body_mtx(cam->car_index, cam->mtx);
-    mathutil_mtxA_set_3x3(cam->mtx);
+    car_get_body_mtx(cam->car_index, &cam->mtx);
+    mathutil_mtxA_set_3x3(&cam->mtx);
     mathutil_mtxA_set_translate(&pos);
     {
         Vec3 up = {0.0f, 1.0f, 0.0f};
@@ -253,10 +254,10 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
     cam->pos_drop = 0.0f;
     cam->intr_drop = 0.0f;
     cam->boost_frames = 0;
-    mathutil_mtxA_set_3x3(cam->mtx);
+    mathutil_mtxA_set_3x3(&cam->mtx);
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_tf_point( (&cam->offset), (&cam->pos));
-    mathutil_mtxA_set_3x3(cam->mtx);
+    mathutil_mtxA_set_3x3(&cam->mtx);
     mathutil_mtxA_set_translate(&cam->pos);
     mathutil_mtxA_rotate_x(cam->pitch);
     camera_update_look(cam);
@@ -292,10 +293,10 @@ void camera_reset_view(GameCamera *cam, f32 asp) {
             half = step / 2.0;
             cam->pitch = angle + half;
         }
-        mathutil_mtxA_set_3x3(cam->mtx);
+        mathutil_mtxA_set_3x3(&cam->mtx);
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_tf_point( (&cam->offset), (&cam->pos));
-        mathutil_mtxA_set_3x3(cam->mtx);
+        mathutil_mtxA_set_3x3(&cam->mtx);
         mathutil_mtxA_set_translate(&cam->pos);
         mathutil_mtxA_rotate_x(cam->pitch);
         camera_update_look(cam);
@@ -352,14 +353,13 @@ static GameCameraPose camera_view_input_offsets[12] = {
 static inline int bad90(f32 x) {
 return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
-#define CLAMPV90(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMPV90(v * k, lo, hi); }
+static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMP_LOW_FIRST(v * k, lo, hi); }
 /* Courses 0x21 and 0x57 use the special side offsets. */
 static inline s32 special_course90(void) {
     s16 c = stage_get_course_id();
     return c == 0x21 || c == 0x57;
 }
-static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMPV90(v, lo, 0.05); }
+static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMP_LOW_FIRST(v, lo, 0.05); }
 /* eased approach rate: shrinks as `cur` nears 3.0, clamped to [0.08, hi] */
 #define RATE90(cur) (0.2 - 0.04 * (f32)(3.0f - (cur)))
 #define CLAMP90(cur, hi) ((RATE90(cur) < 0.08) ? 0.08 : (RATE90(cur) > (hi)) ? (hi) : RATE90(cur))
@@ -434,7 +434,7 @@ void GameCameraExec(GameCamera *cam) {
             cam->goal_move_frames = 0;
             camera_update_view_preset(cam);
             camera_get_view_preset(cam, &preset);
-            fovt = CLAMPV90(speed, 0.0f, 1500.0f);
+            fovt = CLAMP_LOW_FIRST(speed, 0.0f, 1500.0f);
             if (bad90(fovt)) fovt = 0.0f;
             fovt /= 1500.0f;
             fovAdd = 53.0f * (f32)(fovt * fovt);
@@ -831,7 +831,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_rigid_inv_tf_point(&hit_point, &hit_point);
 
-    res = CLAMPV90(1.2 + hit_point.y, 0.0, 3.0);
+    res = CLAMP_LOW_FIRST(1.2 + hit_point.y, 0.0, 3.0);
     res = res / 3.0;
     if (flag) {
         res = 0.3f;
@@ -856,7 +856,7 @@ void camera_update_view_state(GameCamera *obj) {
     port = car_get_port(obj->car_index);
     camera_slot = car_get_camera_slot(obj->car_index);
     cur_state = camera_get_view_state(camera_slot);
-    if ((mode_current != 9) && (car_get_flags(obj->car_index) & 0x10000)) {
+    if ((mode_current != MD_STORY) && (car_get_flags(obj->car_index) & 0x10000)) {
         camera_set_view_state(camera_slot, 2);
         return;
     }
@@ -913,7 +913,7 @@ void camera_update_view_preset(GameCamera *cam) {
         camera_set_view_preset_id(camera, 5);
     } else {
         cam->saved_view_preset = value;
-        if ((s8)controller != -1 && mode_current != 10 && !game_is_menu_open()) {
+        if ((s8)controller != -1 && mode_current != MD_TITLE && !game_is_menu_open()) {
             if (replay_is_playing()) {
                 if (PAD_BIT(pad_buttons[(s8)controller].repeat.buttons, 2) ||
                     PAD_BIT(pad_buttons[(s8)controller].repeat.analog, 2)) {
@@ -995,7 +995,7 @@ void camera_load_goal_move(GameCamera *camera) {
     TransitionKey config;
     Vec3 position;
     s32 index = camera->view_preset;
-    if (mode_current == 14) {
+    if (mode_current == MD_WINNING) {
         camera_goal_move_count = 14;
         preset = &camera_goal_move_presets_mode_14[index];
     } else {
@@ -1069,7 +1069,7 @@ void camera_blend_goal_move(GameCamera *cam) {
     u32 elapsed;
 
     index = cam->view_preset;
-    if (mode_current == 14) {
+    if (mode_current == MD_WINNING) {
         camera_goal_move_count = 14;
         preset = &camera_goal_move_presets_mode_14[index];
     } else {
@@ -1097,7 +1097,7 @@ void camera_blend_goal_move(GameCamera *cam) {
                 cam->blend_speed += step;
             }
             cam->blend_t += cam->blend_speed;
-            cam->blend_t = ((cam->blend_t < 0.0f) ? (0.0f) : ((cam->blend_t > 1.0f) ? (1.0f) : cam->blend_t));
+            cam->blend_t = CLAMP_LOW_FIRST(cam->blend_t, 0.0f, 1.0f);
             t = cam->blend_t;
             mathutil_vec_lerp(&from.position, &to.position, &cam->offset, t);
             mathutil_vec_lerp(&from.target, &to.target, &cam->intr_offset, t);
@@ -1113,8 +1113,8 @@ void camera_blend_goal_move(GameCamera *cam) {
         }
         car_get_pos(cam->car_index, &pos);
         car_get_tilt_mtx(cam->car_index, mtx);
-        mathutil_mtx_quat_slerp(cam->mtx, 0.1f, mtx, cam->mtx);
-        mathutil_mtxA_set_3x3(cam->mtx);
+        mathutil_mtx_quat_slerp(&cam->mtx, 0.1f, mtx, &cam->mtx);
+        mathutil_mtxA_set_3x3(&cam->mtx);
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_tf_point(&cam->offset, &cam->pos);
         mathutil_mtxA_tf_point(&cam->intr_offset, &cam->intr);

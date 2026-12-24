@@ -207,7 +207,7 @@ void MWSFSVM_Error(const char *format, ...);
 MwsLibraryWork *MWSFLIB_GetLibWorkPtr(void);      /* MWSFLIB_GetLibWorkPtr */
 int MWSFLIB_SetErrCode(int error);             /* MWSFLIB_SetErrCode */
 int MWSFD_IsEnableHndl(MwsPlayer *player);     /* MWSFD_IsEnableHndl */
-void MWSFD_SetCond(MwsPlayer *player, int condition, int value); /* MWSFD_SetCond */
+void MWSFD_SetCond(MwsPlayer *player, int condition, intptr_t value); /* MWSFD_SetCond */
 SfdHandle *mwPlyGetSfdHn(MwsPlayer *player); /* mwPlyGetSfdHn */
 void mwSfdStopDec(MwsPlayer *player); /* mwSfdStopDec */
 void mwSfdPause(MwsPlayer *player, int paused);

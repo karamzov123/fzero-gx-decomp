@@ -211,15 +211,15 @@ The consolidation TU guard reads this map alongside the `.text` map. Its
 owners remain distinct when checking candidate merges.
 
 `dol/trk/mem_TRK.c` owns the two `.init` wrappers and the `.text` fill routine
-in one GC/1.3.2 object. Keeping the fill definition after the wrappers retains
+in one GC/1.3.2 object. The fill routine writes out its eight stores, which keeps
 the retail call instead of inlining it. USA, Japan and PAL have the same
 wrapper bytes apart from the branch displacement to their respective fill
 symbols, and identical fill bodies. All three builds now compile the wrappers
 from source rather than using retail fallback in Japan and PAL.
 
 `dol/__mem.c` now owns the 0x138-byte runtime `.init` range in all three regions:
-`memset`, `__fill_mem`, and `memcpy`. The first wrapper retains its call when
-the fill routine is defined later in the file. The regional `__fill_mem`
+`memset`, `__fill_mem`, and `memcpy`, defined last to first because the runtime
+is built with deferred code generation. The regional `__fill_mem`
 symbols are at `0x80003488`: the branch in each retail `memset` targets that
 address, and the entire range has identical bytes in the three DOLs.
 
@@ -1044,7 +1044,7 @@ Failed or open:
 
 - (Superseded for MWPLY and the SFD core by the next two sections: the files were tested in `.text` order.) `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
   area (`sfx_lib`) and fails. Forward order with `-inline auto` matches. `sfd_hds.c` and `mwsfdsvr.c` still need `-inline on,noauto`: retail calls
-  `fn_12_24570` and `fn_12_24670`, which `auto` inlines. No single inline mode is proven for the library.
+  `fn_12_24570` and `fn_12_24670`, which `auto` inlines. Since 2026-12-23 one is: see docs/CRI_COMPILER.md, "Build settings".
 - `DCT_FsriInitSparseTbl` keeps `opt_loop_invariants off`, now marked as a device: nine spellings, four inline modes and eight compilers fail.
 - `dct_ac.c`: a static `dctac_Cos` and a removed `DCT_AcFdctDouble` give retail's literal and `.bss` order exactly, but MWCC then pools the doubles
   off one base (it does so from three distinct doubles; retail loads four separately). Same shape in `fn_12_2FE60`. Not changed.
@@ -1222,7 +1222,7 @@ objdiff's matched data falls from 5,065,905 to 5,065,337 bytes: it compares sect
 is retail's (16/16 hashes in three regions). This is a limit of that measure, not a difference in the data.
 
 Uncertain: the PAL and Japanese builds compile the five files under the same declarations, but their data is verified by the hash only. `fn_12_215F4` ("(c)CRI") is compiled last and its string is the last
-literal, which fits `sfd_adxt.c`, but a file of its own would fit too. `DCT_AcFdctDouble` is in the source because the order of `.bss` shows it, and its body is the donor's.
+literal, which fits `sfd_adxt.c`, but a file of its own would fit too.
 `sfd_tst`'s names for the `.bss` words are the donor's.
 
 Next: `sfd_mpv` (9 units); then every file outside Sofdec where retail does not pool `.rodata` (see `docs/MWCC_IDIOMS.md`).
@@ -3769,6 +3769,9 @@ tail cut from 248 to 16 bytes. USA-verified: 16/16 hashes, lint clean; Japan and
 | `sj_rbf.c` | `.rodata` 0x80092300..0x80092330, `.data` 0x80132300..0x80132330 | `const char *const volatile sj_build = "\nSJ/GC Ver.6.14 ..."` (string, then pointer, as in `lsc_crs.c`) and `static SJInterface sjrbf_vtbl` |
 | `SJ_SearchTag.c` | `.data` 0x80132330..0x801324F0 | `int sj_hex_value[0x70]`, the hex digit table `sj_hexstr_to_val` reads |
 | `trk/serpoll.c` | `.sbss` 0x801A6E00 | MetroTRK's `void *gTRKInputPendingPtr`, defined after `gTRKFramingState` as MetroTRK's `serpoll.c` does |
+
+`trk/serpoll.c` states its own flags, TRK's without `-sdata 0 -sdata2 0`: retail has that word in `.sbss`, and with them it goes to `.bss`.
+`arc.c` states its own too (GC/1.2.5 `-char unsigned`): signed `char` changes 2 words of `ARCEntryToPath`, and GC/1.2.5n changes three functions.
 
 Every function is byte-identical. 15 data units retired (50 → 35). USA-verified: 16/16 hashes, lint clean; Japan
 and PAL configure. `float.c` and `errno.c` are USA-only units like the data units they replace.

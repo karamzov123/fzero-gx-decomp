@@ -3,6 +3,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include <types.h>
+#include "msl/double_words.h"
 
 
 /* --- dol/__close_console.c --- */
@@ -72,10 +73,10 @@ double __ieee754_acos(double x) {
     double df;
     int hx;
     int ix;
-    hx = *(int *)&x;
+    hx = DOUBLE_HI(int, x);
     ix = hx & 0x7fffffff;
     if (ix >= 0x3ff00000) {
-        if (((ix - 0x3ff00000) | *(1 + (int *)&x)) == 0) {
+        if (((ix - 0x3ff00000) | DOUBLE_LO(int, x)) == 0) {
             if (hx > 0)
                 return 0.0;
             else
@@ -103,7 +104,7 @@ double __ieee754_acos(double x) {
         z = (one - x) * 0.5;
         s = sqrt(z);
         df = s;
-        *(1 + (int *)&df) = 0;
+        DOUBLE_LO(int, df) = 0;
         c = (z - df * df) / (s + df);
         p = z * (pS0 + z * (pS1 + z * (pS2 + z * (pS3 + z * (pS4 + z * pS5)))));
         q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));

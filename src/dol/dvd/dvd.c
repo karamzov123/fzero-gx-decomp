@@ -23,17 +23,7 @@ typedef struct DVDDriveInfo {
     u8 padding[24];
 } DVDDriveInfo;
 
-typedef struct OSBootInfo {
-    DVDDiskID DVDDiskID;
-    u32 magic;
-    u32 version;
-    u32 memorySize;
-    u32 consoleSimulatedMemSize;
-    void *arenaLo;
-    void *arenaHi;
-    void *FSTLocation;
-    u32 FSTMaxLength;
-} OSBootInfo;
+#include "dolphin/os/OSBootInfo.h"
 
 /* The error path uses the linker-backed alias of the DI register bank. */
 extern vu32 __DVDRegs[16];
@@ -51,8 +41,8 @@ typedef struct DVDBB2 {
     u32 padding0;
 } DVDBB2;
 
-static DVDBB2 BB2;
-static DVDDiskID CurrDiskID;
+static DVDBB2 BB2 __attribute__((aligned(32)));
+static DVDDiskID CurrDiskID __attribute__((aligned(32)));
 static DVDCommandBlock DummyCommandBlock;
 static OSAlarm ResetAlarm;
 

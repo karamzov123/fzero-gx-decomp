@@ -7,7 +7,10 @@ Reads the working tree, or any git revision with --rev (nothing is checked out),
 history are measured with the same definitions. Each measure is a plain count over committed
 files; the definitions are the patterns below, not hand counts.
 """
-import argparse, collections, json, re, subprocess, sys
+import argparse, collections, json, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fzgx.project import resolve_units
 
 VERSION = 'GFZE01'
 INTRINSICS = ('cntlzw rlwinm rlwimi rlwnm fabs fnabs frsqrte fres fsel sync isync eieio lhbrx lwbrx '
@@ -75,6 +78,9 @@ class Tree:
 
 def measure(tree):
     units = json.loads(tree.read(f'config/{VERSION}/units.json'))
+    # revisions before the library table state every unit's settings in units.json
+    if 'LIBRARIES' in (tree.read('tools/fzgx/project.py') or ''):
+        resolve_units(units)
     usa = [u for u in units if u.get('status') == 'matching' and VERSION in u.get('matching_for', [VERSION])]
     code = [u for u in usa if not u.get('data')]
     m = collections.OrderedDict()

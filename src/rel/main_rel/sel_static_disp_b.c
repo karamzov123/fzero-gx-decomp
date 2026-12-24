@@ -1,4 +1,6 @@
+#include "minmax.h"
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "game/game_progress.h"
 #include "rel/main_rel/course_background.h"
 #include "game/light.h"
@@ -40,6 +42,7 @@ extern u8 game_goal_view_mask;
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "game/language.h"
 
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -568,7 +571,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
    garage_record=car_get_garage_record(car_view->body);
    if(garage_record) font_print(parts_get_car_name(garage_record[0x81A4],garage_record[0x81AC],garage_record[0x81B4],parts_name_buf,0));
   }
- } else font_print(car_get_name(car_id,0,car_name_buf));
+ } else font_print(car_get_name(car_id,LANGUAGE_ENGLISH,car_name_buf));
  if(car_view) {
   lod=car_get_loaded_lod(car_view,0);
   GXGetProjectionv((f32 *)&saved_projection);
@@ -1385,13 +1388,9 @@ static inline BOOL in_range(const ResultRow *row, s32 hi) {
     return row->index > hi ? FALSE : row->index >= 0;
 }
 
-#define MIN(a, b) ((a) > (b) ? (b) : (a))
-
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
-
 #define CLIP(pos, size, x, w, max) \
-    pos = MIN(x, max); \
-    size = (MIN((pos + w), max) - pos)
+    pos = (x) > (max) ? (max) : (x); \
+    size = ((pos + w) > (max) ? (max) : (pos + w)) - pos
 
 static inline BOOL is_not_total_ranking(s32 list_kind) {
     BOOL r = TRUE;
@@ -1530,9 +1529,9 @@ void result_draw_list(s32 list_kind, u8 *course) {
             row->packet[1].color_add = color_add;
             row->packet[0].color_add = color_add;
         }
-        row->monitor_slide_x = CLAMP(555 - row->anim_frame * 40, 0, 555);
-        row->rank_slide_x = row->monitor_slide_x + CLAMP(610 - row->anim_frame * 40, 0, 55);
-        row->detail_slide_x = row->monitor_slide_x + CLAMP(row->anim_frame * 60 - 1415, -455, 0);
+        row->monitor_slide_x = CLAMP_LOW_FIRST(555 - row->anim_frame * 40, 0, 555);
+        row->rank_slide_x = row->monitor_slide_x + CLAMP_LOW_FIRST(610 - row->anim_frame * 40, 0, 55);
+        row->detail_slide_x = row->monitor_slide_x + CLAMP_LOW_FIRST(row->anim_frame * 60 - 1415, -455, 0);
         row->draw_y = row->top + (row->row_height * (i - (row->scroll - fpscr_trunc(row->scroll))));
         left = 0;
         result_left_scissor_x = left;
@@ -1555,15 +1554,13 @@ void result_draw_list(s32 list_kind, u8 *course) {
         result_draw_row_win_count(list_kind, (void *)row);
     }
     result_draw_course_records(list_kind, row);
-    if (mode_current != 10) {
+    if (mode_current != MD_TITLE) {
         result_draw_scroll_arrows(list_kind, row->scroll_target, result_page_rows, row->row_height, row->top, row->up_arrow_offset, row->down_arrow_offset);
     }
     sprite_clear_wide_anchor();
 }
 #undef mode_current
 
-#undef MIN
-#undef CLAMP
 #undef CLIP
 /* fzgx:end result_draw_list */
 
@@ -1958,7 +1955,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultRow *obj) {
         } else {
             packet.image = machine_images.a[idx];
             sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
-            n = obj->car > 41 ? 41 : obj->car;
+            n = MIN(41, obj->car);
             packet.x = x;
             packet.y = y - 2;
             packet.z = 38.0f;
@@ -2113,7 +2110,7 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
             font_print(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]);
         }
     } else if (entry->car < 41) {
-        font_print(car_get_name(entry->car, 0, buf));
+        font_print(car_get_name(entry->car, LANGUAGE_ENGLISH, buf));
     } else if (IS_VALID_PART_ID(entry->body) && IS_VALID_PART_ID(entry->cockpit) && IS_VALID_PART_ID(entry->booster)) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
@@ -2124,7 +2121,6 @@ void result_draw_row_car_name(s32 list_kind, ResultRow *entry) {
 /* fzgx:end result_draw_row_car_name */
 
 /* fzgx:begin result_draw_row_name */
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void result_draw_row_name(s32 list_kind, const ResultRow *row) {
     char *ptr;
@@ -2216,17 +2212,17 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
             if (row->anim_frame > 45.0f) {
 #if VERSION == VERSION_JPN
                 sprintf(prompt_buf, "\x83\xA0 \x8F\xC1\x82\xB7 \x83\x9F \x8C\x88\x92\xE8 \x83\xB4[%s]",
-                        page_names[result_name_entry_page < 0 ? 0 : result_name_entry_page > sizeof(page_names) / sizeof(page_names[0]) - 1 ? sizeof(page_names) / sizeof(page_names[0]) - 1 : result_name_entry_page]);
+                        page_names[CLAMP_LOW_FIRST(result_name_entry_page, 0, sizeof(page_names) / sizeof(page_names[0]) - 1)]);
 #else
                 page = result_name_entry_page;
-                sprintf(prompt_buf, help_formats[(s32)main_language], page_names[page < 0 ? 0 : page > 3 ? 3 : page][(s32)main_language]);
+                sprintf(prompt_buf, help_formats[(s32)main_language], page_names[CLAMP_LOW_FIRST(page, 0, 3)][(s32)main_language]);
 #endif
             }
             font_reset();
             font_enable_flags(0x80000000);
             font_set_space_scale(0.5f);
 #if VERSION != VERSION_JPN
-            if ((s32)main_language != 5) {
+            if ((s32)main_language != LANGUAGE_JAPANESE) {
                 prompt = prompt_buf;
                 prompt_x = row->x_offset + 158;
                 prompt_y = row->draw_y + 46;
@@ -2300,7 +2296,6 @@ void result_draw_row_name(s32 list_kind, const ResultRow *row) {
         }
     }
 }
-#undef MIN
 /* fzgx:end result_draw_row_name */
 
 /* fzgx:begin result_draw_row_race_points */
@@ -2347,9 +2342,9 @@ void result_draw_row_race_points(s32 list_kind, ResultRow *obj) {
         value = obj->race_points[0];
     }
     if (in_2_3_8(list_kind)) {
-        sprintf(buf, "%02d", value < 0 ? 0 : (value > 99 ? 99 : value));
+        sprintf(buf, "%02d", CLAMP_LOW_FIRST(value, 0, 99));
     } else {
-        sprintf(buf, "%03d", value < 0 ? 0 : (value > 999 ? 999 : value));
+        sprintf(buf, "%03d", CLAMP_LOW_FIRST(value, 0, 999));
     }
     font_print(buf);
     width = font_get_max_width(buf);
@@ -2796,21 +2791,18 @@ u32 result_get_rank(s32 index) {
 /* fzgx:end result_get_rank */
 
 /* fzgx:begin result_draw_to_menu */
-// result_draw_to_menu: empty in retail (single blr).
 
 void result_draw_to_menu(void) {
 }
 /* fzgx:end result_draw_to_menu */
 
 /* fzgx:begin result_draw_mission */
-// result_draw_mission: empty in retail (single blr).
 
 void result_draw_mission(void) {
 }
 /* fzgx:end result_draw_mission */
 
 /* fzgx:begin result_draw_none */
-// result_draw_none: empty in retail (single blr).
 
 void result_draw_none(void) {
 }

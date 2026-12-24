@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
 #include "dol/gxutil.h"
@@ -10,6 +11,7 @@
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "game/main_rel/car_types.h"
+#include "game/car_id.h"
 
 /* car_test.c: the machine test scene (main.rel, one translation unit) */
 
@@ -50,9 +52,9 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern GamePad pad_buttons[4];
 extern char *car_code_names[];
 
-extern void car_print_tex_list(CarTexList *);
+extern void car_print_tex_list(struct AvTextureList *);
 extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
-extern u32 av_disp_calc_tex_size(CarTexList *);
+extern u32 av_disp_calc_tex_size(struct AvTextureList *);
 extern u32 av_disp_calc_vtx_num(CarModelInfo *);
 
 extern void car_free_array(void *, s8);
@@ -82,6 +84,15 @@ extern void light_set_mask(s32);
 extern void av_material_set_ambient_color(f32 r, f32 g, f32 b);
 
 /* fzgx:begin car_test_init */
+/* Screens, in the order of mode_names. */
+enum {
+    CAR_TEST_MODE_TOP,
+    CAR_TEST_MODE_SELECT,
+    CAR_TEST_MODE_CHECK,
+    CAR_TEST_MODE_LIGHT_CHG,
+    CAR_TEST_MODE_BGCOL_CHG,
+    CAR_TEST_MODE_ALL_DISP,
+};
 static char *mode_names[6] = {"CAR_TESTTOP", "CAR_SELECT", "CAR_CHECK", "LIGHT_CHG", "BGCOL_CHG", "ALL_DISP"};
 static char *mode_help[6] = {"(Menu:exit)", "(A:Check)\n(B:Top)", "(B:Select)", "(B:Top)", "(B:Top)", "(B:Top)"};
 
@@ -102,8 +113,8 @@ void car_test_init(Car *cars, s8 fits_in_memory) {
     car_test_init_lights(lights);
     car_test_scene->cars = cars;
     car_test_scene->sel = 2;
-    car_test_scene->mode = 2;
-    car_test_scene->lod = 0;
+    car_test_scene->mode = CAR_TEST_MODE_CHECK;
+    car_test_scene->lod = CARLOD_HI;
     car_test_scene->model = car_get_lod_model_count(car_test_scene->cars + car_test_scene->car, car_test_scene->lod);
     car_test_scene->disp_masks = masks;
     car_test_scene->mode_names = mode_names;
@@ -174,23 +185,23 @@ static void disp_model_info(CarTest *test, CarModelInfo *info) {
         model = info->model;
         debug_text_printf("center    :%2.2f %2.2f %2.2f\n", model->center.x, model->center.y, model->center.z);
         debug_text_printf("radius    :%2.2f\n", model->radius);
-        debug_text_printf("ntex      :%d\n", model->ntex);
+        debug_text_printf("ntex      :%d\n", model->textureCount);
     } else {
         model = test->cars[test->car].lods[test->lod].models[test->model];
         debug_text_printf("center    :%2.2f %2.2f %2.2f\n", model->center.x, model->center.y, model->center.z);
         debug_text_printf("radius    :%2.2f\n", model->radius);
-        debug_text_printf("ntex      :%d\n", model->ntex);
+        debug_text_printf("ntex      :%d\n", model->textureCount);
     }
 }
 
-static void disp_tex_info(CarTexList *tex) {
+static void disp_tex_info(struct AvTextureList *tex) {
     s8 i;
 
     debug_text_set_pos_in_cells(20, 10);
     debug_text_printf("ntex      :%d\n", tex->count);
-    for (i = 0; i < tex->count; i++) {
+    for (i = 0; i < (u32)tex->count; i++) {
         debug_text_printf("tex[%2d] ", i);
-        debug_text_printf("%3dx%3d mip%d\n", tex->items[i].width, tex->items[i].height, tex->items[i].max_lod);
+        debug_text_printf("%3dx%3d mip%d\n", ((CarTex *)tex->entries)[i].width, ((CarTex *)tex->entries)[i].height, ((CarTex *)tex->entries)[i].max_lod);
     }
 }
 
@@ -203,7 +214,7 @@ void car_test_draw_car(Car *car) {
         return;
     }
     count = car->lods[car_test_scene->lod].info->count;
-    if (car->body->index == car_test_scene->car || car_test_scene->mode == 5) {
+    if (car->body->index == car_test_scene->car || car_test_scene->mode == CAR_TEST_MODE_ALL_DISP) {
         mathutil_mtxA_push();
         mathutil_mtxA_from_mtxB();
         {
@@ -226,7 +237,7 @@ void car_test_draw_car(Car *car) {
             avline_draw_seg_color(&y_axis_line.a, &y_axis_line.b, &y_axis_color);
             avline_draw_seg_color(&z_axis_line.a, &z_axis_line.b, &z_axis_color);
         }
-        if (car_test_scene->mode == 5) {
+        if (car_test_scene->mode == CAR_TEST_MODE_ALL_DISP) {
             s8 v = car->body->index;
             f32 column_offset = 6.0f * (v % 2);
             f32 row_offset = 6.0f * (v / 2);
@@ -234,7 +245,7 @@ void car_test_draw_car(Car *car) {
             car->body->pos.z = -3.0f + row_offset;
         }
         mathutil_mtxA_translate(&car->body->pos);
-        if (car_test_scene->mode == 5) {
+        if (car_test_scene->mode == CAR_TEST_MODE_ALL_DISP) {
             mathutil_mtxA_rotate_y((182.044449f * (game_frame_count % 360)));
         }
         {
@@ -329,7 +340,7 @@ void car_test_draw_hud(CarTest *test) {
     font_printf("%s\n", test->mode_help[test->mode]);
     font_set_scale(1.0f, 1.0f);
     switch (car_test_scene->mode) {
-    case 0:
+    case CAR_TEST_MODE_TOP:
         font_set_align(0);
         font_set_pos(120.0f, 100.0f);
         for (i = 0; i < 5; i++) {
@@ -353,7 +364,7 @@ void car_test_draw_hud(CarTest *test) {
         font_printf("[Z]:Reset Car Position\n");
         font_set_scale(1.0f, 1.0f);
         break;
-    case 2:
+    case CAR_TEST_MODE_CHECK:
         font_set_align(0);
         font_set_pos(10.0f, 200.0f);
         font_set_scale(0.5f, 1.0f);
@@ -398,11 +409,11 @@ void car_test_draw_hud(CarTest *test) {
             disp_model_info(test, info);
         }
         if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
-            CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
+            struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
         break;
-    case 3:
+    case CAR_TEST_MODE_LIGHT_CHG:
         font_set_align(0);
         font_set_pos(10.0f, 200.0f);
         font_set_scale(0.5f, 1.0f);
@@ -440,9 +451,9 @@ void car_test_draw_hud(CarTest *test) {
         }
         font_set_scale(1.0f, 1.0f);
         break;
-    case 1: {
+    case CAR_TEST_MODE_SELECT: {
         CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
-        CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
+        struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
 
         font_set_align(0);
         font_set_pos(10.0f, 100.0f);
@@ -497,7 +508,7 @@ void car_test_draw_hud(CarTest *test) {
             disp_model_info(test, info);
         }
         if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
-            CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
+            struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
         {
@@ -510,7 +521,7 @@ void car_test_draw_hud(CarTest *test) {
         }
         break;
     }
-    case 4:
+    case CAR_TEST_MODE_BGCOL_CHG:
         font_set_align(0);
         font_set_pos(120.0f, 200.0f);
         {
@@ -554,7 +565,7 @@ void car_test_draw_hud(CarTest *test) {
             font_set_color(c);
         }
         break;
-    case 5:
+    case CAR_TEST_MODE_ALL_DISP:
         return;
     }
     font_set_align(0);
@@ -596,7 +607,7 @@ void car_test_update(CarTest *test) {
         return;
     }
     switch (test->mode) {
-    case 0:
+    case CAR_TEST_MODE_TOP:
         if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
             dx = -1;
         }
@@ -615,7 +626,7 @@ void car_test_update(CarTest *test) {
             return;
         }
         break;
-    case 1:
+    case CAR_TEST_MODE_SELECT:
         if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT(pad_buttons[0].repeat.analog, 0)) {
             dx = -1;
         }
@@ -638,7 +649,7 @@ void car_test_update(CarTest *test) {
                 tex_step++;
             }
             {
-                s32 tex_count = (s8)(*test->cars[test->car].lods[test->lod].models)->ntex;
+                s32 tex_count = (s8)(*test->cars[test->car].lods[test->lod].models)->textureCount;
 
                 if (tex_step != 0) {
                     s32 last = tex_count - 1;
@@ -685,10 +696,10 @@ void car_test_update(CarTest *test) {
             }
         }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, 8)) {
-            test->mode = 2;
+            test->mode = CAR_TEST_MODE_CHECK;
         }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
-            test->mode = 0;
+            test->mode = CAR_TEST_MODE_TOP;
             test->channel = 0;
         }
         if (PAD_BIT(pad_buttons[1].pressed.buttons, 4)) {
@@ -716,9 +727,9 @@ void car_test_update(CarTest *test) {
             return;
         }
         break;
-    case 2:
+    case CAR_TEST_MODE_CHECK:
         if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
-            test->mode = 1;
+            test->mode = CAR_TEST_MODE_SELECT;
         }
         if (PAD_BIT(pad_buttons[1].repeat.buttons, 3)) {
             dx = -1;
@@ -758,7 +769,7 @@ void car_test_update(CarTest *test) {
             return;
         }
         break;
-    case 4:
+    case CAR_TEST_MODE_BGCOL_CHG:
         if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3)) {
             dx = -1;
         }
@@ -796,14 +807,14 @@ void car_test_update(CarTest *test) {
             av_copy_memset_lc(test->bg_color, 0, 4);
         }
         if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
-            test->mode = 0;
+            test->mode = CAR_TEST_MODE_TOP;
             test->channel = 0;
             return;
         }
         break;
-    case 3:
+    case CAR_TEST_MODE_LIGHT_CHG:
         if (PAD_BIT(pad_buttons[0].pressed.buttons, 9)) {
-            test->mode = 0;
+            test->mode = CAR_TEST_MODE_TOP;
             test->channel = 0;
         }
         if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT(pad_buttons[0].repeat.analog, 3) ||
@@ -844,7 +855,7 @@ void car_test_update(CarTest *test) {
             break;
         }
         break;
-    case 5:
+    case CAR_TEST_MODE_ALL_DISP:
         break;
     }
 }
@@ -852,7 +863,6 @@ void car_test_update(CarTest *test) {
 
 /* fzgx:begin car_test_update_lights */
 /* .bss 0x9F8 is four 0x14-byte button records (held, previous, pressed, released); this reads the second */
-#define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
 void car_test_update_lights(void) {
     Vec3 v;
@@ -883,7 +893,7 @@ void car_test_update_lights(void) {
     }
     car_test_scene->lights->rot_y %= DEG_TO_S16(360);
     car_test_scene->lights->rot_z %= DEG_TO_S16(360);
-    car_test_scene->lights->distance = CLAMP(car_test_scene->lights->distance, 0.01f, 17.320507f);
+    car_test_scene->lights->distance = CLAMP_LOW_FIRST(car_test_scene->lights->distance, 0.01f, 17.320507f);
     if (PAD_BIT(pad_buttons[1].pressed.buttons, 9)) {
         car_test_scene->lights->distance = 17.320507f;
         car_test_scene->lights->rot_y = DEG_TO_S16(315);

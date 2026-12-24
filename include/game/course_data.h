@@ -354,7 +354,7 @@ typedef struct CourseFile {
     /* 0x74 */ s32 record70_count;
     /* 0x78 */ CourseRecord70 *records70;
     /* 0x7C */ u8 pad_7C;
-    /* 0x7D */ u8 is_loop;
+    /* 0x7D */ u8 is_open; /* 1: a stretch that does not lead back to its start */
     /* 0x7E */ u8 pad_7E[2];
     /* 0x80 */ BackgroundCurve *fog_curves; /* six curves */
     /* 0x84 */ s8 *fog_type;

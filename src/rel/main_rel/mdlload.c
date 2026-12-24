@@ -1,7 +1,9 @@
 #include "dolphin/os_address.h"
 #include "game/fog_channel.h"
+#include "game/mode.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/som_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -11,8 +13,6 @@
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/sprite_color.h"
@@ -34,6 +34,7 @@ extern u32 game_rand_seed;
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/game_api.h"
+#include "minmax.h"
 extern u8 som_lz_header[32];
 
 extern f32 mathutil_sin(s32 angle);
@@ -107,8 +108,8 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
     size0 = (PPC_LWBRX(som_lz_header, 0) + 39) & ~31;
     size1 = OSRoundUp32B(PPC_LWBRX(som_lz_header, 4));
 
-    buffer0 = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size1) + 32, "mdlload.c", 0x7a);
-    data = (u8 *)buffer0 + 32;
+    buffer0 = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size1) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
+    data = (u8 *)buffer0 + AV_ARCHIVE_HEADER_SIZE;
     if (data == 0) {
         return 0;
     }
@@ -148,8 +149,8 @@ void *mdlload_model_archive_lz_unbuffered(void *name, void *textures) {
     (void)PPC_LWBRX(som_lz_header, 0);
     data_size = PPC_LWBRX(som_lz_header, 4);
     aligned_size = OSRoundUp32B(data_size);
-    data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(aligned_size) + 0x20, "mdlload.c", 0x7a);
-    result = (AvModelArchive *)((u8 *)data + 0x20);
+    data = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(aligned_size) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
+    result = (AvModelArchive *)((u8 *)data + AV_ARCHIVE_HEADER_SIZE);
     if (result == 0) {
         return 0;
     }
@@ -267,7 +268,6 @@ void mdlload_count_model(void *resource) {
     mdlload_model_count++;
 }
 
-// bg_lig_load: empty in retail (single blr).
 void bg_lig_load(void) {
 }
 
@@ -346,7 +346,6 @@ void bg_lig_draw(void) {
     bg_lig_draw_spot_lights(work, view_count_mask);
 }
 
-// bg_lig_noop: empty in retail (single blr).
 void bg_lig_noop(void) {
 }
 
@@ -431,7 +430,7 @@ void bg_lig_spawn_random_thunder(void) {
     s32 i;
     CourseSpawn *item;
 
-    if (game_get_submode() == 0x28) {
+    if (game_get_submode() == SMD_GAME_RACE_START) {
         return;
     }
 
@@ -460,7 +459,7 @@ void bg_lig_calc_view_move_sq(BgLigWork *work, int view) {
     Vec3 b;
     camera_get_view_pos(view, &a);
     camera_get_view_prev_pos(view, &b);
-    work->view_distance[view] = mathutil_vec_distance_sq(&a, &b) < 30.0f ? mathutil_vec_distance_sq(&a, &b) : 30.0f;
+    work->view_distance[view] = MIN(mathutil_vec_distance_sq(&a, &b), 30.0f);
 }
 
 void bg_lig_init_flash(BgLigWork *work) {
@@ -491,7 +490,7 @@ void bg_lig_update_flash(BgLigWork *work) {
         }
     } else {
         lightning->timer--;
-        lightning->brightness = lightning->brightness - 0.025f > 0.0f ? lightning->brightness - 0.025f : 0.0f;
+        lightning->brightness = MAX(lightning->brightness - 0.025f, 0.0f);
         if (lightning->index == lightning->count - 1) {
             if (lightning->brightness <= 0.0f) {
                 lightning->pause = rand15() % 180 + 120;
@@ -501,9 +500,7 @@ void bg_lig_update_flash(BgLigWork *work) {
         } else if (lightning->timer <= 0) {
             lightning->index++;
             lightning->timer = lightning->delays[lightning->index];
-            lightning->brightness = lightning->brightness + lightning->strengths[lightning->index] < 1.0f
-                                        ? lightning->brightness + lightning->strengths[lightning->index]
-                                        : 1.0f;
+            lightning->brightness = MIN(lightning->brightness + lightning->strengths[lightning->index], 1.0f);
         }
     }
     brightness = lightning->brightness;
@@ -725,7 +722,7 @@ void bg_lig_append_rain_road_stages(void *material_args) {
     mtx[0][2] = 0.0f;
     mtx[0][3] = ripples->offset_s;
     mtx[1][0] = 0.0f;
-    scale = work->view_distance[view] < 23.0f ? work->view_distance[view] : 23.0f;
+    scale = MIN(work->view_distance[view], 23.0f);
     scale = 1.0f - scale / 24.0f;
     mtx[1][1] = ripples->scale_t * scale;
     mtx[1][2] = 0.0f;
@@ -834,7 +831,7 @@ static inline f32 bg_lig_nearest_view_dist(Vec3 *pos) {
     best = mathutil_sqrt(mathutil_vec_distance_sq(pos, &v));
     for (j = 1; j < count; j++) {
         camera_get_view_pos(j, &v);
-        best = best < mathutil_sqrt(mathutil_vec_distance_sq(pos, &v)) ? best : mathutil_sqrt(mathutil_vec_distance_sq(pos, &v));
+        best = MIN(best, mathutil_sqrt(mathutil_vec_distance_sq(pos, &v)));
     }
     return best;
 }
@@ -886,7 +883,6 @@ void bg_lig_update_undrawn_clouds(BgLigWork *work) {
 /* sqrt(0.5); nothing in retail references it */
 const f32 mdlload_unused_f32_sqrt_half = 0.70710677f;
 
-// bg_lig_register_model: returns a constant.
 s32 bg_lig_register_model(u32 kind, void *model) {
     return 0;
 }

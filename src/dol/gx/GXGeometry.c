@@ -58,10 +58,10 @@ void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts) {
 void __GXSendFlushPrim(void) {
     u32 i;
     u32 sz = gx->vNum * gx->vLim;
-    GXWGFifo.u8 = 0x98;
-    GXWGFifo.u16 = gx->vNum;
+    GX_WRITE_U8(0x98);
+    GX_WRITE_U16(gx->vNum);
     for (i = 0; i < sz; i += 4) {
-        GXWGFifo.s32 = 0;
+        GX_WRITE_U32(0);
     }
     gx->bpSentNot = 1;
 }
@@ -113,7 +113,7 @@ void GXSetCoPlanar(GXBool enable) {
 }
 
 void __GXSetGenMode(void) {
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = gx->genMode;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(gx->genMode);
     gx->bpSentNot = 0;
 }

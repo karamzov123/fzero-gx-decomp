@@ -37,7 +37,7 @@ from typing import Dict, List, Optional
 from . import api, oracle, reuse, tufile
 from .lint import allocator_scaffolding, lint_file
 from .ledger import Ledger
-from .project import ROOT, STATE_DIR, Project
+from .project import ROOT, STATE_DIR, Project, read_units
 
 INC_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^">]+)[">].*$', re.M)
 BRACES = r'\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}'
@@ -112,7 +112,11 @@ class Source:
         units = tree / 'config/GFZE01/units.json'
         # A ref in the pre-fzgx layout (dtk `splits.txt` + `src/game`, `src/dolphin`) has no
         # units.json and no fzgx blocks: it has no candidate this tool can screen.
-        self.units = {(u['module'], s): u for u in (json.loads(units.read_text()) if units.exists() else [])
+        # a ref without the library table states every unit's settings itself (missing: module default)
+        table = subprocess.run(['git', 'show', (tree / '.complete').read_text().strip() + ':tools/fzgx/project.py'],
+                               cwd=ROOT, capture_output=True).stdout
+        load = read_units if b'LIBRARIES' in table else lambda path: json.loads(path.read_text())
+        self.units = {(u['module'], s): u for u in (load(units) if units.exists() else [])
                       for s in u.get('symbols', [])}
         self.blocks: Dict[tuple[str, str], Path] = {}
         for path in (tree / 'src').rglob('*.c'):

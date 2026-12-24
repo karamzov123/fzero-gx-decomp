@@ -2,6 +2,7 @@
 #include "game/course_data.h"
 #include "game/main_rel/car_progress.h"
 #include "version.h"
+#include "game/mode.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -11,6 +12,8 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -35,7 +38,6 @@ void bg_por_draw_ship_trails(OrdTblNode *node);
 void bg_por_draw_ship_trail(BgPorShipTrail *trail, u32 view_count_mask);
 f32 bg_por_nearest_view_dist(Vec3 *pos);
 
-// bg_por_load: empty in retail (single blr).
 void bg_por_load(void) {
 }
 
@@ -49,6 +51,7 @@ void bg_por_init(void) {
 }
 
 #include "types.h"
+#include "minmax.h"
 
 extern void camera_reset_viewport(s32 index);
 
@@ -77,7 +80,7 @@ void bg_por_update(void) {
     for (index = 0; index < count; index++) {
         camera_setup_view(index);
         if (stage_get_course_id() == 42) {
-            if (game_get_submode() != 39) {
+            if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
                 rain_update_view(&work->rain, index, 0.0f, work->view_distance[index], 30.0f);
             }
         }
@@ -86,7 +89,6 @@ void bg_por_update(void) {
     bg_por_update_ship_trails(work);
 }
 
-// bg_por_exit: empty in retail (single blr).
 void bg_por_exit(void) {
 }
 
@@ -100,7 +102,7 @@ void bg_por_draw(void) {
     bg_por_queue_ship_trails(work, background_get_view_count_mask());
     background_draw_common();
     if (stage_get_course_id() == 42) {
-        if (game_get_submode() != 39) {
+        if (game_get_submode() != SMD_GAME_COURSE_VIEW) {
             rain_draw_view(
                 &work->rain,
                 work->view_distance[view],
@@ -110,7 +112,6 @@ void bg_por_draw(void) {
     }
 }
 
-// bg_por_noop: empty in retail (single blr).
 void bg_por_noop(void) {
 }
 
@@ -215,13 +216,10 @@ void bg_por_update_ship_trail(BgPorShipTrail *effect) {
     dx = source->pos.x - effect->pos.x;
     dy = source->pos.y - effect->pos.y;
     dz = source->pos.z - effect->pos.z;
-    vecs[1].x = dx;
-    vecs[1].y = dy;
     vecs[1].z = dz;
-    dist = dx * dx;
-    dist += dy * dy;
-    dist += dz * dz;
-    dist = mathutil_sqrt(dist);
+    vecs[1].y = dy;
+    vecs[1].x = dx;
+    dist = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
     trail->head = (trail->head + 1) % 128;
     slot = (BgPorRibbon *)((u8 *)trail + trail->head * sizeof(BgPorTrailPoint));
     mathutil_mtxA_from_translate(&source->pos);
@@ -338,7 +336,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
         }
 
         mathutil_mtxA_from_mtxB();
-        if (test_sphere_in_frustum(&mid, 650.0f) == 0 && game_get_submode() != 39) {
+        if (test_sphere_in_frustum(&mid, 650.0f) == 0 && game_get_submode() != SMD_GAME_COURSE_VIEW) {
             continue;
         }
 
@@ -379,7 +377,7 @@ void bg_por_draw_ship_trails(OrdTblNode *node) {
 
         if (flags & item->ship->draw_area_mask) {
             bg_por_draw_ship_trail(item, ctx);
-        } else if (game_get_submode() == 39) {
+        } else if (game_get_submode() == SMD_GAME_COURSE_VIEW) {
             bg_por_draw_ship_trail(item, ctx);
         }
     }
@@ -443,7 +441,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 upper_point = &trail->upper[next];
                 psvec_sub(&upper_point->pos, &upper_view_pos, &upper_to_view);
                 psvec_sub(&upper_point->pos, &trail->upper[upper_index].pos, &upper_segment);
-                bg_por_vec_cross(&upper_to_view, &upper_segment, &upper_cross);
+                mathutil_vec_cross_prod(&upper_to_view, &upper_segment, &upper_cross);
                 if (0.0 != upper_cross.x ||
                     0.0 != upper_cross.y ||
                     0.0 != upper_cross.z) {
@@ -480,7 +478,7 @@ void bg_por_draw_ship_trail(BgPorShipTrail *ship_trail, u32 view_count_mask) {
                 lower_point = &trail->lower[lower_next];
                 psvec_sub(&lower_point->pos, &lower_view_pos, &lower_to_view);
                 psvec_sub(&lower_point->pos, &trail->lower[lower_index].pos, &lower_segment);
-                bg_por_vec_cross(&lower_to_view, &lower_segment, &lower_cross);
+                mathutil_vec_cross_prod(&lower_to_view, &lower_segment, &lower_cross);
                 if (0.0 != lower_cross.x ||
                     0.0 != lower_cross.y ||
                     0.0 != lower_cross.z) {
@@ -529,23 +527,20 @@ f32 bg_por_nearest_view_dist(Vec3 *pos) {
 
     count = camera_get_view_count();
     camera_get_view_pos(0, &point);
-    best = mathutil_sqrt(distance_squared(pos, &point));
+    best = mathutil_sqrt(mathutil_vec_distance_sq(pos, &point));
     for (i = 1; i < count; i++) {
         camera_get_view_pos(i, &point);
-        best = best < mathutil_sqrt(distance_squared(pos, &point))
-                   ? best
-                   : mathutil_sqrt(distance_squared(pos, &point));
+        best = MIN(best, mathutil_sqrt(mathutil_vec_distance_sq(pos, &point)));
     }
     return best;
 }
 
-// bg_por_register_model: returns a constant.
 s32 bg_por_register_model(u32 kind, void *model) {
     return 0;
 }
 
 int bg_por_register_entry(int kind, CourseObject *source) {
-    BgPorWork *work = current_background.work;
+    BgPorWork *work = (BgPorWork *)current_background.work;
 
     switch (kind) {
     case 0:

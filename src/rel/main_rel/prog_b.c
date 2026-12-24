@@ -1,3 +1,4 @@
+#include "minmax.h"
 #include "types.h"
 #include "game/driver.h"
 #include "dol/mathutil.h"
@@ -25,7 +26,7 @@ f32 get_aspect_ratio(void) {
 void set_perspective(f32 fovy, f32 aspect, f32 near, f32 far) {
     f32 bits;
 
-    fovy = fovy < 0.5 ? 0.5 : (fovy > 135.0 ? 135.0 : fovy);
+    fovy = CLAMP_LOW_FIRST(fovy, 0.5, 135.0);
     bits = fovy;
     if (((*(u32 *)&bits & 0x7F800000) - 0x7F800000) == 0) {
         fovy = 55.0f;
@@ -72,7 +73,6 @@ void restore_perspective(void) {
     current_perspective = saved_perspective;
 }
 
-// car_is_forced_mid_lod: returns a constant.
 int car_is_forced_mid_lod(void) {
     return 0;
 }

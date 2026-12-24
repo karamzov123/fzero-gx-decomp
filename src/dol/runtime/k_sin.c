@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/__kernel_rem_pio2.c --- */
@@ -25,10 +26,7 @@ int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int 
 f64 __kernel_sin(f64 x, f64 y, u32 mode) {
     union {
         f64 d;
-        struct {
-            u32 hi;
-            u32 lo;
-        } words;
+        DOUBLE_WORDS(u32, u32) words;
     } value;
     f64 z;
     f64 x_squared;

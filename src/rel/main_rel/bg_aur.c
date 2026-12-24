@@ -1,5 +1,7 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "types.h"
 #include "game/spot_light.h"
 #include "game/scene_models.h"
@@ -13,6 +15,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "mathutil.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -31,48 +34,6 @@ typedef Vec3 BgAurVec;
 
 
 
-/* Elevator stop (bg_aur_register_entry types 4-8, "ELEV STOP OVER!"): a model object whose shaft
- * texture scrolls. */
-typedef struct {
-    f32 pos;
-    f32 speed;
-    f32 arrived;
-    f32 base;
-    f32 scroll[3];
-    f32 scroll_speed[3];
-    f32 scroll_speed0[3];
-    CourseObject *obj;
-    /* set by the registration type of bg_aur_register_entry */
-    u8 is_top_or_colony;
-    u8 is_tower_base;
-    u8 is_cargo;
-    u8 is_box;
-} BgAurElev;
-
-typedef MOTES(10) BgAurMotes;
-
-typedef struct {
-    s32 setup;
-    s32 timer[32];
-    SpotLightList spots;
-    BgAurMotes motes;
-    BgAurElev elevs[64];
-    s32 elev_count;
-    s32 started;
-    s32 wait;
-    f32 top_height_max;
-    f32 top_height_min;
-    f32 tower_base_height_max;
-    f32 tower_base_height_min;
-    f32 time;
-    f32 duration;
-} BgAurWork;
-
-
-typedef struct {
-    u8 pad_0[0x118];
-    s32 lap;
-} CarProgress;
 
 #include "game/effect.h"
 
@@ -162,7 +123,7 @@ void bg_aur_update_sparks(void) {
     s32 x;
 
     work = current_background.work;
-    if (game_get_submode() == 40) {
+    if (game_get_submode() == SMD_GAME_RACE_START) {
         return;
     }
 
@@ -306,7 +267,6 @@ void bg_aur_update_spot_lights(BgAurWork *work, u32 view_count_mask) {
     }
 }
 
-#define BG_AUR_CLAMP(value, min, max) ((value) < (min) ? (min) : (value) > (max) ? (max) : (value))
 #define BG_AUR_MOTE_CUBE 6.0f /* the motes fill cubes of this size, repeated around the camera */
 
 /* REVIEW NOTE: the next three functions are reconstructed. Nothing calls them and the linker strips them
@@ -378,7 +338,7 @@ static void bg_aur_update_motes(BgAurMotes *motes) {
     motes->density += 0.1f * (1.0f - motes->density);
     count = 10.0f * motes->density;
     if (motes->camera_speed > 0.5) {
-        count = count * (1.0f / BG_AUR_CLAMP(motes->camera_speed - 2.0f, 1.5f, 2.0f));
+        count = count * (1.0f / CLAMP_LOW_FIRST(motes->camera_speed - 2.0f, 1.5f, 2.0f));
     }
 
     for (i = 10, mote = motes->motes; i > 0; i--, mote++) {
@@ -477,7 +437,7 @@ static void bg_aur_draw_motes(BgAurMotes *motes) {
     s32 n;
 
     fade = 1.0f - (motes->camera_speed - 1.0f) * 0.049999997f;
-    fade = BG_AUR_CLAMP(fade, 0.8f, 1.0f);
+    fade = CLAMP_LOW_FIRST(fade, 0.8f, 1.0f);
 
     gx_cache_load_tex_obj(motes->texture, 0);
     gx_cache_set_blend_mode(1, 1, 1, 0);
@@ -541,7 +501,7 @@ static void bg_aur_draw_motes(BgAurMotes *motes) {
                     size = 2.0f * mote->size;
                     mathutil_mtxA_from_mtx(mtx);
                     if (test_sphere_in_frustum(&mote->pos,
-                                   size * BG_AUR_CLAMP(3.8f * motes->camera_speed + 1.0f, 1.0f, 20.0f)) == 0) {
+                                   size * CLAMP_LOW_FIRST(3.8f * motes->camera_speed + 1.0f, 1.0f, 20.0f)) == 0) {
                         continue;
                     }
                     mathutil_mtxA_tf_point(&mote->pos, &pos);
@@ -699,7 +659,7 @@ void bg_aur_update_elevators(BgAurWork *work) {
         }
     }
     if (work->started != 0) {
-        work->time = BG_AUR_CLAMP(1.0f + work->time, 0.0f, 1000.0f);
+        work->time = CLAMP_LOW_FIRST(1.0f + work->time, 0.0f, 1000.0f);
     }
     if (work->started != 0) {
         for (i = 0; i < work->elev_count; i++) {
@@ -721,18 +681,18 @@ void bg_aur_update_elevators(BgAurWork *work) {
                     } else if (elev->is_tower_base) {
                         limit = 0.01f * (work->tower_base_height_min - elev->pos);
                     }
-                    elev->speed = speed > limit ? speed : limit;
+                    elev->speed = MAX(speed, limit);
                 }
                 if (elev->speed > 0.0f || elev->arrived) {
                     elev->speed = 0.0f;
                 }
                 if (elev->is_top_or_colony) {
-                    elev->pos = BG_AUR_CLAMP(elev->speed + elev->pos, work->top_height_min, work->top_height_max);
+                    elev->pos = CLAMP_LOW_FIRST(elev->speed + elev->pos, work->top_height_min, work->top_height_max);
                     if (elev->pos == work->top_height_min) {
                         elev->arrived = 1.0f;
                     }
                 } else if (elev->is_tower_base) {
-                    elev->pos = BG_AUR_CLAMP(elev->speed + elev->pos, work->tower_base_height_min, work->tower_base_height_max);
+                    elev->pos = CLAMP_LOW_FIRST(elev->speed + elev->pos, work->tower_base_height_min, work->tower_base_height_max);
                     if (elev->pos == work->tower_base_height_min) {
                         elev->arrived = 1.0f;
                     }
@@ -769,7 +729,7 @@ void bg_aur_update_elevators(BgAurWork *work) {
                         } else {
                             f32 initial = elev->scroll_speed0[layer];
                             f32 value = initial - initial * (factor * work->time - duration) / duration;
-                            elev->scroll_speed[layer] = (zero > value) ? zero : value;
+                            elev->scroll_speed[layer] = MAX(zero, value);
                         }
                     }
                 }

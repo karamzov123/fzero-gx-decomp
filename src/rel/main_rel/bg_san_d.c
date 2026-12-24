@@ -9,6 +9,7 @@
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_vec_cross_prod.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
@@ -19,7 +20,6 @@ extern void background_draw_common(void);
 extern void background_init_common(void);
 extern u32 background_get_view_count_mask(void);
 
-// bg_for_load: empty in retail (single blr).
 void bg_for_load(void) {
 }
 
@@ -38,7 +38,6 @@ void bg_for_init(void) {
     bg_for_init_spot_lights(obj);
 }
 
-// bg_for_start: empty in retail (single blr).
 void bg_for_start(void) {
 }
 
@@ -95,7 +94,6 @@ void bg_for_draw(void) {
     background_draw_common();
 }
 
-// bg_for_noop: empty in retail (single blr).
 void bg_for_noop(void) {
 }
 
@@ -127,6 +125,8 @@ void bg_for_exit_spot_lights(BgForWork *container) {
 }
 
 #include "game/game_main.h"
+#include "minmax.h"
+#include "game/main_rel/car_progress.h"
 extern f32 mathutil_sin(s32);
 
 
@@ -174,25 +174,20 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
 
 extern s32 coli_get_trigger_area_flags(Vec3 *, s32);
 
-void bg_for_update_green_light_fade(void *object) {
+void bg_for_update_green_light_fade(BgForWork *work) {
     u32 index;
     u32 area_flags;
-    u32 offset;
-    Vec3 local;
-    s32 value;
+    Vec3 view_pos;
+    s16 *fade;
 
     index = camera_get_current_view();
-    camera_get_view_pos(index, &local);
-    area_flags = coli_get_trigger_area_flags(&local, 1);
-    offset = (index << 1) + 0x2264;
+    camera_get_view_pos(index, &view_pos);
+    area_flags = coli_get_trigger_area_flags(&view_pos, 1);
+    fade = &work->green_light_fade[index];
     if ((area_flags & 1) != 0) {
-        value = *(s16 *)((u8 *)object + offset);
-        value += 1;
-        *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
+        *fade = CLAMP_LOW_FIRST(*fade + 1, 0, 30);
     } else {
-        value = *(s16 *)((u8 *)object + offset);
-        value -= 1;
-        *(s16 *)((u8 *)object + offset) = (value < 0) ? 0 : ((value > 30) ? 30 : value);
+        *fade = CLAMP_LOW_FIRST(*fade - 1, 0, 30);
     }
 }
 
@@ -221,10 +216,6 @@ void bg_for_queue_green_light(void *context) {
 /* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
 
 
-typedef struct {
-    u8 pad_0[0x108];
-    f32 rel_xpos;
-} CarProgress;
 
 
 extern void car_get_road_forward(s32, Vec3 *);
@@ -297,7 +288,7 @@ void bg_for_draw_green_light(OrdTblNode *node) {
     }
     car_get_road_forward(car, &fwd);
     car_get_ground_normal(car, &up);
-    bg_for_vec_cross(&fwd, &up, &side);
+    mathutil_vec_cross_prod(&fwd, &up, &side);
     lateral = car_get_progress(car)->rel_xpos;
     camera_get_view_pos(view, &from);
     camera_get_view_interest(view, &to);

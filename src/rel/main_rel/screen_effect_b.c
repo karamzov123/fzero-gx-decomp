@@ -1,6 +1,7 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "dolphin/gx/GXPriv.h"
 #include "game/fog_channel.h"
+#include "game/mode.h"
 #include "types.h"
 #include "dol/av_model.h"
 #include "game/scene_models.h"
@@ -143,7 +144,7 @@ extern f32 mathutil_sin(s32);
 extern void CalcSingleLight(void *value);
 extern void objput_set_alpha(f32 alpha);
 extern void objput_set_mul_color(f32 r, f32 g, f32 b, f32 a);
-extern void *stage_get_last_lod_model(ModelLodTable *table);
+extern void *stage_get_last_lod_model(CourseModelSet *table);
 
 
 
@@ -299,10 +300,6 @@ static u32 stage_pad_0;
 
 #include "game/main_rel/car_types.h"
 /* game/vec3.h: inlined above */
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 
 static inline int stage_is_fog_view(u32 channel, s32 *out_channel) {
     u32 count = camera_get_view_count();
@@ -475,8 +472,8 @@ void StageDisp(void *context) {
                     mathutil_mtxA_rotate_y(inst->rot_y);
                     mathutil_mtxA_rotate_x(inst->rot_x);
                     mathutil_mtxA_scale(&inst->scale);
-                    max_xy=inst->scale.x>inst->scale.y?inst->scale.x:inst->scale.y;
-                    scale_factor=inst->scale.z>max_xy?inst->scale.z:max_xy;
+                    max_xy=MAX(inst->scale.x, inst->scale.y);
+                    scale_factor=MAX(inst->scale.z, max_xy);
                     objput_set_cull_radius_scale(scale_factor);
                     {uintptr_t inst_model=stage_select_lod_model(inst->models, 0, 0, scale_factor);
                     if(inst_model) objput_draw_model_immediate_culled_mtxA((ScreenEffectModelView *)inst_model);}
@@ -661,7 +658,7 @@ void stage_draw_course_map(void) {
     u32 i;
     s8 camera_mode;
 
-    if ((mode_current == 2 || mode_current == 9) && stage_course_map_model != 0) {
+    if ((mode_current == MD_GAME || mode_current == MD_STORY) && stage_course_map_model != 0) {
         view_count = 0;
         camera_mode = camera_get_mode();
         if (camera_mode == 0) {
@@ -734,10 +731,6 @@ void stage_init_objects(void) {
 
 
 
-
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 
@@ -1111,7 +1104,7 @@ void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags,
     }
     if (e->model != ((void *)0) && i < draw_lod_count) {
         if (threshold_table != ((void *)0) ) {
-            obj = stage_get_last_lod_model( (ModelLodTable *)(CourseModelSet *)(lod_table));
+            obj = stage_get_last_lod_model( (CourseModelSet *)(lod_table));
         }
         if (has40) {
             f32 last_threshold;
@@ -1143,15 +1136,9 @@ intptr_t stage_select_lod_model_unit_scale(void *lod_table) {
 }
 
 
-typedef struct {
-    u8 flags_and_name[0x8];
-    void *value;
-    u32 threshold;
-} LodEntry;
-
-void *stage_get_last_lod_model(ModelLodTable *table) {
+void *stage_get_last_lod_model(CourseModelSet *table) {
     s32 index;
-    LodEntry *entry;
+    CourseModelLod *entry;
 
     index = table->count - 1;
     if ((table->flags & 1) != 0) {
@@ -1160,9 +1147,9 @@ void *stage_get_last_lod_model(ModelLodTable *table) {
     if ((table->flags & 0x40) != 0) {
         index -= 2;
     }
-    entry = table->entries;
+    entry = table->lods;
     entry += index;
-    return entry->value;
+    return entry->model;
 }
 
 
@@ -1336,9 +1323,6 @@ typedef struct {
     u8 pad_A[0x2];
 } StageState;
 
-// screen_effect_image_formats: .data size 0x58, 9 refs from screen_effect.c
-
-// lbl_1_bss_6D600: .bss size 0x20, 6 refs from screen_effect.c
 /* Non-owning section view; the original member objects keep their definitions. */
 
 // screen_effect_str_screen_effect_c: .data size 0x44, 6 refs from screen_effect.c (own data block)
@@ -1356,20 +1340,6 @@ typedef struct {
 
 // lbl_1_bss_6D778: .bss size 0x30, 3 refs from screen_effect.c
 
-// screen_effect_noise_type: .bss size 0x4, 3 refs from screen_effect.c
-
-// screen_effect_heap: .bss size 0x4, 2 refs from screen_effect.c
-
-// screen_effect_prev_heap: .bss size 0x4, 2 refs from screen_effect.c
-
-// light_scene_def_null: .data size 0x34, 2 refs from screen_effect.c (own data block)
-
-// screen_effect_str_draw_quad_st_wrong: .data size 0x24, 2 refs from screen_effect.c (own data block)
-
-// stage_texture_list: .bss size 0x4, 2 refs from screen_effect.c
-
-// stage_course_map_cameras: .data size 0x508, 1 refs from screen_effect.c (own data block)
-
 #endif  // REL_MAIN_REL_SCREEN_EFFECT_H
 
 /* Averages the bounding-sphere centres of the models without "GRID" in the name and keeps the largest radius.
@@ -1386,7 +1356,7 @@ static void stage_calc_select_bounds(void) {
     for (i = 0; i < (s32)stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
         if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
-            radius = model->radius > radius ? model->radius : radius;
+            radius = MAX(model->radius, radius);
             count++;
             psvec_add(sum, &model->center, sum);
         }
@@ -1549,9 +1519,6 @@ void stage_unload_select(void) {
 
 
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 #include "game/scene_work.h"
 
 
@@ -1567,7 +1534,7 @@ static inline void stage_draw_select_models(void) {
 
     for (i = 0; i < stage_model_archive->count; i++) {
         model = stage_model_archive->entries[i].model;
-        if (mode_current == 5) {
+        if (mode_current == MD_CUSTOMIZE) {
             if (strstr(stage_model_archive->entries[i].name, str_grid) == 0) {
                 objput_set_mul_color(0.9960784316062927f, 0.800000011920929f, 0.9411764740943909f, 0.8999999761581421f);
                 objput_draw_model_immediate(model);

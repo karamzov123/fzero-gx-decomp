@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+from tools.fzgx.project import read_units
 from tools.project import (
     Object,
     ProgressCategory,
@@ -343,7 +344,8 @@ config.libs = [
 # config/GFZE01/units.json. Each entry: {"module": "main"|<rel name>,
 #   "source": "dol/....c"|"rel/<mod>/....c", "symbols": [...],
 #   "status": "matching"|"nonmatching", "matching_for": [<VERSION>, ...] (optional),
-#   "mw_version": null|"GC/1.3", "extra_cflags": [...],
+#   "mw_version": "GC/1.3", "extra_cflags": [...] (both optional: only where the unit differs
+#       from its library, see LIBRARIES in tools/fzgx/project.py), "library": <name> (optional),
 #   "pool_for": {<VERSION>: <replacement pool map>} (optional),
 #   "split_end_for": {<VERSION>: {<section>: <first omitted USA symbol>}} (optional),
 #   "extra_cflags_for": {<VERSION>: [...]} (optional: replaces "extra_cflags" in that version only),
@@ -379,9 +381,9 @@ def version_units() -> List[Dict[str, Any]]:
     if not CANONICAL_UNITS.exists():
         return []
     out = []
-    units = json.loads(CANONICAL_UNITS.read_text())
+    units = read_units(CANONICAL_UNITS)
     if config.version != CANONICAL_VERSION and REGIONAL_FRAGMENTS.exists():
-        fragments = json.loads(REGIONAL_FRAGMENTS.read_text())
+        fragments = read_units(REGIONAL_FRAGMENTS)
         for u in fragments:
             versions = u.get("matching_for", [])
             if (u.get("status") != "matching" or not versions or
@@ -650,7 +652,8 @@ def load_generated_units() -> None:
 
 
 load_generated_units()
-config.reconfig_deps = [CANONICAL_UNITS, Path("config") / config.version / "ldscript.tpl"]
+config.reconfig_deps = [CANONICAL_UNITS, Path("config") / config.version / "ldscript.tpl",
+                        Path("tools/fzgx/project.py")]
 # The compiler reads build/<version>/gen, not the source containers. Regenerate
 # those inputs when a tracked TU is edited, not just when its manifest changes.
 tu_sources = {Path("src") / u["tu"] for u in version_units() if u.get("tu")}

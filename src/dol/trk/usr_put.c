@@ -47,9 +47,6 @@ void TRKProcessInput(u32 value);
 void TRKGetInput(void);
 s32 TRKTestForPacket(void);
 
-void usr_put_initialize(void) {
-}
-
 s32 usr_puts_serial(const char *str) {
     s32 rc = 0;
     s8 ch;
@@ -66,5 +63,8 @@ s32 usr_puts_serial(const char *str) {
         rc = 0;
     }
     return rc;
+}
+
+void usr_put_initialize(void) {
 }
 s32 TRKDispatchMessage(TRKBuffer *buffer);

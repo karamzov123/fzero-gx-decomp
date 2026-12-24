@@ -14,6 +14,8 @@ candidate with tu_regions.py first. Afterwards run `ninja build/GFZE01/config.js
 and gate.sh: the link hash is the proof.
 """
 import json, pathlib, re, shutil, sys
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 
 VERSIONS = ['GFZE01', 'GFZJ01', 'GFZP01']
 
@@ -21,7 +23,7 @@ VERSIONS = ['GFZE01', 'GFZJ01', 'GFZP01']
 def main():
     spec = json.load(open(sys.argv[1]))
     old, new = spec['old'], spec['new']
-    units = json.load(open('config/GFZE01/units.json'))
+    units = read_units('config/GFZE01/units.json')
     modules = {u['module'] for u in units if u['source'] in old}
     if len(modules) != 1:
         raise SystemExit(f'old units span modules {sorted(modules)}')
@@ -52,9 +54,7 @@ def main():
         raise SystemExit('the new ranges do not cover the old functions')
     at = min(i for i, u in enumerate(units) if u['source'] in old)
     kept = [u for u in units[:at] if u['source'] not in old] + entries + [u for u in units[at:] if u['source'] not in old]
-    raw = json.dumps(kept, indent=2) + '\n'
-    raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]',
-                 lambda x: '"matching_for": [' + ', '.join(y.strip() for y in x[1].split(',')) + ']', raw)
+    raw = dump_units(kept)
     text = open(cfg / 'splits.txt').read()
     first = None
     for source in old:

@@ -4,7 +4,6 @@
 # A global function here is a CRI library call that retail does not keep because nothing calls it.
 # Its messages are in the retail .rodata at the place its definition gives them.
 # The weak constants of the sqrtf in msl/math.h go when no function of the module uses it.
-DCT_AcFdctDouble  # dct_ac.c
 MWSFD_CnvFrmHighHalfARGB8888  # mwsfdsfx.c
 MWSFD_CnvFrmLowHalfARGB8888  # mwsfdsfx.c
 MWSFD_MakeTblZ16  # mwsfdsfx.c

@@ -2,6 +2,7 @@
  * Retail has no fused multiply-add anywhere in this file. */
 #include "game/car_load_entry.h"
 #include "game/rob_motion.h"
+#include "game/scene_models.h"
 #include "rel/profile/profile_modes.h"
 #include "game/pad_state.h"
 #include "game/movie_display.h"
@@ -53,6 +54,8 @@ extern void screen_fade_set_alpha(f32);
 #include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/screen.h"
+#include "game/language.h"
+#include "game/car_id.h"
 /* Startup still registers DrawOrdSys, also called directly without a context. */
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void light_init_buf(u8 *buf);
@@ -3912,7 +3915,7 @@ void _prolog(void) {
     bitmap_load(0x9A);
     bitmap_load(0x89);
     bitmap_load(0x93);
-    scene_models_load(1);
+    scene_models_load(SCENE_MODELS_SEL);
     for (i = 0; i < sizeof(profile_render_views) / sizeof(profile_render_views[0]); i++) {
         render_view_init(&profile_render_views[i], screen_get_fb_width(), 0x1E0);
         render_view_alloc_image(&profile_render_views[i]);
@@ -3972,7 +3975,7 @@ void _epilog(void) {
     for (i = 0; i < sizeof(profile_render_views) / sizeof(profile_render_views[0]); i++) {
         render_view_free_image(&profile_render_views[i]);
     }
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_SEL);
     bitmap_free(0x93);
     bitmap_free(0x89);
     bitmap_free(0x9a);
@@ -4058,10 +4061,10 @@ void profile_mode_main(void) {
     if (profile_is_transition_running() == 0 && fade_is_active() == 0) {
         if ((profile_state.flags & 0x80000000) != 0) {
             profile_state.flags &= ~0x80000000;
-            mode_next = 1;
+            mode_next = MD_SEL;
         } else if ((profile_state.flags & 0x40000000) != 0) {
             profile_state.flags &= ~0x40000000;
-            mode_next = 8;
+            mode_next = MD_MOVIE;
         }
     }
 }
@@ -4083,7 +4086,6 @@ void profile_mode_draw(void) {
 
 /* --- rel/profile/profile_init_noop.c --- */
 
-// profile_init_noop: empty in retail (single blr).
 void profile_init_noop(void) {
 }
 
@@ -4186,7 +4188,7 @@ void profile_menu_init(void) {
     profile_next_submode = -1;
     profile_list_pilots();
     if (profile_state.car == -1) {
-        profile_state.car = 6;
+        profile_state.car = CAR_BFALCON;
     }
     profile_state.anim_flags = 0;
     profile_state.anim_flags |= 0x80000000;
@@ -4441,23 +4443,23 @@ void profile_driver_init(void) {
     font_set_scale(0.625f, 0.625f);
 #if VERSION == VERSION_JPN
     /* language 5 is Japanese; this release has no word wrap argument */
-    if (profile_state.language == 5) {
+    if (profile_state.language == LANGUAGE_JAPANESE) {
         font_wrap_text(0, 1, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     } else {
         font_wrap_text(1, 0, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     }
 #else
     switch (profile_state.language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
 #if VERSION == VERSION_PAL
     default:
 #endif
         font_set_space_scale(0.5f);
         break;
-    case 5:
+    case LANGUAGE_JAPANESE:
         break;
     }
-    if (profile_state.language == 5) {
+    if (profile_state.language == LANGUAGE_JAPANESE) {
         font_wrap_text(0, 0, 1, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));
     } else {
         font_wrap_text(1, 0, 1, 0xE4, (u8 *)buf, profile_pilot_biographies[profile_state.car] + (profile_state.language << 11));

@@ -25,9 +25,6 @@ u32 (*av_load_get_size_func)(struct DVDFileInfo *file);
 s32 (*av_load_read_func)(struct DVDFileInfo *file, void *buffer, s32 length, s32 offset);
 s32 (*av_load_close_func)(struct DVDFileInfo *file);
 void (*av_load_after_close_func)(struct DVDFileInfo *file);
-/* an archive's header, kept 32-byte aligned in front of the file */
-#define AV_ARCHIVE_HEADER_SIZE ((sizeof(AvModelArchive) + 31) & ~31)
-
 AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;
 
@@ -494,7 +491,6 @@ void av_load_init_tex_obj(AvTexture *layer, AvTextureFileEntry *tex, struct AvTe
     } else if (max_lod == 15 || lod < max_lod) {
         max_lod = lod;
     }
-    /* retail compares the zero-extended u16 with -1 (lhz; cmpwi), as written here */
     if (tex->maxLod != -1 && tex->maxLod < max_lod) {
         max_lod = tex->maxLod;
     }

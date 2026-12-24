@@ -1,19 +1,6 @@
 #include "types.h"
 #include "dolphin/os/OSInterrupt.h"
-
-typedef struct AXVPB AXVPB;
-struct AXVPB {
-    AXVPB *next;
-    AXVPB *prev;
-    AXVPB *next_callback;
-    u32 priority;
-    void (*callback)(void *);
-    u32 userContext;
-    u8 pad_18[0x8];
-    u32 depop;
-    u8 pad_24[0x122];
-    u16 pbState;
-};
+#include "dolphin/ax.h"
 
 static AXVPB *__AXStackHead[32];
 static AXVPB *__AXStackTail[32];
@@ -69,7 +56,7 @@ void __AXPushFreeStack(AXVPB *voice) {
 }
 
 void __AXPushCallbackStack(AXVPB *voice) {
-    voice->next_callback = __AXCallbackStack;
+    voice->next1 = __AXCallbackStack;
     __AXCallbackStack = voice;
 }
 
@@ -77,7 +64,7 @@ AXVPB *__AXPopCallbackStack(void) {
     AXVPB *voice = __AXCallbackStack;
 
     if (voice != 0) {
-        __AXCallbackStack = voice->next_callback;
+        __AXCallbackStack = voice->next1;
     }
     return voice;
 }
@@ -108,7 +95,7 @@ void AXFreeVoice(AXVPB *voice) {
     AXVPB *head;
     interrupts = OSDisableInterrupts();
     __AXRemoveFromStack(voice);
-    if (voice->pbState == 1) {
+    if (voice->pb.state == 1) {
         voice->depop = 1;
     }
     __AXSetPBDefault(voice);
@@ -169,7 +156,7 @@ void *AXAcquireVoice(u32 priority, void (*callback)(void *), u32 user_context) {
         for (i = 1; i < priority; i++) {
             voice = __AXPopStackFromBottom(i);
             if (voice) {
-                if (voice->pbState == 1) {
+                if (voice->pb.state == 1) {
                     voice->depop = 1;
                 }
                 if (voice->callback != 0) {

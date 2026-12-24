@@ -754,46 +754,53 @@ static inline void sfmps_SaveSeekSystem(SfdHandle *handle) {
     }
 }
 
-void sfmps_ProcPrep(SfdHandle *handle) {
-    SfmpsWork *work;
+static inline int sfmps_IsPrepared(SfdHandle *handle) {
+    int size;
+    int need;
+    SfdBufferState *buffers;
+    SfdBufferState *buffer;
+
+    need = handle->conditions[22];
+    size = handle->create_config.buffer.buffer_sizes[0];
+    buffers = handle->buffers;
+    buffer = &buffers[handle->transports[1].input_buffer];
+    if (size <= 0) {
+        size = buffer->work.ring.supply.buffer_size;
+    }
+    if (size <= 0) {
+        size = need;
+    }
+    if (size < need) {
+        need = size;
+    }
+    return SFBUF_GetWTot(handle, 0) >= need;
+}
+
+static inline void sfmps_ChkPrep(SfdHandle *handle) {
     int prep1;
     int prep2;
     int prep3;
-    SfdBufferState *buffers;
-    SfdBufferState *buffer;
-    int size;
-    int need;
-
-    sfmps_UpdateBounds(handle);
 
     prep2 = SFBUF_GetPrepFlg(handle, handle->transports[1].audio_output_buffer);
     prep1 = SFBUF_GetPrepFlg(handle, handle->transports[1].output_buffer);
     prep3 = SFBUF_GetPrepFlg(handle, handle->transports[1].user_output_buffer);
     if ((prep2 | prep1 | prep3) != 1) {
         if (SFBUF_GetPrepFlg(handle, handle->transports[1].input_buffer) == 1) {
-            need = handle->conditions[22];
-            size = handle->create_config.buffer.buffer_sizes[0];
-            buffers = handle->buffers;
-            buffer = &buffers[handle->transports[1].input_buffer];
-            if (size <= 0) {
-                size = buffer->work.ring.supply.buffer_size;
-            }
-            if (size <= 0) {
-                size = need;
-            }
-            if (size < need) {
-                need = size;
-            }
-            if (SFBUF_GetWTot(handle, 0) >= need) {
+            if (sfmps_IsPrepared(handle)) {
                 SFBUF_SetPrepFlg(handle, handle->transports[1].audio_output_buffer, 1);
                 SFBUF_SetPrepFlg(handle, handle->transports[1].output_buffer, 1);
                 SFBUF_SetPrepFlg(handle, handle->transports[1].user_output_buffer, 1);
             }
         }
     }
+}
 
+void sfmps_ProcPrep(SfdHandle *handle) {
+    SfmpsWork *work;
+
+    sfmps_UpdateBounds(handle);
+    sfmps_ChkPrep(handle);
     sfmps_GetHeaders(handle);
-
     work = SFMPS_WORK(handle);
     if (SFSET_GetCond(handle, 6) == 1 && work->max_audio_bound == 0 && SFTRN_GetPrepFlg(handle, 6) != 0) {
         SFSET_SetCond(handle, 6, 0);
@@ -801,7 +808,6 @@ void sfmps_ProcPrep(SfdHandle *handle) {
     if (SFSET_GetCond(handle, 5) == 1 && work->max_video_bound == 0 && SFTRN_GetPrepFlg(handle, 7) != 0) {
         SFSET_SetCond(handle, 5, 0);
     }
-
     sfmps_SaveSeekSystem(handle);
 }
 

@@ -1,12 +1,14 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "fpscr.h"
 #include "game/scene_models.h"
 #include "dol/av_model.h"
 #include "rel/main_rel/load_api.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/frustum.h"
@@ -183,7 +185,6 @@ void bg_common_init(void) {
     bg_common_marker_object_ids[1] = -1;
 }
 
-// bg_common_start: empty in retail (single blr).
 void bg_common_start(void) {
 }
 
@@ -192,15 +193,14 @@ void bg_common_update(void) {
     start_gate_update();
 }
 
-// bg_common_exit: empty in retail (single blr).
 void bg_common_exit(void) {
 }
 
-// Draw handler shared by all backgrounds; the start gate view is skipped in modes 10 and 14.
+// Draw handler shared by all backgrounds; the start gate view is skipped on the title and winning screens.
 void bg_common_draw(void) {
     s16 state = mode_current;
 
-    if (state != 10 && state != 14) {
+    if (state != MD_TITLE && state != MD_WINNING) {
         start_gate_update_view();
     }
 }
@@ -596,8 +596,6 @@ extern u32 bg_common_marker_object_ids[2];
 
 
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
 void bg_noise_setup_tev(BgMaterialCall *obj) {
     f32 mtx[2][3];
     BgTexState s;
@@ -608,7 +606,7 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     gx_cache_load_tex_obj((effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
 
     scale = 2.0f * bg_noise_level;
-    v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0);
+    v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP_LOW_FIRST(scale, 0.0, 3.0);
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
@@ -646,7 +644,7 @@ void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
             flare->peek[i].node.points = flare->peek[i].points;
             memset(flare->visibility[i], 0, (u32)(4.0f * flare->count[i]));
             flare->target[i] = target;
-            count = (value < 0x14) ? value : 0x14;
+            count = MIN(value, 0x14);
             flare->count[i] = (s32)count;
             offset = flare->offsets[i];
             model = flare->object->models->lods->model;
@@ -1126,7 +1124,7 @@ void Starter(void *countdown) {
             }
             camera_setup_view(j);
             if ((car_get_flags(camera_get_current_view_car()) & 0x8000) == 0) {
-                if ((game_race_state.flags & 0x100) != 0 && game_get_submode() == 40)
+                if ((game_race_state.flags & 0x100) != 0 && game_get_submode() == SMD_GAME_RACE_START)
                     starter_calc_path(j, 1);
                 else
                     starter_calc_path(j, 0);
@@ -1180,7 +1178,7 @@ void Starter(void *countdown) {
         s16 index;
         void *dest = (void *)starter_compo_jpeg;
         compo_frame = 178 - (start_gate_state.countdown_frame - 60) / 2;
-        index = compo_frame < 0 ? 0 : compo_frame > 209 ? 209 : compo_frame;
+        index = CLAMP_LOW_FIRST(compo_frame, 0, 209);
         DCInvalidateRange(dest, starter_compo_sizes[index]);
         ARQPostRequest(&starter_compo_arq_request, 0, 1, 1, starter_compo_aram_addrs[index],
             starter_compo_jpeg, starter_compo_sizes[index], (ARQCallback)starter_compo_read_done_callback);
@@ -1352,7 +1350,6 @@ void start_gate_init(void) {
     start_gate_state.panel2_object = 0;
 }
 
-// start_gate_update: empty in retail (single blr).
 void start_gate_update(void) {
 }
 
@@ -1399,7 +1396,7 @@ void start_gate_update_view(void) {
     gate = &start_gate_state;
     panel1 = gate->panel1_object;
     if (panel1 != 0) {
-        if (game_get_submode() == 39) {
+        if (game_get_submode() == SMD_GAME_COURSE_VIEW) {
             slow_speed = 0.21f;
             panel1->motion->uv_scroll[1][0] = slow_speed;
             panel1->motion->uv_scroll[1][1] = slow_speed;
@@ -1737,10 +1734,10 @@ typedef struct {
 void starter_load_compo(void) {
     char name[0x80];
     LoadHandle info;
-    StarterCompoModel *models[2];
+    AvModel *models[2];
     s32 j;
     AvModelEntry *set;
-    StarterCompoModel *model;
+    AvModel *model;
     s16 k;
     s16 i;
     AvTexture *tex;
@@ -1786,11 +1783,11 @@ void starter_load_compo(void) {
     starter_compo_tex_obj_count = 0;
     starter_compo_state = 1;
     set = scene_models[SCENE_MODELS_RACE]->entries;
-    models[0] = (StarterCompoModel *)set[6].model;
-    models[1] = (StarterCompoModel *)set[7].model;
+    models[0] = set[6].model;
+    models[1] = set[7].model;
     for (j = 0; j < 2; j++) {
         model = models[j];
-        tex = model->textures;
+        tex = (AvTexture *)(model + 1);
         for (k = 0; k < model->textureCount; k++) {
             if (tex->replaceable == 1) {
                 starter_compo_tex_objs[starter_compo_tex_obj_count++] = (uintptr_t)tex->object;

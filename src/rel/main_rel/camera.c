@@ -2,6 +2,7 @@
 #include "game/main_rel/car_progress.h"
 #include "game/game_camera.h"
 #include "game/bg_for_camera.h"
+#include "game/mode.h"
 #include "ppc_intrinsics.h"
 #include "game/pad_state.h"
 #include "game/game_main.h"
@@ -21,8 +22,10 @@
 #include "psvec.h"
 #include "dolphin/os/OSFastCast.h"
 #include "mathutil_lc.h"
+#include "mathutil.h"
 #include "version.h"
 
+typedef Vec3 Vec;
 
 extern void free_camera_update_on_line(void);
 extern void free_camera_update_by_pad(void);
@@ -66,7 +69,7 @@ extern void FixCameraExec(void *context);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern void frustum_set(void *value);
-extern void av_copy_memset_lc(CameraManager *, u32, u32);
+extern void av_copy_memset_lc(void *, u32, u32);
 extern void live_camera_init_bgm_select(void);
 extern void live_camera_change_car(LiveCamera *);
 extern void live_camera_change_mode(LiveCamera *);
@@ -119,8 +122,8 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
     if (camera_manager != 0) {
         OSPanic("camera.c", 0x69, "camera manager has already active. by teramoto\n");
     }
-    camera_manager = alloc_from_heap(__OSCurrHeap, 0x78, "camera.c", 0x6b);
-    av_copy_memset_lc(camera_manager, 0, 0x78);
+    camera_manager = alloc_from_heap(__OSCurrHeap, sizeof(CameraManager), "camera.c", 0x6b);
+    av_copy_memset_lc(camera_manager, 0, sizeof(CameraManager));
 
     if (game_camera_entries != 0) {
         OSPanic("camera.c", 0x70, "game_camera has already active. by teramoto\n");
@@ -131,9 +134,9 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
     if (live_camera != 0) {
         OSPanic("camera.c", 0x78, "live_camera has already active. by teramoto\n");
     }
-    allocated = alloc_from_heap(__OSCurrHeap, 0x1e0, "camera.c", 0x7a);
+    allocated = alloc_from_heap(__OSCurrHeap, sizeof(LiveCamera), "camera.c", 0x7a);
     live_camera = allocated;
-    av_copy_memset_lc((CameraManager *)allocated, 0, 0x1e0);
+    av_copy_memset_lc(allocated, 0, sizeof(LiveCamera));
 
     camera_manager->exec_event_manager = exec_event_manager;
     camera_manager->disp_event_manager = disp_event_manager;
@@ -475,8 +478,8 @@ void camera_setup_view(u32 view) {
         mathutil_mtxA_to_euler_yxz((s16 *)&angles);
         {
             CameraState *state = free_cam;
-            frustum_set_camera(&state->pos, &angles, state->pers, get_aspect_ratio(), 0.0f, 0.0f);
-            set_perspective(state->pers, get_aspect_ratio(), 0.1f, 90000.0f);
+            frustum_set_camera(&free_cam->pos, &angles, free_cam->pers, get_aspect_ratio(), 0.0f, 0.0f);
+            set_perspective(free_cam->pers, get_aspect_ratio(), 0.1f, 90000.0f);
         }
         return;
     }
@@ -703,7 +706,7 @@ void camera_setup_view(u32 view) {
     camera_update_car_sounds();
 }
 
-extern void av_copy_memset_lc(CameraManager *, u32, u32);
+extern void av_copy_memset_lc(void *, u32, u32);
 extern void live_camera_init_bgm_select(void);
 extern void live_camera_change_car(LiveCamera *);
 extern void live_camera_change_mode(LiveCamera *);
@@ -874,8 +877,8 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 	frustum_save();
 	mathutil_mtxA_push();
 	for (i = 0; i < camera_manager->view_count; i++) {
-		if ((i == 0 && ((s8)camera_manager->mode == 9
-					  || (s8)camera_manager->mode == 10))
+		if ((i == 0 && (camera_manager->mode == 9
+					  || camera_manager->mode == 10))
 			|| (i == 3 && (s32)camera_manager->mode == 6)) {
 			sel = live_camera->cam_mtx;
 			a = &live_camera->frustum;
@@ -998,13 +1001,10 @@ void camera_get_view_up(u8 index, Vec3 *output) {
 
 
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 void camera_get_view_follow_mtx(u8 value, void *output) {
 
     if (camera_manager != 0) {
-        switch ((s8)camera_manager->mode) {
+        switch (camera_manager->mode) {
         case 9:
         case 10:
             mathutil_mtx_copy(live_camera->follow_mtx, output);
@@ -1134,9 +1134,6 @@ u32 camera_get_current_view_flags(void) {
     return camera_get_view_flags(value);
 }
 
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 u32 camera_get_view_flags(u32 index) {
@@ -1280,9 +1277,6 @@ s32 camera_is_live_stage_shot(void) {
     return 0;
 }
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
 s32 camera_is_car_viewed(u8 car_index) {
     CameraManager *obj;
     u32 i;
@@ -1360,7 +1354,7 @@ void camera_update_car_sounds(void) {
         return;
     } else {
         switch (game_get_submode()) {
-            case 0x25:
+            case SMD_GAME_COURSE_INTRO:
                 return;
             default:
                 break;
@@ -1393,10 +1387,6 @@ extern u32 sound_prev_car_flags[4];
 extern u8 sound_prev_car_laps[4];
 
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
-
-
 static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
     f32 dx;
     f32 dy;
@@ -1408,10 +1398,7 @@ static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
     dy -= b->y;
     dz = a->z;
     dz -= b->z;
-    dx *= dx;
-    dx += dy * dy;
-    dx += dz * dz;
-    return dx;
+    return mathutil_sum_of_sq_3(dx, dy, dz);
 }
 
 static inline f32 CLAMP(f32 x, f32 lo, f32 hi) {
@@ -1461,7 +1448,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
     RaceState info;
 
     mode = game_get_submode();
-    if (mode == 0x27) {
+    if (mode == SMD_GAME_COURSE_VIEW) {
         return;
     }
 
@@ -1534,7 +1521,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
             flags = car_get_flags(id);
             level = sound_calc_car_volume_and_pan(id, &pan, &span, &se_volume);
             speed = car_get_engine_speed(id);
-            if (mode == 0x28 && game_is_rolling_start() == 0) {
+            if (mode == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
                 if (numCams == 1) {
                     speed *= 5.0f;
                 } else if (numCams == 2) {

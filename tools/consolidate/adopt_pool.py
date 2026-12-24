@@ -14,7 +14,7 @@ import collections, json, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
 import rel_define as R
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 UNITS, IMPORTS = 'config/GFZE01/units.json', 'state/dataimports/GFZE01.json'
 ORDER = ['.init', '.text', '.ctors', '.dtors', '.rodata', '.data', '.bss', '.sdata', '.sbss', '.sdata2', '.sbss2']
@@ -63,7 +63,7 @@ def main():
     args = sys.argv[1:]
     only = args[args.index('--module') + 1] if '--module' in args else None
     tus = {a for a in args if a.endswith('.c')}
-    units = json.load(open(UNITS)); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
+    units = read_units(UNITS); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
     cnt = collections.Counter((u['module'], u.get('tu') or u['source']) for u in units if not u.get('data'))
     # Only objects build.ninja still produces: build/ keeps stale objects of renamed or retired units.
     ninja = pathlib.Path('build.ninja').read_text().replace('$\n', '')

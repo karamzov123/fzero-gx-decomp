@@ -48,11 +48,14 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/driver_api.h"
+#include "game/language.h"
+#include "game/car_id.h"
+#include "game/chara_id.h"
+#include "minmax.h"
 /* __LINE__ of the USA source; GFZP01 is 20 lines longer, GFZJ01 shorter by a growing amount */
 #define IV_LINE(n, jpn) VERSION_SELECT(n, (n) + 20, jpn)
 /* interview_state while the result panels are up */
 #define IV_STATE_RESULT VERSION_SELECT(12, 12, 11)
-#define IV_SLOT(n) VERSION_SELECT(n, (n) + 1, n)
 extern s32 tv_scale_frame_count(u32);
 /* GFZP01 passes packed script fields through tv_scale_frame_count; the other releases read them directly. */
 /* GFZJ01 holds Japanese text only; the other releases pick by the language in interview_language (5 is Japanese) */
@@ -169,6 +172,7 @@ static inline s32 interview_is_ticket_message_shown(void) {
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "game/scene_work.h"
+#include "game/main_rel/course_work.h"
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void free_camera_update_by_pad(void);
@@ -213,7 +217,6 @@ extern void sprite_restore_wide_anchor(void);
 extern void sels_disp_cup_glow_at_brightness(u8, s32, s32, s32, f32, f32);
 
 
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
 
 extern InterviewCameraMove interview_camera_default[5];
@@ -92881,14 +92884,14 @@ void _prolog(void) {
     interview_car_scale = 1.0f;
     interview_prize_message_started = 0;
     mem_util_set(interview_lip_archives, 0xFF, 0x20);
-    mode_next_submode = IV_SLOT(0xC5);
+    mode_next_submode = SMD_INT_MENU;
 #if VERSION != VERSION_JPN
     interview_language = main_language;
 #endif
-    if (mode_prev == 10) {
+    if (mode_prev == MD_TITLE) {
         memset(interview_result, 0, sizeof(RaceResult));
         state->entries[0].type = 6;
-        state->entries[0].car = 6;
+        state->entries[0].car = CAR_BFALCON;
         state->entries[0].color = 1;
     }
     fade_begin(1, 0x1E, interview_disp_event_manager);
@@ -92973,7 +92976,7 @@ void interview_submode_init(void) {
     InterviewSubmodeEntry *entry;
 
     entry = (InterviewSubmodeEntry *)&interview_submodes;
-    entry += mode_current_submode - IV_SLOT(0xc5);
+    entry += mode_current_submode - SMD_INT_MENU;
     rel_loader_submode_main = entry->submode_main;
     rel_loader_submode_exit = entry->submode_exit;
     entry->func();
@@ -93033,7 +93036,7 @@ void interview_setup_ending_movie(void) {
     cfg->skip_mask = 4;
     cfg->background = 0;
     cfg->kind = 1;
-    mode_next = 8;
+    mode_next = MD_MOVIE;
 }
 
 
@@ -93053,7 +93056,7 @@ void interview_finish_fade_out(void) {
     u16 state;
 
     if (interview_flags & 0x200000) {
-        mode_next = 10;
+        mode_next = MD_TITLE;
         return;
     }
     if ((interview_flags & 1) && ((state = interview_state) < 4 || (state > 5 && state < IV_STATE_RESULT))) {
@@ -93109,7 +93112,7 @@ void interview_finish_fade_out(void) {
             mode_next = interview_result->next_game_mode;
         }
     } else {
-        mode_next_submode = IV_SLOT(0xC5);
+        mode_next_submode = SMD_INT_MENU;
     }
 }
 
@@ -93226,20 +93229,20 @@ void interview_menu_init(void) {
     interview_master_class_new = 0;
     interview_unlock_notice_pending = 0;
 
-    if (mode_prev == 10) {
+    if (mode_prev == MD_TITLE) {
         interview_flags |= 0x20000000;
 #if VERSION == VERSION_PAL
         interview_diamond_cup_new = 1;
         interview_master_class_new = 1;
         interview_unlock_notice_pending = 1;
 #endif
-    } else if (mode_prev == 8) {
+    } else if (mode_prev == MD_MOVIE) {
         interview_flags |= 0x00200000;
         game_start_prize_message(interview_calc_event_manager, interview_disp_event_manager);
         fade_begin(1, 0x1e, interview_disp_event_manager);
     } else {
         interview_flags |= 1;
-        mode_next_submode = IV_SLOT(0xc6);
+        mode_next_submode = SMD_INT_INTERVIEW;
         game_get_race_state(&race);
         interview_cup = race.cup - 1;
         interview_class = game_get_class();
@@ -93377,7 +93380,7 @@ void interview_menu_main(void) {
     kind = winner->type;
     debug_text_printf("WINNER TYPE:%2d", (s16)kind);
     name = rob_test_chara_names[sels_get_car_chara_id(kind)];
-    car_get_name(sels_get_chara_car((s16)kind), 0, buf);
+    car_get_name(sels_get_chara_car((s16)kind), LANGUAGE_ENGLISH, buf);
     debug_text_printf("  %s(%s) \n", name, buf);
     for (i = 1; i < IV_ROWS; i++) {
         kind = winner->type;
@@ -93418,7 +93421,7 @@ void interview_menu_main(void) {
     }
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 12)) {
         if (!memcard_get_busy_slots()) {
-            mode_next = 10;
+            mode_next = MD_TITLE;
         }
     }
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 8)) {
@@ -93440,7 +93443,7 @@ void interview_menu_main(void) {
                 interview_flags &= ~1;
                 break;
             }
-            mode_next_submode = IV_SLOT(0xC6);
+            mode_next_submode = SMD_INT_INTERVIEW;
         }
     }
 }
@@ -93480,7 +93483,6 @@ InterviewScript interview_intro_scripts_novice_standard_fear = IV_SCRIPT("\\p0\\
 InterviewScript interview_intro_scripts_expert_master_fear = IV_SCRIPT("\\p0\\t1\\l\\s1.0F-ZERO TV\202\252\226\275[\202\242\202\314\202\277]\202\252\202\257\202\314\203C\203\223\203^\203r\203\205\201[\202\360\202\250\221\227[\202\250\202\255]\202\350\202\267\202\351\202\274\n\\p0\\t400\\l\\s1.0\203`\203\203\203\223\203s\203I\203\223\202\267\202\334\202\310\202\242\202\257\202\307\\t460\203C\201A\203C\203\223\203^\203r\203\205\201[\202\242\202\242\202\251\202\310\201c\n");
 #endif
 
-// interview_menu_exit: empty in retail (single blr).
 void interview_menu_exit(void) {
 }
 
@@ -93514,7 +93516,7 @@ void interview_update_state(void) {
         subtitle_set_pos(80, 385);
 #else
         subtitle_set_pos(60, 385);
-        if (interview_language == 5) {
+        if (interview_language == LANGUAGE_JAPANESE) {
             subtitle_set_line_spacing(0.5f);
         } else {
             subtitle_set_line_spacing(0.2f);
@@ -93587,7 +93589,7 @@ void interview_update_state(void) {
 #if VERSION == VERSION_JPN
         subtitle_set_pos(40, 360);
 #else
-        if (interview_language == 5) {
+        if (interview_language == LANGUAGE_JAPANESE) {
             subtitle_set_pos(40, 360);
             subtitle_set_char_interval(2);
             subtitle_set_line_spacing(0.5f);
@@ -93761,7 +93763,6 @@ void interview_update_question_menu(void) {
 
 extern void sprite_draw_nine_slice_tiled(void *, s32, s32, s32, s32);
 /* a ternary clamp: retail pools its bounds 0.0 and 1.0 ahead of 10.0 and 0.9, which an inline helper does not */
-#define INTERVIEW_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 void interview_draw_question_menu(void) {
     FontDrawPacket packet;
@@ -93779,7 +93780,7 @@ void interview_draw_question_menu(void) {
     if (interview_question_menu_alpha == 0.0f) {
         return;
     }
-    fade = INTERVIEW_CLAMP(10.0 * (interview_question_menu_alpha - 0.9), 0.0, 1.0);
+    fade = CLAMP_LOW_FIRST(10.0 * (interview_question_menu_alpha - 0.9), 0.0, 1.0);
     font_reset();
     font_enable_shadow();
     font_set_z(0.0006f);
@@ -93796,7 +93797,7 @@ void interview_draw_question_menu(void) {
     title_width = font_get_max_width("\216\277\226\342\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242");
     text = "\216\277[\202\265\202\302]\226\342[\202\340\202\361]\202\360\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242";
 #else
-    if (interview_language == 5) {
+    if (interview_language == LANGUAGE_JAPANESE) {
         title_width = font_get_max_width((char *)interview_str_select_question_jpn);
         text = "\216\277[\202\265\202\302]\226\342[\202\340\202\361]\202\360\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242";
     } else {
@@ -93832,7 +93833,7 @@ void interview_draw_question_menu(void) {
 #if VERSION == VERSION_JPN
         font_set_scale(scale, scale);
 #else
-        if (interview_language == 5) {
+        if (interview_language == LANGUAGE_JAPANESE) {
             font_set_furigana_markup(1);
             font_set_scale(scale, scale);
         } else {
@@ -93902,7 +93903,7 @@ static void interview_start(void) {
     interview_script_work.car = winner->type;
     interview_script_work.script = interview_script_work.scripts = interview_load_scripts(interview_script_work.car);
 #if VERSION != VERSION_JPN
-    if (interview_language == 0) {
+    if (interview_language == LANGUAGE_ENGLISH) {
         subtitle_clear_unread_flag();
     } else {
         subtitle_set_unread_flag();
@@ -94061,7 +94062,7 @@ void InterviewCalc(void *context) {
     if (interview_script_work.flags & 2) {
         interview_update_script();
 #if VERSION != VERSION_JPN
-        if (interview_language == 5) {
+        if (interview_language == LANGUAGE_JAPANESE) {
             subtitle_set_pos(0x50, 0x181);
             subtitle_set_line_spacing(0.5f);
             subtitle_set_char_interval(2);
@@ -94508,7 +94509,7 @@ static void interview_scatter_pos(Vec3 *pos, u32 *seed) {
 
 void sp_winners_set(void *context) {
     Rob *robot = context;
-    if (robot->character == 4) {
+    if (robot->character == CHARA_GOROH) {
         Vec3 pos = {0.9f, 0.0f, 0.0f};
 
         robot->pos = pos;
@@ -94527,7 +94528,7 @@ void interview_load_sp_winner(void) {
     s16 i;
     u32 seed;
 
-    if (interview_robs[0]->character != 35 && interview_robs[0]->character != 8) {
+    if (interview_robs[0]->character != CHARA_DAIGOROH && interview_robs[0]->character != CHARA_EAD) {
         return;
     }
     if (!(interview_flags & 0x400000)) {
@@ -94557,16 +94558,16 @@ void interview_load_sp_winner(void) {
         break;
     }
     switch (interview_robs[0]->character) {
-    case 35:
-        rob_load(obj, 4, 0x40000000, mask);
+    case CHARA_DAIGOROH:
+        rob_load(obj, CHARA_GOROH, 0x40000000, mask);
         obj->lod = 1;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
         event_set_manager(interview_scene_calc_event_manager);
         event_set("RobExec", RobExec, obj, 10);
         event_set("sp_winners_set", sp_winners_set, obj, 11);
         break;
-    case 8:
-        rob_load_without_arc(obj, 8, 0x10000000, mask);
+    case CHARA_EAD:
+        rob_load_without_arc(obj, CHARA_EAD, 0x10000000, mask);
         obj->lod = 3;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
         event_set_manager(interview_scene_calc_event_manager);
@@ -94598,7 +94599,7 @@ void interview_load_sp_winner(void) {
 void interview_update_extra_models(void) {
     InterviewWork *data = &interview_script_work;
 
-    if (interview_robs[0]->character != 7)
+    if (interview_robs[0]->character != CHARA_OCTMAN)
         return;
     if (data->question == 8)
         return;
@@ -94613,11 +94614,11 @@ void interview_draw_extra_models(void) {
     InterviewWork *data = &interview_script_work;
     Rob *obj;
 
-    if (!((chara_id == 8 && data->question == 15) || (chara_id == 7 && data->question == 8) ||
-          (chara_id == 35 && data->question == 7))) {
+    if (!((chara_id == CHARA_EAD && data->question == 15) || (chara_id == CHARA_OCTMAN && data->question == 8) ||
+          (chara_id == CHARA_DAIGOROH && data->question == 7))) {
         return;
     }
-    if (chara_id == 7) {
+    if (chara_id == CHARA_OCTMAN) {
         s32 i;
         AvModel *model = av_load_find_model(interview_robs[0]->models[interview_robs[0]->lod], "OCT_CHILD");
         if (model != NULL) {
@@ -94635,7 +94636,7 @@ void interview_draw_extra_models(void) {
         }
     } else if (interview_flags & 0x400000) {
         obj = interview_sp_winner;
-        if (chara_id == 8) {
+        if (chara_id == CHARA_EAD) {
             s16 i;
             obj->rot_y = -0x8000;
             for (i = 0; i < 144; i++) {
@@ -94683,7 +94684,6 @@ void interview_init_stage(void) {
 /* Unknown retail object: .data 0x640F4, a word 0x10 between the interview_init_stage and interview_load_car string literals; no reader found. */
 u32 interview_unused_u32_sixteen = 0x10;
 
-// interview_update_stage: empty in retail (single blr).
 void interview_update_stage(void) {
 }
 
@@ -94752,16 +94752,16 @@ void interview_load_car(void) {
         parts_load_car(&entry.parts, interview_car_parts);
         av_file_change_dir("..");
         interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2942, 2887));
-        interview_car->lod = 0;
+        interview_car->lod = CARLOD_HI;
         interview_car->parts = interview_car_parts;
         interview_car->flags = 0x04000000;
         interview_car->archive_id = -1;
     } else {
         interview_car = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "interview.c", IV_LINE(2951, 2896));
-        interview_car->lod = 0;
+        interview_car->lod = CARLOD_HI;
         DCFlushRange(interview_car, 0x460);
         car_get_file_name(entry.car, name, 0);
-        if (interview_car->lod == 1) {
+        if (interview_car->lod == CARLOD_MHI) {
             sprintf(path, "vehicle/%s_e.arc.lz", name);
         } else {
             sprintf(path, "vehicle/%s_p.arc.lz", name);
@@ -94818,7 +94818,6 @@ void interview_load_car(void) {
  * STRIPPED-FUNCTION STAND-IN, not original code: layout stub (stripped by the link, strip_allow.txt): creates 9.0f, 0.04f and 1.04f at .rodata 0x200 */
 static void interview_layout_rodata_floats(f32 *f) { f[0] = 9.0f; f[1] = 0.04f; f[2] = 1.04f; }
 
-// interview_update_car: empty in retail (single blr).
 void interview_update_car(void) {
 }
 
@@ -95148,7 +95147,7 @@ void interview_draw_debug(void) {
             font_set_color(white);
         }
         if (i == 0) {
-            car_get_name(sels_get_chara_car(entry->character), 5, label);
+            car_get_name(sels_get_chara_car(entry->character), LANGUAGE_JAPANESE, label);
             font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
         } else if (i == 1) {
             font_printf("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
@@ -95350,7 +95349,7 @@ void interview_free_scripts(void) {
 
 void interview_update_pilot_place(void) {
     switch (interview_robs[0]->character) {
-    case 0x1c:
+    case CHARA_CLASH:
         interview_update_clash_place();
         break;
     default:
@@ -95397,8 +95396,8 @@ void interview_draw_board_closeup(void) {
     u32 k;
 
     switch (interview_robs[0]->character) {
-    case 30:
-    case 31:
+    case CHARA_BOSS:
+    case CHARA_DON:
         return;
     }
 
@@ -95828,7 +95827,6 @@ void mot_light_calc(void *context) {
     light_set_mask(1);
 }
 
-// mot_light_disp: empty in retail (single blr).
 void mot_light_disp(void *context) {
 }
 
@@ -95850,22 +95848,22 @@ InterviewScript *interview_load_scripts(u32 car) {
     sprintf(buf, "%s_int.bin", name);
 #else
     switch (interview_language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         sprintf(buf, "%s_int.bin", name);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         sprintf(buf, "%s_int_e.bin", name);
         break;
-    case 1:
+    case LANGUAGE_GERMAN:
         sprintf(buf, "%s_int_g.bin", name);
         break;
-    case 2:
+    case LANGUAGE_FRENCH:
         sprintf(buf, "%s_int_f.bin", name);
         break;
-    case 3:
+    case LANGUAGE_SPANISH:
         sprintf(buf, "%s_int_s.bin", name);
         break;
-    case 4:
+    case LANGUAGE_ITALIAN:
         sprintf(buf, "%s_int_i.bin", name);
         break;
     }
@@ -95933,7 +95931,7 @@ static inline InterviewCameraStep *interview_get_camera_move(s32 set, s32 questi
     } else if (flag && interview_state >= 9) {
         entry = (InterviewCameraStep *)interview_camera_closing;
     } else {
-        entry = *(InterviewCameraStep **)((u8 *)&interview_camera_tracks + set * 64 + question * 4);
+        entry = (InterviewCameraStep *)(&interview_camera_tracks[set * 16])[question];
     }
     if (entry == NULL) {
         return NULL;
@@ -96078,7 +96076,7 @@ void interview_calc_camera(InterviewCamera *state) {
             state->blend_speed += step;
         }
         state->blend += state->blend_speed;
-        state->blend = ((state->blend < (0.0f)) ? (0.0f) : ((state->blend > (1.0f)) ? (1.0f) : state->blend));
+        state->blend = CLAMP_LOW_FIRST(state->blend, 0.0f, 1.0f);
         t = state->blend;
         mathutil_vec_lerp(&from.eye, &to.eye, &state->eye, t);
         mathutil_vec_lerp(&from.target, &to.target, &state->target, t);
@@ -96142,8 +96140,6 @@ static inline f32 interview_clampf(f32 v, f32 lo, f32 hi) {
     return v;
 }
 
-#define IV_CLAMP(v, lo, hi) (((v) < (lo)) ? (lo) : (((v) > (hi)) ? (hi) : (v)))
-
 /* Fraction of a fade that is still to run: `frames` is the length of the fade, `start` the time it begins at, and the
  * result is (start + frames - now) / frames. Six fades of interview_draw_hud use it (1.0f - ratio fades in, ratio fades out). */
 #define interview_get_fade_remaining(start, frames) ((f32)((start) + (frames) - interview_end_timer) / (frames))
@@ -96164,9 +96160,9 @@ void interview_draw_hud(void) {
         interview_draw_subtitle_window(320.0f, 373.0f, 640.0f, 67.0f);
     }
     if (interview_end_timer >= iv_time(&interview_timeline.next_time_frame)) {
-        next_time_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.next_time_frame), 120)), 0.0f, 1.0f);
+        next_time_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.next_time_frame), 120)), 0.0f, 1.0f);
         if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != 3) {
-            next_time_alpha = IV_CLAMP(interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30), 0.0f, 1.0f);
+            next_time_alpha = CLAMP_LOW_FIRST(interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30), 0.0f, 1.0f);
         }
         interview_draw_next_time(next_time_alpha);
 #if VERSION == VERSION_JPN
@@ -96174,9 +96170,9 @@ void interview_draw_hud(void) {
 #endif
     }
     if (interview_end_timer >= iv_time(&interview_timeline.thanks_frame) && interview_class != 3) {
-        thanks_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30)), 0.0f, 1.0f);
+        thanks_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.thanks_frame), 30)), 0.0f, 1.0f);
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_frame) && (interview_diamond_cup_new != 0 || interview_master_class_new != 0)) {
-            thanks_alpha = IV_CLAMP(interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30), 0.0f, 1.0f);
+            thanks_alpha = CLAMP_LOW_FIRST(interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30), 0.0f, 1.0f);
         }
         interview_draw_thanks(thanks_alpha);
     } else {
@@ -96187,10 +96183,10 @@ void interview_draw_hud(void) {
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_end_frame)) {
             interview_unlock_notice_pending = 0;
         } else {
-            interview_diamond_cup_notice_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
+            interview_diamond_cup_notice_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
-            interview_diamond_cup_notice_alpha = IV_CLAMP(interview_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
+            interview_diamond_cup_notice_alpha = CLAMP_LOW_FIRST(interview_diamond_cup_notice_alpha - 0.04f, 0.0f, 1.0f);
         }
         interview_draw_diamond_cup_notice(interview_diamond_cup_notice_alpha);
     }
@@ -96199,10 +96195,10 @@ void interview_draw_hud(void) {
         if (interview_end_timer >= iv_time(&interview_timeline.unlock_notice_end_frame)) {
             interview_unlock_notice_pending = 0;
         } else {
-            interview_master_class_notice_alpha = IV_CLAMP(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
+            interview_master_class_notice_alpha = CLAMP_LOW_FIRST(1.0f - (interview_get_fade_remaining(iv_time(&interview_timeline.unlock_notice_frame), 30)), 0.0f, 1.0f);
         }
         if (ticket != 0) {
-            interview_master_class_notice_alpha = IV_CLAMP(interview_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
+            interview_master_class_notice_alpha = CLAMP_LOW_FIRST(interview_master_class_notice_alpha - 0.04f, 0.0f, 1.0f);
         }
         interview_draw_master_class_notice(interview_master_class_notice_alpha);
     }
@@ -96350,12 +96346,12 @@ void interview_draw_diamond_cup_notice(f32 alpha) {
     font_set_scale(1.2f, 1.2f);
 #if VERSION == VERSION_PAL
     if (interview_master_class_new) {
-        font_set_pos(320.0f, interview_language == 1 ? 285.0f : 308.0f);
+        font_set_pos(320.0f, interview_language == LANGUAGE_GERMAN ? 285.0f : 308.0f);
         font_set_scale(1.5f, 1.5f);
         font_printf("%s%s", interview_class_names[interview_language][3], interview_class_suffix_texts[interview_language]);
         font_set_pos(320.0f, 340.0f);
         font_set_scale(1.5f, 1.5f);
-        if (main_language == 3) {
+        if (main_language == LANGUAGE_SPANISH) {
             font_printf("\xa1\xa1%s!!\n", interview_cup_names[interview_language][4]);
         } else {
             font_printf("%s!!\n", interview_cup_names[interview_language][4]);
@@ -96363,7 +96359,7 @@ void interview_draw_diamond_cup_notice(f32 alpha) {
     } else {
         font_set_pos(320.0f, 330.0f);
         font_set_scale(1.5f, 1.5f);
-        if (main_language == 3) {
+        if (main_language == LANGUAGE_SPANISH) {
             font_printf("\xa1\xa1%s!!\n", interview_cup_names[interview_language][4]);
         } else {
             font_printf("%s!!\n", interview_cup_names[interview_language][4]);
@@ -96553,14 +96549,14 @@ void interview_draw_news_bar(void) {
     font_print("Mr. ZERO");
 
 #if VERSION == VERSION_PAL
-    if (interview_language == 5) {
+    if (interview_language == LANGUAGE_JAPANESE) {
         sprintf(text, "%s: %s %s       %s:  %s   %s   %s         ",
                 interview_topics_labels_pal[interview_language], rob_chara_names_japanese[interview_robs[0]->character],
                 interview_champion_texts[interview_language], interview_headline_labels_pal[interview_language],
                 ((char *(*)[6])interview_news_texts_1)[interview_language][interview_news_index_1],
                 ((char *(*)[5])interview_news_texts_2)[interview_language][interview_news_index_2],
                 ((char *(*)[5])interview_news_texts_3)[interview_language][interview_news_index_3]);
-    } else if (interview_language == 3) {
+    } else if (interview_language == LANGUAGE_SPANISH) {
         sprintf(text, "%s: \xa1%s %s       %s:  %s   %s   %s         ",
                 interview_topics_labels_pal[interview_language], rob_chara_names[interview_robs[0]->character],
                 interview_champion_texts[interview_language], interview_headline_labels_pal[interview_language],
@@ -96580,7 +96576,7 @@ void interview_draw_news_bar(void) {
             rob_chara_names_japanese[interview_robs[0]->character], interview_news_texts_1[interview_news_index_1],
             interview_news_texts_2[interview_news_index_2], interview_news_texts_3[interview_news_index_3]);
 #else
-    if (interview_language == 5) {
+    if (interview_language == LANGUAGE_JAPANESE) {
         sprintf(text, "TOPICS: %s %s       Headline News:  %s   %s   %s         ",
                 rob_chara_names_japanese[interview_robs[0]->character], interview_champion_texts[interview_language],
                 ((char *(*)[6])interview_news_texts_1)[interview_language][interview_news_index_1],

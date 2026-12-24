@@ -2,13 +2,19 @@
 #include "sofdec/mpv.h"
 #include "sofdec/mpv_context.h"
 
-int MPV_GetLinkFlags(MPVContext *movie, s32 *first, s32 *second) {
-    if (MPV_CheckHandle(movie)) {
-        return MPV_ReportError(0, 0xff03020e);
+s32 MPV_GetPictureAttrs(MPVContext *movie, MPVPictureAttributes *picture) {
+    if (MPV_CheckHandle(movie) != 0) {
+        return MPV_ReportError(0, 0xFF03020C);
     }
+    *picture = movie->condition_state.picture;
+    return 0;
+}
 
-    *first = movie->link_flag_0;
-    *second = movie->link_flag_1;
+s32 MPV_GetBitRate(MPVContext *movie, s32 *bit_rate) {
+    if (MPV_CheckHandle(movie)) {
+        return MPV_ReportError(0, 0xff03020d);
+    }
+    *bit_rate = movie->bit_rate;
     return 0;
 }
 
@@ -32,18 +38,12 @@ int MPV_GetVbvInfo(MPVContext *movie, s32 *buffer_size, s32 *delay, s32 *buffer_
     return 0;
 }
 
-s32 MPV_GetBitRate(MPVContext *movie, s32 *bit_rate) {
+int MPV_GetLinkFlags(MPVContext *movie, s32 *first, s32 *second) {
     if (MPV_CheckHandle(movie)) {
-        return MPV_ReportError(0, 0xff03020d);
+        return MPV_ReportError(0, 0xff03020e);
     }
-    *bit_rate = movie->bit_rate;
-    return 0;
-}
 
-s32 MPV_GetPictureAttrs(MPVContext *movie, MPVPictureAttributes *picture) {
-    if (MPV_CheckHandle(movie) != 0) {
-        return MPV_ReportError(0, 0xFF03020C);
-    }
-    *picture = movie->condition_state.picture;
+    *first = movie->link_flag_0;
+    *second = movie->link_flag_1;
     return 0;
 }

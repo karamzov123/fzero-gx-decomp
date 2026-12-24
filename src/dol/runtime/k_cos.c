@@ -1,5 +1,6 @@
 
 #include "types.h"
+#include "msl/double_words.h"
 
 static const double one = 1.00000000000000000000e+00;
 
@@ -22,7 +23,7 @@ double __kernel_cos(double x, double y) {
     double r;
     double qx;
     int ix;
-    ix = *(int *)&x & 0x7fffffff;
+    ix = DOUBLE_HI(int, x) & 0x7fffffff;
     if (ix < 0x3e400000) {
         if ((int)x == 0)
             return one;
@@ -34,8 +35,8 @@ double __kernel_cos(double x, double y) {
     if (ix > 0x3fe90000) {
         qx = 0.28125;
     } else {
-        *(int *)&qx = ix - 0x00200000;
-        *(1 + (int *)&qx) = 0;
+        DOUBLE_HI(int, qx) = ix - 0x00200000;
+        DOUBLE_LO(int, qx) = 0;
     }
     hz = 0.5 * z - qx;
     a = one - qx;

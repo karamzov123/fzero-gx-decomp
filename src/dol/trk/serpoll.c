@@ -46,46 +46,6 @@ s32 TRKTestForPacket(void);
 
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state);
 
-int TRKTerminateSerialHandler(void) {
-    return 0;
-}
-
-s32 TRKInitializeSerialHandler(void) {
-    gTRKFramingState[0] = (u32)-1;
-    gTRKFramingState[2] = 0;
-    gTRKFramingState[3] = 0;
-
-    MWTRACE(1, "TRK_Packet_Header \t    %ld bytes\n", 64);
-    MWTRACE(1, "TRK_CMD_ReadMemory     %ld bytes\n", 64);
-    MWTRACE(1, "TRK_CMD_WriteMemory    %ld bytes\n", 64);
-    MWTRACE(1, "TRK_CMD_Connect \t    %ld bytes\n", 64);
-    MWTRACE(1, "TRK_CMD_ReplyAck\t    %ld bytes\n", 64);
-    MWTRACE(1, "TRK_CMD_ReadRegisters\t%ld bytes\n", 64);
-    return 0;
-}
-
-void TRKProcessInput(u32 value) {
-    InitData data;
-    TRKConstructEvent(&data, 2);
-    data.msgBufID = value;
-    gTRKFramingState[0] = (u32)-1;
-    TRKPostEvent(&data);
-}
-
-void TRKGetInput(void) {
-    InitData buffer;
-    s32 result;
-
-    result = TRKTestForPacket();
-    if (result != -1) {
-        TRKGetBuffer(result);
-        TRKConstructEvent(&buffer, 2);
-        gTRKFramingState[0] = -1;
-        buffer.msgBufID = result;
-        TRKPostEvent(&buffer);
-    }
-}
-
 s32 TRKTestForPacket(void) {
     u8 body_bytes[0x888];
     s32 packet_header[0x10];
@@ -120,6 +80,46 @@ s32 TRKTestForPacket(void) {
     }
     MWTRACE(1, "TestForPacket returning %ld\n", result);
     return result;
+}
+
+void TRKGetInput(void) {
+    InitData buffer;
+    s32 result;
+
+    result = TRKTestForPacket();
+    if (result != -1) {
+        TRKGetBuffer(result);
+        TRKConstructEvent(&buffer, 2);
+        gTRKFramingState[0] = -1;
+        buffer.msgBufID = result;
+        TRKPostEvent(&buffer);
+    }
+}
+
+void TRKProcessInput(u32 value) {
+    InitData data;
+    TRKConstructEvent(&data, 2);
+    data.msgBufID = value;
+    gTRKFramingState[0] = (u32)-1;
+    TRKPostEvent(&data);
+}
+
+s32 TRKInitializeSerialHandler(void) {
+    gTRKFramingState[0] = (u32)-1;
+    gTRKFramingState[2] = 0;
+    gTRKFramingState[3] = 0;
+
+    MWTRACE(1, "TRK_Packet_Header \t    %ld bytes\n", 64);
+    MWTRACE(1, "TRK_CMD_ReadMemory     %ld bytes\n", 64);
+    MWTRACE(1, "TRK_CMD_WriteMemory    %ld bytes\n", 64);
+    MWTRACE(1, "TRK_CMD_Connect \t    %ld bytes\n", 64);
+    MWTRACE(1, "TRK_CMD_ReplyAck\t    %ld bytes\n", 64);
+    MWTRACE(1, "TRK_CMD_ReadRegisters\t%ld bytes\n", 64);
+    return 0;
+}
+
+int TRKTerminateSerialHandler(void) {
+    return 0;
 }
 void usr_put_initialize(void);
 s32 usr_puts_serial(const char *str);

@@ -1,5 +1,6 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
+#include "game/mode.h"
 #include "game/game_progress.h"
 #include "game/save_data.h"
 #include "rel/main_rel/sound_se.h"
@@ -22,6 +23,7 @@
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/game_api.h"
+#include "game/language.h"
 
 
 extern u32 game_result_input_frames;
@@ -380,7 +382,7 @@ char *result_get_wide_char(u8 *c) {
     s32 lower_count;
 
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         wide_upper = english_wide_upper;
         wide_lower = english_wide_lower;
@@ -389,7 +391,7 @@ char *result_get_wide_char(u8 *c) {
         upper_count = sizeof(english_upper);
         lower_count = sizeof(english_lower);
         break;
-    case 1:
+    case LANGUAGE_GERMAN:
         wide_upper = german_wide_upper;
         wide_lower = german_wide_lower;
         ascii_upper = german_upper;
@@ -397,7 +399,7 @@ char *result_get_wide_char(u8 *c) {
         upper_count = sizeof(german_upper);
         lower_count = sizeof(german_lower);
         break;
-    case 2:
+    case LANGUAGE_FRENCH:
         wide_upper = french_wide_upper;
         wide_lower = french_wide_lower;
         ascii_upper = french_upper;
@@ -405,7 +407,7 @@ char *result_get_wide_char(u8 *c) {
         upper_count = sizeof(french_upper);
         lower_count = sizeof(french_lower);
         break;
-    case 3:
+    case LANGUAGE_SPANISH:
         wide_upper = spanish_wide_upper;
         wide_lower = spanish_wide_lower;
         ascii_upper = spanish_upper;
@@ -413,7 +415,7 @@ char *result_get_wide_char(u8 *c) {
         upper_count = sizeof(spanish_upper);
         lower_count = sizeof(spanish_lower);
         break;
-    case 4:
+    case LANGUAGE_ITALIAN:
         wide_upper = italian_wide_upper;
         wide_lower = italian_wide_lower;
         ascii_upper = italian_upper;
@@ -508,7 +510,7 @@ void result_list_reset_scroll(void) {
 /* fzgx:begin result_list_set_page_rows */
 /* Rows on one page of a mode's list. */
 void result_list_set_page_rows(u8 mode) {
-    if (mode_current == 1) {
+    if (mode_current == MD_SEL) {
         result_page_rows = 4;
         return;
     }
@@ -519,32 +521,29 @@ void result_list_set_page_rows(u8 mode) {
         result_page_rows = 4;
         return;
     case 3:
-        result_page_rows = game_race_state.racer_count < 6 ? game_race_state.racer_count : 6;
+        result_page_rows = MIN(game_race_state.racer_count, 6);
         return;
     case 4:
-        result_page_rows = game_race_state.player_count < 6 ? game_race_state.player_count : 6;
+        result_page_rows = MIN(game_race_state.player_count, 6);
         return;
     default:
-        result_page_rows = game_race_state.racer_count < 6 ? game_race_state.racer_count : 6;
+        result_page_rows = MIN(game_race_state.racer_count, 6);
         return;
     }
 }
 /* fzgx:end result_list_set_page_rows */
 
 /* fzgx:begin result_none_init */
-// result_none_init: empty in retail (single blr).
 void result_none_init(void) {
 }
 /* fzgx:end result_none_init */
 
 /* fzgx:begin result_none_main */
-// result_none_main: empty in retail (single blr).
 void result_none_main(void) {
 }
 /* fzgx:end result_none_main */
 
 /* fzgx:begin result_none_exit */
-// result_none_exit: empty in retail (single blr).
 void result_none_exit(void) {
 }
 /* fzgx:end result_none_exit */
@@ -688,7 +687,6 @@ void result_time_main(void) {
 /* fzgx:end result_time_main */
 
 /* fzgx:begin result_time_exit */
-// result_time_exit: empty in retail (single blr).
 void result_time_exit(void) {
 }
 /* fzgx:end result_time_exit */
@@ -733,56 +731,56 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
     if (elapsed > start_delay) {
         if (elapsed >= result_list_scroll_end) {
             *pos += 0.2f * (*target - *pos);
-            *pos = (((*pos) < 0.0f) ? (0.0f) : (((*pos) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (*pos)));
+            *pos = CLAMP_LOW_FIRST(*pos, 0.0f, (f32)(result_list_count - result_page_rows));
             n = *target;
             x = *pos;
             near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
             if (near != 0) {
                 *pos = (f32)n;
             }
-            goto done; /* Retail's settled interpolation path skips the scrolling update below. */
-        } else if (ease_scroll != 0) {
-            if (result_list_scroll_fast != 0) {
-                k = 0.06f;
-            } else {
-                k = 0.015f;
-            }
-            step = k * ((f32)*target - *pos);
-            if (step < 0.0f) {
-                if (step > -0.1f) {
-                    step = -0.1f;
-                }
-            } else if (step < 0.1f) {
-                step = 0.1f;
-            }
-            *pos += step;
         } else {
+            if (ease_scroll != 0) {
+                if (result_list_scroll_fast != 0) {
+                    k = 0.06f;
+                } else {
+                    k = 0.015f;
+                }
+                step = k * ((f32)*target - *pos);
+                if (step < 0.0f) {
+                    if (step > -0.1f) {
+                        step = -0.1f;
+                    }
+                } else if (step < 0.1f) {
+                    step = 0.1f;
+                }
+                *pos += step;
+            } else {
+                n = *target;
+                x = *pos;
+                if (n > x) {
+                    x += 0.05f;
+                    *pos = MIN(x, (f32)n);
+                } else if (n < x) {
+                    x += -0.05f;
+                    *pos = MAX(x, (f32)n);
+                }
+            }
+            x = *pos;
+            *pos = CLAMP_LOW_FIRST(x, 0.0f, (f32)(result_list_count - result_page_rows));
+            if ((s32)result_list_previous_scroll != (s32)*pos) {
+                sound_se_play(0xA9010500U);
+            }
+            result_list_previous_scroll = *pos;
             n = *target;
             x = *pos;
-            if (n > x) {
-                x += 0.05f;
-                *pos = (((x) < ((f32)n)) ? (x) : ((f32)n));
-            } else if (n < x) {
-                x += -0.05f;
-                *pos = (((x) > ((f32)n)) ? (x) : ((f32)n));
+            near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
+            if (near != 0) {
+                *pos = (f32)n;
+                elapsed = (u32)result_list_scroll_end;
+                result_anim_start_frame = game_anim_frame_count - elapsed;
             }
         }
-        x = *pos;
-        *pos = (((x) < 0.0f) ? (0.0f) : (((x) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (x)));
-        if ((s32)result_list_previous_scroll != (s32)*pos) {
-            sound_se_play(0xA9010500U);
-        }
-        result_list_previous_scroll = *pos;
-        n = *target;
-        x = *pos;
-        near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
-        if (near != 0) {
-            *pos = (f32)n;
-            elapsed = (u32)result_list_scroll_end;
-            result_anim_start_frame = game_anim_frame_count - elapsed;
-        }
     }
-done:
     if (final_return_flag != 0) {
         return;
     }
@@ -818,7 +816,6 @@ void result_gp_rank_main(void) {
 /* fzgx:end result_gp_rank_main */
 
 /* fzgx:begin result_gp_rank_exit */
-// result_gp_rank_exit: empty in retail (single blr).
 void result_gp_rank_exit(void) {
 }
 /* fzgx:end result_gp_rank_exit */
@@ -858,7 +855,6 @@ void result_gp_total_main(void) {
 /* fzgx:end result_gp_total_main */
 
 /* fzgx:begin result_gp_total_exit */
-// result_gp_total_exit: empty in retail (single blr).
 void result_gp_total_exit(void) {
 }
 /* fzgx:end result_gp_total_exit */
@@ -914,7 +910,6 @@ void result_vs_rank_main(void) {
 /* fzgx:end result_vs_rank_main */
 
 /* fzgx:begin result_vs_rank_exit */
-// result_vs_rank_exit: empty in retail (single blr).
 void result_vs_rank_exit(void) {
 }
 /* fzgx:end result_vs_rank_exit */
@@ -953,18 +948,16 @@ void result_vs_total_main(void) {
 /* fzgx:end result_vs_total_main */
 
 /* fzgx:begin result_vs_total_exit */
-// result_vs_total_exit: empty in retail (single blr).
 void result_vs_total_exit(void) {
 }
 /* fzgx:end result_vs_total_exit */
 
 /* fzgx:begin result_ranking_init */
-#define CLAMP(x, low, high) ((x) < (low) ? (low) : (x) > (high) ? (high) : (x))
 
 void result_ranking_init(void) {
     result_list_race_target = 0;
     result_list_race_target -= result_page_rows / 2 - 1;
-    result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+    result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
     result_list_race_scroll = 0.0f;
     result_anim_start_frame = game_anim_frame_count;
     result_tm_rank_init();
@@ -997,7 +990,7 @@ void result_ranking_exit(void) {
 void result_ranking_reload(const u8 *course) {
     result_list_race_target = 0;
     result_list_race_target -= result_page_rows / 2 - 1;
-    result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+    result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
     result_list_race_scroll = 0.0f;
     ranking_load_course(*course);
     ranking_filter_and_sort(result_ranking_car, result_ranking_sort);
@@ -1012,7 +1005,7 @@ void result_tm_rank_init(void) {
     result_ranking_sort = 0;
     ranking_filter_and_sort(42, 0);
     result_anim_start_frame = game_anim_frame_count;
-    if (mode_current == 2) {
+    if (mode_current == MD_GAME) {
         sound_se_play(0xA9072000);
     }
     if (result_list_race_shown != 0) {
@@ -1105,7 +1098,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
                 *sel = result;
                 result_list_race_target = 0;
                 result_list_race_target -= result_page_rows / 2 - 1;
-                result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+                result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
                 result_list_race_scroll = 0.0f;
                 ranking_load_course(*sel);
                 ranking_filter_and_sort(result_ranking_car, result_ranking_sort);
@@ -1141,7 +1134,7 @@ void result_ranking_update_input(s16 port, u8 *sel, s32 allow_sort) {
             ranking_filter_and_sort(result_ranking_car, result_ranking_sort);
             result_list_race_target = 0;
             result_list_race_target -= result_page_rows / 2 - 1;
-            result_list_race_target = CLAMP(result_list_race_target, 0, 10 - result_page_rows);
+            result_list_race_target = CLAMP_LOW_FIRST(result_list_race_target, 0, 10 - result_page_rows);
             result_list_race_scroll = 0.0f;
             result_anim_start_frame = game_anim_frame_count;
         }
@@ -1178,7 +1171,7 @@ void result_tm_input_init(void) {
     ranking_filter_and_sort(42, 0);
     result_name_entry_cursor = 0;
 #if VERSION == VERSION_USA
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         result_name_entry_chars = japanese_pages[0].chars;
         result_name_entry_char_count = japanese_pages[0].count;
     } else {
@@ -1187,24 +1180,24 @@ void result_tm_input_init(void) {
     }
 #elif VERSION == VERSION_PAL
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         result_name_entry_chars = english_pages[0].chars;
         result_name_entry_char_count = english_pages[0].count;
         break;
-    case 1:
+    case LANGUAGE_GERMAN:
         result_name_entry_chars = german_pages[0].chars;
         result_name_entry_char_count = german_pages[0].count;
         break;
-    case 2:
+    case LANGUAGE_FRENCH:
         result_name_entry_chars = french_pages[0].chars;
         result_name_entry_char_count = french_pages[0].count;
         break;
-    case 3:
+    case LANGUAGE_SPANISH:
         result_name_entry_chars = spanish_pages[0].chars;
         result_name_entry_char_count = spanish_pages[0].count;
         break;
-    case 4:
+    case LANGUAGE_ITALIAN:
         result_name_entry_chars = italian_pages[0].chars;
         result_name_entry_char_count = italian_pages[0].count;
         break;
@@ -1223,7 +1216,7 @@ void result_tm_input_init(void) {
     strncpy(name_entry_name, name, strlen(name));
     result_name_entry_cursor = strlen(name) / 2;
 #if VERSION != VERSION_JPN
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         result_name_entry_cursor = strlen(name);
         strcpy((char *)buf, name_entry_name);
         src = buf;
@@ -1257,9 +1250,7 @@ void result_tm_input_init(void) {
             result_name_entry_rank = ranking_get_new_record_index();
             ranking_set_new_record_name("");
             game_result_input_frames = 0x744;
-            value = result_name_entry_rank - 2 < 0 ? 0
-                : result_name_entry_rank - 2 > 10 - result_page_rows ? 10 - result_page_rows
-                : result_name_entry_rank - 2;
+            value = CLAMP_LOW_FIRST(result_name_entry_rank - 2, 0, 10 - result_page_rows);
             result_list_race_target = value;
             result_list_race_scroll = value;
         } else {
@@ -1283,9 +1274,7 @@ void result_tm_input_main(void) {
         return;
     }
     result_mode = 5;
-    value = ranking_get_new_record_index() - 2 < 0 ? 0
-        : ranking_get_new_record_index() - 2 > 10 - result_page_rows ? 10 - result_page_rows
-        : ranking_get_new_record_index() - 2;
+    value = CLAMP_LOW_FIRST(ranking_get_new_record_index() - 2, 0, 10 - result_page_rows);
     result_list_race_target = value;
     if (result_list_race_shown != 0) {
         result_list_race_scroll = value;
@@ -1297,7 +1286,6 @@ void result_tm_input_main(void) {
 /* fzgx:end result_tm_input_main */
 
 /* fzgx:begin result_tm_input_exit */
-// result_tm_input_exit: empty in retail (single blr).
 void result_tm_input_exit(void) {
 }
 /* fzgx:end result_tm_input_exit */
@@ -1360,7 +1348,6 @@ void result_practice_main(void) {
 /* fzgx:end result_practice_main */
 
 /* fzgx:begin result_practice_exit */
-// result_practice_exit: empty in retail (single blr).
 void result_practice_exit(void) {
 }
 /* fzgx:end result_practice_exit */
@@ -1398,25 +1385,21 @@ void result_to_menu_main(void) {
 /* fzgx:end result_to_menu_main */
 
 /* fzgx:begin result_to_menu_exit */
-// result_to_menu_exit: empty in retail (single blr).
 void result_to_menu_exit(void) {
 }
 /* fzgx:end result_to_menu_exit */
 
 /* fzgx:begin result_mission_init */
-// result_mission_init: empty in retail (single blr).
 void result_mission_init(void) {
 }
 /* fzgx:end result_mission_init */
 
 /* fzgx:begin result_mission_main */
-// result_mission_main: empty in retail (single blr).
 void result_mission_main(void) {
 }
 /* fzgx:end result_mission_main */
 
 /* fzgx:begin result_mission_exit */
-// result_mission_exit: empty in retail (single blr).
 void result_mission_exit(void) {
 }
 /* fzgx:end result_mission_exit */
@@ -1457,7 +1440,7 @@ void result_update_name_entry(void) {
 #if VERSION == VERSION_JPN
                 sprintf(name_entry_name, "%s", default_name_japanese);
 #else
-                if (main_language == 5) {
+                if (main_language == LANGUAGE_JAPANESE) {
                     sprintf(name_entry_name, "%s", default_name_japanese);
                 } else {
                     sprintf(name_entry_name, "%s", default_name);
@@ -1502,7 +1485,7 @@ void result_update_name_entry(void) {
         result_name_entry_page++;
 #if VERSION == VERSION_USA
         result_name_entry_page = (result_name_entry_page + page_count) % page_count;
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             result_name_entry_chars = japanese_pages[result_name_entry_page].chars;
             result_name_entry_char_count = japanese_pages[result_name_entry_page].count;
         } else {
@@ -1512,24 +1495,24 @@ void result_update_name_entry(void) {
 #elif VERSION == VERSION_PAL
         result_name_entry_page = (result_name_entry_page + page_count) % page_count;
         switch (main_language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             result_name_entry_chars = english_pages[result_name_entry_page].chars;
             result_name_entry_char_count = english_pages[result_name_entry_page].count;
             break;
-        case 1:
+        case LANGUAGE_GERMAN:
             result_name_entry_chars = german_pages[result_name_entry_page].chars;
             result_name_entry_char_count = german_pages[result_name_entry_page].count;
             break;
-        case 2:
+        case LANGUAGE_FRENCH:
             result_name_entry_chars = french_pages[result_name_entry_page].chars;
             result_name_entry_char_count = french_pages[result_name_entry_page].count;
             break;
-        case 3:
+        case LANGUAGE_SPANISH:
             result_name_entry_chars = spanish_pages[result_name_entry_page].chars;
             result_name_entry_char_count = spanish_pages[result_name_entry_page].count;
             break;
-        case 4:
+        case LANGUAGE_ITALIAN:
             result_name_entry_chars = italian_pages[result_name_entry_page].chars;
             result_name_entry_char_count = italian_pages[result_name_entry_page].count;
             break;

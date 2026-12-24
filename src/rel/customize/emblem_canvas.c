@@ -84,7 +84,7 @@ void emblem_canvas_set_pixel(u8 *canvas, s16 x, s16 y, GXColor color) {
         canvas[offset] = (u16)RGB5A3(color.r, color.g, color.b, color.a) >> 8;
         canvas[offset + 1] = RGB5A3(color.r, color.g, color.b, color.a);
         break;
-    case 6: /* empty in retail too: its compare tree tests 4, 5 and 6 */
+    case 6:
         break;
     }
 }
@@ -141,7 +141,7 @@ GXColor emblem_canvas_get_pixel(u8 *canvas, s16 x, s16 y) {
             color.b = (pix & 0xF) << 4;
         }
         break;
-    case 6: /* empty in retail too: its compare tree tests 4, 5 and 6 */
+    case 6:
         break;
     }
     return color;

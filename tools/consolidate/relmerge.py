@@ -30,7 +30,7 @@ import sys, json, subprocess, pathlib, shlex, re, collections
 sys.path.insert(0, 'tools/consolidate'); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
 from fzgx import tufile
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units, resolve_units
 
 OD = 'build/binutils/powerpc-eabi-objdump'
 W = pathlib.Path('.fzgx/tu_collapse/tmp'); W.mkdir(parents=True, exist_ok=True)
@@ -117,7 +117,7 @@ def share_regional(tu, apply):
     from nopro_retire import check_regions
 
     path = pathlib.Path('config/GFZE01/regional_fragments.json')
-    fragments = json.loads(path.read_text())
+    fragments = read_units(path)
     regional_name = tu.removesuffix('.c') + '_regional.c'
     selected = [u for u in fragments if u.get('tu') == regional_name]
     if not selected:
@@ -128,7 +128,7 @@ def share_regional(tu, apply):
     names = {s for u in selected for s in u['symbols']}
     if names != {b.name for b in old.blocks} or not all(new.get(s) for s in names):
         sys.exit(f'{tu}: incomplete block coverage')
-    units = json.loads(pathlib.Path('config/GFZE01/units.json').read_text())
+    units = read_units('config/GFZE01/units.json')
     if any(u.get('tu') == regional_name or u['source'] == regional_name for u in units):
         sys.exit(f'{tu}: regional source still owns a primary unit')
     versions = {v for u in selected for v in u['matching_for']}
@@ -162,7 +162,7 @@ def share_regional(tu, apply):
             del unit['pool_for']
     print(tu, len(selected), 'fragments can share', len(names), 'functions')
     if apply:
-        path.write_text(json.dumps(fragments, indent=2) + '\n')
+        path.write_text(dump_units(fragments))
         regional_path.unlink()
 
 
@@ -170,7 +170,7 @@ def main():
     if '--share-regional' in sys.argv:
         return share_regional(sys.argv[1], '--apply' in sys.argv)
     tu = sys.argv[1]; mod = tu.split('/')[1]
-    U = json.load(open('config/GFZE01/units.json'))
+    U = read_units('config/GFZE01/units.json')
     keep = set(sys.argv[sys.argv.index('--keep') + 1].split(',')) if '--keep' in sys.argv else set()
     allus = [u for u in U if u.get('tu') == tu and not u.get('data')]
     us = [u for u in allus if not keep & set(u['symbols'])]
@@ -248,7 +248,7 @@ def main():
     sp.write_text(st)
     if fragments:
         fp = pathlib.Path('config/GFZE01/regional_fragments.json')
-        fp.write_text(json.dumps(json.loads(fp.read_text()) + fragments, indent=2) + '\n')
+        fp.write_text(dump_units(read_units(fp) + fragments))
         rp = pathlib.Path('src', fragments[0]['tu'])
         rp.write_text(regional_text)
     print('merged', len(us), 'units' + (f'; {len(fragments)} retained for {sorted({v for f in fragments for v in f["matching_for"]})} in {fragments[0]["tu"]}' if fragments else ''))
@@ -269,7 +269,7 @@ def regional(tu, own, keep):
     USA-only and every committed unit that also matched Japan or PAL is retained for those regions
     as a regional fragment: its committed blocks in <tu>_regional.c, its committed split."""
     mod = tu.split('/')[1]
-    head = [u for u in json.loads(git_show('config/GFZE01/units.json')) if u.get('tu') == tu and not u.get('data')
+    head = [u for u in resolve_units(json.loads(git_show('config/GFZE01/units.json'))) if u.get('tu') == tu and not u.get('data')
             and set(u['symbols']) & own]
     if any(keep & set(u['symbols']) for u in head):
         sys.exit('a kept function shares a committed unit with merged ones: commit the split first')

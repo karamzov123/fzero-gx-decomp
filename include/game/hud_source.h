@@ -5,6 +5,8 @@
 #include "game/race_state.h"
 #include "game/main_rel/car_progress.h"
 
+struct CarProgress;
+
 /* Values a story mission hands to the HUD and the background: mission action 17 sets one member at a time and the
  * readers skip the members that are still null. */
 typedef struct HudSource {

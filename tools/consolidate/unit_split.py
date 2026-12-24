@@ -9,11 +9,11 @@ same function's relocation in the old unit's linked (pool-fixed) object, which n
 target. Split ranges: the old .text range is cut at the function; a unit with other sections is
 refused. Run from a GFZE01-configured, built tree; the link hash is the proof.
 """
-import collections, copy, json, pathlib, re, shlex, subprocess, sys
+import collections, copy, pathlib, re, shlex, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d
 from fzgx import tufile
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 OD = 'build/binutils/powerpc-eabi-objdump'
 LOCAL = re.compile(r'^(@\d+|\.\.\.\w+\.0)$|__fzgx_offset_|^fzgx_')
@@ -54,7 +54,7 @@ def derive_pool(tf, names, mv, cf, old, work):
 
 def main():
     src, cut = sys.argv[1], sys.argv[2]
-    U = json.loads(pathlib.Path('config/GFZE01/units.json').read_text())
+    U = read_units('config/GFZE01/units.json')
     i = next(i for i, u in enumerate(U) if u['source'] == src)
     u = U[i]; k = u['symbols'].index(cut)
     if k == 0: raise SystemExit('cut is the first symbol')

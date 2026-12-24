@@ -3,6 +3,7 @@
 #include "game/vec3.h"
 #include "dolphin/os_address.h"
 #include "dolphin/gx/GXStruct.h"
+#include "game/main_rel/car_types.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/race_state.h"
@@ -12,6 +13,7 @@
 #include "game/race_select.h"
 #include "game/replay_state.h"
 #include "rel/main_rel/load_api.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -35,6 +37,7 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/driver_api.h"
+#include "game/language.h"
 
 
 /* A 2D sprite of the card pages: angle, scale and position. */
@@ -48,13 +51,6 @@ typedef struct {
     u8 pad_18[0x24];
 } LicenseCardModel;
 
-/* A scene of the operation guide: name and its init/main/exit handlers. */
-typedef struct {
-    char *name;
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} OpMode;
 
 /* Help page cue of the guide's replay: the page starts at `frame` and runs `duration` frames. */
 typedef struct {
@@ -75,11 +71,6 @@ typedef struct {
 } OpMtx;
 
 
-typedef struct {
-    u8 pad[0x484];
-    u32 cpu_driver;
-    void *b, *c, *d, *e, *f, *progress;
-} OpMachine;
 
 
 
@@ -124,7 +115,7 @@ extern void font_begin_text_bounds(void);
 extern void font_draw_frame(GXColor color, f32 value);
 extern s8 camera_set_type(s8, u32);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
-extern OpMachine *car_get_body(u32);
+extern CarBody *car_get_body(u32);
 extern void burner_reset_car(void *);
 extern void hud_hide_all(void);
 extern void hud_draw_energy_meter_for_operation(s32 car_index);
@@ -280,7 +271,7 @@ static char *title_link_state_names[45] = {
     "ERROR",
 };
 static char *title_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
-static OpMode title_str_menu_watch_modes[2] = {
+static SubmodeEntry title_str_menu_watch_modes[2] = {
     {"menu", operation_menu_init, operation_menu_main, operation_menu_exit},
     {"watch", operation_watch_init, operation_watch_main, operation_watch_exit},
 };
@@ -560,10 +551,10 @@ void operation_update(void) {
             alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1152);
         }
         operation_stream = alloc_zeroed_from_heap(__OSCurrHeap, 0x90000 - 0x4000, "operation.c", 1154);
-        if (main_language == 5) {
-            scene_models_load(4);
+        if (main_language == LANGUAGE_JAPANESE) {
+            scene_models_load(SCENE_MODELS_OPERATION);
         } else {
-            scene_models_load(5);
+            scene_models_load(SCENE_MODELS_OPERATION_US);
         }
         operation_menu_init();
         operation_menu_main();
@@ -575,10 +566,10 @@ void operation_update(void) {
 }
 
 void operation_exit(void) {
-    if (main_language == 5) {
-        scene_models_free(4);
+    if (main_language == LANGUAGE_JAPANESE) {
+        scene_models_free(SCENE_MODELS_OPERATION);
     } else {
-        scene_models_free(5);
+        scene_models_free(SCENE_MODELS_OPERATION_US);
     }
     if (operation_stream != 0) {
         alloc_free_to_heap(__OSCurrHeap, operation_stream, "operation.c", 1199);
@@ -622,10 +613,10 @@ void license_card_update(void) {
         game_set_exit_callback(license_card_race_exit);
         game_set_demo_player_car_count(0);
         license_card_frame = 0;
-        if (main_language == 5) {
-            scene_models_load(4);
+        if (main_language == LANGUAGE_JAPANESE) {
+            scene_models_load(SCENE_MODELS_OPERATION);
         } else {
-            scene_models_load(5);
+            scene_models_load(SCENE_MODELS_OPERATION_US);
         }
         operation_start_timer--;
         mem_util_set(&license_card_card, 0, sizeof(LicenseCardModel));
@@ -644,10 +635,10 @@ void license_card_update(void) {
 }
 
 void license_card_exit(void) {
-    if (main_language == 5) {
-        scene_models_free(4);
+    if (main_language == LANGUAGE_JAPANESE) {
+        scene_models_free(SCENE_MODELS_OPERATION);
     } else {
-        scene_models_free(5);
+        scene_models_free(SCENE_MODELS_OPERATION_US);
     }
 }
 
@@ -695,7 +686,7 @@ void operation_show_page_accelerator(void) {
     font_set_align(9);
     font_set_pos(n, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         k = 1.0f;
         font_set_scale(k, k);
     } else {
@@ -739,7 +730,7 @@ void operation_show_page_air_brake(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.833333313f, 0.833333313f);
@@ -787,7 +778,7 @@ void operation_show_page_steering(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -829,7 +820,7 @@ void operation_show_page_dash_plate(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -869,7 +860,7 @@ void operation_show_page_normal_turn(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -909,7 +900,7 @@ void operation_show_page_slide_turn(void) {
     font_set_align(9U);
     font_set_pos(x, 150.0f);
     font_set_z(0.0900000036f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.833333313f, 0.833333313f);
@@ -948,7 +939,7 @@ void operation_show_page_drift_turn(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -987,7 +978,7 @@ void operation_show_page_booster(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1024,7 +1015,7 @@ void operation_show_page_booster_energy(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(1.0f, 1.0f);
     } else {
         font_set_scale(0.8333333f, 0.8333333f);
@@ -1062,7 +1053,7 @@ void operation_show_page_energy_meter(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1099,7 +1090,7 @@ void operation_show_page_pit(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1134,7 +1125,7 @@ void operation_show_page_jump(void) {
     font_set_align(9);
     font_set_pos(x, 150.0f);
     font_set_z(0.09f);
-    if (main_language == 5) font_set_scale(1.0f, 1.0f);
+    if (main_language == LANGUAGE_JAPANESE) font_set_scale(1.0f, 1.0f);
     else font_set_scale(0.8333333f, 0.8333333f);
     font_set_alpha(alpha);
     font_begin_text_bounds();
@@ -1243,7 +1234,7 @@ void operation_watch_main(void) {
     LightDef light;
     Vec3 view_axis, model_dir;
     f32 quat[4];
-    void *save_b, *save_c, *save_d, *save_e;
+    TrackQuery *save_b, *save_c, *save_d, *save_e;
     OpReplay *replay;
     u32 *size;
     u8 **data;
@@ -1252,9 +1243,10 @@ void operation_watch_main(void) {
     u8 **curve_cache;
     u8 **progress_data;
     s32 i;
-    OpMachine *machine;
-    u32 save_a;
-    void *save_f, *save_g;
+    CarBody *machine;
+    void *save_a;
+    CurveCache *save_f;
+    CarProgress *save_g;
     OpCue *cue;
     s32 j;
     void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
@@ -1277,15 +1269,15 @@ void operation_watch_main(void) {
                 mem_util_copy(operation_stream, data[0], size[0]);
                 operation_read_replay(0);
                 machine = car_get_body(0);
-                save_a = machine->cpu_driver; save_b = machine->b; save_c = machine->c; save_d = machine->d; save_e = machine->e; save_f = machine->f; save_g = machine->progress;
-                mem_util_copy(machine, machine_data[0], 0x620);
-                machine->cpu_driver = save_a; machine->b = save_b; machine->c = save_c; machine->d = save_d; machine->e = save_e; machine->f = save_f; machine->progress = save_g;
-                mem_util_copy(machine->b, track_query_data[0][0], 0xc0);
-                mem_util_copy(machine->c, track_query_data[0][1], 0xc0);
-                mem_util_copy(machine->d, track_query_data[0][2], 0xc0);
-                mem_util_copy(machine->e, track_query_data[0][3], 0xc0);
-                mem_util_copy(machine->f, curve_cache[0], 0x194);
-                mem_util_copy(machine->progress, progress_data[0], 0x1fc);
+                save_a = machine->cpu_driver; save_b = machine->track_queries[0]; save_c = machine->track_queries[1]; save_d = machine->track_queries[2]; save_e = machine->track_queries[3]; save_f = machine->curve_cache; save_g = machine->progress;
+                mem_util_copy(machine, machine_data[0], sizeof(CarBody));
+                machine->cpu_driver = save_a; machine->track_queries[0] = save_b; machine->track_queries[1] = save_c; machine->track_queries[2] = save_d; machine->track_queries[3] = save_e; machine->curve_cache = save_f; machine->progress = save_g;
+                mem_util_copy(machine->track_queries[0], track_query_data[0][0], sizeof(TrackQuery));
+                mem_util_copy(machine->track_queries[1], track_query_data[0][1], sizeof(TrackQuery));
+                mem_util_copy(machine->track_queries[2], track_query_data[0][2], sizeof(TrackQuery));
+                mem_util_copy(machine->track_queries[3], track_query_data[0][3], sizeof(TrackQuery));
+                mem_util_copy(machine->curve_cache, curve_cache[0], sizeof(CurveCache));
+                mem_util_copy(machine->progress, progress_data[0], sizeof(CarProgress));
                 car_phys_clear_course_state(machine);
                 burner_reset_car(machine);
                 game_replay_event_reader();
@@ -1298,7 +1290,7 @@ void operation_watch_main(void) {
         }
     }
     if (game_run_frame()) {
-        mode_next_submode = 0xa3;
+        mode_next_submode = SMD_TITLE_RANKING;
         return;
     }
     hud_flags[0] |= 0x40000000;
@@ -1350,9 +1342,9 @@ void operation_watch_main(void) {
     d = pad_analog[0].accel;
     e = pad_analog[0].brake;
     light = *src;
-    if (main_language == 5 && !scene_models[SCENE_MODELS_OPERATION]) return;
-    if (main_language != 5 && !scene_models[SCENE_MODELS_OPERATION_US]) return;
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION]) return;
+    if (main_language != LANGUAGE_JAPANESE && !scene_models[SCENE_MODELS_OPERATION_US]) return;
+    if (main_language == LANGUAGE_JAPANESE) {
         model0 = scene_models[SCENE_MODELS_OPERATION]->entries[0].model; model1 = scene_models[SCENE_MODELS_OPERATION]->entries[2].model;
         model2 = scene_models[SCENE_MODELS_OPERATION]->entries[3].model; model3 = scene_models[SCENE_MODELS_OPERATION]->entries[4].model;
         model4 = scene_models[SCENE_MODELS_OPERATION]->entries[5].model; model5 = scene_models[SCENE_MODELS_OPERATION]->entries[6].model;
@@ -1463,7 +1455,7 @@ void operation_watch_main(void) {
 void operation_menu_init(void) {
     s32 i;
     s32 j;
-    LoadHandle file;
+    LoadHandle res;
     char path[0xfc];
 
     debug_text_clear();
@@ -1472,25 +1464,25 @@ void operation_menu_init(void) {
     system_cursor.countdown = 1200;
     for (i = 0; i < 9; i++) {
         sprintf(path, "operation/op_rep_%s.bin", operation_replays[i].name);
-        if (load_open(path, &file) != 0) {
-            operation_demo_replay_sizes[i] = load_get_size(&file);
+        if (load_open(path, &res) != 0) {
+            operation_demo_replay_sizes[i] = load_get_size(&res);
             operation_replay_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, operation_demo_replay_sizes[i], "operation.c", 2454);
             DCFlushRange(operation_replay_data[i], operation_demo_replay_sizes[i] + 32);
-            load_read(&file, operation_replay_data[i], OSRoundUp32B(operation_demo_replay_sizes[i]), 0);
-            load_close(&file);
+            load_read(&res, operation_replay_data[i], OSRoundUp32B(operation_demo_replay_sizes[i]), 0);
+            load_close(&res);
         }
         sprintf(path, "operation/op_fzc_%s.bin", operation_replays[i].name);
-        if (load_open(path, &file) != 0) {
+        if (load_open(path, &res) != 0) {
             u8 *data;
 
-            operation_demo_car_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
-            operation_demo_progress_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x1fc, "operation.c", 2473);
-            operation_demo_curve_cache_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x194, "operation.c", 2474);
+            operation_demo_car_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarBody), "operation.c", 2472);
+            operation_demo_progress_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CarProgress), "operation.c", 2473);
+            operation_demo_curve_cache_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CurveCache), "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                operation_demo_track_query_data[i][j] = alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
+                operation_demo_track_query_data[i][j] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(TrackQuery), "operation.c", 2476);
             }
-            load_read(&file, operation_stream, OSRoundUp32B(load_get_size(&file)), 0);
-            load_close(&file);
+            load_read(&res, operation_stream, OSRoundUp32B(load_get_size(&res)), 0);
+            load_close(&res);
             data = operation_stream;
             mem_util_copy(operation_demo_car_data[i], data, 0x5a0);
             data += 0x5a0;
@@ -2150,7 +2142,7 @@ void license_card_show_page_ax_exchange(void) {
     license_card_update_banner(&license_card_logo_model);
 
     font_reset();
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(0.48f, 0.48f);
     } else {
         font_set_scale(0.44f, 0.44f);
@@ -2197,7 +2189,7 @@ void license_card_show_page_machine_data(void) {
         sprite_draw_frame(&color, x, 345.0f, 541.0f, 100.0f, 0.11f);
     }
     font_reset();
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_scale(0.48f, 0.48f);
     } else {
         font_set_scale(0.44f, 0.44f);
@@ -2278,7 +2270,7 @@ void license_card_update_pages(void) {
         font_printf_fit_width(620.0f, msg);
     }
     if (game_run_frame() != 0) {
-        mode_next_submode = 0xA3;
+        mode_next_submode = SMD_TITLE_RANKING;
         return;
     }
     if (license_card_frame > 3 && operation_guide_music_started == 0) {
@@ -2392,13 +2384,13 @@ void OperationCardDisp(void *context) {
     light.dir[1] = a + b;
     light.dir[2] = light_menu_def.dir[2];
     CalcSingleLight(&light);
-    if (main_language == 5 && scene_models[SCENE_MODELS_OPERATION] == 0) {
+    if (main_language == LANGUAGE_JAPANESE && scene_models[SCENE_MODELS_OPERATION] == 0) {
         return;
     }
-    if (main_language != 5 && scene_models[SCENE_MODELS_OPERATION_US] == 0) {
+    if (main_language != LANGUAGE_JAPANESE && scene_models[SCENE_MODELS_OPERATION_US] == 0) {
         return;
     }
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         card = scene_models[SCENE_MODELS_OPERATION]->entries[8].model;
         ring1 = scene_models[SCENE_MODELS_OPERATION]->entries[10].model;
         logo = scene_models[SCENE_MODELS_OPERATION]->entries[7].model;
@@ -2474,10 +2466,7 @@ void OperationCardDisp(void *context) {
     restore_perspective();
 }
 
-/* Game code writes the pipe through a pointer, which can alias other memory: retail reloads
-   the z constant for every vertex, which the named GXWGFifo object would let the compiler skip. */
-#define GX_PIPE (*(volatile PPCWGPipe *)GX_FIFO_BASE)  /* volatile: hardware port */
-#define GXPosition3f32(x, y, z) (GX_PIPE.f32 = (x), GX_PIPE.f32 = (y), GX_PIPE.f32 = (z))
+#define GXPosition3f32(x, y, z) (GX_WRITE_F32(x), GX_WRITE_F32(y), GX_WRITE_F32(z))
 
 void license_card_draw_rect(GXColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     GXColor c;
@@ -2548,8 +2537,8 @@ void operation_draw_pointer(s32 x, s32 y) {
     f32 scale;
     f32 t;
 
-    if ((main_language != 5 || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == 5 || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
-        if (main_language == 5) {
+    if ((main_language != LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION] != 0) && (main_language == LANGUAGE_JAPANESE || scene_models[SCENE_MODELS_OPERATION_US] != 0)) {
+        if (main_language == LANGUAGE_JAPANESE) {
             model = scene_models[SCENE_MODELS_OPERATION]->entries[1].model;
         } else {
             model = scene_models[SCENE_MODELS_OPERATION_US]->entries[1].model;

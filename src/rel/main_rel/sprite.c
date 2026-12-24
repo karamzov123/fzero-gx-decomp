@@ -1,4 +1,4 @@
-/* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
+#include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -18,6 +18,7 @@
 #include "rel/main_rel/bitmap_resource.h"
 #include "psvec_fill.h"
 #include "rel/main_rel/game_api.h"
+#include "game/language.h"
 
 
 /* font_init */
@@ -738,8 +739,6 @@ static inline u32 sprite_is_perspective(FontDrawPacket *packet) {
     u32 result = (packet->flags >> 18) & 1;
     return result;
 }
-
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_height) {
     MathutilData *mathutil;
@@ -1938,7 +1937,7 @@ void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...) {
     }
 
 #if VERSION != VERSION_JPN
-    if ((s32)(main_language) != 5) {
+    if ((s32)(main_language) != LANGUAGE_JAPANESE) {
         font_set_pos(x, (y + 3));
         font_set_vertex_callback(sprite_round_outline_bottom_callback);
         font_set_z(0.5f + depth);
@@ -2407,7 +2406,7 @@ char *ordinal_lookup_suffix(u32 number, s32 column) {
     }
 
     row = ordinal_suffixes[row_index];
-    return row[column < 0 ? 0 : (column > 5 ? 5 : column)];
+    return row[CLAMP_LOW_FIRST(column, 0, 5)];
 }
 /* fzgx:end ordinal_lookup_suffix */
 

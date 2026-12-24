@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/tan.c --- */
@@ -10,7 +11,7 @@ f64 tan(f64 value) {
     s32 bits;
     u32 sign;
 
-    bits = *(s32 *)&value;
+    bits = DOUBLE_HI(s32, value);
     bits &= 0x7fffffff;
     if (bits <= 0x3fe921fb) {
         return __kernel_tan(value, 0.0, 1);

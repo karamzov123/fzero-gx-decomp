@@ -112,7 +112,7 @@ typedef struct __GXTexObjInt_struct {
     u32 mode1;
     u32 image0;
     u32 image3;
-    void *userData;
+    u32 userData; /* a pointer in the SDK; nothing sets it here, and the object is 32 bytes */
     GXTexFmt fmt;
     u32 tlutName;
     u16 loadCnt;
@@ -444,11 +444,11 @@ void __GXFlushTextureState(void);
 void GXInvalidateTexAll(void) {
     u32 reg;
     __GXFlushTextureState();
-    *((u8 *)0xCC010000 + -32768) = 97;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    GX_WRITE_U8(97);
     reg = (0x66000000 + 4096);
-    *(u32 *)((u8 *)0xCC010000 + -32768) = reg;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *((u8 *)0xCC010000 + -32768) = 97;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(u32 *)((u8 *)0xCC010000 + -32768) = (0x66000000 + 4352);  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    GX_WRITE_U32(reg);
+    GX_WRITE_U8(97);
+    GX_WRITE_U32(0x66000000 + 4352);
     __GXFlushTextureState();
 }
 

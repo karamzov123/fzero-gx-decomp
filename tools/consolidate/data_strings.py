@@ -14,7 +14,7 @@ and relocation targets. Run the three-region gate afterwards.
 import collections, json, pathlib, re, struct, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 UNITS, IMPORTS = 'config/GFZE01/units.json', 'state/dataimports/GFZE01.json'
 NATIVE_STRING = r'char \w+\[\d*\] __attribute__\(\(aligned\(\d+\)\)\) = "[^"\\\n]+";\n'
@@ -157,7 +157,7 @@ def main():
         m = re.match(r'(\S+) = \.data:0x(\w+);(?:.*?size:0x(\w+))?', line)
         if m:
             syms[m[1]] = (int(m[2], 16), int(m[3] or '0', 16))
-    units = json.load(open(UNITS)); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
+    units = read_units(UNITS); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
     rng = {}
     for u in units:
         if u['module'] == mod and u.get('data'):

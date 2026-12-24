@@ -6,33 +6,6 @@
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int channel, int size);
 
-int MPV_SkipToFrame(void *handle, SJ *sj) {
-    MPVContext *mpv = handle;
-    u32 error;
-
-    if (MPV_CheckHandle(mpv)) {
-        return MPV_ReportError(0, 0xFF03020A);
-    }
-
-    error = 0xFF030305;
-    for (;;) {
-        int r = MPV_GoNextDelimSj(sj);
-
-        if (r == 0) {
-            break;
-        }
-        if (r & 0xcc) {
-            error = 0;
-            break;
-        }
-        if (MPV_MoveChunk(sj, 1, 4) != 4) {
-            break;
-        }
-    }
-
-    return MPV_ReportError(mpv, error);
-}
-
 extern int MPVHDEC_DecPicture(MPVContext *context, SJ *stream);
 
 extern int MPVM2V_DecFrame(MPVContext *context, SJ *stream, MPVFrameBuffers *buffers);
@@ -48,6 +21,10 @@ extern void MPVCMC_SetOutputStrides(MPVContext *context);
 extern void MPVCMC_SetBlockCounts(MPVContext *context);
 
 extern void MPVUMC_Noop(MPVContext *context);
+
+// MPV_FrmStub: empty in retail (single blr).
+void MPV_FrmStub(void) {
+}
 
 int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     MPVContext *context = handle;
@@ -81,6 +58,29 @@ int MPV_DecFrame(void *handle, SJ *stream, MPVFrameBuffers *buffers) {
     return result;
 }
 
-// MPV_FrmStub: empty in retail (single blr).
-void MPV_FrmStub(void) {
+int MPV_SkipToFrame(void *handle, SJ *sj) {
+    MPVContext *mpv = handle;
+    u32 error;
+
+    if (MPV_CheckHandle(mpv)) {
+        return MPV_ReportError(0, 0xFF03020A);
+    }
+
+    error = 0xFF030305;
+    for (;;) {
+        int r = MPV_GoNextDelimSj(sj);
+
+        if (r == 0) {
+            break;
+        }
+        if (r & 0xcc) {
+            error = 0;
+            break;
+        }
+        if (MPV_MoveChunk(sj, 1, 4) != 4) {
+            break;
+        }
+    }
+
+    return MPV_ReportError(mpv, error);
 }

@@ -1,5 +1,6 @@
 
 #include "types.h"
+#include "msl/double_words.h"
 
 #include "msl/errno.h"
 
@@ -40,8 +41,8 @@ double __ieee754_log(double x) {
     int i;
     int j;
     unsigned int lx;
-    hx = *(int *)&x;
-    lx = *(1 + (int *)&x);
+    hx = DOUBLE_HI(int, x);
+    lx = DOUBLE_LO(int, x);
     k = 0;
     if (hx < 0x00100000) {
         if (((hx & 0x7fffffff) | lx) == 0)
@@ -52,14 +53,14 @@ double __ieee754_log(double x) {
         }
         k -= 54;
         x *= two54;
-        hx = *(int *)&x;
+        hx = DOUBLE_HI(int, x);
     }
     if (hx >= 0x7ff00000)
         return x + x;
     k += (hx >> 20) - 1023;
     hx &= 0x000fffff;
     i = (hx + 0x95f64) & 0x100000;
-    *(int *)&x = hx | (i ^ 0x3ff00000);
+    DOUBLE_HI(int, x) = hx | (i ^ 0x3ff00000);
     k += i >> 20;
     f = x - 1.0;
     if ((0x000fffff & (2 + hx)) < 3) {

@@ -520,9 +520,9 @@ void GXCopyTex(void* dest, GXBool clear) {
 static inline void set_x2(u16 value) { gx->bpSentNot = value; }
 
 void GXClearBoundingBox(void) {
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = 0x550003FF;
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = 0x560003FF;
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(0x550003FF);
+    GX_WRITE_U8(0x61);
+    GX_WRITE_U32(0x560003FF);
     set_x2(((GXBool)0));
 }

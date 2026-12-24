@@ -1,6 +1,7 @@
 #include "dolphin/os_address.h"
 #include "game/emb_projection.h"
 #include "types.h"
+#include "game/load_handle.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
@@ -25,7 +26,9 @@
 #include "version.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/language.h"
+#include "game/car_id.h"
+#include "minmax.h"
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 
@@ -131,7 +134,7 @@ extern void parts_set_color_record(void *);
 extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void gx_cache_set_projection(void *, s32);
-extern void camera_setup_view_mtx(__typeof__(camera_manager) state);
+extern void camera_setup_view_mtx(CameraState *state);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void objput_draw_model(void *);
@@ -396,9 +399,6 @@ static PasteStateHandler emb_paste_state_funcs[10] = {
     {9, "", emb_paste_update_save}
 };
 
-#undef CLAMP
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
 /* Statement order, locals and expressions follow the unoptimised build of the same function in F-Zero AX (disc GFZJ8P
  * Rev C, fzD.customize.rel 0x90015AB0), read as evidence; all values and the language branches are GX's. */
 void emb_paste_draw_machine_emblems(void) {
@@ -410,11 +410,11 @@ void emb_paste_draw_machine_emblems(void) {
     FontDrawPacket pkt;
 
     if (screen_is_wide()) {
-        x = 50.0f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 10);
+        x = 50.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 10);
     } else {
-        x = 31.2f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 10);
+        x = 31.2f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 10);
     }
     if (x + 169 >= 0) {
         pkt = sprite_default_packet;
@@ -564,9 +564,9 @@ void emb_paste_draw_parts_list(s16 language) {
     char name[256];
 
     if (screen_is_wide()) {
-        x = 50.0f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
+        x = 50.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 500.0f;
     } else {
-        x = 31.2f * CLAMP(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
+        x = 31.2f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 5, 0, 10) - 312.0f;
     }
     pkt = sprite_default_packet;
     pkt.image = 0x8918;
@@ -646,13 +646,13 @@ void emb_paste_draw_parts_list(s16 language) {
     } else if (emb_paste_record.entrant.part_count >= 2) {
         font_set_color((GXColor){255, 255, 0, 0});
         font_set_scale(0.5f, 0.5f);
-        if (emb_paste_record.car == 4) {
+        if (emb_paste_record.car == CAR_FSTING) {
             font_set_pos(x + 40, 219.0f);
             font_printf("%s\n", emb_paste_stingray_body_texts[main_language]);
             font_set_pos(x + 40, 244.0f);
             font_printf("%s\n", emb_paste_stingray_parts_texts[main_language]);
         }
-        if (emb_paste_record.car == 40) {
+        if (emb_paste_record.car == CAR_RAINP) {
             font_set_pos(x + 40, 219.0f);
             font_printf("%s\n", emb_paste_phoenix_body_texts[main_language]);
             font_set_pos(x + 40, 244.0f);
@@ -662,7 +662,7 @@ void emb_paste_draw_parts_list(s16 language) {
         }
     }
 #else
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             dy = -2;
             font_set_space_scale(0.5f);
             font_enable_flags(0x80000000);
@@ -677,7 +677,7 @@ void emb_paste_draw_parts_list(s16 language) {
         font_printf("%s\n", emb_paste_cockpit_parts_texts[main_language]);
         font_set_pos(x + 40, dy + 269);
         font_printf("%s\n", emb_paste_booster_parts_texts[main_language]);
-        if (main_language != 5) font_set_scale(13.0f / 24.0f, 13.0f / 24.0f);
+        if (main_language != LANGUAGE_JAPANESE) font_set_scale(13.0f / 24.0f, 13.0f / 24.0f);
         else font_set_scale(11.0f / 24.0f, 11.0f / 24.0f);
         parts_get_name(emb_paste_record.parts[0].id, name, main_language);
         font_set_pos(x + 158, dy + 220);
@@ -689,7 +689,7 @@ void emb_paste_draw_parts_list(s16 language) {
         parts_get_name(emb_paste_record.parts[2].id, name, main_language);
         font_printf("%s\n", name);
     } else {
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             dy = -2;
             font_set_space_scale(0.5f);
             font_enable_flags(0x80000000);
@@ -700,13 +700,13 @@ void emb_paste_draw_parts_list(s16 language) {
         }
         if (emb_paste_record.entrant.part_count >= 2) {
             font_set_color((GXColor){255, 255, 0, 0});
-            if (emb_paste_record.car == 4) {
+            if (emb_paste_record.car == CAR_FSTING) {
                 font_set_pos(x + 40, dy + 219);
                 font_printf("%s\n", emb_paste_stingray_body_texts[main_language]);
                 font_set_pos(x + 40, dy + 244);
                 font_printf("%s\n", emb_paste_stingray_parts_texts[main_language]);
             }
-            if (emb_paste_record.car == 40) {
+            if (emb_paste_record.car == CAR_RAINP) {
                 font_set_pos(x + 40, dy + 219);
                 font_printf("%s\n", emb_paste_phoenix_body_texts[main_language]);
                 font_set_pos(x + 40, dy + 244);
@@ -763,11 +763,11 @@ void emb_paste_draw_emblem_bank(void) {
     FontDrawPacket pkt;
 
     if (screen_is_wide()) {
-        x = -30.0f + (750.0f - 48.0f * CLAMP(emb_paste_state.slide_timer, 0, 15));
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 15);
+        x = -30.0f + (750.0f - 48.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer, 0, 15));
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 15);
     } else {
-        x = 660.0f - 44.0f * CLAMP(emb_paste_state.slide_timer, 0, 15);
-        fade = CLAMP(emb_paste_state.slide_timer - 15, 0, 15);
+        x = 660.0f - 44.0f * CLAMP_LOW_FIRST(emb_paste_state.slide_timer, 0, 15);
+        fade = CLAMP_LOW_FIRST(emb_paste_state.slide_timer - 15, 0, 15);
     }
     pkt = sprite_default_packet;
     pkt.image = 0x8925;
@@ -891,11 +891,11 @@ void emb_paste_draw_emblem_bank(void) {
         pkt.z = 30.0f;
         pkt.flags = 10;
         if (screen_is_wide()) {
-            pkt.scale_x = 0.90625f * CLAMP(fade - column, 0, 15) / CLAMP(15 - column, 0, 15);
+            pkt.scale_x = 0.90625f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         } else {
-            pkt.scale_x = 0.921875f * CLAMP(fade - column, 0, 15) / CLAMP(15 - column, 0, 15);
+            pkt.scale_x = 0.921875f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         }
-        pkt.scale_y = 0.9375f * CLAMP(fade - column, 0, 15) / CLAMP(15 - column, 0, 15);
+        pkt.scale_y = 0.9375f * CLAMP_LOW_FIRST(fade - column, 0, 15) / CLAMP_LOW_FIRST(15 - column, 0, 15);
         pkt.rotation_z = (fade - column) * 65535 / (f32)(15 - column);
         if (!emb_paste_emblem_banks[emb_paste_state.bank].images || !emb_paste_emblem_banks[emb_paste_state.bank].images[i] || !emb_paste_emblem_banks[emb_paste_state.bank].present[i]) {
             pkt.image = 0x8917;
@@ -919,7 +919,7 @@ void emb_paste_draw_machine(PasteCam *cam) {
         work.flags |= 0x4000000;
         work.parts = emb_paste_part_models;
         work.emblem_models = emb_paste_emblem_models;
-        work.lod = 0;
+        work.lod = CARLOD_HI;
         parts_set_color_record(&emb_paste_record);
         parts_draw_car(emb_paste_part_models, 0, 1.0f);
     }
@@ -933,7 +933,7 @@ void emb_paste_draw_machine(PasteCam *cam) {
 static inline void draw_part(void) {
     s8 lod;
 
-    lod = emb_paste_car->lod = 0;
+    lod = emb_paste_car->lod = CARLOD_HI;
     if (emb_paste_car->flags & 0x04000000) {
         void *first = NULL;
         void *second = NULL;
@@ -945,8 +945,8 @@ static inline void draw_part(void) {
         }
     } else {
         if (emb_paste_state.part_index == 0) car_draw_main_model(emb_paste_car, 0, 1.0f);
-        else if (emb_paste_car->kind == 4) objput_draw_model(emb_paste_car->lods[lod].models[emb_paste_state.part_index]);
-        else if (emb_paste_car->kind == 0x28) objput_draw_model(emb_paste_car->lods[lod].models[emb_paste_state.part_index + 2]);
+        else if (emb_paste_car->kind == CAR_FSTING) objput_draw_model(emb_paste_car->lods[lod].models[emb_paste_state.part_index]);
+        else if (emb_paste_car->kind == CAR_RAINP) objput_draw_model(emb_paste_car->lods[lod].models[emb_paste_state.part_index + 2]);
     }
 }
 
@@ -1055,7 +1055,7 @@ void emblem_paste_disp(void *context) {
     if (!(emb_paste_state.state & 0x80000000)) {
         emb_paste_draw_machine_emblems();
         if (emb_paste_garage[emb_paste_state.garage_slot].flags & 0x40000000) emb_paste_draw_parts_list(main_language);
-        else if (emb_paste_garage[emb_paste_state.garage_slot].car == 4 || emb_paste_garage[emb_paste_state.garage_slot].car == 40) emb_paste_draw_parts_list(main_language);
+        else if (emb_paste_garage[emb_paste_state.garage_slot].car == CAR_FSTING || emb_paste_garage[emb_paste_state.garage_slot].car == CAR_RAINP) emb_paste_draw_parts_list(main_language);
         emb_paste_draw_emblem_bank();
         emb_paste_draw_help();
         emb_paste_draw_confirm(&emb_paste_state);
@@ -1070,7 +1070,7 @@ void emb_paste_draw_help(void) {
 #if VERSION == VERSION_PAL
     s16 rotate_x, camera_x, zoom_x, preview_x, size_x, paste_x;
 #endif
-    x = -(CLAMP(emb_paste_state.slide_timer, -15, 0) * 62 + 930);
+    x = -(CLAMP_LOW_FIRST(emb_paste_state.slide_timer, -15, 0) * 62 + 930);
     COPY();
     packet.image = 0x8927;
     packet.x = x + 82;
@@ -1115,7 +1115,7 @@ void emb_paste_draw_help(void) {
     packet.scale_x = 19.2999f;
     packet.flags = 5;
     SprToBuf(&packet);
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_furigana_markup(1);
         font_set_z(0.01f);
         font_set_align(8);
@@ -1143,7 +1143,7 @@ void emb_paste_draw_help(void) {
     } else {
 #if VERSION == VERSION_PAL
         switch (main_language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
             rotate_x = 163;
             camera_x = 340;
             zoom_x = 521;
@@ -1151,7 +1151,7 @@ void emb_paste_draw_help(void) {
             size_x = 150;
             paste_x = 500;
             break;
-        case 2:
+        case LANGUAGE_FRENCH:
             rotate_x = 150;
             camera_x = 345;
             zoom_x = 537;
@@ -1159,7 +1159,7 @@ void emb_paste_draw_help(void) {
             size_x = 149;
             paste_x = 509;
             break;
-        case 1:
+        case LANGUAGE_GERMAN:
             rotate_x = 168;
             camera_x = 326;
             zoom_x = 521;
@@ -1167,7 +1167,7 @@ void emb_paste_draw_help(void) {
             size_x = 150;
             paste_x = 500;
             break;
-        case 3:
+        case LANGUAGE_SPANISH:
             rotate_x = 181;
             camera_x = 329;
             zoom_x = 538;
@@ -1175,7 +1175,7 @@ void emb_paste_draw_help(void) {
             size_x = 145;
             paste_x = 501;
             break;
-        case 4:
+        case LANGUAGE_ITALIAN:
             rotate_x = 182;
             camera_x = 342;
             zoom_x = 535;
@@ -1286,7 +1286,7 @@ static inline u8 copy_row(s32 row, u8 *state) {
                     count++;
                 }
             }
-            emb_paste_emblem_banks[row].count = count < 9 ? 9 : count > 128 ? 128 : count;
+            emb_paste_emblem_banks[row].count = CLAMP_LOW_FIRST(count, 9, 128);
             *state = 2;
             next = 2;
         } else {
@@ -1338,10 +1338,6 @@ static inline s16 count_used(MachineRecord *record) {
     return count;
 }
 
-#undef CLAMP
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-
 void emb_paste_update_select_place(void) {
     u8 sel;
     u32 idx;
@@ -1356,7 +1352,7 @@ void emb_paste_update_select_place(void) {
 
     if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 0) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 0)) {
         sel = emb_paste_state.emblem_index;
-        emb_paste_state.emblem_index = CLAMP(emb_paste_state.emblem_index - 1, 0, 3);
+        emb_paste_state.emblem_index = CLAMP_LOW_FIRST(emb_paste_state.emblem_index - 1, 0, 3);
         if (sel != emb_paste_state.emblem_index) {
             emb_paste_select_progress = 0.01f;
             sound_se_play(0xA9010000);
@@ -1365,14 +1361,14 @@ void emb_paste_update_select_place(void) {
 
     if (PAD_BIT(pad_buttons[emb_paste_state.port].repeat.analog, 1) || PAD_BIT(pad_buttons[emb_paste_state.port].repeat.buttons, 1)) {
         sel = emb_paste_state.emblem_index;
-        emb_paste_state.emblem_index = CLAMP(emb_paste_state.emblem_index + 1, 0, 3);
+        emb_paste_state.emblem_index = CLAMP_LOW_FIRST(emb_paste_state.emblem_index + 1, 0, 3);
         if (sel != emb_paste_state.emblem_index) {
             emb_paste_select_progress = 0.05f;
             sound_se_play(0xA9010000);
         }
     }
 
-    emb_paste_select_progress = CLAMP(emb_paste_select_progress, 0.0f, 1.0f);
+    emb_paste_select_progress = CLAMP_LOW_FIRST(emb_paste_select_progress, 0.0f, 1.0f);
 
     if (emb_paste_record.emblems[emb_paste_state.emblem_index].flags & 0x80000000) {
         emb_paste_state.part_index = emb_paste_record.emblems[emb_paste_state.emblem_index].part;
@@ -1458,7 +1454,6 @@ void emb_paste_update_select_part(void) {
     if (PAD_BIT(pad_buttons[emb_paste_state.port].pressed.buttons, 8)) {
         sound_se_play(0xA9010100);
         emb_paste_state.state = 0x08000000;
-        /* retail tests the flag with a register rotate, as emb_paste_update_select_emblem does */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(emb_paste_car->flags, 6, 31, 31)) {
             emb_paste_get_facing_mask_params(5, emb_paste_state.part_index,
@@ -1515,7 +1510,7 @@ void emb_paste_update_remove_confirm(void) {
 
 void emb_paste_update_select_emblem(void) {
     if (emb_paste_state.bank_column + emb_paste_state.bank_scroll + 1 > BANK.count) {
-        emb_paste_state.bank_scroll = CLAMP(emb_paste_state.bank_scroll - 1, 0, BANK.count - 1);
+        emb_paste_state.bank_scroll = CLAMP_LOW_FIRST(emb_paste_state.bank_scroll - 1, 0, BANK.count - 1);
     }
     if (PAD_BIT(PAD.pressed.buttons, 4)) {
         emb_paste_state.prev_state = emb_paste_state.state;
@@ -1587,7 +1582,6 @@ void emb_paste_update_select_emblem(void) {
     }
     if (PAD_BIT(PAD.pressed.buttons, 9)) {
         sound_se_play(0xA9010200);
-        /* Retail tests the flag with a register rotate. */
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(emb_paste_record.flags, 2, 31, 31)) {
             emb_paste_state.state = 0x40000000;
@@ -1658,7 +1652,7 @@ void emb_paste_update_apply(void) {
         mathutil_vec_lerp(&emb_paste_emblem_view.view.target, &emb_paste_camera_target.view.target, &emb_paste_emblem_view.view.target, emb_paste_blend);
         vec_set_xyz(&emb_paste_camera.view.eye, emb_paste_emblem_view.view.eye.x, emb_paste_emblem_view.view.eye.y, emb_paste_camera.view.eye.z);
         vec_set_xyz(&emb_paste_camera.view.target, emb_paste_emblem_view.view.target.x, emb_paste_emblem_view.view.target.y, emb_paste_emblem_view.view.target.z);
-        emb_paste_blend = CLAMP(emb_paste_blend + 0.1f, 0.0f, 1.0f);
+        emb_paste_blend = CLAMP_LOW_FIRST(emb_paste_blend + 0.1f, 0.0f, 1.0f);
         return;
     }
 
@@ -1723,7 +1717,7 @@ void emb_paste_update_apply(void) {
         }
         if (dir) {
             n = held + 1;
-            emb_paste_state.size_hold = CLAMP(n, 0, 255);
+            emb_paste_state.size_hold = CLAMP_LOW_FIRST(n, 0, 255);
         } else {
             emb_paste_state.size_hold = 0;
         }
@@ -1734,8 +1728,8 @@ void emb_paste_update_apply(void) {
         if (emb_paste_state.size_hold >= 30) {
             step += 0.005f * dir;
         }
-        e->size_x = CLAMP(e->size_x + step, 0.05f, 0.35f);
-        e->size_y = CLAMP(e->size_y + step, 0.05f, 0.35f);
+        e->size_x = CLAMP_LOW_FIRST(e->size_x + step, 0.05f, 0.35f);
+        e->size_y = CLAMP_LOW_FIRST(e->size_y + step, 0.05f, 0.35f);
         if (!active) {
             MachineEmblem *out = &emb_paste_work_record.emblems[emb_paste_state.emblem_index];
             out->rot = emb_paste_state.machine_rot;
@@ -1862,7 +1856,7 @@ void emb_paste_update_finish(void) {
             mode_next_submode = emb_paste_pending_submode;
             emb_paste_pending_submode = -1;
         } else {
-            emb_paste_pending_submode = 0x5f;
+            emb_paste_pending_submode = SMD_CUST_GARAGE;
         }
     }
 }
@@ -1962,14 +1956,14 @@ void emb_paste_update_camera(void) {
         emb_paste_state.yaw_hold = 0;
     }
 
-    emb_paste_state.machine_rot.x = CLAMP(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
+    emb_paste_state.machine_rot.x = CLAMP_LOW_FIRST(emb_paste_state.machine_rot.x + pitch, 2048.0f, 16383.0f);
     emb_paste_state.machine_rot.y += yaw;
 
     trigger = pad_axis_values[emb_paste_state.port].triggerLeft - pad_axis_values[emb_paste_state.port].triggerRight;
     rate = 0.0f;
     if (trigger != 0.0f) {
         s32 n = emb_paste_state.zoom_hold + 1;
-        emb_paste_state.zoom_hold = CLAMP(n, 0, 255);
+        emb_paste_state.zoom_hold = CLAMP_LOW_FIRST(n, 0, 255);
     } else {
         emb_paste_state.zoom_hold = 0;
     }
@@ -1977,9 +1971,9 @@ void emb_paste_update_camera(void) {
 
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(emb_paste_state.state, 7, 31, 31)) {
-        emb_paste_camera.view.eye.z = CLAMP(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 7.0f);
+        emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 7.0f);
     } else if (PPC_RLWNM(emb_paste_state.state, 8, 31, 31)) {
-        emb_paste_camera.view.eye.z = CLAMP(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 10.0f);
+        emb_paste_camera.view.eye.z = CLAMP_LOW_FIRST(emb_paste_camera.view.eye.z + trigger * rate, 4.5f, 10.0f);
     }
 
     move.z = move.y = move.x = speed = 0.0f;
@@ -2012,7 +2006,7 @@ void emb_paste_update_camera(void) {
     gxutil_load_pos_nrm_mtxA();
     mathutil_mtxA_tf_point(&pos, &pos);
     emb_paste_get_part_bounds(emb_paste_car, emb_paste_state.part_index, &lo, &hi);
-    vec_set_xyz(&pos, CLAMP(pos.x, lo.x, hi.x), CLAMP(pos.y, lo.y, hi.y), CLAMP(pos.z, lo.z, hi.z));
+    vec_set_xyz(&pos, CLAMP_LOW_FIRST(pos.x, lo.x, hi.x), CLAMP_LOW_FIRST(pos.y, lo.y, hi.y), CLAMP_LOW_FIRST(pos.z, lo.z, hi.z));
     mathutil_mtxA_rigid_inv_tf_point(&pos, &pos);
     pos.z = 0.0f;
     mem_util_copy(&emb_paste_camera.view.target, &pos, sizeof(Vec3));
@@ -2110,10 +2104,10 @@ void emb_paste_init(void) {
     if (!(CUR.flags & 0x40000000)) {
         emb_paste_state.car_archive = car_load_from_archive(CUR.entrant.car, 0, 0, emb_paste_car);
         lod_mask = 1;
-        if (CUR.car == 4) {
+        if (CUR.car == CAR_FSTING) {
             CUR.entrant.part_count = 2;
             emb_paste_record.entrant.part_count = 2;
-        } else if (CUR.car == 40) {
+        } else if (CUR.car == CAR_RAINP) {
             CUR.entrant.part_count = 3;
             emb_paste_record.entrant.part_count = 3;
         } else {
@@ -2221,35 +2215,35 @@ void emb_paste_main(void) {
         if (emb_paste_state.state & 0x2000000) {
             s32 v = emb_paste_state.slide_timer - 1;
 
-            emb_paste_state.slide_timer = (v < -15) ? -15 : ((v > 30) ? 30 : v);
+            emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, -15, 30);
         } else if (emb_paste_state.state & 0x1000000) {
             if (emb_paste_state.prev_state & 0x2000000) {
                 s32 v = emb_paste_state.slide_timer + 1;
 
-                emb_paste_state.slide_timer = (v < -15) ? -15 : ((v > 0) ? 0 : v);
+                emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, -15, 0);
             } else {
                 s32 v = emb_paste_state.slide_timer - 1;
 
-                emb_paste_state.slide_timer = (v < 0) ? 0 : ((v > 30) ? 30 : v);
+                emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, 0, 30);
             }
         } else if (emb_paste_state.state & 0x400000) {
             s32 v = emb_paste_state.slide_timer - 1;
 
-            emb_paste_state.slide_timer = (v < 0) ? 0 : ((v > 30) ? 30 : v);
+            emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, 0, 30);
         } else if (!(emb_paste_state.state & 0x800000)) {
             s32 v = emb_paste_state.slide_timer + 1;
 
-            emb_paste_state.slide_timer = (v < -15) ? -15 : ((v > 30) ? 30 : v);
+            emb_paste_state.slide_timer = CLAMP_LOW_FIRST(v, -15, 30);
         }
 
         if (emb_paste_state.state & 0x40000000) {
             s32 v = emb_paste_state.confirm_timer - 1;
 
-            emb_paste_state.confirm_timer = (v < 0) ? 0 : ((v > 10) ? 10 : v);
+            emb_paste_state.confirm_timer = CLAMP_LOW_FIRST(v, 0, 10);
         } else if (emb_paste_state.state & 0x20000000) {
             s32 v = emb_paste_state.confirm_timer + 1;
 
-            emb_paste_state.confirm_timer = (v < 0) ? 0 : ((v > 10) ? 10 : v);
+            emb_paste_state.confirm_timer = CLAMP_LOW_FIRST(v, 0, 10);
         }
     }
 }
@@ -2322,7 +2316,7 @@ void emb_paste_get_part_bounds(Car *self, u8 index, Vec3 *lo, Vec3 *hi) {
 
     if (self->flags & 0x04000000) {
         bounds = emb_paste_part_bounds;
-        bounds += (u8)((s16 *)self->parts)[index * 0x1b0];
+        bounds += (u8)self->parts[index].index;
         *lo = bounds->lo;
         *hi = bounds->hi;
         return;

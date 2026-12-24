@@ -138,7 +138,7 @@ void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz) {
 void GXInitLightColor(GXLightObj *lt_obj, GXColor color) {
     struct __GXLightObjInt_struct *obj = (struct __GXLightObjInt_struct *)lt_obj;
 
-    *&obj->Color = *(u32 *)&color;
+    obj->Color = GXCOLOR_AS_U32(color);
 }
 
 void GXLoadLightObjImm(void *light_obj, u32 light_id) {
@@ -147,8 +147,8 @@ void GXLoadLightObjImm(void *light_obj, u32 light_id) {
 
     index = 31 - PPC_CNTLZW(light_id);
     addr = (index & 7) * 16 + 0x600;
-    GXWGFifo.u8 = 0x10;
-    GXWGFifo.u32 = addr | 0xF0000;
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(addr | 0xF0000);
     WriteLightObjPS(light_obj, &GXWGFifo);
     gx->bpSentNot = 1;
 }

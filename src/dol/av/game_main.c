@@ -19,6 +19,7 @@
 #include "dol/av_display.h"
 #endif
 #include "game/scene_work.h"
+#include "game/language.h"
 
 typedef struct Module {
     u8 pad[0x34];
@@ -141,7 +142,7 @@ void main(int argc, char **argv) {
 #if VERSION == VERSION_JPN
     main_language = OSGetFontEncode() == 0 ? 0 : 5;
 #else
-    main_language = 0;
+    main_language = LANGUAGE_ENGLISH;
 #endif
     game_main_init();
     game_main_run_sample_rel();

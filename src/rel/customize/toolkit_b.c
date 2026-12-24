@@ -1,12 +1,15 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/game_camera.h"
+#include "minmax.h"
 #include "game/car_map.h"
 #include "game/machine_parameters.h"
+#include "game/customize/customize_types.h"
 #include "game/machine_record.h"
 #include "types.h"
 #include "game/render_view.h"
 #include "rel/customize/customize_state.h"
 #include "game/game_progress.h"
 #include "game/light.h"
+#include "dol/av_model.h"
 #include "game/scene_models.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -31,9 +34,10 @@
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "game/language.h"
+#include "game/car_id.h"
 
 extern RenderView customize_render_views[4];
-#include "game/customize/customize_types.h"
 extern CustomizePanel customize_panel;
 extern MachineRecord customize_garage[4];
 extern s16 customize_shop_top_choice;
@@ -51,14 +55,8 @@ extern s16 customize_cursor_car;
 /* ---- main.rel ---- */
 /* a loaded model: textures with flag 0x20000 take their matrix from objput_set_tex_mtx */
 typedef struct {
-    u32 flags;
-    u8 pad_4[0x1C];
-} CustomizeTexture;
-typedef struct {
-    u8 pad_0[0x18];
-    u16 texture_count;
-    u8 pad_1A[0x26];
-    CustomizeTexture textures[1];
+    AvModel header;
+    AvTexture textures[1];
 } CustomizeShape;
 
 typedef struct {
@@ -67,12 +65,6 @@ typedef struct {
     s16 width;  // 3 loads, 10 stores
     s16 height;  // 2 loads, 7 stores
 } ScissorRect;
-typedef struct {
-    u32 flags;
-    Vec3 eye;
-    Vec3 target;
-    u8 pad_1C[0x8];
-} CustomizeViewCamera;
 #include "game/name_tables.h"
 
 #include "game/game_main.h"
@@ -515,7 +507,7 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
 };
 
 ScissorRect customize_scissor_rect;
-CustomizeViewCamera customize_view_camera;
+CameraState customize_view_camera;
 
 /* Loads the scene light turned 45 degrees about the vertical axis. */
 static void customize_load_light(void) {
@@ -556,7 +548,7 @@ extern void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s3
 #define TOOLKIT_B_NAME_X 446.0f
 #define TOOLKIT_B_LABEL_X 390.0f
 #define TOOLKIT_B_LABEL_SCALE 0.40625f
-#define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == 5 ? 0 : language))
+#define TOOLKIT_B_LABEL(row) font_printf_fit_width(54.0f, customize_get_message((row), language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("%s %4dkg\n", customize_get_message(TOOLKIT_B_MSG(0x20), language), (level)); \
     sels_disp_weight_class_fit(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, callback)
@@ -565,7 +557,7 @@ extern void sels_disp_weight_class_fit(f32 z, f32 size, f32 width, f32 alpha, s3
 #define TOOLKIT_B_NAME_X 441.0f
 #define TOOLKIT_B_LABEL_X 395.0f
 #define TOOLKIT_B_LABEL_SCALE 0.48749998f
-#define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), 0))
+#define TOOLKIT_B_LABEL(row) font_printf(customize_get_message((row), LANGUAGE_ENGLISH))
 #define TOOLKIT_B_WEIGHT(level) \
     font_printf("Weight %4dkg\n", (level)); \
     sels_disp_weight_class(100.0f, 13.0f, alpha, (level), 300, 381, 2, callback)
@@ -588,7 +580,7 @@ void customize_draw_custom_car_spec(s16 id, s16 a, s16 b, s16 c, FontVertexCallb
 
     language = customize_state.language;
 #if VERSION != VERSION_JPN
-    if (customize_state.language == 5)
+    if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
     {
         font_reset();
@@ -762,7 +754,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
     language = customize_state.language;
     if (id == -1) {
 #if VERSION != VERSION_JPN
-        if (customize_state.language == 5)
+        if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
         {
             font_reset();
@@ -795,7 +787,7 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         };
 
 #if VERSION != VERSION_JPN
-        if (customize_state.language == 5)
+        if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
         {
             font_reset();
@@ -948,8 +940,6 @@ void customize_draw_car_spec(s16 id, FontVertexCallback callback, f32 alpha) {
         sprite.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
     } while (0)
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
 void customize_draw_garage_menu(s16 kind) {
     FontDrawPacket sprite;
     s16 full;
@@ -969,9 +959,9 @@ void customize_draw_garage_menu(s16 kind) {
         (customize_state.status & 0x20000000)) {
         if (customize_state.anim_pos < 8.0f) {
             height = 8.0f;
-            width = CLAMP(full * (f32)customize_state.anim_pos / 8.0f, 8.0f, full);
+            width = CLAMP_LOW_FIRST(full * (f32)customize_state.anim_pos / 8.0f, 8.0f, full);
         } else if (customize_state.anim_pos < 16) {
-            height = CLAMP(62.0f * (customize_state.anim_pos - 8.0f) / 8.0f, 8.0f, 62.0f);
+            height = CLAMP_LOW_FIRST(62.0f * (customize_state.anim_pos - 8.0f) / 8.0f, 8.0f, 62.0f);
             width = full;
         } else {
             height = 62.0f;
@@ -980,11 +970,11 @@ void customize_draw_garage_menu(s16 kind) {
     } else if ((customize_state.status & 0x80000000) &&
                (customize_state.status & 0x10000000)) {
         if (customize_state.anim_pos < 8.0f) {
-            height = CLAMP(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
+            height = CLAMP_LOW_FIRST(62.0f * (1.0f - customize_state.anim_pos / 8.0f), 8.0f, 62.0f);
             width = full;
         } else if (customize_state.anim_pos < 16) {
             height = 8.0f;
-            width = CLAMP(full * (1.0f - (customize_state.anim_pos - 8.0f) / 8.0f), 8.0f, full);
+            width = CLAMP_LOW_FIRST(full * (1.0f - (customize_state.anim_pos - 8.0f) / 8.0f), 8.0f, full);
         } else {
             width = 8.0f;
             height = 8.0f;
@@ -1047,9 +1037,9 @@ void customize_draw_garage_menu(s16 kind) {
         font_set_scale(0.6666667f, 0.6666667f);
 #if VERSION == VERSION_JPN
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_space_scale(0.5f);
             font_set_scale(0.46666667f, 0.6666667f);
@@ -1060,10 +1050,10 @@ void customize_draw_garage_menu(s16 kind) {
         font_set_scale(0.60784316f, 0.60784316f);
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_scale(0.60784316f, 0.60784316f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_spacing(-3.0f, 0.0f);
             font_set_space_scale(0.5f);
@@ -1154,16 +1144,16 @@ void customize_draw_garage_menu(s16 kind) {
         font_set_align(9);
         font_set_scale(0.6666667f, 0.6666667f);
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
 #if VERSION == VERSION_PAL
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case LANGUAGE_ENGLISH:
+        case LANGUAGE_GERMAN:
+        case LANGUAGE_FRENCH:
+        case LANGUAGE_SPANISH:
+        case LANGUAGE_ITALIAN:
 #else
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
 #endif
             font_set_space_scale(0.5f);
@@ -1220,11 +1210,11 @@ s32 customize_parts_shop_view_callback(void *context) {
     PartInfo *item;
 
     item = &customize_shop_parts[customize_panel.index];
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1265,11 +1255,11 @@ s32 customize_item_shop_view_callback(void *context) {
     s16 id;
 
     item = &customize_shop_items[customize_panel.index];
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1354,11 +1344,11 @@ s32 customize_item_shop_view_callback(void *context) {
 void customize_draw_base(void) {
     s16 i;
     CustomizeShape *shape;
-    CustomizeTexture *texture;
+    AvTexture *texture;
 
     shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[0].model;
     texture = shape->textures;
-    for (i = 0; i < shape->texture_count; i++, texture++) {
+    for (i = 0; i < shape->header.textureCount; i++, texture++) {
         if (texture->flags & 0x20000) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);
@@ -1385,11 +1375,11 @@ s32 customize_parts_select_view_callback(void *context) {
 
     index = customize_state.garage_slot;
     controller = customize_state.controller;
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1469,11 +1459,11 @@ s32 customize_color_change_view_callback(void *context) {
     s16 index;
 
     index = customize_state.garage_slot;
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1511,10 +1501,10 @@ s32 customize_car_shop_view_callback(void *context) {
     s16 id;
     s32 dim;
 
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    customize_view_camera.target.y = base.y;
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    customize_view_camera.at.y = base.y;
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1573,10 +1563,10 @@ s32 customize_car_select_view_callback(void *context) {
     s16 col;
     s16 id;
 
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    customize_view_camera.target.y = base.y;
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    customize_view_camera.at.y = base.y;
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1648,11 +1638,11 @@ s32 customize_garage_view_callback(void *context) {
     s16 start;
     u8 emblem_count;
 
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 5.0f, -15.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 5.0f, -15.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1832,10 +1822,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
     font_set_pos(x + 98, y - 82);
 #elif VERSION == VERSION_PAL
     switch (customize_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(x + 98, y - 82);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(x + 92, y - 82);
         break;
     default:
@@ -1845,10 +1835,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(x + 98, y - 82);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(x + 92, y - 82);
         break;
     }
@@ -1859,27 +1849,27 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #if VERSION == VERSION_PAL
     switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(26, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(26, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     case 1:
-        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(28, language == 5 ? 0 : language));
+        font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language), customize_get_message(28, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     case 2:
         font_printf_fit_width(111.0f, "%s(%s)", customize_get_message(TOOLKIT_B_MSG(33), language),
-                   customize_get_message(TOOLKIT_B_MSG_BOOSTER, language == 5 ? 0 : language));
+                   customize_get_message(TOOLKIT_B_MSG_BOOSTER, language == LANGUAGE_JAPANESE ? LANGUAGE_ENGLISH : language));
         break;
     }
 #else
     font_printf("%s", customize_get_message(TOOLKIT_B_MSG(33), language));
     switch (customize_shop_parts[customize_panel.index].kind) {
     case 0:
-        font_printf("(%s)", customize_get_message(26, 0));
+        font_printf("(%s)", customize_get_message(26, LANGUAGE_ENGLISH));
         break;
     case 1:
-        font_printf("(%s)", customize_get_message(28, 0));
+        font_printf("(%s)", customize_get_message(28, LANGUAGE_ENGLISH));
         break;
     case 2:
-        font_printf("(%s)", customize_get_message(TOOLKIT_B_MSG_BOOSTER, 0));
+        font_printf("(%s)", customize_get_message(TOOLKIT_B_MSG_BOOSTER, LANGUAGE_ENGLISH));
         break;
     }
 #endif
@@ -1889,10 +1879,10 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(x + 207, y - 82);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(x + 227, y - 82);
         break;
     }
@@ -2009,7 +1999,7 @@ void customize_draw_parts_shop_list(s16 x, s16 y, s16 z) {
             pkt.scale_x = pkt.scale_y = 0.8f;
             SprToBuf(&pkt);
 
-            cost = CLAMP(cost, 0, 99);
+            cost = CLAMP_LOW_FIRST(cost, 0, 99);
             digit = cost / 10 % 10;
             pkt = sprite_default_packet;
             pkt.image = 0xA31F;
@@ -2211,7 +2201,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
             pkt.scale_x = pkt.scale_y = 0.8f;
             SprToBuf(&pkt);
 
-            cost = CLAMP(cost, 0, 99);
+            cost = CLAMP_LOW_FIRST(cost, 0, 99);
             digit = cost / 10 % 10;
             pkt = sprite_default_packet;
             pkt.image = 0xA31F;
@@ -2261,7 +2251,7 @@ void CD_PartsShopDisp(void *context) {
     if (customize_shop_part_count > 6)
 #endif
     {
-        length = CLAMP(6.0f / customize_shop_part_count, 0.0f, 1.0f);
+        length = CLAMP_LOW_FIRST(6.0f / customize_shop_part_count, 0.0f, 1.0f);
         customize_get_visible_range(&first, &last, 6);
         customize_draw_scroll_bar(594, 230, 10, 16.0f, 172.0f, (first + last) / 2.0f / (customize_shop_part_count - 1.0f), length);
     }
@@ -2293,11 +2283,11 @@ void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 p
     pkt.z = z;
     pkt.flags = 6;
     sprite_draw_nine_slice_margins(&pkt, width, height, 7.0f, 7.0f, 23.0f, 7.0f);
-    size = travel * CLAMP(length, 0.0f, 1.0f);
+    size = travel * CLAMP_LOW_FIRST(length, 0.0f, 1.0f);
     pkt = sprite_default_packet;
     pkt.image = 0x8902;
     pkt.x = x;
-    offset = CLAMP(24.0f + travel * CLAMP(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
+    offset = CLAMP_LOW_FIRST(24.0f + travel * CLAMP_LOW_FIRST(position, 0.0f, 1.0f), 24.0f + size / 2.0f, bottom - size / 2.0f);
     pkt.y = y + offset;
     pkt.z = z - 1;
     pkt.flags = 10;
@@ -2348,25 +2338,25 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
         font_set_scale(0.5416667f, 0.5416667f);
 #elif VERSION == VERSION_PAL
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_scale(0.5416667f, 0.5416667f);
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case LANGUAGE_ENGLISH:
+        case LANGUAGE_GERMAN:
+        case LANGUAGE_FRENCH:
+        case LANGUAGE_SPANISH:
+        case LANGUAGE_ITALIAN:
         default:
             font_set_scale(0.45833334f, 0.5416667f);
             break;
         }
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
         default:
             font_set_scale(0.5416667f, 0.5416667f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_scale(0.45833334f, 0.5416667f);
             break;
         }
@@ -2380,11 +2370,11 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             font_set_alpha(0.2f);
         }
         switch (customize_state.language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_space_scale(0.5f);
             break;
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
         }
         TOOLKIT_B_PRINT(customize_get_message(labels[i], language), 99.0f);
@@ -2403,18 +2393,18 @@ void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot) {
             font_set_alpha(0.2f);
         }
         switch (customize_state.language) {
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_space_scale(0.5f);
             break;
-        case 5:
+        case LANGUAGE_JAPANESE:
             break;
         }
         if (i == 3) {
             s16 machine = customize_panel.car;
 
             switch (customize_state.language) {
-            case 5:
+            case LANGUAGE_JAPANESE:
                 font_printf("%s\n", rob_chara_names_japanese[sels_get_car_chara_id(machine)]);
                 break;
             default:
@@ -2493,21 +2483,21 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_pos(216.0f, 127.0f);
 #elif VERSION == VERSION_PAL
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_pos(216.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_pos(197.0f, 127.0f);
             break;
         }
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
         default:
             font_set_pos(216.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_pos(197.0f, 127.0f);
             break;
         }
@@ -2526,21 +2516,21 @@ void customize_draw_parts_select_list(s16 x, s16 y, s16 z) {
         font_set_pos(269.0f, 127.0f);
 #elif VERSION == VERSION_PAL
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_pos(269.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
         default:
             font_set_pos(250.0f, 127.0f);
             break;
         }
 #else
         switch (customize_state.language) {
-        case 5:
+        case LANGUAGE_JAPANESE:
         default:
             font_set_pos(269.0f, 127.0f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_pos(250.0f, 127.0f);
             break;
         }
@@ -2722,7 +2712,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     SprToBuf(&pkt);
     }
 
-    number = car == 30 ? 0 : car > 30 ? car : car + 1;
+    number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
     pkt = sprite_default_packet;
     pkt.image = 0x891A;
     pkt.x = x - 37.0f * scale;
@@ -2739,7 +2729,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
     SprToBuf(&pkt);
 
-    number = car == 30 ? 0 : car > 30 ? car : car + 1;
+    number = car == CAR_DARKS ? 0 : car > 30 ? car : car + 1;
     pkt = sprite_default_packet;
     pkt.image = 0x891A;
     pkt.x = x - 26.0f * scale;
@@ -2756,7 +2746,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     sprite_set_cell(&pkt, pkt.image, digit % 10, digit / 10);
     SprToBuf(&pkt);
 
-    if (mode_current_submode != 93) {
+    if (mode_current_submode != SMD_CUST_MEMCARD_SAVE) {
         font_reset();
         font_set_type(9);
         font_set_align(1);
@@ -2780,7 +2770,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
             }
         }
         name[i] = '\0';
-        ratio = 70.0f / font_get_width(name) < 1.0f ? 70.0f / font_get_width(name) : 1.0f;
+        ratio = MIN(70.0f / font_get_width(name), 1.0f);
         font_set_scale(ratio, 1.0f);
         font_printf("%s\n", name);
     }
@@ -2812,7 +2802,7 @@ void CD_PartsSelDisp(void *context) {
 #if VERSION == VERSION_JPN
         if (customize_panel.choices[cat].count > 6.0f) {
 #endif
-        ratio = CLAMP(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
+        ratio = CLAMP_LOW_FIRST(6.0f / customize_panel.choices[cat].count, 0.0f, 1.0f);
         for (i = 0; i < customize_panel.choices[cat].count; i++) {
             if (customize_panel.choices[cat].items[i] == customize_panel.parts[cat].id) {
                 break;
@@ -3304,10 +3294,10 @@ void CD_ColChgDisp(void *context) {
     font_set_pos(214.0f, 128.0f);
 #elif VERSION == VERSION_PAL
     switch (customize_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(214.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_set_pos(194.0f, 128.0f);
         break;
@@ -3315,10 +3305,10 @@ void CD_ColChgDisp(void *context) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(214.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(194.0f, 128.0f);
         break;
     }
@@ -3337,10 +3327,10 @@ void CD_ColChgDisp(void *context) {
     font_set_pos(269.0f, 128.0f);
 #elif VERSION == VERSION_PAL
     switch (customize_state.language) {
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(269.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         font_set_pos(249.0f, 128.0f);
         break;
@@ -3348,10 +3338,10 @@ void CD_ColChgDisp(void *context) {
 #else
     switch (customize_state.language) {
     default:
-    case 5:
+    case LANGUAGE_JAPANESE:
         font_set_pos(269.0f, 128.0f);
         break;
-    case 0:
+    case LANGUAGE_ENGLISH:
         font_set_pos(249.0f, 128.0f);
         break;
     }
@@ -3441,7 +3431,7 @@ void customize_draw_car_shop_cell(s16 x, s16 y, s16 z, s16 cost, s16 unused, s16
         pkt.alpha = 1.0f;
         SprToBuf(&pkt);
     } else {
-        cost = CLAMP(cost, 0, 99);
+        cost = CLAMP_LOW_FIRST(cost, 0, 99);
 
         pkt = sprite_default_packet;
         pkt.image = 0xA302;
@@ -4131,8 +4121,8 @@ void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount) {
     FontDrawPacket pkt;
     s32 digit;
 
-    amount = CLAMP(amount, 0, 99999);
-    customize_shown_tickets = customize_shown_tickets - 1 > amount ? customize_shown_tickets - 1 : amount;
+    amount = CLAMP_LOW_FIRST(amount, 0, 99999);
+    customize_shown_tickets = MAX(customize_shown_tickets - 1, amount);
 
     pkt = sprite_default_packet;
     pkt.image = 0xA302;
@@ -4288,10 +4278,10 @@ void CD_ShopTopDisp(void *context) {
 #else
         switch (customize_state.language) {
         default:
-        case 5:
+        case LANGUAGE_JAPANESE:
             font_set_scale(0.5f, 0.5f);
             break;
-        case 0:
+        case LANGUAGE_ENGLISH:
             font_set_space_scale(0.5f);
             font_set_spacing(-2.0f, 0.0f);
             font_set_scale(0.4862745f, 0.6117647f);
@@ -4334,7 +4324,7 @@ void CD_ItemShopDisp(void *context) {
     if (customize_shop_item_count > 5)
 #endif
     {
-        length = CLAMP(5.0f / customize_shop_item_count, 0.0f, 1.0f);
+        length = CLAMP_LOW_FIRST(5.0f / customize_shop_item_count, 0.0f, 1.0f);
         customize_get_visible_range(&first, &last, 5);
         position = (first + last) / 2.0f / (customize_shop_item_count - 1.0f);
         customize_draw_scroll_bar(594, 250, 10, 16.0f, 152.0f, position, length);
@@ -4381,8 +4371,6 @@ void CD_ItemShopDisp(void *context) {
 char *customize_get_message(s16 message, s16 language) {
     return customize_messages[message].text[language];
 }
-
-// customize_main_noop: empty in retail (single blr).
 
 void customize_main_noop(void) {
 }
@@ -4471,7 +4459,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     SprToBuf(&pkt);
 
 #if VERSION != VERSION_JPN
-    if (customize_state.language == 5)
+    if (customize_state.language == LANGUAGE_JAPANESE)
 #endif
     {
         font_reset();
@@ -4552,7 +4540,7 @@ void CustomizeMemcardDisp(void *context) {
     /* "Accessing the Memory Card." */
     sels_disp_message_bar_full("\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267\201B   ");
 #else
-    if (main_language == 0) {
+    if (main_language == LANGUAGE_ENGLISH) {
         busy_slots = memcard_get_busy_slots();
         if (busy_slots & 1) {
             sprintf(text, "%s %s", customize_get_message(52, main_language), customize_get_message(53, main_language));
@@ -4617,7 +4605,7 @@ void customize_emblem_paste_view_callback(EmbProjection *projection) {
     pos.y -= 0.5f;
     mathutil_mtxA_translate(&pos);
     mathutil_mtxA_rotate_y(182.04445f * (360 - game_frame_count % 360));
-    av_disp_set_alpha(1.0f - CLAMP(-customize_emblem_paste_view_frame, 0, 15) / 15.0f);
+    av_disp_set_alpha(1.0f - CLAMP_LOW_FIRST(-customize_emblem_paste_view_frame, 0, 15) / 15.0f);
     if (customize_emblem_paste_view_frame >= -1) {
         customize_draw_base();
     }
@@ -4645,7 +4633,7 @@ void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, V
     f32 rest;
 
     entry = projection->car;
-    t = CLAMP(time, 0.0f, duration);
+    t = CLAMP_LOW_FIRST(time, 0.0f, duration);
     ratio = t / duration;
     rest = 1.0f - ratio;
     customize_emblem_paste_view_angles = angles;
@@ -4656,8 +4644,8 @@ void customize_draw_emblem_paste_view(void *colors, EmbProjection *projection, V
     customize_emblem_paste_view_frame = t;
     customize_render_views[0].clear = 0;
     customize_render_views[0].fill = 0;
-    customize_render_views[0].left = 14.0f * CLAMP(t, 0.0f, 10.0f);
-    customize_render_views[0].top = -99.0f + 4.3f * CLAMP(t, 0.0f, duration);
+    customize_render_views[0].left = 14.0f * CLAMP_LOW_FIRST(t, 0.0f, 10.0f);
+    customize_render_views[0].top = -99.0f + 4.3f * CLAMP_LOW_FIRST(t, 0.0f, duration);
     if (entry->flags & 0x04000000) {
         parts_set_color_record(colors);
     }

@@ -120,7 +120,7 @@ const SfdTransportInterface SFD_tr_vd_mpv = {
 };
 
 /* .bss (declared in reverse order for -inline deferred) */
-u8 sfmpv_mpv_work[0x12020];         /* the decoder library's work */
+u8 sfmpv_mpv_work[MPV_WORK_SIZE(8)];       /* the decoder library's work */
 SfdMpvParameters sfmpv_params;    /* what SFD_SetMpvParaTbl set, for the next handle */
 u8 *sfmpv_reference_buffers[2];              /* reference buffers */
 u8 *sfmpv_para_buffers[16];             /* frame buffers */

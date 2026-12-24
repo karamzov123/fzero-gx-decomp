@@ -12,11 +12,11 @@ relocations in the old unit's linked object (outside relocated words and branche
 map comes from pairing the relocations, as in relmerge.py. Only .text-only units are split.
 Afterwards configure and run gate.sh: the link hash is the proof.
 """
-import json, pathlib, re, shlex, subprocess, sys
+import pathlib, re, shlex, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, decl_prune, relmerge, tu_cut
 from fzgx import tufile
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 W = pathlib.Path('.fzgx/tu_collapse/tmp'); W.mkdir(parents=True, exist_ok=True)
 PRIVATE = re.compile(r'^(@|\.\.\.|fzgx_)|__fzgx_offset_')
@@ -75,7 +75,7 @@ def main():
         m = re.match(r'(\S+) = \.text:0x(\w+); // type:function', line)
         if m:
             addr[m[1]] = int(m[2], 16)
-    U = json.load(open('config/GFZE01/units.json'))
+    U = read_units('config/GFZE01/units.json')
     us = [u for u in U if u.get('tu') == tu and not u.get('data') and len(u['symbols']) > 1]
     tf = tufile.parse(pathlib.Path('src', tu).read_text())
     sp = cfg / 'splits.txt'; st = sp.read_text()

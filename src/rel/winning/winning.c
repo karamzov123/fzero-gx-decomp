@@ -23,8 +23,10 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
-#include "scene_id.h"
 #include "rel/main_rel/grand_prix_cup.h"
+#include "game/language.h"
+#include "game/car_id.h"
+#include "game/chara_id.h"
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
 
@@ -38,6 +40,7 @@ typedef struct LightObj {
 
 #include "game/game_camera.h"
 #include "game/race_result.h"
+#include "game/main_rel/course_work.h"
 #include "game/rob.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
@@ -83,6 +86,7 @@ extern u8 game_menu_ports[4];
 
 
 #include "rel/main_rel/task_manager.h"
+#include "minmax.h"
 extern void event_exec(void);
 extern void timer_set_main_events_done(void);
 extern void event_exit(void);
@@ -247,10 +251,9 @@ void winning_draw_diamond_cup_unlocked(f32 alpha);
 void winning_draw_master_class_unlocked(f32 alpha);
 
 /* fzgx:begin _prolog */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 char *winning_place_motion_names[4] = {"WIN_1ST", "WIN_2ND", "WIN_3RD", "WIN_4TH"};
 char *winning_debug_color_names[4] = {"BLACK", "GRAY", "BLUE", "WHITE?"};
-WinningSubmode winning_submodes[2] = {
+SubmodeEntry winning_submodes[2] = {
     {"menu", winning_menu_init, winning_menu_main, winning_menu_exit},
     {"winning", winning_winning_init, winning_winning_main, winning_winning_exit},
 };
@@ -327,7 +330,7 @@ void _prolog(void) {
     winning_cars_active = 0;
     winning_prize_message_started = 0;
     winning_long_exit_fade = 0;
-    mode_next_submode = SCENE_ID(0xB7);
+    mode_next_submode = SMD_WIN_MENU;
     fade_begin(1, 30, winning_disp_event_manager);
     memcard_init_game_save();
     rel_loader_mode_main = winning_mode_main;
@@ -410,9 +413,9 @@ void winning_mode_draw(void) {
 
 /* fzgx:begin winning_submode_init */
 void winning_submode_init(void) {
-    WinningSubmode *scene = winning_submodes;
+    SubmodeEntry *scene = winning_submodes;
 
-    scene += mode_current_submode - SCENE_ID(0xB7);
+    scene += mode_current_submode - SMD_WIN_MENU;
 
     rel_loader_submode_main = scene->main;
     rel_loader_submode_exit = scene->exit;
@@ -443,7 +446,7 @@ void winning_menu_init(void) {
     winning_winner_count = 3;
     load_cancel_all();
     load_free_all_slots();
-    if (mode_prev == 10) {
+    if (mode_prev == MD_TITLE) {
         memset(winning_result, 0, sizeof(RaceResult));
         winning_car_count = 3;
         winning_flags |= 0x20000000;
@@ -495,7 +498,7 @@ void winning_menu_init(void) {
             }
         }
         winning_car_count = (winning_flags & 0x40) ? 1 : 3;
-        mode_next_submode = SCENE_ID(0xB8);
+        mode_next_submode = SMD_WIN_WINNING;
     }
 }
 /* fzgx:end winning_menu_init */
@@ -569,7 +572,7 @@ void winning_menu_main(void) {
         id = racer->type;
         debug_text_printf("CAR:%2d, TYPE:%2d ", i, id);
         character = rob_test_chara_names[sels_get_car_chara_id(id)];
-        car_get_name(sels_get_chara_car(id), 0, name);
+        car_get_name(sels_get_chara_car(id), LANGUAGE_ENGLISH, name);
         debug_text_printf(" %s(%s) \n", character, name);
         racer++;
     }
@@ -610,14 +613,14 @@ void winning_menu_main(void) {
         case 1:
             winning_flags |= 9;
             game_race_result.flags |= 1;
-            mode_next_submode = SCENE_ID(0xB8);
+            mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 1;
             break;
         case 2:
             winning_flags |= 0x81;
             game_race_result.flags |= 2;
             winning_winner_count = winning_result->player_count;
-            mode_next_submode = SCENE_ID(0xB8);
+            mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 1;
             for (i = 0; i < winning_winner_count; i++) {
                 winning_result->order[i] = i;
@@ -625,13 +628,13 @@ void winning_menu_main(void) {
             break;
         case 3:
             winning_flags |= 5;
-            mode_next_submode = SCENE_ID(0xB8);
+            mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 1;
             break;
         case 4:
             winning_flags |= 3;
             game_race_result.flags |= 1;
-            mode_next_submode = SCENE_ID(0xB8);
+            mode_next_submode = SMD_WIN_WINNING;
             winning_input_enabled = 0;
             break;
         default:
@@ -644,17 +647,16 @@ void winning_menu_main(void) {
         } else {
             fade_begin(0, 0, winning_disp_event_manager);
         }
-        mode_next_submode = SCENE_ID(0xB8);
+        mode_next_submode = SMD_WIN_WINNING;
     }
     if (((pad_any_buttons.pressed.buttons >> 12) & 1) && !memcard_get_busy_slots() && winning_input_enabled &&
-        (winning_flags & 0x20000000) && mode_current_submode == SCENE_ID(0xB7)) {
-        mode_next = 10;
+        (winning_flags & 0x20000000) && mode_current_submode == SMD_WIN_MENU) {
+        mode_next = MD_TITLE;
     }
 }
 /* fzgx:end winning_menu_main */
 
 /* fzgx:begin winning_menu_exit */
-// winning_menu_exit: empty in retail (single blr).
 void winning_menu_exit(void) {
 }
 /* fzgx:end winning_menu_exit */
@@ -670,7 +672,7 @@ void winning_go_next(void) {
         } else {
             result = winning_result->player;
             if (result.rank == 0 && winning_has_custom_machine == 0) {
-                mode_next = 0x10;
+                mode_next = MD_INTERVIEW;
             } else if (winning_thanks_phase < 1) {
                 winning_thanks_phase = 1;
                 winning_frame = winning_timeline.thanks_frame;
@@ -689,7 +691,7 @@ void winning_go_next(void) {
             }
         }
     } else if (winning_flags & 0x80) {
-        mode_next_submode = SCENE_ID(0xB7);
+        mode_next_submode = SMD_WIN_MENU;
     } else if (winning_thanks_phase < 1) {
         winning_thanks_phase = 1;
         winning_frame = winning_timeline.thanks_frame;
@@ -704,7 +706,7 @@ void winning_go_next(void) {
         }
         fade_begin(1, 30, winning_disp_event_manager);
     } else {
-        mode_next_submode = SCENE_ID(0xB7);
+        mode_next_submode = SMD_WIN_MENU;
     }
 }
 /* fzgx:end winning_go_next */
@@ -1314,17 +1316,17 @@ void winning_update_winner_rob(Rob *rob) {
     s32 bit;
 
     switch (rob->character) {
-    case 33:
-    case 42:
-    case 43:
+    case CHARA_DAI:
+    case CHARA_SAN:
+    case CHARA_GEN:
         if (winning_highlight_active != 0 && rob->winner == winning_highlight_place) {
             rob->lod = 2;
         } else {
             rob->lod = 3;
         }
         break;
-    case 21:
-    case 41:
+    case CHARA_SHIO:
+    case CHARA_GOMA:
         if (winning_highlight_active != 0 && rob->winner == winning_highlight_place) {
             rob->lod = 2;
         } else {
@@ -1442,7 +1444,7 @@ void set_winner_rank(Rob *rob) {
     }
     rob->scale = 1.0f;
     winning_update_winner_rob(rob);
-    if (rob->character == 1) {
+    if (rob->character == CHARA_JODY) {
         rob->flags |= 0x20000000;
     }
 }
@@ -1500,7 +1502,6 @@ void winning_load_winner_robs(void) {
 /* fzgx:end winning_load_winner_robs */
 
 /* fzgx:begin winning_update_winner_robs */
-// winning_update_winner_robs: empty in retail (single blr).
 void winning_update_winner_robs(void) {
 }
 /* fzgx:end winning_update_winner_robs */
@@ -1560,23 +1561,23 @@ void winning_preload_other_robs(void) {
     bonus = 0;
     for (i = 0; i < winning_winner_count; i++) {
         switch (racers[i].car) {
-        case 19:
+        case CAR_KMETE:
             bonus += 3;
             break;
-        case 30:
+        case CAR_DARKS:
             bonus += 1;
             break;
-        case 34:
+        case CAR_MGULL:
             if (i == 0) {
                 bonus += 6;
             } else {
                 bonus += 3;
             }
             break;
-        case 40:
+        case CAR_RAINP:
             bonus += 1;
             break;
-        case 16:
+        case CAR_GPAN:
             bonus += 2;
             break;
         }
@@ -1641,7 +1642,7 @@ void set_other_rob_pos(void *context) {
     } else {
         vec_set_xyz(&rob->pos, -2.25f + 0.5f * (n - 26), 0.2f, 1.5f);
     }
-    if (rob->character == 33 || rob->character == 42 || rob->character == 43) {
+    if (rob->character == CHARA_DAI || rob->character == CHARA_SAN || rob->character == CHARA_GEN) {
         vec_set_xyz(&rob->pos, -2.2f, 0.0f, -0.2f);
     }
     if (n == 26 && winning_other_robs_have_trio == 0) {
@@ -1755,7 +1756,6 @@ void winning_init_stage(void) {
 /* fzgx:end winning_init_stage */
 
 /* fzgx:begin winning_update_stage */
-// winning_update_stage: empty in retail (single blr).
 void winning_update_stage(void) {
 }
 /* fzgx:end winning_update_stage */
@@ -1903,7 +1903,7 @@ void winning_run_load_cars(void) {
     for (car = winning_run_cars, j = 0; j < winning_car_count; j++, car++) {
         cpu_driver = car->cpu_driver;
         rcar = car_get_data(j);
-        rcar->lod = 1;
+        rcar->lod = CARLOD_MHI;
         if (!(winning_flags & 0x78)) {
             cpu_driver->accel = 0.0f;
         }
@@ -1947,7 +1947,6 @@ void winning_run_update_enemy_ctrl(void) {
 /* fzgx:end winning_run_update_enemy_ctrl */
 
 /* fzgx:begin winning_run_draw_cars */
-// winning_run_draw_cars: empty in retail (single blr).
 void winning_run_draw_cars(void) {
 }
 /* fzgx:end winning_run_draw_cars */
@@ -1986,7 +1985,7 @@ void winning_debug_control(void) {
     }
 
     winning_debug_cursor = (winning_debug_cursor + dir + (winning_winner_count + 3)) % (winning_winner_count + 3);
-    winning_debug_entry_index = winning_debug_cursor < 0 ? 0 : (winning_debug_cursor > winning_winner_count - 1 ? winning_winner_count - 1 : winning_debug_cursor);
+    winning_debug_entry_index = CLAMP_LOW_FIRST(winning_debug_cursor, 0, winning_winner_count - 1);
 
     if (!PAD_BIT(pad_any_buttons.held.buttons, 11)) {
         if (PAD_BIT(pad_any_buttons.repeat.buttons, 0)) {
@@ -2066,7 +2065,7 @@ void winning_debug_draw(void) {
             Rob *rob = winning_winner_robs[i];
             char *character = rob_test_chara_names[sels_get_car_chara_id(rob->character)];
 
-            car_get_name(sels_get_chara_car(rob->character), 5, name);
+            car_get_name(sels_get_chara_car(rob->character), LANGUAGE_JAPANESE, name);
             font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, character, name);
         } else {
             switch (i - winning_winner_count) {
@@ -2611,14 +2610,14 @@ void winning_draw_results(void) {
 #if VERSION == VERSION_JPN
                     font_printf(" %s", ordinal_get_suffix_for_language(rank, 0));
 #else
-                    font_printf(" %s", main_language == 5 ? ordinal_get_suffix_for_language(rank, 0) : ordinal_get_suffix_for_language(rank, main_language));
+                    font_printf(" %s", main_language == LANGUAGE_JAPANESE ? ordinal_get_suffix_for_language(rank, 0) : ordinal_get_suffix_for_language(rank, main_language));
 #endif
                 } else {
                     rank = result->race_places[winning_result_page] + 1;
 #if VERSION == VERSION_JPN
                     font_printf(" %s", ordinal_get_suffix_for_language(rank, 0));
 #else
-                    font_printf(" %s", main_language == 5 ? ordinal_get_suffix_for_language(rank, 0) : ordinal_get_suffix_for_language(rank, main_language));
+                    font_printf(" %s", main_language == LANGUAGE_JAPANESE ? ordinal_get_suffix_for_language(rank, 0) : ordinal_get_suffix_for_language(rank, main_language));
 #endif
                 }
             }
@@ -2702,7 +2701,6 @@ void mot_light_calc(void *context) {
 /* fzgx:end mot_light_calc */
 
 /* fzgx:begin mot_light_disp */
-// mot_light_disp: empty in retail (single blr).
 void mot_light_disp(void *context) {
 }
 /* fzgx:end mot_light_disp */
@@ -2766,12 +2764,12 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
     font_set_scale(1.2f, 1.2f);
     if (winning_master_class_unlocked) {
 #if VERSION == VERSION_PAL
-        font_set_pos(320.0f, main_language == 1 ? 285.0f : 308.0f);
+        font_set_pos(320.0f, main_language == LANGUAGE_GERMAN ? 285.0f : 308.0f);
         font_set_scale(1.5f, 1.5f);
         font_printf("%s%s", WINNING_TEXT(winning_class_names)[3], WINNING_TEXT(winning_class_suffix_texts));
         font_set_pos(320.0f, 340.0f);
         font_set_scale(1.5f, 1.5f);
-        if (main_language == 3) {
+        if (main_language == LANGUAGE_SPANISH) {
             font_printf("\xA1\xA1%s!!\n", WINNING_TEXT(winning_cup_names)[4]);
         } else {
             font_printf("%s!!\n", WINNING_TEXT(winning_cup_names)[4]);
@@ -2795,7 +2793,7 @@ void winning_draw_diamond_cup_unlocked(f32 alpha) {
         font_set_pos(320.0f, 330.0f);
         font_set_scale(1.5f, 1.5f);
 #if VERSION == VERSION_PAL
-        if (main_language == 3) {
+        if (main_language == LANGUAGE_SPANISH) {
             font_printf("\xA1\xA1%s!!\n", WINNING_TEXT(winning_cup_names)[4]);
         } else {
             font_printf("%s!!\n", WINNING_TEXT(winning_cup_names)[4]);
@@ -2852,6 +2850,6 @@ void winning_draw_master_class_unlocked(f32 alpha) {
 
 /* fzgx:begin winning_get_spade_count */
 s32 winning_get_spade_count(void) {
-    return (mode_current == 14) ? winning_spade_count : 0;
+    return (mode_current == MD_WINNING) ? winning_spade_count : 0;
 }
 /* fzgx:end winning_get_spade_count */

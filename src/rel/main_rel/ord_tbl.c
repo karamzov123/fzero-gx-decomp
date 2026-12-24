@@ -3,6 +3,7 @@
 #include "types.h"
 #include "dol/mathutil.h"
 #include "dolphin/types.h"
+#include "mathutil.h"
 
 /* Depth ordering table (retail TU between sprite.c and objput.c; SMB1 calls the same module ord_tbl.c).
  * The entries form a linked list ordered by view depth; drawing nodes are inserted after an entry. */
@@ -119,10 +120,7 @@ OrdTblNode *ord_tbl_get_entry_for_pos(Vec3 *pos) {
     x = posView.x;
     y = posView.y;
     z = posView.z;
-    depth = x * x;
-    depth += y * y;
-    depth += z * z;
-    depth = mathutil_sqrt(depth) + game_scene_work->depthOffset - minDepth;
+    depth = mathutil_sqrt(mathutil_sum_of_sq_3(x, y, z)) + game_scene_work->depthOffset - minDepth;
 
     if (depth < 0.0f) {
         index = 0;

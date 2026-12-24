@@ -1,4 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
 #include "version.h"
@@ -6,6 +6,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "font.h"
+#include "game/language.h"
 
 
 typedef struct {
@@ -45,7 +46,6 @@ ColorPicker color_picker;
 
 #define PAD pad_buttons[color_picker.port]
 #define STICK pad_axis_values[color_picker.port]
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void color_picker_init(void) {
     color_picker.flags = 0x40000000;
@@ -156,9 +156,9 @@ void color_picker_handle_input(void) {
                 step = STICK.substickX < 0.0f ? -1 : 1;
             }
             if (color_picker.hold >= 20) {
-                color_picker.custom_color[color_picker.cursor] = CLAMP(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
+                color_picker.custom_color[color_picker.cursor] = CLAMP_LOW_FIRST(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
             } else if (((pad_any_buttons.repeat.analog >> 5) & 1) || ((pad_any_buttons.repeat.analog >> 4) & 1)) {
-                color_picker.custom_color[color_picker.cursor] = CLAMP(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
+                color_picker.custom_color[color_picker.cursor] = CLAMP_LOW_FIRST(color_picker.custom_color[color_picker.cursor] + step, 0, 255);
             }
             if (PPC_FABS(STICK.substickX) >= 0.8f) {
                 color_picker.hold++;
@@ -206,14 +206,14 @@ void color_picker_use_custom_color(void) {
 #if VERSION == VERSION_PAL
 /* The letters of the green and blue sliders: PAL shows them in the menu's language. */
 static inline u8 green_label(void) {
-    if (main_language == 2 || main_language == 3 || main_language == 4) {
+    if (main_language == LANGUAGE_FRENCH || main_language == LANGUAGE_SPANISH || main_language == LANGUAGE_ITALIAN) {
         return 'V';
     }
     return 'G';
 }
 
 static inline u8 blue_label(void) {
-    if (main_language == 3) {
+    if (main_language == LANGUAGE_SPANISH) {
         return 'A';
     }
     return 'B';
@@ -228,11 +228,11 @@ void color_picker_draw(s16 time) {
     u8 j;
 
     if (color_picker.flags & 0x80000000) {
-        color_picker.slider_fade = CLAMP(color_picker.slider_fade + 1, 0, 10);
+        color_picker.slider_fade = CLAMP_LOW_FIRST(color_picker.slider_fade + 1, 0, 10);
     } else {
-        color_picker.slider_fade = CLAMP(color_picker.slider_fade - 1, 0, 10);
+        color_picker.slider_fade = CLAMP_LOW_FIRST(color_picker.slider_fade - 1, 0, 10);
     }
-    color_picker.color_blend = CLAMP(color_picker.color_blend + 0.1f, 0.0f, 1.0f);
+    color_picker.color_blend = CLAMP_LOW_FIRST(color_picker.color_blend + 0.1f, 0.0f, 1.0f);
 
     pkt = sprite_default_packet;
     pkt.image = EDITOR_B_IMAGE(0x8609);
@@ -251,7 +251,7 @@ void color_picker_draw(s16 time) {
     pkt.color.g = 242;
     pkt.color.b = 0;
     pkt.color.a = 255;
-    pkt.alpha = CLAMP(color_picker.slider_fade / 10.0f, 0.0f, 1.0f);
+    pkt.alpha = CLAMP_LOW_FIRST(color_picker.slider_fade / 10.0f, 0.0f, 1.0f);
     pkt.flags = 5;
     SprToBuf(&pkt);
 
@@ -264,7 +264,7 @@ void color_picker_draw(s16 time) {
     pkt.color.g = 242;
     pkt.color.b = 0;
     pkt.color.a = 255;
-    pkt.alpha = CLAMP(1.0f - color_picker.slider_fade / 10.0f, 0.0f, 1.0f);
+    pkt.alpha = CLAMP_LOW_FIRST(1.0f - color_picker.slider_fade / 10.0f, 0.0f, 1.0f);
     pkt.flags = 5;
     SprToBuf(&pkt);
 

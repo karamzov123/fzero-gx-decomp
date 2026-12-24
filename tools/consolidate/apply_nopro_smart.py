@@ -1,5 +1,7 @@
-import concurrent.futures, json, pathlib, re, subprocess, struct, sys, tempfile
+import concurrent.futures, pathlib, re, subprocess, struct, sys, tempfile
 import importlib.util
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units, dump_units
 
 spec_pa = importlib.util.spec_from_file_location('pa', str(pathlib.Path(__file__).with_name('apply_pooled_all.py')))
 pa = importlib.util.module_from_spec(spec_pa); spec_pa.loader.exec_module(pa)
@@ -177,7 +179,7 @@ def test_tu_nopro(task):
 def main():
     apply = '--apply' in sys.argv
     units_path = pathlib.Path('config/GFZE01/units.json')
-    units_list = json.loads(units_path.read_text())
+    units_list = read_units(units_path)
     by_tu = {}
     for u in units_list:
         s = u['source']
@@ -214,8 +216,7 @@ def main():
         for u in units_list:
             if u['source'] in pmap_upd:
                 u['pool'] = pmap_upd[u['source']]
-        raw = json.dumps(units_list, indent=2) + '\n'
-        raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', raw)
+        raw = dump_units(units_list)
         units_path.write_text(raw)
     print(f"Retired {len(all_hits)} noprologue blocks across {len(by_file)} TU files!")
 

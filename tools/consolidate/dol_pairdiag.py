@@ -4,6 +4,7 @@ object difference."""
 import json, re, sys, tempfile, pathlib, subprocess, shlex, collections, importlib.util, concurrent.futures
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d
+from fzgx.project import read_units
 spec = importlib.util.spec_from_file_location('sm', str(pathlib.Path(__file__).with_name('apply_smart_dol_mm.py')))
 sm = importlib.util.module_from_spec(spec); spec.loader.exec_module(sm)
 
@@ -24,7 +25,7 @@ def one(task):
 def main():
     m = json.load(open('state/tumap/GFZE01_main.json'))
     tu_of = {f: t['file'] for t in m['tus'] for f in t['functions']}
-    units = json.load(open('config/GFZE01/units.json')); nu = d.ninja_units()
+    units = read_units('config/GFZE01/units.json'); nu = d.ninja_units()
     sp = open('config/GFZE01/splits.txt').read()
     blocks = {mm.group(1): mm.group(2) for mm in re.finditer(r'(\S+\.c):\n((?:\t.*\n)*)', sp)}
     rows = []

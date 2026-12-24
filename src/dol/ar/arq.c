@@ -1,5 +1,6 @@
 #include <dolphin/os/OSInterrupt.h>
 #include "types.h"
+#include "dolphin/ar.h"
 
 extern void OSRegisterVersion(const char *id);
 extern void ARRegisterDMACallback(void (*)(void));
@@ -8,20 +9,6 @@ const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Apr 17 2003 12:
 #else
 const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Sep  5 2002 05:34:29 (0x2301) >>";
 #endif
-struct ARQRequest;
-
-typedef void (*ARQCallback)(uintptr_t pointerToARQRequest);
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
 
 void ARStartDMA(u32 type, uintptr_t mainmem_addr, u32 aram_addr, u32 length);
 
@@ -91,11 +78,11 @@ static inline void __ARQPopTaskQueueHi(void) {
 
 void __ARQInterruptServiceRoutine(void) {
     if (__ARQCallbackHi) {
-        (*__ARQCallbackHi)((u32)__ARQRequestPendingHi);
+        (*__ARQCallbackHi)((uintptr_t)__ARQRequestPendingHi);
         __ARQRequestPendingHi = 0;
         __ARQCallbackHi = 0;
     } else if (__ARQCallbackLo) {
-        (*__ARQCallbackLo)((u32)__ARQRequestPendingLo);
+        (*__ARQCallbackLo)((uintptr_t)__ARQRequestPendingLo);
         __ARQRequestPendingLo = 0;
         __ARQCallbackLo = 0;
     }

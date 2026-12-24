@@ -1,4 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "dol/mathutil.h"
 #include "rel/main_rel/heap.h"
@@ -150,7 +149,8 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
         }
     }
 
-    lower = times[index];
+    /* Before the first key index is -1: the console reads times[-1], so a 64-bit machine must not zero-extend it. */
+    lower = times[(s32)index];
     upper = times[index + 1];
     ratio = (value - lower) / (upper - lower);
 

@@ -1,5 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
@@ -20,7 +19,8 @@
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
-#include "game/motes.h"
+#include "dol/av_model.h"
+#include "game/main_rel/course_work.h"
 #include "game/vec3.h"
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
@@ -64,15 +64,15 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
-extern void bg_met_init_comets(void *);
-extern void bg_met_update_comets(void *);
-extern void bg_met_draw_comets(void *);
-extern void bg_met_init_comet_particles(void *);
-extern void bg_met_update_comet_particles(void *);
-extern void bg_met_draw_comet_particles(void *);
-extern void bg_met_init_motes(void *);
-extern void bg_met_update_motes(void *);
-extern void bg_met_draw_motes(void *);
+extern void bg_met_init_comets(BgMetWork *);
+extern void bg_met_update_comets(BgMetWork *);
+extern void bg_met_draw_comets(BgMetWork *);
+extern void bg_met_init_comet_particles(BgMetComet *);
+extern void bg_met_update_comet_particles(BgMetComet *);
+extern void bg_met_draw_comet_particles(BgMetComet *);
+extern void bg_met_init_motes(BgMetMotes *);
+extern void bg_met_update_motes(BgMetMotes *);
+extern void bg_met_draw_motes(BgMetMotes *);
 extern void background_init_common(void);
 
 
@@ -84,25 +84,24 @@ void bg_met_load(void) {
 void bg_met_init(void) {
     BgMetWork *obj;
 
-    obj = current_background.work;
+    obj = (BgMetWork *)current_background.work;
     background_init_common();
     bg_met_init_motes(&obj->motes);
     bg_met_init_comets(obj);
     obj->add_color_timer = 0;
-    obj->density = 0.0f;
+    obj->comet_density = 0.0f;
 }
 
-// bg_met_start: empty in retail (single blr).
 void bg_met_start(void) {
 }
 
-#define BG_MET_CLAMP(lo, hi, v) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+
 void bg_met_update(void) {
     BgMetWork *obj;
     GXColor out;
     f32 fade;
 
-    obj = current_background.work;
+    obj = (BgMetWork *)current_background.work;
     background_update_common();
     if (obj->motes.active != 0) {
         bg_met_update_motes(&obj->motes);
@@ -113,7 +112,7 @@ void bg_met_update(void) {
         obj->add_color_timer++;
     }
     if (obj->add_color_timer > 0x4B0) {
-        fade = BG_MET_CLAMP(0.0f, 1.0f, (s16)(obj->add_color_timer - 0x4B0) / 6600.0f);
+        fade = CLAMP_LOW_FIRST((s16)(obj->add_color_timer - 0x4B0) / 6600.0f, 0.0f, 1.0f);
     }
     {
         GXColor color = {0, 0, 0, 0};
@@ -132,7 +131,7 @@ void bg_met_exit(void) {
 
 // Draws the background, the motes with one view, and the comets.
 void bg_met_draw(void) {
-    BgMetWork *background_object = current_background.work;
+    BgMetWork *background_object = (BgMetWork *)current_background.work;
 
     background_draw_common();
     if (background_object->motes.active != 0) {
@@ -141,7 +140,6 @@ void bg_met_draw(void) {
     bg_met_draw_comets(background_object);
 }
 
-// bg_met_noop: empty in retail (single blr).
 void bg_met_noop(void) {
 }
 
@@ -196,18 +194,19 @@ void bg_met_spawn_comet(BgMetComet *p, s32 on_path) {
     p->alpha = 0.0f;
 }
 
-void bg_met_init_comets(void *object) {
+void bg_met_init_comets(BgMetWork *group) {
     s32 count;
     s32 index;
     BgMetComet *entry;
 
-    BgMetWork *group = object;
-
     entry = group->comets;
     memset(entry, 0, sizeof(group->comets));
-    for (index = 0; index < (count = stcoli_data->spawn_count); index++, entry++) {
+    index = 0;
+    while (index < (count = stcoli_data->spawn_count)) {
         bg_met_spawn_comet(entry, 1);
         bg_met_init_comet_particles(entry);
+        index++;
+        entry++;
     }
     while (count < 0x64) {
         bg_met_spawn_comet(entry, 0);
@@ -217,11 +216,10 @@ void bg_met_init_comets(void *object) {
     }
 }
 
-void bg_met_update_comets(void *work) {
+void bg_met_update_comets(BgMetWork *group) {
     Vec3 view_pos;
     s32 i;
     s32 active_count;
-    BgMetWork *group = work;
     BgMetComet *em;
     u32 wait_usec;
     f32 target_density;
@@ -255,12 +253,12 @@ void bg_met_update_comets(void *work) {
     if (target_density > max_density) {
         target_density = max_density;
     }
-    density = group->density;
+    density = group->comet_density;
     i = 0;
-    delta = 0.100000001f * (target_density - density);
-    max_count = 100.0f;
-    group->density += delta;
-    active_count = max_count * group->density;
+    delta = (0.100000001f) * (target_density - density);
+    max_count = (100.0f);
+    group->comet_density = density + delta;
+    active_count = (max_count * group->comet_density);
     do {
         s32 count = em->life;
         if (count != 0) {
@@ -311,11 +309,15 @@ void bg_met_update_comets(void *work) {
 }
 
 
-/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
- * first-use order across the TU, so the earlier functions' literals come first. */
+typedef struct BgMetTrailQuad {
+    f32 half_size;
+    f32 cull_radius;
+    u8 mtx[0x30];
+    u32 flags;       /* 0x38 */
+    u8 color[4];     /* 0x3C */
+} BgMetTrailQuad;
 
-void bg_met_draw_comets(void *owner_raw) {
-    BgMetWork *owner = owner_raw;
+void bg_met_draw_comets(BgMetWork *owner) {
     s32 i;
     BgMetComet *e;
     f32 width;
@@ -409,17 +411,13 @@ void bg_met_draw_comets(void *owner_raw) {
     }
 }
 
-/* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
- * first-use order across the TU, so the earlier functions' literals come first. */
-
 /* random fraction in [0, 1] */
 #define RAND_FRAC() ((f32)(u16)effect_rand15() / 32767.0f)
 
 /* velocity jittered by up to 10% */
 #define JITTER(v) (0.9 * (v) + 0.1 * (v) * RAND_FRAC())
 
-void bg_met_init_comet_particles(void *em_raw) {
-    BgMetComet *em = em_raw;
+void bg_met_init_comet_particles(BgMetComet *em) {
     s32 i;
     BgMetCometParticle *p;
     f32 v;
@@ -443,8 +441,7 @@ void bg_met_init_comet_particles(void *em_raw) {
     }
 }
 
-void bg_met_update_comet_particles(void *em_raw) {
-    BgMetComet *em = em_raw;
+void bg_met_update_comet_particles(BgMetComet *em) {
     s32 i;
     BgMetCometParticle *p;
     f32 v;
@@ -499,7 +496,7 @@ void bg_met_update_comet_particles(void *em_raw) {
     (P)->cull_radius = Z; \
 } while (0)
 
-void bg_met_draw_comet_particles(void *em_raw) {
+void bg_met_draw_comet_particles(BgMetComet *em_raw) {
     BgMetComet *em = em_raw;
     BackgroundQuad params;
     f32 mtx[3][4];
@@ -543,11 +540,11 @@ void bg_met_draw_comet_particles(void *em_raw) {
     }
 }
 
+CHECK_OFFSET(BgMetWork, comets, 0x434);
 CHECK_SIZE(BgMetComet, 0x44C);
 
-void bg_met_init_motes(void *work) {
+void bg_met_init_motes(BgMetMotes *mote_field) {
     s32 remaining;
-    BgMetMotes *mote_field = work;
     Mote *particle;
     f32 rand_max;
     f32 box_size;
@@ -625,7 +622,7 @@ static inline void approach(f32 *value, f32 target, f32 rate) {
     *value += rate * (target - *value);
 }
 
-void bg_met_update_motes(void *work) {
+void bg_met_update_motes(BgMetMotes *mote_field) {
     f32 density;
     f64 min_distance;
     f32 max_count;
@@ -635,7 +632,6 @@ void bg_met_update_motes(void *work) {
     f32 excess;
     f32 inv_scale;
     s32 i;
-    BgMetMotes *mote_field = work;
     Mote *particle;
     s32 mote_count;
     f32 zero;
@@ -778,18 +774,15 @@ typedef struct F65Mtx { f32 m[3][4]; } F65Mtx;
     GXPosition3f32(0.0f, 0.0f, -10.0f);                                     \
     GXTexCoord2f32(0.0f, 0.0f)
 
-#define F65_CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
-
 /* Byte view of the current colour: indexed access keeps &cur.g/&cur.b live. */
 #define CUR(i) (((u8 *)&cur)[i])
 
 /* fades from 1 by `rate` a frame once `distance` passes 1, down to `low` */
 static inline f32 clamped_linear_falloff(f32 distance, f32 rate, f32 low) {
-    return F65_CLAMP(1.0f - (distance - 1.0f) * rate, low, 1.0f);
+    return CLAMP_LOW_FIRST(1.0f - (distance - 1.0f) * rate, low, 1.0f);
 }
 
-void bg_met_draw_motes(void *obj_raw) {
-    BgMetMotes *obj = obj_raw;
+void bg_met_draw_motes(BgMetMotes *obj) {
     F65Vec quad[4];
     F65Mtx mtxA;
     F65Mtx mtxB;
@@ -892,7 +885,7 @@ void bg_met_draw_motes(void *obj_raw) {
                     }
                     size = 2.0f * node->size;
                     ratio = 3.8f * effect->camera_speed + 1.0f;
-                    grow = ratio < 1.0f ? 1.0f : ratio > 20.0f ? 20.0f : ratio;
+                    grow = CLAMP_LOW_FIRST(ratio, 1.0f, 20.0f);
                     mathutil_mtxA_from_mtx(&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
                         continue;
@@ -1018,8 +1011,8 @@ void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
 }
 
 
-int bg_met_register_model(int index, AvModel **value) {
-    BgMetWork *obj = current_background.work;
+int bg_met_register_model(int index, void **value) {
+    BgMetWork *obj = (BgMetWork *)current_background.work;
 
     switch (index) {
     case 0:
@@ -1050,19 +1043,17 @@ s32 bg_met_register_entry(s32 rule, CourseObject *object) {
 }
 
 
-// bg_mut_load: empty in retail (single blr).
 void bg_mut_load(void) {
 }
 
 
 void bg_mut_init(void) {
-    BgMutWork *ptr = current_background.work;
+    BgMutWork *ptr = (BgMutWork *)current_background.work;
     background_init_common();
     ptr->pod_object = -1;
 }
 
 
-// bg_mut_start: empty in retail (single blr).
 void bg_mut_start(void) {
 }
 
@@ -1072,7 +1063,6 @@ void bg_mut_update(void) {
 }
 
 
-// bg_mut_exit: empty in retail (single blr).
 void bg_mut_exit(void) {
 }
 
@@ -1087,7 +1077,6 @@ void bg_mut_noop(void) {
 }
 
 
-// bg_mut_register_model: returns a constant.
 s32 bg_mut_register_model(u32 kind, void *model) {
     return 0;
 }
@@ -1097,7 +1086,7 @@ int bg_mut_register_entry(int rule, CourseObject *object) {
     BgMutWork *entry;
     CourseObject *cursor;
 
-    entry = current_background.work;
+    entry = (BgMutWork *)current_background.work;
     switch (rule) {
     case 0:
         cursor = stcoli_data->objects;

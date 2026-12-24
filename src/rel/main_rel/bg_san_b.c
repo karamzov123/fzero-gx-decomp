@@ -6,6 +6,7 @@
 #include "dol/mathutil.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/bg_san.h"
 
 extern void bg_big_update_waters(void);
@@ -59,7 +60,7 @@ extern void bg_big_start_dummy(BgBigWork *background);
 
 // Big Blue's start handler.
 void bg_big_start(void) {
-    BgBigWork *background_state = current_background.work;
+    BgBigWork *background_state = (BgBigWork *)current_background.work;
 
     if (camera_get_view_count() == 1) {
         bg_big_start_dummy(background_state);
@@ -92,13 +93,13 @@ void bg_big_exit(void) {
 }
 
 #include "rel/main_rel/bg_san.h"
+#include "minmax.h"
 
 void bg_big_draw(void) {
     sun_flare_draw(&((BgBigWork *)current_background.work)->flare);
     background_draw_common();
 }
 
-// bg_big_noop: empty in retail (single blr).
 void bg_big_noop(void) {
 }
 
@@ -147,8 +148,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 
 
-
-#define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
 u32 bg_big_register_entry(s32 mode, CourseObject *object) {
     BgBigWork *manager;

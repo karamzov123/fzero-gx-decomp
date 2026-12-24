@@ -467,7 +467,7 @@ OWNED_HEADERS = {"BackgroundState": "game/main_rel/background_state.h",
                  "FontViewer": "game/main_rel/font_types.h",
                  "FrontThunderOffset": "game/main_rel/effect_types.h",
                  "GameResultView": "game/main_rel/bg_win_c_types.h",
-                 "GhostSlot": "game/main_rel/ghost_types.h",
+                 "GhostHeader": "game/main_rel/ghost_types.h", "GhostFrame": "game/main_rel/ghost_types.h",
                  "ObjPutState": "game/main_rel/objput_types.h",
                  "ObjPutTexMtxState": "game/main_rel/objput_types.h",
                  "PrintEntry": "game/main_rel/print_types.h",
@@ -1027,7 +1027,7 @@ def write_header(p, module: str, tu: Optional[str] = None, min_refs: int = 20, o
     chk = Path(".fzgx") / "header_selfcheck.c"
     chk.write_text(selfcheck(text, f"{p.module_src_prefix(module)}/{out.name}", field_names(p, module)))
     cp = subprocess.run(["build/tools/wibo", "build/compilers/GC/1.3.2/mwcceppc.exe", "-nodefaults", "-proc", "gekko",
-                         "-i", "include", "-c", str(chk), "-o", str(chk.with_suffix(".o"))], text=True, capture_output=True)
+                         "-i", "include", "-I-", "-i", "include", "-c", str(chk), "-o", str(chk.with_suffix(".o"))], text=True, capture_output=True)
     if cp.returncode != 0:
         if previous is None:
             out.unlink()

@@ -1,5 +1,6 @@
 #include "dolphin/os_address.h"
 #include "types.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/os/OSCache.h"
@@ -46,7 +47,7 @@ uintptr_t archive_current_id = 0;
 s32 archive_enabled = 0;
 s32 archive_disc_fallback = 0;
 ArchiveTable archive_table;
-u8 archive_lz_header[0x20];
+u8 archive_lz_header[0x20] __attribute__((aligned(32)));
 
 void *archive_get_data(s32 index) {
     if (index == -1) {

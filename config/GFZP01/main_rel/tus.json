@@ -2131,12 +2131,12 @@
    "file": "sound.c",
    "text": [
     654964,
-    679064
+    678560
    ],
    "data_sec": 5,
    "data": [
     212764,
-    213312
+    212976
    ],
    "anchor_refs": [
     654964,
@@ -2210,8 +2210,7 @@
     "sound_is_command_received",
     "sound_set_command_received",
     "sound_streams_pause",
-    "sound_streams_resume",
-    "rel_load_module"
+    "sound_streams_resume"
    ],
    "confidence": {
     "text+data": 3,
@@ -2222,18 +2221,19 @@
   {
    "file": "relocation.c",
    "text": [
-    679064,
+    678560,
     682096
    ],
    "data_sec": 5,
    "data": [
-    213312,
+    212976,
     213788
    ],
    "anchor_refs": [
     679064
    ],
    "functions": [
+    "rel_load_module",
     "RelDest",
     "screen_get_fb_width",
     "screen_get_efb_height",

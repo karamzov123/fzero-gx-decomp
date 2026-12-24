@@ -39,10 +39,14 @@ static inline void Copy6Floats(const register f32 *src, register f32 *dest) {
 
 #else
 
-static inline void WriteProjPS(const f32 *proj, volatile void *dest) {
+/* The same words, in order, through GX_WRITE_F32; dest is only the port's address. */
+#include "dolphin/gx.h"
+
+static inline void write_proj_(const f32 *proj) {
     int i;
-    for (i = 0; i < 6; i++) *(volatile f32 *)dest = proj[i];
+    for (i = 0; i < 6; i++) GX_WRITE_F32(proj[i]);
 }
+#define WriteProjPS(proj, dest) write_proj_(proj)
 
 static inline void Copy6Floats(const f32 *src, f32 *dest) {
     int i;

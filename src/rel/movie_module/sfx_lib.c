@@ -17,37 +17,36 @@ const char sfx_version_string[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19
 
 s32 sfx_init_cnt = 0;
 s32 sfx_status = 0;
-SFXLibraryWork sfx_library_work;
 const char *sfx_version_pointer;
+SFXLibraryWork sfx_library_work;
 
-s32 SFX_GetStatus(void) {
-    return sfx_status;
-}
-
-s32 SFX_GetCcirFx(void) {
-    return sfx_library_work.ccir_fx;
-}
-
-void SFX_ReportError(void *handle, void *frame, const char *message) {
-    SFXErrorCallback callback = sfx_library_work.error_callback;
-    void *object = sfx_library_work.error_object;
-
-    sfx_library_work.error_count++;
-    if (callback != 0) {
-        callback(object, message);
+void SFX_Init(void) {
+    if (sfx_init_cnt < 1) {
+        sfx_version_pointer = sfx_version_string;
+        memset(&sfx_library_work, 0, sizeof(sfx_library_work));
+        sfx_library_work.handle_count = 8;
+        sfx_library_work.ccir_fx = 1;
+        CFT_Ycc420plnToArgb8888Init();
+        SFX_SUD_Init();
+        SFXZ_Init();
+        SFXA_Init();
+        sfx_status = 0;
+        sfx_init_cnt++;
     }
 }
 
-void SFX_Destroy(SFXHandle *handle) {
-    if (handle != 0) {
-        SFXZObject *depth = handle->depth;
-        SFXAObject *alpha = handle->alpha;
-
-        handle->active = 0;
-        SFXZ_Destroy(depth);
-        SFXA_Destroy(alpha);
-        sfx_library_work.active_count--;
+void SFX_Finish(void) {
+    if (sfx_init_cnt > 0) {
+        SFXZ_Finish();
+        SFXA_Finish();
+        SFX_SUD_Finish();
+        sfx_init_cnt--;
     }
+}
+
+void SFX_SetErrFn(SFXErrorCallback callback, void *object) {
+    sfx_library_work.error_callback = callback;
+    sfx_library_work.error_object = object;
 }
 
 static inline SFXHandle *sfx_FindFreeHandle(void) {
@@ -62,6 +61,7 @@ static inline SFXHandle *sfx_FindFreeHandle(void) {
     }
     return 0;
 }
+
 static inline s32 sfx_IsEnoughWork(s32 size) {
     return size >= 0x301f;
 }
@@ -111,31 +111,32 @@ SFXHandle *SFX_Create(void *buffer, s32 buffer_size) {
     return handle;
 }
 
-void SFX_SetErrFn(SFXErrorCallback callback, void *object) {
-    sfx_library_work.error_callback = callback;
-    sfx_library_work.error_object = object;
-}
+void SFX_Destroy(SFXHandle *handle) {
+    if (handle != 0) {
+        SFXZObject *depth = handle->depth;
+        SFXAObject *alpha = handle->alpha;
 
-void SFX_Finish(void) {
-    if (sfx_init_cnt > 0) {
-        SFXZ_Finish();
-        SFXA_Finish();
-        SFX_SUD_Finish();
-        sfx_init_cnt--;
+        handle->active = 0;
+        SFXZ_Destroy(depth);
+        SFXA_Destroy(alpha);
+        sfx_library_work.active_count--;
     }
 }
 
-void SFX_Init(void) {
-    if (sfx_init_cnt < 1) {
-        sfx_version_pointer = sfx_version_string;
-        memset(&sfx_library_work, 0, sizeof(sfx_library_work));
-        sfx_library_work.handle_count = 8;
-        sfx_library_work.ccir_fx = 1;
-        CFT_Ycc420plnToArgb8888Init();
-        SFX_SUD_Init();
-        SFXZ_Init();
-        SFXA_Init();
-        sfx_status = 0;
-        sfx_init_cnt++;
+void SFX_ReportError(void *handle, void *frame, const char *message) {
+    SFXErrorCallback callback = sfx_library_work.error_callback;
+    void *object = sfx_library_work.error_object;
+
+    sfx_library_work.error_count++;
+    if (callback != 0) {
+        callback(object, message);
     }
+}
+
+s32 SFX_GetCcirFx(void) {
+    return sfx_library_work.ccir_fx;
+}
+
+s32 SFX_GetStatus(void) {
+    return sfx_status;
 }

@@ -17,6 +17,8 @@
 
 
 
+#define PTCLPUT_MAX 256
+
 BackgroundQuad *ptclput_pair_quads;
 AvModel *ptclput_pair_materials;
 BgSprite *ptclput_entries;
@@ -30,9 +32,9 @@ extern void mathutil_mtxA_from_scale_uniform(f32);
 /* fzgx:begin ptclput_init */
 void ptclput_init(void) {
 
-    ptclput_pair_quads = alloc_from_heap(__OSCurrHeap, 0x4000, "ptclput.c", 0x4c1);
-    ptclput_pair_materials = alloc_from_heap(__OSCurrHeap, 0x4000, "ptclput.c", 0x4c2);
-    ptclput_entries = alloc_from_heap(__OSCurrHeap, 0x1800, "ptclput.c", 0x4c3);
+    ptclput_pair_quads = alloc_from_heap(__OSCurrHeap, PTCLPUT_MAX * sizeof(*ptclput_pair_quads), "ptclput.c", 0x4c1);
+    ptclput_pair_materials = alloc_from_heap(__OSCurrHeap, PTCLPUT_MAX * sizeof(*ptclput_pair_materials), "ptclput.c", 0x4c2);
+    ptclput_entries = alloc_from_heap(__OSCurrHeap, PTCLPUT_MAX * sizeof(*ptclput_entries), "ptclput.c", 0x4c3);
 }
 /* fzgx:end ptclput_init */
 
@@ -54,7 +56,7 @@ void ptclput_reset(void) {
 
 /* fzgx:begin ptclput_add_quad */
 int ptclput_add_quad(const BackgroundQuad *quad, const AvModel *model) {
-    if (ptclput_pair_count == 0x100) {
+    if (ptclput_pair_count == PTCLPUT_MAX) {
         return 0;
     }
     mem_util_copy(&ptclput_pair_quads[ptclput_pair_count], quad, sizeof(*quad));
@@ -66,7 +68,7 @@ int ptclput_add_quad(const BackgroundQuad *quad, const AvModel *model) {
 
 /* fzgx:begin ptclput_add_sprite */
 s32 ptclput_add_sprite(BgSprite *sprite) {
-    if (ptclput_entry_count == 256) {
+    if (ptclput_entry_count == PTCLPUT_MAX) {
         return 0;
     }
     ptclput_entries[ptclput_entry_count] = *sprite;

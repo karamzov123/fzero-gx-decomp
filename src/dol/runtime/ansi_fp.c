@@ -4,6 +4,7 @@
 #include "msl/ctype.h"
 #include "version.h"
 #include "msl/decimal.h"
+#include "msl/double_words.h"
 
 static f64 dec2num_powers_of_ten[8] __attribute__((aligned(8))) = {
     10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 10000000.0, 100000000.0
@@ -57,14 +58,14 @@ static inline int __fpclassifyf(f32 x) {
 extern int __fpclassifyd(f64 x);
 #else
 static inline int __fpclassifyd(f64 x) {
-    switch (*(int *)&x & 0x7FF00000) {
+    switch (DOUBLE_HI(int, x) & 0x7FF00000) {
     case 0x7FF00000: {
-        if ((*(int *)&x & 0x000FFFFF) || (*(1 + (int *)&x) & 0xFFFFFFFF))
+        if ((DOUBLE_HI(int, x) & 0x000FFFFF) || (DOUBLE_LO(int, x) & 0xFFFFFFFF))
             return 1;
         return 2;
     }
     case 0: {
-        if ((*(int *)&x & 0x000FFFFF) || (*(1 + (int *)&x) & 0xFFFFFFFF))
+        if ((DOUBLE_HI(int, x) & 0x000FFFFF) || (DOUBLE_LO(int, x) & 0xFFFFFFFF))
             return 5;
         return 3;
     }
@@ -78,7 +79,7 @@ static int __count_trailing_zerol(u32 x) {
     int bits_not_checked = sizeof(u32) * 8;
     int n = bits_not_checked / 2;
     int mask_size = n;
-    u32 mask = (~0UL) >> (bits_not_checked - n);
+    u32 mask = ((u32)~0UL) >> (bits_not_checked - n);
     while (bits_not_checked) {
         if (!(x & mask)) {
             result += mask_size;
@@ -100,10 +101,10 @@ static int __count_trailing_zerol(u32 x) {
 
 static int __count_trailing_zero(f64 x) {
     u32 *l = (u32 *)&x;
-    if (l[1] != 0) {
-        return __count_trailing_zerol(l[1]);
+    if (l[DOUBLE_LO_INDEX] != 0) {
+        return __count_trailing_zerol(l[DOUBLE_LO_INDEX]);
     }
-    return (int)(sizeof(u32) * 8 + __count_trailing_zerol(l[0] | 0x00100000));
+    return (int)(sizeof(u32) * 8 + __count_trailing_zerol(l[DOUBLE_HI_INDEX] | 0x00100000));
 }
 
 static int __must_round(const decimal *d, int digits) {
@@ -536,7 +537,7 @@ done:
 }
 
 void __num2dec_internal(decimal *d, f64 x) {
-    s8 sign = (s8)(((int)(*(int *)&x & 0x80000000)) != 0);
+    s8 sign = (s8)(((int)(DOUBLE_HI(int, x) & 0x80000000)) != 0);
     if (x == 0) {
         d->sign = sign;
         d->exp = 0;

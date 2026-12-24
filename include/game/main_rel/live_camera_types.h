@@ -6,6 +6,7 @@
 
 #include "rel/main_rel/load_api.h"
 #include "types.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
 #include "psvec.h"
@@ -51,11 +52,7 @@ typedef struct {
     u16 timer;
 } LiveCamCourseState;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} LiveCamColiVec;
+typedef Vec3 LiveCamColiVec;
 
 typedef struct {
     f32 m[3][4];

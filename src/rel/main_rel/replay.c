@@ -1,6 +1,7 @@
 #include "game/main_rel/car_types.h"
 #include "dolphin/os_address.h"
 #include "version.h"
+#include "game/mode.h"
 #include "game/pad_state.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/mem_util.h"
@@ -10,6 +11,7 @@
 #include "game/machine_record.h"
 #include "game/replay_state.h"
 #include "ppc_intrinsics.h"
+#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 #include "rel/main_rel/screen_effect_api.h"
@@ -353,7 +355,9 @@ typedef struct {
 u16 event_count;
 u8 ranks[4];
 } ReplayRankTrack;
+/* The bits of replay_flags by name. The most significant bit comes first on the console, last on a little-endian host. */
 typedef struct {
+#if defined(__MWERKS__) || __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
 u8 unused_bit_80 : 1;
 u8 unused_bit_40 : 1;
 u8 not_started : 1;
@@ -362,6 +366,16 @@ u8 paused : 1;
 u8 playback : 1;
 u8 recording : 1;
 u8 active : 1;
+#else
+u8 active : 1;
+u8 recording : 1;
+u8 playback : 1;
+u8 paused : 1;
+u8 input_finished : 1;
+u8 not_started : 1;
+u8 unused_bit_40 : 1;
+u8 unused_bit_80 : 1;
+#endif
 } ReplayFlagBits;
 extern s8 car_get_count(void);
 extern u8 car_get_rank(s32);
@@ -412,9 +426,6 @@ void ReplayInfoEncode(ReplayState *state) {
     s8 slot;
     Vec3 pos;
     Vec3 other;
-    f32 dz;
-    f32 dy;
-    f32 dx;
     track = (ReplayRankTrack *)&state->buffer->event_count;
     if (!replay_is_recording_inline() || replay_is_paused()) {
         return;
@@ -434,7 +445,7 @@ void ReplayInfoEncode(ReplayState *state) {
         slot = car_get_port(i);
         has_port = slot != -1;
         active = is_leader | has_port;
-        if (is_leader && game_get_submode() == 0x29 && track->event_count == 0) {
+        if (is_leader && game_get_submode() == SMD_GAME_RACE && track->event_count == 0) {
             replay_add_event(state, i, i, 5, value);
             continue;
         }
@@ -452,16 +463,7 @@ void ReplayInfoEncode(ReplayState *state) {
                 k = i;
                 for (j = i + 1; j < count; j++) {
                     car_get_pos(j, &other);
-                    dx = other.x;
-                    dx -= pos.x;
-                    dy = other.y;
-                    dy -= pos.y;
-                    dz = other.z;
-                    dz -= pos.z;
-                    dx *= dx;
-                    dx = dy * dy + dx;
-                    dx = dz * dz + dx;
-                    if (dx < 25.0f) {
+                    if (mathutil_vec_distance_sq(&other, &pos) < 25.0f) {
                         if (car_get_course_gap(k, j) < 5.0f) {
                             replay_add_event(state, i, j, 2, value);
                             break;

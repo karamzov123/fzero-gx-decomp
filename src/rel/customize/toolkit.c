@@ -1,4 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mem_util.h"
@@ -9,6 +9,7 @@
 #include "rel/customize/emblem_editor.h"
 #include "font.h"
 #include "game/pad.h"
+#include "game/language.h"
 
 #if VERSION == VERSION_JPN
 #define TOOLKIT_IMAGE(id) ((id) - 1)
@@ -281,9 +282,9 @@ void toolkit_draw(s16 time) {
     FontDrawPacket p;
 
     if (toolkit_state.mode & 0x20000000) {
-        toolkit_state.fade = CLAMP(toolkit_state.fade - 1, 0, 10);
+        toolkit_state.fade = CLAMP_LOW_FIRST(toolkit_state.fade - 1, 0, 10);
     } else {
-        toolkit_state.fade = CLAMP(toolkit_state.fade + 1, 0, 10);
+        toolkit_state.fade = CLAMP_LOW_FIRST(toolkit_state.fade + 1, 0, 10);
     }
 
     p = sprite_default_packet;
@@ -360,9 +361,9 @@ void toolkit_draw(s16 time) {
             p.y = i * 46 + 134;
             p.z = 60.0f;
             if (toolkit_state.cursor == index) {
-                toolkit_tools[index].fade = CLAMP(toolkit_tools[index].fade + 4, 0, 40);
+                toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade + 4, 0, 40);
             } else {
-                toolkit_tools[index].fade = CLAMP(toolkit_tools[index].fade - 1, 0, 40);
+                toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
             }
             p.alpha = 0.5f + (f32)toolkit_tools[index].fade / 80.0f;
             p.color.r = 255;
@@ -379,9 +380,9 @@ void toolkit_draw(s16 time) {
             p.z = 80.0f;
             if (time > 15) {
                 if (toolkit_state.cursor == index) {
-                    toolkit_tools[index].fade = CLAMP(toolkit_tools[index].fade + 4, 0, 40);
+                    toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade + 4, 0, 40);
                 } else {
-                    toolkit_tools[index].fade = CLAMP(toolkit_tools[index].fade - 1, 0, 40);
+                    toolkit_tools[index].fade = CLAMP_LOW_FIRST(toolkit_tools[index].fade - 1, 0, 40);
                 }
                 p.alpha = 0.5f + (f32)toolkit_tools[index].fade / 80.0f;
             } else {
@@ -412,7 +413,7 @@ void toolkit_draw(s16 time) {
     } else {
         font_set_z(0.1f);
     }
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
         font_set_scale(0.6f, 0.6f);
         font_set_pos(320.0f, 375.0f);
@@ -434,7 +435,7 @@ void toolkit_draw(s16 time) {
         font_reset();
         font_set_scale(0.8f, 0.8f);
 #if VERSION == VERSION_PAL
-        if (main_language == 4) {
+        if (main_language == LANGUAGE_ITALIAN) {
             font_set_pos(330.0f, 240.0f);
         } else {
             font_set_pos(320.0f, 240.0f);
@@ -444,7 +445,7 @@ void toolkit_draw(s16 time) {
 #endif
         font_set_align(9);
         font_enable_flags(0x80000000);
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
         font_printf("%s\n", toolkit_question_text[0][main_language]);
@@ -468,7 +469,7 @@ void toolkit_draw(s16 time) {
         font_set_align(9);
 #endif
         font_enable_flags(0x80000000);
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             font_set_space_scale(0.5f);
         }
 #if VERSION != VERSION_PAL
@@ -592,10 +593,10 @@ void toolkit_draw(s16 time) {
             font_set_z(12.0f);
             font_set_align(9);
             font_enable_flags(0x80000000);
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_set_space_scale(0.5f);
 #if VERSION == VERSION_PAL
-                if (main_language == 2) {
+                if (main_language == LANGUAGE_FRENCH) {
                     font_set_pos(320.0f, 232.0f);
                     font_set_scale(0.65f, 0.65f);
                 }
@@ -1217,7 +1218,7 @@ void toolkit_draw_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
     s16 y_step_error;
     s16 x_step_error;
 
-    radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
+    radius = MAX(PPC_ABS(dx), PPC_ABS(dy));
     k = mathutil_rsqrt_and_sqrt(1.0f, &scale);
     x = radius * k;
     y_step_error = 2.0f + (1.0f + -2.0f * scale * radius);
@@ -1257,7 +1258,7 @@ void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
     s16 y_step_error;
     s16 x_step_error;
 
-    radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
+    radius = MAX(PPC_ABS(dx), PPC_ABS(dy));
     k = mathutil_rsqrt_and_sqrt(1.0f, &scale);
     x = radius * k;
     y_step_error = 2.0f + (1.0f + -2.0f * scale * radius);
@@ -1286,7 +1287,7 @@ void toolkit_fill_circle(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1, GXColor col
 #if VERSION == VERSION_PAL
 /* GFZP01 only: the yes/no line of a question, which GFZE01 prints in place in toolkit_draw */
 void toolkit_draw_yes_no(Toolkit *toolkit, f32 scale_x, f32 scale_y, s32 language) {
-    if (language != 5) {
+    if (language != LANGUAGE_JAPANESE) {
         font_set_pos(320.0f, 260.0f);
     }
     font_set_align(9);

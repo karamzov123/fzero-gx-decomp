@@ -1,5 +1,6 @@
 #include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "game/rob_motion.h"
 #include "game/machine_record.h"
 #include "rel/main_rel/course_background.h"
@@ -25,17 +26,8 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/screen_effect_api.h"
-
-typedef struct {
-    u16 state;
-    u32 wait_frames;
-    u8 waiting;
-    u8 pad9[3];
-    u32 wait_test;
-    u32 wait_test_arg;
-    u32 wait_done;
-    u32 wait_done_arg;
-} PlayerWaitClear;
+#include "game/car_id.h"
+#include "game/chara_id.h"
 
 #define SELS_CUP_COURSES { \
         { -1, -1, -1, -1, -1, -1 }, \
@@ -55,8 +47,7 @@ typedef struct {
 typedef struct { s32 values[41]; } MachineMapping;
 
 
-
-extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, MachinePlayerState *states, intptr_t force);
+extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, PlayerWait *states, intptr_t force);
 #include "game/game_main.h"
 extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
 extern void sels_free_unused_car_textures(Car *entries);
@@ -64,7 +55,7 @@ extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
 extern const u32 sel_car_color_sets[4];
 extern MachineRecord *game_get_machine_records_ptr(void);
-extern void sels_clear_player_state(PlayerWaitClear *wait);
+extern void sels_clear_player_state(PlayerWait *wait);
 extern u16 screen_get_fb_width(void);
 extern void sels_load_car_models(Car *cars, s16 first_color, s16 lod);
 extern MachineRecord *sels_get_machine_records(void);
@@ -74,7 +65,7 @@ extern void sels_set_time_limit(s32);
 extern void sels_set_player_rob_motion(s16, s16, Rob *, Rob *, s32, const char **, u32);
 extern void sels_set_player_decision(s16, u32, u32);
 extern s32 load_is_busy(void);
-extern void sels_select_car_color(s16 idx, RaceSelect *obj, MachinePlayerState *slots);
+extern void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots);
 extern s32 sels_is_time_over(void);
 extern void sels_start_rob_decide_motion(s16, s16, Rob *, Rob *, void *);
 #ifdef __MWERKS__
@@ -90,6 +81,8 @@ extern void archive_set_enabled(u32);
 extern void archive_change_dir(void *path);
 extern void *archive_load_tpl(void *path);
 #include "game/scene_models.h"
+#include "game/sel_machine_config.h"
+#include "minmax.h"
 extern void av_load_free_texture_list(void *list);
 extern const MachineMapping sels_car_chara_ids;
 extern void sels_rob_arc_alloc(s32, u32, Rob *);
@@ -97,7 +90,7 @@ extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 t
 extern int strtable_find(StringTable *, const char *);
 extern u8 sels_decide_robs[32];
 extern u8 sels_is_rob_motion_over(void *wait, Rob *rob);
-extern int sels_start_rob_end_motion(u16 *, void *);
+extern int sels_start_rob_end_motion(PlayerWait *, void *);
 
 /* MWCC lays out these .bss objects in reverse definition order. */
 u8 sel_half_size_views[0x18];
@@ -157,40 +150,11 @@ void sels_init_car_color_sets(void) {
 
 /* fzgx:begin sels_init_machine_config */
 typedef struct {
-    u16 state;
-    u32 wait_frames;
-    u8 waiting;
-    u8 pad9[3];
-    u32 wait_test;
-    u32 wait_test_arg;
-    u32 wait_done;
-    u32 wait_done_arg;
-} PlayerWaitState;
-
-typedef struct {
-    u8 pad_0[0x4];
-    Rob *robs;
-    Rob (*partner_robs)[2];
-    Car *cars;
-    MachineParts *custom_cars;
-    s16 lod;
-    s16 first_color;
-    u32 rob_lod_mask;
-    PlayerWaitState *player_states;
-    RenderView *car_views;
-    RenderView *rob_views;
-    u32 rob_level;
-    u32 disp_level;
-    u32 rob_color_mask;
-    s32 use_rob_arc;
-} SelStaticCtx;
-
-typedef struct {
     s32 event_0;
     s32 event_1;
 } PartnerEventPair;
 
-void sels_init_machine_config(SelStaticCtx *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event) {
+void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, TaskManager *draw_manager, s32 *rob_events, void *partner_events, s32 *disp_event) {
     s32 *rob_event;
     s16 view_num;
     u32 height;
@@ -206,10 +170,10 @@ void sels_init_machine_config(SelStaticCtx *ctx, TaskManager *main_manager, Task
         (*rob_event) = -1;
         (*(s32 *)(partner_event)) = -1;
         ((PartnerEventPair *)partner_event)->event_1 = -1;
-        sels_clear_player_state((PlayerWaitClear *)((u8 *)ctx->player_states + state_offset));
+        sels_clear_player_state((PlayerWait *)((u8 *)ctx->player_states + state_offset));
         rob_event = (s32 *)((u8 *)(rob_event) + 4);
         partner_event = ((u8 *)(partner_event) + 8);
-        state_offset += 0x1C;
+        state_offset += sizeof(PlayerWait);
         i += 1;
             }
     if (!(race_select.flags & 0x80000000)) {
@@ -259,15 +223,7 @@ const MachineMapping sels_car_chara_ids = {{
 /* fzgx:end sels_init_machine_config */
 
 /* fzgx:begin sels_update_machine_config */
-typedef struct {
-    u8 pad_0[0x4];
-    Rob *robs;
-    Rob (*partner_robs)[2];
-    u8 pad_C[0x10];
-    void *player_states;
-} FnObj;
-
-s32 sels_update_machine_config(FnObj *ctx, void *main_manager, void *draw_manager, void *rob_events,
+s32 sels_update_machine_config(SelMachineConfig *ctx, void *main_manager, void *draw_manager, void *rob_events,
                  void *partner_events, void *disp_event, s32 ignore_loading) {
     return sels_update_machine_config_players(ctx->robs, ctx->partner_robs, &race_select,
                 ctx->player_states, ignore_loading);
@@ -275,22 +231,8 @@ s32 sels_update_machine_config(FnObj *ctx, void *main_manager, void *draw_manage
 /* fzgx:end sels_update_machine_config */
 
 /* fzgx:begin sels_exit_machine_config */
-typedef struct SelExitCtx {
-    u8 pad_00[0x4];
-    Rob *robs; /* 0x04 */
-    Rob (*partner_robs)[2]; /* 0x08 */
-    void *cars;               /* 0x0C */
-    u8 pad_10[0x8];
-    u32 rob_lod_mask;                 /* 0x18 */
-    u8 pad_1C[0x4];
-    RenderView *car_views;               /* 0x20 */
-    RenderView *rob_views;               /* 0x24 */
-    u8 pad_28[0xC];
-    u32 use_rob_arc;                 /* 0x34 */
-} SelExitCtx;
-
 void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager, s32 *rob_events, s32 *partner_events, s32 *disp_event) {
-    SelExitCtx *obj = ctx;
+    SelMachineConfig *obj = (SelMachineConfig *)ctx;
     s16 view_num;
 
     if ((*disp_event) != -1) {
@@ -357,7 +299,7 @@ void sels_set_part_color_set(s16 player, s16 color_set)
 
 #define WRAP(v) ((v) > 3 ? 0 : ((v) < 0 ? 3 : (v)))
 
-void sels_select_car_color(s16 idx, RaceSelect *obj, MachinePlayerState *slots)
+void sels_select_car_color(s16 idx, RaceSelect *obj, PlayerWait *slots)
 {
     u32 mask;
     s16 sel;
@@ -525,13 +467,13 @@ char sels_str_task_mini_stage_disp[] = "SelS_MiniStageDisp";
 
 
 s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data,
-                MachinePlayerState *states, intptr_t ignore_loading) {
+                PlayerWait *states, intptr_t ignore_loading) {
     s16 i;
     s16 id;
     s8 delta;
     s32 balance;
     s8 x;
-    MachinePlayerState *st;
+    PlayerWait *st;
     Rob *rob;
     Rob *partner_rob;
     s16 count;
@@ -552,7 +494,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             if (PPC_RLWNM(data->player_bits, (i + 1) & 31, 31, 31) &&
                 PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
-                if (mode_current == 1) {
+                if (mode_current == MD_SEL) {
                     sound_se_play(0xA9010200);
                 }
                 return -1;
@@ -563,7 +505,7 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             if (PAD_BIT(pad_buttons[i].pressed.buttons, 9) &&
                 (!(race_select.flags & 0x40000000) || (race_select.flags & 0x4000))) {
                 sels_set_player_rob_motion(i, id, rob, partner_rob, 0, sels_wait_motion_names, 3);
-                sels_clear_player_state((PlayerWaitClear *)st);
+                sels_clear_player_state((PlayerWait *)st);
                 sound_se_play(0xA9010200);
                 sels_set_player_decision(i, 8, 0);
             } else if (st->state == 2) {
@@ -602,14 +544,14 @@ s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect
             delta = 0;
         }
         balance = data->balance[i] + delta;
-        race_select.balance[i] = (balance < 0) ? 0 : ((balance > 100) ? 100 : balance);
+        race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         if (PAD_BIT(pad_buttons[i].repeat.buttons, 0)) {
             balance = race_select.balance[i] - 1;
-            race_select.balance[i] = (balance < 0) ? 0 : ((balance > 100) ? 100 : balance);
+            race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         }
         if (PAD_BIT(pad_buttons[i].repeat.buttons, 1)) {
             balance = race_select.balance[i] + 1;
-            race_select.balance[i] = (balance < 0) ? 0 : ((balance > 100) ? 100 : balance);
+            race_select.balance[i] = CLAMP_LOW_FIRST(balance, 0, 100);
         }
         sound_counter_tick(race_select.balance[i], i);
         sels_select_car_color(i, data, st);
@@ -662,20 +604,7 @@ void sels_free_views(RenderView *views, s16 count) {
 /* fzgx:end sels_free_views */
 
 /* fzgx:begin sels_update_player_wait */
-typedef struct PlayerWait PlayerWait;
-
-struct PlayerWait {
-    u16 state;
-    u32 wait_frames;
-    u8 waiting;
-    u8 pad9[3];
-    u8 (*wait_test)(struct PlayerWait *, u32);
-    u32 wait_test_arg;
-    s32 (*wait_done)(struct PlayerWait *, u32);
-    u32 wait_done_arg;
-};
-
-s32 sels_update_player_wait(struct PlayerWait *wait) {
+s32 sels_update_player_wait(PlayerWait *wait) {
     if (wait->waiting == 0) {
         return 0;
     }
@@ -691,7 +620,7 @@ s32 sels_update_player_wait(struct PlayerWait *wait) {
 
 /* fzgx:begin sels_clear_player_state */
 
-void sels_clear_player_state(PlayerWaitClear *wait) {
+void sels_clear_player_state(PlayerWait *wait) {
     wait->wait_done_arg = 0;
     wait->wait_done = 0;
     wait->wait_test_arg = 0;
@@ -868,13 +797,13 @@ s16 sels_get_chara_car(int chara_id) {
     s16 i;
 
     switch (chara_id) {
-    case 0x15:
-    case 0x29:
-        return 0x15;
-    case 0x21:
-    case 0x2a:
-    case 0x2b:
-        return 0x21;
+    case CHARA_SHIO:
+    case CHARA_GOMA:
+        return CAR_TNORI;
+    case CHARA_DAI:
+    case CHARA_SAN:
+    case CHARA_GEN:
+        return CAR_PINKS;
     }
 
     for (i = 0; i < 0x29; i++) {
@@ -897,7 +826,7 @@ s16 sels_get_stock_car(s16 car) {
 
     table = sels_get_machine_records();
     if (table == 0) {
-        return 6;
+        return CAR_BFALCON;
     }
 
     if (table != game_get_machine_records_ptr()) {
@@ -918,7 +847,7 @@ s16 sels_get_stock_car(s16 car) {
         }
     }
 
-    return 6;
+    return CAR_BFALCON;
 }
 /* fzgx:end sels_get_stock_car */
 
@@ -935,9 +864,9 @@ s16 sels_get_car_chara_id(s16 car) {
 /* fzgx:begin sels_get_partner_num */
 s16 sels_get_partner_num(s16 car) {
     switch (sels_get_stock_car(car)) {
-    case 0x15:
+    case CAR_TNORI:
         return 1;
-    case 0x21:
+    case CAR_PINKS:
         return 2;
     }
 
@@ -948,19 +877,19 @@ s16 sels_get_partner_num(s16 car) {
 /* fzgx:begin sels_get_partner_chara_id */
 s16 sels_get_partner_chara_id(s16 car, s16 partner) {
     switch (sels_get_stock_car(car)) {
-    case 0x15:
+    case CAR_TNORI:
         switch (partner) {
         case 0:
-            return 0x29;
+            return CHARA_GOMA;
         default:
             return -1;
         }
-    case 0x21:
+    case CAR_PINKS:
         switch (partner) {
         case 0:
-            return 0x2a;
+            return CHARA_SAN;
         case 1:
-            return 0x2b;
+            return CHARA_GEN;
         }
         return -1;
     }
@@ -1074,10 +1003,10 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
         player_lod_mask = mask;
         if (id != -1) {
             if (id == 33 && mask > 0x10000000) {
-                if (mode_current == 2 || mask != 0x80000000) player_lod_mask >>= 1;
+                if (mode_current == MD_GAME || mask != 0x80000000) player_lod_mask >>= 1;
             }
             if (id == 21 && player_lod_mask > 0x10000000) {
-                if (mode_current == 2 || player_lod_mask != 0x80000000) player_lod_mask >>= 1;
+                if (mode_current == MD_GAME || player_lod_mask != 0x80000000) player_lod_mask >>= 1;
             }
             chara_id = sels_get_car_chara_id(id);
             if (tracked) {
@@ -1256,13 +1185,13 @@ u8 sels_is_rob_motion_over(void *wait, Rob *rob) {
 /* a character and the ones that id with it */
 typedef struct DecideRobs { Rob *first; Rob *partner_robs; } DecideRobs;
 
-int sels_start_rob_end_motion(u16 *state, void *rob_pair) {
+int sels_start_rob_end_motion(PlayerWait *wait, void *rob_pair) {
     DecideRobs *robs = rob_pair;
     s16 i;
     int motion;
     if ((race_select.flags & ~0x7FFFFFFF) == 0) {
-        *state = 2;
-        if (mode_current == 2) {
+        wait->state = 2;
+        if (mode_current == MD_GAME) {
             robs->first->flags |= 0x80000000;
             for (i=0; i<sels_get_partner_num(sels_get_chara_car(robs->first->character)); i++) {
                 robs->partner_robs[i].flags |= 0x80000000;
@@ -1274,22 +1203,12 @@ int sels_start_rob_end_motion(u16 *state, void *rob_pair) {
                 rob_set_motion(&robs->partner_robs[i], &robs->partner_robs[i].slots[ROB_BODY], motion);
             }
         }
-    } else *state = 2;
+    } else wait->state = 2;
     return 0;
 }
 /* fzgx:end sels_start_rob_end_motion */
 
 /* fzgx:begin sels_start_rob_decide_motion */
-typedef struct PlayerDecideWait {
-    u8 pad_00[0x4];
-    u32 wait_frames;
-    u8 waiting;
-    u8 pad_09[0x3];
-    void *wait_test;
-    void *rob;
-    void *wait_done;
-    void *wait_done_arg;
-} PlayerDecideWait;
 
 void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, void *wait) {
     s16 index;
@@ -1320,12 +1239,12 @@ void sels_start_rob_decide_motion(s16 player, s16 car, Rob *rob, Rob *partners, 
     p = sels_decide_robs + (player << 3);
     ((DecideRobs *)p)->first = rob;
     ((DecideRobs *)p)->partner_robs = partners;
-    ((PlayerDecideWait *)wait)->wait_test = sels_is_rob_motion_over;
-    ((PlayerDecideWait *)wait)->rob = rob;
-    ((PlayerDecideWait *)wait)->wait_done = sels_start_rob_end_motion;
-    ((PlayerDecideWait *)wait)->wait_done_arg = p;
-    ((PlayerDecideWait *)wait)->waiting = 1;
-    ((PlayerDecideWait *)wait)->wait_frames = 0;
+    ((PlayerWait *)wait)->wait_test = (void *)sels_is_rob_motion_over;
+    ((PlayerWait *)wait)->wait_test_arg = (uintptr_t)rob;
+    ((PlayerWait *)wait)->wait_done = (void *)sels_start_rob_end_motion;
+    ((PlayerWait *)wait)->wait_done_arg = (uintptr_t)p;
+    ((PlayerWait *)wait)->waiting = 1;
+    ((PlayerWait *)wait)->wait_frames = 0;
 }
 /* fzgx:end sels_start_rob_decide_motion */
 
@@ -1487,7 +1406,6 @@ void sels_init_mini_stage(void *manager, s32 *result, u32 level, u8 *course) {
 /* fzgx:end sels_init_mini_stage */
 
 /* fzgx:begin sels_update_mini_stage */
-// sels_update_mini_stage: empty in retail (single blr).
 void sels_update_mini_stage(void) {
 }
 /* fzgx:end sels_update_mini_stage */

@@ -2,17 +2,18 @@
 For each pool-mapped unit whose source changed against git HEAD, compile both versions
 (GFZE01 flags), match local literal symbols by (section, offset, size), and rename the map keys.
 Usage: pool_renumber.py [--apply]"""
-import sys, json, re, subprocess, tempfile, pathlib
+import sys, re, subprocess, tempfile, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
 from fzgx import tufile
+from fzgx.project import read_units, dump_units
 
 def locs(obj, td):
     p = pathlib.Path(td) / 'x.o'; p.write_bytes(obj)
     return {n: (s, v, sz) for n, s, v, sz, b in objsig.sig(p)['defs'] if re.match(r'^@\d+$', n)}
 
 def main():
-    raw = pathlib.Path('config/GFZE01/units.json').read_text(); units = json.loads(raw); nu = d.ninja_units()
+    units = read_units('config/GFZE01/units.json'); nu = d.ninja_units()
     changed = set(subprocess.run(['git', 'diff', '--name-only', '--', 'src'], capture_output=True, text=True).stdout.split())
     edits = 0
     for u in units:
@@ -35,8 +36,7 @@ def main():
             print(u['source'], {k: n for k, n in zip(u['pool'], new)})
             u['pool'] = new; edits += 1
     if edits and '--apply' in sys.argv:
-        out = json.dumps(units, indent=2) + '\n'
-        out = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', out)
+        out = dump_units(units)
         pathlib.Path('config/GFZE01/units.json').write_text(out)
     print('re-keyed units', edits)
 

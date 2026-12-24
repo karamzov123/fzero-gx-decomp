@@ -5,37 +5,10 @@
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSThread.h"
 #include <dolphin/ax.h>
+#include "dolphin/dsp.h"
 
 /* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). The PAL library can triple
    buffer the output (__AXOutputBufferMode). */
-
-typedef struct DSPTaskInfo DSPTaskInfo;
-typedef void (*DSPCallback)(DSPTaskInfo *task);
-
-struct DSPTaskInfo {
-    /* Hardware or OS state can change asynchronously. */
-    volatile unsigned long state;
-    /* Hardware or OS state can change asynchronously. */
-    volatile unsigned long priority;
-    /* Hardware or OS state can change asynchronously. */
-    volatile unsigned long flags;
-    unsigned short *iramMemoryAddress;
-    unsigned long iramLength;
-    unsigned long iramAddress;
-    unsigned short *dramMemoryAddress;
-    unsigned long dramLength;
-    unsigned long dramAddress;
-    unsigned short initVector;
-    unsigned short resumeVector;
-    DSPCallback initCallback;
-    DSPCallback resumeCallback;
-    DSPCallback doneCallback;
-    DSPCallback requestCallback;
-    struct DSPTaskInfo *next;
-    struct DSPTaskInfo *previous;
-    OSTime contextTime;
-    OSTime taskTime;
-};
 
 typedef void (*AXCallback)(void);
 
@@ -62,8 +35,8 @@ extern void __AXNextFrame(void *sbuffer, void *buffer);
 extern u32 __AXGetNumVoices(void);
 extern uintptr_t __AXGetCurrentProfile(void);
 
-static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320];
-static s32 __AXOutSBuffer[160];
+static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320] __attribute__((aligned(32)));
+static s32 __AXOutSBuffer[160] __attribute__((aligned(32)));
 #if VERSION != VERSION_PAL
 static DSPTaskInfo __AXDSPTask;
 #endif
@@ -173,11 +146,11 @@ void __AXOutAiCallback(void) {
 #endif
 }
 
-static void __AXDSPInitCallback(DSPTaskInfo* task) {
+static void __AXDSPInitCallback(void *task) {
     __AXDSPInitFlag = 1;
 }
 
-static void __AXDSPResumeCallback(DSPTaskInfo* task) {
+static void __AXDSPResumeCallback(void *task) {
 
     if (__AXOutDspReady == 2) {
         __AXOutDspReady = 0;
@@ -187,7 +160,7 @@ static void __AXDSPResumeCallback(DSPTaskInfo* task) {
     __AXOutDspReady = 1;
 }
 
-static void __AXDSPDoneCallback(DSPTaskInfo* task) {
+static void __AXDSPDoneCallback(void *task) {
     __AXDSPDoneFlag = 1;
     OSWakeupThread(&__AXOutThreadQueue);
 }
@@ -203,18 +176,18 @@ static void __AXDSPDoneCallback(DSPTaskInfo* task) {
     }
 
 void __AXOutInitDSP(void) {
-    __AXDSPTask.iramMemoryAddress = axDspSlave;
-    __AXDSPTask.iramLength = axDspSlaveLength;
-    __AXDSPTask.iramAddress = 0;
-    __AXDSPTask.dramMemoryAddress = __AXDramImage;
-    __AXDSPTask.dramLength = 0x2000;
-    __AXDSPTask.dramAddress = 0;
-    __AXDSPTask.initVector = 0x10;
-    __AXDSPTask.resumeVector = 0x30;
-    __AXDSPTask.initCallback = __AXDSPInitCallback;
-    __AXDSPTask.resumeCallback = __AXDSPResumeCallback;
-    __AXDSPTask.doneCallback = __AXDSPDoneCallback;
-    __AXDSPTask.requestCallback = NULL;
+    __AXDSPTask.iram_mmem_addr = axDspSlave;
+    __AXDSPTask.iram_length = axDspSlaveLength;
+    __AXDSPTask.iram_addr = 0;
+    __AXDSPTask.dram_mmem_addr = __AXDramImage;
+    __AXDSPTask.dram_length = 0x2000;
+    __AXDSPTask.dram_addr = 0;
+    __AXDSPTask.dsp_init_vector = 0x10;
+    __AXDSPTask.dsp_resume_vector = 0x30;
+    __AXDSPTask.init_cb = __AXDSPInitCallback;
+    __AXDSPTask.res_cb = __AXDSPResumeCallback;
+    __AXDSPTask.done_cb = __AXDSPDoneCallback;
+    __AXDSPTask.req_cb = NULL;
     __AXDSPTask.priority = 0;
     __AXDSPInitFlag = 0;
     __AXDSPDoneFlag = 0;

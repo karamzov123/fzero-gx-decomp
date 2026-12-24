@@ -1,4 +1,5 @@
 #include "dolphin/gx/GXStruct.h"
+#include "game/scene_models.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -12,6 +13,7 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "rel/main_rel/task_manager.h"
+#include "game/name_entry.h"
 
 
 #include "game/name_entry.h"
@@ -25,6 +27,7 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "font_color.h"
+#include "game/language.h"
 
 
 extern TaskNode *event_finish_current(void);
@@ -193,18 +196,6 @@ u8 title_name_entry_closing;
 u8 title_name_entry_resume_requested;
 
 /* fzgx:begin title_name_entry_fixed_letter_task */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-struct NameEntryLetter {
-u8 state;
-u8 timer;
-char letter[2];
-u16 x;
-u16 y;
-u16 target_x;
-u16 target_y;
-u8 index;
-GXColor color;
-};
 static inline s32 title_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
@@ -808,7 +799,7 @@ void title_name_entry_disp_main_task(void *context) {
             pulse_scale = 1.0f;
         }
         SelS_DispSpriteBG();
-        if (mode_current != 3) {
+        if (mode_current != MD_OPTION) {
             packet = sprite_default_packet;
             packet.image = 0x8F0C;
             packet.x = 167.0f;
@@ -830,7 +821,7 @@ void title_name_entry_disp_main_task(void *context) {
 
             sels_disp_message_bar(prompts[main_language]);
 #else
-            if (main_language == 5) {
+            if (main_language == LANGUAGE_JAPANESE) {
                 sels_disp_message_bar("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
             } else {
                 sels_disp_message_bar("Please enter your name.  ");
@@ -1020,7 +1011,7 @@ void title_name_entry_disp_main_task(void *context) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             font_set_color(color);
         }
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             font_set_scale((0.625f), 0.625f);
         } else {
             font_set_scale((0.5f), 0.5f);
@@ -1057,7 +1048,7 @@ static void name_entry_set_name_if_empty(void) {
     u32 i;
 
     if (title_name_entry_work->name[0] == 0) {
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             strcpy((char *)title_name_entry_work->name, "\x83G\x83t\x83[\x83\x8d");
         } else {
             strcpy((char *)title_name_entry_work->name, "\x82\x65\x81|\x82y\x82\x64\x82q\x82n");
@@ -1089,10 +1080,10 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     event_set_manager(main_manager);
     title_name_entry_work->main_task = event_set("name_entry_main", title_name_entry_main_task, 0, 0xa);
     bitmap_load(0x8f);
-    if (mode_current != 1) {
+    if (mode_current != MD_SEL) {
         bitmap_load(0x9a);
         bitmap_load(0x9e);
-        scene_models_load(1);
+        scene_models_load(SCENE_MODELS_SEL);
     }
     event_set_manager(disp_manager);
     title_name_entry_work->disp_task = event_set("name_entry_disp_main", title_name_entry_disp_main_task, 0, 0xa);
@@ -1100,7 +1091,7 @@ void title_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager,
     title_name_entry_work->pages = name_entry_pages[main_language];
     title_name_entry_work->page_count = name_entry_page_counts[main_language];
 #else
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         title_name_entry_work->pages = title_name_entry_japanese_pages;
         title_name_entry_work->page_count = 4;
     } else {
@@ -1210,9 +1201,9 @@ void title_name_entry_exit(void) {
     debug_text_clear();
     bitmap_free(0x8f);
 
-    if (mode_current != 1) {
-        if (mode_current != 3) {
-            scene_models_free(1);
+    if (mode_current != MD_SEL) {
+        if (mode_current != MD_OPTION) {
+            scene_models_free(SCENE_MODELS_SEL);
             bitmap_free(0x9a);
         }
         bitmap_free(0x9e);

@@ -10,37 +10,12 @@ typedef struct SFXAWork {
 
 SFXAWork sfxa_work;
 
-void SFXA_GetLuminance(SFXAObject *object, s32 *low, s32 *high, s32 *reverse) {
-    *reverse = object->reverse_luminance;
-    *low = object->luminance_low;
-    *high = object->luminance_high;
+void SFXA_Init(void) {
+    memset(&sfxa_work, 0, sizeof(sfxa_work));
+    sfxa_work.capacity = 8;
 }
 
-void SFXA_SetLuminance(SFXAObject *object, s32 low, s32 high, s32 reverse) {
-    object->reverse_luminance = reverse;
-    object->luminance_low = low;
-    object->luminance_high = high;
-    object->need_luminance_update = 1;
-}
-
-s32 SFXA_NeedLuminanceUpdate(SFXAObject *object) {
-    return object->need_luminance_update;
-}
-
-void SFXA_MakeSplitLumaTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table) {
-    CFT_InitSplitLumaArgbTable(table);
-}
-
-void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table) {
-    CFT_InitAlphaRampArgbTable(object->reverse_luminance, object->luminance_low, object->luminance_high, table);
-    object->need_luminance_update = 0;
-}
-
-void SFXA_Destroy(SFXAObject *object) {
-    if (object != 0) {
-        object->active = 0;
-        sfxa_work.active_count--;
-    }
+void SFXA_Finish(void) {
 }
 
 static inline SFXAObject *sfxa_FindFreeObject(void) {
@@ -71,10 +46,35 @@ SFXAObject *SFXA_Create(void) {
     return object;
 }
 
-void SFXA_Finish(void) {
+void SFXA_Destroy(SFXAObject *object) {
+    if (object != 0) {
+        object->active = 0;
+        sfxa_work.active_count--;
+    }
 }
 
-void SFXA_Init(void) {
-    memset(&sfxa_work, 0, sizeof(sfxa_work));
-    sfxa_work.capacity = 8;
+void SFXA_UpdateLuminanceTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table) {
+    CFT_InitAlphaRampArgbTable(object->reverse_luminance, object->luminance_low, object->luminance_high, table);
+    object->need_luminance_update = 0;
+}
+
+void SFXA_MakeSplitLumaTable(SFXAObject *object, s32 frame_number, CFTArgbTable *table) {
+    CFT_InitSplitLumaArgbTable(table);
+}
+
+s32 SFXA_NeedLuminanceUpdate(SFXAObject *object) {
+    return object->need_luminance_update;
+}
+
+void SFXA_SetLuminance(SFXAObject *object, s32 low, s32 high, s32 reverse) {
+    object->reverse_luminance = reverse;
+    object->luminance_low = low;
+    object->luminance_high = high;
+    object->need_luminance_update = 1;
+}
+
+void SFXA_GetLuminance(SFXAObject *object, s32 *low, s32 *high, s32 *reverse) {
+    *reverse = object->reverse_luminance;
+    *low = object->luminance_low;
+    *high = object->luminance_high;
 }

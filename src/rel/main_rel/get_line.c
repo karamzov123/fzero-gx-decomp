@@ -1,4 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* get_line.c: the course "line" debug probe. get_line_update prints the player's lateral position on its
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * get_line_sample_point rebuilds a point, its half-width and normal from a recorded sample. */
@@ -9,6 +8,7 @@
 #include "fpscr.h"
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
+#include "game/scene_work.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_mtxA_translate_y.h"
@@ -157,7 +157,7 @@ u32 get_line_sample_point(u8 *state,u32 sample_index,void *out_pos,void *out_up,
  record_count=group->count;
  if(record_count==1) probe_index=0;
  else probe_index=get_line_current_line%(record_count-1)+1;
- probe=(void*)(state+(probe_index<<7)+1024);
+ probe=(LineEntry *)&((ColiState *)state)->probes[probe_index];
  road_width=coli_get_road_width(probe,&ratio);
  if(SAMPLE_AT(sample_index)==-128) {
   while(sample_index!=0 && SAMPLE_AT(sample_index)==-128) --sample_index;

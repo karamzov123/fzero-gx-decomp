@@ -1,5 +1,5 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-/* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
+#include "dolphin/ar.h"
+#include "minmax.h"
 #include "dolphin/os_address.h"
 #include "dol/avfile.h"
 #include "types.h"
@@ -100,22 +100,6 @@ typedef struct FontAccent {
 #include "game/main_rel/font_types.h"
 
 
-/* font_make_pad_format */
-
-/* font_make_pad_format */
-typedef void (*ARQCallback)(u32);
-
-/* font_make_pad_format */
-typedef struct {
-    void *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
 
 
 extern u32 ARGetDMAStatus(void);
@@ -248,7 +232,7 @@ FontBounds font_text_bounds;
 FontBounds font_highlight_bounds;
 volatile s32 font_file_dma_busy; /* busy flag of the ARAM transfer: 1 from the start, cleared by the ARQ callback */
 volatile s32 font_glyph_dma_busy; /* busy flag of the ARAM transfer: 1 from the start, cleared by the ARQ callback */
-u8 font_aram_request[0x20];
+ARQRequest font_aram_request;
 u32 font_aram_offsets[0x2C];
 FontViewer font_test_state;
 u8 font_state_saved;
@@ -1175,6 +1159,13 @@ s32 font_parse_char_code(const u8 *value) {
     return result;
 }
 
+/* The tag's digits are 0xRRGGBBAA in a word; FontColor has the four as bytes in that order. */
+#ifdef __MWERKS__
+#define FONT_TAG_COLOR(word) (*(FontColor *)&(word))
+#else
+#define FONT_TAG_COLOR(word) ((FontColor){(word) >> 24, (word) >> 16, (word) >> 8, (word)})
+#endif
+
 s32 font_parse_tag(u8 *text, FontState *state) {
     u32 hex_value;
     u32 tag_char;
@@ -1289,12 +1280,12 @@ s32 font_parse_tag(u8 *text, FontState *state) {
     switch (mode) {
     case 0:
         if (state != NULL) {
-            state->color = *(FontColor *)&hex_value;
+            state->color = FONT_TAG_COLOR(hex_value);
         }
         break;
     case 1:
         if (state != NULL) {
-            state->color_add = *(FontColor *)&hex_value;
+            state->color_add = FONT_TAG_COLOR(hex_value);
         }
         break;
     case 2:
@@ -2337,8 +2328,7 @@ f32 font_measure(s32 mode, const char *str) {
 
     i = 0;
     font = &font_table[font_state.font];
-    /* `goto next` is the loop's continue: it skips the width accumulation */
-    while ((ch = *(cp = s + i)) != 0) {
+    for (; (ch = *(cp = s + i)) != 0; i++) {
         state = &font_state;
         c = ch;
 #if VERSION == VERSION_PAL
@@ -2365,8 +2355,7 @@ f32 font_measure(s32 mode, const char *str) {
                 } else {
                     if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
                         i += (s8)n;
-                        /* Skip glyph accumulation for this control sequence. */
-                        goto next;
+                        continue;
                     }
                     c = font_ascii_to_sjis(c);
                 }
@@ -2374,8 +2363,7 @@ f32 font_measure(s32 mode, const char *str) {
                     while (s[i] != ']') {
                         i++;
                     }
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
                 if ((u16)c == '\n') {
                     if (doLines) {
@@ -2385,14 +2373,13 @@ f32 font_measure(s32 mode, const char *str) {
                             break;
                         }
                         if (doWidth) {
-                            maxWidth = (maxWidth > width) ? maxWidth : width;
+                            maxWidth = MAX(maxWidth, width);
                             width = -p->spacing;
                         } else if (doCount) {
-                            maxCount = (maxCount > count) ? maxCount : count;
+                            maxCount = MAX(maxCount, count);
                             count = 0;
                         }
-                        /* Skip glyph accumulation for this control sequence. */
-                        goto next;
+                        continue;
                     }
                 }
                 if (doWidth) {
@@ -2401,29 +2388,26 @@ f32 font_measure(s32 mode, const char *str) {
             } else {
                 if ((u16)c == '/' && (s8)(n = font_parse_tag(cp, 0)) != 0) {
                     i += (s8)n;
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
                 if ((s32)font_furigana_markup != 0 && (u16)c == '[') {
                     while (s[i] != ']') {
                         i++;
                     }
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
                 if ((u16)c == '\n') {
                     if (doLines || !doMax) {
                         break;
                     }
                     if (doWidth) {
-                        maxWidth = (maxWidth > width) ? maxWidth : width;
+                        maxWidth = MAX(maxWidth, width);
                         width = -p->spacing;
                     } else if (doCount) {
-                        maxCount = (maxCount > count) ? maxCount : count;
+                        maxCount = MAX(maxCount, count);
                         count = 0;
                     }
-                    /* Skip glyph accumulation for this control sequence. */
-                    goto next;
+                    continue;
                 }
             }
 #if VERSION == VERSION_PAL
@@ -2433,8 +2417,7 @@ f32 font_measure(s32 mode, const char *str) {
             base = font_get_base_code(cp, state->font);
             if (font->image != -1 && (base == ' ' || base < font->first || base > font->last)) {
                 adv = font_get_char_advance(' ', state, font) & 0xFFFF;
-                /* Skip glyph accumulation for this character. */
-                goto next;
+                continue;
             } else {
                 u32 code = (u16)base;
 
@@ -2464,15 +2447,13 @@ f32 font_measure(s32 mode, const char *str) {
         } else if (doCount) {
             count++;
         }
-    next:
-        i++;
     }
 
     if (doMax) {
         if (doWidth) {
-            maxWidth = (maxWidth > width) ? maxWidth : width;
+            maxWidth = MAX(maxWidth, width);
         } else if (doCount) {
-            maxCount = (maxCount > count) ? maxCount : count;
+            maxCount = MAX(maxCount, count);
         }
     }
 
@@ -2572,7 +2553,7 @@ void font_load_file_to_aram(void)
     ARQSetChunkSize(size);
     font_file_dma_busy = 1;
     DCFlushRange(p, size);
-    ARQPostRequest((ARQRequest *)&font_aram_request[0], 1, 0, 1, (uintptr_t)p, 0xF96000,
+    ARQPostRequest(&font_aram_request, 1, 0, 1, (uintptr_t)p, 0xF96000,
         size, (ARQCallback)font_file_dma_done_callback);
 
     while (flag == 1 && font_file_dma_busy != 0) {
@@ -2605,7 +2586,7 @@ void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)
     }
 
     DCInvalidateRange(buffer, len);
-    ARQPostRequest((ARQRequest *)font_aram_request, 1, 1, 1, (uintptr_t)dest, (uintptr_t)buffer,
+    ARQPostRequest(&font_aram_request, 1, 1, 1, (uintptr_t)dest, (uintptr_t)buffer,
         len, (ARQCallback)font_glyph_dma_done_callback);
 
     while (font_glyph_dma_busy != 0) {
@@ -2675,8 +2656,6 @@ void font_test_init(void) {
         bitmap_load((prev->image >> 8) & 0xFFFF);
     }
 }
-
-// font_unused_noop: empty in retail (single blr).
 
 void font_unused_noop(void) {
 }
@@ -2803,7 +2782,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     }
 
     if (((pad_any_buttons.pressed.buttons >> 12) & 1) != 0) {
-        mode_next_submode = 52;
+        mode_next_submode = SMD_TEST_MENU;
     }
 
     font_test_draw();

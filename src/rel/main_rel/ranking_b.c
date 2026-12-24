@@ -62,7 +62,7 @@ s32 staff_roll_end_wait;
 #if VERSION == VERSION_PAL
 /* The third roll holds only its end line in PAL. */
 CreditLine staff_credit_lines_extra[] = {
-    {-2, 1820, 0, 0, 0, 0, 0, 0, 0x00FFFFFF, 0},
+    {-2, 1820, 0, 0, 0, 0, 0, 0, {0x00, 0xFF, 0xFF, 0xFF}, 0},
 };
 #endif
 CreditLine *staff_rolls[3] = {staff_credit_lines_gx, staff_credit_lines_ax, staff_credit_lines_extra};

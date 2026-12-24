@@ -26,7 +26,7 @@ The split row keeps the `align:` of the range that now starts the TU's section (
 import itertools, json, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import devprobe as d, objsig
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 import tempfile
 
 UNITS, IMPORTS = 'config/GFZE01/units.json', 'state/dataimports/GFZE01.json'
@@ -139,7 +139,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     mod, tu, sec, lo, hi = args[0], args[1], args[2], int(args[3], 16), int(args[4], 16)
     splits = f'config/GFZE01/{mod}/splits.txt'; st = open(splits).read()
-    units = json.load(open(UNITS)); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
+    units = read_units(UNITS); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
     syms = {}
     for line in open(f'config/GFZE01/{mod}/symbols.txt'):
         m = re.match(r'(\S+) = (\.\w+):0x(\w+);(?:.*?size:0x(\w+))?', line)

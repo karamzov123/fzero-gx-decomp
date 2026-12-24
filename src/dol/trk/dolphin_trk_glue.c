@@ -66,7 +66,6 @@ extern s32 ddh_cc_initinterrupts(void);
 
 void TRKEXICallBack(u32 chan, u32 context);
 
-// TRKUARTInterruptHandler: empty in retail (single blr).
 /* MetroTRK Os/dolphin/dolphin_trk_glue.c: TRKLoadContext is a CodeWarrior asm function in
  * the original. It reloads the saved register file with lmw, restores CR/LR/CTR/XER and the
  * SPRGs, clears MSR[EE|RI] with mtmsr and branches to TRKInterruptHandler, with no compiler
@@ -115,55 +114,9 @@ load_special_regs:
 void TRKLoadContext(u32 context, u32 exception) { (void)context; (void)exception; }
 #endif
 
-void TRKUARTInterruptHandler(void) {
-}
-
-void InitializeProgramEndTrap(void) {
-    u8 *trap = (u8 *)PPCHalt;
-
-    TRK_memcpy(trap + 4, EndofProgramInstruction, 4);
-    ICInvalidateRange(trap + 4, 4);
-    DCFlushRange(trap + 4, 4);
-}
-
-void TRK_board_display(const char *message) {
-    OSReport((const char *)&trk_board_display_strings, message);
-}
-
-void UnreserveEXI2Port(void) {
-    ((DBCommVoidFn)gDBCommTable.pre_continue)();
-}
-
-void ReserveEXI2Port(void) {
-    ((DBCommVoidFn)gDBCommTable.post_stop)();
-}
-
-s32 TRKWriteUARTN(const void *data, u32 size) {
-    u32 transfer_result;
-    transfer_result = ((DBCommIOFn)gDBCommTable.write)((uintptr_t)data, size);
-    return ((s32)((-transfer_result) | transfer_result) >> 31);
-}
-
-s32 TRKReadUARTN(void *data, u32 size) {
-    u32 transfer_result;
-    transfer_result = ((DBCommIOFn)gDBCommTable.read)((uintptr_t)data, size);
-    return ((s32)((-transfer_result) | transfer_result) >> 31);
-}
-
-s32 TRKPollUART(void) {
-    return ((s32 (*)(void))gDBCommTable.peek)();
-}
-
-void EnableEXI2Interrupts(void) {
-    if (TRK_Use_BBA == 0 && gDBCommTable.initialize_interrupts != 0) {
-        ((DBCommVoidFn)gDBCommTable.initialize_interrupts)();
-    }
-}
-
-s32 TRKInitializeIntDrivenUART(u32 baudRate, u32 unused_second_arg, u32 init_third_arg, void **inputPendingPtr) {
-    ((DBCommInitFn)gDBCommTable.initialize)((u32)inputPendingPtr, (u32)TRKEXICallBack, init_third_arg, (u32)inputPendingPtr);
-    ((DBCommVoidFn)gDBCommTable.open)();
-    return 0;
+void TRKEXICallBack(u32 chan, u32 context) {
+    OSEnableScheduler();
+    TRKLoadContext(context, 1280);
 }
 
 s32 InitMetroTRKCommTable(s32 transport) {
@@ -221,7 +174,53 @@ s32 InitMetroTRKCommTable(s32 transport) {
     return result;
 }
 
-void TRKEXICallBack(u32 chan, u32 context) {
-    OSEnableScheduler();
-    TRKLoadContext(context, 1280);
+s32 TRKInitializeIntDrivenUART(u32 baudRate, u32 unused_second_arg, u32 init_third_arg, void **inputPendingPtr) {
+    ((DBCommInitFn)gDBCommTable.initialize)((u32)inputPendingPtr, (u32)TRKEXICallBack, init_third_arg, (u32)inputPendingPtr);
+    ((DBCommVoidFn)gDBCommTable.open)();
+    return 0;
+}
+
+void EnableEXI2Interrupts(void) {
+    if (TRK_Use_BBA == 0 && gDBCommTable.initialize_interrupts != 0) {
+        ((DBCommVoidFn)gDBCommTable.initialize_interrupts)();
+    }
+}
+
+s32 TRKPollUART(void) {
+    return ((s32 (*)(void))gDBCommTable.peek)();
+}
+
+s32 TRKReadUARTN(void *data, u32 size) {
+    u32 transfer_result;
+    transfer_result = ((DBCommIOFn)gDBCommTable.read)((uintptr_t)data, size);
+    return ((s32)((-transfer_result) | transfer_result) >> 31);
+}
+
+s32 TRKWriteUARTN(const void *data, u32 size) {
+    u32 transfer_result;
+    transfer_result = ((DBCommIOFn)gDBCommTable.write)((uintptr_t)data, size);
+    return ((s32)((-transfer_result) | transfer_result) >> 31);
+}
+
+void ReserveEXI2Port(void) {
+    ((DBCommVoidFn)gDBCommTable.post_stop)();
+}
+
+void UnreserveEXI2Port(void) {
+    ((DBCommVoidFn)gDBCommTable.pre_continue)();
+}
+
+void TRK_board_display(const char *message) {
+    OSReport((const char *)&trk_board_display_strings, message);
+}
+
+void InitializeProgramEndTrap(void) {
+    u8 *trap = (u8 *)PPCHalt;
+
+    TRK_memcpy(trap + 4, EndofProgramInstruction, 4);
+    ICInvalidateRange(trap + 4, 4);
+    DCFlushRange(trap + 4, 4);
+}
+
+void TRKUARTInterruptHandler(void) {
 }

@@ -1451,7 +1451,7 @@ def _install(p, records, scratch):
                     symbols.write_text(text)
                 order_labels_after_functions(symbols)
                 record = dict(module=r['module'], source=r['source'], symbols=[member['symbol'] for member in group],
-                              status='matching', data=True, mw_version=None, extra_cflags=[])
+                              status='matching', data=True)
                 # matches where every unit it replaces matched (save_units normalizes)
                 members = {member['symbol'] for member in group}
                 replaced = [u for u in old_units if members & set(u.get('symbols') or [])]

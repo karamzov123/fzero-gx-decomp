@@ -4,6 +4,15 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 
+#define SI_ERROR_NO_RESPONSE 0x0008
+#define SI_ERROR_UNKNOWN 0x0040
+
+/* SIProbe / SIGetType device types */
+#define SI_GC_STEERING 0x08000000
+#define SI_GC_CONTROLLER 0x09000000
+#define SI_GC_RECEIVER 0x88000000
+#define SI_GC_WAVEBIRD 0x8B100000
+
 typedef void (*SICallback)(s32 chan, u32 sr, OSContext *context);
 
 typedef void (*SITypeAndStatusCallback)(s32 chan, u32 type);

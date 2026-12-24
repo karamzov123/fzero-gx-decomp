@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* MSL's FILE. wchar_io.c keeps its own copy with the original names. */
+/* MSL's FILE. */
 typedef u32 file_handle;
 typedef u32 file_position;
 

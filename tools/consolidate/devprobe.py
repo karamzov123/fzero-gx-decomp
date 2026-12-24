@@ -25,14 +25,21 @@ def versions_of(unit):
 
 BUILD_VERSION = {'GFZE01': 0, 'GFZP01': 1, 'GFZJ01': 2}  # configure.py's version_num
 
-def region_flags(cflags, v):
-    """The USA unit flags as configure.py writes them for region v (-DVERSION_*, -DBUILD_VERSION, includes)."""
+def region_flags(cflags, v, unit):
+    """The USA unit flags as configure.py writes them for region v (-DVERSION_*, -DBUILD_VERSION, includes,
+    and the flags the unit has in that region only)."""
+    own = (unit.get('extra_cflags_for') or {}).get(v)
+    if own is not None:
+        base = shlex.split(cflags.split(' -lang=c')[0]) + ['-lang=c']
+        level = [f for f in own if f.startswith('-O')]
+        cflags = shlex.join([level[-1] if level and f.startswith('-O') else f for f in base] +
+                            [f for f in own if not f.startswith('-O')])
     return (cflags.replace('-DVERSION_GFZE01', f'-DVERSION_{v}').replace('build/GFZE01/include', f'build/{v}/include')
             .replace('-DBUILD_VERSION=0', f'-DBUILD_VERSION={BUILD_VERSION[v]}'))
 
 def compile_all(code, mv, cflags, td, unit):
     """Objects for every region the unit builds for (flags differ in -DVERSION_* and -DBUILD_VERSION)."""
-    return [compile_text(code, mv, region_flags(cflags, v), td) for v in versions_of(unit)]
+    return [compile_text(code, mv, region_flags(cflags, v, unit), td) for v in versions_of(unit)]
 
 def compile_text(code, mv, cflags, td):
     cp = pathlib.Path(td) / 'u.c'; op = pathlib.Path(td) / 'u.o'

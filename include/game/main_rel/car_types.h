@@ -10,24 +10,24 @@
 // (librarian).
 
 #include "types.h"
+#include "dol/av_model_archive.h"
+#include "game/main_rel/cpu_driver.h"
+#include "dol/av_model.h"
 #include "layout_check.h"
 #include "game/vec3.h"
-#include "game/main_rel/cpu_driver.h"
 
-typedef struct CarModelItem {
-    u32 flags;
-    u8 pad_4[0x1C];
-} CarModelItem;
+/* Car::lod, named by the car test screen (lod_names). */
+enum {
+    CARLOD_HI,
+    CARLOD_MHI,
+    CARLOD_MLOW,
+    CARLOD_LOW,
+    CARLOD_CRASH,
+    CARLOD_NODISP,
+};
 
 /* one model of a machine */
-typedef struct CarModel {
-    u8 pad_0[8];
-    Vec3 center;
-    f32 radius;
-    u16 ntex;
-    u8 pad_1A[0x26];
-    CarModelItem items[1];
-} CarModel;
+typedef AvModel CarModel;
 
 typedef struct CarModelEntry {
     CarModel *model;
@@ -57,11 +57,7 @@ typedef struct CarTex {
     u16 pad_e;
 } CarTex;
 
-typedef struct CarTexList {
-    u32 count;
-    CarTex *items;
-    u32 file;
-} CarTexList;
+struct AvTextureDataFile;  /* the loaded file behind an AvTextureList (avload.c) */
 
 #include "game/main_rel/parts.h"
 
@@ -305,7 +301,7 @@ typedef struct Car {
     CarBody *body;
     u8 *part_mtxs;
     CarLod lods[6];
-    CarTexList *tex[4];
+    struct AvTextureList *tex[4];
     u8 lod_mask;
     u8 pad_38D[0x3];
     u32 flags;

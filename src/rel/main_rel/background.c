@@ -3,9 +3,11 @@
 #include "game/main_rel/car_types.h"
 #include "dolphin/os_address.h"
 #include "rel/main_rel/course_background.h"
+#include "game/mode.h"
 #include "game/scene_models.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -22,6 +24,7 @@
 #include "psvec_set_xyz.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "dol/av_model.h"
 #include "rel/main_rel/background_curve.h"
 #include "fpscr.h"
@@ -30,6 +33,7 @@
 #include "rel/main_rel/car_test.h"
 #include "rel/main_rel/screen_effect.h"
 #include "mathutil_lc.h"
+#include "mathutil.h"
 #include "version.h"
 #include "game/rand.h"
 #include "rel/main_rel/coli_api.h"
@@ -44,6 +48,7 @@ typedef struct {
 
 
 #include "game/main_rel/background_tables.h"
+#include "minmax.h"
 
 typedef struct {
     char *name;
@@ -682,7 +687,28 @@ char *background_file_names[22] = {
     NULL,
 };
 u32 background_work_sizes[22] = {
-    0x0, 0x4, 0x202C0, 0x202C0, 0x18B0, 0x18B0, 0xFD80, 0xFD80, 0x1C60, 0x1C60, 0x226C, 0x764, 0x764, 0x174, 0x1B1E8, 0x1704, 0x2748, 0x4, 0x4, 0x157CC, 0x128, 0x0,
+    0x0,
+    sizeof(BgMutWork),
+    sizeof(BgPorWork),
+    sizeof(BgPorWork),
+    sizeof(BgBigWork),
+    sizeof(BgBigWork),
+    sizeof(BgLigWork),
+    sizeof(BgLigWork),
+    sizeof(BgSanWork),
+    sizeof(BgSanWork),
+    sizeof(BgForWork),
+    sizeof(BgFirWork),
+    sizeof(BgFirWork),
+    sizeof(BgCasWork),
+    sizeof(BgMetWork),
+    sizeof(BgTowWork),
+    sizeof(BgAurWork),
+    sizeof(BgMutWork),
+    sizeof(BgMutWork),
+    sizeof(BgRaiWork),
+    sizeof(BgWinGxWork),
+    0x0,
 };
 BackgroundNameRule *background_model_rules[22] = {
     NULL,
@@ -1099,7 +1125,7 @@ void background_init(void)
         current_background.frames[i] = 0;
         current_background.frames_f32[i] = 0.0f;
     }
-    current_background.add_color = background_add_colors[current_background.index > 0 ? current_background.index : 0];
+    current_background.add_color = background_add_colors[MAX(current_background.index, 0)];
     for (i = 0; i < 4; i++) {
         background_last_car_pos[i] = vec_zero();
         background_last_draw_areas[i] = 0;
@@ -1130,12 +1156,12 @@ void background_init(void)
     current_background.view_lod = *view_lod;
     current_background.anim_time_offset = 0.0f;
     mode = mode_current;
-    if (mode == 9 && hud_story_source.anim_time_offset != 0) {
+    if (mode == MD_STORY && hud_story_source.anim_time_offset != 0) {
         current_background.anim_time_offset = *hud_story_source.anim_time_offset;
         hud_story_source.anim_time_offset = 0;
     }
     current_background.difficulty_mask = 0xF00;
-    if (mode == 9) {
+    if (mode == MD_STORY) {
         switch (story_progress.difficulty) {
         case 0:
             current_background.difficulty_mask = 0x100;
@@ -1186,7 +1212,7 @@ void BackGroundCalc(void *context) {
         current_background.steps[i] = 0;
         switch (i) {
         case 1:
-            if ((s16)game_get_submode() != 0x27) {
+            if ((s16)game_get_submode() != SMD_GAME_COURSE_VIEW) {
                 current_background.steps[i] = 1;
             }
             break;
@@ -1201,7 +1227,7 @@ void BackGroundCalc(void *context) {
         current_background.frames_f32[i] = current_background.frames[i];
     }
     current_background.wobble_phase++;
-    if (mode_current == 10) {
+    if (mode_current == MD_TITLE) {
         current_background.steps[1] = 0;
         current_background.frames[1] = 6885000;
         current_background.frames_f32[1] = 6885000.0f;
@@ -1635,7 +1661,7 @@ void background_update_object_anims(CourseObject *obj, s32 count, s32 reset) {
         t += anim->start;
         t /= 60.0f;
         if (obj->anim_flags & 0x80) {
-            if (mode_current == 9 && hud_story_source.anim_time_offset != 0) {
+            if (mode_current == MD_STORY && hud_story_source.anim_time_offset != 0) {
                 current_background.anim_time_offset -= *hud_story_source.anim_time_offset;
                 hud_story_source.anim_time_offset = 0;
             }
@@ -1699,7 +1725,6 @@ typedef struct BackgroundSweepPrevPos BackgroundSweepPrevPos;
 extern s32 coli_sweep_course(void *, BackgroundSweepPrevPos *, void *, void *, u32, void *, u32, void *, void *, void *);
 
 #define STATE (*state)
-#define SCALE_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 void background_draw_object_range(CourseObject *objects, u32 first, u32 last, DrawMtxVec *mtx) {
     static CourseModelLod keys_a[4] = {
@@ -1816,11 +1841,10 @@ void background_draw_object_range(CourseObject *objects, u32 first, u32 last, Dr
             }
             /* the field reads stay expression temporaries (CSE'd by the
                compiler) so the conditional result is copied into max_scale */
-#define BURNER_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SCALE_X (objects->scale.x)
 #define SCALE_Y (objects->scale.y)
 #define SCALE_Z (objects->scale.z)
-            max_scale = BURNER_MAX(BURNER_MAX(SCALE_X, SCALE_Y), SCALE_Z);
+            max_scale = MAX(MAX(SCALE_X, SCALE_Y), SCALE_Z);
             billboard_flags = objects->flags;
             if ((billboard_flags & 0x300) != 0) background_apply_billboard((billboard_flags >> 8) & 3);
         }
@@ -2149,7 +2173,7 @@ void background_setup_view(void) {
         game_scene_work->maxEntries = game_scene_work->maxEntries >> 1;
         game_scene_work->entries += game_scene_work->maxEntries;
     }
-    if (view_count == 1 && game_get_submode() == 42) {
+    if (view_count == 1 && game_get_submode() == SMD_GAME_RACE_RESULT) {
         data->multi_view = 1;
     }
 }
@@ -2205,17 +2229,13 @@ void background_pull_mtx_toward_view(void *center, f32 radius) {
     f32 x;
     f32 y;
     f32 z;
-    f32 squared;
     f32 length;
 
     mathutil_mtxA_tf_point(center, &value);
     x = value.x;
     y = value.y;
     z = value.z;
-    squared = x * x;
-    squared += y * y;
-    squared += z * z;
-    length = mathutil_sqrt(squared);
+    length = mathutil_sqrt(mathutil_sum_of_sq_3(x, y, z));
 
     if (length > 0.01f + radius) {
         mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
@@ -2434,7 +2454,7 @@ u32 background_get_view_count_mask(void) {
         result = 1;
     }
 
-    if (mode == 1 && (s16)game_get_submode() == 0x2a &&
+    if (mode == 1 && (s16)game_get_submode() == SMD_GAME_RACE_RESULT &&
         result_mode != 0xa && result_mode != 0x8) {
         result = 2;
     }
@@ -2626,9 +2646,6 @@ s32 background_register_start_model(s32 rule_index, void **entry) {
     }
 }
 
-/* Retail TU .data objects in retail order: MWCC addresses them off one section base
-   burner_str_oce_lightmap_a, so the unit defines them; its copy is dropped at integration. */
-
 void background_find_start_models(int course_id) {
     static BackgroundNameRule board_rules[] = {
         {1, "S_BOARD"},
@@ -2651,28 +2668,23 @@ void background_find_start_models(int course_id) {
     background_for_each_named_model(table, (FilterCallback)background_register_start_model);
 }
 
-typedef struct {
-    u8 pad[0x468];
-    f32 value;
-} ColiStateGridView;
-
 void background_init_start_grid(void) {
     f32 value;
     s32 offset;
     s32 i;
     s32 count;
-    ColiStateGridView *result;
+    ColiState *result;
 
     value = 0.0f;
     current_background.start_board_active = 1;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         current_background.grid_car_count = car_get_count();
     } else {
         current_background.grid_car_count = 0x1e;
     }
 
     if (stcoli_data != 0) {
-        result = (ColiStateGridView *)coli_get_state();
+        result = (ColiState *)coli_get_state();
         count = stcoli_data->segment_count;
         if (count > 0) {
             count--;
@@ -2680,7 +2692,7 @@ void background_init_start_grid(void) {
             count = 0;
         }
         coli_calc_road_frames(count, 1.0f, 0);
-        value = result->value;
+        value = result->probes[0].road_flat_width;
     }
 
     i = 0;
@@ -2719,11 +2731,11 @@ void background_draw_start_grid(void) {
         angle = (s16)(bg_curve_eval(x, 5, keys) * 182.04445f);
 #if VERSION == VERSION_JPN
         /* GFZJ01 has no game_is_rolling_start gate on this trigger. */
-        if (3.0 == x && (s16)game_get_submode() == 0x28) {
+        if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START) {
             sound_se_play(0xa9091700);
         }
 #else
-        if (3.0 == x && (s16)game_get_submode() == 0x28 && game_is_rolling_start() == 0) {
+        if (3.0 == x && (s16)game_get_submode() == SMD_GAME_RACE_START && game_is_rolling_start() == 0) {
             sound_se_play(0xa9091700);
         }
 #endif

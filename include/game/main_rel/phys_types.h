@@ -12,6 +12,65 @@
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/background_curve.h"
 
+/* Bits of a phys object's flags, named by the table phys_print_flags_at_obj prints. */
+#define PHYS_NODISP (1ULL << 0)
+#define PHYS_NOCALC (1ULL << 1)
+#define PHYS_INFO (1ULL << 2)
+#define PHYS_NOGRAVITY (1ULL << 3)
+#define PHYS_NOCOLI_CAR (1ULL << 4)
+#define PHYS_NOCOLI_STG (1ULL << 5)
+#define PHYS_NOCOLI_PHYS (1ULL << 6)
+#define PHYS_DISPVEC (1ULL << 7)
+#define PHYS_NOAIR (1ULL << 8)
+#define PHYS_INFCAR (1ULL << 9)
+#define PHYS_CARHIT_VANISH (1ULL << 10)
+#define PHYS_BY_COLIDATA (1ULL << 11)
+#define PHYS_FLG_INFO (1ULL << 12)
+#define PHYS_STOP (1ULL << 13)
+#define PHYS_CHK_BYCOL (1ULL << 14)
+#define PHYS_LAND (1ULL << 15)
+#define PHYS_UPD_LOAD_NRM (1ULL << 16)
+#define PHYS_ID_SECT_DISP (1ULL << 17)
+#define PHYS_NOSENT (1ULL << 18)
+#define PHYS_SENT (1ULL << 19)
+#define PHYS_COLI_DISP (1ULL << 20)
+#define PHYS_DISP_VELOCITY (1ULL << 21)
+#define PHYS_DISP_NORMAL (1ULL << 22)
+#define PHYS_NOCOLI_SENT (1ULL << 23)
+#define PHYS_USE_TRNSL (1ULL << 24)
+#define PHYS_OBEY_BG_OP (1ULL << 25)
+#define PHYS_DIF_SECT_OK (1ULL << 26)
+#define PHYS_STABLE (1ULL << 27)
+#define PHYS_STAY (1ULL << 28)
+#define PHYS_HIT_PHYS (1ULL << 29)
+#define PHYS_HIT_STG (1ULL << 30)
+#define PHYS_HIT_CAR (1ULL << 31)
+#define PHYS_LAND2STAND (1ULL << 32)
+#define PHYS_COLI_P_CAR (1ULL << 33)
+#define PHYS_OUTOF_CLIP (1ULL << 34)
+#define PHYS_GET (1ULL << 35)
+#define PHYS_OBEY_STCOLI (1ULL << 36)
+#define PHYS_USE_SHADOW (1ULL << 37)
+#define PHYS_IGN_UPVEC (1ULL << 38)
+#define PHYS_DMG_CAR (1ULL << 39)
+#define PHYS_LATE_VANISH (1ULL << 40)
+#define PHYS_RIVIVE (1ULL << 41)
+#define PHYS_EFFECT (1ULL << 42)
+#define PHYS_POST_BG (1ULL << 43)
+#define PHYS_FLG2 (1ULL << 44)
+#define PHYS_FLG1 (1ULL << 45)
+#define PHYS_FLG0 (1ULL << 46)
+
+/* A phys object's type, named by phys_type_names. */
+enum {
+    PHYS_TYPE_PYLON,
+    PHYS_TYPE_FLAG0,
+    PHYS_TYPE_ROCK,
+    PHYS_TYPE_SROCK,
+    PHYS_TYPE_COIN,
+    PHYS_TYPE_ETANK,
+};
+
 /* One 0x1A8-byte entry of the six physics tables at phys_pylon_objs. Every phys.c view of it (the
  * collision, landing, hit and debug blocks) is this record. */
 typedef struct PhysObj {

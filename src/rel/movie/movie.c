@@ -1,6 +1,8 @@
 #include "sofdec/mwply.h"
 #include "dolphin/os_address.h"
 #include "types.h"
+#include "game/scene_models.h"
+#include "game/load_handle.h"
 #include "game/movie_display.h"
 #include "game/movie_player_table.h"
 #include "game/rel_module.h"
@@ -28,6 +30,8 @@
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/mode_api.h"
+#include "dolphin/ar.h"
+#include "minmax.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -78,30 +82,12 @@ typedef struct MovieSubtitle {
     u8 text[0x100];
 } MovieSubtitle;
 
-typedef struct MovieSubmode {
-    char name[0x20];
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} MovieSubmode;
-
 typedef struct MovieMenuEntry {
     u8 x;
     u8 y;
     s16 id;
     char name[0x40];
 } MovieMenuEntry;
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    void (*callback)(u32);
-} ARQRequest;
 
 /* one pad's button words: held, trigger and repeat */
 
@@ -148,7 +134,7 @@ extern s32 sprite_draw_now(FontDrawPacket *);
 extern s32 sprite_draw_pixels_now(FontDrawPacket *, u32, s16, s16, void *);
 extern void ADXT_Stop(void *);
 extern void ADXT_Pause(void *, s32);
-extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, void (*)(u32));
+extern void ARQPostRequest(ARQRequest *, u32, u32, u32, uintptr_t, uintptr_t, u32, ARQCallback);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
@@ -269,17 +255,17 @@ void _prolog(void) {
     event_init(sPlayMainEventManager, 2);
     event_init(sPlayDispEventManager, 2);
     StaffRollStop();
-    if (mode_prev != 9) {
+    if (mode_prev != MD_STORY) {
         load_mode_bitmaps(8);
     }
     system_cursor.countdown = 0;
     system_cursor.selected = 0;
-    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) { mode_next_submode = 0x83; } else { mode_next_submode = 0x82; }
+    if (strcmp(movie_script_commands[0], "TESTMODE") != 0) { mode_next_submode = SMD_MOVIE_MPEG; } else { mode_next_submode = SMD_MOVIE_TEST; }
     rel_loader_mode_main = movie_mode_main;
     rel_loader_mode_draw = movie_mode_draw;
     rel_loader_submode_init = movie_submode_init;
     rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), &sRelInfo);
-    if (mode_prev != 0xF) {
+    if (mode_prev != MD_PROFILE) {
         screen_fade_set_alpha(0.0f);
     } else {
         fade_begin(1, 0xF, sStaffRollDispEventManager);
@@ -337,7 +323,7 @@ void _epilog(void) {
 }
 /* fzgx:end _epilog */
 
-MovieSubmode movie_submodes[4] = {
+NamedSubmodeEntry movie_submodes[4] = {
     { "SMD_MOVIE_TOP", mode_submode_error_init, mode_submode_noop_main, mode_submode_noop_exit },
     { "SMD_MOVIE_TEST", movie_test_init, movie_test_main, movie_test_exit },
     { "SMD_MOVIE_MPEG", movie_mpeg_init, movie_mpeg_main, movie_mpeg_exit },
@@ -412,10 +398,10 @@ MovieMenuEntry movie_test_menu[63] = {
 
 /* fzgx:begin movie_submode_init */
 void movie_submode_init(void) {
-    MovieSubmode *task;
+    NamedSubmodeEntry *task;
 
     task = movie_submodes;
-    task += mode_current_submode - 129;
+    task += mode_current_submode - SMD_MOVIE_TOP;
     rel_loader_submode_main = task->main;
     rel_loader_submode_exit = task->exit;
     task->init();
@@ -450,7 +436,7 @@ void movie_mpeg_init(void) {
         bitmap_load(0x9a);
         bitmap_load(0x9b);
         bitmap_load(0x93);
-        scene_models_load(1);
+        scene_models_load(SCENE_MODELS_SEL);
     }
     if (sLogo) {
         bitmap_load(1);
@@ -529,7 +515,7 @@ void movie_mpeg_main(void) {
             movie_display.skipped = flags;
         }
     } else if (sMode == -1) {
-        if (mode_prev == 15) {
+        if (mode_prev == MD_PROFILE) {
             sMode = 2;
             fade_begin(0, 15, sStaffRollDispEventManager);
         } else {
@@ -551,7 +537,7 @@ void movie_mpeg_exit(void) {
         bitmap_free(154);
         bitmap_free(155);
         bitmap_free(147);
-        scene_models_free(1);
+        scene_models_free(SCENE_MODELS_SEL);
     }
     if (sLogo != 0) {
         bitmap_free(1);
@@ -586,7 +572,7 @@ void movie_test_init(void) {
     bitmap_load(154);
     bitmap_load(155);
     bitmap_load(147);
-    scene_models_load(1);
+    scene_models_load(SCENE_MODELS_SEL);
     screen_fade_set_alpha(0.0f);
 }
 /* fzgx:end movie_test_init */
@@ -831,7 +817,7 @@ void movie_test_main(void) {
     }
 
     if (PAD_BIT(pad_any_buttons.pressed.buttons, 12) && !PAD_BIT(pad_any_buttons.held.analog, 9)) {
-        mode_next = 10;
+        mode_next = MD_TITLE;
     }
 }
 /* fzgx:end movie_test_main */
@@ -844,7 +830,7 @@ void movie_test_exit(void) {
     bitmap_free(154);
     bitmap_free(155);
     bitmap_free(147);
-    scene_models_free(1);
+    scene_models_free(SCENE_MODELS_SEL);
 }
 /* fzgx:end movie_test_exit */
 
@@ -935,7 +921,7 @@ void movie_mpeg_play_init(void) {
     GXInitTexObj(&sTexUV, sPlaneUV[0], sWidth / 2, sHeight / 2, 3, 0, 0, 0);
     GXInitTexObjLOD(&sTexY, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXInitTexObjLOD(&sTexUV, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-    if (mode_prev != 15) {
+    if (mode_prev != MD_PROFILE) {
         sCaptureSize = OSRoundUp32B(GXGetTexBufferSize(320, 224, 1, 0, 0));
         sCapture = alloc_from_heap(__OSCurrHeap, sCaptureSize, "movie.c", VERSION_SELECT(1089, 1118, 1067));
         DCInvalidateRange(sCapture, sCaptureSize);
@@ -1250,7 +1236,7 @@ void movie_mpeg_play_main(void *context) {
                 continue;
             }
             textY = ((s8)screen_is_wide() ? 360 : 334);
-            maxDuration = duration > maxDuration ? duration : maxDuration;
+            maxDuration = MAX(duration, maxDuration);
 #if VERSION != VERSION_JPN
             if (!sSubtitles) {
                 continue;
@@ -1388,7 +1374,6 @@ s16 movie_parse_number(u8 *text, s8 start, s8 count) {
 /* fzgx:end movie_parse_number */
 
 /* fzgx:begin movie_mpeg_play_disp */
-#define TEMPLATE sprite_default_packet
 #define FIFO_Z 0.00010000000474974513f
 
 void movie_mpeg_play_disp(void *context) {
@@ -1430,7 +1415,7 @@ void movie_mpeg_play_disp(void *context) {
 #else
         sels_disp_message_bar("Now Playing a Movie. ");
 #endif
-        title = TEMPLATE;
+        title = sprite_default_packet;
         title.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
         title.x = 167.0f;
         title.y = 38.0f;
@@ -1441,7 +1426,7 @@ void movie_mpeg_play_disp(void *context) {
     }
     if (sLogo != 0) {
         sprite_set_wide_anchor(16);
-        logo = TEMPLATE;
+        logo = sprite_default_packet;
         logo.image = 256;
         logo.x = 16.0f;
         logo.y = 464.0f;
@@ -1452,7 +1437,7 @@ void movie_mpeg_play_disp(void *context) {
         SprToBuf(&logo);
         sprite_clear_wide_anchor();
         sprite_set_wide_anchor(624);
-        logo = TEMPLATE;
+        logo = sprite_default_packet;
         logo.image = 257;
         logo.x = 616.0f;
         logo.y = 424.0f;
@@ -1483,7 +1468,7 @@ void movie_mpeg_play_disp(void *context) {
         x = sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f);
         h = sHeight;
         y = sPosY + (f32)((screenH - (s16)(h * sScaleX)) / 2.0f);
-        picture = TEMPLATE;
+        picture = sprite_default_packet;
         width = (sWidth * sScaleX) / 8.0f;
         picture.x = (s16)x;
         picture.y = (480.0f * (s16)y) / screenH;
@@ -1494,7 +1479,7 @@ void movie_mpeg_play_disp(void *context) {
         picture.color = (GXColor){0, 0, 0, 255};
         sprite_draw_now(&picture);
         if (entry->type == 3) {
-            picture = TEMPLATE;
+            picture = sprite_default_packet;
             picture.y = (480.0f * (s16)y) / screenH;
             picture.x = (s16)x;
             picture.scale_x *= (sWidth * sScaleX) / 320.0f;
@@ -1503,7 +1488,7 @@ void movie_mpeg_play_disp(void *context) {
             sprite_draw_now(&picture);
         } else if (entry->type == 4) {
             if (entry->param < game_get_capture_count()) {
-                picture = TEMPLATE;
+                picture = sprite_default_packet;
                 picture.y = (480.0f * (s16)y) / screenH;
                 picture.x = (s16)x;
                 picture.scale_x *= (sWidth * sScaleX) / 320.0f;
@@ -1593,10 +1578,10 @@ void movie_mpeg_play_disp(void *context) {
             right = left + (sWidth * sScaleX);
             GXPosition3f32(right, top, FIFO_Z);
             GXTexCoord2u16(1, 0);
-            GXWGFifo.f32 = right;
+            GX_WRITE_F32(right);
             bottom = top + (f32)(h * sScaleY);
-            GXWGFifo.f32 = bottom;
-            GXWGFifo.f32 = FIFO_Z;
+            GX_WRITE_F32(bottom);
+            GX_WRITE_F32(FIFO_Z);
             GXTexCoord2u16(1, 1);
             GXPosition3f32(left, bottom, FIFO_Z);
             GXTexCoord2u16(0, 1);
@@ -1608,7 +1593,7 @@ void movie_mpeg_play_disp(void *context) {
     }
     sprite_save_wide_anchor();
     sprite_clear_wide_anchor();
-    fade = TEMPLATE;
+    fade = sprite_default_packet;
     fade.x = (s16)(sPosX + (f32)((screenW - (s16)(sWidth * sScaleX)) / 2.0f));
     fade.y = (480.0f * (s16)(sPosY + (f32)((screenH - (s16)(sHeight * sScaleX)) / 2.0f))) / screenH;
     fade.z = 0.10001f;

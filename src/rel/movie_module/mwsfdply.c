@@ -12,7 +12,7 @@ extern int SFD_Pause(SfdHandle *sfd, int paused);                  /* SFD_Pause 
 extern int SFD_GetPaStat(SfdHandle *sfd);                              /* SFD_GetPaStat */
 extern int SFD_Stop(SfdHandle *sfd);                              /* SFD_Stop */
 extern int SFD_Start(SfdHandle *sfd);                              /* SFD_Start */
-extern int SFD_GetCond(SfdHandle *sfd, int condition, int *value);   /* SFD_GetCond */
+extern int SFD_GetCond(SfdHandle *sfd, int condition, intptr_t *value);   /* SFD_GetCond */
 extern void MWSFFRM_InitSfhInfTable(MwsPlayer *player);                          /* MWSFFRM_InitSfhInfTable */
 extern void mwPlyLinkStm(MwsPlayer *player, int link);                /* mwPlyLinkStm */
 extern void MWSTM_ReqStop(ADXStream *stream);                          /* MWSTM_ReqStop */
@@ -188,7 +188,7 @@ void mwSfdStop(MwsPlayer *player) {
 
 static inline void mwsfply_Pause(MwsPlayer *player, int paused) {
     SfdHandle *sfd;
-    int pause_status;
+    intptr_t pause_status;
 
     if (MWSFD_IsEnableHndl(player) == 0) {
         MWSFSVM_Error("E1122604 mwSfdPause; handle is invalid.");

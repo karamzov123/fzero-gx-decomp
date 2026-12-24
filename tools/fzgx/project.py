@@ -37,6 +37,89 @@ def default_compiler(module: str) -> str:
     if module == "main":
         return "GC/1.2.5n"
     return "GC/2.0" if module == "movie_module" else "GC/2.5"
+
+
+def _library(version: Optional[str] = None, flags: str = "", flags_for: Optional[Dict[str, str]] = None) -> tuple:
+    return version, flags.split(), {v: f.split() for v, f in (flags_for or {}).items()}
+
+
+# Compiler and flags shared by the units of one library, for configure.py and the tools. A unit's
+# library is its "library" entry, else the source prefix below, else only its module's compiler.
+# units.json states mw_version or extra_cflags only where a unit differs, replacing the whole value.
+# -fp_contract off is MWCC's default (Super Monkey Ball's Makefile sets it on for the Metrowerks
+# runtime only); configure.py's base flags turn it on. Game code fuses only in mathutil's asm kernels.
+LIBRARIES = {
+    "dol/adx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
+    "dol/ahx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
+    "dol/av/": _library("GC/2.5", "-fp_contract off"),
+    "dol/axart/": _library(flags="-fp_contract off"),
+    "dol/axfx/": _library(flags="-fp_contract off"),
+    "dol/dvd/": _library(flags="-fp_contract off"),
+    "dol/gx/": _library(flags="-fp_contract off"),
+    "dol/mtx/": _library(flags="-fp_contract off"),
+    "dol/os/": _library(flags="-fp_contract off"),
+    "dol/render/": _library("GC/2.5", "-fp_contract off"),
+    # Metrowerks runtime and fdlibm; one compiler with "msl" below, which needs GC/2.5 or later.
+    "dol/runtime/": _library("GC/2.6", "-str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
+    "dol/sasnd/": _library("GC/1.3.2", "-use_lmw_stmw on -inline auto,deferred"),
+    "dol/trk/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
+    # CRI's MPV library: top-down inlining without size limits, see docs/CRI_COMPILER.md. Before the module's own line.
+    "rel/movie_module/mpv": _library(flags='-use_lmw_stmw on -str reuse,readonly -inline auto,deferred '
+                                           '-pragma "inline_bottom_up off" -inline level=8'),
+    "rel/movie_module/": _library(flags="-use_lmw_stmw on -str reuse,readonly -inline auto,deferred"),
+    "rel/": _library(flags="-fp_contract off"),  # the other RELs are game code; movie_module, CRI's, keeps the base flag
+    # Metrowerks C library: its files lie in dol/ and dol/runtime/, so they name it. Japan links the debug build.
+    "msl": _library("GC/2.6", "-str reuse,pool,readonly -use_lmw_stmw on -inline auto,deferred",
+                    {"GFZJ01": "-str reuse,pool,readonly -use_lmw_stmw on -O0,p -opt schedule,peephole "
+                               "-inline off,deferred"}),
+    # The debugger's connection drivers and the EXI2 library under them lie in dol/trk/ and name theirs.
+    "cust_connection": _library("GC/1.3.2", "-str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
+    "amcExi2": _library("GC/1.2.5"),
+    # Dolphin SDK: the module's compiler and no flags, for its files that lie in another library's directory.
+    "sdk": _library(),
+}
+
+
+def library_settings(u: dict) -> tuple:
+    """(compiler, flags, per-version flags) a unit has when it states none of its own."""
+    name = u.get("library")
+    if not name and not u.get("asm"):  # assembly units are not compiled: no library settings
+        name = next((k for k in LIBRARIES if u["source"].startswith(k)), None)
+    version, flags, flags_for = LIBRARIES[name] if name else _library()
+    return (version or default_compiler(u["module"]), list(flags),
+            {v: list(f) for v, f in flags_for.items()})
+
+
+def resolve_units(units: List[dict]) -> List[dict]:
+    """Fill in, in place, the settings each unit takes from its library."""
+    for u in units:
+        version, flags, flags_for = library_settings(u)
+        if u.get("mw_version") is None:
+            u["mw_version"] = version
+        if "extra_cflags" not in u:
+            u["extra_cflags"] = flags
+            if flags_for:
+                u.setdefault("extra_cflags_for", flags_for)
+    return units
+
+
+def read_units(path) -> List[dict]:
+    """A unit list (units.json or regional_fragments.json) with every unit's settings filled in."""
+    return resolve_units(json.loads(Path(path).read_text()))
+
+
+def _without_library_settings(u: dict) -> dict:
+    version, flags, flags_for = library_settings(u)
+    out = dict(u)
+    if out.get("mw_version") in (None, version):
+        out.pop("mw_version", None)
+    if out.get("extra_cflags") == flags and (not flags_for or out.get("extra_cflags_for") == flags_for):
+        del out["extra_cflags"]
+        if flags_for:
+            del out["extra_cflags_for"]
+    return out
+
+
 # Ledger, locks, saved attempts and caches: outside build/ on purpose (a build wipe must not lose state).
 STATE_DIR = ROOT / ".fzgx"
 
@@ -103,7 +186,8 @@ def load_json_retry(path: Path, tries: int = 20, delay: float = 0.1):
             time.sleep(delay)
 
 def dump_units(units: List[dict]) -> str:
-    """units.json text: indent 2, with each matching_for list on one line."""
+    """units.json text: indent 2, with each matching_for list on one line and without the
+    settings that each unit takes from its library."""
     def order(u: dict) -> dict:  # matching_for right after status
         out = {}
         for k, v in u.items():
@@ -112,7 +196,7 @@ def dump_units(units: List[dict]) -> str:
             if k == "status" and "matching_for" in u:
                 out["matching_for"] = u["matching_for"]
         return out
-    text = json.dumps([order(u) for u in units], indent=2) + "\n"
+    text = json.dumps([order(_without_library_settings(u)) for u in units], indent=2) + "\n"
     return re.sub(r'"matching_for": \[\s*([^\]]*?)\s*\]',
                   lambda m: '"matching_for": [' + ", ".join(x.strip() for x in m.group(1).split(",")) + "]", text)
 
@@ -651,11 +735,11 @@ class Project:
     def _for_version(self, units: List[dict]) -> List[dict]:
         """GFZE01 sees the list as stored; another version sees only the units that match it."""
         if self.is_canonical:
-            return units
+            return resolve_units(units)
         fragments = self.units_path.with_name("regional_fragments.json")
         if fragments.exists():
             units.extend(json.loads(fragments.read_text()))
-        return [u for u in units if unit_matches(u, self.version)]
+        return resolve_units([u for u in units if unit_matches(u, self.version)])
 
     def unit_record(self, unit_source: str) -> Optional[dict]:
         """units.json entry for a split unit name (the `source` field), if configured."""
@@ -703,13 +787,17 @@ class Project:
         return self._for_version(json.loads(text))
 
     def _for_version(self, units: List[dict]) -> List[dict]:
-        """GFZE01 sees the list as stored; another version sees only the units that match it."""
+        """GFZE01 sees the list as stored; another version sees only the units that match it,
+        with its own flags."""
         if self.is_canonical:
-            return units
+            return resolve_units(units)
         fragments = self.units_path.with_name("regional_fragments.json")
         if fragments.exists():
             units.extend(json.loads(fragments.read_text()))
-        return [u for u in units if unit_matches(u, self.version)]
+        units = resolve_units([u for u in units if unit_matches(u, self.version)])
+        for u in units:
+            u["extra_cflags"] = (u.get("extra_cflags_for") or {}).get(self.version, u["extra_cflags"])
+        return units
 
     def unit_record(self, unit_source: str) -> Optional[dict]:
         """units.json entry for a split unit name (the `source` field), if configured."""

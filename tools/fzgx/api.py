@@ -800,13 +800,11 @@ def submit(p: Project, symbol: str, agent: str = "unknown", message: str = "",
             cr = carve(p, symbol)
             unit_src = cr.source
             l.db.execute("UPDATE functions SET unit=? WHERE symbol=?", (unit_src, key))
-            # a version the oracle chose among the module's candidates is the unit's version
-            if not mw_version and res.mw_version and res.mw_version != oracle.module_flags(p, sym.module)[1]:
-                mw_version = res.mw_version
-            if extra_cflags is None and getattr(res, "extra_cflags", None):
-                extra_cflags = res.extra_cflags
-            if mw_version is not None or extra_cflags is not None:
-                _set_unit_opts(p, unit_src, mw_version, extra_cflags)
+            # store what was checked: the unit's library may default to something else
+            mw_version = mw_version or res.mw_version or oracle.module_flags(p, sym.module)[1]
+            if extra_cflags is None:
+                extra_cflags = res.extra_cflags or []
+            _set_unit_opts(p, unit_src, mw_version, extra_cflags)
         except Exception as e:
             return {"ok": False, "error": f"carve failed: {e}"}
     if _is_revise(agent):

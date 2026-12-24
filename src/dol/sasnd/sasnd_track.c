@@ -1,5 +1,5 @@
-/* Built with the sasnd set and -inline auto: retail inlines the four Get helpers at some sites and calls them at
- * others. */
+/* Built with -inline auto,deferred like the other sasnd files: retail inlines the four Get
+ * helpers at some sites and calls them at others. */
 #include "msl/float_limits.h"
 #include "sasnd/sasnd.h"
 #include "ppc_intrinsics.h"
@@ -133,19 +133,6 @@ static inline void PlayTrack(u32 track, u32 key) {
     }
 }
 
-/* Stops the tracks that play a bank. */
-void SndStopBankTracks(u32 bank) {
-    u32 i;
-
-    for (i = 0; i < 16; i++) {
-        if (bank == sndTracks[i].bank) {
-            PlayTrack(i, 0);
-            sndTracks[i].bank = 0xff;
-            sndTracks[i].active = 0;
-        }
-    }
-}
-
 #define LEVEL(dst, v)                                                    \
     if ((v) != 0) {                                                      \
         dst = (10.0 * (20.0 * log10(v / 127.0f)));     \
@@ -161,143 +148,6 @@ typedef f32 ZoneFloat;
 typedef f64 ZoneFloat;
 #define ZONE_FLOAT(x) x
 #endif
-
-static s16 GetZoneValue(SndRegion *region, s32 k, u8 key) {
-    SndZoneList *list = region->zone;
-    SndZone *z = (SndZone *)((u8 *)list + list[k].offset);
-    u8 i;
-    u8 low = region->lo;
-    ZoneFloat t;
-
-    for (i = 0; i < list[k].count; z++, i++) {
-        if (key <= z->key) {
-            break;
-        }
-        low = z->key + 1;
-    }
-    t = z->slope * (key - low) / ZONE_FLOAT(256.0);
-    return z->val + t;
-}
-
-void SndCalcTrackSends(SndRegion *info, u8 track, u8 key, s32 *out0, s32 *out1, s32 *out2) {
-    SndZoneList *table = info->zone;
-    SndZone *range;
-    SndZone *range2;
-    u8 low = info->lo;
-    u8 i;
-    s32 level;
-
-    *out0 = info->mode;
-    range = (SndZone *)((u8 *)table + table[4].offset);
-    for (i = 0; i < table[4].count; range++, i++) {
-        if (key <= range->key) {
-            break;
-        }
-        low = range->key + 1;
-    }
-    level = (range->slope * (key - low)) >> 8;
-    level += ((sndTracks[track].auxA - 64) << 1) + range->val;
-    if (level > 127) {
-        level = 127;
-    } else if (level < 0) {
-        level = 0;
-    }
-    LEVEL(*out1, level);
-    range2 = (SndZone *)((u8 *)table + table[5].offset);
-    for (i = 0; i < table[5].count; range2++, i++) {
-        if (key <= range2->key) {
-            break;
-        }
-        low = range2->key + 1;
-    }
-    level = (range2->slope * (key - low)) >> 8;
-    level += ((sndTracks[track].auxB - 64) << 1) + range2->val;
-    if (level > 127) {
-        level = 127;
-    } else if (level < 0) {
-        level = 0;
-    }
-    LEVEL(*out2, level);
-}
-
-
-s16 SndCalcTrackVolume(SndRegion *info, u8 key, u8 track, f32 *out_db, s16 *out_level) {
-    SndZoneList *table = info->zone;
-    SndZone *range;
-    SndBank *bank;
-    u8 *p;
-    u8 i;
-    u8 low = info->lo;
-    u32 n;
-    u8 b;
-    f32 db;
-    s16 level;
-
-    range = (SndZone *)((u8 *)table + table[0].offset);
-    for (i = 0; i < table[0].count; range++, i++) {
-        if (key <= range->key) {
-            break;
-        }
-        low = range->key + 1;
-    }
-    n = (range->slope * (key - low)) >> 8;
-    bank = sndState->bankState[sndTracks[track].bank].bank;
-    /* bank->unk_84 + bank->levelOffset, spelled as integers: retail adds the offset first (add r4,r3,r4) */
-    p = (u8 *)(bank->levelOffset + (uintptr_t)bank + 0x84);
-    n += range->val;
-    for (i = 0; i < n; i++) {
-        p++;
-    }
-    b = *p;
-    if (b != 0) {
-        db = 20.0 * log10(b / 255.0f);
-    } else {
-        db = -960.0f;
-    }
-    b = sndTracks[track].volume;
-    if (b != 0) {
-        db += (f32)(20.0 * log10(b / 127.0f));
-    } else {
-        db = -960.0f;
-    }
-    b = sndTracks[track].fader;
-    if (b != 0) {
-        db += (f32)(20.0 * log10(b / 127.0f));
-    } else {
-        db = -960.0f;
-    }
-    level = sndState->trackLevel[track];
-    b = sndState->masterVolume;
-    if (b != 0) {
-        db += (f32)(20.0 * log10(b / 127.0f));
-    } else {
-        db = -960.0f;
-    }
-    level += sndState->masterLevel;
-    *out_db = db;
-    *out_level = level;
-    level += (s16)(10.0f * db);
-    if (level < -960) {
-        level = -960;
-    }
-    return level;
-}
-
-
-void SndDetachTrackVoice(u32 voiceIndex) {
-    u8 i = sndState->voice[voiceIndex].track;
-    u8 j = sndState->voice[voiceIndex].index;
-
-    if (voiceIndex == sndTracks[i].voices[j][SND_REGION_VOICE]) {
-        sndTracks[i].voices[j][SND_REGION_VOICE] = 0xff;
-        sndTracks[i].voices[j][SND_REGION_STATE] = 0;
-        return;
-    }
-    if (voiceIndex == sndTracks[i].voices[j][SND_REGION_VOICE2]) {
-        sndTracks[i].voices[j][SND_REGION_VOICE2] = 0xff;
-        sndTracks[i].voices[j][SND_REGION_STATE] = 0;
-    }
-}
 
 /* 1.30 lets a region choose its voice's resampling filter. */
 #if VERSION == VERSION_PAL
@@ -333,35 +183,200 @@ static inline s16 GetPan(s16 v, s16 offset) {
     return v;
 }
 
-static ZoneFloat GetZonePitch(SndRegion *region, u8 key) {
-    SndZoneList *list = region->zone;
-    SndPitchZone *z = (SndPitchZone *)((u8 *)list + list[3].offset);
-    u8 i;
-    u8 low = region->lo;
-    ZoneFloat t;
+extern s32 SndSendCommand(u32);
 
-    for (i = 0; i < list[3].count; z++, i++) {
-        if (key <= z->key) {
+static f64 GetRatioFrac(ZoneFloat ratio, u16 whole);
+static ZoneFloat GetPitchRatio(SndRegion *region, u8 key, u8 track);
+static ZoneFloat GetZonePitch(SndRegion *region, u8 key);
+s16 SndCalcTrackVolume(SndRegion *info, u8 key, u8 track, f32 *out_db, s16 *out_level);
+void SndCalcTrackSends(SndRegion *info, u8 track, u8 key, s32 *out0, s32 *out1, s32 *out2);
+static s16 GetZoneValue(SndRegion *region, s32 k, u8 key);
+
+void SndInitTracks(void) {
+    u8 i;
+    u8 j;
+
+    for (i = 0; i < 16; i++) {
+        sndTracks[i].bank = 0xff;
+        sndTracks[i].active = 0;
+        sndTracks[i].volume = 0x7f;
+        sndTracks[i].pan = 0x40;
+        sndTracks[i].surroundPan = 0x40;
+        sndTracks[i].auxA = 0x40;
+        sndTracks[i].auxB = 0x40;
+        sndTracks[i].coarse = 0x40;
+        sndTracks[i].fine = 0x40;
+        sndTracks[i].key = 0;
+        sndTracks[i].lastRegion = 0;
+        sndTracks[i].unreadRecordByte = 0;
+        sndTracks[i].fader = 0;
+        sndTracks[i].prio = 0;
+        sndTracks[i].regions = 0;
+        for (j = 0; j < 16; j++) {
+            sndTracks[i].voices[j][SND_REGION_STATE] = 0;
+            sndTracks[i].voices[j][SND_REGION_FLAGS] = 0;
+            sndTracks[i].voices[j][SND_REGION_VOICE] = 0xff;
+            sndTracks[i].voices[j][SND_REGION_VOICE2] = 0xff;
+        }
+    }
+}
+
+s32 SndSendTrackCommand(s32 track, s32 command, s32 setting) {
+    u32 trackBits = (track & 0xF) << 16;
+    u32 p = trackBits + command;
+    s32 r;
+
+    switch (command) {
+    case 0xA5000000:
+        r = SndSendCommand((u32)((trackBits - 0x5A900000) + (setting & 0x7F00)));
+        if (r != 0)
+            return r;
+        p = (trackBits - 0x5B000000) + ((setting & 0x7F) << 8);
+        break;
+    case 0xA5100000:
+        p += (setting & 0x7F) << 8;
+        break;
+    case 0xA5200000:
+    case 0xA5300000:
+    case 0xA5400000:
+    case 0xA5500000:
+    case 0xA7000000:
+    case 0xA7100000:
+        p += ((setting + 0x40) & 0x7F) << 8;
+        break;
+    case 0xA6000000:
+        p += ((setting & 0x7F) << 8) + ((setting << 13) & 0x100000);
+        break;
+    case 0xA7200000: {
+        sndState->trackLevelPending[track & 0xF] = setting;
+        break;
+    }
+    default:
+        return -2;
+    }
+    return SndSendCommand(p);
+}
+
+static inline void refresh(u32 track) {
+    if (sndTracks[track].active != 0 && sndTracks[track].key != 0) {
+        PlayTrack(track, sndTracks[track].key);
+    }
+}
+
+void SndExecTrackCommand(void) {
+    u32 track = (sndState->command >> 16) & 0xF;
+    u32 value = (sndState->command >> 8) & 0x7F;
+
+    switch (sndState->command & 0xFF700000) {
+    case 0xA5000000:
+        SndLoadTrackRecord(track, value);
+        break;
+    case 0xA5100000:
+        sndTracks[track].volume = value;
+        refresh(track);
+        break;
+    case 0xA5200000:
+        sndTracks[track].pan = value;
+        refresh(track);
+        break;
+    case 0xA5300000:
+        sndTracks[track].surroundPan = value;
+        refresh(track);
+        break;
+    case 0xA5400000:
+        sndTracks[track].auxA = value;
+        refresh(track);
+        break;
+    case 0xA5500000:
+        sndTracks[track].auxB = value;
+        refresh(track);
+        break;
+    case 0xA5700000:
+        sndTracks[track].bankId = value;
+        break;
+    case 0xA7000000:
+        sndTracks[track].coarse = value;
+        refresh(track);
+        break;
+    case 0xA7100000:
+        sndTracks[track].fine = value;
+        refresh(track);
+        break;
+    case 0xA6100000:
+        value += 0x80;
+    case 0xA6000000:
+        PlayTrack(track, value);
+        break;
+    case 0xA7200000:
+        sndState->trackLevel[track] = sndState->trackLevelPending[track];
+        refresh(track);
+        break;
+    }
+}
+
+/* Gives a track the track record `sel` of its bank. */
+void SndLoadTrackRecord(u32 track, u32 sel) {
+    s8 found = -1;
+    s8 i;
+    s8 k;
+    u8 key;
+    SndBank *bank;
+    u32 *cursor;
+    u32 *table;
+    u8 *rec;
+
+    for (i = 0; i < 16; i++) {
+        if (sndTracks[track].bankId == sndState->bankState[i].id) {
+            found = i;
             break;
         }
-        low = z->key + 1;
     }
-    t = z->slope * (key - low) / ZONE_FLOAT(256.0);
-    return ZONE_FLOAT(3.125) * ((z->val - 0xC00) + t);
+    if (found != -1) {
+        key = sndTracks[track].key;
+        if (key != 0) {
+            PlayTrack(track, 0);
+        }
+        sndTracks[track].active = 1;
+        bank = sndState->bankState[found].bank;
+        table = (u32 *)((u8 *)bank + bank->trackOffset);
+        cursor = table;
+        for (k = 0; k <= sel; k++) {
+            cursor++;
+        }
+        rec = (u8 *)table + *cursor;
+        sndTracks[track].lastRegion = rec[0];
+        sndTracks[track].unreadRecordByte = rec[1];
+        sndTracks[track].fader = rec[2];
+        sndTracks[track].prio = rec[3] + 0x15;
+        sndTracks[track].regions = (SndRegion *)(rec + 8);
+        sndTracks[track].bank = found;
+        if (key != 0) {
+            PlayTrack(track, key);
+        }
+    } else {
+        ReportError(-4);
+    }
 }
 
-static ZoneFloat GetPitchRatio(SndRegion *region, u8 key, u8 track) {
-    ZoneFloat cents = GetZonePitch(region, key);
+void SndReleaseAllTracks(void) {
+    SndTrack *entries = sndTracks;
+    u8 i;
+    u8 j;
 
-    cents += ZONE_FLOAT(100.0) * (sndTracks[track].coarse - 64) + ZONE_FLOAT(1.5625) * (sndTracks[track].fine - 64);
-    if (cents) {
-        cents /= ZONE_FLOAT(1200.0);
+    for (i = 0; i < 16; i++) {
+        for (j = 0; j < 16; j++) {
+            if (entries[i].voices[j][SND_REGION_STATE] == 1) {
+                if (entries[i].voices[j][SND_REGION_VOICE] != 0xff) {
+                    SndReleaseVoice(entries[i].voices[j][SND_REGION_VOICE]);
+                }
+                if (entries[i].voices[j][SND_REGION_VOICE2] != 0xff) {
+                    SndReleaseVoice(entries[i].voices[j][SND_REGION_VOICE2]);
+                }
+                entries[i].voices[j][SND_REGION_STATE] = 0;
+            }
+        }
+        entries[i].key = 0;
     }
-    return pow(2.0, cents);
-}
-
-static f64 GetRatioFrac(ZoneFloat ratio, u16 whole) {
-    return (ratio - whole) * pow(2.0, 16.0);
 }
 
 void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index) {
@@ -717,192 +732,181 @@ void SndPlayTrackRegion(u8 key, SndRegion *region, u8 track, u8 index) {
     }
 }
 
-void SndReleaseAllTracks(void) {
-    SndTrack *entries = sndTracks;
-    u8 i;
-    u8 j;
-
-    for (i = 0; i < 16; i++) {
-        for (j = 0; j < 16; j++) {
-            if (entries[i].voices[j][SND_REGION_STATE] == 1) {
-                if (entries[i].voices[j][SND_REGION_VOICE] != 0xff) {
-                    SndReleaseVoice(entries[i].voices[j][SND_REGION_VOICE]);
-                }
-                if (entries[i].voices[j][SND_REGION_VOICE2] != 0xff) {
-                    SndReleaseVoice(entries[i].voices[j][SND_REGION_VOICE2]);
-                }
-                entries[i].voices[j][SND_REGION_STATE] = 0;
-            }
-        }
-        entries[i].key = 0;
-    }
+static f64 GetRatioFrac(ZoneFloat ratio, u16 whole) {
+    return (ratio - whole) * pow(2.0, 16.0);
 }
 
-/* Gives a track the track record `sel` of its bank. */
-void SndLoadTrackRecord(u32 track, u32 sel) {
-    s8 found = -1;
-    s8 i;
-    s8 k;
-    u8 key;
-    SndBank *bank;
-    u32 *cursor;
-    u32 *table;
-    u8 *rec;
+static ZoneFloat GetPitchRatio(SndRegion *region, u8 key, u8 track) {
+    ZoneFloat cents = GetZonePitch(region, key);
 
-    for (i = 0; i < 16; i++) {
-        if (sndTracks[track].bankId == sndState->bankState[i].id) {
-            found = i;
+    cents += ZONE_FLOAT(100.0) * (sndTracks[track].coarse - 64) + ZONE_FLOAT(1.5625) * (sndTracks[track].fine - 64);
+    if (cents) {
+        cents /= ZONE_FLOAT(1200.0);
+    }
+    return pow(2.0, cents);
+}
+
+static ZoneFloat GetZonePitch(SndRegion *region, u8 key) {
+    SndZoneList *list = region->zone;
+    SndPitchZone *z = (SndPitchZone *)((u8 *)list + list[3].offset);
+    u8 i;
+    u8 low = region->lo;
+    ZoneFloat t;
+
+    for (i = 0; i < list[3].count; z++, i++) {
+        if (key <= z->key) {
             break;
         }
+        low = z->key + 1;
     }
-    if (found != -1) {
-        key = sndTracks[track].key;
-        if (key != 0) {
-            PlayTrack(track, 0);
-        }
-        sndTracks[track].active = 1;
-        bank = sndState->bankState[found].bank;
-        table = (u32 *)((u8 *)bank + bank->trackOffset);
-        cursor = table;
-        for (k = 0; k <= sel; k++) {
-            cursor++;
-        }
-        rec = (u8 *)table + *cursor;
-        sndTracks[track].lastRegion = rec[0];
-        sndTracks[track].unreadRecordByte = rec[1];
-        sndTracks[track].fader = rec[2];
-        sndTracks[track].prio = rec[3] + 0x15;
-        sndTracks[track].regions = (SndRegion *)(rec + 8);
-        sndTracks[track].bank = found;
-        if (key != 0) {
-            PlayTrack(track, key);
-        }
-    } else {
-        ReportError(-4);
+    t = z->slope * (key - low) / ZONE_FLOAT(256.0);
+    return ZONE_FLOAT(3.125) * ((z->val - 0xC00) + t);
+}
+
+void SndDetachTrackVoice(u32 voiceIndex) {
+    u8 i = sndState->voice[voiceIndex].track;
+    u8 j = sndState->voice[voiceIndex].index;
+
+    if (voiceIndex == sndTracks[i].voices[j][SND_REGION_VOICE]) {
+        sndTracks[i].voices[j][SND_REGION_VOICE] = 0xff;
+        sndTracks[i].voices[j][SND_REGION_STATE] = 0;
+        return;
+    }
+    if (voiceIndex == sndTracks[i].voices[j][SND_REGION_VOICE2]) {
+        sndTracks[i].voices[j][SND_REGION_VOICE2] = 0xff;
+        sndTracks[i].voices[j][SND_REGION_STATE] = 0;
     }
 }
 
-static inline void refresh(u32 track) {
-    if (sndTracks[track].active != 0 && sndTracks[track].key != 0) {
-        PlayTrack(track, sndTracks[track].key);
-    }
-}
-
-void SndExecTrackCommand(void) {
-    u32 track = (sndState->command >> 16) & 0xF;
-    u32 value = (sndState->command >> 8) & 0x7F;
-
-    switch (sndState->command & 0xFF700000) {
-    case 0xA5000000:
-        SndLoadTrackRecord(track, value);
-        break;
-    case 0xA5100000:
-        sndTracks[track].volume = value;
-        refresh(track);
-        break;
-    case 0xA5200000:
-        sndTracks[track].pan = value;
-        refresh(track);
-        break;
-    case 0xA5300000:
-        sndTracks[track].surroundPan = value;
-        refresh(track);
-        break;
-    case 0xA5400000:
-        sndTracks[track].auxA = value;
-        refresh(track);
-        break;
-    case 0xA5500000:
-        sndTracks[track].auxB = value;
-        refresh(track);
-        break;
-    case 0xA5700000:
-        sndTracks[track].bankId = value;
-        break;
-    case 0xA7000000:
-        sndTracks[track].coarse = value;
-        refresh(track);
-        break;
-    case 0xA7100000:
-        sndTracks[track].fine = value;
-        refresh(track);
-        break;
-    case 0xA6100000:
-        value += 0x80;
-    case 0xA6000000:
-        PlayTrack(track, value);
-        break;
-    case 0xA7200000:
-        sndState->trackLevel[track] = sndState->trackLevelPending[track];
-        refresh(track);
-        break;
-    }
-}
-
-extern s32 SndSendCommand(u32);
-
-s32 SndSendTrackCommand(s32 track, s32 command, s32 setting) {
-    u32 trackBits = (track & 0xF) << 16;
-    u32 p = trackBits + command;
-    s32 r;
-
-    switch (command) {
-    case 0xA5000000:
-        r = SndSendCommand((u32)((trackBits - 0x5A900000) + (setting & 0x7F00)));
-        if (r != 0)
-            return r;
-        p = (trackBits - 0x5B000000) + ((setting & 0x7F) << 8);
-        break;
-    case 0xA5100000:
-        p += (setting & 0x7F) << 8;
-        break;
-    case 0xA5200000:
-    case 0xA5300000:
-    case 0xA5400000:
-    case 0xA5500000:
-    case 0xA7000000:
-    case 0xA7100000:
-        p += ((setting + 0x40) & 0x7F) << 8;
-        break;
-    case 0xA6000000:
-        p += ((setting & 0x7F) << 8) + ((setting << 13) & 0x100000);
-        break;
-    case 0xA7200000: {
-        sndState->trackLevelPending[track & 0xF] = setting;
-        break;
-    }
-    default:
-        return -2;
-    }
-    return SndSendCommand(p);
-}
-
-
-void SndInitTracks(void) {
+s16 SndCalcTrackVolume(SndRegion *info, u8 key, u8 track, f32 *out_db, s16 *out_level) {
+    SndZoneList *table = info->zone;
+    SndZone *range;
+    SndBank *bank;
+    u8 *p;
     u8 i;
-    u8 j;
+    u8 low = info->lo;
+    u32 n;
+    u8 b;
+    f32 db;
+    s16 level;
+
+    range = (SndZone *)((u8 *)table + table[0].offset);
+    for (i = 0; i < table[0].count; range++, i++) {
+        if (key <= range->key) {
+            break;
+        }
+        low = range->key + 1;
+    }
+    n = (range->slope * (key - low)) >> 8;
+    bank = sndState->bankState[sndTracks[track].bank].bank;
+    /* bank->unk_84 + bank->levelOffset, spelled as integers: retail adds the offset first (add r4,r3,r4) */
+    p = (u8 *)(bank->levelOffset + (uintptr_t)bank + 0x84);
+    n += range->val;
+    for (i = 0; i < n; i++) {
+        p++;
+    }
+    b = *p;
+    if (b != 0) {
+        db = 20.0 * log10(b / 255.0f);
+    } else {
+        db = -960.0f;
+    }
+    b = sndTracks[track].volume;
+    if (b != 0) {
+        db += (f32)(20.0 * log10(b / 127.0f));
+    } else {
+        db = -960.0f;
+    }
+    b = sndTracks[track].fader;
+    if (b != 0) {
+        db += (f32)(20.0 * log10(b / 127.0f));
+    } else {
+        db = -960.0f;
+    }
+    level = sndState->trackLevel[track];
+    b = sndState->masterVolume;
+    if (b != 0) {
+        db += (f32)(20.0 * log10(b / 127.0f));
+    } else {
+        db = -960.0f;
+    }
+    level += sndState->masterLevel;
+    *out_db = db;
+    *out_level = level;
+    level += (s16)(10.0f * db);
+    if (level < -960) {
+        level = -960;
+    }
+    return level;
+}
+
+void SndCalcTrackSends(SndRegion *info, u8 track, u8 key, s32 *out0, s32 *out1, s32 *out2) {
+    SndZoneList *table = info->zone;
+    SndZone *range;
+    SndZone *range2;
+    u8 low = info->lo;
+    u8 i;
+    s32 level;
+
+    *out0 = info->mode;
+    range = (SndZone *)((u8 *)table + table[4].offset);
+    for (i = 0; i < table[4].count; range++, i++) {
+        if (key <= range->key) {
+            break;
+        }
+        low = range->key + 1;
+    }
+    level = (range->slope * (key - low)) >> 8;
+    level += ((sndTracks[track].auxA - 64) << 1) + range->val;
+    if (level > 127) {
+        level = 127;
+    } else if (level < 0) {
+        level = 0;
+    }
+    LEVEL(*out1, level);
+    range2 = (SndZone *)((u8 *)table + table[5].offset);
+    for (i = 0; i < table[5].count; range2++, i++) {
+        if (key <= range2->key) {
+            break;
+        }
+        low = range2->key + 1;
+    }
+    level = (range2->slope * (key - low)) >> 8;
+    level += ((sndTracks[track].auxB - 64) << 1) + range2->val;
+    if (level > 127) {
+        level = 127;
+    } else if (level < 0) {
+        level = 0;
+    }
+    LEVEL(*out2, level);
+}
+
+static s16 GetZoneValue(SndRegion *region, s32 k, u8 key) {
+    SndZoneList *list = region->zone;
+    SndZone *z = (SndZone *)((u8 *)list + list[k].offset);
+    u8 i;
+    u8 low = region->lo;
+    ZoneFloat t;
+
+    for (i = 0; i < list[k].count; z++, i++) {
+        if (key <= z->key) {
+            break;
+        }
+        low = z->key + 1;
+    }
+    t = z->slope * (key - low) / ZONE_FLOAT(256.0);
+    return z->val + t;
+}
+
+/* Stops the tracks that play a bank. */
+void SndStopBankTracks(u32 bank) {
+    u32 i;
 
     for (i = 0; i < 16; i++) {
-        sndTracks[i].bank = 0xff;
-        sndTracks[i].active = 0;
-        sndTracks[i].volume = 0x7f;
-        sndTracks[i].pan = 0x40;
-        sndTracks[i].surroundPan = 0x40;
-        sndTracks[i].auxA = 0x40;
-        sndTracks[i].auxB = 0x40;
-        sndTracks[i].coarse = 0x40;
-        sndTracks[i].fine = 0x40;
-        sndTracks[i].key = 0;
-        sndTracks[i].lastRegion = 0;
-        sndTracks[i].unreadRecordByte = 0;
-        sndTracks[i].fader = 0;
-        sndTracks[i].prio = 0;
-        sndTracks[i].regions = 0;
-        for (j = 0; j < 16; j++) {
-            sndTracks[i].voices[j][SND_REGION_STATE] = 0;
-            sndTracks[i].voices[j][SND_REGION_FLAGS] = 0;
-            sndTracks[i].voices[j][SND_REGION_VOICE] = 0xff;
-            sndTracks[i].voices[j][SND_REGION_VOICE2] = 0xff;
+        if (bank == sndTracks[i].bank) {
+            PlayTrack(i, 0);
+            sndTracks[i].bank = 0xff;
+            sndTracks[i].active = 0;
         }
     }
 }

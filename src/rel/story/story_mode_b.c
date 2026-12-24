@@ -2,18 +2,22 @@
 #include "game/vec3.h"
 #include "game/main_rel/cpu_driver.h"
 #include "game/main_rel/car_types.h"
+#include "game/story/story_mode_types.h"
+#include "game/mode.h"
 #include "game/main_rel/car_progress.h"
 #include "game/machine_parameters.h"
 #include "types.h"
 #include "game/hud_source.h"
 #include "game/pad_state.h"
 #include "game/race_select.h"
+#include "game/scene_work.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/heap.h"
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
+#include "mathutil.h"
 #include "game/pad.h"
 #include "font.h"
 #include "rel/main_rel/sound_api.h"
@@ -25,7 +29,6 @@
 
 
 
-#include "game/story/story_mode_types.h"
 
 
 
@@ -66,8 +69,8 @@ extern void car_restore_all_player_control(void);
 extern s32 game_is_pause_flag_set(void);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
-// sound_streams: .bss size 0x708, 6 refs from game.c (its first word is used here)
 #include "game/sound_streams.h"
+#include "game/main_rel/phys_types.h"
 
 #if VERSION != VERSION_JPN
 const GXColor black = {0, 0, 0, 0};
@@ -288,14 +291,10 @@ static inline f32 storyDistanceSquared(const Vec3 *a, const Vec3 *b) {
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
-    f32 result;
     x -= b->x;
     y -= b->y;
     z -= b->z;
-    result = x*x;
-    result += y*y;
-    result += z*z;
-    return result;
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
@@ -329,7 +328,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         if (scenario_race_state->active_player_count == 0) result = 1;
         break;
     case 2:
-        if (game_get_submode() == 0x29) result = 1;
+        if (game_get_submode() == SMD_GAME_RACE) result = 1;
         break;
     case 3:
         if (scenario_race_state->goal_player_count != 0) result = 1;
@@ -947,7 +946,7 @@ for(i=first;i<=end;i++) {
         flags=car_get_flags(index);
         entry=coli_find_sect_at_distance(&result,0,x);
         coli_calc_road_frames(entry,result,0);
-        coli_get_road_point((coli_get_state()+0x400),z,&pos);
+        coli_get_road_point(((ColiState *)coli_get_state())->probes,z,&pos);
         car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
         car_init_ranking_without_race();
         car->flags=flags|(car->flags&0x400);

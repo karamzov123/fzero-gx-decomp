@@ -1,5 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "rel/main_rel/ord_tbl_api.h"
 #include "game/main_rel/sprites.h"
 #include "dol/av_model.h"
@@ -52,6 +51,7 @@ extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/effect_api.h"
+#include "game/car_id.h"
 extern void sprite_draw_now(void *);
 
 #include "game/main_rel/burner_types.h"
@@ -284,7 +284,6 @@ void burner_flame_init(BurnerObj *obj) {
     mathutil_mtxA_tf_point(&obj->pos, &obj->worldPos);
 }
 
-// burner_flame_remove: empty in retail (single blr).
 void burner_flame_remove(void) {
 }
 
@@ -423,9 +422,9 @@ void burner_flame_update(BurnerObj *obj) {
 {
     f32 goal_strength;
     goal_strength = p->engine_speed;
-    if (mode_current != 0xe) {
+    if (mode_current != MD_WINNING) {
         v = p->accel;
-        accel = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
+        accel = CLAMP_LOW_FIRST(v, 0.0, 1.0);
         goal_strength = (goal_strength * accel);
     }
     if (p->restart_timer != 0) {
@@ -575,7 +574,7 @@ static inline void burner_limit_max(f32 *v, f32 hi) {
 }
 
 static inline f32 burner_clamp(f32 v, f32 lo, f32 hi) {
-    return v < lo ? lo : (v > hi ? hi : v);
+    return CLAMP_LOW_FIRST(v, lo, hi);
 }
 
 void burner_flame_draw_node(OrdTblNode *node) {
@@ -650,7 +649,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         mathutil_mtxA_mult_right(b->mtx);
         mathutil_mtxA_translate(&b->pos);
         sz = size * ((0.8f + 1.6000001f / b->strength) * fade);
-        if (owner->kind == 4) {
+        if (owner->kind == CAR_FSTING) {
             sz *= 0.6f;
         }
         if (test_sphere_in_frustum(&emit->center, sz)) {
@@ -679,7 +678,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
         mathutil_mtxA_from_mtxB_translate(&b->worldPos);
         mathutil_mtxA_set_3x3_identity();
         sz = (1.7f * fade) * size;
-        if (owner->kind == 4) {
+        if (owner->kind == CAR_FSTING) {
             sz *= 0.6f;
         }
         if (test_sphere_in_frustum(&emit->center, sz)) {
@@ -929,7 +928,6 @@ void burner_flame_draw_node(OrdTblNode *node) {
     }
 }
 
-// burner_flame_noop: empty in retail (single blr).
 void burner_flame_noop(void) {
 }
 

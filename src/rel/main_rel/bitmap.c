@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -436,7 +437,6 @@ void *bitmap_get_image_info(u32 value) {
     return 0;
 }
 
-// bitmap_post_load_noop: empty in retail (single blr).
 void bitmap_post_load_noop(void) {
 }
 

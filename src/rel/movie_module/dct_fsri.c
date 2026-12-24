@@ -28,10 +28,9 @@ f32 dct_fsri_idct_constants[12] = {
 };
 
 const char *dct_fsri_version = 0;
-double dct_fsri_scale_matrix[64];
 float dct_fsri_sparse_table[64][64];
+double dct_fsri_scale_matrix[64];
 
-/* fzgx:begin DCT_FsriInitScanTbl */
 static inline int dctFsriScanIndex(s32 index) {
     int row = index / 8;
     int offset = index % 8;
@@ -56,22 +55,76 @@ static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, con
 
 void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask);
 
-void DCT_FsriInitScanTbl(const signed char source[64], signed char destination[64]) {
+void DCT_FsriInitSparseTbl(void);
+static void dctFsriInitTbl(void);
+
+void DCT_FsriInit(void) {
+    dct_fsri_version = DCT_GetVersion();
+    dctFsriInitTbl();
+    DCT_FsriInitSparseTbl();
+}
+
+void DCT_FsriInitScaleTbl(float scale_table[64]) {
     int index;
 
     for (index = 0; index < 64; index++) {
-        destination[index] = dctFsriScanIndex(source[index]);
+        scale_table[dctFsriScanIndex(index)] = dct_fsri_scale_matrix[index];
     }
 }
-/* fzgx:end DCT_FsriInitScanTbl */
 
-/* fzgx:begin DCT_FsriIdctCbp */
-void DCT_FsriIdctCbp(DctFsriParams *params) {
-    DCT_FsriIdctMask(params, params->coded_block_pattern);
+void DCT_FsriClearParams(DctFsriParams *params) {
+    memset(params, 0, sizeof(*params));
 }
-/* fzgx:end DCT_FsriIdctCbp */
 
-/* fzgx:begin DCT_FsriIdctMask */
+void DCT_FsriInitSparseTbl(void) {
+    double source[64];
+    double destination[64];
+    int coefficient;
+
+    memset(dct_fsri_sparse_table, 0, sizeof(dct_fsri_sparse_table));
+    DCT_AcInit();
+    for (coefficient = 0; coefficient < 64; coefficient++) {
+        int index;
+        for (index = 0; index < 64; index++) {
+            if (index == coefficient) {
+                source[index] = 1.0 / dct_fsri_scale_matrix[index];
+            } else {
+                source[index] = 0.0;
+            }
+        }
+        DCT_AcIdctDouble(source, destination);
+        for (index = 0; index < 64; index++) {
+            dctFsriStoreSparseCoefficient(coefficient, index, &destination[index]);
+        }
+    }
+}
+
+static void dctFsriInitTbl(void) {
+    int row;
+    int column;
+
+    for (row = 0; row < 8; row++) {
+        for (column = 0; column < 8; column++) {
+            dct_fsri_scale_matrix[row * 8 + column] = dct_fsri_scale_factors[row] * dct_fsri_scale_factors[column];
+        }
+    }
+}
+
+/* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
+void DCT_FsriSetGqr(void) {
+#ifdef __MWERKS__
+    asm {
+        li r0, 7
+        oris r0, r0, 7
+        mtspr GQR7, r0
+    }
+#endif
+}
+
+void DCT_FsriIdctAll(DctFsriParams *params) {
+    DCT_FsriIdctMask(params, -1);
+}
+
 /* Inverse DCT of the six blocks of a macroblock. `mask` has one bit per block, top bit first; a block
  * whose `coded` flag is clear has only a DC coefficient and is filled with its rounded value. The
  * register variables are declared in the order that gives retail's registers. */
@@ -174,87 +227,16 @@ void DCT_FsriIdctMask(DctFsriParams *ctx, s32 mask) {
         flag++;
     }
 }
-/* fzgx:end DCT_FsriIdctMask */
 
-/* fzgx:begin DCT_FsriIdctAll */
-void DCT_FsriIdctAll(DctFsriParams *params) {
-    DCT_FsriIdctMask(params, -1);
-}
-/* fzgx:end DCT_FsriIdctAll */
-
-/* fzgx:begin DCT_FsriSetGqr */
-/* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
-#ifdef __MWERKS__
-asm void DCT_FsriSetGqr(void) {
-    nofralloc
-    li r0, 7
-    oris r0, r0, 7
-    mtspr GQR7, r0
-    blr
-}
-#else
-void DCT_FsriSetGqr(void) {
-}
-#endif
-/* fzgx:end DCT_FsriSetGqr */
-
-/* fzgx:begin DCT_FsriInitSparseTbl */
-static void dctFsriInitTbl(void) {
-    int row;
-    int column;
-
-    for (row = 0; row < 8; row++) {
-        for (column = 0; column < 8; column++) {
-            dct_fsri_scale_matrix[row * 8 + column] = dct_fsri_scale_factors[row] * dct_fsri_scale_factors[column];
-        }
-    }
+void DCT_FsriIdctCbp(DctFsriParams *params) {
+    DCT_FsriIdctMask(params, params->coded_block_pattern);
 }
 
-void DCT_FsriInitSparseTbl(void) {
-    double source[64];
-    double destination[64];
-    int coefficient;
-
-    memset(dct_fsri_sparse_table, 0, sizeof(dct_fsri_sparse_table));
-    DCT_AcInit();
-    for (coefficient = 0; coefficient < 64; coefficient++) {
-        int index;
-        for (index = 0; index < 64; index++) {
-            if (index == coefficient) {
-                source[index] = 1.0 / dct_fsri_scale_matrix[index];
-            } else {
-                source[index] = 0.0;
-            }
-        }
-        DCT_AcIdctDouble(source, destination);
-        for (index = 0; index < 64; index++) {
-            dctFsriStoreSparseCoefficient(coefficient, index, &destination[index]);
-        }
-    }
-}
-/* fzgx:end DCT_FsriInitSparseTbl */
-
-/* fzgx:begin DCT_FsriClearParams */
-
-void DCT_FsriClearParams(DctFsriParams *params) {
-    memset(params, 0, sizeof(*params));
-}
-/* fzgx:end DCT_FsriClearParams */
-
-/* fzgx:begin DCT_FsriInitScaleTbl */
-void DCT_FsriInitScaleTbl(float scale_table[64]) {
+void DCT_FsriInitScanTbl(const signed char source[64], signed char destination[64]) {
     int index;
 
     for (index = 0; index < 64; index++) {
-        scale_table[dctFsriScanIndex(index)] = dct_fsri_scale_matrix[index];
+        destination[index] = dctFsriScanIndex(source[index]);
     }
 }
-/* fzgx:end DCT_FsriInitScaleTbl */
 
-/* fzgx:begin DCT_FsriInit */
-void DCT_FsriInit(void) {
-    dct_fsri_version = DCT_GetVersion();
-    dctFsriInitTbl();
-    DCT_FsriInitSparseTbl();
-}
-/* fzgx:end DCT_FsriInit */

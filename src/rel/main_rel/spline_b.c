@@ -1,5 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
@@ -21,7 +20,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
-#include "game/motes.h"
+#include "game/main_rel/course_work.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
 
@@ -39,13 +38,12 @@ void bg_fir_load(void) {
 
 
 void bg_fir_init(void) {
-    BgFirWork *motes = current_background.work;
+    BgFirWork *motes = (BgFirWork *)current_background.work;
     background_init_common();
     bg_fir_init_motes(motes);
 }
 
 
-// bg_fir_start: empty in retail (single blr).
 void bg_fir_start(void) {
 }
 
@@ -54,7 +52,7 @@ void bg_fir_start(void) {
 void bg_fir_update(void) {
     BgFirWork *state;
 
-    state = current_background.work;
+    state = (BgFirWork *)current_background.work;
     background_update_common();
     if (state->active != 0) {
         bg_fir_update_motes(state);
@@ -62,13 +60,12 @@ void bg_fir_update(void) {
 }
 
 
-// bg_fir_exit: empty in retail (single blr).
 void bg_fir_exit(void) {
 }
 
 
 void bg_fir_draw(void) {
-    BgFirWork *obj = current_background.work;
+    BgFirWork *obj = (BgFirWork *)current_background.work;
 
     background_draw_common();
     if (obj->active != 0) {
@@ -77,7 +74,6 @@ void bg_fir_draw(void) {
 }
 
 
-// bg_fir_noop: empty in retail (single blr).
 void bg_fir_noop(void) {
 }
 
@@ -125,7 +121,6 @@ void bg_fir_init_motes(BgFirWork *motes) {
 extern u32 game_rand_seed;
 #include "mathutil_data.h"
 #include "game/scene_work.h"
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 #define RND() ((f32)rand15() / 32767.0f)
 
@@ -161,7 +156,7 @@ void bg_fir_update_motes(BgFirWork *motes) {
     work->density = density + 0.1f * (1.0f - density);
     active_count = (36.0f * work->density);
     if (work->camera_speed > 0.5) {
-        active_count = active_count * (1.0f / CLAMP(work->camera_speed - 2.0f, 1.5f, 2.0f));
+        active_count = active_count * (1.0f / CLAMP_LOW_FIRST(work->camera_speed - 2.0f, 1.5f, 2.0f));
     }
     mote = work->motes;
     for (i = 36; i > 0; i--) {
@@ -278,7 +273,7 @@ extern void mathutil_mtxA_rotate_z(s32);
 
 /* fades from 1 by `rate` a frame once `speed` passes 1, down to `low` */
 static inline f32 bg_fir_calc_speed_fade(f32 speed, f32 rate, f32 low) {
-    return CLAMP(1.0f - (speed - 1.0f) * rate, low, 1.0f);
+    return CLAMP_LOW_FIRST(1.0f - (speed - 1.0f) * rate, low, 1.0f);
 }
 
 void bg_fir_draw_motes(BgFirWork *obj) {
@@ -378,12 +373,11 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                 node = effect->motes;
                 for (n = 36; n > 0; n--, node++) {
                     alpha = node->alpha * scale;
-                    /* goto: shared loop-step exit for every rejected node */
                     if (alpha <= 0.0f) {
                         continue;
                     }
                     size = 2.0f * node->size;
-                    grow = CLAMP(3.8f * effect->camera_speed + 1.0f, 1.0f, 20.0f);
+                    grow = CLAMP_LOW_FIRST(3.8f * effect->camera_speed + 1.0f, 1.0f, 20.0f);
                     mathutil_mtxA_from_mtx(&mtxC);
                     if (test_sphere_in_frustum(node, size * grow) == 0) {
                         continue;
@@ -481,13 +475,11 @@ void bg_fir_draw_motes(BgFirWork *obj) {
 }
 
 
-// bg_fir_register_model: returns a constant.
 s32 bg_fir_register_model(u32 kind, void *model) {
     return 1;
 }
 
 
-// bg_fir_register_entry: returns a constant.
 s32 bg_fir_register_entry(s32 kind, CourseObject *object) {
     return 1;
 }

@@ -3,7 +3,7 @@
   "objput"
  ],
  "free_camera": {
-  "self": "CameraState"
+  "type": "CameraState"
  },
  "game_camera_entries": {
   "type": "GameCamera *"
@@ -28,6 +28,9 @@
  },
  "objput_state": {
   "type": "ObjPutState"
+ },
+ "camera_manager": {
+  "type": "CameraManager *"
  },
  "game_race_state": {
   "type": "RaceState"

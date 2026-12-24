@@ -15,6 +15,8 @@ splits are left alone. Afterwards configure and run gate.sh: the link hash is th
 import collections, concurrent.futures, json, pathlib, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import tu_batch, devprobe as d
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units
 
 TRY, CUT, RECUT = 'tools/consolidate/tu_try.py', 'tools/consolidate/tu_cut.py', 'tools/consolidate/tu_recut.py'
 
@@ -29,7 +31,7 @@ def load(module):
             addr[m[1]], size[m[1]] = int(m[2], 16), int(m[3], 16)
     splits = open(f'config/GFZE01/{module}/splits.txt').read()
     blocks = {m.group(1): m.group(2) for m in re.finditer(r'^(\S+\.c):\n((?:\t.*\n)*)', splits, re.M)}
-    units = [u for u in json.load(open('config/GFZE01/units.json')) if u['module'] == module and not u.get('data')]
+    units = [u for u in read_units('config/GFZE01/units.json') if u['module'] == module and not u.get('data')]
     return tu_of, addr, blocks, units
 
 

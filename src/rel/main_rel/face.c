@@ -1,7 +1,9 @@
 #include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
+#include "game/mode.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
+#include "game/load_handle.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -42,6 +44,7 @@ extern u8 car_get_rank(u32);
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/effect_api.h"
+#include "game/car_id.h"
 extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *face_link_state_names[45] = {
@@ -67,6 +70,7 @@ typedef struct {
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
+#include "minmax.h"
 
 /* Loads the face texture and model of one car. */
 s32 face_load(u8 car_index) {
@@ -78,8 +82,8 @@ s32 face_load(u8 car_index) {
     char *chara_name;
     u8 stock_car;
     u8 color_variant;
-    u32 *entry;
-    u32 *aligned;
+    struct AvTextureList *list;
+    s32 *aligned;
     u32 size;
     u32 *aligned2;
     u32 size2;
@@ -103,13 +107,13 @@ s32 face_load(u8 car_index) {
     } else {
         sprintf(buf, "%s_face.tpl", chara_name);
     }
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         switch (story_progress.chapter) {
         case 3:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st3.tpl");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st3.tpl");
             break;
         case 5:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st5.tpl");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st5.tpl");
             break;
         case 4:
             if (stock_car == 0x17 && color_variant != 0) {
@@ -130,26 +134,26 @@ s32 face_load(u8 car_index) {
     }
     size = load_get_size(&res);
     if (face_textures[car_index] != 0) {
-        entry = face_textures[car_index];
+        list = face_textures[car_index];
     } else {
-        entry = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size) + 0x20, "face.c", 0xD2);
+        list = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size) + 0x20, "face.c", 0xD2);
     }
-    aligned = (u32 *)(((uintptr_t)entry + 0x3F) & ~0x1F);
+    aligned = (s32 *)(((uintptr_t)list + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
     load_read(&res, aligned, size, 0);
-    entry[0] = aligned[0];
-    ((u32 **)entry)[1] = &aligned[1];
-    ((u32 **)entry)[2] = aligned;
-    entry[3] = 0;
-    face_textures[car_index] = entry;
+    list->count = aligned[0];
+    list->entries = &aligned[1];
+    list->file = aligned;
+    list->flags = 0;
+    face_textures[car_index] = list;
     sprintf(buf, "%s_face.gma", chara_name);
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         switch (story_progress.chapter) {
         case 3:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st3.gma");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st3.gma");
             break;
         case 5:
-            if (stock_car == 6) sprintf(buf, "falcon_face_st5.gma");
+            if (stock_car == CAR_BFALCON) sprintf(buf, "falcon_face_st5.gma");
             break;
         case 4:
             if (stock_car == 0x17 && color_variant != 0) {
@@ -172,9 +176,9 @@ s32 face_load(u8 car_index) {
     if (face_models[car_index] != 0) {
         archive = face_models[car_index];
     } else {
-        archive = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + 0x20, "face.c", 0x121);
+        archive = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size2) + AV_ARCHIVE_HEADER_SIZE, "face.c", 0x121);
     }
-    aligned2 = (u32 *)((u8 *)archive + 0x20);
+    aligned2 = (u32 *)((u8 *)archive + AV_ARCHIVE_HEADER_SIZE);
     DCInvalidateRange(aligned2, size2);
     load_read(&res, aligned2, size2, 0);
     av_load_model_archive_from_memory(aligned2, archive, face_textures[car_index]);
@@ -186,7 +190,6 @@ s32 face_load(u8 car_index) {
 /* fzgx:end face_load */
 
 /* fzgx:begin face_create_heap */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void face_create_heap(void) {
     uintptr_t result;
 
@@ -271,7 +274,7 @@ void face_preload(u8 *racer_colors) {
         }
     }
 
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         chapter = (u8)story_progress.chapter;
         switch (chapter) {
         case 3:
@@ -585,7 +588,7 @@ void Face(void *context) {
             if (entry->shake_timer != 0) {
                 entry->shake_timer--;
             }
-            if ((car_get_flags(entry->car_index) & 0x2800000) && game_get_submode() == 41) {
+            if ((car_get_flags(entry->car_index) & 0x2800000) && game_get_submode() == SMD_GAME_RACE) {
                 entry->shake_timer = 10;
             }
             if (entry->shown_rank != entry->rank) {
@@ -609,7 +612,7 @@ void Face(void *context) {
                         face_models[idx] = NULL;
                     }
                 }
-                if (f->shown_rank != 0 && f->rank == 0 && game_get_submode() == 41) {
+                if (f->shown_rank != 0 && f->rank == 0 && game_get_submode() == SMD_GAME_RACE) {
                     f->hop_timer = 70;
                 } else {
                     f->hop_timer = 0;
@@ -701,23 +704,6 @@ typedef struct FaceEntry_2 {
     void *texture;
 } FaceEntry_2;
 
-
-typedef struct FaceRacer {
-    u8 pad0[0x94];
-    u32 momentum_x;
-    u32 momentum_y;
-    u32 momentum_z;
-    u32 angular_momentum_x;
-    u32 angular_momentum_y;
-    u8 padA8[0x190 - 0xA8];
-    u32 spin_angle;
-    u8 pad194[2];
-    u8 spin_dir;
-    u8 pad197[0x478 - 0x197];
-    f32 drag;
-} FaceRacer;
-
-
 #include "mathutil_data.h"
 #include "game/game_main.h"
 
@@ -726,7 +712,7 @@ extern void face_restore_heap(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern f32 car_get_energy(u32);
-extern FaceRacer *car_get_body(u32);
+extern CarBody *car_get_body(u32);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
 extern void gx_cache_set_projection(f32 (*)[4], s32);
 extern void mathutil_mtxA_from_view_look_at(FaceVec_2 *, FaceVec_2 *);
@@ -775,8 +761,8 @@ static void face_draw_model(void *model, u32 id) {
         mathutil_mtxA_rotate_x(-0x4000);
         mathutil_mtxA_rotate_z(-0x4000);
         mathutil_mtxA_translate_z(-0.02f);
-        if (game_get_submode() == 41) {
-            FaceRacer *racer = car_get_body(id);
+        if (game_get_submode() == SMD_GAME_RACE) {
+            CarBody *racer = car_get_body(id);
             u32 seed;
             f32 a;
             f32 b;
@@ -791,10 +777,10 @@ static void face_draw_model(void *model, u32 id) {
                     mathutil_mtxA_rotate_z(racer->spin_angle);
                 }
             }
-            seed = racer->momentum_x ^ racer->momentum_y ^ racer->momentum_z;
+            seed = *(u32 *)&racer->momentum.x ^ *(u32 *)&racer->momentum.y ^ *(u32 *)&racer->momentum.z;
             k = 4e-5f * racer->drag;
-            a = ((seed ^ racer->angular_momentum_y) & 0xFFFF) / 65536.0f;
-            b = ((seed ^ racer->angular_momentum_x) & 0xFFFF) / 65536.0f;
+            a = ((seed ^ *(u32 *)&racer->angular_momentum.y) & 0xFFFF) / 65536.0f;
+            b = ((seed ^ *(u32 *)&racer->angular_momentum.x) & 0xFFFF) / 65536.0f;
             rx = k * a;
             ry = k * b;
             mathutil_mtxA_rotate_x((s16)(10430.378f * rx) * 2);
@@ -838,7 +824,7 @@ void FaceDisp(void *context) {
         e = (FaceEntry_2 *)face_entries;
         for (i = 0; i < face_entry_count; i++, e++) {
             if (e->shown_rank < 6) {
-                if (game_get_submode() == 42) {
+                if (game_get_submode() == SMD_GAME_RACE_RESULT) {
                     e->shake_timer = e->hop_timer = 0;
                 }
                 {
@@ -846,7 +832,7 @@ void FaceDisp(void *context) {
                     mathutil_mtxA_from_view_look_at(&e->eye_pos, &zero);
                 }
                 mathutil_mtxA_to_mtx(av_system_mathutil_data->mtxB);
-                if (e->shake_timer != 0 && game_get_submode() == 41) {
+                if (e->shake_timer != 0 && game_get_submode() == SMD_GAME_RACE) {
                     if (e->shake_timer % 3 == 0) {
                         objput_set_add_color(0.5f, 0.5f, 0.5f, 0.5f);
                     } else {
@@ -856,13 +842,13 @@ void FaceDisp(void *context) {
                     objput_set_add_color(0.0f, 0.0f, 0.0f, 0.0f);
                 }
                 energy = car_get_energy(e->car_index);
-                if (energy < 25.0f && game_get_submode() == 41) {
+                if (energy < 25.0f && game_get_submode() == SMD_GAME_RACE) {
                     period = 30;
                     if (energy < 15.0f) {
                         period = 15;
                     }
                     t = (game_frame_count % period) / (f32)period;
-                    t = t < 0.1f ? 0.1f : (t > 1.0f ? 1.0f : t);
+                    t = CLAMP_LOW_FIRST(t, 0.1f, 1.0f);
                     av_material_set_ambient_color(1.0f, t, t);
                 } else {
                     av_material_set_ambient_color(1.0f, 1.0f, 1.0f);

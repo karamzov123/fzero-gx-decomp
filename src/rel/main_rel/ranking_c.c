@@ -1,5 +1,5 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the squared distance of the math library's inline-asm kernels. */
+#include "minmax.h"
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "rel/main_rel/camera_view.h"
@@ -7,6 +7,7 @@
 #include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "rel/main_rel/ranking.h"
 #include "game/rand.h"
 
@@ -17,31 +18,7 @@ typedef Vec3 RankingVector;
 
 
 
-typedef struct {
-    s32 active;
-    s32 cooldown;
-    RankingVector velocity;
-    RankingVector spin;
-    RankingVector cleared_vec;
-    s32 ix;
-    s32 iy;
-    s32 iz;
-    CourseObject *model;
-} BgRaiCube;
 
-/* the course object's work (BackgroundState.work): the floating objects and the grid cells they stand in */
-typedef struct BgRaiWork {
-    s32 count;
-    s32 lap; /* of the car the progress follows */
-    s32 next; /* the slot that starts to move next */
-    u32 grid[20][20][40];
-    BgRaiCube slots[400];
-} BgRaiWork;
-
-typedef struct {
-    u8 pad_0[0x118];
-    u32 lap;
-} CarProgress;
 
 
 
@@ -67,15 +44,9 @@ static void snap_to_grid(BgRaiCube *record) {
     s32 ix, iy, iz;
     f32 *z_component;
 
-    *grid_x = (s32)(10.0f + obj->pos.x / 100.0f) < 0 ? 0
-            : (s32)(10.0f + obj->pos.x / 100.0f) > 19 ? 19
-            : (s32)(10.0f + obj->pos.x / 100.0f);
-    record->iy = (s32)(10.0f + obj->pos.y / 100.0f) < 0 ? 0
-               : (s32)(10.0f + obj->pos.y / 100.0f) > 19 ? 19
-               : (s32)(10.0f + obj->pos.y / 100.0f);
-    record->iz = (s32)(20.0f + obj->pos.z / 100.0f) < 0 ? 0
-               : (s32)(20.0f + obj->pos.z / 100.0f) > 39 ? 39
-               : (s32)(20.0f + obj->pos.z / 100.0f);
+    *grid_x = CLAMP_LOW_FIRST((s32)(10.0f + obj->pos.x / 100.0f), 0, 19);
+    record->iy = CLAMP_LOW_FIRST((s32)(10.0f + obj->pos.y / 100.0f), 0, 19);
+    record->iz = CLAMP_LOW_FIRST((s32)(20.0f + obj->pos.z / 100.0f), 0, 39);
     ix = record->ix;
     iy = record->iy;
     iz = record->iz;

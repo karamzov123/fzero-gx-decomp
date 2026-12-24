@@ -4,9 +4,7 @@
 #include "version.h"
 #include <dolphin/os.h>
 
-/* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt).
- * Built with -fp_contract off, a build setting of the whole library: reverb_std.c
- * needs it too, and chorus.c, delay.c and axfx.c compile to the same code under it. */
+/* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
 
 extern void *(*__AXFXAlloc)(u32 bytes);
 extern void (*__AXFXFree)(void *p);

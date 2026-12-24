@@ -1,4 +1,4 @@
-/* dol/adx is one library built with one flag set: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on (config/GFZE01/units.json extra_cflags, identical on every adx unit), with the base -inline auto. */
+/* Built with the dol/adx library flags (LIBRARIES in tools/fzgx/project.py). */
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "msl/string.h"
@@ -224,7 +224,7 @@ void AXRNA_ExecServer(void) {
 
 void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
-void ARQPostRequest(void *request, u32 owner, u32 type, u32 priority,
+void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority,
                     uintptr_t source, uintptr_t destination, u32 length,
                     ARQCallback callback);
 

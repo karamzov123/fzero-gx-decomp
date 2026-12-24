@@ -1,5 +1,6 @@
 #include "dolphin/os_address.h"
 #include "types.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/vi.h"
@@ -207,7 +208,7 @@ u32 som_decode_file_sync(char *path, u8 *out, u8 *read_buffer) {
     hdr[1] |= som_read_byte_sync(&file, read_buffer);
 #else
     for (i = 0; i < 8; i++) {
-        hdr[i] = som_read_byte_sync(&file, read_buffer);
+        ((u8 *)hdr)[i] = som_read_byte_sync(&file, read_buffer);
     }
 #endif
     end = PPC_LWBRX(hdr, 0) + 8;
@@ -375,7 +376,7 @@ SomResult som_decode_lzss_stream(SomSource *source, const LoadHandle *handle) {
     header[1] |= som_read_byte_async(&file, buffers);
 #else
     for (i = 0; i < 8; i++) {
-        header[i] = som_read_byte_async(&file, buffers);
+        ((u8 *)header)[i] = som_read_byte_async(&file, buffers);
     }
 #endif
 
@@ -477,8 +478,8 @@ u8 som_read_byte_sync(void *file, u8 *buffer) {
     return result;
 }
 
-extern uintptr_t load_read_async(void *a, void *buf, s32 n, u32 off, void (*cb)(u32));
-extern void som_read_callback(u32 request);
+extern uintptr_t load_read_async(void *a, void *buf, s32 n, u32 off, void (*cb)(uintptr_t));
+extern void som_read_callback(uintptr_t request);
 
 static inline void som_start_read(void *file, void **buffers, int n) {
     uintptr_t queued;
@@ -536,7 +537,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
     }
 }
 
-void som_read_callback(u32 request) {
+void som_read_callback(uintptr_t request) {
     (void)request;
     som_read_done = SOM_READ_READY;
 }

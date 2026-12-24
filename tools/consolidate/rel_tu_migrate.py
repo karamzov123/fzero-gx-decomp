@@ -19,7 +19,7 @@ import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
 import tu_cut
 from fzgx import tufile
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 
 def blocks_of(text, symbols):
@@ -56,7 +56,7 @@ def main():
         if m:
             addr[m[1]] = int(m[2], 16)
     upath = pathlib.Path('config/GFZE01/units.json')
-    units = json.loads(upath.read_text())
+    units = read_units(upath)
     mine = [u for u in units if u['module'] == module and not u.get('data')]
     by_tu = {}
     for u in mine:

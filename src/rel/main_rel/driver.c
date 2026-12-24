@@ -1,5 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
+#include "dol/av_model_archive.h"
 #include "dol/av_model.h"
 #include "game/driver.h"
 #include "game/driver_pose.h"
@@ -22,6 +21,7 @@
 #include "psvec.h"
 #include "psvec_set_xyz.h"
 #include "rel/main_rel/car.h"
+#include "game/chara_id.h"
 
 typedef struct {
     signed char gpr;
@@ -31,10 +31,6 @@ typedef struct {
     char *reg_save_area;
 } DriverVaListState;
 
-typedef struct Resource {
-    u8 pad_0[8];
-    void *file;
-} Resource;
 
 typedef struct DriverFoundModel {
     u8 start_to_center[0x14];
@@ -166,7 +162,7 @@ static inline void driver_copy_textures(Car *entry, s32 variant) {
     s32 j;
     Driver *slot;
     s8 chara_id;
-    Resource *resource;
+    struct AvTextureList *resource;
 
     car_kind = entry->kind;
     for (j = 0; j < 3; j++) {
@@ -184,7 +180,7 @@ static inline void driver_copy_textures(Car *entry, s32 variant) {
                     sprintf(buffer, driver_texture_variant_format, rob_chara_file_names[chara_id], variant);
                 }
                 resource = mdlload_texture_list(buffer);
-                mem_util_copy((void *)av_load_get_texture_data(((Resource *)slot->textures)->file, 0),
+                mem_util_copy((void *)av_load_get_texture_data(((struct AvTextureList *)slot->textures)->file, 0),
                             (void *)av_load_get_texture_data(resource->file, 0), av_disp_calc_tex_size(resource));
                 av_load_free_texture_list(resource);
             }
@@ -236,7 +232,7 @@ void driver_free_for_car(Car *car) {
 void driver_update_for_car(Car *car) {
     s32 index;
 
-    if (car->lod == 0 || car->lod == 1) {
+    if (car->lod == CARLOD_HI || car->lod == CARLOD_MHI) {
         for (index = 0; index < 3; index++) {
             if (car->drivers[index] != 0) {
                 driver_update(car->drivers[index], car->body);
@@ -249,7 +245,7 @@ void driver_update_for_car(Car *car) {
 void driver_draw_for_car(Car *car, s32 enlarged) {
     s32 index;
 
-    if (car->lod == 0 || car->lod == 1) {
+    if (car->lod == CARLOD_HI || car->lod == CARLOD_MHI) {
         for (index = 0; index < 3; index++) {
             if (car->drivers[index] != 0) {
                 driver_draw(car->drivers[index], enlarged);
@@ -325,15 +321,15 @@ static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
     obj->chara_id = chara_id;
     obj->in_custom_car = (kind >= 0x29);
     if (obj->in_custom_car != 0) {
-        if (chara_id == 0x21) {
+        if (chara_id == CHARA_DAI) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
-        } else if (chara_id == 0x2a) {
+        } else if (chara_id == CHARA_SAN) {
             vec_set_xyz(&obj->seat_offset, 0.1f, 0.0f, 0.1f);
-        } else if (chara_id == 0x2b) {
+        } else if (chara_id == CHARA_GEN) {
             vec_set_xyz(&obj->seat_offset, -0.1f, 0.0f, 0.1f);
-        } else if (chara_id == 0x15) {
+        } else if (chara_id == CHARA_SHIO) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, 0.1f);
-        } else if (chara_id == 0x29) {
+        } else if (chara_id == CHARA_GOMA) {
             vec_set_xyz(&obj->seat_offset, 0.0f, 0.0f, -0.1f);
         }
     }
@@ -624,7 +620,7 @@ void driver_update_torso(Driver *driver, CarBody *veh)
         locked = 0;
         if (driver->in_custom_car != 0) {
             u8 chara_id = driver->chara_id;
-            if (chara_id == 0x21 || chara_id == 0x2a || chara_id == 0x2b) {
+            if (chara_id == CHARA_DAI || chara_id == CHARA_SAN || chara_id == CHARA_GEN) {
                 locked = 1;
             }
         }
@@ -648,9 +644,6 @@ void driver_update_torso(Driver *driver, CarBody *veh)
     mathutil_mtxA_rotate_x((s32)(182.04444885253906f * driver->roll));
     mathutil_mtxA_to_mtx(driver->joints[1]);
 }
-
-/* The TU's shared literal pool (lbl_1_rodata_4A28 .. +0x58) in retail order, so the
- * function's own literals dedupe onto retail's displacements. */
 
 void driver_update_head(Driver *driver, CarBody *veh) {
     mathutil_mtxA_push();

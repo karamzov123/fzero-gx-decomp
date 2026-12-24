@@ -2,6 +2,7 @@
 #define GAME_NAME_ENTRY_H
 
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/task_types.h"
 
 /* One page of the character table: the cursor, the character count, up to three character rows and the page name. */
@@ -40,6 +41,19 @@ typedef struct NameEntryWork {
     u8 page_count;
     NameEntryPage *pages;
 } NameEntryWork;
+
+/* One letter fixed into the name */
+struct NameEntryLetter {
+    u8 state;
+    u8 timer;
+    char letter[2];
+    u16 x;
+    u16 y;
+    u16 target_x;
+    u16 target_y;
+    u8 index;
+    GXColor color;
+};
 
 /* One line of letters on the screen, one per character page. */
 typedef struct NameEntryLine {

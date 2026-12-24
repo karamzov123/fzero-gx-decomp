@@ -16,11 +16,6 @@ typedef struct JpegInfoWH {
     u32 format;
 } JpegInfoWH;
 
-typedef struct JpegCtx {
-    u8 *data;
-    THPDecoder *dec;
-} JpegCtx;
-
 typedef struct ProfRec {
     u32 t0_start;
     u32 t0_end;

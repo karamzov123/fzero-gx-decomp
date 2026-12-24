@@ -8,10 +8,7 @@ extern s32 DVDCancel(DVDCommandBlock *block);
 
 typedef unsigned int uint;
 
-typedef struct OSBootInfo {
-    u8 pad[0x38];
-    void *FSTLocation;
-} OSBootInfo;
+#include "dolphin/os/OSBootInfo.h"
 
 typedef struct FSTEntry FSTEntry;
 struct FSTEntry {

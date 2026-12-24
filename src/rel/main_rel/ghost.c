@@ -1,15 +1,16 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "game/main_rel/car_progress.h"
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "dolphin/gx/GXStruct.h"
+#include "game/mode.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
 #include "msl/math.h"
 #include "game/game_progress.h"
 #include "rel/main_rel/load_api.h"
+#include "game/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -42,6 +43,7 @@
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sel_static_api.h"
+#include "game/language.h"
 
 typedef struct {
     u32 bits_0_31;  // 3 loads, 2 stores
@@ -53,21 +55,6 @@ typedef struct {
 typedef float f32;
 typedef unsigned char u8;
 typedef signed short s16;
-typedef struct {
-    u32 flags;
-    s16 index;
-    s16 kind;
-    u8 _pad8[0x74];
-    Vec3 pos;
-    u8 _pad88[0x64];
-    u8 _pad_ec[0x60];
-    u8 mtx_and_following[0xb4];
-    f32 accel;
-    u8 _pad204[0x20];
-    f32 engine_speed;
-    u8 _pad228[0x24d];
-    u8 camera_slot;
-} FnObject;
 typedef unsigned short u16;
 typedef Vec3 V3;
 typedef V3 GVec;
@@ -169,7 +156,7 @@ void ghost_calc_race(void);
 extern void burner_set_new_burner_brightness(f32);
 extern void burner_create_car_burners(void *, void *);
 void StoryGhostStartDisp(void);
-void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
+void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
 extern s32 game_is_paused2(void);
 s32 ghost_pack_float(const void *value);
 u32 ghost_is_spin_attack_sample_due(void);
@@ -508,8 +495,6 @@ void ghost_init(void) {
     ghost_title_exit_count = 0;
 }
 
-/* fzgx-tu: ghost_load */
-
 void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     LoadHandle file1;
     LoadHandle file2;
@@ -522,11 +507,11 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     mode = mode_current;
     ghost_ms_after_goal = 0;
     ghost_cleared_on_load = 0;
-    if ((mode != 9 || ghost_story_index == -1) && race_type != 2 && race_type != 10) {
+    if ((mode != MD_STORY || ghost_story_index == -1) && race_type != 2 && race_type != 10) {
         ghost_active = 0;
         return;
     }
-    if (mode == 9) {
+    if (mode == MD_STORY) {
         ghost_old_heap = ((u32)OSSetCurrentHeap(game_get_race_heap()));
     }
     ghost_course[0] = course;
@@ -595,7 +580,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     ghost_race_setup_mode = 1;
     ghost_cleared_on_load_and_free = 0;
     ghost_shown = 1;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
     ghost_run_failed = 1;
@@ -603,14 +588,12 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     ghost_run_car = -1;
 }
 
-/* fzgx-tu: GhostCalc */
-
 void GhostCalc(void *context) {
     
     s32 next;
     if ((s32)ghost_active == 0) return;
     if (fade_is_active() != 0) return;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         ghost_old_heap = ((u32)OSSetCurrentHeap(game_get_race_heap()));
     }
     next = ghost_next_state;
@@ -621,12 +604,10 @@ void GhostCalc(void *context) {
     if (ghost_state_id >= 0) {
         ghost_calc_state_funcs[ghost_state_id]();
     }
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
 }
-
-/* fzgx-tu: GhostDisp */
 
 // Runs the draw function of the current ghost state.
 
@@ -637,7 +618,7 @@ void GhostDisp(void *context) {
         return;
     }
 
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         value = ((u32)OSSetCurrentHeap(game_get_race_heap()));
         ghost_old_heap = value;
     }
@@ -646,12 +627,10 @@ void GhostDisp(void *context) {
         ghost_disp_state_funcs[ghost_state_id]();
     }
 
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
 }
-
-/* fzgx-tu: ghost_free */
 
 /* frees one ghost.c allocation from the game heap (alloc_free_to_heap) and clears its slot */
 
@@ -675,7 +654,7 @@ void ghost_free(void) {
     if (ghost_active == 0) {
         return;
     }
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         ghost_old_heap = ((u32)OSSetCurrentHeap(game_get_race_heap()));
     }
     ghost_active = 0;
@@ -737,7 +716,7 @@ void ghost_free(void) {
     ghost_cleared_on_load_and_free = 0;
     ghost_too_big_to_save = 0;
     ghost_staff_course[0] = 0xFF;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         OSSetCurrentHeap(ghost_old_heap);
     }
     event_set_manager(ghost_calc_event_manager);
@@ -759,8 +738,6 @@ void ghost_free(void) {
     ghost_run_finished = 0;
     ghost_run_car = -1;
 }
-
-/* fzgx-tu: ghost_setup_race */
 
 /* a 16-byte record of the list at .bss 0x7B180+0x16E4 */
 
@@ -805,14 +782,14 @@ void ghost_setup_race(s32 is_replay) {
     MachineRecord *p;
 
     if (ghost_active != 0) {
-        if (mode_current == 9) {
+        if (mode_current == MD_STORY) {
             ghost_old_heap = OSSetCurrentHeap(game_get_race_heap());
         }
         ghost_ms_after_goal = 0;
         ghost_too_big_to_save = 0;
         mem_util_set(ghost_playback_frames, 0, 10);
         mem_util_set(ghost_positions, 0, 0x3C);
-        if (is_replay == 0 && ghost_run_finished != 0 && ghost_run_failed == 0 && mode_current != 9) {
+        if (is_replay == 0 && ghost_run_finished != 0 && ghost_run_failed == 0 && mode_current != MD_STORY) {
             rec = game_get_goal_record(0, &max_speed, &destroy_count);
             slot = ghost_count;
             time = rec->total_time.sec * 1000 + rec->total_time.min * 60000 + rec->total_time.ms;
@@ -984,11 +961,11 @@ void ghost_setup_race(s32 is_replay) {
                 av_file_change_dir("..");
                 ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "ghost.c", GHOST_LINE(1268));
                 if (ghost_count <= 1) {
-                    ghost_cars[i]->lod = 0;
+                    ghost_cars[i]->lod = CARLOD_HI;
                 } else if (ghost_count <= 3) {
-                    ghost_cars[i]->lod = 1;
+                    ghost_cars[i]->lod = CARLOD_MHI;
                 } else {
-                    ghost_cars[i]->lod = 2;
+                    ghost_cars[i]->lod = CARLOD_MLOW;
                 }
                 ghost_cars[i]->parts = ghost_parts_cars[i];
                 ghost_cars[i]->flags = 0x4000000;
@@ -1002,22 +979,22 @@ void ghost_setup_race(s32 is_replay) {
                 sprintf(carobj, "carobj[%d]\n", i);
                 car_init_load_entry(ghost_car_numbers[i], ghost_car_load_entry);
                 if (ghost_count <= 1) {
-                    ghost_cars[i]->lod = 0;
+                    ghost_cars[i]->lod = CARLOD_HI;
                     car_init_load_entry_p(ghost_car_numbers[i], ghost_car_load_entry);
                     ghost_car_load_entry[0].lod_mask = 1;
                 } else if (ghost_count <= 3) {
-                    ghost_cars[i]->lod = 1;
+                    ghost_cars[i]->lod = CARLOD_MHI;
                     car_init_load_entry_e(ghost_car_numbers[i], ghost_car_load_entry);
                     ghost_car_load_entry[0].lod_mask = 2;
                 } else {
-                    ghost_cars[i]->lod = 2;
+                    ghost_cars[i]->lod = CARLOD_MLOW;
                     car_init_load_entry_p(ghost_car_numbers[i], ghost_car_load_entry);
                     ghost_car_load_entry[0].lod_mask = 4;
                 }
                 ghost_car_load_entry[0].index = i;
                 DCFlushRange(ghost_cars[i], 0x460);
                 car_get_file_name(ghost_car_load_entry[0].car, name, 0);
-                if (ghost_cars[i]->lod == 1) {
+                if (ghost_cars[i]->lod == CARLOD_MHI) {
                     sprintf(path, "vehicle/%s_e.arc.lz", name);
                 } else {
                     sprintf(path, "vehicle/%s_p.arc.lz", name);
@@ -1047,19 +1024,15 @@ void ghost_setup_race(s32 is_replay) {
         }
         ghost_next_state = 0;
         ghost_state_id = 0;
-        if (mode_current == 9) {
+        if (mode_current == MD_STORY) {
             OSSetCurrentHeap(ghost_old_heap);
         }
     }
 }
 
-/* fzgx-tu: ghost_set_run_failed */
-
 void ghost_set_run_failed(u32 value) {
     ghost_run_failed = value;
 }
-
-/* fzgx-tu: ghost_request_state */
 
 // State 11 (save_start) keeps the state to return to; the new state starts at the next GhostCalc.
 
@@ -1074,8 +1047,6 @@ void ghost_request_state(int mode) {
 
     ghost_next_state = mode;
 }
-
-/* fzgx-tu: ghost_get_count */
 
 int ghost_get_count(void) {
     return (ghost_active != 0) ? ghost_count : 0;
@@ -1112,8 +1083,6 @@ void *ghost_get_pos(u32 i) {
     return &ghost_positions[i];
 }
 
-/* fzgx-tu: ghost_is_loading */
-
 // True while the chosen ghosts are decoded and set up (states 14 to 16).
 
 int ghost_is_loading(void) {
@@ -1129,8 +1098,6 @@ int ghost_is_loading(void) {
 
     return 0;
 }
-
-/* fzgx-tu: ghost_is_saving */
 
 // True while the ghost save runs.
 
@@ -1151,8 +1118,6 @@ int ghost_is_saving(void) {
 
     return 0;
 }
-
-/* fzgx-tu: ghost_clear_race_ghosts */
 
 #if VERSION != VERSION_JPN
 // Forget the ghosts chosen for the next race.
@@ -1202,9 +1167,6 @@ void ghost_clear_race_ghosts(void) {
  * defined) must have touched them here; this stub stands in for it and is stripped too (strip_allow.txt). */
 static void ghost_standin_clear_selected(void) { ghost_selected.bits_0_31 = 0; }
 
-/* fzgx-tu: ghost_start_list_load */
-
-
 void ghost_start_list_load(void) {
     
     GhostFrame **entry = ghost_list_frames;
@@ -1249,9 +1211,6 @@ void ghost_start_list_load(void) {
     ghost_menu_cleared_u8 = 0;
     ghost_menu_top = 0;
 }
-
-/* fzgx-tu: ghost_update_list_load */
-
 
 s32 ghost_update_list_load(void) {
 	s32 j;
@@ -1326,8 +1285,6 @@ s32 ghost_update_list_load(void) {
 }
 
 
-/* fzgx-tu: ghost_count_for_course */
-
 int ghost_count_for_course(void) {
     int result;
     GhostHeader *entry;
@@ -1352,8 +1309,6 @@ int ghost_count_for_course(void) {
     return result;
 }
 
-
-/* fzgx-tu: ghost_update_select_menu */
 
 #if VERSION == VERSION_JPN
 /* GFZJ01 defines the "no ghost data" table (ghost_staff_labels) first, so the staff labels sit in ghost_select_titles. */
@@ -1556,7 +1511,7 @@ void ghost_update_select_menu(void)
     font_set_spacing(-2.0f, 0.0f);
     font_set_z(0.0201f);
 #if VERSION != VERSION_JPN
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_enable_flags(0x80000000);
         font_set_space_scale(0.5f);
         font_set_spacing(0.0f, 0.0f);
@@ -1572,7 +1527,7 @@ void ghost_update_select_menu(void)
                     sels_find_cup_course(race_select.course, &courseA, &courseB);
                     staff_index = courseB + (courseA - 1) * 6;
 #if VERSION != VERSION_JPN
-                    if (main_language != 5) font_set_spacing(0.0f, 0.0f);
+                    if (main_language != LANGUAGE_JAPANESE) font_set_spacing(0.0f, 0.0f);
 #endif
                     if (ghost_is_selected(0) != 0) {
                         font_set_color((GXColor){0xFF, 0xFF, 0x00, 0x00});
@@ -1595,9 +1550,7 @@ void ghost_update_select_menu(void)
                         badge.u1 = 0.75f;
                         badge.x = VERSION_SELECT(527.0f, 485.0f, 527.0f);
                         badge.y = (row + VERSION_SELECT(99, 112, 99));
-                        pulse = PPC_FABS(mathutil_sin(game_frame_count << 9)) < 0.1 ? 0.1
-                              : PPC_FABS(mathutil_sin(game_frame_count << 9)) > 1.0 ? 1.0
-                              : PPC_FABS(mathutil_sin(game_frame_count << 9));
+                        pulse = CLAMP_LOW_FIRST(PPC_FABS(mathutil_sin(game_frame_count << 9)), 0.1, 1.0);
                         badge.scale_x = 0.8999999761581421 * (0.25 * pulse);
                         badge.scale_y = 0.9f;
                         badge.color = (GXColor){64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 64.0 + 191.0 * PPC_FABS(mathutil_sin((game_frame_count << 9))), 0xFF};
@@ -1608,7 +1561,7 @@ void ghost_update_select_menu(void)
                     row += 35;
                 } else {
 #if VERSION != VERSION_JPN
-                    if (main_language != 5) font_set_spacing(0.0f, 0.0f);
+                    if (main_language != LANGUAGE_JAPANESE) font_set_spacing(0.0f, 0.0f);
 #endif
                     matches = 0;
                     for (index = 0; index < 127; index++) {
@@ -1650,8 +1603,6 @@ void ghost_update_select_menu(void)
     font_reset();
     font_disable_shadow();
 }
-
-/* fzgx-tu: ghost_is_list_requested */
 
 // True while the list for the ghost menu is asked for.
 
@@ -1752,22 +1703,11 @@ void ghost_store_selected(void)
 
 #undef FREE_BUF
 
-/* fzgx-tu: ghost_calc_idle */
-
-// ghost_calc_idle: empty in retail (single blr).
-
 void ghost_calc_idle(void) {
 }
 
-/* fzgx-tu: ghost_disp_idle */
-
-// ghost_disp_idle: empty in retail (single blr).
-
 void ghost_disp_idle(void) {
 }
-
-/* fzgx-tu: ghost_calc_start */
-
 
 void ghost_calc_start(void)
 {
@@ -1800,7 +1740,7 @@ void ghost_calc_start(void)
     {
         s32 *pd = ghost_has_own_parts;
         void **pa = (void **)ghost_cars;
-        u8 *pe = (u8 *)&ghost_car_bodies[0];
+        CarBody *pe = &ghost_car_bodies[0];
         CarPart **pc = ghost_parts_cars;
         u32 i;
         for (i = 0; i < ghost_count; i++) {
@@ -1815,19 +1755,15 @@ void ghost_calc_start(void)
             }
             pd++;
             pa++;
-            pe += 0x620;
+            pe++;
             pc++;
         }
     }
 }
 
-/* fzgx-tu: ghost_disp_start */
-
 void ghost_disp_start(void) {
     StoryGhostStartDisp();
 }
-
-/* fzgx-tu: ghost_calc_race */
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
@@ -1952,13 +1888,12 @@ packed_flag:
                 ghost_eval_mtx(i, ghost_body_matrices[i]);
                 ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
                 if (ghost_shown != 0) {
-                    ghost_update_car_body((FnObject *)&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+                    ghost_update_car_body(&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
                 } else {
-                    mem_util_set(&ghost_car_bodies[i], 0, 1568);
+                    mem_util_set(&ghost_car_bodies[i], 0, sizeof(CarBody));
                 }
             }
             if ((*(u32 *)car & 0x40000) != 0) {
-                /* Keep the current-lap snapshot for the following comparisons. */
                 s32 currentLap;
                 if ((s8)ghost_previous_lap != (currentLap = ghost_player_lap)) {
                     lap_count = ghost_lap_count;
@@ -1997,9 +1932,7 @@ packed_flag:
 /* the retail TU .data ahead of the string literals */
 
 
-#define gclamp(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-#define gfade(d) (2.0f * (gclamp((d) - 15.0f, 0.0f, 5e+01f) / 35.0f))
+#define gfade(d) (2.0f * (CLAMP_LOW_FIRST((d) - 15.0f, 0.0f, 5e+01f) / 35.0f))
 
 #define SCREEN_SCALE (camera_get_view_count() == 1 ? 1.0f : 0.8f)
 
@@ -2054,7 +1987,7 @@ void ghost_disp_race(void) {
                 GVec up = {0.0f, 0.34f, 0.0f};
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_to_mtx(&base_mtx);
-                ghost_update_car_body((FnObject *)&ghost_car_bodies[1], 0, (f32 *)&up, (f32 *)&up, &base_mtx);
+                ghost_update_car_body(&ghost_car_bodies[1], 0, (f32 *)&up, (f32 *)&up, &base_mtx);
                 StoryGhostStartDisp();
                 burner_set_new_burner_brightness(0.3f);
                 burner_create_car_burners(&ghost_car_bodies[1], ghost_cars[0]);
@@ -2075,7 +2008,7 @@ void ghost_disp_race(void) {
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             {
                 f32 dist = mathutil_vec_distance_sq(&cam, &pos);
-                fade = gclamp(gfade(dist), 0.0f, 0.5f);
+                fade = CLAMP_LOW_FIRST(gfade(dist), 0.0f, 0.5f);
             }
             if (fade < 0.05f) {
                 continue;
@@ -2115,7 +2048,7 @@ void ghost_disp_race(void) {
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             {
                 f32 dist = mathutil_vec_distance_sq(&cam, &pos);
-                fade = gclamp(gfade(dist), 0.0f, 0.5f);
+                fade = CLAMP_LOW_FIRST(gfade(dist), 0.0f, 0.5f);
             }
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&pos);
@@ -2174,7 +2107,7 @@ void ghost_disp_race(void) {
         }
     }
 
-    if (ghost_shown != 0 && (mode_current == 2 || mode_current == 9)) {
+    if (ghost_shown != 0 && (mode_current == MD_GAME || mode_current == MD_STORY)) {
         if (ghost_ms_after_goal != 0) {
             ghost_time_diff = ghost_ms_after_goal + best;
             if (game_is_paused2() == 0) {
@@ -2260,8 +2193,6 @@ void ghost_disp_race(void) {
 #undef SIGN_CHAR
 
 
-/* fzgx-tu: ghost_calc_play */
-
 void ghost_calc_play(void) {
     s32 i;
 
@@ -2276,19 +2207,15 @@ void ghost_calc_play(void) {
         }
         ghost_eval_mtx(i, ghost_body_matrices[i]);
         ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
-        ghost_update_car_body((FnObject *)&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+        ghost_update_car_body(&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
     }
 }
 
 
-/* fzgx-tu: ghost_draw_cars */
-
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
-#define eeclamp(x,lo,hi) ((x)<(lo)?(lo):((x)>(hi)?(hi):(x)))
-
-static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(eeclamp(value-15.0f,0.0f,5e+01f)/35.0f); }
+static inline f32 ghost_fade_by_dist_sq(f32 value) { return 2.0f*(CLAMP_LOW_FIRST(value-15.0f, 0.0f, 5e+01f)/35.0f); }
 
 void ghost_draw_cars(void) {
     s32 best;
@@ -2363,7 +2290,7 @@ void ghost_draw_cars(void) {
             camera_get_view_pos((u8)camera_get_current_view(), &cam);
             {
                 f32 dist = mathutil_vec_distance_sq(&cam, &pos);
-                fade = eeclamp(ghost_fade_by_dist_sq(dist), 0.0f, 0.5f);
+                fade = CLAMP_LOW_FIRST(ghost_fade_by_dist_sq(dist), 0.0f, 0.5f);
             }
             mathutil_mtxA_from_mtxB();
             mathutil_mtxA_translate(&pos);
@@ -2404,10 +2331,6 @@ void ghost_draw_cars(void) {
     }
 }
 
-#undef eeclamp
-
-/* fzgx-tu: ghost_calc_finish */
-
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*&ghost_run_time) in globals.h cannot give it (step 2 splits the objects). */
 
@@ -2433,7 +2356,7 @@ void ghost_calc_finish(void)
     u32 rtime;
     u32 i;
     union { u8 *slot; Car **objs; } cursor;
-    union { CarPart **items; u8 *ghost; } otherCursor;
+    union { CarPart **items; CarBody *ghost; } otherCursor;
     s32 j;
     s32 count;
     s32 f;
@@ -2448,7 +2371,7 @@ void ghost_calc_finish(void)
                 mem_util_set(cursor.slot, 0, 0x30);
                 cursor.slot += 0x30;
             }
-            if (mode_current == 9) {
+            if (mode_current == MD_STORY) {
                 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
                     ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
@@ -2558,9 +2481,9 @@ void ghost_calc_finish(void)
                     }
                 }
             }
-            otherCursor.ghost = (u8 *)ghost_car_bodies;
+            otherCursor.ghost = ghost_car_bodies;
             for (i = 0; i < ghost_count; i++) {
-                burner_free_car_burners(otherCursor.ghost + i * 0x620);
+                burner_free_car_burners(&otherCursor.ghost[i]);
             }
             ghost_next_state = 0;
         }
@@ -2569,21 +2492,11 @@ void ghost_calc_finish(void)
 }
 
 
-/* fzgx-tu: ghost_disp_finish */
-
-// ghost_disp_finish: empty in retail (single blr).
-
 void ghost_disp_finish(void) {
 }
 
-/* fzgx-tu: ghost_calc_save_start */
-
-// ghost_calc_save_start: empty in retail (single blr).
-
 void ghost_calc_save_start(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_start */
 
 /* a 16-byte record of the buffer at ghost_old_heap+0x8 */
 
@@ -2613,7 +2526,7 @@ void ghost_disp_save_start(void) {
         }
         ghost_eval_mtx(i, ghost_body_matrices[i]);
         ghost_eval_pos(i, (V3 *)(void *)((V3 *)(void *)(ghost_body_positions[i])));
-        ghost_update_car_body( (FnObject *)(void *)(&ghost_car_bodies[i]), i, (f32 *)(void *)(ghost_body_positions[i]), (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+        ghost_update_car_body( &ghost_car_bodies[i], i, (f32 *)(void *)(ghost_body_positions[i]), (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
     }
     ghost_draw_cars();
 
@@ -2662,21 +2575,15 @@ void ghost_disp_save_start(void) {
         ghost_clear_list(1);
         ghost_file_menu.card = 0;
         ghost_state_id = 0xC;
-        if (mode_current != 2) {
+        if (mode_current != MD_GAME) {
             bitmap_create_heap(2);
             bitmap_cache_open(2, 0);
         }
     }
 }
 
-/* fzgx-tu: ghost_calc_save_menu_init */
-
-// ghost_calc_save_menu_init: empty in retail (single blr).
-
 void ghost_calc_save_menu_init(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_menu_init */
 
 void ghost_disp_save_menu_init(void) {
     ghost_draw_cars();
@@ -2690,14 +2597,8 @@ void ghost_disp_save_menu_init(void) {
     }
 }
 
-/* fzgx-tu: ghost_calc_save_menu */
-
-// ghost_calc_save_menu: empty in retail (single blr).
-
 void ghost_calc_save_menu(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_menu */
 
 void ghost_disp_save_menu(void) {
     s32 i;
@@ -2726,10 +2627,6 @@ void ghost_disp_save_menu(void) {
     bitmap_cache_close(2);
     bitmap_destroy_heap(2);
 }
-
-/* fzgx-tu: ghost_calc_save_fill */
-
-// ghost_calc_save_fill: empty in retail (single blr).
 
 void ghost_calc_save_fill(void) {
 }
@@ -2785,10 +2682,6 @@ void ghost_disp_save_fill(void) {
     }
 }
 
-/* fzgx-tu: ghost_calc_save_request */
-
-// ghost_calc_save_request: empty in retail (single blr).
-
 void ghost_calc_save_request(void) {
 }
 
@@ -2826,14 +2719,8 @@ void ghost_disp_save_request(void) {
 }
 
 
-/* fzgx-tu: ghost_calc_save_wait */
-
-// ghost_calc_save_wait: empty in retail (single blr).
-
 void ghost_calc_save_wait(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_wait */
 
 void ghost_disp_save_wait(void) {
         u32 value;
@@ -2858,14 +2745,8 @@ void ghost_disp_save_wait(void) {
     }
 }
 
-/* fzgx-tu: ghost_calc_save_end */
-
-// ghost_calc_save_end: empty in retail (single blr).
-
 void ghost_calc_save_end(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_end */
 
 void ghost_disp_save_end(void) {
     ghost_draw_cars();
@@ -2877,14 +2758,8 @@ void ghost_disp_save_end(void) {
 }
 
 
-/* fzgx-tu: ghost_calc_save_error */
-
-// ghost_calc_save_error: empty in retail (single blr).
-
 void ghost_calc_save_error(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_error */
 
 void ghost_disp_save_error(void) {
     
@@ -2906,28 +2781,16 @@ void ghost_disp_save_error(void) {
     }
 }
 
-/* fzgx-tu: ghost_calc_save_error_end */
-
-// ghost_calc_save_error_end: empty in retail (single blr).
-
 void ghost_calc_save_error_end(void) {
 }
-
-/* fzgx-tu: ghost_disp_save_error_end */
 
 void ghost_disp_save_error_end(void) {
     ghost_draw_cars();
     ghost_state_id = ghost_saved_state;
 }
 
-/* fzgx-tu: ghost_calc_reset */
-
-// ghost_calc_reset: empty in retail (single blr).
-
 void ghost_calc_reset(void) {
 }
-
-/* fzgx-tu: ghost_reset */
 
 void ghost_reset(void) {
     ghost_count = 0;
@@ -2935,19 +2798,8 @@ void ghost_reset(void) {
     ghost_clear_selected();
 }
 
-/* fzgx-tu: ghost_calc_decode_selected */
-
-// ghost_calc_decode_selected: empty in retail (single blr).
-
 void ghost_calc_decode_selected(void) {
 }
-
-
-/* fzgx-tu: ghost_disp_decode_selected */
-
-
-/* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
- * section base */
 
 
 static inline void ghost_store_frame(u32 idx, u32 i, GhostFrame *rec, u32 *x, u32 *y, u32 *z) {
@@ -3048,10 +2900,6 @@ void ghost_disp_decode_selected(void) {
     ghost_state_id = 0x10;
 }
 
-/* fzgx-tu: ghost_calc_setup_playback */
-
-// ghost_calc_setup_playback: empty in retail (single blr).
-
 void ghost_calc_setup_playback(void) {
 }
 
@@ -3137,9 +2985,6 @@ void ghost_setup_playback(void) {
 }
 
 
-/* fzgx-tu: ghost_decode_file */
-
-
 static inline void ghost_unpack_frame(u32 idx, u32 i, GhostFrame *rec) {
     u32 z;
     u32 y;
@@ -3167,7 +3012,7 @@ void ghost_decode_file(void) {
     char msg[0x100];
     char msg2[0x100];
 
-    idx = (mode_current == 9) ? 0 : ghost_count - 1;
+    idx = (mode_current == MD_STORY) ? 0 : ghost_count - 1;
     src = (ghost_file_buffer);
     mem_util_copy((ghost_records[idx]), src, sizeof(GhostHeader));
     buf = (alloc_zeroed_from_heap(__OSCurrHeap, sizeof(GhostFrame) * GHOST_MAX_FRAMES, "ghost.c", GHOST_LINE(0x106E)));
@@ -3262,9 +3107,6 @@ s32 ghost_eval_pos(s32 i, V3 *out) {
 }
 
 
-/* fzgx-tu: ghost_eval_mtx */
-
-
 s32 ghost_eval_mtx(s32 i, void *mtx) {
     Quat q;
 
@@ -3279,10 +3121,6 @@ s32 ghost_eval_mtx(s32 i, void *mtx) {
     return 1;
 }
 
-
-/* fzgx-tu: ghost_eval_time_diff */
-
-/* File-scope objects in retail order. */
 
 s32 ghost_eval_time_diff(s32 idx, s32 *out) {
     u32 ghost_dist;
@@ -3436,7 +3274,7 @@ void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch,
 /* fzgx-tu: ghost_update_car_body */
 
 
-void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
+void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
     Car *entry;
     f32 dist_sq;
     f32 t;
@@ -3449,7 +3287,7 @@ void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, v
 
     body->pos = *(Vec3 *)pos;
     body->flags = 0x400;
-    mathutil_mtx_copy(mtx, body->_pad_ec);
+    mathutil_mtx_copy(mtx, body->body_mtx);
     body->camera_slot = 0;
 
     dist_sq = mathutil_vec_distance_sq((Vec3 *)pos, (Vec3 *)prev_pos);
@@ -3464,13 +3302,11 @@ void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, v
         body->accel = 2.5f;
     }
 
-    mathutil_mtxA_from_translate(pos);
+    mathutil_mtxA_from_translate((void *)pos);
     mathutil_mtxA_mult_right(mtx);
-    mathutil_mtxA_to_mtx(body->mtx_and_following);
+    mathutil_mtxA_to_mtx(body->mtx);
 }
 
-
-/* fzgx-tu: ghost_is_spin_attack_sample_due */
 
 u32 ghost_is_spin_attack_sample_due(void) {
     u32 value = ghost_spin_attack_frames;
@@ -3489,8 +3325,6 @@ u32 ghost_is_spin_attack_sample_due(void) {
 
     return (value & 0xf) == 0;
 }
-
-/* fzgx-tu: ghost_unpack_float */
 
 f32 ghost_unpack_float(const u32 *value) {
     s32 i;
@@ -3527,8 +3361,6 @@ f32 ghost_unpack_float(const u32 *value) {
     }
 }
 
-/* fzgx-tu: ghost_pack_float */
-
 s32 ghost_pack_float(const void *value) {
     u32 bits;
     s32 exponent;
@@ -3562,8 +3394,6 @@ s32 ghost_pack_float(const void *value) {
     return result;
 }
 
-/* fzgx-tu: ghost_pack_pos */
-
 void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z) {
     out[0] = 0;
     out[1] = 0;
@@ -3573,8 +3403,6 @@ void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z) {
     out[1] += z[0];
 }
 
-/* fzgx-tu: ghost_unpack_pos */
-
 void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z) {
     x[0] = (in[0] >> 10) & 0x1fffff;
     y[0] = 0;
@@ -3583,14 +3411,10 @@ void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z) {
     z[0] = in[1] & 0x1fffff;
 }
 
-/* fzgx-tu: ghost_clear_list */
-
 void ghost_clear_list(s32 unused) {
     mem_util_set(ghost_list, 0, sizeof(ghost_list));
     mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 }
-
-/* fzgx-tu: ghost_aram_done */
 
 // Set the transfer completion flag for the asynchronous callback.
 
@@ -3603,7 +3427,7 @@ void ghost_aram_done(void) {
 
 void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
     u32 result;
-    u8 request[0x20];
+    ARQRequest request;
 
     result = ARQGetChunkSize();
     ARQSetChunkSize(len);
@@ -3611,7 +3435,7 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCFlushRange(buf, len);
-    ARQPostRequest((ARQRequest *)request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, (ARQCallback)ghost_aram_done);
+    ARQPostRequest(&request, 1, 0, 1, (uintptr_t)buf, aramAddr, len, (ARQCallback)ghost_aram_done);
     while (ghost_aram_transfer_done == 0) {
     }
     ARQSetChunkSize(result);
@@ -3622,7 +3446,7 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len) {
 
 
 static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
-    s8 work[0x18];
+    ARQRequest work;
     u32 old;
 
     old = ARQGetChunkSize();
@@ -3631,7 +3455,7 @@ static inline void ghost_read_aram(void *buf, u32 addr, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCInvalidateRange(buf, len);
-    ARQPostRequest((ARQRequest *)work, 1, 1, 1, addr, (uintptr_t)buf, len, (ARQCallback)ghost_aram_done);
+    ARQPostRequest(&work, 1, 1, 1, addr, (uintptr_t)buf, len, (ARQCallback)ghost_aram_done);
     // The completion flag is set asynchronously by ghost_aram_done.
     while (ghost_aram_transfer_done == 0) {
     }
@@ -3662,13 +3486,9 @@ void ghost_read_selected(void) {
     }
 }
 
-/* fzgx-tu: ghost_set_story_ghost */
-
 void ghost_set_story_ghost(u32 value) {
     ghost_story_index = value;
 }
-
-/* fzgx-tu: ghost_get_staff_result */
 
 s32 ghost_get_staff_result(void) {
     return ghost_staff_result;
@@ -3683,7 +3503,7 @@ s32 ghost_get_result(void) {
     GhostData *cur;
     u32 goal_ms;
     u32 ghost_ms;
-    if (mode_current == 9) {
+    if (mode_current == MD_STORY) {
         if (ghost_story_index >= 0) {
             rec = game_get_goal_record(0, &a, &b);
             cur = ghost_records[0];
@@ -3715,9 +3535,6 @@ static void ghost_debug_strings(s32 value, char *name) {
     OSReport("'");
 }
 
-/* fzgx-tu: ghost_get_label */
-
-
 char *ghost_get_label(s32 index) {
     if (ghost_staff_course[0] != 0xff && ((index == ghost_count - 1 && ghost_last_is_own_run == 0) ||
                       (index == ghost_count - 2 && ghost_last_is_own_run != 0))) {
@@ -3731,13 +3548,9 @@ char *ghost_get_label(s32 index) {
 }
 
 
-/* fzgx-tu: ghost_is_shown */
-
 u32 ghost_is_shown(void) {
     return ghost_shown;
 }
-
-/* fzgx-tu: ghost_clear_selected */
 
 void ghost_clear_selected(void) {
     ghost_selected.bits_0_31 = 0;
@@ -3745,8 +3558,6 @@ void ghost_clear_selected(void) {
     ghost_selected.bits_64_95 = 0;
     ghost_selected.bits_96_127 = 0;
 }
-
-/* fzgx-tu: ghost_set_selected */
 
 void ghost_set_selected(s32 index) {
     if (index < 0x20) {
@@ -3764,8 +3575,6 @@ void ghost_set_selected(s32 index) {
     ghost_selected.bits_96_127 |= 1 << (index - 0x60);
 }
 
-/* fzgx-tu: ghost_unset_selected */
-
 void ghost_unset_selected(s32 index) {
     if (index < 0x20) {
         ghost_selected.bits_0_31 &= ~(1 << index);
@@ -3777,8 +3586,6 @@ void ghost_unset_selected(s32 index) {
         ghost_selected.bits_96_127 &= ~(1 << (index - 0x60));
     }
 }
-
-/* fzgx-tu: ghost_toggle_selected */
 
 void ghost_toggle_selected(s32 index) {
     if (index < 0x20) {
@@ -3796,8 +3603,6 @@ void ghost_toggle_selected(s32 index) {
     ghost_selected.bits_96_127 ^= 1 << (index - 0x60);
 }
 
-/* fzgx-tu: ghost_is_selected */
-
 // Tests whether a ghost flag is set in the corresponding 32-bit flag word.
 
 s32 ghost_is_selected(s32 index) {
@@ -3813,8 +3618,6 @@ s32 ghost_is_selected(s32 index) {
     return ghost_selected.bits_96_127 & (1 << (index - 0x60));
 }
 
-/* fzgx-tu: ghost_add_staff_ghost_to_shop */
-
 // Records the flag for the ghost entry identified by the decoded pair.
 
 void ghost_add_staff_ghost_to_shop(s32 course) {
@@ -3826,8 +3629,6 @@ void ghost_add_staff_ghost_to_shop(s32 course) {
     index = (a - 1) * 6 + b;
     game_progress.ghost_flags[index] |= 1;
 }
-
-/* fzgx-tu: ghost_is_staff_ghost_in_shop */
 
 // Tests the record flag selected by the supplied ghost identifier.
 
@@ -3841,8 +3642,6 @@ u32 ghost_is_staff_ghost_in_shop(s32 course) {
     return game_progress.ghost_flags[index] & 1;
 }
 
-/* fzgx-tu: ghost_clear_staff_ghost_new */
-
 // Marks the staff ghost of a course as no longer new (bit 2).
 
 void ghost_clear_staff_ghost_new(s32 course) {
@@ -3855,8 +3654,6 @@ void ghost_clear_staff_ghost_new(s32 course) {
     game_progress.ghost_flags[index] |= 2;
 }
 
-/* fzgx-tu: ghost_is_staff_ghost_new_cleared */
-
 u32 ghost_is_staff_ghost_new_cleared(s32 course) {
     s16 out_a;
     s16 out_b;
@@ -3866,8 +3663,6 @@ u32 ghost_is_staff_ghost_new_cleared(s32 course) {
     index = (out_a - 1) * 6 + out_b;
     return game_progress.ghost_flags[index] & 2;
 }
-
-/* fzgx-tu: ghost_set_staff_ghost_owned */
 
 // Marks the staff ghost of a course as owned (bit 4).
 
@@ -3881,8 +3676,6 @@ void ghost_set_staff_ghost_owned(s32 course) {
     game_progress.ghost_flags[flag_index] |= 4;
 }
 
-/* fzgx-tu: ghost_is_staff_ghost_owned */
-
 // True if the staff ghost of a course is owned (bit 4).
 
 s32 ghost_is_staff_ghost_owned(s32 course) {
@@ -3894,8 +3687,6 @@ s32 ghost_is_staff_ghost_owned(s32 course) {
     index = (a - 1) * 6 + b;
     return game_progress.ghost_flags[index] & 4;
 }
-
-/* fzgx-tu: ghost_set_staff_ghost_beaten */
 
 // Marks the staff ghost of a course as beaten.
 
@@ -3910,8 +3701,6 @@ void ghost_set_staff_ghost_beaten(s32 course) {
     game_progress.ghost_flags[index] |= 8;
 }
 
-/* fzgx-tu: ghost_is_staff_ghost_beaten */
-
 // True if the staff ghost of the course was beaten.
 
 s32 ghost_is_staff_ghost_beaten(s32 course) {
@@ -3924,13 +3713,9 @@ s32 ghost_is_staff_ghost_beaten(s32 course) {
     return game_progress.ghost_flags[index] & 8;
 }
 
-/* fzgx-tu: ghost_is_too_big_to_save */
-
 u32 ghost_is_too_big_to_save(void) {
     return ghost_too_big_to_save;
 }
-
-/* fzgx-tu: ghost_get_staff_car_type */
 
 // The car number of the staff ghost of a course.
 
@@ -3943,8 +3728,6 @@ s16 ghost_get_staff_car_type(s32 course) {
     index = (group - 1) * 6 + entry;
     return ghost_staff_car_types[index];
 }
-
-/* fzgx-tu: ghost_is_staff_ghost_earned */
 
 u32 ghost_is_staff_ghost_earned(s32 course, u32 time) {
     s16 group;
@@ -3973,8 +3756,6 @@ u32 ghost_is_staff_ghost_earned(s32 course, u32 time) {
     return 0;
 }
 
-/* fzgx-tu: ghost_reset_story_start_timer */
-
 void ghost_reset_story_start_timer(void) {
     ghost_story_start_timer[0] = 0;
 }
@@ -4001,22 +3782,22 @@ void StoryGhostStartDisp(void) {
     f32 lab_t4;
     f32 lab_t4_;
 
-    if (mode_current == 9 && ghost_story_index != -1) {
+    if (mode_current == MD_STORY && ghost_story_index != -1) {
         lab_t4_ = 0.0f;
-        spline_squad_eval(&quat, (u32)(ghostFrameNum), lab_t4_, ghost_frame_times[0], ghost_quats[0]);
+        spline_squad_eval(&quat, (u32)(ghost_frame_nums[0]), lab_t4_, ghost_frame_times[0], ghost_quats[0]);
         lab_t4 = 0.0f;
-        pos.x = spline_eval(lab_t4, ghostFrameNum, ghost_frame_times[0], ghost_xs[0], ghost_x_spline[0]);
+        pos.x = spline_eval(lab_t4, ghost_frame_nums[0], ghost_frame_times[0], ghost_xs[0], ghost_x_spline[0]);
         lab_t4 = 0.0f;
-        pos.y = spline_eval(lab_t4, ghostFrameNum, ghost_frame_times[0], ghost_ys[0], ghost_y_spline[0]);
+        pos.y = spline_eval(lab_t4, ghost_frame_nums[0], ghost_frame_times[0], ghost_ys[0], ghost_y_spline[0]);
         lab_t4 = 0.0f;
-        pos.z = spline_eval(lab_t4, ghostFrameNum, ghost_frame_times[0], ghost_zs[0], ghost_z_spline[0]);
+        pos.z = spline_eval(lab_t4, ghost_frame_nums[0], ghost_frame_times[0], ghost_zs[0], ghost_z_spline[0]);
 
-        if (ghostTimer > 180 && ghostTimer < 300) {
-            height = ghostTimer - 180;
+        if (ghost_story_start_timer[0] > 180 && ghost_story_start_timer[0] < 300) {
+            height = ghost_story_start_timer[0] - 180;
             height /= 1.2e+02f;
             scale = height * height;
             height *= 0.34f;
-        } else if (ghostTimer >= 300) {
+        } else if (ghost_story_start_timer[0] >= 300) {
             height = 0.34f;
             scale = 1.0f;
         } else {
@@ -4042,14 +3823,14 @@ void StoryGhostStartDisp(void) {
         mathutil_mtxA_mult_right(&mtx);
         gxutil_load_pos_nrm_mtxA();
         objput_set_alpha(0.5f * scale);
-        objput_draw_model_immediate(ghostEntry->lods[0].models[0]);
+        objput_draw_model_immediate(((Car *)ghost_cars[0])->lods[0].models[0]);
         objput_set_alpha(1.0f);
         av_material_reset_blend_override();
 
-        if (ghostTimer == 0) {
+        if (ghost_story_start_timer[0] == 0) {
             ghost_car_bodies[1].index = -2;
-            if (ghostEntry != NULL) {
-                ghost_car_bodies[1].kind = ghostEntry->kind;
+            if (((Car *)ghost_cars[0]) != NULL) {
+                ghost_car_bodies[1].kind = ((Car *)ghost_cars[0])->kind;
             }
             ghost_car_bodies[1].pos = pos;
             ghost_car_bodies[1].flags = 0x400;
@@ -4061,14 +3842,12 @@ void StoryGhostStartDisp(void) {
             mathutil_mtxA_from_translate(&pos);
             mathutil_mtxA_to_mtx(ghost_car_bodies[1].mtx);
             burner_set_new_burner_brightness(0.3f);
-            burner_create_car_burners(&ghost_car_bodies[1], ghostEntry);
+            burner_create_car_burners(&ghost_car_bodies[1], ((Car *)ghost_cars[0]));
             burner_set_new_burner_brightness(0.0f);
         }
-        ghostTimer++;
+        ghost_story_start_timer[0]++;
     }
 }
-
-/* fzgx-tu: ghost_get_staff_time */
 
 u32 ghost_get_staff_time(u32 cup, u32 index) {
     if (cup >= 6) {

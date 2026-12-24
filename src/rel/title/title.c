@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/scene_models.h"
 #include "game/memcard_request.h"
 #include "game/race_state.h"
 #include "game/save_data.h"
@@ -47,6 +48,7 @@ extern u32 game_rand_seed;
 
 
 #include "mathutil_data.h"
+#include "game/language.h"
 
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 #if VERSION == VERSION_PAL
@@ -219,14 +221,8 @@ void title_sel50_60_main(void);
 void title_sel50_60_exit(void);
 #endif
 
-typedef struct {
-    char *name;
-    void (*init)(void);
-    void (*main)(void);
-    void (*exit)(void);
-} TitleScene;
 
-TitleScene title_scenes[] = {
+SubmodeEntry title_scenes[] = {
     { "prog", title_prog_init, title_prog_main, title_prog_exit },
     { "memcard", title_memcard_init, title_memcard_main, title_memcard_exit },
     { "title", title_title_init, title_title_main, title_title_exit },
@@ -465,16 +461,16 @@ static void title_start_movie_or_demo(void) {
     switch (movie_display.opening) {
     case 1:
     case 3:
-        mode_next_submode = 0xA4;
+        mode_next_submode = SMD_TITLE_MOVIE;
         break;
     case 0:
     case 2:
     default:
-        mode_next_submode = 0x9C;
+        mode_next_submode = SMD_TITLE_DEMO;
         break;
     }
     movie_display.opening = (movie_display.opening + 1) & 3;
-    if (mode_next_submode == 0x9C) {
+    if (mode_next_submode == SMD_TITLE_DEMO) {
         game_set_race_mode(6);
         game_init_race_state(0, 3, 1, title_demo_course, 10, 30, 0);
         game_set_player_cars(0, 0, 0, 0);
@@ -591,11 +587,11 @@ void _prolog(void) {
     rel_loader_mode_draw = title_mode_draw;
     rel_loader_submode_init = title_submode_init;
     title_cleared_u8 = 0;
-    if (mode_prev == 8 && movie_display.skipped != 0) {
+    if (mode_prev == MD_MOVIE && movie_display.skipped != 0) {
         race_select.port = 0;
-        mode_next = 1;
+        mode_next = MD_SEL;
     } else {
-        mode_next_submode = 0x9E;
+        mode_next_submode = SMD_TITLE_LOGO;
     }
     title_is_fading_to_menu = 0;
     debug_text_clear();
@@ -635,7 +631,7 @@ void title_mode_main(void) {
         game_prog_question_started = 1;
     }
     race_select.flags = 0;
-    mode_next = 1;
+    mode_next = MD_SEL;
     title_is_fading_to_menu = 0;
     title_leaves_attract_loop = 0;
     game_first_boot = 0;
@@ -673,7 +669,7 @@ void _epilog(void) {
 
 /* Start scene mode_current_submode: install its main and exit handlers and run its init. */
 void title_submode_init(void) {
-    int scene = mode_current_submode - 0x99;
+    int scene = mode_current_submode - SMD_TITLE_PROG;
     rel_loader_submode_main = title_scenes[scene].main;
     rel_loader_submode_exit = title_scenes[scene].exit;
     title_scenes[scene].init();
@@ -692,7 +688,7 @@ void title_warning_exit(void) {
 void title_logo_init(void) {
     char name[0x20];
 
-    if (mode_prev_submode != 0xA1) {
+    if (mode_prev_submode != SMD_TITLE_RATING) {
         bitmap_load(0x8E);
     }
     title_logo_frames_left = 30;
@@ -737,7 +733,7 @@ void title_logo_init(void) {
             load_queue_file(name, 1);
         }
         scene_models_preload_effects();
-        scene_models_preload(2);
+        scene_models_preload(SCENE_MODELS_RACE);
     } else {
         load_free_all_slots();
         bitmap_preload(1);
@@ -745,7 +741,7 @@ void title_logo_init(void) {
         load_queue_file("movie/story00.txt", 1);
         load_queue_file("movie/story01A.txt", 1);
         load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
-        scene_models_preload(1);
+        scene_models_preload(SCENE_MODELS_SEL);
         bitmap_preload(0x9A);
         bitmap_preload(0x9B);
         bitmap_preload(0x9D);
@@ -4837,9 +4833,9 @@ void title_logo_main(void) {
         }
         if (game_first_boot) {
 #if VERSION == VERSION_PAL
-            mode_next_submode = tv_mode_question.ask ? 0xA5 : 0x99;
+            mode_next_submode = tv_mode_question.ask ? SMD_TITLE_SEL50_60 : SMD_TITLE_PROG;
 #else
-            mode_next_submode = 0x99;
+            mode_next_submode = SMD_TITLE_PROG;
 #endif
             game_first_boot = 0;
         } else {
@@ -4980,7 +4976,7 @@ void title_demo_main(void) {
                 title_leaves_attract_loop = 1;
                 title_demo_is_start_pressed = 0;
             } else {
-                mode_next_submode = 0x9E;
+                mode_next_submode = SMD_TITLE_LOGO;
             }
         }
         sprite_clear_wide_anchor();
@@ -4993,13 +4989,13 @@ void title_demo_main(void) {
             title_leaves_attract_loop = 1;
             title_demo_is_start_pressed = 0;
         } else {
-            mode_next_submode = 0x9B;
+            mode_next_submode = SMD_TITLE_MAIN;
         }
     }
     sprite_clear_wide_anchor();
     if (!title_demo_menu_files_queued) {
         load_queue_file("vehicle/vehicle_sel.arc.lz", 1);
-        scene_models_preload(1);
+        scene_models_preload(SCENE_MODELS_SEL);
         bitmap_preload(0x9A);
         bitmap_preload(0x9B);
         bitmap_preload(0x9D);
@@ -5041,7 +5037,7 @@ void title_title_main(void) {
             fade_begin(0, 15, title_event_manager);
         }
     } else if (fade_is_active() == 0) {
-        mode_next_submode = 0x9E;
+        mode_next_submode = SMD_TITLE_LOGO;
     }
 }
 
@@ -5062,7 +5058,7 @@ void title_prog_main(void) {
             title_init_game_data();
             title_start_movie_or_demo();
         } else {
-            mode_next_submode = 0x9A;
+            mode_next_submode = SMD_TITLE_MEMCARD;
         }
         game_prog_question_started = 1;
     }
@@ -5082,7 +5078,7 @@ void title_sel50_60_init(void) {
 
 void title_sel50_60_main(void) {
     if (tv_mode_question.state == 2 || tv_mode_update_question() != 0) {
-        mode_next_submode = 0x9A;
+        mode_next_submode = SMD_TITLE_MEMCARD;
     }
 }
 
@@ -5181,7 +5177,7 @@ static void ask_yes_no(u8 *no) {
 #else
 /* Japanese text gets wider letters, the other languages a shadow. */
 static inline void begin_text_style(void) {
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_furigana_markup(1);
         font_set_furigana_offset_y(1.5f);
         font_set_spacing(-1.0f, 8.0f);
@@ -5193,7 +5189,7 @@ static inline void begin_text_style(void) {
 }
 
 static inline void end_text_style(void) {
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         font_set_furigana_markup(0);
         font_set_furigana_offset_y(0.0f);
     }
@@ -5231,7 +5227,7 @@ void title_draw_yes_no_at(s32 y, u8 *no, f32 z) {
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
     font_set_align(9);
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
         font_enable_flags(0x80000000);
         font_set_spacing(0.0f, 4.0f);
@@ -5269,7 +5265,7 @@ void title_draw_yes_no(u8 *no, f32 z) {
     font_set_scale(0.75f, 0.75f);
     font_set_z(z);
     font_set_align(9);
-    if (main_language != 5) {
+    if (main_language != LANGUAGE_JAPANESE) {
         font_set_space_scale(0.5f);
         font_enable_flags(0x80000000);
         font_set_spacing(0.0f, 4.0f);
@@ -5701,7 +5697,7 @@ void title_memcard_main(void) {
             font_set_pos(320.0f, 220.0f);
             font_set_spacing(-1.0f, 8.0f);
 #if VERSION != VERSION_JPN
-            if (main_language != 5) {
+            if (main_language != LANGUAGE_JAPANESE) {
                 font_enable_flags(0x80000000);
                 font_set_space_scale(0.5f);
                 font_set_spacing(-1.0f, 4.0f);
@@ -5724,7 +5720,7 @@ void title_memcard_main(void) {
 #if VERSION != VERSION_JPN
         OSReport("@#$@#$@$  %s\n", title_entered_name);
 #endif
-        if (main_language != 5) {
+        if (main_language != LANGUAGE_JAPANESE) {
             strcpy(text, (char *)title_entered_name);
             src = (u8 *)text;
             dst = title_entered_name;
@@ -5963,7 +5959,7 @@ void title_operation_main(void) {
                 title_demo_is_start_pressed = 0;
                 return;
             }
-            mode_next_submode = 0xA3;
+            mode_next_submode = SMD_TITLE_RANKING;
         }
         return;
     }
@@ -6025,7 +6021,7 @@ void title_card_main(void) {
                 title_demo_is_start_pressed = 0;
                 return;
             }
-            mode_next_submode = 0xA3;
+            mode_next_submode = SMD_TITLE_RANKING;
         }
         return;
     }
@@ -6073,7 +6069,7 @@ void title_ranking_main(void) {
                 title_demo_is_start_pressed = 0;
                 return;
             }
-            mode_next_submode = 0x9E;
+            mode_next_submode = SMD_TITLE_LOGO;
         }
         return;
     }
@@ -6149,7 +6145,7 @@ u8 *title_find_half_width_char(u8 *key) {
     s32 lower_size;
 
     switch (main_language) {
-    case 0:
+    case LANGUAGE_ENGLISH:
     default:
         title_wide_upper = title_wide_upper_english;
         title_wide_lower = title_wide_lower_english;
@@ -6158,7 +6154,7 @@ u8 *title_find_half_width_char(u8 *key) {
         upper_size = sizeof(title_wide_upper_english);
         lower_size = sizeof(title_wide_lower_english);
         break;
-    case 1:
+    case LANGUAGE_GERMAN:
         title_wide_upper = title_wide_upper_german;
         title_wide_lower = title_wide_lower_german;
         title_upper = title_upper_german;
@@ -6166,7 +6162,7 @@ u8 *title_find_half_width_char(u8 *key) {
         upper_size = sizeof(title_wide_upper_german);
         lower_size = sizeof(title_wide_lower_german);
         break;
-    case 2:
+    case LANGUAGE_FRENCH:
         title_wide_upper = title_wide_upper_french;
         title_wide_lower = title_wide_lower_french;
         title_upper = title_upper_french;
@@ -6174,7 +6170,7 @@ u8 *title_find_half_width_char(u8 *key) {
         upper_size = sizeof(title_wide_upper_french);
         lower_size = sizeof(title_wide_lower_french);
         break;
-    case 3:
+    case LANGUAGE_SPANISH:
         title_wide_upper = title_wide_upper_spanish;
         title_wide_lower = title_wide_lower_spanish;
         title_upper = title_upper_spanish;
@@ -6182,7 +6178,7 @@ u8 *title_find_half_width_char(u8 *key) {
         upper_size = sizeof(title_wide_upper_spanish);
         lower_size = sizeof(title_wide_lower_spanish);
         break;
-    case 4:
+    case LANGUAGE_ITALIAN:
         title_wide_upper = title_wide_upper_italian;
         title_wide_lower = title_wide_lower_italian;
         title_upper = title_upper_italian;
@@ -6230,7 +6226,7 @@ void title_movie_init(void) {
     movie_display.skip_mask = 4;
     movie_display.logo = 1;
     movie_display.pad_port = 0;
-    mode_next = 8;
+    mode_next = MD_MOVIE;
 }
 
 void title_movie_main(void) {

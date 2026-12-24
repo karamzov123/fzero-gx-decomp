@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/__kernel_tan.c --- */
@@ -38,11 +39,11 @@ double __kernel_tan(double x, double y, int iy) {
     double s;
     int ix;
     int hx;
-    hx = *(int *)&x;
+    hx = DOUBLE_HI(int, x);
     ix = hx & 0x7fffffff;
     if (ix < 0x3e300000) {
         if ((int)x == 0) {
-            if (((ix | *(1 + (int *)&x)) | (iy + 1)) == 0)
+            if (((ix | DOUBLE_LO(int, x)) | (iy + 1)) == 0)
                 return one / fabs(x);
             else
                 return (iy == 1) ? x : -one / x;
@@ -76,10 +77,10 @@ double __kernel_tan(double x, double y, int iy) {
         double a;
         double t;
         z = w;
-        *(1 + (int *)&z) = 0;
+        DOUBLE_LO(int, z) = 0;
         v = r - (z - x);
         t = a = -1.0 / w;
-        *(1 + (int *)&t) = 0;
+        DOUBLE_LO(int, t) = 0;
         s = 1.0 + t * z;
         return t + a * (s + t * v);
     }

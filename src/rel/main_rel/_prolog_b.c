@@ -1,4 +1,4 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
+#include "minmax.h"
 #include "types.h"
 #include "dolphin/pad.h"
 #include "game/save_data.h"
@@ -281,20 +281,18 @@ void pad_clamp_stick_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRange *dz) 
         n = s * pad_default_stick_gate[i].x + t * pad_default_stick_gate[j].x;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
-        c = q < 0 ? 0 : (q > 100 ? 100 : q);
+        c = CLAMP_LOW_FIRST(q, 0, 100);
         sign = neg ? -1 : 1;
         *outX = sign * c;
         n = s * pad_default_stick_gate[i].y + t * pad_default_stick_gate[j].y;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
-        c = q < 0 ? 0 : (q > 100 ? 100 : q);
+        c = CLAMP_LOW_FIRST(q, 0, 100);
         sign = neg ? -1 : 1;
         *outY = sign * c;
         return;
     }
 }
-
-#define CLAMP(x, l, h) (((x) < (l)) ? (l) : (((x) > (h)) ? (h) : (x)))
 
 s8 pad_clamp_axis(s8 axis, u8 *max, u8 *dead) {
     s32 val;
@@ -308,7 +306,7 @@ s8 pad_clamp_axis(s8 axis, u8 *max, u8 *dead) {
     }
 
     if (axis < 0) {
-        val = CLAMP(axis, -max[1], 0);
+        val = CLAMP_LOW_FIRST(axis, -max[1], 0);
         if (val >= -dead[1]) {
             return 0;
         }
@@ -316,7 +314,7 @@ s8 pad_clamp_axis(s8 axis, u8 *max, u8 *dead) {
         is_neg = TRUE;
         total = max[1] - dead[1];
     } else {
-        val = CLAMP(axis, 0, max[0]);
+        val = CLAMP_LOW_FIRST(axis, 0, max[0]);
         if (val <= dead[0]) {
             return 0;
         }
@@ -526,7 +524,7 @@ s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 pr
     }
     if (result != 0) {
         sum = previous + result;
-        result = (sum < -100) ? -100 : ((sum > 100) ? 100 : sum);
+        result = CLAMP_LOW_FIRST(sum, -100, 100);
     }
     binding_bits = binding & 0x3f0;
     if (!binding_bits) return result;
@@ -539,8 +537,6 @@ s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 pr
     return result;
 }
 
-
-#define CLAMP(x, l, h) (((x) < (l)) ? (l) : (((x) > (h)) ? (h) : (x)))
 
 struct PadAxesView;
 
@@ -604,7 +600,7 @@ static inline s8 clamp_wheel_axis(s8 axis, StickRange *max, StickRange *dead) {
     }
 
     if (axis < 0) {
-        val = CLAMP(axis, -max->y, 0);
+        val = CLAMP_LOW_FIRST(axis, -max->y, 0);
         if (val >= -dead->y) {
             return 0;
         }
@@ -612,7 +608,7 @@ static inline s8 clamp_wheel_axis(s8 axis, StickRange *max, StickRange *dead) {
         is_neg = TRUE;
         total = max->y - dead->y;
     } else {
-        val = CLAMP(axis, 0, max->x);
+        val = CLAMP_LOW_FIRST(axis, 0, max->x);
         if (val <= dead->x) {
             return 0;
         }
@@ -657,13 +653,13 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, StickRang
         n = s * pad_default_stick_gate[i].x + t * pad_default_stick_gate[j].x;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->x) * 100) / (100 - dz->x);
-        c = q < 0 ? 0 : (q > 100 ? 100 : q);
+        c = CLAMP_LOW_FIRST(q, 0, 100);
         sign = neg ? -1 : 1;
         *outX = sign * c;
         n = s * pad_default_stick_gate[i].y + t * pad_default_stick_gate[j].y;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz->y) * 100) / (100 - dz->y);
-        c = q < 0 ? 0 : (q > 100 ? 100 : q);
+        c = CLAMP_LOW_FIRST(q, 0, 100);
         sign = neg ? -1 : 1;
         *outY = sign * c;
         return;
@@ -799,8 +795,8 @@ void pad_update_controls(PadAxes *axes) {
             mem_util_set(out, 0, sizeof(PadAxes));
             continue;
         }
-        out->triggerLeft = CLAMP(pad->triggerLeft - 16, 0, 184) * 0.54347825f;
-        out->triggerRight = CLAMP(pad->triggerRight - 16, 0, 184) * 0.54347825f;
+        out->triggerLeft = CLAMP_LOW_FIRST(pad->triggerLeft - 16, 0, 184) * 0.54347825f;
+        out->triggerRight = CLAMP_LOW_FIRST(pad->triggerRight - 16, 0, 184) * 0.54347825f;
         if (pad_controller_kinds[i] == 2 || pad_controller_kinds[i] == 3) {
             out->stickX = clamp_wheel_axis(pad->stickX, &pad_axis_max_ranges[i], &pad_axis_dead_zones[i]);
             out->stickY = 0;
@@ -921,7 +917,6 @@ static void pad_update_replay(void) {
 }
 
 /* bit n of a mask word, as a rotate-and-mask */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 void pad_update_repeat(void) {
@@ -1062,9 +1057,6 @@ void pad_init(void) {
 /* .bss 0xBF0[port]: the eight stick and trigger values as floats */
 
 
-/* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one section base */
-
-
 void pad_update(void) {
     u8 previous[4];
     PadAxes axes[4];
@@ -1149,9 +1141,6 @@ void pad_update(void) {
 }
 
 
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 void pad_poll_in_retrace(void) {

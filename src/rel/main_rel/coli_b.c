@@ -1,6 +1,6 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "minmax.h"
 #include "game/machine_parameters.h"
+#include "game/mode.h"
 #include "version.h"
 #include "rel/main_rel/sound_se.h"
 #include "dol/mathutil.h"
@@ -582,36 +582,22 @@ const f32 stcoli_unknown_918 = 0.57f;
 void car_phys_reset(CarBody *self, int keep) {
     s32 i;
 
-    self->momentum.x = 0.0f;
-    self->momentum.y = 0.0f;
-    self->momentum.z = 0.0f;
+    vec_set_xyz(&self->momentum, 0.0f, 0.0f, 0.0f);
     self->steer_momentum_x = 0.0f;
     self->steer_momentum_y = 0.0f;
     self->steer_momentum_z = 0.0f;
     self->local_momentum_x = 0.0f;
     self->local_momentum_y = 0.0f;
     self->local_momentum_z = 0.0f;
-    self->angular_momentum.x = 0.0f;
-    self->angular_momentum.y = 0.0f;
-    self->angular_momentum.z = 0.0f;
-    self->course_push.x = 0.0f;
-    self->course_push.y = 0.0f;
-    self->course_push.z = 0.0f;
-    self->push_min.x = 0.0f;
-    self->push_min.y = 0.0f;
-    self->push_min.z = 0.0f;
-    self->push_max.x = 0.0f;
-    self->push_max.y = 0.0f;
-    self->push_max.z = 0.0f;
+    vec_set_xyz(&self->angular_momentum, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->course_push, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->push_min, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->push_max, 0.0f, 0.0f, 0.0f);
     self->cleared_float_a = 0.0f;
     self->cleared_float_b = 0.0f;
     self->cleared_float_c = 0.0f;
-    self->wreck_angular_momentum_sum.x = 0.0f;
-    self->wreck_angular_momentum_sum.y = 0.0f;
-    self->wreck_angular_momentum_sum.z = 0.0f;
-    self->wreck_angular_momentum.x = 0.0f;
-    self->wreck_angular_momentum.y = 0.0f;
-    self->wreck_angular_momentum.z = 0.0f;
+    vec_set_xyz(&self->wreck_angular_momentum_sum, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->wreck_angular_momentum, 0.0f, 0.0f, 0.0f);
     mathutil_mtxA_tf_vec_xyz(&self->ground_normal, 0.0f, 1.0f, 0.0f);
     mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->pos);
     mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->prev_pos);
@@ -723,9 +709,7 @@ void car_phys_reset(CarBody *self, int keep) {
     self->boost_thrust = 0.0f;
     self->thrust_cut_timer = 0;
     self->thrust_cut_frames = 0;
-    self->effect_pos_x.x = 0.0f;
-    self->effect_pos_x.y = 0.0f;
-    self->effect_pos_x.z = 0.0f;
+    vec_set_xyz(&self->effect_pos_x, 0.0f, 0.0f, 0.0f);
     if (keep) {
         self->flags &= 0x24000300;
         self->restart_count = 0;
@@ -1127,11 +1111,11 @@ int car_phys_check_restart(CarBody *self, int force) {
         }
         if (!(self->flags & 0x10000) && self->out_se_played == 0) {
 #if VERSION != VERSION_JPN
-            if (mode_current == 9 && (char)story_progress.chapter == 5) {
+            if (mode_current == MD_STORY && (char)story_progress.chapter == 5) {
             } else if ((char)story_progress.chapter == 6) {
             } else
 #else
-            if (mode_current == 9 && (char)story_progress.chapter == 6) {
+            if (mode_current == MD_STORY && (char)story_progress.chapter == 6) {
             } else
 #endif
             if (self->camera_slot != -1 && !(self->flags & 0x04000200)) {
@@ -1560,7 +1544,7 @@ void car_phys_apply_drive(CarBody *p, void *momentum, f32 steer_torque)
         turn_deg = 0.0f;
     }
     p->draw_yaw_target = 0.75f * -steer_turn;
-    mathutil_mtxA_rotate_y((s32)(182.04445f * (turn_deg < -45.0f ? -45.0f : (turn_deg > 45.0f ? 45.0f : turn_deg))));
+    mathutil_mtxA_rotate_y((s32)(182.04445f * CLAMP_LOW_FIRST(turn_deg, -45.0f, 45.0f)));
     mathutil_mtxA_tf_vec_xyz(&push, 0.0f, 0.0f, -drive * grip);
     psvec_add(&push, &p->momentum, &p->momentum);
     mathutil_mtxA_pop();
@@ -2400,7 +2384,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
         side_move *= 0.2f;
     } else if ((flags & 0x80) != 0) {
         wreck_ratio = 0.01f * ((f32)car->wreck_timer - 4.0f);
-        wreck_scale = wreck_ratio < 0.0f ? 0.0f : (wreck_ratio > 0.05f ? 0.05f : wreck_ratio);
+        wreck_scale = CLAMP_LOW_FIRST(wreck_ratio, 0.0f, 0.05f);
         side_move *= wreck_scale;
     }
     if (0.0f != side_move) {
@@ -2547,7 +2531,6 @@ s32 car_phys_probe_ground(CarBody *car)
 /* fzgx:end car_phys_probe_ground */
 
 /* fzgx:begin car_phys_hit_mine */
-/* The TU's shared literal pool, addressed through one base register. */
 
 void car_phys_hit_mine(CarBody *r) {
     Vec3 pos;
@@ -2610,8 +2593,7 @@ void car_phys_hit_mine(CarBody *r) {
         mathutil_mtxA_from_mtx(r->body_mtx);
         mathutil_mtxA_rigid_inv_tf_vec(&delta, &delta);
         ratio = car_phys_vec_len(&delta) / 20.0f;
-        sound_play_car_hit_se(r->index, ratio < 0.00999999978f ? (0.00999999978f)
-                          : (ratio > 0.600000024f ? (0.600000024f) : ratio));
+        sound_play_car_hit_se(r->index, CLAMP_LOW_FIRST(ratio, 0.00999999978f, 0.600000024f));
         mathutil_vec_set_len(&delta, &delta, 5.5555555555555554 * r->mass);
         r->tilt_impulse_x = r->tilt_impulse_x + 6.0f * delta.x;
         r->tilt_impulse_z = r->tilt_impulse_z + 2.0f * delta.z;
@@ -2923,7 +2905,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
     a = p->steer * p->steer_yaw_scale;
     b = p->slide * p->slide_yaw_scale;
     ang = -(a + b);
-    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * (ang < -45.0f ? -45.0f : ang > 45.0f ? 45.0f : ang)));
+    mathutil_mtxA_rotate_y((s32)(182.04444885253906f * CLAMP_LOW_FIRST(ang, -45.0f, 45.0f)));
     mathutil_mtxA_rigid_inv_tf_vec(&p->momentum, (void *)&p->steer_momentum_x);
     p->steer_momentum_y = 0.0f;
     mathutil_mtxA_pop();
@@ -3150,8 +3132,6 @@ void car_phys_apply_gravity_and_align(CarBody *p)
 
 /* fzgx:begin car_phys_apply_drag */
 
-/* Shared literal pool primer: retail's TU pool (lbl_1_rodata_840) in address order. */
-
 /* Fields of the machine body this drag step touches. */
 
 void car_phys_apply_drag(CarBody *p) {
@@ -3290,19 +3270,17 @@ void car_phys_update_air_pitch(CarBody *p) {
 /* fzgx:end car_phys_update_air_pitch */
 
 /* fzgx:begin car_phys_calc_tilt_mtx */
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 void car_phys_calc_tilt_mtx(CarBody *self)
 {
     f32 v;
 
     mathutil_mtxA_push();
     v = self->corners[2].pos.z / -self->corners[0].pos.z;
-    v = CLAMP(v - 1.0f, -0.2f, 0.2f);
+    v = CLAMP_LOW_FIRST(v - 1.0f, -0.2f, 0.2f);
     mathutil_mtxA_rotate_x(182.04444885253906f * (30.0f * v));
     mathutil_mtxA_to_mtx(&self->tilt_mtx);
     mathutil_mtxA_pop();
 }
-#undef CLAMP
 /* fzgx:end car_phys_calc_tilt_mtx */
 
 /* fzgx:begin car_phys_calc_draw_mtx */
@@ -4087,7 +4065,7 @@ void car_phys_update_wreck(CarBody *p) {
 	Vec3 c;
 
 #if VERSION != VERSION_JPN
-	if (mode_current != 9) {
+	if (mode_current != MD_STORY) {
 		v = 0xf0;
 	}
 #endif
@@ -4230,8 +4208,6 @@ f32 car_phys_calc_contact_axis(CarBody *obj, ContactAxisResult *out, Vec3 *src) 
 /* fzgx:begin car_phys_update_restart */
 #include "mathutil_lc.h"
 
-#define RESTART_CLAMP(value, bound) ((value) < (bound) ? (bound) : ((value) > 1.0f ? 1.0f : (value)))
-
 s32 car_phys_update_restart(CarBody *m) {
     u32 timer;
     Vec3 restart_pos;
@@ -4315,7 +4291,7 @@ s32 car_phys_update_restart(CarBody *m) {
                         m->restart_blend_speed += 0.00049382716f;
                     }
                     m->restart_blend += m->restart_blend_speed;
-                    m->restart_blend = RESTART_CLAMP(m->restart_blend, 0.0f);
+                    m->restart_blend = CLAMP_LOW_FIRST(m->restart_blend, 0.0f, 1.0f);
                     game_scene_work->scratchVec.x = m->restart_body_mtx[0][3];
                     game_scene_work->scratchVec.y = m->restart_body_mtx[1][3];
                     game_scene_work->scratchVec.z = m->restart_body_mtx[2][3];

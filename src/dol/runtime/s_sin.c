@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/ldexp.c --- */
@@ -7,13 +8,13 @@ enum { FP_NAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_NORMAL = 4, FP_SUBNORMAL = 5
 extern double copysign(double, double);
 
 static inline int classify_double(double value) {
-    switch (*(int *)&value & 0x7ff00000) {
+    switch (DOUBLE_HI(int, value) & 0x7ff00000) {
     case 0x7ff00000:
-        if ((*(int *)&value & 0x000fffff) || *(1 + &value))
+        if ((DOUBLE_HI(int, value) & 0x000fffff) || DOUBLE_LO(int, value))
             return FP_NAN;
         return FP_INFINITE;
     case 0:
-        if ((*(int *)&value & 0x000fffff) || *(1 + &value))
+        if ((DOUBLE_HI(int, value) & 0x000fffff) || DOUBLE_LO(int, value))
             return FP_SUBNORMAL;
         return FP_ZERO;
     }
@@ -46,10 +47,7 @@ extern f64 __kernel_cos(f64, f64);
 f64 sin(f64 angle) {
     union {
         f64 value;
-        struct {
-            s32 hi;
-            u32 lo;
-        } words;
+        DOUBLE_WORDS(s32, u32) words;
     } bits;
     f64 values[2];
     s32 quadrant;

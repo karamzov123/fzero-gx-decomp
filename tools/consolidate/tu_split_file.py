@@ -25,7 +25,7 @@ compiled, so the first block's declarations replace it and the flags go (same co
 import json, pathlib, re, sys
 sys.path.insert(0, 'tools')
 from fzgx import tufile
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 PREPEND = sys.argv[sys.argv.index('--prepend-to') + 1] if '--prepend-to' in sys.argv else None
 args = [a for a in sys.argv[1:] if not a.startswith('--') and a != PREPEND]
@@ -44,7 +44,7 @@ if '--reprologue' in sys.argv:
     (tu,) = args
     src = pathlib.Path('src', tu)
     tf = tufile.parse(src.read_text())
-    units = json.loads(pathlib.Path('config/GFZE01/units.json').read_text())
+    units = read_units('config/GFZE01/units.json')
     if len([u for u in units if u.get('tu') == tu and not u.get('data')]) != 1:
         raise SystemExit('not a single-unit file')
     if not all('noprologue' in b.flags for b in tf.blocks):
@@ -69,7 +69,7 @@ k = names.index(first)
 moved = tf.blocks[k:]
 mset = {b.name for b in moved}
 
-units = json.loads(pathlib.Path('config/GFZE01/units.json').read_text())
+units = read_units('config/GFZE01/units.json')
 tu_units = [u for u in units if u.get('tu') == tu and not u.get('data')]
 mu = [u for u in tu_units if set(u['symbols']) & mset]
 for u in mu:

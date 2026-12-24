@@ -1,8 +1,9 @@
 /* MSL math_api.c, after zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). Only the Japan link keeps
  * __fpclassifyd: its math library calls it where the other two inline it. */
 
-#define __HI(x) *(int *)&x
-#define __LO(x) *(1 + (int *)&x)
+#include "msl/double_words.h"
+#define __HI(x) DOUBLE_HI(int, x)
+#define __LO(x) DOUBLE_LO(int, x)
 
 int __fpclassifyd(double x) {
     switch (__HI(x) & 0x7ff00000) {

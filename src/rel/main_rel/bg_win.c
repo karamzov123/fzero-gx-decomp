@@ -4,6 +4,7 @@
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/course_work.h"
 #include "ppc_intrinsics.h"
 
 /* String-resource layout shared by the endian conversion and name lookup.
@@ -39,14 +40,14 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     obj = current_background.work;
     switch (kind) {
     case 0:
-        obj->positions[0] = entry->pos;
+        obj->positions[WIN_POS_UNREAD] = entry->pos;
         break;
     case 1:
-        obj->positions[1] = entry->pos;
+        obj->positions[WIN_POS_OTHER_ROBS] = entry->pos;
         break;
     case 2:
         entry->matrix = 0;
-        obj->positions[2] = entry->pos;
+        obj->positions[WIN_POS_FIRST_PLACE] = entry->pos;
         obj->place_objects[0] = entry;
         if (obj->podium_count < 20) {
             obj->podium_objects[obj->podium_count] = entry;
@@ -55,7 +56,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         break;
     case 3:
         entry->matrix = 0;
-        obj->positions[3] = entry->pos;
+        obj->positions[WIN_POS_SECOND_PLACE] = entry->pos;
         obj->place_objects[1] = entry;
         if (obj->podium_count < 20) {
             obj->podium_objects[obj->podium_count] = entry;
@@ -64,7 +65,7 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         break;
     case 4:
         entry->matrix = 0;
-        obj->positions[4] = entry->pos;
+        obj->positions[WIN_POS_THIRD_PLACE] = entry->pos;
         obj->place_objects[2] = entry;
         if (obj->podium_count < 20) {
             obj->podium_objects[obj->podium_count] = entry;

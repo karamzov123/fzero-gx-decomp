@@ -273,7 +273,7 @@ def carve(project: Project, symbol: str, dry_run: bool = False) -> CarveResult:
         # a source-equality test would append a second record for one function.
         if not _registered(project, module, sym.name):
             rec = {"module": module, "source": source, "symbols": [sym.name],
-                   "status": "nonmatching", "mw_version": None, "extra_cflags": []}
+                   "status": "nonmatching"}
             if tu_src:
                 rec["tu"] = tu_src  # block unit: the C lives in the TU file, the object is generated
             units.append(rec)

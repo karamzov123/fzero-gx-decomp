@@ -1,7 +1,10 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "minmax.h"
+#include "game/main_rel/phys_types.h"
 #include "game/main_rel/phys_types.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
+#include "game/mode.h"
+#include "game/screen_capture_rect.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -14,6 +17,7 @@
 #include "rel/main_rel/spline.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
+#include "game/main_rel/course_work.h"
 
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
 extern void bg_cas_start_coin_spawner(int *value);
@@ -56,12 +60,12 @@ extern void screen_effect_set_callback(u8, void *);
 extern void bg_cas_draw_dice(void);
 
 void bg_cas_load(void) {
-    u32 local[4] = {0, 0x028001E0, 0, 1};
-    BgCasWork *obj = current_background.work;
+    ScreenCaptureRect capture = {0, 0, 640, 480, 0, 0, 1};
+    BgCasWork *obj = (BgCasWork *)current_background.work;
 
-    obj->dice.effect_slot = (u8)ScrefcSetMode(35, local, 0);
-    screen_effect_set_image((u8)obj->dice.effect_slot, 0, boot_picture_image_ptr);
-    screen_effect_set_callback((u8)obj->dice.effect_slot, bg_cas_draw_dice);
+    obj->dice.effect_slot = (u8)ScrefcSetMode(35, &capture, 0);
+    screen_effect_set_image(obj->dice.effect_slot, 0, boot_picture_image_ptr);
+    screen_effect_set_callback(obj->dice.effect_slot, bg_cas_draw_dice);
 }
 
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
@@ -75,10 +79,10 @@ void bg_cas_init(void) {
     void *dice_model;
 
     view_count = camera_get_view_count();
-    obj = current_background.work;
+    obj = (BgCasWork *)current_background.work;
     status = &obj->dice.count;
     dice_model = obj->dice_model;
-    mem_util_set(obj, 0, 0x174);
+    mem_util_set(obj, 0, sizeof(BgCasWork));
     obj->dice_model = dice_model;
 
     if (obj->dice_model != 0 && view_count <= 1) {
@@ -151,8 +155,8 @@ void bg_cas_init_dice_views(BgCasWork *work) {
     view_count = camera_get_view_count();
     dice = &work->dice;
     unit = 1.0f;
-    work->dice.count = 0;
-    work->dice.view_size_divisor = unit;
+    dice->count = 0;
+    dice->view_size_divisor = unit;
     for (i = 0; i < view_count; i++) {
         camera_setup_view(i);
         GXGetScissor(&dice->scissor_left[i], &dice->scissor_top[i], &dice->scissor_width[i], &dice->scissor_height[i]);
@@ -173,7 +177,7 @@ void bg_cas_init_dice_views(BgCasWork *work) {
         get_perspective(&fovy, &aspect, &near_z, &far_z);
         ndc_height = ((((f32)(s16)(y + height) / center_y) - unit) - top);
         ndc_width = ((((f32)(s16)(x + width) / center_x) - unit) - left);
-        C_MTXLightPerspective(dice->view_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
+        C_MTXLightPerspective(dice->texture_mtx[i], fovy, aspect, (unit / ndc_width), (-1.0f / ndc_height), ((-left) / ndc_width), ((-top) / ndc_height));
         camera_reset_viewport(i);
     }
 }
@@ -188,7 +192,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_project_to_ndc(Vec3 *, Vec3 *, f32);
 extern void mathutil_mtxA_mult_left(void *);
 #include "mathutil_vec_distance_sq.h"
-
 
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
@@ -214,12 +217,12 @@ void bg_cas_draw_dice(void) {
     u32 i;
     s32 k;
 
-    obj = current_background.work;
+    obj = (BgCasWork *)current_background.work;
     list = &obj->dice;
     camera_get_current_view();
     if (list->count == 0)
         return;
-    if (game_get_submode() == 45)
+    if (game_get_submode() == SMD_GAME_OVER)
         return;
     none_near = 1;
     count = camera_get_view_count();
@@ -228,7 +231,7 @@ void bg_cas_draw_dice(void) {
         mathutil_mtxA_from_mtxB();
         camera_get_view_pos((u8)view, &pos);
         for (dice_index = 0; dice_index < list->count; dice_index++) {
-            record = list->records[dice_index];
+            record = list->objects[dice_index];
             if ((record->draw_area_mask == -1U || (record->draw_area_mask & current_background.draw_area_mask)) &&
                 (record->flags & current_background.view_count_mask)) {
                 if (mathutil_vec_distance_sq(&pos, &record->pos) < 490000.0f && test_sphere_in_frustum(&record->pos, 20.0f)) {
@@ -244,7 +247,7 @@ done:
     for (i = 0; (s32)i < count; i++) {
         camera_setup_view(i);
         for (j = 0; j < list->count; j++) {
-            draw_record = list->records[j];
+            draw_record = list->objects[j];
             if ((draw_record->draw_area_mask == -1U || (draw_record->draw_area_mask & current_background.draw_area_mask)) &&
                 (draw_record->flags & current_background.view_count_mask)) {
                 mathutil_mtxA_from_mtxB();
@@ -292,7 +295,7 @@ done:
                     mathutil_mtxA_to_mtx(matrix);
                     mathutil_mtxA_pop();
                     mathutil_mtxA_mult_left(matrix);
-                    mathutil_mtxA_mult_left((list->view_mtx[i]));
+                    mathutil_mtxA_mult_left(list->texture_mtx[i]);
                     GXLoadTexMtxImm(av_system_mathutil_data->mtxA, 30, 0);
                     GXBegin(128, 0, 4);
                     GXPosition3f32(vertices[0].x, vertices[0].y, vertices[0].z);
@@ -369,7 +372,7 @@ extern void phys_set_obj_vel(PhysObj *, Vec3 *);
 
 
 static inline f32 bg_cas_clamp01(f32 x) {
-    return (x < 0.0f) ? 0.0f : ((x > 1.0f) ? 1.0f : x);
+    return CLAMP_LOW_FIRST(x, 0.0f, 1.0f);
 }
 
 /* Fade pass: age every object and fade it out over its last 30 frames. */
@@ -500,7 +503,7 @@ void bg_cas_update_coins(void) {
 }
 
 int bg_cas_register_model(int rule, void **value) {
-    BgCasWork *work = current_background.work;
+    BgCasWork *work = (BgCasWork *)current_background.work;
 
     switch (rule) {
     case 0:
@@ -515,7 +518,7 @@ int bg_cas_register_model(int rule, void **value) {
 }
 
 int bg_cas_register_entry(int rule, CourseObject *value) {
-    BgCasWork *work = current_background.work;
+    BgCasWork *work = (BgCasWork *)current_background.work;
 
     switch (rule) {
     case 0: {
@@ -531,7 +534,7 @@ int bg_cas_register_entry(int rule, CourseObject *value) {
 
     case 1: {
         BgCasDice *dice = &work->dice;
-        dice->records[dice->count] = value;
+        dice->objects[dice->count] = value;
         dice->count++;
         value->flags |= 0x80000000;
         if (dice->count >= 0x10) {

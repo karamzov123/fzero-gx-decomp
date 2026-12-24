@@ -1,10 +1,12 @@
 """Print a draft-map DOL TU's units (in address order) and their sources, for hand collapse.
 Usage: tu_show.py TU_FILE [--brief]"""
 import json, re, sys, pathlib
+sys.path.insert(0, 'tools')
+from fzgx.project import read_units
 tu = sys.argv[1]
 m = json.load(open('state/tumap/GFZE01_main.json'))
 fns = [f for t in m['tus'] if t['file'] == tu for f in t['functions']]
-units = json.load(open('config/GFZE01/units.json'))
+units = read_units('config/GFZE01/units.json')
 sp = open('config/GFZE01/splits.txt').read()
 rows = []
 for u in units:

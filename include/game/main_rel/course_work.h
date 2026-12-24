@@ -5,6 +5,8 @@
 #include "layout_check.h"
 #include "game/spot_light.h"
 #include "game/fog_channel.h"
+#include "game/course_data.h"
+#include "game/motes.h"
 #include "game/main_rel/rain.h"
 #include "game/course_data.h"
 #include "game/motes.h"
@@ -13,7 +15,7 @@
 
 /* The memory behind current_background.work. Every course lays it out its own way; the course is the one whose handlers
  * run (the table in background.c, named by its "bg_*" strings), and background_work_sizes there has the sizes that the
- * checks below repeat. A type that only one file uses is in that file. */
+ * checks below repeat. */
 
 /* bg_lig's lightning: up to five flashes one after another, then a pause. */
 typedef struct LightningWork {
@@ -44,7 +46,7 @@ typedef struct RainRippleFrame {
 
 typedef struct RainRippleWork {
     u32 noise_tex_obj[8];
-    u8 noise[0x200];
+    u8 noise[0x200] __attribute__((aligned(32)));
     RainRippleFrame frames[4][8]; /* by density and time */
     f32 offset_s;
     f32 offset_t;
@@ -57,20 +59,17 @@ typedef struct RainRippleWork {
 /* bg_lig (mdlload.c, bg_lig.c) */
 typedef struct BgLigWork {
     f32 view_distance[4]; /* squared distance from the camera to its target, at most 30 */
-    u8 pad_0010[0x10];
     RainWork rain;
-    u8 pad_C02C[0x14];
     LightningWork lightning;
     BgLigCloud sparks[4];
-    u8 pad_C13C[0x4];
     RainRippleWork ripples;
-    u8 pad_E77C[0x4];
     FogChannel saved_fog[4]; /* each view's fog before the lightning changed it; type -1 for none */
     SpotLightList spots;
     s32 object_index; /* of the course object of kind 10 */
 } BgLigWork;
 
-CHECK_SIZE(BgLigWork, 0xFD68);
+CHECK_OFFSET(BgLigWork, object_index, 0xFD64);
+CHECK_SIZE(BgLigWork, 0xFD80);
 
 /* bg_san's flags: an 11-wide grid of cloth nodes, joined by links, that moves the vertices of a flag model. */
 typedef struct CourseFlagNode {
@@ -107,9 +106,7 @@ typedef struct CourseFlag {
 typedef struct BgSanDust {
     Vec3 pos;
     Vec3 vel;
-    f32 color_r;
-    f32 color_g;
-    f32 color_b;
+    Vec3 color;
     f32 size;
     s16 angle;
     s16 angular_speed;
@@ -211,8 +208,8 @@ typedef struct BgBigWork {
 /* bg_cas (bg_cas.c): the dice, with one entry per view for the refraction texture */
 typedef struct BgCasDice {
     u8 count;
-    CourseObject *records[16];
-    f32 view_mtx[4][12];
+    CourseObject *objects[16];
+    f32 texture_mtx[4][12];
     u32 scissor_left[4];
     u32 scissor_top[4];
     u32 scissor_width[4];
@@ -270,12 +267,120 @@ typedef struct BgMetWork {
     AvModel *comet_model;
     AvModel *path_trail_model;
     AvModel *sky_trail_model;
-    f32 density; /* 0 to 1: how many comets are born */
+    f32 comet_density; /* 0 to 1: how many comets are born */
     BgMetComet comets[100];
     s16 add_color_timer;
 } BgMetWork;
 
 CHECK_SIZE(BgMetWork, 0x1B1E8);
+
+/* bg_tow (bg_tow.c) */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} BgTowVec;
+
+
+/* The search lights: the main object, the other parts and one camera setup per view. */
+typedef struct {
+    s32 partCount;
+    s32 camPointCount;
+    CourseObject *main;
+    CourseObject *parts[16];
+    s32 isFlash[16];
+    BgTowVec pos[4];
+    BgTowVec dir[4];
+    BgTowVec up[4];
+    f32 car_mtx[4][12];
+    BgTowVec target[4];
+    BgTowVec road_forward[4];
+    f32 look_mtx[4][12];
+    f32 camPointMtx[16][12];
+} BgTowSearch;
+
+/* The background work of the tower stage (current_background.work). */
+typedef struct {
+    s32 windowCount;
+    CourseObject *windows[64];
+    s32 tex_row[64];
+    f32 window_tex_s[64];
+    f32 window_tex_t[64];
+    f32 window_tex2_t[64];
+    f32 windowMtx[64][12];
+    void *model;
+    BgTowSearch search;
+} BgTowWork;
+
+/* bg_aur (bg_aur.c) */
+/* Elevator stop (bg_aur_register_entry types 4-8, "ELEV STOP OVER!"): a model object whose shaft
+ * texture scrolls. */
+typedef struct {
+    f32 pos;
+    f32 speed;
+    f32 arrived;
+    f32 base;
+    f32 scroll[3];
+    f32 scroll_speed[3];
+    f32 scroll_speed0[3];
+    CourseObject *obj;
+    /* set by the registration type of bg_aur_register_entry */
+    u8 is_top_or_colony;
+    u8 is_tower_base;
+    u8 is_cargo;
+    u8 is_box;
+} BgAurElev;
+
+typedef MOTES(10) BgAurMotes;
+
+typedef struct {
+    s32 setup;
+    s32 timer[32];
+    SpotLightList spots;
+    BgAurMotes motes;
+    BgAurElev elevs[64];
+    s32 elev_count;
+    s32 started;
+    s32 wait;
+    f32 top_height_max;
+    f32 top_height_min;
+    f32 tower_base_height_max;
+    f32 tower_base_height_min;
+    f32 time;
+    f32 duration;
+} BgAurWork;
+
+/* bg_rai (ranking_c.c): the floating cubes and the grid cells they stand in */
+typedef struct BgRaiCube {
+    s32 active;
+    s32 cooldown;
+    Vec3 velocity;
+    Vec3 spin;
+    Vec3 cleared_vec;
+    s32 ix;
+    s32 iy;
+    s32 iz;
+    CourseObject *model;
+} BgRaiCube;
+
+typedef struct BgRaiWork {
+    s32 count;
+    s32 lap; /* of the car the progress follows */
+    s32 next; /* the slot that starts to move next */
+    u32 grid[20][20][40];
+    BgRaiCube slots[400];
+} BgRaiWork;
+
+CHECK_SIZE(BgRaiWork, 0x157CC);
+
+/* Index of BgWinGxWork.positions. */
+enum {
+    WIN_POS_UNREAD,
+    WIN_POS_OTHER_ROBS,
+    WIN_POS_FIRST_PLACE,
+    WIN_POS_SECOND_PLACE,
+    WIN_POS_THIRD_PLACE
+};
 
 /* bg_win_gx (bg_win.c, ranking_d.c, winning.rel, interview.rel): the podium */
 typedef struct BgWinGxWork {

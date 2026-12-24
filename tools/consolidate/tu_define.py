@@ -13,10 +13,9 @@ literals themselves (the compiled section must reproduce the pool, and code must
 """
 import itertools, pathlib, re, struct, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
-import json
 import devprobe as d, objsig
 from tu_own_data import UNITS, retail
-from fzgx.project import dump_units
+from fzgx.project import dump_units, read_units
 
 BSS = ('.bss', '.sbss', '.sbss2')
 
@@ -152,7 +151,7 @@ def literals(source, sec, lo, hi, unit, syms, names, probe, path, text, pool):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     source, sec, lo, hi = args[0], args[1], int(args[2], 16), int(args[3], 16)
-    units = json.load(open(UNITS)); unit = next(u for u in units if u['source'] == source)
+    units = read_units(UNITS); unit = next(u for u in units if u['source'] == source)
     syms = symbols(); probe = Probe(unit); pool = unit.get('pool', {})
     names = sorted((n for n, (s, a, z) in syms.items() if s == sec and lo <= a < hi), key=lambda n: syms[n][1])
     path = pathlib.Path('src', source); text = path.read_text()

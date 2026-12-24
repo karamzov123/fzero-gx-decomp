@@ -1,4 +1,5 @@
 #include "dolphin/gx/GXStruct.h"
+#include "game/scene_models.h"
 #include "types.h"
 #include "game/pad_state.h"
 #include "rel/main_rel/bitmap_api.h"
@@ -15,6 +16,7 @@
 
 #include "font.h"
 #include "rel/main_rel/task_manager.h"
+#include "game/name_entry.h"
 
 #include "game/name_entry.h"
 
@@ -27,6 +29,7 @@
 
 
 #include "game/name_tables.h"
+#include "game/language.h"
 
 extern TaskNode *event_finish_current(void);
 extern void scene_models_load(u32);
@@ -263,22 +266,10 @@ u8 option_name_entry_closing;
 u8 option_name_entry_resume_requested;
 
 /* fzgx:begin option_name_entry_fixed_letter_task */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-struct OptionNameEntryLetter {
-u8 state;
-u8 timer;
-char letter[2];
-u16 x;
-u16 y;
-u16 target_x;
-u16 target_y;
-u8 index;
-GXColor color;
-};
 static inline s32 option_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
-void option_name_entry_fixed_letter_task(struct OptionNameEntryLetter *letter)
+void option_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
-    struct OptionNameEntryLetter *p;
+    struct NameEntryLetter *p;
     u8 name[4];
     GXColor ph;
     FontDrawPacket packet;
@@ -585,7 +576,7 @@ void option_name_entry_line_task(NameEntryLine *line) {
 /* fzgx:begin option_name_entry_main_task */
 /* Creates the letter object that flies from the strip to its place in the name. */
 static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor color) {
-    struct OptionNameEntryLetter *e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
+    struct NameEntryLetter *e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
 
     e->target_x = index * 56 + 0x7E;
     e->target_y = 0x17A;
@@ -866,7 +857,7 @@ void option_name_entry_disp_main_task(void *context) {
             pulse_scale = 1.0f;
         }
         SelS_DispSpriteBG();
-        if (mode_current != 3) {
+        if (mode_current != MD_OPTION) {
             packet = sprite_default_packet;
             packet.image = 0x8F0C;
             packet.x = 167.0f;
@@ -888,7 +879,7 @@ void option_name_entry_disp_main_task(void *context) {
 
             sels_disp_message_bar(prompts[main_language]);
 #else
-            if (main_language == 5) {
+            if (main_language == LANGUAGE_JAPANESE) {
                 sels_disp_message_bar("\x96\xbc\x91O\x82\xf0\x93\xfc\x82\xea\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42");
             } else {
                 sels_disp_message_bar("Please enter your name.  ");
@@ -1078,7 +1069,7 @@ void option_name_entry_disp_main_task(void *context) {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             font_set_color(color);
         }
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             font_set_scale((0.625f), 0.625f);
         } else {
             font_set_scale((0.5f), 0.5f);
@@ -1095,7 +1086,7 @@ void option_name_entry_disp_main_task(void *context) {
 
 /* Creates the letter object for one character of the name. */
 static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
-    struct OptionNameEntryLetter *e;
+    struct NameEntryLetter *e;
 
     e = alloc_from_heap(__OSCurrHeap, 0x12, "name_entry.c", VERSION_SELECT(212, 312, 212));
     e->target_x = index * 0x38 + 0x7E;
@@ -1116,7 +1107,7 @@ static void name_entry_set_name_if_empty(void) {
     u32 i;
 
     if (option_name_entry_work->name[0] == 0) {
-        if (main_language == 5) {
+        if (main_language == LANGUAGE_JAPANESE) {
             strcpy((char *)option_name_entry_work->name, "\203G\203t\203[\203\215");
         } else {
             strcpy((char *)option_name_entry_work->name, "\202e\201|\202y\202d\202q\202n");
@@ -1145,10 +1136,10 @@ void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager
     event_set_manager(main_manager);
     option_name_entry_work->main_task = event_set("name_entry_main", option_name_entry_main_task, 0, 0xa);
     bitmap_load(0x8f);
-    if (mode_current != 1) {
+    if (mode_current != MD_SEL) {
         bitmap_load(0x9a);
         bitmap_load(0x9e);
-        scene_models_load(1);
+        scene_models_load(SCENE_MODELS_SEL);
     }
     event_set_manager(disp_manager);
     option_name_entry_work->disp_task = event_set("name_entry_disp_main", option_name_entry_disp_main_task, 0, 0xa);
@@ -1156,7 +1147,7 @@ void option_name_entry_init(TaskManager *main_manager, TaskManager *disp_manager
     option_name_entry_work->pages = name_entry_pages[main_language];
     option_name_entry_work->page_count = name_entry_page_counts[main_language];
 #else
-    if (main_language == 5) {
+    if (main_language == LANGUAGE_JAPANESE) {
         option_name_entry_work->pages = option_name_entry_japanese_pages;
         option_name_entry_work->page_count = 4;
     } else {
@@ -1250,9 +1241,9 @@ void option_name_entry_exit(void) {
     debug_text_clear();
     bitmap_free(143);
 
-    if (mode_current != 1) {
-        if (mode_current != 3) {
-            scene_models_free(1);
+    if (mode_current != MD_SEL) {
+        if (mode_current != MD_OPTION) {
+            scene_models_free(SCENE_MODELS_SEL);
             bitmap_free(154);
         }
         bitmap_free(158);

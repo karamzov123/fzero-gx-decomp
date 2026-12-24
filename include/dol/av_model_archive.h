@@ -20,6 +20,9 @@ typedef struct AvModelArchive {
     u8 *textureObjects;
 } AvModelArchive;
 
+/* What the header takes in front of a file read into the same buffer. */
+#define AV_ARCHIVE_HEADER_SIZE ((sizeof(AvModelArchive) + 31) & ~31)
+
 /* The release routine leaves the archive header with the caller. */
 #define AV_MODEL_ARCHIVE_CALLER_STORAGE 1u
 

@@ -15,20 +15,8 @@
 #include "dol/avfile.h"
 #include "sdk_addresses.h"
 #include "rel/main_rel/sprite_api.h"
-
-/* ARAM DMA request queue (ARQ), Dolphin SDK names */
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
+#include "dolphin/ar.h"
+#include "minmax.h"
 
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length,
                            ARQCallback callback);
@@ -94,7 +82,7 @@ typedef struct LoadWork {
     u32 total;
 } LoadWork;
 
-typedef void (*LoadCallback)(u32);
+typedef void (*LoadCallback)(uintptr_t);
 
 /* load.c .bss. The `= 0` objects lead the section in definition order; the others follow in first-use order. */
 s32 load_queue_write_index = 0;             /* command queue head */
@@ -109,7 +97,7 @@ LoadCommand load_commands[0x200];
 u32 load_aram_cursor;                 /* ARAM allocation cursor */
 u32 load_aram_start;                 /* ARAM start */
 s32 load_next_free_slot;                 /* next free slot */
-s32 load_async_busy[16];             /* ARQ ring busy */
+intptr_t load_async_busy[16];             /* ARQ ring busy */
 s32 load_stream_kind;                 /* kind of the file being streamed */
 s32 load_lock_new_slots;
 u8 *load_stream_buffer;                 /* stream buffer */
@@ -120,9 +108,9 @@ ARQRequest load_async_requests[16];      /* ARQ ring requests */
 LoadCallback load_async_callbacks[16];    /* ARQ ring callbacks */
 u32 load_aram_end;                 /* ARAM end */
 
-void load_stream_aram_done(u32 request);
-void load_aram_read_done(u32 request);
-void load_read_async_done(u32 callback_arg);
+void load_stream_aram_done(uintptr_t request);
+void load_aram_read_done(uintptr_t request);
+void load_read_async_done(uintptr_t callback_arg);
 int load_is_reading(void);
 void load_stream_read_done(s32 result, DVDFileInfo *info);
 void load_stream_clear_read_state(s32 result, DVDFileInfo *info);
@@ -166,7 +154,7 @@ void load_init(void) {
     load_stream_buffer_size = 0x1E000;
 }
 
-void load_stream_aram_done(u32 request) {
+void load_stream_aram_done(uintptr_t request) {
     load_stream_aram_busy = 0;
 }
 
@@ -230,7 +218,7 @@ void load_update(void) {
         load_stream_work.total = av_file_get_size(file);
         load_stream_work.index = 0;
         load_stream_work.remaining = OSRoundUp32B(load_stream_work.total);
-        load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
+        load_stream_work.chunk = MIN(load_stream_work.remaining, HALF);
         slot = load_alloc_slot(load_stream_work.total);
         load_stream_work.slot = slot;
         if (slot == NULL) {
@@ -268,7 +256,7 @@ void load_update(void) {
             cmd->type = 10;
             break;
         }
-        load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
+        load_stream_work.chunk = MIN(load_stream_work.remaining, HALF);
         buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
         load_stream_read_state = 1;
         if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk, load_stream_work.index * HALF,
@@ -372,7 +360,7 @@ intptr_t load_close(LoadHandle *handle) {
     return result;
 }
 
-void load_aram_read_done(u32 request) {
+void load_aram_read_done(uintptr_t request) {
     load_aram_read_busy = 0;
 }
 
@@ -404,9 +392,9 @@ uintptr_t load_read_async(LoadHandle *handle, void *addr, s32 length, u32 offset
     i = load_async_write_index;
     n = i + 1;
     load_async_write_index = i + 1;
-    indexBytes = i << 2;
+    indexBytes = i * sizeof(LoadCallback);
     req = &load_async_requests[i];
-    *(s32 *)((u8 *)load_async_busy + indexBytes) = 1;
+    *(intptr_t *)((u8 *)load_async_busy + indexBytes) = 1;
     *(LoadCallback *)((u8 *)load_async_callbacks + indexBytes) = callback;
     off = offset;
     load_async_write_index = (n > 15) ? 0 : n;
@@ -422,7 +410,7 @@ uintptr_t load_read_async(LoadHandle *handle, void *addr, s32 length, u32 offset
 }
 
 /* arg0 is passed straight through to the slot's callback (r3 is untouched before bctrl). */
-void load_read_async_done(u32 callback_arg) {
+void load_read_async_done(uintptr_t callback_arg) {
     LoadCallback f;
     u8 v;
 
@@ -476,7 +464,7 @@ void *load_get_start_addr(LoadHandle *handle) {
 
 void load_stream_read_done(s32 result, DVDFileInfo *info) {
     reset_exec();
-    load_stream_read_state = result < 0 ? result : 0;
+    load_stream_read_state = MIN(result, 0);
 }
 
 void load_stream_clear_read_state(s32 result, DVDFileInfo *info) {

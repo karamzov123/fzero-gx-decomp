@@ -19,6 +19,7 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/avline_api.h"
+#include "game/car_id.h"
 
 /* One entry of the selection table that emb_projection_set_customize_selection installs (8 bytes). */
 typedef struct {
@@ -636,7 +637,7 @@ s32 emb_projection_can_draw_car(EmbProjection *projector) {
     if (p->emblem_models == 0) {
         return 0;
     }
-    if (p->lod == 5) {
+    if (p->lod == CARLOD_NODISP) {
         return 0;
     }
     if (PPC_RLWNM(p->flags, 6, 31, 31) && p->parts == 0) {
@@ -688,9 +689,9 @@ void emb_projection_draw_depth_part(EmbProjection *projector, EmbProjectionView 
             part = view->emblem->part;
             if (part == 0) {
                 car_draw_main_model(car, lod, 1.0f);
-            } else if (car->kind == 4) {
+            } else if (car->kind == CAR_FSTING) {
                 objput_draw_model(car->lods[lod].models[part]);
-            } else if (car->kind == 40) {
+            } else if (car->kind == CAR_RAINP) {
                 if (lod == 0) {
                     objput_draw_model(car->lods[lod].models[part + 2]);
                 } else {
@@ -715,7 +716,7 @@ void emb_projection_draw_on_car(EmbProjection *projector, EmbProjectionView *vie
     racer = projector->car;
     saved_lod = racer->lod;
     if (saved_lod == 3) {
-        racer->lod = 2;
+        racer->lod = CARLOD_MLOW;
     }
     if (view->emblem == NULL) {
         return;
@@ -763,7 +764,7 @@ void emb_projection_draw_part(EmbProjection *projector, EmbProjectionView *view)
     racer = projector->car;
     saved_lod = racer->lod;
     if (saved_lod == 3) {
-        racer->lod = 2;
+        racer->lod = CARLOD_MLOW;
     }
     if (view->emblem != NULL) {
         index = view->emblem->part;
@@ -808,7 +809,7 @@ static inline void cas_draw_inner(EmbProjection *ref, EmbProjectionView *ctx) {
     s16 saved;
     f32 alpha;
     mathutil_mtxA_to_mtx(inner);
-    obj = ref->car; saved = obj->lod; if (saved == 3) { obj->lod = 2; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = (void *)objput_set_draw_callback((uintptr_t)emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part_placed(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback((uintptr_t)prev); obj->lod = saved; } ;
+    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = (void *)objput_set_draw_callback((uintptr_t)emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part_placed(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback((uintptr_t)prev); obj->lod = saved; } ;
     mathutil_mtxA_from_mtx(inner);
 }
 static inline void emb_projection_draw_part_on_own_body(EmbProjection *ref, EmbProjectionView *ctx) {
@@ -825,7 +826,7 @@ static inline void emb_projection_draw_part_unplaced(EmbProjection *ref, EmbProj
     s16 part;
     s16 saved;
     f32 alpha;
-    obj = ref->car; saved = obj->lod; if (saved == 3) { obj->lod = 2; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = (void *)objput_set_draw_callback((uintptr_t)emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback((uintptr_t)prev); obj->lod = saved; } ;
+    obj = ref->car; saved = obj->lod; if (saved == CARLOD_LOW) { obj->lod = CARLOD_MLOW; } if (ctx->emblem != ((void *)0)) { part = ctx->emblem->part; alpha = (obj->body == 0) ? 0.5f : 1.0f; prev = (void *)objput_set_draw_callback((uintptr_t)emb_projection_draw_callback); objput_set_dst_alpha(1, 0xff); if (part == 0) { car_draw_body_emblem(obj, alpha); } else if (obj->flags & 0x4000000) { car_draw_emblem_part(obj, part, alpha); } else { car_draw_emblem_part_animated(obj, part, alpha); } objput_set_dst_alpha(0, 0); objput_set_draw_callback((uintptr_t)prev); obj->lod = saved; } ;
 }
 static inline void emb_projection_draw_part_on_selected_body(EmbProjection *ref, EmbProjectionView *ctx) {
     u8 buf[0x30];

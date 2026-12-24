@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/double_words.h"
 
 
 /* --- dol/ldexp.c --- */
@@ -7,13 +8,13 @@ enum { FP_NAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_NORMAL = 4, FP_SUBNORMAL = 5
 extern double copysign(double, double);
 
 static inline int classify_double(double value) {
-    switch (*(int *)&value & 0x7ff00000) {
+    switch (DOUBLE_HI(int, value) & 0x7ff00000) {
     case 0x7ff00000:
-        if ((*(int *)&value & 0x000fffff) || *(1 + (int *)&value))
+        if ((DOUBLE_HI(int, value) & 0x000fffff) || DOUBLE_LO(int, value))
             return FP_NAN;
         return FP_INFINITE;
     case 0:
-        if ((*(int *)&value & 0x000fffff) || *(1 + (int *)&value))
+        if ((DOUBLE_HI(int, value) & 0x000fffff) || DOUBLE_LO(int, value))
             return FP_SUBNORMAL;
         return FP_ZERO;
     }
@@ -34,14 +35,14 @@ double ldexp(double x, int exponent) {
     long lx;
     if (!(classify_double(x) > FP_INFINITE) || x == 0.0)
         return x;
-    hx = *(int *)&x;
-    lx = *(1 + (int *)&x);
+    hx = DOUBLE_HI(int, x);
+    lx = DOUBLE_LO(int, x);
     k = (hx & 0x7ff00000) >> 20;
     if (k == 0) {
         if ((lx | (hx & 0x7fffffff)) == 0)
             return x;
         x *= two54;
-        hx = *(int *)&x;
+        hx = DOUBLE_HI(int, x);
         k = ((hx & 0x7ff00000) >> 20) - 54;
         if (exponent < -50000)
             return tiny * x;
@@ -52,7 +53,7 @@ double ldexp(double x, int exponent) {
     if (k > 0x7fe)
         return big * copysign(big, x);
     if (k > 0) {
-        *(int *)&x = (hx & 0x800fffff) | (k << 20); // fzgx-allow: A1 IEEE-754 sign and mantissa mask
+        DOUBLE_HI(int, x) = (hx & 0x800fffff) | (k << 20); // fzgx-allow: A1 IEEE-754 sign and mantissa mask
         return x;
     }
     if (k <= -54) {
@@ -61,6 +62,6 @@ double ldexp(double x, int exponent) {
         return tiny * copysign(tiny, x);
     }
     k += 54;
-    *(int *)&x = (hx & 0x800fffff) | (k << 20); // fzgx-allow: A1 IEEE-754 sign and mantissa mask
+    DOUBLE_HI(int, x) = (hx & 0x800fffff) | (k << 20); // fzgx-allow: A1 IEEE-754 sign and mantissa mask
     return x * twom54;
 }

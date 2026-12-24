@@ -6,6 +6,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
+#include "game/main_rel/car_progress.h"
 #include "game/main_rel/phys_types.h"
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
@@ -16,6 +17,7 @@
 #include "rel/main_rel/phys_api.h"
 
 #include "game/story_progress.h"
+#include "minmax.h"
 extern u32 game_rand_seed;
 extern CarProgress *car_get_progress(s32 index);
 extern void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress);
@@ -71,7 +73,6 @@ static inline f32 vec_sq_len(const Vec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 static inline f64 mind(f64 a, f64 b) {
     if (a < b) {
         return a;
@@ -261,7 +262,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
             ai->accel = 1.3f;
             break;
         }
-        ai->lateral = CLAMP(ai->lateral, -0.48f, 0.48f);
+        ai->lateral = CLAMP_LOW_FIRST(ai->lateral, -0.48f, 0.48f);
         enemy_ctrl_steer_to_lateral(ai, self);
         break;
     case 9:
@@ -314,7 +315,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
         car1 = car_get_progress(1);
         lim = enemy_ctrl_formation[m->index].lateral / self->road_flat_width;
         ai->lateral = player->rel_xpos / player->road_flat_width;
-        ai->lateral = CLAMP(ai->lateral, -0.125f, 0.125f);
+        ai->lateral = CLAMP_LOW_FIRST(ai->lateral, -0.125f, 0.125f);
         ai->lateral += lim;
         if (self->yaw_on_road > 0x400 && self->yaw_on_road < 0x8000) {
             ai->lateral += 0.1f;
@@ -324,7 +325,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
         if (ai->mode == 17) {
             ai->lateral *= 2.5f;
         }
-        ai->lateral = CLAMP(ai->lateral, -0.45f + 0.1f * lim, 0.45f + 0.1f * lim);
+        ai->lateral = CLAMP_LOW_FIRST(ai->lateral, -0.45f + 0.1f * lim, 0.45f + 0.1f * lim);
         ai->brake = 0.0f;
         if (m->index == 1 || ai->mode != 15) {
             if (player_body->flags & 0x20) {
@@ -400,7 +401,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
         if (PPC_FABS(self->race_distance - player->race_distance) > 10.0) {
             ai->lateral += laneOfs;
         }
-        ai->lateral = CLAMP(ai->lateral, -0.4f, 0.4f);
+        ai->lateral = CLAMP_LOW_FIRST(ai->lateral, -0.4f, 0.4f);
         enemy_ctrl_steer_to_lateral(ai, self);
         break;
     }
@@ -538,7 +539,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
         } else if (self->yaw_on_road > 0x8000 && self->yaw_on_road < 0xFC00) {
             ai->lateral -= 0.1f;
         }
-        ai->lateral = CLAMP(ai->lateral, -0.45f, 0.45f);
+        ai->lateral = CLAMP_LOW_FIRST(ai->lateral, -0.45f, 0.45f);
         enemy_ctrl_steer_to_lateral(ai, self);
         break;
     case 30:
@@ -587,7 +588,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
             } else {
                 m->flags |= 8;
             }
-            ai->lateral = CLAMP(ai->lateral, -0.45f, 0.45f);
+            ai->lateral = CLAMP_LOW_FIRST(ai->lateral, -0.45f, 0.45f);
             enemy_ctrl_steer_to_lateral(ai, self);
         }
         if (m->energy < 50.0f) {
@@ -605,7 +606,7 @@ void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress) {
     u16 t;
 
     ai->slide = 10.0f * (ai->lateral - progress->rel_xpos / progress->road_flat_width);
-    ai->slide = CLAMP(ai->slide, -1.0f, 1.0f);
+    ai->slide = CLAMP_LOW_FIRST(ai->slide, -1.0f, 1.0f);
     t = progress->yaw_on_road;
     if (t <= 0x8000) {
         v = t / 2048.0f;

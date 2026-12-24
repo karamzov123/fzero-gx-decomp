@@ -10,8 +10,6 @@
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
 #include "rel/main_rel/heap.h"
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -28,7 +26,6 @@ typedef Vec3 ClothVec;
 typedef struct { ClothVec v; u8 pad_C[0x34]; } ClothCalcVertex;
 typedef Vec3 ClothLineVec;
 typedef struct { ClothLineVec pos; GXColor color; } ClothLineVertex;
-typedef struct { u8 pad_0[0x10]; ClothLineVec intr; } ClothCamera;
 typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
@@ -50,13 +47,13 @@ typedef struct {
 typedef struct { CasNode *a; CasNode *b; f32 len_sq; f32 unread_one; f32 unread_above_one; f32 unread_below_one; } CasEdge;
 
 typedef Vec3 ClothDangleVec;
-typedef struct { u8 pad_0[0x10]; ClothDangleVec intr; } ClothDangleCamera;
 typedef Vec3 ClothSpinVec;
 
 #include "game/pad_state.h"
 #include "rel/main_rel/avline_api.h"
 #include "rel/main_rel/driver_api.h"
 #include "game/game_main.h"
+#include "game/game_camera.h"
 
 extern void event_exit(void);
 extern void av_load_free_model_archive(void *);
@@ -84,7 +81,7 @@ s32 cloth_test_state __attribute__((aligned(16))) = 0;
 u32 cloth_test_model_index = 0;
 u32 cloth_test_file_index = 0;
 void *cloth_test_textures = 0;
-ClothTable *cloth_test_archive = 0;
+AvModelArchive *cloth_test_archive = 0;
 u32 cloth_test_mode = 0;
 CasNode *cloth_nodes = 0;
 u32 cloth_node_count = 0;
@@ -116,7 +113,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)cloth_test_models) + 4, ((u8 *)cloth_test_models) + 4);
     cloth_test_textures = av_load_texture_list(buf);
     sprintf(buf, "test_model/%s/%s.gma", ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4, ((u8 *)cloth_test_models) + cloth_test_file_index * 0x104 + 4);
-    cloth_test_archive = (ClothTable *)av_load_model_archive(buf, cloth_test_textures);
+    cloth_test_archive = av_load_model_archive(buf, cloth_test_textures);
     GXInvalidateTexAll();
     event_set_manager(calc_manager);
     event_set("ClothCalc", cloth_calc_task, 0, 5);
@@ -126,8 +123,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
     idx = (cloth_test_model_index + d) % d;
     cloth_test_model_index = idx;
-    obj = (u32 *)(cloth_test_archive)->entries;
-    obj = *(u32 **)((u8 *)obj + idx * 8);
+    obj = (u32 *)cloth_test_archive->entries[idx].model;
     if (obj != 0 && (obj[1] & 0x10)) {
         cloth_build_mesh(obj);
     }
@@ -197,8 +193,8 @@ void cloth_calc_task(void *context) {
 }
 
 void cloth_disp_task(void *context) {
-    ClothCamera *cam;
-    ClothTable *table;
+    CameraState *cam;
+    AvModelArchive *table;
     AvModel *model;
     ClothLineVertex v[2];
     u32 i;
@@ -222,7 +218,7 @@ void cloth_disp_task(void *context) {
     debug_text_set_pos_in_cells(3, 3);
     debug_text_printf("Cloth Test [%s] %d\n", cloth_test_models[cloth_test_file_index].name, cloth_test_model_index);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&cam->intr);
+    mathutil_mtxA_translate(&cam->at);
     mathutil_mtxA_scale_uniform(0.5f);
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(common_models->entries[4].model);
@@ -521,7 +517,7 @@ struct ClothArchiveModel;
 void cloth_update_dangle_mode(void) {
     AvModel *model;
     ClothDangleVertex *out;
-    ClothDangleCamera *cam;
+    CameraState *cam;
     CasEdge *e;
     u32 i;
     u32 j;
@@ -580,8 +576,8 @@ void cloth_update_dangle_mode(void) {
         a = e->a;
         b = e->b;
         near = 0;
-        da = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->intr));
-        db = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->intr));
+        da = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->at));
+        db = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->at));
         if (da < 0.55f || db < 0.55f) {
             near = 1;
         }
@@ -589,26 +585,26 @@ void cloth_update_dangle_mode(void) {
             da = 0.55f / da;
             db = 0.55f / db;
             if ((a->flags & 1) == 0 && da > 1.0f) {
-                v.x = a->pos.x - cam->intr.x;
-                v.y = a->pos.y - cam->intr.y;
-                v.z = a->pos.z - cam->intr.z;
+                v.x = a->pos.x - cam->at.x;
+                v.y = a->pos.y - cam->at.y;
+                v.z = a->pos.z - cam->at.z;
                 v.x *= da;
                 v.y *= da;
                 v.z *= da;
-                a->pos.x = v.x + cam->intr.x;
-                a->pos.y = v.y + cam->intr.y;
-                a->pos.z = v.z + cam->intr.z;
+                a->pos.x = v.x + cam->at.x;
+                a->pos.y = v.y + cam->at.y;
+                a->pos.z = v.z + cam->at.z;
             }
             if ((b->flags & 1) == 0 && db > 1.0f) {
-                v.x = b->pos.x - cam->intr.x;
-                v.y = b->pos.y - cam->intr.y;
-                v.z = b->pos.z - cam->intr.z;
+                v.x = b->pos.x - cam->at.x;
+                v.y = b->pos.y - cam->at.y;
+                v.z = b->pos.z - cam->at.z;
                 v.x *= db;
                 v.y *= db;
                 v.z *= db;
-                b->pos.x = v.x + cam->intr.x;
-                b->pos.y = v.y + cam->intr.y;
-                b->pos.z = v.z + cam->intr.z;
+                b->pos.x = v.x + cam->at.x;
+                b->pos.y = v.y + cam->at.y;
+                b->pos.z = v.z + cam->at.z;
             }
         }
     }

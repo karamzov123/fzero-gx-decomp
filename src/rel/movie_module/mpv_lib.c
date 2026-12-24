@@ -11,7 +11,7 @@ extern u8 *mpv_clip_base;
 
 /* The library work (mpvlib_libwork): default conditions, flags and the handle table. */
 typedef struct MovieManager {
-    s32 conditions[16];
+    intptr_t conditions[16];
     u32 unused_word;
     s32 use_alias;
     u32 hid2;
@@ -33,10 +33,10 @@ extern void *MPVM2V_Create(void);
 extern void MPVM2V_Finish(void);
 
 typedef struct MovieDefaultConfig {
-    u32 conditions[8];
+    uintptr_t conditions[8];
     void (*callback)(void);
-    u32 upper_conditions[7];
-    u32 magic; /* 0x5A5A5A5A, checked by MPV_Init */
+    uintptr_t upper_conditions[7];
+    uintptr_t magic; /* 0x5A5A5A5A, checked by MPV_Init */
 } MovieDefaultConfig;
 
 const char mpv_version_string[] =
@@ -81,7 +81,7 @@ static inline s32 mpv_chk_env(void) {
     if (MPVVLC_IsVlcSizErr() != 0) {
         return MPV_ReportError(0, (s32)0xFF03FF03);
     }
-    if (handle_size > 0x2000) {
+    if (handle_size > MPV_SLOT_SIZE) {
         return MPV_ReportError(0, (s32)0xFF03FF01);
     }
     if (mpv_default_conditions.magic != 0x5A5A5A5A) {
@@ -149,10 +149,10 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
         buf |= 0x02000000;
     }
     aligned = OSRoundUp32B(buf);
-    UTY_MemsetDword((u32 *)aligned, 0, (u32)(max_handles * 0x2000 + 0x2000) >> 2);
+    UTY_MemsetDword((u32 *)aligned, 0, (u32)(max_handles * MPV_SLOT_SIZE + MPV_SLOT_SIZE) >> 2);
 
-    work_end = (u8 *)aligned + max_handles * 0x2000;
-    lc_buf = work_end + 0x14A0;
+    work_end = (u8 *)aligned + max_handles * MPV_SLOT_SIZE;
+    lc_buf = work_end + MPV_SLOT_SIZE - sizeof(MPVCacheWork);
     if ((mpv_library_work.hid2 & 0x10000000) != 0) {
         s32 off = 0;
         for (i = 91; i != 0; i--) {
@@ -162,7 +162,8 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
         }
     }
 
-    UTY_MemcpyD((u32 *)mpv_library_work.conditions, (u32 *)&mpv_default_conditions, 0x10);
+    UTY_MemcpyD((u32 *)mpv_library_work.conditions, (u32 *)&mpv_default_conditions,
+                sizeof(mpv_library_work.conditions) / 4);
     mpv_library_work.work = work_end;
     mpv_library_work.cache = lc_buf;
     mpv_library_work.count = max_handles;
@@ -170,11 +171,11 @@ s32 MPV_Init(s32 max_handles, void *work_buf) {
 
     MPV_ResetGlobalErrInfo();
     MPV_FrmStub();
-    MPVVLC_InitTables(lc_buf + 0x1B0);
+    MPVVLC_InitTables(((MPVCacheWork *)lc_buf)->vlc);
     MPV_InitBlockDecode((MPVIndexWork *)lc_buf);
     MPVUMC_InitFuncTables();
 
-    mpv_init_clip(lc_buf + 0x760);
+    mpv_init_clip(((MPVCacheWork *)lc_buf)->clip);
 
     n = (s32)mpv_library_work.count;
     obj = mpv_library_work.objects;
@@ -301,7 +302,8 @@ MPVContext *MPV_InitHandle(MPVContext *handle) {
     handle->dct_output_blocks[5] = &handle->transform.blocks[1];
     handle->cleared_word_before_quantizer = 0;
     handle->cleared_word_after_state = 0;
-    UTY_MemcpyD((u32 *)handle->condition_state.conditions, (u32 *)mpv_library_work.conditions, 16);
+    UTY_MemcpyD((u32 *)handle->condition_state.conditions, (u32 *)mpv_library_work.conditions,
+                sizeof(mpv_library_work.conditions) / 4);
     MPV_InitErrInfo(&handle->error_info);
     MPVCMC_InitSecondaryBlocks(handle);
     dct = &handle->dct_state;
@@ -370,7 +372,7 @@ void MPV_DefaultCallback(void) {
 }
 
 s32 MPV_SetCondition(MPVContext *movie, s32 index, intptr_t value) {
-    s32 *conditions = 0;
+    intptr_t *conditions = 0;
     MovieManager *manager;
     s32 count;
     MPVContext *object;
