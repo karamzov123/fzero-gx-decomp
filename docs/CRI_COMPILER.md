@@ -18,7 +18,7 @@ What still differs, measured 2026-12-23:
   of the other game RELs (GC/2.5 `-fp_contract off`).
 - mwsfdsfx.c: `-opt nopropagation`. dct_fsri.c: GC/2.5, see below.
 
-ADX and AHX share one setting (GC/1.3.2). They match with plain automatic inlining, except adx_mgc.c and ahx_bits.c, which need `deferred`. Most of
+ADX and AHX share one setting (GC/1.3.2cri, the compiler model below). They match with plain automatic inlining, except adx_mgc.c and ahx_bits.c, which need `deferred`. Most of
 their files also match with `deferred` when their functions are reversed.
 
 CRI built its libraries with its own CodeWarrior. In a few places retail shows a back-end decision that no compiler we
@@ -26,28 +26,33 @@ have makes from plain C. The constructs that stand in for it are compiler-diff d
 `suspected CRI compiler difference` and counted in `devices`; `cri_behaviour` in `tools/scope_metrics.py` is that subset.
 The different compiler is likely, not proven.
 
+## The compiler model: GC/1.3.2cri
+
+`tools/cri_compiler.py` makes GC/1.3.2cri from the stock GC/1.3.2 by changing one alias rule. **It is a model inferred from
+retail, not CRI's binary.** `GC05Sep2002Patch3` lies between GC/1.3.2 (7 May 2002) and GC/2.0 (16 September 2002), and no copy of it is known.
+
+The rule: the home slot of a stack-passed parameter belongs to MWCC's `worst_case` alias set, as a global's does. The stock compiler
+puts a local there only once its address escapes, so its scheduler moves the load of a stack parameter across a store through a
+pointer or the prologue's `stmw`. CRI's does not. In the recovered source (doldecomp/mweppc) it is one more case in `make_alias`
+(Alias.c); in the binary it is 26 bytes and one jump table entry.
+
+Evidence (2026-12-24):
+
+- The six functions that needed a device (ADX_DecodeSte4, ADX_DecodeSte4AsSte, ADX_DecodeSte4AsMono, ADX_DecodeMono4,
+  ADX_DecodeInfoWav, ADX_DecodeInfoSpsd: 3 to 12 words off under every stock compiler) all match from plain C, using their parameters directly.
+- Nothing else in the CRI code changes: all 57 ADX and AHX files match, and so do the 79 Sofdec files that match under stock GC/1.3.2.
+- The rule is CRI's alone. In the 346 game, SDK and runtime files that could be compared it changes 17 functions; retail is the stock
+  output in 12 and neither output in 5, never the rule's.
+- GC/2.0 with the same rule, and without its assumption that a store cannot reach what a `const` pointer parameter points to, also
+  matches all 57 files. A wider rule (every local) breaks 23 files.
+
+What it does not prove: where the rule sat in CRI's compiler, or that nothing else differed. Sofdec keeps GC/2.0, because no Sofdec function
+tells the two apart. Earlier attempts to explain the loads (all stock compilers from GC/1.0 to Wii/1.7, 11 `-proc` values, about 235 options
+and pragmas, 341 scheduling values, other declarations) all failed.
+
 ## Constructs
 
-**ADX decoders** (adx_dcd5.c, adx_bwav.c, adx_bsps.c). Retail loads the stack-passed parameters after the prologue's
-`stmw`, or after a store through a pointer. MWCC does that only when the parameters' stack slots count as escaped, that
-is, when their address reaches the back end as a call argument, a compare operand or an input of arithmetic other than
-`add`. Retail has no such instruction, so we use a dead compare kept by `#pragma opt_dead_assignments off`. All shipped
-compilers from GC/1.0 to 3.0a5.2 were tried. On 2026-12-23 the plain source was also compiled with 11 `-proc` values, old-style and
-`const` parameter declarations, and about 235 other options and pragmas on five versions. The plain source stays at 3 words in
-ADX_DecodeMono4, 5 in ADX_DecodeSte4, 6 in ADX_DecodeSte4AsSte, 7 in ADX_DecodeSte4AsMono and 4 in ADX_DecodeInfoSpsd, all of
-them the position of those loads. MK Deception's ADX_DecodeMono4 has the same source and matches its own retail with a stock
-GC/2.7, so the compiler differed, not the source.
-
-Until 2026-12-24 the two stereo decoders were thought to need more (117 and 139 words). They did not: the source was wrong. A
-stereo decoder clamps each sample in one shared variable, then shifts the history (`older = previous; previous = decoded;`),
-and reads through a local copy of the input pointer. The shape was found by compiling the Shadow the Hedgehog decomp's
-decoders (dev-camo/shadow-decomp, plain C, marked matching there) against our retail; the text here is our own. One stand-in now
-serves all six functions: copies of the stack parameters and `escaped = &a ^ &b ^ &c;`.
-
-A scheduler for another processor is not the explanation (2026-12-24, 341 pragma values on GC/1.3.2). `#pragma scheduling
-7450` makes the plain ADX_DecodeInfoSpsd match, and it is the only value that does, but it takes ADX_DecodeMono4 from 3
-words to 21 and ADX_DecodeInfoWav from 12 to 20, leaves ADX_DecodeSte4 at 5, and breaks two other functions of
-adx_bsps.c. One function agreeing is a coincidence, so the pragma is not used.
+**ADX decoders** (adx_dcd5.c, adx_bwav.c, adx_bsps.c): solved 2026-12-24 by the compiler model below. They are plain C now.
 
 **Inlining without size limits** (the MPV library: mpv*.c). MWCC has two inliners. Top-down (GC/1.0 to 1.2.5n, or
 `#pragma inline_bottom_up off`) has no size limit: a call written in the function is always expanded, a nested one when

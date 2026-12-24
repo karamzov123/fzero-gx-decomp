@@ -24,32 +24,18 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment);
 
-/* Every decoder here is plain C except for one thing: retail loads the parameters passed on the stack later than our
- * compiler does (docs/CRI_COMPILER.md). The pragma is a COMPILER STAND-IN: it keeps the unused values that stand in for that. */
-#pragma opt_dead_assignments off
 int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2],
                 short *output_r, short delay_r[2], short coefficient0, short coefficient1,
                 short *random_state, short random_multiplier, short random_increment) {
     int result;
-    int escaped;
-    short increment;
-    short multiplier;
-    short *state;
 
-    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
-     * the copies of the stack parameters, this unused value and `opt_dead_assignments off`. They mark the parameters'
-     * slots as escaped, which gives retail's load order, and emit nothing. */
-    state = random_state;
-    multiplier = random_multiplier;
-    increment = random_increment;
     if (adx_decode_ste_as_mono_sw == 0) {
         result = ADX_DecodeSte4AsSte(input, num_samples, output_l, delay_l, output_r, delay_r,
-                             coefficient0, coefficient1, state, multiplier, increment);
+                             coefficient0, coefficient1, random_state, random_multiplier, random_increment);
     } else {
         result = ADX_DecodeSte4AsMono(input, num_samples, output_l, delay_l, output_r, delay_r,
-                             coefficient0, coefficient1, state, multiplier, increment);
+                             coefficient0, coefficient1, random_state, random_multiplier, random_increment);
     }
-    escaped = (intptr_t)&random_state ^ (intptr_t)&random_multiplier ^ (intptr_t)&random_increment;
     return result;
 }
 
@@ -71,19 +57,8 @@ int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
     int decoded;
     int num_blocks;
     int i;
-    int increment;
-    int multiplier;
-    short *state;
-    int escaped;
 
     num_blocks = num_samples / 2;
-    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
-     * the copies of the stack parameters, this unused value and `opt_dead_assignments off`. They mark the parameters'
-     * slots as escaped, which gives retail's load order, and emit nothing. */
-    state = random_state;
-    multiplier = random_multiplier;
-    increment = random_increment;
-    escaped = (intptr_t)&random_state ^ (intptr_t)&random_multiplier ^ (intptr_t)&random_increment;
     previous_left = delay_left[0];
     older_left = delay_left[1];
     previous_right = delay_right[0];
@@ -91,14 +66,14 @@ int ADX_DecodeSte4AsSte(const s8 *input, int num_samples, short *output_left,
     for (block = 0; block < num_blocks; block++) {
         code = BE_S16(*(const short *)src);
         if (code & 0x8000) return block * 2;
-        gain_left = ((code ^ *state) & 0x1fff) + 1;
-        *state = *state * multiplier + increment;
-        *state &= 0x7fff;
+        gain_left = ((code ^ *random_state) & 0x1fff) + 1;
+        *random_state = *random_state * random_multiplier + random_increment;
+        *random_state &= 0x7fff;
         code = BE_S16(*(const short *)(src + 18));
         if (code & 0x8000) return block * 2;
-        gain_right = ((code ^ *state) & 0x1fff) + 1;
-        *state = *state * multiplier + increment;
-        *state &= 0x7fff;
+        gain_right = ((code ^ *random_state) & 0x1fff) + 1;
+        *random_state = *random_state * random_multiplier + random_increment;
+        *random_state &= 0x7fff;
         src += 2;
         for (i = 0; i < 16; i++) {
             packed_left = src[0];
@@ -158,19 +133,8 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
     int decoded;
     int num_blocks;
     int i;
-    int increment;
-    int multiplier;
-    short *state;
-    int escaped;
 
     num_blocks = num_samples / 2;
-    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
-     * the copies of the stack parameters, this unused value and `opt_dead_assignments off`. They mark the parameters'
-     * slots as escaped, which gives retail's load order, and emit nothing. */
-    state = random_state;
-    multiplier = random_multiplier;
-    increment = random_increment;
-    escaped = (intptr_t)&random_state ^ (intptr_t)&random_multiplier ^ (intptr_t)&random_increment;
     previous_left = delay_left[0];
     older_left = delay_left[1];
     previous_right = delay_right[0];
@@ -178,14 +142,14 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
     for (block = 0; block < num_blocks; block++) {
         code = BE_S16(*(const short *)src);
         if (code & 0x8000) return block * 2;
-        gain_left = ((code ^ *state) & 0x1fff) + 1;
-        *state = *state * multiplier + increment;
-        *state &= 0x7fff;
+        gain_left = ((code ^ *random_state) & 0x1fff) + 1;
+        *random_state = *random_state * random_multiplier + random_increment;
+        *random_state &= 0x7fff;
         code = BE_S16(*(const short *)(src + 18));
         if (code & 0x8000) return block * 2;
-        gain_right = ((code ^ *state) & 0x1fff) + 1;
-        *state = *state * multiplier + increment;
-        *state &= 0x7fff;
+        gain_right = ((code ^ *random_state) & 0x1fff) + 1;
+        *random_state = *random_state * random_multiplier + random_increment;
+        *random_state &= 0x7fff;
         src += 2;
         for (i = 0; i < 16; i++) {
             packed_left = src[0];
@@ -243,14 +207,7 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
     int packed;
     int decoded;
     int quantized;
-    int escaped;
-    int increment;
 
-    /* WARNING: compiler-diff device, not original code (suspected CRI compiler difference, docs/CRI_COMPILER.md):
-     * the copy of the stack parameter, this unused value and `opt_dead_assignments off`. They mark the parameter's
-     * slot as escaped, which gives retail's load order, and emit nothing. */
-    increment = random_increment;
-    escaped = (intptr_t)&random_increment ^ num_blocks;
     previous = delay[0];
     older = delay[1];
     for (block = 0; block < num_blocks; block++) {
@@ -258,7 +215,7 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
         if (code & 0x8000) return block;
         key = *random_state;
         gain = ((code ^ key) & 0x1fff) + 1;
-        key = increment + key * random_multiplier;
+        key = random_increment + key * random_multiplier;
         *random_state = key;
         *random_state = *random_state & 0x7fff;
         input += 2;
@@ -282,4 +239,3 @@ int ADX_DecodeMono4(const s8 *input, int num_blocks, short *output, short delay[
     delay[1] = older;
     return num_blocks;
 }
-#pragma opt_dead_assignments reset

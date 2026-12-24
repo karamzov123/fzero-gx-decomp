@@ -36,6 +36,9 @@ if [ ! -x build/tools/dtk ] || [ ! -d build/compilers/GC ]; then
     rm -f "$tmp/fzgx-toolchain.tar.zst"
 fi
 
+[ -f build/compilers/GC/1.3.2cri/mwcceppc.exe ] ||
+    python3 tools/cri_compiler.py build/compilers/GC/1.3.2 build/compilers/GC/1.3.2cri
+
 uv sync -q
 python3 configure.py --version GFZE01 \
     --compilers build/compilers --binutils build/binutils \

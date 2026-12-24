@@ -643,6 +643,22 @@ def generate_build_ninja(
             },
         )
 
+    # GC/1.3.2cri (see tools/cri_compiler.py): made from the downloaded GC/1.3.2.
+    cri_implicit: Optional[Path] = None
+    if config.compilers_path is None and config.compilers_tag is not None:
+        cri_implicit = compilers / "GC" / "1.3.2cri"
+        cri_tool = config.tools_dir / "cri_compiler.py"
+        n.rule(
+            name="cri_compiler",
+            command=f"$python {cri_tool} {compilers / 'GC' / '1.3.2'} $out",
+            description="TOOL $out",
+        )
+        n.build(
+            outputs=cri_implicit,
+            rule="cri_compiler",
+            implicit=[cri_tool, compilers],
+        )
+
     binutils_implicit = None
     if config.binutils_path:
         binutils = config.binutils_path
@@ -682,7 +698,7 @@ def generate_build_ninja(
     # MWCC
     mwcc = compiler_path / "mwcceppc.exe"
     mwcc_cmd = f"{wrapper_cmd}{mwcc} $cflags -MMD -c $in -o $basedir"
-    mwcc_implicit: List[Optional[Path]] = [compilers_implicit or mwcc, mweppc_implicit, wrapper_implicit]
+    mwcc_implicit: List[Optional[Path]] = [compilers_implicit or mwcc, mweppc_implicit, cri_implicit, wrapper_implicit]
 
     # MWCC with UTF-8 to Shift JIS wrapper
     mwcc_sjis_cmd = f"{wrapper_cmd}{sjiswrap} {mwcc} $cflags -MMD -c $in -o $basedir"
@@ -1717,6 +1733,7 @@ def generate_objdiff_config(
         "GC/1.3": "mwcc_242_53",
         "GC/1.3.2": "mwcc_242_81",
         "GC/1.3.2r": "mwcc_242_81r",
+        "GC/1.3.2cri": "mwcc_242_81",
         "GC/2.0": "mwcc_247_92",
         "GC/2.0p1": "mwcc_247_92p1",
         "GC/2.5": "mwcc_247_105",

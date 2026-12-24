@@ -106,6 +106,7 @@ representation union or evidenced SDK pragma is not a device merely by spelling.
   is not original assembly. A scoped original-assembly entry cannot legitimize it.
 - A dead compare that stands in for a suspected difference in CRI's compiler is a device too (owner, 2026-12-24). Its
   marker says `suspected CRI compiler difference`; see [CRI_COMPILER.md](CRI_COMPILER.md).
+  None is left: the ADX decoders are plain C under the compiler model GC/1.3.2cri, which is inferred and disclosed there.
 - Removing a device is real remaining work. Replacements still need the full
   compiler, object, relocation, lint and sixteen-target hash gates.
 

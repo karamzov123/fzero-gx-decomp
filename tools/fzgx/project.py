@@ -49,8 +49,9 @@ def _library(version: Optional[str] = None, flags: str = "", flags_for: Optional
 # -fp_contract off is MWCC's default (Super Monkey Ball's Makefile sets it on for the Metrowerks
 # runtime only); configure.py's base flags turn it on. Game code fuses only in mathutil's asm kernels.
 LIBRARIES = {
-    "dol/adx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
-    "dol/ahx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
+    # CRI's ADX and AHX: a model of CRI's own compiler, tools/cri_compiler.py and docs/CRI_COMPILER.md.
+    "dol/adx/": _library("GC/1.3.2cri", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
+    "dol/ahx/": _library("GC/1.3.2cri", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
     "dol/av/": _library("GC/2.5", "-fp_contract off"),
     "dol/axart/": _library(flags="-fp_contract off"),
     "dol/axfx/": _library(flags="-fp_contract off"),

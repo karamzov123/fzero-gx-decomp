@@ -183,6 +183,8 @@ mirror address arithmetic. cftfx.c fn_12_3DBE0's carriers are the byte steps of 
 
 ## Why the ADX escape devices work (2026-12-17, read from the CC0 MWCC source)
 
+**Retired 2026-12-24.** The rule described here is now in the compiler model GC/1.3.2cri (docs/CRI_COMPILER.md), and the decoders are plain C.
+
 The ADX decoders' devices (dead `(int)&param == x` compares, `ADX_COMPILER_DIFF_DEAD_WRITE`) put stack parameters
 into MWCC's `worst_case` alias set. The prologue's register saves have no alias of their own, so they get
 `worst_case` (`gather_instruction_alias`), and the final scheduler then keeps every load that may alias them,

@@ -128,9 +128,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **0**, `ptr_to_int`: **0** (2026-12-23).
-- **R6 (Natural C, no devices)**: `devices: 10` (2026-12-24, later the same day; 24 before), `lost_code: 45`, `cri_behaviour: 6` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+- **R6 (Natural C, no devices)**: `devices: 4` (2026-12-24; 24 that morning), `lost_code: 45`, `cri_behaviour: 0`, `pragma_setters: 6` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
-  `sound.c` `sound_stream_fade` (`volatile` local) is newly marked; about 1,900 other forms (unions, arrays, struct
+  `sound.c` `sound_stream_fade` (`volatile` local) is newly marked; about 5,200 other forms (unions, arrays, struct
   copies, views, inlined helpers, structs by value) never keep retail's store and reload of the same slot. The audit for unmarked devices
   (`tools/consolidate/inert_census.py`) is not finished, so 24 is a lower bound. Removed the same day: `coli_b.c`
   `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
@@ -149,8 +149,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   `OSAudioSystem.c` checks the DSP's message and sets `err_flag` (its marked dead compare is gone too), `OSReset.c` keeps
   `rc` and `enabled`, and `ai.c` has a profile time.
   The older ones, each with a measured floor or a known cause (2026-12-23). The ADX decoders (6, one per
-  function): plain C everywhere, 3 to 12 words off over all compilers and 235 options, all for one reason, where the stack
-  parameters are loaded (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
+  function) are plain C since the ADX and AHX libraries are built with the inferred compiler model GC/1.3.2cri (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
   library is built with the top-down inliner (2026-12-24, docs/CRI_COMPILER.md).
   `enemy_ctrl_d.c`: plain C with the default flags since 2026-12-24, except one inferred line, an unread squared distance (29 words
   without it). An assembly kernel whose result is dropped survives the optimizer and is removed only after scheduling, so it moves registers
