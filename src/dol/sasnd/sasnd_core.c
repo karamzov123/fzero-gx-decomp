@@ -2079,7 +2079,7 @@ void SndPushOutCommand(u32 command) {
     }
     sndState->outQueue[sndState->outWrite] = command;
     sndState->outWrite = (sndState->outWrite + 1) & 0x3f;
-    sndState->outCount = sndState->outCount + 1;
+    sndState->outCount += 1;
 }
 
 #if VERSION == VERSION_PAL
@@ -2140,7 +2140,7 @@ static inline s32 QueuePush(u32 value) {
             if (sndState->inCount < 64 && sndState->inQueue[sndState->inWrite] == 0) {
                 sndState->inQueue[sndState->inWrite] = value;
                 sndState->inWrite = (sndState->inWrite + 1) & 0x3F;
-                sndState->inCount = sndState->inCount + 1;
+                sndState->inCount += 1;
             } else {
                 status = -1;
             }

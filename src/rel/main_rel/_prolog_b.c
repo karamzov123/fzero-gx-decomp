@@ -1214,7 +1214,7 @@ void pad_poll_in_retrace(void) {
         if (flag != 0) {
             pad_reset_skip_polls = 0;
         } else if (pad_reset_skip_polls < 4) {
-            pad_reset_skip_polls = pad_reset_skip_polls + 1;
+            pad_reset_skip_polls += 1;
         } else {
             PADRead(out);
             i = 0;

@@ -1981,7 +1981,7 @@ void emb_paste_update_camera(void) {
     }
 
     STATE.machine_rot.x = CLAMP(STATE.machine_rot.x + pitch, 2048.0f, 16383.0f);
-    STATE.machine_rot.y = STATE.machine_rot.y + yaw;
+    STATE.machine_rot.y += yaw;
 
     trigger = pad_axis_values[STATE.port].triggerLeft - pad_axis_values[STATE.port].triggerRight;
     rate = 0.0f;
@@ -2042,7 +2042,7 @@ void emb_paste_update_camera(void) {
 void emb_paste_set_event_managers(void *main_event_manager, void *draw_event_manager) {
     emb_paste_state.draw_event_manager = draw_event_manager;
     emb_paste_state.main_event_manager = main_event_manager;
-    emb_projection_init(&emb_paste_projection_work, (1));
+    emb_projection_init(&emb_paste_projection_work, 1);
 }
 
 void emb_paste_clear_event_managers(void) {
@@ -2278,7 +2278,7 @@ void emb_paste_exit(void) {
     u8 i;
     u8 j;
 
-    emb_projection_init(&emb_paste_projection_work, (1));
+    emb_projection_init(&emb_paste_projection_work, 1);
     eye = emb_paste_initial_eye = (Vec3){0.0f, 0.0f, 5.0f};
     at = emb_paste_initial_target = (Vec3){0.0f, 0.0f, 0.0f};
     emb_paste_emblem_view.view.eye = eye;

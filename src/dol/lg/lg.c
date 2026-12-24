@@ -923,8 +923,8 @@ s32 LGEffectSetParams(LGForceEffect *dst, const LGForceEffect *src) {
 }
 
 s32 LGEffectStart(LGEffect *effect) {
-    effect->flags = effect->flags | 1;
-    effect->flags = effect->flags & 0xFFFFFFFD;
+    effect->flags |= 1;
+    effect->flags &= 0xFFFFFFFD;
     effect->elapsed = 0;
     effect->delay_left = effect->start_delay;
     if ((effect->flags & 0x40) != 0) {
@@ -934,7 +934,7 @@ s32 LGEffectStart(LGEffect *effect) {
 }
 
 s32 LGEffectStop(LGEffect *effect) {
-    effect->flags = effect->flags & ~0x1;
+    effect->flags &= ~0x1;
     return 0;
 }
 
@@ -944,7 +944,7 @@ static inline s32 LGEffectCalcRamp(s32 current, s32 duration, s32 start, s32 end
     difference = end - start;
     round = duration / 2;
     if (difference < 0) round = -round;
-    difference = difference * current;
+    difference *= current;
     difference += round;
     return start + difference / duration;
 }
@@ -1020,7 +1020,7 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
                 break;
             case 8:
                 effect->force = LGEffectCalcDamper(effect, lab_t1);
-                if ((s32)effect->force == 0) effect->force = effect->force + 1;
+                if ((s32)effect->force == 0) effect->force += 1;
                 break;
             default: effect->force = 0; break;
             }

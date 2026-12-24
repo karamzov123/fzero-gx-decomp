@@ -1099,10 +1099,10 @@ packet.y = bottom_y;
 packet.z = bottom_left_z;
 packet.scale_x = (packet.scale_x * scale_x);
 packet.scale_y = (packet.scale_y * scale_y);
-packet.flags = (0x100000 + 7);
+packet.flags = 0x100007;
 SprToBuf( &packet);
 packet = sprite_default_packet;
-bottom_left_flags = (0x100000 + 7);
+bottom_left_flags = 0x100007;
 bottom_left_tint_z = tint_z;
 packet.image = tint_image;
 packet.x = left_x;
@@ -1390,9 +1390,9 @@ void hud_draw_energy_meter(s32 car_index) {
         packet.x = 484.0f;
         packet.y = 28.0f;
         packet.color_add = add;
-        packet.color.r = packet.color.r * alpha;
-        packet.color.g = packet.color.g * alpha;
-        packet.color.b = packet.color.b * alpha;
+        packet.color.r *= alpha;
+        packet.color.g *= alpha;
+        packet.color.b *= alpha;
         packet.z = 38.0f;
         sprite_draw_in_viewport(&packet);
     }
@@ -1410,9 +1410,9 @@ void hud_draw_energy_meter(s32 car_index) {
     packet.color.g = (sum < 255) ? sum : 255;
     sum = packet.color.b + add.b;
     packet.color.b = (sum < 255) ? sum : 255;
-    packet.color.r = packet.color.r * alpha;
-    packet.color.g = packet.color.g * alpha;
-    packet.color.b = packet.color.b * alpha;
+    packet.color.r *= alpha;
+    packet.color.g *= alpha;
+    packet.color.b *= alpha;
     packet.z = 40.0f;
     sprite_draw_in_viewport(&packet);
 
@@ -1538,9 +1538,9 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
         packet.x = x + 4;
         packet.y = y + 4;
         packet.color_add = add;
-        packet.color.r = packet.color.r * alpha;
-        packet.color.g = packet.color.g * alpha;
-        packet.color.b = packet.color.b * alpha;
+        packet.color.r *= alpha;
+        packet.color.g *= alpha;
+        packet.color.b *= alpha;
         packet.z = 38.0f;
         packet.scale_y *= 12.0f / bitmap_get_image_height(packet.image);
         SprToBuf(&packet);
@@ -1559,9 +1559,9 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
     packet.color.g = (sum < 255) ? sum : 255;
     sum = packet.color.b + add.b;
     packet.color.b = (sum < 255) ? sum : 255;
-    packet.color.r = packet.color.r * alpha;
-    packet.color.g = packet.color.g * alpha;
-    packet.color.b = packet.color.b * alpha;
+    packet.color.r *= alpha;
+    packet.color.g *= alpha;
+    packet.color.b *= alpha;
     packet.z = 40.0f;
     SprToBuf(&packet);
 
@@ -1627,7 +1627,7 @@ void hud_update_energy_light(HudEnergyLightView *self) {
 
     if (self->state < 14) {
         self->image = images[self->state / 2];
-        self->state = self->state + 1;
+        self->state += 1;
     } else {
         self->used = 0;
     }
@@ -3258,7 +3258,7 @@ void hud_draw_course_view_venue(s16 unused, f32 value) {
     }
 
     packet = sprite_default_packet;
-    packet.image = (0x10000 - 0x4500);
+    packet.image = 0xBB00;
     sprite_set_image_rect(&packet, packet.image, 0, (36 * index), bitmap_get_image_width(packet.image), 36);
 
     d = (232.0f - hud_course_view_venue_x) * 0.04;
@@ -3280,7 +3280,7 @@ static void hud_draw_course_view_course_name(f32 alpha) {
     s32 course;
 
     d = (232.0f - hud_course_view_course_name_x) * 0.04;
-    hud_course_view_course_name_x = hud_course_view_course_name_x + d;
+    hud_course_view_course_name_x += d;
     course = CLAMP(stage_get_course_id(), 0, 110); /* 111 courses x 6 languages of name pointers */
     hud_draw_outlined_text(hud_course_view_course_name_x, 210.0f, background_course_names_by_language[course][main_language], alpha);
 }
@@ -3403,7 +3403,7 @@ void hud_draw_course_view_lap_count(u32 unused, s16 lap_count, f32 alpha) {
     ((u32 *)&packet)[0xC] = 10;
     packet.x = (529 - (s16)image_offset_x);
     packet.y = (((360) + offset_y));
-    packet.z = (3.0f);
+    packet.z = 3.0f;
     SprToBuf((FontDrawPacket *)&packet);
 #if VERSION == VERSION_JPN
     text_offset_x = lap_count >= 10 ? 27 : 0;

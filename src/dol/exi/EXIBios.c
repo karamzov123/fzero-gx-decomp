@@ -27,23 +27,23 @@ void SetExiInterruptMask(s32 chan, EXIControl *exi) {
     switch (chan) {
     case 0:
         if ((exi->exiCallback == 0 && exi2->exiCallback == 0) || (exi->state & 0x10)) {
-            __OSMaskInterrupts((0x80000000u >> (9)) | (0x80000000u >> (15)));
+            __OSMaskInterrupts((0x80000000u >> 9) | (0x80000000u >> 15));
         } else {
-            __OSUnmaskInterrupts((0x80000000u >> (9)) | (0x80000000u >> (15)));
+            __OSUnmaskInterrupts((0x80000000u >> 9) | (0x80000000u >> 15));
         }
         break;
     case 1:
         if (exi->exiCallback == 0 || (exi->state & 0x10)) {
-            __OSMaskInterrupts((0x80000000u >> (12)));
+            __OSMaskInterrupts((0x80000000u >> 12));
         } else {
-            __OSUnmaskInterrupts((0x80000000u >> (12)));
+            __OSUnmaskInterrupts((0x80000000u >> 12));
         }
         break;
     case 2:
         if (__OSGetInterruptHandler(25) == 0 || (exi->state & 0x10)) {
-            __OSMaskInterrupts((0x80000000u >> (25)));
+            __OSMaskInterrupts((0x80000000u >> 25));
         } else {
-            __OSUnmaskInterrupts((0x80000000u >> (25)));
+            __OSUnmaskInterrupts((0x80000000u >> 25));
         }
         break;
     }
@@ -62,7 +62,7 @@ BOOL EXIImm(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
     exi->tcCallback = callback;
     if (exi->tcCallback) {
         EXIClearInterrupts(chan, 0, 1, 0);
-        __OSUnmaskInterrupts((0x80000000u >> (10)) >> (3 * chan));
+        __OSUnmaskInterrupts((0x80000000u >> 10) >> (3 * chan));
     }
     exi->state |= 0x02;
     if (type != 0) {
@@ -111,7 +111,7 @@ BOOL EXIDma(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
     exi->tcCallback = callback;
     if (exi->tcCallback) {
         EXIClearInterrupts(chan, 0, 1, 0);
-        __OSUnmaskInterrupts((0x80000000u >> (10)) >> (3 * chan));
+        __OSUnmaskInterrupts((0x80000000u >> 10) >> (3 * chan));
     }
     exi->state |= 0x01;
     (__EXIRegs[((chan) * 5) + (1)]) = (u32)buf & 0x3ffffe0;
@@ -298,7 +298,7 @@ static inline BOOL __EXIAttach(s32 chan, EXICallback extCallback) {
     }
     EXIClearInterrupts(chan, 1, 0, 0);
     exi->extCallback = extCallback;
-    __OSUnmaskInterrupts((0x80000000u >> (11)) >> (3 * chan));
+    __OSUnmaskInterrupts((0x80000000u >> 11) >> (3 * chan));
     exi->state |= 0x08;
     OSRestoreInterrupts(enabled);
     return 1;
@@ -333,7 +333,7 @@ BOOL EXIDetach(s32 chan) {
         return 0;
     }
     exi->state &= ~0x08;
-    __OSMaskInterrupts(((0x80000000u >> (11)) | (0x80000000u >> (9))) >> (3 * chan));
+    __OSMaskInterrupts(((0x80000000u >> 11) | (0x80000000u >> 9)) >> (3 * chan));
     OSRestoreInterrupts(enabled);
     return 1;
 }
@@ -360,10 +360,10 @@ BOOL EXISelect(s32 chan, u32 dev, u32 freq) {
     if (exi->state & 0x08) {
         switch (chan) {
         case 0:
-            __OSMaskInterrupts((0x80000000u >> (11)));
+            __OSMaskInterrupts((0x80000000u >> 11));
             break;
         case 1:
-            __OSMaskInterrupts((0x80000000u >> (14)));
+            __OSMaskInterrupts((0x80000000u >> 14));
             break;
         }
     }
@@ -389,15 +389,15 @@ BOOL EXIDeselect(s32 chan) {
     if (exi->state & 0x08) {
         switch (chan) {
         case 0:
-            __OSUnmaskInterrupts((0x80000000u >> (11)));
+            __OSUnmaskInterrupts((0x80000000u >> 11));
             break;
         case 1:
-            __OSUnmaskInterrupts((0x80000000u >> (14)));
+            __OSUnmaskInterrupts((0x80000000u >> 14));
             break;
         }
     }
     OSRestoreInterrupts(enabled);
-    if (chan != 2 && (cpr & ((1u << (0)) << 7))) {
+    if (chan != 2 && (cpr & ((1u << 0) << 7))) {
         return __EXIProbe(chan) ? 1 : 0;
     }
     return 1;
@@ -456,7 +456,7 @@ void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     EXIControl *exi;
     EXICallback callback;
     chan = (interrupt - 11) / 3;
-    __OSMaskInterrupts(((0x80000000u >> (11)) | (0x80000000u >> (9))) >> (3 * chan));
+    __OSMaskInterrupts(((0x80000000u >> 11) | (0x80000000u >> 9)) >> (3 * chan));
     exi = &Ecb[chan];
     callback = exi->extCallback;
     exi->state &= ~0x08;
@@ -501,9 +501,9 @@ void EXIInit(void) {
            (((__EXIRegs[((2) * 5) + (3)]) & 0x1) == 1)) {
         continue;
     }
-    __OSMaskInterrupts((0x80000000u >> (9)) | (0x80000000u >> (10)) | (0x80000000u >> (11)) |
-                       (0x80000000u >> (12)) | (0x80000000u >> (13)) | (0x80000000u >> (14)) |
-                       (0x80000000u >> (15)) | (0x80000000u >> (16)));
+    __OSMaskInterrupts((0x80000000u >> 9) | (0x80000000u >> 10) | (0x80000000u >> 11) |
+                       (0x80000000u >> 12) | (0x80000000u >> 13) | (0x80000000u >> 14) |
+                       (0x80000000u >> 15) | (0x80000000u >> 16));
     (__EXIRegs[((0) * 5) + (0)]) = 0;
     (__EXIRegs[((1) * 5) + (0)]) = 0;
     (__EXIRegs[((2) * 5) + (0)]) = 0;

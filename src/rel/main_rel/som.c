@@ -526,7 +526,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
     {
         u8 *buf = (u8 *)buffers[som_read_buffer_index];
         u8 ret = buf[som_read_index];
-        som_read_index = som_read_index + 1;
+        som_read_index += 1;
         if (som_read_index >= som_async_buffer_size) som_read_index = 0;
         return ret;
     }

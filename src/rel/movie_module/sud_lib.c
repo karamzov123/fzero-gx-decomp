@@ -75,6 +75,6 @@ void SUD_Finish(void) {
 void SUD_Init(void) {
     if (sud_init_cnt < 1) {
         sud_version_pointer = &sud_version_string;
-        sud_init_cnt = sud_init_cnt + 1;
+        sud_init_cnt += 1;
     }
 }

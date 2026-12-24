@@ -141,12 +141,12 @@ BOOL Link(OSModuleInfo *newModule, void *bss, BOOL fixed) {
         OSModuleInfo *__prev;
         __prev = (&__OSModuleInfoList)->tail;
         if (__prev == ((void *)0))
-            (&__OSModuleInfoList)->head = (newModule);
+            (&__OSModuleInfoList)->head = newModule;
         else
-            __prev->link.next = (newModule);
+            __prev->link.next = newModule;
         (newModule)->link.prev = __prev;
         (newModule)->link.next = ((void *)0);
-        (&__OSModuleInfoList)->tail = (newModule);
+        (&__OSModuleInfoList)->tail = newModule;
     } while (0);
     newModule->sectionInfoOffset += (u32)moduleHeader;
     moduleHeader->relOffset += (u32)moduleHeader;

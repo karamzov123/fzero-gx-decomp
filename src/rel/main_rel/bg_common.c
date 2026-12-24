@@ -474,7 +474,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
             objput_queue_model(beam_model);
             mathutil_mtxA_pop();
         }
-        if (light->point_count == 0 || light_pos.z > -(scratch_size = scratch_size + dist)) {
+        if (light->point_count == 0 || light_pos.z > -(scratch_size += dist)) {
             light->visibility = 1.0f;
         } else {
             GXGetProjectionv(proj_params);

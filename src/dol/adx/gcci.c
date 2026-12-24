@@ -459,7 +459,7 @@ int gcCiSeek(void *object, int offset, int origin) {
     } else if (origin == 2) {
         handle->sector_position = handle->sector_count + offset;
     } else if (origin == 1) {
-        handle->sector_position = handle->sector_position + offset;
+        handle->sector_position += offset;
     }
 
     max_value = handle->sector_count;

@@ -421,7 +421,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         next_bits = context->bit_reader.next_bits;
         bit_offset = context->bit_reader.bit_offset;
         words = context->bit_reader.words;
-        residual_offset = (7) & (bit_offset);
+        residual_offset = 7 & (bit_offset);
         consumed = ((const u8 *)(words - 2) + ((bit_offset - residual_offset + 7) >> 3)) -
                    (const u8 *)context->chunk.data;
         if (context->chunk.len - consumed <=
@@ -439,7 +439,7 @@ void mpvdec_DecodeBMacroblocks(MPVContext *context, SJ *stream) {
         }
         first_macroblock = 0;
     }
-    context->chunk_bit_offset = (7) & (bit_offset);
+    context->chunk_bit_offset = 7 & (bit_offset);
     consumed = ((const u8 *)(words - 2) +
                 ((bit_offset - context->chunk_bit_offset + 7) >> 3)) -
                (const u8 *)context->chunk.data;
@@ -758,7 +758,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
         next_bits = context->bit_reader.next_bits;
         bit_offset = context->bit_reader.bit_offset;
         words = context->bit_reader.words;
-        residual_offset = (7) & (bit_offset);
+        residual_offset = 7 & (bit_offset);
         consumed = ((const u8 *)(words - 2) + ((bit_offset - residual_offset + 7) >> 3)) -
                    (const u8 *)context->chunk.data;
         if (context->chunk.len - consumed <=
@@ -776,7 +776,7 @@ void mpvdec_DecodePMacroblocks(MPVContext *context, SJ *stream) {
         }
         first_macroblock = 0;
     }
-    context->chunk_bit_offset = (7) & (bit_offset);
+    context->chunk_bit_offset = 7 & (bit_offset);
     consumed = ((const u8 *)(words - 2) +
                 ((bit_offset - context->chunk_bit_offset + 7) >> 3)) -
                (const u8 *)context->chunk.data;

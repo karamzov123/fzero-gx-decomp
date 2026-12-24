@@ -639,7 +639,7 @@ s32 TRKTargetInterrupt(TRKEvent *event) {
     case NUBEVENT_Exception:
         if (gTRKStepStatus.active != 0) {
             p_cpu = &gTRKCPUState;
-            p_cpu->Extended1.MSR = p_cpu->Extended1.MSR & ~0x400;
+            p_cpu->Extended1.MSR &= ~0x400;
             done = 1;
             if (gTRKStepStatus.active != 0 && (p_cpu->Extended1.exceptionID & 0xFFFF) == 0xD00) {
                 switch (gTRKStepStatus.type) {
@@ -662,7 +662,7 @@ s32 TRKTargetInterrupt(TRKEvent *event) {
                 gTRKStepStatus.active = 1;
                 MWTRACE(1, (u32)"TargetDoStep()\n");
                 stepType = gTRKStepStatus.type;
-                p_cpu->Extended1.MSR = p_cpu->Extended1.MSR | 0x400;
+                p_cpu->Extended1.MSR |= 0x400;
                 if (stepType == 0 || stepType == 16) {
                     gTRKStepStatus.count--;
                 }

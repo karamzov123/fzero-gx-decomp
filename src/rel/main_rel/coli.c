@@ -2150,7 +2150,7 @@ int coli_is_sect_range_without_cylinder_change(int a, int b, int c) {
     }
     b = a + 1;
     end = c;
-    end = end - 1;
+    end -= 1;
     last = stcoli_data->segments + a;
     i = 0;
     while (i < count) {
@@ -2410,7 +2410,7 @@ void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cac
     if (curve_cache != 0) {
         curve_cache->nodes[curve_cache->count] = node;
         if ((s32)curve_cache->count < 9) {
-            curve_cache->count = curve_cache->count + 1;
+            curve_cache->count += 1;
         }
     }
 }
@@ -2438,7 +2438,7 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
         SceneWork *m = game_scene_work;
         if (m->coli.branch == 1 || (m->coli.branch > 1 && m->coli.branch_record_count == 0)) {
             if (m->coli.branch_record_count < 3) {
-                m->coli.branch_record_count = m->coli.branch_record_count + 1;
+                m->coli.branch_record_count += 1;
                 if (p != 0) {
                     p[1].m_search = 0;
                     p++;
@@ -2470,7 +2470,7 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
     f32 bx;
         bx = b->x;
         sm = scx + height_scale;
-        scx = scx * bx;
+        scx *= bx;
         magnitude = PPC_FABS(scx);
         ax = magnitude;
         magnitude = PPC_FABS(height_scale * b->y);

@@ -44,7 +44,7 @@ u32 _prolog(void) {
 #endif
     block_size = prolog_calc_constant((0x20000 - 13115), 9561, 324, (0x310000 + 4425));
     load_offset = block_size * (((OSGetTick()) & (block_size - 1)) + 1);
-    negated_key = prolog_calc_constant(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0x10000 - 12838, 0x10000 - 12838, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
+    negated_key = prolog_calc_constant(VERSION_SELECT(0x2CA0000 - 7570, 0x2CA0000 - 7570, 0x920000 + 6476), VERSION_SELECT(0xCDDA, 0xCDDA, 0x10000 + 23899), VERSION_SELECT(24859, 24859, 6172), VERSION_SELECT(0x680000 + 17194, 0x680000 + 17194, 0x270000 - 18963));
     key_state = -negated_key;
     name = (u8 *)(((uintptr_t)&name_buffer[3] & ~0x3));
     lab_t0 = name;
@@ -81,7 +81,7 @@ u32 _prolog(void) {
     struct PrologModule *module;
     module = (struct PrologModule *)(load_offset + (uintptr_t)OSGetArenaLo());
     sample_lz_decode(data,module);
-    bss = (void *)((((((uintptr_t)module) + (31)) + module->fix_size)) & ~31);
+    bss = (void *)((((((uintptr_t)module) + 31) + module->fix_size)) & ~31);
     moduleSize = (u32)((uintptr_t)bss + module->bss_size - (uintptr_t)module);
     OSSetArenaLo(module);
     module = OSAllocFromArenaLo(moduleSize,32);

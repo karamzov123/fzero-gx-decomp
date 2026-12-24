@@ -160,8 +160,8 @@ void __OSInitMemoryProtection() {
     enabled = OSDisableInterrupts();
     __MEMRegs[16] = 0;
     __MEMRegs[8] = 0xFF;
-    __OSMaskInterrupts((0x80000000u >> (0)) | (0x80000000u >> (1)) | (0x80000000u >> (2)) |
-                       (0x80000000u >> (3)));
+    __OSMaskInterrupts((0x80000000u >> 0) | (0x80000000u >> 1) | (0x80000000u >> 2) |
+                       (0x80000000u >> 3));
     __OSSetInterruptHandler(0, MEMIntrruptHandler);
     __OSSetInterruptHandler(1, MEMIntrruptHandler);
     __OSSetInterruptHandler(2, MEMIntrruptHandler);
@@ -178,6 +178,6 @@ void __OSInitMemoryProtection() {
     } else if (simulatedSize <= 0x3000000) {
         RealMode((uintptr_t)&Config48MB);
     }
-    __OSUnmaskInterrupts((0x80000000u >> (4)));
+    __OSUnmaskInterrupts((0x80000000u >> 4));
     OSRestoreInterrupts(enabled);
 }

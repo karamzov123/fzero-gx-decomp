@@ -100,10 +100,10 @@ void mathutil_quat_normalize(Vec4 *quat) {
         scale = 1.0f;
     }
 
-    quat->x = quat->x * scale;
-    quat->y = quat->y * scale;
-    quat->z = quat->z * scale;
-    quat->w = quat->w * scale;
+    quat->x *= scale;
+    quat->y *= scale;
+    quat->z *= scale;
+    quat->w *= scale;
 }
 
 void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
@@ -133,9 +133,9 @@ void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
             az = from->x;
         }
         n = mathutil_rsqrt(ax * ax + ay * ay + az * az);
-        ax = ax * n;
-        ay = ay * n;
-        az = az * n;
+        ax *= n;
+        ay *= n;
+        az *= n;
         quat[0] = ax;
         quat[1] = ay;
         quat[2] = az;
@@ -145,13 +145,13 @@ void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
         cy = from->z * to->x - from->x * to->z;
         cz = from->x * to->y - from->y * to->x;
         n = mathutil_rsqrt(cx * cx + cy * cy + cz * cz);
-        cx = cx * n;
-        cy = cy * n;
-        cz = cz * n;
+        cx *= n;
+        cy *= n;
+        cz *= n;
         s = mathutil_sqrt(0.5f * (1.0f - dot));
-        cx = cx * s;
-        cy = cy * s;
-        cz = cz * s;
+        cx *= s;
+        cy *= s;
+        cz *= s;
         quat[0] = cx;
         quat[1] = cy;
         quat[2] = cz;

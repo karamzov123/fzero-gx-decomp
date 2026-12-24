@@ -723,7 +723,7 @@ void font_free_glyphs(int index) {
             }
         }
         j++;
-        scan = scan + 1;
+        scan += 1;
     }
 }
 
@@ -3086,7 +3086,7 @@ void font_print_fit_width(f32 limit, const char *text) {
     saved = font_state.scale_x;
     first = font_measure(1, text);
     count = font_measure(3, text);
-    count = count - 1;
+    count -= 1;
     adjusted = font_state.spacing * count;
     adjusted = first + adjusted;
     if (adjusted > limit) {
@@ -3115,7 +3115,7 @@ void font_printf_fit_width(f32 limit, const char *format, ...) {
     saved = font->scale_x;
     first = font_measure(1, buffer);
     count = font_measure(3, buffer);
-    count = count - 1;
+    count -= 1;
     adjusted = font->spacing * count;
     adjusted = first + adjusted;
     if (adjusted > limit) {

@@ -59,10 +59,10 @@ void title_ranking_race_setup(RaceState *race) {
     race->race_update_paused = (s32 (*)(void))title_ranking_race_update_paused;
     race->check_race_end = (GameModeFn)title_ranking_race_check_end;
     race->race_start_init = (GameStepFn)title_ranking_race_start;
-    race->flags = race->flags | 513;
+    race->flags |= 513;
     race->flags = (race->flags | 0x200000) | 256;
-    race->flags = race->flags | 32768;
-    race->flags = race->flags | 0x1000000;
+    race->flags |= 32768;
+    race->flags |= 0x1000000;
     camera_set_type(1, 0);
 }
 

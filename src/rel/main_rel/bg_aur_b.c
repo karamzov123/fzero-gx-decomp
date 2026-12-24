@@ -168,9 +168,9 @@ void parts_clear_color_callback(void) {
 }
 
 static inline void color_scale(GXColor *c, f32 k) {
-    c->r = c->r * k;
-    c->g = c->g * k;
-    c->b = c->b * k;
+    c->r *= k;
+    c->g *= k;
+    c->b *= k;
 }
 
 void parts_color_callback(MenuModel *model) {

@@ -60,7 +60,7 @@ u32 ARAlloc(u32 value) {
     __AR_StackPointer += value;
     *__AR_BlockLength = value;
     __AR_BlockLength++;
-    __AR_FreeBlocks = __AR_FreeBlocks - 1;
+    __AR_FreeBlocks -= 1;
     OSRestoreInterrupts(state);
     return previous;
 }
@@ -73,8 +73,8 @@ u32 ARFree(u32 *length) {
     }
     {
         u32 value = *__AR_BlockLength;
-        __AR_StackPointer = __AR_StackPointer - value;
-        __AR_FreeBlocks = __AR_FreeBlocks + 1;
+        __AR_StackPointer -= value;
+        __AR_FreeBlocks += 1;
     }
     OSRestoreInterrupts(state);
     return __AR_StackPointer;
@@ -108,7 +108,7 @@ u32 ARInit(u32 *stack_index_addr, u32 num_entries) {
     old = OSDisableInterrupts();
     __AR_Callback = 0;
     __OSSetInterruptHandler(6, __ARHandler);
-    __OSUnmaskInterrupts((0x80000000u >> (6)));
+    __OSUnmaskInterrupts((0x80000000u >> 6));
     __AR_StackPointer = 0x4000;
     __AR_FreeBlocks = num_entries;
     __AR_BlockLength = stack_index_addr;

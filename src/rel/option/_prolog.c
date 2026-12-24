@@ -1872,8 +1872,8 @@ void option_calib_draw_range(u16 depth, GXColor outline, GXColor fill, f32 left_
     f32 zFill;
     f32 scale = 2.0f;
 
-    left_len = left_len * scale;
-    right_len = right_len * scale;
+    left_len *= scale;
+    right_len *= scale;
     GXSetTevColor(1, fill);
     GXBegin(0x80, 7, 4);
     top = 280.0f;

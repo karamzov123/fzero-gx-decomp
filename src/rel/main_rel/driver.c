@@ -670,7 +670,7 @@ void driver_update_head(Driver *driver, CarBody *veh) {
 
         yaw_rate = -veh->angular_momentum.y / veh->inertia_y;
         speed = -veh->local_momentum_z / veh->mass;
-        speed = speed - 0.46296295523643494f;
+        speed -= 0.46296295523643494f;
         if (speed < 0.0f) {
             speed = 0.0f;
         }

@@ -4812,7 +4812,7 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
         segment_start = tbl[i];
         lo = lap_progress[i];
         hi = lap_progress[i + 1];
-        a = a - segment_start;
+        a -= segment_start;
         laps = ((s8 *)ghost_laps[idx]);
         lo += laps[i] * 0xFFFF;
         hi += laps[i + 1] * 0xFFFF;
@@ -5013,9 +5013,9 @@ f32 ghost_unpack_float(const u32 *value) {
 
     if ((bits >> 15) & 0x10) {
         exponent = ~(exponent - 16);
-        exponent = exponent * -1;
+        exponent *= -1;
     } else {
-        exponent = exponent - 15;
+        exponent -= 15;
     }
 
     {

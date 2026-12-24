@@ -107,22 +107,22 @@ s32 DVDConvertPathToEntrynum(const char *pathPtr) {
             }
         }
         if (!__DVDLongFileNameFlag) {
-            extention = (0);
-            illegal = (0);
+            extention = 0;
+            illegal = 0;
             for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++) {
                 if (*ptr == '.') {
-                    if ((ptr - pathPtr > 8) || (extention == (1))) {
-                        illegal = (1);
+                    if ((ptr - pathPtr > 8) || (extention == 1)) {
+                        illegal = 1;
                         break;
                     }
-                    extention = (1);
+                    extention = 1;
                     extentionStart = ptr + 1;
                 } else if (*ptr == ' ') {
-                    illegal = (1);
+                    illegal = 1;
                 }
             }
-            if ((extention == (1)) && (ptr - extentionStart > 3)) {
-                illegal = (1);
+            if ((extention == 1) && (ptr - extentionStart > 3)) {
+                illegal = 1;
             }
             if (illegal) {
                 OSPanic("dvdfs.c", VERSION_SELECT(379, 383, 379),
@@ -140,12 +140,12 @@ s32 DVDConvertPathToEntrynum(const char *pathPtr) {
              i = (((FstStart[i].isDirAndStringOff & 0xff000000) == 0) ? (0) : (1))
                      ? (FstStart[i].nextEntryOrLength)
                      : (i + 1)) {
-            if (((((FstStart[i].isDirAndStringOff & 0xff000000) == 0) ? (0) : (1)) == (0)) &&
-                (isDir == (1))) {
+            if (((((FstStart[i].isDirAndStringOff & 0xff000000) == 0) ? (0) : (1)) == 0) &&
+                (isDir == 1)) {
                 continue;
             }
             stringPtr = FstStringStart + (FstStart[i].isDirAndStringOff & ~0xff000000);
-            if (isSame(ptr, stringPtr) == (1)) {
+            if (isSame(ptr, stringPtr) == 1) {
                 goto next_hier; // Preserve the verified SDK control flow.
             }
         }
@@ -290,7 +290,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     block = &fileInfo->cb;
     result =
         DVDReadAbsAsyncPrio(block, addr, length, (fileInfo->startAddr + offset), cbForReadSync, prio);
-    if (result == (0)) {
+    if (result == 0) {
         return -1;
     }
     enabled = OSDisableInterrupts();

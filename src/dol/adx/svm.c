@@ -96,7 +96,7 @@ static void svm_call_err1(const char *message) {
 
 static void svm_unlock(int type) {
     if (svm_unlock_callback.function != 0) {
-        svm_lock_level = svm_lock_level - 1;
+        svm_lock_level -= 1;
         if (svm_lock_level == 0) {
             if (svm_lock_type != type) {
                 SVM_CallErr(svm_str_unlock_type_mismatch, svm_lock_type, type);
@@ -113,7 +113,7 @@ static void svm_lock(int type) {
         if (svm_lock_level == 0) {
             svm_lock_type = type;
         }
-        svm_lock_level = svm_lock_level + 1;
+        svm_lock_level += 1;
     }
 }
 

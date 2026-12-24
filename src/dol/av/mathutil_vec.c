@@ -413,7 +413,7 @@ void mathutil_mtxA_project_to_ndc(void *point, Vec3 *ndc_pos, f32 perspective_ta
     if (PPC_FABSF(view_z) > 1.1920928955078125e-07) {
         factor = -1.0f / (view_z * perspective_tan);
         ndc_pos->x = factor * (ndc_pos->x * (2.0f * mathutil_screen_half_height / (2.0f * mathutil_screen_half_width)));
-        ndc_pos->y = ndc_pos->y * factor;
+        ndc_pos->y *= factor;
     } else {
         ndc_pos->x = 10000.0f;
         ndc_pos->y = 10000.0f;

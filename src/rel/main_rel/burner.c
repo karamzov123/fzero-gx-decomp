@@ -370,7 +370,7 @@ void burner_flame_update(BurnerObj *obj) {
         obj->burstTimer = prev - 1;
     }
     cnt = obj->burstTimer;
-    cnt = cnt * cnt;
+    cnt *= cnt;
     obj->frame++;
     cur = obj->state;
     ratio = cnt / 900.0f;
@@ -826,7 +826,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                     p.size = 0.70710677f * sz;
                     t = (2.0f * ex) / (-0.2f * pos.z);
                     burner_limit_max(&t, 0.5f);
-                    t = t * fwd.z;
+                    t *= fwd.z;
                     t = t * (0.5f + 0.5f * (b->frame & 1));
                     c.x = bright * (color.x * t);
                     c.y = bright * (color.y * t);

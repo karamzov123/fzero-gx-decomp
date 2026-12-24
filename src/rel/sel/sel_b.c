@@ -1496,7 +1496,7 @@ void SelModeDisp(void) {
     u32 hi;
 
     font_set_pos((5.0f), (6e+01f));
-    font_set_scale((0.5f), (0.7f));
+    font_set_scale((0.5f), 0.7f);
     sel_disp_vs_debug_text(&race_select);
 
     if (race_select.flags & 0x40000000u) {
@@ -1554,7 +1554,7 @@ void SelModeDisp(void) {
         }
 
         if (active == 1) {
-            sels_disp_menu_window(0x140, window_y, 0x136, window_height, 0xa, (9.0f), (1.0f));
+            sels_disp_menu_window(0x140, window_y, 0x136, window_height, 0xa, 9.0f, 1.0f);
         }
         sel_disp_mode_common();
     }
@@ -1594,10 +1594,10 @@ void sel_disp_mode_common(void) {
             found == 1) {
             sels_disp_button_guide(0);
             font_reset();
-            font_set_scale((0.6666667f), (0.6666667f));
+            font_set_scale((0.6666667f), 0.6666667f);
             font_enable_flags((u32)1 << 31);
             font_set_align(1);
-            font_set_pos((3.2e+02f), (431.0f));
+            font_set_pos((3.2e+02f), 431.0f);
             font_printf(sel_get_message(0x18, (s16)main_language));
         } else {
             sels_disp_button_guide(SEL_PAL(0x28000000, 0x24000000));
@@ -1917,12 +1917,12 @@ void SelCourseDisp(void) {
     state = &race_select;
     if (state->flags & 0x40000000) {
         count = sel_course_decide_frames;
-        if (count != 0 && (f64)count < (90.0)) {
+        if (count != 0 && (f64)count < 90.0) {
             draw = sprite_default_packet;
             font_index = background_index_by_course[sel_ac_course_id];
             draw.image = sel_course_image_ids[background_venue_ids[font_index]];
-            if ((f64)count > (67.5)) {
-                draw.alpha = (f32)((22.5) - (f64)count) / (22.5f);
+            if ((f64)count > 67.5) {
+                draw.alpha = (f32)((22.5) - (f64)count) / 22.5f;
             }
             draw.z = 0.00999999978f;
             SprToBuf(&draw);
@@ -1932,9 +1932,9 @@ void SelCourseDisp(void) {
             font_set_vertex_callback_param(0.0f);
             font_enable_flags(0x80000000);
             font_set_align(1);
-            font_set_scale((0.916666687f), (0.916666687f));
-            font_set_spacing((2.0f), (0.0f));
-            font_set_pos((320.0f), (240.0f));
+            font_set_scale((0.916666687f), 0.916666687f);
+            font_set_spacing((2.0f), 0.0f);
+            font_set_pos((320.0f), 240.0f);
             font_set_z(9.99999975e-05f);
             state2 = &race_select;
             font_print(background_venue_names[background_index_by_course[state2->course]]);
@@ -1943,16 +1943,16 @@ void SelCourseDisp(void) {
             font_set_vertex_callback_param(0.0f);
             font_enable_flags(0x80000000);
             font_set_align(1);
-            font_set_spacing((2.0f), (0.0f));
-            font_set_scale((0.666666687f), (0.666666687f));
-            font_set_pos((320.0f), (278.0f));
+            font_set_spacing((2.0f), 0.0f);
+            font_set_scale((0.666666687f), 0.666666687f);
+            font_set_pos((320.0f), 278.0f);
             font_set_z(9.99999975e-05f);
             font_print(background_course_names_by_language[state2->course][main_language]);
             font_reset();
             font_set_type(0x2a);
             font_set_vertex_callback(sprite_outline_callback);
             font_set_align(1);
-            font_set_pos((320.0f), (316.0f));
+            font_set_pos((320.0f), 316.0f);
             font_set_z(9.99999975e-05f);
             font_print("\x82\xC9\x8C\x88\x92\xE8\x82\xB5\x82\xDC\x82\xB5\x82\xBD");
         } else {
@@ -2145,7 +2145,7 @@ void sel_disp_car_map_ac(void) {
     sels_disp_time_left();
     font_reset();
     if ((race_select.flags & 0x80000000) == 0) {
-        sel_car_map_scale.x = sel_car_map_scale.y = (1.0f);
+        sel_car_map_scale.x = sel_car_map_scale.y = 1.0f;
         sel_disp_car_map_view();
         sel_disp_car_view_ac();
         sel_disp_pilot_view_ac();
@@ -2167,12 +2167,12 @@ void sel_disp_car_map_ac(void) {
         sels_disp_message_bar(sel_get_message(8, (s16)main_language));
     }
     sels_disp_ac_button_guide(0x40800000, 0);
-    sels_disp_bottom_frame_1p(0, 1, 0, (0.0f));
-    sels_disp_car_name( (s16)(0xd5), (s16)(0x16e - (main_language == 5 ? 0 : (val > 0x28 ? 4 : 7))), (s32)(6), (s32)(val), (s32)(0), idx, (s32)(0), (1.0f), (1.0f));
-    sels_disp_car_name_translated(0xd5, 0x163, (0.5f), (0.5f), 1, val, (s16)main_language, idx, 0);
+    sels_disp_bottom_frame_1p(0, 1, 0, 0.0f);
+    sels_disp_car_name( (s16)(0xd5), (s16)(0x16e - (main_language == 5 ? 0 : (val > 0x28 ? 4 : 7))), (s32)(6), (s32)(val), (s32)(0), idx, (s32)(0), 1.0f, 1.0f);
+    sels_disp_car_name_translated(0xd5, 0x163, 0.5f, 0.5f, 1, val, (s16)main_language, idx, 0);
     sels_disp_car_param_graph(0x1f9, 0x181, val, idx, 0);
     sels_disp_car_weight(idx, 0, 1);
-    sels_disp_car_ratings(val, idx, 0, (373.0f), (354.0f), (68.0f), (1.0f), (1.0f));
+    sels_disp_car_ratings(val, idx, 0, 373.0f, 354.0f, 68.0f, 1.0f, 1.0f);
 }
 /* fzgx:end sel_disp_car_map_ac */
 
@@ -3180,7 +3180,7 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
                 s16 *state = &tbl->entries[b].state;
                 s16 player_car = race_select.players[b].car;
                 if (player_car == id && *state == 0) {
-                    mask = mask | (1 << b);
+                    mask |= (1 << b);
                 }
             }
             if ((sel->flags & 0x40000000) && sels_use_normal_car_map == 0) {
@@ -3379,10 +3379,10 @@ void SelComDisp(void *task, f32 overwritten_float) {
     font_set_pos((3.2e+02f), (2.4e+02f));
     if ((s32)main_language == 5) {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame(0, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", x, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    sprite_draw_text_in_frame(0, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
     } else {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame(0, "Now receiving players' data.", x, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    sprite_draw_text_in_frame(0, "Now receiving players' data.", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
     }
 }
 /* fzgx:end SelComDisp */
@@ -3399,10 +3399,10 @@ void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float) {
     font_set_pos((3.2e+02f), (2.4e+02f));
     if ((s32)main_language == 5) {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame((void *)0, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", x, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    sprite_draw_text_in_frame((void *)0, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
     } else {
     x = 3.2e+02f;
-    sprite_draw_text_in_frame((void *)0, "Wait a Moment...", x, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    sprite_draw_text_in_frame((void *)0, "Wait a Moment...", x, (2.4e+02f), 0.1f, (2e+01f), 1.25f);
     }
 }
 /* fzgx:end SelSinglecheckDisp */
@@ -3579,7 +3579,7 @@ void sel_disp_mode_menu(void) {
             packet = sprite_default_packet;
             offset_y = (s16)label_offset;
             label_y = panel_y;
-            label_y = label_y + offset_y;
+            label_y += offset_y;
             packet.image = selected_icon->image;
             packet.x = (f32)panel_x;
             packet.y = (f32)label_y;
@@ -4052,11 +4052,11 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     flash_timer = sel_course_flash_timer;
     if (flash_timer != 0) {
     if (flash_timer > 15) {
-    flash_level = (f32)((f32)(s32)(20 - flash_timer) / (5.0f));
+    flash_level = (f32)((f32)(s32)(20 - flash_timer) / 5.0f);
     } else {
     if (flash_timer != 0) {
     timer = (f32)(u32)flash_timer;
-    flash_level = (f32)(timer / (15.0f));
+    flash_level = (f32)(timer / 15.0f);
     }
     }
     is_flashing = 1;
@@ -4075,7 +4075,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     venue_id = background_venue_ids[background_index_by_course[(s16)course_id]];
     packet = sprite_default_packet;
     if (sel_is_course_owned(course_id) != 0) {
-    packet.image = 0x10000 - 24320;
+    packet.image = 0xA100;
     sprite_set_cell_grid(0, 0, 72, 72, 7, 2);
     sprite_set_cell(&packet, packet.image, (s16)(((s32)venue_id - 1) % 7), (s16)(((s32)venue_id - 1) / 7));
     } else {
@@ -5985,7 +5985,7 @@ void sel_disp_card_all_frame(void) {
     static const GXColor bottom_mirror_color = {0x16, 0x18, 0x46, 0xFF};
     packet = sprite_default_packet;
     zero = 0.0f;
-    packet.image = 0x10000 - 26107;
+    packet.image = 0x9A05;
     packet.x = zero;
     packet.y = zero;
     packet.z = 1e+02f;
@@ -5993,7 +5993,7 @@ void sel_disp_card_all_frame(void) {
     packet = sprite_default_packet;
     right_x = 3.2e+02f;
     right_y = 0.0f;
-    packet.image = 0x10000 - 26107;
+    packet.image = 0x9A05;
     packet.x = right_x;
     packet.y = right_y;
     packet.z = 1.2e+02f;
@@ -6001,7 +6001,7 @@ void sel_disp_card_all_frame(void) {
     packet = sprite_default_packet;
     bar_x = 0.0f;
     bar_y = 436.0f;
-    packet.image = 0x10000 - 26111;
+    packet.image = 0x9A01;
     packet.x = bar_x;
     packet.y = bar_y;
     packet.z = 3e+02f;
@@ -6010,8 +6010,8 @@ void sel_disp_card_all_frame(void) {
     top_x = 3.2e+02f;
     top_y = 44.0f;
     top_z = 4e+02f;
-    top_image = 0x10000 - 26085;
-    top_flags = 0x100000 + 7;
+    top_image = 0x9A1B;
+    top_flags = 0x100007;
     packet.image = top_image;
     packet.x = top_x;
     packet.y = top_y;
@@ -6023,7 +6023,7 @@ void sel_disp_card_all_frame(void) {
     packet = sprite_default_packet;
     top_mirror_x = 3.2e+02f;
     top_mirror_y = 44.0f;
-    top_mirror_image = 0x10000 - 26085;
+    top_mirror_image = 0x9A1B;
     top_mirror_z = 4e+02f;
     packet.image = top_mirror_image;
     packet.x = top_mirror_x;
@@ -6036,7 +6036,7 @@ void sel_disp_card_all_frame(void) {
     packet = sprite_default_packet;
     bottom_x = 3.2e+02f;
     bottom_y = 388.0f;
-    bottom_image = 0x10000 - 26085;
+    bottom_image = 0x9A1B;
     bottom_z = 4e+02f;
     packet.image = bottom_image;
     packet.x = bottom_x;
@@ -6049,7 +6049,7 @@ void sel_disp_card_all_frame(void) {
     packet = sprite_default_packet;
     bottom_mirror_x = 3.2e+02f;
     bottom_mirror_y = 388.0f;
-    bottom_mirror_image = 0x10000 - 26085;
+    bottom_mirror_image = 0x9A1B;
     bottom_mirror_z = 4e+02f;
     packet.image = bottom_mirror_image;
     packet.x = bottom_mirror_x;
@@ -6091,7 +6091,7 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     font_reset();
     font_set_pos((f32)(s32)(x + 14), (f32)(s32)(y - 4));
     font_enable_flags(0x80000000);
-    font_set_scale((0.416666657f), (0.416666657f));
+    font_set_scale((0.416666657f), 0.416666657f);
     font_set_color(color);
     font_set_space_scale(0.5f);
     font_set_z(10.0f);
@@ -6099,14 +6099,14 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
 
     packet = sprite_default_packet;
     f = (f32)(s32)x;
-    packet.image = 0x10000 - 25046;
+    packet.image = 0x9E2A;
     packet.x = f;
     packet.y = (f32)(s32)y;
     packet.z = 20.0f;
-    sprite_draw_nine_slice((void *)&packet, (216.0f), (27.0f), (8.0f), (8.0f));
+    sprite_draw_nine_slice((void *)&packet, 216.0f, 27.0f, 8.0f, 8.0f);
 
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 25045;
+    packet.image = 0x9E2B;
     sprite_set_image_rect(&packet, packet.image, 8, 0, 4, 4);
 
     packet.x = (f32)(s32)(x + 208);
@@ -6120,7 +6120,7 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     font_set_align(10);
     font_set_pos((f32)(s32)(x + 207), (f32)(s32)(y + 14));
     font_enable_flags(0x80000000);
-    font_set_scale((0.583333313f), (0.583333313f));
+    font_set_scale((0.583333313f), 0.583333313f);
     font_set_space_scale(0.5f);
     font_set_z(10.0f);
     font_print_fit_width((176.0f), (FontStateView *)text);
@@ -6210,13 +6210,13 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
     }
     packet.x = 356.0f;
     packet.y = (f32)y;
-    sprite_draw_nine_slice(&packet, (240.0f), (50.0f), (8.0f), (8.0f));
+    sprite_draw_nine_slice(&packet, 240.0f, 50.0f, 8.0f, 8.0f);
     if ((s32)entry->has_entered == 0) {
         font_reset();
         font_set_align(9);
         font_enable_flags(0x80000000);
         font_set_pos((476.0f), (f32)(y + 25));
-        font_set_scale((0.666666687f), (0.666666687f));
+        font_set_scale((0.666666687f), 0.666666687f);
         font_set_color(color1);
         font_printf(selection_string(sel_captions_no_entry));
         return;
@@ -6226,14 +6226,14 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
         font_set_align(9);
         font_enable_flags(0x80000000);
         font_set_pos((476.0f), (f32)(y + 25));
-        font_set_scale((0.666666687f), (0.666666687f));
+        font_set_scale((0.666666687f), 0.666666687f);
         font_printf(sel_captions_player_no_card[main_language], entry->player + 1);
         return;
     }
     font_reset();
     font_set_align(8);
-    font_set_spacing((0.0f), (4.0f));
-    font_set_scale((0.458333343f), (0.5f));
+    font_set_spacing((0.0f), 4.0f);
+    font_set_scale((0.458333343f), 0.5f);
     font_set_space_scale(0.300000012f);
     font_enable_flags(0x80000000);
     text_y = y + 12;
@@ -6356,8 +6356,8 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
         if ((u32)entry->participation_counts[ax_get_course_index(sel_ac_course_id)] != 0) {
             ratio = (f32)(u32)entry->participation_counts[ax_get_course_index(sel_ac_course_id)];
             unused_float_b = (f32)(u32)entry->first_place_counts[ax_get_course_index(sel_ac_course_id)] / ratio;
-            half_uv = (100.0f) * unused_float_b;
-            half_uv = (0.5f) + half_uv;
+            half_uv = 100.0f * unused_float_b;
+            half_uv = 0.5f + half_uv;
             sprintf(buf, "%d", (u32)half_uv);
         } else {
             sprintf(buf, "0");
@@ -6374,8 +6374,8 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
         if ((u32)entry->participation_counts[ax_get_course_index(sel_ac_course_id)] != 0) {
             ratio = (f32)(u32)entry->participation_counts[ax_get_course_index(sel_ac_course_id)];
             unused_float_b = (f32)(u32)entry->first_place_counts[ax_get_course_index(sel_ac_course_id)] / ratio;
-            half_uv = (100.0f) * unused_float_b;
-            half_uv = (0.5f) + half_uv;
+            half_uv = 100.0f * unused_float_b;
+            half_uv = 0.5f + half_uv;
             sprintf(buf, "%d", (u32)half_uv);
         } else {
             sprintf(buf, "0");
@@ -6428,7 +6428,7 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
         font_set_align((u32)(9));
         font_enable_flags(0x80000000);
         font_set_pos((f32)(a + 0x78), (f32)(b + 0x47));
-        font_set_scale((0.583333313f), (0.583333313f));
+        font_set_scale((0.583333313f), 0.583333313f);
         font_set_space_scale(0.5f);
         font_printf(sel_captions_player_selecting_mode[main_language], entry->player + 1);
     } else if (entry->has_entered == 0) {
@@ -6436,7 +6436,7 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
         font_set_align((u32)(9));
         font_enable_flags(0x80000000);
         font_set_pos((f32)(a + 0x78), (f32)(b + 0x47));
-        font_set_scale((0.583333313f), (0.583333313f));
+        font_set_scale((0.583333313f), 0.583333313f);
         font_set_space_scale(0.5f);
         if (mode_current_submode == 0x15) {
             font_printf(sel_captions_player_waiting[main_language], entry->player + 1);
@@ -6467,7 +6467,7 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
         font_set_align((u32)(9));
         font_enable_flags(0x80000000);
         font_set_pos((f32)(a + 0x78), (f32)(b + 0x47));
-        font_set_scale((0.583333313f), (0.583333313f));
+        font_set_scale((0.583333313f), 0.583333313f);
         font_set_space_scale(0.5f);
         font_printf(sel_captions_challenger_no_card[main_language], entry->player + 1);
     } else if (entry->can_join == 0) {
@@ -6475,7 +6475,7 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
         font_set_align((u32)(9));
         font_enable_flags(0x80000000);
         font_set_pos((f32)(a + 0x78), (f32)(b + 0x47));
-        font_set_scale((0.583333313f), (0.583333313f));
+        font_set_scale((0.583333313f), 0.583333313f);
         { GXColor playing_text_color = {96, 96, 96, 255};
           font_set_color(playing_text_color); }
         font_set_space_scale(0.5f);
@@ -6483,8 +6483,8 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
     } else {
         font_reset();
         font_set_align((u32)(8));
-        font_set_spacing((0.0f), (4.0f));
-        font_set_scale((0.458333343f), (0.5f));
+        font_set_spacing((0.0f), 4.0f);
+        font_set_scale((0.458333343f), 0.5f);
         font_enable_flags(0x80000000);
 
         y = b + 0xF;
@@ -6522,7 +6522,7 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
 
         y += 28.0f;
         b = y;
-        font_set_scale((0.5f), (0.5f));
+        font_set_scale((0.5f), 0.5f);
 
         y = b;
         x = a + 10;
@@ -6663,7 +6663,7 @@ void sel_disp_challenger_title(void) {
     FontDrawPacket loc;
 
     loc = sprite_default_packet;
-    loc.image = 0x10000 - 26089;
+    loc.image = 0x9A17;
     loc.x = 167.0f;
     loc.y = 38.0f;
     loc.z = 9e+01f;
@@ -6954,7 +6954,7 @@ void sel_disp_card_all_dialog_panel(const SelDialogPanel *dialog, f32 alpha) {
         z = 50.0f;
     }
     if (dialog->choice_state == 2) {
-        fade = (((f32)dialog->slide_timer / 10.0f) < (0.0f)) ? (0.0f) : ((((f32)dialog->slide_timer / 10.0f) > (1.0f)) ? (1.0f) : ((f32)dialog->slide_timer / 10.0f));
+        fade = (((f32)dialog->slide_timer / 10.0f) < 0.0f) ? (0.0f) : ((((f32)dialog->slide_timer / 10.0f) > 1.0f) ? (1.0f) : ((f32)dialog->slide_timer / 10.0f));
     }
     if (dialog->title != NULL) {
         param = sprite_default_packet;
@@ -7233,14 +7233,14 @@ void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value) 
 
         font_reset();
         font_enable_flags(0x80000000);
-        font_set_pos((3.2e+02f), (204.0f));
+        font_set_pos((3.2e+02f), 204.0f);
         font_set_z(z - 0.0005);
-        font_set_scale((0.625f), (0.625f));
+        font_set_scale((0.625f), 0.625f);
         font_set_align((u32)(9));
         font_set_space_scale(0.5f);
         font_print_fit_width((466.0f), (FontStateView *)value);
-        sprite_draw_frame(0, (3.2e+02f), (204.0f),
-            (5e+02f), (37.5f) + font_get_height(value),
+        sprite_draw_frame(0, (3.2e+02f), 204.0f,
+            (5e+02f), 37.5f + font_get_height(value),
             z);
     }
 }
@@ -7886,7 +7886,7 @@ void sel_disp_record_password(void) {
 
 /* fzgx:begin sel_disp_record_password_panel */
 static inline void sel_disp_record_car_name(f32 x, f32 y, s16 id, TimeRecord *obj) {
-    sels_disp_car_name_by_parts(x, y, 10, id, 0.9f, 0.9f, (s16)(*((u32 *)&main_language)), obj->body, obj->cockpit, obj->booster, (0.1f));
+    sels_disp_car_name_by_parts(x, y, 10, id, 0.9f, 0.9f, (s16)(*((u32 *)&main_language)), obj->body, obj->cockpit, obj->booster, 0.1f);
 }
 
 /* gauge needle offset: maps 0..100 onto -15..+15 */
@@ -7934,9 +7934,9 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     balance = record->balance;
     time_ms = (packed_time & 0xFFF) + ((((packed_time >> 12) & 0xFF) * 1000) + (((packed_time >> 20) & 0xFF) * 60000));
     }
-    pulse_alpha = (0.15f) * mathutil_sin((s16)(game_frame_count * 1092));
+    pulse_alpha = 0.15f * mathutil_sin((s16)(game_frame_count * 1092));
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 28411;
+    packet.image = 0x9105;
     packet.x = 38.0f;
     packet.y = 222.0f;
     packet.z = 0.101f;
@@ -7945,19 +7945,19 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     font_reset();
     font_set_color(title_rgba);
     font_set_align(9);
-    font_set_pos((3.2e+02f), (236.0f));
-    font_set_scale((0.6666667f), (0.75f));
+    font_set_pos((3.2e+02f), 236.0f);
+    font_set_scale((0.6666667f), 0.75f);
     font_enable_flags(0x80000000);
     font_printf("Your Record PASSWORD");
-    font_set_pos((216.0f), (316.0f));
-    font_set_scale((0.5f), (0.41666666f));
+    font_set_pos((216.0f), 316.0f);
+    font_set_scale((0.5f), 0.41666666f);
     font_printf("MACHINE DATA");
-    font_set_pos((4.6e+02f), (316.0f));
+    font_set_pos((4.6e+02f), 316.0f);
     font_printf("BEST TOTAL TIME");
     font_reset();
     font_set_color(footer_rgba);
     font_set_align(9);
-    font_set_pos((3.2e+02f), (426.0f));
+    font_set_pos((3.2e+02f), 426.0f);
     font_enable_flags(0x80000000);
     footer_scale = 0.5f;
     font_set_scale(footer_scale, footer_scale);
@@ -7968,29 +7968,29 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     footer_text = sel_messages[27][(s16)main_language];
     font_printf((const char *)footer_text);
 #endif
-    sprite_draw_frame( NULL, (3.2e+02f), (426.0f), (504.0f), (32.0f), (0.101f));
+    sprite_draw_frame( NULL, (3.2e+02f), 426.0f, 504.0f, 32.0f, 0.101f);
     font_reset();
     font_enable_shadow();
     font_set_color(name_rgba);
     font_set_align(9);
     font_enable_flags(0x80000000);
     font_set_z(0.09f);
-    font_set_scale((0.625f), (0.7083333f));
-    font_set_pos((3.2e+02f), (148.0f));
+    font_set_scale((0.625f), 0.7083333f);
+    font_set_pos((3.2e+02f), 148.0f);
     font_printf("NAME: %s", memcard_game_data.name);
-    sprite_draw_frame( NULL, (3.2e+02f), (148.0f), (504.0f), (4e+01f), (0.101f));
-    font_set_scale((0.625f), (0.7083333f));
-    font_set_pos((3.2e+02f), (192.0f));
+    sprite_draw_frame( NULL, (3.2e+02f), 148.0f, 504.0f, (4e+01f), 0.101f);
+    font_set_scale((0.625f), 0.7083333f);
+    font_set_pos((3.2e+02f), 192.0f);
     font_printf("ID: %s", ((u8 *)(password_get_player_id_string())));
-    sprite_draw_frame( NULL, (3.2e+02f), (192.0f), (504.0f), (4e+01f), (0.101f));
+    sprite_draw_frame( NULL, (3.2e+02f), 192.0f, 504.0f, (4e+01f), 0.101f);
     font_reset();
     font_enable_shadow();
     font_set_color(password_rgba);
     font_set_align(9);
     font_enable_flags(0x80000000);
     font_set_z(0.09f);
-    font_set_pos((3.1e+02f), (278.0f));
-    font_set_scale((1.25f), (1.0833334f));
+    font_set_pos((3.1e+02f), 278.0f);
+    font_set_scale((1.25f), 1.0833334f);
     sels_find_cup_course(sel_record_course_id, (void *)&loc_A, (void *)&index_in_cup);
     time_class = 0;
     switch (loc_A) {
@@ -8049,11 +8049,11 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     text_width = font_get_width((const char *)password_get_string());
     max_width = 5e+02f;
     if (text_width > max_width) {
-        font_set_scale(((3e+01f) * (max_width / text_width)) / (24.0f), (1.0833334f));
+        font_set_scale(((3e+01f) * (max_width / text_width)) / 24.0f, 1.0833334f);
     }
     font_printf("%s", password_get_string());
     packet = sprite_default_packet;
-    pulse_alpha = (0.3f) + pulse_alpha;
+    pulse_alpha = 0.3f + pulse_alpha;
     packet.image = 0x9104;
     packet.x = 3.1e+02f;
     packet.y = 2.8e+02f;
@@ -8086,7 +8086,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     packet.x = ((298.0f + x0) + gauge_offset(balance)) - dx;
     packet.y = 130.0f + y0;
     packet.flags = 10;
-    packet.z = packet.z - (0.001f);
+    packet.z -= 0.001f;
     SprToBuf(&packet);
     packet = sprite_default_packet;
     packet.image = 0x9106;
@@ -8099,7 +8099,7 @@ void sel_disp_record_password_panel(TimeRecord *record) {
     packet.z = 0.099f;
     SprToBuf(&packet);
     font_set_pos(422.0f + x0, 130.0f + y0);
-    font_set_scale((1.0f), (1.0833334f));
+    font_set_scale((1.0f), 1.0833334f);
     font_printf("%01d'%02d\"%03d", time_ms / 1000 / 60, time_ms / 1000 % 60, time_ms % 1000);
     sel_disp_record_car_name(118.0f + x0 - dx, 130.0f + y0, (s16)car, record);
     }

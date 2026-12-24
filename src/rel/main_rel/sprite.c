@@ -1158,7 +1158,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
         src_right_x = farg2;
         src_right_x += src_center_width;
         sprite_set_image_rect(&part, packet->image, src_right_x, 0, farg3, farg4);
-        center_width_or_right_x = center_width_or_right_x + center_x;
+        center_width_or_right_x += center_x;
         part.y = top_y;
         part.x = center_width_or_right_x;
         part.flags &= 0xFFFFFFF0;
@@ -1748,10 +1748,10 @@ void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex) {
 
     current = vertex[0].x;
     addend = packet->vertex_callback_param;
-    current = current + addend;
+    current += addend;
     vertex[0].x = current;
     current = vertex[1].x;
-    current = current + addend;
+    current += addend;
     vertex[1].x = current;
 }
 /* fzgx:end sprite_skew_callback */
@@ -2042,10 +2042,10 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
     gxutil_set_vtx_desc_direct((0x2200U));
     gx_cache_set_num_tev_stages((5U));
     gx_cache_set_num_tex_gens((4U));
-    gx_cache_set_tex_coord_gen2((0U), (1), (4), (0x1EU), (0U), (0x7DU));
-    gx_cache_set_tex_coord_gen2((1U), (1), (4), (0x21U), (0U), (0x7DU));
-    gx_cache_set_tex_coord_gen2((2U), (1), (4), (0x24U), (0U), (0x7DU));
-    gx_cache_set_tex_coord_gen2((3U), (1), (4), (0x27U), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((0U), 1, 4, (0x1EU), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((1U), 1, 4, (0x21U), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((2U), 1, 4, (0x24U), (0U), (0x7DU));
+    gx_cache_set_tex_coord_gen2((3U), 1, 4, (0x27U), (0U), (0x7DU));
     gx_cache_set_tev_direct((0));
     gx_cache_set_tev_direct((1));
     gx_cache_set_tev_direct((2));
@@ -2056,27 +2056,27 @@ void sprite_setup_round_outline_tev(const FontDrawPacket *packet, FontVertex *ve
     gx_cache_set_tev_order((2U), (2U), (0U), (0xFFU));
     gx_cache_set_tev_order((3U), (3U), (0U), (0xFFU));
     gx_cache_set_tev_order((4U), (0xFFU), (0xFFU), (0xFFU));
-    gx_cache_set_tev_color_in((0), (0xF), (0xF), (0xF), (8));
+    gx_cache_set_tev_color_in((0), 0xF, 0xF, 0xF, 8);
     gx_cache_set_tev_color_op((0U), (0U), (0U), (0U), (1U), (0U));
     gx_cache_set_tev_alpha_in((0U), (7U), (7U), (7U), (4U));
-    gx_cache_set_tev_alpha_op((0), (0), (0), (0), (1U), (0));
-    gx_cache_set_tev_color_in((1), (0xF), (8), (0xC), (0));
+    gx_cache_set_tev_alpha_op((0), 0, 0, 0, (1U), 0);
+    gx_cache_set_tev_color_in((1), 0xF, 8, 0xC, 0);
     gx_cache_set_tev_color_op((1U), (0U), (0U), (0U), (1U), (0U));
     gx_cache_set_tev_alpha_in((1U), (4U), (7U), (7U), (0U));
-    gx_cache_set_tev_alpha_op((1), (0), (0), (0), (1U), (0));
-    gx_cache_set_tev_color_in((2), (0xF), (8), (0xC), (0));
+    gx_cache_set_tev_alpha_op((1), 0, 0, 0, (1U), 0);
+    gx_cache_set_tev_color_in((2), 0xF, 8, 0xC, 0);
     gx_cache_set_tev_color_op((2U), (0U), (0U), (0U), (1U), (0U));
     gx_cache_set_tev_alpha_in((2U), (4U), (7U), (7U), (0U));
-    gx_cache_set_tev_alpha_op((2), (0), (0), (0), (1U), (0));
-    gx_cache_set_tev_color_in((3), (0xF), (8), (0xC), (0));
+    gx_cache_set_tev_alpha_op((2), 0, 0, 0, (1U), 0);
+    gx_cache_set_tev_color_in((3), 0xF, 8, 0xC, 0);
     gx_cache_set_tev_color_op((3U), (0U), (0U), (0U), (1U), (0U));
     gx_cache_set_tev_alpha_in((3U), (4U), (7U), (7U), (0U));
-    gx_cache_set_tev_alpha_op((3), (0), (0), (0), (1U), (0));
-    gx_cache_set_tev_color_in((4), (0xF), (2), (0), (4));
+    gx_cache_set_tev_alpha_op((3), 0, 0, 0, (1U), 0);
+    gx_cache_set_tev_color_in((4), 0xF, 2, 0, 4);
     gx_cache_set_tev_color_op((4U), (0U), (0U), (0U), (1U), (0U));
     gx_cache_set_tev_alpha_in((4U), (7U), (1U), (0U), (2U));
-    gx_cache_set_tev_alpha_op((4), (0), (0), (0), (1U), (0));
-    gx_cache_set_z_mode((1U), (3), (1U));
+    gx_cache_set_tev_alpha_op((4), 0, 0, 0, (1U), 0);
+    gx_cache_set_z_mode((1U), 3, (1U));
 }
 /* fzgx:end sprite_setup_round_outline_tev */
 
@@ -2299,7 +2299,7 @@ void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z,
     font_print(text);
     text_width = font_get_max_width(text);
     a = text_width;
-    s_local = s_local * t;
+    s_local *= t;
     a = s_local + a;
     b = s_local + font_get_height(text);
     p = sprite_default_packet;

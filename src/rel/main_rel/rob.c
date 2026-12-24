@@ -2083,7 +2083,7 @@ void rob_test_exec(Rob *rob) {
             }
             break;
         case 13:
-            rob_talk_volume_max = ((rob_talk_volume_max + step) < (1.0f)) ? (1.0f) : (((rob_talk_volume_max + step) > (100.0f)) ? (100.0f) : (rob_talk_volume_max + step));
+            rob_talk_volume_max = ((rob_talk_volume_max + step) < 1.0f) ? (1.0f) : (((rob_talk_volume_max + step) > 100.0f) ? (100.0f) : (rob_talk_volume_max + step));
             break;
         default:
             slot = &rob->accessories[rob_test_cursor - 14];
@@ -3439,7 +3439,7 @@ void rob_test_init_motion_list(Rob *rob, RobMotionQueue *queue) {
     queue->total = 0.0f;
     for (i = 0; i < queue->count; i++) {
         rob_set_body_motion(rob, queue->motions[i]);
-        queue->total = queue->total + rob->slots[ROB_BODY].skeleton->motion.length;
+        queue->total += rob->slots[ROB_BODY].skeleton->motion.length;
         queue->length[i] = rob->slots[ROB_BODY].skeleton->motion.length;
     }
     rob_set_body_motion(rob, queue->motions[0]);
@@ -3462,7 +3462,7 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
             f32 blend;
 
             value -= queue->length[i];
-            if (value < (0.0f)) {
+            if (value < 0.0f) {
 
                 if (queue->current == i) {
                     break;
@@ -3493,7 +3493,7 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
                     group->current = (u16)result;
                 }
                 rob_blend_part_motions(rob, strtable_get(&rob->slots[ROB_BODY].motions->names, id), blend);
-                if (blend > (50.0f)) {
+                if (blend > 50.0f) {
                     flags |= 0xc0;
                 } else {
                     flags |= 0x60;

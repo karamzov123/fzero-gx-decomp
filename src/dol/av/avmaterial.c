@@ -463,7 +463,7 @@ void av_material_begin_model(AvModel *model, AvMaterial *material) {
     av_material_state.specularLoaded = 0;
     if (av_material_fixed_eye_enabled != 0) {
         mathutil_mtxA_tf_point(&model->center, &av_material_state.eye);
-        av_material_state.eye.z = av_material_state.eye.z - model->radius;
+        av_material_state.eye.z -= model->radius;
     } else {
         av_material_state.eye = av_material_eye;
     }

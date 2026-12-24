@@ -3138,7 +3138,7 @@ static inline void car_clear_input(CarBody *car) {
 
 static inline void car_apply_pad_input(CarBody *car) {
     car->slide = pad_analog[car->port].slide;
-    car->steer = car->steer * PPC_FABS(car->steer);
+    car->steer *= PPC_FABS(car->steer);
     if ((pad_controls[car->port].requests >> 4) & 1) {
         car->flags |= 0x1000;
     }
@@ -4148,7 +4148,7 @@ void car_place_on_course(void *obj, f32 a, f32 b, f32 c, f32 d, int mode) {
     }
     car_phys_reset_at_speed(obj, a);
     if (child != 0 && active) {
-        (child->line_cross_count = (0));
+        (child->line_cross_count = 0);
         child->lap = 0;
     }
 }
@@ -4582,7 +4582,7 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     dy = view_pos[1];
                     dy -= car->pos.y;
                     dz = view_pos[2];
-                    dz = dz - car->pos.z;
+                    dz -= car->pos.z;
                     dist_sq = dx * dx;
                     dist_sq += dy * dy;
                     dist_sq += dz * dz;
@@ -4606,9 +4606,9 @@ f32 car_calc_fade_alpha(CarBody *car) {
                     camera_get_view_pos(car->camera_slot, (void *)((u32 *)cam));
                     x = cam[0] - ofs[0];
                     dy2 = cam[1];
-                    dy2 = dy2 - ofs[1];
+                    dy2 -= ofs[1];
                     dz2 = cam[2];
-                    dz2 = dz2 - ofs[2];
+                    dz2 -= ofs[2];
                     seat_dist_sq = x * x;
                     seat_dist_sq += dy2 * dy2;
                     seat_dist_sq += dz2 * dz2;
@@ -7230,7 +7230,7 @@ void car_update_ranking(struct RaceRanking *race) {
                 half = 0.5f * q->capsule_flat_width;
                 if (dist <= half) {
                     width = 2.0f * q->capsule_flat_width;
-                    q->road_width = q->road_width + width;
+                    q->road_width += width;
                     if ((b.y >= 0.0f) ^ (q->m_search & 1)) {
                         edge = 0.5f * q->road_width;
                         dist = edge - dist;
@@ -7255,7 +7255,7 @@ void car_update_ranking(struct RaceRanking *race) {
                         q->rel_xpos += half;
                     }
                     width = 2.0f * q->capsule_flat_width;
-                    q->road_width = q->road_width + width;
+                    q->road_width += width;
                 }
             }
         }

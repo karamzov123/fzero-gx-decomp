@@ -820,7 +820,7 @@ void operation_show_page_dash_plate(void) {
         x = 320;
     }
     alpha = 1.0f - t;
-    alpha = alpha * alpha;
+    alpha *= alpha;
     if (operation_page_duration_frames - 60 > operation_page_frames_left && operation_page_frames_left > operation_page_duration_frames - 180) {
         operation_draw_pointer(0x12e, 0xad);
     }
@@ -2039,8 +2039,8 @@ void license_card_show_page_password(void) {
     if (operation_page_frames_left > operation_page_duration_frames - 30) {
         alpha = (operation_page_duration_frames - operation_page_frames_left) / 30.0f;
         inv = 1.0f - alpha;
-        alpha = alpha * alpha;
-        alpha = alpha * alpha;
+        alpha *= alpha;
+        alpha *= alpha;
         ca = 100.0f * inv;
         license_card_draw_url(ca, ca, alpha);
         cb = -100.0f * inv;

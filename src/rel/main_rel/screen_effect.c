@@ -415,7 +415,7 @@ void screen_effect_draw_all(void) {
             obj = (ScreenEffect *)(base + i * sizeof(ScreenEffect));
             if (obj->mode != 0) {
                 if (obj->mode == 0xe && obj->frame == 0) {
-                    obj->frame = obj->frame + 1;
+                    obj->frame += 1;
                 } else {
                     screen_effect_load_tex_objs(obj);
                     result = screen_effect_draw(obj);

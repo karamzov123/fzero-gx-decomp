@@ -469,6 +469,6 @@ void shadowmap_queue_quad(ShadowMap *src, GXColor *color) {
     }
     quad->texObj = src->texObj;
     quad->color = *color;
-    quad->color.a = quad->color.a * src->alpha;
+    quad->color.a *= src->alpha;
     ord_tbl_insert_node(list, quad);
 }

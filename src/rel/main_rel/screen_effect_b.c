@@ -1660,7 +1660,7 @@ void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale)
     } else if ((stage_select_spin_angle & 0x3F) == 0) {
         stage_select_spin_angle = 1;
     } else if ((stage_select_spin_angle & 0x3F) < 63) {
-        stage_select_spin_angle = stage_select_spin_angle + 1;
+        stage_select_spin_angle += 1;
     }
     mathutil_mtx_copy(av_system_mathutil_data->mtxB, mtx);
     GXGetViewportv(viewport);

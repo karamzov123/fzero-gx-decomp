@@ -529,7 +529,7 @@ void bg_lig_update_flash(BgLigWork *work) {
     pink.g = 0xB4;
     pink.b = 0xD2;
     pink.a = 0x80;
-    if (brightness > (0.99000001f)) {
+    if (brightness > 0.99000001f) {
         color = white;
         color.r = (color.r * brightness);
         color.g = (color.g * brightness);
@@ -539,7 +539,7 @@ void bg_lig_update_flash(BgLigWork *work) {
         to = pink;
         from = white;
         color = color_blend(&from, &to, ((0.5f) * lightning->brightness));
-        color_scale = lightning->brightness / (1.64999998f);
+        color_scale = lightning->brightness / 1.64999998f;
         color.r = (color.r * color_scale);
         color.g = (color.g * color_scale);
         color.b = (color.b * color_scale);

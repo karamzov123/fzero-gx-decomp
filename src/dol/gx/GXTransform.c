@@ -388,7 +388,7 @@ void GXSetClipMode(GXClipMode mode) {
     GXWGFifo.s8 = GX_FIFO_CMD_LOAD_XF_REG;
     GXWGFifo.s32 = (GX_XF_REG_CLIPDISABLE);
     ;
-    GXWGFifo.s32 = (mode);
+    GXWGFifo.s32 = mode;
     ;
     gx->bpSentNot = ((GXBool)1);
 }

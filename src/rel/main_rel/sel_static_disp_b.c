@@ -815,7 +815,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             rank_y = pos_y - 3;
             font_reset();
             font_set_type(19);
-            font_set_spacing((-6.0f), (0.0f));
+            font_set_spacing((-6.0f), 0.0f);
             font_set_z(5.0f);
             font_set_align(2);
             font_set_pos((s32)rank_x, rank_y);
@@ -864,7 +864,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
         } else {
             font_reset();
             font_set_type(19);
-            font_set_spacing((-6.0f), (0.0f));
+            font_set_spacing((-6.0f), 0.0f);
             font_set_z(5.0f);
             font_set_pos((s32)arg0_local, (s32)pos_y);
             sprintf((char *)rank_text, "%d", (rank + 1));

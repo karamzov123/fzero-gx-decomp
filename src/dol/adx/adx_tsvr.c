@@ -348,7 +348,7 @@ void adxt_nlp_trap_entry(void *object) {
     } else {
         scan2 = ADX_ScanInfoCode(chunk2.data, chunk2.len, &info2);
     }
-    nbyte = nbyte + info1;
+    nbyte += info1;
     link_off = (s16)(info2);
     if (scan1 != 0 && scan2 != 0) {
         input->interface->unget_chunk(input, 1, &chunk2);

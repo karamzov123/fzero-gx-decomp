@@ -291,10 +291,10 @@ f32 fade_get_progress(void) {
     }
 
     ratio = (f32)fade_work.timer / fade_work.duration;
-    if (ratio < (0.0f)) {
+    if (ratio < 0.0f) {
         return (0.0f);
     }
-    if (ratio > (1.0f)) {
+    if (ratio > 1.0f) {
         return (1.0f);
     }
     return ratio;
@@ -334,7 +334,7 @@ f32 fade_calc_alpha(FadeWork *obj) {
         alpha = start_ratio * (1.0f - alpha);
     } else {
         alpha_span = 1.0f - start_ratio;
-        alpha_span = alpha_span * alpha;
+        alpha_span *= alpha;
         alpha = start_ratio + alpha_span;
     }
     return alpha;
@@ -374,7 +374,7 @@ void fade_ctrl(FadeWork *obj) {
 {
     f32 delta;
         delta = 1.0f - base;
-        delta = delta * ratio;
+        delta *= ratio;
         value = base + delta;
 }
     }
@@ -385,7 +385,7 @@ void fade_ctrl(FadeWork *obj) {
         screen_fade_set_color(fade_color);
         screen_fade_set_alpha(value);
     }
-    obj->timer = obj->timer + obj->step;
+    obj->timer += obj->step;
     if (obj->timer > obj->duration) {
         obj->flags &= 0xfe;
     }

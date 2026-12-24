@@ -531,7 +531,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
         now_scale = ADXSJD_GetSfreq(handle->decoder);
         now_count = now_count * (16 / ADXSJD_GetOutBps(handle->decoder));
         *count = (s32)((f32)adxt_time_unit * ((f32)now_count / (f32)now_scale));
-        *count = ((*count) + ((handle->playback_time) + (1)));
+        *count = ((*count) + ((handle->playback_time) + 1));
     } else {
         *count = 0;
     }

@@ -1899,7 +1899,7 @@ void LiveCameraExec(struct LiveCamExecState *camera, f32 unused_value) {
     camera->prev_pos = camera->pos;
     timer = camera->timer;
     if (timer != 0)
-        camera->timer = timer - live_camera_time_step;
+        camera->timer -= live_camera_time_step;
     mode = camera->mode;
     switch (mode) {
     case 3:
@@ -1927,7 +1927,7 @@ void LiveCameraExec(struct LiveCamExecState *camera, f32 unused_value) {
     case 5:
         if (mode == 0) {
             shot_time = camera->shot_time;
-            camera->shot_time = shot_time + 1;
+            camera->shot_time += 1;
             camera->flags &= 0xFFDFFFFF;
             if (sound_is_command_received()) {
                 if (live_camera_shot_change_delay)
@@ -2257,7 +2257,7 @@ LiveCamPickState * camera;
         mode_or_shot = 4;
         camera->next_shot = mode_or_shot;
         timer = camera->timer;
-        if (timer > (210.0)) {
+        if (timer > 210.0) {
             camera->timer = 0;
         } else {
             camera->timer = 210;
@@ -2266,7 +2266,7 @@ LiveCamPickState * camera;
     } else {
         if (mode_or_shot == 0) {
             if ((camera->flags & 0x80000) == 0) {
-                rnd = (game_rand_seed) * 0x676A4B6B + 13259;
+                rnd = game_rand_seed * 0x676A4B6B + 13259;
                 game_rand_seed = rnd;
                 camera->next_shot = ((s32)((rnd >> 16) & 0x7FFF) % 4);
                 shot = camera->shot;
@@ -2293,7 +2293,7 @@ LiveCamPickState * camera;
                 }
             }
         } else {
-            rnd = (game_rand_seed) * 0x676A4B6B + 13259;
+            rnd = game_rand_seed * 0x676A4B6B + 13259;
             game_rand_seed = rnd;
             camera->next_shot = ((s32)(((0x7FFF) & ((rnd >> 16)))) % 6);
             if (camera->next_shot == camera->shot) {
@@ -2318,7 +2318,7 @@ LiveCamPickState * camera;
         }
     }
     timer = camera->timer;
-    if (timer > (210.0)) {
+    if (timer > 210.0) {
         camera->timer = 0;
     } else {
         camera->timer = 210;
@@ -2843,7 +2843,7 @@ void live_camera_init_offset_shot(LiveCamOffsetInit *c)
     u32 state;
 
     if (c->mode == 5 || c->mode <= 1 || c->mode == 2) {
-        state = (game_rand_seed) * 0x676a4b6b + 0x33cb;
+        state = game_rand_seed * 0x676a4b6b + 0x33cb;
         game_rand_seed = state;
         r = (state >> 16) & 0x7fff;
         c->next_shot_preset = r % 6;

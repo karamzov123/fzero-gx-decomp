@@ -160,7 +160,7 @@ s32 test_scaled_sphere_in_frustum(FrustumVec *center, f32 radius, f32 scale) {
     FrustumVec *n;
 
     mathutil_mtxA_tf_point(center, &game_scene_work->scratchVec);
-    radius = radius * scale;
+    radius *= scale;
     z = game_scene_work->scratchVec.z;
     if (z > radius) {
         return 0;

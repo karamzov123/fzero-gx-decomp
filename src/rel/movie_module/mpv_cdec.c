@@ -459,16 +459,16 @@ void MPVCDEC_PredictMacroblock(MPVContext *context, u8 *destination, MPVBlockOff
     d->reference1 = (luma_stride + (al & (sel != 0 ? -1 : 0))) + v;
     g(d);
     d->destination = destination + 0xC0;
-    d->reference0 = d->reference0 + 8;
-    d->reference1 = d->reference1 + 8;
+    d->reference0 += 8;
+    d->reference1 += 8;
     g(d);
     d->destination = destination + 0x100;
     d->reference0 = d->reference0 + (luma_stride - 1) * 8;
     d->reference1 = d->reference1 + (luma_stride - 1) * 8;
     g(d);
     d->destination = destination + 0x140;
-    d->reference0 = d->reference0 + 8;
-    d->reference1 = d->reference1 + 8;
+    d->reference0 += 8;
+    d->reference1 += 8;
     g(d);
 }
 

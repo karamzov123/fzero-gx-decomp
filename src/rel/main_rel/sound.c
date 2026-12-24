@@ -3880,7 +3880,7 @@ void sound_play_se_at_pos(u32 sound_id, TfVec3 *pos)
 
     camera_get_view_pos((u8)camera_get_current_view(), (u32 *)listener);
     dx = listener[0];
-    dx = dx - pos->x;
+    dx -= pos->x;
     dy = listener[1] - pos->y;
     dz = listener[2] - pos->z;
     dist_sq = dx * dx;

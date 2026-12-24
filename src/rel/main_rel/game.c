@@ -2990,7 +2990,7 @@ void car_status_check(CarBody *car) {
         }
         frames = game_scene_work->race_sec + game_scene_work->race_min * 60;
         frames *= 60.0f;
-        frames += (((game_scene_work->race_ms) * (60.0f))) / 1000.0f;
+        frames += (((game_scene_work->race_ms) * 60.0f)) / 1000.0f;
         if (PPC_FABS(frames - car->progress->race_time.frames) > 20.0) {
             flag = 1;
         }
@@ -8219,21 +8219,21 @@ void yajirushi_disp(f32 unused_value) {
                         }
                     }
                     if (cnt != 0) {
-                        psvec_scale(&b->road_forward, (1000000.0f), &vec.x);
+                        psvec_scale(&b->road_forward, 1000000.0f, &vec.x);
                         psvec_add(&a->pos, &vec.x, &vec.x);
                         mathutil_mtxA_from_mtxB();
                         mathutil_mtxA_tf_point(&vec, &vec);
                         mathutil_vec_to_pitch_yaw(&vec, &xa, &ya);
-                        mathutil_mtxA_from_translate_xyz((0.0f), (game_frame_count % 15) / (14.0f), (0.0f));
+                        mathutil_mtxA_from_translate_xyz((0.0f), (game_frame_count % 15) / 14.0f, 0.0f);
                         mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);
-                        mathutil_mtxA_from_translate_xyz((0.0f), (-0.100000001f), (-2.0f));
+                        mathutil_mtxA_from_translate_xyz((0.0f), -0.100000001f, -2.0f);
                         mathutil_mtxA_rotate_y(ya);
                         mathutil_mtxA_rotate_x(xa);
                         mathutil_mtxA_rigid_inv_tf_origin(&vec);
                         mathutil_mtxA_rotate_z((s16)-mathutil_atan2(vec.x, vec.y));
                         gxutil_load_pos_nrm_mtxA();
                         if (cnt < 20) {
-                            objput_set_alpha(cnt / (20.0f));
+                            objput_set_alpha(cnt / 20.0f);
                         }
                         objput_load_or_clear_tex_mtxs(1);
                         objput_set_tex_mtx(0, av_system_mathutil_data->scratchMtx);
@@ -8822,7 +8822,7 @@ void game_store_capture(void) {
     ARQPostRequest((struct ARQRequest *)game_capture_arq_request, 0, 0, 1, (uintptr_t)source, result,
                 game_capture_buffer_size, 0);
 
-    game_capture_count = game_capture_count + 1;
+    game_capture_count += 1;
     if (game_capture_count > 6 || result >= 0x00f95fff) {
         game_capture_count = 6;
     }
@@ -8849,7 +8849,7 @@ void game_start_capture(u32 frames) {
         game_capture_countdown_frames = 5;
     }
 
-    value = (game_rand_seed) * 0x676A4B6B + 0x33CB;
+    value = game_rand_seed * 0x676A4B6B + 0x33CB;
     game_rand_seed = value;
 
     half = game_capture_countdown_frames >> 1;

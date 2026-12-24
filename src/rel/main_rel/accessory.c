@@ -590,9 +590,9 @@ void accessory_update_for_rob(Rob *owner) {
                 mathutil_mtxA_tf_point(&b, &b);
                 mathutil_mtxA_from_mtx(entry->joint_mtx);
                 mathutil_mtxA_tf_point(&a, &a);
-                b.x = b.x - a.x;
-                b.y = b.y - a.y;
-                b.z = b.z - a.z;
+                b.x -= a.x;
+                b.y -= a.y;
+                b.z -= a.z;
                 distance = mathutil_sum_of_sq_3(b.x, b.y, b.z);
                 accessory_is_settling = 1;
                 if (distance > 0.01f) {
@@ -957,15 +957,15 @@ void accessory_push_nodes_from_sphere(Accessory *self, s32 idx, f32 radius, f32 
         }
         dx = (*e).pos.x - center.x;
         dy = (*e).pos.y;
-        dy = dy - center.y;
+        dy -= center.y;
         dz = (*e).pos.z;
-        dz = dz - center.z;
+        dz -= center.z;
         dist_sq_center = mathutil_sum_of_sq_3(dx, dy, dz);
         if (dist_sq_center < sq) {
             psvec_sub_scale_add(&e->pos, &center, r * mathutil_rsqrt(dist_sq_center), &d, &e->pos);
         }
     next:
-        i = i + 1;
+        i += 1;
         e++;
     }
 }
@@ -2510,7 +2510,7 @@ void accessory_update_falcon_front_u(Accessory *self) {
                 src = accessory_saved_node_pos;
                 while (j < self->node_count) {
                     dst->pos = src[j];
-                    dst->pos.y = dst->pos.y - 0.0001;
+                    dst->pos.y -= 0.0001;
                     j++;
                     dst++;
                 }
@@ -2841,7 +2841,7 @@ void accessory_init_james_jacket(Accessory *acc) {
         if (c->kind == 2) {
             break;
         }
-        c = c + 1;
+        c += 1;
     }
     last = &acc->nodes[acc->node_count - 1];
     c--;
@@ -2857,7 +2857,7 @@ void accessory_init_james_jacket(Accessory *acc) {
 
     pairs = 0;
     for (i = 0, p = acc->nodes; i < acc->node_count - 1; i++, p++) {
-        if (p->kind == (*((p) + (1))).kind) {
+        if (p->kind == (p[1]).kind) {
             (*((acc->links) + pairs)).a = p;
             (*((acc->links) + pairs)).b = (p + 1);
             (*((acc->links) + pairs)).length = accessory_calc_node_dist_sq(p, (p + 1));
@@ -4865,7 +4865,7 @@ static inline void accessory_move_free_nodes(Accessory *rope) {
             n->pos.x += n->vel.x;
             n->pos.y += n->vel.y;
             n->pos.z += n->vel.z;
-            n->pos.y = n->pos.y - 0.0013611111376020642;
+            n->pos.y -= 0.0013611111376020642;
             n->vel.y -= 0.0027222223579883575f;
         }
     }
@@ -5108,7 +5108,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
                 move_node->pos.x += move_node->vel.x;
                 move_node->pos.y += move_node->vel.y;
                 move_node->pos.z += move_node->vel.z;
-                move_node->pos.y = move_node->pos.y - 0.0013611111376020642;
+                move_node->pos.y -= 0.0013611111376020642;
                 move_node->vel.y -= 0.0027222223579883575f;
             }
         }
@@ -5306,7 +5306,7 @@ void accessory_update_hige(Accessory *rope) {
             move_node->pos.x += move_node->vel.x;
             move_node->pos.y += move_node->vel.y;
             move_node->pos.z += move_node->vel.z;
-            move_node->pos.y = move_node->pos.y - 0.0013611111376020642;
+            move_node->pos.y -= 0.0013611111376020642;
             move_node->vel.y -= 0.0027222224f;
         }
     }
@@ -5323,9 +5323,9 @@ void accessory_update_hige(Accessory *rope) {
             delta.x = scale * (world_point.x - spring_node->pos.x);
             delta.y = scale * (world_point.y - spring_node->pos.y);
             delta.z = scale * (world_point.z - spring_node->pos.z);
-            spring_node->pos.x = spring_node->pos.x + delta.x;
-            spring_node->pos.y = spring_node->pos.y + delta.y;
-            spring_node->pos.z = spring_node->pos.z + delta.z;
+            spring_node->pos.x += delta.x;
+            spring_node->pos.y += delta.y;
+            spring_node->pos.z += delta.z;
         }
     }
 

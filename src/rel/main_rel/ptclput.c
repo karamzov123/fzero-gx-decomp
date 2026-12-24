@@ -59,7 +59,7 @@ int ptclput_add_quad(const BackgroundQuad *quad, const AvModel *model) {
     }
     mem_util_copy(&ptclput_pair_quads[ptclput_pair_count], quad, sizeof(*quad));
     mem_util_copy(&ptclput_pair_materials[ptclput_pair_count], model, sizeof(*model));
-    ptclput_pair_count = ptclput_pair_count + 1;
+    ptclput_pair_count += 1;
     return 1;
 }
 /* fzgx:end ptclput_add_quad */

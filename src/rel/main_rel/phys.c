@@ -1602,16 +1602,16 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
     while (*str != 0) {
         switch (*str) {
         case 0x65:
-            phys_set_obj_restitution(obj, (0.899999976f));
+            phys_set_obj_restitution(obj, 0.899999976f);
             break;
         case 0x6D:
-            phys_set_obj_mass(obj, (1.0f));
+            phys_set_obj_mass(obj, 1.0f);
             break;
         case 0x75:
-            phys_set_obj_static_friction(obj, (0.5f));
+            phys_set_obj_static_friction(obj, 0.5f);
             break;
         case 0x6B:
-            phys_set_obj_air_drag(obj, (1.0f));
+            phys_set_obj_air_drag(obj, 1.0f);
             break;
         case 0x46:
             phys_set_obj_force(obj, 0);
@@ -1625,11 +1625,11 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
         case 0x70:
             phys_set_obj_pos(obj, 0);
             if ((obj->flags & 0x800) == 0 && (obj->flags & 3) == 0) {
-                f32 ten = (10.0f);
+                f32 ten = 10.0f;
 
                 obj->pos.y = ten;
                 obj->pos.z = ten * obj->id;
-                obj->pos.x = (3.0f) * obj->type;
+                obj->pos.x = 3.0f * obj->type;
                 mem_util_copy(&obj->prev_pos, &obj->pos, 12);
             }
             break;
@@ -1649,7 +1649,7 @@ void phys_reset_obj(PhysObj *obj, u8 *str) {
             phys_set_obj_scale(obj, 0);
             break;
         case 0x74:
-            phys_set_obj_alpha(obj, (1.0f));
+            phys_set_obj_alpha(obj, 1.0f);
             break;
         case 0x54:
             obj->age = 0;
@@ -2278,7 +2278,7 @@ void phys_place_objs_on_stage(void) {
                 mem_util_copy(&obj->home_normal.x, &obj->normal.x, 12);
             }
             j++;
-            obj = obj + 1;
+            obj += 1;
         }
         if (i == 0 && stage_get_course_id() == 6) {
             Vec3 lv = {0.0f, 1.0f, 0.0f};
@@ -2308,7 +2308,7 @@ void phys_place_objs_on_stage(void) {
                     mem_util_copy(&obj->normal.x, &lv.x, 12);
                     obj->coli_group_mask = 2;
                 }
-                obj = obj + 1;
+                obj += 1;
                 p++;
             }
         }
@@ -2321,7 +2321,7 @@ void phys_place_objs_on_stage(void) {
                 psvec_add(&obj->prev_pos.x, &vtmp.x, &obj->prev_pos.x);
             }
             mem_util_copy(&obj->stage_hit_normal.x, &obj->normal.x, 12);
-            obj = obj + 1;
+            obj += 1;
         }
     }
 }
@@ -2553,7 +2553,7 @@ static inline void phys_free_all(void) {
     
     if ((phys_shadow.flags & ~0x7FFFFFFF) != 0) {
     render_view_free_image(&phys_shadow.block.view);
-    phys_shadow.flags = phys_shadow.flags & 0x7FFFFFFF;
+    phys_shadow.flags &= 0x7FFFFFFF;
     }
     pylon_objs = phys_pylon_objs;
     if (pylon_objs != 0) {
@@ -2664,8 +2664,8 @@ void PhysObjPostDisp(void) {
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z = 255.0f;
-        packet.scale_x *= (640.0f) / phys_shadow.block.view.texture_width;
-        packet.scale_y *= (480.0f) / phys_shadow.block.view.texture_height;
+        packet.scale_x *= 640.0f / phys_shadow.block.view.texture_width;
+        packet.scale_y *= 480.0f / phys_shadow.block.view.texture_height;
         if (screen_is_wide()) {
             packet.scale_x *= 1.27058828f;
             packet.scale_y *= 1.27058828f;
@@ -3709,10 +3709,10 @@ void phys_test_edit_params(u8 *obj, s16 count) {
         return;
     }
     if (PAD_BIT(pad_buttons[0].repeat.buttons, 3) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 3)) {
-        phys_test_param_cursor = phys_test_param_cursor - 1;
+        phys_test_param_cursor -= 1;
     }
     if (PAD_BIT(pad_buttons[0].repeat.buttons, 2) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 2)) {
-        phys_test_param_cursor = phys_test_param_cursor + 1;
+        phys_test_param_cursor += 1;
     }
     if (PAD_BIT(pad_buttons[0].repeat.buttons, 0) || PAD_BIT((&pad_buttons[0].repeat.buttons)[10], 0)) {
         f = -0.1f;

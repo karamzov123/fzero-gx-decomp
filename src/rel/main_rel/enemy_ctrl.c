@@ -1390,14 +1390,14 @@ void EnemyControlMain(Machine *car) {
                     } else {
                         alt = scratch_value - road_width;
                     }
-                    scratch_value = scratch_value - prog->rel_xpos;
-                    alt = alt - prog->rel_xpos;
+                    scratch_value -= prog->rel_xpos;
+                    alt -= prog->rel_xpos;
                     scratch_value = fabs(scratch_value) < fabs(alt) ? scratch_value : alt;
                     if (fabs(scratch_value) > 0.4 * road_width) {
                         continue;
                     }
                 } else {
-                    scratch_value = scratch_value - prog->rel_xpos;
+                    scratch_value -= prog->rel_xpos;
                 }
                 if (abs((s16)mathutil_atan2(scratch_value, z->end - prog->lap_distance)) > 0x1000) {
                     continue;
@@ -1827,8 +1827,8 @@ void EnemyControlMain(Machine *car) {
     ai->slide = CLAMP(ai->slide, -cpu_level.max_slide, cpu_level.max_slide);
     ai->accel = CLAMP(ai->accel, 0.0, cpu_level.max_accel);
     ai->brake = CLAMP(ai->brake, 0.0, 1.0);
-    ai->steer = ai->steer * dir;
-    ai->slide = ai->slide * side;
+    ai->steer *= dir;
+    ai->slide *= side;
     ai->last_pos = prog->lap_distance;
 }
 

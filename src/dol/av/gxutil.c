@@ -184,7 +184,7 @@ void gxutil_set_fog(f32 start, f32 end, s32 type) {
     gxutil_state.fog_end = end;
     gxutil_state.fog_far_z = far_z;
     gxutil_state.fog_near_z = near_z;
-    gxutil_state.state_flags = gxutil_state.state_flags | 1;
+    gxutil_state.state_flags |= 1;
     GXSetFog(type, start, end, near_z, far_z, gxutil_state.fog_color);
     if (start == end) {
         t = 0.0f;
@@ -198,7 +198,7 @@ void gxutil_set_fog(f32 start, f32 end, s32 type) {
     gxutil_state.fog_reg = w;
     w = (w & 0xFFF7FFFF) | ((x >> 31) << 19);
     gxutil_state.fog_reg = w;
-    w = w & 0xFFEFFFFF;
+    w &= 0xFFEFFFFF;
     gxutil_state.fog_reg = w;
     gxutil_state.fog_reg = (gxutil_state.fog_reg & 0xFFFFFF) | 0xF1000000;
 }
@@ -261,7 +261,7 @@ void gxutil_set_fog_enable(s32 enable) {
             return;
         }
         v = p->fog_reg;
-        p->state_flags = p->state_flags & ~1;
+        p->state_flags &= ~1;
         if (((v >> 21) & 7) == 0) {
             return;
         }
@@ -366,7 +366,7 @@ u32 gxutil_get_vertex_size(u32 mask, s32 packed) {
             }
         }
         mask >>= 1;
-        a = a + 1;
+        a += 1;
         b++;
     }
     return total;

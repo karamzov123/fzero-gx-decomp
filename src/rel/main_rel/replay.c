@@ -455,12 +455,12 @@ void ReplayInfoEncode(ReplayState *state) {
                 for (j = i + 1; j < count; j++) {
                     car_get_pos(j, &other);
                     dx = other.x;
-                    dx = dx - pos.x;
+                    dx -= pos.x;
                     dy = other.y;
-                    dy = dy - pos.y;
+                    dy -= pos.y;
                     dz = other.z;
-                    dz = dz - pos.z;
-                    dx = dx * dx;
+                    dz -= pos.z;
+                    dx *= dx;
                     dx = dy * dy + dx;
                     dx = dz * dz + dx;
                     if (dx < 25.0f) {

@@ -276,9 +276,9 @@ void bg_tow_update_search(BgTowWork *work) {
         len = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
         if (len > max_step) {
             s = max_step / len;
-            d.x = d.x * s;
-            d.y = d.y * s;
-            d.z = d.z * s;
+            d.x *= s;
+            d.y *= s;
+            d.z *= s;
         }
         psvec_add(&search->pos[i].x, &d.x, &search->pos[i].x);
     }

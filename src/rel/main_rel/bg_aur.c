@@ -188,7 +188,7 @@ void bg_aur_update_sparks(void) {
                 bg_aur_spawn_sparks(&point->pos, &down);
             }
         }
-        i = i + 1;
+        i += 1;
         point++;
     }
 }

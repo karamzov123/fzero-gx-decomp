@@ -161,7 +161,7 @@ void bg_for_update_spot_lights(BgForWork *container, u32 view_count_mask) {
             entry->color.x = PPC_FABS(mathutil_sin(
                 (182.04444885253906f * game_frame_count)));
             entry->color.y = PPC_FABS(mathutil_sin(
-                ((((game_frame_count) * (182.04444885253906f)) * (0.5)))));
+                ((((game_frame_count) * 182.04444885253906f) * 0.5))));
             entry->color.z = PPC_FABS(mathutil_sin(
                 (2.0 * (182.04444885253906f * game_frame_count))));
         }

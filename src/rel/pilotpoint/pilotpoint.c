@@ -662,14 +662,14 @@ void pilotpoint_prepare_main(void) {
     packet = sprite_default_packet;
     label_x = 167.0f;
     label_y = 38.0f;
-    packet.image = 0x10000 - 28155;
+    packet.image = 0x9205;
     packet.x = label_x;
     packet.y = label_y;
     packet.z = 90.0f;
     packet.flags = 10;
     SprToBuf(&packet);
     packet = sprite_default_packet;
-    packet.image = 0x10000 - 25045;
+    packet.image = 0x9E2B;
     packet.flags = 10;
     pilotpoint_prepare_frame_height += pilotpoint_prepare_frame_height_step;
     if (pilotpoint_prepare_frame_height > 190) {
@@ -3388,7 +3388,7 @@ void pilotpoint_machine_get_init(void) {
     pilotpoint_rewards[(s16)n].kind = 1;
     pilotpoint_rewards[(s16)n].id = OSGetTick() % 10 + 0x1F;
     pilotpoint_rewards[(s16)n].image = pilotpoint_reward_kind1_images[pilotpoint_rewards[(s16)n].id - 0x1F];
-    n = n + 1;
+    n += 1;
 
     n += pilotpoint_add_part_rewards(n, 2, 0);
     n += pilotpoint_add_part_rewards(n, 3, 1);
@@ -4678,7 +4678,7 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
                 font_printf("%c", c);
                 buf[0] = c;
                 buf[1] = 0;
-                offset = offset + font_get_max_width(buf);
+                offset += font_get_max_width(buf);
             } else if ((f32)i / total < t_squared) {
                 font_set_pos(score->x - offset, y);
                 font_set_scale(score->scale_x, score->scale_y);
@@ -4686,7 +4686,7 @@ void pilotpoint_draw_points_number(PPScore *score, f32 t) {
                 font_printf("%c", c);
                 buf[0] = c;
                 buf[1] = 0;
-                offset = offset + font_get_max_width(buf);
+                offset += font_get_max_width(buf);
             }
             i++;
         }
@@ -4711,7 +4711,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
         pkt.x = 320.0f;
         pkt.y = 224.0f;
         pkt.alpha = alpha;
-        pkt.alpha = alpha * alpha;
+        pkt.alpha *= alpha;
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     } else if (frames_left > 18.0) {
         if (222.0 == frames_left) {
@@ -4804,7 +4804,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
             t = fade < 0.0f ? 0.0f : fade > 1.0f ? 1.0f : fade;
             pkt.flags = 10;
             square = 1.0f - t;
-            square = square * square;
+            square *= square;
             pkt.alpha = square;
             pkt.scale_x = 1.0f + 2.0f * t;
             pkt.scale_y = pkt.scale_x;
@@ -4814,7 +4814,7 @@ void pilotpoint_draw_pilot_rank_up(s32 frames_left) {
         pkt.alpha = (f32)frames_left / 18.0;
         pkt.x = 320.0f;
         pkt.y = 224.0f;
-        pkt.alpha = pkt.alpha * pkt.alpha;
+        pkt.alpha *= pkt.alpha;
         sprite_draw_nine_slice(&pkt, 300.0f * pkt.alpha, 160.0f * pkt.alpha, 8.0f, 8.0f);
     }
 }

@@ -11,7 +11,7 @@ f64 tan(f64 value) {
     u32 sign;
 
     bits = *(s32 *)&value;
-    bits = bits & 0x7fffffff;
+    bits &= 0x7fffffff;
     if (bits <= 0x3fe921fb) {
         return __kernel_tan(value, 0.0, 1);
     }

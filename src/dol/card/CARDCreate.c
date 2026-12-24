@@ -40,7 +40,7 @@ void CreateCallbackFat(s32 chan, s32 result) {
     ent->iconFormat = 0;
     ent->iconSpeed = 0;
     ent->commentAddr = 0xffffffff;
-    ((ent)->iconSpeed = (u16)(((ent)->iconSpeed & ~(3 << (2 * (0)))) | ((1) << (2 * (0)))));
+    ((ent)->iconSpeed = (u16)(((ent)->iconSpeed & ~(3 << (2 * 0))) | ((1) << (2 * 0))));
     card->fileInfo->offset = 0;
     card->fileInfo->iBlock = ent->startBlock;
     ent->time = (u32)((OSGetTime()) / ((u32)__OSBusClock / 4));

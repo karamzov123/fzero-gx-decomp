@@ -2580,7 +2580,7 @@ void memcard_enter_format_query(CardTask *task) {
     state->selection = 1;
     task->message_row = -1;
     task->sub_message_row = -1;
-    task->flags = task->flags & 0xFE;
+    task->flags &= 0xFE;
 #if VERSION != VERSION_JPN
     task->flags = 0;
 #endif
@@ -2840,7 +2840,7 @@ void memcard_update_save_tmp(void *card_slot) {
     obj->work->result = CARDGetResultCode(obj->chan);
     obj->progress = (f32)(s32)(CARDGetXferredBytes(obj->chan) - obj->startBytes) / (u32)(obj->work->size + 0x2000);
     if ((s32)obj->work->result != -1) {
-        obj->flags = obj->flags & 0xFFFFFFFD;
+        obj->flags &= 0xFFFFFFFD;
         obj->work->timeout = 0;
     }
 }
@@ -2881,7 +2881,7 @@ void memcard_update_save_sector_tmp(CardTask *target) {
     target->progress = ratio * numerator / denominator;
 
     if (target->work->result != -1 && target->work->result != 0) {
-        target->flags = target->flags & 0xfffffffd;
+        target->flags &= 0xfffffffd;
         target->work->timeout = 0;
     }
 }
@@ -2906,7 +2906,7 @@ void memcard_update_save_header_tmp(CardTask *target) {
     target->progress = fraction + (1.0f - fraction) *
         (s32)(CARDGetXferredBytes(target->chan) - target->startBytes) / 24576.0f;
     if (target->work->result != -1) {
-        target->flags = target->flags & ~2;
+        target->flags &= ~2;
         target->work->timeout = 0;
     }
 }
@@ -3143,7 +3143,7 @@ uintptr_t memcard_enter_get_list(CardTask *card_slot) {
     card_slot->file_no = 0;
     card_slot->entry_count = 0;
     card_slot->progress = 0.0f;
-    card_slot->flags = card_slot->flags | 2;
+    card_slot->flags |= 2;
     job = card_slot->work;
     job->timeout = 300;
     return (uintptr_t)job;
@@ -3157,7 +3157,7 @@ void memcard_update_get_list(CardTask *obj) {
     obj->work->result = result;
     obj->progress = obj->file_no / 126.0;
     if (obj->file_no == 0x7e) {
-        obj->flags = obj->flags & 0xfffffffd;
+        obj->flags &= 0xfffffffd;
         obj->work->timeout = 0;
     }
 }
@@ -3229,7 +3229,7 @@ void memcard_enter_list_end(void *card_slot) {
 #if VERSION == VERSION_JPN
     if (memcard_has_corrupt_file() != 0) {
         corrupt_job = obj->work;
-        corrupt_job->flags = corrupt_job->flags & 0xFFFFFFFB;
+        corrupt_job->flags &= 0xFFFFFFFB;
         if (obj->entry_count == 0) {
             obj->message_row = MC_ID(0x61);
         } else {
@@ -3237,7 +3237,7 @@ void memcard_enter_list_end(void *card_slot) {
         }
     } else {
         listed_job = obj->work;
-        listed_job->flags = listed_job->flags | 4;
+        listed_job->flags |= 4;
         if (obj->entry_count == 0) {
             obj->message_row = 0x39;
         } else {
@@ -3260,7 +3260,7 @@ void memcard_enter_list_end(void *card_slot) {
     }
     if (memcard_has_corrupt_file() != 0) {
         corrupt_job = obj->work;
-        corrupt_job->flags = corrupt_job->flags & 0xFFFFFFFB;
+        corrupt_job->flags &= 0xFFFFFFFB;
         if (intact_count == 0) {
             if (mode_current == 1) {
                 obj->message_row = MC_ID(0x63);
@@ -3274,7 +3274,7 @@ void memcard_enter_list_end(void *card_slot) {
         }
     } else {
         listed_job = obj->work;
-        listed_job->flags = listed_job->flags | 4;
+        listed_job->flags |= 4;
         if (intact_count == 0) {
             obj->message_row = 0x3D;
         } else {
@@ -3293,7 +3293,7 @@ void memcard_enter_list_end(void *card_slot) {
     }
 #endif
     obj->sub_message_row = 0xE;
-    obj->flags = obj->flags | 4;
+    obj->flags |= 4;
 }
 
 // memcard_update_list_end: empty in retail (single blr).
@@ -3457,7 +3457,7 @@ void memcard_update_get_list_middle(void *card_slot) {
     }
     obj->progress = obj->file_no / 126.0f;
     if (obj->file_no == 0x7E) {
-        obj->flags = obj->flags & 0xFFFFFFFD;
+        obj->flags &= 0xFFFFFFFD;
         obj->work->timeout = 0;
     }
 }
@@ -11252,7 +11252,7 @@ void memcard_draw_tab(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     pkt.u1 = 1.0f;
     pkt.v0 = 0.0f;
     pkt.v1 = 0.33333334f;
-    right = ((x) + (8)) + w;
+    right = ((x) + 8) + w;
     pkt.x = right;
     pkt.y = y;
     pkt.scale_x = 0.33333334f;
@@ -11463,7 +11463,7 @@ void memcard_draw_frame_right(s32 frame_x, s32 frame_y, s32 frame_width, s32 fra
 	p.scale_y *= hs;
 	SprToBuf(&p);
 
-	h = ((y0) + (8)) + h;
+	h = ((y0) + 8) + h;
 	p.u0 = 0.6666667;
 	p.u1 = 1.0;
 	p.v0 = 0.6666667;
@@ -11835,11 +11835,11 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     font_set_align(9);
     font_set_pos(x, y);
     font_set_scale(value, value);
-    font_set_spacing((-2.0f), (0.0f));
+    font_set_spacing((-2.0f), 0.0f);
 
 #if VERSION != VERSION_JPN
     if (main_language != 5) {
-        font_set_spacing((-1.0f), (0.0f));
+        font_set_spacing((-1.0f), 0.0f);
     }
 #endif
 

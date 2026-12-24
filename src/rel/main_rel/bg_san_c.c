@@ -676,7 +676,7 @@ static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
     dy -= b->y;
     dz -= b->z;
 
-    dx = dx * dx;
+    dx *= dx;
     dx += dy * dy;
     dx += dz * dz;
     return dx;
@@ -719,7 +719,7 @@ int bg_por_register_entry(int kind, CourseObject *source) {
             BgPorShipEntry *entry = (BgPorShipEntry *)obj;
             entry += obj->ship_count_or_motes_enabled;
             entry->object = source;
-            obj->ship_count_or_motes_enabled = obj->ship_count_or_motes_enabled + 1;
+            obj->ship_count_or_motes_enabled += 1;
         }
         break;
     default:

@@ -460,7 +460,7 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
             }
         }
         exp_value += exp_adjust;
-        if (exp_value < (-32768) || exp_value > 32767) {
+        if (exp_value < -32768 || exp_value > 32767) {
             *overflow = 1;
         }
         if (*overflow) {

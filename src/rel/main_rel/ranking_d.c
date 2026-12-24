@@ -97,7 +97,7 @@ int bitmap_cache_load(int id) {
         count = entry->head;
         count = entry->tail - count + 1;
         if (count < 0) {
-            count = count + 0x10;
+            count += 0x10;
         }
 
         if (bitmap_records[index].loaded != 0) {

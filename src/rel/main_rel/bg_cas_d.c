@@ -309,9 +309,9 @@ void bg_met_update_comets(void *work) {
     }
     density = group->density;
     i = 0;
-    delta = (0.100000001f) * (target_density - density);
+    delta = 0.100000001f * (target_density - density);
     max_count = 100.0f;
-    group->density = density + delta;
+    group->density += delta;
     active_count = max_count * group->density;
     do {
         s32 count = em->life;
@@ -326,32 +326,32 @@ void bg_met_update_comets(void *work) {
             em->life = 0x1E;
         }
         if (em->life > 0) {
-            em->pos.x = em->pos.x + em->vel.x;
-            em->pos.y = em->pos.y + em->vel.y;
-            em->pos.z = em->pos.z + em->vel.z;
+            em->pos.x += em->vel.x;
+            em->pos.y += em->vel.y;
+            em->pos.z += em->vel.z;
             em->rot_x = (s16)(em->rot_x + em->spin_x);
             em->rot_y = (s16)(em->rot_y + em->spin_y);
             em->prev = em->pos;
             if (em->life >= 0x3C) {
-                if (em->alpha < (1.0f)) {
+                if (em->alpha < 1.0f) {
                     em->alpha += 0.05f;
                 }
-                if (em->alpha > (1.0f)) {
+                if (em->alpha > 1.0f) {
                     em->alpha = 1.0f;
                 }
-                if (em->pos.y < (-2000.0f)) {
+                if (em->pos.y < -2000.0f) {
                     em->life = 0x1E;
                 }
             }
             if (em->life < 0x3C) {
                 if (em->is_on_path != 0) {
-                    em->alpha *= (f32)em->life / (60.0f);
+                    em->alpha *= (f32)em->life / 60.0f;
                 } else {
                     if (em->life < 0x3C) {
                         em->size *= 1.01999998f;
                     }
                     if (em->life < 0x1E) {
-                        em->alpha *= (f32)em->life / (30.0f);
+                        em->alpha *= (f32)em->life / 30.0f;
                     }
                 }
             }
@@ -744,7 +744,7 @@ void bg_met_update_motes(void *work) {
         scratch_value = 1.5f;
         excess = distance - max_scale;
         inv_scale = 1.0f / bg_met_clamp(excess, scratch_value, max_scale);
-        mote_count = mote_count * inv_scale;
+        mote_count *= inv_scale;
     }
     particle = mote_field->motes;
     for (i = 20; i > 0; i--) {

@@ -912,9 +912,9 @@ void name_entry_disp_main_task(void) {
         if (mode_current != 3) {
             packet = sprite_default_packet;
             packet.image = 0x8F0C;
-            packet.x = (167.0f);
-            packet.y = (38.0f);
-            packet.z = (0.5f);
+            packet.x = 167.0f;
+            packet.y = 38.0f;
+            packet.z = 0.5f;
             packet.flags = 0xA;
             SprToBuf(&packet);
         }
@@ -943,42 +943,42 @@ void name_entry_disp_main_task(void) {
         sels_disp_button_guide(VERSION_SELECT(0x18000000U, 0x14000000U, 0x18000000U));
         packet = sprite_default_packet;
         packet.image = 0x8F0A;
-        packet.x = (0.0f);
-        packet.y = (68.0f);
-        packet.z = (10.1999998f);
+        packet.x = 0.0f;
+        packet.y = 68.0f;
+        packet.z = 10.1999998f;
         SprToBuf(&packet);
-        packet.x = (320.0f);
+        packet.x = 320.0f;
         packet.flags |= 0x80000;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F08;
-        packet.x = (140.0f);
-        packet.y = (98.0f);
-        packet.z = (0.189999998f);
+        packet.x = 140.0f;
+        packet.y = 98.0f;
+        packet.z = 0.189999998f;
         SprToBuf(&packet);
-        packet.x = (320.0f);
+        packet.x = 320.0f;
         packet.flags |= 0x80000;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F05;
-        packet.x = (320.0f);
-        packet.y = (178.0f);
-        packet.z = (0.180000007f);
+        packet.x = 320.0f;
+        packet.y = 178.0f;
+        packet.z = 0.180000007f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F06;
-        packet.x = (320.0f);
-        packet.y = (178.0f);
-        packet.z = (0.170000002f);
+        packet.x = 320.0f;
+        packet.y = 178.0f;
+        packet.z = 0.170000002f;
         packet.flags = 0xA;
         SprToBuf(&packet);
         packet = sprite_default_packet;
         packet.image = 0x8F0B;
         slot_index = 0;
         slot_x = 0x62;
-        packet.y = (352.0f);
-        packet.z = (0.159999996f);
+        packet.y = 352.0f;
+        packet.z = 0.159999996f;
         do {
             packet.x = slot_x;
             SprToBuf(&packet);
@@ -987,9 +987,9 @@ void name_entry_disp_main_task(void) {
         } while (slot_index < 8);
         packet = sprite_default_packet;
         packet.image = 0x8F07;
-        packet.x = (320.0f);
-        packet.y = (178.0f);
-        packet.z = (0.150000006f);
+        packet.x = 320.0f;
+        packet.y = 178.0f;
+        packet.z = 0.150000006f;
         packet.flags = 0xA;
         packet.rotation_z = ((sel_name_entry_work->dial_angle << 8) & 0xFF00);
         if ((1.0) != pulse_scale) {
@@ -998,11 +998,11 @@ void name_entry_disp_main_task(void) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.x = (320.0f);
-        packet.z = (0.140000001f);
+        packet.x = 320.0f;
+        packet.z = 0.140000001f;
         packet.flags = 0xA;
         packet.image = 0x8F0D;
-        packet.y = (110.0f);
+        packet.y = 110.0f;
         {
             u32 v = sel_name_entry_work->up_arrow_timer;
             struct NameEntryColor up_color = {0, 0, 0, 0};
@@ -1013,7 +1013,7 @@ void name_entry_disp_main_task(void) {
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
-        packet.y = (250.0f);
+        packet.y = 250.0f;
         packet.image = 0x8F02;
         {
             u32 v = sel_name_entry_work->down_arrow_timer;
@@ -1026,9 +1026,9 @@ void name_entry_disp_main_task(void) {
         }
         SprToBuf(&packet);
         packet = sprite_default_packet;
-        packet.y = (180.0f);
-        packet.z = (0.140000001f);
-        packet.x = (250.0f);
+        packet.y = 180.0f;
+        packet.z = 0.140000001f;
+        packet.x = 250.0f;
         packet.flags = 0xA;
         packet.image = 0x8F04;
         {
@@ -1041,7 +1041,7 @@ void name_entry_disp_main_task(void) {
             packet.scale_x = packet.scale_y = 1.0 + v / 12.0;
         }
         SprToBuf(&packet);
-        packet.x = (390.0f);
+        packet.x = 390.0f;
         packet.flags |= 0x80000;
         {
             u32 v = sel_name_entry_work->right_arrow_timer;
@@ -1055,9 +1055,9 @@ void name_entry_disp_main_task(void) {
         SprToBuf(&packet);
         if (sel_name_entry_work->letter_index != 7 || sel_name_entry_work->last_char == 0) {
             packet = sprite_default_packet;
-            packet.y = (378.0f);
+            packet.y = 378.0f;
             packet.image = 0x8F09;
-            packet.z = (0.129999995f);
+            packet.z = 0.129999995f;
             cursor_scale = 1.1 + 0.25 * mathutil_sin((game_frame_count << 8) & 0xFF00);
             packet.flags = 0xA;
             packet.scale_y = cursor_scale;
@@ -1075,11 +1075,11 @@ void name_entry_disp_main_task(void) {
             packet = sprite_default_packet;
             packet.image = 0x8F00;
             packet.x = (sel_name_entry_work->cursor_x);
-            packet.y = (346.0f);
-            packet.z = (0.119999997f);
+            packet.y = 346.0f;
+            packet.z = 0.119999997f;
             SprToBuf(&packet);
             packet.image = 0x8F01;
-            packet.y = (397.0f);
+            packet.y = 397.0f;
             SprToBuf(&packet);
         }
         memset(buf, 0, 3);
@@ -1099,9 +1099,9 @@ void name_entry_disp_main_task(void) {
         font_reset();
         font_set_type(0x2A);
         font_set_align(9);
-        font_set_pos((321.0f), (178.0f));
+        font_set_pos((321.0f), 178.0f);
         {
-            f64 t = (2.1666666666666665) * pulse_scale;
+            f64 t = 2.1666666666666665 * pulse_scale;
             font_set_scale(t, t);
         }
 #if VERSION == VERSION_PAL
@@ -1110,21 +1110,21 @@ void name_entry_disp_main_task(void) {
         font_print((const char *)buf);
         packet = sprite_default_packet;
         packet.image = 0x8F03;
-        packet.x = (118.0f);
-        packet.y = (118.0f);
-        packet.z = (0.189999998f);
+        packet.x = 118.0f;
+        packet.y = 118.0f;
+        packet.z = 0.189999998f;
         SprToBuf(&packet);
         font_reset();
         font_set_type(0x2A);
-        font_set_pos((140.0f), (118.0f));
+        font_set_pos((140.0f), 118.0f);
         {
             GXColor color = {0x00, 0xFF, 0xFF, 0x00};
             font_set_color(color);
         }
         if (main_language == 5) {
-            font_set_scale((0.625f), (0.625f));
+            font_set_scale((0.625f), 0.625f);
         } else {
-            font_set_scale((0.5f), (0.5f));
+            font_set_scale((0.5f), 0.5f);
             font_set_space_scale((0.300000012f));
             font_enable_flags(0x80000000U);
         }

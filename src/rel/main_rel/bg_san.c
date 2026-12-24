@@ -104,7 +104,7 @@ void bg_san_init(void) {
     obj = current_background.work;
     obj->spot_light_count = 0;
     background_init_common();
-    obj->cloud_brightness = (0.0f);
+    obj->cloud_brightness = 0.0f;
     bg_san_init_dust((BgSanDustWork *)obj);
 
     if (obj->distort_texture != 0

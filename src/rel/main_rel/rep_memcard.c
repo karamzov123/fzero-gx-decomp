@@ -470,7 +470,7 @@ u8 *subtitle_read_command(u8 *text) {
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
-        value = value - obj->frame;
+        value -= obj->frame;
         if (value >= 0) {
             obj->wait = value;
         } else {

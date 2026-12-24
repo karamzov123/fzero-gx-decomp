@@ -112,11 +112,11 @@ void GameResultDisp(void) {
     }
 
     ((BgWinGetViewportFunc)GXGetViewportv)(values);
-    *((f32 *)&game_result_viewports + ((4) * (index))) = (*((0) + (values)));
+    *((f32 *)&game_result_viewports + ((4) * (index))) = (0[values]);
     output = (f32 *)&game_result_viewports;
-    *(output + ((4) * (index)) + 1) = (*((1) + (values)));
-    *(output + ((4) * (index)) + 2) = (*((2) + (values)));
-    *(output + ((4) * (index)) + 3) = (*((3) + (values)));
+    *(output + ((4) * (index)) + 1) = (1[values]);
+    *(output + ((4) * (index)) + 2) = (2[values]);
+    *(output + ((4) * (index)) + 3) = (3[values]);
 
     flags = game_goal_view_mask |
             game_energy_out_view_mask |
@@ -865,7 +865,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     packet.image = 0x941A;
     packet.x = sprite_to_viewport_x((320.0f));
     packet.y = sprite_to_viewport_y((150.0f));
-    packet.z = (0.00100000005f);
+    packet.z = 0.00100000005f;
     v0 = camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
     packet.scale_x *= v0;
     v1 = camera_get_view_count() == 1 ? (1.0f) : (0.800000012f);
@@ -878,7 +878,7 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         u32 colors[4] = {15, 7, 13, 5};
         f32 uvs[16] = {0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.5f, 1.0f, 0.5f, 0.0f, 1.0f, 0.5f, 0.5f, 0.5f, 1.0f, 1.0f};
 
-        scratch_value = (0.5f);
+        scratch_value = 0.5f;
         half_scale_y = scale_y * scratch_value;
         scratch_value = packet.scale_x * scratch_value;
         packet.scale_x = scratch_value;
@@ -894,9 +894,9 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
             packet.u1 = uv[2];
             packet.v1 = uv[3];
             packet.flags = quad_flags | 0x4000000;
-            remain = (1.0f) - (120 - player->final_lap_timer) / (10.0f);
-            offset_y = (40.0f) * remain;
-            offset = (350.0f) * remain;
+            remain = 1.0f - (120 - player->final_lap_timer) / 10.0f;
+            offset_y = 40.0f * remain;
+            offset = 350.0f * remain;
             if (i & 1) offset_y = -offset_y;
             if (i & 2) offset = -offset;
             packet.x = sprite_to_viewport_x((320.0f) - offset);
@@ -909,8 +909,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
     } else {
         if (player->final_lap_timer < 16) {
             scratch_value = mathutil_sin((s16)((16 - player->final_lap_timer) << 11));
-            sine_limit = (1.0f);
-            scratch_value = (1.39999998f) * scratch_value;
+            sine_limit = 1.0f;
+            scratch_value = 1.39999998f * scratch_value;
             if (scratch_value > sine_limit) scratch_value = sine_limit;
             brightness = ((255.0f) * scratch_value);
             packet.color_add.b = brightness;
@@ -919,8 +919,8 @@ void game_result_draw_final_lap(GameResultView *player, s32 index) {
         }
         time = player->final_lap_timer;
         if (time < 10) {
-            unit = (1.0f);
-            ratio = time / (10.0f);
+            unit = 1.0f;
+            ratio = time / 10.0f;
             packet.alpha = ratio;
             remain_sq = (unit - ratio) * (unit - ratio);
             scratch_value = ((90.0f) * remain_sq);

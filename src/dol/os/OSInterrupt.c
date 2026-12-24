@@ -92,17 +92,17 @@ void __OSInterruptInit(void) {
     *(OSInterruptMask *)FZGX_ADDR___OSGlobalInterruptMask = 0;
     *(OSInterruptMask *)FZGX_ADDR___OSLocalInterruptMask = 0;
     __PIRegs[1] = 0xf0;
-    __OSMaskInterrupts(((0x80000000u >> (0)) | (0x80000000u >> (1)) | (0x80000000u >> (2)) |
-                        (0x80000000u >> (3)) | (0x80000000u >> (4))) |
-                       ((0x80000000u >> (5)) | (0x80000000u >> (6)) | (0x80000000u >> (7))) |
-                       ((0x80000000u >> (8))) |
-                       ((0x80000000u >> (9)) | (0x80000000u >> (10)) | (0x80000000u >> (11)) |
-                        (0x80000000u >> (12)) | (0x80000000u >> (13)) | (0x80000000u >> (14)) |
-                        (0x80000000u >> (15)) | (0x80000000u >> (16))) |
-                       ((0x80000000u >> (17)) | (0x80000000u >> (20)) | (0x80000000u >> (21)) |
-                        (0x80000000u >> (22)) | (0x80000000u >> (23)) | (0x80000000u >> (24)) |
-                        (0x80000000u >> (18)) | (0x80000000u >> (19)) | (0x80000000u >> (25)) |
-                        (0x80000000u >> (26))));
+    __OSMaskInterrupts(((0x80000000u >> 0) | (0x80000000u >> 1) | (0x80000000u >> 2) |
+                        (0x80000000u >> 3) | (0x80000000u >> 4)) |
+                       ((0x80000000u >> 5) | (0x80000000u >> 6) | (0x80000000u >> 7)) |
+                       ((0x80000000u >> 8)) |
+                       ((0x80000000u >> 9) | (0x80000000u >> 10) | (0x80000000u >> 11) |
+                        (0x80000000u >> 12) | (0x80000000u >> 13) | (0x80000000u >> 14) |
+                        (0x80000000u >> 15) | (0x80000000u >> 16)) |
+                       ((0x80000000u >> 17) | (0x80000000u >> 20) | (0x80000000u >> 21) |
+                        (0x80000000u >> 22) | (0x80000000u >> 23) | (0x80000000u >> 24) |
+                        (0x80000000u >> 18) | (0x80000000u >> 19) | (0x80000000u >> 25) |
+                        (0x80000000u >> 26)));
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
 
@@ -121,80 +121,80 @@ u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
     case 3:
     case 4:
         reg = 0;
-        if (!(current & (0x80000000u >> (0))))
+        if (!(current & (0x80000000u >> 0)))
             reg |= 0x1;
-        if (!(current & (0x80000000u >> (1))))
+        if (!(current & (0x80000000u >> 1)))
             reg |= 0x2;
-        if (!(current & (0x80000000u >> (2))))
+        if (!(current & (0x80000000u >> 2)))
             reg |= 0x4;
-        if (!(current & (0x80000000u >> (3))))
+        if (!(current & (0x80000000u >> 3)))
             reg |= 0x8;
-        if (!(current & (0x80000000u >> (4))))
+        if (!(current & (0x80000000u >> 4)))
             reg |= 0x10;
         __MEMRegs[0x0000000e] = (u16)reg;
-        mask &= ~((0x80000000u >> (0)) | (0x80000000u >> (1)) | (0x80000000u >> (2)) |
-                  (0x80000000u >> (3)) | (0x80000000u >> (4)));
+        mask &= ~((0x80000000u >> 0) | (0x80000000u >> 1) | (0x80000000u >> 2) |
+                  (0x80000000u >> 3) | (0x80000000u >> 4));
         break;
     case 5:
     case 6:
     case 7:
         reg = __DSPRegs[0x00000005];
         reg &= ~0x1F8;
-        if (!(current & (0x80000000u >> (5))))
+        if (!(current & (0x80000000u >> 5)))
             reg |= 0x10;
-        if (!(current & (0x80000000u >> (6))))
+        if (!(current & (0x80000000u >> 6)))
             reg |= 0x40;
-        if (!(current & (0x80000000u >> (7))))
+        if (!(current & (0x80000000u >> 7)))
             reg |= 0x100;
         __DSPRegs[0x00000005] = (u16)reg;
-        mask &= ~((0x80000000u >> (5)) | (0x80000000u >> (6)) | (0x80000000u >> (7)));
+        mask &= ~((0x80000000u >> 5) | (0x80000000u >> 6) | (0x80000000u >> 7));
         break;
     case 8:
         reg = __AIRegs[0];
         reg &= ~0x2C;
-        if (!(current & (0x80000000u >> (8))))
+        if (!(current & (0x80000000u >> 8)))
             reg |= 0x4;
         __AIRegs[0] = reg;
-        mask &= ~((0x80000000u >> (8)));
+        mask &= ~((0x80000000u >> 8));
         break;
     case 9:
     case 10:
     case 11:
         reg = __EXIRegs[0];
         reg &= ~0x2C0F;
-        if (!(current & (0x80000000u >> (9))))
+        if (!(current & (0x80000000u >> 9)))
             reg |= 0x1;
-        if (!(current & (0x80000000u >> (10))))
+        if (!(current & (0x80000000u >> 10)))
             reg |= 0x4;
-        if (!(current & (0x80000000u >> (11))))
+        if (!(current & (0x80000000u >> 11)))
             reg |= 0x400;
         __EXIRegs[0] = reg;
-        mask &= ~((0x80000000u >> (9)) | (0x80000000u >> (10)) | (0x80000000u >> (11)));
+        mask &= ~((0x80000000u >> 9) | (0x80000000u >> 10) | (0x80000000u >> 11));
         break;
     case 12:
     case 13:
     case 14:
         reg = __EXIRegs[5];
         reg &= ~0xC0F;
-        if (!(current & (0x80000000u >> (12))))
+        if (!(current & (0x80000000u >> 12)))
             reg |= 0x1;
-        if (!(current & (0x80000000u >> (13))))
+        if (!(current & (0x80000000u >> 13)))
             reg |= 0x4;
-        if (!(current & (0x80000000u >> (14))))
+        if (!(current & (0x80000000u >> 14)))
             reg |= 0x400;
         __EXIRegs[5] = reg;
-        mask &= ~((0x80000000u >> (12)) | (0x80000000u >> (13)) | (0x80000000u >> (14)));
+        mask &= ~((0x80000000u >> 12) | (0x80000000u >> 13) | (0x80000000u >> 14));
         break;
     case 15:
     case 16:
         reg = __EXIRegs[10];
         reg &= ~0xF;
-        if (!(current & (0x80000000u >> (15))))
+        if (!(current & (0x80000000u >> 15)))
             reg |= 0x1;
-        if (!(current & (0x80000000u >> (16))))
+        if (!(current & (0x80000000u >> 16)))
             reg |= 0x4;
         __EXIRegs[10] = reg;
-        mask &= ~((0x80000000u >> (15)) | (0x80000000u >> (16)));
+        mask &= ~((0x80000000u >> 15) | (0x80000000u >> 16));
         break;
     case 17:
     case 20:
@@ -207,41 +207,41 @@ u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {
     case 19:
     case 26:
         reg = 0xF0;
-        if (!(current & (0x80000000u >> (17)))) {
+        if (!(current & (0x80000000u >> 17))) {
             reg |= 0x800;
         }
-        if (!(current & (0x80000000u >> (20)))) {
+        if (!(current & (0x80000000u >> 20))) {
             reg |= 0x8;
         }
-        if (!(current & (0x80000000u >> (21)))) {
+        if (!(current & (0x80000000u >> 21))) {
             reg |= 0x4;
         }
-        if (!(current & (0x80000000u >> (22)))) {
+        if (!(current & (0x80000000u >> 22))) {
             reg |= 0x2;
         }
-        if (!(current & (0x80000000u >> (23)))) {
+        if (!(current & (0x80000000u >> 23))) {
             reg |= 0x1;
         }
-        if (!(current & (0x80000000u >> (24)))) {
+        if (!(current & (0x80000000u >> 24))) {
             reg |= 0x100;
         }
-        if (!(current & (0x80000000u >> (25)))) {
+        if (!(current & (0x80000000u >> 25))) {
             reg |= 0x1000;
         }
-        if (!(current & (0x80000000u >> (18)))) {
+        if (!(current & (0x80000000u >> 18))) {
             reg |= 0x200;
         }
-        if (!(current & (0x80000000u >> (19)))) {
+        if (!(current & (0x80000000u >> 19))) {
             reg |= 0x400;
         }
-        if (!(current & (0x80000000u >> (26)))) {
+        if (!(current & (0x80000000u >> 26))) {
             reg |= 0x2000;
         }
         __PIRegs[1] = reg;
-        mask &= ~((0x80000000u >> (17)) | (0x80000000u >> (20)) | (0x80000000u >> (21)) |
-                  (0x80000000u >> (22)) | (0x80000000u >> (23)) | (0x80000000u >> (24)) |
-                  (0x80000000u >> (18)) | (0x80000000u >> (19)) | (0x80000000u >> (25)) |
-                  (0x80000000u >> (26)));
+        mask &= ~((0x80000000u >> 17) | (0x80000000u >> 20) | (0x80000000u >> 21) |
+                  (0x80000000u >> 22) | (0x80000000u >> 23) | (0x80000000u >> 24) |
+                  (0x80000000u >> 18) | (0x80000000u >> 19) | (0x80000000u >> 25) |
+                  (0x80000000u >> 26));
         break;
     default:
         break;
@@ -336,71 +336,71 @@ void __OSDispatchInterrupt(__OSException exception, OSContext *context) {
     if (intsr & 0x00000080) {
         reg = __MEMRegs[15];
         if (reg & 0x1)
-            cause |= (0x80000000u >> (0));
+            cause |= (0x80000000u >> 0);
         if (reg & 0x2)
-            cause |= (0x80000000u >> (1));
+            cause |= (0x80000000u >> 1);
         if (reg & 0x4)
-            cause |= (0x80000000u >> (2));
+            cause |= (0x80000000u >> 2);
         if (reg & 0x8)
-            cause |= (0x80000000u >> (3));
+            cause |= (0x80000000u >> 3);
         if (reg & 0x10)
-            cause |= (0x80000000u >> (4));
+            cause |= (0x80000000u >> 4);
     }
     if (intsr & 0x00000040) {
         reg = __DSPRegs[5];
         if (reg & 0x8)
-            cause |= (0x80000000u >> (5));
+            cause |= (0x80000000u >> 5);
         if (reg & 0x20)
-            cause |= (0x80000000u >> (6));
+            cause |= (0x80000000u >> 6);
         if (reg & 0x80)
-            cause |= (0x80000000u >> (7));
+            cause |= (0x80000000u >> 7);
     }
     if (intsr & 0x00000020) {
         reg = __AIRegs[0];
         if (reg & 0x8)
-            cause |= (0x80000000u >> (8));
+            cause |= (0x80000000u >> 8);
     }
     if (intsr & 0x00000010) {
         reg = __EXIRegs[0];
         if (reg & 0x2)
-            cause |= (0x80000000u >> (9));
+            cause |= (0x80000000u >> 9);
         if (reg & 0x8)
-            cause |= (0x80000000u >> (10));
+            cause |= (0x80000000u >> 10);
         if (reg & 0x800)
-            cause |= (0x80000000u >> (11));
+            cause |= (0x80000000u >> 11);
         reg = __EXIRegs[5];
         if (reg & 0x2)
-            cause |= (0x80000000u >> (12));
+            cause |= (0x80000000u >> 12);
         if (reg & 0x8)
-            cause |= (0x80000000u >> (13));
+            cause |= (0x80000000u >> 13);
         if (reg & 0x800)
-            cause |= (0x80000000u >> (14));
+            cause |= (0x80000000u >> 14);
         reg = __EXIRegs[10];
         if (reg & 0x2)
-            cause |= (0x80000000u >> (15));
+            cause |= (0x80000000u >> 15);
         if (reg & 0x8)
-            cause |= (0x80000000u >> (16));
+            cause |= (0x80000000u >> 16);
     }
     if (intsr & 0x00002000)
-        cause |= (0x80000000u >> (26));
+        cause |= (0x80000000u >> 26);
     if (intsr & 0x00001000)
-        cause |= (0x80000000u >> (25));
+        cause |= (0x80000000u >> 25);
     if (intsr & 0x00000400)
-        cause |= (0x80000000u >> (19));
+        cause |= (0x80000000u >> 19);
     if (intsr & 0x00000200)
-        cause |= (0x80000000u >> (18));
+        cause |= (0x80000000u >> 18);
     if (intsr & 0x00000100)
-        cause |= (0x80000000u >> (24));
+        cause |= (0x80000000u >> 24);
     if (intsr & 0x00000008)
-        cause |= (0x80000000u >> (20));
+        cause |= (0x80000000u >> 20);
     if (intsr & 0x00000004)
-        cause |= (0x80000000u >> (21));
+        cause |= (0x80000000u >> 21);
     if (intsr & 0x00000002)
-        cause |= (0x80000000u >> (22));
+        cause |= (0x80000000u >> 22);
     if (intsr & 0x00000800)
-        cause |= (0x80000000u >> (17));
+        cause |= (0x80000000u >> 17);
     if (intsr & 0x00000001)
-        cause |= (0x80000000u >> (23));
+        cause |= (0x80000000u >> 23);
     unmasked = cause & ~(*(OSInterruptMask *)FZGX_ADDR___OSGlobalInterruptMask |
                          *(OSInterruptMask *)FZGX_ADDR___OSLocalInterruptMask);
     if (unmasked) {

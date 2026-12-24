@@ -5570,7 +5570,7 @@ void story_mode_disp_chapter_select(void) {
         break;
     }
     pkt1 = sprite_default_packet;
-    pkt1.image = 0x10000 - 17898;
+    pkt1.image = 0xBA16;
     pkt1.x = 167.0f;
     pkt1.y = 38.0f;
     pkt1.z = 90.0f;
@@ -5690,7 +5690,7 @@ void story_mode_disp_chapter_select(void) {
     }
     if (chapter > 0) {
         pkt3 = sprite_default_packet;
-        pkt3.image = 0x10000 - 17917;
+        pkt3.image = 0xBA03;
         pkt3.x = 40.0f;
         pkt3.y = 200.0f;
         pkt3.flags = 10;
@@ -5699,7 +5699,7 @@ void story_mode_disp_chapter_select(void) {
     }
     if (chapter < 9 && game_progress_is_chapter_owned(0, chapter + 1)) {
         pkt4 = sprite_default_packet;
-        pkt4.image = 0x10000 - 17917;
+        pkt4.image = 0xBA03;
         pkt4.x = 600.0f;
         pkt4.y = 200.0f;
         pkt4.flags = 10;
@@ -5712,7 +5712,7 @@ void story_mode_disp_chapter_select(void) {
 
         has_very_hard = game_progress_is_chapter_owned(2, chapter) ? 1 : 0;
         pkt5 = sprite_default_packet;
-        pkt5.image = 0x10000 - 17886;
+        pkt5.image = 0xBA22;
         pkt5.x = 320.0f;
         pkt5.y = 356.0f;
         pkt5.flags = 10;
@@ -5753,20 +5753,20 @@ void story_mode_disp_chapter_select(void) {
                 break;
             case 2:
                 if (!has_very_hard) {
-                    story_mode_disp_difficulty_button(0x10000 - 17897, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
-                    story_mode_disp_difficulty_button(0x10000 - 17896, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[0][1], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA17, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[0][0], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA18, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[0][1], 345.0f);
                 } else {
-                    story_mode_disp_difficulty_button(0x10000 - 17897, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[1][0], 345.0f);
-                    story_mode_disp_difficulty_button(0x10000 - 17896, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
-                    story_mode_disp_difficulty_button(0x10000 - 17895, VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2, xs[1][2], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA17, VERSION_SELECT("NORMAL", names[main_language][0], "NORMAL"), story_mode_progress->difficulty == 0, xs[1][0], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA18, VERSION_SELECT("HARD", names[main_language][1], "HARD"), story_mode_progress->difficulty == 1, xs[1][1], 345.0f);
+                    story_mode_disp_difficulty_button(0xBA19, VERSION_SELECT("VERY HARD", names[main_language][2], "VERY HARD"), story_mode_progress->difficulty == 2, xs[1][2], 345.0f);
                 }
                 pkt5 = sprite_default_packet;
                 pkt5.x = xs[has_very_hard][story_mode_progress->difficulty];
                 pkt5.y = 345.0f;
-                pkt5.z = pkt5.z - 0.003f;
+                pkt5.z -= 0.003f;
                 pkt5.flags = 10;
                 pkt5.alpha = 0.5f;
-                pkt5.image = 0x10000 - 17892;
+                pkt5.image = 0xBA1C;
                 pkt5.color.r = (40.0f + 40.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
                 pkt5.color.g = (80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
                 pkt5.color.b = (80.0f + 80.0f * mathutil_sin((16384.0f + 65536.0f * (story_mode_frame_count % 60) / 60.0f)));
@@ -5815,10 +5815,10 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
         alpha = 0.5f;
     }
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17887;
+    pkt.image = 0xBA21;
     pkt.x = x;
     pkt.y = y;
-    pkt.z = pkt.z - 0.002f;
+    pkt.z -= 0.002f;
     pkt.alpha = alpha;
     pkt.flags = 11;
     SprToBuf(&pkt);
@@ -5828,7 +5828,7 @@ void story_mode_disp_difficulty_button(u32 image, const char *text, u8 active, f
     pkt.image = image;
     pkt.x = x;
     pkt.y = y;
-    pkt.z = pkt.z - 0.004f;
+    pkt.z -= 0.004f;
     pkt.alpha = alpha;
     pkt.flags = 15;
     SprToBuf(&pkt);
@@ -5867,7 +5867,7 @@ void story_mode_disp_mission(void) {
 
     y = story_mode_mission_scroll_y <= 0 ? story_mode_mission_scroll_y + 233 : 233;
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17886;
+    pkt.image = 0xBA22;
     pkt.x = 320.0f;
     pkt.y = y;
     pkt.flags = 10;
@@ -5883,19 +5883,19 @@ void story_mode_disp_mission(void) {
     }
     pkt = sprite_default_packet;
     top = 16.0f + y;
-    pkt.image = 0x10000 - 17889;
+    pkt.image = 0xBA1F;
     pkt.x = 320.0f;
     pkt.y = top;
-    pkt.z = pkt.z - 0.01f;
+    pkt.z -= 0.01f;
     pkt.flags = 10;
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17892;
+    pkt.image = 0xBA1C;
     pkt.x = 320.0f;
     pkt.y = top;
-    pkt.z = pkt.z - 0.03f;
+    pkt.z -= 0.03f;
     pkt.alpha = 0.5f;
-    pkt.image = 0x10000 - 17892;
+    pkt.image = 0xBA1C;
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
     pkt.color.r = (40.0f + 40.0f * wave);
     wave = mathutil_sin((65536.0f * (((s32)game_frame_count) % 15) / 15.0f));
@@ -5905,10 +5905,10 @@ void story_mode_disp_mission(void) {
     pkt.color.b = (80.0f + 80.0f * wave);
     sprite_draw_nine_slice_tiled(&pkt, 7, 7, 474, 90);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17894;
+    pkt.image = 0xBA1A;
     pkt.x = 320.0f;
     pkt.y = top;
-    pkt.z = pkt.z - 0.04f;
+    pkt.z -= 0.04f;
     pkt.scale_y = 1.1621622f;
     pkt.flags = 15;
     SprToBuf(&pkt);
@@ -5920,17 +5920,17 @@ void story_mode_disp_mission(void) {
     pkt.flags = 0x100007;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17903;
+    pkt.image = 0xBA11;
     pkt.x = 197.0f;
     pkt.y = y - 58.0f;
-    pkt.z = pkt.z - 0.01f;
+    pkt.z -= 0.01f;
     SprToBuf(&pkt);
     pkt = sprite_default_packet;
-    pkt.image = 0x10000 - 17902;
+    pkt.image = 0xBA12;
     pkt.x = 372.0f;
     pkt.y = y - 58.0f;
-    pkt.z = pkt.z - 0.01f;
-    sprite_set_image_rect(&pkt, 0x10000 - 17902, story_mode_progress->chapter * 36, 0, 36, 24);
+    pkt.z -= 0.01f;
+    sprite_set_image_rect(&pkt, 0xBA12, story_mode_progress->chapter * 36, 0, 36, 24);
     SprToBuf(&pkt);
     font_reset();
     font_enable_shadow();
@@ -5971,7 +5971,7 @@ void disp_pause_menu(s32 *timer) {
     if (*state == 3) {
         t = 1.0f - t;
     }
-    t = t * t;
+    t *= t;
     pkt = sprite_default_packet;
     pkt.x = 320.0f;
     pkt.y = 200.0f;
@@ -6029,7 +6029,7 @@ void disp_pause_menu(s32 *timer) {
     font_printf_furigana_markup("%s", story_mode_chapters[story_mode_progress->chapter].mission[STORY_LANGUAGE][story_mode_progress->difficulty]);
 #endif
     if (story_mode_progress->difficulty > 0) {
-        u32 images[3] = {0x10000 - 17897, 0x10000 - 17896, 0x10000 - 17895};
+        u32 images[3] = {0xBA17, 0xBA18, 0x10000 - 17895};
 #if VERSION == VERSION_PAL
         char *names[5][3] = {
             {"NORMAL", "HARD", "VERY HARD"},

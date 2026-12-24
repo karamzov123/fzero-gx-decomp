@@ -177,7 +177,7 @@ void debug_print_set_pos(u16 x, u16 y) {
     debug_print_entry.x = x;
     debug_print_entry.y = y;
     debug_print_entry.cursor_x = 0;
-    debug_print_entry.flags = flags | 2;
+    debug_print_entry.flags |= 2;
 }
 
 

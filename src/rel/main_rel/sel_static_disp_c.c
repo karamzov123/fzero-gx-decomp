@@ -733,10 +733,10 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
     if (elapsed > start_delay) {
         if (elapsed >= result_list_scroll_end) {
             *pos += 0.2f * (*target - *pos);
-            *pos = (((*pos) < (0.0f)) ? (0.0f) : (((*pos) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (*pos)));
+            *pos = (((*pos) < 0.0f) ? (0.0f) : (((*pos) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (*pos)));
             n = *target;
             x = *pos;
-            near = ((x > (n) + (0.1f)) ? 0 : ((x < (n) - (0.1f)) ? 0 : 1));
+            near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
             if (near != 0) {
                 *pos = (f32)n;
             }
@@ -768,14 +768,14 @@ void result_list_update_scroll(u8 count, s32 ease_scroll, u32 start_delay, u32 e
             }
         }
         x = *pos;
-        *pos = (((x) < (0.0f)) ? (0.0f) : (((x) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (x)));
+        *pos = (((x) < 0.0f) ? (0.0f) : (((x) > (((f32)(result_list_count - result_page_rows)))) ? (((f32)(result_list_count - result_page_rows))) : (x)));
         if ((s32)result_list_previous_scroll != (s32)*pos) {
             sound_se_play(0xA9010500U);
         }
         result_list_previous_scroll = *pos;
         n = *target;
         x = *pos;
-        near = ((x > (n) + (0.1f)) ? 0 : ((x < (n) - (0.1f)) ? 0 : 1));
+        near = ((x > n + 0.1f) ? 0 : ((x < (n) - 0.1f) ? 0 : 1));
         if (near != 0) {
             *pos = (f32)n;
             elapsed = (u32)result_list_scroll_end;
