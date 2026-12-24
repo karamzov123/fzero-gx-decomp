@@ -436,7 +436,7 @@ void GameCameraExec(GameCamera *cam) {
             offset_y = preset.y0 + (fovt * (preset.y1 - preset.y0));
             offset_z = preset.z0 + (fovt * (preset.z1 - preset.z0));
             angle = preset.pitch0 + (fovt * (preset.pitch1 - preset.pitch0));
-            if ((s8)camera_get_mode() == 1) fovAdd /= 3.0f;
+            if (camera_get_mode() == 1) fovAdd /= 3.0f;
             fov = 55.0f + fovAdd;
             if (cam->view_preset == 3) {
                 fov = 55.0f;
@@ -453,7 +453,7 @@ void GameCameraExec(GameCamera *cam) {
             k = rate_clamp90(FOVRATE90(speed));
             if (car_flags & 0x400040) {
                 cam->boost_pers = scale_clamp90(cam->pers, 1.35f, 80.0f, 108.0f);
-                if ((s8)camera_get_mode() == 1)
+                if (camera_get_mode() == 1)
                     cam->boost_pers = scale_clamp90(cam->pers, 1.2f, cam->pers, 90.0f);
             } else if ((car_flags & 0x20) && cam->view_preset != 3) {
                 if (cam->boost_frames < 20) cam->boost_frames++;
@@ -468,7 +468,7 @@ void GameCameraExec(GameCamera *cam) {
                         cam->pers = ((cam->pers) + (f32)((0.05f) * ((80.0f) - (cam->pers))));
                     else
                         cam->pers = ((cam->pers) + (f32)((0.1f) * ((80.0f) - (cam->pers))));
-                    if ((s8)camera_get_mode() == 1)
+                    if (camera_get_mode() == 1)
                         cam->pers = ((cam->pers) + (f32)((0.1f) * ((fov) - (cam->pers))));
                 }
             } else {

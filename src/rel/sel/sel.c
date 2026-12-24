@@ -481,11 +481,10 @@ extern void av_load_free_texture_list(void *);
 extern u8 link_stub_one(void);
 Rob sel_partner_robs[4][2]; /* and the ones that come with it */
 s32 sel_magcard_load_state;
-#ifdef __MWERKS__
 extern u8 link_stub_zero_c(void);
+#ifdef __MWERKS__
 extern u8 link_is_state(int);
 #else
-extern int link_stub_zero_c(void);
 extern int link_is_state(void);
 #define link_is_state(records) (link_is_state)()
 #endif

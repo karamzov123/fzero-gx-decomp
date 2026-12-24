@@ -25,7 +25,7 @@ int ADX_DecodeSte4AsMono(const s8 *input, int num_samples, short *output_left,
                 short random_multiplier, short random_increment);
 
 /* Every decoder here is plain C except for one thing: retail loads the parameters passed on the stack later than our
- * compiler does (docs/CRI_COMPILER.md). The pragma serves the unused values that stand in for that. */
+ * compiler does (docs/CRI_COMPILER.md). The pragma is a COMPILER STAND-IN: it keeps the unused values that stand in for that. */
 #pragma opt_dead_assignments off
 int ADX_DecodeSte4(const s8 *input, int num_samples, short *output_l, short delay_l[2],
                 short *output_r, short delay_r[2], short coefficient0, short coefficient1,

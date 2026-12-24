@@ -169,7 +169,7 @@ extern u32 car_get_flags2(u32 index);
 extern void car_get_pos(s32 index, Vec3 *out);
 extern void car_get_prev_pos(int index, Vec3 *out);
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern s32 camera_get_mode(void);
+extern s8 camera_get_mode(void);
 
 #include "game/sound_slot.h"
 
@@ -3311,7 +3311,7 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     s32 faster;
     u8 id;
     s32 view_car;
-    s32 camera_mode;
+    s8 camera_mode;
     f32 speed;
     f32 bend;
     f32 scale;
@@ -3359,7 +3359,7 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
 
     view_car = camera_get_current_view_car();
     camera_mode = camera_get_mode();
-    if (view_car == id && (s8)camera_mode != 9) {
+    if (view_car == id && camera_mode != 9) {
         scale = 1.0f;
     } else if (faster) {
         scale = 1.0f;

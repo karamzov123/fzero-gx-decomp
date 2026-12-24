@@ -3,7 +3,7 @@
 void MPVM2V_Init(void) {
 }
 
-void MPVM2V_Finish(void *context) {
+void MPVM2V_Finish(void) {
 }
 
 void *MPVM2V_Create(void) {

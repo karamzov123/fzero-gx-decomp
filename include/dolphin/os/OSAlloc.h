@@ -15,6 +15,7 @@ void OSDestroyHeap(OSHeapHandle heap);
 OSHeapHandle OSSetCurrentHeap(OSHeapHandle heap);
 void *OSAllocFromHeap(OSHeapHandle heap, u32 size);
 void OSFreeToHeap(OSHeapHandle heap, void *ptr);
+long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line);
 long OSCheckHeap(OSHeapHandle heap);
 
 #endif

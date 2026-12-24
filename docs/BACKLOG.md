@@ -260,6 +260,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   argument) and `subtitle_type_next` (a helper that reads the current character from the object by name). Left outside CRI
   ADX: `enemy_ctrl_update_scripted_mode`, `sound_stream_fade`, `gxutil_set_fog_color`,
   `timer_slot_elapsed_us`.
+  `enemy_ctrl_update_scripted_mode` (2026-12-24): 3,420 combinations of a ratio helper, look-ahead spelling and statement
+  order without the flag all stay at 29 words or more. A dead read or branch in the block does not help either; only the
+  dead pedal compare lowers it (21 words), and the two helpers then fix the registers.
 - **R7 (naming & interfaces — unpaused per owner 2026-12-23; lower priority than R1–R6):** 0 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 
 ## Tools for this work

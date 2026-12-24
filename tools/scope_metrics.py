@@ -21,7 +21,7 @@ PRAGMA_SETTINGS = (r'(?:opt_\w+|optimization_level|scheduling|peephole|global_op
 # a pragma counts as noted when the comment right above it carries a device marker, a CRI marker or a
 # decision/evidence reference (DECISIONS.md entry, owner ruling, SDK source evidence)
 PRAGMA_NOTE = re.compile(r'WARNING: compiler-diff device|COMPILER STAND-IN|DECISIONS\.md|\bowner\b|'
-                         r'\bC\d{2}\b|SDK source has')
+                         r'\bC\d{2}\b|SDK source has|PRAGMA EVIDENCE:|STRIPPED-FUNCTION STAND-IN')
 # configure.py: the DOL library is GC/1.2.5n with cflags_base; module_defaults() reads the REL compilers.
 DOL_DEFAULT_VERSION = 'GC/1.2.5n'
 # directories scanned for the marker and pragma counts (a header can carry them too)

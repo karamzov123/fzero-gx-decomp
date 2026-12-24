@@ -7,7 +7,6 @@
 #include "game/rel_module.h"
 #include "rel/main_rel/heap.h"
 
-extern s32 OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line);
 extern void OSLink(OSModuleHeader *module, void *bss);
 extern void OSLinkFixed(OSModuleHeader *module, void *bss);
 extern u32 rel_loaded_count;

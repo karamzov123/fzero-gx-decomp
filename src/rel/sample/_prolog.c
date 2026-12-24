@@ -10,7 +10,7 @@ extern int DVDClose(DVDFileInfo *);
 #include "ppc_intrinsics.h"
 #include "version.h"
 
-/* the key string lives in .rodata, so the file builds its literals read-only */
+/* PRAGMA EVIDENCE: the key string lives in .rodata, so the file builds its literals read-only */
 #pragma readonly_strings on
 
 extern int prolog_calc_constant(int, int, int, int);
