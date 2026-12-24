@@ -1,4 +1,4 @@
-"""fold_temps.py [--names REGEX] FILE...: folds one-use temporaries into the statement after them.
+"""fold_temps.py [--names REGEX] FILE...: folds one-use temporaries into the statement that uses them.
 
 `t = a; t = 2.0f * t; x = t;` becomes `x = 2.0f * a;` where the object code stays the same in all three regions (the
 comparison is the only judge: every fold is compiled). Only variables whose name matches REGEX are folded; the default is
@@ -12,6 +12,7 @@ from lab import Lab
 
 R = ('GFZE01', 'GFZP01', 'GFZJ01')
 NAMES = r'(scratch_\w+|f?tmp\w*|temp\w*|rand_\w+|\w+_or_\w+|call_\w+|\w+_result|v[0-9]+)'
+REACH = 14  # lines a value may travel to its use; the object comparison decides whether the move is right
 ASSIGN = re.compile(r'^(\s+)(\w+) = (.+);$')
 
 
@@ -49,9 +50,12 @@ def candidates(t, names):
                 continue
             v, e = m[2], m[3]
             j = i + 1
-            while j < b and not lines[j].strip():
+            use = re.compile(r'(?<![\w.>])' + v + r'\b')
+            while j < b and j < i + REACH and not use.search(lines[j]):
                 j += 1
-            n = lines[j]; use = re.compile(r'(?<![\w.>])' + v + r'\b')
+            n = lines[j]
+            if not use.search(n):
+                continue
             if n.lstrip().startswith(('#', '}', 'for', 'while', 'do', 'case', 'else')) or '/*' in n:
                 continue
             k = ASSIGN.match(n)

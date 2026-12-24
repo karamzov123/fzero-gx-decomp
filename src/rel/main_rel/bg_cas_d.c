@@ -741,9 +741,8 @@ void bg_met_update_motes(void *work) {
     mote_count = max_count * mote_field->density;
     if (distance > min_distance) {
         max_scale = 2.0f;
-        scratch_value = 1.5f;
         excess = distance - max_scale;
-        inv_scale = 1.0f / bg_met_clamp(excess, scratch_value, max_scale);
+        inv_scale = 1.0f / bg_met_clamp(excess, 1.5f, max_scale);
         mote_count *= inv_scale;
     }
     particle = mote_field->motes;

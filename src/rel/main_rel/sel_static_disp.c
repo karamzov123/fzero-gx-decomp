@@ -2100,7 +2100,6 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     f32 count;
     s32 period_frames;
     s32 i;
-    f32 scratch_z;
     u32 frame;
     f32 base_z;
     struct ModelCenterView *model_3;
@@ -2194,8 +2193,7 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     i = 0;
     while ((f32)i < count) {
     frame = game_frame_count;
-    scratch_z = i - 5;
-    base_z = scratch_z * spacing;
+    base_z = (i - 5) * spacing;
     model_pos[2] = base_z - (spacing * ((frame % period_frames) / period));
     mathutil_mtxA_from_mtxB();
     mathutil_mtxA_translate(model_pos);
@@ -4898,7 +4896,6 @@ static const GXColor sels_time_left_color_red = {0xFF, 0x00, 0x00, 0x00};
 
 void sels_disp_time_left(void) {
     s32 seconds;
-    f32 scratch_float;
     u32 tens;
     u32 ones;
     s32 is_warning;
@@ -4943,15 +4940,13 @@ void sels_disp_time_left(void) {
             break;
         }
         if (is_warning != 0) {
-            scratch_float = 1.0f - pulse_sin;
             warningEnd = accent;
             warningStart = warning;
-            color = color_blend(&warningStart, &warningEnd, scratch_float);
+            color = color_blend(&warningStart, &warningEnd, (1.0f - pulse_sin));
         } else {
-            scratch_float = 1.0f - pulse_sin;
             normalEnd = accent;
             normalStart = normal;
-            color = color_blend(&normalStart, &normalEnd, scratch_float);
+            color = color_blend(&normalStart, &normalEnd, (1.0f - pulse_sin));
         }
         packet = sprite_default_packet;
         packet.image = 0x9E18;

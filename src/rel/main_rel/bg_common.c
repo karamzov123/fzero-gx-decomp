@@ -886,10 +886,9 @@ void sun_flare_draw_node(void *ord_node) {
         }
         ray_dim = 1.0f - 0.7f * intensity_clamped;
         objput_set_z_mode(1, 3, 0);
-        scratch_value = 8192.0f;
         angle_base = 24576.0f;
         ray_model = flare->model;
-        angle = angle_base + scratch_value * (0.7f * screen_x + screen_y);
+        angle = angle_base + 8192.0f * (0.7f * screen_x + screen_y);
         mathutil_mtxA_push();
         ray_count = flare->count[view];
         angle_acc = ray_count << 16;
@@ -920,11 +919,10 @@ void sun_flare_draw_node(void *ord_node) {
         scratch_value = 1.0f;
         objput_set_mul_color(scratch_value, scratch_value, scratch_value, scratch_value);
         objput_set_z_mode(1, 3, 1);
-        scratch_value = 0.5f * screen_y;
         halo_angle_range = 4096.0f;
         halo_angle_base = 24576.0f;
         halo_model = flare->model;
-        halo_angle = halo_angle_base + halo_angle_range * (screen_x + scratch_value);
+        halo_angle = halo_angle_base + halo_angle_range * (screen_x + (0.5f * screen_y));
         if (intensity > 0.0f) {
             objput_set_z_mode(1, 3, 0);
             mathutil_mtxA_rotate_z((s16)halo_angle);

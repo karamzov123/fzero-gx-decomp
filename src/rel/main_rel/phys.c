@@ -613,9 +613,8 @@ void phys_draw_obj(PhysObj *obj) {
             mathutil_mtxA_rotate_z(angles[2]);
             mathutil_mtxA_rotate_y(angles[1]);
             mathutil_mtxA_rotate_x(angles[0]);
-            unit_or_scale = phys_dir_scale(length);
             scratch_float = 1.0f;
-            mathutil_mtxA_scale_xyz(scratch_float, scratch_float, unit_or_scale);
+            mathutil_mtxA_scale_xyz(scratch_float, scratch_float, phys_dir_scale(length));
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(common_models->entries[7].model);
         }
@@ -2044,7 +2043,6 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     f32 srock_kinetic_friction;
     f32 srock_air_drag;
     u32 seed;
-    u32 rand_value;
     s32 step;
     f32 step_f;
     f32 etank_restitution;
@@ -2171,9 +2169,8 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     obj->shape = 0;
 
     seed = game_rand_seed * 0x676A4B6B + 13259;
-    rand_value = (seed >> 16) & 0x7FFF;
     game_rand_seed = seed;
-    step = (s32)rand_value % 6;
+    step = (s32)((seed >> 16) & 0x7FFF) % 6;
     step_f = step;
     obj->restitution = 0.5f + step_f / 10.0f;
     obj->mass = 100.0f;
