@@ -7,10 +7,6 @@
     ],
     "status": "matching",
     "matching_for": ["GFZP01"],
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "regional_split": [],
     "split_start_for": {
@@ -38,10 +34,6 @@
     ],
     "status": "matching",
     "matching_for": ["GFZJ01"],
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "regional_split": [],
     "split_start_for": {
@@ -167,10 +159,6 @@
     ],
     "status": "matching",
     "matching_for": ["GFZP01"],
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "regional_split": [],
     "split_start_for": {

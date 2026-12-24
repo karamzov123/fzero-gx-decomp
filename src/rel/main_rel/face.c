@@ -181,7 +181,6 @@ s32 face_load(u8 car_index) {
 /* fzgx:end face_load */
 
 /* fzgx:begin face_create_heap */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void face_create_heap(void) {
     uintptr_t result;
 

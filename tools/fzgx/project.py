@@ -46,16 +46,25 @@ def _library(version: Optional[str] = None, flags: str = "", flags_for: Optional
 # Compiler and flags shared by the units of one library, for configure.py and the tools. A unit's
 # library is its "library" entry, else the source prefix below, else only its module's compiler.
 # units.json states mw_version or extra_cflags only where a unit differs, replacing the whole value.
+# -fp_contract off is MWCC's default (Super Monkey Ball's Makefile sets it on for the Metrowerks
+# runtime only); configure.py's base flags turn it on. Game code fuses only in mathutil's asm kernels.
 LIBRARIES = {
     "dol/adx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
     "dol/ahx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline on,noauto"),
-    "dol/av/": _library("GC/2.5"),
-    "dol/render/": _library("GC/2.5"),
+    "dol/av/": _library("GC/2.5", "-fp_contract off"),
+    "dol/axart/": _library(flags="-fp_contract off"),
+    "dol/axfx/": _library(flags="-fp_contract off"),
+    "dol/dvd/": _library(flags="-fp_contract off"),
+    "dol/gx/": _library(flags="-fp_contract off"),
+    "dol/mtx/": _library(flags="-fp_contract off"),
+    "dol/os/": _library(flags="-fp_contract off"),
+    "dol/render/": _library("GC/2.5", "-fp_contract off"),
     # Metrowerks runtime and fdlibm; one compiler with "msl" below, which needs GC/2.5 or later.
     "dol/runtime/": _library("GC/2.6", "-str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
     "dol/sasnd/": _library("GC/1.3.2"),
     "dol/trk/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
     "rel/movie_module/": _library(flags="-use_lmw_stmw on"),
+    "rel/": _library(flags="-fp_contract off"),  # every other REL is game code
     # Metrowerks C library: its files lie in dol/ and dol/runtime/, so they name it. Japan links the debug build.
     "msl": _library("GC/2.6", "-str reuse,pool,readonly -use_lmw_stmw on -inline auto,deferred",
                     {"GFZJ01": "-str reuse,pool,readonly -use_lmw_stmw on -O0,p -opt schedule,peephole "

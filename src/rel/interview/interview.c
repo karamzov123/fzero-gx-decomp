@@ -221,7 +221,6 @@ extern void sprite_restore_wide_anchor(void);
 extern void sels_disp_cup_glow_at_brightness(u8, s32, s32, s32, f32, f32);
 
 
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* interview.c .data in retail order, up to the strings and switch tables of interview_update_debug and interview_draw_debug */
 
 extern InterviewCameraMove interview_camera_default[5];

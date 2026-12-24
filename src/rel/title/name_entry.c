@@ -195,7 +195,6 @@ u8 title_name_entry_closing;
 u8 title_name_entry_resume_requested;
 
 /* fzgx:begin title_name_entry_fixed_letter_task */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 static inline s32 title_name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void title_name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {

@@ -7,8 +7,6 @@
 #include "psvec_copy6.h"
 #include "dolphin/hw_regs.h"
 
-/* Built with -fp_contract off (extra_cflags in units.json): retail never fuses the viewport depth offset. */
-
 #if VERSION != VERSION_PAL
 /* Follows zeldaret/tp (CC0, dcb97bedc84a9a4be8a1475298f1816b09a7eb6e, libs/dolphin/src/gx/GXTransform.c), where it
  * opens the file. Nothing in this game calls it and the linker strips it. REVIEW NOTE: that this build's

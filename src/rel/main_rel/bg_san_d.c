@@ -9,6 +9,7 @@
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_vec_cross_prod.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
@@ -231,11 +232,7 @@ void bg_for_queue_green_light(void *context) {
 
 
 /* .rodata 0x66D0: the literals bg_for_init and bg_for_update_spot_lights pool before this function's own */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} SanVec;
+typedef Vec3 SanVec;
 
 
 typedef struct {
@@ -256,27 +253,6 @@ extern void av_material_set_blend_override(s32, s32);
 extern void mathutil_mtxA_from_scale_xyz(f32, f32, f32);
 extern void av_material_reset_blend_override(void);
 extern void gxutil_set_projectionv(f32 *);
-
-static inline void bg_for_vec_cross(const SanVec *a, const SanVec *b, SanVec *out) {
-    f32 ax, ay, az, bx, bz, by;
-    f32 x, y, z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-    x = ay * bz;
-    y = az * bx;
-    z = ax * by;
-    x = x - az * by;
-    y = y - ax * bz;
-    z = z - ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
 
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in skl_solve_ik */
 void bg_for_draw_green_light(BgForGreenLightNode *handler) {
@@ -314,7 +290,7 @@ void bg_for_draw_green_light(BgForGreenLightNode *handler) {
     }
     car_get_road_forward(car, &fwd);
     car_get_ground_normal(car, &up);
-    bg_for_vec_cross(&fwd, &up, &side);
+    mathutil_vec_cross_prod(&fwd, &up, &side);
     lateral = car_get_progress(car)->rel_xpos;
     camera_get_view_pos(view, &from);
     camera_get_view_interest(view, &to);

@@ -1,5 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
 #include "game/driver.h"
 #include "game/driver_pose.h"
 #include "game/main_rel/car_types.h"

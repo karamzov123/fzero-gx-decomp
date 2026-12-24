@@ -40,6 +40,7 @@
 #include "rel/main_rel/pad_analog.h"
 #include "psvec.h"
 #include "lc_mtx.h"
+#include "mathutil_vec_distance_sq.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
@@ -4534,13 +4535,7 @@ f32 car_calc_fade_alpha(CarBody *car) {
     s8 slot;
     Car *entry;
     Driver *obj;
-    f32 dz;
-    f32 dy;
-    f32 dx;
     f32 dist_sq;
-    f32 z;
-    f32 y;
-    f32 x;
     u16 timer;
     s32 camera;
     f32 cam[3];
@@ -4565,40 +4560,18 @@ f32 car_calc_fade_alpha(CarBody *car) {
                 obj = entry->drivers[0];
                 if (obj == NULL) {
                     camera_get_view_pos(car->camera_slot, (void *)((u32 *)view_pos));
-                    dx = view_pos[0] - car->pos.x;
-                    dy = view_pos[1];
-                    dy -= car->pos.y;
-                    dz = view_pos[2];
-                    dz = dz - car->pos.z;
-                    dist_sq = dx * dx;
-                    dist_sq += dy * dy;
-                    dist_sq += dz * dz;
+                    dist_sq = mathutil_vec_distance_sq((Vec3 *)view_pos, &car->pos);
                     result = CLAMP_LOW_FIRST(CLAMP_LOW_FIRST(dist_sq - 2.3f, 0.0f, 17.0f) / 14.7f, 0.0f, 1.0f);
                 } else {
-                    f32 dz2;
-                    f32 dy2;
                     f32 seat_dist_sq;
                     ofs[0] = 0.0f;
                     ofs[1] = 0.3f + obj->seat.y;
                     ofs[2] = obj->seat.z;
                     mathutil_mtxA_set_3x3(car->body_mtx);
-                    x = car->pos.x;
-                    y = car->pos.y;
-                    z = car->pos.z;
-                    /* translation column of the locked-cache current matrix */
-                    mathutilData->mtxA[0][3] = x;
-                    mathutilData->mtxA[1][3] = y;
-                    mathutilData->mtxA[2][3] = z;
+                    mathutil_mtxA_set_translate(&car->pos);
                     mathutil_mtxA_tf_point((void *)((Vec3 *)ofs), (void *)((Vec3 *)ofs));
                     camera_get_view_pos(car->camera_slot, (void *)((u32 *)cam));
-                    x = cam[0] - ofs[0];
-                    dy2 = cam[1];
-                    dy2 = dy2 - ofs[1];
-                    dz2 = cam[2];
-                    dz2 = dz2 - ofs[2];
-                    seat_dist_sq = x * x;
-                    seat_dist_sq += dy2 * dy2;
-                    seat_dist_sq += dz2 * dz2;
+                    seat_dist_sq = mathutil_vec_distance_sq((Vec3 *)cam, (Vec3 *)ofs);
                     result = CLAMP_LOW_FIRST(CLAMP_LOW_FIRST(seat_dist_sq - 2.3f, 0.0f, 10.0f) / 7.7f, 0.0f, 1.0f);
                 }
             }
@@ -6532,7 +6505,6 @@ static inline f32 car_branch_point_dist_sq(Vec3 *pos, Vec3 *out_pos) {
 }
 
 void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
-    f32 w;
     CarProgress *p;
     CarProgress *q;
     s32 count;
@@ -6566,8 +6538,6 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
     f32 fa;
     f32 fb;
     f32 dot;
-    f32 da;
-    f32 db;
     f32 frac;
     f32 frac2;
     Vec3 pt;
@@ -6810,18 +6780,8 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
                 e = car_get_sect_table();
                 sb = e[count - 1].checkpoints;
                 if (changed != 0 || (PPC_FABS(p->course_length - cur) < 50.0 && PPC_FABS(p->course_length - prev) < 50.0)) {
-                    da = car->pos.x * sb->end_normal.x;
-                    w = p->prev_pos.x;
-                    db = w * sb->end_normal.x;
-                    da += car->pos.y * sb->end_normal.y;
-                    db += p->prev_pos.y * sb->end_normal.y;
-                    w = car->pos.z;
-                    da += w * sb->end_normal.z;
-                    w = p->prev_pos.z;
-                    db += w * sb->end_normal.z;
-                    w = sb->end_distance;
-                    za = w + da;
-                    zb = w + db;
+                    za = sb->end_distance + mathutil_vec_dot_prod(&car->pos, &sb->end_normal);
+                    zb = sb->end_distance + mathutil_vec_dot_prod(&p->prev_pos, &sb->end_normal);
                     below = za < 0.0f;
                     belowPrev = zb < 0.0f;
                     if (below && !belowPrev) {

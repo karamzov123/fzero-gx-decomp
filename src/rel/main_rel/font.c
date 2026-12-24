@@ -1,5 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
-/* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
 #include "minmax.h"
 #include "dol/avfile.h"
 #include "types.h"

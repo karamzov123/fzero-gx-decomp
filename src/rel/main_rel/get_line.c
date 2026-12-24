@@ -1,4 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* get_line.c: the course "line" debug probe. get_line_update prints the player's lateral position on its
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * get_line_sample_point rebuilds a point, its half-width and normal from a recorded sample. */

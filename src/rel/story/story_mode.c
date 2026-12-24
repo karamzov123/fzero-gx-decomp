@@ -4406,7 +4406,6 @@ u32 story_mode_race_flags;
 u32 story_mode_unused_5820_bytes[0x5AF];
 
 /* fzgx:begin _prolog */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void _prolog(void) {
     story_mode_progress = &story_progress;
     story_mode_chapter = &story_mode_chapters[story_mode_progress->chapter];

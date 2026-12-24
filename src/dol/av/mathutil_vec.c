@@ -74,14 +74,11 @@ void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot) {
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 sum;
 
     dx = from->x - target->x;
     dz = from->z - target->z;
     dy = target->y - from->y;
-    sum = dx * dx;
-    sum += dz * dz;
-    rot[0] = mathutil_atan2(dy, mathutil_sqrt(sum));
+    rot[0] = mathutil_atan2(dy, mathutil_sqrt(mathutil_sum_of_sq_2(dx, dz)));
     rot[1] = mathutil_atan2(dx, dz);
     rot[2] = 0;
 }
@@ -90,14 +87,11 @@ void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 dist;
 
     dx = from->x - target->x;
     dy = target->y - from->y;
     dz = from->z - target->z;
-    dist = dx * dx;
-    dist += dz * dz;
-    *pitch = mathutil_atan2(dy, mathutil_sqrt(dist));
+    *pitch = mathutil_atan2(dy, mathutil_sqrt(mathutil_sum_of_sq_2(dx, dz)));
     *yaw = mathutil_atan2(dx, dz);
 }
 
@@ -106,15 +100,12 @@ void mathutil_vec_to_euler(const Vec3 *input, s16 *output) {
     f32 x;
     f32 y;
     f32 z;
-    f32 sum;
 
     dst = output;
     x = -input->x;
     y = input->y;
     z = -input->z;
-    sum = x * x;
-    sum += z * z;
-    dst[0] = mathutil_atan2(y, mathutil_sqrt(sum));
+    dst[0] = mathutil_atan2(y, mathutil_sqrt(mathutil_sum_of_sq_2(x, z)));
     dst[1] = mathutil_atan2(x, z);
     dst[2] = 0;
 }
@@ -123,14 +114,11 @@ void mathutil_vec_to_pitch_yaw(void *vec, s16 *pitch, s16 *yaw) {
     f32 x;
     f32 y;
     f32 z;
-    f32 sum;
 
     x = -(*(f32 *)((u8 *)(vec)));
     y = *(f32 *)((u8 *)(vec) + 4);
     z = -(*(f32 *)((u8 *)(vec) + 8));
-    sum = x * x;
-    sum += z * z;
-    (*pitch) = mathutil_atan2(y, (mathutil_sqrt(sum)));
+    (*pitch) = mathutil_atan2(y, mathutil_sqrt(mathutil_sum_of_sq_2(x, z)));
     (*yaw) = mathutil_atan2(x, z);
 }
 
@@ -161,17 +149,13 @@ void mathutil_mtxA_from_view_look_at_roll(Vec3 *eye, Vec3 *target, s16 roll) {
     f32 dz;
     f32 dy;
     f32 dx;
-    f32 distance;
     s32 angle_x;
     s32 angle_y;
 
     dx = eye->x - target->x;
     dy = target->y - eye->y;
     dz = eye->z - target->z;
-    distance = dx * dx;
-    distance += dz * dz;
-    distance = mathutil_sqrt(distance);
-    angle_x = mathutil_atan2(dy, distance);
+    angle_x = mathutil_atan2(dy, mathutil_sqrt(mathutil_sum_of_sq_2(dx, dz)));
     angle_y = mathutil_atan2(dx, dz);
     mathutil_mtxA_from_rotate_z(-roll);
     mathutil_mtxA_rotate_x((s16)-angle_x);
@@ -183,17 +167,13 @@ void mathutil_mtxA_from_view_look_at(Vec3 *eye, Vec3 *target) {
     f32 dz;
     f32 dy;
     f32 dx;
-    f32 distance;
     s32 angle_x;
     s32 angle_y;
 
     dx = eye->x - target->x;
     dy = target->y - eye->y;
     dz = eye->z - target->z;
-    distance = dx * dx;
-    distance += dz * dz;
-    distance = mathutil_sqrt(distance);
-    angle_x = mathutil_atan2(dy, distance);
+    angle_x = mathutil_atan2(dy, mathutil_sqrt(mathutil_sum_of_sq_2(dx, dz)));
     angle_y = mathutil_atan2(dx, dz);
     mathutil_mtxA_from_rotate_x(-angle_x);
     mathutil_mtxA_rotate_y((s16)-angle_y);
@@ -247,10 +227,7 @@ u16 mathutil_mtxA_get_z_axis_yaw(void) {
 }
 
 void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
-    f32 sum;
     VecPair vec;
-    f32 z;
-    f32 x;
 
     mathutil_mtxA_push(yaw, pitch, roll);
 
@@ -262,11 +239,7 @@ void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
 
     mathutil_mtxA_tf_vec(&vec, &vec);
 
-    x = vec.dir.x;
-    z = vec.dir.z;
-    sum = x * x;
-    sum += z * z;
-    *pitch = mathutil_atan2(vec.dir.y, mathutil_sqrt(sum));
+    *pitch = mathutil_atan2(vec.dir.y, mathutil_sqrt(mathutil_sum_of_sq_2(vec.dir.x, vec.dir.z)));
     *yaw = mathutil_atan2(vec.dir.x, (vec.dir.z)) + -32768;
 
     mathutil_mtxA_from_rotate_y(*yaw);
@@ -434,32 +407,11 @@ void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f3
     mathutil_mtxA_get_3x3(out);
 }
 
-static inline void mathutil_cross4(Vec4 *a, Vec4 *b, Vec4 *out) {
-    f32 ax = a->x;
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 bz = b->z;
-    f32 by = b->y;
-    f32 x;
-    f32 y;
-    f32 z;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 void mathutil_mtx_nlerp_rotation(f32 t, Vec4 *from_rows, Vec4 *to_rows, Vec4 *out) {
     mathutil_vec_lerp((Vec3 *)&from_rows[0], (Vec3 *)&to_rows[0], (Vec3 *)&out[0], t);
     mathutil_vec_lerp((Vec3 *)&from_rows[1], (Vec3 *)&to_rows[1], (Vec3 *)&out[1], t);
-    mathutil_cross4(&out[0], &out[1], &out[2]);
-    mathutil_cross4(&out[2], &out[0], &out[1]);
+    mathutil_vec_cross_prod((Vec3 *)&out[0], (Vec3 *)&out[1], (Vec3 *)&out[2]);
+    mathutil_vec_cross_prod((Vec3 *)&out[2], (Vec3 *)&out[0], (Vec3 *)&out[1]);
     mathutil_vec_normalize_len(&out[0]);
     mathutil_vec_normalize_len(&out[1]);
     mathutil_vec_normalize_len(&out[2]);
@@ -470,8 +422,8 @@ void mathutil_mtxA_nlerp_rotation(f32 t, Vec4 *mtx) {
 
     mathutil_vec_lerp((Vec3 *)&p[0], (Vec3 *)&mtx[0], (Vec3 *)&p[0], t);
     mathutil_vec_lerp((Vec3 *)&p[1], (Vec3 *)&mtx[1], (Vec3 *)&p[1], t);
-    mathutil_cross4(&p[0], &p[1], &p[2]);
-    mathutil_cross4(&p[2], &p[0], &p[1]);
+    mathutil_vec_cross_prod((Vec3 *)&p[0], (Vec3 *)&p[1], (Vec3 *)&p[2]);
+    mathutil_vec_cross_prod((Vec3 *)&p[2], (Vec3 *)&p[0], (Vec3 *)&p[1]);
     mathutil_vec_normalize_len(&p[0]);
     mathutil_vec_normalize_len(&p[1]);
     mathutil_vec_normalize_len(&p[2]);

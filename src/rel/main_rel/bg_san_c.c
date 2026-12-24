@@ -10,6 +10,8 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -293,13 +295,10 @@ void bg_por_update_ship_trail(BgPorShipEffect *effect) {
     dx = source->pos.x - effect->pos.x;
     dy = source->pos.y - effect->pos.y;
     dz = source->pos.z - effect->pos.z;
-    vecs[1].x = dx;
-    vecs[1].y = dy;
     vecs[1].z = dz;
-    dist = dx * dx;
-    dist += dy * dy;
-    dist += dz * dz;
-    dist = mathutil_sqrt(dist);
+    vecs[1].y = dy;
+    vecs[1].x = dx;
+    dist = mathutil_sqrt(mathutil_sum_of_sq_3(dx, dy, dz));
     trail->head = (trail->head + 1) % 128;
     slot = (BgPorRibbon *)((u8 *)trail + trail->head * sizeof(BgPorRibbonPoint));
     mathutil_mtxA_from_translate(&source->pos);
@@ -550,18 +549,6 @@ typedef struct BgPorDrawShipObject {
 typedef struct BgPorTrailRingPoint { Vec3 pos; f32 tex_t; } BgPorTrailRingPoint;
 typedef struct BgPorTrailRing { s16 head; u8 pad_2[6]; BgPorTrailRingPoint upper[128]; BgPorTrailRingPoint lower[128]; } BgPorTrailRing;
 
-static inline void bg_por_vec_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 x = a->y * b->z;
-    f32 y = a->z * b->x;
-    f32 z = a->x * b->y;
-    z -= ((a->y) * b->x);
-    x -= a->z * b->y;
-    y -= a->x * b->z;
-    out->y = y;
-    out->x = x;
-    out->z = z;
-}
-
 #include "dolphin/GXVert.h"
 
 typedef struct BgPorTrailDrawView {
@@ -602,7 +589,7 @@ void bg_por_draw_ship_trail(void *ship_trail) {
                 upper_point = (BgPorTrailRingPoint *)(trail + (next << 4) + 8);
                 psvec_sub(&upper_point->pos, &upper_view_pos, &upper_to_view);
                 psvec_sub(&upper_point->pos, &((BgPorTrailRing *)trail)->upper[upper_index].pos, &upper_segment);
-                bg_por_vec_cross(&upper_to_view, &upper_segment, &upper_cross);
+                mathutil_vec_cross_prod(&upper_to_view, &upper_segment, &upper_cross);
                 if (0.0 != upper_cross.x ||
                     0.0 != upper_cross.y ||
                     0.0 != upper_cross.z) {
@@ -639,7 +626,7 @@ void bg_por_draw_ship_trail(void *ship_trail) {
                 lower_point = (BgPorTrailRingPoint *)((uintptr_t)trail + (lower_next << 4) + 2056);
                 psvec_sub(&lower_point->pos, &lower_view_pos, &lower_to_view);
                 psvec_sub(&lower_point->pos, (trail + (lower_index << 4) + 2056), &lower_segment);
-                bg_por_vec_cross(&lower_to_view, &lower_segment, &lower_cross);
+                mathutil_vec_cross_prod(&lower_to_view, &lower_segment, &lower_cross);
                 if (0.0 != lower_cross.x ||
                     0.0 != lower_cross.y ||
                     0.0 != lower_cross.z) {
@@ -665,21 +652,6 @@ void bg_por_draw_ship_trail(void *ship_trail) {
     }
 }
 
-static inline f32 distance_squared(Vec3 *a, Vec3 *b) {
-    f32 dx = a->x;
-    f32 dy = a->y;
-    f32 dz = a->z;
-
-    dx -= b->x;
-    dy -= b->y;
-    dz -= b->z;
-
-    dx = dx * dx;
-    dx += dy * dy;
-    dx += dz * dz;
-    return dx;
-}
-
 f32 bg_por_nearest_view_dist(Vec3 *pos) {
     Vec3 point;
     u32 i;
@@ -688,10 +660,10 @@ f32 bg_por_nearest_view_dist(Vec3 *pos) {
 
     count = camera_get_view_count();
     camera_get_view_pos(0, &point);
-    best = mathutil_sqrt(distance_squared(pos, &point));
+    best = mathutil_sqrt(mathutil_vec_distance_sq(pos, &point));
     for (i = 1; i < count; i++) {
         camera_get_view_pos(i, &point);
-        best = MIN(best, mathutil_sqrt(distance_squared(pos, &point)));
+        best = MIN(best, mathutil_sqrt(mathutil_vec_distance_sq(pos, &point)));
     }
     return best;
 }

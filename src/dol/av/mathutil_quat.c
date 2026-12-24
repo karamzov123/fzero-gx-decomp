@@ -1,4 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "game/vec3.h"
 #include "mathutil_vec_dot_prod.h"

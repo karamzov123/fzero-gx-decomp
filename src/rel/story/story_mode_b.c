@@ -13,6 +13,7 @@
 #include "dolphin/os/OSError.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
+#include "mathutil.h"
 #include "game/pad.h"
 #include "font.h"
 #include "rel/main_rel/sound_api.h"
@@ -351,14 +352,10 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     f32 x = a->x;
     f32 y = a->y;
     f32 z = a->z;
-    f32 result;
     x -= b->x;
     y -= b->y;
     z -= b->z;
-    result = x*x;
-    result += y*y;
-    result += z*z;
-    return result;
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {

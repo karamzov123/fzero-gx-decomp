@@ -28,7 +28,6 @@
 #include "rel/main_rel/spline_api.h"
 #include "game/language.h"
 #include "game/car_id.h"
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* Emblem paste editor (retail file name "emb_paste_editor.c", __FILE__ of its allocations): pastes saved
  * emblems onto the selected machine's parts in the garage. */
 

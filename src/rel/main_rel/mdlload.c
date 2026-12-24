@@ -13,8 +13,6 @@
 #include "dol/mathutil.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/heap.h"
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
 #include "game/main_rel/course_work.h"
 #include "rel/main_rel/sprite_color.h"

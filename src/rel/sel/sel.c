@@ -729,7 +729,6 @@ u8 sel_game_data_load_started;
 SelAfterMemcardFlags sel_after_memcard_flags;
 
 /* fzgx:begin sel_find_car_cell */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 s16 sel_find_car_cell(s16 *first, s16 *second, s16 third, u32 fourth) {
     return car_map_find_car(second, first, third, fourth, sel_car_map[0], sel_car_map_row_num, sel_car_map_col_num);
 }

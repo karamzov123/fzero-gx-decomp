@@ -1,4 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/race_state.h"

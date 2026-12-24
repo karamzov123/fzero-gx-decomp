@@ -1,5 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 #include "minmax.h"
 #include "game/machine_parameters.h"
 #include "types.h"

@@ -19,6 +19,7 @@
 #include "psvec.h"
 #include "dolphin/os/OSFastCast.h"
 #include "mathutil_lc.h"
+#include "mathutil.h"
 #include "version.h"
 
 
@@ -1587,10 +1588,7 @@ static inline f32 dist_sq(Vec *a, Vec *b) {
     dy -= b->y;
     dz = a->z;
     dz -= b->z;
-    dx *= dx;
-    dx += dy * dy;
-    dx += dz * dz;
-    return dx;
+    return mathutil_sum_of_sq_3(dx, dy, dz);
 }
 
 static inline f32 CLAMP(f32 x, f32 lo, f32 hi) {

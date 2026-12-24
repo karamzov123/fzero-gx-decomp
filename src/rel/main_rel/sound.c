@@ -3105,9 +3105,7 @@ u8 sound_calc_car_volume_and_pan(u32 index, s8 *pan, s8 *span, u8 *vol) {
         dy -= pos.y;
         dz = cam.z;
         dz -= pos.z;
-        distSq = dx * dx;
-        distSq += dy * dy;
-        distSq += dz * dz;
+        distSq = mathutil_sum_of_sq_3(dx, dy, dz);
     }
     if (distSq > 90000.0f) {
         *pan = 0;
@@ -3787,9 +3785,7 @@ void sound_play_se_at_pos(u32 sound_id, TfVec3 *pos)
     dx = dx - pos->x;
     dy = listener[1] - pos->y;
     dz = listener[2] - pos->z;
-    dist_sq = dx * dx;
-    dist_sq += dy * dy;
-    dist_sq += dz * dz;
+    dist_sq = mathutil_sum_of_sq_3(dx, dy, dz);
     if (dist_sq > 250000.0f) {
         return;
     }

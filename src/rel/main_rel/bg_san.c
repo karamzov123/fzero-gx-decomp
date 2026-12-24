@@ -1,5 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
 #include "minmax.h"
 #include "version.h"
 #include "game/scene_models.h"

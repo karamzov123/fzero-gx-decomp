@@ -1,5 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail has no fused multiply-add anywhere in this file. */
 #include "game/rob_motion.h"
 #include "game/scene_models.h"
 #include "rel/profile/profile_modes.h"

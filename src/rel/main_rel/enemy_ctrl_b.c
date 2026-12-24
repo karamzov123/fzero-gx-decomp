@@ -633,7 +633,6 @@ HudLapTimeState hud_lap_times[4];
 struct HudCourseMapMarkFade hud_course_map_mark_fade;
 
 /* fzgx:begin hud_draw_screen */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 static const HudRankFacesLayout hud_rank_faces_layout = {24, 24, 72.0f, 18, 24, 24, 102, 64.0f, 18, 102, 24, 172, 64.0f, 18, 172, 24, 242, 56.0f, 20, 242, 24, 304, 56.0f, 20, 304, 24, 366, 56.0f, 20, 366};
 static const HudRankFacesLayout hud_rank_faces_ac_layout = {20, 21, 72.0f, 18, 21, 20, 100, 58.0f, 17, 100, 20, 164, 58.0f, 17, 164, 20, 228, 50.0f, 19, 228, 20, 284, 50.0f, 19, 284, 20, 339, 50.0f, 19, 339};
 

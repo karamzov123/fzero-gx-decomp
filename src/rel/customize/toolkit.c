@@ -1,4 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/sound_se.h"

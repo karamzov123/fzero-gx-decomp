@@ -1,4 +1,3 @@
-/* Built with GC/2.5 and -fp_contract off (units.json): retail has no fused multiply-adds here. */
 #include "minmax.h"
 #include "types.h"
 #include "rel/main_rel/bitmap_api.h"

@@ -29,6 +29,7 @@
 #include "rel/main_rel/car_test.h"
 #include "rel/main_rel/screen_effect.h"
 #include "mathutil_lc.h"
+#include "mathutil.h"
 #include "version.h"
 #include "game/rand.h"
 #include "rel/main_rel/coli_api.h"
@@ -2249,17 +2250,13 @@ void background_pull_mtx_toward_view(void *center, f32 radius) {
     f32 x;
     f32 y;
     f32 z;
-    f32 squared;
     f32 length;
 
     mathutil_mtxA_tf_point(center, &value);
     x = value.x;
     y = value.y;
     z = value.z;
-    squared = x * x;
-    squared += y * y;
-    squared += z * z;
-    length = mathutil_sqrt(squared);
+    length = mathutil_sqrt(mathutil_sum_of_sq_3(x, y, z));
 
     if (length > 0.01f + radius) {
         mathutil_mtxA_to_mtx(av_system_mathutil_data->scratchMtx);

@@ -206,10 +206,6 @@
       "color_picker_draw"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".data": "toolkit_tools"
@@ -290,10 +286,6 @@
       "customize_emb_mem_exit"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "emblem_maker_get_canvas_index",
@@ -425,10 +417,6 @@
       "toolkit_fill_circle"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".data": "lbl_3_data_3D50"
@@ -487,10 +475,6 @@
       "customize_draw_emblem_paste_view"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "0x2D248",
@@ -589,10 +573,6 @@
       "interview_draw_scrolling_text"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "0x9CA0",
@@ -2011,10 +1991,6 @@
       "av_material_setup_add_color_stage"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
     "collapsed": true
   },
   {
@@ -2122,10 +2098,6 @@
       "disc_error_is_in_poll_callback"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZJ01": {
@@ -2201,10 +2173,6 @@
       "gx_cache_set_z_mode"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
     "collapsed": true
   },
   {
@@ -2236,7 +2204,9 @@
     "status": "matching",
     "extra_cflags": [
       "-opt",
-      "nolifetimes"
+      "nolifetimes",
+      "-fp_contract",
+      "off"
     ],
     "collapsed": true,
     "split_next_for": {
@@ -2308,10 +2278,6 @@
       "mathutil_quat_scale_by_len_sq"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -2325,10 +2291,6 @@
       "mathutil_quat_slerp"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -2570,10 +2532,6 @@
       "AXARTInitArtVolumeMod"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
@@ -2591,10 +2549,6 @@
       "AXART3DSound"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -2604,10 +2558,6 @@
       "AXARTCents"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -2618,10 +2568,6 @@
       "AXARTVolumeEnv"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -2631,10 +2577,6 @@
       "AXARTLfo"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -2645,10 +2587,6 @@
       "AXARTAddArticulator"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
@@ -2717,10 +2655,6 @@
       "AXFXReverbHiCallback"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
@@ -2740,10 +2674,6 @@
       "AXFXReverbStdCallback"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
@@ -3180,11 +3110,7 @@
       "__DVDStoreErrorCode"
     ],
     "status": "matching",
-    "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "collapsed": true
   },
   {
     "module": "main",
@@ -3359,10 +3285,6 @@
     ],
     "status": "matching",
     "collapsed": true,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "GXSetTevOp"
@@ -3398,11 +3320,7 @@
       "GFZP01": {
         ".text": "0x8003A2B8"
       }
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    }
   },
   {
     "module": "main",
@@ -3676,10 +3594,6 @@
     ],
     "status": "matching",
     "collapsed": true,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "GXSetTevIndirect"
@@ -3708,10 +3622,6 @@
     ],
     "status": "matching",
     "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "GXSetGPMetric",
@@ -3771,9 +3681,7 @@
     "extra_cflags": [
       "-O4,s",
       "-use_lmw_stmw",
-      "on",
-      "-inline",
-      "on,noauto"
+      "on"
     ],
     "collapsed": true
   },
@@ -3792,8 +3700,8 @@
       "screen_fade_draw"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "collapsed": true
+    "collapsed": true,
+    "library": "dol/av/"
   },
   {
     "module": "main",
@@ -3858,10 +3766,6 @@
       "C_MTXLightPerspective"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "collapsed": true
   },
   {
@@ -4103,11 +4007,7 @@
       "OSUnlink",
       "__OSModuleInit"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ]
+    "status": "matching"
   },
   {
     "module": "main",
@@ -4243,11 +4143,7 @@
       "OSClearStack"
     ],
     "status": "matching",
-    "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "collapsed": true
   },
   {
     "module": "main",
@@ -4288,8 +4184,8 @@
       "OSGetAllocCellSize"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "collapsed": true
+    "collapsed": true,
+    "library": "dol/av/"
   },
   {
     "module": "main",
@@ -5440,10 +5336,7 @@
     "symbols": [
       "JpegDecReadBit"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-O2"
-    ]
+    "status": "matching"
   },
   {
     "module": "main",
@@ -6035,11 +5928,7 @@
       "pad_get_controller_kind",
       "pad_clear_pending_buttons"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6184,11 +6073,7 @@
       "ax_get_car_number",
       "ax_get_dummy_course_record"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6203,11 +6088,7 @@
       "check_draw_tag_text",
       "check_get_car_with_port"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6362,11 +6243,7 @@
       "bg_curve_eval_key",
       "bg_curve_eval_key_cursor"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6382,11 +6259,7 @@
       "peek_z_add_node",
       "peek_z_remove_node"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6424,11 +6297,7 @@
       "bg_aur_register_model",
       "bg_aur_register_entry"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6474,11 +6343,7 @@
       "bg_cas_register_model",
       "bg_cas_register_entry"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6563,11 +6428,7 @@
       "bg_mut_register_model",
       "bg_mut_register_entry"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6616,11 +6477,7 @@
           "start_gate_update_view"
         ]
       }
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    }
   },
   {
     "module": "main_rel",
@@ -6661,11 +6518,7 @@
       "bg_lig_spawn_thunder",
       "bg_lig_spawn_smoke"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6701,11 +6554,7 @@
       "bg_san_calc_flag_normals",
       "bg_san_free_flag"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6793,11 +6642,7 @@
       "bg_tow_register_model",
       "bg_tow_register_entry"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6807,11 +6652,7 @@
       "bg_win_set_string_table",
       "bg_win_translate_string"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6825,11 +6666,7 @@
       "cmd_code_poll_pads",
       "calc_mul_sub_add"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -6860,10 +6697,6 @@
       "game_result_get_player_ptr"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -7341,10 +7174,6 @@
       "burner_calc_near_camera_fade"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -7463,11 +7292,7 @@
           "camera_blend_goal_move"
         ]
       }
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    }
   },
   {
     "module": "main_rel",
@@ -7506,7 +7331,8 @@
     ],
     "status": "matching",
     "extra_cflags": [
-      "-inline on,noauto",
+      "-inline",
+      "on,noauto",
       "-fp_contract",
       "off"
     ]
@@ -7811,11 +7637,7 @@
       "cloth_update_dangle_mode",
       "cloth_update_spin_mode"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -7878,10 +7700,6 @@
       "coli_pass_time_extension_gate"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -7953,10 +7771,6 @@
       "car_phys_clear_course_state"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -8038,11 +7852,7 @@
       "debug_text_set_color",
       "debug_text_clear"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -8262,10 +8072,6 @@
       "effect_exit_car_bomb_missile_smoke"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -8323,10 +8129,6 @@
       "effect_car_spawn_dirt"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -8353,10 +8155,6 @@
       "enemy_ctrl_set_enabled"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_symbols": [
       "enemy_ctrl_unused_bytes_9_to_13"
     ]
@@ -8414,10 +8212,6 @@
       "hud_draw_energy_meter_for_operation"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "efb_peek_is_enabled",
@@ -8460,10 +8254,10 @@
     ],
     "status": "matching",
     "extra_cflags": [
-      "-fp_contract",
-      "off",
       "-opt",
-      "nopropagation,nodeadstore"
+      "nopropagation,nodeadstore",
+      "-fp_contract",
+      "off"
     ],
     "tu": "rel/main_rel/enemy_ctrl_d.c"
   },
@@ -8491,11 +8285,7 @@
       "face_restore_heap",
       "face_get_heap"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -8579,10 +8369,6 @@
       "font_set_anchor"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -8782,10 +8568,6 @@
       "game_is_restart_pending"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZP01": {
         ".text": [
@@ -8870,11 +8652,7 @@
       "get_line_sample_point",
       "get_line_get_cur_frame"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -8984,10 +8762,6 @@
         ".data": "lbl_1_data_3E8C8"
       }
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_start_for": {
       "GFZJ01": {
         ".bss": "ghost_run_time"
@@ -9063,11 +8837,7 @@
           "live_camera_update_stage_shot"
         ]
       }
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    }
   },
   {
     "module": "main_rel",
@@ -9214,11 +8984,7 @@
       "bg_lig_update_undrawn_clouds",
       "bg_lig_register_model"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -9410,10 +9176,6 @@
         ".bss": "enemy_ctrl_cpu_slots"
       }
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_symbols": [
       "debug_save_last",
       "debug_save_buffer"
@@ -9481,11 +9243,7 @@
       "skl_rotate_mtxA_x_axis_to",
       "skl_solve_ik"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -9644,11 +9402,7 @@
       "phys_shadow_volumes_view_callback",
       "PhysShadowPreRend"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -9872,11 +9626,7 @@
       "bg_rai_register_model",
       "bg_rai_register_entry"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -10179,10 +9929,6 @@
       "stage_reset"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "StageCalc"
@@ -10224,10 +9970,6 @@
       "stage_draw_select"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -10425,11 +10167,7 @@
         ".rodata": "result_rank_font_packet",
         ".data": "lbl_1_data_42198"
       }
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    }
   },
   {
     "module": "main_rel",
@@ -10481,10 +10219,6 @@
       "result_draw_none"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "0x14A87C",
@@ -10551,10 +10285,6 @@
       "name_entry_censor_name"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_start_for": {
       "GFZP01": {
         ".text": "result_get_wide_char"
@@ -10637,10 +10367,6 @@
       "parts_free_car_emblems"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "bg_aur_load",
@@ -10812,11 +10538,7 @@
       "spline_quat_slerp",
       "spline_quat_nlerp"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -10835,11 +10557,7 @@
       "bg_fir_register_model",
       "bg_fir_register_entry"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "main_rel",
@@ -11083,11 +10801,7 @@
         ".rodata": "lbl_1_rodata_2870",
         ".bss": "ord_tbl_nodes"
       }
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    }
   },
   {
     "module": "main_rel",
@@ -12963,10 +12677,6 @@
       "option_find_half_width_char"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "option_card_files_init",
@@ -12996,10 +12706,6 @@
       "option_name_entry_resume"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "0xE1E0",
@@ -13125,11 +12831,7 @@
       "pilotpoint_draw_card_messages",
       "pilotpoint_has_password"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "profile",
@@ -13164,10 +12866,6 @@
     ],
     "status": "matching",
     "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".text": "profile_draw_title_bar",
@@ -13201,10 +12899,6 @@
       "MovieProfileDisp"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "0x6A44",
@@ -13281,10 +12975,6 @@
       "name_entry_confirm"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "0x25D28",
@@ -13447,12 +13137,6 @@
       "sel_update_slide"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off",
-      "-inline",
-      "on,noauto"
-    ],
     "split_resize_for": {
       "GFZP01": {
         ".text": [
@@ -13566,10 +13250,6 @@
       "sel_show_custom_car_models"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZP01": {
         ".text": [
@@ -13663,10 +13343,6 @@
       "story_mode_free_stream_buffer"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_next_for": {
       "GFZJ01": {
         ".text": "Scenario_Init",
@@ -13717,10 +13393,6 @@
       "title_name_entry_resume"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZJ01": {
         ".text": [
@@ -13794,11 +13466,7 @@
       "license_card_skew_callback",
       "operation_draw_pointer"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "title",
@@ -13814,11 +13482,7 @@
       "title_ranking_screen_update",
       "title_ranking_screen_exit"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "status": "matching"
   },
   {
     "module": "title",
@@ -13945,12 +13609,6 @@
       "winning_get_spade_count"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto",
-      "-fp_contract",
-      "off"
-    ],
     "split_resize_for": {
       "GFZP01": {
         ".text": [

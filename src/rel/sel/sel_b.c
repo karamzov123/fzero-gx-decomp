@@ -1093,7 +1093,6 @@ u32 sel_challenger_waiting_shown[2];
 f32 sel_engine_text_offset[0x67];
 
 /* fzgx:begin sel_disp_vs_player_num_menu */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void sel_disp_vs_player_num_menu(void) {
     u8 * unused_rodata_ptr;
     RaceSelect *race_setup;

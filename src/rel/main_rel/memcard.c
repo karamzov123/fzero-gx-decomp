@@ -1,5 +1,3 @@
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
- * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 /* the TU defines these objects; header declarations are renamed out of the way */
 #define memcard_buffers_swapped memcard_buffers_swapped_header_decl
 #define memcard_slots memcard_slots_header_decl

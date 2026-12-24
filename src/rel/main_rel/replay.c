@@ -9,6 +9,7 @@
 #include "game/machine_record.h"
 #include "game/replay_state.h"
 #include "ppc_intrinsics.h"
+#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 #include "rel/main_rel/screen_effect_api.h"
@@ -427,9 +428,6 @@ void ReplayInfoEncode(ReplayState *state) {
     s8 slot;
     Vec3 pos;
     Vec3 other;
-    f32 dz;
-    f32 dy;
-    f32 dx;
     track = (ReplayRankTrack *)&state->buffer->event_count;
     if (!replay_is_recording_inline() || replay_is_paused()) {
         return;
@@ -467,16 +465,7 @@ void ReplayInfoEncode(ReplayState *state) {
                 k = i;
                 for (j = i + 1; j < count; j++) {
                     car_get_pos(j, &other);
-                    dx = other.x;
-                    dx = dx - pos.x;
-                    dy = other.y;
-                    dy = dy - pos.y;
-                    dz = other.z;
-                    dz = dz - pos.z;
-                    dx = dx * dx;
-                    dx = dy * dy + dx;
-                    dx = dz * dz + dx;
-                    if (dx < 25.0f) {
+                    if (mathutil_vec_distance_sq(&other, &pos) < 25.0f) {
                         if (car_get_course_gap(k, j) < 5.0f) {
                             replay_add_event(state, i, j, 2, value);
                             break;

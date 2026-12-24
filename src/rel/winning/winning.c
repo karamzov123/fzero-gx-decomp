@@ -314,7 +314,6 @@ void winning_draw_diamond_cup_unlocked(f32 alpha);
 void winning_draw_master_class_unlocked(f32 alpha);
 
 /* fzgx:begin _prolog */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 char *winning_place_motion_names[4] = {"WIN_1ST", "WIN_2ND", "WIN_3RD", "WIN_4TH"};
 char *winning_debug_color_names[4] = {"BLACK", "GRAY", "BLUE", "WHITE?"};
 SubmodeEntry winning_submodes[2] = {

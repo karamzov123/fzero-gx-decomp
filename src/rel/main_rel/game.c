@@ -1140,7 +1140,6 @@ u32 game_capture_frame_threshold;
 u8 game_capture_arq_request[0x238];
 
 /* fzgx:begin dummy_count_up */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. A debug print that no code calls. It
  * keeps four strings in .data and the .data pool first in the file. */
 static void game_debug_scenario(s32 cup) {

@@ -521,7 +521,6 @@ s32 pilotpoint_next_submode;
 PPReward pilotpoint_rewards[54];
 
 /* fzgx:begin _prolog */
-/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void _prolog(void) {
     RaceState race;
 
