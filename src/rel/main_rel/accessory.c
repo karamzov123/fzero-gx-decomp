@@ -3123,8 +3123,9 @@ void accessory_update_arrow_mant(Accessory *acc) {
   for (move_idx = 0, move_node = acc->nodes; move_idx < acc->node_count; move_idx++, move_node++) {
    if (!(move_node->flags & 1)) {
     move_node->prev = move_node->pos;
-    move_node->pos.y -= 0.5 * (g = 0.0027222224f);
-    move_node->vel.y -= 0.0027222224f;
+    g = 0.0027222224f;
+    move_node->pos.y -= 0.5 * g;
+    move_node->vel.y -= g;
     if (move_node->pos.y < 0.01f) {
      move_node->flags |= 4;
      psvec_scale_add(&move_node->pos, &move_node->vel, 0.03f, &move_node->pos);

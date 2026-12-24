@@ -6731,9 +6731,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-O2"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main",

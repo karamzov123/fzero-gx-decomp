@@ -3445,8 +3445,8 @@ void effect_draw_car_spark(EffectObject *effect) {
         effect_extrapolate(&b.pos, &prev, &a.pos);
         mathutil_mtxA_from_identity();
         dist = mathutil_sqrt(mathutil_vec_distance_sq(&a.pos, &b.pos));
-        mid.x = 0.5f * (a.pos.x + (dy = b.pos.y));
-        mid.y = 0.5f * (a.pos.y + dy);
+        mid.x = 0.5f * (a.pos.x + b.pos.y);
+        mid.y = 0.5f * (a.pos.y + b.pos.y);
         mid.z = 0.5f * (a.pos.z + b.pos.z);
         if (test_sphere_in_frustum(&mid, 0.5f * dist) != 0) {
             t = a.pos.z;

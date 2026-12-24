@@ -1751,8 +1751,7 @@ void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f32 stre
     EffectObject work;
     Vec3 pos;
     Vec3 dir;
-    f32 side[3];
-    f32 *side_p = side;        /* keeps side in memory, as retail does */
+    Vec3 side;
     u8 count;
     CarBody *state;
     f32 k;
@@ -1792,10 +1791,10 @@ void effect_car_spawn_thunder02(EffectObject *src, void *ground_normal, f32 stre
         work.color.x = ((255.0f * (0.5f * (1.0f + t))) / 255.0f) * k;
         work.color.y = (85.0f * t) / 255.0f;
         work.color.z = work.color.y * (1.0f - k);
-        mathutil_cross_3(&src->vel, &work.per_type_vec_b, side);
-        work.dir.x = side[0] + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.y = side[1] + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.z = side[2] + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        mathutil_cross_3(&src->vel, &work.per_type_vec_b, (f32 *)&side);
+        work.dir.x = side.x + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        work.dir.y = side.y + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        work.dir.z = side.z + (0.4f * (effect_rand15() / 32767.0f - 0.5f));
         mathutil_vec_normalize_len(&work.dir);
         work.per_type_short_a = 24;
         if (state->camera_slot != -1) {
@@ -3053,10 +3052,8 @@ static void effect_car_stripped_two_hundred_range_constants(f32 *f) {
 void effect_car_spawn_ufo_thunder02(EffectObject *car) {
     EffectObject work;
     Vec3 pos;
-    /* side shares a home with dir, whose address escapes to mathutil_mtxA_tf_point */
     Vec3 dir;
-    f32 side[3];
-    f32 *side_p = side;
+    Vec3 side;
     s32 count;
     f32 t;
 
@@ -3117,10 +3114,10 @@ void effect_car_spawn_ufo_thunder02(EffectObject *car) {
         work.color.x = (128.0f * t) / 255.0f;
         work.color.y = (224.0f * t) / 255.0f;
         work.color.z = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
-        mathutil_cross_3(&car->vel, &work.per_type_vec_b, side);
-        work.dir.x = side[0] + (f32)(0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.y = side[1] + (f32)(0.4f * (effect_rand15() / 32767.0f - 0.5f));
-        work.dir.z = side[2] + (f32)(0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        mathutil_cross_3(&car->vel, &work.per_type_vec_b, (f32 *)&side);
+        work.dir.x = side.x + (f32)(0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        work.dir.y = side.y + (f32)(0.4f * (effect_rand15() / 32767.0f - 0.5f));
+        work.dir.z = side.z + (f32)(0.4f * (effect_rand15() / 32767.0f - 0.5f));
         mathutil_vec_normalize_len(&work.dir);
         work.per_type_short_a = 24;
         effect_spawn_for_car_pool2(&work);
