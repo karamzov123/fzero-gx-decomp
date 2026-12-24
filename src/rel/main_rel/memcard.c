@@ -178,7 +178,8 @@ typedef struct MemcardCheckEntry {
 } MemcardCheckEntry;
 
 /* memcard_start_request */
-typedef void (*MemcardStartFunc)(MemcardRequest *, CardTask *);
+typedef void (*MemcardStartFunc)(MemcardRequest *request, CardTask *task);
+typedef void (*MemcardChannelFunc)(CardTask *task);
 
 
 
@@ -450,11 +451,11 @@ void memcard_init(void);
 void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param);
 void memcard_update_slot_select(void);
 void memcard_enter_halt(CardTask *card_slot);
-void memcard_update_halt(void);
+void memcard_update_halt(CardTask *task);
 void memcard_enter_error(CardTask *obj);
-void memcard_update_error(void);
+void memcard_update_error(CardTask *task);
 void memcard_enter_nosave_exit(CardTask *data);
-void memcard_update_nosave_exit(void);
+void memcard_update_nosave_exit(CardTask *task);
 void memcard_detach_callback(int index);
 void memcard_enter_mount(CardTask *obj);
 void memcard_update_mount(CardTask *task);
@@ -483,7 +484,7 @@ void memcard_update_create_tmp(CardTask *task);
 void memcard_enter_get_stat(CardTask *task);
 void memcard_update_get_stat(CardTask *task);
 void memcard_enter_save_tmp(CardTask *task);
-void memcard_update_save_tmp(void *card_slot);
+void memcard_update_save_tmp(CardTask *card_slot);
 void memcard_enter_save_sector_tmp(CardTask *task);
 void memcard_update_save_sector_tmp(CardTask *target);
 void memcard_enter_save_header_tmp(CardTask *task);
@@ -497,54 +498,54 @@ void memcard_update_rename(CardTask *target);
 void memcard_enter_check_free_last(CardTask *target);
 void memcard_update_check_free_last(CardTask *target);
 void memcard_enter_save_end(CardTask *card_slot);
-void memcard_update_save_end(void);
+void memcard_update_save_end(CardTask *task);
 void memcard_enter_noload_exit(CardTask *data);
-void memcard_update_noload_exit(void);
+void memcard_update_noload_exit(CardTask *task);
 void memcard_enter_noload_exit_nomsg(CardTask *self);
-void memcard_update_noload_exit_nomsg(void);
+void memcard_update_noload_exit_nomsg(CardTask *task);
 void memcard_enter_format_end(CardTask *data);
-void memcard_update_format_end(void);
-void memcard_enter_load_file(void *task);
-void memcard_update_load_file(void *task);
+void memcard_update_format_end(CardTask *task);
+void memcard_enter_load_file(CardTask *task);
+void memcard_update_load_file(CardTask *task);
 void memcard_enter_load_end(CardTask *card_slot);
-void memcard_update_load_end(void);
+void memcard_update_load_end(CardTask *task);
 void memcard_enter_nolist_exit(CardTask *state);
-void memcard_update_nolist_exit(void);
-uintptr_t memcard_enter_get_list(CardTask *card_slot);
+void memcard_update_nolist_exit(CardTask *task);
+void memcard_enter_get_list(CardTask *card_slot);
 void memcard_update_get_list(CardTask *obj);
 void memcard_enter_get_list_nobar(CardTask *self);
 void memcard_update_get_list_nobar(CardTask *state);
-void memcard_enter_list_end(void *card_slot);
-void memcard_update_list_end(void);
+void memcard_enter_list_end(CardTask *card_slot);
+void memcard_update_list_end(CardTask *task);
 void memcard_enter_check_end(CardTask *obj);
-void memcard_update_check_end(void);
-void memcard_enter_delete_name(CardTask* obj);
-void memcard_update_delete_name(CardTask* obj);
-void memcard_enter_nodel_exit(CardTask* obj);
-void memcard_update_nodel_exit(void);
-void memcard_enter_delete_end(CardTask* obj);
-void memcard_update_delete_end(void);
-void memcard_enter_get_list_middle(void);
-void memcard_update_get_list_middle(void *card_slot);
-void memcard_enter_encoding(u8 *chan);
-void memcard_update_encoding(void);
+void memcard_update_check_end(CardTask *task);
+void memcard_enter_delete_name(CardTask *obj);
+void memcard_update_delete_name(CardTask *obj);
+void memcard_enter_nodel_exit(CardTask *obj);
+void memcard_update_nodel_exit(CardTask *task);
+void memcard_enter_delete_end(CardTask *obj);
+void memcard_update_delete_end(CardTask *task);
+void memcard_enter_get_list_middle(CardTask *task);
+void memcard_update_get_list_middle(CardTask *card_slot);
+void memcard_enter_encoding(CardTask *task);
+void memcard_update_encoding(CardTask *task);
 void memcard_enter_attribute(CardTask *obj);
 void memcard_update_attribute(CardTask *object);
 void memcard_start_save_mode(MemcardRequest *request, CardTask *object);
 void memcard_update_save_mode(CardTask *a);
 void memcard_start_save_sector_mode(MemcardRequest *request, CardTask *operation);
 void memcard_update_save_sector_mode(CardTask *card_slot);
-void memcard_start_load_mode(void *request, void *card_slot);
+void memcard_start_load_mode(MemcardRequest *request, CardTask *card_slot);
 void memcard_update_load_mode(CardTask *card_slot);
 void memcard_start_list_mode(MemcardRequest *request, CardTask *task);
-void memcard_update_list_mode(void *card_slot);
+void memcard_update_list_mode(CardTask *card_slot);
 void memcard_add_list_entry(CardTask *ctx, s32 file_type);
 void memcard_start_list_and_load_mode(MemcardRequest *request, CardTask *task);
 void memcard_update_list_and_load_mode(CardTask *ctx);
 void memcard_start_delete_mode(MemcardRequest *request, CardTask *task);
 void memcard_update_delete_mode(CardTask *card_slot);
 void memcard_start_check_mode(MemcardRequest *request, CardTask *task);
-void memcard_update_check_mode(void *card_slot);
+void memcard_update_check_mode(CardTask *card_slot);
 void memcard_update(void);
 void memcard_replace_text(char *destination, void *text, const char *placeholder, const char *replacement);
 void memcard_draw_slot_select(void);
@@ -1802,46 +1803,46 @@ static char memcard_str_memsub_encoding[16] = "MEMSUB_ENCODING";
 static char memcard_str_memsub_attribute[20] = "MEMSUB_ATTRIBUTE";
 static char *memcard_submode_names[41] = {memcard_str_memsub_halt, memcard_str_memsub_error, memcard_str_memsub_nosave_exit, memcard_str_memsub_mount, memcard_str_memsub_check, memcard_str_memsub_format_query, memcard_str_memsub_format, memcard_str_memsub_get_serial, memcard_str_memsub_delete_tmp, memcard_str_memsub_check_free, memcard_str_memsub_check_exist, memcard_str_memsub_overwrite_query, memcard_str_memsub_delete_file, memcard_str_memsub_create_tmp, memcard_str_memsub_get_stat, memcard_str_memsub_save_tmp, memcard_str_memsub_set_stat, memcard_str_memsub_delete_old, memcard_str_memsub_rename, memcard_str_memsub_check_free_last, memcard_str_memsub_save_end, memcard_str_memsub_noload_exit, memcard_str_memsub_format_end, memcard_str_memsub_load_file, memcard_str_memsub_load_end, memcard_str_memsub_get_list, memcard_str_memsub_list_end, memcard_str_memsub_nolist_exit, memcard_str_memsub_delete_name, memcard_str_memsub_delete_end, memcard_str_memsub_nodel_exit, memcard_str_memsub_nofile_checkfree, memcard_str_memsub_noload_exit_nomsg, memcard_str_memsub_get_list_middle, memcard_str_memsub_check_end, memcard_str_memsub_get_list_nobar, memcard_str_memsub_save_sector_tmp, memcard_str_memsub_save_header_tmp, memcard_str_memsub_encoding, memcard_str_memsub_attribute, 0};
 #if VERSION == VERSION_JPN
-static void *memcard_mode_start_funcs[8] = {
-    (void *)memcard_start_save_mode, (void *)memcard_start_save_sector_mode, (void *)memcard_start_load_mode, (void *)memcard_start_list_mode, (void *)memcard_start_list_and_load_mode, (void *)memcard_start_delete_mode,
-    (void *)memcard_start_check_mode, 0,
+static MemcardStartFunc memcard_mode_start_funcs[8] = {
+    memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode, memcard_start_list_and_load_mode, memcard_start_delete_mode,
+    memcard_start_check_mode, 0,
 };
 #else
-static void *memcard_mode_start_funcs[8] = {(void *)memcard_start_save_mode, (void *)memcard_start_save_sector_mode, (void *)memcard_start_load_mode, (void *)memcard_start_list_mode, (void *)memcard_start_list_and_load_mode, (void *)memcard_start_delete_mode, (void *)memcard_start_check_mode, 0};
+static MemcardStartFunc memcard_mode_start_funcs[8] = {memcard_start_save_mode, memcard_start_save_sector_mode, memcard_start_load_mode, memcard_start_list_mode, memcard_start_list_and_load_mode, memcard_start_delete_mode, memcard_start_check_mode, 0};
 #endif
 #if VERSION == VERSION_JPN
-static void *memcard_mode_update_funcs[8] = {
-    (void *)memcard_update_save_mode, (void *)memcard_update_save_sector_mode, (void *)memcard_update_load_mode, (void *)memcard_update_list_mode, (void *)memcard_update_list_and_load_mode, (void *)memcard_update_delete_mode,
-    (void *)memcard_update_check_mode, 0,
+static MemcardChannelFunc memcard_mode_update_funcs[8] = {
+    memcard_update_save_mode, memcard_update_save_sector_mode, memcard_update_load_mode, memcard_update_list_mode, memcard_update_list_and_load_mode, memcard_update_delete_mode,
+    memcard_update_check_mode, 0,
 };
 #else
-static void *memcard_mode_update_funcs[8] = {(void *)memcard_update_save_mode, (void *)memcard_update_save_sector_mode, (void *)memcard_update_load_mode, (void *)memcard_update_list_mode, (void *)memcard_update_list_and_load_mode, (void *)memcard_update_delete_mode, (void *)memcard_update_check_mode, 0};
+static MemcardChannelFunc memcard_mode_update_funcs[8] = {memcard_update_save_mode, memcard_update_save_sector_mode, memcard_update_load_mode, memcard_update_list_mode, memcard_update_list_and_load_mode, memcard_update_delete_mode, memcard_update_check_mode, 0};
 #endif
 #if VERSION == VERSION_JPN
-static void *memcard_submode_enter_funcs[41] = {
-    (void *)memcard_enter_halt, (void *)memcard_enter_error, (void *)memcard_enter_nosave_exit, (void *)memcard_enter_mount, (void *)memcard_enter_check, (void *)memcard_enter_format_query,
-    (void *)memcard_enter_format, (void *)memcard_enter_get_serial, (void *)memcard_enter_delete_tmp, (void *)memcard_enter_check_free, (void *)memcard_enter_check_exist, (void *)memcard_enter_overwrite_query,
-    (void *)memcard_enter_delete_file, (void *)memcard_enter_create_tmp, (void *)memcard_enter_get_stat, (void *)memcard_enter_save_tmp, (void *)memcard_enter_set_stat, (void *)memcard_enter_delete_old,
-    (void *)memcard_enter_rename, (void *)memcard_enter_check_free_last, (void *)memcard_enter_save_end, (void *)memcard_enter_noload_exit, (void *)memcard_enter_format_end, (void *)memcard_enter_load_file,
-    (void *)memcard_enter_load_end, (void *)memcard_enter_get_list, (void *)memcard_enter_list_end, (void *)memcard_enter_nolist_exit, (void *)memcard_enter_delete_name, (void *)memcard_enter_delete_end,
-    (void *)memcard_enter_nodel_exit, (void *)memcard_enter_nofile_checkfree, (void *)memcard_enter_noload_exit_nomsg, (void *)memcard_enter_get_list_middle, (void *)memcard_enter_check_end, (void *)memcard_enter_get_list_nobar,
-    (void *)memcard_enter_save_sector_tmp, (void *)memcard_enter_save_header_tmp, (void *)memcard_enter_encoding, (void *)memcard_enter_attribute, 0,
+static MemcardChannelFunc memcard_submode_enter_funcs[41] = {
+    memcard_enter_halt, memcard_enter_error, memcard_enter_nosave_exit, memcard_enter_mount, memcard_enter_check, memcard_enter_format_query,
+    memcard_enter_format, memcard_enter_get_serial, memcard_enter_delete_tmp, memcard_enter_check_free, memcard_enter_check_exist, memcard_enter_overwrite_query,
+    memcard_enter_delete_file, memcard_enter_create_tmp, memcard_enter_get_stat, memcard_enter_save_tmp, memcard_enter_set_stat, memcard_enter_delete_old,
+    memcard_enter_rename, memcard_enter_check_free_last, memcard_enter_save_end, memcard_enter_noload_exit, memcard_enter_format_end, memcard_enter_load_file,
+    memcard_enter_load_end, memcard_enter_get_list, memcard_enter_list_end, memcard_enter_nolist_exit, memcard_enter_delete_name, memcard_enter_delete_end,
+    memcard_enter_nodel_exit, memcard_enter_nofile_checkfree, memcard_enter_noload_exit_nomsg, memcard_enter_get_list_middle, memcard_enter_check_end, memcard_enter_get_list_nobar,
+    memcard_enter_save_sector_tmp, memcard_enter_save_header_tmp, memcard_enter_encoding, memcard_enter_attribute, 0,
 };
 #else
-static void *memcard_submode_enter_funcs[41] = {(void *)memcard_enter_halt, (void *)memcard_enter_error, (void *)memcard_enter_nosave_exit, (void *)memcard_enter_mount, (void *)memcard_enter_check, (void *)memcard_enter_format_query, (void *)memcard_enter_format, (void *)memcard_enter_get_serial, (void *)memcard_enter_delete_tmp, (void *)memcard_enter_check_free, (void *)memcard_enter_check_exist, (void *)memcard_enter_overwrite_query, (void *)memcard_enter_delete_file, (void *)memcard_enter_create_tmp, (void *)memcard_enter_get_stat, (void *)memcard_enter_save_tmp, (void *)memcard_enter_set_stat, (void *)memcard_enter_delete_old, (void *)memcard_enter_rename, (void *)memcard_enter_check_free_last, (void *)memcard_enter_save_end, (void *)memcard_enter_noload_exit, (void *)memcard_enter_format_end, (void *)memcard_enter_load_file, (void *)memcard_enter_load_end, (void *)memcard_enter_get_list, (void *)memcard_enter_list_end, (void *)memcard_enter_nolist_exit, (void *)memcard_enter_delete_name, (void *)memcard_enter_delete_end, (void *)memcard_enter_nodel_exit, (void *)memcard_enter_nofile_checkfree, (void *)memcard_enter_noload_exit_nomsg, (void *)memcard_enter_get_list_middle, (void *)memcard_enter_check_end, (void *)memcard_enter_get_list_nobar, (void *)memcard_enter_save_sector_tmp, (void *)memcard_enter_save_header_tmp, (void *)memcard_enter_encoding, (void *)memcard_enter_attribute, 0};
+static MemcardChannelFunc memcard_submode_enter_funcs[41] = {memcard_enter_halt, memcard_enter_error, memcard_enter_nosave_exit, memcard_enter_mount, memcard_enter_check, memcard_enter_format_query, memcard_enter_format, memcard_enter_get_serial, memcard_enter_delete_tmp, memcard_enter_check_free, memcard_enter_check_exist, memcard_enter_overwrite_query, memcard_enter_delete_file, memcard_enter_create_tmp, memcard_enter_get_stat, memcard_enter_save_tmp, memcard_enter_set_stat, memcard_enter_delete_old, memcard_enter_rename, memcard_enter_check_free_last, memcard_enter_save_end, memcard_enter_noload_exit, memcard_enter_format_end, memcard_enter_load_file, memcard_enter_load_end, memcard_enter_get_list, memcard_enter_list_end, memcard_enter_nolist_exit, memcard_enter_delete_name, memcard_enter_delete_end, memcard_enter_nodel_exit, memcard_enter_nofile_checkfree, memcard_enter_noload_exit_nomsg, memcard_enter_get_list_middle, memcard_enter_check_end, memcard_enter_get_list_nobar, memcard_enter_save_sector_tmp, memcard_enter_save_header_tmp, memcard_enter_encoding, memcard_enter_attribute, 0};
 #endif
 #if VERSION == VERSION_JPN
-static void *memcard_submode_update_funcs[41] = {
-    (void *)memcard_update_halt, (void *)memcard_update_error, (void *)memcard_update_nosave_exit, (void *)memcard_update_mount, (void *)memcard_update_check, (void *)memcard_update_format_query,
-    (void *)memcard_update_format, (void *)memcard_update_get_serial, (void *)memcard_update_delete_tmp, (void *)memcard_update_check_free, (void *)memcard_update_check_exist, (void *)memcard_update_overwrite_query,
-    (void *)memcard_update_delete_file, (void *)memcard_update_create_tmp, (void *)memcard_update_get_stat, (void *)memcard_update_save_tmp, (void *)memcard_update_set_stat, (void *)memcard_update_delete_old,
-    (void *)memcard_update_rename, (void *)memcard_update_check_free_last, (void *)memcard_update_save_end, (void *)memcard_update_noload_exit, (void *)memcard_update_format_end, (void *)memcard_update_load_file,
-    (void *)memcard_update_load_end, (void *)memcard_update_get_list, (void *)memcard_update_list_end, (void *)memcard_update_nolist_exit, (void *)memcard_update_delete_name, (void *)memcard_update_delete_end,
-    (void *)memcard_update_nodel_exit, (void *)memcard_update_nofile_checkfree, (void *)memcard_update_noload_exit_nomsg, (void *)memcard_update_get_list_middle, (void *)memcard_update_check_end, (void *)memcard_update_get_list_nobar,
-    (void *)memcard_update_save_sector_tmp, (void *)memcard_update_save_header_tmp, (void *)memcard_update_encoding, (void *)memcard_update_attribute, 0,
+static MemcardChannelFunc memcard_submode_update_funcs[41] = {
+    memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check, memcard_update_format_query,
+    memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp, memcard_update_check_free, memcard_update_check_exist, memcard_update_overwrite_query,
+    memcard_update_delete_file, memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp, memcard_update_set_stat, memcard_update_delete_old,
+    memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end, memcard_update_noload_exit, memcard_update_format_end, memcard_update_load_file,
+    memcard_update_load_end, memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit, memcard_update_delete_name, memcard_update_delete_end,
+    memcard_update_nodel_exit, memcard_update_nofile_checkfree, memcard_update_noload_exit_nomsg, memcard_update_get_list_middle, memcard_update_check_end, memcard_update_get_list_nobar,
+    memcard_update_save_sector_tmp, memcard_update_save_header_tmp, memcard_update_encoding, memcard_update_attribute, 0,
 };
 #else
-static void *memcard_submode_update_funcs[41] = {(void *)memcard_update_halt, (void *)memcard_update_error, (void *)memcard_update_nosave_exit, (void *)memcard_update_mount, (void *)memcard_update_check, (void *)memcard_update_format_query, (void *)memcard_update_format, (void *)memcard_update_get_serial, (void *)memcard_update_delete_tmp, (void *)memcard_update_check_free, (void *)memcard_update_check_exist, (void *)memcard_update_overwrite_query, (void *)memcard_update_delete_file, (void *)memcard_update_create_tmp, (void *)memcard_update_get_stat, (void *)memcard_update_save_tmp, (void *)memcard_update_set_stat, (void *)memcard_update_delete_old, (void *)memcard_update_rename, (void *)memcard_update_check_free_last, (void *)memcard_update_save_end, (void *)memcard_update_noload_exit, (void *)memcard_update_format_end, (void *)memcard_update_load_file, (void *)memcard_update_load_end, (void *)memcard_update_get_list, (void *)memcard_update_list_end, (void *)memcard_update_nolist_exit, (void *)memcard_update_delete_name, (void *)memcard_update_delete_end, (void *)memcard_update_nodel_exit, (void *)memcard_update_nofile_checkfree, (void *)memcard_update_noload_exit_nomsg, (void *)memcard_update_get_list_middle, (void *)memcard_update_check_end, (void *)memcard_update_get_list_nobar, (void *)memcard_update_save_sector_tmp, (void *)memcard_update_save_header_tmp, (void *)memcard_update_encoding, (void *)memcard_update_attribute, 0};
+static MemcardChannelFunc memcard_submode_update_funcs[41] = {memcard_update_halt, memcard_update_error, memcard_update_nosave_exit, memcard_update_mount, memcard_update_check, memcard_update_format_query, memcard_update_format, memcard_update_get_serial, memcard_update_delete_tmp, memcard_update_check_free, memcard_update_check_exist, memcard_update_overwrite_query, memcard_update_delete_file, memcard_update_create_tmp, memcard_update_get_stat, memcard_update_save_tmp, memcard_update_set_stat, memcard_update_delete_old, memcard_update_rename, memcard_update_check_free_last, memcard_update_save_end, memcard_update_noload_exit, memcard_update_format_end, memcard_update_load_file, memcard_update_load_end, memcard_update_get_list, memcard_update_list_end, memcard_update_nolist_exit, memcard_update_delete_name, memcard_update_delete_end, memcard_update_nodel_exit, memcard_update_nofile_checkfree, memcard_update_noload_exit_nomsg, memcard_update_get_list_middle, memcard_update_check_end, memcard_update_get_list_nobar, memcard_update_save_sector_tmp, memcard_update_save_header_tmp, memcard_update_encoding, memcard_update_attribute, 0};
 #endif
 /* lbl_1_data_3C8E0..3CB50: jump table (compiler-generated) */
 /* lbl_1_data_3CB68..3CC04: jump table (compiler-generated) */
@@ -2021,7 +2022,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
         }
     }
 
-    ((MemcardStartFunc *)((u8 *)memcard_mode_start_funcs))[mode](param, entry);
+    memcard_mode_start_funcs[mode](param, entry);
 }
 
 static inline int memcard_poll_slot_confirm(void) {
@@ -2294,7 +2295,7 @@ void memcard_enter_halt(CardTask *card_slot) {
 
 // memcard_update_halt: empty in retail (single blr).
 
-void memcard_update_halt(void) {
+void memcard_update_halt(CardTask *task) {
 }
 
 void memcard_enter_error(CardTask *obj)
@@ -2502,7 +2503,7 @@ void memcard_enter_error(CardTask *obj)
 
 // memcard_update_error: empty in retail (single blr).
 
-void memcard_update_error(void) {
+void memcard_update_error(CardTask *task) {
 }
 
 void memcard_enter_nosave_exit(CardTask *data) {
@@ -2513,7 +2514,7 @@ void memcard_enter_nosave_exit(CardTask *data) {
 
 // memcard_update_nosave_exit: empty in retail (single blr).
 
-void memcard_update_nosave_exit(void) {
+void memcard_update_nosave_exit(CardTask *task) {
 }
 
 void memcard_detach_callback(int index) {
@@ -2835,7 +2836,7 @@ void memcard_enter_save_tmp(CardTask *task) {
     CARDWriteAsync(&task->fileInfo, task->work->buffer, task->work->size, 0, 0);
 }
 
-void memcard_update_save_tmp(void *card_slot) {
+void memcard_update_save_tmp(CardTask *card_slot) {
     CardTask *obj = (CardTask *)card_slot;
     obj->work->result = CARDGetResultCode(obj->chan);
     obj->progress = (f32)(s32)(CARDGetXferredBytes(obj->chan) - obj->startBytes) / (u32)(obj->work->size + 0x2000);
@@ -3022,7 +3023,7 @@ void memcard_enter_save_end(CardTask *card_slot) {
 
 // memcard_update_save_end: empty in retail (single blr).
 
-void memcard_update_save_end(void) {
+void memcard_update_save_end(CardTask *task) {
 }
 
 void memcard_enter_noload_exit(CardTask *data) {
@@ -3033,7 +3034,7 @@ void memcard_enter_noload_exit(CardTask *data) {
 
 // memcard_update_noload_exit: empty in retail (single blr).
 
-void memcard_update_noload_exit(void) {
+void memcard_update_noload_exit(CardTask *task) {
 }
 
 void memcard_enter_noload_exit_nomsg(CardTask *self) {
@@ -3042,7 +3043,7 @@ void memcard_enter_noload_exit_nomsg(CardTask *self) {
 
 // memcard_update_noload_exit_nomsg: empty in retail (single blr).
 
-void memcard_update_noload_exit_nomsg(void) {
+void memcard_update_noload_exit_nomsg(CardTask *task) {
 }
 
 // memcard_enter_format_end: Write struct fields at offsets 0x8, 0xa, and 0x2a (with OR).
@@ -3055,16 +3056,16 @@ void memcard_enter_format_end(CardTask *data) {
 
 // memcard_update_format_end: empty in retail (single blr).
 
-void memcard_update_format_end(void) {
+void memcard_update_format_end(CardTask *task) {
 }
 
-void memcard_enter_load_file(void *task) {
+void memcard_enter_load_file(CardTask *task) {
     CardTask *obj = (CardTask *)task;
     obj->work->timeout = 0x12c;
     CARDReadAsync(&obj->fileInfo, obj->work->buffer, obj->work->size, 0, 0);
 }
 
-void memcard_update_load_file(void *task) {
+void memcard_update_load_file(CardTask *task) {
     CardTask *obj = (CardTask *)task;
     s32 result;
 
@@ -3124,7 +3125,7 @@ void memcard_enter_load_end(CardTask *card_slot) {
 
 // memcard_update_load_end: empty in retail (single blr).
 
-void memcard_update_load_end(void) {
+void memcard_update_load_end(CardTask *task) {
 }
 
 void memcard_enter_nolist_exit(CardTask *state) {
@@ -3135,10 +3136,10 @@ void memcard_enter_nolist_exit(CardTask *state) {
 
 // memcard_update_nolist_exit: empty in retail (single blr).
 
-void memcard_update_nolist_exit(void) {
+void memcard_update_nolist_exit(CardTask *task) {
 }
 
-uintptr_t memcard_enter_get_list(CardTask *card_slot) {
+void memcard_enter_get_list(CardTask *card_slot) {
     CardWork *job;
     card_slot->file_no = 0;
     card_slot->entry_count = 0;
@@ -3146,7 +3147,6 @@ uintptr_t memcard_enter_get_list(CardTask *card_slot) {
     card_slot->flags |= 2;
     job = card_slot->work;
     job->timeout = 300;
-    return (uintptr_t)job;
 }
 
 void memcard_update_get_list(CardTask *obj) {
@@ -3177,7 +3177,7 @@ void memcard_update_get_list_nobar(CardTask *state) {
     }
 }
 
-void memcard_enter_list_end(void *card_slot) {
+void memcard_enter_list_end(CardTask *card_slot) {
     CardTask *obj = (CardTask *)card_slot;
     s32 intact_count;
     MemcardFile *spare_buffer;
@@ -3298,7 +3298,7 @@ void memcard_enter_list_end(void *card_slot) {
 
 // memcard_update_list_end: empty in retail (single blr).
 
-void memcard_update_list_end(void) {
+void memcard_update_list_end(CardTask *task) {
 }
 
 /* VIEWS */
@@ -3361,17 +3361,17 @@ void memcard_enter_check_end(CardTask *obj) {
 
 // memcard_update_check_end: empty in retail (single blr).
 
-void memcard_update_check_end(void) {
+void memcard_update_check_end(CardTask *task) {
 }
 
 // memcard_enter_delete_name: writes 0x12c to pointed structure, then calls CARDDeleteAsync
 
-void memcard_enter_delete_name(CardTask* obj) {
+void memcard_enter_delete_name(CardTask *obj) {
     obj->work->timeout = 0x12c;
     CARDDeleteAsync(obj->chan, obj->work->fileName, 0);
 }
 
-void memcard_update_delete_name(CardTask* obj) {
+void memcard_update_delete_name(CardTask *obj) {
     s32 value;
     value = CARDGetResultCode(obj->chan);
     (obj->work)->result = value;
@@ -3380,7 +3380,7 @@ void memcard_update_delete_name(CardTask* obj) {
     }
 }
 
-void memcard_enter_nodel_exit(CardTask* obj) {
+void memcard_enter_nodel_exit(CardTask *obj) {
     obj->message_row = MC_RAW(0x40);
     obj->sub_message_row = 0xE;
     obj->flags |= 0x4;
@@ -3388,12 +3388,12 @@ void memcard_enter_nodel_exit(CardTask* obj) {
 
 // memcard_update_nodel_exit: empty in retail (single blr).
 
-void memcard_update_nodel_exit(void) {
+void memcard_update_nodel_exit(CardTask *task) {
 }
 
 // Unmount the card, free its work area and keep the new free space.
 
-void memcard_enter_delete_end(CardTask* obj) {
+void memcard_enter_delete_end(CardTask *obj) {
     if (obj->workArea != 0) {
         do {
             if (CARDUnmount(obj->chan) != -1) {
@@ -3439,15 +3439,15 @@ void memcard_enter_delete_end(CardTask* obj) {
 
 // memcard_update_delete_end: empty in retail (single blr).
 
-void memcard_update_delete_end(void) {
+void memcard_update_delete_end(CardTask *task) {
 }
 
 // memcard_enter_get_list_middle: empty in retail (single blr).
 
-void memcard_enter_get_list_middle(void) {
+void memcard_enter_get_list_middle(CardTask *task) {
 }
 
-void memcard_update_get_list_middle(void *card_slot) {
+void memcard_update_get_list_middle(CardTask *card_slot) {
     CardTask *obj = (CardTask *)card_slot;
     u8 file_no;
 
@@ -3464,13 +3464,13 @@ void memcard_update_get_list_middle(void *card_slot) {
 
 // Switch the font encoding and try again.
 
-void memcard_enter_encoding(u8 *chan) {
-    memcard_toggle_font_encode(*chan);
+void memcard_enter_encoding(CardTask *task) {
+    memcard_toggle_font_encode(task->chan);
 }
 
 // memcard_update_encoding: empty in retail (single blr).
 
-void memcard_update_encoding(void) {
+void memcard_update_encoding(CardTask *task) {
 }
 
 void memcard_enter_attribute(CardTask *obj) {
@@ -5284,7 +5284,7 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
 }
 
 
-void memcard_start_load_mode(void *request, void *card_slot) {
+void memcard_start_load_mode(MemcardRequest *request, CardTask *card_slot) {
     CardTask *obj = (CardTask *)card_slot;
     CardWork *child = obj->work;
     if ((child->flags & 0x20) == 0) {
@@ -6018,7 +6018,7 @@ static inline void memcard_finish_request(CardTask *p) {
 }
 
 static char memcard_str_8p[4] = "8P";
-void memcard_update_list_mode(void *card_slot) {
+void memcard_update_list_mode(CardTask *card_slot) {
  CardTask *p = card_slot;
  u32 current_submode;
  OSReport("sl->submode : %d\n", p->submode);
@@ -7320,7 +7320,7 @@ void memcard_start_check_mode(MemcardRequest *request, CardTask *task) {
     task->submode_request = 3;
 }
 
-void memcard_update_check_mode(void *card_slot)
+void memcard_update_check_mode(CardTask *card_slot)
 {
     CardTask *s = card_slot;
     u8 *end;
@@ -7613,7 +7613,6 @@ void memcard_update_check_mode(void *card_slot)
         memcard_last_result = s->work->result;
 }
 
-typedef void (*MemcardChannelFunc)(CardTask *);
 
 #define MC_ALL_PADS pad_any_buttons /* every port's buttons ORed */
 
@@ -7751,7 +7750,7 @@ void memcard_update(void) {
         if (c->mode == 255) {
             continue;
         }
-        ((MemcardChannelFunc)memcard_mode_update_funcs[c->mode])(c);
+        memcard_mode_update_funcs[c->mode](c);
         if (c->mode == 254) {
             memcard_close_request(c);
             continue;
@@ -7807,10 +7806,10 @@ void memcard_update(void) {
             c->prev_submode = c->submode;
             c->submode = c->submode_request;
             c->submode_request = 255;
-            ((MemcardChannelFunc)memcard_submode_enter_funcs[c->submode])(c);
+            memcard_submode_enter_funcs[c->submode](c);
         }
         if (c->submode != 255) {
-            ((MemcardChannelFunc)memcard_submode_update_funcs[c->submode])(c);
+            memcard_submode_update_funcs[c->submode](c);
         }
         if (c->mode == 254) {
             memcard_close_request(c);
