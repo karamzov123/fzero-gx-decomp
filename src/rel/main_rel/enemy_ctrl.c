@@ -1049,7 +1049,7 @@ void EnemyControlMain(Machine *car) {
         x = car->pos[0];
         base = car->pos[1];
         dist = car->pos[2];
-        mtx_set_translate((void *)LC_BASE, x, base, dist);
+        mtx_set_translate(LC_MTX, x, base, dist);
     }
     prog = car_get_progress(car->id);
     road_width = prog->road_width;

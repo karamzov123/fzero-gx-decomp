@@ -3167,7 +3167,7 @@ void car_calc_effect_pos(CarBody *obj) {
     x = obj->pos.x;
     y = obj->pos.y;
     z = obj->pos.z;
-    mtx_set_translate((void *)LC_BASE, x, y, z);
+    mtx_set_translate(LC_MTX, x, y, z);
     mathutil_mtxA_tf_point(&local, &obj->effect_pos_x);
 }
 /* fzgx:end car_calc_effect_pos */

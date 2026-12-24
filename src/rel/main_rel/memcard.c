@@ -372,7 +372,7 @@ extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern void parts_get_car_name(u8, u8, u8, u32 *, s16);
 #else
 extern char *parts_get_car_name(s16, s16, s16, char *, s16);
-#define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), out, (l))
+#define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), (char *)(out), (l))
 #endif
 extern void *rep_memcard_get_data(s32 *);
 extern u16 memcard_calc_crc16(const u8 *, u32);
@@ -406,7 +406,7 @@ extern void sprite_set_alpha_scale(f32 value);
 extern void car_get_name(u8, s16, u32 *);
 #else
 extern char *car_get_name(s16, s16, char *);
-#define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), out)
+#define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
 #endif
 extern void screen_set_mode(u8 value);
 extern u32 screen_get_mode(void);

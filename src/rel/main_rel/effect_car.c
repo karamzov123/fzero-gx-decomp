@@ -598,7 +598,7 @@ void effect_car_spawn_mine_hit(s32 id, Vec3 *pos, Vec3 *up, f32 scale) {
         x = carPos.x;
         y = carPos.y;
         z = carPos.z;
-        mtx_set_translate((void *)LC_BASE, x, y, z);
+        mtx_set_translate(LC_MTX, x, y, z);
     }
     mathutil_mtxA_rigid_inv_tf_point(pos, &effect.per_type_vec_a);
     effect.scale_target = scale;
@@ -1473,7 +1473,7 @@ void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy) {
     x = car->pos.x;
     y = car->pos.y;
     z = car->pos.z;
-    mtx_set_translate((void *)LC_BASE, x, y, z);
+    mtx_set_translate(LC_MTX, x, y, z);
     mathutil_mtxA_tf_point(&pos, &pos);
 
     if (speed < 500.0f) {
