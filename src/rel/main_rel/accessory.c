@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "game/mtx34.h"
 #include "game/main_rel/model_vertex.h"
 #include "game/main_rel/ax_course_record.h"
@@ -50,7 +51,6 @@ typedef struct MomoSuneNodeRow {
 } MomoSuneNodeRow;
 
 
-extern void mathutil_quat_from_two_vecs(void *, void *, void *);
 extern void *av_disp_get_effective_vertices(AvModel *);
 extern void *av_disp_get_effective_header(AvModel *);
 extern f32 mathutil_rsqrt(f32);
@@ -58,7 +58,6 @@ extern f32 mathutil_rsqrt_and_sqrt(f32, f32 *);
 extern f32 mathutil_sin(s32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"
-extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_y(s16);
@@ -4367,7 +4366,7 @@ void accessory_update_earring(Accessory *acc) {
         {
             Vec3 current;
             Vec3 original={0.0f,0.0f,0.0f};
-            f32 quat[4];
+            Quat quat;
             Vec3 world_point;
             current=original;
             n=0;
@@ -4385,8 +4384,8 @@ void accessory_update_earring(Accessory *acc) {
             original.x-=anchor->pos.x; original.y-=anchor->pos.y; original.z-=anchor->pos.z;
             mathutil_vec_normalize_len(&current);
             mathutil_vec_normalize_len(&original);
-            mathutil_quat_from_two_vecs(quat,&original,&current);
-            mathutil_mtxA_from_quat(quat);
+            mathutil_quat_from_two_vecs(&quat,&original,&current);
+            mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_mtx(matrix);
             mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
             for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)

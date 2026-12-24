@@ -124,9 +124,10 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **0**, `ptr_to_int`: **0** (2026-12-23).
-- **R6 (Natural C, no devices)**: `devices: 11` (2026-12-24, later the same day; 24 before), `lost_code: 45`, `cri_behaviour: 6` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+- **R6 (Natural C, no devices)**: `devices: 10` (2026-12-24, later the same day; 24 before), `lost_code: 45`, `cri_behaviour: 6` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
-  `sound.c` `sound_stream_fade` (`volatile` local) is newly marked. The audit for unmarked devices
+  `sound.c` `sound_stream_fade` (`volatile` local) is newly marked; about 1,900 other forms (unions, arrays, struct
+  copies, views, inlined helpers, structs by value) never keep retail's store and reload of the same slot. The audit for unmarked devices
   (`tools/consolidate/inert_census.py`) is not finished, so 24 is a lower bound. Removed the same day: `coli_b.c`
   `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
   spellings in `bg_common.c`, `accessory.c` and `effect_car.c`. Newly marked: `gxutil.c`, built with `-opt nolifetimes`
@@ -257,7 +258,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   Next: `accessory_init_gordon_eri_o` and `skl_set_motion`.
   Removed last: `profile_draw_title_bar` (the helper `profile_chara_name` was ours; written out, the call has its
   argument) and `subtitle_type_next` (a helper that reads the current character from the object by name). Left outside CRI
-  ADX: `spline_squad_eval`, `enemy_ctrl_update_scripted_mode`, `sound_stream_fade`, `gxutil_set_fog_color`,
+  ADX: `enemy_ctrl_update_scripted_mode`, `sound_stream_fade`, `gxutil_set_fog_color`,
   `timer_slot_elapsed_us`.
 - **R7 (naming & interfaces — unpaused per owner 2026-12-23; lower priority than R1–R6):** 0 of 7,384 functions still `fn_` named (`fn_named` in `tools/scope_metrics.py`); name a collapsed file with `tools/consolidate/name_bundle.py FILE`, apply with `fzgx rename --map MAP` then `tools/consolidate/rename_regions.py MAP`; pasted `/* begin ... */` header blocks in `src/` are now at 0.
 

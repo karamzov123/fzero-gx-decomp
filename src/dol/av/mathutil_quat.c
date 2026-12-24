@@ -15,7 +15,7 @@
 
 static int vec_is_zero(f32 length_squared) { return length_squared < 1.1920929e-07f; }
 
-void mathutil_mtxA_to_quat(f32 *quat) {
+void mathutil_mtxA_to_quat(Quat *quat) {
     f32 q[4];
     s32 order[3] = {1, 2, 0};
     f32 t;
@@ -30,10 +30,10 @@ void mathutil_mtxA_to_quat(f32 *quat) {
     if (t > 0.0f) {
         s = mathutil_sqrt(1.0f + t);
         f = 0.5f / s;
-        quat[3] = 0.5f * s;
-        quat[0] = f * (av_system_mathutil_data->mtxA[2][1] - av_system_mathutil_data->mtxA[1][2]);
-        quat[1] = f * (av_system_mathutil_data->mtxA[0][2] - av_system_mathutil_data->mtxA[2][0]);
-        quat[2] = f * (av_system_mathutil_data->mtxA[1][0] - av_system_mathutil_data->mtxA[0][1]);
+        quat->w = 0.5f * s;
+        quat->x = f * (av_system_mathutil_data->mtxA[2][1] - av_system_mathutil_data->mtxA[1][2]);
+        quat->y = f * (av_system_mathutil_data->mtxA[0][2] - av_system_mathutil_data->mtxA[2][0]);
+        quat->z = f * (av_system_mathutil_data->mtxA[1][0] - av_system_mathutil_data->mtxA[0][1]);
     } else {
         i = 0;
         if (av_system_mathutil_data->mtxA[1][1] > av_system_mathutil_data->mtxA[0][0]) {
@@ -52,10 +52,10 @@ void mathutil_mtxA_to_quat(f32 *quat) {
         q[3] = s * (av_system_mathutil_data->mtxA[k][j] - av_system_mathutil_data->mtxA[j][k]);
         q[j] = s * (av_system_mathutil_data->mtxA[j][i] + av_system_mathutil_data->mtxA[i][j]);
         q[k] = s * (av_system_mathutil_data->mtxA[k][i] + av_system_mathutil_data->mtxA[i][k]);
-        quat[0] = q[0];
-        quat[1] = q[1];
-        quat[2] = q[2];
-        quat[3] = q[3];
+        quat->x = q[0];
+        quat->y = q[1];
+        quat->z = q[2];
+        quat->w = q[3];
     }
 }
 
@@ -98,7 +98,7 @@ void mathutil_quat_normalize(Quat *quat) {
     quat->w *= scale;
 }
 
-void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
+void mathutil_quat_from_two_vecs(Quat *quat, Vec3 *from, Vec3 *to) {
     f32 cx;
     f32 cy;
     f32 cz;
@@ -111,10 +111,10 @@ void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
 
     dot = from->x * to->x + from->y * to->y + from->z * to->z;
     if (dot > 0.99999f) {
-        quat[2] = 0.0f;
-        quat[1] = 0.0f;
-        quat[0] = 0.0f;
-        quat[3] = 1.0f;
+        quat->z = 0.0f;
+        quat->y = 0.0f;
+        quat->x = 0.0f;
+        quat->w = 1.0f;
     } else if (dot < -0.99999f) {
         ay = from->x;
         az = -from->y;
@@ -128,10 +128,10 @@ void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
         ax *= n;
         ay *= n;
         az *= n;
-        quat[0] = ax;
-        quat[1] = ay;
-        quat[2] = az;
-        quat[3] = 0.0f;
+        quat->x = ax;
+        quat->y = ay;
+        quat->z = az;
+        quat->w = 0.0f;
     } else {
         cx = from->y * to->z - from->z * to->y;
         cy = from->z * to->x - from->x * to->z;
@@ -144,10 +144,10 @@ void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to) {
         cx *= s;
         cy *= s;
         cz *= s;
-        quat[0] = cx;
-        quat[1] = cy;
-        quat[2] = cz;
-        quat[3] = mathutil_sqrt(0.5f * (1.0f + dot));
+        quat->x = cx;
+        quat->y = cy;
+        quat->z = cz;
+        quat->w = mathutil_sqrt(0.5f * (1.0f + dot));
     }
 }
 

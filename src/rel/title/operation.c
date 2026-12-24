@@ -1,5 +1,6 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
+#include "dol/mathutil_quat.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/coli_b_api.h"
 #include "rel/main_rel/_prolog_b_api.h"
@@ -120,7 +121,6 @@ extern void game_set_pause_flag(u32);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
 extern u32 replay_read_bits(void *, u32 *, s32);
 extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern void mathutil_quat_from_two_vecs(f32 *, Vec3 *, Vec3 *);
 #if VERSION == VERSION_JPN
 #else
 extern void gxutil_set_projectionv(f32 *);
@@ -130,7 +130,6 @@ extern f32 mathutil_sin(s16);
 #else
 extern f32 mathutil_sin(s32);
 #endif
-extern void mathutil_mtxA_from_quat(f32 *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -1221,7 +1220,7 @@ void operation_watch_main(void) {
     OpMtx place_mtx, aim_mtx;
     LightDef light;
     Vec3 view_axis, model_dir;
-    f32 quat[4];
+    Quat quat;
     TrackQuery *save_b, *save_c, *save_d, *save_e;
     OpReplay *replay;
     u32 *size;
@@ -1364,8 +1363,8 @@ void operation_watch_main(void) {
         model_dir = new_dir;
     }
     mathutil_vec_normalize_len(&model_dir);
-    mathutil_quat_from_two_vecs(quat, &view_axis, &model_dir);
-    mathutil_mtxA_from_quat(quat);
+    mathutil_quat_from_two_vecs(&quat, &view_axis, &model_dir);
+    mathutil_mtxA_from_quat(&quat);
     mathutil_mtxA_to_mtx(&aim_mtx);
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(200.0f * scale, -120.0f * scale, -0.01f);
@@ -1399,8 +1398,8 @@ void operation_watch_main(void) {
         model_dir = new_dir;
     }
     mathutil_vec_normalize_len(&model_dir);
-    mathutil_quat_from_two_vecs(quat, &view_axis, &model_dir);
-    mathutil_mtxA_from_quat(quat);
+    mathutil_quat_from_two_vecs(&quat, &view_axis, &model_dir);
+    mathutil_mtxA_from_quat(&quat);
     mathutil_mtxA_to_mtx(&aim_mtx);
     mathutil_mtxA_from_identity();
     mathutil_mtxA_translate_xyz(200.0f * scale, 20.0f * scale, -0.01f);

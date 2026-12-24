@@ -10,6 +10,7 @@
 // (librarian).
 
 #include "types.h"
+#include "game/quat.h"
 #include "dol/av_model_archive.h"
 #include "game/main_rel/cpu_driver.h"
 #include "dol/av_model.h"
@@ -253,7 +254,7 @@ typedef struct CarBody {
     u8 destroy_reward_timer;
     u8 no_damage_timer;
     f32 restart_target_mtx[3][4];
-    f32 draw_quat[4];
+    Quat draw_quat;
     f32 idle_sway;
     u8 collision_ignore_timer;
     u8 retired_rumble_timer;

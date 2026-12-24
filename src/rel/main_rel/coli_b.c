@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "game/mtx34.h"
 #include "game/quat.h"
 #include "rel/main_rel/effect_car_api.h"
@@ -78,10 +79,6 @@ typedef struct ContactAxisResult {
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
-extern void mathutil_mtxA_to_quat(Quat *);
-extern void mathutil_quat_from_axis_angle(void *, void *, s32);
-extern void mathutil_quat_from_two_vecs(void *, void *, void *);
-extern void mathutil_quat_slerp(Quat *, Quat *, Quat *, f32);
 #include "game/story_progress.h"
 extern const f32 car_enlarged_scales[4];
 extern f32 mathutil_sin(s32);
@@ -111,7 +108,6 @@ extern void mathutil_mtxA_tf_point_xyz(Vec3 *, f32, f32, f32);
 
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern void mathutil_mtxA_from_quat(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -607,7 +603,7 @@ void car_phys_reset(CarBody *self, int keep) {
     {
         Quat identity = {0.0f, 0.0f, 0.0f, 1.0f};
 
-        *(Quat *)self->draw_quat = identity;
+        self->draw_quat = identity;
     }
     self->collision_ignore_mask = -1;
     self->collision_ignore_timer = 0;
@@ -2964,7 +2960,7 @@ static void car_phys_align_in_air(CarBody *p)
     f32 sc[2];
     Vec3 axis;
     Vec3 dir;
-    f32 q[4];
+    Quat q;
     f32 m[12];
 
     mathutil_sin_cos(182.04444885253906f * p->air_pitch, sc);
@@ -2987,9 +2983,9 @@ static void car_phys_align_in_air(CarBody *p)
         } else {
             align *= align;
         }
-        mathutil_quat_from_axis_angle(q, &axis, 182.04444885253906f * (rate * (1.0f - align)));
+        mathutil_quat_from_axis_angle(&q, &axis, 182.04444885253906f * (rate * (1.0f - align)));
         mathutil_mtxA_to_mtx(m);
-        mathutil_mtxA_from_quat(q);
+        mathutil_mtxA_from_quat(&q);
         mathutil_mtxA_mult_right(m);
     }
 }
@@ -2998,7 +2994,7 @@ static inline void car_phys_align_on_ground(CarBody *p)
 {
     Vec3 up2;
     Vec3 axis2;
-    f32 align_quat[4];
+    Quat align_quat;
     f32 prior_mtx[12];
     f32 dot;
     Vec3 *axis_p;
@@ -3013,9 +3009,9 @@ static inline void car_phys_align_on_ground(CarBody *p)
         }
         dot = 1.0f - dot;
         mathutil_vec_cross_prod(&up2, &p->ground_normal, axis_p = &axis2);
-        mathutil_quat_from_axis_angle(align_quat, axis_p, 182.04444885253906f * (40.0f * dot));
+        mathutil_quat_from_axis_angle(&align_quat, axis_p, 182.04444885253906f * (40.0f * dot));
         mathutil_mtxA_to_mtx(prior_mtx);
-        mathutil_mtxA_from_quat(align_quat);
+        mathutil_mtxA_from_quat(&align_quat);
         mathutil_mtxA_mult_right(prior_mtx);
     }
 }
@@ -3301,8 +3297,8 @@ void car_phys_calc_draw_mtx(CarBody *m)
         }
         mathutil_mtxA_rotate_z(angle + t);
         mathutil_mtxA_to_quat(&q);
-        mathutil_quat_slerp((Quat *)m->draw_quat, (Quat *)m->draw_quat, &q, 0.2f);
-        mathutil_mtxA_from_quat(m->draw_quat);
+        mathutil_quat_slerp(&m->draw_quat, &m->draw_quat, &q, 0.2f);
+        mathutil_mtxA_from_quat(&m->draw_quat);
         mathutil_mtxA_to_mtx(&mtx);
         mathutil_mtxA_pop();
         mathutil_mtxA_mult_right(&mtx);
@@ -3386,17 +3382,17 @@ void car_phys_limit_angular_momentum(CarBody *obj)
 
 /* fzgx:begin car_phys_align_to_ground */
 void car_phys_align_to_ground(CarBody *self) {
-    u8 tilt_quat[12];
-    u8 up_vec[12];
+    Quat tilt_quat;
+    Vec3 up_vec;
     f32 zero_xz;
     f32 unit_y;
 
     zero_xz = 0.0f;
     unit_y = 1.0f;
-    mathutil_mtxA_tf_vec_xyz(up_vec, zero_xz, unit_y, zero_xz);
+    mathutil_mtxA_tf_vec_xyz(&up_vec, zero_xz, unit_y, zero_xz);
     mathutil_mtxA_push();
-    mathutil_quat_from_two_vecs( (tilt_quat), (up_vec), &self->ground_normal);
-    mathutil_mtxA_from_quat(tilt_quat);
+    mathutil_quat_from_two_vecs(&tilt_quat, &up_vec, &self->ground_normal);
+    mathutil_mtxA_from_quat(&tilt_quat);
     mathutil_mtxA_mult_right(self->body_mtx);
     mathutil_mtxA_to_mtx(self->body_mtx);
     mathutil_mtxA_pop();

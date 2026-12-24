@@ -70,6 +70,7 @@ static float fused(float a, float b, float c) { return (float)((double)a * (doub
 
 #ifdef HOSTRUN_MATH
 #include "game/vec3.h"
+#include "dol/mathutil_quat.h"
 #include "mathutil_lc.h"
 #include "mathutil_data.h"
 #include "mathutil.h"
@@ -120,9 +121,6 @@ void mathutil_mtxA_translate(void *), mathutil_mtxA_translate_neg(Vec3 *), mathu
 void mathutil_mtxA_tf_point(void *, void *), mathutil_mtxA_tf_vec(void *, void *);
 void mathutil_mtxA_rigid_inv_tf_point(void *, void *), mathutil_mtxA_rigid_inv_tf_vec(void *, void *), mathutil_mtxA_rigid_inv_tf_origin(void *);
 void mathutil_mtxA_rotate_x(s32), mathutil_mtxA_rotate_y(s32), mathutil_mtxA_rotate_z(s32);
-void mathutil_mtxA_from_quat(void *), mathutil_quat_mult(f32 *, f32 *, f32 *), mathutil_mtxA_to_quat(f32 *);
-void mathutil_quat_from_axis_angle(Quat *, Vec3 *, s32), mathutil_quat_normalize(Quat *);
-void mathutil_quat_from_two_vecs(f32 *, Vec3 *, Vec3 *), mathutil_quat_slerp(Quat *, Quat *, Quat *, f32);
 void mathutil_calc_look_at_euler(Vec3 *, Vec3 *, s16 *), mathutil_vec_to_euler(const Vec3 *, s16 *);
 f32 mathutil_euler_to_vec(s16 *, f32, f32 *);
 void mathutil_mtxA_from_view_look_at(Vec3 *, Vec3 *), mathutil_mtxA_from_view_look_at_roll(Vec3 *, Vec3 *, s16);
@@ -135,7 +133,7 @@ void mathutil_mtx_slerp_rotation(f32, f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void mathutil_mtx_nlerp_rotation(f32, void *, void *, void *);
 s32 mathutil_str_equal(const char *, const char *), mathutil_strn_equal(const char *, const char *, s32);
 f32 spline_eval(s32, f32 *, f32 *, f32 *, f32);
-void spline_init(u32, f32 *, f32 *, f32 *), spline_squad_eval(void *, u32, f32, f32 *, void *);
+void spline_init(u32, f32 *, f32 *, f32 *), spline_squad_eval(Quat *, u32, f32, f32 *, Quat *);
 void spline_quat_log(f32 *, f32 *), spline_quat_exp(f32 *, f32 *), spline_quat_slerp(f32 *, f32 *, f32 *, f32);
 void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32), C_MTXPerspective(f32 *, f32, f32, f32, f32), C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 
@@ -356,11 +354,11 @@ static void quaternions(void) {
         M ra;
         unit_quat(&a.x);
         unit_quat(&b.x);
-        mathutil_quat_mult(&o.x, &a.x, &b.x);
+        mathutil_quat_mult(&o, &a, &b);
         ra = mul(quat_matrix(a.x, a.y, a.z, a.w), quat_matrix(b.x, b.y, b.z, b.w));
         mathutil_mtxA_from_quat(&o); same(A, ra, 5e-6, "quat_mult composes rotations");
         mathutil_mtxA_from_quat(&a); same(A, quat_matrix(a.x, a.y, a.z, a.w), 5e-6, "from_quat");
-        mathutil_mtxA_to_quat(q); want[0] = a.x; want[1] = a.y; want[2] = a.z; want[3] = a.w; quat_near(q, want, 2e-5, "to_quat");
+        mathutil_mtxA_to_quat((Quat *)q); want[0] = a.x; want[1] = a.y; want[2] = a.z; want[3] = a.w; quat_near(q, want, 2e-5, "to_quat");
         mathutil_quat_from_axis_angle(&o, &axis, angle);
         len = sqrt((double)axis.x * axis.x + (double)axis.y * axis.y + (double)axis.z * axis.z);
         want[0] = axis.x / len * sin(half); want[1] = axis.y / len * sin(half); want[2] = axis.z / len * sin(half); want[3] = cos(half);
@@ -387,7 +385,7 @@ static void two_vectors(void) {
         f32 q[4], o[3];
         mathutil_vec_normalize_len(&a);
         mathutil_vec_normalize_len(&b);
-        mathutil_quat_from_two_vecs(q, &a, &b);
+        mathutil_quat_from_two_vecs((Quat *)q, &a, &b);
         mathutil_mtxA_from_quat(q);
         mathutil_mtxA_tf_vec(&a, o);
         for (i = 0; i < 3; i++) near(o[i], (&b.x)[i], 1e-3, "rotates from onto to");
@@ -398,7 +396,7 @@ static void two_vectors_opposite(void) {
     f32 q[4], o[3];
     int i;
     setup();
-    mathutil_quat_from_two_vecs(q, &c, &d);
+    mathutil_quat_from_two_vecs((Quat *)q, &c, &d);
     mathutil_mtxA_from_quat(q);
     mathutil_mtxA_tf_vec(&c, o);
     for (i = 0; i < 3; i++) near(o[i], (&d.x)[i], 1e-3, "rotates a vector onto its opposite");
@@ -687,7 +685,7 @@ static void squad(void) {
             double w[4];
             index = (int)(v / 2);
             t = (v - times[index]) / 2;
-            spline_squad_eval(out, count, v, times, q);
+            spline_squad_eval((Quat *)out, count, v, times, (Quat *)q);
             if (index < 1 || index > count - 3) {
                 slerp_reference(q[index], q[index + 1], t, 1, w);
                 for (i = 0; i < 4; i++) want[i] = (f32)w[i];

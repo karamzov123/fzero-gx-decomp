@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "rel/main_rel/game_b_api.h"
 #include "types.h"
 #include "dol/mathutil.h"
@@ -19,11 +20,6 @@ extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_vec_lerp(void *a, void *b, void *out, f32 t);
 extern void mathutil_mtxA_invert(void);
 extern f32 mathutil_sin(s32);
-extern void mathutil_mtxA_to_quat(void *);
-extern void mathutil_quat_normalize(void *);
-extern void mathutil_quat_from_two_vecs(void *out, void *a, void *b);
-extern void mathutil_quat_slerp(void *, void *, void *, f32);
-extern void mathutil_mtxA_from_quat(void *q);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32 angle);
@@ -31,7 +27,6 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 
 typedef Vec3 MotVec3;
 
-typedef Quat MotQuat;
 
 typedef struct TmpMtx {
     u8 data[56];
@@ -85,8 +80,8 @@ static inline void skl_set_vec_one(MotVec3 *v) {
 typedef struct JointFile {
     u16 parent;
     u16 flags;
-    MotQuat bone_rot;
-    MotQuat rest_rot;
+    Quat bone_rot;
+    Quat rest_rot;
     Vec3 bone;
 } JointFile;
 
@@ -96,8 +91,8 @@ void skl_init(Skeleton *skeleton, SkeletonJoint *joints, u16 *file) {
     u32 i;
     u32 length;
     u32 size;
-    u8 *quat;
-    u8 *quat2;
+    Quat *quat;
+    Quat *quat2;
 
     skeleton->step = 1.0f;
     skeleton->count = *file;
@@ -122,13 +117,13 @@ void skl_init(Skeleton *skeleton, SkeletonJoint *joints, u16 *file) {
     for (i = 0; i < skeleton->count; i++) {
         skeleton->joints[i].parent = ((JointFile *)p)->parent;
         skeleton->joints[i].flags = ((JointFile *)p)->flags;
-        quat = p += 4;
-        quat2 = p += sizeof(MotQuat);
+        quat = (Quat *)(p += 4);
+        quat2 = (Quat *)(p += sizeof(Quat));
         mathutil_mtxA_from_quat(quat);
         mathutil_mtxA_to_mtx(skeleton->joints[i].bone_mtx);
         mathutil_mtxA_from_quat(quat2);
         mathutil_mtxA_to_mtx(skeleton->joints[i].rest_mtx);
-        p += sizeof(MotQuat);
+        p += sizeof(Quat);
         skeleton->joints[i].bone.x = ((Vec3 *)p)->x;
         skeleton->joints[i].bone.y = ((Vec3 *)p)->y;
         skeleton->joints[i].bone.z = ((Vec3 *)p)->z;
@@ -538,8 +533,8 @@ void skl_apply_blend_and_scale(Skeleton *skeleton) {
     MotVec3 selected_offset;
     f32 mtx[3][4];
     MotVec3 vec;
-    MotQuat blend_quat;
-    MotQuat target_quat;
+    Quat blend_quat;
+    Quat target_quat;
     f32 base;
     f32 z;
     f32 y;
@@ -928,11 +923,11 @@ void skl_set_mtxA_rot_from_x_axis(MotVec3 *dir) {
 void skl_rotate_mtxA_x_axis_to(Vec3 *target) {
     MotVec3 src;
     MotVec3 v;
-    MotQuat q;
+    Quat q;
     TmpMtx m;
-    MotQuat *p;
+    Quat *p;
 
-    p = (MotQuat *)av_system_mathutil_data;
+    p = (Quat *)av_system_mathutil_data;
     src.x = p[0].x;
     src.y = p[1].x;
     src.z = p[2].x;

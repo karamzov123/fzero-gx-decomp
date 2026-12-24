@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/ranking_d_api.h"
@@ -173,9 +174,7 @@ extern void mathutil_mtxA_rotate_x(s16 value);
 #else
 extern void mathutil_mtxA_rotate_x(s32 value);
 #endif
-extern void mathutil_mtxA_to_quat(void *);
-extern void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table);
-extern void mathutil_mtxA_from_quat(void *);
+extern void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *q);
 void ghost_clear_list(s32 unused);
 void ghost_calc_idle(void);
 void ghost_calc_start(void);

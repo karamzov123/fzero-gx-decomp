@@ -72,9 +72,6 @@ typedef unsigned short u16;
 
 
 
-typedef struct {
-    f32 x, y, z, w;
-} PhysAlignQuat;
 
 
 typedef struct {
@@ -790,7 +787,7 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             Vec3 axisA = { 0.0f, 1.0f, 0.0f };
             Vec3 axisB = { 1.0f, 0.0f, 0.0f };
             Vec3 rot;
-            PhysAlignQuat quat;
+            Quat quat;
             BgForMatrixAngles angles;
             u32 seed;
 
@@ -806,7 +803,7 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
                 mathutil_vec_normalize_len( (&axisB));
                 mem_util_copy(&out, &axisB, sizeof(Vec3));
             }
-            mathutil_quat_from_two_vecs( (f32 *)(PhysAlignQuat *)(&quat), &out, dir);
+            mathutil_quat_from_two_vecs(&quat, &out, dir);
             mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_euler_zyx(&angles);
             rot.x = 9.58738e-05f * angles.angle_x;
@@ -820,7 +817,7 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             Vec3 hit_dir[1];
             Vec3 normal[1];
             Vec3 rot;
-            PhysAlignQuat quat;
+            Quat quat;
             BgForMatrixAngles angles;
             s32 same;
             f32 d;
@@ -852,7 +849,7 @@ void phys_land_to_stand(PhysObj *obj, Vec3 *dir) {
             if (mathutil_vec_dot_prod(dir, &out) < 0.0f) {
                 phys_vec_flip(&out);
             }
-            mathutil_quat_from_two_vecs( (f32 *)(PhysAlignQuat *)(&quat), &out, dir);
+            mathutil_quat_from_two_vecs(&quat, &out, dir);
             mathutil_mtxA_from_quat(&quat);
             mathutil_mtxA_to_euler_zyx(&angles);
             rot.x = 9.58738e-05f * angles.angle_x;
@@ -3707,7 +3704,7 @@ s32 phys_shadow_volumes_view_callback(void *context) {
     Vec3 delta;
     Vec3 base;
     Vec3 facing;
-    f32 quat[4];
+    Quat quat;
     Vec3 origin;
     BgForMatrixAngles angles;
     CourseObject *entry;
@@ -3786,15 +3783,15 @@ s32 phys_shadow_volumes_view_callback(void *context) {
             if((2.0f+size)*(2.0f+size)>=f) {
                 if(((struct { u8 pad_0[0xa4]; s16 view_preset; } *)game_camera_get())->view_preset==0) continue;
                 mem_util_copy(&facing,&car->ground_normal,12);
-                mathutil_quat_from_two_vecs( quat, &base, &facing);
-                mathutil_mtxA_from_quat(quat);
+                mathutil_quat_from_two_vecs(&quat, &base, &facing);
+                mathutil_mtxA_from_quat(&quat);
                 mathutil_mtxA_to_euler_zyx( &angles);
                 factor1=-3.0f*size;
                 psvec_scale(&facing,factor1,&facing);
             } else {
                 facing.x=0.0f; facing.y=1.0f; facing.z=0.0f;
-                mathutil_quat_from_two_vecs( quat, &base, &facing);
-                mathutil_mtxA_from_quat(quat);
+                mathutil_quat_from_two_vecs(&quat, &base, &facing);
+                mathutil_mtxA_from_quat(&quat);
                 mathutil_mtxA_to_euler_zyx( &angles);
                 factor2=-2.0f*size;
                 psvec_scale(&facing,factor2,&facing);

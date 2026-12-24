@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "minmax.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
@@ -2144,7 +2145,7 @@ void mathutil_mtxA_rotate_z(s32 angle) { f32 s, c; host_sin_cos(angle, &s, &c); 
 #endif
 
 #ifdef __MWERKS__
-asm void mathutil_mtxA_from_quat(register void *quat) {
+asm void mathutil_mtxA_from_quat(register Quat *quat) {
     nofralloc
     lis r4, 0xe000
     lfs f0, 0x0(r3)
@@ -2191,9 +2192,8 @@ asm void mathutil_mtxA_from_quat(register void *quat) {
 }
 #else
 /* A = rotation of the unit quaternion x, y, z, w */
-void mathutil_mtxA_from_quat(void *quat) {
-    const f32 *q = quat;
-    f32 x = q[0], y = q[1], z = q[2], w = q[3];
+void mathutil_mtxA_from_quat(Quat *quat) {
+    f32 x = quat->x, y = quat->y, z = quat->z, w = quat->w;
 
     host_set_3x3(MTXA,
         1.0f - 2.0f * (y * y + z * z), 2.0f * (x * y - w * z), 2.0f * (x * z + w * y),
@@ -2204,7 +2204,7 @@ void mathutil_mtxA_from_quat(void *quat) {
 #endif
 
 #ifdef __MWERKS__
-asm void mathutil_quat_mult(void) {
+asm void mathutil_quat_mult(register Quat *out, register Quat *a, register Quat *b) {
     nofralloc
     lfs f4, 0x0(r4)
     lfs f5, 0x4(r4)
@@ -2238,14 +2238,14 @@ asm void mathutil_quat_mult(void) {
 }
 #else
 /* out = a * b */
-void mathutil_quat_mult(f32 *out, f32 *a, f32 *b) {
-    f32 ax = a[0], ay = a[1], az = a[2], aw = a[3];
-    f32 bx = b[0], by = b[1], bz = b[2], bw = b[3];
+void mathutil_quat_mult(Quat *out, Quat *a, Quat *b) {
+    f32 ax = a->x, ay = a->y, az = a->z, aw = a->w;
+    f32 bx = b->x, by = b->y, bz = b->z, bw = b->w;
 
-    out[0] = ay * bz - az * by + ax * bw + aw * bx;
-    out[1] = az * bx - ax * bz + ay * bw + aw * by;
-    out[2] = ax * by - ay * bx + az * bw + aw * bz;
-    out[3] = aw * bw - (ax * bx + ay * by + az * bz);
+    out->x = ay * bz - az * by + ax * bw + aw * bx;
+    out->y = az * bx - ax * bz + ay * bw + aw * by;
+    out->z = ax * by - ay * bx + az * bw + aw * bz;
+    out->w = aw * bw - (ax * bx + ay * by + az * bz);
 }
 #endif
 

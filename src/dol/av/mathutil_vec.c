@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "dol/mathutil.h"
 #include "types.h"
@@ -44,8 +45,6 @@ f32 mathutil_screen_half_width = 320.0f;
 f32 mathutil_screen_half_height = 224.0f;
 
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
-extern void mathutil_mtxA_to_quat(f32 *quat);
-extern void mathutil_quat_slerp(Quat *dest, const Quat *from, const Quat *to, f32 t);
 extern s32 mathutil_atan2(f32 y, f32 x);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void mathutil_mtxA_from_rotate_x(s16 angle);
@@ -53,7 +52,6 @@ extern void mathutil_mtxA_from_rotate_y(s16 angle);
 extern void mathutil_mtxA_from_rotate_z(s16 angle);
 extern void mathutil_mtxA_get_3x3(void *mtx);
 extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_mtxA_from_quat(void *quat);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 
@@ -386,9 +384,9 @@ void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f3
     Quat quat;
 
     mathutil_mtxA_from_mtx(from_mtx);
-    mathutil_mtxA_to_quat((f32 *)&quat0);
+    mathutil_mtxA_to_quat(&quat0);
     mathutil_mtxA_from_mtx(to_mtx);
-    mathutil_mtxA_to_quat((f32 *)&quat1);
+    mathutil_mtxA_to_quat(&quat1);
     mathutil_quat_slerp(&quat, &quat0, &quat1, t);
     mathutil_mtxA_from_quat(&quat);
     mathutil_mtxA_get_3x3(out);

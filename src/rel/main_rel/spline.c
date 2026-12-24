@@ -1,3 +1,4 @@
+#include "dol/mathutil_quat.h"
 #include "game/quat.h"
 #include "dol/av.h"
 #include "msl/math_functions.h"
@@ -7,14 +8,12 @@
 #include "rel/main_rel/heap.h"
 #include "msl/math.h"
 
-extern void mathutil_quat_slerp(void *dest, void *from, void *to, f32 t);
-extern void mathutil_quat_normalize(void *);
 
-void spline_quat_squad_tangent(f32 *out, f32 *prev, f32 *in, f32 *next);
-void spline_quat_log(f32 *out, f32 *in);
-void spline_quat_exp(f32 *out, f32 *in);
-void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t);
-void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t);
+void spline_quat_squad_tangent(Quat *out, Quat *prev, Quat *in, Quat *next);
+void spline_quat_log(Quat *out, Quat *in);
+void spline_quat_exp(Quat *out, Quat *in);
+void spline_quat_slerp(Quat *out, Quat *a, Quat *b, f32 t);
+void spline_quat_nlerp(Quat *dst, Quat *a, Quat *b, f32 t);
 
 f32 spline_eval(s32 count, f32 *times, f32 *points, f32 *coefs, f32 value) {
     s32 lo;
@@ -121,24 +120,20 @@ void spline_init(u32 count, f32 *times, f32 *points, f32 *coefs) {
 }
 
 
-void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table) {
+void spline_squad_eval(Quat *out, u32 count, f32 value, f32 *times, Quat *q) {
+    u32 i;
     u32 index;
     f32 lower;
     f32 upper;
     f32 ratio;
-    f32 tangent[4];
-    f32 next_tangent[4];
-    f32 point_slerp[4];
-    f32 tangent_slerp[4];
-    Quat *q = table;
-    /* WARNING: compiler-diff device, not original code: f64 argument carrier. The honest form passes the expression
-     * itself and is 2 rows off (`li r8, 0` before `mr r3, r5`). The redundant narrowing only triggers one more copy
-     * propagation, see docs/MWCC_IDIOMS.md, "One more copy propagation".
-     * 338 forms of the key search, the ratio and the call: none closer than those 2 rows (2026-12-24). */
-    f64 weight;
+    Quat tangent;
+    Quat next_tangent;
+    Quat point_slerp;
+    Quat tangent_slerp;
 
-    for (index = 0; index < count; index++) {
-        if (times[index] > value) {
+    /* index is the last key that is not after value */
+    for (i = 0, index = 0; i < count; i++, index++) {
+        if (times[i] > value) {
             index -= 1;
             break;
         }
@@ -157,104 +152,100 @@ void spline_squad_eval(void *out, u32 count, f32 value, f32 *times, void *table)
     if (index < 1 || count - 3 < index) {
         mathutil_quat_slerp(out, (q + index), (q + index + 1), ratio);
     } else {
-        spline_quat_squad_tangent(next_tangent, (f32 *)(q + index), (f32 *)(q + index + 1), (f32 *)(q + index + 2));
-        spline_quat_squad_tangent(tangent, (f32 *)(q + index - 1), (f32 *)(q + index), (f32 *)(q + index + 1));
-        spline_quat_slerp(point_slerp, (f32 *)(q + index), (f32 *)(q + index + 1), ratio);
-        spline_quat_slerp(tangent_slerp, tangent, next_tangent, ratio);
-        weight = (2.0f * ratio) * (1.0f - ratio);
-        spline_quat_slerp(out, point_slerp, tangent_slerp, weight);
+        spline_quat_squad_tangent(&next_tangent, (q + index), (q + index + 1), (q + index + 2));
+        spline_quat_squad_tangent(&tangent, (q + index - 1), (q + index), (q + index + 1));
+        spline_quat_slerp(&point_slerp, (q + index), (q + index + 1), ratio);
+        spline_quat_slerp(&tangent_slerp, &tangent, &next_tangent, ratio);
+        spline_quat_slerp(out, &point_slerp, &tangent_slerp, 2.0f * ratio * (1.0f - ratio));
     }
 }
 
-void spline_quat_squad_tangent(f32 *out, f32 *prev, f32 *in, f32 *next) {
-    f32 log_next[4];
+void spline_quat_squad_tangent(Quat *out, Quat *prev, Quat *in, Quat *next) {
+    Quat log_next;
 
-    log_next[0] = -in[0];
-    log_next[1] = -in[1];
-    log_next[2] = -in[2];
-    log_next[3] = in[3];
-    mathutil_quat_mult(out, log_next, prev);
-    mathutil_quat_mult(log_next, log_next, next);
+    log_next.x = -in->x;
+    log_next.y = -in->y;
+    log_next.z = -in->z;
+    log_next.w = in->w;
+    mathutil_quat_mult(out, &log_next, prev);
+    mathutil_quat_mult(&log_next, &log_next, next);
     spline_quat_log(out, out);
-    spline_quat_log(log_next, log_next);
-    out[0] += log_next[0];
-    out[1] += log_next[1];
-    out[2] += log_next[2];
-    out[3] += log_next[3];
-    out[0] /= -4.0f;
-    out[1] /= -4.0f;
-    out[2] /= -4.0f;
-    out[3] /= -4.0f;
+    spline_quat_log(&log_next, &log_next);
+    out->x += log_next.x;
+    out->y += log_next.y;
+    out->z += log_next.z;
+    out->w += log_next.w;
+    out->x /= -4.0f;
+    out->y /= -4.0f;
+    out->z /= -4.0f;
+    out->w /= -4.0f;
     spline_quat_exp(out, out);
     mathutil_quat_mult(out, in, out);
 }
 
-void spline_quat_log(f32 *out, f32 *in) {
+void spline_quat_log(Quat *out, Quat *in) {
     f32 value;
     f32 scale;
     f32 zero;
 
-    value = acos(in[3]);
+    value = acos(in->w);
     scale = sin(value);
     zero = 0.0f;
-    out[3] = zero;
+    out->w = zero;
     if (scale > zero) {
-        out[0] = value * in[0] / scale;
-        out[1] = value * in[1] / scale;
-        out[2] = value * in[2] / scale;
+        out->x = value * in->x / scale;
+        out->y = value * in->y / scale;
+        out->z = value * in->z / scale;
     } else {
-        out[2] = zero;
-        out[1] = zero;
-        out[0] = zero;
+        out->z = zero;
+        out->y = zero;
+        out->x = zero;
     }
 }
 
-void spline_quat_exp(f32 *out, f32 *in) {
+void spline_quat_exp(Quat *out, Quat *in) {
     f32 length;
     f32 scale;
     f32 cos_length;
 
-    length = mathutil_sqrt(in[0] * in[0] + in[1] * in[1] + in[2] * in[2]);
+    length = mathutil_sqrt(in->x * in->x + in->y * in->y + in->z * in->z);
     scale = sin(length);
     cos_length = cos_double(length);
-    out[3] = cos_length;
+    out->w = cos_length;
     if (length > 0.0f) {
-        out[0] = scale * in[0] / length;
-        out[1] = scale * in[1] / length;
-        out[2] = scale * in[2] / length;
+        out->x = scale * in->x / length;
+        out->y = scale * in->y / length;
+        out->z = scale * in->z / length;
     } else {
-        out[2] = 0.0f;
-        out[1] = 0.0f;
-        out[0] = 0.0f;
+        out->z = 0.0f;
+        out->y = 0.0f;
+        out->x = 0.0f;
     }
 }
 
-void spline_quat_slerp(f32 *out, f32 *a, f32 *b, f32 t) {
+void spline_quat_slerp(Quat *out, Quat *a, Quat *b, f32 t) {
     f32 dot;
     f32 angle;
     f32 sin_angle;
     f32 sin_t_angle;
     f32 sin_rem_angle;
 
-    dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    dot = a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w;
     if (dot > -0.95f && dot < 0.95f) {
         angle = acos(dot);
         sin_angle = sin(angle);
         sin_t_angle = sin(angle * t);
         sin_rem_angle = sin(angle * (1.0f - t));
-        out[0] = (a[0] * sin_rem_angle + b[0] * sin_t_angle) / sin_angle;
-        out[1] = (a[1] * sin_rem_angle + b[1] * sin_t_angle) / sin_angle;
-        out[2] = (a[2] * sin_rem_angle + b[2] * sin_t_angle) / sin_angle;
-        out[3] = (a[3] * sin_rem_angle + b[3] * sin_t_angle) / sin_angle;
+        out->x = (a->x * sin_rem_angle + b->x * sin_t_angle) / sin_angle;
+        out->y = (a->y * sin_rem_angle + b->y * sin_t_angle) / sin_angle;
+        out->z = (a->z * sin_rem_angle + b->z * sin_t_angle) / sin_angle;
+        out->w = (a->w * sin_rem_angle + b->w * sin_t_angle) / sin_angle;
     } else {
         spline_quat_nlerp(out, a, b, t);
     }
 }
 
-void spline_quat_nlerp(void *dst_p, void *a_p, void *b_p, f32 t) {
-    Quat *dst = dst_p;
-    Quat *a = a_p;
-    Quat *b = b_p;
+void spline_quat_nlerp(Quat *dst, Quat *a, Quat *b, f32 t) {
     f32 delta;
     f32 product;
     f32 start;

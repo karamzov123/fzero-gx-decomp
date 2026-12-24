@@ -1451,9 +1451,11 @@ of a value made by a single-precision instruction**; `addi x, y, 0`; `add/or/sub
 
 - Sign in retail: a parameter is used from its argument register in the entry block, although a loop counter is set
   from it.
-- spline.c `fn_1_F5458`: with the `f64` carrier, the argument's `frsp` follows an `fmuls`, becomes a copy, and the
-  extra pass forwards `count`. Any other statement of the function that causes one of the changes above would do the
-  same; none was found among 20 forms.
+- Solved without a trigger (2026-12-24): `spline_squad_eval` counts its keys with `i` and carries the key found in a
+  second variable, `for (i = 0, index = 0; i < count; i++, index++)`. The loop converts to `mtctr` on `i`, the dead
+  counter disappears, and `li index, 0` follows the copy of the array pointer. With one variable doing both jobs the
+  two rows are swapped, and only an unrelated `f64` local (now removed) turned them round. When a counted loop's
+  entry rows are out of order, try a second induction variable before anything else.
 
 ### The same conversion twice is removed in the source-level optimizer, two different ones are not
 

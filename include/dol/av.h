@@ -5,6 +5,7 @@
 #include "dol/av_material.h"
 #include "dol/gx_state_cache.h"
 #include "game/vec3.h"
+#include "dol/mathutil_quat.h"
 #include "dol/av_model.h"
 #include "dol/av_model_archive.h"
 #include "types.h"
@@ -145,11 +146,6 @@ void mathutil_mtxA_rotate_x_s_c(f32 s, f32 c);
 void mathutil_mtxA_rotate_y(s32 angle);
 void mathutil_mtxA_rotate_z(s32 angle);
 void mathutil_mtxA_rotate_z_s_c(f32 s, f32 c);
-void mathutil_mtxA_from_quat(void *quat);
-void mathutil_quat_mult(f32 *out, f32 *a, f32 *b);
-/* dol/av/mathutil_quat.c */
-void mathutil_mtxA_to_quat(f32 *quat);
-void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to);
 /* dol/av/mathutil_vec.c */
 void mathutil_calc_look_at_euler(Vec3 *from, Vec3 *target, s16 *rot);
 void mathutil_calc_look_at_pitch_yaw(Vec3 *from, Vec3 *target, s16 *pitch, s16 *yaw);
