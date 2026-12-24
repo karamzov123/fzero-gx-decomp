@@ -2235,20 +2235,20 @@ static inline void sound_track_volume(void *h, u8 track, f32 fade) {
         flags = S_FLAGS;
         S_FLAGS = flags & ~4;
         if (flags & 1) {
-            S_TARGET0 = ((s16 *)&sound_track_volumes)[track];
+            S_TARGET0 = sound_track_volumes[track];
         } else {
             S_FADE0 = 26.666666f;
-            S_VOLUME0 = ((s16 *)&sound_track_volumes)[track];
+            S_VOLUME0 = sound_track_volumes[track];
         }
     }
     if (h == handles->voice) {
         flags = S_FLAGS;
         S_FLAGS = flags & ~8;
         if (flags & 2) {
-            sound_stream_target_volumes[1] = ((s16 *)&sound_track_volumes)[track];
+            sound_stream_target_volumes[1] = sound_track_volumes[track];
         } else {
             S_FADE1 = fade;
-            S_VOLUME1 = ((s16 *)&sound_track_volumes)[track];
+            S_VOLUME1 = sound_track_volumes[track];
         }
     }
 }
@@ -2264,7 +2264,7 @@ static inline void sound_track_start(void *h, u8 track) {
         if (flags & 2) S_VOLUME1 = -400.0f;
         ADXT_SetOutVol(h, -400);
     } else {
-        ADXT_SetOutVol(h, ((s16 *)&sound_track_volumes)[track]);
+        ADXT_SetOutVol(h, sound_track_volumes[track]);
     }
 }
 

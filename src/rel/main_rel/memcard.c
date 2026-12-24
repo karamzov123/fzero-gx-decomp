@@ -9604,9 +9604,9 @@ static inline void memcard_read_serial(s32 chan, u64 *serial) {
         if (CARDGetSerialNo(chan, (u64 *)serial) != 0) { \
             *serial = 0; \
         } \
-        ((u64 *)memcard_menu_slot_serials)[chan] = *serial; \
+        memcard_menu_slot_serials[chan] = *serial; \
     } else { \
-        ((u64 *)memcard_menu_slot_serials)[chan] = 0; \
+        memcard_menu_slot_serials[chan] = 0; \
     } \
     memcard_unmount(chan); \
 } while (0)

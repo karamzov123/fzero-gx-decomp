@@ -2788,7 +2788,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
     if (elem->image == -1) {
         page_size = cols * rows;
         prev_page = viewer->page;
-        max_page = ((s32 *)&font_char_counts)[viewer->font] / page_size;
+        max_page = font_char_counts[viewer->font] / page_size;
         if (((p_d58->repeat.buttons >> 2) & 1) != 0) {
             if ((s8)++viewer->page > max_page) {
                 viewer->page = 0;
@@ -2808,7 +2808,7 @@ void font_test_main(u32 unused0, u32 unused1, u32 unused2) {
 
     prev_cursor = viewer->cursor;
     if (elem->image == -1) {
-        count = ((s32 *)&font_char_counts)[viewer->font];
+        count = font_char_counts[viewer->font];
     } else {
         count = elem->last + 1;
     }

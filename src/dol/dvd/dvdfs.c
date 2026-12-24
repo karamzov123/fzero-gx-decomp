@@ -296,7 +296,7 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     enabled = OSDisableInterrupts();
     while ((1)) {
 // Hardware or OS state can change asynchronously.
-        state = ((volatile DVDCommandBlock *)block)->state;
+        state = block->state;
         if (state == 0) {
             retVal = block->transferredSize;
             break;

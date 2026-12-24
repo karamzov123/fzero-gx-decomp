@@ -3230,12 +3230,12 @@ for (i = 0; i < 6; i++) {
             if (i > 0) {
                 f32 ratio = screen_size / (car->lods[i - 1].min_screen_size + threshold);
                 if (ratio > 0.5f) {
-                    ((u8 *)&car_lod_prefers_coarser)[car->index] = 0;
+                    car_lod_prefers_coarser[car->index] = 0;
                 } else {
-                    ((u8 *)&car_lod_prefers_coarser)[car->index] = 1;
+                    car_lod_prefers_coarser[car->index] = 1;
                 }
             } else {
-                ((u8 *)&car_lod_prefers_coarser)[car->index] = 1;
+                car_lod_prefers_coarser[car->index] = 1;
             }
             if (i == 4) {
                 i = 5;

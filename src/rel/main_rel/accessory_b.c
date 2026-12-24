@@ -120,8 +120,8 @@ void Check(void *context) {
     outer_count = camera_get_view_count();
     for (i = 0; i < outer_count; i++) {
         if ((item = camera_get_view_car(i)) == 0xFFFFFFFF) {
-            ((f32 *)&check_behind_dists)[i] = 0.0f;
-            ((u32 *)&check_behind_cars)[i] = 0;
+            check_behind_dists[i] = 0.0f;
+            check_behind_cars[i] = 0;
         } else {
             int found;
             f32 limit;
@@ -133,20 +133,20 @@ void Check(void *context) {
                     f32 value = car_get_course_gap(item, j);
                     if (!(value > limit)) {
                         if (!found) {
-                            ((f32 *)&check_behind_dists)[i] = value;
+                            check_behind_dists[i] = value;
                             found = 1;
-                            ((u32 *)&check_behind_cars)[i] = j;
+                            check_behind_cars[i] = j;
                         }
-                        if (value > ((f32 *)&check_behind_dists)[i]) {
-                            ((u32 *)&check_behind_cars)[i] = j;
-                            ((f32 *)&check_behind_dists)[i] = value;
+                        if (value > check_behind_dists[i]) {
+                            check_behind_cars[i] = j;
+                            check_behind_dists[i] = value;
                         }
                     }
                 }
             }
             if (!found) {
-                ((u32 *)&check_behind_cars)[i] = 0;
-                ((f32 *)&check_behind_dists)[i] = 0.0f;
+                check_behind_cars[i] = 0;
+                check_behind_dists[i] = 0.0f;
             }
         }
     }
@@ -188,8 +188,8 @@ void CheckDisp(void *context) {
     s8 mode;
 
     player = camera_get_current_view();
-    dist = ((f32 *)&check_behind_dists)[player];
-    target = ((u32 *)&check_behind_cars)[player];
+    dist = check_behind_dists[player];
+    target = check_behind_cars[player];
     id = camera_get_view_car(player);
     if (camera_is_view_driving(player) == 0) {
         return;
