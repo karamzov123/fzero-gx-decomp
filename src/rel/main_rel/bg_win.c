@@ -43,15 +43,15 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
     obj = (BgWinGxWork *)current_background.work;
     switch (kind) {
     case 0:
-        obj->positions[0] = *(BgWinGxPos *)&entry->pos;
+        obj->positions[WIN_POS_UNREAD] = entry->pos;
         break;
     case 1:
-        obj->positions[1] = *(BgWinGxPos *)&entry->pos;
+        obj->positions[WIN_POS_OTHER_ROBS] = entry->pos;
         break;
     case 2:
         entry->matrix = 0;
-        obj->positions[2] = *(BgWinGxPos *)&entry->pos;
-        obj->win_object_kind_2 = entry;
+        obj->positions[WIN_POS_FIRST_PLACE] = entry->pos;
+        obj->place_objects[0] = entry;
         if (obj->bg_count < 20) {
             obj->podium_objects[obj->bg_count] = entry;
         }
@@ -59,8 +59,8 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         break;
     case 3:
         entry->matrix = 0;
-        obj->positions[3] = *(BgWinGxPos *)&entry->pos;
-        obj->win_object_kind_3 = entry;
+        obj->positions[WIN_POS_SECOND_PLACE] = entry->pos;
+        obj->place_objects[1] = entry;
         if (obj->bg_count < 20) {
             obj->podium_objects[obj->bg_count] = entry;
         }
@@ -68,8 +68,8 @@ s32 bg_win_gx_register_entry(s32 kind, CourseObject *entry) {
         break;
     case 4:
         entry->matrix = 0;
-        obj->positions[4] = *(BgWinGxPos *)&entry->pos;
-        obj->win_object_kind_4 = entry;
+        obj->positions[WIN_POS_THIRD_PLACE] = entry->pos;
+        obj->place_objects[2] = entry;
         if (obj->bg_count < 20) {
             obj->podium_objects[obj->bg_count] = entry;
         }

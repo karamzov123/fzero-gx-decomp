@@ -22,7 +22,7 @@ typedef struct RainLine {
 } RainLine;
 
 typedef struct RainWork {
-    RainMotion motions[1024];
+    RainMotion motions[1024] __attribute__((aligned(32)));
     RainLine lines[1024];
     s32 lines_per_view;
     GXColor start_color;

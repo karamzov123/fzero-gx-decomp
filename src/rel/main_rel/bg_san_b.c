@@ -58,7 +58,7 @@ extern void bg_big_start_dummy();
 
 // Big Blue's start handler.
 void bg_big_start(void) {
-    BackgroundWork *background_state = current_background.work;
+    BgBigWork *background_state = (BgBigWork *)current_background.work;
 
     if (camera_get_view_count() == 1) {
         bg_big_start_dummy(background_state);
@@ -177,19 +177,19 @@ u32 bg_big_register_entry(s32 mode, CourseObject *object) {
             BgBigPool *entry = &manager->entries[manager->count];
             BgBigVec values = {0.0f, 1.0f, 0.0f};
             entry->object = object;
-            entry->pos_x = object->pos.x;
-            entry->pos_y = object->pos.y;
-            entry->pos_z = object->pos.z;
+            entry->pos.x = object->pos.x;
+            entry->pos.y = object->pos.y;
+            entry->pos.z = object->pos.z;
             mathutil_mtxA_from_rotate_z(object->rot_z);
             mathutil_mtxA_rotate_y(object->rot_y);
             mathutil_mtxA_rotate_x(object->rot_x);
-            mathutil_mtxA_tf_vec(&values, (u8 *)entry + 0x10);
+            mathutil_mtxA_tf_vec(&values, &entry->up);
             mathutil_mtxA_from_translate(&object->pos);
             mathutil_mtxA_rotate_z(object->rot_z);
             mathutil_mtxA_rotate_y(object->rot_y);
             mathutil_mtxA_rotate_x(object->rot_x);
             mathutil_mtxA_scale(&object->scale);
-            mathutil_mtxA_to_mtx((u8 *)entry + 0x1C);
+            mathutil_mtxA_to_mtx(entry->mtx);
             manager->count++;
             entry->max_scale = MAX(object->scale.x, MAX(object->scale.y, object->scale.z));
         }

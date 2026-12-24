@@ -199,7 +199,7 @@ void bg_for_update_green_light_fade(void *object) {
     index = camera_get_current_view();
     camera_get_view_pos(index, &local);
     area_flags = coli_get_trigger_area_flags(&local, 1);
-    offset = (index << 1) + 0x2264;
+    offset = (index << 1) + (u32)(uintptr_t)&((BgForWork *)0)->green_light_fade;
     if ((area_flags & 1) != 0) {
         value = *(s16 *)((u8 *)object + offset);
         value += 1;

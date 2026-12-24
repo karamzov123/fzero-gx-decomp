@@ -19,16 +19,13 @@
 #include "dolphin/gx.h"
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
-#include "game/motes.h"
+#include "game/main_rel/course_work.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/background_api.h"
 
-typedef MOTES(36) BgFirMotes;
-
-
-void bg_fir_init_motes(BackgroundWork *arg0_in);
-void bg_fir_update_motes(void *motes);
-void bg_fir_draw_motes(BgFirMotes *obj);
+void bg_fir_init_motes(BgFirWork *motes);
+void bg_fir_update_motes(BgFirWork *work);
+void bg_fir_draw_motes(BgFirWork *obj);
 
 
 void bg_fir_load(void) {
@@ -36,7 +33,7 @@ void bg_fir_load(void) {
 
 
 void bg_fir_init(void) {
-    BackgroundWork *motes = current_background.work;
+    BgFirWork *motes = (BgFirWork *)current_background.work;
     background_init_common();
     bg_fir_init_motes(motes);
 }
@@ -48,11 +45,11 @@ void bg_fir_start(void) {
 
 // Update the common background, then the motes (one view only).
 void bg_fir_update(void) {
-    BackgroundWork *state;
+    BgFirWork *state;
 
-    state = current_background.work;
+    state = (BgFirWork *)current_background.work;
     background_update_common();
-    if ((s32)state->ship_count_or_motes_enabled != 0) {
+    if (state->active != 0) {
         bg_fir_update_motes(state);
     }
 }
@@ -63,11 +60,11 @@ void bg_fir_exit(void) {
 
 
 void bg_fir_draw(void) {
-    BackgroundWork *obj = current_background.work;
+    BgFirWork *obj = (BgFirWork *)current_background.work;
 
     background_draw_common();
-    if ((s32)obj->ship_count_or_motes_enabled != 0) {
-        bg_fir_draw_motes((BgFirMotes *)obj);
+    if (obj->active != 0) {
+        bg_fir_draw_motes(obj);
     }
 }
 
@@ -80,8 +77,7 @@ extern u32 game_rand_seed;
 
 
 
-void bg_fir_init_motes(BackgroundWork *arg0_in) {
-    BgFirMotes *motes = (BgFirMotes *)arg0_in;
+void bg_fir_init_motes(BgFirWork *motes) {
     s32 i;
     Mote *node;
     MoteModel *model;
@@ -146,11 +142,10 @@ static inline f32 bg_fir_vec_sq_len(const void *v) {
 
 /* F-Zero AX (disc GFZJ8P Rev C, sys/main.dol, address 800fb598) has this function too. It showed that the order of the
  * first constants (0.1f, 36.0f, 0.5, 1.5f) is the function's own; the CLAMP below gives that order. */
-void bg_fir_update_motes(void *motes) {
+void bg_fir_update_motes(BgFirWork *work) {
     f32 size_flicker;
     f32 rnd, density;
     s32 i;
-    BgFirMotes *work = motes;
     Mote *mote;
     s32 active_count;
     f32 zero;
@@ -298,7 +293,7 @@ static inline f32 bg_fir_calc_speed_fade(f32 speed, f32 rate, f32 low) {
     return CLAMP_LOW_FIRST(1.0f - (speed - 1.0f) * rate, low, 1.0f);
 }
 
-void bg_fir_draw_motes(BgFirMotes *obj) {
+void bg_fir_draw_motes(BgFirWork *obj) {
     F65Vec quad[4];
     F65Mtx mtxA;
     F65Mtx mtxB;
@@ -320,7 +315,7 @@ void bg_fir_draw_motes(BgFirMotes *obj) {
     f32 dist;
     f32 width;
     f32 len;
-    BgFirMotes *effect;
+    BgFirWork *effect;
     s32 i;
     s32 j;
     s16 angle;

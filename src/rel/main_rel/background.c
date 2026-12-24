@@ -714,24 +714,24 @@ char *background_file_names[22] = {
 };
 u32 background_work_sizes[22] = {
     0x0,
-    0x4,
-    0x202C0,
-    0x202C0,
+    sizeof(BgMutWork),
+    sizeof(BgPorWork),
+    sizeof(BgPorWork),
     sizeof(BgBigWork),
     sizeof(BgBigWork),
-    (sizeof(BgLigWork) + 31) & ~31,
-    (sizeof(BgLigWork) + 31) & ~31,
+    sizeof(BgLigWork),
+    sizeof(BgLigWork),
     sizeof(BgSanWork),
     sizeof(BgSanWork),
     sizeof(BgForWork),
-    0x764,
-    0x764,
-    0x174,
-    0x1B1E8,
+    sizeof(BgFirWork),
+    sizeof(BgFirWork),
+    sizeof(BgCasWork),
+    sizeof(BgMetWork),
     sizeof(BgTowWork),
     sizeof(BgAurWork),
-    0x4,
-    0x4,
+    sizeof(BgMutWork),
+    sizeof(BgMutWork),
     sizeof(RankingWork),
     sizeof(BgWinGxWork),
     0x0,
@@ -1125,7 +1125,7 @@ static inline Vec vec_zero(void)
 void background_init(void)
 {
     s16 index = current_background.index;
-    BackgroundWork *saved_work = current_background.work;
+    void *saved_work = current_background.work;
     u32 seed = current_background.rand_seed;
     u8 *matrices = current_background.grid_mtxs;
     void *saved_grid_model = current_background.grid_model;

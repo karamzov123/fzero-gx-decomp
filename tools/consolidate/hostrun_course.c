@@ -48,7 +48,7 @@ s32 load_read(void *handle, void *to, u32 size, s32 offset) {
 s32 load_close(void *handle) { return 1; }
 void av_file_change_dir(const char *path) {}
 void *alloc_from_heap(int heap, u32 size, const char *file, int line) { return malloc(size); }
-void *alloc_zeroed_from_heap(int heap, u32 size, const char *file, int line) { return calloc(1, size); }
+void *alloc_zeroed_from_heap(int heap, u32 size, const char *file, int line) { return memset(aligned_alloc(32, (size + 31) & ~31u), 0, size); }
 void alloc_free_to_heap(int heap, void *block, const char *file, int line) { free(block); }
 void mem_util_copy(void *to, const void *from, u32 size) { memcpy(to, from, size); }
 void mem_util_set(void *to, int value, u32 size) { memset(to, value, size); }
