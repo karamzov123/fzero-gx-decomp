@@ -14,6 +14,8 @@
 #include "dol/gx_state_cache.h"
 #include "dol/gxutil.h"
 #include "dolphin/GXVert.h"
+#include "dol/av.h"
+#include "dolphin/gx/GXInternal.h"
 #include "dolphin/gx/GXPriv.h"
 #include "font.h"
 #include "game/font_info.h"
@@ -277,7 +279,7 @@ void OSRegisterResetFunction(void *info) {}
 void OSInitThreadQueue(void *queue) {}
 void OSReport(const char *format, ...) {}
 void OSPanic(const char *file, int line, const char *format, ...) { printf("    OSPanic %s:%d %s\n", file, line, format); abort(); }
-void *__OSSetInterruptHandler(short interrupt, void *handler) { return 0; }
+__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler) { return 0; }
 u32 __OSUnmaskInterrupts(u32 mask) { return 0; }
 void PPCSync(void) {}
 u32 PPCMfhid2(void) { return 0; }
@@ -288,7 +290,7 @@ void *OSAllocFromArenaLo(u32 size, u32 align) { return calloc(1, size); }
 void av_load_reset_mem_funcs(void) {}
 void av_load_reset_file_funcs(void) {}
 void *av_load_alloc(u32 size) { return malloc(size); }
-void *av_copy_memset_lc(void *p, u32 value, u32 size) { return memset(p, value, size); }
+void *av_copy_memset_lc(u8 *dest, u32 fill_byte, u32 size) { return memset(dest, fill_byte, size); }
 void PSMTXIdentity(void *m) { int i; for (i = 0; i < 12; i++) ((f32 *)m)[i] = i % 5 == 0; }
 void mem_util_copy(void *to, const void *from, u32 size) { memcpy(to, from, size); }
 void mem_util_set(void *p, int value, u32 size) { memset(p, value, size); }
@@ -311,21 +313,10 @@ u32 bitmap_get_image_format(u32 image) { return image_format; }
 u16 bitmap_get_image_width(u32 image) { return bitmap_records[(image >> 8) & 0xFFFF].images->info[image & 0xFF].width; }
 u16 bitmap_get_image_height(u32 image) { return bitmap_records[(image >> 8) & 0xFFFF].images->info[image & 0xFF].height; }
 
-/* Library functions the headers above do not declare; those without parameter lists take integers and colours only. */
-void GXSetScissor(), GXSetScissorBoxOffset(), GXLoadNrmMtxImm(), GXSetCurrentMtx(), GXSetChanAmbColor(), GXInitLightColor(), GXLoadLightObjImm(),
-    GXSetTevColor(), GXSetTevKColor(), GXSetTevColorIn(), GXSetTevColorOp(), GXSetTevAlphaIn(), GXSetTevAlphaOp(), GXSetTevKColorSel(),
-    GXSetTevKAlphaSel(), GXSetAlphaCompare(), GXSetCopyClear(), GXSetPointSize(), GXSetTexCopySrc(), GXSetTexCopyDst(), GXCopyTex(),
-    GXInitTexObj(), GXLoadTexObj(), GXSetClipMode(), GXSetCullMode(), GXSetArray(), GXSetTexCoordGen2(),
-    GXResetWriteGatherPipe();
-void GXInitTexObjLOD(void *object, u32 minFilter, u32 magFilter, f32 minLod, f32 maxLod, f32 bias, u8 clamp, u8 edge, u32 aniso),
-    GXInitLightPos(void *light, f32 x, f32 y, f32 z), GXInitLightDir(void *light, f32 x, f32 y, f32 z),
-    GXSetFog(GXFogType type, f32 start, f32 end, f32 nearz, f32 farz, GXColor color);
-u32 GXGetTexBufferSize();
-void *GXInit(void *base, u32 size);
-void gxutil_init(void), av_material_init(void), av_disp_init(void), av_frame_set_default_vtx_fmt(void), av_frame_set_default_z_alpha(void),
-    __GXSetDirtyState(void), GXBeginDisplayList(void *list, u32 size);
-u32 GXEndDisplayList(void);
-void GXCallDisplayList(void *list, u32 size);
+/* library functions without a header */
+void av_frame_set_default_vtx_fmt(void), av_frame_set_default_z_alpha(void), GXCallDisplayList(void *list, u32 size);
+void GXInitLightPos(void *light, f32 x, f32 y, f32 z), GXInitLightDir(void *light, f32 x, f32 y, f32 z),
+    GXInitLightColor(void *light, GXColor color);
 static void init_library(void) {
     static f32 stack[64][12];
     map_memory();

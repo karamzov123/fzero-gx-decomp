@@ -81,7 +81,6 @@ void av_system_init_mtx_stack(u32 count, s32 locked);
 void boot_picture_show(void);
 s32 boot_picture_busy_wait(void);
 /* dol/av/game_main.c */
-void main(int argc, char **argv);
 /* dol/av/game_main_disc.c */
 s32 disc_read_sync(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset);
 void disc_error_init(void);

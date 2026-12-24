@@ -127,3 +127,4 @@ sprite_reset_objects
 sprite_use_mask
 sprite_wide_anchor_enabled
 sprite_wide_anchor_x
+main
