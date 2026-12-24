@@ -615,9 +615,8 @@ void Face(void *context) {
                 if (slot >= 6) {
                     continue;
                 }
-                g = face_entries;
+                f = g = face_entries;
                 found = 1;
-                f = g;
                 for (n = 0; n < face_entry_count; n++, f++) {
                     if (f->shown_rank < 6 && found && m == f->car_index) {
                         found = 0;
