@@ -64,7 +64,7 @@ void __OSInitAudioSystem(void) {
         dsp_status = __DSPRegs[2];
     /* The DSP program must answer with this message. The SDK's debug build asserts here (dolsdk2001 has the check, the flag
      * and the text "DSP returns invalid message"); in the release only the conversion of the high half is left. */
-    if (((dsp_status << 16) | __DSPRegs[3]) != 0x80544348) {
+    if (((dsp_status << 16) | __DSPRegs[3]) != 0x80544348) { // fzgx-allow: A1 DSP mail value, not a pointer
         err_flag = 1;
     }
 
