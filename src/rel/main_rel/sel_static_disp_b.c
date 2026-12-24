@@ -530,7 +530,7 @@ void result_draw_time(void) {
 
     v = camera_get_current_view();
     player_count = game_race_state.player_count;
-    mask = (1 << v);
+    mask = 1 << v;
     if (player_count < 1 || !(game_goal_view_mask & mask)) {
         return;
     }
@@ -645,7 +645,7 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     sprite_set_cell_grid(0, 0, 0xA0, 0x10, 1, 8);
     sprite_set_cell(&packet, packet.image, 0, mode);
     packet.x = 596.0f;
-    packet.y = (pos_y - 8);
+    packet.y = pos_y - 8;
     packet.flags = 7;
     SprToBuf(&packet);
 }
@@ -787,18 +787,18 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 packet.flags = 6;
                 packet.image = upper_image;
                 sprite_set_image_rect(&packet, upper_image, 0, 0, 116, 32);
-                upper_x = (140.0f);
+                upper_x = 140.0f;
                 packet.x = upper_x;
-                packet.y = (224.0f);
+                packet.y = 224.0f;
                 SprToBuf((void *)&packet);
                 packet = sprite_default_packet;
                 image_or_suffix = SEL_IMAGE(0x9730);
                 packet.flags = 6;
                 packet.image = image_or_suffix;
                 sprite_set_image_rect(&packet, image_or_suffix, 0, 32, 160, 32);
-                lower_x = (140.0f);
+                lower_x = 140.0f;
                 packet.x = lower_x;
-                packet.y = (254.0f);
+                packet.y = 254.0f;
                 SprToBuf((void *)&packet);
             } else {
                 packet = sprite_default_packet;
@@ -806,9 +806,9 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 packet.flags = 6;
                 packet.image = single_image;
                 sprite_set_image_rect(&packet, single_image, 0, 64, 160, 32);
-                single_x = (140.0f);
+                single_x = 140.0f;
                 packet.x = single_x;
-                packet.y = (256.0f);
+                packet.y = 256.0f;
                 SprToBuf((void *)&packet);
             }
             rank_x = arg0_local + 70;
@@ -816,7 +816,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             font_reset();
             font_set_type(19);
             font_set_spacing((-6.0f), (0.0f));
-            font_set_z((5.0f));
+            font_set_z(5.0f);
             font_set_align(2);
             font_set_pos((s32)rank_x, rank_y);
             sprintf((char *)rank_text, "%d", (rank + 1));
@@ -837,19 +837,18 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 if (use_th != 0) {
                     suffix = 3;
                 } else {
-                    image_or_suffix = (place_mod100 % 10) - 1;
-                    suffix = image_or_suffix;
+                    suffix = (place_mod100 % 10) - 1;
                 }
             }
-            record_suffix_cell = (suffix & 0xFF);
+            record_suffix_cell = suffix & 0xFF;
             packet = sprite_default_packet;
             packet.image = 0x9705;
             sprite_set_cell_grid(0, 0, 24, 24, 2, 2);
             suffix_x = (s32)(rank_x - 4);
-            suffix_y = (rank_y + 8);
+            suffix_y = rank_y + 8;
             packet.x = suffix_x;
             packet.y = suffix_y;
-            packet.z = (5.0f);
+            packet.z = 5.0f;
             sprite_set_cell((FontDrawPacket *)&packet, packet.image,
                        ((s32)record_suffix_cell % 2),
                        ((record_suffix_cell >> 1) & 0x7F));
@@ -860,13 +859,13 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
             sprite_set_image_rect((FontDrawPacket *)&packet, label_image, 116, 0, 44, 32);
             label_x = (s32)(rank_x + 26);
             packet.x = label_x;
-            packet.y = (rank_y + 6);
+            packet.y = rank_y + 6;
             SprToBuf((void *)((FontDrawPacket *)&packet));
         } else {
             font_reset();
             font_set_type(19);
             font_set_spacing((-6.0f), (0.0f));
-            font_set_z((5.0f));
+            font_set_z(5.0f);
             font_set_pos((s32)arg0_local, (s32)pos_y);
             sprintf((char *)rank_text, "%d", (rank + 1));
             font_print((const char *)rank_text);
@@ -890,7 +889,7 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                     suffix = (place_mod100 % 10) - 1;
                 }
             }
-            suffix_cell = (suffix & 0xFF);
+            suffix_cell = suffix & 0xFF;
             packet = sprite_default_packet;
             packet.image = 0x9705;
             sprite_set_cell_grid(0, 0, 24, 24, 2, 2);
@@ -1205,8 +1204,8 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
     packet = sprite_default_packet;
     packet.image = 0x9903;
     sprite_set_image_rect(&packet, 0x9903, 0, 0x90, 0x60, 0x24);
-    packet.x = (x + 0x1a);
-    packet.y = (y + 0xe);
+    packet.x = x + 0x1a;
+    packet.y = y + 0xe;
     packet.z = 30.0f;
     packet.scale_x *= 0.75f;
     packet.scale_y *= 0.75f;
@@ -1223,8 +1222,8 @@ void result_draw_max_speed(s32 x, s32 y, s32 idx) {
 
     packet = sprite_default_packet;
     packet.image = 0x9904;
-    packet.x = (x + 0x14c);
-    packet.y = (y + 0x17);
+    packet.x = x + 0x14c;
+    packet.y = y + 0x17;
     packet.z = 30.0f;
     packet.flags = 7;
     packet.scale_x *= 0.75f;
@@ -1306,7 +1305,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
                 font_set_space_scale(0.5f);
-                font_enable_flags((3U << 30));
+                font_enable_flags(3U << 30);
                 font_print_fit_width(80.0f, (FontStateView *)license_name);
             } else {
                 font_reset();
@@ -1315,7 +1314,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 font_set_scale(0.375f, 0.375f);
                 font_set_style(2);
                 font_set_space_scale(0.5f);
-                font_enable_flags((3U << 30));
+                font_enable_flags(3U << 30);
                 font_print("NO DATA");
             }
         }
@@ -1415,29 +1414,29 @@ void result_draw_window(const ResultWindowArgs *args) {
         packet.image = SEL_IMAGE(0x970F);
         packet.z = 46.0f;
         packet.flags = 10;
-        packet.x = (args->x + 5);
-        packet.y = (args->y + 0x1C);
+        packet.x = args->x + 5;
+        packet.y = args->y + 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + 5);
-        packet.y = (args->y + args->frame_height - 0x1C);
+        packet.x = args->x + 5;
+        packet.y = args->y + args->frame_height - 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + 5);
-        packet.y = (args->y + args->frame_height / 2);
+        packet.x = args->x + 5;
+        packet.y = args->y + args->frame_height / 2;
         SprToBuf(&packet);
-        packet.x = (args->x + args->frame_width - 5);
-        packet.y = (args->y + 0x1C);
+        packet.x = args->x + args->frame_width - 5;
+        packet.y = args->y + 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + args->frame_width - 5);
-        packet.y = (args->y + args->frame_height - 0x1C);
+        packet.x = args->x + args->frame_width - 5;
+        packet.y = args->y + args->frame_height - 0x1C;
         SprToBuf(&packet);
-        packet.x = (args->x + args->frame_width - 5);
-        packet.y = (args->y + args->frame_height / 2);
+        packet.x = args->x + args->frame_width - 5;
+        packet.y = args->y + args->frame_height / 2;
         SprToBuf(&packet);
     }
     packet = sprite_default_packet;
     packet.image = SEL_IMAGE(0x970D);
-    packet.x = (args->x + (args->frame_width - args->fill_width) / 2);
-    packet.y = (args->y + (args->frame_height - args->fill_height) / 2);
+    packet.x = args->x + (args->frame_width - args->fill_width) / 2;
+    packet.y = args->y + (args->frame_height - args->fill_height) / 2;
     packet.z = 55.0f;
     sprite_draw_tiled(&packet, args->fill_width, args->fill_height);
 }
@@ -1751,7 +1750,7 @@ void result_draw_list_header(s32 list_kind, const ResultHeaderRow *row) {
         font_set_vertex_callback_param(1.0f);
         center = 320.0f;
         for (pass = 0; pass <= 1; pass++) {
-            left = (center - (width / 2));
+            left = center - (width / 2);
             width = 0;
             font_set_type(8);
             font_set_scale(0.5f, 0.5f);
@@ -1875,7 +1874,7 @@ void result_draw_title(s32 list_kind, u32 index) {
     idx = index;
     /* pass 0 measures the line, pass 1 draws it centred */
     for (pass = 0; pass <= 1; pass++) {
-        left = (320.0f - (total / 2));
+        left = 320.0f - (total / 2);
         width = 0;
         text = background_venue_names[background_index_by_course[idx]];
         font_reset();
@@ -1933,7 +1932,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
 
     packet = row->packet[0];
     packet.image = SEL_IMAGE(0x9723);
-    packet.x = (32 + row->x_offset + row->rank_slide_x);
+    packet.x = 32 + row->x_offset + row->rank_slide_x;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     sprite_set_image_rect(&packet, SEL_IMAGE(0x9723), 0, 0, 18, 48);
@@ -1941,7 +1940,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
 
     packet = row->packet[1];
     packet.image = SEL_IMAGE(0x9723);
-    packet.x = (row->detail_slide_x + 590);
+    packet.x = row->detail_slide_x + 590;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     sprite_set_image_rect(&packet, SEL_IMAGE(0x9723), 18, 0, 18, 48);
@@ -1952,7 +1951,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
     packet.y = row->draw_y;
     packet.z = 50.0f;
     for (i = 0; i < 3; i++) {
-        packet.x = (50 + row->x_offset + i * 20 + row->rank_slide_x);
+        packet.x = 50 + row->x_offset + i * 20 + row->rank_slide_x;
         SprToBuf(&packet);
     }
 
@@ -1961,7 +1960,7 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
     packet.y = row->draw_y;
     packet.z = 50.0f;
     for (j = 3; j < 10; j++) {
-        packet.x = (50 + row->x_offset + j * 20 + row->detail_slide_x);
+        packet.x = 50 + row->x_offset + j * 20 + row->detail_slide_x;
         if (j == 9 && in_1_3(list_kind)) {
             sub = packet;
             sprite_set_image_rect(&sub, packet.image, 0, 0, 10, 48);
@@ -1972,35 +1971,35 @@ void result_draw_row_background(s32 list_kind, const ResultBackgroundRow *row) {
     }
 
     for (n = 0; n < 5; n++) {
-        packet.x = (row->detail_slide_x + (270 + n * 20));
+        packet.x = row->detail_slide_x + (270 + n * 20);
         SprToBuf(&packet);
     }
     for (n = 0; n < 5; n++) {
-        packet.x = (row->detail_slide_x + (390 + n * 20));
+        packet.x = row->detail_slide_x + (390 + n * 20);
         SprToBuf(&packet);
     }
     for (n = 0; n < 4; n++) {
-        packet.x = (row->detail_slide_x + (510 + n * 20));
+        packet.x = row->detail_slide_x + (510 + n * 20);
         SprToBuf(&packet);
     }
 
     packet = row->packet[1];
     packet.image = 0x970A;
-    packet.x = (row->detail_slide_x + 250);
+    packet.x = row->detail_slide_x + 250;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = row->packet[1];
     packet.image = 0x970A;
-    packet.x = (row->detail_slide_x + 370);
+    packet.x = row->detail_slide_x + 370;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
 
     packet = row->packet[1];
     packet.image = 0x970A;
-    packet.x = (row->detail_slide_x + 490);
+    packet.x = row->detail_slide_x + 490;
     packet.y = row->draw_y;
     packet.z = 50.0f;
     SprToBuf(&packet);
@@ -2113,7 +2112,7 @@ void result_draw_row_monitor(s32 list_kind, const ResultMonitorRow *obj) {
             sprite_set_cell_grid(0, 0, 64, 64, 6, 7);
             n = obj->car > 41 ? 41 : obj->car;
             packet.x = x;
-            packet.y = (y - 2);
+            packet.y = y - 2;
             packet.z = 38.0f;
         }
         sprite_set_cell(&packet, packet.image, n % 6, n / 6);
@@ -2143,8 +2142,8 @@ void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) 
     }
     packet = row->icon_packet;
     packet.image = SEL_IMAGE(0x9907);
-    packet.x = (row->monitor_slide_x + 0x8A);
-    packet.y = (row->draw_y + 3);
+    packet.x = row->monitor_slide_x + 0x8A;
+    packet.y = row->draw_y + 3;
     packet.z = 41.0f;
     SprToBuf(&packet);
 
@@ -2176,8 +2175,8 @@ void result_draw_row_player_icon(s32 list_kind, const ResultPlayerIconRow *row) 
             packet.color_add = color_add;
         }
     }
-    packet.x = (row->monitor_slide_x + 0xA4);
-    packet.y = (row->draw_y + 0x15);
+    packet.x = row->monitor_slide_x + 0xA4;
+    packet.y = row->draw_y + 0x15;
     packet.z = 33.0f;
     SprToBuf(&packet);
 }
@@ -2266,7 +2265,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
             font_print(rob_chara_names[sels_get_car_chara_id(entry->stock_car)]);
         }
     } else if (entry->car < 41) {
-        font_print(((char *)car_get_name(entry->car, 0, (void *)buf)));
+        font_print((char *)car_get_name(entry->car, 0, (void *)buf));
     } else if (IS_VALID_PART_ID(entry->body) && IS_VALID_PART_ID(entry->cockpit) && IS_VALID_PART_ID(entry->booster)) {
         font_print(parts_get_car_name(entry->body, entry->cockpit, entry->booster, buf, 0));
     }
@@ -2380,8 +2379,8 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
 #if VERSION != VERSION_JPN
             if ((s32)main_language != 5) {
                 prompt = prompt_buf;
-                prompt_x = (row->x_offset + 158);
-                prompt_y = (row->draw_y + 46);
+                prompt_x = row->x_offset + 158;
+                prompt_y = row->draw_y + 46;
                 if (row->anim_frame > 45.0f) {
                     font_set_pos(prompt_x, prompt_y);
                     scratch_float = 0.01f;
@@ -2508,7 +2507,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
     packet = result_points_font_packet;
     packet.image = 0x9905;
     sprite_set_image_rect(&packet, 0x9905, 100, 0, 10, 16);
-    packet.x = (x - width);
+    packet.x = x - width;
     packet.y = y;
     packet.z = 47.0f;
     packet.flags |= 7;
@@ -2537,7 +2536,7 @@ void result_draw_row_balance(s32 list_kind, const ResultBalanceRow *row) {
         packet = result_points_font_packet;
         packet.image = VERSION_SELECT(0x970B, 0x970B, 0x973E);
         packet.x = (x - 4) + (f32)row->balance * (bitmap_get_image_width(SEL_IMAGE(0x971D)) - 2) / 100.0f;
-        packet.y = (y - 10);
+        packet.y = y - 10;
         packet.z = 45.0f;
         SprToBuf(&packet);
     }
@@ -2554,8 +2553,8 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
 
     packet = result_points_font_packet;
     packet.image = 0x9700;
-    packet.x = (0x1AB + row->x_offset + row->detail_slide_x);
-    packet.y = (row->draw_y + 14);
+    packet.x = 0x1AB + row->x_offset + row->detail_slide_x;
+    packet.y = row->draw_y + 14;
     if (list_kind == 3) {
         packet.x += -10.0f;
     }
@@ -2595,8 +2594,8 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
                 sprintf(buf, "%04d", row->max_speed);
                 packet = result_points_font_packet;
                 packet.image = 0x9704;
-                packet.x = (row->detail_slide_x + (row->x_offset + 0x205));
-                packet.y = (row->draw_y + 21);
+                packet.x = row->detail_slide_x + (row->x_offset + 0x205);
+                packet.y = row->draw_y + 21;
                 packet.z = 47.0f;
                 SprToBuf(&packet);
                 break;
@@ -2625,14 +2624,14 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_printf("%04d", row->total_points);
         packet = result_points_font_packet;
         packet.image = SEL_IMAGE(0x9721);
-        packet.x = (0x42 + x + row->detail_slide_x);
-        packet.y = (row->draw_y + 15);
+        packet.x = 0x42 + x + row->detail_slide_x;
+        packet.y = row->draw_y + 15;
         packet.z = 47.0f;
         SprToBuf(&packet);
         if (row->rank != row->prev_rank) {
             packet = result_rank_font_packet;
-            packet.x = (row->rank_slide_x + 24);
-            packet.y = (row->draw_y + 12);
+            packet.x = row->rank_slide_x + 24;
+            packet.y = row->draw_y + 12;
             packet.z = 40.0f;
             packet.alpha = game_anim_frame_count % 60 > 30 ? 1.0f : 0.0f;
             if (row->rank < row->prev_rank) {
@@ -2674,8 +2673,8 @@ void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
         SprToBuf(&packet);
         packet = result_points_font_packet;
         packet.image = SEL_IMAGE(0x990C);
-        packet.x = (x + 11);
-        packet.y = (y + 12);
+        packet.x = x + 11;
+        packet.y = y + 12;
         packet.z = 45.0f;
         SprToBuf(&packet);
         font_reset();
@@ -2757,7 +2756,7 @@ void result_draw_course_records(s32 list_kind, void *row) {
             font_print(buf);
             packet = sprite_default_packet;
             packet.image = 0x9704;
-            packet.x = (speed_x + 156);
+            packet.x = speed_x + 156;
             packet.y = 110.0f;
             SprToBuf(&packet);
         }

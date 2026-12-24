@@ -532,8 +532,7 @@ void phys_draw_obj(PhysObj *obj) {
         }
         if ((FLAGS & 0x100000000ULL) != 0) {
             unit_or_scale = 1.0f;
-            scratch_float = 0.0f;
-            objput_set_add_color(scratch_float, unit_or_scale, unit_or_scale, unit_or_scale);
+            objput_set_add_color(0.0f, unit_or_scale, unit_or_scale, unit_or_scale);
         }
     }
     mathutil_mtxA_from_mtxB_mult_right(&obj->mtx);
@@ -547,7 +546,7 @@ void phys_draw_obj(PhysObj *obj) {
         if (obj->type == 5 || obj->type == 1) {
             degrees = (game_frame_count * 6) % 360;
             deg_to_angle = 182.04444885253906f;
-            mathutil_mtxA_rotate_y((deg_to_angle * (u32)degrees));
+            mathutil_mtxA_rotate_y(deg_to_angle * (u32)degrees);
         }
         mathutil_mtxA_to_mtx(&mtx);
         background_draw_object_range(stcoli_data->objects, obj->placed_object_index, obj->placed_object_index, (Vec3 *)&mtx);
@@ -923,13 +922,13 @@ void phys_move_obj_by_curves(PhysObj *obj) {
     if (obj->curve_frame < 0) time = 0.0f;
     mathutil_mtxA_push();
     mathutil_mtxA_from_translate(obj->curve_base_pos);
-    mathutil_mtxA_rotate_z((182.04444885253906f * obj->curve_base_rot->z));
-    mathutil_mtxA_rotate_y((182.04444885253906f * obj->curve_base_rot->y));
-    mathutil_mtxA_rotate_x((182.04444885253906f * obj->curve_base_rot->x));
+    mathutil_mtxA_rotate_z(182.04444885253906f * obj->curve_base_rot->z);
+    mathutil_mtxA_rotate_y(182.04444885253906f * obj->curve_base_rot->y);
+    mathutil_mtxA_rotate_x(182.04444885253906f * obj->curve_base_rot->x);
     mathutil_mtxA_translate_xyz(bg_curve_eval(time, curves[3].count, curves[3].keys), bg_curve_eval(time, curves[4].count, curves[4].keys), bg_curve_eval(time, curves[5].count, curves[5].keys));
-    mathutil_mtxA_rotate_z((182.04444885253906f * bg_curve_eval(time, curves[2].count, curves[2].keys)));
-    mathutil_mtxA_rotate_y((182.04444885253906f * bg_curve_eval(time, curves[1].count, curves[1].keys)));
-    mathutil_mtxA_rotate_x((182.04444885253906f * bg_curve_eval(time, curves[0].count, curves[0].keys)));
+    mathutil_mtxA_rotate_z(182.04444885253906f * bg_curve_eval(time, curves[2].count, curves[2].keys));
+    mathutil_mtxA_rotate_y(182.04444885253906f * bg_curve_eval(time, curves[1].count, curves[1].keys));
+    mathutil_mtxA_rotate_x(182.04444885253906f * bg_curve_eval(time, curves[0].count, curves[0].keys));
     psvec_set(&obj->pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     mathutil_mtxA_to_euler_zyx(&angles);
     obj->rot.x = 9.58738019107841e-05f * angles.angle_x;
@@ -1465,7 +1464,7 @@ s32 phys_collide_stage(PhysObj *obj) {
     psvec_scale(&ofs, -sc, &ofs);
     psvec_add(&cur, &ofs, &cur);
     psvec_add(&prev, &ofs, &prev);
-    p = ((void *)coli_get_state());
+    p = (void *)coli_get_state();
     obj->sects[0] = coli_find_nearest_sect( (Vec3 *)(&cur), &info);
     obj->sects[1] = obj->sects[2] = obj->sects[3] = obj->sects[0];
     switch (obj->shape) {
@@ -2063,7 +2062,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     obj_type = type;
     type_radius = ((f32 *)radii)[obj->type];
     obj->radius = type_radius;
-    obj->coli_group_mask = (1 << obj->type);
+    obj->coli_group_mask = 1 << obj->type;
     switch (obj_type) {
     case 0: {
     obj->shape = 0;
@@ -2261,7 +2260,7 @@ void phys_place_objs_on_stage(void) {
         road_normal = coli_get_state() + 0x45c;
         obj = list;
         for (j = 0; j < n; ) {
-            a = ((u32)coli_find_nearest_sect( (Vec3 *)(void *)(&obj->pos.x), (f32 *)(void *)(&ftmp)));
+            a = (u32)coli_find_nearest_sect( (Vec3 *)(void *)(&obj->pos.x), (f32 *)(void *)(&ftmp));
             obj->first_sect = a;
             obj->first_home_sect = a;
             b = obj->first_home_sect;
@@ -2357,7 +2356,7 @@ void phys_copy_placements(void) {
             continue;
         }
         cp = counts;
-        obj = ((PhysObj *)phys_get_obj(type, cp[type]));
+        obj = (PhysObj *)phys_get_obj(type, cp[type]);
         mem_util_copy(&obj->pos, &rec->pos, 12);
         mem_util_copy(&obj->prev_pos, &rec->pos, 12);
         mem_util_copy(&obj->scale, &rec->scale, 12);
@@ -2375,7 +2374,7 @@ void phys_copy_placements(void) {
             group = (mode_current == 9) ? (u8)story_progress.difficulty : 0;
             for (j = 0; j < stcoli_data->story_object_count; j++, story++) {
                 if ((story->group & 0xFU) == group) {
-                    obj = ((PhysObj *)phys_get_obj(1, counts[1]));
+                    obj = (PhysObj *)phys_get_obj(1, counts[1]);
                     mem_util_copy(&obj->pos, &story->pos, 12);
                     mem_util_copy(&obj->prev_pos, &story->pos, 12);
                     mem_util_copy(&obj->scale, &story->scale, 12);
@@ -2389,7 +2388,7 @@ void phys_copy_placements(void) {
         } else {
             mathutil_mtxA_push();
             for (k = 0; k < stcoli_data->story_object_count; k++, story++) {
-                obj = ((PhysObj *)phys_get_obj(2, k));
+                obj = (PhysObj *)phys_get_obj(2, k);
                 curves = story->anim;
                 obj->placed_object_index = story->group;
                 obj->curve_frame = -story->delay * 20;
@@ -2554,7 +2553,7 @@ static inline void phys_free_all(void) {
     
     if ((phys_shadow.flags & ~0x7FFFFFFF) != 0) {
     render_view_free_image(&phys_shadow.block.view);
-    phys_shadow.flags = (phys_shadow.flags & 0x7FFFFFFF);
+    phys_shadow.flags = phys_shadow.flags & 0x7FFFFFFF;
     }
     pylon_objs = phys_pylon_objs;
     if (pylon_objs != 0) {
@@ -2662,17 +2661,17 @@ void PhysObjPostDisp(void) {
 
     if (phys_shadow.flags & (1U << 31)) {
         FontDrawPacket packet = sprite_default_packet;
-        packet.x = (320.0f);
-        packet.y = (240.0f);
-        packet.z = (255.0f);
-        packet.scale_x *= ((640.0f) / phys_shadow.block.view.texture_width);
-        packet.scale_y *= ((480.0f) / phys_shadow.block.view.texture_height);
+        packet.x = 320.0f;
+        packet.y = 240.0f;
+        packet.z = 255.0f;
+        packet.scale_x *= (640.0f) / phys_shadow.block.view.texture_width;
+        packet.scale_y *= (480.0f) / phys_shadow.block.view.texture_height;
         if (screen_is_wide()) {
-            packet.scale_x *= (1.27058828f);
-            packet.scale_y *= (1.27058828f);
+            packet.scale_x *= 1.27058828f;
+            packet.scale_y *= 1.27058828f;
         }
         packet.color = (GXColor){0, 0, 0, 0};
-        packet.alpha = (0.5f);
+        packet.alpha = 0.5f;
         packet.flags = 10;
         sprite_draw_pixels_now(&packet, phys_shadow.block.view.format,
                    phys_shadow.block.view.texture_width, phys_shadow.block.view.texture_height,
@@ -2897,9 +2896,9 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
             }
         }
         mathutil_mtxA_from_translate(&obj->pos);
-        mathutil_mtxA_rotate_z((10430.3779296875f * obj->rot.z));
-        mathutil_mtxA_rotate_y((10430.3779296875f * obj->rot.y));
-        mathutil_mtxA_rotate_x((10430.3779296875f * obj->rot.x));
+        mathutil_mtxA_rotate_z(10430.3779296875f * obj->rot.z);
+        mathutil_mtxA_rotate_y(10430.3779296875f * obj->rot.y);
+        mathutil_mtxA_rotate_x(10430.3779296875f * obj->rot.x);
         mathutil_mtxA_scale(&obj->scale);
         mathutil_mtxA_to_mtx(obj->mtx);
     }
@@ -3673,9 +3672,9 @@ void phys_test_calc_objs(PhysObj *objs, s16 count) {
             psvec_add(&q->rot, &q->ang_vel, &q->rot);
         }
         mathutil_mtxA_from_translate(&q->pos);
-        mathutil_mtxA_rotate_z((10430.3779296875f * q->rot.z));
-        mathutil_mtxA_rotate_y((10430.3779296875f * q->rot.y));
-        mathutil_mtxA_rotate_x((10430.3779296875f * q->rot.x));
+        mathutil_mtxA_rotate_z(10430.3779296875f * q->rot.z);
+        mathutil_mtxA_rotate_y(10430.3779296875f * q->rot.y);
+        mathutil_mtxA_rotate_x(10430.3779296875f * q->rot.x);
         mathutil_mtxA_scale(&q->scale);
         mathutil_mtxA_to_mtx(q->mtx);
     }
@@ -4206,7 +4205,7 @@ for(k=0;k<phys_get_obj_count(i);k++) {
 visible=0; near=0; middle=0;
 p=phys_get_obj(i,k);
 mathutil_mtxA_from_mtxB_mult_right(&p->matrix);
-if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?((p->sx>p->sy?p->sx:p->sy)):p->sz) )) visible=1;
+if(test_scaled_sphere_in_frustum(&p->model->center,p->model->radius,(((p->sx>p->sy?p->sx:p->sy))>p->sz?(p->sx>p->sy?p->sx:p->sy):p->sz) )) visible=1;
 difference=p->sect-*car->progress->sects;
 distance=difference < 0 ? -difference : difference;
 if(distance<2) near=1;
@@ -4290,9 +4289,9 @@ void PhysShadowPreRend(void) {
         return;
     }
 
-    camera = ((Camera *)game_camera_get());
+    camera = (Camera *)game_camera_get();
     phys_shadow.block.view.fov_y = camera->pers;
-    camera = ((Camera *)game_camera_get());
+    camera = (Camera *)game_camera_get();
     fov_y = phys_shadow.block.view.fov_y;
     phys_shadow.block.view.aspect = camera->asp;
 

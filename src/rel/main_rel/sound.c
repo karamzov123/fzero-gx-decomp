@@ -1486,7 +1486,7 @@ void *sound_axfx_alloc(u32 size) {
     uintptr_t result;
 
     sound_saved_heap = OSSetCurrentHeap(alloc_get_system_heap());
-    result = ((uintptr_t)alloc_from_heap(__OSCurrHeap, size, sound_str_file, SOUND_LINE(0x94, 0x92, 185)));
+    result = (uintptr_t)alloc_from_heap(__OSCurrHeap, size, sound_str_file, SOUND_LINE(0x94, 0x92, 185));
     OSSetCurrentHeap(sound_saved_heap);
     return (void *)result;
 }
@@ -1696,7 +1696,6 @@ void sound_command_callback(void) {
 }
 
 void sound_system_restart(void) {
-    u32 mode_or_argument;
     u32 sound_mode;
     sound_ax_update_is_enabled = 0;
     AXFXSetHooks(sound_axfx_alloc, sound_axfx_free);
@@ -1729,13 +1728,10 @@ void sound_system_restart(void) {
     sound_streams->cleared_word_0C = 0;
     sound_mode = OSGetSoundMode();
     if (sound_mode == 0) {
-    mode_or_argument = 0;
-    sound_send_system_command(mode_or_argument, (0xA0000000 + 2304), 0);
-    mode_or_argument = 1;
-    ADXT_SetOutputMono(mode_or_argument);
+    sound_send_system_command(0, (0xA0000000 + 2304), 0);
+    ADXT_SetOutputMono(1);
     } else {
-    mode_or_argument = 0;
-    sound_send_system_command(mode_or_argument, (0xA0000000 + 2048), 0);
+    sound_send_system_command(0, (0xA0000000 + 2048), 0);
     }
     sound_is_initialized = 1;
 #if VERSION != VERSION_JPN
@@ -2542,7 +2538,7 @@ void sound_stream_fade_update(void) {
 
     /* stream 0 fade in */
     if ((sound_fade_flags & 1) && sound_streams->bgm != 0 && sound_streams_disabled == 0) {
-        vol = (sound_bgm_volume += sound_bgm_fade_step);
+        vol = sound_bgm_volume += sound_bgm_fade_step;
         if (sound_stream_target_volumes[0] > vol) {
             ADXT_SetOutVol(sound_streams->bgm, vol);
         } else {
@@ -2563,7 +2559,7 @@ void sound_stream_fade_update(void) {
     }
     /* stream 0 fade out */
     if ((sound_fade_flags & 4) && sound_streams->bgm != 0 && sound_streams_disabled == 0) {
-        vol = (sound_bgm_volume -= sound_bgm_fade_step);
+        vol = sound_bgm_volume -= sound_bgm_fade_step;
         if (vol > -400) {
             ADXT_SetOutVol(sound_streams->bgm, vol);
         } else {
@@ -2573,7 +2569,7 @@ void sound_stream_fade_update(void) {
     }
     /* stream 1 fade out */
     if ((sound_fade_flags & 8) && sound_streams->voice != 0 && sound_streams_disabled == 0) {
-        vol = (sound_voice_volume -= sound_voice_fade_step);
+        vol = sound_voice_volume -= sound_voice_fade_step;
         if (vol > -400) {
             ADXT_SetOutVol(sound_streams->voice, vol);
         } else {
@@ -2885,7 +2881,7 @@ void sound_update_car_pit_and_brake_sounds(void) {
     brake_pad_count = 0;
 
     if (game_is_sound_enabled() != 0) {
-        n = ((s32)game_get_player_count());
+        n = (s32)game_get_player_count();
         tbl = sound_car_slots;
         for (i = 0; i < n; i++) {
             id = tbl[i].id;
@@ -3042,7 +3038,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
             PLAY_SE(0xA9091600);
         }
 
-        obj = ((SoundCar *)car_get_body(car));
+        obj = (SoundCar *)car_get_body(car);
         if (ABS((s32)obj->slide_roll_angle) >= 100 && sound_prev_roll_angles[slot] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             sound_prev_roll_angles[slot] = obj->slide_roll_angle;
@@ -3381,7 +3377,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         }
     }
 #if VERSION != VERSION_JPN
-    is_out = (flags & 0x80);
+    is_out = flags & 0x80;
     if (is_out != 0) {
         return;
     }
@@ -3405,7 +3401,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
         }
         sound_prev_drift_counts[slot] = drift_point_count;
     } else {
-        fade_volume = (sound_car_slots[slot].vol = 0);
+        fade_volume = sound_car_slots[slot].vol = 0;
         if (fade_volume > 0) {
             fade_volume--;
         }
@@ -4025,11 +4021,11 @@ void rel_load_module(const char *path, RelModuleHandle *handle) {
 
         if (size_or_result != 0) {
             s = (RelModuleHeader *)handle->module;
-            bss = ((((0x1f) + ((uintptr_t)s)) + s->fix_size)) & ~0x1f;
+            bss = (((0x1f) + ((uintptr_t)s)) + s->fix_size) & ~0x1f;
             sz = (u32)((bss + s->bss_size) - (uintptr_t)s);
 
             if (sz > avail) {
-                size_or_result = ((s32)OSResizeAllocFileLine(s, sz, (const char *)(p + 0x150), 0x55));
+                size_or_result = (s32)OSResizeAllocFileLine(s, sz, (const char *)(p + 0x150), 0x55);
                 if (size_or_result == 0) {
                     b = alloc_from_heap(__OSCurrHeap, ((RelModuleHeader *)handle->module)->bss_size, (const char *)(p + 0x150), 0x58);
                     handle->bss = b;

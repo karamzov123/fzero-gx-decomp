@@ -680,11 +680,11 @@ void operation_show_page_accelerator(void) {
         sound_se_play(0xA9120E00);
     }
     if (operation_page_frames_left < 15.0) {
-        t = (1.0 - (f32)operation_page_frames_left / 15.0);
-        n = (320.0f + (640.0f * t));
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
+        n = 320.0f + (640.0f * t);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = (1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
-        n = (320.0f - (640.0f * t));
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
+        n = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
         n = 320;
@@ -724,12 +724,10 @@ void operation_show_page_air_brake(void) {
     }
     if (operation_page_frames_left < 15.0) {
         slide = 1.0 - (f32)operation_page_frames_left / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f + offset_or_remaining;
+        x = 320.0f + (640.0f * slide);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
         slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f - offset_or_remaining;
+        x = 320.0f - (640.0f * slide);
     } else {
         slide = 0.0f;
         x = 0x140;
@@ -890,7 +888,6 @@ void operation_show_page_normal_turn(void) {
 void operation_show_page_slide_turn(void) {
     f32 alpha;
     f32 slide;
-    f32 offset_or_remaining;
     s32 x;
 
     if (operation_page_frames_left == operation_page_duration_frames - 1) {
@@ -898,12 +895,10 @@ void operation_show_page_slide_turn(void) {
     }
     if (operation_page_frames_left < 15.0) {
         slide = 1.0 - (f32)operation_page_frames_left / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f + offset_or_remaining;
+        x = 320.0f + (640.0f * slide);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
         slide = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
-        offset_or_remaining = 640.0f * slide;
-        x = 320.0f - offset_or_remaining;
+        x = 320.0f - (640.0f * slide);
     } else {
         slide = 0.0f;
         x = 0x140;
@@ -2011,10 +2006,10 @@ void license_card_show_page_password(void) {
         sound_se_play(0xA9121600);
     }
     if (operation_page_frames_left < 15.0) {
-        t = (1.0 - (f32)operation_page_frames_left / 15.0);
+        t = 1.0 - (f32)operation_page_frames_left / 15.0;
         x = 320.0f + (640.0f * t);
     } else if (operation_page_frames_left > operation_page_duration_frames - 15.0) {
-        t = (1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0);
+        t = 1.0 - (f32)(operation_page_duration_frames - operation_page_frames_left) / 15.0;
         x = 320.0f - (640.0f * t);
     } else {
         t = 0.0f;
@@ -2046,9 +2041,9 @@ void license_card_show_page_password(void) {
         inv = 1.0f - alpha;
         alpha = alpha * alpha;
         alpha = alpha * alpha;
-        ca = (100.0f * inv);
+        ca = 100.0f * inv;
         license_card_draw_url(ca, ca, alpha);
-        cb = (-100.0f * inv);
+        cb = -100.0f * inv;
         license_card_draw_url(ca, cb, alpha);
         license_card_draw_url(cb, ca, alpha);
         license_card_draw_url(cb, cb, alpha);

@@ -416,7 +416,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
         psvec_set(&light_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         view_z = light_pos.z;
         if (view_z < 0.0f) {
-            roll_angle = ((32768.0f * light_pos.x + 16384.0f * light_pos.y) / view_z);
+            roll_angle = (32768.0f * light_pos.x + 16384.0f * light_pos.y) / view_z;
         } else {
             roll_angle = 0;
         }
@@ -441,7 +441,7 @@ void spot_light_draw(SpotLight *light, u32 view_count_mask) {
                 t = dist * scratch_factor;
                 radius = beam_radius * (radius_base + radius_growth * t);
                 if (test_sphere_in_frustum(&beam_model->center, radius) != 0) {
-                    angle = (base_angle + (s32)(98304.0f * t));
+                    angle = base_angle + (s32)(98304.0f * t);
                     remain = 1.0f - t;
                     if (remain < 1.0f) {
                         intensity = remain * fade;
@@ -622,7 +622,7 @@ void bg_noise_setup_tev(BgMaterialCall *obj) {
     gx_cache_load_tex_obj(((AvModel *)effect_models->entries[EFFECT_MODEL_27].model)->textureObjects, s.tex_map);
 
     scale = 2.0f * bg_noise_level;
-    v = (((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0));
+    v = ((u16)effect_rand15() / 32767.0f - 0.5) * CLAMP(scale, 0.0, 3.0);
     mtx[0][0] = v;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
@@ -666,7 +666,7 @@ void sun_flare_init(CourseFlare *flare, f32 target, u32 num) {
             model = flare->object->models->lods->model;
             j = flare->count[i];
             while (j > 0) {
-                mathutil_mtxA_from_rotate_z(((4.0f * j) / flare->count[i] * 65536.0f));
+                mathutil_mtxA_from_rotate_z((4.0f * j) / flare->count[i] * 65536.0f);
                 mathutil_mtxA_tf_vec_xyz(offset, 0.3f * model->radius * (j / flare->count[i]), 0.0f, 0.0f);
                 j--;
                 offset++;
@@ -810,8 +810,8 @@ void sun_flare_draw_node(void *ord_node) {
     psvec_set(&view_pos, view_z, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (!(view_z >= -near_z)) {
         inv_z = unit / view_z;
-        proj_y = (view_pos.y * proj_params[3]);
-        proj_x = (inv_z * (view_pos.x * proj_params[1]));
+        proj_y = view_pos.y * proj_params[3];
+        proj_x = inv_z * (view_pos.x * proj_params[1]);
         node = &flare->peek[view].node;
         screen_x = proj_params[2] + proj_x;
         screen_y = proj_params[4] + inv_z * proj_y;
@@ -822,16 +822,13 @@ void sun_flare_draw_node(void *ord_node) {
         for (remaining = flare->count[view]; remaining > 0; remaining--) {
             if (peek_point->depth > sun_depth) {
                 prev_vis = *vis;
-                scratch_value = 0.5f;
-                *vis = prev_vis + scratch_value * (flare->target[view] - prev_vis);
+                *vis = prev_vis + 0.5f * (flare->target[view] - prev_vis);
             } else if (peek_point->alpha == 255) {
                 prev_vis_opaque = *vis;
-                scratch_value = 0.5f;
-                *vis = prev_vis_opaque + scratch_value * (-0.1f - prev_vis_opaque);
+                *vis = prev_vis_opaque + 0.5f * (-0.1f - prev_vis_opaque);
             } else {
                 prev_vis_hidden = *vis;
-                scratch_value = 0.5f;
-                *vis = prev_vis_hidden + scratch_value * (-0.1f - prev_vis_hidden);
+                *vis = prev_vis_hidden + 0.5f * (-0.1f - prev_vis_hidden);
             }
             vis++;
             peek_point++;
@@ -892,7 +889,7 @@ void sun_flare_draw_node(void *ord_node) {
         scratch_value = 8192.0f;
         angle_base = 24576.0f;
         ray_model = flare->model;
-        angle = (angle_base + scratch_value * (0.7f * screen_x + screen_y));
+        angle = angle_base + scratch_value * (0.7f * screen_x + screen_y);
         mathutil_mtxA_push();
         ray_count = flare->count[view];
         angle_acc = ray_count << 16;
@@ -907,8 +904,7 @@ void sun_flare_draw_node(void *ord_node) {
                 objput_set_mul_color(scratch_value, scratch_value, scratch_value, 1.0f);
                 size_base = 0.2f;
                 size = size_base * (1.0f + vis_value);
-                scratch_value = (inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale);
-                mathutil_mtxA_scale_uniform(scratch_value);
+                mathutil_mtxA_scale_uniform((inv_proj_y * (size * -view_pos.z)) / (ray_model->radius * near_scale));
                 gx_cache_set_alpha_update(0);
                 gxutil_load_pos_nrm_mtxA();
                 objput_draw_model_immediate((void *)ray_model);
@@ -928,7 +924,7 @@ void sun_flare_draw_node(void *ord_node) {
         halo_angle_range = 4096.0f;
         halo_angle_base = 24576.0f;
         halo_model = flare->model;
-        halo_angle = (halo_angle_base + halo_angle_range * (screen_x + scratch_value));
+        halo_angle = halo_angle_base + halo_angle_range * (screen_x + scratch_value);
         if (intensity > 0.0f) {
             objput_set_z_mode(1, 3, 0);
             mathutil_mtxA_rotate_z((s16)halo_angle);
@@ -939,7 +935,7 @@ void sun_flare_draw_node(void *ord_node) {
             halo_size = 4.0f;
             scratch_value = halo_size * -view_pos.z;
             scratch_value *= inv_proj_y;
-            scratch_value /= (halo_model->radius * near_scale);
+            scratch_value /= halo_model->radius * near_scale;
             mathutil_mtxA_scale_uniform(scratch_value);
             gx_cache_set_alpha_update(0);
             gxutil_load_pos_nrm_mtxA();
@@ -1339,7 +1335,7 @@ void StarterDisp(void) {
             mathutil_mtxA_from_identity();
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
@@ -1347,11 +1343,11 @@ void StarterDisp(void) {
             mathutil_mtxA_from_identity();
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[18].model);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[7].model);
         } else if (pass == STARTER_PASS_MIRRORED) {
@@ -1359,7 +1355,7 @@ void StarterDisp(void) {
             mathutil_mtxA_scale_xyz(-1.0f, 1.0f, 1.0f);
             objput_set_tex_mtx(0, av_system_mathutil_data->mtxA);
             mathutil_mtxA_peek();
-            mathutil_mtxA_rotate_x((182.04445f * state->angle));
+            mathutil_mtxA_rotate_x(182.04445f * state->angle);
             if (is_four_view) mathutil_mtxA_translate_xyz(2.3f, 0.0f, 0.0f);
             gxutil_load_pos_nrm_mtxA();
             objput_draw_model_immediate(models[SCENE_MODELS_RACE]->entries[6].model);
@@ -1867,15 +1863,15 @@ void starter_free_compo(void) {
     }
 
     data = starter_compo_images;
-    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a5));
-    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a6));
+    alloc_free_to_heap(__OSCurrHeap, data[1], (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a5));
+    alloc_free_to_heap(__OSCurrHeap, data[0], (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a6));
 
     data[1] = 0;
     data[0] = 0;
-    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8a9));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg_work, (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8a9));
 
     starter_compo_jpeg_work = 0;
-    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)((*(u8 (*)[12])&bg_common_str_bg_common_c)), BG_COMMON_LINE(0x8ab));
+    alloc_free_to_heap(__OSCurrHeap, (void *)starter_compo_jpeg, (const char *)(*(u8 (*)[12])&bg_common_str_bg_common_c), BG_COMMON_LINE(0x8ab));
     starter_compo_jpeg = 0;
     load_cancel_all();
 

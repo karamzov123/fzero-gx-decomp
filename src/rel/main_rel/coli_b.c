@@ -799,7 +799,7 @@ void car_phys_reset_at_speed(CarBody *self, f32 value) {
     car_phys_reset((void *)self, 1);
     if ((0.0f) != value) {
         mathutil_mtxA_tf_vec_xyz(&self->momentum.x, (0.0f), (0.0f), -amount);
-        one = (1.0f);
+        one = 1.0f;
         self->engine_speed = value / (200.0f);
         self->flags |= 0x400;
         self->accel = one;
@@ -1300,7 +1300,7 @@ void car_phys_end_frame(CarBody *car) {
                 car->momentum.z = zero;
                 car->pos = car->prev_pos;
                 car->flags = car->flags | 0x08000000;
-                car_data = ((Car *)car_get_data(car->index));
+                car_data = (Car *)car_get_data(car->index);
                 if (!(car->flags2 & 0x80)) {
                     car->flags2 = car->flags2 | 0x100;
                     car_data->flags = car_data->flags | 0x200000;
@@ -1376,7 +1376,7 @@ void car_phys_crash(CarBody *self) {
         if ((s8)(u8)self->port != -1) {
             RumbleSetUnlessRetired((s8)(u8)self->port, (void *)(2), (void *)(0x1e));
         }
-        zero = (0.0f);
+        zero = 0.0f;
         self->flags |= 0x800;
         self->flags |= 0x80;
         self->flags |= 0x800000;
@@ -2294,7 +2294,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
   car->boost_thrust=(prev_boost_thrust-((2.0f+(0.5f*prev_boost_thrust))/60.0f));
  }
  if(car->boost_thrust<0.0f) car->boost_thrust=0.0f;
- accel *= (40.0f*car->accel_power);
+ accel *= 40.0f*car->accel_power;
  if(car->flags&0x20) {
   if(car->boost_drain_timer) { car->energy=(car->energy-(0.16666667f*car->boost_drain_scale)); car->boost_drain_timer--; }
   if(--car->boost_timer==0 && car->speed>1200.0f) {
@@ -2323,7 +2323,7 @@ f32 car_phys_calc_drive_force(CarBody *car, f32 forward, f32 side, f32 slip) {
  drive_term=(target_speed-forward);
  response=(target_speed/response_divisor);
  if(response<zero) response=zero;
- response *= (4.0f*(car->accel_power*(0.6f+car->accel_power)));
+ response *= 4.0f*(car->accel_power*(0.6f+car->accel_power));
  status_word=car->flags;
  if(status_word&0x400040) response=0.0f;
  else if(status_word&0x20) { if(mass>1000.0f) response *= 0.5f; else response *= 0.3f; }
@@ -2387,14 +2387,13 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     Vec3 side_force;
     Vec3 force;
     f64 speed_kmh;
-    sliding = (corner->flags & 4);
+    sliding = corner->flags & 4;
     psvec_sub(&corner->prev_pos, &corner->contact, &move);
     mathutil_mtxA_push();
-    steer_turn = (car->steer * car->steer_yaw_scale);
+    steer_turn = car->steer * car->steer_yaw_scale;
     deg_to_angle = 182.04444885253906f;
     turn_deg = -(steer_turn + (car->slide * car->slide_yaw_scale));
-    turn_or_zero = turn_deg < -45.0f ? -45.0f : (turn_deg > 45.0f ? 45.0f : turn_deg);
-    turn_angle = (deg_to_angle * turn_or_zero);
+    turn_angle = deg_to_angle * (turn_deg < -45.0f ? -45.0f : (turn_deg > 45.0f ? 45.0f : turn_deg));
     mathutil_mtxA_rotate_y((s16)(turn_angle / 2));
     move_ptr = &move;
     mathutil_mtxA_rigid_inv_tf_vec(move_ptr, (Vec3 *)move_ptr);
@@ -2404,7 +2403,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     side_force.y = turn_or_zero;
     side_force.x = 1.0f;
     side_force.z = turn_or_zero;
-    speed_ratio = (speed_kmh / 1000.0);
+    speed_ratio = speed_kmh / 1000.0;
     side_move = move.x;
     full_grip = 0;
     if (sliding == 0 && (corner->flags & 0x10) != 0) full_grip = 1;
@@ -2617,9 +2616,9 @@ void car_phys_hit_mine(CarBody *r) {
         psvec_scale(&a, t, &proj);
         psvec_add(&proj, &r->prev_pos, &proj);
         if (r->speed > (600.0f)) {
-            sign = (1.0f);
+            sign = 1.0f;
         } else {
-            sign = (-1.0f);
+            sign = -1.0f;
         }
         psvec_sub(&proj, &pos, &d);
         dist = car_phys_vec_len(&d);
@@ -2634,16 +2633,16 @@ void car_phys_hit_mine(CarBody *r) {
         if (scale > (1.1920929e-07f)) {
             mathutil_vec_set_len(&d, &d, scale);
         } else {
-            d.x = (0.0f);
-            d.y = (0.0f);
-            d.z = (0.0f);
+            d.x = 0.0f;
+            d.y = 0.0f;
+            d.z = 0.0f;
         }
         if (s > (1.1920929e-07f)) {
             mathutil_vec_set_len(&a, &a, s);
         } else {
-            a.x = (0.0f);
-            a.y = (0.0f);
-            a.z = (0.0f);
+            a.x = 0.0f;
+            a.y = 0.0f;
+            a.z = 0.0f;
         }
         psvec_add(&d, &a, &a);
         mathutil_vec_set_len(&a, &a, (4.0f));
@@ -2659,12 +2658,12 @@ void car_phys_hit_mine(CarBody *r) {
         r->tilt_impulse_z = r->tilt_impulse_z + 2.0f * delta.z;
         mathutil_mtxA_tf_vec((void *)&delta, (void *)&delta);
         psvec_add(&delta, &r->momentum, &r->momentum);
-        damage = (20.0f);
+        damage = 20.0f;
         r->surface_flags |= 0x40000000;
         if (r->restart_timer == 0 && r->no_damage_timer == 0) {
             damage *= r->damage_scale;
             if (!(r->flags & 0x200) && damage > (20.0f)) {
-                damage = (20.0f);
+                damage = 20.0f;
             }
             scale = (1.00999999f) * r->max_energy;
             if (damage > scale) {
@@ -2678,8 +2677,8 @@ void car_phys_hit_mine(CarBody *r) {
                     r->no_damage_timer = 60;
                 }
                 r->flags |= 0x80;
-                r->energy = (0.0f);
-                r->engine_speed = (0.0f);
+                r->energy = 0.0f;
+                r->engine_speed = 0.0f;
             }
         }
         effect_car_spawn_mine_hit(r->index, &proj, &delta, ratio / (10.0f));
@@ -2907,7 +2906,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
 
     if (all_airborne) {
         p->flags |= 2;
-        p->air_frames += (p->air_frames < 180);
+        p->air_frames += p->air_frames < 180;
         if (p->air_frames > 10) {
             p->flags |= 4;
         }
@@ -2925,7 +2924,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
     p->tilt_impulse_z *= 0.9f;
 
     if (p->flags & 0x400) {
-        p->run_frames += (p->run_frames != 255);
+        p->run_frames += p->run_frames != 255;
     }
 
     if ((p->flags & 0x10000) || ((p->surface_flags >> 27) & 1)) {
@@ -3346,7 +3345,7 @@ void car_phys_calc_tilt_mtx(CarBody *self)
     mathutil_mtxA_push();
     v = self->corners[2].pos.z / -self->corners[0].pos.z;
     v = CLAMP(v - 1.0f, -0.2f, 0.2f);
-    mathutil_mtxA_rotate_x((182.04444885253906f * (30.0f * v)));
+    mathutil_mtxA_rotate_x(182.04444885253906f * (30.0f * v));
     mathutil_mtxA_to_mtx((void *)&self->tilt_mtx);
     mathutil_mtxA_pop();
 }
@@ -3400,9 +3399,9 @@ void car_phys_calc_draw_mtx(CarBody *m)
     LC[11] = 0.0f;
     mathutil_mtxA_to_mtx(&m->body_mtx);
     car_phys_calc_tilt_mtx(m);
-    mathutil_mtxA_rotate_z((10430.3779296875f * (m->wreck_angular_momentum_sum.z / m->inertia_z)));
-    mathutil_mtxA_rotate_y((10430.3779296875f * (m->wreck_angular_momentum_sum.y / m->inertia_y)));
-    mathutil_mtxA_rotate_x((10430.3779296875f * (m->wreck_angular_momentum_sum.x / m->inertia_x)));
+    mathutil_mtxA_rotate_z(10430.3779296875f * (m->wreck_angular_momentum_sum.z / m->inertia_z));
+    mathutil_mtxA_rotate_y(10430.3779296875f * (m->wreck_angular_momentum_sum.y / m->inertia_y));
+    mathutil_mtxA_rotate_x(10430.3779296875f * (m->wreck_angular_momentum_sum.x / m->inertia_x));
     mathutil_mtxA_push();
     if (m->flags2 & 0x20) {
         mathutil_mtxA_from_mtx(&m->mtx);
@@ -3411,7 +3410,7 @@ void car_phys_calc_draw_mtx(CarBody *m)
         mathutil_mtxA_from_identity();
         if (m->flags & 0x400) {
             m->draw_yaw = m->draw_yaw + (0.05f * (m->draw_yaw_target - m->draw_yaw));
-            mathutil_mtxA_rotate_y((182.04444885253906f * m->draw_yaw));
+            mathutil_mtxA_rotate_y(182.04444885253906f * m->draw_yaw);
         }
         speed = car_phys_vec_len(&m->momentum) / m->mass / 4.62962962962963;
         scale = m->slide_yaw_scale / 15.0f;
@@ -3434,14 +3433,14 @@ void car_phys_calc_draw_mtx(CarBody *m)
         } else if (a < -0.5f) {
             a = -0.5f;
         }
-        mathutil_mtxA_rotate_x((10430.3779296875f * pitch));
+        mathutil_mtxA_rotate_x(10430.3779296875f * pitch);
         angle += (s16)(10430.3779296875f * -a);
         if (angle > 0x238E) {
             angle = 0x238E;
         } else if (angle < -0x238E) {
             angle = -0x238E;
         }
-        mathutil_mtxA_rotate_z((angle + t));
+        mathutil_mtxA_rotate_z(angle + t);
         mathutil_mtxA_to_quat(&q);
         mathutil_quat_slerp((DrawMtxQuat *)m->draw_quat, (DrawMtxQuat *)m->draw_quat, &q, 0.2f);
         mathutil_mtxA_from_quat(m->draw_quat);
@@ -3461,8 +3460,8 @@ void car_phys_calc_draw_mtx(CarBody *m)
     amp = 5.999999848427251e-05f * m->drag;
     hash = FLOAT_BITS(m->momentum.z) ^ (FLOAT_BITS(m->momentum.x) ^ FLOAT_BITS(m->momentum.y));
     t = amp * ((u16)(hash ^ FLOAT_BITS(m->angular_momentum.x)) / 65536.0f);
-    mathutil_mtxA_rotate_z((10430.3779296875f * (amp * ((u16)(hash ^ FLOAT_BITS(m->angular_momentum.y)) / 65536.0f))));
-    mathutil_mtxA_rotate_x((10430.3779296875f * t));
+    mathutil_mtxA_rotate_z(10430.3779296875f * (amp * ((u16)(hash ^ FLOAT_BITS(m->angular_momentum.y)) / 65536.0f)));
+    mathutil_mtxA_rotate_x(10430.3779296875f * t);
     if (m->flags & 0x20) {
         f32 w = m->tilt_impulse_z;
         if (w < 0.0f) {
@@ -3705,7 +3704,7 @@ int car_phys_sweep_point(CarBody *car, u8 *point, TrackQuery *query, u32 flags, 
     mathutil_mtxA_push();
     end = *(struct PointSweepWords *)(point + 24);
     progress = car->progress;
-    hit = ((int)coli_sweep_course((void *)&end, (void *)(point + 12), (void *)&hit_time, (void *)normal, (u32)flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, (void *)car));
+    hit = (int)coli_sweep_course((void *)&end, (void *)(point + 12), (void *)&hit_time, (void *)normal, (u32)flags, progress->in_sect, progress->sect_branch_count, query, car->curve_cache, (void *)car);
     mathutil_mtxA_pop();
     if (query != 0) {
         swap_result = query->cur;
@@ -3782,7 +3781,7 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
 
     limit = (0.100000001f) + body->run_frames / (90.0f);
     if (limit > (0.5f)) {
-        limit = (0.5f);
+        limit = 0.5f;
     }
     limit *= (2.0f) * wheel->rest_length;
 
@@ -3792,9 +3791,9 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
     flags = wheel->flags;
     if ((flags & 0x20) || (body->ground_proximity <= (0.0f) && (flags & 2))) {
         wheel->flags |= 8;
-        len = (0.0f);
+        len = 0.0f;
     } else {
-        node = ((void *)car_get_progress(body->index));
+        node = (void *)car_get_progress(body->index);
         mathutil_mtxA_push();
         end = wheel->contact;
         if (((int)coli_sweep_course((void *)&end, (void *)&start, (void *)&frac, (void *)&wheel->hit_normal, 0x60005, node->in_sect,
@@ -3804,7 +3803,7 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
             hit = 1;
             wheel->contact = end;
         } else {
-            dist = (0.0f);
+            dist = 0.0f;
             hit = 0;
         }
         mathutil_mtxA_pop();
@@ -3813,13 +3812,13 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
             len = (dist - (2000.0f)) + limit;
         } else {
             wheel->flags |= 8;
-            len = (0.0f);
+            len = 0.0f;
         }
     }
 
     if (len <= (0.0f)) {
         wheel->flags |= 2;
-        wheel->compression = (0.0f);
+        wheel->compression = 0.0f;
         k = 0.0f;
         vec_set_xyz(&wheel->normal, 0.0f, 1.0f, 0.0f);
         if (wheel->flags & 8) {
@@ -3832,7 +3831,7 @@ void car_phys_update_hover_corner(CarBody *body, CarCorner *wheel) {
             k = excess * body->mass;
             len = limit;
         } else {
-            k = (0.0f);
+            k = 0.0f;
         }
         rate = body->mass / (1200.0f);
         k += 0.00900000054f * (9000.0f * len) * rate;
@@ -4189,7 +4188,7 @@ void car_phys_update_car_ahead_dir(CarBody *self, CarBody *other, f32 distance) 
 
         if (distance < car_phys_vec_len(&self->car_ahead_dir)) {
             mathutil_mtxA_push();
-            mathutil_mtxA_from_mtx((void *)(((0xec) + ((char *)self))));
+            mathutil_mtxA_from_mtx((void *)((0xec) + ((char *)self)));
             mathutil_mtxA_set_translate(&self->pos);
             mathutil_mtxA_rigid_inv_tf_point((void *)&other->pos, (void *)&vec);
             mathutil_vec_normalize_len((void *)&vec);

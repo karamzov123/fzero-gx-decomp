@@ -923,18 +923,18 @@ s32 LGEffectSetParams(LGForceEffect *dst, const LGForceEffect *src) {
 }
 
 s32 LGEffectStart(LGEffect *effect) {
-    effect->flags = (effect->flags | 1);
-    effect->flags = (effect->flags & 0xFFFFFFFD);
+    effect->flags = effect->flags | 1;
+    effect->flags = effect->flags & 0xFFFFFFFD;
     effect->elapsed = 0;
     effect->delay_left = effect->start_delay;
     if ((effect->flags & 0x40) != 0) {
-        effect->phase_or_lo = (effect->phase << 16);
+        effect->phase_or_lo = effect->phase << 16;
     }
     return 0;
 }
 
 s32 LGEffectStop(LGEffect *effect) {
-    effect->flags = (effect->flags & ~0x1);
+    effect->flags = effect->flags & ~0x1;
     return 0;
 }
 
@@ -973,8 +973,7 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
     if ((effect->flags & 1) && effect->delay_left == 0) scratch_value = 1;
     if (scratch_value) {
         if (effect->flags & 0x10) {
-            scratch_value = LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level);
-            LGEffectCalcDirectedForce(scratch_value, effect->angle, &effect->force);
+            LGEffectCalcDirectedForce(LGEffectApplyEnvelope(effect, (struct LGEnvelope *)&effect->period_or_ramp_angle, effect->force_level), effect->angle, &effect->force);
         } else if (effect->flags & 0x20) {
             scratch_value = LGEffectCalcRamp(effect->elapsed, effect->duration, effect->force_level, *(s16 *)&effect->angle);
             LGEffectCalcDirectedForce(scratch_value, effect->period_or_ramp_angle, &effect->force);
@@ -1012,8 +1011,7 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
             if (wave < 0) scratch_value = -512;
             scaled = wave * magnitude;
             scaled += scratch_value;
-            scratch_value = scaled / 1024 + effect->offset;
-            LGEffectCalcDirectedForce(scratch_value, effect->angle, &effect->force);
+            LGEffectCalcDirectedForce((scaled / 1024 + effect->offset), effect->angle, &effect->force);
         } else if (effect->flags & 0x80) {
             lab_t1 = &effect->cond;
             switch (effect->type) {

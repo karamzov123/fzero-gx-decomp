@@ -129,9 +129,9 @@ void bg_met_update(void) {
     {
         GXColor color = {0, 0, 0, 0};
 
-        color.r = (110.0f * fade);
-        color.g = (60.0f * fade);
-        color.b = (15.0f * fade);
+        color.r = 110.0f * fade;
+        color.g = 60.0f * fade;
+        color.b = 15.0f * fade;
         out = color;
     }
     background_set_add_color((u32 *)&out);
@@ -285,24 +285,24 @@ void bg_met_update_comets(void *work) {
     em = group->entries;
     wait_usec = main_get_frame_wait_usec();
     if (wait_usec < 0xDACU) {
-        target_density = (0.100000001f);
+        target_density = 0.100000001f;
     } else if (wait_usec < 0x1388U) {
-        target_density = (0.5f);
+        target_density = 0.5f;
     } else {
-        target_density = (1.0f);
+        target_density = 1.0f;
     }
     if (main_get_frame_retrace_count() > 1U) {
-        target_density = (0.0f);
+        target_density = 0.0f;
     }
     camera_get_view_pos(0U, (u32 *)view_pos);
     if (coli_get_trigger_area_flags(view_pos, 1U) != 0U) {
-        max_density = (0.0f);
+        max_density = 0.0f;
     } else if (coli_get_trigger_area_flags(view_pos, 2U) != 0U) {
-        max_density = (0.25f);
+        max_density = 0.25f;
     } else if (coli_get_trigger_area_flags(view_pos, 4U) != 0U) {
-        max_density = (0.5f);
+        max_density = 0.5f;
     } else {
-        max_density = (1.0f);
+        max_density = 1.0f;
     }
     if (target_density > max_density) {
         target_density = max_density;
@@ -310,9 +310,9 @@ void bg_met_update_comets(void *work) {
     density = group->density;
     i = 0;
     delta = (0.100000001f) * (target_density - density);
-    max_count = (100.0f);
+    max_count = 100.0f;
     group->density = density + delta;
-    active_count = (max_count * group->density);
+    active_count = max_count * group->density;
     do {
         s32 count = em->life;
         if (count != 0) {
@@ -337,7 +337,7 @@ void bg_met_update_comets(void *work) {
                     em->alpha += 0.05f;
                 }
                 if (em->alpha > (1.0f)) {
-                    em->alpha = (1.0f);
+                    em->alpha = 1.0f;
                 }
                 if (em->pos.y < (-2000.0f)) {
                     em->life = 0x1E;
@@ -348,7 +348,7 @@ void bg_met_update_comets(void *work) {
                     em->alpha *= (f32)em->life / (60.0f);
                 } else {
                     if (em->life < 0x3C) {
-                        em->size *= (1.01999998f);
+                        em->size *= 1.01999998f;
                     }
                     if (em->life < 0x1E) {
                         em->alpha *= (f32)em->life / (30.0f);
@@ -430,9 +430,9 @@ void bg_met_draw_comets(void *owner_raw) {
                     cr = 255.0f * (0.5f * (1.0f + k));
                     cg = 255.0f * (0.8f * k);
                     cb = 255.0f * (0.3f * k);
-                    sprite.color[0] = (cr * e->alpha);
-                    sprite.color[1] = (cg * e->alpha);
-                    sprite.color[2] = (cb * e->alpha);
+                    sprite.color[0] = cr * e->alpha;
+                    sprite.color[1] = cg * e->alpha;
+                    sprite.color[2] = cb * e->alpha;
                     sprite.color[3] = 0xFF;
                     sprite.flags |= 4;
                 }
@@ -486,7 +486,7 @@ void bg_met_init_comet_particles(void *em_raw) {
     p = em->particles;
     memset(p, 0, sizeof(em->particles));
     for (i = 0; i < 20; i++, p++) {
-        p->life = (30.0f + 10.0f * RAND_FRAC());
+        p->life = 30.0f + 10.0f * RAND_FRAC();
         p->pos = em->pos;
         p->prev = em->pos;
         v = em->vel.x;
@@ -514,7 +514,7 @@ void bg_met_update_comet_particles(void *em_raw) {
             p->life--;
         }
         if (p->life <= 0 && em->life > 0) {
-            p->life = (30.0f + 10.0f * RAND_FRAC());
+            p->life = 30.0f + 10.0f * RAND_FRAC();
             p->pos = em->pos;
             p->prev = em->pos;
             v = em->vel.x;
@@ -625,8 +625,6 @@ void bg_met_init_motes(void *work) {
     f32 min_size;
     f32 max_life;
     f32 zero;
-    u32 rand_y;
-    s32 rand_z;
     u32 rand_value;
     if ((u32)camera_get_view_count() < 2) {
         mote_field->active = 1;
@@ -648,10 +646,8 @@ void bg_met_init_motes(void *work) {
     remaining = 20;
     do {
         particle->pos.x = box_size * ((f32)(u32)((effect_rand15()) & 0xFFFF) / rand_max);
-        rand_y = effect_rand15();
-        particle->pos.y = box_size * ((f32)(u32)(rand_y & 0xFFFF) / rand_max);
-        rand_z = effect_rand15();
-        particle->pos.z = box_size * ((f32)(u32)(rand_z & 0xFFFF) / rand_max);
+        particle->pos.y = box_size * ((f32)(u32)(effect_rand15() & 0xFFFF) / rand_max);
+        particle->pos.z = box_size * ((f32)(u32)(effect_rand15() & 0xFFFF) / rand_max);
         particle->prev = particle->pos;
         particle->vel.x = zero;
         particle->vel.y = zero;
@@ -742,15 +738,13 @@ void bg_met_update_motes(void *work) {
     max_count = 20.0f;
     mote_field->density = density + 0.15f * (scratch_value - density);
     distance = mote_field->camera_speed;
-    mote_count = (max_count * mote_field->density);
+    mote_count = max_count * mote_field->density;
     if (distance > min_distance) {
         max_scale = 2.0f;
         scratch_value = 1.5f;
-        excess = (distance - max_scale);
-        scratch_value = bg_met_clamp(excess, scratch_value, max_scale);
-        inv_scale = (1.0f / scratch_value);
-        scratch_value = mote_count;
-        mote_count = (scratch_value * inv_scale);
+        excess = distance - max_scale;
+        inv_scale = 1.0f / bg_met_clamp(excess, scratch_value, max_scale);
+        mote_count = mote_count * inv_scale;
     }
     particle = mote_field->motes;
     for (i = 20; i > 0; i--) {
@@ -809,7 +803,7 @@ void bg_met_update_motes(void *work) {
                 particle->alpha *= (f32)(s32)life / (f32)(s32)(life + 1);
             } else {
                 alpha = particle->alpha;
-                fade_rate = (0.2f);
+                fade_rate = 0.2f;
                 particle->alpha = alpha + fade_rate * (1.0f - alpha);
             }
             if (particle->life <= 0) {

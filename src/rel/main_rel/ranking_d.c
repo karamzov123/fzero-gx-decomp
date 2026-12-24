@@ -91,7 +91,7 @@ int bitmap_cache_load(int id) {
     int value;
     BitmapCache *entry;
 
-    index = ((id >> 8) & 0xffff);
+    index = (id >> 8) & 0xffff;
     if (bitmap_cache_of_ctgr[index] != 0) {
         entry = &bitmap_caches[bitmap_cache_of_ctgr[index]];
         count = entry->head;
@@ -399,8 +399,7 @@ static inline u64 password_make_raw_player_id(void) {
     u8 name_byte = memcard_game_data.name[1];
     u64 id_high = timestamp_or_hash & 0x3FFFFFFULL;
     id_high += (u64)(name_byte & 0x3F) << 26;
-    timestamp_or_hash = password_get_console_hash();
-    return (id_high << 32) + timestamp_or_hash;
+    return (id_high << 32) + password_get_console_hash();
 }
 
 u64 password_make_player_id(void) {

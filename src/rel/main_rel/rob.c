@@ -2083,7 +2083,7 @@ void rob_test_exec(Rob *rob) {
             }
             break;
         case 13:
-            rob_talk_volume_max = (((rob_talk_volume_max + step) < (1.0f)) ? (1.0f) : (((rob_talk_volume_max + step) > (100.0f)) ? (100.0f) : (rob_talk_volume_max + step)));
+            rob_talk_volume_max = ((rob_talk_volume_max + step) < (1.0f)) ? (1.0f) : (((rob_talk_volume_max + step) > (100.0f)) ? (100.0f) : (rob_talk_volume_max + step));
             break;
         default:
             slot = &rob->accessories[rob_test_cursor - 14];
@@ -2705,8 +2705,7 @@ void rob_draw_common(Rob *rob, s32 is_clip) {
         if (strstr(part->model_name, "_CARD_JOKER") != NULL || strstr(part->model_name, "_CARD_ACE") != NULL ||
             strstr(part->model_name, "_BALL") != NULL) {
             strncpy(base_model_name, part->model_name, strlen(part->model_name) - 2);
-            scratch_flag = 0;
-            base_model_name[strlen(part->model_name) - 2] = scratch_flag;
+            base_model_name[strlen(part->model_name) - 2] = 0;
             node = av_load_find_model(nodes, base_model_name);
         } else {
             node = av_load_find_model(nodes, part->model_name);
@@ -3452,7 +3451,6 @@ void rob_test_init_motion_list(Rob *rob, RobMotionQueue *queue) {
 void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
     s32 track_count;
     f32 value;
-    s32 tmp_ra1;
     u16 flags;
     u16 id;
 
@@ -3465,13 +3463,12 @@ void rob_test_play_motion_list(Rob *rob, RobMotionQueue *queue) {
 
             value -= queue->length[i];
             if (value < (0.0f)) {
-                tmp_ra1 = queue->current;
 
-                if (tmp_ra1 == i) {
+                if (queue->current == i) {
                     break;
                 }
                 if (i != 0) {
-                    rob->slots[ROB_BODY].skeleton->blend_frame = (0.0f);
+                    rob->slots[ROB_BODY].skeleton->blend_frame = 0.0f;
                     rob->slots[ROB_BODY].skeleton->blend_length = queue->blend[i - 1];
                 }
                 list = rob->motion_list;
@@ -4102,7 +4099,7 @@ void rob_test_focus_camera(Rob *rob) {
     mathutil_mtxA_tf_vec_xyz(&up, 0.0f, 1.0f, 0.0f);
     get_perspective(&fovy, 0, 0, &far);
 
-    f31_val = mathutil_tan((0.5f * fovy * 182.04445f));
+    f31_val = mathutil_tan(0.5f * fovy * 182.04445f);
 
     mathutil_mtxA_push();
     joint = rob->slots[ROB_BODY].skeleton->joints;

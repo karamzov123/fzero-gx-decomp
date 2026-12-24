@@ -378,11 +378,11 @@ void screen_effect_check_image_index(u8 slot, u8 index) {
     ScreenEffect *obj;
     ScreenEffectImages *table;
     s32 valid;
-    slot_index = (slot & 0xFF);
+    slot_index = slot & 0xFF;
     obj = &screen_effects[slot_index];
     if (slot_index <= 7) {
         mode = obj->mode;
-        image_index = (index & 0xFF);
+        image_index = index & 0xFF;
         table = screen_effect_mode_images;
         last_index = table[mode].count - 1;
         valid = image_index <= last_index;
@@ -501,7 +501,7 @@ void *screen_effect_draw(ScreenEffect *effect)
     case 1:
         step = 1;
     common012:
-        work_color.a = (255.0f - (effect->frame * 255) / 40.0f);
+        work_color.a = 255.0f - (effect->frame * 255) / 40.0f;
         GXSetTevColor(1, work_color);
         screen_effect_advance_frame(effect, step);
         draw_quad(top_left, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
@@ -539,7 +539,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         top_left[1] = top_right[1] = -(0.5f * effect->capture.height) * effect->scale;
         bottom_right[1] = bottom_left[1] = (0.5f * effect->capture.height) * effect->scale;
         mathutil_mtxA_from_identity();
-        mathutil_mtxA_rotate_z((-(40.96f * (effect->frame * effect->frame))));
+        mathutil_mtxA_rotate_z(-(40.96f * (effect->frame * effect->frame)));
         mathutil_mtxA_tf_point(top_left, top_left);
         mathutil_mtxA_tf_point(top_right, top_right);
         mathutil_mtxA_tf_point(bottom_right, bottom_right);
@@ -576,7 +576,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         top_left[1] = top_right[1] = 0.0f;
         bottom_right[1] = bottom_left[1] = effect->capture.height;
         mathutil_mtxA_from_identity();
-        mathutil_mtxA_rotate_z((-(409.6f * effect->frame)));
+        mathutil_mtxA_rotate_z(-(409.6f * effect->frame));
         mathutil_mtxA_tf_point(top_left, top_left);
         mathutil_mtxA_tf_point(top_right, top_right);
         mathutil_mtxA_tf_point(bottom_right, bottom_right);
@@ -634,7 +634,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         top_left[1] = top_right[1] = -(0.5f * effect->capture.height) * effect->scale;
         bottom_right[1] = bottom_left[1] = (0.5f * effect->capture.height) * effect->scale;
         mathutil_mtxA_from_identity();
-        mathutil_mtxA_rotate_z((-(40.96f * ((40.0f - effect->frame) * (40.0f - effect->frame)))));
+        mathutil_mtxA_rotate_z(-(40.96f * ((40.0f - effect->frame) * (40.0f - effect->frame))));
         mathutil_mtxA_tf_point(top_left, top_left);
         mathutil_mtxA_tf_point(top_right, top_right);
         mathutil_mtxA_tf_point(bottom_right, bottom_right);
@@ -685,7 +685,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_order(0, 0, 0, 255);
         draw_quad(top_left, (const struct ScreenQuadRect *)&effect->capture.x, (struct ScreenCopyRect *)&effect->copy_x);
         mathutil_mtxA_from_identity();
-        mathutil_mtxA_rotate_z((-(409.6f * (40.0f - effect->frame))));
+        mathutil_mtxA_rotate_z(-(409.6f * (40.0f - effect->frame)));
         mathutil_mtxA_tf_point(top_left, top_left);
         mathutil_mtxA_tf_point(top_right, top_right);
         mathutil_mtxA_tf_point(bottom_right, bottom_right);
@@ -703,7 +703,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         top_left[1] = top_right[1] = 0.0f;
         bottom_right[1] = bottom_left[1] = effect->capture.height;
         work_color.a = 0xff;
-        flag = (effect->mode == 12);
+        flag = effect->mode == 12;
         GXSetTevColor(2, work_color);
         work_color.a = flag ? 0xfe : 0xff;
         GXSetTevColor(1, work_color);
@@ -1226,7 +1226,7 @@ void *screen_effect_draw(ScreenEffect *effect)
         break;
 
     case 33:
-        work_color.a = (255 - screen_effect_type33_fade);
+        work_color.a = 255 - screen_effect_type33_fade;
         {        GXSetTevColor(1, work_color); }
         gx_cache_set_tev_color_in(0, 8, 15, 15, 15);
         gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
@@ -1288,8 +1288,8 @@ void draw_quad(const f32 *pos, const ScreenQuadRect *rect, ScreenCopyRect *copy_
     s[0] = s[3] = (rect->x - copy_rect->x) / (f32)copy_rect->width;
     s[1] = s[2] = (rect->x + rect->width - copy_rect->x) / (f32)copy_rect->width;
     t[0] = t[1] = ((s32)((rect->y * screen_get_xfb_height()) / 480.0f) - copy_rect->y) / (f32)copy_rect->height;
-    h = ((rect->height * screen_get_xfb_height()) / 480.0f);
-    y = ((rect->y * screen_get_xfb_height()) / 480.0f);
+    h = (rect->height * screen_get_xfb_height()) / 480.0f;
+    y = (rect->y * screen_get_xfb_height()) / 480.0f;
     t[2] = t[3] = (y + h - copy_rect->y) / (f32)copy_rect->height;
 
     for (i = 0; i < 4; i++) {
@@ -1312,7 +1312,7 @@ void draw_quad(const f32 *pos, const ScreenQuadRect *rect, ScreenCopyRect *copy_
 void screen_effect_advance_frame(ScreenEffect *effect, u32 step) {
     u32 frame;
     f32 frame_f;
-    frame = (effect->frame + step);
+    frame = effect->frame + step;
     effect->frame = frame;
     frame_f = (s32)effect->frame;
     if (frame_f > 40.0f) {
@@ -1508,7 +1508,6 @@ f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
     f32 scaled_height;
     s16 width;
     s16 height;
-    u32 height_or_even_x;
     if (rect != NULL) {
         if (rect->width <= 1 || rect->height <= 1) {
             OSPanic((const char *)screen_effect_str_screen_effect_c, SCREEN_EFFECT_LINE(2262), (const char *)screen_effect_str_set_locsize_copy_size_0);
@@ -1524,17 +1523,15 @@ f32 ScrefcSetModeLocsize(ScreenEffect *effect, const ScreenCaptureRect *rect) {
         effect->capture.half_size = 0;
     }
     effect->copy_x = effect->capture.x;
-    height_or_even_x = (screen_get_xfb_height());
-    effect->copy_y = (s32)((f32)(effect->capture.y * (s32)(height_or_even_x & 0xFFFF)) / 480.0f);
+    effect->copy_y = (s32)((f32)(effect->capture.y * (s32)((screen_get_xfb_height()) & 0xFFFF)) / 480.0f);
     a = effect->copy_x;
-    height_or_even_x = a - (((a & 1) ^ ((u32)a >> 31)) - ((u32)a >> 31));
-    a = height_or_even_x;
+    a = a - (((a & 1) ^ ((u32)a >> 31)) - ((u32)a >> 31));
     effect->copy_x = a;
     b = effect->copy_y;
     b = b - (((b & 1) ^ ((u32)b >> 31)) - ((u32)b >> 31));
     effect->copy_y = b;
     effect->copy_width = (effect->capture.width + effect->capture.x) - effect->copy_x;
-    scaled_height = (((effect->capture.height + effect->capture.y) - effect->copy_y) * (((screen_get_xfb_height())) & 0xFFFF));
+    scaled_height = ((effect->capture.height + effect->capture.y) - effect->copy_y) * (((screen_get_xfb_height())) & 0xFFFF);
     effect->copy_height = (s32)(scaled_height / 480.0f);
     width = effect->copy_width;
     if ((width % 8) > 0) {
@@ -1748,15 +1745,15 @@ void screen_effect_draw_glow(void) {
     gx_cache_set_blend_mode(1, 1, lab_t2, 0);
     gx_cache_set_cull_mode(2);
     half = 0.5f;
-    half_width = (half * screen_effect_glow_scale_x);
-    half_height = (half * screen_effect_glow_scale_y);
-    tex_s0 = (half-half_width);
-    tex_t0 = (half-half_height);
-    tex_s1 = (half+half_width);
-    tex_t1 = (half+half_height);
+    half_width = half * screen_effect_glow_scale_x;
+    half_height = half * screen_effect_glow_scale_y;
+    tex_s0 = half-half_width;
+    tex_t0 = half-half_height;
+    tex_s1 = half+half_width;
+    tex_t1 = half+half_height;
     GXGetViewportv((f32 *)viewport);
     raw_efb_height = screen_get_efb_height();
-    efb_height = (raw_efb_height & 0xFFFF);
+    efb_height = raw_efb_height & 0xFFFF;
     zero = 0.0f;
     GXSetViewport(zero,zero,640.0f,efb_height,zero,1.0f);
     GXBegin(128,7,4);
@@ -2047,7 +2044,7 @@ void screen_effect_draw_depth_grid(const f32 *pos, const DepthGridRect *rect, co
 u8 screen_effect_depth_to_alpha(u32 depth) {
     s32 alpha;
 
-    alpha = (0.1422991f * (s32)((depth - 0x1000000) + 2048));
+    alpha = 0.1422991f * (s32)((depth - 0x1000000) + 2048);
     return (alpha < 0 ? 0 : (alpha <= 255 ? alpha : 0xff));
 }
 
