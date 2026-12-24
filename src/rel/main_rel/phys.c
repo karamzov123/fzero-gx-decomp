@@ -497,7 +497,6 @@ void phys_draw_obj(PhysObj *obj) {
     f32 radius;
     f32 blue_alpha;
     f32 green_alpha;
-    f32 unit_or_scale;
     CourseObject *placed_objects;
     s16 i;
     CourseObject *placed;
@@ -528,8 +527,7 @@ void phys_draw_obj(PhysObj *obj) {
             objput_set_add_color(0.0f, green_alpha, 0.0f, green_alpha);
         }
         if ((FLAGS & 0x100000000ULL) != 0) {
-            unit_or_scale = 1.0f;
-            objput_set_add_color(0.0f, unit_or_scale, unit_or_scale, unit_or_scale);
+            objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         }
     }
     mathutil_mtxA_from_mtxB_mult_right(&obj->mtx);
@@ -602,8 +600,7 @@ void phys_draw_obj(PhysObj *obj) {
         mathutil_mtxA_from_mtx((Vec3 *)obj->mtx);
         mathutil_mtxA_get_translate_cols(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
         mathutil_mtxA_from_mtxB_mult_right(&tempMtx);
-        unit_or_scale = 1.0f;
-        objput_set_add_color(0.0f, unit_or_scale, unit_or_scale, unit_or_scale);
+        objput_set_add_color(0.0f, 1.0f, 1.0f, 1.0f);
         length = mathutil_sqrt(phys_vec_sq_len(&obj->normal));
         if (!phys_dir_tiny(length)) {
             mathutil_vec_to_euler((const Vec3 *)&obj->normal, angles);

@@ -187,8 +187,10 @@ void load_stream_aram_done(u32 request) {
 
 void load_update(void) {
     LoadCommand *cmd;
-    void *file_or_buffer;
-    LoadSlot *slot_or_dest;
+    void * buffer;
+    void * file;
+    LoadSlot * slot;
+    LoadSlot * dest;
 
     if (load_queue_read_index == load_queue_write_index) {
         return;
@@ -221,7 +223,7 @@ void load_update(void) {
         ((void (*)(uintptr_t))cmd->first_arg)(cmd->second_arg);
         load_queue_read_index = load_next_command_index(load_queue_read_index);
         break;
-    /* commands 1-6 open a file_or_buffer; they share the loader below and differ only in kind */
+    /* commands 1-6 open a buffer; they share the loader below and differ only in kind */
     case 1: load_stream_kind = 0; goto start;
     case 2: load_stream_kind = 1; goto start; /* same loader, next kind */
     case 3: load_stream_kind = 2; goto start; /* same loader, next kind */
@@ -233,26 +235,26 @@ void load_update(void) {
             break;
         }
         memset(&load_stream_work, 0, sizeof(LoadWork));
-        file_or_buffer = &load_stream_work.file;
-        if (!av_file_fast_open((s32)cmd->first_arg, file_or_buffer)) {
+        file = &load_stream_work.file;
+        if (!av_file_fast_open((s32)cmd->first_arg, file)) {
             OSPanic("load.c", 0x138, "cannot open file\n");
         }
         load_stream_work.flags |= 1;
-        load_stream_work.total = av_file_get_size(file_or_buffer);
+        load_stream_work.total = av_file_get_size(file);
         load_stream_work.index = 0;
         load_stream_work.remaining = (load_stream_work.total + 31) & ~31;
         load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
-        slot_or_dest = load_alloc_slot(load_stream_work.total);
-        load_stream_work.slot = slot_or_dest;
-        if (slot_or_dest == NULL) {
-            av_file_close(file_or_buffer);
+        slot = load_alloc_slot(load_stream_work.total);
+        load_stream_work.slot = slot;
+        if (slot == NULL) {
+            av_file_close(file);
             load_stream_work.flags &= ~1;
             load_queue_read_index = load_next_command_index(load_queue_read_index);
             break;
         }
-        slot_or_dest->id = (s32)cmd->first_arg;
+        slot->id = (s32)cmd->first_arg;
         load_stream_read_state = 1;
-        if (!av_file_read_async(file_or_buffer, load_stream_buffer, load_stream_work.chunk, load_stream_work.index * HALF, load_stream_read_done,
+        if (!av_file_read_async(file, load_stream_buffer, load_stream_work.chunk, load_stream_work.index * HALF, load_stream_read_done,
                          load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x150, "cannot read file\n");
         }
@@ -269,10 +271,10 @@ void load_update(void) {
         }
     case 8:
     transfer:
-        file_or_buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
-        slot_or_dest = (LoadSlot *)(uintptr_t)(load_stream_work.slot->addr + load_stream_work.index * HALF);
+        buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
+        dest = (LoadSlot *)(uintptr_t)(load_stream_work.slot->addr + load_stream_work.index * HALF);
         load_stream_aram_busy = 1;
-        ARQPostRequest(&load_arq_request, 0, 0, 1, (uintptr_t)file_or_buffer, (uintptr_t)slot_or_dest, load_stream_work.chunk, load_stream_aram_done);
+        ARQPostRequest(&load_arq_request, 0, 0, 1, (uintptr_t)buffer, (uintptr_t)dest, load_stream_work.chunk, load_stream_aram_done);
         load_stream_work.index++;
         load_stream_work.remaining -= load_stream_work.chunk;
         if (load_stream_work.remaining == 0) {
@@ -280,9 +282,9 @@ void load_update(void) {
             break;
         }
         load_stream_work.chunk = load_stream_work.remaining < HALF ? load_stream_work.remaining : HALF;
-        file_or_buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
+        buffer = load_stream_buffer + HALF * (load_stream_work.index & 1);
         load_stream_read_state = 1;
-        if (!av_file_read_async(&load_stream_work.file, file_or_buffer, load_stream_work.chunk, load_stream_work.index * HALF,
+        if (!av_file_read_async(&load_stream_work.file, buffer, load_stream_work.chunk, load_stream_work.index * HALF,
                          load_stream_read_done, load_stream_clear_read_state, 0)) {
             OSPanic("load.c", 0x195, "cannot read file\n");
         }

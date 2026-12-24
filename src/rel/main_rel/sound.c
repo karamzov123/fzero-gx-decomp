@@ -3996,7 +3996,7 @@ void rel_load_module(const char *path, RelModuleHandle *handle) {
     u8 *p = (u8 *)&rel_load_module_strings;
     AvFile file;
     u32 count;
-    intptr_t size_or_result;
+    intptr_t result;
     uintptr_t avail;
     uintptr_t bss;
     RelModuleHeader *s;
@@ -4016,26 +4016,26 @@ void rel_load_module(const char *path, RelModuleHandle *handle) {
 
     if (av_file_open(path, &file) != 0) {
         avail = (av_file_get_size(&file) + 0x1f) & ~0x1f;
-        size_or_result = avail;
+        result = avail;
         handle->module = alloc_from_heap(__OSCurrHeap, (u32)avail, (const char *)(p + 0x150), 0x48);
-        size_or_result = av_file_read(&file, handle->module, (s32)size_or_result, 0);
+        result = av_file_read(&file, handle->module, (s32)result, 0);
         av_file_close(&file);
 
-        if (size_or_result != 0) {
+        if (result != 0) {
             s = (RelModuleHeader *)handle->module;
             bss = (((0x1f) + ((uintptr_t)s)) + s->fix_size) & ~0x1f;
             sz = (u32)((bss + s->bss_size) - (uintptr_t)s);
 
             if (sz > avail) {
-                size_or_result = (s32)OSResizeAllocFileLine(s, sz, (const char *)(p + 0x150), 0x55);
-                if (size_or_result == 0) {
+                result = (s32)OSResizeAllocFileLine(s, sz, (const char *)(p + 0x150), 0x55);
+                if (result == 0) {
                     b = alloc_from_heap(__OSCurrHeap, ((RelModuleHeader *)handle->module)->bss_size, (const char *)(p + 0x150), 0x58);
                     handle->bss = b;
                     bss = (uintptr_t)b;
                 }
             }
 
-            if (size_or_result != 0) {
+            if (result != 0) {
                 OSLinkFixed(handle->module, (void *)bss);
             } else {
                 OSLink(handle->module, (void *)bss);

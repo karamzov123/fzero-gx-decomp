@@ -4414,7 +4414,8 @@ void pilotpoint_gameover_main(void) {
     s32 dx;
     s32 dy;
     f32 t;
-    f32 y_or_alpha;
+    f32 y;
+    f32 alpha;
     FontDrawPacket pkt;
 
     dx = -5.0f + 10.0f * (rand15() / 32767.0f);
@@ -4436,13 +4437,13 @@ void pilotpoint_gameover_main(void) {
         pkt.image = 0x9208;
         pkt.x = 320.0f;
         pkt.flags = 14;
-        y_or_alpha = t * (224.0f * t * t);
-        pkt.y = y_or_alpha;
+        y = t * (224.0f * t * t);
+        pkt.y = y;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
         pkt.image = 0x9207;
         pkt.x = 320.0f;
-        pkt.y = 448.0f - y_or_alpha;
+        pkt.y = 448.0f - y;
         pkt.flags = 6;
         SprToBuf(&pkt);
     } else if (pilotpoint_submode_timer > 318.0) {
@@ -4452,14 +4453,14 @@ void pilotpoint_gameover_main(void) {
         pkt = sprite_default_packet;
         pkt.image = 0x9208;
         pkt.x = 320.0f;
-        y_or_alpha = 204.0f + 20.0f * t;
-        pkt.y = y_or_alpha;
+        y = 204.0f + 20.0f * t;
+        pkt.y = y;
         pkt.flags = 14;
         SprToBuf(&pkt);
         pkt = sprite_default_packet;
         pkt.image = 0x9207;
         pkt.x = 320.0f;
-        pkt.y = 448.0f - y_or_alpha;
+        pkt.y = 448.0f - y;
         pkt.flags = 6;
         SprToBuf(&pkt);
     } else if (pilotpoint_submode_timer > 306.0) {
@@ -4500,18 +4501,18 @@ void pilotpoint_gameover_main(void) {
     font_enable_shadow();
     font_set_align(9);
     font_enable_flags(0x80000000);
-    y_or_alpha = 1.0f;
+    alpha = 1.0f;
     if (pilotpoint_submode_timer > 300) {
-        y_or_alpha = 0.0f;
+        alpha = 0.0f;
     } else if (pilotpoint_submode_timer > 270.0) {
-        y_or_alpha -= (f32)((f32)(pilotpoint_submode_timer - 270.0) / 30.0);
+        alpha -= (f32)((f32)(pilotpoint_submode_timer - 270.0) / 30.0);
     }
-    font_set_alpha(y_or_alpha);
+    font_set_alpha(alpha);
     {
         GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
         font_set_color(c);
     }
-    pilotpoint_draw_card_messages(y_or_alpha);
+    pilotpoint_draw_card_messages(alpha);
     pkt = sprite_default_packet;
     pkt.image = 0x9201;
     pkt.x = 320.0f;

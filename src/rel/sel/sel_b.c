@@ -2182,7 +2182,7 @@ void sel_disp_car_map(void) {
     u32 flags;
     s16 port;
     u32 is_fading_in;
-    f32 progress_or_width;
+    f32 name_width;
     f32 sx, width, sy;
     f32 count;
     f32 x, y;
@@ -2208,8 +2208,8 @@ void sel_disp_car_map(void) {
         x = 1.0f;
         y *= 0.1f;
         for (i = 0; i < 41; i++) {
-            progress_or_width = font_get_width((const char *)car_get_name(i, (s16)main_language, &scratch));
-            if (width < progress_or_width) width = progress_or_width;
+            name_width = font_get_width((const char *)car_get_name(i, (s16)main_language, &scratch));
+            if (width < name_width) width = name_width;
         }
         #define XS ((620.0f - (f32)((count - 1.0f)*x)) / (width * count))
         #define YS ((160.0f - (f32)((count - 1.0f)*y)) / (24.0f * count))
@@ -4171,7 +4171,8 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     static const GXColor rankTextColor = {0xFF, 0xED, 0x00, 0x00};
     s32 panel_x;
     f32 shade;
-    s32 index_or_flag;
+    s32 course_number;
+    s32 target_missed;
     GXColor color;
     GXColor selectedColor;
 
@@ -4272,8 +4273,8 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             font_enable_flags(0x80000000);
             font_print_fit_width(100.0f, (FontStateView *)"Difficulty:");
         }
-        for (index_or_flag = 1; (u8)index_or_flag <= index_in_cup + 1; index_or_flag++) {
-            font_set_pos(138 + panel_x + (u8)index_or_flag * 18, 256.0f);
+        for (course_number = 1; (u8)course_number <= index_in_cup + 1; course_number++) {
+            font_set_pos(138 + panel_x + (u8)course_number * 18, 256.0f);
             font_print("\x81\x9A");
         }
         if (draw_model) {
@@ -4302,18 +4303,18 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             u32 packed;
             s32 time, limit;
 
-            index_or_flag = 0;
+            target_missed = 0;
             ax_get_dummy_course_record((u8)index_in_cup, (SelAxCourseRecordView *)&rec);
             time = rec.seconds * 1000 + rec.minutes * 60000 + rec.ms;
             packed = sel_ax_course_target_times[index_in_cup];
             limit = ((packed >> 12) & 255) * 1000 + ((packed >> 20) & 255) * 60000 + (packed & 4095);
             if (rec.run_count == 0 || time == 0x7FFFF) {
-                index_or_flag = 1;
+                target_missed = 1;
             }
             if (time > limit) {
-                index_or_flag = 1;
+                target_missed = 1;
             }
-            if (index_or_flag) {
+            if (target_missed) {
                 pkt = sprite_default_packet;
                 pkt.image = 0x9E28;
                 sprite_set_image_rect(&pkt, pkt.image, 0, 36, 88, 12);

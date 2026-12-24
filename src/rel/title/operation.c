@@ -714,7 +714,7 @@ void operation_show_page_accelerator(void) {
 }
 
 void operation_show_page_air_brake(void) {
-    f32 offset_or_remaining;
+    f32 remaining;
     f32 slide;
     f32 alpha;
     s32 x;
@@ -732,8 +732,8 @@ void operation_show_page_air_brake(void) {
         slide = 0.0f;
         x = 0x140;
     }
-    offset_or_remaining = 1.0f - slide;
-    alpha = offset_or_remaining * offset_or_remaining;
+    remaining = 1.0f - slide;
+    alpha = remaining * remaining;
     font_reset();
     font_enable_flags(0x80000000U);
     font_set_space_scale(0.5f);

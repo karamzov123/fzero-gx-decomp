@@ -759,7 +759,7 @@ static inline u32 sprite_is_perspective(FontDrawPacket *packet) {
 
 void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_height) {
     MathutilData *mathutil;
-    f32 zero_or_x;
+    f32 x;
     Vec3 *corners;
     u8 perspective;
     f32 y, depth, u0, u1, v0, v1;
@@ -768,16 +768,16 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     DrawFields *packet = (DrawFields *)sprite_packet;
     perspective = sprite_is_perspective(sprite_packet);
     mathutil = av_system_mathutil_data;
-    zero_or_x = 0.0f;
+    x = 0.0f;
     corners = (Vec3 *)mathutil->quadCorners;
-    psvec_fill4(corners, zero_or_x);
+    psvec_fill4(corners, x);
     if (perspective) {
         C_MTXPerspective(av_system_mathutil_data->projection, 55.0f, get_aspect_ratio(),
             0.1f, 90000.0f);
         gx_cache_set_projection(av_system_mathutil_data->projection, 0);
     } else {
-        C_MTXOrtho(av_system_mathutil_data->projection, zero_or_x, 480.0f,
-            zero_or_x, 640.0f, zero_or_x, 90000.0f);
+        C_MTXOrtho(av_system_mathutil_data->projection, x, 480.0f,
+            x, 640.0f, x, 90000.0f);
         gx_cache_set_projection(av_system_mathutil_data->projection, 1);
     }
     flags = sprite_packet->flags;
@@ -789,7 +789,7 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     } else {
         gx_cache_set_num_tev_stages(1);
     }
-    zero_or_x = packet->x;
+    x = packet->x;
     y = packet->y;
     depth = -packet->z;
     u0 = packet->u0;
@@ -851,9 +851,9 @@ void sprite_draw_quad(FontDrawPacket *sprite_packet, f32 quad_width, f32 quad_he
     if ((sprite_packet->flags & 0x8000000) && (screen_get_mode() == 1 || screen_get_mode() == 2)) {
         mathutil_mtxA_from_translate_xyz(packet->wide_anchor_x, 0.0f, 0.0f);
         mathutil_mtxA_scale_xyz(0.75f, 1.0f, 1.0f);
-        mathutil_mtxA_translate_xyz(zero_or_x - packet->wide_anchor_x, y, 0.0f);
+        mathutil_mtxA_translate_xyz(x - packet->wide_anchor_x, y, 0.0f);
     } else {
-        mathutil_mtxA_from_translate_xyz(zero_or_x, y, 0.0f);
+        mathutil_mtxA_from_translate_xyz(x, y, 0.0f);
     }
     if (packet->angle_z)
         mathutil_mtxA_rotate_z((s16)-packet->angle_z);
@@ -1086,7 +1086,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
     f32 center_scale_x;
     f32 center_scale_y;
     f32 src_right_x;
-    f32 center_width_or_right_x;
+    f32 right_x;
     f32 src_center_width;
     f32 src_bottom_y;
     f32 bottom_y;
@@ -1103,9 +1103,9 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
     image_width = bitmap_get_image_width(packet->image);
     src_center_height = (bitmap_get_image_height(packet->image) - farg4) - farg5;
     src_center_width = (image_width - farg2) - farg3;
-    center_width_or_right_x = (farg0 - farg2) - farg3;
+    right_x = (farg0 - farg2) - farg3;
     inner_h = (farg1 - farg4) - farg5;
-    if (farg0 <= 0.0f || farg1 <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || center_width_or_right_x <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
+    if (farg0 <= 0.0f || farg1 <= 0.0f || src_center_width <= 0.0f || src_center_height <= 0.0f || right_x <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
         return;
     }
     {
@@ -1146,7 +1146,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, farg2, 0, src_center_width, farg4);
-        center_scale_x = center_width_or_right_x;
+        center_scale_x = right_x;
         center_scale_x /= src_center_width;
         part.y = top_y;
         center_x = left_x + farg2;
@@ -1158,9 +1158,9 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
         src_right_x = farg2;
         src_right_x += src_center_width;
         sprite_set_image_rect(&part, packet->image, src_right_x, 0, farg3, farg4);
-        center_width_or_right_x += center_x;
+        right_x += center_x;
         part.y = top_y;
-        part.x = center_width_or_right_x;
+        part.x = right_x;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);
         part = *packet;
@@ -1182,7 +1182,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, src_right_x, farg4, farg3, src_center_height);
-        part.x = center_width_or_right_x;
+        part.x = right_x;
         part.y = middle_y;
         part.scale_y *= center_scale_y;
         part.flags &= 0xFFFFFFF0;
@@ -1204,7 +1204,7 @@ void sprite_draw_nine_slice_margins(FontDrawPacket *packet, f32 farg0, f32 farg1
         SprToBuf(&part);
         part = *packet;
         sprite_set_image_rect(&part, packet->image, src_right_x, src_bottom_y, farg3, farg5);
-        part.x = center_width_or_right_x;
+        part.x = right_x;
         part.y = bottom_y;
         part.flags &= 0xFFFFFFF0;
         SprToBuf(&part);

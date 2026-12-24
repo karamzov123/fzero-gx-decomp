@@ -5695,12 +5695,13 @@ void effect_update_car_break_smoke(u8 *effect) {
     f32 scale_rate;
     f32 current;
     f32 fade;
-    s32 count_or_timer;
+    s32 count;
+    s32 timer;
 
     o->state = 2;
-    count_or_timer = effect_smoke_count + 1;
-    effect_smoke_count = count_or_timer;
-    if (count_or_timer > 0x96) {
+    count = effect_smoke_count + 1;
+    effect_smoke_count = count;
+    if (count > 0x96) {
         o->state = 3;
     }
     if (camera_is_sphere_visible(&o->pos, o->scale) == 0) {
@@ -5731,17 +5732,17 @@ void effect_update_car_break_smoke(u8 *effect) {
     delta = scale_rate * (o->scale_target - current);
     o->scale = current + delta;
     if (o->scale_target > 50.0f) {
-        count_or_timer = o->timer;
-        if (count_or_timer < 0xDC) {
-            fade = count_or_timer;
+        timer = o->timer;
+        if (timer < 0xDC) {
+            fade = timer;
             fade = 0.0045454544f * fade;
         } else {
             fade = 1.0f;
         }
     } else {
-        count_or_timer = o->timer;
-        if (count_or_timer < 0x46) {
-            fade = count_or_timer;
+        timer = o->timer;
+        if (timer < 0x46) {
+            fade = timer;
             fade = 0.0142857144f * fade;
         } else {
             fade = 1.0f;

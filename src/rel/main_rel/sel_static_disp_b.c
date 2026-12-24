@@ -756,7 +756,7 @@ void result_draw_car_window(u32 pos_x, u32 pos_y, u32 view) {
 void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
     u32 upper_image;
     f32 upper_x;
-    u32 image_or_suffix;
+    u32 image;
     f32 lower_x;
     u32 single_image;
     f32 single_x;
@@ -792,10 +792,10 @@ void result_draw_rank(u32 pos_x, u32 pos_y, u32 view) {
                 packet.y = 224.0f;
                 SprToBuf((void *)&packet);
                 packet = sprite_default_packet;
-                image_or_suffix = SEL_IMAGE(0x9730);
+                image = SEL_IMAGE(0x9730);
                 packet.flags = 6;
-                packet.image = image_or_suffix;
-                sprite_set_image_rect(&packet, image_or_suffix, 0, 32, 160, 32);
+                packet.image = image;
+                sprite_set_image_rect(&packet, image, 0, 32, 160, 32);
                 lower_x = 140.0f;
                 packet.x = lower_x;
                 packet.y = 254.0f;

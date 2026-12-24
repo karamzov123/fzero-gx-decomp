@@ -122,7 +122,8 @@ s32 ReadArrayUnlock(s32 chan, u32 address, void *buffer, s32 length, s32 use_hig
 s32 DummyLen(void) {
     u32 tick;
     u32 wk;
-    s32 seed_or_length;
+    s32 rand_value;
+    s32 seed;
     u32 max;
 
     wk = 1;
@@ -130,27 +131,27 @@ s32 DummyLen(void) {
     tick = OSGetTick();
     CARDSrand(tick);
 
-    seed_or_length = CARDRand();
-    seed_or_length &= 0x0000001f;
-    seed_or_length += 1;
-    while ((seed_or_length < 4) && (max < 10)) {
+    rand_value = CARDRand();
+    rand_value &= 0x0000001f;
+    rand_value += 1;
+    while ((rand_value < 4) && (max < 10)) {
         tick = OSGetTick();
-        seed_or_length = (s32)(tick << wk);
+        seed = (s32)(tick << wk);
         wk++;
         if (wk > 16) {
             wk = 1;
         }
-        CARDSrand((u32)seed_or_length);
-        seed_or_length = CARDRand();
-        seed_or_length &= 0x0000001f;
-        seed_or_length += 1;
+        CARDSrand((u32)seed);
+        rand_value = CARDRand();
+        rand_value &= 0x0000001f;
+        rand_value += 1;
         max++;
     }
-    if (seed_or_length < 4) {
-        seed_or_length = 4;
+    if (rand_value < 4) {
+        rand_value = 4;
     }
 
-    return seed_or_length;
+    return rand_value;
 }
 
 s32 __CARDUnlock(s32 chan, u8 flashID[12]) {

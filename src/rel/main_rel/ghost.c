@@ -2271,7 +2271,8 @@ void ghost_disp_start(void) {
 
 void ghost_calc_race(void) {
         u32 frame_num;
-    u32 size_or_flags;
+    u32 record_size;
+    u32 car_flags;
     CarBody *car;
     u32 frame;
     f32 momentum_len;
@@ -2288,11 +2289,11 @@ void ghost_calc_race(void) {
     s16 yaw;
     s16 roll;
     frame_num = ghost_run_frame_num;
-    size_or_flags = ((frame_num / 40 + ghost_run_kept_num) << 4) + 40;
-    if (frame_num >= 28800 || size_or_flags > 16000) {
+    record_size = ((frame_num / 40 + ghost_run_kept_num) << 4) + 40;
+    if (frame_num >= 28800 || record_size > 16000) {
         ghost_too_big_to_save = 1;
     } else {
-        ghost_buffer_free_ratio = 1.0f - size_or_flags / 1.6e+04f;
+        ghost_buffer_free_ratio = 1.0f - record_size / 1.6e+04f;
         car = (CarBody *)car_get_body(0);
         if ((car->flags & 4) != 0) {
             ghost_airborne_frames++;
@@ -2307,8 +2308,8 @@ void ghost_calc_race(void) {
         if ((s32)ghost_is_spin_attack_sample_due() != 0) {
             *(u8 *)ghost_run_next_keep_flag = 1;
         } else {
-            size_or_flags = car->flags;
-            if ((size_or_flags & 4) != 0 && (s32)ghost_airborne_frames < 3) {
+            car_flags = car->flags;
+            if ((car_flags & 4) != 0 && (s32)ghost_airborne_frames < 3) {
                 for (frame = ghost_run_time - 14; frame < ghost_run_time - 10; frame++) {
                     if ((s32)frame > 0) {
                         *(u8 *)(((uintptr_t)ghost_run_keep_flags) + frame) = 1;
@@ -2317,7 +2318,7 @@ void ghost_calc_race(void) {
                 ghost_run_keep_next_frame = 1;
                 *(u8 *)ghost_run_next_keep_flag = 1;
             } else {
-                if ((size_or_flags & 0x800000) != 0 || (size_or_flags & 0x10) != 0) {
+                if ((car_flags & 0x800000) != 0 || (car_flags & 0x10) != 0) {
                     momentum_len = mathutil_sqrt(ghost_vec_len_sq(&car->momentum));
                     {
                     f64 speed = momentum_len / car->mass;

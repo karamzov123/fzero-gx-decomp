@@ -465,7 +465,7 @@ void *screen_effect_draw(ScreenEffect *effect)
     f32 mode36_ind_mtx[6];
     f32 mode29_ind_mtx[6];
     GXColor work_color = {0xFF,0xFF,0xFF,0xFF};
-    GXColor white_or_kcolor;
+    GXColor kcolor;
     s32 step;
     s32 flag;
     s32 i;
@@ -476,7 +476,7 @@ void *screen_effect_draw(ScreenEffect *effect)
 
 
 
-    { const GXColor initial = {0xFF,0xFF,0xFF,0xFF}; white_or_kcolor = initial; }
+    { const GXColor initial = {0xFF,0xFF,0xFF,0xFF}; kcolor = initial; }
     bottom_left[0] = 0.0f;
     top_left[0] = 0.0f;
     w = effect->capture.width;
@@ -1139,8 +1139,8 @@ void *screen_effect_draw(ScreenEffect *effect)
         gx_cache_set_tev_color_op(0, 10, 0, 0, 1, 0);
         gx_cache_set_tev_alpha_in(0, 7, 7, 7, 7);
         gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-        white_or_kcolor.r = screen_effect_type30_kcolor_r;
-        gx_cache_set_tev_kcolor(1, white_or_kcolor);
+        kcolor.r = screen_effect_type30_kcolor_r;
+        gx_cache_set_tev_kcolor(1, kcolor);
         gx_cache_set_tev_kcolor_sel(1, 13);
         gx_cache_set_tev_color_in(1, 8, 14, 0, 0);
         gx_cache_set_tev_color_op(1, 8, 0, 0, 1, 0);

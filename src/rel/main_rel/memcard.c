@@ -12422,7 +12422,7 @@ static inline const char *memcard_get_caption_at_offset(u32 off) {
 #define STR(off) memcard_get_caption_at_offset(VERSION_SELECT(off, (off) + 0x78, MC_ROW_JPN((off) / 0x18) * 0x18))
 
 s32 memcard_update_game_save(void) {
-    f32 scale_or_phase;
+    f32 phase;
     SaveRaceSelect *settings;
     u8 *serialized_data;
     char comment[256];
@@ -12450,8 +12450,8 @@ s32 memcard_update_game_save(void) {
 #endif
         font_enable_shadow();
         font_set_spacing(0.0f, 8.0f);
-        scale_or_phase = 0.7f;
-        font_set_scale(scale_or_phase, scale_or_phase);
+        phase = 0.7f;
+        font_set_scale(phase, phase);
         font_set_z(0.02f);
         font_set_align(9);
         font_set_pos(320.0f, 240.0f);
@@ -12528,7 +12528,7 @@ s32 memcard_update_game_save(void) {
     else y = 420;
     sprite_save_wide_anchor();
     sprite_set_wide_anchor(560);
-    scale_or_phase = (game_total_frame_count % 40) / 40.0f;
+    phase = (game_total_frame_count % 40) / 40.0f;
     packet = sprite_default_packet;
     packet.image = 1;
     packet.x = 580.0f;
@@ -12545,14 +12545,14 @@ s32 memcard_update_game_save(void) {
     packet.y = y + 20;
     packet.scale_x = 0.7f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.z = 0.05f;
     SprToBuf(&packet);
     }
-    scale_or_phase += 0.2;
-    if (scale_or_phase > 1.0f) scale_or_phase -= 1.0f;
+    phase += 0.2;
+    if (phase > 1.0f) phase -= 1.0f;
 
     packet = sprite_default_packet;
     {
@@ -12561,15 +12561,15 @@ s32 memcard_update_game_save(void) {
     packet.y = y + 20;
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.alpha = 0.8f;
     packet.z = 0.05f;
     SprToBuf(&packet);
     }
-    scale_or_phase += 0.2;
-    if (scale_or_phase > 1.0f) scale_or_phase -= 1.0f;
+    phase += 0.2;
+    if (phase > 1.0f) phase -= 1.0f;
 
     packet = sprite_default_packet;
     {
@@ -12578,15 +12578,15 @@ s32 memcard_update_game_save(void) {
     packet.y = y + 20;
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.alpha = 0.5f;
     packet.z = 0.05f;
     SprToBuf(&packet);
     }
-    scale_or_phase += 0.2;
-    if (scale_or_phase > 1.0f) scale_or_phase -= 1.0f;
+    phase += 0.2;
+    if (phase > 1.0f) phase -= 1.0f;
 
     packet = sprite_default_packet;
     {
@@ -12595,8 +12595,8 @@ s32 memcard_update_game_save(void) {
     packet.y = y + 20;
     packet.scale_x = 0.4f;
     packet.scale_y = 0.5f;
-    packet.color = (GXColor){127.0f * scale_or_phase, 127.0f * scale_or_phase, 0xFF, 0x00};
-    packet.color_add = (GXColor){127.0f * scale_or_phase, 0xFF, 0xFF, 0x00};
+    packet.color = (GXColor){127.0f * phase, 127.0f * phase, 0xFF, 0x00};
+    packet.color_add = (GXColor){127.0f * phase, 0xFF, 0xFF, 0x00};
     packet.vertex_callback = (FontVertexCallback)sprite_two_color_callback;
     packet.alpha = 0.2f;
     packet.z = 0.05f;
@@ -12613,8 +12613,8 @@ s32 memcard_update_game_save(void) {
 #endif
         font_set_align(18);
         font_set_pos(577.0f, (y + 18));
-        scale_or_phase = 0.7f;
-        font_set_scale(scale_or_phase, scale_or_phase);
+        phase = 0.7f;
+        font_set_scale(phase, phase);
         font_set_vertex_callback(sprite_outline_callback);
         font_set_vertex_callback_param(5.0f);
         font_set_spacing(-2.0f, 0.0f);
@@ -12675,8 +12675,8 @@ s32 memcard_update_game_save(void) {
     }
 #endif
     font_set_align(8);
-    scale_or_phase = 0.75f;
-    font_set_scale(scale_or_phase, scale_or_phase);
+    phase = 0.75f;
+    font_set_scale(phase, phase);
     font_set_z(0.11f);
     {
     font_set_color((u32 *)&(GXColor){0xFF, 0xFF, 0x00, 0xFF});

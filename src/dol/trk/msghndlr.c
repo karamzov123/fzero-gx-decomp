@@ -106,7 +106,8 @@ s32 TRKDoStop(TRKBuffer *message) {
 s32 TRKDoStep(TRKBuffer *buffer) {
     u8 option;
     u8 count;
-    u32 pc_or_result;
+    u32 result;
+    u32 pc;
     u32 rangeStart;
     u32 rangeEnd;
     TRKSetBufferPosition(buffer, 0);
@@ -123,8 +124,8 @@ s32 TRKDoStep(TRKBuffer *buffer) {
         break;
     case 1:
     case 17:
-        pc_or_result = TRKTargetGetPC();
-        if (pc_or_result < rangeStart || pc_or_result > rangeEnd) {
+        pc = TRKTargetGetPC();
+        if (pc < rangeStart || pc > rangeEnd) {
             return TRKStandardACK(buffer, 0x80, 0x11);
         }
         break;
@@ -135,18 +136,18 @@ s32 TRKDoStep(TRKBuffer *buffer) {
         return TRKStandardACK(buffer, 0x80, 0x16);
     }
     TRKStandardACK(buffer, 0x80, 0);
-    pc_or_result = 0;
+    result = 0;
     switch (option) {
     case 0:
     case 16:
-        pc_or_result = TRKTargetSingleStep(count, option == 16);
+        result = TRKTargetSingleStep(count, option == 16);
         break;
     case 1:
     case 17:
-        pc_or_result = TRKTargetStepOutOfRange(rangeStart, rangeEnd, option == 17);
+        result = TRKTargetStepOutOfRange(rangeStart, rangeEnd, option == 17);
         break;
     }
-    return pc_or_result;
+    return result;
 }
 
 s32 TRKDoContinue(TRKBuffer *message) {

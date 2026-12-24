@@ -2365,7 +2365,7 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     f32 steer_turn, deg_to_angle, turn_deg;
     s16 turn_angle;
     void *move_ptr;
-    f32 turn_or_zero, speed_ratio;
+    f32 speed_ratio;
     s32 full_grip;
     f32 grip_limit, base_grip, side_move;
     u32 flags;
@@ -2395,10 +2395,9 @@ f32 car_phys_apply_corner_grip(CarBody *car, CarCorner *corner, f32 yaw_momentum
     mathutil_mtxA_rigid_inv_tf_vec(move_ptr, (Vec3 *)move_ptr);
     move_len = car_phys_vec_len(&move);
     speed_kmh = 216.0 * move_len;
-    turn_or_zero = 0.0f;
-    side_force.y = turn_or_zero;
+    side_force.y = 0.0f;
     side_force.x = 1.0f;
-    side_force.z = turn_or_zero;
+    side_force.z = 0.0f;
     speed_ratio = speed_kmh / 1000.0;
     side_move = move.x;
     full_grip = 0;
