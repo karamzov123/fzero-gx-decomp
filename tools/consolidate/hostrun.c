@@ -106,8 +106,8 @@ f32 mathutil_sin(s32), mathutil_tan(s32);
 void mathutil_sin_cos(s16, f32 *);
 s32 mathutil_atan2(f32, f32);
 s16 mathutil_atan(f32), mathutil_asin(f32), mathutil_acos(f32);
-f32 mathutil_vec_cos_between(const f32 *, const f32 *), mathutil_vec_normalize_len(void *);
-void mathutil_vec_set_len(const f32 *, f32 *, f32), mathutil_vec_lerp(Vec3 *, Vec3 *, Vec3 *, f32);
+f32 mathutil_vec_cos_between(const Vec3 *, const Vec3 *), mathutil_vec_normalize_len(void *);
+void mathutil_vec_set_len(f32, const Vec3 *, Vec3 *), mathutil_vec_lerp(Vec3 *, Vec3 *, Vec3 *, f32);
 void mathutil_mtxA_from_identity(void), mathutil_mtx_from_identity(void *), mathutil_mtxA_set_3x3_identity(void);
 void mathutil_mtxA_from_translate(void *), mathutil_mtxA_from_scale(const f32 *);
 void mathutil_mtxA_from_rotate_x(s16), mathutil_mtxA_from_rotate_y(s16), mathutil_mtxA_from_rotate_z(s16);
@@ -254,8 +254,8 @@ static void vectors(void) {
         for (i = 0; i < 3; i++) { a[i] = uniform(-20, 20); b[i] = uniform(-20, 20); dot += (double)a[i] * b[i]; }
         la = sqrt((double)a[0] * a[0] + (double)a[1] * a[1] + (double)a[2] * a[2]);
         lb = sqrt((double)b[0] * b[0] + (double)b[1] * b[1] + (double)b[2] * b[2]);
-        near(mathutil_vec_cos_between(a, b), dot / la / lb, 2e-6, "cos_between");
-        mathutil_vec_set_len(a, o, len);
+        near(mathutil_vec_cos_between((const Vec3 *)a, (const Vec3 *)b), dot / la / lb, 2e-6, "cos_between");
+        mathutil_vec_set_len(len, (const Vec3 *)a, (Vec3 *)o);
         for (i = 0; i < 3; i++) near(o[i], a[i] / la * len, 2e-6, "set_len");
         mathutil_vec_lerp((Vec3 *)a, (Vec3 *)b, (Vec3 *)o, t);
         for (i = 0; i < 3; i++) near(o[i], a[i] + (double)t * (b[i] - a[i]), 2e-6, "lerp");
