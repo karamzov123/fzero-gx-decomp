@@ -105,5 +105,11 @@
  },
  "emblem_maker_undo_entries": {
   "type": "EmblemEntry [128]"
+ },
+ "customize_panel": {
+  "type": "CustomizePanel"
+ },
+ "customize_shop_items": {
+  "type": "CustomizeShopItem [44]"
  }
 }

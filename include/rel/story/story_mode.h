@@ -17,22 +17,13 @@ extern void *story_mode_light_buffer;
 extern StoryProgress *story_mode_progress;
 
 // story_mode_chapter1_config_triggers: .data size 0x2A0, 5 refs from story_mode.c
-extern u8 story_mode_chapter1_config_triggers[0x2A0];
+extern StoryTrigger story_mode_chapter1_config_triggers[28];
 
 // scenario_fade_slot: .bss size 0x1, 0 refs from story_mode.c
 extern u8 scenario_fade_slot;
 
 // story_mode_chapter: .bss size 0x4, 4 refs from story_mode.c
-typedef struct {
-    u8 pad_0[0x1];
-    u8 course;  // 3 loads, 0 stores
-    u8 pad_2[0x16];
-    u32 movie_0;  // 1 loads, 0 stores
-    u32 movie_1;  // 1 loads, 0 stores
-    u8 pad_20[0x4];
-    u32 setup_triggers;  // 1 loads, 0 stores
-} StoryChapterView;
-extern StoryChapterView *story_mode_chapter;
+extern const StoryChapter *story_mode_chapter;
 
 // story_mode_mini_stage_bitmaps: .data size 0x28, 2 refs from story_mode.c
 extern u32 story_mode_mini_stage_bitmaps[10];
@@ -43,13 +34,8 @@ extern TaskManager *story_mode_draw_event_manager;
 // story_mode_scenario_ended: .bss size 0x4, 2 refs from story_mode.c
 extern s32 story_mode_scenario_ended;
 
-// story_mode_scenario_context: .bss size 0x254, 2 refs from story_mode.c
-typedef struct {
-    u8 pad_0[0x244];
-    u32 flags244;  // 1 loads, 0 stores
-    u8 pad_248[0xC];
-} StoryContextView;
-extern StoryContextView story_mode_scenario_context;
+// story_mode_scenario_context: .bss size 0x250, 2 refs from story_mode.c
+extern StoryContext story_mode_scenario_context;
 
 // story_mode_submode_table: .data size 0x388, 1 refs from story_mode.c (own data block)
 extern StoryModeEntry story_mode_submode_table[19];

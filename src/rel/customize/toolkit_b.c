@@ -33,22 +33,7 @@
 #include "rel/main_rel/screen_effect_api.h"
 
 extern RenderView customize_render_views[4];
-typedef struct {
-    s16 count;
-    s16 items[26];
-} CustomizeChoices;
-/* the part selection panel */
-typedef struct {
-    MachinePart parts[3];
-    s16 category;
-    s16 variants[3];
-    CustomizeChoices choices[3];
-    s16 index;
-    s16 scroll;
-    s16 sel[3];
-    s16 channel;
-    s16 car;
-} CustomizePanel;
+#include "game/customize/customize_types.h"
 extern CustomizePanel customize_panel;
 extern MachineRecord customize_garage[4];
 extern s16 customize_shop_top_choice;
@@ -58,14 +43,6 @@ extern MachineParts customize_garage_part_models[4];
 extern CarMapCell customize_car_map_cells[7][7];
 extern s16 customize_shop_part_count;
 extern CustomizeStockParts customize_part_models;
-/* an entry of the other shop list, filled by game_progress_get_item */
-typedef struct {
-    s16 id;
-    s16 kind;
-    s16 cost;
-    s16 content_id;
-    s16 ghost_course_id;
-} CustomizeShopItem;
 extern CustomizeShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
 extern s16 customize_garage_anim_counter;

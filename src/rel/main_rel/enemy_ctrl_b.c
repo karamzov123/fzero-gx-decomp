@@ -111,16 +111,7 @@ typedef double f64;
 
 /* _prologue */
 
-/* _prologue */
-typedef struct Sprite {
-    s32 used;
-    u8 pad_4[2];
-    s16 state;
-    FontDrawPacket packet;
-    u8 pad_60[0x18];
-    void (*func)(void *);
-    u32 draw;
-} Sprite;
+#include "game/main_rel/sprite_object.h"
 
 /* _prologue */
 
@@ -240,13 +231,6 @@ typedef struct EnemyCtrlFace {
     void *texture;
 } EnemyCtrlFace;
 
-/* _prologue */
-typedef struct HudEnergyLightView {
-    u32 used;
-    u8 pad4[2];
-    s16 state;
-    u32 image;
-} HudEnergyLightView;
 
 /* _prologue */
 struct HudRankSuffixImages {
@@ -277,16 +261,6 @@ struct HudLapCountDigitImages {
     u32 images[10];
 };
 
-/* _prologue */
-typedef struct HudWarningSprite {
-    s32 used;
-    u16 pad4;
-    s16 state;
-    u8 pad8[0x2c];
-    f32 alpha;
-    u8 pad38[0x28];
-    s32 car_index;
-} HudWarningSprite;
 
 /* _prologue */
 
@@ -391,25 +365,6 @@ struct HudLapTimeRowInput {
 
 /* hud_draw_lap_count */
 
-/* hud_show_reverse_warning */
-typedef struct {
-    u8 pad_0[0x6];
-    u16 state;
-    u32 image;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_20[0x18];
-    u32 flags;
-    f32 wide_anchor_x;
-    GXColor color;
-    u8 pad_44[0x1c];
-    void *car_index;
-    u8 pad_64[0x14];
-    void (*update)(void);
-} HudReverseWarningSprite;
 
 /* hud_draw_course_view */
 
@@ -484,7 +439,7 @@ extern void hud_draw_player_mark(s16 x, s16 y, s16 z, s32 use_rac_images, f32 sc
 extern s16 hud_draw_rank_faces(const EnemyCtrlEntry *entries, u8 count, s32 flag);
 extern void hud_draw_energy_meter(s32 car_index);
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
-extern void hud_update_energy_light(HudEnergyLightView *self);
+extern void hud_update_energy_light(Sprite *self);
 extern void hud_draw_rank(int);
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y);
 extern void hud_draw_rank_ac(int, int, int);
@@ -500,7 +455,7 @@ void hud_draw_split_dummy(s32 car_index, s32 x, s32 y);
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y);
 void hud_draw_player_number(s32 car_index, s32 x, s32 y);
 extern void hud_show_reverse_warning(int);
-extern void hud_update_reverse_warning(HudWarningSprite *object);
+extern void hud_update_reverse_warning(Sprite *object);
 extern void hud_draw_course_out(int);
 extern void hud_draw_story_gauges(void);
 extern void hud_draw_story_messages(void);
@@ -1380,7 +1335,7 @@ void hud_draw_energy_meter(s32 car_index) {
         sprite->packet.wide_anchor_x = (s32)sprite_wide_anchor_x;
     }
     sprite->state = 0;
-    sprite->func = (void (*)(void *))hud_update_energy_light;
+    sprite->update = hud_update_energy_light;
     sprite_object_to_viewport(sprite);
 }
 /* fzgx:end hud_draw_energy_meter */
@@ -1532,14 +1487,14 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
         sprite->packet.wide_anchor_x = (s32)sprite_wide_anchor_x;
     }
     sprite->state = 0;
-    sprite->func = (void (*)(void *))hud_update_energy_light;
+    sprite->update = hud_update_energy_light;
 }
 /* fzgx:end hud_draw_energy_meter_split */
 
 /* fzgx:begin hud_update_energy_light */
 static const u32 hud_energy_light_images[7] = {0x940F, 0x9410, 0x9411, 0x9412, 0x9413, 0x9414, 0x9415};
 
-void hud_update_energy_light(HudEnergyLightView *self) {
+void hud_update_energy_light(Sprite *self) {
     u32 images[7];
 
     images[0] = hud_energy_light_images[0];
@@ -1551,10 +1506,10 @@ void hud_update_energy_light(HudEnergyLightView *self) {
     images[6] = hud_energy_light_images[6];
 
     if (self->state < 14) {
-        self->image = images[self->state / 2];
+        self->packet.image = images[self->state / 2];
         self->state += 1;
     } else {
-        self->used = 0;
+        self->active = 0;
     }
 }
 /* fzgx:end hud_update_energy_light */
@@ -2364,7 +2319,7 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
 void hud_show_reverse_warning(int car_index) {
     u32 index;
     CarProgress *actor;
-    HudReverseWarningSprite *state;
+    Sprite *sprite;
     f32 factor;
 
     index = camera_get_current_view();
@@ -2383,52 +2338,52 @@ void hud_show_reverse_warning(int car_index) {
         return;
     }
 
-    state = (void *)sprite_alloc_object();
-    if (state == 0) {
+    sprite = sprite_alloc_object();
+    if (sprite == 0) {
         return;
     }
 
-    state->image = HUD_IMAGE(0x9435);
-    state->x = 320.0f;
-    state->y = 240.0f;
-    state->z = 999.0f;
+    sprite->packet.image = HUD_IMAGE(0x9435);
+    sprite->packet.x = 320.0f;
+    sprite->packet.y = 240.0f;
+    sprite->packet.z = 999.0f;
 
     if (camera_get_view_count() == 1) {
         factor = 1.0f;
     } else {
         factor = 0.8f;
     }
-    state->scale_x *= factor;
+    sprite->packet.scale_x *= factor;
 
     if (camera_get_view_count() == 1) {
         factor = 1.0f;
     } else {
         factor = 0.8f;
     }
-    state->scale_y *= factor;
+    sprite->packet.scale_y *= factor;
 
-    state->flags = 10;
+    sprite->packet.flags = 10;
     {
         GXColor color = {0xFF, 0x88, 0x33, 0xFF};
-        state->color = color;
+        sprite->packet.color = color;
     }
 
     if (camera_get_view_count() == 1 && (s32)sprite_wide_anchor_enabled != 0) {
-        u32 value = state->flags | 0x8000000;
-        state->flags = value;
-        state->wide_anchor_x = (s32)sprite_wide_anchor_x;
+        u32 value = sprite->packet.flags | 0x8000000;
+        sprite->packet.flags = value;
+        sprite->packet.wide_anchor_x = (s32)sprite_wide_anchor_x;
     }
 
-    state->state = 0;
-    state->update = (void (*)())hud_update_reverse_warning;
-    state->car_index = (void *)(uintptr_t)car_index;
-    state->x = sprite_to_viewport_x(state->x);
-    state->y = sprite_to_viewport_y(state->y);
+    sprite->state = 0;
+    sprite->update = hud_update_reverse_warning;
+    sprite->car_index = car_index;
+    sprite->packet.x = sprite_to_viewport_x(sprite->packet.x);
+    sprite->packet.y = sprite_to_viewport_y(sprite->packet.y);
 }
 /* fzgx:end hud_show_reverse_warning */
 
 /* fzgx:begin hud_update_reverse_warning */
-void hud_update_reverse_warning(HudWarningSprite *object) {
+void hud_update_reverse_warning(Sprite *object) {
     s32 state;
     s32 car_index;
     CarProgress *target;
@@ -2436,23 +2391,23 @@ void hud_update_reverse_warning(HudWarningSprite *object) {
     state = object->state;
     object->state = (state + 1 > 59) ? 0 : ((++state < 0) ? 59 : state);
     if (object->state < 0x1e) {
-        object->alpha = 1.0f;
+        object->packet.alpha = 1.0f;
     } else {
-        object->alpha = 0.0f;
+        object->packet.alpha = 0.0f;
     }
     if (car_get_restart_timer(object->car_index) != 0) {
-        object->alpha = 0.0f;
-        object->used = 0;
+        object->packet.alpha = 0.0f;
+        object->active = 0;
     }
     if (object->state == 0x1e) {
         car_index = object->car_index;
         target = ((void *)car_get_progress(car_index));
         if (target != 0) {
             if (target->is_reverse == 0) {
-                object->used = 0;
+                object->active = 0;
             }
             if ((car_get_flags(car_index) & 0x10010880) != 0) {
-                object->used = 0;
+                object->active = 0;
             }
         }
     }

@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/main_rel/sprite_object.h"
 #include "game/main_rel/objput_types.h"
 #include "game/game_camera.h"
 #include "game/race_state.h"
@@ -387,30 +388,7 @@ extern ReplayState replay_state;
 extern u32 sound_fade_flags;
 
 // sprite_objects: .bss size 0x2000, referenced by 21 functions, shape {'object': 39}
-typedef struct {
-    u32 active;  // 3 loads, 3 stores
-    u8 pad_4[0x4];
-    u32 image;  // 1 loads, 0 stores
-    u32 x;  // 1 loads, 0 stores
-    u8 pad_10[0x68];
-    u32 update;  // 1 loads, 0 stores
-    u32 draw;  // 1 loads, 0 stores
-    u32 active_1;  // 8 loads, 3 stores
-    u8 pad_84[0x7C];
-    u32 active_2;  // 0 loads, 3 stores
-    u8 pad_104[0x7C];
-    u32 active_3;  // 0 loads, 3 stores
-    u8 pad_184[0x7C];
-    u32 active_4;  // 0 loads, 3 stores
-    u8 pad_204[0x7C];
-    u32 active_5;  // 0 loads, 3 stores
-    u8 pad_284[0x7C];
-    u32 active_6;  // 0 loads, 3 stores
-    u8 pad_304[0x7C];
-    u32 active_7;  // 0 loads, 3 stores
-    u8 pad_384[0x1C7C];
-} SpriteObjectWords;
-extern SpriteObjectWords sprite_objects;
+extern Sprite sprite_objects[64];
 
 // game_progress_extra: .bss size 0x8, referenced by 21 functions, shape {'object': 32, 'pointer': 10}
 extern ProgressExtra *game_progress_extra;

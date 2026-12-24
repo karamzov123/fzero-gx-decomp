@@ -25,26 +25,8 @@
 
 
 
-/* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
-typedef struct StoryTrigger {
-    u16 type;
-    u16 opcode;
-    intptr_t first_operand;
-    intptr_t second_operand;
-    s32 third_operand;
-    intptr_t fourth_operand;
-    f32 float_operand;
-} StoryTrigger;
+#include "game/story/story_mode_types.h"
 
-/* scenario state passed in by story_mode.c: 0x200 bytes of trigger flags, then counters */
-typedef struct StoryContext {
-    u32 done[0x80];
-    s32 timers[8];
-    s32 counters[8];
-    u32 flags240;
-    u32 flags244;
-    s16 difficulty;
-} StoryContext;
 
 
 

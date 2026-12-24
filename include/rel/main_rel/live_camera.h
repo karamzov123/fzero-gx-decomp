@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_LIVE_CAMERA_H
 
 #include "types.h"
+#include "game/camera_ease.h"
 #include "game/game_camera.h"
 #include "game/race_result.h"
 #include "game/sound_streams.h"
@@ -27,15 +28,7 @@ extern s16 live_camera_time_step;
 extern s32 live_camera_table_num;
 
 // live_camera_shot_ease: .bss size 0x18, 2 refs from live_camera.c
-typedef struct {
-    f32 t;  // 1 loads, 1 stores
-    u8 pad_4[0x4];
-    f32 time_left;  // 1 loads, 1 stores
-    f32 duration;  // 1 loads, 0 stores
-    f32 speed;  // 1 loads, 0 stores
-    f32 accel;  // 1 loads, 0 stores
-} LiveCamShotEase;
-extern LiveCamShotEase live_camera_shot_ease;
+extern CamEase live_camera_shot_ease;
 
 // live_camera_sweep_shot_presets: .data size 0x6E0, 2 refs from live_camera.c (own data block)
 typedef struct {

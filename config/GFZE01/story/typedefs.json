@@ -16,5 +16,14 @@
  },
  "story_mode_submode_table": {
   "type": "StoryModeEntry [19]"
+ },
+ "story_mode_chapter1_config_triggers": {
+  "type": "StoryTrigger [28]"
+ },
+ "story_mode_chapter": {
+  "type": "const StoryChapter *"
+ },
+ "story_mode_scenario_context": {
+  "type": "StoryContext"
  }
 }

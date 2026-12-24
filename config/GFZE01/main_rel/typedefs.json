@@ -725,5 +725,11 @@
  },
  "start_gate_state": {
   "type": "StartGateState"
+ },
+ "sprite_objects": {
+  "type": "Sprite [64]"
+ },
+ "live_camera_shot_ease": {
+  "type": "CamEase"
  }
 }

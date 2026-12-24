@@ -2,6 +2,7 @@
 #define REL_CUSTOMIZE_TOOLKIT_H
 
 #include "types.h"
+#include "game/customize/customize_types.h"
 #include "game/car_map.h"
 #include "game/customize/toolkit_types.h"
 #include "game/part_info.h"
@@ -17,28 +18,8 @@
 // toolkit_state: .bss size 0x1C, 19 refs from toolkit.c
 extern Toolkit toolkit_state;
 
-// customize_panel: .bss size 0xD0, 12 refs from toolkit.c
-typedef struct {
-    u8 body_id;  // 12 loads, 6 stores
-    u8 pad_1[0x3];
-    u32 body_color;  // 1 loads, 3 stores
-    u8 cockpit_id;  // 3 loads, 0 stores
-    u8 pad_9[0x7];
-    u8 booster_id;  // 3 loads, 0 stores
-    u8 pad_11[0x7];
-    s16 category;  // 15 loads, 0 stores
-    s16 body_variant;  // 12 loads, 7 stores
-    s16 cockpit_variant;  // 1 loads, 0 stores
-    s16 booster_variant;  // 1 loads, 0 stores
-    s16 body_choice_count;  // 11 loads, 2 stores
-    s16 body_choices;  // 10 loads, 4 stores
-    s16 body_choice_1;  // 1 loads, 0 stores
-    u8 pad_26[0x4];
-    s16 body_choice_4;  // 2 loads, 0 stores
-    s16 body_choice_5;  // 7 loads, 6 stores
-    u8 pad_2E[0xA2];
-} CustomizePanelView;
-extern CustomizePanelView customize_panel;
+// customize_panel: .bss size 0xD0, 0 refs from toolkit.c
+extern CustomizePanel customize_panel;
 
 // customize_scissor_rect: .bss size 0x8, 11 refs from toolkit.c
 typedef struct {
@@ -89,14 +70,8 @@ extern u8 *toolkit_work_canvas;
 // customize_garage_projections: .bss size 0x41100, 0 refs from toolkit.c
 extern EmbProjection customize_garage_projections[4];
 
-// customize_shop_items: .bss size 0x1B8, 2 refs from toolkit.c
-typedef struct {
-    s16 id;  // 1 loads, 0 stores
-    s16 kind;  // 3 loads, 0 stores
-    s16 cost;  // 1 loads, 0 stores
-    u8 pad_6[0x1B2];
-} ShopItemRecord;
-extern ShopItemRecord customize_shop_items;
+// customize_shop_items: .bss size 0x1B8, 0 refs from toolkit.c
+extern CustomizeShopItem customize_shop_items[44];
 
 // customize_shop_part_count: .bss size 0x2, 2 refs from toolkit.c
 extern s16 customize_shop_part_count;

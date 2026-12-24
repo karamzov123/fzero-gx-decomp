@@ -253,22 +253,7 @@ extern u8 customize_return_dialog_open;
 extern u8 customize_save_parts_dialog_open;
 extern u8 customize_save_changes_dialog_open;
 extern u8 customize_clear_registration_dialog_open;
-typedef struct {
-    s16 count;
-    s16 items[26];
-} CustomizeChoices;
-/* the part selection panel */
-typedef struct {
-    MachinePart parts[3];
-    s16 category;
-    s16 variants[3];
-    CustomizeChoices choices[3];
-    s16 index;
-    s16 scroll;
-    s16 sel[3];
-    s16 channel;
-    s16 car;
-} CustomizePanel;
+#include "game/customize/customize_types.h"
 extern CustomizePanel customize_panel;
 extern s32 customize_next_submode;
 extern MachineRecord customize_garage[4];
@@ -326,14 +311,6 @@ extern CustomizeCamera customize_camera;
 extern CustomizeStockParts customize_part_models;
 extern CarLoadEntry customize_car_loads[41];
 extern s32 customize_cmd_code_applied;
-/* one item shop entry of any kind (10 bytes), filled by game_progress_get_item */
-typedef struct {
-    s16 id;
-    s16 kind;
-    s16 cost;
-    s16 content_id;
-    s16 ghost_course_id;
-} CustomizeShopItem;
 extern CustomizeShopItem customize_shop_items[44];
 extern s16 customize_shop_item_count;
 extern PartInfo customize_parts_by_kind[3][25];

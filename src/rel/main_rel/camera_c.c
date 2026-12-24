@@ -30,15 +30,7 @@ typedef struct {
     f32 rate;
 } CamPlay;
 
-/* ease-in-out playback */
-typedef struct {
-    f32 t;
-    f32 end;
-    f32 remaining;
-    f32 total;
-    f32 speed;
-    f32 accel;
-} CamEase;
+#include "game/camera_ease.h"
 
 
 

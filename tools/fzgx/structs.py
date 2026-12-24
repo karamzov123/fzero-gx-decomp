@@ -465,7 +465,14 @@ OWNED_HEADERS = {"BackgroundHandlers": "game/main_rel/background_tables.h",
                  "PrintEntry": "game/main_rel/print_types.h",
                  "ProgScan": "game/main_rel/prog_types.h",
                  "RobMotionQueue": "game/main_rel/rob_types.h",
-                 "StcoliEntry": "game/main_rel/stcoli_types.h"}
+                 "StcoliEntry": "game/main_rel/stcoli_types.h",
+                 "CamEase": "game/camera_ease.h",
+                 "CustomizePanel": "game/customize/customize_types.h",
+                 "CustomizeShopItem": "game/customize/customize_types.h",
+                 "Sprite": "game/main_rel/sprite_object.h",
+                 "StoryChapter": "game/story/story_mode_types.h",
+                 "StoryContext": "game/story/story_mode_types.h",
+                 "StoryTrigger": "game/story/story_mode_types.h"}
 
 
 def _include_shared_types(out: List[str]) -> List[str]:

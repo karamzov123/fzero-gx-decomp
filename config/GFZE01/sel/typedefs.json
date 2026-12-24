@@ -49,5 +49,11 @@
  },
  "sel_main_event_manager": {
   "type": "TaskManager *"
+ },
+ "sel_garage_loaded_flags": {
+  "type": "u8 [0x10]"
+ },
+ "sel_pilot_view_load_states": {
+  "type": "SelPilotViewLoadState [4]"
  }
 }

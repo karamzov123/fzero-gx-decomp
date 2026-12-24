@@ -38,21 +38,7 @@ typedef struct ShapeParams {
 } ShapeParams;
 
 
-/* sprite object, .bss 4C688[64] */
-typedef struct Sprite {
-    s32 active;
-    u8 cleared_byte;
-    u16 state;
-    FontDrawPacket packet;
-    u32 car_index;
-    u32 cleared_word_a;
-    u32 cleared_word_b;
-    f32 cleared_float_a;
-    f32 cleared_float_b;
-    f32 cleared_float_c;
-    void (*update)(struct Sprite *);
-    void (*draw)(struct Sprite *);
-} Sprite;
+#include "game/main_rel/sprite_object.h"
 
 /* sprite_load_mask_stage */
 typedef enum {
@@ -207,7 +193,7 @@ u8 *sprite_get_object0_color_b_ptr(void);
 u8 *sprite_get_object0_color_add_r_ptr(void);
 u8 *sprite_get_object0_color_add_g_ptr(void);
 u8 *sprite_get_object0_color_add_b_ptr(void);
-u16 *sprite_get_object0_state_ptr(void);
+s16 *sprite_get_object0_state_ptr(void);
 u32 *sprite_get_object0_unread_word_ptr(void);
 void sprite_init_objects(void);
 Sprite *sprite_reset_objects(void);
@@ -391,7 +377,7 @@ u8 *sprite_get_object0_color_add_b_ptr(void) {
 /* fzgx:end sprite_get_object0_color_add_b_ptr */
 
 /* fzgx:begin sprite_get_object0_state_ptr */
-u16 *sprite_get_object0_state_ptr(void) {
+s16 *sprite_get_object0_state_ptr(void) {
     return &sprite_objects[0].state;
 }
 /* fzgx:end sprite_get_object0_state_ptr */

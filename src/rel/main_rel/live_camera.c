@@ -218,14 +218,7 @@ typedef struct {
     u8 pad_25[0x3];
 } LiveCamRecord;
 
-typedef struct {
-    f32 t;
-    f32 unread_float;
-    f32 time_left;
-    f32 duration;
-    f32 speed;
-    f32 accel;
-} CamEase;
+#include "game/camera_ease.h"
 
 /* Texture ids of the live-camera overlay: GFZJ01 packs its own texture table (0x9605, 0x9606,
    0x9601, 0x945A where the other builds use 0x9607, 0x9601, 0x9602, 0x941F). */
@@ -2021,12 +2014,12 @@ void live_camera_init_stage_shot(LiveCamera *shot) {
     n = LIVECAM_SCALE_FRAMES(e->duration);
 
     live_camera_shot_ease.t = 0.0f;
-    live_camera_shot_ease.unread_float = 1.0f;
+    live_camera_shot_ease.end = 1.0f;
     live_camera_shot_ease.speed = 0.0f;
     live_camera_shot_ease.accel = 1.0f / ((n * n) >> 2);
     a = n;
-    live_camera_shot_ease.duration = a;
-    live_camera_shot_ease.time_left = a;
+    live_camera_shot_ease.total = a;
+    live_camera_shot_ease.remaining = a;
 
     shot->timer = LIVECAM_SCALE_FRAMES(e->duration);
 
@@ -2081,8 +2074,8 @@ void live_camera_update_stage_shot(LiveCamera *cam) {
             cam->roll = from.roll + (s16)(t * (to.roll - from.roll));
             break;
         case 3:
-            live_camera_shot_ease.time_left -= 1.0f;
-            if (live_camera_shot_ease.time_left < live_camera_shot_ease.duration / 2.0f) {
+            live_camera_shot_ease.remaining -= 1.0f;
+            if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
                 live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
             } else {
                 live_camera_shot_ease.speed += live_camera_shot_ease.accel;
@@ -2208,11 +2201,11 @@ void live_camera_init_course_shot(LiveCamera *cam) {
     case 4:
         cam->hold_timer = 200;
         live_camera_shot_ease.t = 0.0f;
-        live_camera_shot_ease.unread_float = 1.0f;
+        live_camera_shot_ease.end = 1.0f;
         live_camera_shot_ease.speed = 0.0f;
         live_camera_shot_ease.accel = 0.0001f;
-        live_camera_shot_ease.duration = 200.0f;
-        live_camera_shot_ease.time_left = 200.0f;
+        live_camera_shot_ease.total = 200.0f;
+        live_camera_shot_ease.remaining = 200.0f;
         break;
     default:
         cam->hold_timer = 120;
@@ -2369,8 +2362,8 @@ void live_camera_update_course_shot(LiveCamera *cam) {
     case 5:
         live_camera_stop_shake();
         if (rec->kind == 4) {
-            live_camera_shot_ease.time_left -= 1.0f;
-            if (live_camera_shot_ease.time_left < live_camera_shot_ease.duration / 2.0f) {
+            live_camera_shot_ease.remaining -= 1.0f;
+            if (live_camera_shot_ease.remaining < live_camera_shot_ease.total / 2.0f) {
                 live_camera_shot_ease.speed -= live_camera_shot_ease.accel;
             } else {
                 live_camera_shot_ease.speed += live_camera_shot_ease.accel;
