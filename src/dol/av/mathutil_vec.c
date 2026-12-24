@@ -406,7 +406,7 @@ void mathutil_mtxA_nlerp_rotation(f32 t, f32 (*mtx)[4]) {
 }
 
 #ifdef __MWERKS__
-asm s32 mathutil_str_equal(const char *a, const char *b) {
+asm void mathutil_str_equal(void) {
     nofralloc
     lbz r6, 0x0(r3)
     lbz r7, 0x0(r4)
@@ -438,7 +438,7 @@ s32 mathutil_str_equal(const char *a, const char *b) {
 #endif
 
 #ifdef __MWERKS__
-asm s32 mathutil_strn_equal(const char *a, const char *b, s32 n) {
+asm void mathutil_strn_equal(void) {
     nofralloc
     cmpwi r5, 0x0
     mr r6, r3

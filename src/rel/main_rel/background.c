@@ -31,6 +31,8 @@
 #include "dolphin/gx/GXFunc.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
+extern s32 mathutil_str_equal(const char *a, const char *b);
+extern s32 mathutil_strn_equal(const char *a, const char *b, s32 n);
 #include "dol/mem_util.h"
 #include "msl/string.h"
 #include "msl/stdio.h"

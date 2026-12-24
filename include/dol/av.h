@@ -107,6 +107,9 @@ void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 void gxutil_set_mat_color0(GXColor color);
 void gxutil_set_amb_color0(GXColor color);
 void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
+/* dol/av/mathutil_vec.c */
+s32 mathutil_str_equal(const char *a, const char *b);
+s32 mathutil_strn_equal(const char *a, const char *b, s32 n);
 /* dol/av/mmu.c */
 void mmu_init(void);
 void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);

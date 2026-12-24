@@ -81,7 +81,5 @@ f32 mathutil_set_screen_size(f32 width, f32 height);
 void mathutil_mtxA_project_to_screen(const Vec3 *point, Vec3 *screen_pos, f32 perspective_tan);
 void mathutil_mtxA_project_to_ndc(const Vec3 *point, Vec3 *ndc_pos, f32 perspective_tan);
 void mathutil_mtx_slerp_rotation(f32 t, f32 (*from_mtx)[4], f32 (*to_mtx)[4], f32 (*out)[4]);
-s32 mathutil_str_equal(const char *a, const char *b);
-s32 mathutil_strn_equal(const char *a, const char *b, s32 n);
 
 #endif

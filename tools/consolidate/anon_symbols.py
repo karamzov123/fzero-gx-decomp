@@ -41,7 +41,8 @@ def main():
                     if old not in named and not old.startswith(('@', 'lbl_', 'gap_')) and re.fullmatch(r'@\d+', name): new[old] = name
             path = pathlib.Path('config') / v / module / 'symbols.txt'; text = path.read_text()
             for old, name in new.items():
-                text = re.sub(r'(?m)^' + re.escape(old) + r'( = \.rodata:.*?)(?: scope:\w+)?(.*)$', lambda m: name + m[1] + ' scope:local' + m[2], text)
+                text = re.sub(r'(?m)^' + re.escape(old) + r'( = \.rodata:.*)$',
+                              lambda m: name + re.sub(r' scope:\w+', '', m[1]) + ' scope:local', text)
             left = [n for n, *_ in retail if n not in named and n not in new and not n.startswith(('@', 'lbl_', 'gap_'))]
             print(v, src, len(new), 'renamed; retail names without an object:', left)
             if apply and new: path.write_text(text)
