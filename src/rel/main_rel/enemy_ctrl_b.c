@@ -12,6 +12,7 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/face.h"
 #include "font_color.h"
+#include "rel/main_rel/sel_static_api.h"
 
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -490,7 +491,6 @@ extern s32 camera_is_free_active(void);
 extern s32 camera_get_mode(void);
 extern u32 live_camera_get_table_duration(void);
 extern void ax_get_dummy_course_record(u8, HudCourseRecord *);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern f32 game_result_get_lap_list_rows(u32 view);
 extern void *game_result_get_player_ptr(s32 index);

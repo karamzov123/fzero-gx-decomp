@@ -5,16 +5,15 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/memcard_api.h"
 
-extern void background_draw_common(void);
 extern void bitmap_cache_setup(int index, int flag);
-extern void background_update_common(void);
 
 
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s32 value);
 extern void bitmap_load_to_heap(s32 index, u32 heap_id);
-extern void background_init_common(void);
 
 extern s32 bitmap_cache_of_ctgr[0xBC];
 
@@ -390,7 +389,6 @@ u8 *password_get_string(void) {
     return &password_data.password_char0;
 }
 
-extern u32 memcard_get_save_timestamp(void);
 extern u32 password_get_console_hash(void);
 
 static inline void password_set_rand_seed(u32 value) {

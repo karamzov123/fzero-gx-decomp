@@ -8,14 +8,9 @@ extern void OSTicksToCalendarTime(s64 ticks, void *td);
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/task_manager.h"
+#include "rel/main_rel/memcard_api.h"
 
 extern void memcard_start_request(u8, u8, MemcardRequest *);
-extern u8 memcard_get_busy_slots(void);
-extern s32 memcard_get_result(void);
-extern s32 memcard_has_succeeded(void);
-extern s32 memcard_is_card_inserted(s32);
-extern void memcard_init_game_save(void);
-extern s32 memcard_update_game_save(void);
 
 typedef struct {
     u8 pad_00[0x24];

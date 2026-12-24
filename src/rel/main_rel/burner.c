@@ -29,7 +29,6 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
-extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
@@ -47,6 +46,7 @@ extern f32 burner_flame_floats[16];
 extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "font.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/background_api.h"
 extern void sprite_draw_now(void *);
 
 typedef struct BurnerObj {
@@ -547,7 +547,6 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
-extern u32 background_get_view_count_mask(void);
 extern u8 result_mode;
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);

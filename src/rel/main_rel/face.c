@@ -39,6 +39,7 @@ extern u8 car_get_rank(u32);
 #include "msl/stdlib.h"
 #include "dol/avfile.h"
 #include "dol/gx_state_cache.h"
+#include "rel/main_rel/sel_static_api.h"
 extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *face_link_state_names[45] = {
@@ -66,8 +67,6 @@ typedef struct {
     LoadEntry entry;
 } LoadResult;
 
-extern s16 sels_get_stock_car(s16 car);
-extern s16 sels_get_car_chara_id(s16 car);
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
@@ -776,7 +775,6 @@ extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
-extern void objput_set_add_color(f32, f32, f32, f32);
 extern f32 car_get_energy(u32);
 extern FaceRacer *car_get_body(u32);
 extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);

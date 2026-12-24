@@ -25,6 +25,7 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 #include "game/main_rel/car_types.h"
+#include "rel/main_rel/sound_api.h"
 
 /* stcoli_unload */
 typedef struct {
@@ -141,7 +142,6 @@ extern void car_update_progress_without_race(CarBody *car, s32 reset);
 extern u32 car_get_sect(u32 index);
 extern u32 car_get_followed_sect(u32);
 extern u32 car_get_nearest_sect(u32);
-extern void sound_play_car_hit_se(s32, f32);
 extern void RumbleSetUnlessRetired(int port, void *kind, void *frames);
 extern void mathutil_mtx_quat_slerp(void *, f32, void *, void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);

@@ -20,6 +20,7 @@
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sound_api.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -149,8 +150,6 @@ extern void load_mode_bitmaps(s16);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
-extern void sound_scene_begin(void);
-extern void sound_scene_end(void);
 extern void rel_load_module(const char *, void *);
 extern void RelDest(void *);
 extern u8 game_progress_is_subtitles_on(void);
@@ -159,8 +158,6 @@ extern void game_progress_toggle_subtitles(void);
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
 #endif
-extern void sound_bgm_play(void *h, u8 track);
-extern void sound_stream_fade(u32, s32);
 extern void sels_disp_button_guide(u32 buttons);
 extern void SelS_DispPolygonBG(void *);
 extern void SelS_DispSpriteBG(void);

@@ -37,6 +37,8 @@
 #include "dol/avfile.h"
 #include "font_color.h"
 #include "rel/main_rel/archive.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sel_static_api.h"
 
 typedef struct {
     u32 bits_0_31;  // 3 loads, 2 stores
@@ -250,10 +252,8 @@ typedef struct {
 
 extern u32 game_get_race_heap(void);
 void ghost_draw_cars(void);
-extern void memcard_free_file_lists(void);
 extern void bitmap_cache_close(int);
 extern void bitmap_destroy_heap(s32);
-extern void sels_find_cup_course(s16, s16 *, s16 *);
 #include "rel/main_rel/task_manager.h"
 void GhostCalc(void);
 void GhostDisp(void);
@@ -274,12 +274,8 @@ extern void car_init_load_entry_e();
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
 extern void car_load_data(void *, void *, s32);
 extern void burner_free_car_burners(void *);
-extern int memcard_is_card_inserted(int index);
-extern void memcard_init_file_lists(void);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 void ghost_clear_selected(void);
-extern u8 memcard_get_busy_slots(void);
-extern int memcard_has_succeeded(void);
 void ghost_store_selected(void);
 s32 ghost_is_staff_ghost_owned(s32 course);
 extern void sprite_draw_frame(u8 *, f32, f32, f32, f32, f32);
@@ -289,7 +285,6 @@ void sprite_draw_text_in_frame(u8 *color, f32 x, f32 y, f32 z, f32 s, f32 t, con
 void sprite_draw_text_in_frame(u8 *color, const char *text, f32 x, f32 y, f32 z, f32 s, f32 t);
 #define sprite_draw_text_in_frame(color, x, y, z, s, t, id) (sprite_draw_text_in_frame)((color), (id), (x), (y), (z), (s), (t))
 #endif
-extern void memcard_draw_scroll_bar(s32 x, s32 y, f32 z, f32 width, f32 height, f32 scroll_ratio, f32 visible_ratio);
 s32 ghost_is_selected(s32 index);
 void ghost_unset_selected(s32 index);
 void ghost_toggle_selected(s32 index);
@@ -332,10 +327,6 @@ s32 ghost_eval_mtx(s32 i, void *mtx);
 s32 ghost_eval_time_diff(s32 idx, s32 *out);
 extern void mathutil_mtxA_to_roll_yaw_pitch(s16 *, s16 *, s16 *);
 void ghost_pack_pos(u32 *out, u32 *x, u32 *y, u32 *z);
-extern void objput_set_add_color(f32, f32, f32, f32);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_alpha(f32);
 extern void car_calc_part_mtxs_from_joints(void *, void *);
 extern void car_draw_parts(void *, void *, s8, f32);
 extern void car_draw_parts_immediate(void *, void *, s8, f32);
@@ -344,7 +335,6 @@ extern f32 sprite_to_viewport_x(f32);
 extern void av_material_set_blend_override(s32, s32);
 extern void av_material_reset_blend_override(void);
 extern u8 game_get_lap_count(void);
-extern s32 memcard_get_result(void);
 void ghost_aram_done(void);
 extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);

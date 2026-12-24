@@ -40,6 +40,8 @@
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/sound_api.h"
 
 
 typedef float f32;
@@ -82,14 +84,12 @@ typedef struct {
 extern void avline_set_line_width(u8 line_width);
 extern void avline_draw_strip_color(u16, void *, void *);
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
-extern void objput_set_add_color(f32 r, f32 g, f32 b, f32 a);
 extern void mathutil_vec_to_euler(const Vec3 *input, s16 *output);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void phys_set_obj_alpha(void *base, f32 value);
 extern void phys_draw_hit_vecs(PhysObj *);
-extern void objput_set_alpha(f32 alpha);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
 extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec3 *print);
@@ -118,7 +118,6 @@ extern s32 phys_collide_obj_pair(PhysObj *a, PhysObj *b);
 extern void mathutil_mtxA_get_3x3(void *);
 extern s32 phys_calc_cylinder_end_hit(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius);
 extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
-extern void sound_play_car_slot_se(s32 index, u32 value);
 extern void phys_calc_hit_vels(Vec3 *axis, Vec3 *vel_a, Vec3 *vel_b, Vec3 *out_a, Vec3 *out_b, f32 speed_a, f32 speed_b, f32 mass_a, f32 mass_b, f32 restitution, f32 unused);
 extern void car_phys_take_damage(CarBody *, f32);
 extern u8 * coli_get_state(void);
@@ -151,9 +150,7 @@ extern void phys_init_shadow_view(f32, f32);
 extern void C_MTXLightFrustum(f32 (*out)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 extern void mathutil_mtx_mult(void *, void *, void *);
 extern s32 phys_shadow_volumes_view_callback(u32 unused_first_arg, u32 unused_second_arg);
-extern void background_setup_view(void);
 extern void phys_draw_obj(PhysObj *);
-extern void background_restore_ord_tbl(void);
 
 extern void sprite_draw_pixels_now(const FontDrawPacket *, u32, u16, u16, void *);
 extern void phys_move_obj_by_curves(PhysObj *obj);
@@ -201,7 +198,6 @@ extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
 extern void av_disp_setup_first_material(void *);
 extern void av_material_load_sphere_map_mtxs(void);
 extern void phys_test_draw_menu(PhysDebugObj *obj);
-extern void objput_set_mul_color(f32 r, f32 g, f32 b, f32 a);
 extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 

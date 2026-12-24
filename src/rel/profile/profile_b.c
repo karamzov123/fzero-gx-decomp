@@ -38,6 +38,7 @@ extern s32 sels_stock_car_ratings[41][3];
 #include "game/game_main.h"
 #include "mathutil_data.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/sel_static_api.h"
 
 /* Old-style declaration: profile_draw_title_bar leaves out the image argument. r3 still holds the image there, and only
  * a call without the argument gives retail's register order. A host build passes the image. */
@@ -55,8 +56,6 @@ extern void font_printf_fit_width(f32, const char *, ...); /* prints text squeez
 extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
-extern s16 sels_get_car_chara_id(s16);
-extern s16 sels_get_partner_num(s16);
 extern f32 mathutil_sin(s32);
 extern s16 game_progress_count_owned_cars(void);
 extern s32 game_progress_is_car_owned(s16);

@@ -6,17 +6,15 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/reset.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sound_api.h"
 
-extern s32 memcard_is_writing(void);
 extern void LGExit(void);
 extern void (*av_frame_set_timeout_callback(void (*callback)(void)))(void);
 extern void av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);
 extern void OSSetSaveRegion(void *start, void *end);
-extern void memcard_recover_tmp_file(void);
 extern void RumbleStopAll(void);
-extern void sound_scene_end(void);
-extern void sound_system_shutdown(void);
 extern void OSResetSystem(int reset, u32 reset_code, int force);
 extern u8 game_reset_saved_data[4];
 extern int OSGetResetSwitchState(void);

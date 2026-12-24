@@ -430,7 +430,6 @@ extern s8 camera_set_type(s8 type, u32 car_index);
 extern void DrawOrdSys(void);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 extern void objput_set_alpha(f32);
-extern void objput_load_or_clear_tex_mtxs(s32);
 extern void objput_set_tex_mtx(s32 index, void *mtx);
 extern void camera_reset_all_views(void);
 extern void effect_init(void);

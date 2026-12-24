@@ -3,6 +3,7 @@
 #include "game/fog_channel.h"
 #include "rel/main_rel/camera_view.h"
 #include "dol/gxutil.h"
+#include "rel/main_rel/objput_api.h"
 
 /* car_test_b.c: course fog state update (main.rel, one translation unit) */
 
@@ -22,9 +23,6 @@ typedef struct FogState {
 struct CourseFile;
 extern struct CourseFile *stcoli_data;
 
-extern void objput_set_fog_enable(u32);
-extern void objput_set_fog(s32, f32, f32);
-extern void objput_set_fog_color(u8, u8, u8);
 extern void gxutil_set_fog(f32 start, f32 end, s32 type);
 extern void gxutil_set_fog_color(GXColor color);
 void FogApply(void);

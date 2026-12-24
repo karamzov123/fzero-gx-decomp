@@ -346,9 +346,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_queue_model(void *);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void objput_set_add_color(f32, f32, f32, f32);
 static inline f32 bg_common_vec_len_sq(const void *v)
 {
     f32 x = ((const Vec3 *)v)->x;
@@ -724,9 +721,6 @@ extern void mathutil_mtxA_set_3x3_identity(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void objput_set_add_color(f32, f32, f32, f32);
 
 
 void sun_flare_draw_node(void *ord_node) {
@@ -1239,8 +1233,6 @@ extern void light_apply_set(u16 index);
 extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_tex_mtx(s32, void *);
 extern void av_disp_set_cull_flip(s32);
 typedef struct StarterState {
     Vec pos;            /* 0x00 (0) */

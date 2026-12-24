@@ -13,6 +13,7 @@
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "font.h"
+#include "rel/main_rel/sound_api.h"
 
 
 typedef struct Vec {
@@ -138,7 +139,6 @@ extern void car_set_all_cpu_control(void);
 extern void car_restore_all_player_control(void);
 extern void camera_set_view_state(u8,s16);
 extern s32 game_is_pause_flag_set(void);
-extern void sound_bgm_play(void *, u8);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"
 // sound_streams: .bss size 0x708, 6 refs from game.c (its first word is used here)

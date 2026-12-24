@@ -19,6 +19,7 @@
 #include "rel/profile/profile_state.h"
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
+#include "rel/main_rel/sound_api.h"
 
 typedef struct {
     u16 state;
@@ -86,7 +87,6 @@ extern int car_get_own_player_index(void);
 extern void sels_set_player_rob_motion(s16, s16, Rob *, Rob *, s32, const char **, u32);
 extern void sels_set_player_decision(s16, u32, u32);
 extern s32 load_is_busy(void);
-extern void sound_counter_tick(u8 value, s16 index);
 extern void sels_select_car_color(s16 idx, RaceSelect *obj, MachinePlayerState *slots);
 extern s32 sels_is_time_over(void);
 extern void sels_start_rob_decide_motion(s16, s16, Rob *, Rob *, void *);

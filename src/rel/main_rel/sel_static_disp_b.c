@@ -39,6 +39,7 @@ extern u8 game_goal_view_mask;
 #include "fpscr_trunc.h"
 #include "dol/gx_state_cache.h"
 #include "font_color.h"
+#include "rel/main_rel/sel_static_api.h"
 
 /* An image id for this version: Japan lacks one image of these groups, so the later ids are one lower. */
 #define SEL_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -346,8 +347,6 @@ struct SelStaticUnusedWordView {
 
 
 extern void C_MTXOrtho(ResultMtx44 *, f32, f32, f32, f32, f32, f32);
-extern s16 sels_get_car_chara_id(s16);
-extern void sels_find_cup_course(s16, void *, void *);
 extern void sels_disp_separator_bar(s32, s32, s32, s32);
 extern char *parts_get_car_name(s16 body, s16 cockpit, s16 booster, char *out, s16 language);
 extern void parts_set_color_record(void *);

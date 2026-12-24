@@ -17,6 +17,9 @@
 #include "game/pad.h"
 
 #include "game/game_main.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sound_api.h"
 
 
 extern u32 game_result_input_frames;
@@ -26,14 +29,7 @@ extern void game_calc_standings(void);
 extern s32 game_is_sound_enabled(void);
 extern void game_start_prize_message_in_game(void);
 extern int car_get_own_player_index(void);
-extern void sound_se_play_always(u32 sound_id);
-extern void sound_play_time_attack_place_se(s32 value);
-extern u8 memcard_get_busy_slots(void);
-extern void memcard_init_game_save(void);
-extern s32 memcard_update_game_save(void);
 extern s32 game_progress_is_course_owned(u8);
-extern s16 sels_get_cup_course(s16 cup, s16 index);
-extern void sels_find_cup_course(s16 value, s16 *cup, s16 *index);
 extern u32 result_get_rank(s32 index);
 extern s32 ranking_load_course(s32);
 extern void ranking_filter_and_sort(u8 car_filter, u8 sort_key);

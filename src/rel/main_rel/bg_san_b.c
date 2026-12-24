@@ -6,15 +6,13 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
-extern void background_update_common(void);
 extern void bg_big_update_waters(void);
-extern void background_draw_common(void);
-extern void background_init_common(void);
 extern void bg_big_init_waters(void **, u8);
 extern u32 bg_big_setup_water_tev();
 extern void bg_big_activate_water(u8);
 
 #include "rel/main_rel/bg_san.h"
+#include "rel/main_rel/background_api.h"
 
 extern void bg_big_load_dummy();
 

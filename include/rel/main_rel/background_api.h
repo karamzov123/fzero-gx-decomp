@@ -1,0 +1,34 @@
+#ifndef REL_MAIN_REL_BACKGROUND_API_H
+#define REL_MAIN_REL_BACKGROUND_API_H
+
+#include "types.h"
+
+void background_init(void);
+void background_init_common(void);
+void background_start(void);
+void BackGroundCalc(void);
+void background_call_view_hook(void);
+void BackGroundDisp(void);
+void background_unload(void);
+void background_preload(int course_id, int flag);
+void background_unlock_files(int course_id);
+void background_load(int course_id);
+void background_reset_object_anims(void);
+void background_update_common(void);
+void background_draw_common(void);
+void background_setup_view(void);
+void background_restore_ord_tbl(void);
+void background_draw_objects(void *objects, s32 object_count);
+void background_apply_billboard(s32 mode);
+void background_pull_mtx_toward_view(void *center, f32 radius);
+void *background_find_model(const char *name, s32 match_type);
+s32 background_is_3p_or_4p(void);
+u32 background_get_view_count_mask(void);
+void background_free_model_files(void);
+void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
+s32 background_register_start_model(s32 rule_index, void **entry);
+void background_find_start_models(int course_id);
+void background_init_start_grid(void);
+void background_draw_start_grid(void);
+
+#endif

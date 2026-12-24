@@ -192,7 +192,6 @@ extern void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out
 extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
-extern void objput_set_dst_alpha(int enable, u8 alpha);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(void *center, f32 radius);
 #ifdef __MWERKS__
@@ -201,13 +200,7 @@ extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s32);
 extern void bg_san_get_creature_prev_pos(CreaturePosBits *, s16);
 #endif
 extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
-extern uintptr_t objput_set_material_callback(uintptr_t callback);
 extern void objput_set_add_color_u8(const u32 *);
-extern void objput_set_tex_mtx_from_translate_xy(s32 index, f32 x, f32 y);
-extern u32 objput_load_or_clear_tex_mtxs(s32 enable);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_cull_radius_scale(f32 scale);
-extern void objput_set_alpha(f32 scale);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void objput_draw_model(void *value);
 extern void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);

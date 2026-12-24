@@ -11,6 +11,8 @@
 #include "font_color.h"
 #include "game/pad.h"
 #include "version.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sound_api.h"
 
 /* GFZJ01 lacks one entry of the image table below 0x941E, so its ids from 0x9420 on are one lower. */
 #define BG_WIN_IMAGE(usa) VERSION_SELECT(usa, usa, (usa) - 1)
@@ -82,17 +84,14 @@ extern f32 sprite_to_viewport_height(f32);
 extern f32 sprite_to_viewport_x(f32);
 extern f32 sprite_to_viewport_y(f32);
 extern void game_result_set_view_scissor_shift_x(const FontDrawPacket *, FontVertex *);
-extern void sels_find_cup_course(s16, s16 *, s16 *);
 extern void ax_get_dummy_course_record(u8, Time *);
 extern s32 game_is_sound_enabled(void);
 extern u32 result_get_rank(s32);
-extern void sound_play_place_se(u8);
 extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern f32 mathutil_sin(s32);
 extern void game_result_draw_retire(int);
 extern void game_result_draw_goal(s32, s32);
-extern void sound_play_result_se(s32, u8);
 extern void game_result_draw_time_gap(struct GameResultGapView *player);
 
 f32 game_result_viewports[4][4];

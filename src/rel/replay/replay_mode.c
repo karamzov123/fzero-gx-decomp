@@ -36,6 +36,7 @@ extern void (*game_replay_event_reader)(void);
 #include "game/system_cursor.h"
 #include "game/sound_streams.h"
 #include "font.h"
+#include "rel/main_rel/sound_api.h"
 
 extern u32 replay_read_bits(u8 *stream, u32 *pos, u32 bits);
 extern MachineRecord *game_get_machine_records_ptr(void);
@@ -64,8 +65,6 @@ extern void rep_memcard_init(TaskManager *);
 extern void rep_memcard_set_next_state(u32);
 extern void scene_models_load(u32);
 extern void load_mode_bitmaps(s16);
-extern void sound_scene_begin(void);
-extern void sound_bgm_play(void *, u8);
 extern void bitmap_create_heap(u32);
 extern void bitmap_cache_open(u32, u32);
 extern void SelS_DispPolygonBG(void *);
@@ -79,7 +78,6 @@ extern u8 rep_memcard_is_canceled(void);
 extern void timer_set_main_events_done(void);
 extern void bitmap_cache_close(u32);
 extern void bitmap_destroy_heap(s32 index);
-extern void sound_scene_end(void);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_free(u32);
 extern u32 rep_memcard_take_data(void *);

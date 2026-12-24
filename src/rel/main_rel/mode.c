@@ -7,12 +7,12 @@ typedef void (*Fn)(void);
 typedef struct { u32 name[8]; Fn init; Fn main; Fn exit; } T28;
 typedef struct { u32 name[8]; Fn init; Fn update; Fn draw; Fn exit; } T30;
 
-extern void sels_clear_screen_times(void);
 extern void timer_set_main_done(void);
 extern void timer_set_main_events_done(void);
 extern void camera_set_wide_pers_level(u8 value);
 extern void window_call_hook_3(void);
 #include "game/game_main.h"
+#include "rel/main_rel/sel_static_api.h"
 
 extern void rel_loader_load(void);
 extern void rel_loader_call_mode_main(void);

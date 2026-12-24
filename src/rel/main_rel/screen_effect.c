@@ -18,6 +18,7 @@
 #include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 #include "game/rand.h"
+#include "rel/main_rel/background_api.h"
 
 
 
@@ -234,7 +235,6 @@ extern void av_frame_begin(void);
 extern void stage_init_objects(void);
 extern void stage_init_fog(void);
 extern void stage_find_course_map_model(void);
-extern void background_init(void);
 
 /* Japan's screen_effect_draw is seven source lines shorter (cases 29 and 32), so every later assert line is seven lower. */
 #define SCREEN_EFFECT_LINE(usa) ((usa) - VERSION_SELECT(0, 0, 7))

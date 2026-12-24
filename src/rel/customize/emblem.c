@@ -30,11 +30,9 @@ extern GamePad pad_buttons[4];
 #include "game/sound_streams.h"
 
 #include "rel/main_rel/task_manager.h"
-extern void sound_bgm_play_new(void *, u32);
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sound_api.h"
 extern void fade_clear_active(void);
-extern int memcard_is_card_inserted(int);
-extern u8 memcard_read_space_info(int);
-extern s32 memcard_draw_space_warning(u32);
 extern void custom_memcard_start_garage_load(void);
 extern s32 custom_memcard_is_garage_loading(void);
 extern s32 custom_memcard_update_garage_load(void);

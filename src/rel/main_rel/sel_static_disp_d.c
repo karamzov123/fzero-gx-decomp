@@ -36,7 +36,6 @@ extern MachineRecord *game_get_machine_records_ptr(void);
 #define game_get_machine_records_ptr() (game_get_machine_records_ptr)()
 #endif
 extern void objput_draw_model(void *value);
-extern void objput_set_alpha(f32 alpha);
 extern void car_init_common_textures(void *model);
 extern void parts_set_color_callback(s16 kind, s16 part_id);
 extern void parts_clear_color_callback(void);

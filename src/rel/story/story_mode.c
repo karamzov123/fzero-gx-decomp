@@ -25,6 +25,10 @@
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sound_api.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -128,19 +132,13 @@ extern void sprite_clear_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
 extern u16 bitmap_get_image_height(u32);
 extern void sprite_draw_now(FontDrawPacket *);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_load_or_clear_tex_mtxs(s32);
-extern void objput_set_tex_mtx(s32, void *);
-extern void objput_set_alpha(f32);
 extern void font_printf_fit_width(f32, const char *, ...);
 extern void sprite_draw_nine_slice_tiled(FontDrawPacket *, u32, u32, u32, u32);
 
 extern void screen_fade_set_alpha(f32);
 extern f32 mathutil_sin(s32);
-extern void sels_init_mini_stage(TaskManager *manager, s32 *result, u32 priority, u8 *course);
 extern void sels_exit_mini_stage(TaskManager *manager, s32 *race);
 extern void sels_set_machine_records(MachineRecord *value);
-extern char *sels_get_rob_arc_path(s32, u32);
 extern void timer_set_main_events_done(void);
 extern void timer_clear_unread_flag(void);
 extern void event_exit(void);
@@ -174,14 +172,7 @@ extern void LightMain(u8 *buf);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
 extern s32 car_get_own_player_index(void);
-extern void background_call_view_hook(void);
-extern void sound_scene_begin(void);
-extern void sound_scene_end(void);
-extern void sound_bgm_play(void *, u8);
 extern void debug_text_clear(void);
-extern void memcard_init_game_save(void);
-extern s32 memcard_update_game_save(void);
-extern u8 memcard_get_busy_slots(void);
 extern void hud_draw_screen(void);
 extern void hud_draw_view(void);
 extern s32 camera_get_mode(void);

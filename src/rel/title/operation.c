@@ -31,6 +31,7 @@
 #include "dol/avfile.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/sound_api.h"
 
 
 /* A 2D sprite of the card pages: angle, scale and position. */
@@ -123,13 +124,8 @@ extern void font_begin_text_bounds(void);
 extern void font_draw_frame(GXColor color, f32 value);
 extern s8 camera_set_type(s8, u32);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
-extern void objput_set_alpha(f32);
-extern void objput_set_z_mode(u8 compareEnable, u8 compareFunc, u8 updateEnable);
-extern void objput_set_mul_color(f32, f32, f32, f32);
-extern void objput_set_add_color(f32, f32, f32, f32);
 extern OpMachine *car_get_body(u32);
 extern void burner_reset_car(void *);
-extern void sound_bgm_play(void *h, u8 track);
 extern void debug_text_clear(void);
 extern void hud_hide_all(void);
 extern void hud_draw_energy_meter_for_operation(s32 car_index);

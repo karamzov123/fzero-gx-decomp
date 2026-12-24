@@ -2,12 +2,10 @@
 #include "version.h"
 #include "game/memcard_menu.h"
 
-extern void memcard_init_file_lists(void);
-extern void memcard_free_file_lists(void);
 extern void sels_disp_message_bar(void* message);
 extern void sels_disp_button_guide(u32 buttons);
-extern u8 memcard_get_busy_slots(void);
 #include "game/game_main.h"
+#include "rel/main_rel/memcard_api.h"
 
 void option_card_files_menu_update(void);
 void option_card_files_start_update(void);
