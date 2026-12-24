@@ -85,10 +85,6 @@ typedef struct {
     u16 translucentCount;
 } CarDrawModelHeader;
 
-/* car_free_emblem_models */
-typedef struct CarCpuDriverFlagsView {
-    u32 cpu_flags;
-} CarCpuDriverFlagsView;
 
 /* car_free_emblem_models */
 typedef struct {
@@ -394,7 +390,7 @@ extern void debug_text_set_pos(s16, s16);
 extern void enemy_ctrl_setup_cars(CarBody *);
 extern void EnemyControlMain(void *car);
 extern void enemy_ctrl_apply_ai_output(CarBody *);
-extern CarTexList *mdlload_texture_list(char *);
+extern struct AvTextureList *mdlload_texture_list(char *);
 extern void av_file_change_dir(const char *path);
 extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);
 extern u32 mathutil_mtx_is_nan_or_inf(f32 *mtx);
@@ -2260,7 +2256,7 @@ void car_set_color(Car *car, s16 from, s16 to) {
     s16 toSlot;
     s32 flag;
     uintptr_t a;
-    CarTexList *model;
+    struct AvTextureList *model;
 
     if (car->flags & 0x04000000) {
         car->cv = to;
@@ -2287,8 +2283,8 @@ void car_set_color(Car *car, s16 from, s16 to) {
     model = mdlload_texture_list(car_get_tex_file_name(car->kind, buf, to, flag));
     av_file_change_dir((char *)(((u8 *)car_str_two_dirs_up)));
     car->tex_size = av_disp_calc_tex_size((void *)model);
-    a = av_load_get_texture_data(model->file, 0);
-    mem_util_copy((void *)(av_load_get_texture_data(car->tex[from]->file, 0)), (void *)a, car->tex_size);
+    a = av_load_get_texture_data((struct AvTextureDataFile *)model->file, 0);
+    mem_util_copy((void *)(av_load_get_texture_data((struct AvTextureDataFile *)car->tex[from]->file, 0)), (void *)a, car->tex_size);
     av_load_free_texture_list(model);
     car->tex[toSlot] = car->tex[from];
     car->tex[from] = NULL;
@@ -2811,10 +2807,7 @@ void *car_get_machine_parameters(s16 port, s16 car_type, void *out) {
 }
 /* fzgx:end car_get_machine_parameters */
 
-typedef struct {
-    u8 pad_0[0x40];
-    u32 heap;
-} CarUnk484;
+
 
 /* fzgx:begin car_init_bodies */
 /* the name of a custom machine, built from its three parts */
@@ -2901,7 +2894,7 @@ CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarBodySetup
         if (car->port == -1) {
             car->flags |= 0x04000200;
             car->cpu_driver = alloc_from_heap(__OSCurrHeap, 0x88, car_str_file, 0x919);
-            ((CarUnk484 *)car->cpu_driver)->heap = __OSCurrHeap;
+            car->cpu_driver->heap = __OSCurrHeap;
             car->cpu_takeover = 0;
             enemy_ctrl_reset_ai_wrapper(car);
             event_set_create_mask(1);
@@ -3776,7 +3769,7 @@ void car_free_bodies(void) {
     car = car_bodies;
     for (i = 0; i < car_body_count; i++, car++) {
         if (car->cpu_driver != 0) {
-            t = OSSetCurrentHeap(((CarUnk484 *)car->cpu_driver)->heap);
+            t = OSSetCurrentHeap(car->cpu_driver->heap);
             alloc_free_to_heap(__OSCurrHeap, car->cpu_driver, (const char *)car_str_file, 0xdd2);
             car->cpu_driver = 0;
             OSSetCurrentHeap(t);
@@ -7582,9 +7575,9 @@ f32 car_get_brake_input(s32 index) {
 
 /* fzgx:begin car_get_cpu_flags */
 s32 car_get_cpu_flags(s32 index) {
-    CarCpuDriverFlagsView *ref = car_bodies[index].cpu_driver;
+    CpuDriver *ref = car_bodies[index].cpu_driver;
     if (ref != NULL) {
-        return ref->cpu_flags;
+        return ref->flags;
     }
     return -1;
 }
@@ -7592,11 +7585,11 @@ s32 car_get_cpu_flags(s32 index) {
 
 /* fzgx:begin car_get_cpu_mode */
 s32 car_get_cpu_mode(s32 index) {
-    u8 *data;
+    CpuDriver *data;
 
     data = car_bodies[index].cpu_driver;
     if (data != 0) {
-        return data[0x32];
+        return data->mode;
     }
     return -1;
 }
@@ -8106,13 +8099,13 @@ void car_set_cpu_control(CarBody *car) {
     value = car->flags;
     car->flags = value | 0x04000000;
     obj = ((intptr_t)alloc_from_heap(__OSCurrHeap, (s32)0x88, (const char *)car_str_file, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
-    car->cpu_driver = (void *)obj;
+    car->cpu_driver = (CpuDriver *)obj;
     obj = (uintptr_t)car->cpu_driver;
     if (obj == 0) {
         value = car->flags;
         car->flags = value & 0xFBFFFFFF;
     } else {
-        ((CarUnk484 *)obj)->heap = __OSCurrHeap;
+        ((CpuDriver *)obj)->heap = __OSCurrHeap;
         car->cpu_takeover = 1;
         enemy_ctrl_reset_ai_wrapper((void *)car);
         event_set_create_mask(1);
@@ -8141,7 +8134,7 @@ void car_set_all_cpu_control(void) {
             car->flags &= ~0x04000000;
             continue;
         }
-        ((CarUnk484 *)car->cpu_driver)->heap = __OSCurrHeap;
+        car->cpu_driver->heap = __OSCurrHeap;
         car->cpu_takeover = 1;
         enemy_ctrl_reset_ai_wrapper(car);
         event_set_create_mask(1);
@@ -8172,7 +8165,7 @@ void car_restore_all_player_control(void) {
             object->flags = flags;
             object->port = i;
             if (object->cpu_driver != 0) {
-                heap = OSSetCurrentHeap(((CarUnk484 *)object->cpu_driver)->heap);
+                heap = OSSetCurrentHeap(object->cpu_driver->heap);
                 alloc_free_to_heap(__OSCurrHeap, object->cpu_driver, (const char *)car_str_file, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->cpu_driver = 0;
                 OSSetCurrentHeap(heap);

@@ -76,11 +76,6 @@ typedef struct CourseMapTexObj {
 
 
 
-typedef struct {
-    u32 flags;
-    s32 count;
-    void *entries;
-} ModelLodTable;
 
 
 
@@ -164,7 +159,7 @@ extern f32 mathutil_sin(s32);
 extern void CalcSingleLight(void *value);
 extern void objput_set_alpha(f32 alpha);
 extern void objput_set_mul_color(f32 r, f32 g, f32 b, f32 a);
-extern void *stage_get_last_lod_model(ModelLodTable *table);
+extern void *stage_get_last_lod_model(CourseModelSet *table);
 
 
 
@@ -1130,7 +1125,7 @@ break;
 }
 if (e->model != ((void *)0) && i < draw_lod_count) {
 if (threshold_table != ((void *)0) ) {
-obj = stage_get_last_lod_model( (ModelLodTable *)(CourseModelSet *)(lod_table));
+obj = stage_get_last_lod_model( (CourseModelSet *)(lod_table));
 }
 if (has40) {
 f32 last_threshold;
@@ -1162,15 +1157,9 @@ intptr_t stage_select_lod_model_unit_scale(void *lod_table) {
 }
 
 
-typedef struct {
-    u8 flags_and_name[0x8];
-    void *value;
-    u32 threshold;
-} LodEntry;
-
-void *stage_get_last_lod_model(ModelLodTable *table) {
+void *stage_get_last_lod_model(CourseModelSet *table) {
     s32 index;
-    LodEntry *entry;
+    CourseModelLod *entry;
 
     index = table->count - 1;
     if ((table->flags & 1) != 0) {
@@ -1179,9 +1168,9 @@ void *stage_get_last_lod_model(ModelLodTable *table) {
     if ((table->flags & 0x40) != 0) {
         index -= 2;
     }
-    entry = (LodEntry *)table->entries;
+    entry = table->lods;
     entry += index;
-    return entry->value;
+    return entry->model;
 }
 
 

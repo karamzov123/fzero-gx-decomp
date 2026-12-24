@@ -1,3 +1,4 @@
+#include "dolphin/ar.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -99,17 +100,6 @@ typedef struct MovieMenuEntry {
     s16 id;
     char name[0x40];
 } MovieMenuEntry;
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    void (*callback)(u32);
-} ARQRequest;
 
 /* one pad's button words: held, trigger and repeat */
 

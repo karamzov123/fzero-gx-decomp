@@ -3,10 +3,10 @@
   "objput"
  ],
  "free_camera": {
-  "self": "CameraState"
+  "type": "CameraState"
  },
  "game_camera_entries": {
-  "target": "GameCameraEntry"
+  "type": "GameCamera *"
  },
  "free_camera_keys": {
   "self": "CameraParameters"
@@ -32,11 +32,14 @@
    "24": "uintptr_t"
   }
  },
+ "camera_manager": {
+  "type": "CameraManager *"
+ },
  "game_race_state": {
   "type": "RaceState"
  },
  "live_camera": {
-  "target": "LiveCamera"
+  "type": "LiveCamera *"
  },
  "live_camera_table_num": {
   "type": "s32"

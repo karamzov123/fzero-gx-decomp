@@ -133,7 +133,7 @@ extern void parts_set_color_record(void *);
 extern f32 get_aspect_ratio(void);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void gx_cache_set_projection(void *, s32);
-extern void camera_setup_view_mtx(__typeof__(camera_manager) state);
+extern void camera_setup_view_mtx(CameraState *state);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void objput_draw_model(void *);

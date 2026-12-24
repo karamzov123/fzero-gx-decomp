@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/camera.h"
 #include "game/race_state.h"
 #include "game/replay_state.h"
 #include "game/game_progress.h"
@@ -305,27 +306,6 @@ extern u8 game_player_car_count;
 extern AvModelArchive *effect_models;
 
 // camera_manager: .bss size 0x4, referenced by 42 functions, shape {'object': 140, 'pointer': 7}
-typedef struct {
-    u32 flags;  // 10 loads, 1 stores
-    u16 eye;  // 0 loads, 2 stores
-    u8 pad_6[0x1C];
-    s16 exec_event_count;  // 4 loads, 4 stores
-    u16 exec_event;  // 0 loads, 1 stores
-    u8 pad_26[0x1E];
-    s16 disp_event_count;  // 1 loads, 1 stores
-    u16 disp_event;  // 0 loads, 1 stores
-    u8 mode;  // 30 loads, 13 stores
-    u8 view_count;  // 2 loads, 1 stores
-    u8 current_view;  // 2 loads, 1 stores
-    u8 split_type_2p;  // 2 loads, 2 stores
-    u8 layout_3p;  // 2 loads, 2 stores
-    u8 type;  // 1 loads, 1 stores
-    u8 pad_4E[0x2];
-    void *exec_event_manager;  // 5 loads, 1 stores
-    void *disp_event_manager;  // 2 loads, 1 stores
-    f32 viewport_scale_x;  // 0 loads, 3 stores
-    f32 viewport_scale_y;  // 1 loads, 3 stores
-} CameraManager;
 extern CameraManager *camera_manager;
 
 // effect_rand_seed: .data size 0x4, referenced by 41 functions, shape {'object': 185}

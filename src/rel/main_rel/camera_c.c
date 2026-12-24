@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -20,14 +21,7 @@
 
 typedef Vec3 CamVec;
 
-/* one camera key: position, look-at point, perspective and roll */
-typedef struct {
-    u32 flags;
-    CamVec pos;  /* 0x04 */
-    CamVec at;   /* 0x10 */
-    f32 pers;    /* 0x1C */
-    s16 roll;    /* 0x20 */
-} CamKey;
+
 
 /* key playback */
 typedef struct {
@@ -90,7 +84,7 @@ u8 free_camera_editor_item = 3;         /* the editor's selected item */
 f32 free_camera_line_offset_x = 0;
 u8 free_camera_editor_open = 0;              /* the key editor is open */
 u8 free_camera_playing = 0;              /* key playback runs */
-CamKey free_camera;
+CameraState free_camera;
 f32 free_camera_interest_dist;
 f32 free_camera_marker_alpha;
 f32 free_camera_marker_scale;
@@ -100,8 +94,8 @@ CamPlay free_camera_play;
 f32 free_camera_line_mtx[3][4];
 u8 free_camera_view_mtx[0x34];
 CamEase free_camera_ease;
-CamKey free_camera_keys[2];
-CamKey free_camera_before_play;
+CameraState free_camera_keys[2];
+CameraState free_camera_before_play;
 u32 free_camera_no_value;             /* an editor item without a value points here */
 
 void free_camera_init(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
@@ -379,8 +373,8 @@ void free_camera_begin_playback(void) {
 }
 
 void free_camera_update_playback(void) {
-    CamKey from = free_camera_keys[0];
-    CamKey to = free_camera_keys[1];
+    CameraState from = free_camera_keys[0];
+    CameraState to = free_camera_keys[1];
     f32 t;
 
     switch (free_camera_play.ease_mode) {
@@ -702,7 +696,7 @@ void free_camera_editor_draw(void) {
     }
 }
 
-CamKey *free_camera_get(void) {
+CameraState *free_camera_get(void) {
     return &free_camera;
 }
 

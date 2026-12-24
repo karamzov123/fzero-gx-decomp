@@ -1,6 +1,7 @@
 #ifndef GAME_EFFECT_H
 #define GAME_EFFECT_H
 
+#include "game/scene_work.h"
 #include "game/vec3.h"
 
 /* EffectObject::type, named by effect_type_names. */
@@ -121,6 +122,12 @@ typedef struct EffectObject {
     f32 intensity;
     f32 mtx[3][4];    /* 0xB8 */
 } EffectObject;
+
+/* an ordering table entry that draws one effect object */
+typedef struct EffectDrawNode {
+    OrdTblNode node;
+    EffectObject *owner;
+} EffectDrawNode;
 
 s16 effect_spawn(const EffectObject *source);
 

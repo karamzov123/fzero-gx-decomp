@@ -43,6 +43,12 @@
 
 #define EFFECT_MODEL(index) ((void *)effect_models->entries[index].model)
 
+/* user_data of the hoverboard effects: a texture object and the image it shows */
+typedef struct HboardTexture {
+    u8 tex_obj[0x20];  /* GXTexObj */
+    void *image;
+} HboardTexture;
+
 typedef struct {
     f32 x;
     f32 y;
@@ -54,25 +60,12 @@ typedef struct {
 /* _prologue */
 
 /* _prologue */
-typedef struct {
-    u8 node[8];
-    EffectObject *data;
-} EmergencyDrawNode;
 
 /* _prologue */
 
 /* _prologue */
-typedef struct {
-    void *next;
-    void (*draw)(void);
-    void *owner;
-} BreakBallDrawNode;
 
 /* _prologue */
-typedef struct {
-    u8 pad20[0x20];
-    void *image;
-} HboardExitTex;
 
 /* _prologue */
 
@@ -111,11 +104,6 @@ typedef struct {
 } Mtx;
 
 /* effect_draw_carstab_srip01 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 center;
-    f32 radius;
-} NodeObj;
 
 /* effect_draw_carstab_srip01 */
 
@@ -187,16 +175,8 @@ typedef struct {
 /* effect_draw_rstart_e3scn_ring */
 
 /* effect_draw_rstart_e3scn_ring */
-typedef struct {
-    u8 pad_0[0x14];
-    f32 radius;
-} RingDrawModel;
 
 /* effect_draw_rstart_e3scn_ring */
-typedef struct {
-    u8 pad_8[8];
-    Vec3 vec;
-} RingCullModel;
 
 /* effect_draw_rstart_e3scn_ring */
 
@@ -301,17 +281,11 @@ typedef struct FnLocal {
 } FnLocal;
 
 /* effect_draw_car_thunder02 */
-typedef struct FnNode {
-    u8 pad4[4];
-    void (*callback)(void);
-    EffectObject *object;
-} FnNode;
 
 /* effect_draw_car_thunder02_node */
 
 
 /* effect_draw_car_thunder02_node */
-struct Thunder02DrawNode { void *next; void (*draw)(void); void *owner; };
 
 /* effect_draw_car_thunder02_node */
 
@@ -334,21 +308,10 @@ typedef struct { Vec3 pos; GXColor color; } Thunder02Vertex;
 
 
 /* effect_draw_car_thunder03 */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 pos;
-    u8 pad_14[0x10];
-    void *tex;
-} ThunderModel;
 
 /* effect_draw_car_emergency */
 
 /* effect_draw_car_emergency */
-typedef struct {
-    u8 next[4];
-    void (*callback)(void);
-    EffectObject *owner;
-} FZeroEvent;
 
 /* effect_init_bg_thunder01 */
 
@@ -425,10 +388,6 @@ u8 r, g, b, a;
 } JumpPtclQuad;
 
 /* effect_init_hboard_plane_impl */
-typedef struct {
-    u8 pad_0[0x20];
-    void *image;
-} EffectChild;
 
 
 
@@ -474,11 +433,6 @@ struct LocalData {
 };
 
 /* effect_draw_car_spin_atk */
-struct SpinAtkDrawNode {
-    u8 data[4];
-    void (*callback)(void);
-    void *owner;
-};
 
 /* effect_draw_car_spin_atk */
 
@@ -489,7 +443,6 @@ struct SpinAtkDrawNode {
 struct SpinAtkTrailRow { Vec3 a[8]; };
 
 /* effect_draw_car_spin_atk_node */
-struct SpinAtkNodeArg { void *next; void (*draw)(void); void *owner; };
 
 /* effect_draw_car_spin_atk_node */
 
@@ -505,28 +458,14 @@ struct SpinAtkNodeArg { void *next; void (*draw)(void); void *owner; };
 /* effect_draw_car_break_smoke */
 
 /* effect_draw_car_break_smoke */
-typedef struct EffectNode {
-    char pad0[4];
-    void (*callback)(void);
-    void *owner;
-} EffectNode;
 
 /* effect_draw_smoke_node */
 
 /* effect_draw_smoke_node */
-typedef struct { u8 pad[0x14]; f32 radius; } SmokeModelView;
 
 /* effect_draw_smoke_node */
-typedef struct {
- u8 pad0[0x10]; s32 timer;
- u8 pad14[8]; f32 r,g,b,size;
- u8 pad2c[8]; SmokeModelView *model;
- u8 pad38[4]; Vec3 pos;
- u8 pad48[0x66]; s16 angle;
-} SmokeEffectView;
 
 /* effect_draw_smoke_node */
-typedef struct { void *next; void (*draw)(void); SmokeEffectView *obj; } ArgObj;
 
 /* effect_update_car_break_start_ptcl */
 
@@ -535,10 +474,6 @@ typedef struct { void *next; void (*draw)(void); SmokeEffectView *obj; } ArgObj;
 /* effect_update_car_break_ptcl */
 
 /* effect_update_car_break_ptcl */
-typedef struct {
-    u8 pad_0[0x14];
-    f32 radius;
-} BreakPtclModel;
 
 /* effect_update_car_break_ptcl */
 
@@ -551,11 +486,6 @@ typedef struct {
 typedef struct { f32 values[12]; } ClosureEffectMatrix;
 
 /* effect_draw_car_break_ball */
-typedef struct {
-    u32 pad_00;
-    void (*callback)(void);
-    void *owner;
-} Event;
 
 /* effect_draw_car_break_ball */
 
@@ -567,11 +497,6 @@ typedef struct {
 /* effect_update_car_break_ball_bomb */
 
 /* effect_draw_car_break_ball_bomb */
-typedef struct {
-    u32 next;
-    void (*callback)(void);
-    void *owner;
-} EffectEvent;
 
 /* effect_draw_car_break_ball_bomb */
 
@@ -580,20 +505,9 @@ typedef struct {
 /* effect_draw_car_break_ball_bomb_node */
 
 /* effect_draw_car_break_ball_bomb_node */
-typedef struct {
-    void *next;
-    void (*draw)(void);
-    EffectObject *owner;
-} BreakBombDrawNode;
 
 
 /* effect_draw_car_break_ball_bomb_node */
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 pos;
-    u8 pad_14[0x10];
-    void *tex;
-} BreakBombModel;
 
 /* effect_init_car_bomb_fire */
 
@@ -682,11 +596,6 @@ typedef struct {
 /* effect_draw_car_bomb_missile_smoke */
 
 /* effect_draw_car_bomb_missile_smoke */
-typedef struct SmokeDrawNode {
-    u8 pad0[4];
-    void (*callback)(void);
-    EffectObject *owner;
-} SmokeDrawNode;
 
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
@@ -858,7 +767,7 @@ void effect_draw_car_spark(EffectObject *effect);
 void effect_init_car_thunder02(EffectObject *effect);
 void effect_update_car_thunder02(EffectObject *effect);
 void effect_draw_car_thunder02(EffectObject *object);
-void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_second_arg, u32 unused_third_arg);
+void effect_draw_car_thunder02_node(EffectDrawNode *node, u32 unused_second_arg, u32 unused_third_arg);
 void effect_exit_car_thunder02(void);
 void effect_init_car_thunder03(EffectObject *effect);
 void effect_update_car_thunder03(EffectObject *effect);
@@ -867,7 +776,7 @@ void effect_exit_car_thunder03(void);
 void effect_init_car_emergency(void);
 void effect_update_car_emergency(void);
 void effect_draw_car_emergency(EffectObject *object);
-void effect_draw_car_emergency_node(EmergencyDrawNode *object);
+void effect_draw_car_emergency_node(EffectDrawNode *object);
 void effect_exit_car_emergency(void);
 void effect_init_bg_thunder01(EffectObject *p);
 void effect_exit_bg_thunder01(EffectObject *object);
@@ -914,11 +823,11 @@ void effect_exit_car_spin_atk(void);
 void effect_reset_car_spin_atk_trail(EffectObject *effect);
 void effect_update_car_spin_atk(EffectObject *e);
 void effect_draw_car_spin_atk(EffectObject *object);
-void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node);
+void effect_draw_car_spin_atk_node(EffectDrawNode *node);
 void effect_init_car_break_smoke(EffectObject *object);
 void effect_update_car_break_smoke(u8 *effect);
 void effect_draw_car_break_smoke(EffectObject *self);
-void effect_draw_smoke_node(ArgObj *draw_node);
+void effect_draw_smoke_node(EffectDrawNode *draw_node);
 void effect_exit_car_break_smoke(void);
 void effect_init_car_break_start_ptcl(void);
 void effect_exit_car_break_start_ptcl(void);
@@ -931,12 +840,12 @@ void effect_draw_car_break_ptcl(EffectObject *);
 void effect_init_car_break_ball(EffectObject *obj);
 void effect_update_car_break_ball(void *effect);
 void effect_draw_car_break_ball(EffectObject *object);
-void effect_draw_car_break_ball_node(BreakBallDrawNode *node);
+void effect_draw_car_break_ball_node(EffectDrawNode *node);
 void effect_exit_car_break_ball(void);
 void effect_init_car_break_ball_bomb(EffectObject *object);
 void effect_update_car_break_ball_bomb(EffectObject *p);
 void effect_draw_car_break_ball_bomb(EffectObject *object);
-void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event);
+void effect_draw_car_break_ball_bomb_node(EffectDrawNode *event);
 void effect_exit_car_break_ball_bomb(void);
 void effect_init_car_bomb_fire(EffectObject *obj);
 void effect_exit_car_bomb_fire(void);
@@ -1898,7 +1807,7 @@ void effect_update_carstab_srip01(EffectObject *effect) {
 /* fzgx:begin effect_draw_carstab_srip01 */
 #include "mathutil_lc.h"
 void effect_draw_carstab_srip01(EffectObject *effect) {
-    NodeObj *r;
+    AvModel *r;
     Mtx pos;
     Vec3 dir;
     f32 x, y, z;
@@ -2278,7 +2187,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
 /* fzgx:begin effect_draw_rstart_e3scn_ptcl */
 #include "mathutil_lc.h"
 void effect_draw_rstart_e3scn_ptcl(EffectObject *effect) {
-    NodeObj *r;
+    AvModel *r;
     Mtx pos;
     Vec3 dir;
     f32 len;
@@ -2364,7 +2273,7 @@ void effect_update_rstart_e3scn_ptclfrag(EffectObject *p)
 
 /* fzgx:begin effect_draw_rstart_e3scn_ptclfrag */
 void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect) {
-    NodeObj *model;
+    AvModel *model;
     u32 scratch_word;
     f32 mul_color;
     u32 in_frustum;
@@ -2436,7 +2345,7 @@ void effect_update_rstart_e3scn_ring(EffectObject *effect) {
 /* fzgx:begin effect_draw_rstart_e3scn_ring */
 void effect_draw_rstart_e3scn_ring(EffectObject *p)
 {
-    RingCullModel *child;
+    AvModel *child;
     f32 d;
     f32 t;
     f32 vx;
@@ -2444,16 +2353,16 @@ void effect_draw_rstart_e3scn_ring(EffectObject *p)
     f32 vz;
     Vec3 v; /* never written: retail reads the frame words as the calls above left them */
     Vec3 *pv = &v;
-    RingDrawModel *entity;
+    AvModel *entity;
     u32 mtx[12];
 
     child = p->model;
     t = ((game_frame_count + p->index) & 1) ? 1.0f : 0.9f;
     mathutil_mtxA_from_mtxB_translate(&p->pos);
-    if (test_sphere_in_frustum(&child->vec, p->scale) == 0) {
+    if (test_sphere_in_frustum(&child->center, p->scale) == 0) {
         return;
     }
-    entity = (RingDrawModel *)EFFECT_MODEL(EFFECT_MODEL_14);
+    entity = (AvModel *)EFFECT_MODEL(EFFECT_MODEL_14);
     mathutil_mtxA_set_3x3_identity();
     d = p->scale / entity->radius;
     mathutil_mtxA_scale_uniform(d * t);
@@ -3449,17 +3358,17 @@ else if(t>10.0f) fade_color(&effect->color, 0.025f*(t-10.0f));
 /* fzgx:begin effect_draw_car_thunder02 */
 void effect_draw_car_thunder02(EffectObject *object) {
     FnLocal local;
-    FnNode *node;
-    FnNode *allocated;
+    EffectDrawNode *node;
+    EffectDrawNode *allocated;
 
     car_get_pos(object->car_index, &local);
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos.x, 4.0f)) {
         node = ord_tbl_get_entry_for_pos(&local);
-        allocated = ord_tbl_alloc_node(sizeof(FnNode));
+        allocated = ord_tbl_alloc_node(sizeof(EffectDrawNode));
         if (allocated != 0) {
-            allocated->callback = (void *)effect_draw_car_thunder02_node;
-            allocated->object = object;
+            allocated->node.drawFunc = (void *)effect_draw_car_thunder02_node;
+            allocated->owner = object;
             ord_tbl_insert_node( (void **)(node), (void **)(allocated));
         }
     }
@@ -3475,7 +3384,7 @@ static BackgroundCurveKey effect_car_thunder02_curve_z[2] = {{2, 0.0f, 0.0f, 0.0
 
 
 
-void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_second_arg, u32 unused_third_arg) {
+void effect_draw_car_thunder02_node(EffectDrawNode *node, u32 unused_second_arg, u32 unused_third_arg) {
 EffectObject *effect;
 s32 i;
 Thunder02Vertex *vout;
@@ -3487,7 +3396,7 @@ f64 attached_jitter;
 f32 end_tan_x,end_tan_y,end_tan_z,t,rand_z,rand_y,rand_x,jitter,base,random,radius,tan_len,gain,brightness;
 f32 span_len,curve_pos_x,curve_pos_y,curve_pos_z,end_dist,start_dist,lz;
 u32 seed;
-ThunderModel *model; void *quad_model;
+AvModel *model; void *quad_model;
 Thunder02Vertex verts[16];
 struct { u32 a[12]; } loc_DC;
 struct { u32 a[12]; } loc_AC;
@@ -3573,7 +3482,7 @@ seed=effect_rand_seed;
 seed*=0x41C64E6D;
 seed+=12345;
 random=((seed>>16)&0x7FFF)/32767.0f;
-model=(ThunderModel *)EFFECT_MODEL(EFFECT_MODEL_20);
+model=(AvModel *)EFFECT_MODEL(EFFECT_MODEL_20);
 base=0.25f*effect->intensity;
 effect_rand_seed =seed;
 radius=1.0f+base;
@@ -3586,29 +3495,29 @@ gx_cache_set_tev_kcolor_sel(0,12); gx_cache_set_tev_kalpha_sel(0,28); gx_cache_s
 gx_cache_set_tev_color_in(0,15,15,15,14); gx_cache_set_tev_color_op(0,0,0,0,1,0);
 gx_cache_set_tev_alpha_in(0,7,6,4,7); gx_cache_set_tev_alpha_op(0,0,0,0,1,0);
 gx_cache_set_num_tev_stages(1); gx_cache_set_num_tex_gens(1); gx_cache_set_z_mode(1,3,0);
-gxutil_set_fog_enable(0); gx_cache_set_blend_mode(1,4,1,0); gx_cache_load_tex_obj(model->tex,0);
+gxutil_set_fog_enable(0); gx_cache_set_blend_mode(1,4,1,0); gx_cache_load_tex_obj(model->textureObjects,0);
 memset(&sprite,0,sizeof(sprite));
 colorR=brightness*effect->color.x; colorG=brightness*effect->color.y; colorB=brightness*effect->color.z;
 sprite.color.r=__OSf32tou8(colorR); sprite.color.g=__OSf32tou8(colorG); sprite.color.b=__OSf32tou8(colorB); sprite.color.a=255;
 mathutil_mtxA_from_mtxB_translate((CamEntry *)&curve_end); mathutil_mtxA_set_3x3_identity();
-if(test_sphere_in_frustum(&model->pos,radius)!=0) {
+if(test_sphere_in_frustum(&model->center,radius)!=0) {
 psvec_set(vec,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 end_dist=length((Vec3 *)vec);
 if(end_dist>0.1f+radius) {
 mathutil_mtxA_to_mtx(&loc_AC); mathutil_mtxA_from_scale_uniform((end_dist-radius)/end_dist); mathutil_mtxA_mult_right(&loc_AC);
 }
-sprite.pos=model->pos;
+sprite.pos=model->center;
 sprite.size =0.7071067690849304f*radius; sprite.rotZ =0;
 bg_draw_sprite(&sprite);
 }
 mathutil_mtxA_from_mtxB_translate((CamEntry *)&curve_start); mathutil_mtxA_set_3x3_identity();
-if(test_sphere_in_frustum(&model->pos,radius)!=0) {
+if(test_sphere_in_frustum(&model->center,radius)!=0) {
 psvec_set(vec,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 start_dist=length((Vec3 *)vec);
 if(start_dist>0.1f+radius) {
 mathutil_mtxA_to_mtx(&loc_AC); mathutil_mtxA_from_scale_uniform((start_dist-radius)/start_dist); mathutil_mtxA_mult_right(&loc_AC);
 }
-sprite.pos=model->pos;
+sprite.pos=model->center;
 sprite.size =0.7071067690849304f*radius; sprite.rotZ =0;
 bg_draw_sprite(&sprite);
 }
@@ -3741,7 +3650,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     u8 mtx[0x30];
     BgSprite light;
     Vec3 view_pos;
-    ThunderModel *glow;
+    AvModel *glow;
     void *model;
     s32 lod;
     CarBody *player;
@@ -3803,7 +3712,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     gx_cache_set_z_mode(1, 3, 0);
     gxutil_set_fog_enable(0);
     gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(glow->tex, 0);
+    gx_cache_load_tex_obj(glow->textureObjects, 0);
 
     memset(&light, 0, sizeof(light));
     red = brightness * effect->color.x;
@@ -3815,7 +3724,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     light.color.a = 0xff;
     mathutil_mtxA_from_mtxB_translate(&pos);
     mathutil_mtxA_set_3x3_identity();
-    if (test_sphere_in_frustum(&glow->pos, radius) != 0) {
+    if (test_sphere_in_frustum(&glow->center, radius) != 0) {
         /* translation column of the locked-cache matrix */
         psvec_set(&view_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = mathutil_sqrt(mathutil_sum_of_sq_3(view_pos.x, view_pos.y, view_pos.z));
@@ -3824,7 +3733,7 @@ void effect_draw_car_thunder03(EffectObject *effect) {
             mathutil_mtxA_from_scale_uniform((dist - radius) / dist);
             mathutil_mtxA_mult_right(mtx);
         }
-        light.pos = glow->pos;
+        light.pos = glow->center;
         light.size = 0.70710677f * radius;
         light.rotZ = 0;
         bg_draw_sprite(&light);
@@ -3854,15 +3763,15 @@ void effect_update_car_emergency(void) {
 void effect_draw_car_emergency(EffectObject *object) {
     u8 result[8];
     void *entry;
-    FZeroEvent *event;
+    EffectDrawNode *event;
 
     car_get_pos(object->car_index, result);
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
         entry = ord_tbl_get_entry_for_pos(result);
-        event = (FZeroEvent *)ord_tbl_alloc_node(12);
+        event = (EffectDrawNode *)ord_tbl_alloc_node(sizeof(EffectDrawNode));
         if (event != 0) {
-            event->callback = (void *)effect_draw_car_emergency_node;
+            event->node.drawFunc = (void *)effect_draw_car_emergency_node;
             event->owner = object;
             ord_tbl_insert_node(entry, event);
         }
@@ -3871,7 +3780,7 @@ void effect_draw_car_emergency(EffectObject *object) {
 /* fzgx:end effect_draw_car_emergency */
 
 /* fzgx:begin effect_draw_car_emergency_node */
-void effect_draw_car_emergency_node(EmergencyDrawNode *object) {
+void effect_draw_car_emergency_node(EffectDrawNode *object) {
     Vec3 result;
     BackgroundQuad data;
     EffectObject *effect;
@@ -3879,7 +3788,7 @@ void effect_draw_car_emergency_node(EmergencyDrawNode *object) {
     f32 color_scale;
     f32 size;
 
-    effect = object->data;
+    effect = object->owner;
     car_get_effect_pos(effect->car_index, &result);
     model = effect->model;
     mathutil_mtxA_from_mtxB_translate(&result);
@@ -3993,20 +3902,14 @@ static inline f32 effect_bg_thunder01_orient(EffectObject *effect, Vec3 *startAr
     return len;
 }
 
-typedef struct {
-    u8 pad_0[0x8];
-    Vec3 center;
-    u8 pad_14[0x10];
-    void *textureObjects;
-} EffectModel;
 
-static inline EffectModel *effect_bg_thunder01_find_model(const char *name)
+static inline AvModel *effect_bg_thunder01_find_model(const char *name)
 {
     void **res = background_find_model(name, 1);
     if (res == NULL) {
         debug_text_puts("nodeNULL");
     }
-    return (EffectModel *)*res;
+    return (AvModel *)*res;
 }
 
 
@@ -4017,7 +3920,7 @@ void effect_draw_bg_thunder01(EffectObject *effect)
     Vec3 start;
     Vec3 delta;
     const char *name;
-    EffectModel *model;
+    AvModel *model;
     f32 scale;
     f32 alpha;
 
@@ -4676,14 +4579,14 @@ void effect_exit_hboard_plane(void *effect) {
 f32 effect_hboard_plane_duration = 3e+01f;
 
 int effect_init_hboard_plane_impl(EffectObject *obj) {
-    EffectChild *child;
+    HboardTexture *child;
     u32 size;
     u32 random;
     f32 initial;
     f32 value;
 
-    obj->user_data = alloc_from_heap(__OSCurrHeap, sizeof(EffectChild), "effect.c", 0x17a6);
-    child = (EffectChild *)obj->user_data;
+    obj->user_data = alloc_from_heap(__OSCurrHeap, sizeof(HboardTexture), "effect.c", 0x17a6);
+    child = (HboardTexture *)obj->user_data;
     size = GXGetTexBufferSize(0x14, 0xe, 0, 0, 0);
     child->image = alloc_from_heap(__OSCurrHeap, size, "effect.c", 0x17ab);
 
@@ -4710,7 +4613,7 @@ int effect_init_hboard_plane_impl(EffectObject *obj) {
 // Releases the effect resources and clears the active effect references.
 
 int effect_exit_hboard_plane_impl(EffectObject *object) {
-    HboardExitTex *node = object->user_data;
+    HboardTexture *node = object->user_data;
 
     if (node != 0) {
         alloc_free_delayed( (u32)(__OSCurrHeap), (node->image), 1, "effect.c", 0x17D5);
@@ -4777,16 +4680,8 @@ void effect_draw_hboard_plane_impl(void *effect) {
 /* fzgx:end effect_draw_hboard_plane_impl */
 
 /* fzgx:begin effect_draw_hboard_plane_distort_tex */
-typedef struct HboardDistortTex {
-    u8 pad_00[0x20];
-    void *image_buffer;
-} HboardDistortTex;
 
-typedef struct HboardDistortModel {
-    u8 pad_00[0x08];
-    u8 bound_center[0x0C];
-    f32 bound_radius;
-} HboardDistortModel;
+
 
 void effect_draw_hboard_plane_distort_tex(void *effect)
 {
@@ -4795,8 +4690,8 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
     s32 h;
     s32 hw;
     s32 hh;
-    HboardDistortTex *tex = self->user_data;
-    HboardDistortModel *obj;
+    HboardTexture *tex = self->user_data;
+    AvModel *obj;
     f32 col;
     f32 vp[6];
 
@@ -4812,9 +4707,9 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
     mathutil_mtxA_from_mtxB_mult_right(self->mtx);
     mathutil_mtxA_normalize_axes();
     mathutil_mtxA_translate(&self->pos);
-    mathutil_mtxA_scale_uniform(self->scale / obj->bound_radius);
+    mathutil_mtxA_scale_uniform(self->scale / obj->radius);
     mathutil_mtxA_rotate_x(-0x8000);
-    if (test_sphere_in_frustum(obj->bound_center, self->scale) != 0) {
+    if (test_sphere_in_frustum(&obj->center, self->scale) != 0) {
         objput_set_z_mode(1, 3, 0);
         objput_set_mul_color(col, col, col, 1.0f);
         gxutil_load_pos_nrm_mtxA();
@@ -4825,8 +4720,8 @@ void effect_draw_hboard_plane_distort_tex(void *effect)
     gx_cache_set_z_mode(1, 3, 1);
     gx_cache_set_tex_copy_src((s32)vp[0], (s32)vp[1], w, h);
     gx_cache_set_tex_copy_dst(hw, hh, 0, 1);
-    GXCopyTex(tex->image_buffer, 1);
-    GXInitTexObj((HboardTexObj *)tex, tex->image_buffer, hw, hh, 0, 0, 0, 0);
+    GXCopyTex(tex->image, 1);
+    GXInitTexObj((HboardTexObj *)tex, tex->image, hw, hh, 0, 0, 0, 0);
     GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     gx_cache_set_scissor((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
@@ -5329,16 +5224,16 @@ void effect_update_car_spin_atk(EffectObject *e) {
 /* fzgx:begin effect_draw_car_spin_atk */
 void effect_draw_car_spin_atk(EffectObject *object) {
     struct LocalData local;
-    struct SpinAtkDrawNode *event;
+    EffectDrawNode *event;
     void *target;
 
     car_get_pos(object->car_index, &local);
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&local, 6.0f) != 0) {
         target = ord_tbl_get_entry_for_pos(&local);
-        event = (struct SpinAtkDrawNode *)ord_tbl_alloc_node(sizeof(struct SpinAtkDrawNode));
+        event = (EffectDrawNode *)ord_tbl_alloc_node(sizeof(EffectDrawNode));
         if (event != 0) {
-            event->callback = (void *)effect_draw_car_spin_atk_node;
+            event->node.drawFunc = (void *)effect_draw_car_spin_atk_node;
             event->owner = object;
             ord_tbl_insert_node( (void **)(target), (void **)(event));
         }
@@ -5347,7 +5242,7 @@ void effect_draw_car_spin_atk(EffectObject *object) {
 /* fzgx:end effect_draw_car_spin_atk */
 
 /* fzgx:begin effect_draw_car_spin_atk_node */
-void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
+void effect_draw_car_spin_atk_node(EffectDrawNode *node) {
     u32 rand_mul;
     s16 index;
     Vec3 *point;
@@ -5357,7 +5252,7 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
     EffectObject *effect;
     u32 i;
     u32 own_view;
-    EffectModel *model;
+    AvModel *model;
     f64 half;
     f32 (*prev_view_mtx)[4];
     f32 tx, ty, tz;
@@ -5466,7 +5361,7 @@ void effect_draw_car_spin_atk_node(struct SpinAtkNodeArg *node) {
         base_size = tenth * effect->intensity;
         trail_ratio = i / effect->per_type_int;
         faded_size = base_size * (unit - trail_ratio);
-        model = (EffectModel *)EFFECT_MODEL(EFFECT_MODEL_14);
+        model = (AvModel *)EFFECT_MODEL(EFFECT_MODEL_14);
         seed = effect_rand_seed * rand_mul + 12345;
         random = (seed >> 16) & 0x7FFF;
         effect_rand_seed = seed;
@@ -5610,15 +5505,15 @@ void effect_update_car_break_smoke(u8 *effect) {
 void effect_draw_car_break_smoke(EffectObject *self) {
     f32 value;
     void *entry;
-    EffectNode *node;
+    EffectDrawNode *node;
 
     value = self->scale / 1e+01f;
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&self->pos, value)) {
         entry = ord_tbl_get_entry_for_pos(&self->pos);
-        node = ord_tbl_alloc_node(sizeof(EffectNode));
+        node = ord_tbl_alloc_node(sizeof(EffectDrawNode));
         if (node != 0) {
-            node->callback = (void *)effect_draw_smoke_node;
+            node->node.drawFunc = (void *)effect_draw_smoke_node;
             node->owner = self;
             ord_tbl_insert_node( (void **)(entry), (void **)(node));
         }
@@ -5629,9 +5524,9 @@ void effect_draw_car_break_smoke(EffectObject *self) {
 /* fzgx:begin effect_draw_smoke_node */
 #include "mathutil_lc.h"
 #include "game/rand.h"
-void effect_draw_smoke_node(ArgObj *draw_node) {
- SmokeEffectView *obj;
- SmokeModelView *model;
+void effect_draw_smoke_node(EffectDrawNode *draw_node) {
+ EffectObject *obj;
+ AvModel *model;
  Vec3 pos;
  Vec3 view_pos;
  Mtx mtx;
@@ -5639,10 +5534,10 @@ void effect_draw_smoke_node(ArgObj *draw_node) {
  f32 alpha;
  f32 ratio;
  f32 len;
- obj=draw_node->obj;
+ obj=draw_node->owner;
  mathutil_mtxA_from_mtxB();
  mathutil_mtxA_tf_point(&obj->pos,&pos);
- scale=obj->size/10.0f;
+ scale=obj->scale/10.0f;
  model=obj->model;
  if(pos.z > -1.1920928955078125e-7f) return;
  ratio=get_perspective_tan();
@@ -5660,12 +5555,12 @@ void effect_draw_smoke_node(ArgObj *draw_node) {
  mathutil_mtxA_from_scale_uniform((len-2.0f)/len);
  mathutil_mtxA_mult_right(&mtx);
  }
- mathutil_mtxA_rotate_z(obj->angle);
+ mathutil_mtxA_rotate_z(obj->per_type_short_b);
  mathutil_mtxA_scale_uniform(scale);
  objput_set_cull_radius_scale(scale);
  objput_set_z_mode(1,3,0);
  gxutil_load_pos_nrm_mtxA();
- objput_set_mul_color(obj->r,obj->g,obj->b,obj->timer<60 ? (0.01666666753590107f*obj->timer)*alpha : alpha);
+ objput_set_mul_color(obj->color.x,obj->color.y,obj->color.z,obj->timer<60 ? (0.01666666753590107f*obj->timer)*alpha : alpha);
  objput_draw_model_immediate(model);
  objput_set_z_mode(1,3,1);
  objput_set_mul_color(1.0f,1.0f,1.0f,1.0f);
@@ -5770,7 +5665,7 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
     Vec3 up;
     f32 out;
     s32 sect;
-    BreakPtclModel *model;
+    AvModel *model;
     f32 retain;
     f32 push;
     f32 depth;
@@ -5998,15 +5893,15 @@ void effect_update_car_break_ball(void *effect) {
 void effect_draw_car_break_ball(EffectObject *object) {
     u8 local[4];
     void *result;
-    Event *event;
+    EffectDrawNode *event;
 
     car_get_pos(object->car_index, local);
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos.x, object->scale) != 0) {
         result = ord_tbl_get_entry_for_pos(local);
-        event = (Event *)ord_tbl_alloc_node(0xc);
+        event = (EffectDrawNode *)ord_tbl_alloc_node(sizeof(EffectDrawNode));
         if (event != 0) {
-            event->callback = (void *)effect_draw_car_break_ball_node;
+            event->node.drawFunc = (void *)effect_draw_car_break_ball_node;
             event->owner = object;
             ord_tbl_insert_node(result, event);
         }
@@ -6015,7 +5910,7 @@ void effect_draw_car_break_ball(EffectObject *object) {
 /* fzgx:end effect_draw_car_break_ball */
 
 /* fzgx:begin effect_draw_car_break_ball_node */
-void effect_draw_car_break_ball_node(BreakBallDrawNode *node) {
+void effect_draw_car_break_ball_node(EffectDrawNode *node) {
     Vec3 effect_pos;
     BackgroundQuad data;
     EffectObject *object;
@@ -6122,14 +6017,14 @@ void effect_update_car_break_ball_bomb(EffectObject *p)
 
 void effect_draw_car_break_ball_bomb(EffectObject *object) {
     void *result;
-    EffectEvent *event;
+    EffectDrawNode *event;
 
     mathutil_mtxA_from_mtxB();
     if (test_sphere_in_frustum(&object->pos, object->scale) != 0) {
         result = ord_tbl_get_entry_for_pos(&object->pos);
-        event = (EffectEvent *)ord_tbl_alloc_node(0xc);
+        event = (EffectDrawNode *)ord_tbl_alloc_node(sizeof(EffectDrawNode));
         if (event != 0) {
-            event->callback = (void *)effect_draw_car_break_ball_bomb_node;
+            event->node.drawFunc = (void *)effect_draw_car_break_ball_bomb_node;
             event->owner = object;
             ord_tbl_insert_node( (void **)(result), (void **)(event));
         }
@@ -6143,12 +6038,12 @@ void effect_draw_car_break_ball_bomb(EffectObject *object) {
  * r30 as retail does. */
 
 
-void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
+void effect_draw_car_break_ball_bomb_node(EffectDrawNode *event) {
     Vec3 view_pos;
     BgSprite light;
     u8 mtx[0x30];
     EffectObject *effect;
-    BreakBombModel *model;
+    AvModel *model;
     f32 red;
     f32 green;
     f32 blue;
@@ -6180,7 +6075,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
     gx_cache_set_z_mode(1, 3, 0);
     gxutil_set_fog_enable(0);
     gx_cache_set_blend_mode(1, 4, 1, 0);
-    gx_cache_load_tex_obj(model->tex, 0);
+    gx_cache_load_tex_obj(model->textureObjects, 0);
 
     memset(&light, 0, sizeof(light));
     red = brightness * effect->color.x;
@@ -6194,7 +6089,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
     mathutil_mtxA_from_mtxB_translate(&effect->pos);
     mathutil_mtxA_set_3x3_identity();
     radius = 2.0 * effect->scale;
-    if (test_sphere_in_frustum(&model->pos, radius) != 0) {
+    if (test_sphere_in_frustum(&model->center, radius) != 0) {
         psvec_set(&view_pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         dist = mathutil_sqrt(mathutil_sum_of_sq_3(view_pos.x, view_pos.y, view_pos.z));
         if (dist > 0.1f + radius) {
@@ -6202,7 +6097,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
             mathutil_mtxA_from_scale_uniform((dist - radius) / dist);
             mathutil_mtxA_mult_right(mtx);
         }
-        light.pos = model->pos;
+        light.pos = model->center;
         light.size = 0.70710677f * radius;
         light.rotZ = 0;
         bg_draw_sprite(&light);
@@ -6883,7 +6778,7 @@ void effect_update_car_bomb_missile_smoke(EffectObject *obj) {
 void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
     f32 radius;
     void *entry;
-    SmokeDrawNode *node;
+    EffectDrawNode *node;
 
     radius = effect->scale / 1e+01f;
     mathutil_mtxA_from_mtxB();
@@ -6893,12 +6788,12 @@ void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
     }
 
     entry = ord_tbl_get_entry_for_pos(&effect->pos);
-    node = (SmokeDrawNode *)ord_tbl_alloc_node(sizeof(SmokeDrawNode));
+    node = (EffectDrawNode *)ord_tbl_alloc_node(sizeof(EffectDrawNode));
     if (node == 0) {
         return;
     }
 
-    node->callback = (void *)effect_draw_smoke_node;
+    node->node.drawFunc = (void *)effect_draw_smoke_node;
     node->owner = effect;
     ord_tbl_insert_node( (void **)(entry), (void **)(node));
 }

@@ -1,3 +1,4 @@
+#include "game/sel_machine_config.h"
 #include "minmax.h"
 #include "game/emb_projection.h"
 #include "game/main_rel/car_types.h"
@@ -278,18 +279,6 @@ typedef struct {
     u8 pad_2[2];
     u32 flags;
 } SelCell;
-/* sel_car_map_view_callback */
-typedef struct {
-    u8 pad_0[0x10];
-    s16 state;
-    u8 pad_12[0xA];
-} SelTblEntry;
-/* sel_car_map_view_callback */
-typedef struct {
-    u8 pad_0[0x14];
-    SelTblEntry entries[4];
-    u8 pad_84[0x10];
-} SelTbl;
 /* sel_disp_mode_menu */
 struct SelModeIconTable { u32 a[36]; };
 /* sel_disp_mode_menu */
@@ -343,41 +332,6 @@ typedef struct {
     u16 repeat_buttons;
     u16 repeat_analog;
 } SelPadButtons;
-/* sel_disp_side_arrow */
-/* sel_disp_car_view */
-/* sel_disp_car_view */
-typedef struct SelParam {
-    s16 id;
-    u8 pad_2[0xA];
-    Car *cars;
-    MachineParts *custom_cars;
-    s16 lod;
-    u8 pad_16[0x6];
-    void *player_states;
-    u8 pad_20[0x18];
-    f32 cam_pos_and_intr[6];
-    u32 bits[6];
-} SelParam;
-/* sel_disp_car_view_ac */
-typedef struct {
-    s16 idx;
-    u8 pad_2[0xA];
-    Car *cars;
-    MachineParts *custom_cars;
-    s16 lod;
-    u8 pad_16[0x6];
-    void *player_states;
-    u8 pad_20[0x18];
-    f32 cam_pos_x;
-    f32 cam_pos_y;
-    f32 cam_pos_z;
-    f32 cam_intr_x;
-    f32 cam_intr_y;
-    f32 cam_intr_z;
-    u32 flags[5];
-    u16 link_index;
-    u8 pad_66[2];
-} SelCarDesc;
 /* sel_disp_pilot_view_ac */
 /* sel_pilot_view_callback_ac */
 typedef struct {
@@ -389,8 +343,6 @@ typedef struct {
 } SelPilotViewCamera;
 /* sel_window_cover_vertex_callback */
 typedef struct { s16 x, y, w, h; } SelRect;
-/* SelMagCardDataDisp */
-typedef struct { u16 id; u16 pad2; void *a,*b; u32 padc; MachineParts *custom_cars; u8 pad14[0x24]; f32 cam_pos_x,cam_pos_y,cam_pos_z,cam_intr_x,cam_intr_y,cam_intr_z; u8 pad50[0x14]; u16 link_index; u16 pad66; } Config;
 /* SelMagCardDataDisp */
 struct SelCardDataRow {
     f32 value_width;
@@ -1439,7 +1391,7 @@ void sel_disp_time_attack_menu(void) {
 void sel_disp_vs_debug_text(RaceSelect *select) {
     /* Unused initialized local: retail keeps its initializer (.rodata 0xB8..0xD0, the values of the cup name table). */
     s16 mode_names[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
-    s16 page = *(s16 *)((u8 *)select->screen_states + (s16)(mode_current_submode - SMD_SEL_MODE) * 0x94 + 0x14);
+    s16 page = *(s16 *)((u8 *)select->screen_states + (s16)(mode_current_submode - SMD_SEL_MODE) * (s32)sizeof(RaceSelectScreen) + 0x14);
     s16 options[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x12, 0x13, 0x14};
     char buf[32];
     s16 i;
@@ -3089,7 +3041,7 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
     f32 t;
     SelCarMapViewRow *row;
     SelCell *cell;
-    SelTbl *tbl;
+    RaceSelectScreen *tbl;
     s16 i;
     s16 j;
     s16 b;
@@ -3176,9 +3128,9 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
             if (cell->flags & 0x80000000) {
                 flag = 1;
             }
-            tbl = (SelTbl *)(((u8 *)race_select.screen_states) + (mode_current_submode - SMD_SEL_MODE) * 0x94);
+            tbl = &race_select.screen_states[mode_current_submode - SMD_SEL_MODE];
             for (b = 0; b < 4; b++) {
-                s16 *state = &tbl->entries[b].state;
+                s16 *state = &tbl->player_states[b].state;
                 s16 player_car = race_select.players[b].car;
                 if (player_car == id && *state == 0) {
                     mask = mask | (1 << b);
@@ -3190,7 +3142,7 @@ s32 sel_car_map_view_callback(SelCarMapViewVec *grid_pos, f32 unused_value) {
                 selected_port = race_select.port;
                 scale = 1.0f;
                 selectedId = race_select.players[selected_port].car;
-                state = &tbl->entries[selected_port].state;
+                state = &tbl->player_states[selected_port].state;
                 if (selectedId != id && *state == 2) {
                     scale = 0.75f;
                 }
@@ -3495,7 +3447,7 @@ void sel_disp_mode_menu(void) {
     s16 offset_y;
     s32 label_y, entry_index;
     s32 mode_id, i, k;
-    s16 selected_mode = *(s16 *)((u8 *)race_select.screen_states + ((*(struct SelSubmodeView *)&mode_current_submode).submode - 14) * 0x94);
+    s16 selected_mode = *(s16 *)((u8 *)race_select.screen_states + ((*(struct SelSubmodeView *)&mode_current_submode).submode - SMD_SEL_MODE) * sizeof(RaceSelectScreen));
     s16 panel_x, panel_y;
     s32 label_offset;
     struct SelModeIcon *selected_icon;
@@ -4967,31 +4919,31 @@ void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag) {
 /* fzgx:begin sel_disp_car_view */
 void sel_disp_car_view(void) {
     FontDrawPacket desc;
-    SelParam param;
+    SelMachineConfig param;
     s16 col;
     s16 row;
     s16 car;
 
-    param.cam_pos_and_intr[0] = 0.0f;
-    param.cam_pos_and_intr[1] = 0.0f;
-    param.cam_pos_and_intr[2] = -15.0f;
-    param.cam_pos_and_intr[3] = 0.0f;
-    param.cam_pos_and_intr[4] = 0.0f;
-    param.cam_pos_and_intr[5] = 0.0f;
+    param.cam_pos.x = 0.0f;
+    param.cam_pos.y = 0.0f;
+    param.cam_pos.z = -15.0f;
+    param.cam_intr.x = 0.0f;
+    param.cam_intr.y = 0.0f;
+    param.cam_intr.z = 0.0f;
     param.cars = sel_car_models;
     param.custom_cars = sel_custom_car_models;
     param.lod = sel_config_car_lod;
-    param.player_states = ((u8 *)race_select.screen_states) + (s16)(mode_current_submode - SMD_SEL_MODE) * 0x94 + 0x24;
-    param.id = race_select.port;
+    param.player_states = race_select.screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)].player_states;
+    param.player = race_select.port;
 
-    car = race_select.players[param.id].car;
+    car = race_select.players[param.player].car;
     if (car >= 41 && car <= 48 && mode_current_submode == SMD_SEL_CUST_LOAD) {
         return;
     }
 
     desc = sprite_default_packet;
     desc.x = (s32)(screen_is_wide() ? 72 : 88);
-    car = race_select.players[param.id].car;
+    car = race_select.players[param.player].car;
     desc.y = 366.0f;
     if (car == CAR_SCARP) {
         desc.y += 19.0f;
@@ -5009,8 +4961,8 @@ void sel_disp_car_view(void) {
 
     render_view_init( sel_car_views, screen_get_fb_width() >> 1, screen_get_efb_height() >> 1);
     sel_car_views[0].fov_y = 55.0f;
-    sel_find_car_cell(&col, &row, race_select.players[param.id].car, 0);
-    param.bits[param.id] = !!(sel_car_map[row][col].flags & 0x80000000);
+    sel_find_car_cell(&col, &row, race_select.players[param.player].car, 0);
+    param.unavailable[param.player] = !!(sel_car_map[row][col].flags & 0x80000000);
     render_view_draw_as_sprite(sel_car_views, &desc, (RenderViewCallback)sels_car_view_callback, &param);
 }
 /* fzgx:end sel_disp_car_view */
@@ -5021,21 +4973,21 @@ void sel_disp_car_view_ac(void) {
     s16 a;
     s16 b;
     FontDrawPacket init;
-    SelCarDesc desc;
+    SelMachineConfig desc;
 
-    desc.cam_pos_x = 0.5f;
-    desc.cam_pos_y = -4.5f;
-    desc.cam_pos_z = -17.5f;
-    desc.cam_intr_x = 0.5f;
-    desc.cam_intr_y = 0.0f;
-    desc.cam_intr_z = 0.0f;
+    desc.cam_pos.x = 0.5f;
+    desc.cam_pos.y = -4.5f;
+    desc.cam_pos.z = -17.5f;
+    desc.cam_intr.x = 0.5f;
+    desc.cam_intr.y = 0.0f;
+    desc.cam_intr.z = 0.0f;
     desc.cars = sel_car_models;
     desc.custom_cars = sel_custom_car_models;
     desc.lod = sel_config_car_lod;
     desc.player_states = race_select.screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)].player_states;
-    desc.idx = race_select.port;
+    desc.player = race_select.port;
     desc.link_index = (u8)link_get_own_index();
-    car = race_select.players[desc.idx].car;
+    car = race_select.players[desc.player].car;
     init = sprite_default_packet;
     init.x = 320.0f;
     init.y = (f32)(car < 41 ? sels_car_view_y_offsets[car] + 0xCD : 0xCD);
@@ -5050,7 +5002,7 @@ void sel_disp_car_view_ac(void) {
     render_view_init(sel_car_views, 640, 400);
     sel_car_views[0].fov_y = 30.0f;
     sel_find_car_cell(&a, &b, car, 0);
-    desc.flags[desc.idx] = (sel_car_map[b][a].flags & 0x80000000) != 0;
+    desc.unavailable[desc.player] = (sel_car_map[b][a].flags & 0x80000000) != 0;
     render_view_draw_as_sprite(sel_car_views, &init, (RenderViewCallback)sels_car_view_callback, &desc);
 }
 /* fzgx:end sel_disp_car_view_ac */
@@ -5612,18 +5564,18 @@ void sel_disp_magcard_data_message(s16 x, s16 y) {
 
 /* fzgx:begin SelMagCardDataDisp */
 void SelMagCardDataDisp(void) {
-    Config config;
+    SelMachineConfig config;
     FontDrawPacket desc;
     FontDrawPacket last;
     s16 id;
     s16 car;
     RaceSelect *state;
 
-    mem_util_set(&config, 0, 0x68);
+    mem_util_set(&config, 0, sizeof(config));
     state = &race_select;
-    config.id = state->port;
-    config.a = sel_pilots;
-    config.b = sel_partner_robs;
+    config.player = state->port;
+    config.robs = sel_pilots;
+    config.partner_robs = sel_partner_robs;
     config.custom_cars = sel_custom_car_models;
     sel_disp_magcard_data_message(320, 200);
     if (race_select.flags & 0x80000000) {
@@ -5638,12 +5590,12 @@ void SelMagCardDataDisp(void) {
         desc.scale_x *= 2.0f;
         desc.scale_y *= 2.0f;
     }
-    config.cam_pos_x = 0.5f;
-    config.cam_pos_y = -4.5f;
-    config.cam_pos_z = -17.5f;
-    config.cam_intr_x = 0.5f;
-    config.cam_intr_y = 0.0f;
-    config.cam_intr_z = 0.0f;
+    config.cam_pos.x = 0.5f;
+    config.cam_pos.y = -4.5f;
+    config.cam_pos.z = -17.5f;
+    config.cam_intr.x = 0.5f;
+    config.cam_intr.y = 0.0f;
+    config.cam_intr.z = 0.0f;
     config.link_index = (u8)link_get_own_index();
     render_view_draw_as_sprite(sel_car_views, &desc, (RenderViewCallback)sels_car_view_callback, &config);
     desc = sprite_default_packet;
@@ -5655,12 +5607,12 @@ void SelMagCardDataDisp(void) {
         desc.scale_x *= 2.0f;
         desc.scale_y *= 2.0f;
     }
-    config.cam_pos_x = 0.0f;
-    config.cam_pos_y = 0.5f;
-    config.cam_pos_z = -2.9f;
-    config.cam_intr_x = 0.0f;
-    config.cam_intr_y = 0.5f;
-    config.cam_intr_z = 0.0f;
+    config.cam_pos.x = 0.0f;
+    config.cam_pos.y = 0.5f;
+    config.cam_pos.z = -2.9f;
+    config.cam_intr.x = 0.0f;
+    config.cam_intr.y = 0.5f;
+    config.cam_intr.z = 0.0f;
     render_view_init(sel_rob_views, 640, 396);
     sel_rob_views[0].fov_y = 30.0f;
     render_view_draw_as_sprite(sel_rob_views, &desc, (RenderViewCallback)sels_rob_view_callback, &config);

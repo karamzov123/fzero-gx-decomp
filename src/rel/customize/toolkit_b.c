@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "minmax.h"
 #include "game/machine_parameters.h"
 #include "rel/customize/customize_types.h"
@@ -62,12 +63,6 @@ typedef struct {
     s16 width;  // 3 loads, 10 stores
     s16 height;  // 2 loads, 7 stores
 } ScissorRect;
-typedef struct {
-    u32 flags;
-    Vec3 eye;
-    Vec3 target;
-    u8 pad_1C[0x8];
-} CustomizeViewCamera;
 #include "game/name_tables.h"
 
 #include "game/game_main.h"
@@ -510,7 +505,7 @@ CustomizeMessage customize_messages[VERSION_SELECT(55, 55, 51)] = {
 };
 
 ScissorRect customize_scissor_rect;
-CustomizeViewCamera customize_view_camera;
+CameraState customize_view_camera;
 
 /* Loads the scene light turned 45 degrees about the vertical axis. */
 static void customize_load_light(void) {
@@ -1213,11 +1208,11 @@ s32 customize_parts_shop_view_callback(void) {
     CustomizeItem *item;
 
     item = &customize_shop_parts[customize_panel.index];
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1258,11 +1253,11 @@ s32 customize_item_shop_view_callback(void) {
     s16 id;
 
     item = &customize_shop_items[customize_panel.index];
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1378,11 +1373,11 @@ s32 customize_parts_select_view_callback(void) {
 
     index = customize_state.garage_slot;
     controller = customize_state.controller;
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1462,11 +1457,11 @@ s32 customize_color_change_view_callback(void) {
     s16 index;
 
     index = customize_state.garage_slot;
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 10.0f, -5.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1503,10 +1498,10 @@ s32 customize_car_shop_view_callback(Vec3 *origin) {
     s16 id;
     s32 dim;
 
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    customize_view_camera.target.y = base.y;
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    customize_view_camera.at.y = base.y;
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1564,10 +1559,10 @@ s32 customize_car_select_view_callback(Vec3 *origin) {
     s16 col;
     s16 id;
 
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    customize_view_camera.target.y = base.y;
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    customize_view_camera.at.y = base.y;
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 
@@ -1638,11 +1633,11 @@ s32 customize_garage_view_callback(s16 *selected) {
     s16 start;
     u8 emblem_count;
 
-    mem_util_set(&customize_view_camera.eye, 0, 12);
-    mem_util_set(&customize_view_camera.target, 0, 12);
-    mem_util_copy(&customize_view_camera.eye, &(Vec3){0.0f, 5.0f, -15.0f}, 12);
-    mem_util_copy(&customize_view_camera.target, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
-    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.eye, &customize_view_camera.target, 0);
+    mem_util_set(&customize_view_camera.pos, 0, 12);
+    mem_util_set(&customize_view_camera.at, 0, 12);
+    mem_util_copy(&customize_view_camera.pos, &(Vec3){0.0f, 5.0f, -15.0f}, 12);
+    mem_util_copy(&customize_view_camera.at, &(Vec3){0.0f, 0.0f, 0.0f}, 12);
+    mathutil_mtxA_from_view_look_at_roll(&customize_view_camera.pos, &customize_view_camera.at, 0);
     mathutil_mtxA_to_mtxB();
     customize_load_light();
 

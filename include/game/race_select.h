@@ -3,6 +3,7 @@
 
 /* The race setup the selection screens build and the race, menus, ghosts and memory card read
    (race_select, main_rel .bss, defined in sel_static.c; 0x14C bytes). Hand-owned. */
+#include "game/player_wait.h"
 #include "types.h"
 
 /* one player's choice; the card stores the four of them as one 0x80-byte block */
@@ -25,11 +26,6 @@ typedef struct RaceSelectSlot {
     u8 pad_2[0x2];
 } RaceSelectSlot;
 
-typedef struct RaceSelectRecord {
-    s16 state;
-    u8 pad_2[0x1A];
-} RaceSelectRecord;
-
 /* one entry (0x94 bytes) of the table RaceSelect.screen_states points to */
 typedef struct RaceSelectScreen {
     /* +0x00 */ RaceSelectSlot cursors[5];
@@ -43,7 +39,7 @@ typedef struct RaceSelectScreen {
     /* +0x20 */ u16 sound_delay;
     /* +0x22 */ u8 show_password;
     /* +0x23 */ u8 pad_23;
-    /* +0x24 */ RaceSelectRecord player_states[4];
+    /* +0x24 */ PlayerWait player_states[4];
 } RaceSelectScreen;
 
 typedef struct RaceSelect {

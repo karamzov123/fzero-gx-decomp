@@ -76,65 +76,6 @@ typedef struct {
     u32 flags;
 } CpuParams;
 
-typedef struct {
-    u32 flags;
-    f32 steer;
-    f32 pitch;
-    f32 accel;
-    f32 brake;
-    f32 slide;
-    f32 target;
-    f32 lateral; /* present position */
-    f32 prev_lateral;
-    f32 line_slack;
-    u8 state;
-    u8 next_state;
-    u8 target_car;
-    u8 zone;
-    u8 state_timer;
-    u8 wall_hit_frames;
-    u8 start_hold_timer;
-    u8 timer;
-    u8 blink;
-    u8 lane;
-    u8 pad_32;
-    u8 saved_lane;
-    u8 next_lane;
-    u8 recover_timer;
-    u8 zone_type;
-    u8 start_delay;
-    u8 param;
-    u8 cooldown;
-    u8 boost_wait_timer;
-    u8 pad_3B;
-    u32 sect_index;
-    u32 heap;
-    f32 last_pos;
-} CpuBlock;
-
-
-typedef struct CpuOutput {
-    u32 flags;
-    f32 steer;
-    f32 pitch;
-    f32 accel;
-    f32 brake;
-    f32 slide;
-} CpuOutput;
-
-typedef struct CpuOutputCar {
-    u32 flags;
-    u8 pad_4[0x1f0];
-    f32 pitch;
-    f32 slide;
-    f32 steer;
-    f32 accel;
-    f32 brake;
-    u8 pad_208[0x27c];
-    CpuOutput *cpu_driver;
-} CpuOutputCar;
-
-
 extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);
 extern void *stcoli_get_cpu_zones(void);
 extern void *coli_get_state(void);
@@ -375,7 +316,7 @@ static inline u32 cpu_rand(void) {
     return (enemy_ctrl_random_seed >> 16) & 0x7FFF;
 }
 
-static s32 cpu_line_scan(CpuBlock *ai, s32 from, f32 *t) {
+static s32 cpu_line_scan(CpuDriver *ai, s32 from, f32 *t) {
     s32 k;
     s32 j;
     s32 found;
@@ -412,7 +353,7 @@ static s32 cpu_outside_ranges(f32 pos) {
     return 1;
 }
 
-static void cpu_deal_slots(CarBody *car, CpuBlock *ai) {
+static void cpu_deal_slots(CarBody *car, CpuDriver *ai) {
     CpuSlot *slot = enemy_ctrl_cpu_slots;
     u32 threshold = 32767.0f * enemy_ctrl_cpu_level.boost_rate * (0.01 * enemy_ctrl_params[ai->param].dash_plate_rate);
     u32 i;
@@ -607,7 +548,7 @@ void enemy_ctrl_init(CarBody *cars) {
 }
 
 void enemy_ctrl_setup_cars(CarBody *racer) {
-    CpuBlock *sub;
+    CpuDriver *sub;
     s32 offset;
     u32 i;
     u8 class_id;
@@ -654,7 +595,7 @@ void EnemyTotalControlMain(CarBody *cars) {
     CarProgress *progress;
     u32 i;
     u32 j;
-    CpuBlock *cpu;
+    CpuDriver *cpu;
     CarBody *car;
     EnemyFile *file;
     s8 count;
@@ -787,7 +728,7 @@ static inline f64 clamp_value(f32 x) {
 
 void enemy_ctrl_reset_ai(void *body) {
     CarBody *car = (CarBody *)body;
-    CpuBlock *ai;
+    CpuDriver *ai;
     u32 saved_heap;
     s16 id;
     f64 clamped;
@@ -897,7 +838,7 @@ void EnemyControlMain(CarBody *car) {
     f32 lo;
     f32 lim;
     f32 side;
-    CpuBlock *ai;
+    CpuDriver *ai;
     s16 dir;
     f32 hi;
     f32 dist;
@@ -1744,8 +1685,8 @@ void EnemyControlMain(CarBody *car) {
     ai->last_pos = prog->lap_distance;
 }
 
-void enemy_ctrl_apply_ai_output(CpuOutputCar *self) {
-    CpuOutput *data = self->cpu_driver;
+void enemy_ctrl_apply_ai_output(CarBody *self) {
+    CpuDriver *data = self->cpu_driver;
 
     self->steer = data->steer;
     self->pitch = data->pitch;

@@ -1,3 +1,5 @@
+#include "game/render_view.h"
+#include "game/sel_machine_config.h"
 #include "minmax.h"
 #include "game/screen_capture_rect.h"
 #include "game/main_rel/car_types.h"
@@ -196,38 +198,6 @@ typedef struct {
 
 
 /* game_customize_init */
-typedef struct GameLinkSlot {
-    u8 data[0x1C];
-} GameLinkSlot;
-
-/* game_customize_init */
-typedef struct GameCarData {
-    u8 data[0xA20];
-} GameCarData;
-
-/* game_customize_init */
-typedef struct GameLink {
-    u32 port_word;
-    u8 *robs;
-    u8 *partner_robs;
-    Car *cars;
-    GameCarData *custom_cars;
-    s16 lod;
-    s16 first_color;
-    u32 rob_lod_mask;
-    GameLinkSlot *player_states;
-    u8 *car_views;
-    u8 *rob_views;
-    s32 rob_level;
-    s32 disp_level;
-    u32 rob_color_mask;
-    u32 tracked;
-    u8 pad_38[0x28];
-    u32 unread_one_word;
-    u8 pad_64[0x4];
-} GameLink;
-
-/* game_customize_init */
 typedef struct GameRecord {
     u8 pad_0[0x2];
     s16 car;
@@ -317,16 +287,16 @@ extern void mode_set_draw_before_exit(s32);
 extern void check_reset(void);
 extern void Check(void);
 extern void CheckDisp(void);
-extern void sels_init_machine_config(GameLink *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
+extern void sels_init_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
-extern s16 sels_update_machine_config(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, s32);
+extern s16 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
 #else
-extern s32 sels_update_machine_config(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, s32);
+extern s32 sels_update_machine_config(SelMachineConfig *, TaskManager *, TaskManager *, void *, void *, void *, s32);
 #endif
 extern void sels_exit_machine_config(void *, TaskManager *, TaskManager *, void *, void *, void *);
 extern void sels_set_part_color_set(s16, s16);
-extern void sels_update_player_wait(GameLinkSlot *);
-extern void sels_clear_player_state(GameLinkSlot *);
+extern void sels_update_player_wait(PlayerWait *);
+extern void sels_clear_player_state(PlayerWait *);
 extern s16 sels_get_stock_car(s16);
 extern s16 sels_get_car_chara_id(s16);
 extern char *sels_get_rob_arc_path(s32, s32);
@@ -1088,14 +1058,14 @@ void (*game_exit_callback)(RaceState *gs);
 u16 game_countdown_timer;
 extern u8 game_came_from_course_intro;
 s32 game_mini_stage_event;
-GameLink game_customize_machine_config;
-GameLinkSlot game_customize_player_states[4];
-u8 game_customize_robs[0x1380];
-u8 game_customize_partner_robs[0x2718];
+SelMachineConfig game_customize_machine_config;
+PlayerWait game_customize_player_states[4];
+Rob game_customize_robs[4];
+u8 game_customize_partner_robs[4 * 2 * sizeof(Rob) + 0x18];
 Car game_customize_car_models[41];
-GameCarData game_customize_custom_cars[4];
-u8 game_customize_car_views[0x190];
-u8 game_customize_rob_views[0x190];
+MachineParts game_customize_custom_cars[4];
+RenderView game_customize_car_views[4];
+RenderView game_customize_rob_views[4];
 s32 game_machine_config_rob_events[4];
 s32 game_machine_config_partner_events[8];
 s32 game_machine_config_disp_event;
@@ -5954,7 +5924,7 @@ void game_customize_init(void) {
     shift = single ? GAME_SHIFT_SINGLE : GAME_SHIFT_MULTI;
     game_customize_machine_config.player_states = game_customize_player_states;
     game_customize_machine_config.robs = game_customize_robs;
-    game_customize_machine_config.partner_robs = game_customize_partner_robs;
+    game_customize_machine_config.partner_robs = (Rob (*)[2])game_customize_partner_robs;
     mem_util_set(game_customize_car_models, 0, sizeof(game_customize_car_models));
     mem_util_set(game_customize_custom_cars, 0, sizeof(game_customize_custom_cars));
     for (i = 0; i < 41; i++) {
@@ -5971,7 +5941,7 @@ void game_customize_init(void) {
     game_customize_machine_config.disp_level = 30;
     game_customize_machine_config.custom_cars = game_customize_custom_cars;
     game_customize_machine_config.rob_color_mask = 0xF0000000;
-    game_customize_machine_config.tracked = 1;
+    game_customize_machine_config.use_rob_arc = 1;
     game_customize_machine_config.unread_one_word = 1;
     sels_set_machine_records(game_machine_records);
     sels_clear_screen_times();
@@ -5998,7 +5968,7 @@ void game_customize_init(void) {
                     }
                 }
                 sels_set_part_color_set(i, j);
-                mem_util_copy(&game_customize_custom_cars[i], car->parts, sizeof(GameCarData));
+                mem_util_copy(&game_customize_custom_cars[i], car->parts, sizeof(MachineParts));
             }
         }
     }
@@ -6056,7 +6026,7 @@ void game_customize_init(void) {
 
 /* fzgx:begin game_customize_main */
 /* game_customize_main: block-private types (p0b) */
-/* GameLink: see GameLink */
+/* SelMachineConfig: see SelMachineConfig */
 
 void game_customize_main(void) {
     s16 i;

@@ -33,16 +33,7 @@ typedef struct LightObj {
     u8 data[0x40];
 } LightObj;
 
-typedef struct CameraState {
-    u8 pad_0[0x1C];
-    f32 pers;
-    s16 roll;
-} CameraState;
-
-typedef struct LiveCamera {
-    u8 pad_0[0x5C];
-    s16 roll;
-} LiveCamera;
+#include "game/camera.h"
 
 #include "game/race_result.h"
 #include "game/main_rel/course_work.h"
@@ -51,14 +42,6 @@ typedef struct LiveCamera {
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
-
-typedef struct WinCpuDriver {
-    u32 flags;
-    u8 pad_4[0x8];
-    f32 accel;
-    u8 pad_10[0x22];
-    u8 mode;
-} WinCpuDriver;
 
 /* a race machine object, 0x620 bytes */
 typedef struct WinCar {
@@ -78,7 +61,7 @@ typedef struct WinCar {
     u8 pad_E0[0x120];
     f32 accel;
     u8 pad_204[0x280];
-    WinCpuDriver *cpu_driver;
+    CpuDriver *cpu_driver;
     u8 pad_488[0x198];
 } WinCar;
 
@@ -807,7 +790,7 @@ void winning_run_init(void) {
     MachineParameterRecord param;
     s16 i;
     WinCar *car;
-    WinCpuDriver *cpu_driver;
+    CpuDriver *cpu_driver;
 
     winning_frame = 0;
     winning_thanks_phase = 0;
@@ -1836,7 +1819,7 @@ void winning_run_load_cars(void) {
     RaceResult *win;
     RaceResultEntry *racers;
     s16 i;
-    WinCpuDriver *cpu_driver;
+    CpuDriver *cpu_driver;
     Car *rcar;
     WinCar *car;
     s16 j;

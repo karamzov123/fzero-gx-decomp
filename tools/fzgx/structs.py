@@ -412,6 +412,7 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "AvModelArchive": "dol/av_model_archive.h", "AvModel": "dol/av_model.h",
                  "BackgroundQuad": "game/main_rel/sprites.h",
                  "MachineParts": "game/main_rel/parts.h", "CustomizeStockParts": "game/main_rel/parts.h", "CarPart": "game/main_rel/parts.h",
+                 "CameraManager": "game/camera.h", "GameCamera": "game/camera.h", "LiveCamera": "game/camera.h", "CameraState": "game/camera.h",
                  "ScreenImageFormat": "game/main_rel/screen_effect_images.h", "ScreenEffectImages": "game/main_rel/screen_effect_images.h"}
 
 
@@ -940,7 +941,7 @@ def write_header(p, module: str, tu: Optional[str] = None, min_refs: int = 20, o
     chk = Path(".fzgx") / "header_selfcheck.c"
     chk.write_text(selfcheck(text, f"{p.module_src_prefix(module)}/{out.name}", field_names(p, module)))
     cp = subprocess.run(["build/tools/wibo", "build/compilers/GC/1.3.2/mwcceppc.exe", "-nodefaults", "-proc", "gekko",
-                         "-i", "include", "-c", str(chk), "-o", str(chk.with_suffix(".o"))], text=True, capture_output=True)
+                         "-i", "include", "-I-", "-i", "include", "-c", str(chk), "-o", str(chk.with_suffix(".o"))], text=True, capture_output=True)
     if cp.returncode != 0:
         if previous is None:
             out.unlink()

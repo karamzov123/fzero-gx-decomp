@@ -53,7 +53,6 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
 typedef struct { f32 x,y,z; } ActionVec;
-typedef struct { u32 flags; u8 pad4[0x2e]; u8 mode; } CarControl;
 
 extern int fade_is_fade_in(void);
 extern int game_is_restart_pending(void);
@@ -969,7 +968,7 @@ for(i=first;i<=end;i++) {
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            CarControl *control=car_get_body(i)->cpu_driver;
+            CpuDriver *control=car_get_body(i)->cpu_driver;
             switch(op) {
             case -99: control->flags|=value; break;
             case -98: control->flags&=~value; break;

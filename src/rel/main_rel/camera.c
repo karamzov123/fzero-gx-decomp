@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/car_progress.h"
 #include "game/bg_for_camera.h"
@@ -24,9 +25,7 @@
 #include "mathutil.h"
 #include "version.h"
 
-typedef struct {
-    f32 x, y, z;
-} Vec;
+typedef Vec3 Vec;
 
 extern void free_camera_update_on_line(void);
 extern void free_camera_update_by_pad(void);
@@ -70,7 +69,7 @@ extern void FixCameraExec(FixCamera *camera);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern void frustum_set(void *value);
-extern void av_copy_memset_lc(CameraManager *, u32, u32);
+extern void av_copy_memset_lc(void *, u32, u32);
 extern void live_camera_init_bgm_select(void);
 extern void live_camera_change_car(LiveCamera *);
 extern void live_camera_change_mode(LiveCamera *);
@@ -85,8 +84,8 @@ extern void camera_update_car_sounds(void);
 extern void CameraExec(void);
 extern void CameraDisp(void);
 extern u8 *free_camera_get_view_mtx(void);
-extern CameraManager *free_camera_get(void);
-extern void camera_setup_view_mtx(CameraManager *);
+extern CameraState *free_camera_get(void);
+extern void camera_setup_view_mtx(CameraState *);
 extern u8 sound_calc_car_volume_and_pan(u32 index, s8 *, s8 *, u8 *);
 #ifdef __MWERKS__
 extern void sound_update_car_air_and_drift_sounds(u32, u32, u8, u8);
@@ -107,7 +106,7 @@ u8 camera_3p_layout = 3;
 
 /* Native .bss (0xF68..0x1008) */
 CameraManager *camera_manager = 0;
-GameCameraEntry *game_camera_entries = 0;
+GameCamera *game_camera_entries = 0;
 LiveCamera *live_camera = 0;
 u8 camera_forced_view_count = 0;
 u8 camera_wide_pers_level = 0;
@@ -123,21 +122,21 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
     if (camera_manager != 0) {
         OSPanic("camera.c", 0x69, "camera manager has already active. by teramoto\n");
     }
-    camera_manager = alloc_from_heap(__OSCurrHeap, 0x78, "camera.c", 0x6b);
-    av_copy_memset_lc(camera_manager, 0, 0x78);
+    camera_manager = alloc_from_heap(__OSCurrHeap, sizeof(CameraManager), "camera.c", 0x6b);
+    av_copy_memset_lc(camera_manager, 0, sizeof(CameraManager));
 
     if (game_camera_entries != 0) {
         OSPanic("camera.c", 0x70, "game_camera has already active. by teramoto\n");
     }
-    game_camera_entries = (GameCameraEntry *)alloc_from_heap(__OSCurrHeap, 0x7f0, "camera.c", 0x72);
-    av_copy_memset_lc((CameraManager *)game_camera_entries, 0, 0x7f0);
+    game_camera_entries = (GameCamera *)alloc_from_heap(__OSCurrHeap, 4 * sizeof(GameCamera), "camera.c", 0x72);
+    av_copy_memset_lc(game_camera_entries, 0, 4 * sizeof(GameCamera));
 
     if (live_camera != 0) {
         OSPanic("camera.c", 0x78, "live_camera has already active. by teramoto\n");
     }
-    allocated = (LiveCamera *)alloc_from_heap(__OSCurrHeap, 0x1e0, "camera.c", 0x7a);
+    allocated = (LiveCamera *)alloc_from_heap(__OSCurrHeap, sizeof(LiveCamera), "camera.c", 0x7a);
     live_camera = allocated;
-    av_copy_memset_lc((CameraManager *)allocated, 0, 0x1e0);
+    av_copy_memset_lc(allocated, 0, sizeof(LiveCamera));
 
     camera_manager->exec_event_manager = exec_event_manager;
     camera_manager->disp_event_manager = disp_event_manager;
@@ -145,9 +144,9 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
     camera_manager->layout_3p = camera_3p_layout;
 
     event_set_manager(camera_manager->exec_event_manager);
-    camera_manager->exec_event = event_set("CameraExec", (TaskCallback)CameraExec, 0, 0x15);
+    camera_manager->camera_exec_event = event_set("CameraExec", (TaskCallback)CameraExec, 0, 0x15);
     event_set_manager(camera_manager->disp_event_manager);
-    camera_manager->disp_event = event_set("CameraDisp", (TaskCallback)CameraDisp, 0, 0x18);
+    camera_manager->camera_disp_event = event_set("CameraDisp", (TaskCallback)CameraDisp, 0, 0x18);
     live_camera_init_bgm_select();
 }
 
@@ -198,37 +197,12 @@ extern void GameCameraExec(void *cam);
 extern void LiveCameraExec(void *camera, f32 unused_value);
 extern void live_camera_init(void *, s32, u32, f32);
 
-typedef struct {
-    u8 pad_0[4];
-    s16 list0[15];
-    s16 num0;
-    u16 exec_event;
-    s16 list1[15];
-    s16 num1;
-    u16 disp_event;
-    s8 mode;
-    u8 view_count;
-    u8 current_view;
-    u8 split_type_2p;
-    u8 layout_3p;
-    u8 type;
-    u8 pad_4E[2];
-    TaskManager *exec_event_manager;
-    TaskManager *disp_event_manager;
-    f32 viewport_scale_x;
-    f32 viewport_scale_y;
-} Target;
-
-typedef struct {
-    u16 unused_halfword;
-    u16 car_index;
-    u8 pad_4[0x1F8];
-} Item;
 
 
 
-static inline void add_exec_event(Target *manager, s16 id) {
-    manager->list0[manager->num0++] = id;
+
+static inline void add_exec_event(CameraManager *manager, s16 id) {
+    manager->exec_events[manager->num_exec_events++] = id;
 }
 
 s8 camera_set_type(s8 type, s32 car_index) {
@@ -237,29 +211,29 @@ s8 camera_set_type(s8 type, s32 car_index) {
     u32 num = 0;
     u32 flag = 0;
     TaskManager *t;
-    Item *item;
+    GameCamera *item;
     u32 mode;
     f32 f;
 
-    if (((Target *)camera_manager) == 0) {
+    if (((CameraManager *)camera_manager) == 0) {
         return -1;
     }
     t = event_get_manager();
     car_get_count();
-    old = ((Target *)camera_manager)->type;
-    ((Target *)camera_manager)->type = type;
-    event_set_manager(((Target *)camera_manager)->exec_event_manager);
+    old = ((CameraManager *)camera_manager)->type;
+    ((CameraManager *)camera_manager)->type = type;
+    event_set_manager(((CameraManager *)camera_manager)->exec_event_manager);
 
-    for (i = 0; i < ((Target *)camera_manager)->num0; i++) {
-        event_remove(((Target *)camera_manager)->list0[i]);
+    for (i = 0; i < ((CameraManager *)camera_manager)->num_exec_events; i++) {
+        event_remove(((CameraManager *)camera_manager)->exec_events[i]);
     }
-    ((Target *)camera_manager)->num0 = 0;
-    event_set_manager(((Target *)camera_manager)->disp_event_manager);
+    ((CameraManager *)camera_manager)->num_exec_events = 0;
+    event_set_manager(((CameraManager *)camera_manager)->disp_event_manager);
 
-    for (i = 0; i < ((Target *)camera_manager)->num1; i++) {
-        event_remove(((Target *)camera_manager)->list1[i]);
+    for (i = 0; i < ((CameraManager *)camera_manager)->num_disp_events; i++) {
+        event_remove(((CameraManager *)camera_manager)->disp_events[i]);
     }
-    ((Target *)camera_manager)->num1 = 0;
+    ((CameraManager *)camera_manager)->num_disp_events = 0;
 
     switch (type) {
     case 0:
@@ -275,7 +249,7 @@ s8 camera_set_type(s8 type, s32 car_index) {
         break;
     }
 
-    switch (((Target *)camera_manager)->mode) {
+    switch (((CameraManager *)camera_manager)->mode) {
     case 0:
         num = 1;
         break;
@@ -308,12 +282,12 @@ s8 camera_set_type(s8 type, s32 car_index) {
         flag = 0;
         break;
     }
-    ((Target *)camera_manager)->view_count = num + flag;
+    ((CameraManager *)camera_manager)->view_count = num + flag;
 
-    for (i = 0, item = (Item *)game_camera_entries; i < num;
+    for (i = 0, item = game_camera_entries; i < num;
          i++, item++) {
         f = get_aspect_ratio();
-        mode = (u8)(((Target *)camera_manager)->mode);
+        mode = (u8)(((CameraManager *)camera_manager)->mode);
         if ((s8)mode == 1 || (i == 0 && (s8)mode == 3) ||
             (i == 1 && (s8)mode == 4) || (i == 2 && (s8)mode == 5)) {
             f *= 2.0;
@@ -325,8 +299,8 @@ s8 camera_set_type(s8 type, s32 car_index) {
             item->car_index = car_index;
         }
         camera_reset_view(item, f);
-        event_set_manager(((Target *)camera_manager)->exec_event_manager);
-        add_exec_event(((Target *)camera_manager), event_set("GameCameraExec", GameCameraExec, item, 0x14));
+        event_set_manager(((CameraManager *)camera_manager)->exec_event_manager);
+        add_exec_event(((CameraManager *)camera_manager), event_set("GameCameraExec", GameCameraExec, item, 0x14));
     }
 
     if (flag) {
@@ -336,33 +310,21 @@ s8 camera_set_type(s8 type, s32 car_index) {
         } else {
             live_camera_init(live_camera, car_index, 0, f);
         }
-        event_set_manager(((Target *)camera_manager)->exec_event_manager);
-        add_exec_event(((Target *)camera_manager), event_set("LiveCameraExec", (TaskCallback)LiveCameraExec, live_camera, 0x14));
+        event_set_manager(((CameraManager *)camera_manager)->exec_event_manager);
+        add_exec_event(((CameraManager *)camera_manager), event_set("LiveCameraExec", (TaskCallback)LiveCameraExec, live_camera, 0x14));
     }
 
     event_set_manager(t);
     return old;
 }
 
-typedef struct {
-    u8 mode;
-    u8 type_select;
-    s16 shot;
-    s16 shot_preset;
-    s16 car_index;
-    s16 selected_car_index;
-    u8 pad_A[0x8];
-    s16 next_shot;
-    s16 next_shot_preset;
-    u8 pad_16[0x1E0 - 0x16];
-} LiveCameraResetView;
 
 
 extern void live_camera_init(void *, s32, u32, f32);
-extern void live_camera_init_shot(LiveCameraResetView *);
+extern void live_camera_init_shot(LiveCamera *);
 
 void camera_reset_all_views(void) {
-    GameCameraEntry *entry;
+    GameCamera *entry;
     u32 count = 0;
     u32 reset;
     u8 i;
@@ -370,7 +332,7 @@ void camera_reset_all_views(void) {
     f32 scale;
     reset = 0;
 
-    switch ((s8)camera_manager->mode) {
+    switch (camera_manager->mode) {
     case 0:
         count = 1;
         break;
@@ -407,7 +369,7 @@ void camera_reset_all_views(void) {
     entry = game_camera_entries;
     for (i = 0; i < count; i++, entry++) {
         scale = get_aspect_ratio();
-        mode = camera_manager->mode;
+        mode = (u8)camera_manager->mode;
         if ((s8)mode == 1 || (i == 0 && (s8)mode == 3) ||
             (i == 1 && (s8)mode == 4) ||
             (i == 2 && (s8)mode == 5)) {
@@ -421,23 +383,23 @@ void camera_reset_all_views(void) {
     }
 
     if (reset) {
-        LiveCameraResetView saved;
-        LiveCameraResetView *live;
-        LiveCameraResetView *s = &saved;
+        LiveCamera saved;
+        LiveCamera *live;
+        LiveCamera *s = &saved;
 
         scale = get_aspect_ratio();
-        live = (LiveCameraResetView *)live_camera;
+        live = live_camera;
         saved = *live;
         live_camera_init(live, 0, 0, scale);
-        ((LiveCameraResetView *)live_camera)->mode = s->mode;
-        ((LiveCameraResetView *)live_camera)->type_select = s->type_select;
-        ((LiveCameraResetView *)live_camera)->shot = s->shot;
-        ((LiveCameraResetView *)live_camera)->shot_preset = s->shot_preset;
-        ((LiveCameraResetView *)live_camera)->car_index = s->car_index;
-        ((LiveCameraResetView *)live_camera)->selected_car_index = s->selected_car_index;
-        ((LiveCameraResetView *)live_camera)->next_shot = s->next_shot;
-        ((LiveCameraResetView *)live_camera)->next_shot_preset = s->next_shot_preset;
-        live_camera_init_shot((LiveCameraResetView *)live_camera);
+        live_camera->mode = s->mode;
+        live_camera->type_select = s->type_select;
+        live_camera->shot = s->shot;
+        live_camera->shot_preset = s->shot_preset;
+        live_camera->car_index = s->car_index;
+        live_camera->selected_car_index = s->selected_car_index;
+        live_camera->next_shot = s->next_shot;
+        live_camera->next_shot_preset = s->next_shot_preset;
+        live_camera_init_shot(live_camera);
     }
 }
 
@@ -480,33 +442,19 @@ extern s32 mathutil_vec_is_nan_or_inf(f32 *);
 extern s32 mathutil_mtx_is_nan_or_inf(f32 *);
 
 
-typedef struct {
-    u8 pad_0[0x48];
-    s8 mode;
-} CameraModeView;
 
 /* camera mode byte; retail reads it as a signed char */
-#define CAM_MODE (((CameraModeView *)camera_manager)->mode)
-
-typedef struct {
-    f32 x;
-    f32 y;
-} CamViewportScale;
-
-typedef struct {
-    u8 pad_0[0x58];
-    CamViewportScale scale[4];
-} CamViewport;
+#define CAM_MODE (camera_manager->mode)
 
 /* REVIEW NOTE: the two setters are inferred. camera_setup_view reads the camera work pointer again for each
  * component and addresses the scale off the passed pointer, which plain stores through the global
  * do not give. camera_get_viewport_scale reads the same two values back. */
-static inline void camera_set_viewport_scale_x(CamViewport *camera, u32 slot, f32 x) {
-    camera->scale[slot].x = x;
+static inline void camera_set_viewport_scale_x(CameraManager *camera, u32 slot, f32 x) {
+    camera->viewports[slot].scale_x = x;
 }
 
-static inline void camera_set_viewport_scale_y(CamViewport *camera, u32 slot, f32 y) {
-    camera->scale[slot].y = y;
+static inline void camera_set_viewport_scale_y(CameraManager *camera, u32 slot, f32 y) {
+    camera->viewports[slot].scale_y = y;
 }
 
 void camera_setup_view(u32 view) {
@@ -518,8 +466,8 @@ void camera_setup_view(u32 view) {
     f32 *cam_old_mtx, *cam_mtx, *cam_pos;
     void *frustum;
     f32 near_clip;
-    CameraManager *free_cam;
-    GameCameraEntry *entry;
+    CameraState *free_cam;
+    GameCamera *entry;
     f32 pers_check, asp_check;
     struct FrustumEyeRot angles;
 
@@ -531,15 +479,8 @@ void camera_setup_view(u32 view) {
         camera_setup_view_mtx(free_cam);
         mathutil_mtxA_to_euler_yxz((s16 *)&angles);
         {
-            typedef struct {
-                u8 pad_0[0x4];
-                f32 pos_x;
-                u8 pad_8[0x14];
-                f32 pers;
-            } FreeCameraViewKey;
-            FreeCameraViewKey *state = (FreeCameraViewKey *)free_cam;
-            frustum_set_camera((void *)&state->pos_x, &angles, state->pers, (frustum_asp = get_aspect_ratio()), 0.0f, 0.0f);
-            set_perspective(state->pers, (free_asp = get_aspect_ratio()), 0.1f, 90000.0f);
+            frustum_set_camera((void *)&free_cam->pos, &angles, free_cam->pers, (frustum_asp = get_aspect_ratio()), 0.0f, 0.0f);
+            set_perspective(free_cam->pers, (free_asp = get_aspect_ratio()), 0.1f, 90000.0f);
         }
         return;
     }
@@ -554,9 +495,9 @@ void camera_setup_view(u32 view) {
             viewport_width = 1.0f;
             viewport_height = 0.5f;
             viewport_x = viewport_y;
-            camera_manager->viewport_scale_x = viewport_width;
+            camera_manager->viewports[0].scale_x = viewport_width;
             near_z = viewport_y;
-            camera_manager->viewport_scale_y = viewport_height;
+            camera_manager->viewports[0].scale_y = viewport_height;
             break;
         case 2:
             viewport_y = 0.0f;
@@ -690,16 +631,16 @@ void camera_setup_view(u32 view) {
         break;
     }
     if (CAM_MODE == 0 || CAM_MODE == 9) {
-        camera_set_viewport_scale_x((CamViewport *)camera_manager, view, 1.0f);
-        camera_set_viewport_scale_y((CamViewport *)camera_manager, view, 1.0f);
+        camera_set_viewport_scale_x(camera_manager, view, 1.0f);
+        camera_set_viewport_scale_y(camera_manager, view, 1.0f);
         GXSetViewport(0.0f, 0.0f, fb_width, fb_height, 0.0f, 1.0f);
         gx_cache_set_scissor(0, 0, fb_width, fb_height);
     } else {
         viewport_x *= fb_width;
         viewport_y *= fb_height;
-        camera_set_viewport_scale_x((CamViewport *)camera_manager, view, viewport_width);
+        camera_set_viewport_scale_x(camera_manager, view, viewport_width);
         viewport_width *= fb_width;
-        camera_set_viewport_scale_y((CamViewport *)camera_manager, view, viewport_height);
+        camera_set_viewport_scale_y(camera_manager, view, viewport_height);
         viewport_height *= fb_height;
         GXSetViewport(viewport_x, viewport_y, viewport_width, viewport_height, near_z, far_z);
         gx_cache_set_scissor(viewport_x, viewport_y, viewport_width, viewport_height);
@@ -708,26 +649,26 @@ void camera_setup_view(u32 view) {
         (view == 3 && CAM_MODE == 6)) {
         LiveCamera *lc = live_camera;
         view_pers = lc->pers;
-        cam_old_mtx = &lc->cam_old_mtx;
+        cam_old_mtx = lc->cam_old_mtx.m[0];
         view_asp = lc->asp;
-        cam_mtx = &lc->cam_mtx;
-        cam_pos = &lc->pos_x;
+        cam_mtx = lc->cam_mtx.m[0];
+        cam_pos = &lc->pos.x;
         frustum = lc->frustum;
     } else if (view == 1 && CAM_MODE == 10) {
         entry = game_camera_entries;
         view_pers = entry->pers;
-        cam_old_mtx = &entry->cam_old_mtx;
+        cam_old_mtx = entry->cam_old_mtx.m[0];
         view_asp = entry->asp;
-        cam_mtx = &entry->cam_mtx;
-        cam_pos = &entry->pos_x;
+        cam_mtx = entry->cam_mtx.m[0];
+        cam_pos = &entry->pos.x;
         frustum = entry->frustum;
     } else {
         entry = &game_camera_entries[view];
         view_pers = entry->pers;
-        cam_old_mtx = &entry->cam_old_mtx;
+        cam_old_mtx = entry->cam_old_mtx.m[0];
         view_asp = entry->asp;
-        cam_mtx = &entry->cam_mtx;
-        cam_pos = &entry->pos_x;
+        cam_mtx = entry->cam_mtx.m[0];
+        cam_pos = &entry->pos.x;
         frustum = entry->frustum;
     }
     if (mathutil_vec_is_nan_or_inf(cam_pos) != 0 || mathutil_mtx_is_nan_or_inf(cam_mtx) != 0 ||
@@ -766,7 +707,7 @@ void camera_setup_view(u32 view) {
     camera_update_car_sounds();
 }
 
-extern void av_copy_memset_lc(CameraManager *, u32, u32);
+extern void av_copy_memset_lc(void *, u32, u32);
 extern void live_camera_init_bgm_select(void);
 extern void live_camera_change_car(LiveCamera *);
 extern void live_camera_change_mode(LiveCamera *);
@@ -818,7 +759,7 @@ s32 camera_get_mode(void) {
         return -1;
     }
 
-    return camera->mode;
+    return (u8)camera->mode;
 }
 
 // Return the view kind of the current view (0 with the debug camera).
@@ -893,7 +834,7 @@ u32 camera_is_free_active(void) {
 
 // Dispatches to the camera update routine selected by the returned camera state.
 void free_camera_update(void) {
-    __typeof__(camera_manager) state = free_camera_get();
+    CameraState *state = free_camera_get();
 
     if (((state->flags >> 30) & 1) != 0) {
         free_camera_update_on_line();
@@ -903,12 +844,12 @@ void free_camera_update(void) {
 }
 
 // Updates the camera state through the active or standard camera path.
-void camera_setup_view_mtx(__typeof__(camera_manager) state) {
+void camera_setup_view_mtx(CameraState *state) {
     if ((state->flags >> 30) & 1) {
         mathutil_mtxA_from_mtx(free_camera_get_view_mtx());
     } else {
-        mathutil_mtxA_from_view_look_at_roll(&state->eye, &state->eye + 6,
-                     *((s16 *)&state->eye + 14));
+        mathutil_mtxA_from_view_look_at_roll(&state->pos, &state->at,
+                     state->roll);
     }
 
     mathutil_mtxA_to_mtxB();
@@ -925,7 +866,7 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 	u8 *a;
 	u32 off;
 	u32 i;
-	u8 *sel;
+	CameraMtx *sel;
 	s32 ret = 0;
 
 	if (camera_manager == 0) {
@@ -938,18 +879,18 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 	}
 	frustum_save();
 	mathutil_mtxA_push();
-	for (i = 0, off = 0; i < camera_manager->view_count; i++) {
-		if ((i == 0 && ((s8)camera_manager->mode == 9
-					  || (s8)camera_manager->mode == 10))
+	for (i = 0; i < camera_manager->view_count; i++) {
+		if ((i == 0 && (camera_manager->mode == 9
+					  || camera_manager->mode == 10))
 			|| (i == 3 && (s32)camera_manager->mode == 6)) {
-			sel = (u8 *)live_camera + 0x12C;
-			a = (u8 *)live_camera + 0x15C;
+			sel = &live_camera->cam_mtx;
+			a = live_camera->frustum;
 		} else if (i == 1 && (s32)camera_manager->mode == 10) {
-			sel = (u8 *)game_camera_entries + 0xDC;
-			a = (u8 *)game_camera_entries + 0x15C;
+			sel = &game_camera_entries->cam_mtx;
+			a = game_camera_entries->frustum;
 		} else {
-			sel = (u8 *)game_camera_entries + off + 0xDC;
-			a = (u8 *)game_camera_entries + off + 0x15C;
+			sel = &game_camera_entries[i].cam_mtx;
+			a = game_camera_entries[i].frustum;
 		}
 		frustum_set(a);
 		mathutil_mtxA_from_mtx(sel);
@@ -957,7 +898,6 @@ s32 camera_is_sphere_visible(void *sphere_pos, f32 radius) {
 			ret = 1;
 			break;
 		}
-		off += 0x1FC;
 	}
 	mathutil_mtxA_pop();
 	frustum_restore();
@@ -971,28 +911,14 @@ extern u8 free_camera_editor_open;
 extern f32 free_camera_ease[6];
 
 
-struct ViewPosWords {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
-struct ViewPosEntry {
-    u8 pad_0[0x10];
-    struct ViewPosWords pos;
-    u8 pad_1C[0x1FC - 0x1C];
-};
 
-struct ViewPosLive {
-    u8 pad_0[0x1C];
-    struct ViewPosWords pos;
-};
 
 
 
 
 void camera_get_view_pos(u8 index, u32 *output) {
-    struct ViewPosEntry *entries;
+    GameCamera *entries;
     s8 mode;
 
     if (camera_manager == 0) {
@@ -1004,38 +930,24 @@ void camera_get_view_pos(u8 index, u32 *output) {
     switch (mode) {
     case 9:
     case 10:
-        *(struct ViewPosWords *)output = ((struct ViewPosLive *)live_camera)->pos;
+        *(Vec3 *)output = live_camera->pos;
         return;
     default:
-        entries = (struct ViewPosEntry *)game_camera_entries;
-        *(struct ViewPosWords *)output = entries[index].pos;
+        entries = game_camera_entries;
+        *(Vec3 *)output = entries[index].pos;
         return;
     }
 }
 
 
-struct ViewPrevPosWords {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
-struct ViewPrevPosEntry {
-    u8 pad_0[0x1C];
-    struct ViewPrevPosWords prev_pos;
-    u8 pad_28[0x1FC - 0x28];
-};
 
-struct ViewPrevPosLive {
-    u8 pad_0[0x28];
-    struct ViewPrevPosWords prev_pos;
-};
 
 
 
 
 void camera_get_view_prev_pos(u8 index, u32 *output) {
-    struct ViewPrevPosEntry *entries;
+    GameCamera *entries;
     s8 mode;
 
     if (camera_manager == 0) {
@@ -1047,38 +959,24 @@ void camera_get_view_prev_pos(u8 index, u32 *output) {
     switch (mode) {
     case 9:
     case 10:
-        *(struct ViewPrevPosWords *)output = ((struct ViewPrevPosLive *)live_camera)->prev_pos;
+        *(Vec3 *)output = live_camera->prev_pos;
         return;
     default:
-        entries = (struct ViewPrevPosEntry *)game_camera_entries;
-        *(struct ViewPrevPosWords *)output = entries[index].prev_pos;
+        entries = game_camera_entries;
+        *(Vec3 *)output = entries[index].prev_pos;
         return;
     }
 }
 
 
-struct ViewIntrWords {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
-struct ViewIntrEntry {
-    u8 pad_0[0x28];
-    struct ViewIntrWords intr;
-    u8 pad_34[0x1FC - 0x34];
-};
 
-struct ViewIntrLive {
-    u8 pad_0[0x4C];
-    struct ViewIntrWords intr;
-};
 
 
 
 
 void camera_get_view_interest(u8 index, u32 *output) {
-    struct ViewIntrEntry *entries;
+    GameCamera *entries;
     s8 mode;
 
     if (camera_manager == 0) {
@@ -1090,38 +988,24 @@ void camera_get_view_interest(u8 index, u32 *output) {
     switch (mode) {
     case 9:
     case 10:
-        *(struct ViewIntrWords *)output = ((struct ViewIntrLive *)live_camera)->intr;
+        *(Vec3 *)output = live_camera->intr;
         return;
     default:
-        entries = (struct ViewIntrEntry *)game_camera_entries;
-        *(struct ViewIntrWords *)output = entries[index].intr;
+        entries = game_camera_entries;
+        *(Vec3 *)output = entries[index].intr;
         return;
     }
 }
 
 
-struct ViewUpWords {
-    u32 x;
-    u32 y;
-    u32 z;
-};
 
-struct ViewUpEntry {
-    u8 pad_0[0x64];
-    struct ViewUpWords up_vec;
-    u8 pad_70[0x1FC - 0x70];
-};
 
-struct ViewUpLive {
-    u8 pad_0[0x70];
-    struct ViewUpWords up_vec;
-};
 
 
 
 
 void camera_get_view_up(u8 index, u32 *output) {
-    struct ViewUpEntry *entries;
+    GameCamera *entries;
     s8 mode;
 
     if (camera_manager == 0) {
@@ -1133,11 +1017,11 @@ void camera_get_view_up(u8 index, u32 *output) {
     switch (mode) {
     case 9:
     case 10:
-        *(struct ViewUpWords *)output = ((struct ViewUpLive *)live_camera)->up_vec;
+        *(Vec3 *)output = live_camera->up_vec;
         return;
     default:
-        entries = (struct ViewUpEntry *)game_camera_entries;
-        *(struct ViewUpWords *)output = entries[index].up_vec;
+        entries = game_camera_entries;
+        *(Vec3 *)output = entries[index].up_vec;
         return;
     }
 }
@@ -1149,14 +1033,14 @@ void camera_get_view_follow_mtx(u8 value, void *output) {
     u8 *ptr;
 
     if (camera_manager != 0) {
-        switch ((s8)camera_manager->mode) {
+        switch (camera_manager->mode) {
         case 9:
         case 10:
-            ptr = (u8 *)live_camera + 0x7c;
+            ptr = (u8 *)&live_camera->follow_mtx;
             mathutil_mtx_copy(ptr, output);
             break;
         default:
-            ptr = (u8 *)game_camera_entries + (value & 0xff) * 0x1fc + 0x34;
+            ptr = (u8 *)&game_camera_entries[value & 0xff].mtx;
             mathutil_mtx_copy(ptr, output);
             break;
         }
@@ -1187,25 +1071,16 @@ s16 camera_get_3p_live_car(void) {
     return -1;
 }
 
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x44];
-    u8 mode;
-} ViewCarManagerView;
 
-typedef struct {
-    u8 pad_0[0x6];
-    s16 car_index;
-} ViewCarLiveView;
 
 
 
 
 s16 camera_get_view_car(s32 index) {
-    ViewCarManagerView * state;
+    CameraManager * state;
 {
     
-    state = (ViewCarManagerView *)camera_manager;
+    state = (CameraManager *)camera_manager;
 
     if (state == 0) {
         return -1;
@@ -1218,7 +1093,7 @@ s16 camera_get_view_car(s32 index) {
     switch ((s8)state->mode) {
     case 9:
     case 10:
-        return ((ViewCarLiveView *)live_camera)->car_index;
+        return live_camera->car_index;
     case 11:
         return -1;
     default:
@@ -1232,7 +1107,7 @@ s16 camera_get_view_car(s32 index) {
 
 
 
-static inline void camera_step_view_car(u32 buttons, GameCameraEntry *entries) {
+static inline void camera_step_view_car(u32 buttons, GameCamera *entries) {
     s16 old_index;
     u32 new_index;
     u16 flags = buttons;
@@ -1315,18 +1190,13 @@ u32 camera_get_view_flags(u32 index) {
 
     switch (mode) {
 case 9: case 10: {
-        typedef struct {
-            u8 pad_0[0xC];
-            u32 flags;
-        } LiveCameraFlagsView;
-
-        return ((LiveCameraFlagsView *)live_camera)->flags;
+        
+        return live_camera->flags;
     
 } break;
 default: {
 
-        row = (u8 *)game_camera_entries;
-        return row[index * 0x1FC + 4];
+        return game_camera_entries[index].flags;
     
 } break;
 }
@@ -1340,11 +1210,6 @@ default: {
 
 
 
-typedef struct {
-    u32 mode_to_shot;
-    u8 pad[8];
-    u32 flags;
-} LiveCameraCutView;
 
 void camera_set_view_cut(u8 index) {
     
@@ -1361,13 +1226,12 @@ void camera_set_view_cut(u8 index) {
     switch (mode) {
     case 9:
     case 10:
-        ((LiveCameraCutView *)live_camera)->flags |= ((u32)1 << 31);
+        live_camera->flags |= ((u32)1 << 31);
         break;
     default: {
         /* The entry's flag byte takes the low byte of the bit-31 flag (0): retail keeps the
          * byte read/modify/write with a zero `ori`. */
-        u8 *row = (u8 *)game_camera_entries;
-        row[index * 0x1FC + 4] |= (u32)1 << 31;
+        game_camera_entries[index].flags |= (u32)1 << 31;
         break;
     }
     }
@@ -1534,10 +1398,10 @@ void camera_update_car_sounds(void) {
         switch (status) {
         case 0: case 1: case 2: case 3: case 4:
         case 5: case 6: case 7: case 8: case 10:
-            camera_mix_car_sounds( (Vec *)(void *)((u8 *)game_camera_entries + camera_index * 0x1fc + 0x10), car_count, 4);
+            camera_mix_car_sounds( &game_camera_entries[camera_index].pos, car_count, 4);
             break;
         case 9:
-            camera_mix_car_sounds( (Vec *)(void *)((u8 *)live_camera + 0x1c), car_count, 4);
+            camera_mix_car_sounds( &live_camera->pos, car_count, 4);
             break;
         }
     }
@@ -2055,32 +1919,24 @@ void camera_setup_car_views(s8 type) {
 
 
 void camera_setup_live_views(s8 mode) {
-    typedef struct {
-        u8 pad_0[0x6];
-        s16 car_index;
-        u8 pad_8[0x4];
-        u32 flags;
-        u8 pad_10[0x8];
-        s32 shot_changed;
-    } LiveCameraSetupView;
-    s32 i;
+        s32 i;
 
     camera_live_car_count = car_get_count();
-    ((LiveCameraSetupView *)live_camera)->car_index = -1;
+    live_camera->car_index = -1;
     for (i = 0; i < camera_live_car_count; i++) {
         if (car_get_camera_slot(i) == 0) {
-            ((LiveCameraSetupView *)live_camera)->car_index = i;
+            live_camera->car_index = i;
             break;
         }
     }
-    if (((LiveCameraSetupView *)live_camera)->shot_changed != 0) {
-        ((LiveCameraSetupView *)live_camera)->flags |= 0x100000;
+    if (live_camera->shot_changed != 0) {
+        live_camera->flags |= 0x100000;
     }
     if (mode == 1) {
         camera_manager->mode = 9;
     } else if (mode == 2) {
         camera_manager->mode = 10;
-        game_camera_entries->car_index = ((LiveCameraSetupView *)live_camera)->car_index;
+        game_camera_entries->car_index = live_camera->car_index;
     } else if (mode == 4) {
         camera_manager->mode = 9;
     }
@@ -2093,23 +1949,6 @@ extern u8 free_camera_editor_open;
 extern f32 free_camera_ease[6];
 
 
-typedef struct {
-    u32 flags;
-    u16 entries[15];
-    s16 exec_event_count;
-    u16 exec_event;
-    u8 pad_26[0x1E];
-    s16 disp_event_count;
-    u16 disp_event;
-    u8 mode;
-    u8 view_count;
-    u8 current_view;
-    u8 split_type_2p;
-    u8 layout_3p;
-    u8 type;
-    u8 pad_4E[2];
-    TaskManager *exec_event_manager;
-} FixViewManagerView;
 
 
 
@@ -2123,16 +1962,16 @@ void camera_setup_fix_view(s8 type) {
     s16 index;
     s16 result;
 
-    (*(FixViewManagerView * *)&camera_manager)->mode = 0xb;
+    (*(CameraManager * *)&camera_manager)->mode = 0xb;
     camera_fix_view_pose = &fix_camera_pose;
     fix_camera_init(camera_fix_view_pose, get_aspect_ratio());
-    event_set_manager((*(FixViewManagerView * *)&camera_manager)->exec_event_manager);
+    event_set_manager((*(CameraManager * *)&camera_manager)->exec_event_manager);
     result = event_set("FixCameraExec", (TaskCallback)FixCameraExec, camera_fix_view_pose, 0x14);
     {
-        FixViewManagerView *camera = (*(FixViewManagerView * *)&camera_manager);
-        index = camera->exec_event_count;
-        camera->exec_event_count = index + 1;
-        camera->entries[index] = result;
+        CameraManager *camera = (*(CameraManager * *)&camera_manager);
+        index = camera->num_exec_events;
+        camera->num_exec_events = index + 1;
+        camera->exec_events[index] = result;
     }
 }
 
@@ -2194,8 +2033,8 @@ s32 camera_get_viewport_scale(s32 view, f32 *scale_x, f32 *scale_y) {
         *scale_y = 1.0f;
         return 1;
     }
-    *scale_x = ((f32 (*)[2])&obj->viewport_scale_x)[view][0];
-    *scale_y = ((f32 (*)[2])&(*pp)->viewport_scale_x)[view][1];
+    *scale_x = ((f32 (*)[2])&obj->viewports[0].scale_x)[view][0];
+    *scale_y = ((f32 (*)[2])&(*pp)->viewports[0].scale_x)[view][1];
     return 1;
 }
 
@@ -2212,9 +2051,9 @@ void live_camera_set_shake(s32 duration, f32 *delta) {
 
     state = live_camera;
     state->shake_active = 1;
-    state->shake_vel_x += delta[0];
-    state->shake_vel_y += delta[1];
-    state->shake_vel_z += delta[2];
+    state->shake_velocity.x += delta[0];
+    state->shake_velocity.y += delta[1];
+    state->shake_velocity.z += delta[2];
 
     if (duration < 0 || (s32)state->shake_timer < 0) {
         state->shake_timer = -1;
@@ -2236,18 +2075,18 @@ void live_camera_stop_shake(void) {
     value = 0.0f;
     state->shake_active = 0;
     state->shake_timer = 0;
-    state->shake_offset_x = value;
-    state->shake_offset_y = value;
-    state->shake_offset_z = value;
-    state->shake_vel_x = value;
-    state->shake_vel_y = value;
-    state->shake_vel_z = value;
-    state->shake_intr_offset_x = value;
-    state->shake_intr_offset_y = value;
-    state->shake_intr_offset_z = value;
-    state->shake_intr_offset_x = value;
-    state->shake_intr_offset_y = value;
-    state->shake_intr_offset_z = value;
+    state->shake_offset.x = value;
+    state->shake_offset.y = value;
+    state->shake_offset.z = value;
+    state->shake_velocity.x = value;
+    state->shake_velocity.y = value;
+    state->shake_velocity.z = value;
+    state->shake_intr_offset.x = value;
+    state->shake_intr_offset.y = value;
+    state->shake_intr_offset.z = value;
+    state->shake_intr_offset.x = value;
+    state->shake_intr_offset.y = value;
+    state->shake_intr_offset.z = value;
 }
 
 
@@ -2256,7 +2095,7 @@ void live_camera_stop_shake(void) {
 
 // Updates the selected camera state with a movement delta and tracks its highest value.
 void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta) {
-    GameCameraEntry *camera;
+    GameCamera *camera;
 
     if (index < 0) {
         return;
@@ -2273,12 +2112,12 @@ void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta) {
     }
 
     camera->shake_active = 1;
-    camera->shake_vel_x += delta[0];
-    camera->shake_vel_y += delta[1];
-    camera->shake_vel_z += delta[2];
-    camera->shake_intr_vel_x += delta[2];
-    camera->shake_intr_vel_y += delta[1];
-    camera->shake_intr_vel_z += delta[0];
+    camera->shake_velocity.x += delta[0];
+    camera->shake_velocity.y += delta[1];
+    camera->shake_velocity.z += delta[2];
+    camera->shake_intr_velocity.x += delta[2];
+    camera->shake_intr_velocity.y += delta[1];
+    camera->shake_intr_velocity.z += delta[0];
 
     if (duration < 0 || (s32)camera->shake_timer < 0) {
         camera->shake_timer = -1;
@@ -2289,7 +2128,7 @@ void game_camera_set_shake(s16 index, s16 car_index, s32 duration, f32 *delta) {
 
 
 void game_camera_stop_shake(s16 index) {
-    GameCameraEntry *entry;
+    GameCamera *entry;
     f32 value;
 
     if (index >= 0) {
@@ -2300,18 +2139,18 @@ void game_camera_stop_shake(s16 index) {
         value = 0.0f;
         entry->shake_active = 0;
         entry->shake_timer = 0;
-        entry->shake_offset_x = value;
-        entry->shake_offset_y = value;
-        entry->shake_offset_z = value;
-        entry->shake_vel_x = value;
-        entry->shake_vel_y = value;
-        entry->shake_vel_z = value;
-        entry->shake_intr_offset_x = value;
-        entry->shake_intr_offset_y = value;
-        entry->shake_intr_offset_z = value;
-        entry->shake_intr_offset_x = value;
-        entry->shake_intr_offset_y = value;
-        entry->shake_intr_offset_z = value;
+        entry->shake_offset.x = value;
+        entry->shake_offset.y = value;
+        entry->shake_offset.z = value;
+        entry->shake_velocity.x = value;
+        entry->shake_velocity.y = value;
+        entry->shake_velocity.z = value;
+        entry->shake_intr_offset.x = value;
+        entry->shake_intr_offset.y = value;
+        entry->shake_intr_offset.z = value;
+        entry->shake_intr_offset.x = value;
+        entry->shake_intr_offset.y = value;
+        entry->shake_intr_offset.z = value;
     }
 }
 
@@ -2326,7 +2165,7 @@ LiveCamera *live_camera_get(void) {
 }
 
 // Return the array of game cameras.
-GameCameraEntry *game_camera_get(void) {
+GameCamera *game_camera_get(void) {
     return game_camera_entries;
 }
 

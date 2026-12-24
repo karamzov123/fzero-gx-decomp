@@ -76,9 +76,9 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern GamePad pad_buttons[4];
 extern char *car_code_names[];
 
-extern void car_print_tex_list(CarTexList *);
+extern void car_print_tex_list(struct AvTextureList *);
 extern void car_draw_model_tex_info(CarModel *, u8, s16, s16, u32, f32);
-extern u32 av_disp_calc_tex_size(CarTexList *);
+extern u32 av_disp_calc_tex_size(struct AvTextureList *);
 extern u32 av_disp_calc_vtx_num(CarModelInfo *);
 
 extern void car_free_array(void *, s8);
@@ -218,14 +218,14 @@ static void disp_model_info(CarTest *test, CarModelInfo *info) {
     }
 }
 
-static void disp_tex_info(CarTexList *tex) {
+static void disp_tex_info(struct AvTextureList *tex) {
     s8 i;
 
     debug_text_set_pos_in_cells(20, 10);
     debug_text_printf("ntex      :%d\n", tex->count);
-    for (i = 0; i < tex->count; i++) {
+    for (i = 0; i < (u32)tex->count; i++) {
         debug_text_printf("tex[%2d] ", i);
-        debug_text_printf("%3dx%3d mip%d\n", tex->items[i].width, tex->items[i].height, tex->items[i].max_lod);
+        debug_text_printf("%3dx%3d mip%d\n", ((CarTex *)tex->entries)[i].width, ((CarTex *)tex->entries)[i].height, ((CarTex *)tex->entries)[i].max_lod);
     }
 }
 
@@ -433,7 +433,7 @@ void car_test_draw_hud(CarTest *test) {
             disp_model_info(test, info);
         }
         if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
-            CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
+            struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
         break;
@@ -477,7 +477,7 @@ void car_test_draw_hud(CarTest *test) {
         break;
     case CAR_TEST_MODE_SELECT: {
         CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
-        CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
+        struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
 
         font_set_align(0);
         font_set_pos(10.0f, 100.0f);
@@ -532,7 +532,7 @@ void car_test_draw_hud(CarTest *test) {
             disp_model_info(test, info);
         }
         if (PAD_BIT(pad_buttons[1].held.analog, 2)) {
-            CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
+            struct AvTextureList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
         {

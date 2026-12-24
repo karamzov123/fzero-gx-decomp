@@ -10,6 +10,8 @@
 // (librarian).
 
 #include "types.h"
+#include "dol/av_model_archive.h"
+#include "game/cpu_driver.h"
 #include "dol/av_model.h"
 #include "layout_check.h"
 #include "game/vec3.h"
@@ -55,11 +57,7 @@ typedef struct CarTex {
     u16 pad_e;
 } CarTex;
 
-typedef struct CarTexList {
-    u32 count;
-    CarTex *items;
-    struct AvTextureDataFile *file;
-} CarTexList;
+struct AvTextureDataFile;  /* the loaded file behind an AvTextureList (avload.c) */
 
 #include "game/main_rel/parts.h"
 
@@ -219,7 +217,7 @@ typedef struct CarBody {
     u8 run_frames;
     u8 destroy_count;
     u8 air_frames;
-    void *cpu_driver;  /* the CPU driver's state */
+    CpuDriver *cpu_driver;
     TrackQuery *track_queries[4];  /* one per corner */
     CurveCache *curve_cache;
     CarProgress *progress;
@@ -303,7 +301,7 @@ typedef struct Car {
     CarBody *body;
     u8 *part_mtxs;
     CarLod lods[6];
-    CarTexList *tex[4];
+    struct AvTextureList *tex[4];
     u8 lod_mask;
     u8 pad_38D[0x3];
     u32 flags;

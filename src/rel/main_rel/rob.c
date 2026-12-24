@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "minmax.h"
 #include "types.h"
 #include "game/mode.h"
@@ -54,10 +55,6 @@ typedef struct RobMotionQueue {
 } RobMotionQueue;
 CHECK_SIZE(RobMotionQueue, 0x70);
 
-typedef struct RobTestCamera {
-    u8 pad_0[0x1C];
-    f32 fov;
-} RobTestCamera;
 
 /* A .ltt file. */
 typedef struct RobLipFile {
@@ -1899,7 +1896,7 @@ void rob_test_exec(Rob *rob) {
     u16 ids[20];
     s32 id188;
     s32 lines;
-    RobTestCamera *cam;
+    CameraState *cam;
     s32 cur;
     s32 dir;
     s32 part3_motion_id;
@@ -2027,12 +2024,12 @@ void rob_test_exec(Rob *rob) {
             rob_test_is_bg_gray = (rob_test_is_bg_gray + 1) % 2;
             break;
         case 5:
-            cam->fov += step;
-            if (cam->fov > 55.0f) {
-                cam->fov = 55.0f;
+            cam->pers += step;
+            if (cam->pers > 55.0f) {
+                cam->pers = 55.0f;
             }
-            if (cam->fov < 30.0f) {
-                cam->fov = 30.0f;
+            if (cam->pers < 30.0f) {
+                cam->pers = 30.0f;
             }
             break;
         case 6:
@@ -2212,7 +2209,7 @@ void rob_test_exec(Rob *rob) {
     debug_text_printf(rob_test_cursor == 4 ? ">" : " ");
     debug_text_printf("bg_color  : [%s]\n", rob_test_is_bg_gray != 0 ? "GRAY" : "BLACK");
     debug_text_printf(rob_test_cursor == 5 ? ">" : " ");
-    debug_text_printf("perspect  : [%4.1f]\n", cam->fov);
+    debug_text_printf("perspect  : [%4.1f]\n", cam->pers);
     if (rob_test_is_part_info_on != 0) {
         rob_test_print_part(rob, &rob->slots[ROB_BODY], rob_test_cursor == 6);
         rob_test_print_part(rob, &rob->slots[ROB_HAND_R], rob_test_cursor == 7);
@@ -2252,7 +2249,7 @@ void rob_test_exec_list_play(Rob *rob) {
     u16 ids[20];
     MotaPose motion0;
     MotaPose motion;
-    RobTestCamera *cam;
+    CameraState *cam;
     s32 count;
     s32 move;
     s32 step;
@@ -2347,12 +2344,12 @@ void rob_test_exec_list_play(Rob *rob) {
             rob_test_is_bg_gray = (rob_test_is_bg_gray + 1) % 2;
             break;
         case 5:
-            cam->fov += step;
-            if (cam->fov > 55.0f) {
-                cam->fov = 55.0f;
+            cam->pers += step;
+            if (cam->pers > 55.0f) {
+                cam->pers = 55.0f;
             }
-            if (cam->fov < 30.0f) {
-                cam->fov = 30.0f;
+            if (cam->pers < 30.0f) {
+                cam->pers = 30.0f;
             }
             break;
         }
@@ -2470,7 +2467,7 @@ void rob_test_exec_list_play(Rob *rob) {
     debug_text_printf(rob_test_cursor == 4 ? ">" : " ");
     debug_text_printf("bg_color  : [%s]\n", rob_test_is_bg_gray != 0 ? "GRAY" : "BLACK");
     debug_text_printf(rob_test_cursor == 5 ? ">" : " ");
-    debug_text_printf("perspect  : [%4.1f]\n", cam->fov);
+    debug_text_printf("perspect  : [%4.1f]\n", cam->pers);
     debug_text_set_pos_in_cells(1, 0xB);
 
     for (i = 0; i < rob_test_motion_list->count; i++) {

@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
@@ -66,11 +67,6 @@ struct PhysRandSeed {
 
 
 
-typedef struct {
-    u8 pad_0[0x8];
-    f32 pers;
-    f32 asp;
-} Camera;
 
 
 typedef struct {
@@ -3871,7 +3867,7 @@ delta.y=0.0f;
 mathutil_mtxA_rotate_x(0x4000);
 f=phys_vec_sq_len(&delta);
 if((2.0f+size)*(2.0f+size)>=f) {
-if(((struct { u8 pad_0[0xa4]; s16 view_preset; } *)game_camera_get())->view_preset==0) continue;
+if(((GameCamera *)game_camera_get())->view_preset==0) continue;
 mem_util_copy(&facing,&car->ground_normal,12);
 mathutil_quat_from_two_vecs( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
@@ -3927,16 +3923,16 @@ static void phys_stripped_model_names(char *name) {
 }
 
 void PhysShadowPreRend(void) {
-    Camera *camera;
+    GameCamera *camera;
     f32 fov_y;
 
     if ((phys_shadow.flags & (0xFFFFFFFFu << 31)) == 0) {
         return;
     }
 
-    camera = ((Camera *)game_camera_get());
+    camera = ((GameCamera *)game_camera_get());
     phys_shadow.block.view.fov_y = camera->pers;
-    camera = ((Camera *)game_camera_get());
+    camera = ((GameCamera *)game_camera_get());
     fov_y = phys_shadow.block.view.fov_y;
     phys_shadow.block.view.aspect = camera->asp;
 

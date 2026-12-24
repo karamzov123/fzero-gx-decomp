@@ -1,3 +1,4 @@
+#include "game/cpu_driver.h"
 #include "minmax.h"
 #include "types.h"
 #include "dol/mathutil.h"
@@ -20,21 +21,6 @@ typedef struct {
 
 typedef struct {
     u32 flags;
-    f32 steer;
-    f32 pitch;
-    f32 accel;
-    f32 brake;
-    f32 slide;
-    f32 target;
-    f32 lateral; /* wanted position */
-    f32 prev_lateral;
-    f32 line_slack;
-    u8 pad_28[0xA];
-    u8 mode;
-} CpuBlock;
-
-typedef struct {
-    u32 flags;
     s16 id;
     s16 kind;
     u8 pad_8[0x74];
@@ -46,12 +32,12 @@ typedef struct {
     u8 pad_180[4];
     f32 energy;
     u8 pad_188[0x2FC];
-    CpuBlock *cpu_driver;
+    CpuDriver *cpu_driver;
 } Machine;
 #include "game/story_progress.h"
 extern u32 game_rand_seed;
 extern CarProgress *car_get_progress(s32 index);
-extern void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress);
+extern void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress);
 extern void EnemyControlMain(Machine *car);
 extern void * phys_get_obj(s16 type, s16 index);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
@@ -112,7 +98,7 @@ static inline f64 mind(f64 a, f64 b) {
     return b;
 }
 
-static inline void cpu_pedals(CpuBlock *ai, f32 brake, f32 accel) {
+static inline void cpu_pedals(CpuDriver *ai, f32 brake, f32 accel) {
     ai->brake = brake;
     ai->accel = accel;
 }
@@ -132,7 +118,7 @@ static inline f32 progress_ratio(CarProgress *self) {
 /* Built with -opt nopropagation,nodeadstore (units.json). The flag only keeps the dead pedal compare below alive
  * and is part of that stand-in: without the compare, the default flags give the same code. */
 void enemy_ctrl_update_scripted_mode(Machine *m) {
-    CpuBlock *ai;
+    CpuDriver *ai;
     CarProgress *self;
     s8 level;
     CarBody *player_body;
@@ -633,7 +619,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
 /* fzgx:end enemy_ctrl_update_scripted_mode */
 
 /* fzgx:begin enemy_ctrl_steer_to_lateral */
-void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress) {
+void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress) {
     f32 v;
     u16 t;
 
@@ -659,7 +645,7 @@ void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress) {
 void enemy_ctrl_update_formation(Machine *machine) {
     CarProgress *racer;
     CarProgress *player;
-    CpuBlock *ai;
+    CpuDriver *ai;
     f32 offset;
     f32 spacing;
 

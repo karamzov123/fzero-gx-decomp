@@ -1,3 +1,4 @@
+#include "dolphin/ar.h"
 #include "minmax.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
@@ -14,20 +15,6 @@
 #include "rel/main_rel/load_handle.h"
 #include "sdk_addresses.h"
 #include "rel/main_rel/sprite_api.h"
-
-/* ARAM DMA request queue (ARQ), Dolphin SDK names */
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
-
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
 
 extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length,
                            ARQCallback callback);
@@ -119,9 +106,9 @@ ARQRequest load_async_requests[16];      /* ARQ ring requests */
 LoadCallback load_async_callbacks[16];    /* ARQ ring callbacks */
 u32 load_aram_end;                 /* ARAM end */
 
-void load_stream_aram_done(u32 request);
-void load_aram_read_done(u32 request);
-void load_read_async_done(u32 callback_arg);
+void load_stream_aram_done(uintptr_t request);
+void load_aram_read_done(uintptr_t request);
+void load_read_async_done(uintptr_t callback_arg);
 int load_is_reading(void);
 void load_stream_read_done(s32 result, DVDFileInfo *info);
 void load_stream_clear_read_state(s32 result, DVDFileInfo *info);
@@ -165,7 +152,7 @@ void load_init(void) {
     load_stream_buffer_size = 0x1E000;
 }
 
-void load_stream_aram_done(u32 request) {
+void load_stream_aram_done(uintptr_t request) {
     load_stream_aram_busy = 0;
 }
 
@@ -369,7 +356,7 @@ intptr_t load_close(LoadHandle *handle) {
     return result;
 }
 
-void load_aram_read_done(u32 request) {
+void load_aram_read_done(uintptr_t request) {
     load_aram_read_busy = 0;
 }
 
@@ -419,7 +406,7 @@ uintptr_t load_read_async(LoadHandle *handle, void *addr, s32 length, u32 offset
 }
 
 /* arg0 is passed straight through to the slot's callback (r3 is untouched before bctrl). */
-void load_read_async_done(u32 callback_arg) {
+void load_read_async_done(uintptr_t callback_arg) {
     LoadCallback f;
     u8 v;
 

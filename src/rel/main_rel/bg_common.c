@@ -1763,21 +1763,14 @@ extern void *load_get_start_addr(void *);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 
-/* local views of the two models this function reads from the common model list (scene_models[2]): a texture
- * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
-typedef struct {
-    AvModel header;
-    AvTexture textures[1];
-} StarterCompoModel;
-
 
 void starter_load_compo(void) {
     char name[0x80];
     LoadHandle info;
-    StarterCompoModel *models[2];
+    AvModel *models[2];
     s32 j;
     AvModelEntry *set;
-    StarterCompoModel *model;
+    AvModel *model;
     s16 k;
     s16 i;
     AvTexture *tex;
@@ -1823,12 +1816,12 @@ void starter_load_compo(void) {
     starter_compo_tex_obj_count = 0;
     starter_compo_state = 1;
     set = scene_models[SCENE_MODELS_RACE]->entries;
-    models[0] = (StarterCompoModel *)set[6].model;
-    models[1] = (StarterCompoModel *)set[7].model;
+    models[0] = set[6].model;
+    models[1] = set[7].model;
     for (j = 0; j < 2; j++) {
         model = models[j];
-        tex = model->textures;
-        for (k = 0; k < model->header.textureCount; k++) {
+        tex = (AvTexture *)(model + 1);
+        for (k = 0; k < model->textureCount; k++) {
             if (tex->replaceable == 1) {
                 starter_compo_tex_objs[starter_compo_tex_obj_count++] = (uintptr_t)tex->object;
                 GXInitTexObj(tex->object, starter_compo_images[starter_compo_image_index], 0x80,

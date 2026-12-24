@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
@@ -30,49 +31,21 @@ typedef signed short s16;
 
 typedef unsigned char u8;
 
-typedef struct GoalMoveResetCamera {
-u8 pad_00[0xA4];
-s16 view_preset;
-} GoalMoveResetCamera;
 
 
 
 typedef float f32;
 
-typedef struct GoalMoveUpdateCamera {
-u8 pad_00[0x78];
-s16 state_timer;
-u8 pad_7A[0x2A];
-s16 view_preset;
-} GoalMoveUpdateCamera;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} CamPointVec;
+typedef Vec3 CamPointVec;
 
 typedef Vec3 CameraResetVec;
 
-typedef struct CamExecVec {
-f32 x;
-f32 y;
-f32 z;
-} CamExecVec;
+typedef Vec3 CamExecVec;
 
 
-typedef struct camera_get_position_delta_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} camera_get_position_delta_Vec3;
+typedef Vec3 camera_get_position_delta_Vec3;
 
-typedef struct ViewPresetCamera {
-    s16 pad_00;
-    s16 car_index;
-    u8 pad_04[0xA0];
-    s16 view_preset;
-} ViewPresetCamera;
 
 typedef struct CameraOutput {
     f32 y0;
@@ -92,77 +65,13 @@ typedef struct CameraOutput {
 
 typedef CamExecVec V90;
 
-typedef struct {
-    u8 pad_0[2];
-    s16 car_index;
-    u8 pad_4[0xA2];
-    s16 saved_view_preset;
-    s16 state;
-} ViewPresetSelectCamera;
 
-typedef struct LiveCameraVec {
-    f32 values[3];
-} LiveCameraVec;
-
-typedef struct GameCameraShakeView {
-    u8 pad_00[0x10];
-    LiveCameraVec position;
-    u8 pad_1C[0xC];
-    LiveCameraVec position2;
-    u8 pad_34[0x74];
-    s16 state;
-    u8 pad_AA[0x62];
-    s32 shake_active;
-    s32 timer;
-    LiveCameraVec saved;
-    LiveCameraVec offset;
-    LiveCameraVec velocity;
-    LiveCameraVec saved2;
-    LiveCameraVec offset2;
-    LiveCameraVec velocity2;
-} GameCameraShakeView;
+typedef Vec3 LiveCameraVec;
 
 
 
-typedef struct {
-u8 pad_0[0x8];
-f32 pers;
-u8 pad_C[0x6C];
-s16 state_timer;
-u8 pad_7A[0x12];
-Vec3 offset;
-Vec3 intr_offset;
-s16 view_preset;
-u8 pad_A6[0x13E];
-Vec3 blend_start_pos;
-f32 blend_t;
-f32 blend_speed;
-u8 pad_1F8[2];
-s16 roll;
-} GoalMoveLoadCamera;
 
-typedef struct {
-    u8 pad_0[0x2];
-    s16 car_index;
-    u8 pad_4[0x4];
-    f32 pers;
-    u8 pad_C[0x4];
-    Vec3 pos;
-    u8 pad_1C[0xC];
-    Vec3 intr;
-    f32 mtx[3][4];
-    u8 pad_64[0x14];
-    s16 state_timer;
-    u8 pad_7A[0x12];
-    Vec3 offset;
-    Vec3 intr_offset;
-    s16 view_preset;
-    u8 pad_A6[0x14A];
-    f32 blend_t;
-    f32 blend_speed;
-    u8 pad_1F8[0x2];
-    s16 roll;
-} GoalMoveBlendCamera;
+
 
 
 
@@ -176,7 +85,7 @@ extern s32 replay_is_playing(void);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void car_get_pos(s32, void *);
 extern void car_get_body_mtx(int index, void *mtx);
-extern void camera_get_view_preset(ViewPresetCamera *camera, CameraOutput *output);
+extern void camera_get_view_preset(GameCamera *camera, CameraOutput *output);
 extern void mathutil_mtxA_from_view_look_at_roll(CamExecVec *cam, CamExecVec *target, s16 roll);
 #ifdef __MWERKS__
 extern u16 car_get_port(int index);
@@ -189,7 +98,7 @@ extern void *car_get_progress(s32 index);
 extern f32 car_get_speed(int index);
 extern u32 car_get_flags(int index);
 extern void camera_update_view_state(void *);
-extern void camera_update_view_preset(ViewPresetSelectCamera *cam);
+extern void camera_update_view_preset(GameCamera *cam);
 extern void camera_get_car_move(u32 index, camera_get_position_delta_Vec3 *out);
 extern u32 car_has_drifting_corner(u32 index);
 extern f32 car_get_camera_follow_rate(int index);
@@ -197,9 +106,9 @@ extern f32 camera_calc_road_forward_cos(CarBody *body);
 extern s16 car_get_camera_road_up_flag(int index);
 extern void car_get_road_up(int index, u32 *out);
 extern f32 car_get_camera_up_rate(int index);
-extern void game_camera_update_shake(GameCameraShakeView *camera);
-extern void camera_reset_goal_moves(GoalMoveResetCamera *);
-extern void camera_update_goal_moves(GoalMoveUpdateCamera *);
+extern void game_camera_update_shake(GameCamera *camera);
+extern void camera_reset_goal_moves(GameCamera *);
+extern void camera_update_goal_moves(GameCamera *);
 extern u16 car_get_restart_timer(int index);
 extern void car_get_ground_normal(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
@@ -224,7 +133,7 @@ extern int coli_find_nearest_sect(void *, void *);
 extern u32 coli_sweep_course(void *, void *, void *, void *, u32, void *, u32, void *, void *, void *);
 extern void car_get_prev_pos(s32 index, camera_get_position_delta_Vec3 *out);
 extern void camera_load_goal_move(void *camera);
-extern void camera_blend_goal_move(GoalMoveBlendCamera *cam);
+extern void camera_blend_goal_move(GameCamera *cam);
 extern void car_get_tilt_mtx(int index, void *mtx);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
@@ -234,7 +143,7 @@ extern s8 car_get_camera_slot(s32 index);
 
 
 
-void camera_get_view_preset(ViewPresetCamera *camera, CameraOutput *output) {
+void camera_get_view_preset(GameCamera *camera, CameraOutput *output) {
     Car *target;
     Driver *driver;
 
@@ -311,46 +220,8 @@ typedef struct ViewPresetResult {
     f32 z2;
     s16 pitch2;
 } ViewPresetResult;
-typedef struct ViewPresetArgCamera {
-    s16 pad_00;
-    s16 car_index;
-    u8 pad_04[0xA0];
-    s16 view_preset;
-} ViewPresetArgCamera;
 
 
-typedef struct CameraResetState {
-    s16 unused_halfword;
-    s16 car_index;            /* 0x02 */
-    s16 flags;
-    s16 pitch;            /* 0x06 */
-    f32 pers;
-    f32 asp;
-    CameraResetVec pos;    /* 0x10 */
-    u8 pad_1C[0xC];
-    CameraResetVec intr;   /* 0x28 */
-    f32 mtx[3][4];        /* 0x34 */
-    CameraResetVec up_vec;
-    f32 uphill_blend;             /* 0x70 */
-    u8 pad_74[4];
-    s16 state_timer;
-    u8 pad_7A[2];
-    f32 pos_drop;
-    f32 intr_drop;
-    f32 prev_speed;
-    s32 boost_frames;
-    CameraResetVec offset; /* 0x8C */
-    CameraResetVec intr_offset;
-    s16 view_preset;             /* 0xA4 */
-    s16 saved_view_preset;         /* 0xA6 */
-    u16 state;
-    u8 pad_AA[0x1E4 - 0xAA];
-    CameraResetVec blend_start_pos;
-    f32 blend_t;
-    f32 blend_speed;
-    s16 blend_timer;
-    s16 roll;
-} CameraResetState;
 
 
 /* translate the locked-cache matrix A */
@@ -360,7 +231,7 @@ typedef struct CameraResetState {
     mathutil_mtxA_point_z(-10.0f, (Vec3 *)&cam->intr); \
 }
 
-void camera_reset_view(CameraResetState *cam, f32 asp) {
+void camera_reset_view(GameCamera *cam, f32 asp) {
     ViewPresetResult out;
     f32 mtx[3][4];
     CameraResetVec pos;
@@ -371,10 +242,10 @@ void camera_reset_view(CameraResetState *cam, f32 asp) {
         cam->view_preset = game_progress_get_view_preset();
     }
     cam->saved_view_preset = cam->view_preset;
-    camera_get_view_preset( (ViewPresetCamera *)((ViewPresetArgCamera *)cam), (CameraOutput *)(ViewPresetResult *)(&out));
+    camera_get_view_preset( (GameCamera *)((GameCamera *)cam), (CameraOutput *)(ViewPresetResult *)(&out));
     car_get_pos(cam->car_index, &pos);
-    car_get_body_mtx(cam->car_index, cam->mtx);
-    mathutil_mtxA_set_3x3(cam->mtx);
+    car_get_body_mtx(cam->car_index, &cam->mtx);
+    mathutil_mtxA_set_3x3(&cam->mtx);
     mathutil_mtxA_set_translate((Vec3 *)&pos);
     {
         CameraResetVec up = {0.0f, 1.0f, 0.0f};
@@ -394,10 +265,10 @@ void camera_reset_view(CameraResetState *cam, f32 asp) {
     cam->pos_drop = 0.0f;
     cam->intr_drop = 0.0f;
     cam->boost_frames = 0;
-    mathutil_mtxA_set_3x3(cam->mtx);
+    mathutil_mtxA_set_3x3(&cam->mtx);
     mathutil_mtxA_set_translate(&pos);
     mathutil_mtxA_tf_point( (void *)((CamPointVec *)&cam->offset), (void *)((CamPointVec *)&cam->pos));
-    mathutil_mtxA_set_3x3(cam->mtx);
+    mathutil_mtxA_set_3x3(&cam->mtx);
     mathutil_mtxA_set_translate(&cam->pos);
     mathutil_mtxA_rotate_x(cam->pitch);
     camera_update_look(cam);
@@ -417,7 +288,7 @@ void camera_reset_view(CameraResetState *cam, f32 asp) {
         mathutil_mtxA_set_3x3(mtx);
         mathutil_mtxA_set_translate(&car_pos);
     }
-    cam->uphill_blend = camera_update_uphill_blend( (void *)(CameraResetState *)(cam));
+    cam->uphill_blend = camera_update_uphill_blend( (void *)(GameCamera *)(cam));
     cam->state_timer = 0;
     if (cam->view_preset < 5) {
         cam->offset.y = cam->offset.y + (f32)(cam->uphill_blend * (out.y2 - cam->offset.y));
@@ -433,10 +304,10 @@ void camera_reset_view(CameraResetState *cam, f32 asp) {
             half = step / 2.0;
             cam->pitch = angle + half;
         }
-        mathutil_mtxA_set_3x3(cam->mtx);
+        mathutil_mtxA_set_3x3(&cam->mtx);
         mathutil_mtxA_set_translate(&pos);
         mathutil_mtxA_tf_point( (void *)((CamPointVec *)&cam->offset), (void *)((CamPointVec *)&cam->pos));
-        mathutil_mtxA_set_3x3(cam->mtx);
+        mathutil_mtxA_set_3x3(&cam->mtx);
         mathutil_mtxA_set_translate(&cam->pos);
         mathutil_mtxA_rotate_x(cam->pitch);
         camera_update_look(cam);
@@ -449,31 +320,7 @@ typedef struct {
     u32 y;
     u32 z;
 } Triple;
-typedef struct M90 { f32 m[3][4]; } M90;
-struct GameCameraExecState {
-u8 pad_0[2];
-s16 car_index;
-s16 flags, pitch;
-f32 pers, asp;
-V90 pos, prev_pos, intr;
-M90 mtx;
-V90 up_vec;
-f32 uphill_blend, boost_pers;
-s16 state_timer;
-u8 pad_7A[2];
-f32 pos_drop, intr_drop, prev_speed;
-s32 boost_frames;
-V90 offset;
-u8 pad_98[0xC];
-s16 view_preset, saved_view_preset, state;
-u8 pad_AA[2];
-M90 cam_old_mtx, cam_mtx;
-u8 pad_10C[0xD4];
-s32 goal_move_frames;
-V90 blend_start_pos;
-f32 blend_t, blend_speed;
-s16 blend_timer, roll;
-};
+typedef CameraMtx M90;
 typedef struct Output90 {
 f32 y0, z0; s16 pitch0; u8 pad_A[2];
 f32 y1, z1; s16 pitch1; u8 pad_16[2];
@@ -545,7 +392,7 @@ static inline f64 rate_clamp90(f64 v) { f32 lo = 0.01f; return CLAMP_LOW_FIRST(v
  * registers before the first store of each vector, as the setter does; where it stores members one by one, earlier in
  * the function, each store follows its own load. With plain stores 30 rows differ here, all register numbers of the
  * constants. */
-void GameCameraExec(struct GameCameraExecState *cam) {
+void GameCameraExec(GameCamera *cam) {
 CarBody *car_body;
 s8 port;
 s32 is_wheel;
@@ -612,8 +459,8 @@ camera_update_view_state(cam);
 switch (cam->state) {
 case 0: {
 cam->goal_move_frames = 0;
-camera_update_view_preset((ViewPresetSelectCamera *)cam);
-camera_get_view_preset((ViewPresetCamera *)cam, (CameraOutput *)&preset);
+camera_update_view_preset((GameCamera *)cam);
+camera_get_view_preset((GameCamera *)cam, (CameraOutput *)&preset);
 fovt = CLAMP_LOW_FIRST(speed, 0.0f, 1500.0f);
 if (bad90(fovt)) fovt = 0.0f;
 fovt /= 1500.0f;
@@ -795,13 +642,13 @@ mathutil_mtxA_rigid_inv_tf_point((Vec3f *)&cam->intr, (Vec3f *)&local_offset);
 mathutil_mtxA_tf_point(&local_offset, &cam->intr);
 }
 if ((u32)camera_get_view_count() == 1 && replay_is_playing() == 0) game_progress_set_view_preset(cam->saved_view_preset);
-game_camera_update_shake((GameCameraShakeView *)cam);
+game_camera_update_shake((GameCamera *)cam);
 break;
 }
 case 1: {
 u8 *entry;
 GameCameraPose *pose;
-camera_update_view_preset((ViewPresetSelectCamera *)cam);
+camera_update_view_preset((GameCamera *)cam);
 pose = &camera_view_input_offsets[cam->view_preset];
 mathutil_mtxA_set_3x3(&car_mtx);
 mathutil_mtxA_set_translate((Vec3 *)&car_pos);
@@ -810,8 +657,8 @@ mathutil_mtxA_tf_point(&pose->target, &cam->intr);
 cam->pers = ((f32)((cam->pers) + ((55.0) - (cam->pers)) * (0.3)));
 break;
 case 2:
-if (!cam->goal_move_frames) camera_reset_goal_moves((GoalMoveResetCamera *)cam);
-camera_update_goal_moves((GoalMoveUpdateCamera *)cam);
+if (!cam->goal_move_frames) camera_reset_goal_moves((GameCamera *)cam);
+camera_update_goal_moves((GameCamera *)cam);
 cam->goal_move_frames++;
 break;
 case 3: {
@@ -821,7 +668,7 @@ cam->blend_t = 0.0f;
 cam->blend_speed = 0.0f;
 }
 entry = (u8 *)car_get_body(cam->car_index);
-camera_get_view_preset((ViewPresetCamera *)cam, (CameraOutput *)&preset);
+camera_get_view_preset((GameCamera *)cam, (CameraOutput *)&preset);
 {
 #undef OBJ90
 #define OBJ90 ((CarBody *)entry)
@@ -857,7 +704,7 @@ break;
 case 5:
 if (!(car_body->flags2 & 0x10))
 mathutil_vec_lerp(&cam->intr, &car_pos, &cam->intr, 0.2f );
-game_camera_update_shake((GameCameraShakeView *)cam);
+game_camera_update_shake((GameCamera *)cam);
 break;
 case 6: {
 if (cam->blend_timer < 0) {
@@ -873,7 +720,7 @@ mathutil_mtxA_set_translate((Vec3 *)&car_pos);
 { V90 up = {0.0f, 1.0f, 0.0f}; up_goal = up; }
 mathutil_mtxA_tf_vec(&up_goal, &up_goal);
 cam->view_preset = 5;
-camera_get_view_preset((ViewPresetCamera *)cam, (CameraOutput *)&preset);
+camera_get_view_preset((GameCamera *)cam, (CameraOutput *)&preset);
 {
 V90 v = {0.0f, 0.0f, 0.0f};
 v.y = preset.y0;
@@ -898,7 +745,7 @@ mathutil_vec_lerp(&cam->intr, &above_car, &cam->intr, 0.2f );
 mathutil_vec_lerp(&cam->up_vec, &up_goal, &cam->up_vec, 0.2f );
 mathutil_mtx_copy(&car_body->body_mtx, &cam->mtx);
 cam->pers = ((f32)((cam->pers) + ((55.0) - (cam->pers)) * (0.3)));
-game_camera_update_shake((GameCameraShakeView *)cam);
+game_camera_update_shake((GameCamera *)cam);
 break;
 }
 }
@@ -964,12 +811,6 @@ TransitionPreset camera_goal_move_presets[5] = {
 
 #include "mathutil_mtxA_set_translate.h"
 
-struct Self {
-    u8 pad_0[0x2];
-    s16 id;
-    u8 pad_4[0x6C];
-    f32 uphill_blend;
-};
 
 struct Big {
     u8 pad_0[0x30];
@@ -977,7 +818,7 @@ struct Big {
 
 
 f32 camera_update_uphill_blend(void *camera) {
-    struct Self *self = (struct Self *)camera;
+    GameCamera *self = (GameCamera *)camera;
     CarProgress *ent;
     s32 flag;
     u32 sect_id;
@@ -993,13 +834,13 @@ f32 camera_update_uphill_blend(void *camera) {
     f64 scaled;
 
     mathutil_mtxA_push();
-    ent = car_get_progress(self->id);
+    ent = car_get_progress(self->car_index);
     if (ent == 0) {
         return 0.0f;
     }
     flag = ((ent->m_search >> 24) & 1);
-    car_get_pos(self->id, &pos);
-    car_get_body_mtx(self->id, &big);
+    car_get_pos(self->car_index, &pos);
+    car_get_body_mtx(self->car_index, &big);
     mathutil_mtxA_set_3x3(&big);
 
     mathutil_mtxA_set_translate(&pos);
@@ -1035,13 +876,9 @@ extern u32 car_get_flags(int);
 extern u16 car_get_restart_timer(int);
 
 
-typedef struct ViewStateCamera {
-    u8 pad_00[2];
-    s16 car_index;
-} ViewStateCamera;
 
 void camera_update_view_state(void *camera) {
-    ViewStateCamera *obj = (ViewStateCamera *)camera;
+    GameCamera *obj = (GameCamera *)camera;
     s16 cur_state;
     u16 port;
     u8 camera_slot;
@@ -1082,7 +919,7 @@ extern s8 car_get_camera_slot(s32 index);
 
 extern s8 car_get_camera_slot(s32 index);
 
-void camera_update_view_preset(ViewPresetSelectCamera *cam) {
+void camera_update_view_preset(GameCamera *cam) {
     u16 controller;
     CarBody *state;
     s16 value;
@@ -1149,7 +986,7 @@ void camera_get_car_move(u32 index, camera_get_position_delta_Vec3 *out) {
 }
 
 // Resets the camera transition state before refreshing the camera.
-void camera_reset_goal_moves(GoalMoveResetCamera *camera) {
+void camera_reset_goal_moves(GameCamera *camera) {
     camera->view_preset = 0;
     camera_load_goal_move(camera);
 }
@@ -1157,16 +994,16 @@ void camera_reset_goal_moves(GoalMoveResetCamera *camera) {
 
 
 // Advances the camera's transition state and updates its active view.
-void camera_update_goal_moves(GoalMoveUpdateCamera *camera) {
+void camera_update_goal_moves(GameCamera *camera) {
     if (camera->state_timer == 0) {
         camera->view_preset++;
         if (camera->view_preset >= camera_goal_move_count) {
             camera->view_preset = 0;
         }
-        camera_load_goal_move( (GoalMoveLoadCamera *)(GoalMoveUpdateCamera *)(camera));
+        camera_load_goal_move( (GameCamera *)(GameCamera *)(camera));
     }
 
-    camera_blend_goal_move( (GoalMoveBlendCamera *)(GoalMoveUpdateCamera *)(camera));
+    camera_blend_goal_move( (GameCamera *)(GameCamera *)(camera));
 
     if (camera->state_timer != 0) {
         camera->state_timer--;
@@ -1184,7 +1021,7 @@ extern s32 tv_scale_frame_count(u32);
 
 
 void camera_load_goal_move(void *raw_camera) {
-    GoalMoveLoadCamera *camera = (GoalMoveLoadCamera *)raw_camera;
+    GameCamera *camera = (GameCamera *)raw_camera;
 TransitionPreset *preset;
 TransitionKey config;
 Vec3 position;
@@ -1250,7 +1087,7 @@ static void camera_b_stripped_vectors(Vec3 *out) {
     out[1] = b;
 }
 
-void camera_blend_goal_move(GoalMoveBlendCamera *cam) {
+void camera_blend_goal_move(GameCamera *cam) {
     TransitionPreset *preset;
     TransitionKey from;
     TransitionKey to;
@@ -1307,8 +1144,8 @@ void camera_blend_goal_move(GoalMoveBlendCamera *cam) {
         }
         car_get_pos(cam->car_index, &pos);
         car_get_tilt_mtx(cam->car_index, mtx);
-        mathutil_mtx_quat_slerp(cam->mtx, 0.1f, mtx, cam->mtx);
-        mathutil_mtxA_set_3x3(cam->mtx);
+        mathutil_mtx_quat_slerp(&cam->mtx, 0.1f, mtx, &cam->mtx);
+        mathutil_mtxA_set_3x3(&cam->mtx);
         mathutil_mtxA_set_translate((Vec3 *)&pos);
         mathutil_mtxA_tf_point(&cam->offset, &cam->pos);
         mathutil_mtxA_tf_point(&cam->intr_offset, &cam->intr);
@@ -1332,7 +1169,7 @@ f32 camera_calc_road_forward_cos(CarBody *body) {
     return mathutil_vec_cos_between_unchecked(&game_scene_work->scratchVec, &target->road_forward);
 }
 
-void game_camera_update_shake(GameCameraShakeView *camera) {
+void game_camera_update_shake(GameCamera *camera) {
     f64 damping;
     f64 scale;
     f64 second_damping;
@@ -1342,49 +1179,49 @@ void game_camera_update_shake(GameCameraShakeView *camera) {
     u32 time_left;
 
     if (!camera->shake_active) {
-        camera->saved = camera->position;
-        camera->saved2 = camera->position2;
+        camera->shake_saved_pos = camera->pos;
+        camera->shake_saved_intr = camera->intr;
     } else {
         if ((pause_flags & 0x50000000) == 0) {
             damping = (0.75);
             scale = (0.80000000000000004);
             second_damping = (0.71999999999999997);
             for (i = 0; i < 3; i++) {
-                product = damping * (*((camera->offset.values) + i));
-                camera->velocity.values[i] =
-                    ((*((camera->velocity.values) + i)) - product);
+                product = damping * (*(&camera->shake_offset.x + i));
+                (&camera->shake_velocity.x)[i] =
+                    ((*(&camera->shake_velocity.x + i)) - product);
             }
             for (i = 0; i < 3; i++) {
-                camera->velocity.values[i] =
-                    ((*((camera->velocity.values) + i)) * scale);
+                (&camera->shake_velocity.x)[i] =
+                    ((*(&camera->shake_velocity.x + i)) * scale);
             }
             for (i = 0; i < 3; i++) {
-                camera->offset.values[i] =
-                    (*((camera->offset.values) + i)) + (*((camera->velocity.values) + i));
+                (&camera->shake_offset.x)[i] =
+                    (*(&camera->shake_offset.x + i)) + (*(&camera->shake_velocity.x + i));
             }
             for (i = 0; i < 3; i++) {
-                second_product = second_damping * (*((camera->offset2.values) + i));
-                camera->velocity2.values[i] =
-                    ((*((camera->velocity2.values) + i)) - second_product);
+                second_product = second_damping * (*(&camera->shake_intr_offset.x + i));
+                (&camera->shake_intr_velocity.x)[i] =
+                    ((*(&camera->shake_intr_velocity.x + i)) - second_product);
             }
             for (i = 0; i < 3; i++) {
-                camera->velocity2.values[i] =
-                    ((*((camera->velocity2.values) + i)) * damping);
+                (&camera->shake_intr_velocity.x)[i] =
+                    ((*(&camera->shake_intr_velocity.x + i)) * damping);
             }
             for (i = 0; i < 3; i++) {
-                camera->offset2.values[i] =
-                    (*((camera->offset2.values) + i)) + (*((camera->velocity2.values) + i));
+                (&camera->shake_intr_offset.x)[i] =
+                    (*(&camera->shake_intr_offset.x + i)) + (*(&camera->shake_intr_velocity.x + i));
             }
         }
-        psvec_add(&camera->saved.values[0], &camera->offset.values[0],
-                  &camera->position.values[0]);
+        psvec_add(&camera->shake_saved_pos.x, &camera->shake_offset.x,
+                  &camera->pos.x);
         if (!camera->state) {
-            psvec_add(&camera->saved2.values[0], &camera->offset2.values[0],
-                      &camera->position2.values[0]);
+            psvec_add(&camera->shake_saved_intr.x, &camera->shake_intr_offset.x,
+                      &camera->intr.x);
         }
-        if ((pause_flags & 0x50000000) == 0 && camera->timer > 0) {
-            camera->timer--;
-            time_left = camera->timer;
+        if ((pause_flags & 0x50000000) == 0 && camera->shake_timer > 0) {
+            camera->shake_timer--;
+            time_left = camera->shake_timer;
             if ((s32)time_left == 0) {
                 live_camera_stop_shake();
             }

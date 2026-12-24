@@ -1,3 +1,4 @@
+#include "game/sel_machine_config.h"
 #include "minmax.h"
 #include "game/emb_projection.h"
 #include "sofdec/adxt.h"
@@ -342,50 +343,6 @@ typedef struct {
     u8 pad_9[0x17];
 } SelSavedPlayer;
 
-/* sel_config_init */
-typedef struct {
-    u32 player;
-    Rob *robs;
-    Rob (*partner_robs)[2];
-    void *cars;
-    MachineParts *custom_cars;
-    s16 lod;
-    s16 first_color;
-    u32 rob_lod_mask;
-    u8 *player_states;
-    RenderView *car_views;
-    RenderView *rob_views;
-    u32 rob_level;
-    u32 disp_level;
-    u32 rob_color_mask;
-    u32 use_rob_arc;
-    u8 pad_38[0x28];
-    u32 unread_one_word;
-    u8 pad_64[0x4];
-} SelMachineConfigSetup;
-
-
-/* sel_config_main */
-typedef struct {
-    u32 player;
-    Rob *robs;
-    Rob (*partner_robs)[2];
-    u32 cars;
-    MachineParts *custom_cars;
-    s16 lod;
-    s16 first_color;
-    u32 rob_lod_mask;
-    u8 *player_states;
-    u8 *car_views;
-    u8 *rob_views;
-    u32 rob_level;
-    u32 disp_level;
-    u32 rob_color_mask;
-    u32 use_rob_arc;
-    u8 pad_38[0x28];
-    u32 unread_one_word;
-    u8 pad_64[0x4];
-} SelMachineConfigParams;
 
 /* sel_caution_main */
 struct S14 {
@@ -633,7 +590,7 @@ extern void load_set_lock_new_slots(u32);
 extern void scene_models_preload_effects(void);
 s32 sel_changes_car_map;
 s32 sel_machine_leave_timer;
-SelMachineConfigSetup sel_machine_config;
+SelMachineConfig sel_machine_config;
 
 extern u32 game_progress_is_master_class_unlocked(void);
 extern void sels_save_cursor_move_time(s16);
@@ -776,7 +733,7 @@ void _prolog(void) {
     game_save_aram_cursors[7] = 0;
     mem_util_set(sel_custom_car_records, 0, sizeof(sel_custom_car_records));
     sound_scene_begin();
-    sel_screen_states = alloc_zeroed_from_heap(__OSCurrHeap, 0xC24, sel_str_file_sel, 0x2A9);
+    sel_screen_states = alloc_zeroed_from_heap(__OSCurrHeap, 21 * sizeof(RaceSelectScreen), sel_str_file_sel, 0x2A9);
     sel_car_models = alloc_zeroed_from_heap(__OSCurrHeap, 41 * sizeof(Car), sel_str_file_sel, 0x2AA);
     for (i = 0; i < 41; i++) {
         sel_car_models[i].archive_id = -1;
@@ -934,7 +891,7 @@ void _prolog(void) {
 /* fzgx:begin sel_main */
 void sel_main(void) {
     RaceSelect *state;
-    u8 *entry;
+    RaceSelectScreen *screen;
     s16 i;
 
     sel_update_slide();
@@ -964,10 +921,9 @@ void sel_main(void) {
             else active = 0;
         }
         if (active == 0) {
-            entry = (u8 *)race_select.screen_states + (s16)(mode_current_submode - SMD_SEL_MODE) * 148;
+            screen = &race_select.screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
             for (i = 0; i < 4; i++) {
-                sels_update_player_wait(entry + 36);
-                entry += 28;
+                sels_update_player_wait(&screen->player_states[i]);
             }
             if (mode_current_submode != SMD_SEL_CUST_LOAD) {
                 if (fade_is_active() == 0) {
@@ -2936,7 +2892,7 @@ void sel_com_exit(void) {
 void sel_config_init(void) {
     RaceSelect *gs;
     RaceSelect *gs2;
-    SelMachineConfigSetup *desc;
+    SelMachineConfig *desc;
     RaceSelectPlayer *player;
     SelSavedPlayer records[4];
     u32 heap;
@@ -2982,7 +2938,7 @@ void sel_config_init(void) {
     desc->partner_robs = sel_partner_robs;
     desc->cars = sel_car_models;
     desc->custom_cars = sel_custom_car_models;
-    desc->player_states = (u8 *)gs2->screen_states + (mode_current_submode - SMD_SEL_MODE) * 0x94 + 0x24;
+    desc->player_states = gs2->screen_states[mode_current_submode - SMD_SEL_MODE].player_states;
     desc->lod = sel_config_car_lod;
     desc->first_color = sel_car_color;
     desc->rob_lod_mask = sel_rob_lod_mask;
@@ -3473,7 +3429,7 @@ void sel_config_main(void) {
     if (!(gs->flags & 0x40000000) && race_select.mode == 0) {
         switch (sel_get_screen_step( &race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config( (SelMachineConfigParams *)(&(*((SelMachineConfigParams *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
+            result = sels_update_machine_config( (SelMachineConfig *)(&(*((SelMachineConfig *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
                                  (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                                  &sel_disp_event, 1);
             if (result == 1) {
@@ -3533,7 +3489,7 @@ void sel_config_main(void) {
                         if ((pads[i].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            sels_set_player_rob_motion(i, players->players[i].car, ((SelMachineConfigParams *)&sel_machine_config)->robs + i, ((SelMachineConfigParams *)&sel_machine_config)->partner_robs[i], 0,
+                            sels_set_player_rob_motion(i, players->players[i].car, ((SelMachineConfig *)&sel_machine_config)->robs + i, ((SelMachineConfig *)&sel_machine_config)->partner_robs[i], 0,
                                         names, 1);
                             sels_clear_player_state(&race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[i]);
                         }
@@ -3548,7 +3504,7 @@ void sel_config_main(void) {
     } else if (!(gs->flags & 0x40000000) && race_select.mode == 3) {
         switch (sel_get_screen_step( &race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config( (SelMachineConfigParams *)(&(*((SelMachineConfigParams *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
+            result = sels_update_machine_config( (SelMachineConfig *)(&(*((SelMachineConfig *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
                                  (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                                  &sel_disp_event, 1);
             if (result == 1) {
@@ -3608,7 +3564,7 @@ void sel_config_main(void) {
                         if ((pads[k].pressed.buttons >> 9) & 1) {
                             const char *names[1] = {"SEL_WAIT"};
 
-                            sels_set_player_rob_motion(k, players->players[k].car, ((SelMachineConfigParams *)&sel_machine_config)->robs + k, ((SelMachineConfigParams *)&sel_machine_config)->partner_robs[k], 0,
+                            sels_set_player_rob_motion(k, players->players[k].car, ((SelMachineConfig *)&sel_machine_config)->robs + k, ((SelMachineConfig *)&sel_machine_config)->partner_robs[k], 0,
                                         names, 1);
                             sels_clear_player_state(&race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[k]);
                         }
@@ -3621,7 +3577,7 @@ void sel_config_main(void) {
             break;
         }
     } else {
-        result = sels_update_machine_config( (SelMachineConfigParams *)(&(*((SelMachineConfigParams *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
+        result = sels_update_machine_config( (SelMachineConfig *)(&(*((SelMachineConfig *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
                              (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                              &sel_disp_event, 0);
         if (result == 1) {
@@ -5441,7 +5397,7 @@ s16 sel_update_car_map(RaceSelect *setup) {
     s16 custom;
     GamePad *pad;
     SelPilotViewLoadState *view_load;
-    RaceSelectRecord *rec;
+    PlayerWait *rec;
     s16 *slot;
     s64 used;
     s32 state;

@@ -43,11 +43,7 @@ typedef struct {
     u16 timer;
 } LiveCamCourseState;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} LiveCamColiVec;
+typedef Vec3 LiveCamColiVec;
 
 typedef struct {
     f32 m[3][4];

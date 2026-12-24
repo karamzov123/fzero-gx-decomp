@@ -17,6 +17,9 @@ SIZES = {'u8': 1, 's8': 1, 'char': 1, 'signed char': 1, 'unsigned char': 1, 'BOO
 BEHIND = re.compile(r'\([\w ]+\*\)\s*\([\w.>-]+ \+ 1\)')     # (Element *)(header + 1), at the cast
 PAD = re.compile(r'(?:^|_)(?:pad|unk|unused|unread|gap|filler)', re.I)
 QUAL = re.compile(r'\b(?:const|volatile|extern|static)\b ?')
+# accessors that hand out a record as void * or u8 *
+ACCESSORS = {'car_get_body': 'CarBody', 'car_get_progress': 'CarProgress', 'phys_get_obj': 'PhysObj', 'coli_get_state': 'ColiState',
+             'free_camera_get': 'CameraState', 'game_camera_get': 'GameCamera'}
 
 
 def clang(target, *more):
@@ -95,11 +98,14 @@ def scan(path):
         elif kind == 'CompoundStmt' and stack and stack[-1][1] == 'fn': stack[-1][2][2] = True
         if stack and stack[-1][1] == 'cast' and types:
             to = stack[-1][2]; fr = record(types[0])
-            if kind == 'ImplicitCastExpr' and 'LValueToRValue' not in rest and 'Decay' not in rest: pass
+            call = kind == 'DeclRefExpr' and re.search(r"Function 0x\w+ '(\w+)'", rest)
+            if call: fr = ACCESSORS.get(call[1])
+            if kind in ('CallExpr', 'ParenExpr') and not fr: pass
+            elif kind == 'ImplicitCastExpr' and 'LValueToRValue' not in rest and ('Decay' not in rest or 'FunctionToPointerDecay' in rest): pass
             else:
                 at = stack.pop()[3]
                 if fr and fr != to: casts.add((to, fr, *at))
-        if kind == 'CStyleCastExpr' and types and '*' in types[0] and record(types[0]): stack.append((d, 'cast', record(types[0]), begin or (line, 1)))
+        if (kind == 'CStyleCastExpr' or kind == 'ImplicitCastExpr' and '<BitCast>' in rest) and types and '*' in types[0] and record(types[0]): stack.append((d, 'cast', record(types[0]), begin or (line, 1)))
     names = {r for _, rs, _ in decls for r in rs if r} | {x for c in casts for x in c[:2]}
     return path, decls, casts, {n: tuple(leaves(n, small, big)) for n in names}
 
@@ -119,7 +125,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('-')]
     files = [f for f in subprocess.run(['git', 'ls-files', 'src'], capture_output=True, text=True).stdout.split() if f.endswith('.c')]
     with cf.ProcessPoolExecutor(8) as pool: res = list(pool.map(scan, files, chunksize=4))
-    lay = {f: l for f, _, _, l in res}; by = collections.defaultdict(dict); defs = {}
+    lay = {f: l for f, _, _, l in res}; anywhere = {n: v for l in lay.values() for n, v in l.items() if v}; by = collections.defaultdict(dict); defs = {}
     for f, decls, _, _ in res:
         for name, recs, isdef in decls:
             old = by[name].get(f)
@@ -137,6 +143,7 @@ def main():
     for f, _, casts, l in res:
         text = open(f, encoding='utf-8', errors='replace').read().split('\n')
         for to, fr, line, col in casts:
+            if fr in ACCESSORS.values() and not l.get(fr): l = {**l, fr: anywhere.get(fr)}
             if not l.get(to) or not l.get(fr): continue
             a, b = (to, fr) if len(l[to]) <= len(l[fr]) else (fr, to)
             bad = breaks(l[a], l[b])

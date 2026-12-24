@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/av_model_archive.h"
 #include "game/scene_models.h"
@@ -26,7 +27,6 @@ typedef struct { u8 pad_0[0x4]; u32 flags; u8 pad_8[0x18]; u32 material_offset; 
 typedef struct { ClothVec v; u8 pad_C[0x34]; } ClothCalcVertex;
 typedef Vec3 ClothLineVec;
 typedef struct { ClothLineVec pos; GXColor color; } ClothLineVertex;
-typedef struct { u8 pad_0[0x10]; ClothLineVec intr; } ClothCamera;
 typedef struct { u32 model_count; char name[0x100]; } ClothTestModel;
 
 /* The cloth test's state (cloth_test_state..8527C below): the model table, the cloth's nodes (0x44 bytes: flags, kind,
@@ -51,7 +51,6 @@ struct ClothModel { u8 pad_0[0x4]; u32 flags; u8 pad_8[0x18]; u32 material_offse
 struct ClothVerticesModel { u8 pad_0[4]; u32 flags; u8 pad_8[0x18]; u32 material_offset; };
 struct ClothHeaderModel { u8 pad_0[4]; u32 flags; };
 typedef Vec3 ClothDangleVec;
-typedef struct { u8 pad_0[0x10]; ClothDangleVec intr; } ClothDangleCamera;
 typedef Vec3 ClothSpinVec;
 
 #include "game/pad_state.h"
@@ -197,7 +196,7 @@ break;
 }
 
 void cloth_disp_task(void) {
-    ClothCamera *cam;
+    CameraState *cam;
     AvModelArchive *table;
     ClothObj *model;
     ClothLineVertex v[2];
@@ -222,7 +221,7 @@ void cloth_disp_task(void) {
     debug_text_set_pos_in_cells(3, 3);
     debug_text_printf("Cloth Test [%s] %d\n", cloth_test_models[cloth_test_file_index].name, cloth_test_model_index);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(&cam->intr);
+    mathutil_mtxA_translate(&cam->at);
     mathutil_mtxA_scale_uniform(0.5f);
     gxutil_load_pos_nrm_mtxA();
     objput_draw_model_immediate(common_models->entries[4].model);
@@ -712,7 +711,7 @@ struct ClothArchiveModel;
 void cloth_update_dangle_mode(void) {
     ClothObj *model;
     ClothDangleVertex *out;
-    ClothDangleCamera *cam;
+    CameraState *cam;
     CasEdge *e;
     u32 i;
     u32 j;
@@ -771,8 +770,8 @@ void cloth_update_dangle_mode(void) {
         a = e->a;
         b = e->b;
         near = 0;
-        da = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->intr));
-        db = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->intr));
+        da = mathutil_sqrt(cloth_distance_sq(&a->pos, &cam->at));
+        db = mathutil_sqrt(cloth_distance_sq(&b->pos, &cam->at));
         if (da < 0.55f || db < 0.55f) {
             near = 1;
         }
@@ -780,26 +779,26 @@ void cloth_update_dangle_mode(void) {
             da = 0.55f / da;
             db = 0.55f / db;
             if ((a->flags & 1) == 0 && da > 1.0f) {
-                v.x = a->pos.x - cam->intr.x;
-                v.y = a->pos.y - cam->intr.y;
-                v.z = a->pos.z - cam->intr.z;
+                v.x = a->pos.x - cam->at.x;
+                v.y = a->pos.y - cam->at.y;
+                v.z = a->pos.z - cam->at.z;
                 v.x *= da;
                 v.y *= da;
                 v.z *= da;
-                a->pos.x = v.x + cam->intr.x;
-                a->pos.y = v.y + cam->intr.y;
-                a->pos.z = v.z + cam->intr.z;
+                a->pos.x = v.x + cam->at.x;
+                a->pos.y = v.y + cam->at.y;
+                a->pos.z = v.z + cam->at.z;
             }
             if ((b->flags & 1) == 0 && db > 1.0f) {
-                v.x = b->pos.x - cam->intr.x;
-                v.y = b->pos.y - cam->intr.y;
-                v.z = b->pos.z - cam->intr.z;
+                v.x = b->pos.x - cam->at.x;
+                v.y = b->pos.y - cam->at.y;
+                v.z = b->pos.z - cam->at.z;
                 v.x *= db;
                 v.y *= db;
                 v.z *= db;
-                b->pos.x = v.x + cam->intr.x;
-                b->pos.y = v.y + cam->intr.y;
-                b->pos.z = v.z + cam->intr.z;
+                b->pos.x = v.x + cam->at.x;
+                b->pos.y = v.y + cam->at.y;
+                b->pos.z = v.z + cam->at.z;
             }
         }
     }

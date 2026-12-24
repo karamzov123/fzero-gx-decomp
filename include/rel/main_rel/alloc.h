@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_ALLOC_H
 
 #include "types.h"
+#include "game/camera.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/main_rel/globals.h"
 
@@ -33,27 +34,7 @@ extern u32 debug_save_buffer;
 // debug_save_last: .bss size 0x20, 2 refs from alloc.c
 extern u32 debug_save_last[8];
 
-// live_camera: .bss size 0x4, 2 refs from alloc.c
-typedef struct {
-    u8 pad_0[0x2];
-    s16 shot;  // 2 loads, 0 stores
-    u8 pad_4[0x2];
-    s16 car_index;  // 1 loads, 0 stores
-    u8 pad_8[0xA4];
-    u32 shake_active;  // 0 loads, 2 stores
-    u32 shake_timer;  // 1 loads, 3 stores
-    u8 pad_B4[0xC];
-    f32 shake_offset_x;  // 0 loads, 1 stores
-    f32 shake_offset_y;  // 0 loads, 1 stores
-    f32 shake_offset_z;  // 0 loads, 1 stores
-    f32 shake_vel_x;  // 1 loads, 2 stores
-    f32 shake_vel_y;  // 1 loads, 2 stores
-    f32 shake_vel_z;  // 1 loads, 2 stores
-    u8 pad_D8[0xC];
-    f32 shake_intr_offset_x;  // 0 loads, 2 stores
-    f32 shake_intr_offset_y;  // 0 loads, 2 stores
-    f32 shake_intr_offset_z;  // 0 loads, 2 stores
-} LiveCamera;
+// live_camera: .bss size 0x4, 0 refs from alloc.c
 extern LiveCamera *live_camera;
 
 // fade_str_fade_ctrl: .data size 0xA, 1 refs from alloc.c (own data block)

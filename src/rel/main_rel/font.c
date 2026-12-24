@@ -1,3 +1,4 @@
+#include "dolphin/ar.h"
 #include "minmax.h"
 #include "dol/avfile.h"
 #include "types.h"
@@ -143,21 +144,6 @@ typedef struct FontBounds {
 
 
 /* font_make_pad_format */
-
-/* font_make_pad_format */
-typedef void (*ARQCallback)(u32);
-
-/* font_make_pad_format */
-typedef struct {
-    void *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
 
 /* font_test_draw */
 typedef struct FontViewer {

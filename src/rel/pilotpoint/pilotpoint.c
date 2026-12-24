@@ -1,3 +1,4 @@
+#include "game/camera.h"
 #include "minmax.h"
 #include "game/rob_motion.h"
 #include "game/machine_parameters.h"
@@ -55,19 +56,9 @@ extern s16 sels_get_chara_car(u32);
 
 /* sprite tint, copied as one word into a packet's color */
 
-typedef struct PPVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} PPVec;
+typedef Vec3 PPVec;
 
 /* camera eye and target */
-typedef struct PPCamera {
-    u32 flags;
-    PPVec eye;
-    PPVec target;
-    u8 pad_1C[8];
-} PPCamera;
 
 extern void mathutil_mtxA_from_view_look_at_roll(PPVec *, PPVec *, s16);
 extern void CalcSingleLight(LightDef *);
@@ -514,7 +505,7 @@ RenderView pilotpoint_machine_view[1];
 RenderView pilotpoint_pilot_view[1];
 s32 pilotpoint_garage_intro_timer;
 s32 pilotpoint_garage_intro_shown;
-PPCamera pilotpoint_camera;
+CameraState pilotpoint_camera;
 PPRect pilotpoint_offer_pilot_scissor;
 PPRect pilotpoint_preview_pilot_scissor;
 s32 pilotpoint_next_submode;
@@ -1982,9 +1973,9 @@ s32 pilotpoint_offer_part_view_callback(s16 *view_index) {
     kind = q;
     slot = v - q * pilotpoint_offer_part_set_count + 1;
 
-    eye = &pilotpoint_camera.eye;
+    eye = &pilotpoint_camera.pos;
     mem_util_set(eye, 0, sizeof(PPVec));
-    at = &pilotpoint_camera.target;
+    at = &pilotpoint_camera.at;
     mem_util_set(at, 0, sizeof(PPVec));
 
     if (kind == 0) {
@@ -2050,16 +2041,16 @@ s32 pilotpoint_offer_pilot_view_callback(s16 *pilot_index) {
 
     obj = pilotpoint_offer_pilot_models[*pilot_index].robs;
     id = sels_get_chara_car(obj->character);
-    pilotpoint_camera.eye.x = 0.55 * -mathutil_sin(0xEEE);
-    pilotpoint_camera.eye.y = 0.83f;
-    pilotpoint_camera.eye.z = 0.55 * -mathutil_sin(0x4EEE);
-    pilotpoint_camera.target.x = 0.0f;
+    pilotpoint_camera.pos.x = 0.55 * -mathutil_sin(0xEEE);
+    pilotpoint_camera.pos.y = 0.83f;
+    pilotpoint_camera.pos.z = 0.55 * -mathutil_sin(0x4EEE);
+    pilotpoint_camera.at.x = 0.0f;
     if (id == 10) {
-        pilotpoint_camera.target.x = 0.06666667f;
+        pilotpoint_camera.at.x = 0.06666667f;
     }
-    pilotpoint_camera.target.y = 0.83f;
-    pilotpoint_camera.target.z = 0.0f;
-    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.eye, &pilotpoint_camera.target, 0);
+    pilotpoint_camera.at.y = 0.83f;
+    pilotpoint_camera.at.z = 0.0f;
+    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.pos, &pilotpoint_camera.at, 0);
     mathutil_mtxA_to_mtxB();
 
     sc = 0.7f;
@@ -2101,17 +2092,17 @@ s32 pilotpoint_preview_machine_view_callback(void) {
     s16 b;
     s16 c;
 
-    mem_util_set(&pilotpoint_camera.eye, 0, sizeof(PPVec));
-    mem_util_set(&pilotpoint_camera.target, 0, sizeof(PPVec));
+    mem_util_set(&pilotpoint_camera.pos, 0, sizeof(PPVec));
+    mem_util_set(&pilotpoint_camera.at, 0, sizeof(PPVec));
     {
         PPVec eye = {0.0f, 10.0f, -5.0f};
-        mem_util_copy(&pilotpoint_camera.eye, &eye, sizeof(PPVec));
+        mem_util_copy(&pilotpoint_camera.pos, &eye, sizeof(PPVec));
     }
     {
         PPVec at = {0.0f, 0.0f, 0.0f};
-        mem_util_copy(&pilotpoint_camera.target, &at, sizeof(PPVec));
+        mem_util_copy(&pilotpoint_camera.at, &at, sizeof(PPVec));
     }
-    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.eye, &pilotpoint_camera.target, 0);
+    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.pos, &pilotpoint_camera.at, 0);
     mathutil_mtxA_to_mtxB();
 
     light_def = &light_menu_def;
@@ -2192,16 +2183,16 @@ s32 pilotpoint_preview_pilot_view_callback(void) {
 
     obj = pilotpoint_find_preview_pilot();
     id = sels_get_chara_car(obj->character);
-    pilotpoint_camera.eye.x = 0.55 * -mathutil_sin(0xEEE);
-    pilotpoint_camera.eye.y = 0.83f;
-    pilotpoint_camera.eye.z = 0.55 * -mathutil_sin(0x4EEE);
-    pilotpoint_camera.target.x = 0.0f;
+    pilotpoint_camera.pos.x = 0.55 * -mathutil_sin(0xEEE);
+    pilotpoint_camera.pos.y = 0.83f;
+    pilotpoint_camera.pos.z = 0.55 * -mathutil_sin(0x4EEE);
+    pilotpoint_camera.at.x = 0.0f;
     if (id == 10) {
-        pilotpoint_camera.target.x = 0.06666667f;
+        pilotpoint_camera.at.x = 0.06666667f;
     }
-    pilotpoint_camera.target.y = 0.83f;
-    pilotpoint_camera.target.z = 0.0f;
-    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.eye, &pilotpoint_camera.target, 0);
+    pilotpoint_camera.at.y = 0.83f;
+    pilotpoint_camera.at.z = 0.0f;
+    mathutil_mtxA_from_view_look_at_roll(&pilotpoint_camera.pos, &pilotpoint_camera.at, 0);
     mathutil_mtxA_to_mtxB();
 
     sc = 0.7f;

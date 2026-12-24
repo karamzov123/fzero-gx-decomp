@@ -1,3 +1,4 @@
+#include "game/sel_machine_config.h"
 #include "minmax.h"
 #include "game/emb_projection.h"
 #include "dolphin/gx/GXStruct.h"
@@ -47,11 +48,7 @@
 #include "game/language.h"
 #include "game/car_id.h"
 
-typedef struct SelVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} SelVec3;
+typedef Vec3 SelVec3;
 
 
 
@@ -1285,22 +1282,6 @@ s32 sels_rob_view_callback(Obj* obj) {
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 
 
-struct CarViewContext {
-    s16 player;
-    u8 pad_2[0xA];
-    Car *cars;
-    CarPart *custom_cars; /* three for each machine */
-    s16 lod;
-    u8 pad_16[6];
-    void *player_states;
-    u8 pad_20[0x18];
-    SelVec3 cam_pos;
-    SelVec3 cam_intr;
-    u32 unavailable[4];
-    u8 pad_60[4];
-    s16 link_index;
-};
-
 
 #include "game/mode.h"
 #include "mathutil_data.h"
@@ -1327,7 +1308,7 @@ static inline void sels_update_car_view_angle(u32 index, s32 decided)
     }
 }
 
-s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
+s32 sels_car_view_callback(SelMachineConfig *ctx, f32 unused_value)
 {
     RaceSelect *select;
     s16 slot_index;
@@ -1383,15 +1364,9 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
         if (angle_index == (u8)link_get_own_index()) {
             s16 decided;
             if (mode_current == MD_SEL) {
-                struct ActiveSlot {
-                    s16 decided;
-                };
-                s32 activeOffset = mode_current_submode * 0x94;
-                u8 *activeData = (u8 *)race_select.screen_states;
-                activeData += activeOffset;
-                decided = ((struct ActiveSlot *)(activeData - 0x7F4))->decided;
+                decided = race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[0].state;
             } else {
-                decided = *(s16 *)ctx->player_states;
+                decided = ctx->player_states->state;
             }
             if (decided) is_decided = 1;
         }
@@ -1400,16 +1375,9 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
         s16 decided;
         angle_index = slot_index;
         if (mode_current == MD_SEL) {
-            struct ActiveSlot {
-                s16 decided;
-            };
-            s32 activeOffset = mode_current_submode * 0x94;
-            u8 *activeData = (u8 *)race_select.screen_states;
-            u8 *activeAddress = activeData + activeOffset;
-            activeAddress += slot_index * 0x1C;
-            decided = ((struct ActiveSlot *)(activeAddress - 0x7F4))->decided;
+            decided = race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[slot_index].state;
         } else {
-            decided = *(s16 *)((u8 *)ctx->player_states + slot_index * 0x1C);
+            decided = ctx->player_states[slot_index].state;
         }
         sels_update_car_view_angle(angle_index, decided);
     }
@@ -1442,7 +1410,7 @@ s32 sels_car_view_callback(struct CarViewContext *ctx, f32 unused_value)
         gxutil_load_pos_nrm_mtxA();
         if (entry->flags & 0x40000000) {
             parts_set_color_record(entry);
-            parts_draw_car(&ctx->custom_cars[index * 3], ctx->lod, 1.0f);
+            parts_draw_car(&ctx->custom_cars[0][index * 3], ctx->lod, 1.0f);
         } else {
             model = &ctx->cars[entry->car];
             car_draw(model, ctx->lod, model, 0, color_index, 1.0f);
@@ -1558,20 +1526,6 @@ void sels_disp_machine_config_ac(void *ctx) {
 
 extern u32 custom_memcard_last_slot[1605];
 
-typedef struct {
-    u8 pad_0[0xE];
-    s16 car;
-    u8 pad_10[0x4];
-    u8 color_bit;
-    u8 pad_15[0xB];
-} RaceSelectPlayerView;
-
-typedef struct {
-    u8 pad_0[0x14];
-    s16 step;
-    u8 pad_16[0x7E];
-} Rec94;
-
 static const GXColor sels_machine_config_black = {0x00, 0x00, 0x00, 0xFF};
 
 void sels_disp_machine_config(void *ctx) {
@@ -1605,8 +1559,8 @@ void sels_disp_machine_config(void *ctx) {
         }
     } else {
         for (i = 0; i < 4; i++) {
-            if (((RaceSelectPlayerView *)work)[i].car != -1) {
-                u8 *mask = &((RaceSelectPlayerView *)work)[i].color_bit;
+            if (work->players[i].car != -1) {
+                u8 *mask = &work->players[i].color_bit;
                 for (bit = 0; bit < 8; bit++) {
                     if (*mask & (1 << bit)) {
                         break;
@@ -1742,7 +1696,7 @@ void sels_disp_machine_config(void *ctx) {
         s16 cur = mode_current_submode;
 
         mode = race_select.mode;
-        step = ((Rec94 *)((u8 *)race_select.screen_states - 0x818))[cur].step;
+        step = race_select.screen_states[cur - SMD_SEL_MODE].step;
         height = 0x9E;
         if ((s16)mode == 0) {
             if (race_select.player_num == 4) {
