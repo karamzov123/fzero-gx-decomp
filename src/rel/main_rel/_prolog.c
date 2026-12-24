@@ -88,7 +88,12 @@ extern void load_init(void);
 extern void peek_z_init(void);
 extern void scene_models_load_common(void);
 extern void *CARDGetDiskID(s32);
+#ifdef __MWERKS__
 extern s32 CARDSetDiskID(s32, CardSlot);
+#else
+extern s32 CARDSetDiskID(s32, const void *);
+#define CARDSetDiskID(chan, slot) (CARDSetDiskID)((chan), &(slot))
+#endif
 extern void av_frame_show_buffer(void);
 extern u32 retrace_get_count(void);
 extern void av_frame_set_retrace_interval(s32);
