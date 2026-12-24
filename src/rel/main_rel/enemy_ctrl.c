@@ -820,10 +820,10 @@ static inline u8 cpu_wanted_state(CarProgress *prog) {
 
 void EnemyControlMain(CarBody *car) {
     f32 boost;
-    f32 a[3];
-    f32 b[3];
-    f32 c[3];
-    f32 d[3];
+    Vec3 a;
+    Vec3 b;
+    Vec3 c;
+    Vec3 d;
     s32 slot;
     f32 v[3];
     f32 distance;
@@ -978,7 +978,7 @@ void EnemyControlMain(CarBody *car) {
         break;
     }
 
-    /* pick a distance car to attack */
+    /* pick &a distance car to attack */
     switch (ai->state) {
     case 3:
     case 4:
@@ -1325,8 +1325,8 @@ void EnemyControlMain(CarBody *car) {
                 ai->zone = 0xFF;
                 ai->zone_type = 0xFF;
             } else {
-                mathutil_mtxA_rigid_inv_tf_point(&car->pos, a);
-                mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_cpu_slots[slot].pos, b);
+                mathutil_mtxA_rigid_inv_tf_point(&car->pos, &a);
+                mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_cpu_slots[slot].pos, &b);
                 use_line = 0;
             }
         }
@@ -1359,25 +1359,25 @@ void EnemyControlMain(CarBody *car) {
                     prev += 512;
                 }
             } while (LINE(ai->lane, prev) == -128);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, idx), a);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, next), c);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, prev), d);
-            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, far), b);
-            a[0] = a[0] * (1.0 - t) + c[0] * t;
-            a[1] = a[1] * (1.0 - t) + c[1] * t;
-            a[2] = a[2] * (1.0 - t) + c[2] * t;
-            b[0] = d[0] * (1.0 - t) + b[0] * t;
-            b[1] = d[1] * (1.0 - t) + b[1] * t;
-            b[2] = d[2] * (1.0 - t) + b[2] * t;
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, idx), &a);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, next), &c);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, prev), &d);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, far), &b);
+            a.x = a.x * (1.0 - t) + c.x * t;
+            a.y = a.y * (1.0 - t) + c.y * t;
+            a.z = a.z * (1.0 - t) + c.z * t;
+            b.x = d.x * (1.0 - t) + b.x * t;
+            b.y = d.y * (1.0 - t) + b.y * t;
+            b.z = d.z * (1.0 - t) + b.z * t;
         }
-        dist = b[0];
+        dist = b.x;
         side = SIGN(dist);
         dist = fabs(dist);
-        angle = -mathutil_atan2(a[0] - b[0], mathutil_distance_2d(a[1], a[2], b[1], b[2]));
+        angle = -mathutil_atan2(a.x - b.x, mathutil_distance_2d(a.y, a.z, b.y, b.z));
         dir = angle > 0 ? 1 : (angle < 0 ? -1 : 0);
         abs_angle = abs(angle);
-        ai->target = ai->lateral + b[0] * scale;
-        ahead = -b[2];
+        ai->target = ai->lateral + b.x * scale;
+        ahead = -b.z;
     } else {
         f32 want_lat = ai->target * road_width;
         f32 off = want_lat - prog->rel_xpos;

@@ -1315,18 +1315,8 @@ void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y) {
 /* fzgx:end hud_draw_energy_meter_split */
 
 /* fzgx:begin hud_update_energy_light */
-static const u32 hud_energy_light_images[7] = {0x940F, 0x9410, 0x9411, 0x9412, 0x9413, 0x9414, 0x9415};
-
 void hud_update_energy_light(Sprite *self) {
-    u32 images[7];
-
-    images[0] = hud_energy_light_images[0];
-    images[1] = hud_energy_light_images[1];
-    images[2] = hud_energy_light_images[2];
-    images[3] = hud_energy_light_images[3];
-    images[4] = hud_energy_light_images[4];
-    images[5] = hud_energy_light_images[5];
-    images[6] = hud_energy_light_images[6];
+    u32 images[7] = {0x940F, 0x9410, 0x9411, 0x9412, 0x9413, 0x9414, 0x9415};
 
     if (self->state < 14) {
         self->packet.image = images[self->state / 2];

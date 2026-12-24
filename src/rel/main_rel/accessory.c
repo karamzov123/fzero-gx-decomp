@@ -1059,7 +1059,7 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
 #define ROPE_BASE(w) (&w->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[w->part]])
 
 void accessory_write_vertices(Accessory *self) {
-    u8 *base;
+    ModelVertex *base;
     u16 *link;
     s32 i;
     s32 j;
@@ -1067,13 +1067,14 @@ void accessory_write_vertices(Accessory *self) {
 
     base = av_disp_get_effective_vertices(self->model);
     mathutil_mtxA_from_mtx(ROPE_BASE(self)->mtx);
+    /* written with bytes: with &base[link[2]].pos MWCC inlines this function in two callers where retail calls it */
     n = self->nodes;
     i = 0;
     while (i < self->node_count) {
         link = (u16 *)n;
         j = 0;
         while (j < n->vertex_count) {
-            mathutil_mtxA_rigid_inv_tf_point(&n->pos, base + link[2] * 0x40);
+            mathutil_mtxA_rigid_inv_tf_point(&n->pos, (Vec3 *)((u8 *)base + link[2] * sizeof(ModelVertex)));
             link++;
             j++;
         }
@@ -1224,14 +1225,14 @@ static inline void accessory_place_fixed_nodes(Accessory *w) {
 }
 
 /* Write each node's position to the vertices it drives. */
-static inline void rope_skin(Accessory *w, u8 *vertices) {
+static inline void rope_skin(Accessory *w, ModelVertex *vertices) {
     u32 i;
     s32 k;
     AccessoryNode *n;
 
     for (i = 0, n = w->nodes; i < w->node_count; i++, n++) {
         for (k = 0; k < n->vertex_count; k++) {
-            mathutil_mtxA_rigid_inv_tf_point(&n->pos, vertices + n->vertices[k] * 0x40);
+            mathutil_mtxA_rigid_inv_tf_point(&n->pos, &vertices[n->vertices[k]].pos);
         }
     }
 }
@@ -1409,7 +1410,7 @@ void accessory_init_gordon_eri_o(Accessory *acc) {
 
 void accessory_update_gordon_eri_o(Accessory *acc) {
     u32 clamp_idx;
-    u8 *vertices;
+    ModelVertex *vertices;
     u32 first_sphere_idx;
     Vec3 v;
     SkeletonJoint *joint4;
@@ -1747,7 +1748,7 @@ void accessory_update_gordon_eri_u(Accessory *self)
     s32 n;
     AccessoryNode *part;
     SkeletonJoint *joint;
-    u8 *vertices;
+    ModelVertex *vertices;
     s32 j;
     AccessoryNode *delta;
 
@@ -1907,7 +1908,7 @@ void accessory_update_eri_o(Accessory *acc) {
  AccessoryNode *a;
  Vec3 dif;
  SkeletonJoint *joint6;
- u8 *vertices;
+ ModelVertex *vertices;
  f32 len;
  AccessoryNode *move_node;
  AccessoryNode *b;
@@ -2040,7 +2041,7 @@ void accessory_update_eri_u(Accessory *self)
     s32 n;
     AccessoryNode *part;
     SkeletonJoint *joint;
-    u8 *vertices;
+    ModelVertex *vertices;
     s32 j;
     AccessoryNode *delta;
 
@@ -2096,7 +2097,7 @@ void accessory_update_falcon_james_accessory(Accessory *acc) {
     Vec3 line_end = {1.0f, 0.0f, 0.0f};
     s16 angle;
     s16 d = 0x100;
-    u8 *base;
+    ModelVertex *base;
     SkeletonJoint *joint;
     u32 n;
     f32 line_dist;
@@ -2143,7 +2144,7 @@ void accessory_update_falcon_james_accessory(Accessory *acc) {
         i = 0;
         while (i < acc->node_count) {
             for (j = 0; j < rec->vertex_count; j++) {
-                mathutil_mtxA_tf_point(&rec->rest, base + rec->vertices[j] * 0x40);
+                mathutil_mtxA_tf_point(&rec->rest, &base[rec->vertices[j]].pos);
             }
             i++;
             rec++;
@@ -2249,7 +2250,7 @@ void accessory_update_falcon_front_o(Accessory *acc) {
  AccessoryNode *clamp_node;
  AccessoryNode *b;
  u32 vi;
- u8 *vertices;
+ ModelVertex *vertices;
  u32 pull_idx;
  AccessoryNode *pull_node;
  f32 len;
@@ -2469,7 +2470,7 @@ void accessory_update_falcon_front_u(Accessory *self) {
             }
 
             {
-                u8 *base = av_disp_get_effective_vertices(self->model);
+                ModelVertex *base = av_disp_get_effective_vertices(self->model);
                 AccessoryNode *entry;
                 int m;
                 u32 n;
@@ -2481,7 +2482,7 @@ void accessory_update_falcon_front_u(Accessory *self) {
                 while (n < self->node_count) {
                     p = (u8 *)entry;
                     for (m = 0; m < entry->vertex_count; m++) {
-                        mathutil_mtxA_rigid_inv_tf_point(&entry->pos, base + ((AccessoryNode *)p)->vertices[0] * 0x40);
+                        mathutil_mtxA_rigid_inv_tf_point(&entry->pos, &base[((AccessoryNode *)p)->vertices[0]].pos);
                         p += 2;
                     }
                     n++;
@@ -2572,7 +2573,7 @@ void accessory_update_james_hair(Accessory *acc) {
  AccessoryNode *p;
  u32 i;
  SkeletonJoint *base;
- u8 *vertices;
+ ModelVertex *vertices;
  Vec3 sphere_center, offset, rest_pos;
  f32 vel_scale;
  f32 len, scale;
@@ -2674,7 +2675,7 @@ void accessory_update_james_hair(Accessory *acc) {
  for(k=0;k<acc->node_count;k++,q++) {
  link=(u16 *)q;
  for(l=0;l<q->vertex_count;link++,l++) {
- mathutil_mtxA_rigid_inv_tf_point(&q->pos,((vertices+(link[2]<<6))));
+ mathutil_mtxA_rigid_inv_tf_point(&q->pos,&vertices[link[2]].pos);
  }
  }
  }
@@ -2824,7 +2825,7 @@ void accessory_update_james_jacket(Accessory *acc) {
  u32 vi;
  AccessoryNode *vn;
  AccessoryLink *l;
- u8 *vertices;
+ ModelVertex *vertices;
  Vec3 target;
  AccessoryNode *clamp_node;
  Vec3 random;
@@ -3037,7 +3038,7 @@ void accessory_update_arrow_mant(Accessory *acc) {
  AccessoryLink *l;
  AccessoryNode *vn;
  s32 kmax;
- u8 *vertices;
+ ModelVertex *vertices;
  AccessoryNode *a;
  Vec3 random;
  AccessoryNode *b;
@@ -3285,7 +3286,7 @@ void accessory_init_shadow_mant(Accessory *obj) {
 
 void accessory_update_shadow_mant(Accessory *acc) {
  u32 wi;
- u8 *vertices;
+ ModelVertex *vertices;
  u32 li;
  u32 k;
  AccessoryLink *l;
@@ -3502,7 +3503,7 @@ void accessory_init_boss_mant(Accessory *obj) {
 
 void accessory_update_boss_mant(Accessory *acc) {
  u32 wi;
- u8 *vertices;
+ ModelVertex *vertices;
  u32 li;
  u32 k;
  AccessoryLink *l;
@@ -3729,7 +3730,7 @@ void accessory_update_boss_eri(Accessory *acc) {
  AccessoryNode *vn;
  Vec3 dif;
  Vec3 target;
- u8 *vertices;
+ ModelVertex *vertices;
  AccessoryNode *b;
  if(acc && acc->model) {
  av_disp_get_effective_vertices(acc->model);
@@ -4337,7 +4338,7 @@ static inline void accessory_move_earring_node(AccessoryNode *p) {
 static inline void accessory_vec_div(Vec3 *v,u32 n) { v->x/=n; v->y/=n; v->z/=n; }
 
 void accessory_update_earring(Accessory *acc) {
-    u8 *vertices;
+    ModelVertex *vertices;
     AccessoryNode *anchor;
     u32 i,j,n;
     AccessoryNode *p;
@@ -4404,7 +4405,7 @@ void accessory_update_earring(Accessory *acc) {
             }
             mathutil_mtxA_from_mtx((acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx) );
             for(i=0,p=acc->nodes;i<acc->node_count;i++,p++)
-                for(j=0;j<p->vertex_count;j++) mathutil_mtxA_rigid_inv_tf_point(&p->pos,vertices+(p->vertices[j]<<6));
+                for(j=0;j<p->vertex_count;j++) mathutil_mtxA_rigid_inv_tf_point(&p->pos,&vertices[p->vertices[j]].pos);
         }
     }
 }
@@ -4823,7 +4824,7 @@ void accessory_update_jack_hair(Accessory *rope) {
     u32 i;
     AccessoryNode *n;
     SkeletonJoint *model;
-    u8 *skin;
+    ModelVertex *skin;
     f32 scale;
     Vec3 delta;
     Vec3 world_point;
@@ -4997,7 +4998,7 @@ void accessory_update_plisia_hair(Accessory *rope) {
     u32 vel_idx;
     AccessoryNode *fixed_node;
     SkeletonJoint *joint8;
-    u8 *vertices;
+    ModelVertex *vertices;
     u32 pull_idx;
     SkeletonJoint *joint7;
     AccessoryNode *p;
@@ -5213,7 +5214,7 @@ void accessory_init_hige(Accessory *obj) {
 
 void accessory_update_hige(Accessory *rope) {
 
-    u8 *vertices;
+    ModelVertex *vertices;
     u32 i;
     AccessoryNode *node;
     SkeletonJoint *model;
@@ -5392,7 +5393,7 @@ void accessory_init_koshi(Accessory *rope) {
 
 
 void accessory_update_koshi(Accessory *acc) {
- u8 *vertices;
+ ModelVertex *vertices;
  u32 li;
  u32 vi;
  u32 k;
@@ -5610,7 +5611,7 @@ void accessory_update_baba_jacket(Accessory *acc) {
  AccessoryNode *vn;
  AccessoryNode *a;
  u32 move_idx;
- u8 *vertices;
+ ModelVertex *vertices;
  AccessoryNode *b;
  Vec3 delta;
  Vec3 random;
@@ -5797,7 +5798,7 @@ void accessory_update_neelsen_momo(Accessory *acc) {
  u32 pull_idx;
  AccessoryNode *clamp_node;
  AccessoryNode *move_node;
- u8 *vertices;
+ ModelVertex *vertices;
  Vec3 dif;
  AccessoryNode *a;
  AccessoryNode *pull_node;
@@ -6001,7 +6002,7 @@ void accessory_update_momo_sune(Accessory *acc) {
  u32 pull_idx;
  AccessoryNode *clamp_node;
  AccessoryNode *move_node;
- u8 *vertices;
+ ModelVertex *vertices;
  Vec3 dif;
  AccessoryNode *a;
  AccessoryNode *pull_node;
@@ -6162,7 +6163,7 @@ void accessory_init_mrs_hair(Accessory *set) {
 
 
 void accessory_update_mrs_hair(Accessory *acc) {
- u8 *vertices;
+ ModelVertex *vertices;
  SkeletonJoint *joint5;
  u32 clamp_idx;
  AccessoryNode *clamp_node;
@@ -6519,7 +6520,7 @@ void accessory_init_neelsen_camera(Accessory *obj) {
 }
 
 void accessory_update_neelsen_camera(Accessory *acc) {
-    u8 *vertices;
+    ModelVertex *vertices;
     AccessoryNode *fn;
     AccessoryNode *b;
     AccessoryNode *na;
@@ -6640,7 +6641,7 @@ void accessory_update_neelsen_camera(Accessory *acc) {
         mathutil_mtxA_from_mtx(acc->owner->slots[ROB_BODY].skeleton->joints[accessory_joint_ids[acc->part]].mtx);
         for (fi = 0, fn = acc->nodes; fi < acc->node_count; fi++, fn++) {
             for (fj = 0, lp = (u16 *)fn; fj < fn->vertex_count; lp++, fj++) {
-                mathutil_mtxA_rigid_inv_tf_point(&fn->pos, ((vertices + (lp[2] << 6))));
+                mathutil_mtxA_rigid_inv_tf_point(&fn->pos, &vertices[lp[2]].pos);
             }
         }
     }
@@ -6779,7 +6780,7 @@ void accessory_update_don_mant(Accessory *acc) {
  AccessoryNode *vn;
  Vec3 random;
  AccessoryNode *a;
- u8 *vertices;
+ ModelVertex *vertices;
  SkeletonJoint *joint6;
  AccessoryNode *b;
  Vec3 push;
@@ -7002,7 +7003,7 @@ static inline void accessory_calc_node_velocity_random(AccessoryNode *n, Vec3 *d
 
 void accessory_update_sherlok_mant_u(Accessory *acc) {
 
-    u8 *fmodel;
+    ModelVertex *fmodel;
     s32 cols;
     u32 k;
     s32 mode;
@@ -7182,7 +7183,7 @@ void accessory_update_sherlok_mant_u(Accessory *acc) {
             y = n->pos.y;
         }
         for (j = 0; (s32)j < n->vertex_count; j++) {
-            mathutil_mtxA_rigid_inv_tf_point(&n->pos, fmodel + (n->vertices[j] << 6));
+            mathutil_mtxA_rigid_inv_tf_point(&n->pos, &fmodel[n->vertices[j]].pos);
         }
         n->pos.y = y;
     }
@@ -7291,7 +7292,7 @@ void accessory_update_sherlok_mant_o(Accessory *self)
     s32 n;
     AccessoryNode *part;
     SkeletonJoint *joint;
-    u8 *vertices;
+    ModelVertex *vertices;
 
     if (self == 0) {
         return;
@@ -7499,7 +7500,7 @@ void accessory_update_spade_mant(Accessory *r) {
     AccessoryLink *link;
     AccessoryNode *a, *b, *n;
     u32 i;
-    u8 *vertices;
+    ModelVertex *vertices;
     u32 solve_iterations;
     u32 compress_count, pass, ndiv;
     f32 hip_x, hip_y, zero, thigh_x0, thigh_x1, shin_y0, shin_x1, shin_y1, outerx, lowx, lowy;
@@ -7779,7 +7780,7 @@ void accessory_update_daigoroh_jacket(Accessory *acc) {
  AccessoryNode *a;
  AccessoryNode *move_node;
  u32 move_idx;
- u8 *vertices;
+ ModelVertex *vertices;
  AccessoryNode *b;
  Vec3 random;
  if(acc && acc->model) {
@@ -7953,7 +7954,7 @@ void accessory_update_lily_jacket(Accessory *acc) {
  AccessoryNode *a;
  AccessoryNode *move_node;
  u32 move_idx;
- u8 *vertices;
+ ModelVertex *vertices;
  AccessoryNode *b;
  Vec3 random;
  if(acc && acc->model) {
@@ -8068,7 +8069,7 @@ void accessory_update_lily_eri(Accessory *acc) {
  SkeletonJoint *joint6;
  Vec3 target2;
  Vec3 dif;
- u8 *vertices;
+ ModelVertex *vertices;
  Vec3 target;
  if(acc && acc->model) {
  av_disp_get_effective_vertices(acc->model);
@@ -8275,7 +8276,7 @@ void accessory_update_digiboy_momo(Accessory *acc) {
  u32 pull_idx;
  AccessoryNode *clamp_node;
  AccessoryNode *move_node;
- u8 *vertices;
+ ModelVertex *vertices;
  Vec3 dif;
  AccessoryNode *a;
  AccessoryNode *pull_node;
@@ -8480,7 +8481,7 @@ void accessory_update_jacket(Accessory *acc) {
  AccessoryNode *vn;
  AccessoryNode *a;
  u32 move_idx;
- u8 *vertices;
+ ModelVertex *vertices;
  AccessoryNode *b;
  Vec3 delta;
  Vec3 random;
@@ -8680,7 +8681,7 @@ void accessory_update_kataate(Accessory *self) {
         }
 
         {
-            u8 *base;
+            ModelVertex *base;
             u8 *p;
             AccessoryNode *entry;
             int m;
@@ -8695,7 +8696,7 @@ void accessory_update_kataate(Accessory *self) {
             while (n < self->node_count) {
                 p = (u8 *)entry;
                 for (m = 0; m < entry->vertex_count; m++) {
-                    mathutil_mtxA_rigid_inv_tf_point(&entry->pos, base + ((AccessoryNode *)p)->vertices[0] * 0x40);
+                    mathutil_mtxA_rigid_inv_tf_point(&entry->pos, &base[((AccessoryNode *)p)->vertices[0]].pos);
                     p += 2;
                 }
                 n++;

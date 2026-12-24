@@ -1068,13 +1068,8 @@ static void sel_static_disp_stripped_head(f32 *out, s32 index, u32 count) {
     out[7] = count;
 }
 
-static const u32 sels_rob_pos[3] = {
-    0x00000000U, 0x00000000U, 0x00000000U
-};
-
 void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s32 mode) {
     u8 buf[60];
-    u32 mask[3];
     s16 e;
     Rob *cur;
     s16 v;
@@ -1100,11 +1095,12 @@ void sels_disp_rob(s16 idx, Vec3 *eye, Vec3 *target, Rob *robs, Rob *partners, s
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
 
-    mask[0] = sels_rob_pos[0];
-    mask[1] = sels_rob_pos[1];
-    mask[2] = sels_rob_pos[2];
-    mathutil_mtxA_from_translate(mask);
-    mathutil_mtxA_to_mtx(buf);
+    {
+        Vec3 rob_pos = {0.0f, 0.0f, 0.0f};
+
+        mathutil_mtxA_from_translate(&rob_pos);
+        mathutil_mtxA_to_mtx(buf);
+    }
 
     for (v = 0; v < 8; v++) {
         if (race_select.players[idx].color_bit & (1 << v)) {
@@ -1924,17 +1920,13 @@ static const GXColor sels_polygon_bg_corner_color_2 = {0x16, 0x18, 0x46, 0xFF};
 static const GXColor sels_polygon_bg_corner_color_3 = {0x16, 0x18, 0x46, 0xFF};
 
 void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
-    struct ModelCenterView {
-        u8 pad_0[0x8];
-        SelVec3 center;
-    };
     AvModelArchive **models;
-    struct ModelCenterView *model_1;
+    AvModel *model_1;
     u32 tex_frame;
-    struct ModelCenterView *model_2;
+    AvModel *model_2;
     f32 cam_pos_y;
     f32 cam_pos_z;
-    struct ModelCenterView *model_0;
+    AvModel *model_0;
     f32 spacing;
     f32 period2;
     f32 step2;
@@ -1947,12 +1939,12 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     s32 i;
     u32 frame;
     f32 base_z;
-    struct ModelCenterView *model_3;
+    AvModel *model_3;
     s32 period2_frames;
     f32 phase;
     u32 frame2;
     f32 base_z2;
-    struct ModelCenterView *model_4;
+    AvModel *model_4;
     s32 period3_frames;
     u32 image_a;
     u32 flags;
@@ -1962,9 +1954,9 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     FontDrawPacket packet;
     SelCamera camera;
     f32 tex_mtx[3][4];
-    f32 model_pos[3];
-    f32 model_scale[3];
-    u32 model_center[3];
+    Vec3 model_pos;
+    Vec3 model_scale;
+    Vec3 model_center;
     f32 old_fovy;
     f32 old_aspect;
     f32 old_near;
@@ -1982,16 +1974,16 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     set_perspective(55.0f, 1.3333334f, 0.1f, 9.0e4f);
     objput_set_z_mode(0, 7, 0);
     models = scene_models;
-    model_pos[0] = 0.0f;
-    model_pos[1] = 0.3f;
-    model_pos[2] = 8.0e1f;
-    model_scale[0] = model_scale[1] = model_scale[2] = 0.2f;
-    model_1 = (struct ModelCenterView *)models[SCENE_MODELS_SEL]->entries[1].model;
-    *(SelVec3 *)model_center = model_1->center;
+    model_pos.x = 0.0f;
+    model_pos.y = 0.3f;
+    model_pos.z = 8.0e1f;
+    model_scale.x = model_scale.y = model_scale.z = 0.2f;
+    model_1 = models[SCENE_MODELS_SEL]->entries[1].model;
+    model_center = model_1->center;
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(1.0f);
     tex_frame = game_frame_count;
@@ -1999,16 +1991,16 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     mathutil_mtxA_to_mtx(tex_mtx);
     av_material_set_tex_mtx(0, tex_mtx);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[1].model);
-    model_pos[0] = 0.0f;
-    model_pos[1] = 0.3f;
-    model_pos[2] = 8.0e1f;
-    model_scale[0] = model_scale[1] = model_scale[2] = 0.18f;
-    model_2 = (struct ModelCenterView *)models[SCENE_MODELS_SEL]->entries[2].model;
-    *(SelVec3 *)model_center = model_2->center;
+    model_pos.x = 0.0f;
+    model_pos.y = 0.3f;
+    model_pos.z = 8.0e1f;
+    model_scale.x = model_scale.y = model_scale.z = 0.18f;
+    model_2 = models[SCENE_MODELS_SEL]->entries[2].model;
+    model_center = model_2->center;
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(1.0f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[2].model);
@@ -2021,12 +2013,12 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     mathutil_mtxA_to_mtxB();
     aspect = get_aspect_ratio();
     set_perspective(3.0e1f, aspect, 0.1f, 9.0e4f);
-    model_pos[0] = 0.0f;
-    model_pos[1] = 0.06f;
-    model_scale[1] = model_scale[0] = 0.16f;
-    model_scale[2] = 0.1f;
-    model_0 = (struct ModelCenterView *)models[SCENE_MODELS_SEL]->entries[0].model;
-    *(SelVec3 *)model_center = model_0->center;
+    model_pos.x = 0.0f;
+    model_pos.y = 0.06f;
+    model_scale.y = model_scale.x = 0.16f;
+    model_scale.z = 0.1f;
+    model_0 = models[SCENE_MODELS_SEL]->entries[0].model;
+    model_center = model_0->center;
     if (reduced != 0) {
     count = 6.0f;
     } else {
@@ -2038,21 +2030,21 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     for (i = 0; (f32)i < count; i++) {
     frame = game_frame_count;
     base_z = (i - 5) * spacing;
-    model_pos[2] = base_z - (spacing * ((frame % period_frames) / period));
+    model_pos.z = base_z - (spacing * ((frame % period_frames) / period));
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[0].model);
     }
     {
-    model_pos[0] = 4.2f;
-    model_pos[1] = 1.8f;
-    model_scale[2] = model_scale[1] = model_scale[0] = 0.2f;
-    model_3 = (struct ModelCenterView *)models[SCENE_MODELS_SEL]->entries[3].model;
-    *(SelVec3 *)model_center = model_3->center;
+    model_pos.x = 4.2f;
+    model_pos.y = 1.8f;
+    model_scale.z = model_scale.y = model_scale.x = 0.2f;
+    model_3 = models[SCENE_MODELS_SEL]->entries[3].model;
+    model_center = model_3->center;
     count = reduced ? 8.0f : 25.0f;
     period2 = 64.0f;
     period2_frames = period2;
@@ -2061,56 +2053,56 @@ void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced) {
     frame2 = game_frame_count;
     base_z2 = (i - 5) * step2;
     phase = (frame2 % period2_frames) / period2;
-    model_pos[2] = base_z2 - (step2 * phase);
+    model_pos.z = base_z2 - (step2 * phase);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    model_pos[0] = -model_pos[0];
+    model_pos.x = -model_pos.x;
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    model_pos[1] = -model_pos[1];
+    model_pos.y = -model_pos.y;
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
-    model_pos[0] = -model_pos[0];
+    model_pos.x = -model_pos.x;
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[3].model);
     }
-    model_pos[0] = 0.0f;
-    model_pos[1] = -0.14f;
-    model_scale[0] = 0.56f;
-    model_scale[1] = 0.4f;
-    model_scale[2] = 0.5f;
-    model_4 = (struct ModelCenterView *)models[SCENE_MODELS_SEL]->entries[4].model;
-    *(SelVec3 *)model_center = model_4->center;
+    model_pos.x = 0.0f;
+    model_pos.y = -0.14f;
+    model_scale.x = 0.56f;
+    model_scale.y = 0.4f;
+    model_scale.z = 0.5f;
+    model_4 = models[SCENE_MODELS_SEL]->entries[4].model;
+    model_center = model_4->center;
     limit3 = reduced ? 0.0f : 2.0e1f;
     period3 = 160.0f;
     period3_frames = period3;
     v14b = 4.0f;
     for (i = 0; i < limit3; i++) {
-    model_pos[2] = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % period3_frames) / period3) * pow(v14b, 1.5);
+    model_pos.z = (i - 5) * pow(v14b, 1.5) - ((game_frame_count % period3_frames) / period3) * pow(v14b, 1.5);
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_translate(model_pos);
-    mathutil_mtxA_scale(model_scale);
-    mathutil_mtxA_translate_neg(model_center);
+    mathutil_mtxA_translate(&model_pos);
+    mathutil_mtxA_scale(&model_scale);
+    mathutil_mtxA_translate_neg(&model_center);
     gxutil_load_pos_nrm_mtxA();
     objput_set_alpha(0.25f);
     objput_draw_model_immediate(models[SCENE_MODELS_SEL]->entries[4].model);
@@ -6148,27 +6140,14 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
 }
 
 
-const u32 sels_story_course_background_image_ids[10] = {
-    0x0000A400U, 0x0000A400U, 0x0000A500U, 0x0000A600U, 0x0000A700U, 0x0000A800U, 0x0000A900U, 0x0000AA00U, 0x0000AB00U, 0x0000AC00U
-};
-
 void sels_disp_course_background(u8 course, int is_record, int is_story) {
-    u32 choices[10];
     FontDrawPacket obj = sprite_default_packet;
     int index;
     if (is_story != 0) {
-        choices[0] = sels_story_course_background_image_ids[0];
-        choices[1] = sels_story_course_background_image_ids[1];
-        choices[2] = sels_story_course_background_image_ids[2];
-        choices[3] = sels_story_course_background_image_ids[3];
-        choices[4] = sels_story_course_background_image_ids[4];
-        choices[5] = sels_story_course_background_image_ids[5];
-        choices[6] = sels_story_course_background_image_ids[6];
-        choices[7] = sels_story_course_background_image_ids[7];
-        choices[8] = sels_story_course_background_image_ids[8];
-        choices[9] = sels_story_course_background_image_ids[9];
+        u32 image_ids[10] = {0xA400, 0xA400, 0xA500, 0xA600, 0xA700, 0xA800, 0xA900, 0xAA00, 0xAB00, 0xAC00};
+
         index = course - 0x24;
-        obj.image = choices[CLAMP_LOW_FIRST(index, 0, 9)];
+        obj.image = image_ids[CLAMP_LOW_FIRST(index, 0, 9)];
     } else {
         obj.image = sels_course_background_image_ids[background_venue_ids[background_index_by_course[course]]];
     }

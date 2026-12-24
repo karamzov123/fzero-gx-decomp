@@ -2850,7 +2850,7 @@ void effect_draw_car_repair(EffectObject *self) {
     f32 v[3];
     object = self->model;
     radius = self->scale;
-    mathutil_mtxA_from_mtxB_translate(&self->pos.x);
+    mathutil_mtxA_from_mtxB_translate(&self->pos);
     mathutil_mtxA_set_3x3_identity();
     psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     distance = mathutil_sqrt(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
@@ -3279,7 +3279,7 @@ void effect_draw_car_thunder02_node(OrdTblNode *node) {
     vec[0]=effect->per_type_vec_a.x -curve_start.x;
     vec[1]=effect->per_type_vec_a.y -curve_start.y;
     vec[2]=effect->per_type_vec_a.z -curve_start.z;
-    mathutil_vec_normalize_len(vec);
+    mathutil_vec_normalize_len((Vec3 *)vec);
     tan_x=vec[0]*tan_len; tan_y=vec[1]*tan_len; tan_z=vec[2]*tan_len;
     vec[0]=tan_x; vec[1]=tan_y; vec[2]=tan_z;
     curve_x=(uintptr_t)(effect_car_thunder02_curve_x);
@@ -4219,21 +4219,21 @@ void effect_update_car_turbo_end(EffectObject *p) {
 /* fzgx:begin effect_draw_car_turbo_end */
 void effect_draw_car_turbo_end(EffectObject *object) {
     f32 value = 1.0f;
-    f32 car_pos[3];
-    f32 world_pos[3];
+    Vec3 car_pos;
+    Vec3 world_pos;
     f32 pz, py, px;
 
-    car_get_pos(object->car_index, car_pos);
+    car_get_pos(object->car_index, &car_pos);
     car_get_body_mtx(object->car_index, av_system_mathutil_data->mtxA);
 
-    px = car_pos[0];
-    py = car_pos[1];
-    pz = car_pos[2];
+    px = car_pos.x;
+    py = car_pos.y;
+    pz = car_pos.z;
 
     mtx_set_translate(LC_MTXA, px, py, pz);
 
-    mathutil_mtxA_tf_point(&object->pos.x, world_pos);
-    mathutil_mtxA_from_mtxB_translate(world_pos);
+    mathutil_mtxA_tf_point(&object->pos, &world_pos);
+    mathutil_mtxA_from_mtxB_translate(&world_pos);
     mathutil_mtxA_rotate_y(object->rot.y);
     mathutil_mtxA_rotate_x(object->rot.x);
     mathutil_mtxA_rotate_z(object->rot.z);
@@ -4898,7 +4898,7 @@ void effect_draw_car_water_smoke(EffectObject *obj) {
 
     model = obj->model;
     mathutil_mtxA_from_mtxB();
-    mathutil_mtxA_tf_point(&obj->pos.x, &value);
+    mathutil_mtxA_tf_point(&obj->pos, &value);
     mathutil_mtxA_from_translate(&value);
     mathutil_mtxA_rotate_z(obj->per_type_short_b);
     memset(&data, 0, sizeof(data));
@@ -5453,7 +5453,7 @@ void effect_draw_car_break_start_ptcl(EffectObject *self) {
     f32 v[3];
     object = self->model;
     radius = self->scale;
-    mathutil_mtxA_from_mtxB_translate(&self->pos.x);
+    mathutil_mtxA_from_mtxB_translate(&self->pos);
     mathutil_mtxA_set_3x3_identity();
     psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     distance = mathutil_sqrt(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
@@ -6008,7 +6008,7 @@ void effect_draw_car_bomb_fire(EffectObject *self) {
 	f32 v[3];
 	object = self->model;
 	radius = self->scale;
-	mathutil_mtxA_from_mtxB_translate(&self->pos.x);
+	mathutil_mtxA_from_mtxB_translate(&self->pos);
 	mathutil_mtxA_set_3x3_identity();
 	mathutil_mtxA_rotate_z(self->rot.z);
 	psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
@@ -6109,7 +6109,7 @@ void effect_draw_car_ufo(EffectObject *this)
     mathutil_mtxA_from_translate_xyz(((game_frame_count % 30)) / 29.0f, 0.0f, 0.0f);
     mathutil_mtxA_to_mtx(buf);
     g = EFFECT_MODEL(EFFECT_MODEL_62);
-    mathutil_mtxA_from_mtxB_translate(&this->pos.x);
+    mathutil_mtxA_from_mtxB_translate(&this->pos);
     mathutil_mtxA_mult_right(sub + 0xEC);
     mathutil_mtxA_rotate_y(this->rot.y);
     mathutil_mtxA_rotate_x(this->rot.x);

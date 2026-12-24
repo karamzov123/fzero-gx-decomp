@@ -183,7 +183,7 @@ void effect_car_update(EffectObject *effect) {
     Vec3 velocity;
     Vec3 ground_normal;
     Vec3 forward;
-    f32 side[3];
+    Vec3 side;
     Vec3 backward;
 
     id = effect->car_index;
@@ -203,8 +203,8 @@ void effect_car_update(EffectObject *effect) {
     mathutil_mtxA_from_mtx(effect->mtx);
     mathutil_mtxA_tf_vec_xyz(&forward,0.0f,0.0f,-1.0f);
     car_get_ground_normal(effect->car_index,&ground_normal);
-    mathutil_vec_cross_prod(&forward, &ground_normal, (Vec3 *)side);
-    mathutil_vec_normalize_len(side);
+    mathutil_vec_cross_prod(&forward, &ground_normal, &side);
+    mathutil_vec_normalize_len(&side);
     car->pos = car_pos;
     car->vel = velocity;
     effect->drag = distance;
@@ -270,7 +270,7 @@ void effect_car_update(EffectObject *effect) {
     if (current_background.index == 4) {
         car_get_progress(id);
         if (coli_get_trigger_area_flags(&effect->pos,1) & 1) {
-            effect_car_spawn_water_jump_ptcl(effect,(Vec3 *)side);
+            effect_car_spawn_water_jump_ptcl(effect,&side);
             if (id != camera_get_current_view_car() || camera_get_view_count() != 0) effect_car_spawn_water_smoke(effect,&ground_normal);
         }
     }
@@ -290,13 +290,13 @@ void effect_car_update(EffectObject *effect) {
             effect_car_spawn_hboard_plane(effect,&backward,0,0.0f);
     }
     if (mask && !is_wrecked && effect->per_type_int) effect_car_spawn_thunder01(effect,&ground_normal);
-    if (!is_wrecked) effect_car_spawn_drift_ptcl(effect,(Vec3 *)side);
+    if (!is_wrecked) effect_car_spawn_drift_ptcl(effect,&side);
     if (flags & 0x10) {
         effect->rot_vel.x = effect_car_clamp(0.0f, 30.0f, (20.0f * speed) / 1200.0f);
     }
     if (effect->rot_vel.x > 0) {
         effect->rot_vel.x--;
-        effect_car_spawn_jump_ptcl(effect,(Vec3 *)side);
+        effect_car_spawn_jump_ptcl(effect,&side);
     }
     if ((flags & 8) || (flags & 0x20000)) {
         if ((effect->flags >> 13) & 1) effect_car_spawn_spin_atk(effect);

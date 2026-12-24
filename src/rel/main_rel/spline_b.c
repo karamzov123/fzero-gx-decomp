@@ -278,8 +278,8 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     Mtx34 mtxD;
     Vec3 pos;
     Vec3 prev_pos;
-    f32 snap[3];
-    f32 offset[3];
+    Vec3 snap;
+    Vec3 offset;
     GXColor cur;
     GXColor newColor;
     s32 n;
@@ -332,36 +332,36 @@ void bg_fir_draw_motes(BgFirWork *obj) {
     F65_DUMMY_QUADS();
 
     mathutil_mtxA_from_mtx(av_system_mathutil_data->mtxB);
-    mathutil_mtxA_rigid_inv_tf_origin((Vec3 *)snap);
-    if (snap[0] < 0.0f) {
-        snap[0] -= 6.0f;
+    mathutil_mtxA_rigid_inv_tf_origin(&snap);
+    if (snap.x < 0.0f) {
+        snap.x -= 6.0f;
     }
-    if (snap[1] < 0.0f) {
-        snap[1] -= 6.0f;
+    if (snap.y < 0.0f) {
+        snap.y -= 6.0f;
     }
-    if (snap[2] < 0.0f) {
-        snap[2] -= 6.0f;
+    if (snap.z < 0.0f) {
+        snap.z -= 6.0f;
     }
-    snap[0] = 6.0f * (s32)(0.16666667f * snap[0]);
-    snap[1] = 6.0f * (s32)(0.16666667f * snap[1]);
-    snap[2] = 6.0f * (s32)(0.16666667f * snap[2]);
-    mathutil_mtxA_translate(snap);
+    snap.x = 6.0f * (s32)(0.16666667f * snap.x);
+    snap.y = 6.0f * (s32)(0.16666667f * snap.y);
+    snap.z = 6.0f * (s32)(0.16666667f * snap.z);
+    mathutil_mtxA_translate(&snap);
     mathutil_mtxA_to_mtx(&mtxA);
     mathutil_mtxA_from_mtx(game_scene_work->prev_view_mtx);
-    mathutil_mtxA_translate(snap);
+    mathutil_mtxA_translate(&snap);
     mathutil_mtxA_to_mtx(&mtxB);
 
     for (i = -1; i <= 1; i++) {
-        offset[2] = 6.0f * i;
+        offset.z = 6.0f * i;
         for (j = -1; j <= 1; j++) {
-            offset[1] = 6.0f * j;
+            offset.y = 6.0f * j;
             for (k = -1; k <= 1; k++) {
-                offset[0] = 6.0f * k;
+                offset.x = 6.0f * k;
                 mathutil_mtxA_from_mtx(&mtxA);
-                mathutil_mtxA_translate(offset);
+                mathutil_mtxA_translate(&offset);
                 mathutil_mtxA_to_mtx(&mtxC);
                 mathutil_mtxA_from_mtx(&mtxB);
-                mathutil_mtxA_translate(offset);
+                mathutil_mtxA_translate(&offset);
                 mathutil_mtxA_to_mtx(&mtxD);
 
                 node = effect->motes;
@@ -373,10 +373,10 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                     size = 2.0f * node->size;
                     grow = CLAMP_LOW_FIRST(3.8f * effect->camera_speed + 1.0f, 1.0f, 20.0f);
                     mathutil_mtxA_from_mtx(&mtxC);
-                    if (test_sphere_in_frustum(node, size * grow) == 0) {
+                    if (test_sphere_in_frustum(&node->pos, size * grow) == 0) {
                         continue;
                     }
-                    mathutil_mtxA_tf_point(node, &pos);
+                    mathutil_mtxA_tf_point(&node->pos, &pos);
                     if (pos.z >= -0.1) {
                         continue;
                     }
@@ -420,19 +420,19 @@ void bg_fir_draw_motes(BgFirWork *obj) {
                         prev_pos.x = prev_pos.x * (pos.z / prev_pos.z);
                         prev_pos.y = prev_pos.y * (pos.z / prev_pos.z);
                         prev_pos.z = pos.z;
-                        snap[0] = prev_pos.x - pos.x;
-                        snap[1] = prev_pos.y - pos.y;
+                        snap.x = prev_pos.x - pos.x;
+                        snap.y = prev_pos.y - pos.y;
                     }
-                    if (0.0f != snap[0] || 0.0f != snap[1]) {
-                        snap[2] = 0.0f;
-                        len = mathutil_vec_normalize_len(snap);
+                    if (0.0f != snap.x || 0.0f != snap.y) {
+                        snap.z = 0.0f;
+                        len = mathutil_vec_normalize_len(&snap);
                         width = 2.0f * size;
-                        pos.x -= size * snap[0];
-                        pos.y -= size * snap[1];
-                        prev_pos.x += size * snap[0];
-                        prev_pos.y += size * snap[1];
+                        pos.x -= size * snap.x;
+                        pos.y -= size * snap.y;
+                        prev_pos.x += size * snap.x;
+                        prev_pos.y += size * snap.y;
                         len += width;
-                        angle = mathutil_atan2(snap[1], snap[0]);
+                        angle = mathutil_atan2(snap.y, snap.x);
                         mathutil_mtxA_from_translate(&pos);
                         mathutil_mtxA_rotate_z(angle);
                         mathutil_mtxA_scale_xyz(len / width, 1.0f, 1.0f);

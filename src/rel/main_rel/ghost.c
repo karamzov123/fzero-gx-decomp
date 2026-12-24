@@ -140,7 +140,7 @@ void ghost_write_aram(u32 aramAddr, void *buf, u32 len);
 extern void * car_get_progress(s32);
 void ghost_calc_race(void);
 void StoryGhostStartDisp(void);
-void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
+void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, void *mtx);
 s32 ghost_pack_float(const void *value);
 u32 ghost_is_spin_attack_sample_due(void);
 s32 ghost_eval_pos(s32 i, V3 *out);
@@ -217,7 +217,7 @@ GMtx ghost_matrices[5];
 GVec ghost_car_positions[5];
 s32 ghost_time_diffs[5];
 u8 ghost_body_matrices[5][0x30];
-u8 ghost_body_positions[5][0xC];
+Vec3 ghost_body_positions[5];
 s32 ghost_lap_time_diff;
 MemcardFileMenu ghost_file_menu;
 /* ARAM transfer completion flag: set by the ARQ callback ghost_aram_done while ghost_write_aram and ghost_read_selected wait on it. */
@@ -1856,9 +1856,9 @@ packed_flag:
                     }
                 }
                 ghost_eval_mtx(i, ghost_body_matrices[i]);
-                ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
+                ghost_eval_pos(i, &ghost_body_positions[i]);
                 if (ghost_shown != 0) {
-                    ghost_update_car_body(&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+                    ghost_update_car_body(&ghost_car_bodies[i], i, &ghost_body_positions[i], &ghost_car_positions[i], ghost_body_matrices[i]);
                 } else {
                     mem_util_set(&ghost_car_bodies[i], 0, sizeof(CarBody));
                 }
@@ -1957,7 +1957,7 @@ void ghost_disp_race(void) {
                 GVec up = {0.0f, 0.34f, 0.0f};
                 mathutil_mtxA_from_identity();
                 mathutil_mtxA_to_mtx(&base_mtx);
-                ghost_update_car_body(&ghost_car_bodies[1], 0, (f32 *)&up, (f32 *)&up, &base_mtx);
+                ghost_update_car_body(&ghost_car_bodies[1], 0, &up, &up, &base_mtx);
                 StoryGhostStartDisp();
                 burner_set_new_burner_brightness(0.3f);
                 burner_create_car_burners(&ghost_car_bodies[1], &ghost_cars[0]->fmi);
@@ -2176,8 +2176,8 @@ void ghost_calc_play(void) {
             }
         }
         ghost_eval_mtx(i, ghost_body_matrices[i]);
-        ghost_eval_pos(i, (V3 *)ghost_body_positions[i]);
-        ghost_update_car_body(&ghost_car_bodies[i], i, (f32 *)ghost_body_positions[i], (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+        ghost_eval_pos(i, &ghost_body_positions[i]);
+        ghost_update_car_body(&ghost_car_bodies[i], i, &ghost_body_positions[i], &ghost_car_positions[i], ghost_body_matrices[i]);
     }
 }
 
@@ -2495,8 +2495,8 @@ void ghost_disp_save_start(void) {
             }
         }
         ghost_eval_mtx(i, ghost_body_matrices[i]);
-        ghost_eval_pos(i, (V3 *)(void *)((V3 *)(void *)(ghost_body_positions[i])));
-        ghost_update_car_body( &ghost_car_bodies[i], i, (f32 *)(void *)(ghost_body_positions[i]), (f32 *)&ghost_car_positions[i], ghost_body_matrices[i]);
+        ghost_eval_pos(i, &ghost_body_positions[i]);
+        ghost_update_car_body( &ghost_car_bodies[i], i, &ghost_body_positions[i], &ghost_car_positions[i], ghost_body_matrices[i]);
     }
     ghost_draw_cars();
 
@@ -3244,7 +3244,7 @@ void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch,
 /* fzgx-tu: ghost_update_car_body */
 
 
-void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
+void ghost_update_car_body(CarBody *body, s32 index, Vec3 *pos, Vec3 *prev_pos, void *mtx) {
     Car *entry;
     f32 dist_sq;
     f32 t;
@@ -3255,12 +3255,12 @@ void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, vo
         body->kind = entry->kind;
     }
 
-    body->pos = *(Vec3 *)pos;
+    body->pos = *pos;
     body->flags = 0x400;
     mathutil_mtx_copy(mtx, body->body_mtx);
     body->camera_slot = 0;
 
-    dist_sq = mathutil_vec_distance_sq((Vec3 *)pos, (Vec3 *)prev_pos);
+    dist_sq = mathutil_vec_distance_sq(pos, prev_pos);
 
     if (dist_sq < 1e+01f) {
         t = mathutil_sqrt(dist_sq / 1e+01f);
@@ -3272,7 +3272,7 @@ void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, vo
         body->accel = 2.5f;
     }
 
-    mathutil_mtxA_from_translate((void *)pos);
+    mathutil_mtxA_from_translate(pos);
     mathutil_mtxA_mult_right(mtx);
     mathutil_mtxA_to_mtx(body->mtx);
 }

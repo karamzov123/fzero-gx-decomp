@@ -138,7 +138,7 @@ void ptclput_draw(void) {
     for (i = 0; i < ptclput_entry_count; i++) {
         e = ptclput_entries[i];
         radius = e.size;
-        mathutil_mtxA_from_mtxB_translate(&e);
+        mathutil_mtxA_from_mtxB_translate(&e.pos);
         mathutil_mtxA_set_3x3_identity();
         /* translation column of the current matrix in the locked cache */
         psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);

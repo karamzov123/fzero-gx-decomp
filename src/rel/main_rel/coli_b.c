@@ -678,7 +678,7 @@ void car_phys_reset_at_speed(CarBody *self, f32 value) {
     amount = factor * self->mass;
     car_phys_reset(self, 1);
     if ((0.0f) != value) {
-        mathutil_mtxA_tf_vec_xyz(&self->momentum.x, 0.0f, 0.0f, -amount);
+        mathutil_mtxA_tf_vec_xyz(&self->momentum, 0.0f, 0.0f, -amount);
         one = 1.0f;
         self->engine_speed = value / 200.0f;
         self->flags |= 0x400;
@@ -1139,7 +1139,7 @@ void car_phys_end_frame(CarBody *car) {
         w->prev_pos = w->contact;
         mathutil_mtxA_tf_point_xyz(&w->contact, w->pos.x, w->pos.y + w->compression - w->rest_length, w->pos.z);
         s->sweep_start = s->world_pos;
-        mathutil_mtxA_tf_point(s, &s->world_pos);
+        mathutil_mtxA_tf_point(&s->pos, &s->world_pos);
     }
     if (!(car->flags2 & 0x10)) {
         y = car->pos.y;

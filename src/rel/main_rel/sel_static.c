@@ -50,7 +50,6 @@
     }
 
 
-typedef struct { s32 values[41]; } MachineMapping;
 
 
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, PlayerWait *states, intptr_t force);
@@ -59,7 +58,6 @@ extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask
 extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);
 extern char sels_rob_arc_path[128];
-extern const u32 sel_car_color_sets[4];
 extern void sels_clear_player_state(PlayerWait *wait);
 extern void sels_load_car_models(Car *cars, s16 first_color, s16 lod);
 extern MachineRecord *sels_get_machine_records(void);
@@ -79,7 +77,6 @@ extern void sels_save_screen_change_time(void);
 #include "game/sel_machine_config.h"
 #include "minmax.h"
 extern void av_load_free_texture_list(void *list);
-extern const MachineMapping sels_car_chara_ids;
 extern void sels_rob_arc_alloc(s32, u32, Rob *);
 extern void sels_load_partner_robs(s16 id, Rob *cars, u32 mask, u32 mask2, s32 tracked);
 extern u8 sels_decide_robs[32];
@@ -94,10 +91,6 @@ u16 sel_own_entry_x;
 u16 sel_own_entry_y;
 
 /* fzgx:begin sels_init_car_color_sets */
-const u32 sel_car_color_sets[4] = {
-    0x000000FFU, 0x8020C0FFU, 0xC08020FFU, 0x2080C0FFU
-};
-
 CarColorSets sels_car_color_sets;
 RaceSelect race_select;
 char sels_rob_arc_path[128];
@@ -114,16 +107,12 @@ volatile u32 game_save_aram_cursors[8]; /* fzgx-allow: S2 handle slots written b
 #define LD (game_get_machine_records_ptr()[i].parts[k].colors[l])
 
 void sels_init_car_color_sets(void) {
-    u32 tbl[4];
+    u32 tbl[4] = {0x000000FFU, 0x8020C0FFU, 0xC08020FFU, 0x2080C0FFU};
     s16 g, r;
     u32 b;
     s16 a;
     s16 i, k, l, j;
 
-    tbl[0] = sel_car_color_sets[0];
-    tbl[1] = sel_car_color_sets[1];
-    tbl[2] = sel_car_color_sets[2];
-    tbl[3] = sel_car_color_sets[3];
     i = 0;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
@@ -206,14 +195,6 @@ void sels_init_machine_config(SelMachineConfig *ctx, TaskManager *main_manager, 
     sels_set_time_limit(0x1E0);
     race_select.show_button_guide = 1;
 }
-const MachineMapping sels_car_chara_ids = {{
-    0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
-    10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-    20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
-    30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
-    40
-}};
-
 /* fzgx:end sels_init_machine_config */
 
 /* fzgx:begin sels_update_machine_config */
@@ -847,11 +828,18 @@ s16 sels_get_stock_car(s16 car) {
 
 /* fzgx:begin sels_get_car_chara_id */
 s16 sels_get_car_chara_id(s16 car) {
-    MachineMapping table = sels_car_chara_ids;
+    s32 chara_ids[41] = {
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+        30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40
+    };
+
     if (car < 0) {
         return 1;
     }
-    return table.values[sels_get_stock_car(car)];
+    return chara_ids[sels_get_stock_car(car)];
 }
 /* fzgx:end sels_get_car_chara_id */
 

@@ -139,7 +139,7 @@ void bg_tow_draw_windows(BgTowWork *work) {
         if (obj->draw_area_mask == 0xFFFFFFFF || (obj->draw_area_mask & current_background.draw_area_mask) != 0) {
             mathutil_mtxA_from_mtxB_mult_right(work->windowMtx[i]);
             mathutil_mtxA_scale(&obj->scale);
-            mathutil_mtxA_translate((u8 *)work->model + 8);
+            mathutil_mtxA_translate(&((AvModel *)work->model)->center);
             gxutil_load_pos_nrm_mtxA();
             mathutil_mtx_from_identity(window_tex_mtx);
             window_tex_mtx[3] = work->window_tex_s[i];
@@ -257,7 +257,7 @@ void bg_tow_draw_search(BgTowWork *work) {
 }
 
 void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotation, s32 all) {
-    f32 *pos;
+    Vec3 *pos;
     CourseObject *part;
     s32 i;
     BgTowSearch *list;
@@ -283,7 +283,7 @@ void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotatio
             continue;
         }
         part = &parts[i + 1];
-        pos = &part->pos.x;
+        pos = &part->pos;
         parts[i + 1] = *list->parts[i];
         parts[i + 1].flags &= 0x7FFFFFFF;
         psvec_add(pos, offset, pos);

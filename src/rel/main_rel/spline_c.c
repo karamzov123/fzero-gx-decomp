@@ -111,7 +111,7 @@ void CalcLights(CalcLightDesc **lights, s32 useOverride, s32 in_view_space, s32 
             mathutil_vec_set_len(-100000.0f, &dir, &pos);
             mathutil_mtxA_tf_point(&pos, &pos);
         } else {
-            mathutil_mtxA_tf_point(light, &pos);
+            mathutil_mtxA_tf_point(&light->pos, &pos);
         }
         mathutil_mtxA_tf_vec(&dir, &dir);
         if (useOverride && light_diffuse_override_flags[idx] != 0) {

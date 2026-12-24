@@ -868,7 +868,7 @@ void burner_flame_draw_node(OrdTblNode *node) {
                                 continue;
                             }
                             {
-                                mathutil_mtxA_tf_point(older, pp);
+                                mathutil_mtxA_tf_point(older, &pp->pos);
                                 pp->pos.x += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
                                 pp->pos.y += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);
                                 pp->pos.z += 0.15f * ((u16)effect_rand15() / 32767.0f - 0.5f);

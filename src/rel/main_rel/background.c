@@ -103,14 +103,6 @@ typedef struct {
 } DrawMtxVec;
 
 
-typedef struct {
-    u8 start_to_flags[8];
-    u32 center_x;
-    u32 center_y;
-    u32 center_z;
-    f32 radius;
-} AvModelCullView;
-
 typedef s32 (*FilterCallback)(u32, void *);
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
 extern void background_draw_objects(void *objects, s32 object_count);
@@ -157,7 +149,7 @@ extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_from_mtxB_translate_xyz(f32 x, f32 y, f32 z);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
-extern void background_pull_mtx_toward_view(void *center, f32 radius);
+extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
 extern void bg_san_get_creature_prev_pos(Vec3 *, s16);
 extern void objput_set_add_color_u8(const u32 *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
@@ -175,7 +167,7 @@ extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
 extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
 extern s32 background_register_start_model(s32 rule_index, void **entry);
-extern void objput_draw_model_culled_mtxA(AvModelCullView *);
+extern void objput_draw_model_culled_mtxA(AvModel *);
 extern void av_disp_draw_model(AvModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
@@ -2160,14 +2152,8 @@ void background_apply_billboard(s32 mode) {
     }
 }
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} PullVec;
-
-void background_pull_mtx_toward_view(void *center, f32 radius) {
-    PullVec value;
+void background_pull_mtx_toward_view(Vec3 *center, f32 radius) {
+    Vec3 value;
     f32 x;
     f32 y;
     f32 z;
@@ -2659,7 +2645,7 @@ void background_draw_start_grid(void) {
     GXColor color = {0, 255, 0, 255};
     Vec3 start = {0.0f, 0.0f, 0.0f};
     Vec3 end = {0.0f, 0.0f, 0.0f};
-    f32 v[3];
+    Vec3 v;
     f32 arr[30];
     s16 angle;
     s32 i;
@@ -2689,17 +2675,17 @@ void background_draw_start_grid(void) {
         f32 cmp;
         mathutil_mtxA_from_mtxB_mult_right(current_background.grid_mtxs + i * 0x30);
         if (current_background.grid_model != 0) {
-            mathutil_mtxA_tf_point((u8 *)current_background.grid_model + 8, v);
-            cmp = ((AvModelCullView *)current_background.grid_model)->radius;
+            mathutil_mtxA_tf_point(&current_background.grid_model->center, &v);
+            cmp = current_background.grid_model->radius;
         } else {
             cmp = 0.0f;
-            psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
+            psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
                 mathutilData->mtxA[0][3]);
         }
-        if (v[2] > cmp) {
+        if (v.z > cmp) {
             arr[i] = 0.0f;
         } else {
-            arr[i] = (400.0f + v[2]) / 100.0f;
+            arr[i] = (400.0f + v.z) / 100.0f;
             if (arr[i] <= 0.0f) {
                 continue;
             }

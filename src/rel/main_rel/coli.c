@@ -778,7 +778,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             for (j = 0; j < model->quad_count; j++, pp += 0x70) {
                 if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &quad_t, (void *)pp, 4, flags, radius) && quad_t <= w->t) {
                     mathutil_mtxA_tf_point(&a, hitPos);
-                    mathutil_mtxA_tf_vec(pp + 4, hitNrm);
+                    mathutil_mtxA_tf_vec(&((ColiSweepPoly *)pp)->n, hitNrm);
                     best = 0;
                     w->t = quad_t;
                     w->flags = model->flags & 0x3800;
@@ -789,7 +789,7 @@ s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags
             for (j = 0; j < model->triangle_count; j++, pp += 0x58) {
                 if (coli_sweep_sphere_poly(&a, &b, &ab_delta, &triangle_t, (void *)pp, 3, flags, radius) && triangle_t <= w->t) {
                     mathutil_mtxA_tf_point(&a, hitPos);
-                    mathutil_mtxA_tf_vec(pp + 4, hitNrm);
+                    mathutil_mtxA_tf_vec(&((ColiSweepPoly *)pp)->n, hitNrm);
                     best = 0;
                     w->t = triangle_t;
                     w->flags = model->flags & 0x3800;
@@ -2908,7 +2908,7 @@ if (t < 0.0f) {
 t = -t;
 }
 width = 2.5f + (0.5f * t);
-mathutil_mtxA_rigid_inv_tf_point(pos, (void *)&local);
+mathutil_mtxA_rigid_inv_tf_point(pos, &local);
 if (-5.0f < local.y && local.y < 10.0f) {
 if (-width < local.x && local.x < width) {
 game_scene_work->coli.surface_flags |= entity->flags & 0x1E0000;
@@ -4656,7 +4656,7 @@ static inline u32 coli_calc_area_flags(void *pos, u32 mask, CourseVolume *vol, s
     result = 0;
     for (i = 0; i < count; i++, vol++) {
         if (vol->flags & mask) {
-            mathutil_mtxA_from_translate(vol);
+            mathutil_mtxA_from_translate(&vol->pos);
             if (vol->rot_z) {
                 mathutil_mtxA_rotate_z(vol->rot_z);
             }
@@ -5771,7 +5771,7 @@ s32 coli_pass_time_extension_gate(Vec3 *end, Vec3 *start, u32 *mask) {
         if (!coli_bit(*mask, i)) {
             continue;
         }
-        mathutil_mtxA_from_translate(gate);
+        mathutil_mtxA_from_translate(&gate->pos);
         if (gate->rot_z) {
             mathutil_mtxA_rotate_z(gate->rot_z);
         }

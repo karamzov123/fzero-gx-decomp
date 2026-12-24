@@ -374,7 +374,7 @@ static inline u8 scale_to_byte(f32 value, f32 scale) {
 
 void bg_san_draw_dust_particle(OrdTblNode *node) {
 	BackgroundQuad obj;
-	u32 stackbuf[3];
+	Vec3 pos;
 	uintptr_t handle;
 	BgSanDust *src;
 	AvModel *model;
@@ -382,8 +382,8 @@ void bg_san_draw_dust_particle(OrdTblNode *node) {
 	src = ((BgSanDustNode *)node)->dust;
 	model = effect_models->entries[EFFECT_MODEL_46].model;
 	mathutil_mtxA_from_mtxB();
-	mathutil_mtxA_tf_point(&src->pos, stackbuf);
-	mathutil_mtxA_from_translate(stackbuf);
+	mathutil_mtxA_tf_point(&src->pos, &pos);
+	mathutil_mtxA_from_translate(&pos);
 	mathutil_mtxA_rotate_z((s16)src->angle);
 	memset(&obj, 0, 0x40);
 	mathutil_mtxA_to_mtx(obj.mtx);

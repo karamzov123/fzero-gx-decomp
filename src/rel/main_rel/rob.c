@@ -4207,7 +4207,7 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
         {
         Vec3 pos = { 0.0f, 0.0f, 0.0f };
         rob_calc_mtxA_joint(rob, joint);
-        mathutil_mtxA_translate(&parts[i]);
+        mathutil_mtxA_translate(&parts[i].pos);
         gxutil_load_pos_nrm_mtxA();
         mathutil_mtxA_tf_point(&pos, &pos);
         depth[i] = pos.z;
@@ -4233,7 +4233,7 @@ void rob_draw_meka_fire(Rob *rob, Skeleton *skeleton) {
         rob_calc_mtxA_joint(rob, joint);
         {
             RobFlame *p = rob_meka_fire_points;
-            mathutil_mtxA_translate(p + order[draw_i]);
+            mathutil_mtxA_translate(&p[order[draw_i]].pos);
         }
         mathutil_mtxA_set_3x3_identity();
         mathutil_mtxA_scale_xyz(scale * (2.5f + (f32)(0.4f * (rand15() / 32767.0f))),

@@ -97,7 +97,7 @@ void bg_draw_sprite_list(s32 count, BgSprite *list) {
                 size = sprites->size;
                 neg = -size;
                 mathutil_mtxA_push();
-                mathutil_mtxA_translate(sprites);
+                mathutil_mtxA_translate(&sprites->pos);
                 mathutil_mtxA_set_3x3_identity();
                 if (sprites->rotZ != 0) {
                     mathutil_mtxA_rotate_z(sprites->rotZ);
@@ -164,7 +164,7 @@ void bg_draw_sprite(BgSprite *sprite) {
     size = sprite->size;
     neg = -size;
     mathutil_mtxA_push();
-    mathutil_mtxA_translate(sprite);
+    mathutil_mtxA_translate(&sprite->pos);
     if (sprite->rotZ != 0) {
         mathutil_mtxA_rotate_z(sprite->rotZ);
     }
@@ -342,7 +342,7 @@ void bg_draw_sprite_nostate(BgSprite *sprite) {
         size = sprite->size;
         neg = -size;
         mathutil_mtxA_push();
-        mathutil_mtxA_translate(sprite);
+        mathutil_mtxA_translate(&sprite->pos);
         if (sprite->rotZ != 0) {
             mathutil_mtxA_rotate_z(sprite->rotZ);
         }

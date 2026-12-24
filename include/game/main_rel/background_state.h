@@ -46,7 +46,7 @@ typedef struct BackgroundState {
     u8 pad_71[0x3];
     u32 start_board_active;
     u8 *grid_mtxs;
-    void *grid_model;
+    struct AvModel *grid_model;
     void *board_model;
     s32 force_4_views;
     u32 view_count;

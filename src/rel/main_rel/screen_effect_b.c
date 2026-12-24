@@ -755,17 +755,12 @@ void stage_init_fog(void) {
 
 
 
-typedef struct {
-    u8 x_and_y[0x8];
-    f32 z;
-} ModelCenter;
-
 
 
 intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarsest, f32 scale) {
     AvModel *data;
     CourseModelLod *node;
-    ModelCenter center;
+    Vec3 center;
     f32 depth;
     f32 origin_depth;
     f32 factor;
@@ -1182,7 +1177,7 @@ void stage_update_object_anims(void) {
             mathutil_mtxA_rotate_x((s16)(dst->rot_x - src->rot_x));
             mathutil_mtxA_rotate_y(-src->rot_y);
             mathutil_mtxA_rotate_z((s16)-src->rot_z);
-            mathutil_mtxA_translate_neg(src);
+            mathutil_mtxA_translate_neg(&src->pos);
             mathutil_mtxA_to_mtx(dst->matrix);
             mathutil_mtxA_from_translate(&dst->previous_offset);
             mathutil_mtxA_rotate_z(dst->previous_rot_z);
@@ -1190,7 +1185,7 @@ void stage_update_object_anims(void) {
             mathutil_mtxA_rotate_x((s16)(dst->previous_rot_x - src->rot_x));
             mathutil_mtxA_rotate_y(-src->rot_y);
             mathutil_mtxA_rotate_z((s16)-src->rot_z);
-            mathutil_mtxA_translate_neg(src);
+            mathutil_mtxA_translate_neg(&src->pos);
             mathutil_mtxA_to_mtx(dst->previous_matrix);
         }
         i++;
@@ -1213,7 +1208,7 @@ void stage_calc_object_centers(void) {
     while (i < stcoli_data->cell_count) {
         if (cell->extra != 0) {
             mathutil_mtxA_from_mtx(&entry->matrix);
-            mathutil_mtxA_tf_point(cell->extra, &entry->center);
+            mathutil_mtxA_tf_point(&cell->extra->center, &entry->center);
         }
         i++;
         entry++;

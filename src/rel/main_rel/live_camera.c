@@ -2450,7 +2450,7 @@ void live_camera_init_mounted_shot(LiveCamera *c)
     if (live_camera_mounted_shot_presets[c->shot_preset].use_model_mtx != 0) {
         car_get_model_mtx(c->car_index, &c->follow_mtx);
         mathutil_mtxA_from_mtx(&c->follow_mtx);
-        mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[c->shot_preset], &c->pos);
+        mathutil_mtxA_tf_point(&live_camera_mounted_shot_presets[c->shot_preset].pos, &c->pos);
     }
 }
 

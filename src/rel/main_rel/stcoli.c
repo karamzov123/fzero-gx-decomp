@@ -248,7 +248,7 @@ static inline void init_runtimes(void) {
             rt->previous_rot_z = obj->rot_z;
             mathutil_mtxA_from_identity();
             mathutil_mtxA_to_mtx(rt->matrix);
-            mathutil_mtxA_translate_neg(&obj->origin.x);
+            mathutil_mtxA_translate_neg(&obj->origin);
             mathutil_mtxA_to_mtx(rt->previous_matrix);
             if (obj->extra != NULL) {
                 rt->radius = obj->extra->radius;
