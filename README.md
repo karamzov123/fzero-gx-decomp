@@ -31,7 +31,7 @@ A **complete, 100% matching, recompilable decompilation** of **F-Zero GX** (2003
 | **Retail parity** | **16 / 16** executables byte-identical (`100.0%` code, `100.0%` data) across `GFZE01` (`7,351` fns), `GFZP01` (`7,421` fns), and `GFZJ01` (`7,376` fns) |
 | **TU & data fidelity (R1–R3)** | `276 / 276` DOL TUs & `212 / 212` REL TU files as single units; `8` hand-owned typed data-only TUs; `0` primers, pool maps, `noprologue` blocks, or layout scaffolding |
 | **64-bit host build (R4–R5)** | **506 / 506** C files compile and **16 / 16** modules link under 64-bit GCC `-std=c11`; `0` hardware literals, intrinsics, `addr_to_int`, `unk_views`, `ptr_to_int`, `decl_census` conflicts, `callargs` losses, or real `views64`/`sizes64` bugs |
-| **Natural C & naming (R6–R7)** | `0 / 7,384` `fn_` functions remaining; natural C is **not finished**: at least `22` marked compiler workarounds (code that only steers the compiler) remain, and the audit for unmarked ones is open ([docs/BACKLOG.md](docs/BACKLOG.md)); `0` lint findings |
+| **Natural C & naming (R6–R7)** | `0 / 7,384` `fn_` functions remaining; natural C is **not finished**: at least `23` marked compiler workarounds (code that only steers the compiler) remain, and the audit for unmarked ones is open ([docs/BACKLOG.md](docs/BACKLOG.md)); `0` lint findings |
 
 ### Targets Verified (`16 files OK`)
 
@@ -58,7 +58,7 @@ Now that matching and recompilation readiness are complete, **pull requests are 
 
 - **1:1 header architecture:** Promote the ~9,200 inline `extern` declarations across `src/` into per-TU headers in `include/` so callers `#include` headers instead of repeating prototypes.
 - **Structs, enums & readability:** Move reusable `.c`-local struct definitions into `include/`, name remaining `unk_` fields, replace magic state/bitflag constants with named `enum`s/`#define`s, and clean up decompiler-era control flow into idiomatic C.
-- **Uniform build flags & compiler floors:** Consolidate redundant per-unit compiler/flag overrides in `config/GFZE01/units.json` into library/module defaults, and investigate the remaining compiler-diff devices (22 marked) and 80 `#ifdef __MWERKS__` prototype pairs.
+- **Uniform build flags & compiler floors:** Consolidate redundant per-unit compiler/flag overrides in `config/GFZE01/units.json` into library/module defaults, and investigate the remaining compiler-diff devices (23 marked) and 80 `#ifdef __MWERKS__` prototype pairs.
 - **Shiftability & non-matching CI:** Add automated shiftable-build checks proving that adding code or growing structs links cleanly without hidden offset assumptions.
 - **Port-discovered fixes:** Upstream any 64-bit, endianness, or undefined-behavior fixes uncovered while running the game on a host.
 

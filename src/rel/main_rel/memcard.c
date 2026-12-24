@@ -181,18 +181,6 @@ typedef struct MemcardCheckEntry {
 typedef void (*MemcardStartFunc)(MemcardRequest *, CardTask *);
 
 
-/* memcard_update_overwrite_query */
-typedef struct {
-u16 held_buttons; /* 22 loads, 0 stores */
-u16 held_analog; /* 35 loads, 0 stores */
-u8 pad_4[0x4];
-u16 pressed_buttons; /* 108 loads, 0 stores */
-u16 pressed_analog; /* 22 loads, 0 stores */
-u8 pad_C[0x4];
-u16 repeat_buttons; /* 56 loads, 0 stores */
-u16 repeat_analog; /* 53 loads, 0 stores */
-u8 pad_14[0x3C];
-} GamePadOverwriteQuery;
 
 /* memcard_update_save_sector_mode */
 typedef struct MemcardPathBuf {
@@ -2613,7 +2601,6 @@ void memcard_update_format_query(CardTask *task) {
             state->selection == 1) {
             sound_se_play_always(DATA_A9011300);
             state->selection = 0;
-        /* Volatile prevents the compiler from reusing the first status read. */
         } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, 1) != 0 ||
                     PAD_BIT(pad_buttons[0].repeat.analog, 1) != 0) &&
                    state->selection == 0) {
@@ -2762,35 +2749,36 @@ void memcard_enter_overwrite_query(CardTask *task) {
 /* pad_buttons: .bss size 0x50, referenced by 67 functions, shape {'object': 301} */
 
 void memcard_update_overwrite_query(CardTask *task) {
-CardWork *state;
-s32 value;
-if ((task->flags & 1) == 0) {
-state = task->work;
-if (((((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_buttons & 1) != 0 ||
-(((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_analog & 1) != 0) &&
-state->selection == 1) {
-sound_se_play_always(0xA9011300 );
-state->selection = 0;
-/* Volatile prevents the compiler from reusing the first status read. */
-} else if ((((*((u16 *)&((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_buttons) >> 1) & 1) != 0 ||
-((((GamePadOverwriteQuery *)&pad_buttons[0])->repeat_analog >> 1) & 1) != 0) &&
-state->selection == 0) {
-sound_se_play_always(0xA9011300 );
-state->selection = 1;
-}
-if (((((GamePadOverwriteQuery *)&pad_buttons[0])->pressed_buttons >> 8) & 1) != 0) {
-sound_se_play_always(0xA9011100 );
-value = 1;
-} else {
-value = 0;
-}
-state = task->work;
-state->result = value;
-state = task->work;
-if (state->result == 2) {
-state->selection = 1;
-}
-}
+    CardWork *state;
+    s32 value;
+
+    if ((task->flags & 1) == 0) {
+        state = task->work;
+        if ((PAD_BIT(pad_buttons[0].repeat.buttons, 0) != 0 ||
+             PAD_BIT(pad_buttons[0].repeat.analog, 0) != 0) &&
+            state->selection == 1) {
+            sound_se_play_always(0xA9011300);
+            state->selection = 0;
+        } else if ((PAD_BIT(pad_buttons[0].repeat.buttons, 1) != 0 ||
+                    PAD_BIT(pad_buttons[0].repeat.analog, 1) != 0) &&
+                   state->selection == 0) {
+            sound_se_play_always(0xA9011300);
+            state->selection = 1;
+        }
+
+        if (PAD_BIT(pad_buttons[0].pressed.buttons, 8) != 0) {
+            sound_se_play_always(0xA9011100);
+            value = 1;
+        } else {
+            value = 0;
+        }
+        state = task->work;
+        state->result = value;
+        state = task->work;
+        if (state->result == 2) {
+            state->selection = 1;
+        }
+    }
 }
 
 void memcard_enter_delete_file(CardTask *task) {
