@@ -1827,10 +1827,10 @@ void effect_draw_drift_ptcl(EffectObject *effect)
         if ((effect->flags >> 14) & 1) {
             sprite.half_size = sprite.half_size / 2.0f;
         }
-        sprite.color.bytes[0] = 255.0f * effect->color.x;
-        sprite.color.bytes[1] = 255.0f * effect->color.y;
-        sprite.color.bytes[2] = 255.0f * effect->color.z;
-        sprite.color.bytes[3] = 0xff;
+        sprite.color.r = 255.0f * effect->color.x;
+        sprite.color.g = 255.0f * effect->color.y;
+        sprite.color.b = 255.0f * effect->color.z;
+        sprite.color.a = 0xff;
         ptclput_add_quad(&sprite, target);
     }
 }
@@ -2829,7 +2829,7 @@ static inline void effect_mtxA_translate_by_pos(EffectObject *effect) {
 
 #define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
-#define COLORS(R) { d.color.bytes[0]=(u8)CLAMP255(1.5*(u32)(R)); d.color.bytes[1]=(u8)CLAMP255(1.5*(u32)d.color.bytes[1]); d.color.bytes[2]=(u8)CLAMP255(1.5*(u32)d.color.bytes[2]); }
+#define COLORS(R) { d.color.r=(u8)CLAMP255(1.5*(u32)(R)); d.color.g=(u8)CLAMP255(1.5*(u32)d.color.g); d.color.b=(u8)CLAMP255(1.5*(u32)d.color.b); }
 
 void effect_draw_car_belt(EffectObject *effect) {
  void *model;
@@ -2857,12 +2857,12 @@ void effect_draw_car_belt(EffectObject *effect) {
  memset(&d,0,64);
  scale=effect->scale;
  d.half_size=0.7071067690849304f*scale;
- d.color.bytes[0]=255.0f*effect->color.x;
- d.color.bytes[1]=255.0f*effect->color.y;
- d.color.bytes[2]=255.0f*effect->color.z;
- d.color.bytes[3]=255;
+ d.color.r=255.0f*effect->color.x;
+ d.color.g=255.0f*effect->color.y;
+ d.color.b=255.0f*effect->color.z;
+ d.color.a=255;
  d.flags|=2;
- if(mode==1) COLORS(d.color.bytes[0]) else COLORS(d.color.bytes[0])
+ if(mode==1) COLORS(d.color.r) else COLORS(d.color.r)
  zero=0.0f; half=0.5f;
  draw_mtx=d.mtx;
  for(i=mode;i!=0;i--) {
@@ -2974,12 +2974,12 @@ void effect_draw_car_smoke(EffectObject *self)
     mathutil_mtxA_to_mtx(out.mtx);
     out.half_size = 0.70710677f * scale;
     cr = 255.0f * (s->color.x);
-    out.color.bytes[0] = cr * fade;
+    out.color.r = cr * fade;
     cg = 255.0f * s->color.y;
-    out.color.bytes[1] = cg * fade;
+    out.color.g = cg * fade;
     cb = 255.0f * s->color.z;
-    out.color.bytes[2] = cb * fade;
-    out.color.bytes[3] = 255.0f * fade;
+    out.color.b = cb * fade;
+    out.color.a = 255.0f * fade;
     out.cull_radius = 0.70710677f * scale;
     ptclput_add_quad(&out, obj);
 }
@@ -3087,10 +3087,10 @@ void effect_draw_car_repair(EffectObject *self) {
     mathutil_mtxA_to_mtx(work.mtx);
     scale = 0.70710677f * self->scale;
     work.half_size = scale;
-    work.color.bytes[0] = (255.0f * self->color.x);
-    work.color.bytes[1] = (255.0f * self->color.y);
-    work.color.bytes[2] = (255.0f * self->color.z);
-    work.color.bytes[3] = 0xff;
+    work.color.r = (255.0f * self->color.x);
+    work.color.g = (255.0f * self->color.y);
+    work.color.b = (255.0f * self->color.z);
+    work.color.a = 0xff;
     work.cull_radius = scale;
     ptclput_add_quad(&work, object);
 }
@@ -3290,10 +3290,10 @@ void effect_draw_car_spark(EffectObject *effect) {
         red = 255.0f * alpha;
         green = 51.0f * alpha;
         blue = 0.0f;
-        draw.color.bytes[0] = __OSf32tou8(red);
-        draw.color.bytes[1] = __OSf32tou8(green);
-        draw.color.bytes[2] = __OSf32tou8(blue);
-        draw.color.bytes[3] = 0xFF;
+        draw.color.r = __OSf32tou8(red);
+        draw.color.g = __OSf32tou8(green);
+        draw.color.b = __OSf32tou8(blue);
+        draw.color.a = 0xFF;
         draw.half_size = 0.70710677f * (2.0f * len2);
         ptclput_add_quad(&draw, model);
     } else {
@@ -3607,10 +3607,10 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
         half_size=0.7071067690849304f*size;
         quad.half_size =half_size;
         effect_rand_seed =effect_rand_seed *0x41C64E6D+12345;
-        quad.color.bytes[0]=(255.0f*effect->color.x);
-        quad.color.bytes[1]=(255.0f*effect->color.y);
-        quad.color.bytes[2]=(255.0f*effect->color.z);
-        quad.color.bytes[3]=255; quad.cull_radius =half_size;
+        quad.color.r=(255.0f*effect->color.x);
+        quad.color.g=(255.0f*effect->color.y);
+        quad.color.b=(255.0f*effect->color.z);
+        quad.color.a=255; quad.cull_radius =half_size;
         ptclput_add_quad(&quad,quad_model);
     }
 }
@@ -3760,10 +3760,10 @@ void effect_draw_car_thunder03(EffectObject *effect) {
     size = 0.70710677f * effect->scale;
     data.half_size = size;
     color_scale = 255.0f;
-    data.color.bytes[0] = color_scale * effect->color.x;
-    data.color.bytes[1] = color_scale * effect->color.y;
-    data.color.bytes[2] = color_scale * effect->color.z;
-    data.color.bytes[3] = 0xff;
+    data.color.r = color_scale * effect->color.x;
+    data.color.g = color_scale * effect->color.y;
+    data.color.b = color_scale * effect->color.z;
+    data.color.a = 0xff;
     data.cull_radius = size;
     ptclput_add_quad(&data, model);
 
@@ -3882,10 +3882,10 @@ void effect_draw_car_emergency_node(EmergencyDrawNode *object) {
     size *= effect->scale;
     data.half_size = size;
     color_scale = 255.0f;
-    data.color.bytes[0] = color_scale * effect->color.x;
-    data.color.bytes[1] = color_scale * effect->color.y;
-    data.color.bytes[2] = color_scale * effect->color.z;
-    data.color.bytes[3] = 0xff;
+    data.color.r = color_scale * effect->color.x;
+    data.color.g = color_scale * effect->color.y;
+    data.color.b = color_scale * effect->color.z;
+    data.color.a = 0xff;
     data.cull_radius = size;
     ptclput_add_quad(&data, model);
 }
@@ -4372,10 +4372,10 @@ void effect_draw_car_hitmark2(EffectObject *self) {
     mathutil_mtxA_to_mtx(data.mtx);
     scale = 0.70710677f * self->scale;
     data.half_size = scale;
-    data.color.bytes[0] = 255.0f * self->color.x;
-    data.color.bytes[1] = 255.0f * self->color.y;
-    data.color.bytes[2] = 255.0f * self->color.z;
-    data.color.bytes[3] = 0xff;
+    data.color.r = 255.0f * self->color.x;
+    data.color.g = 255.0f * self->color.y;
+    data.color.b = 255.0f * self->color.z;
+    data.color.a = 0xff;
     data.cull_radius = scale;
     ptclput_add_quad(&data, model);
 }
@@ -4615,10 +4615,10 @@ void effect_draw_car_jump_ptcl(EffectObject *obj) {
             }
             mathutil_mtxA_to_mtx(param.mtx);
             param.half_size = 2.0f * size;
-            param.color.bytes[0] = 255.0f * obj->color.x;
-            param.color.bytes[1] = 255.0f * obj->color.y;
-            param.color.bytes[2] = 255.0f * obj->color.z;
-            param.color.bytes[3] = 0xFF;
+            param.color.r = 255.0f * obj->color.x;
+            param.color.g = 255.0f * obj->color.y;
+            param.color.b = 255.0f * obj->color.z;
+            param.color.a = 0xFF;
             ptclput_add_quad(&param, model);
         }
     }
@@ -5115,10 +5115,10 @@ void effect_draw_car_water(EffectObject *e) {
     if (e->timer < 12) {
         alpha *= 0.083333336f * e->timer;
     }
-    pkt.color.bytes[0] = dist * (255.0f * e->color.x * alpha);
-    pkt.color.bytes[1] = dist * (255.0f * e->color.y * alpha);
-    pkt.color.bytes[2] = dist * (255.0f * e->color.z * alpha);
-    pkt.color.bytes[3] = 255.0f * dist;
+    pkt.color.r = dist * (255.0f * e->color.x * alpha);
+    pkt.color.g = dist * (255.0f * e->color.y * alpha);
+    pkt.color.b = dist * (255.0f * e->color.z * alpha);
+    pkt.color.a = 255.0f * dist;
     pkt.cull_radius = pkt.half_size;
     ptclput_add_quad(&pkt, e->model);
 }
@@ -5193,13 +5193,13 @@ void effect_draw_car_water_smoke(EffectObject *obj) {
     data.half_size = size;
     color_scale = 255.0f;
     red = color_scale * obj->color.x;
-    data.color.bytes[0] = red;
+    data.color.r = red;
     green = color_scale * obj->color.y;
-    data.color.bytes[1] = green;
+    data.color.g = green;
     blue = color_scale * obj->color.z;
-    data.color.bytes[3] = 0xff;
+    data.color.a = 0xff;
     data.cull_radius = size;
-    data.color.bytes[2] = blue;
+    data.color.b = blue;
 
     ptclput_add_quad(&data, model);
 }
@@ -5759,10 +5759,10 @@ void effect_draw_car_break_start_ptcl(EffectObject *self) {
     mathutil_mtxA_to_mtx(work.mtx);
     scale = 0.70710677f * self->scale;
     work.half_size = scale;
-    work.color.bytes[0] = (255.0f * self->color.x);
-    work.color.bytes[1] = (255.0f * self->color.y);
-    work.color.bytes[2] = (255.0f * self->color.z);
-    work.color.bytes[3] = 0xff;
+    work.color.r = (255.0f * self->color.x);
+    work.color.g = (255.0f * self->color.y);
+    work.color.b = (255.0f * self->color.z);
+    work.color.a = 0xff;
     work.cull_radius = scale;
     ptclput_add_quad(&work, object);
 }
@@ -6058,10 +6058,10 @@ void effect_draw_car_break_ball_node(BreakBallDrawNode *node) {
     mathutil_mtxA_to_mtx(data.mtx);
 
     data.half_size = 0.70710677f * object->scale;
-    data.color.bytes[0] = 255.0f * object->color.x;
-    data.color.bytes[1] = 255.0f * object->color.y;
-    data.color.bytes[2] = 255.0f * object->color.z;
-    data.color.bytes[3] = 0xff;
+    data.color.r = 255.0f * object->color.x;
+    data.color.g = 255.0f * object->color.y;
+    data.color.b = 255.0f * object->color.z;
+    data.color.a = 0xff;
     data.cull_radius = data.half_size;
     ptclput_add_quad(&data, model);
 }
@@ -6320,10 +6320,10 @@ if (distance > 0.1f + radius) {
 	mathutil_mtxA_to_mtx(work.mtx);
 	scale = 0.70710677f * self->scale;
 	work.half_size = scale;
-	work.color.bytes[0] = 255.0f * self->color.x;
-	work.color.bytes[1] = 255.0f * self->color.y;
-	work.color.bytes[2] = 255.0f * self->color.z;
-	work.color.bytes[3] = 0xff;
+	work.color.r = 255.0f * self->color.x;
+	work.color.g = 255.0f * self->color.y;
+	work.color.b = 255.0f * self->color.z;
+	work.color.a = 0xff;
 	work.cull_radius = scale;
 	ptclput_add_quad(&work, object);
 }
@@ -6680,10 +6680,10 @@ void effect_draw_car_bomb_ctrl(EffectObject *effect)
 	mathutil_mtxA_to_mtx(buf.mtx);
 	s = 0.70710677f * t->scale;
 	buf.half_size = s;
-	buf.color.bytes[0] = 255.0f * t->color.x;
-	buf.color.bytes[1] = 255.0f * t->color.y;
-	buf.color.bytes[2] = 255.0f * t->color.z;
-	buf.color.bytes[3] = 0xFF;
+	buf.color.r = 255.0f * t->color.x;
+	buf.color.g = 255.0f * t->color.y;
+	buf.color.b = 255.0f * t->color.z;
+	buf.color.a = 0xFF;
 	buf.cull_radius = s;
 	ptclput_add_quad(&buf, g);
 }
@@ -6752,10 +6752,10 @@ void effect_draw_car_dirt(EffectObject *obj) {
     mathutil_mtxA_to_mtx(buf.mtx);
     s = 0.70710677f * obj->scale;
     buf.half_size = s;
-    buf.color.bytes[0] = 255.0f * obj->color.x * obj->intensity;
-    buf.color.bytes[1] = 255.0f * obj->color.y * obj->intensity;
-    buf.color.bytes[2] = 255.0f * obj->color.z * obj->intensity;
-    buf.color.bytes[3] = 0xFF;
+    buf.color.r = 255.0f * obj->color.x * obj->intensity;
+    buf.color.g = 255.0f * obj->color.y * obj->intensity;
+    buf.color.b = 255.0f * obj->color.z * obj->intensity;
+    buf.color.a = 0xFF;
     buf.cull_radius = s;
     ptclput_add_quad(&buf, model);
 }
@@ -6856,10 +6856,10 @@ void effect_draw_car_bomb_missile(EffectObject *effect)
 	mathutil_mtxA_to_mtx(buf.mtx);
 	s = 0.70710677f * a;
 	buf.half_size = s;
-	buf.color.bytes[0] = 255.0f * t->color.x;
-	buf.color.bytes[1] = 255.0f * t->color.y;
-	buf.color.bytes[2] = 255.0f * t->color.z;
-	buf.color.bytes[3] = 0xFF;
+	buf.color.r = 255.0f * t->color.x;
+	buf.color.g = 255.0f * t->color.y;
+	buf.color.b = 255.0f * t->color.z;
+	buf.color.a = 0xFF;
 	buf.cull_radius = s;
 	ptclput_add_quad(&buf, g);
 }

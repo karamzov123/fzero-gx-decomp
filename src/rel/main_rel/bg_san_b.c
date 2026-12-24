@@ -10,7 +10,8 @@
 
 extern void bg_big_update_waters(void);
 extern void bg_big_init_waters(void **, u8);
-extern u32 bg_big_setup_water_tev();
+struct MaterialCallbackArg;
+extern void bg_big_setup_water_tev(struct MaterialCallbackArg *state);
 extern void bg_big_activate_water(u8);
 
 #include "rel/main_rel/bg_san.h"

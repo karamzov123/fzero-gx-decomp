@@ -56,9 +56,9 @@ extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern f32 mathutil_vec_normalize_len(void *vec);
 extern void mathutil_mtxA_from_translate(void *translation);
 extern void mathutil_mtxA_from_rotate_x(s16 angle);
-extern void mathutil_mtxA_from_rotate_y();
+extern void mathutil_mtxA_from_rotate_y(s16 angle);
 extern void mathutil_mtxA_from_rotate_z(s16 angle);
-extern void mathutil_mtxA_push();
+extern void mathutil_mtxA_push(void);
 extern void mathutil_mtxA_pop(void);
 extern void mathutil_mtxA_from_mtx(void *mtx);
 extern void mathutil_mtxA_get_3x3(void *mtx);
@@ -141,7 +141,7 @@ f32 mathutil_euler_to_vec(s16 *rot, f32 length, f32 *vec) {
     f32 x;
     f32 v;
 
-    mathutil_mtxA_from_rotate_y(rot[1], vec, length);
+    mathutil_mtxA_from_rotate_y(rot[1]);
     mathutil_mtxA_rotate_x(rot[0]);
     pool = mathutilData->mtxA[0];
     v = -length;
@@ -252,7 +252,7 @@ void mathutil_mtxA_to_yaw_pitch_roll(s16 *yaw, s16 *pitch, s16 *roll) {
     f32 z;
     f32 x;
 
-    mathutil_mtxA_push(yaw, pitch, roll);
+    mathutil_mtxA_push();
 
     vec.up.x = 0.0f;
     vec.up.y = 1.0f;
@@ -300,7 +300,7 @@ void mathutil_mtxA_to_roll_yaw_pitch(s16 *roll, s16 *yaw, s16 *pitch) {
     Vec3 x_axis;
     Vec3 y_axis;
 
-    mathutil_mtxA_push(roll, yaw, pitch);
+    mathutil_mtxA_push();
 
     x_axis.x = 1.0f;
     x_axis.y = 0.0f;

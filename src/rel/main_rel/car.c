@@ -476,8 +476,8 @@ void car_preload(CarPreloadEntry *entry);
 void car_preload_common_textures(void);
 void car_preload_crash_models(void);
 void car_init_load_entry(s8 car_id, CarLoadEntry *entry);
-void car_init_load_entry_e(u16 car_id, CarLoadEntry *entry);
-void car_init_load_entry_p(u16 car_id, CarLoadEntry *entry);
+void car_init_load_entry_e(s16 car_id, CarLoadEntry *entry);
+void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry);
 void car_init_common_textures(void *model);
 void car_get_common_file_name(s16 car_type, void *name);
 void car_load(CarLoadEntry *entry, void *car);
@@ -1854,7 +1854,7 @@ void car_init_load_entry(s8 car_id, CarLoadEntry *entry) {
 /* fzgx:end car_init_load_entry */
 
 /* fzgx:begin car_init_load_entry_e */
-void car_init_load_entry_e(u16 car_id, CarLoadEntry *entry) {
+void car_init_load_entry_e(s16 car_id, CarLoadEntry *entry) {
     CarLoadEntry data;
 
     mem_util_set(&data, 0, sizeof(data));
@@ -1866,7 +1866,7 @@ void car_init_load_entry_e(u16 car_id, CarLoadEntry *entry) {
 /* fzgx:end car_init_load_entry_e */
 
 /* fzgx:begin car_init_load_entry_p */
-void car_init_load_entry_p(u16 car_id, CarLoadEntry *entry) {
+void car_init_load_entry_p(s16 car_id, CarLoadEntry *entry) {
     CarLoadEntry data;
 
     mem_util_set(&data, 0, sizeof(data));

@@ -22,7 +22,7 @@ typedef struct MovieManager {
 } MovieManager;
 
 extern void MPV_DefaultCallback(void);
-extern void MPVM2V_Destroy();
+extern void MPVM2V_Destroy(void *context);
 extern void UTY_MemcpyD(u32 *dst, u32 *src, u32 count);
 extern void MPVCMC_InitSecondaryBlocks(MPVContext *handle);
 extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);

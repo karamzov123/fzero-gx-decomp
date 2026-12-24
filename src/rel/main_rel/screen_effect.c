@@ -193,7 +193,7 @@ extern void screen_effect_capture_image(ScreenEffect *, u32);
 extern void screen_effect_draw_sphere_cull_front(void);
 extern void screen_effect_draw_sphere_cull_back(void);
 extern void GXCopyTex(void* dest, u8 clear);
-extern void gx_cache_set_tex_copy_src();
+extern void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
 #ifdef __MWERKS__
 extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, u32 format, u32 mipmap);
 #else
@@ -1422,8 +1422,8 @@ void screen_effect_capture_image(ScreenEffect *effect, u32 index) {
     u32 image_index = index & 0xFF;
     ScreenImageFormat *format = &screen_effect_image_formats[screen_effect_mode_images[effect->mode].format[image_index]];
 
-    gx_cache_set_tex_copy_src(effect->copy_x & 0xFFFF, effect->copy_y & 0xFFFF, effect->copy_width & 0xFFFF, effect->copy_height & 0xFFFF);
-    gx_cache_set_tex_copy_dst(effect->texture_width & 0xFFFF, effect->texture_height & 0xFFFF, format->copy, effect->capture.half_size & 0xFF);
+    gx_cache_set_tex_copy_src(effect->copy_x, effect->copy_y, effect->copy_width, effect->copy_height);
+    gx_cache_set_tex_copy_dst(effect->texture_width, effect->texture_height, format->copy, effect->capture.half_size & 0xFF);
     GXCopyTex(effect->images[image_index], 0);
 }
 

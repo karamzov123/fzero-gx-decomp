@@ -4,7 +4,7 @@
 #include "msl/file.h"
 
 extern u8 GetUseSerialIO(void);
-extern s32 GetTRKConnected();
+extern s32 GetTRKConnected(void);
 extern u8 TRKPositionFile(u32 command, u32 handle, void *position, u8 mode);
 extern u32 TRKCloseFile(u32, u32);
 extern u32 TRKOpenFile(u32, const void *, u32, void *);
@@ -15,7 +15,7 @@ int __position_file(u32 handle, u32 *position, int origin, void (*idle)(void)) {
     u8 value;
 
     mode = 0;
-    if (GetTRKConnected(handle) == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
 
@@ -42,7 +42,7 @@ int __position_file(u32 handle, u32 *position, int origin, void (*idle)(void)) {
 int __close_file(u32 handle) {
     u8 result;
 
-    if (GetTRKConnected(handle) == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
     result = TRKCloseFile(0xD3, handle);
@@ -63,7 +63,7 @@ int __open_file(const char *name, FileMode *mode, FILE *file) {
     u32 io_mode;
     u32 binary_io;
 
-    if (GetTRKConnected(name) == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
     open_mode = mode->open_mode;
@@ -116,7 +116,7 @@ int __write_file(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
     u32 length;
     u32 error;
 
-    if (GetTRKConnected(handle) == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
     length = *count;
@@ -136,7 +136,7 @@ int __read_file(u32 handle, u8 *buffer, size_t *count, void (*idle)(void)) {
     u32 length;
     u32 error;
 
-    if (GetTRKConnected(handle) == 0) {
+    if (GetTRKConnected() == 0) {
         return 1;
     }
     length = *count;

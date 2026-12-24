@@ -142,7 +142,7 @@ extern void GXSetNumTevStages(u8);
 extern void GXSetBlendMode(s32, s32, s32, s32);
 extern void GXSetZMode(u8, s32, u8);
 extern void GXSetZCompLoc(u8 before_tex);
-extern void GXSetChanMatColor();
+extern void GXSetChanMatColor(s32 chan, GXColor color);
 extern void GXSetLineWidth(u8 width, u32 texOffsets);
 
 #ifdef __MWERKS__

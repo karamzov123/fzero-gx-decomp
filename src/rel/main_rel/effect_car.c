@@ -55,7 +55,7 @@ extern void car_get_pos(int value, void *result);
 extern void effect_car_spawn_belt(EffectObject *car);
 extern CarProgress *car_get_progress(s32 index);
 extern void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count);
-extern void effect_car_spawn_water_jump_ptcl();
+extern void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal);
 extern void effect_car_spawn_dirt(EffectObject *car);
 extern u16 effect_rand15(void);
@@ -63,7 +63,7 @@ extern s32 camera_is_view_driving(u8);
 extern s16 effect_car_spawn_hboard_plane(void *, void *, u8, f32);
 extern void effect_car_spawn_thunder01(EffectObject *car_addr, void *ground_normal);
 extern void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal);
-extern void effect_car_spawn_jump_ptcl();
+extern void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side);
 extern void effect_car_spawn_spin_atk(EffectObject *car);
 extern void bg_noise_set_level(f32 level);
 extern void car_get_prev_pos(int, void *);
@@ -92,7 +92,7 @@ extern void mathutil_mtxA_rigid_inv_tf_vec(void *, void *);
 extern void mathutil_mtxA_from_view_look_at_up(void *eye, void *up_vec, void *target);
 extern u32 game_rand_seed;
 #include "game/sound_slot.h"
-extern s16 effect_car_spawn_ufo();
+extern s16 effect_car_spawn_ufo(EffectObject *car);
 extern void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal);
 extern void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
 extern void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir);
@@ -276,7 +276,7 @@ void effect_car_update(EffectObject *effect) {
     if (current_background.index == 4) {
         car_get_progress(id);
         if (coli_get_trigger_area_flags(&effect->pos,1) & 1) {
-            effect_car_spawn_water_jump_ptcl(effect,side);
+            effect_car_spawn_water_jump_ptcl(effect,(Vec3 *)side);
             if (id != camera_get_current_view_car() || camera_get_view_count() != 0) effect_car_spawn_water_smoke(effect,&ground_normal);
         }
     }
@@ -302,7 +302,7 @@ void effect_car_update(EffectObject *effect) {
     }
     if (effect->rot_vel.x > 0) {
         effect->rot_vel.x--;
-        effect_car_spawn_jump_ptcl(effect,side);
+        effect_car_spawn_jump_ptcl(effect,(Vec3 *)side);
     }
     if ((flags & 8) || (flags & 0x20000)) {
         if ((effect->flags >> 13) & 1) effect_car_spawn_spin_atk(effect);
@@ -1119,10 +1119,7 @@ static f64 effect_car_jump_size(f32 power) {
     return 0.3f + 0.2 * (power * (effect_rand15() / 32767.0f));
 }
 
-void effect_car_spawn_jump_ptcl(car, side)
-EffectObject *car;
-Vec3 *side;
-{
+void effect_car_spawn_jump_ptcl(EffectObject *car, Vec3 *side) {
     CarBody *body;
     intptr_t random_bits;
     CarCorner *corner;
@@ -1978,10 +1975,7 @@ static void effect_car_spawn_water(EffectObject *car, void *unused, u32 count) {
     }
 }
 
-void effect_car_spawn_water_jump_ptcl(car, side)
-EffectObject *car;
-Vec3 *side;
-{
+void effect_car_spawn_water_jump_ptcl(EffectObject *car, Vec3 *side) {
     CarBody *body;
     s32 random_bits;
     s32 viewed_car;
@@ -2951,9 +2945,7 @@ void effect_car_spawn_ufo_thunder02(EffectObject *car, Vec3 *ground_normal) {
     }
 }
 #undef MTXA_ROW
-s16 effect_car_spawn_ufo(car)
-EffectObject *car;
-{
+s16 effect_car_spawn_ufo(EffectObject *car) {
     Vec3 vec;
     EffectObject data;
 

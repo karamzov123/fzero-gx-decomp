@@ -101,7 +101,25 @@ typedef struct {
     s16 rot_jerk;
 } StarterRecord;
 
-extern void bg_noise_setup_tev();
+typedef struct {
+    s32 tev_stage;
+    s32 tex_coord;
+    s32 tex_mtx;
+    s32 tex_map;
+    s32 ind_stage;
+    s32 post_mtx;
+    s32 av_ind_mtx;
+    s32 ind_mtx;
+    s32 cleared_20;
+    s32 copied_24;
+    s32 copied_28;
+} BgTexState;
+
+typedef struct {
+    u8 pad_0[0xC];
+    BgTexState state;
+} BgMaterialCall;
+extern void bg_noise_setup_tev(BgMaterialCall *obj);
 extern void *ord_tbl_get_entry(s32 index);
 extern void sun_flare_draw_node(void *);
 extern void starter_load_compo(void);
@@ -578,24 +596,6 @@ extern u32 bg_common_marker_object_ids[2];
 
 
 
-typedef struct {
-    s32 tev_stage;
-    s32 tex_coord;
-    s32 tex_mtx;
-    s32 tex_map;
-    s32 ind_stage;
-    s32 post_mtx;
-    s32 av_ind_mtx;
-    s32 ind_mtx;
-    s32 cleared_20;
-    s32 copied_24;
-    s32 copied_28;
-} BgTexState;
-
-typedef struct {
-    u8 pad_0[0xC];
-    BgTexState state;
-} BgMaterialCall;
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 

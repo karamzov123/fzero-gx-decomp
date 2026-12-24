@@ -3,6 +3,7 @@
 #include "dolphin/gx/GXStruct.h"
 #include "game/main_rel/course_work.h"
 #include "types.h"
+#include "game/main_rel/sprites.h"
 #include "layout_check.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -310,13 +311,6 @@ void bg_met_update_comets(void *work) {
 }
 
 
-typedef struct BgMetTrailQuad {
-    f32 half_size;
-    f32 cull_radius;
-    u8 mtx[0x30];
-    u32 flags;       /* 0x38 */
-    u8 color[4];     /* 0x3C */
-} BgMetTrailQuad;
 /* Literal pool of the retail TU (bg_met_literal_pool): MWCC pools literals in
  * first-use order across the TU, so the earlier functions' literals come first. */
 
@@ -331,7 +325,7 @@ void bg_met_draw_comets(void *owner_raw) {
     f32 cr;
     f32 cg;
     f32 cb;
-    BgMetTrailQuad sprite;
+    BackgroundQuad sprite;
     Vec3 end;
     Vec3 a;
     Vec3 b;
@@ -377,10 +371,10 @@ void bg_met_draw_comets(void *owner_raw) {
                     cr = 255.0f * (0.5f * (1.0f + k));
                     cg = 255.0f * (0.8f * k);
                     cb = 255.0f * (0.3f * k);
-                    sprite.color[0] = cr * e->alpha;
-                    sprite.color[1] = cg * e->alpha;
-                    sprite.color[2] = cb * e->alpha;
-                    sprite.color[3] = 0xFF;
+                    sprite.color.r = cr * e->alpha;
+                    sprite.color.g = cg * e->alpha;
+                    sprite.color.b = cb * e->alpha;
+                    sprite.color.a = 0xFF;
                     sprite.flags |= 4;
                 }
                 bg_met_setup_sprite_tev(0, 1);
@@ -490,13 +484,6 @@ void bg_met_update_comet_particles(void *em_raw) {
     }
 }
 
-typedef struct {
-    f32 half_size;        /* 0x00 */
-    f32 cull_radius;         /* 0x04 */
-    f32 mtx[3][4];    /* 0x08 */
-    u32 flags;        /* 0x38 */
-    u8 r, g, b, a;    /* 0x3C */
-} BgMetSprite;
 #define set_comet_particle_color(P, S, A, Z) do { \
     f32 r, g, b; \
     S = 0.2f * S; \
@@ -504,17 +491,17 @@ typedef struct {
     r = 0.5f * (1.0f + S); \
     g = 0.8f * S; \
     b = 0.5f * S; \
-    (P)->r = 255.0f * r * A; \
-    (P)->g = 255.0f * g * A; \
-    (P)->b = 255.0f * b * A; \
-    (P)->a = 0xff; \
+    (P)->color.r = 255.0f * r * A; \
+    (P)->color.g = 255.0f * g * A; \
+    (P)->color.b = 255.0f * b * A; \
+    (P)->color.a = 0xff; \
     (P)->flags |= 4; \
     (P)->cull_radius = Z; \
 } while (0)
 
 void bg_met_draw_comet_particles(void *em_raw) {
     BgMetComet *em = em_raw;
-    BgMetSprite params;
+    BackgroundQuad params;
     f32 mtx[3][4];
     f32 vec[3];
     AvModel *obj;

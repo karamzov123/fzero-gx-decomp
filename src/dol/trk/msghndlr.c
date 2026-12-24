@@ -512,7 +512,7 @@ void SetTRKConnected(u32 connected) {
     trkConnected = connected;
 }
 
-u32 GetTRKConnected(void) {
+s32 GetTRKConnected(void) {
     return trkConnected;
 }
 

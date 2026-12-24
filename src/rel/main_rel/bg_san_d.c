@@ -19,7 +19,6 @@ extern void background_init_common(void);
 extern u32 background_get_view_count_mask(void);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
-extern void bg_for_draw_green_light();
 extern void ord_tbl_insert_node(void *, void *);
 
 // bg_for_load: empty in retail (single blr).
@@ -201,9 +200,11 @@ void bg_for_update_green_light_fade(void *object) {
 
 typedef struct BgForGreenLightNode {
     u8 next[4];
-    void (*drawFunc)(void);
+    void (*drawFunc)(struct BgForGreenLightNode *);
     void *work;
 } BgForGreenLightNode;
+
+void bg_for_draw_green_light(BgForGreenLightNode *handler);
 
 // Queues the draw of the green light.
 void bg_for_queue_green_light(void *context) {

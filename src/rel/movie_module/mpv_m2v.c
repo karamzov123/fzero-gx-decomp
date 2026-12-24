@@ -8,7 +8,7 @@ int MPVM2V_DecHeader(void *context, void *stream) {
     return -1;
 }
 
-void MPVM2V_Destroy(void) {
+void MPVM2V_Destroy(void *context) {
 }
 
 void *MPVM2V_Create(void) {

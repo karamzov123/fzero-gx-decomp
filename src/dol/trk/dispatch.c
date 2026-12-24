@@ -33,7 +33,7 @@ extern s32 TRKSetBufferPosition(void *value, u32 position);
 extern s32 TRKReadUARTN(void *data, u32 size);
 extern u32 TRKAppendBuffer_ui8(void *buffer, const u8 *data, int count);
 extern void TRKReleaseBuffer(s32 index);
-extern u32 GetTRKConnected(void);
+extern s32 GetTRKConnected(void);
 extern void SetTRKConnected(u32);
 extern s32 TRKDoConnect(TRKBuffer *);
 extern s32 TRKDoDisconnect(TRKBuffer *);

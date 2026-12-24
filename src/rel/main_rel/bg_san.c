@@ -404,10 +404,10 @@ void bg_san_draw_dust_particle(BgSanDustNode *node) {
 	memset(&obj, 0, 0x40);
 	mathutil_mtxA_to_mtx(obj.mtx);
 	obj.half_size = 0.70710677f * src->size;
-	obj.color.bytes[0] = scale_to_byte((u8)src->color_r, 1.0f);
-	obj.color.bytes[1] = scale_to_byte((u8)src->color_g, 1.0f);
-	obj.color.bytes[2] = scale_to_byte((u8)src->color_b, 1.0f);
-	obj.color.bytes[3] = 0xFF;
+	obj.color.r = scale_to_byte((u8)src->color_r, 1.0f);
+	obj.color.g = scale_to_byte((u8)src->color_g, 1.0f);
+	obj.color.b = scale_to_byte((u8)src->color_b, 1.0f);
+	obj.color.a = 0xFF;
 	obj.flags |= 2;
 	obj.cull_radius = 2.0 * obj.half_size;
 	handle = model_words[9];
@@ -741,10 +741,10 @@ void bg_san_draw_sand_cloud(BgSanSandCloud *src) {
     scale = BG_SAN_CLAMP01(dist);
     bright = env->cloud_brightness;
     packet.half_size = 0.70710677f * size;
-    packet.color.bytes[0] = (bright * ((u8)src->color.x * scale));
-    packet.color.bytes[1] = (bright * ((u8)src->color.y * scale));
-    packet.color.bytes[2] = (bright * ((u8)src->color.z * scale));
-    packet.color.bytes[3] = 0xFF;
+    packet.color.r = (bright * ((u8)src->color.x * scale));
+    packet.color.g = (bright * ((u8)src->color.y * scale));
+    packet.color.b = (bright * ((u8)src->color.z * scale));
+    packet.color.a = 0xFF;
 
     if (scale * bright < 0.1f) {
         return;
