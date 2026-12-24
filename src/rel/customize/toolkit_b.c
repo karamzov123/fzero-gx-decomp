@@ -1,4 +1,5 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/car_map.h"
 #include "game/machine_parameters.h"
 #include "game/machine_record.h"
 #include "types.h"
@@ -54,12 +55,7 @@ extern s16 customize_shop_top_choice;
 extern u32 customize_parts_lod_shift;
 extern MachineParts customize_garage_part_models[4];
 /* the 7x7 machine select grid */
-typedef struct {
-    s16 id;
-    u16 pad_2;
-    u32 flags;
-} CustomizeGridCell;
-extern CustomizeGridCell customize_car_map_cells[7][7];
+extern CarMapCell customize_car_map_cells[7][7];
 extern s16 customize_shop_part_count;
 extern CustomizeStockParts customize_part_models;
 /* an entry of the other shop list, filled by game_progress_get_item */

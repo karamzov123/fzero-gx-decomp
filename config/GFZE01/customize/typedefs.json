@@ -87,5 +87,8 @@
  },
  "emblem_maker_samples": {
   "type": "u8 **"
+ },
+ "customize_car_map_cells": {
+  "type": "CarMapCell[7][7]"
  }
 }

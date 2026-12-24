@@ -3,6 +3,7 @@
 
 #include "game/rob.h"
 #include "types.h"
+#include "game/car_map.h"
 #include "game/main_rel/car_types.h"
 #include "game/render_view.h"
 #include "game/machine_record.h"
@@ -15,13 +16,8 @@
 // sel_disp_event: .bss size 0x4, 14 refs from sel.c
 extern s32 sel_disp_event;
 
-// sel_car_map: .bss size 0x390, 13 refs from sel.c
-typedef struct {
-    s16 id;  // 11 loads, 4 stores
-    u8 pad_2[0x2];
-    u32 flags;  // 19 loads, 0 stores
-} SelCarMapCell;
-extern SelCarMapCell sel_car_map[6][19];
+// sel_car_map: .bss size 0x390, 0 refs from sel.c
+extern CarMapCell sel_car_map[6][19];
 
 // sel_next_screen: .bss size 0x4, 13 refs from sel.c
 extern s32 sel_next_screen;

@@ -2,6 +2,7 @@
 #define REL_CUSTOMIZE_CUSTOMIZE_H
 
 #include "types.h"
+#include "game/car_map.h"
 #include "game/memcard_menu.h"
 #include "game/emb_projection.h"
 #include "game/main_rel/car_types.h"
@@ -44,17 +45,8 @@ extern u8 emb_memcard_state_funcs[0x18];
 // customize_disp_event_id: .data size 0x4, 11 refs from customize.c (own data block)
 extern s32 customize_disp_event_id;
 
-// customize_car_map_cells: .bss size 0x188, 2 refs from customize.c
-#ifndef FZGX_TYPEDEF_CarMapCells
-#define FZGX_TYPEDEF_CarMapCells
-typedef struct {
-    s16 id;  // 4 loads, 0 stores
-    u8 pad_2[0x2];
-    u32 flags;  // 6 loads, 1 stores
-    u8 pad_8[0x180];
-} CarMapCells;
-#endif
-extern CarMapCells customize_car_map_cells;
+// customize_car_map_cells: .bss size 0x188, 4 refs from customize.c
+extern CarMapCell customize_car_map_cells[7][7];
 
 // customize_garage_projections: .bss size 0x41100, 4 refs from customize.c
 extern EmbProjection customize_garage_projections[4];

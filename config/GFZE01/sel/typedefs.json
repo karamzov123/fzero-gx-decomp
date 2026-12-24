@@ -3,13 +3,7 @@
   "target": "NameEntryWork"
  },
  "sel_car_map": {
-  "array": {
-   "dims": [
-    6,
-    19
-   ],
-   "size": 8
-  }
+  "type": "CarMapCell[6][19]"
  },
  "sel_custom_car_records": {
   "type": "MachineRecord [9]"

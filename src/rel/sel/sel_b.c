@@ -1,3 +1,4 @@
+#include "game/car_map.h"
 #include "game/race_select.h"
 #include "game/emb_projection.h"
 #include "game/main_rel/car_types.h"
@@ -57,12 +58,7 @@
 extern u32 sel_disp_event;
 
 // sel_car_map: .bss size 0x390, 13 refs from sel.c
-typedef struct {
-    s16 id;  // 11 loads, 4 stores
-    u8 pad_2[0x2];
-    u32 flags;  // 19 loads, 0 stores
-} SelCarMapCell;
-extern SelCarMapCell sel_car_map[6][19];
+extern CarMapCell sel_car_map[6][19];
 
 // sel_next_screen: .bss size 0x4, 12 refs from sel.c
 extern u32 sel_next_screen;
@@ -242,38 +238,23 @@ typedef struct CourseSelectPanel {
 } CourseSelectPanel;
 /* SelCourseDisp */
 /* sel_disp_car_name_grid */
-typedef struct SelNameGridCell {
-    s16 id;
-    u8 pad_2[0x2];
-    u32 flags;
-} SelNameGridCell;
 /* sel_disp_car_map */
 /* sel_disp_car_map */
 /* sel_disp_car_map */
 /* sel_disp_car_map */
 /* sel_disp_car_map */
 /* sel_disp_car_map */
-struct SelMapCell { s16 id; u8 pad_2[2]; u32 flags; };
 /* sel_disp_car_map */
-struct SelMapRow { struct SelMapCell entry[19]; };
+struct SelMapRow { CarMapCell entry[19]; };
 /* sel_disp_car_pilot_windows */
 /* sel_disp_car_map_cells */
-typedef struct {
-    s16 id;
-    u32 flags;
-} SelCarMapDispCell;
 /* sel_disp_car_map_cells */
 /* sel_disp_car_map_cells_ac */
 /* sel_disp_car_cursors */
 /* sel_disp_car_cursors */
-typedef struct SelEntry {
-    s16 id;
-    u8 pad_2[2];
-    u32 flags;
-} SelEntry;
 /* sel_disp_car_cursors */
 typedef struct SelRow {
-    SelEntry entry[19];
+    CarMapCell entry[19];
 } SelRow;
 /* sel_disp_car_cursors */
 typedef struct SelSameCarGroup {
@@ -295,11 +276,6 @@ typedef struct SelLookAtVec {
     f32 z;
 } SelLookAtVec;
 /* sel_car_map_view_callback */
-typedef struct {
-    s16 id;
-    u8 pad_2[2];
-    u32 flags;
-} SelCell;
 /* sel_car_map_view_callback */
 typedef struct {
     u8 pad_0[0x10];
@@ -451,7 +427,7 @@ struct SelLanguageOffsets { s32 a[6]; };
 typedef SelLookAtVec SelCarMapViewVec;
 /* sel_car_map_view_callback (renamed) */
 typedef struct {
-    SelCell cells[19];
+    CarMapCell cells[19];
 } SelCarMapViewRow;
 /* sel_disp_ac_course_record (renamed) */
 typedef struct {
@@ -2014,7 +1990,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
     s16 i;
     s16 j;
     s16 index;
-    SelNameGridCell *cell;
+    CarMapCell *cell;
     u32 flags;
     u32 buf[9];
     GXColor *colors;
@@ -2032,7 +2008,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
             fx = (f32)j * sx;
             fy = (f32)i * sy;
             font_set_pos(x + fx, y + fy);
-            cell = &(*(SelNameGridCell (*)[][19])&sel_car_map)[i][j];
+            cell = &sel_car_map[i][j];
             flags = cell->flags;
             if (flags & 0x40000000) {
                 continue;
@@ -2058,7 +2034,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
         fx = (f32)cx * sx;
         fy = (f32)cy * sy;
         font_set_pos(x + fx, y + fy);
-        cell = &(*(SelNameGridCell (*)[][19])&sel_car_map)[cy][cx];
+        cell = &sel_car_map[cy][cx];
         flags = cell->flags;
         if (flags & 0x40000000) {
             continue;
@@ -2503,7 +2479,7 @@ void sel_disp_car_map_cells(void) {
     s16 xs[19] = {-100, -100, -100, -100, 49, 105, 159, 213, 267, 321, 375, 429, 483, 537, 594, 1000, 1000, 1000, 1000};
     FontDrawPacket packet;
     s32 skip;
-    SelCarMapDispCell *cell;
+    CarMapCell *cell;
     s16 id;
     s16 j;
     s16 i;
@@ -2552,7 +2528,7 @@ void sel_disp_car_map_cells(void) {
     }
     for (i = 0; i < sel_car_map_row_num; i++) {
         for (j = 0; j < sel_car_map_col_num; j++) {
-            cell = &(*(SelCarMapDispCell (*)[][19])&sel_car_map)[i][j];
+            cell = &sel_car_map[i][j];
             if (cell->id == -1) {
                 continue;
             }
@@ -2634,7 +2610,7 @@ void sel_disp_car_map_cells_ac(void) {
     s16 col;
     s16 startX;
     s16 spacing;
-    SelCarMapCell *entry;
+    CarMapCell *entry;
     SelCarMapScale *scale;
     SelCarMapOffset *trans;
     static const GXColor clear = {0x00, 0x00, 0x00, 0x00};
@@ -2675,7 +2651,7 @@ void sel_disp_car_map_cells_ac(void) {
     trans = &sel_car_map_offset;
     for (row = 0; row < 2; row++) {
         for (col = 0; col < 19; col++) {
-            entry = (SelCarMapCell *)((u8 *)&sel_car_map + row * 0x98 + col * 8);
+            entry = &sel_car_map[row][col];
             if (memcard_get_game_card_serial(&cell_serial) == 1 && (entry->flags & 0x20000000) && (entry->flags & 0x40000000) && entry->id != 49) {
                 font_reset();
                 font_enable_flags(0x80000000);
@@ -2746,10 +2722,10 @@ void sel_disp_car_map_cells_ac(void) {
  * this loop: it is written out here, not in a helper, with the position and the scale as structs, and the second
  * timer test is an if/else. The numbers and the surrounding code are GX's. */
 void sel_disp_car_cursors(void) {
-    SelRow backup[6];
+    CarMapCell backup[6][19];
     s16 xtab[19] = {-100, -100, -100, -100, 49, 105, 159, 213, 267, 321, 375, 429, 483, 537, 593, 1000, 1000, 1000, 1000};
     SelSameCarGroup same_car_groups[2];
-    SelEntry *entry;
+    CarMapCell *entry;
     s16 row_i;
     s16 col_i;
     s32 n;
@@ -2769,7 +2745,7 @@ void sel_disp_car_cursors(void) {
 
     n = 0;
     for (row_i = 0; row_i < sel_car_map_row_num; row_i++) {
-        entry = ((SelRow *)&sel_car_map)[row_i].entry;
+        entry = sel_car_map[row_i];
         for (col_i = 0; col_i < sel_car_map_col_num; entry++, col_i++) {
             if (entry->id >= 54) {
                 if ((u8)n < race_select.player_num) {
@@ -3067,7 +3043,7 @@ s32 sel_car_map_view_callback(void *context) {
     f32 scale;
     f32 t;
     SelCarMapViewRow *row;
-    SelCell *cell;
+    CarMapCell *cell;
     SelTbl *tbl;
     s16 i;
     s16 j;
@@ -3119,7 +3095,7 @@ s32 sel_car_map_view_callback(void *context) {
     mathutil_mtxA_from_view_look_at_roll(&xf.origin, &xf.target, 0);
     mathutil_mtxA_to_mtxB();
     CalcSingleLight(&light_menu_def);
-    mem_util_copy(saved, &sel_car_map, 0x390);
+    mem_util_copy(saved, sel_car_map, sizeof(sel_car_map));
 
 #define rows ((SelCarMapViewRow *)&sel_car_map)
     count = 0;
@@ -3283,7 +3259,7 @@ s32 sel_car_map_view_callback(void *context) {
             }
         }
     }
-    mem_util_copy(&sel_car_map, saved, 0x390);
+    mem_util_copy(sel_car_map, saved, sizeof(sel_car_map));
     return 0;
 }
 

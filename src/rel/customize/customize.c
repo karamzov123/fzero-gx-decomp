@@ -1,3 +1,4 @@
+#include "game/car_map.h"
 #include "game/car_load_entry.h"
 #include "game/render_view.h"
 #include "rel/customize/customize_state.h"
@@ -302,12 +303,7 @@ extern u32 customize_cleared_u32;
 extern MachineRecord customize_record_before_edit; /* the record as it was on entry, to detect changes */
 extern s16 customize_menu_next_submode;
 /* the 7x7 machine select grid (car_map_init_fzcar_sel) */
-typedef struct {
-    s16 id;
-    u16 pad_2;
-    u32 flags;
-} CustomizeGridCell;
-extern CustomizeGridCell customize_car_map_cells[7][7];
+extern CarMapCell customize_car_map_cells[7][7];
 extern s16 customize_car_shop_map[42];
 extern s16 customize_fzcar_sel_map[42];
 extern s32 customize_car_bitmaps_loaded[45];
@@ -785,7 +781,7 @@ u8 card_request_is_game_save;
 u32 customize_cleared_u32;
 MachineRecord customize_record_before_edit __attribute__((aligned(32)));
 s16 customize_menu_next_submode;
-CustomizeGridCell customize_car_map_cells[7][7];
+CarMapCell customize_car_map_cells[7][7];
 s32 customize_car_bitmaps_loaded[45];
 EmbProjection customize_garage_projections[4];
 PartInfo customize_part_infos[75];

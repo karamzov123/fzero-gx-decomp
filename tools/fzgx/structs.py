@@ -413,7 +413,7 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "BackgroundQuad": "game/main_rel/sprites.h",
                  "MachineParts": "game/main_rel/parts.h", "CustomizeStockParts": "game/main_rel/parts.h", "CarPart": "game/main_rel/parts.h",
                  "ScreenImageFormat": "game/main_rel/screen_effect_images.h", "ScreenEffectImages": "game/main_rel/screen_effect_images.h",
-                 "CourseFogState": "game/fog_state.h", "CameraManager": "game/game_camera.h", "CameraState": "game/game_camera.h", "GameCamera": "game/game_camera.h", "LiveCamera": "game/game_camera.h", "LiveCameraKey": "game/game_camera.h",
+                 "CarMapCell": "game/car_map.h", "CourseFogState": "game/fog_state.h", "CameraManager": "game/game_camera.h", "CameraState": "game/game_camera.h", "GameCamera": "game/game_camera.h", "LiveCamera": "game/game_camera.h", "LiveCameraKey": "game/game_camera.h",
                  "Car": "game/main_rel/car_types.h",
                  "EmbProjection": "game/emb_projection.h",
                  "EmbProjectionView": "game/emb_projection.h",
