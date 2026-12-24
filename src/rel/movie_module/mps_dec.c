@@ -253,7 +253,7 @@ void mps_parse_system_header(void *output, const void *data, int *count) {
         SKIP_BITS(24);
     }
     end = (const u8 *)(words - 2) + ((bits + 7) >> 3);
-    *count = end - data;
+    *count = end - (const u8 *)data;
     if (MPS_ClassifyStartCode( end) == 0 && MPS_ClassifyStartCode( (const void *)(end + 1)) == 0x40000) {
         (*count)++;
     }

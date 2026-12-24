@@ -93,7 +93,7 @@ void GXInitFifoPtrs(GXFifoObj* fifo, void* readPtr, void* writePtr) {
     enabled = OSDisableInterrupts();
     realFifo->rdPtr = readPtr;
     realFifo->wrPtr = writePtr;
-    realFifo->count = (u8*)writePtr - readPtr;
+    realFifo->count = (u8*)writePtr - (u8*)readPtr;
     if (realFifo->count < 0) {
         realFifo->count += realFifo->size;
     }
@@ -200,12 +200,12 @@ void GXSetGPFifo(GXFifoObj* fifo) {
     do { \
         u32 temp = GX_GET_CP_REG(29) << 16; \
         temp |= GX_GET_CP_REG(28); \
-        fifo->rdPtr = OSPhysicalToCached(temp); \
+        (fifo)->rdPtr = OSPhysicalToCached(temp); \
     } while (0); \
     do { \
         u32 temp = GX_GET_CP_REG(25) << 16; \
         temp |= GX_GET_CP_REG(24); \
-        fifo->count = temp; \
+        (fifo)->count = temp; \
     } while (0)
 
 void GXSaveCPUFifo(GXFifoObj* fifo) {
@@ -223,7 +223,7 @@ void __GXSaveCPUFifoAux(__GXFifoObj *realFifo) {
     if (gx_cpu_gp_linked) {
         READ_CP_FIFO(realFifo);
     } else {
-        realFifo->count = (u8 *)realFifo->wrPtr - realFifo->rdPtr;
+        realFifo->count = (u8 *)realFifo->wrPtr - (u8 *)realFifo->rdPtr;
         if (realFifo->count < 0) {
             realFifo->count += realFifo->size;
         }
@@ -250,7 +250,7 @@ void GXGetFifoPtrs(GXFifoObj* fifo, void** readPtr, void** writePtr) {
     if (realFifo == gx_gp_fifo) {
         READ_CP_FIFO(realFifo);
     } else {
-        realFifo->count = (u8*)realFifo->wrPtr - realFifo->rdPtr;
+        realFifo->count = (u8*)realFifo->wrPtr - (u8*)realFifo->rdPtr;
         if (realFifo->count < 0) {
             realFifo->count += realFifo->size;
         }

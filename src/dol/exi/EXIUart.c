@@ -124,7 +124,7 @@ s32 WriteUARTN(const void *buf, unsigned long len) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    for (ptr = buf; ptr - buf < len; ptr++) {
+    for (ptr = buf; ptr - (const char *)buf < len; ptr++) {
         if (*ptr == '\n')
             *ptr = '\r';
     }

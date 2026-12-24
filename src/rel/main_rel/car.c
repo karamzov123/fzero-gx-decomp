@@ -1948,7 +1948,7 @@ extern void *OSGetArenaHi(void);
 extern void *OSGetArenaLo(void);
 
 static f32 car_calc_arena_percent(u32 *size) {
-    return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - OSGetArenaLo());
+    return 100.0f * (s32)*size / (u32)((u8 *)OSGetArenaHi() - (u8 *)OSGetArenaLo());
 }
 
 static inline void car_init_model_common_textures(CarModelInfo *model) {

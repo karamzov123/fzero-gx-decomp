@@ -2,10 +2,13 @@
 
 Tries all of a file's pointer casts at once and halves the set where that fails, so the cost follows the
 casts that must stay. `(T *)(&x)` also loses its brackets. A removal stays only when the file compiles to
-the same object in all three regions. Casts of whole functions, of integers and in macros are skipped.
+the same object in all three regions, and without host C11 errors. Casts of whole functions, of integers and in macros are skipped.
 """
+import os
 import re
+import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, 'tools/consolidate')
 from lab import Lab
@@ -40,6 +43,15 @@ def cut(t, s):
     return t
 
 
+def host(path, t):
+    """Number of errors a C11 host compiler reports; casts of its #ifndef __MWERKS__ branches count too."""
+    with tempfile.NamedTemporaryFile('w', suffix='.c', dir=os.path.dirname(path)) as f:
+        f.write(t); f.flush()
+        r = subprocess.run(['gcc', '-std=c11', '-fsyntax-only', '-DBUILD_VERSION=0', '-DVERSION_GFZE01', '-Iinclude',
+                            '-Ibuild/r2/GFZE01/build/GFZE01/include', '-Ibuild/hostc', f.name], capture_output=True, text=True)
+    return r.stderr.count(' error:')
+
+
 def run(path):
     one, full = Lab(path, R[:1]), Lab(path, R)
     t = one.text; todo = spots(t); keep = []; tries = 0
@@ -68,9 +80,17 @@ def run(path):
                     if full.try_(cut(t, good + [c])) == 'SAME':
                         good.append(c)
         keep = good
+    if keep and host(path, cut(t, keep)):
+        good = []
+        for i in range(0, len(keep), 8):
+            g = keep[i:i + 8]
+            good += g if not host(path, cut(t, good + g)) else [c for c in g if not host(path, cut(t, good + [c]))]
+        while good and host(path, cut(t, good)):
+            good.pop()
+        keep = good if good and full.try_(cut(t, good)) == 'SAME' else []
     if keep:
         x = re.sub(r'(?<![\w)\]])\((\w+)\)(?=->|\.\w|\[)', r'\1', cut(t, keep))  # (obj)->field
-        open(path, 'w').write(x if full.try_(x) == 'SAME' else cut(t, keep))
+        open(path, 'w').write(x if full.try_(x) == 'SAME' and not host(path, x) else cut(t, keep))
     print(path, len(todo), 'casts,', len(keep), 'removed in', tries, 'tries', flush=True)
 
 

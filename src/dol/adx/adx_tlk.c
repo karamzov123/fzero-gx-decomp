@@ -705,7 +705,7 @@ void ADXT_Destroy(ADXTHandle *adxt) {
 ADXTHandle *ADXT_Create(s32 maximum_channels, void *work, s32 work_size) {
     ADXTHandle *adxt;
     u8 *aligned_work = (u8 *)(((uintptr_t)work + 63) & ~0x3F);
-    s32 aligned_size = work_size - (aligned_work - work);
+    s32 aligned_size = work_size - (aligned_work - (u8 *)work);
     s32 channels = maximum_channels;
     s32 handle_index;
     s32 channel;
