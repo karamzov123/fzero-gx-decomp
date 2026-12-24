@@ -485,7 +485,6 @@ extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void face_restore_heap(void);
-extern s16 game_get_submode();
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
 extern s32 face_compare_rank(u8*, u8*);

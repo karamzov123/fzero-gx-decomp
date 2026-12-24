@@ -252,7 +252,6 @@ void bg_draw_quad(BackgroundQuad *quad) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-extern void gx_cache_set_tev_kcolor();
 extern void mathutil_mtxA_tf_point_xyz(void *, f32, f32, f32);
 void bg_draw_quad_nostate(BackgroundQuad *quad) {
     f32 pos[3];

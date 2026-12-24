@@ -561,7 +561,6 @@ void bg_noise_update(void) {
     }
 }
 
-extern void bg_noise_setup_tev();
 extern void *ord_tbl_get_entry(s32 index);
 extern void sun_flare_draw_node(void *);
 extern void starter_load_compo(void);

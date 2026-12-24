@@ -20,7 +20,6 @@ extern void alloc_recreate_main_heap(void);
 #include "rel/main_rel/ranking_api.h"
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect(u32 value);
 extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
@@ -138,7 +137,6 @@ extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect(u32 value);
 extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);
@@ -301,7 +299,6 @@ extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect(u32 value);
 extern s32 LGDestroyForceEffect(u32 value);
 extern void StaffRollDispScroll(void);

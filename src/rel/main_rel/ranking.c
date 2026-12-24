@@ -1584,8 +1584,6 @@ typedef struct {
     u8 fade_level;
 } Request;
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect(u32 value);
 
 
@@ -1618,8 +1616,6 @@ void force_effect_update_boost(BoostWheelState *state) {
     }
 }
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect(u32 value);
 
 typedef struct {
@@ -1691,8 +1687,6 @@ void force_effect_update_landing(State *state) {
 }
 
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect(u32 value);
 
 typedef struct {
@@ -1762,8 +1756,6 @@ void force_effect_update_hit(HitWheelState *state) {
 }
 
 extern void LGStopForceEffect(u32 value);
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect(u32 value);
 
 typedef struct {
@@ -1845,8 +1837,6 @@ void force_effect_update_dirt(DirtWheelState *state) {
 
 #include "types.h"
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern void LGStopForceEffect(u32 value);
 extern s32 LGStartForceEffect(u32 value);
 
@@ -1907,8 +1897,6 @@ void force_effect_play_test_pulse(TestPulseWheelState *state) {
     LGStartForceEffect(state->value);
 }
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect(u32 value);
 
 typedef struct {
@@ -1970,8 +1958,6 @@ void force_effect_update_crash(CrashWheelState *state) {
     }
 }
 
-extern s32 LGDownloadForceEffect();
-extern s32 LGUpdateForceEffect();
 extern s32 LGStartForceEffect(u32 value);
 
 typedef struct {

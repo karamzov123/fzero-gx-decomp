@@ -502,7 +502,6 @@ void bg_por_draw_ship_trails(void *node, f32 unused_value) {
 
 /* end game/main_rel/bg_san_types.h */
 
-extern void bg_por_draw_ship_trail();
 
 extern f32 mathutil_sin(s32);
 extern f32 mathutil_vec_cos_between(Vec3 *, Vec3 *);

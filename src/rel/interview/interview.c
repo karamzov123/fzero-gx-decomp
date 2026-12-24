@@ -112,21 +112,11 @@ extern void interview_update_pilot_place(void);
 extern void interview_draw_board(void);
 extern void interview_draw_board_closeup(void);
 extern void interview_update_clash_place(void);
-extern void interview_raise_mike();
 extern void interview_chain_interviewer_motion(void *motion_name);
 extern void interview_blend_pilot_to_motion(u8 *motion_name, u8 wait_after, f32 blend_time);
 extern void interview_chain_pilot_motion(void *motion_name, f32 farg0);
-extern void interview_lower_mike();
-extern void interview_start_question_talk();
-extern void interview_start_answer_talk();
-extern void interview_start_reply_talk();
-extern void interview_start_closing_talk();
-extern void interview_start_script();
-extern void interview_stop_script();
 extern void mot_light_calc(void *context);
 extern void mot_light_disp(void *context);
-extern void interview_start_camera();
-extern void interview_update_camera();
 /* the 0x5E-byte record at interview_script_work+0x18 that interview_update_camera and interview_start_camera hand to interview_start_camera_move and interview_calc_camera */
 typedef struct InterviewCamera {
     f32 fov;
@@ -92747,6 +92737,16 @@ typedef struct {
     InterviewScript *script;
     InterviewCamera camera;
 } InterviewWork;
+extern void interview_update_camera(InterviewWork *interview);
+extern void interview_start_camera(InterviewWork *interview);
+extern void interview_stop_script(InterviewWork *self);
+extern void interview_start_script(InterviewWork *interview);
+extern void interview_start_closing_talk(InterviewWork *object);
+extern void interview_start_reply_talk(InterviewWork *object);
+extern void interview_start_answer_talk(InterviewWork *interview);
+extern void interview_start_question_talk(InterviewWork *entry);
+extern void interview_lower_mike(InterviewWork *interview);
+extern void interview_raise_mike(InterviewWork *interview);
 typedef struct {
     u8 active;
     u8 pad_1[0x3];
