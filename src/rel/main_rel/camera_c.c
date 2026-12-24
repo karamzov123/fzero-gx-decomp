@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/game_camera.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
 #include "game/scene_models.h"
@@ -19,16 +20,7 @@
  * Built with -inline on,noauto: retail calls free_camera_save_key, free_camera_begin_playback, free_camera_load_key,
  * free_camera_dump_keys... from free_camera_editor_input instead of inlining them. */
 
-typedef Vec3 CamVec;
 
-/* one camera key: position, look-at point, perspective and roll */
-typedef struct {
-    u32 flags;
-    CamVec pos;  /* 0x04 */
-    CamVec at;   /* 0x10 */
-    f32 pers;    /* 0x1C */
-    s16 roll;    /* 0x20 */
-} CamKey;
 
 /* key playback */
 typedef struct {
@@ -56,9 +48,9 @@ typedef struct {
 extern u32 av_system_flags;
 
 extern f32 mathutil_rsqrt(f32);
-extern void mathutil_vec_lerp(CamVec *a, CamVec *b, CamVec *out, f32 t);
+extern void mathutil_vec_lerp(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void mathutil_mtxA_rigid_invert(void);
-extern void mathutil_calc_look_at_pitch_yaw(CamVec *, CamVec *, s16 *, s16 *);
+extern void mathutil_calc_look_at_pitch_yaw(Vec3 *, Vec3 *, s16 *, s16 *);
 extern void mathutil_mtxA_to_yaw_pitch_roll(s16 *, s16 *, s16 *);
 extern void mathutil_mtxA_nlerp_rotation(f32 position, void *up);
 extern void mathutil_mtxA_from_look_dir(void *position, void *up, void *dir);
@@ -69,7 +61,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 #endif
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
-extern u32 get_line_get_cur_frame(CamVec *, CamVec *, CamVec *, f32 *);
+extern u32 get_line_get_cur_frame(Vec3 *, Vec3 *, Vec3 *, f32 *);
 extern void objput_draw_model(void *value);
 void free_camera_update_on_line(void);
 void free_camera_start_ease(f32 start, f32 end, s32 frames);
@@ -91,7 +83,7 @@ u8 free_camera_editor_item = 3;         /* the editor's selected item */
 f32 free_camera_line_offset_x = 0;
 u8 free_camera_editor_open = 0;              /* the key editor is open */
 u8 free_camera_playing = 0;              /* key playback runs */
-CamKey free_camera;
+CameraState free_camera;
 f32 free_camera_interest_dist;
 f32 free_camera_marker_alpha;
 f32 free_camera_marker_scale;
@@ -101,11 +93,11 @@ CamPlay free_camera_play;
 f32 free_camera_line_mtx[3][4];
 u8 free_camera_view_mtx[0x34];
 CamEase free_camera_ease;
-CamKey free_camera_keys[2];
-CamKey free_camera_before_play;
+CameraState free_camera_keys[2];
+CameraState free_camera_before_play;
 u32 free_camera_no_value;             /* an editor item without a value points here */
 
-void free_camera_init(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
+void free_camera_init(Vec3 *pos, Vec3 *at, s16 roll, f32 pers) {
     f32 dist;
 
     free_camera.pos = *pos;
@@ -126,7 +118,7 @@ void free_camera_init(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
     free_camera_play.rate = 0.01f;
 }
 
-void free_camera_set_view(CamVec *pos, CamVec *at, s16 roll) {
+void free_camera_set_view(Vec3 *pos, Vec3 *at, s16 roll) {
     free_camera.pos = *pos;
     free_camera.at = *at;
     free_camera.roll = roll;
@@ -167,9 +159,9 @@ void free_camera_update_by_pad(void) {
     speed *= (1.0 + 4.0 * pad_axes[0].held.triggerLeft / 140.0);
     clamped = (speed > 50.0) ? 50.0 : speed;
     {
-        CamVec offsetA = {0.0f, 0.0f, 0.0f};
-        CamVec offsetB = {0.0f, 0.0f, 0.0f};
-        CamVec view_at;
+        Vec3 offsetA = {0.0f, 0.0f, 0.0f};
+        Vec3 offsetB = {0.0f, 0.0f, 0.0f};
+        Vec3 view_at;
         f32 dist;
 
         if (free_camera_control_enabled != 0 && !PAD_BIT(pad_buttons[0].held.buttons, 6)) {
@@ -221,7 +213,7 @@ void free_camera_update_by_pad(void) {
 }
 #define MTXA ((f32(*)[4])LC_BASE)
 
-static inline void track_follow(CamVec *t, CamVec *a) {
+static inline void track_follow(Vec3 *t, Vec3 *a) {
     f32 (*src)[4];
     f32 (*dst)[4];
     f32 x;
@@ -244,10 +236,10 @@ static inline void track_follow(CamVec *t, CamVec *a) {
 void free_camera_update_on_line(void) {
     s16 pitch;
     s16 yaw;
-    CamVec t;
-    CamVec a;
-    CamVec b;
-    CamVec c;
+    Vec3 t;
+    Vec3 a;
+    Vec3 b;
+    Vec3 c;
     f32 value;
     u32 flags;
 
@@ -313,22 +305,11 @@ static f32 camera_c_stripped_half(f32 value) {
     return value * 0.5f;
 }
 
-typedef struct {
-    u32 w[9];
-} CamKeyWords;
 
 void free_camera_save_key(u8 index) {
-    CamKeyWords *dst = (CamKeyWords *)&free_camera_keys[index];
-    CamKeyWords *src = (CamKeyWords *)&free_camera;
-    dst->w[0] = src->w[0];
-    dst->w[1] = src->w[1];
-    dst->w[2] = src->w[2];
-    dst->w[3] = src->w[3];
-    dst->w[4] = src->w[4];
-    dst->w[5] = src->w[5];
-    dst->w[6] = src->w[6];
-    dst->w[7] = src->w[7];
-    dst->w[8] = src->w[8];
+    CameraState *key = &free_camera_keys[index];
+
+    *key = free_camera;
 }
 
 void free_camera_load_key(u8 index) {
@@ -380,8 +361,8 @@ void free_camera_begin_playback(void) {
 }
 
 void free_camera_update_playback(void) {
-    CamKey from = free_camera_keys[0];
-    CamKey to = free_camera_keys[1];
+    CameraState from = free_camera_keys[0];
+    CameraState to = free_camera_keys[1];
     f32 t;
 
     switch (free_camera_play.ease_mode) {
@@ -703,7 +684,7 @@ void free_camera_editor_draw(void) {
     }
 }
 
-CamKey *free_camera_get(void) {
+CameraState *free_camera_get(void) {
     return &free_camera;
 }
 
