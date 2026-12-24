@@ -140,7 +140,6 @@ extern void load_free_mode_bitmaps(s16);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32);
 #include "game/rel_module.h"
-extern void RelDest(void *);
 #if VERSION == VERSION_PAL
 /* PAL only: copies a string, turning each \ooo escape into its character */
 extern void decode_octal_escapes(const char *, char *);
@@ -208,7 +207,7 @@ static TaskManager *sStaffRollMainEventManager = 0;                  /* 0x28 */
 static TaskManager *sStaffRollDispEventManager = 0;                  /* 0x2C */
 static TaskManager *sPlayMainEventManager = 0;                  /* 0x30 */
 static TaskManager *sPlayDispEventManager = 0;                  /* 0x34 */
-static u8 sRelInfo[8];                  /* 0x38 */
+static RelModule sRelInfo;                /* 0x38 */
 static s8 sMode;            /* 0x40 */
 static s8 sPauseReq;        /* 0x41 */
 static void *sWork;         /* 0x44 */
@@ -279,7 +278,7 @@ void _prolog(void) {
     rel_loader_mode_main = movie_mode_main;
     rel_loader_mode_draw = movie_mode_draw;
     rel_loader_submode_init = movie_submode_init;
-    rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), sRelInfo);
+    rel_load_module(VERSION_SELECT("fze.movie_module.rel", "fzp.movie_module.rel", "fz.movie_module.rel"), &sRelInfo);
     if (mode_prev != 0xF) {
         screen_fade_set_alpha(0.0f);
     } else {
@@ -334,7 +333,7 @@ void _epilog(void) {
     disc_error_set_end_callback(sPrevDiscErrorEndCallback);
     sPrevDiscErrorBeginCallback = 0;
     sPrevDiscErrorEndCallback = 0;
-    RelDest(sRelInfo);
+    RelDest(&sRelInfo);
 }
 /* fzgx:end _epilog */
 
