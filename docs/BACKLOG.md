@@ -125,14 +125,15 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
     `reverb_hi.c`). The 102 left are the console layer a port replaces (OS, PPCArch, caches, TRK, CodeWarrior runtime), quantization
     register setup, a delay loop, and the page-table search in `av/mmu.c`.
   - `unk_views`: **0**, `ptr_to_int`: **0** (2026-12-23).
-- **R6 (Natural C, no devices)**: `devices: 23`, `lost_code: 45`, `cri_behaviour: 11` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
+- **R6 (Natural C, no devices)**: `devices: 24`, `lost_code: 45`, `cri_behaviour: 11` (a subset of the devices), `pragma_setters: 14` (2026-12-23; `hw_literals: 1` is a false positive in `camera_b.c:581`, retail s16 angle pair `0xE0000000`).
   2026-12-24: the 11 ADX markers of the suspected CRI compiler difference (four functions) count as devices, and
   `sound.c` `sound_stream_fade` (`volatile` local) is newly marked. The audit for unmarked devices
-  (`tools/consolidate/inert_census.py`) is not finished, so 23 is a lower bound. Removed the same day: `coli_b.c`
+  (`tools/consolidate/inert_census.py`) is not finished, so 24 is a lower bound. Removed the same day: `coli_b.c`
   `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
   spellings in `bg_common.c`, `accessory.c` and `effect_car.c`. Newly marked: `gxutil.c`, built with `-opt nolifetimes`
   for `gxutil_set_fog_color` alone (12,000 forms without the flag, none matches).
-  Also newly marked: `profile_b.c` (a call without its argument, 68 words with it). A sweep of every unread local whose
+  Also newly marked: `profile_b.c` (a call without its argument, 68 words with it) and `OSAudioSystem.c`
+  (a dead compare, 78 other forms). A sweep of every unread local whose
   removal changes an object found the SDK pads of `dvd.c`, `arc.c`, `CARDBlock.c`, `CARDDir.c`, `SISteering.c`, `db.c` and
   `phys.c`: all came from an inlined helper, a function-level local or a private copy of a type, and are gone. When
   retail's frame is 8 bytes too large, look for an inlined helper with a result local first. The unread locals left

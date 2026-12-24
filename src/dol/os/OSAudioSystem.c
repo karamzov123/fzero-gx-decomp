@@ -62,7 +62,10 @@ void __OSInitAudioSystem(void) {
     while (!(dsp_status & 0x8000))
         dsp_status = __DSPRegs[2];
     (void)__DSPRegs[3];
-    (void)(dsp_status != 0x8000); // Retain the mailbox halfword conversion.
+    /* WARNING: compiler-diff device, not original code: a dead compare. Retail has one more instruction here, the
+     * conversion of the mailbox halfword (`clrlwi r5, r0, 16`) whose result is not used. A discarded or unread 32-bit
+     * mail, an empty test and a test stored in a local (78 forms) do not give it. */
+    (void)(dsp_status != 0x8000);
 
     __DSPRegs[5] |= 4;
     __DSPRegs[5] = 0x8AC;
