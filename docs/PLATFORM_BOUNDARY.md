@@ -48,7 +48,8 @@ definition; the MWCC form is evidence about the original headers and must stay u
 ## File formats and byte order
 
 Everything here comes from reading the code. The first words of one file per format on the Japanese disc were compared with it, except
-where the note says otherwise. No conversion is written. Of the big-endian files only staff ghosts have been read on a host, swapped by the test program.
+where the note says otherwise. Converters for a 64-bit little-endian host are in `tools/consolidate/`: `hostmodel_convert.py` (`.gma`, `.tpl`) and
+`hostconv.py` (courses, `.skl`, `.mta`, `.mal`). Staff ghosts are swapped by the test program. The other formats have no converter.
 
 Except where marked LE, files are big-endian, and the game uses them in place through structs. "Swap" means byte order only. "Rebuild"
 means the file has 32-bit slots that the loader turns into pointers, so a 64-bit host needs new records, not swapped ones; a 32-bit
@@ -58,7 +59,7 @@ little-endian host needs only the swap. Convert each buffer once: some loaders r
 |---|---|---|---|---|
 | `.lz` | `som.c`, `sample/_prolog.c` | LE sizes, then LZSS bytes | None | |
 | `.arc` | `ARCInitHandle` (`arc.c`); `load_find_in_archives`, `load_extend_archive` (`load.c`) | `ARCHeader`, `ARCEntry`: offsets, no pointers | Swap | No. `load.c` reads the header and entries again from ARAM, and the entry type as a byte where `arc.c` tests a word. |
-| `.gma` models | `av_disp_init_model_archive`, `av_disp_init_model` (`avdisp.c`) | `AvModelEntry`, `AvModel`, `AvTexture`, `AvMaterial`, skin data, GX display lists | Rebuild. The code finds the textures behind each `AvModel` with `sizeof`, so the new headers need their 64-bit size. Vertices and display lists stay big-endian for the graphics layer | Yes, but `av_load_single_model` enters at the second function |
+| `.gma` models | `av_disp_init_model_archive`, `av_disp_init_model` (`avdisp.c`) | `AvModelEntry`, `AvModel`, `AvTexture`, `AvMaterial`, skin data, GX display lists | Rebuild. The code finds the textures behind each `AvModel` with `sizeof`, so the new headers need their 64-bit size. Vertices and display lists stay big-endian for the graphics layer, except in models that the CPU moves (`flags & 0x18`): their vertices, skin sources and index lists are swapped, but not the vertex colour, which the code reads as four bytes | Yes, but `av_load_single_model` enters at the second function |
 | `.tpl` textures | `av_load_texture_list*` (`avload.c`); `bitmap_load_common` (`bitmap.c`); `face_load` (`face.c`); colour variants in `rob.c` | Count, 16-byte entries with offsets, GX pixel tiles | Swap the table; the graphics layer decodes the pixels | No: four readers |
 | `stage/COLI_COURSE*.lz` | `stcoli_load` (`stcoli.c`) | `CourseFile` and all it points to, nodes nested | Rebuild the whole graph | Yes, after `som_decode_mem` |
 | `.skl` skeletons | `skl_init` (`motasglist_b.c`) | Count, then variable-length joints | Swap | Nearly: `rob.c` and `background.c` read the count first |
@@ -106,11 +107,13 @@ It fails on a sanitizer report that `hostrun.py` does not list, and on a known f
 | Replay record, pack, read and play back | What was recorded | Right |
 | Card checksum, ghost positions, staff ghosts | Known values, the ghosts' own goal times | Right, except the packing of 0 |
 | Collision helpers | Numeric references | Right |
-| Models and textures of the retail discs (`hostmodel.py`) | A second reading of the files | Right after a converter; the drawing code walks them but nothing is drawn |
+| Courses: `stcoli_load`, segment lookup, sweeps against road, walls and ground, enemy lines | The original files, and what must hold for any course | Right, except the search of the nearest segment, listed below |
+| Skeletons, motions, motion lists | Poses worked out from the original files | Right, except the short motions listed below |
+| Models and textures (`hostmodel.py`): load, skin, walk with the drawing code | The original files of every disc image present | Right, except the mip level listed below |
 | GX library, sprites, glyphs, models, performance bars (`hostgx.py`) | A recorder behind `GXPortWrite`: registers and vertices | Right, except the faults listed below; no picture was made |
 
-Never run: start-up, the main loop, any game mode, courses and motions beyond the areas of `hostrun.py`, a renderer behind the graphics commands,
-the drawing code outside those rows, splitting `.sfd` files, the sound driver, memory card access, pad input.
+Never run: start-up, the main loop, any game mode, a renderer behind the graphics commands, the drawing code outside those rows,
+splitting `.sfd` files, the sound driver, memory card access, pad input.
 
 ## Faults of the original game that a port has to guard
 
@@ -138,7 +141,7 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `ghost_pack_float` (`ghost.c`) | Handles sizes from 2^-15 to below 65536. Outside that the 5-bit exponent wraps: the value comes back wrong, and for 0 and many others the result is wider than the 21 bits that `ghost_pack_pos` gives it and changes the neighbouring coordinate | Clamp the exponent |
 | `ReplayInfoEncode` (`replay.c`) | `done` has 4 entries but is read for every racer, and set to 1 when a racer with its byte at 0 finishes as leader or with a controller. Racers 4 to 27 use the bytes of `active`, `controller_kinds` and `wheel_steering`, 28 and 29 those of `buffer`. On the GameCube byte 28 is the top of the address and never 0, so racer 28 is only skipped; byte 29 depends on the address. On a little-endian machine racers 28 and 29 can overwrite the low bytes of `buffer` | Use `done` for the first four racers only |
 | `av_load_init_tex_obj` (`avload.c`) | Limits the last mip level to the number of levels, not to one less, so a texture with a single level is given a second one; only CMPR and I4 textures subtract one. One layer of one character model is affected | After the format switch, limit it to `maxLod - 1` |
-| `av_disp_calc_vtx_num` (`avdisp.c`) | For models that the CPU moves it takes the skin header for the first material, so the count shown is wrong | Start behind the header |
-| `coli_find_nearest_sect` (`coli.c`) | On a stretch with branches it counts from branch 1 but starts at the record of the middle line, so the last branch is never looked at and a point on it can get a neighbouring segment | Start at the record of branch 1 |
-| `skl_aim_joint_at` (`motasglist_b.c`) | Measures the direction from the third column of the joint's matrix, its z axis, instead of its position; near the origin the aim is off by a few degrees, farther out it is wrong | Take the position |
-| `skl_set_motion` (`motasglist_b.c`) | A few motions in the `.mta` files are only a header, with fewer joints behind it than it says; the bytes that follow, names or the next motion, are read as tracks | Give the joints that are missing no tracks |
+| `av_disp_calc_vtx_num` (`avdisp.c`) | For models that the CPU moves it takes the skin header for the first material, and for each of them it multiplies the size of a vertex by the length of the index list. Only debug displays use the count | Start behind the header and count the vertices of the strips |
+| `coli_find_nearest_sect` (`coli.c`) | On a stretch with branches it counts from branch 1 but starts at the record of the middle line, so the last branch is never looked at and a point on it can get a distant segment | Optional, because it changes the segment that an airborne car gets, and so the play: look at every record, 0 to `checkpoint_count - 1`. Starting at the record of branch 1 is worse: the middle line is then left out |
+| `skl_aim_joint_at` (`motasglist_b.c`) | Measures the direction from the third column of the joint's matrix, its z axis, instead of its position; near the origin the aim is off by a few degrees, farther out it is wrong. `rob.c` calls it only with bit 0x10000000 of the rob's flags, which no code sets | Take the position |
+| `skl_set_motion` (`motasglist_b.c`) | Seven motions on the Japanese disc hold fewer joints than they say: four are only a header, and `goroh_face.mta` has three with some of the joints (0, 1 and 7; the game falls back to 0). The names or the next motion behind them are read as tracks | The file does not give the real count: stop at the offset of what follows, and give the remaining joints no tracks |

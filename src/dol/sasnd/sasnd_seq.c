@@ -9,6 +9,9 @@
 extern double floor(double);
 #endif
 
+/* Sentinel stored in SndSeq.order: no return address pending. */
+#define SEQ_NO_ORDER 0xFF000000u
+
 extern const u16 snd_fade_step_table[132];
 
 void SndPushOutCommand(u32 command);
@@ -197,7 +200,7 @@ void SndExecSeqCommand(u32 cmd) {
         }
     } else {
         sndState->seq[idx].flags = 0x80;
-        sndState->seq[idx].order = 0xFF000000;
+        sndState->seq[idx].order = SEQ_NO_ORDER;
         sndState->seq[idx].cur = seq_data + 1;
     }
     SndRunSeqs();
@@ -280,9 +283,6 @@ void SndStopSeqs(u32 cmd) {
         break;
     }
 }
-
-/* Sentinel stored in SndSeq.order: no return address pending. */
-#define SEQ_NO_ORDER 0xFF000000u
 
 void SndRunSeqs(void) {
     u8 i;

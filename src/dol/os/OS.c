@@ -20,17 +20,7 @@ extern void EnableMetroTRKInterrupts(void);
 
 typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context);
 
-typedef struct OSBootInfo {
-    DVDDiskID DVDDiskID;
-    u32 magic;
-    u32 version;
-    u32 memorySize;
-    u32 consoleType;
-    void *arenaLo;
-    void *arenaHi;
-    void *FSTLocation;
-    u32 FSTMaxLength;
-} OSBootInfo;
+#include "dolphin/os/OSBootInfo.h"
 
 typedef struct DVDDriveInfo {
     u16 revisionLevel;

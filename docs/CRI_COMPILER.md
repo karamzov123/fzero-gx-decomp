@@ -14,9 +14,11 @@ What still differs, measured 2026-12-23:
   source, because ours is under the size limit (docs/MWCC_IDIOMS.md, "What MWCC inlines automatically"). In sfd_hds.c, sfd_mps.c and
   mpv_vlc.c the cause was the source: helpers or loops written differently.
 - cftyp422_ppc.c: no `deferred`. Its two whole-function asm converters would be emitted ahead of the compiled functions.
+- _prolog.c: no flags. `-use_lmw_stmw on` changes 295 of its words and `deferred` its function order; it also matches with the settings
+  of the other game RELs (GC/2.5 `-fp_contract off`).
 - mwsfdsfx.c: `-opt nopropagation`. dct_fsri.c: GC/2.5, see below.
 
-ADX and AHX (GC/1.3.2) match with plain automatic inlining, except adx_mgc.c and ahx_bits.c, which need `deferred`. Most of
+ADX and AHX share one setting (GC/1.3.2). They match with plain automatic inlining, except adx_mgc.c and ahx_bits.c, which need `deferred`. Most of
 their files also match with `deferred` when their functions are reversed.
 
 CRI built its libraries with its own CodeWarrior. In a few places retail shows a back-end decision that no compiler we

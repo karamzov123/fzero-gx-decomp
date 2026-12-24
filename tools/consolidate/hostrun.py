@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the parts of the host build that need no graphics, sound or console hardware, and check them.
 
-  hostrun.py [AREA ...]      areas: math runtime lz arc thp audio video saves load collision course motion (default: all)
+  hostrun.py [AREA ...]      areas: math runtime lz arc aram thp audio video saves load collision course motion (default: all)
 
 Builds hostrun.c once per area with the game files it exercises, with the host's gcc, AddressSanitizer and
 UndefinedBehaviorSanitizer, and prints per group "ok", "DIFF" (with the first differences) or "CRASH". Exit status 1:
@@ -29,6 +29,7 @@ AREAS = {
     'runtime': [f'src/dol/runtime/{n}.c' for n in RUNTIME] + ['src/dol/__mem.c', 'src/dol/locale.c', 'src/dol/printf.c'],
     'lz': ['src/rel/main_rel/som.c', 'src/rel/sample/_prolog.c'],
     'arc': ['src/dol/arc.c'],
+    'aram': ['src/dol/ar/arq.c', 'src/dol/sasnd/sasnd_core.c'],
     'thp': ['src/dol/thp/THPBits.c'],
     'audio': [f'src/dol/adx/{n}.c' for n in 'adx_bsc adx_dcd adx_dcd5 adx_xpnd adx_sjd adx_bahx sj_mem sj_rbf sj_utl sj_crs'.split()] +
              [f'src/dol/ahx/{n}.c' for n in 'ahx_bits ahx_decode ahx_player ahx_synth ahx_synthobj ahx_table ahx_transform'.split()],

@@ -6689,8 +6689,24 @@ void car_update_progress(CarBody *car, s32 reset, CarRaceClock *race) {
                 e = car_get_sect_table();
                 sb = e[count - 1].checkpoints;
                 if (changed != 0 || (PPC_FABS(p->course_length - cur) < 50.0 && PPC_FABS(p->course_length - prev) < 50.0)) {
-                    za = sb->end_distance + mathutil_vec_dot_prod(&car->pos, &sb->end_normal);
-                    zb = sb->end_distance + mathutil_vec_dot_prod(&p->prev_pos, &sb->end_normal);
+                    register f32 normal_z, normal_y, normal_x;
+                    register f32 pos_z, pos_y, pos_x;
+                    register f32 prev_z, prev_y, prev_x;
+                    register f32 pos_dot, prev_dot;
+
+                    pos_x = car->pos.x;
+                    pos_y = car->pos.y;
+                    pos_z = car->pos.z;
+                    prev_x = p->prev_pos.x;
+                    prev_y = p->prev_pos.y;
+                    prev_z = p->prev_pos.z;
+                    normal_x = sb->end_normal.x;
+                    normal_y = sb->end_normal.y;
+                    normal_z = sb->end_normal.z;
+                    MATHUTIL_DOT_3(pos_dot, pos_x, pos_y, pos_z, normal_x, normal_y, normal_z);
+                    MATHUTIL_DOT_3(prev_dot, prev_x, prev_y, prev_z, normal_x, normal_y, normal_z);
+                    za = sb->end_distance + pos_dot;
+                    zb = sb->end_distance + prev_dot;
                     below = za < 0.0f;
                     belowPrev = zb < 0.0f;
                     if (below && !belowPrev) {

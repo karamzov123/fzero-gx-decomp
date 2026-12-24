@@ -3770,6 +3770,9 @@ tail cut from 248 to 16 bytes. USA-verified: 16/16 hashes, lint clean; Japan and
 | `SJ_SearchTag.c` | `.data` 0x80132330..0x801324F0 | `int sj_hex_value[0x70]`, the hex digit table `sj_hexstr_to_val` reads |
 | `trk/serpoll.c` | `.sbss` 0x801A6E00 | MetroTRK's `void *gTRKInputPendingPtr`, defined after `gTRKFramingState` as MetroTRK's `serpoll.c` does |
 
+`trk/serpoll.c` states its own flags, TRK's without `-sdata 0 -sdata2 0`: retail has that word in `.sbss`, and with them it goes to `.bss`.
+`arc.c` states its own too (GC/1.2.5 `-char unsigned`): signed `char` changes 2 words of `ARCEntryToPath`, and GC/1.2.5n changes three functions.
+
 Every function is byte-identical. 15 data units retired (50 → 35). USA-verified: 16/16 hashes, lint clean; Japan
 and PAL configure. `float.c` and `errno.c` are USA-only units like the data units they replace.
 

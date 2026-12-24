@@ -101,9 +101,9 @@ def effective(src, skin, count, flags, limit):
     out = bytearray(32) + materials
     pad(out)
     new_vertex_at = len(out)
-    for i in range(vertices):       # position, normal, three texture coordinates, colour; then single bytes
+    for i in range(vertices):       # position, normal, three texture coordinates; then single bytes: colour, sources
         at = skin + vertex_at + 64 * i
-        out += src.words(at, 13, limit) + src.take(at + 52, 12, limit)
+        out += src.words(at, 12, limit) + src.take(at + 48, 16, limit)
     new_source_at = len(out)
     if flags & SKINNED:
         at = skin + source_at

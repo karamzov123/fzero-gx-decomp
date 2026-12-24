@@ -26,7 +26,7 @@ _Static_assert(sizeof(AvModelEntry) == 16, "AvModelEntry");
 
 typedef f32 Mtx[3][4];
 typedef struct TextureEntry { u32 flags, imageOffset; u16 width, height, maxLod, unused_half; } TextureEntry;
-typedef struct SkinHeader { u32 vertexCount, sourceOffset, vertexOffset, listOffset, unused_word[3], flags; } SkinHeader;
+typedef struct SkinHeader { u32 vertexCount, sourceOffset, vertexOffset; } SkinHeader;
 typedef struct DrawCall { u32 unused_word; AvMaterial *material; AvTexture *textures; u32 unused_tail[11]; } DrawCall;
 
 void *mdlload_model_archive(const char *, void *), *mdlload_model_archive_from_memory(void *, void *, void *);
@@ -57,7 +57,6 @@ static GXData gx_data;
 GXData *const gx = &gx_data;
 static MathutilData math_data;
 MathutilData *av_system_mathutil_data = &math_data;
-void GXPortWrite(u32 bits, u32 size) {}
 f32 av_material_ambient_color[4];
 static char open_path[2][512];
 static int open_count;
@@ -78,6 +77,19 @@ static u32 crc_words(u32 value, const void *data, size_t count) {
         value = crc(value, &word, 4);
     }
     return value;
+}
+/* What the drawing code writes for a strip, as big-endian bytes; without the positions and normals that skinning made. */
+static u32 drawn, vertex_writes, strip_at, strip_end, skinned;
+void GXPortWrite(u32 bits, u32 size) {
+    u32 word = __builtin_bswap32(bits << (32 - 8 * size));
+    if (strip_at < strip_end) {
+        u32 place = strip_at++ % vertex_writes;
+        if (skinned && place < 6) return;
+    } else if (size == 2) {
+        strip_at = 0;
+        strip_end = bits * vertex_writes;
+    } else if (size == 4 || bits != 0x98) return;
+    drawn = crc(drawn, &word, size);
 }
 static u32 bits(f32 value) { u32 word; memcpy(&word, &value, 4); return word; }
 
@@ -138,7 +150,10 @@ void GXInitTexObjLOD(HostTexture *t, u32 min, u32 mag, f32 min_lod, f32 max_lod,
 /* These replace the game's (weakened in the object files): they print instead of writing to the graphics FIFO. */
 void av_disp_call_display_list(void *list, u32 size) { printf("list cull=%d size=%u %08x\n", av_disp_hw_cull_mode, size, crc(0, list, size)); }
 void gxutil_load_pos_nrm_mtx(void *matrix, s32 id) { printf("matrix %d=%d\n", id, (int)((Mtx *)matrix - av_disp_mtx_buffer)); }
-void gxutil_set_vtx_desc_direct(u32 attributes) { printf("attributes %x\n", attributes); }
+void gxutil_set_vtx_desc_direct(u32 attributes) {
+    printf("attributes %x\n", attributes);
+    vertex_writes = 6 + (attributes & 0x800 ? 4 : 0) + 2 * __builtin_popcount(attributes & 0xE000);
+}
 void gxutil_set_vtx_attr_fmt(u32 format, s32 attr, s32 count, s32 type, u8 fraction) {}
 void GXSetCurrentMtx(u32 id) {}
 void GXInvalidateVtxCache(void) {}
@@ -171,25 +186,7 @@ static s32 print_material(DrawCall *call) {
     return 1;
 }
 
-static void print_effective(AvModel *model) {
-    SkinHeader *skin = (SkinHeader *)((u8 *)model + model->materialOffset);
-    const AvMaterial *material = (AvMaterial *)(skin + 1);
-    const u8 *vertex = (u8 *)skin + skin->vertexOffset, *source = (u8 *)skin + skin->sourceOffset;
-    u32 value = 0, sources = 0, entries = 0, i;
-    for (i = 0; i < skin->vertexCount; i++, vertex += 64) {
-        value = crc(crc_words(value, vertex, 13), vertex + 52, 12);
-        if (model->flags & 8) sources += vertex[52];
-    }
-    printf("vertices %u %08x\n", skin->vertexCount, value);
-    for (value = i = 0; i < sources; i++, source += 32) {
-        u16 half[2] = {__builtin_bswap16(*(u16 *)(source + 24)), __builtin_bswap16(*(u16 *)(source + 26))};
-        value = crc_words(crc(crc_words(value, source, 6), half, 4), source + 28, 1);
-    }
-    printf("sources %u %08x\n", sources, value);
-    for (i = 0; i < model->opaqueCount + model->translucentCount; i++) entries += material[i].listSize[0] + material[i].listSize[1];
-    printf("strips %u %08x flags=%x\n", entries, crc_words(0, (u8 *)skin + skin->listOffset, entries), skin->flags);
-}
-
+static Mtx skin_matrices[256];
 static void print_model(AvModel *model, Mtx **table) {
     Mtx *matrices = av_disp_reset_model_mtxs(model, NULL);
     int i;
@@ -199,10 +196,12 @@ static void print_model(AvModel *model, Mtx **table) {
            crc_words(0, matrices, 12 * model->matrixCount));
     print_layers(model);
     if (model->flags & 0x18) {
-        print_effective(model);
-        for (i = 0; i < 256; i++) table[i] = &math_data.mtxA;     /* identity: skinning gives back the weighted sum of the sources */
+        for (i = 0; i < 256; i++) table[i] = &skin_matrices[i];
+        drawn = 0;
+        skinned = model->flags & 8;
     }
     av_disp_draw_model(model);
+    if (model->flags & 0x18) printf("drawn %08x\n", drawn);
     if (model->flags & 8) {
         SkinHeader *skin = (SkinHeader *)((u8 *)model + model->materialOffset);
         const u8 *vertex = (u8 *)skin + skin->vertexOffset;
@@ -266,6 +265,7 @@ int main(int argc, char **argv) {
     av_load_set_free_func(free);
     gx_cache = &cache;
     math_data.mtxA[0][0] = math_data.mtxA[1][1] = math_data.mtxA[2][2] = 1.0f;
+    for (i = 0; i < 256 * 12; i++) skin_matrices[i / 12][i / 4 % 3][i % 4] = (i / 4 % 3 == i % 4) + (i % 12 + 1) * (i / 12) / 64.0f;    /* as in hostmodel.py */
     table = av_disp_alloc_mtx_buffers(256, 0);
     av_disp_set_draw_callback(print_material);
     while (fgets(line, sizeof(line), stdin) && sscanf(line, "%d %511s %511s %511s", &mode, models, textures, common) == 4) {

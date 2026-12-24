@@ -269,8 +269,8 @@ typedef struct {
 
 extern void ADXT_Pause(void *, s32);
 extern void ADXT_Stop(void *);
-struct ARQRequest;
-extern void ARQPostRequest(struct ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, void (*callback)(u32));
+#include "dolphin/ar.h"
+extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback callback);
 extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
 extern s16 camera_get_game_view_car(u32 index);
 extern s32 camera_is_free_active(void);
@@ -1078,7 +1078,10 @@ u16 game_arrow_timers[4];
 u8 game_capture_count;
 u32 game_capture_countdown_frames;
 u32 game_capture_frame_threshold;
-u8 game_capture_arq_request[0x238];
+struct {
+    ARQRequest request;
+    u8 unread[0x218];
+} game_capture_arq_request;
 
 /* fzgx:begin dummy_count_up */
 /* LOST CODE (docs/LOST_CODE.md): STRIPPED-FUNCTION STAND-IN, not original code. A debug print that no code calls. It
@@ -8738,7 +8741,7 @@ void game_store_capture(void) {
         source = buffer;
     }
 
-    ARQPostRequest((struct ARQRequest *)game_capture_arq_request, 0, 0, 1, (uintptr_t)source, result,
+    ARQPostRequest(&game_capture_arq_request.request, 0, 0, 1, (uintptr_t)source, result,
                 game_capture_buffer_size, 0);
 
     game_capture_count = game_capture_count + 1;

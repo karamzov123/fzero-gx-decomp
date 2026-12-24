@@ -48,7 +48,7 @@ s32 load_read(void *handle, void *to, u32 size, s32 offset) {
 s32 load_close(void *handle) { return 1; }
 void av_file_change_dir(const char *path) {}
 void *alloc_from_heap(int heap, u32 size, const char *file, int line) { return malloc(size); }
-void *alloc_zeroed_from_heap(int heap, u32 size, const char *file, int line) { return memset(aligned_alloc(32, (size + 31) & ~31u), 0, size); }
+void *alloc_zeroed_from_heap(int heap, u32 size, const char *file, int line) { void *p; return posix_memalign(&p, 32, size) ? 0 : memset(p, 0, size); }
 void alloc_free_to_heap(int heap, void *block, const char *file, int line) { free(block); }
 void mem_util_copy(void *to, const void *from, u32 size) { memcpy(to, from, size); }
 void mem_util_set(void *to, int value, u32 size) { memset(to, value, size); }
@@ -77,6 +77,7 @@ static void same_halves(const void *host, long at, int count, const char *what) 
     for (i = 0; i < count; i++) expect(((const u16 *)host)[i] == half(at + 2 * i), "%s, half %d: %04x, the file says %04x", what, i, ((const u16 *)host)[i], half(at + 2 * i));
 }
 static double apart(const Vec3 *a, const Vec3 *b) { return sqrt(pow((double)a->x - b->x, 2) + pow((double)a->y - b->y, 2) + pow((double)a->z - b->z, 2)); }
+static Vec3 column(const void *matrix, int n) { const f32 *m = matrix; Vec3 v = {m[n], m[4 + n], m[8 + n]}; return v; }
 static double dot(const Vec3 *a, const Vec3 *b) { return (double)a->x * b->x + (double)a->y * b->y + (double)a->z * b->z; }
 
 #ifdef HOSTRUN_COURSE
@@ -87,6 +88,7 @@ extern CourseFile *stcoli_data;
 void stcoli_load(s32 course, s32 load_skeletons), stcoli_unload(void);
 void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache), coli_get_road_point(ColiProbe *, f32 x, Vec3 *out);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio), coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
+s32 coli_find_sect_on_branch(Vec3 *pos, f32 *ratio, s32 index, s32 branch, Vec3 *out_pos);
 s32 coli_check_in_sect(Vec3 *pos, s32 idx, s32 branch), coli_walk_to_sect(Vec3 *pos, f32 *ratio, s32 idx, s32 *branch, s32 strict);
 f32 coli_get_sect_ratio(Vec3 *pos, s32 idx, s32 branch), coli_get_road_width(ColiProbe *, f32 *);
 void coli_calc_mtxA_on_road(ColiProbe *, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio);
@@ -172,7 +174,7 @@ static void same_file(void) {
 static void loader(void) { each_course(same_file); }
 
 /* Checkpoints in order: a segment joined to the next ends where that starts, or before it; distances run from 0 to the
-   length without a hole; the last segment ends at the first except on the open courses. */
+   length without a hole; the last segment ends at the first except on the open courses and course 33. */
 static void checkpoints(void) {
     int i, count = stcoli_data->segment_count;
     for (i = 0; i < count; i++) {
@@ -185,8 +187,9 @@ static void checkpoints(void) {
         expect(here->track_start <= here->track_end && apart(&here->start, &here->end) <= 1.001 * (here->track_end - here->track_start) + 0.1 || !here->joins_next,
                "segment %d is %g long, but %g from end to end", i, here->track_end - here->track_start, apart(&here->start, &here->end));
         if (i + 1 < count) forward = -dot(&here->end_normal, &next->start) - here->end_distance;
-        if (here->joins_next && next->joins_previous || i + 1 == count && stcoli_data->is_open)
-            expect(i + 1 < count ? gap < 0.5 || forward > -0.5 : (gap < 0.5) == !stcoli_data->is_open, "segment %d of %d ends %g away from the next, %g ahead", i, count, gap, forward);
+        /* course 33 has a gap before its start, although it is not marked as open */
+        if (i + 1 == count) expect((gap < 0.5) == !(stcoli_data->is_open || course == 33), "the course ends %g away from its start", gap);
+        else if (here->joins_next && next->joins_previous) expect(gap < 0.5 || forward > -0.5, "segment %d of %d ends %g away from the next, %g ahead", i, count, gap, forward);
     }
 }
 static void order(void) { each_course(checkpoints); }
@@ -196,12 +199,12 @@ static void frames(void) {
     int i, end, branch;
     for (i = 0; i < stcoli_data->segment_count; i++)
         for (end = 0; end < 2; end++) {
+            /* these checkpoints of course 27 lie up to 50 above or below the curves of the same file */
+            int lifted = course == 27 && (i >= 34 && i <= 39 || i >= 471 && i <= 475);
             coli_calc_road_frames(i, end, NULL);
             for (branch = 0; branch < stcoli_data->segments[i].checkpoint_count; branch++) {
-                Vec3 *want = end ? &checkpoint(i, branch)->end : &checkpoint(i, branch)->start;
-                ColiProbe *probe = &game_scene_work->coli.probes[branch];
-                /* some checkpoints of course 27 lie up to 50 above or below the curves of the same file */
-                expect(hypot(probe->pos.x - want->x, probe->pos.z - want->z) < 0.5 && (course == 27 || fabs(probe->pos.y - want->y) < 0.5), "segment %d end %d branch %d: %g %g %g, checkpoint %g %g %g", i, end, branch, probe->pos.x, probe->pos.y, probe->pos.z, want->x, want->y, want->z);
+                Vec3 *want = end ? &checkpoint(i, branch)->end : &checkpoint(i, branch)->start, *got = &game_scene_work->coli.probes[branch].pos;
+                expect(hypot(got->x - want->x, got->z - want->z) < 0.5 && (lifted || fabs(got->y - want->y) < 0.5), "segment %d end %d branch %d: %g %g %g, checkpoint %g %g %g", i, end, branch, got->x, got->y, got->z, want->x, want->y, want->z);
             }
         }
 }
@@ -216,13 +219,15 @@ static double side_distance(const Vec3 *pos, int segment) {
     foot.x = here->start.x + along * line.x; foot.y = here->start.y + along * line.y; foot.z = here->start.z + along * line.z;
     return apart(pos, &foot) - (course == 8 ? 0 : here->width / 2);
 }
+/* the game leaves these segments of course 29 out when it looks for the nearest */
+static int left_out(int i) { return course == 29 && (i >= 0x13 && i <= 0x25 || i >= 0x6B && i <= 0xDE || i >= 0xF1 && i <= 0x131); }
 static void lookups(void) {
     int i, count = stcoli_data->segment_count;
     for (i = 0; i < 300; i++) {
         float distance = uniform(0, 0.9999f) * *stcoli_data->length, ratio, found;
         int segment = coli_find_sect_at_distance(&ratio, rnd() % count, distance), branch = 0, at, from;
         CourseCheckpoint *here = checkpoint(segment, 0);
-        Vec3 pos;
+        Vec3 pos, foot;
         near(here->track_start + ratio * (here->track_end - here->track_start), distance, 1e-4, "distance");
         if (ratio < 0.05 || ratio > 0.95 || segment == 0 || segment == count - 1 || stcoli_data->segments[segment].checkpoint_count > 1) continue;
         coli_calc_road_frames(segment, ratio, NULL);
@@ -232,9 +237,13 @@ static void lookups(void) {
         from = segment + rnd() % 3 - 1;
         at = coli_walk_to_sect(&pos, &found, from, &branch, 0);
         expect(at >= 0 && abs(at - segment) <= 1 && coli_check_in_sect(&pos, at, branch) == at, "walk from %d reaches %d, not %d", from, at, segment);
+        at = coli_find_sect_on_branch(&pos, &found, stcoli_data->is_open && from > segment ? segment : from, 0, &foot);
+        expect(at >= 0 && abs(at - segment) <= 1 && coli_check_in_sect(&pos, at, 0) == at, "search from %d finds %d, not %d", from, at, segment);
+        here = checkpoint(at, 0);
+        near(apart(&foot, &here->start), found * apart(&here->end, &here->start), 1e-2, "point between the ends");
         at = coli_find_nearest_sect(&pos, &found);
-        /* the game leaves half of course 29 out of this search */
-        if (course != 29) expect(at >= 0 && side_distance(&pos, at) < side_distance(&pos, segment) + 0.01, "nearest segment %d, not %d", at, segment);
+        expect(!left_out(at), "nearest segment %d is one that the game leaves out", at);
+        if (!left_out(segment)) expect(at >= 0 && side_distance(&pos, at) < side_distance(&pos, segment) + 0.01, "nearest segment %d, not %d", at, segment);
     }
 }
 static void find(void) { each_course(lookups); }
@@ -243,6 +252,8 @@ static void find(void) { each_course(lookups); }
 static double hermite(const BackgroundCurveKey *keys, int count, double t) {
     int i = 0;
     double s, d;
+    if (count == 1 || t <= keys[0].time) return keys[0].value;
+    if (t >= keys[count - 1].time) return keys[count - 1].value;
     while (i < count - 2 && t > keys[i + 1].time) i++;
     d = keys[i + 1].time - keys[i].time;
     s = (t - keys[i].time) / d;
@@ -251,60 +262,128 @@ static double hermite(const BackgroundCurveKey *keys, int count, double t) {
     return (2 * s * s * s - 3 * s * s + 1) * keys[i].value + (3 * s * s - 2 * s * s * s) * keys[i + 1].value +
            d * ((s * s * s - 2 * s * s + s) * keys[i].tanOut + (s * s * s - s * s) * keys[i + 1].tanIn);
 }
-static const CourseTrackNode *curved_node(const CourseTrackNode *node) {
+static const CourseTrackNode *find_node(const CourseTrackNode *node, u32 kind) {
     int i;
-    const CourseTrackNode *found = node->flags & 0x200000 ? node : NULL;
-    for (i = 0; !found && i < node->child_count; i++) found = curved_node(&node->children[i]);
+    const CourseTrackNode *found = node->flags & kind ? node : NULL;
+    for (i = 0; !found && i < node->child_count; i++) found = find_node(&node->children[i], kind);
     return found;
 }
-/* A point of the road's surface is met halfway by a short path through it. The sweep takes the course ratio from the
-   planes at the path's start (0x40000), so the start is moved along the road until that is the ratio of the frame. */
-static int skipped, met, merged;
+/* The direction, and the point, x to the right and y up in the frame M. */
+static Vec3 across(const f32 *m, double x, double y) { Vec3 v = {x * m[0] + y * m[1], x * m[4] + y * m[5], x * m[8] + y * m[9]}; return v; }
+static Vec3 local(const f32 *m, double x, double y) { Vec3 v = across(m, x, y); v.x += m[3]; v.y += m[7]; v.z += m[11]; return v; }
+/* Sweeps halfway through POINT from one side to the other. The game takes the ratio of the road's frame from the planes at
+   the start (0x40000), so the path is moved along FRAME, which changes nothing across the road, until that is 0.5. */
+static Vec3 point, normal;
+static int sweep(int segment, int branch, const f32 *frame, u32 flags) {
+    static CurveCache cache;
+    Vec3 from = {point.x + normal.x, point.y + normal.y, point.z + normal.z}, to;
+    s32 sects[4] = {segment, segment, segment, segment};
+    double length = apart(&checkpoint(segment, branch)->start, &checkpoint(segment, branch)->end);
+    int turn;
+    for (turn = 0; turn < 20; turn++) {
+        double off = (coli_get_sect_ratio(&from, segment, branch) - 0.5) * length;
+        from.x += off * frame[2]; from.y += off * frame[6]; from.z += off * frame[10];
+    }
+    if (fabs(coli_get_sect_ratio(&from, segment, branch) - 0.5) > 1e-4) return -1;
+    point.x = from.x - normal.x; point.y = from.y - normal.y; point.z = from.z - normal.z;
+    to.x = point.x - normal.x; to.y = point.y - normal.y; to.z = point.z - normal.z;
+    coli_calc_road_frames(segment, 0.5f, NULL);
+    return coli_sweep_road(&to, &from, flags | 0x40000, sects, stcoli_data->segments[segment].checkpoint_count, NULL, &cache);
+}
+static int skipped, met, walls, strips, slopes;
 static void surface(void) {
-    int i, lane, turn;
+    int i, lane;
     for (i = 0; i < stcoli_data->segment_count; i++)
         for (lane = -2; lane <= 2; lane++) {
-            Vec3 point, up, from, to, along;
-            s32 sects[4] = {i, i, i, i};
-            int count = stcoli_data->segments[i].checkpoint_count, hit, branch = count > 1 ? 1 + rnd() % (count - 1) : 0;
-            CourseCheckpoint *here = checkpoint(i, branch);
+            int count = stcoli_data->segments[i].checkpoint_count, hit, branch = count > 1 ? 1 + rnd() % (count - 1) : 0, other, shared = 0;
             f32 height, width, length;
             ColiProbe probe;
             ColiContact *answer = &game_scene_work->coli.hits[3];
+            Vec3 up;
+            double lift = 0;
             coli_calc_road_frames(i, 0.5f, NULL);
             probe = game_scene_work->coli.probes[branch];
+            for (other = 1; other < count; other++) shared |= other != branch && apart(&probe.pos, &game_scene_work->coli.probes[other].pos) < probe.scale.x;
             width = coli_get_road_width(&probe, &height);
             coli_calc_mtxA_on_road(&probe, 0, NULL, lane * 0.2f, width, height);
-            point.x = mathutilData->mtxA[0][3]; point.y = mathutilData->mtxA[1][3]; point.z = mathutilData->mtxA[2][3];
-            up.x = mathutilData->mtxA[0][1]; up.y = mathutilData->mtxA[1][1]; up.z = mathutilData->mtxA[2][1];
+            up = column(mathutilData->mtxA, 1);
             length = sqrt(dot(&up, &up));
             if (probe.m_search & 0x200000) {
-                const CourseTrackNode *node = curved_node(stcoli_data->segments[i].track);
+                const CourseTrackNode *node = find_node(stcoli_data->segments[i].track, 0x200000);
                 const BackgroundCurveKey *keys = node->curves->pos_y_keys;
                 int keys_count = node->curves->pos_y_key_count;
-                double lift = probe.scale.y * (keys ? hermite(keys, keys_count, keys->time + (0.5 + lane * 0.2) * (keys[keys_count - 1].time - keys->time)) : node->pos.y);
-                point.x += lift * up.x; point.y += lift * up.y; point.z += lift * up.z;
+                lift = probe.scale.y * (keys ? hermite(keys, keys_count, keys->time + (0.5 + lane * 0.2) * (keys[keys_count - 1].time - keys->time)) : node->pos.y);
             }
-            from.x = point.x + up.x / length; from.y = point.y + up.y / length; from.z = point.z + up.z / length;
-            along.x = here->end.x - here->start.x; along.y = here->end.y - here->start.y; along.z = here->end.z - here->start.z;
-            for (turn = 0; turn < 8; turn++) {
-                double off = 0.5 - coli_get_sect_ratio(&from, i, branch);
-                from.x += off * along.x; from.y += off * along.y; from.z += off * along.z;
-            }
-            if (fabs(coli_get_sect_ratio(&from, i, branch) - 0.5) > 1e-4 || height < 0.1) { skipped++; continue; }
-            to.x = 2 * point.x - from.x; to.y = 2 * point.y - from.y; to.z = 2 * point.z - from.z;
-            coli_calc_road_frames(i, 0.5f, NULL);
-            hit = coli_sweep_road(&to, &from, 0x40001, sects, count, NULL, NULL);
+            point = local(mathutilData->mtxA[0], 0, lift);
+            normal.x = up.x / length; normal.y = up.y / length; normal.z = up.z / length;
+            hit = height < 0.1 ? -1 : sweep(i, branch, (f32 *)&probe, 1);
+            if (hit < 0) { skipped++; continue; }
             met++;
-            if (branch) { merged += !hit || apart(&answer->point, &point) >= 0.05; continue; }     /* another branch may lie there too */
             expect(hit, "segment %d lane %d: no hit, kind %x", i, lane, probe.m_search);
-            expect(apart(&answer->point, &point) < 0.05, "segment %d lane %d: hit %g away from the surface point, t %g, kind %x", i, lane, apart(&answer->point, &point), answer->t, probe.m_search);
-            if (!(probe.m_search & 0x200000) && fabs(height - 1) < 0.01) expect(dot(&answer->normal, &up) > 0.99 * length, "segment %d lane %d: normal is off, cosine %g, kind %x", i, lane, dot(&answer->normal, &up) / length, probe.m_search);
+            /* where branches meet, the road of another one may lie there too, or a little higher */
+            expect(answer->branch == branch ? apart(&answer->point, &point) < 0.05 : shared && answer->t < 0.52, "segment %d lane %d: hit %g away from the surface point, t %g, kind %x", i, lane, apart(&answer->point, &point), answer->t, probe.m_search);
+            if (!(probe.m_search & 0x200000) && fabs(height - 1) < 0.01) expect(dot(&answer->normal, &normal) > 0.99, "segment %d lane %d: normal is off, cosine %g, kind %x", i, lane, dot(&answer->normal, &normal), probe.m_search);
         }
+}
+/* Strips (boost, dirt, ...) lie across a road node where the curve position is within their keys. */
+static void find_strips(const CourseTrackNode *node, int segment, const ColiProbe *probe, double at) {
+    int i;
+    const CourseTrackCurves *curves = node->curves;
+    double first = 1e30, last = 0, x, y;
+    for (i = 0; i < node->child_count; i++) find_strips(&node->children[i], segment, probe, at);
+    if (!(node->flags & 0x1E0000) || node->flags & 0x03E00002) return;
+    for (i = 0; i < 9; i++) {
+        const BackgroundCurveKey *keys = (&curves->scale_x_keys)[i];
+        if (keys) { first = fmin(first, keys->time); last = fmax(last, keys[(&curves->scale_x_key_count)[i] - 1].time); }
+    }
+    if (first < last && (at <= first || at >= last)) return;
+    x = curves->pos_x_keys ? hermite(curves->pos_x_keys, curves->pos_x_key_count, at) : node->pos.x;
+    y = curves->pos_y_keys ? hermite(curves->pos_y_keys, curves->pos_y_key_count, at) : node->pos.y;
+    point = local((f32 *)probe, x * probe->scale.x, y * probe->scale.y);
+    normal = probe->up;
+    if (sweep(segment, 0, (f32 *)probe, 0x200001) < 0) return;
+    strips++;
+    expect(game_scene_work->coli.surface_flags & node->flags & 0x1E0000, "segment %d: the strip %x is not felt, only %x", segment, node->flags, game_scene_work->coli.surface_flags);
+}
+/* Side walls stop a car up to their height, and the banks of course 38 lie beside the road. */
+static void sides(void) {
+    int i, side, high;
+    for (i = 0; i < stcoli_data->segment_count; i++) {
+        CourseSegment *segment = &stcoli_data->segments[i];
+        const CourseTrackNode *road = find_node(segment->track, 0x02000000);
+        ColiProbe probe;
+        if (segment->checkpoint_count > 1) continue;
+        coli_calc_road_frames(i, 0.5f, NULL);
+        probe = game_scene_work->coli.probes[0];
+        if (road) find_strips(road, i, &probe, (checkpoint(i, 0)->curve_start + checkpoint(i, 0)->curve_end) / 2);
+        for (side = 0; road && side < 2; side++) {
+            int away = side ? 1 : -1;
+            const f32 *frame = road->flags & 0x1000 << side ? road->wall_frame->mtx[0] : (f32 *)&probe;
+            double edge = away * (frame == (f32 *)&probe ? probe.scale.x : road->wall_frame->width) / 2;
+            double height = side ? road->right_height : road->left_height, tilt = (side ? 0x31C7 : 0xCCC) * M_PI / 0x8000;
+            ColiContact *bank = &game_scene_work->coli.hits[4];
+            for (high = 0; road->flags & 0x400 << side && high < 2; high++) {
+                int hit;
+                point = local(frame, edge, height * (high ? 1.1 : 0.9));
+                normal = across(frame, -away, 0);
+                hit = sweep(i, 0, frame, 4);
+                if (hit < 0) continue;
+                walls++;
+                expect(hit == !high && (high || apart(&game_scene_work->coli.hits[2].point, &point) < 0.05), "segment %d: wall %d of height %g %s", i, side, height, high ? "stops what passes above it" : "is not met");
+            }
+            if (course != 38) continue;
+            point = local(frame, edge + away * 5 * cos(tilt), (side ? 0 : height) - away * 5 * sin(tilt));
+            normal = across(frame, sin(tilt), cos(tilt));
+            if (sweep(i, 0, frame, 0x01000001) < 0) continue;
+            slopes++;
+            expect(bank->flags & 0xC00 && apart(&bank->point, &point) < 0.05 && dot(&bank->normal, &normal) > 0.999, "segment %d: the bank %d is not met, t %g", i, side, bank->t);
+        }
+    }
 }
 static void road(void) {
     each_course(surface);
-    expect(met > 9 * skipped && met > 1000 * merged, "%d points met, %d skipped, %d on another branch", met, skipped, merged);
+    each_course(sides);
+    expect(met > 9 * skipped && walls && strips && slopes, "%d points met, %d skipped, %d walls, %d strips, %d banks", met, skipped, walls, strips, slopes);
 }
 
 /* Walls, ground and so on: a short path through the middle of a polygon meets it halfway. Kinds 8 to 13 are swept with a
@@ -373,18 +452,15 @@ static void lines(void) {
             Vec3 at, right, up, *from;
             int flat;
             double x, y;
-            f32 *m;
             expect(enemy_ctrl_line_data[lane * 512 + i] == across, "line %d at %d: %d, the file says %d", lane, i, enemy_ctrl_line_data[lane * 512 + i], across);
             while (segment + 1 < stcoli_data->segment_count && checkpoint(segment + 1, 0)->track_start <= distance) segment++;
             coli_calc_road_frames(segment, (distance - checkpoint(segment, 0)->track_start) / (checkpoint(segment, 0)->track_end - checkpoint(segment, 0)->track_start), NULL);
             count = game_scene_work->coli.branch_record_count;
             probe = &game_scene_work->coli.probes[count == 1 ? 0 : lane % (count - 1) + 1];
-            m = (f32 *)probe;
             flat = !(probe->m_search & 0x02200000) && probe->scale.y / probe->scale.x < 0.05;     /* a pipe pressed flat */
             from = flat ? &probe->floor_pos : &probe->pos;
             at.x = point[0] - from->x; at.y = point[1] - from->y; at.z = point[2] - from->z;
-            right.x = m[0]; right.y = m[4]; right.z = m[8];
-            up.x = m[1]; up.y = m[5]; up.z = m[9];
+            right = column(probe, 0); up = column(probe, 1);
             x = dot(&at, &right); y = dot(&at, &up);
             if (flat || probe->m_search & 0x02200000)
                 expect(fabs(x - across / 256.0 * probe->road_flat_width) < 0.1 && fabs(y) < 0.1, "line %d at %d: %g across, %g up, the file says %g", lane, i, x, y, across / 256.0 * probe->road_flat_width);
@@ -403,6 +479,7 @@ static void enemy_lines(void) { each_course(lines); }
 
 typedef struct MotaFile MotaFile;
 MotaList *motasglist_create(MotaFile *file);
+void skl_aim_joint_at(Skeleton *skeleton, u32 index, Vec3 *target);
 void skl_blend_to_motion(Skeleton *skeleton, const MotionRange *range, u32 motion, u16 blend, u32 flags);
 
 typedef double Mtx[3][4];
@@ -477,6 +554,19 @@ static double track(const Bone *bone, int which, double frame, double rest) {
     if ((half(at) & 3) == 1) return a + t * (b - a);
     return a + t * t * (3 - 2 * t) * (b - a) + d / 30 * (t * (1 - t) * (1 - t) * number(at + 12) - t * t * (1 - t) * number(at + 24));
 }
+/* A limb of two bones bends to the side that flag 8 of the upper one says, seen along its root's z axis Z. */
+static int limbs;
+static void compare_bend(const Skeleton *skeleton, const SkeletonJoint *end, const Mtx *poses, const char *what) {
+    const SkeletonJoint *middle = &skeleton->joints[end->parent], *root = &skeleton->joints[middle->parent];
+    double to[3], out[3], length = 0, side = 0;
+    int k;
+    if (middle->flags & 2 || middle->parent == 0xFFFF || !(root->flags & 2) || end->flags & 0x100) return;
+    for (k = 0; k < 3; k++) { to[k] = end->mtx[k][3] - root->mtx[k][3]; out[k] = middle->mtx[k][3] - root->mtx[k][3]; length += to[k] * to[k]; }
+    for (k = 0; k < 3; k++) side += out[k] * (poses[middle->parent][(k + 1) % 3][2] * to[(k + 2) % 3] - poses[middle->parent][(k + 2) % 3][2] * to[(k + 1) % 3]);
+    if (fabs(side) <= 0.05 * length || length < 0.4 * pow(middle->length + end->length, 2)) return;    /* straight, or folded more than it can */
+    limbs++;
+    expect(side > 0 == !!(middle->flags & 8), "%s: the limb of %s bends to the other side, %g", what, end->name, side / length);
+}
 /* Bones without limbs that reach for a point must stand where the files put them; the others keep their length. */
 static void compare_pose(const Skeleton *skeleton, double frame, const char *what) {
     static Mtx poses[128];
@@ -507,6 +597,7 @@ static void compare_pose(const Skeleton *skeleton, double frame, const char *wha
             const f32 (*to)[4] = joint->mtx, (*of)[4] = skeleton->joints[bone->parent].mtx;
             near(sqrt(pow(to[0][3] - of[0][3], 2) + pow(to[1][3] - of[1][3], 2) + pow(to[2][3] - of[2][3], 2)), sqrt(reach), 1e-3, "length of a bone");
         }
+        if (bone->flags & 1) compare_bend(skeleton, joint, poses, what);
         if (bent[i]) continue;
         for (k = 0; k < 3; k++) for (n = 0; n < 4; n++) wrong = fmax(wrong, fabs(joint->mtx[k][n] - m[k][n] * (n < 3 ? scales[i][n] : 1)));
         expect(wrong < 0.01 + 1e-5 * (fabs(m[0][3]) + fabs(m[1][3]) + fabs(m[2][3])), "%s, frame %g, bone %d %s (flags %x): %g off", what, frame, i, bone->name, bone->flags, wrong);
@@ -542,7 +633,7 @@ static void each_archive(void (*check)(Skeleton *, const char *)) {
     }
 }
 static void poses(Skeleton *skeleton, const char *name) {
-    int motion, k, count = word(0);
+    int motion, i, k, count = word(0);
     for (motion = 0; motion < count; motion++) {
         int length = read_motion(motion);
         if (length < 0) continue;
@@ -554,13 +645,26 @@ static void poses(Skeleton *skeleton, const char *name) {
             skl_update(skeleton);
             compare_pose(skeleton, frame, name);
         }
+        for (i = 0; i < bone_count; i++) {      /* from the z axis, not from the place: a listed fault of the original */
+            const void *m = skeleton->joints[i].mtx;
+            Vec3 target = {uniform(-50, 50), uniform(-50, 50), uniform(-50, 50)}, axis = column(m, 2), x = column(m, 0);
+            if (fabs(dot(&x, &x) - 1) > 1e-3) continue;
+            skl_aim_joint_at(skeleton, i, &target);
+            x = column(m, 0);
+            near(dot(&x, &target) - dot(&x, &axis), apart(&target, &axis), 1e-3, "aim of a joint");
+        }
+        if (length > 2) {
+            MotionRange part = {.start = 1, .end = length - 1, .restart = 1};
+            skl_set_motion(skeleton, &part, motion);
+            expect(skeleton->motion.start == 1 && skeleton->motion.end == length - 1 && skeleton->motion.frame == 1, "%s, motion %d: part from %d to %d", name, motion, skeleton->motion.start, skeleton->motion.end);
+        }
     }
 }
-/* A new motion starts from the pose the old one had and ends in its own. */
+/* A new motion starts from the pose the old one had, is as far from that as from its own halfway, and ends in its own. */
 static void blends(Skeleton *skeleton, const char *name) {
     int motion, i, k, n, count = word(0);
     for (motion = 1; motion < count; motion++) {
-        f32 before[128][3][4];
+        f32 before[128][3][4], half[128][3][4];
         double wrong = 0;
         if (read_motion(motion) < 0 || read_motion(motion - 1) < 0) continue;
         skl_set_motion(skeleton, NULL, motion - 1);
@@ -571,22 +675,31 @@ static void blends(Skeleton *skeleton, const char *name) {
             skeleton->motion.frame = 0;
             skl_update(skeleton);
             for (i = 0; k == 0 && i < bone_count; i++) for (n = 0; n < 12; n++) wrong = fmax(wrong, fabs(skeleton->joints[i].mtx[n / 4][n % 4] - before[i][n / 4][n % 4]));
+            for (i = 0; k == 2 && i < bone_count; i++) memcpy(half[i], skeleton->joints[i].mtx, sizeof(half[i]));
         }
+        for (i = 0; i < bone_count; i++)
+            for (n = 0; n < (i ? 3 : 4); n++) {
+                Vec3 first = column(before[i], n), middle = column(half[i], n), last = column(skeleton->joints[i].mtx, n);
+                near(apart(&first, &middle), apart(&middle, &last), 1e-2, "halfway through a blend");
+            }
         expect(wrong < 0.02, "%s: the blend to motion %d starts %g away", name, motion, wrong);
         read_motion(motion);
         compare_pose(skeleton, 0, name);
     }
 }
-static void motions(void) { each_archive(poses); }
+static void motions(void) { each_archive(poses); expect(limbs, "no limb bends"); }
 static void blending(void) { each_archive(blends); }
 
 /* Motion lists: every motion found by name, and the keys on both sides of a frame. */
 static void lists(void) {
+    static u16 many[512] = {0, 0, 20};      /* an empty file of 20 motions: the retail ones have too few to show a wrong size */
     int i, k, slot, step;
+    MotaList *list = motasglist_create((MotaFile *)many);
+    list->flags |= MOTA_SHARED_SKELETON | MOTA_ARRAY;
+    motasglist_free(list);
     for (i = 0; i < file_count; i++) {
         char name[64], *end;
         MotaFile *file;
-        MotaList *list;
         MotionArchive *archive;
         SkeletonJoint joint = {0};
         Skeleton none = {.joints = &joint};
@@ -637,7 +750,7 @@ int main(int argc, char **argv) {
     run("course: checkpoints in order, on their planes, closed loop", order);
     run("course: track curves against the checkpoints", centre_line);
     run("course: segment of a point or distance", find);
-    run("course: road surface", road);
+    run("course: road surface, side walls, strips", road);
     run("course: polygons of walls and ground", ground);
     run("course: racing lines of the computer", enemy_lines);
 #else

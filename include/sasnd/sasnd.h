@@ -462,18 +462,7 @@ CHECK_OFFSET(SndState, trackLevelPending, 0x5AF4);
 CHECK_OFFSET(SndState, errorCallback, 0x5B1C);
 #endif
 
-/* ARAM request block; layout of the SDK's ARQRequest. */
-typedef void (*ARQCallback)(uintptr_t pointerToARQRequest);
-typedef struct ARQRequest {
-    struct ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    uintptr_t source;
-    uintptr_t dest;
-    u32 length;
-    ARQCallback callback;
-} ARQRequest;
+#include "dolphin/ar.h"
 
 /* Effect work areas of the two aux sends, defined in sasnd_core.c. */
 #if VERSION == VERSION_PAL

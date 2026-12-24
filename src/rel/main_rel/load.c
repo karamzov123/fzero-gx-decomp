@@ -80,7 +80,7 @@ typedef struct LoadWork {
     u32 total;
 } LoadWork;
 
-typedef void (*LoadCallback)(u32);
+typedef void (*LoadCallback)(uintptr_t);
 
 /* load.c .bss. The `= 0` objects lead the section in definition order; the others follow in first-use order. */
 s32 load_queue_write_index = 0;             /* command queue head */

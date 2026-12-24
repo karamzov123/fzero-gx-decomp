@@ -5355,7 +5355,7 @@ static inline s32 is_odd(s32 k) {
 }
 
 /* Search the sects outward from `index`, alternating forward (side 0) and backward (side 1), or only forward
- * when the header's unk_7D is set. */
+ * on an open course. */
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos) {
     s32 is_open;
     s32 k;

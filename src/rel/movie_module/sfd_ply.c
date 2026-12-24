@@ -34,10 +34,10 @@ extern s64 UTY_GetTmr(void);                                                   /
 extern void *MEM_Copy(void *destination, const void *source, u32 size);       /* MEM_Copy */
 
 const intptr_t SFPLY_cond_dfl[102] = { /* SFPLY_cond_dfl */
-    1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0xFFFFFFFD, 1, 0xFFFFFFFC, 1, 0, 3,
-    0x1000, 0, 1, 60, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0xFFFF8AD0, 0xFFFFC950,
+    1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, -3, 1, -4, 1, 0, 3,
+    0x1000, 0, 1, 60, 1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, -30000, -14000,
     8000, 59940, 4000, 4000, 0x29, 0, 0, 0, 0, 5, 0, 5, 0x022291E0, 0, 0, 0, 0x7FFFFFFF, 0, 0, 1,
-    10, 0x412B, 200000, 0xFFFFBED5, 0xFFFFBED5, 1, 0x104AC, 0x20958, 0x7D000, 1, 1, 0x5A5A5A5A
+    10, 0x412B, 200000, -16683, -16683, 1, 0x104AC, 0x20958, 0x7D000, 1, 1, 0x5A5A5A5A
 };
 
 int sfply_IsBpaOn(SfdHandle *handle);

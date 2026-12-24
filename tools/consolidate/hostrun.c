@@ -862,6 +862,57 @@ int main(void) {
 }
 #endif
 
+#ifdef HOSTRUN_ARAM
+#include "dolphin/ar.h"
+
+void ARQInit(void), ARQSetChunkSize(u32), SndArqFreeCallback(uintptr_t);
+void ARQPostRequest(ARQRequest *, u32 owner, u32 type, u32 priority, uintptr_t source, uintptr_t dest, u32 length, ARQCallback);
+
+/* Stand-ins: auxiliary memory whose transfers end when the test says so. */
+static u8 aram[0x10000];
+static void (*transfer_ended)(void);
+static uintptr_t main_address, freed, called_back;
+static int transfers;
+int __OSCurrHeap;
+void OSRegisterVersion(const char *id) {}
+BOOL OSDisableInterrupts(void) { return 1; }
+BOOL OSRestoreInterrupts(BOOL enabled) { return 1; }
+void OSFreeToHeap(int heap, void *p) { freed = (uintptr_t)p; }
+void ARRegisterDMACallback(void (*callback)(void)) { transfer_ended = callback; }
+void ARStartDMA(u32 type, uintptr_t main_memory, u32 aram_address, u32 length) {
+    main_address = main_memory;
+    transfers++;
+    if (type == 0) memcpy(aram + aram_address, (void *)main_memory, length);
+    else memcpy((void *)main_memory, aram + aram_address, length);
+}
+static void ended(uintptr_t request) { called_back = request; }
+static void whole_addresses(void) {
+    enum { SIZE = 10016 };      /* three transfers of at most 4096 bytes at low priority */
+    ARQRequest *write = malloc(sizeof(*write)), *read = malloc(sizeof(*read));
+    u8 *from = malloc(SIZE), *to = calloc(1, SIZE);
+    int i;
+    for (i = 0; i < SIZE; i++) from[i] = rnd();
+    ARQInit();
+    ARQPostRequest(write, 7, 0, 1, (uintptr_t)from, 0x40, SIZE, SndArqFreeCallback);
+    ARQPostRequest(read, 8, 1, 0, 0x40, (uintptr_t)to, SIZE, ended);
+    expect((uintptr_t)from >> 32 && (uintptr_t)read >> 32, "the heap has short addresses, so this proves nothing");
+    expect(transfers == 1 && main_address == (uintptr_t)from, "transfer from %lx, posted %p", main_address, from);
+    expect(write->owner == 7 && write->source == (uintptr_t)from && write->dest == 0x40 && write->length == SIZE, "fields of the request");
+    transfer_ended();
+    expect(freed == (uintptr_t)from, "SndArqFreeCallback frees %lx, posted %p", freed, from);
+    for (i = 0; i < 3; i++) {
+        expect(called_back == 0 && main_address == (uintptr_t)to + i * 4096, "part %d to %lx, posted %p", i, main_address, to);
+        transfer_ended();
+    }
+    expect(called_back == (uintptr_t)read, "the callback gets %lx for the request %p", called_back, read);
+    expect(transfers == 4 && memcmp(from, to, SIZE) == 0, "%d transfers, or other bytes come back", transfers);
+}
+int main(void) {
+    run("aram: queued requests keep whole addresses", whole_addresses);
+    return 0;
+}
+#endif
+
 #ifdef HOSTRUN_THP
 #include "../../src/dol/thp/THPDec.c"
 

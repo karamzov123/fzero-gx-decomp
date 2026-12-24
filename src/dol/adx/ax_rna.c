@@ -223,7 +223,7 @@ void AXRNA_ExecServer(void) {
 
 void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
-void ARQPostRequest(void *request, u32 owner, u32 type, u32 priority,
+void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority,
                     uintptr_t source, uintptr_t destination, u32 length,
                     ARQCallback callback);
 

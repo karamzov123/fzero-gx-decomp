@@ -797,22 +797,19 @@ static inline void sfmps_ChkPrep(SfdHandle *handle) {
     }
 }
 
-static inline void sfmps_ChkElemNum(SfdHandle *handle) {
-    SfmpsWork *work = SFMPS_WORK(handle);
+void sfmps_ProcPrep(SfdHandle *handle) {
+    SfmpsWork *work;
 
+    sfmps_UpdateBounds(handle);
+    sfmps_ChkPrep(handle);
+    sfmps_GetHeaders(handle);
+    work = SFMPS_WORK(handle);
     if (SFSET_GetCond(handle, 6) == 1 && work->max_audio_bound == 0 && SFTRN_GetPrepFlg(handle, 6) != 0) {
         SFSET_SetCond(handle, 6, 0);
     }
     if (SFSET_GetCond(handle, 5) == 1 && work->max_video_bound == 0 && SFTRN_GetPrepFlg(handle, 7) != 0) {
         SFSET_SetCond(handle, 5, 0);
     }
-}
-
-void sfmps_ProcPrep(SfdHandle *handle) {
-    sfmps_UpdateBounds(handle);
-    sfmps_ChkPrep(handle);
-    sfmps_GetHeaders(handle);
-    sfmps_ChkElemNum(handle);
     sfmps_SaveSeekSystem(handle);
 }
 

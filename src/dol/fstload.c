@@ -13,17 +13,7 @@ typedef struct DVDBB2 {
     u32 padding0;
 } DVDBB2;
 
-typedef struct OSBootInfo {
-    DVDDiskID DVDDiskID;
-    u32 magic;
-    u32 version;
-    u32 memorySize;
-    u32 consoleType;
-    void *arenaLo;
-    void *arenaHi;
-    void *FSTLocation;
-    u32 FSTMaxLength;
-} OSBootInfo;
+#include "dolphin/os/OSBootInfo.h"
 
 void DVDReset();
 

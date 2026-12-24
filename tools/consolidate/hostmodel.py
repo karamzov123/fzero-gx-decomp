@@ -181,6 +181,17 @@ def strip_positions(data, at, size, attributes):
     return found
 
 
+def strip_bytes(words, block, attributes, moved):
+    """What drawing these strips of vertices in BLOCK sends: position and normal (not if the CPU has MOVED them), colour, coordinates."""
+    spans = [(0, 24)] * (not moved) + [(48, 52)] * (attributes >> 11 & 1) + [(24 + 8 * i, 32 + 8 * i) for i in range(3) if attributes >> 13 + i & 1]
+    out, at = b'', 0
+    while at < len(words):
+        end = at + 1 + words[at]
+        out += struct.pack('>BH', 0x98, words[at]) + b''.join(block[v + a:v + b] for v in words[at + 1:end] for a, b in spans)
+        at = end
+    return out
+
+
 def reach(points, sphere):
     """Distance of the farthest vertex from the center, in radii."""
     return np.sqrt(((points - sphere[:3]) ** 2).sum(1)).max() / sphere[3]
@@ -212,16 +223,17 @@ def model_text(data, model, textures, name):
         block = data[base + vertex:base + vertex + 64 * vertices]
         influences = block[52::64] if flags & 8 else b''
         source = data[base + source:base + source + 32 * sum(influences)]
-        lines += [f'vertices {vertices} {crc(block)}', f'sources {sum(influences)} {crc(source)}']
         points = np.frombuffer(block, '>f4').reshape(-1, 16)[:, :3].astype('f8')
         if flags & 8:
             table = np.frombuffer(source, '>f4').reshape(-1, 8).astype('f8')
             starts = np.concatenate([[0], np.cumsum(list(influences))[:-1]]).astype(int)
-            skinned = np.hstack([np.add.reduceat(table[:, :3] * table[:, 7:], starts), np.add.reduceat(table[:, 3:6], starts)])
-            points = skinned[:, :3]
-        entries = sum(u32(base + 32 + 0x60 * i + o) for i in range(opaque + translucent) for o in (0x28, 0x2C))
-        lines.append(f'strips {entries} {crc(data[base + strips:base + strips + 4 * entries])} flags={flags:x}')
-        at += 32
+            points = np.add.reduceat(table[:, :3] * table[:, 7:], starts)
+            number = np.frombuffer(source, '>u2').reshape(-1, 16)[:, 12, None, None]
+            matrix = np.eye(3, 4) + np.arange(1, 13).reshape(3, 4) * number / 64        # as in hostmodel.c
+            position = (matrix[:, :, :3] @ table[:, :3, None])[..., 0] + matrix[:, :, 3]
+            normal = (matrix[:, :, :3] @ table[:, 3:6, None])[..., 0]
+            skinned = np.hstack([np.add.reduceat(position * table[:, 7:], starts), np.add.reduceat(normal, starts)])
+        drawn, strips, at = b'', base + strips, at + 32
     numbers = lambda o: [f'matrix {i + 1}={n}' for i, n in enumerate(data[o:o + 8]) if n != 255]
     if flags & 4:
         lines += numbers(model + 40)
@@ -246,7 +258,10 @@ def model_text(data, model, textures, name):
         stride = sum(s for i, s in enumerate(FLOAT_SIZES[:17]) if attributes >> i & 1)
         at += 0x60
         if flags & 0x18:
-            estimate += stride * sum(sizes)
+            for size in (s for i, s in enumerate(sizes) if lists >> i & 1):
+                words = struct.unpack_from(f'>{size}I', data, strips)
+                drawn += strip_bytes(words, block, attributes, flags & 8)
+                strips += 4 * size
             continue
         estimate += sum(s // stride for s in sizes)
         parts = [(sizes[i], 0 if two_sided else 2 - i) for i in range(2) if lists >> i & 1]
@@ -270,7 +285,9 @@ def model_text(data, model, textures, name):
                 seen['spheres'] += 1
                 if not 0.99 < reach(np.concatenate(found) * scale, sphere) < 1.001:
                     problem('the vertices do not fill the bounding sphere', name)
-    elif len(points) and flags & 0x18 and reach(points, sphere) > 1.001:
+    if flags & 0x18:
+        lines.append(f'drawn {crc(drawn)}')
+    if len(points) and flags & 0x18 and reach(points, sphere) > 1.001:
         problem('vertices outside the bounding sphere (moved by the CPU)', name)
     return lines, invalid, skinned, estimate
 
@@ -296,7 +313,7 @@ def archive_text(data, textures, common, swaps, name):
                 kind, image, width, height, _ = common[swaps.get(index, index)]
                 shared.append(f'common {image:x} {width}x{height} {kind & 31}')
     seen['bad texture numbers'] += len(invalid)
-    effective = any(line.startswith('vertices ') for line in lines)     # CountVertices takes the skin header for a material there
+    effective = any(line.startswith('drawn ') for line in lines)     # CountVertices takes the skin header for a material there
     return invalid + [f'archive {count} vertices={"-" if effective else estimate}'] + lines + shared, skinned
 
 
@@ -307,7 +324,7 @@ def compare(name, want, moved, got):
     if got != want:
         i = next((i for i, (a, b) in enumerate(zip(got, want)) if a != b), min(len(got), len(want)))
         problem('the game reads something else than the file says', f'{name}: line {i}: game {got[i:i + 1]}, file {want[i:i + 1]}')
-    if len(vectors) != len(moved) or len(moved) and np.abs(np.array(vectors, 'f8') - moved).max() > 1e-4 * max(1, np.abs(moved).max()):
+    if len(vectors) != len(moved) or len(moved) and (np.abs(np.array(vectors, 'f8') - moved) > 1e-4 * np.maximum(1, np.abs(moved).max(0))).any():
         problem('skinned vertices differ', name)
 
 

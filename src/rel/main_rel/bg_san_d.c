@@ -187,27 +187,22 @@ void bg_for_draw_spot_lights(BgForWork *container, u32 view_count_mask) {
     }
 }
 
-extern s32 coli_get_trigger_area_flags(u8 *, s32);
+extern s32 coli_get_trigger_area_flags(Vec3 *, s32);
 
-void bg_for_update_green_light_fade(void *object) {
+void bg_for_update_green_light_fade(BgForWork *work) {
     u32 index;
     u32 area_flags;
-    u32 offset;
-    u8 local;
-    s32 value;
+    Vec3 view_pos;
+    s16 *fade;
 
     index = camera_get_current_view();
-    camera_get_view_pos(index, &local);
-    area_flags = coli_get_trigger_area_flags(&local, 1);
-    offset = (index << 1) + (u32)(uintptr_t)&((BgForWork *)0)->green_light_fade;
+    camera_get_view_pos(index, &view_pos);
+    area_flags = coli_get_trigger_area_flags(&view_pos, 1);
+    fade = &work->green_light_fade[index];
     if ((area_flags & 1) != 0) {
-        value = *(s16 *)((u8 *)object + offset);
-        value += 1;
-        *(s16 *)((u8 *)object + offset) = CLAMP_LOW_FIRST(value, 0, 30);
+        *fade = CLAMP_LOW_FIRST(*fade + 1, 0, 30);
     } else {
-        value = *(s16 *)((u8 *)object + offset);
-        value -= 1;
-        *(s16 *)((u8 *)object + offset) = CLAMP_LOW_FIRST(value, 0, 30);
+        *fade = CLAMP_LOW_FIRST(*fade - 1, 0, 30);
     }
 }
 

@@ -50,7 +50,7 @@ def _library(version: Optional[str] = None, flags: str = "", flags_for: Optional
 # runtime only); configure.py's base flags turn it on. Game code fuses only in mathutil's asm kernels.
 LIBRARIES = {
     "dol/adx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
-    "dol/ahx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline on,noauto"),
+    "dol/ahx/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on"),
     "dol/av/": _library("GC/2.5", "-fp_contract off"),
     "dol/axart/": _library(flags="-fp_contract off"),
     "dol/axfx/": _library(flags="-fp_contract off"),
@@ -64,7 +64,7 @@ LIBRARIES = {
     "dol/sasnd/": _library("GC/1.3.2", "-use_lmw_stmw on -inline auto,deferred"),
     "dol/trk/": _library("GC/1.3.2", "-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline auto,deferred"),
     "rel/movie_module/": _library(flags="-use_lmw_stmw on -str reuse,readonly -inline auto,deferred"),
-    "rel/": _library(flags="-fp_contract off"),  # every other REL is game code
+    "rel/": _library(flags="-fp_contract off"),  # the other RELs are game code; movie_module, CRI's, keeps the base flag
     # Metrowerks C library: its files lie in dol/ and dol/runtime/, so they name it. Japan links the debug build.
     "msl": _library("GC/2.6", "-str reuse,pool,readonly -use_lmw_stmw on -inline auto,deferred",
                     {"GFZJ01": "-str reuse,pool,readonly -use_lmw_stmw on -O0,p -opt schedule,peephole "

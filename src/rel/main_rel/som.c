@@ -474,8 +474,8 @@ u8 som_read_byte_sync(void *file, u8 *buffer) {
     return result;
 }
 
-extern uintptr_t load_read_async(void *a, void *buf, s32 n, u32 off, void (*cb)(u32));
-extern void som_read_callback(u32 request);
+extern uintptr_t load_read_async(void *a, void *buf, s32 n, u32 off, void (*cb)(uintptr_t));
+extern void som_read_callback(uintptr_t request);
 
 static inline void som_start_read(void *file, void **buffers, int n) {
     uintptr_t queued;
@@ -533,7 +533,7 @@ u8 som_read_byte_async(void *file, void **buffers) {
     }
 }
 
-void som_read_callback(u32 request) {
+void som_read_callback(uintptr_t request) {
     (void)request;
     som_read_done = SOM_READ_READY;
 }
