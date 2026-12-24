@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
+#include "game/main_rel/car_progress.h"
+#include "game/course_data.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/machine_parameters.h"
 #include "version.h"
@@ -136,15 +138,6 @@ typedef struct {
 /* coli_sweep_road */
 struct ColiSweepScale { u32 x, y, z; };
 
-struct ColiTestNode {
-    u32 flags;
-    u8 pad_4[0x8];
-    s32 count;
-    struct ColiTestNode *entries;
-    u8 pad_14[0x38];
-    s32 branch;
-};
-
 struct ColiNodeScale {
     u32 x;
     u32 y;
@@ -254,45 +247,6 @@ struct LinesegStart { u32 x; u32 y; u32 z; };
 struct LinesegEnd { u8 pad_0[8]; f32 z; };
 
 struct LinesegClosest { u32 x; u32 y; u32 z; };
-
-/* coli_calc_lineseg_lineseg_distance_sq */
-typedef struct RoadWidthFrame {
-    unsigned char pad00[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    unsigned char pad38[4];
-    f32 capsule_flat_width;
-    unsigned char pad40[0x28];
-    f32 road_flat_width;
-    f32 hcylin;
-    unsigned char pad70[0xc];
-    u32 m_search;
-} RoadWidthFrame;
-
-typedef struct {
-    u8 pad_0[0x3C];
-    f32 capsule_flat_width;
-    f32 capsule_diameter;
-    u8 pad_44[0x24];
-    f32 road_flat_width;
-    f32 hcylin;
-    Vec3 pos;
-    u32 m_search;
-} RoadMtxFrame;
-
-
-struct RoadPointFrame {
-    u8 pad_0[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_38[4];
-    f32 capsule_flat_width;
-    u8 pad_40[0x28];
-    f32 road_flat_width;
-    f32 hcylin;
-    u8 pad_70[0xC];
-    u32 m_search;
-};
 
 /* coli_draw_no_road */
 typedef struct RoadDrawFrame {
@@ -409,7 +363,7 @@ int coli_is_sect_range_without_split(int a, int b, int c);
 int coli_is_sect_range_without_merge(int a, int b, int c);
 void coli_apply_node_curves(Entity *node, f32 *node_scale, CurveCache *curve_cache, f32 t);
 void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d);
-void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
+void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect);
 void coli_calc_child_frames(StcoliNode *node, StcoliVec *vec, void *curve_cache, f32 value);
 void coli_test_no_road(Vec3 *end, Vec3 *start, u32 flags, void *node, Vec3 *node_scale, void *ctx, void *curve_cache, s32 sect, f32 time);
 void coli_calc_node_frames(StcoliNode *root, StcoliVec *vec, void *curve_cache, f32 value);
@@ -426,9 +380,9 @@ u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 u32 coli_get_draw_area_flags(void *pos, u32 mask);
 f32 coli_calc_point_lineseg_distance(struct LinesegPoint *point, struct LinesegStart *start, struct LinesegEnd *end, struct LinesegClosest *closest);
 f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
-f32 coli_get_road_width(RoadWidthFrame *self, f32 *out_ratio);
-void coli_calc_mtxA_on_road(RoadMtxFrame *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio);
-void coli_get_road_point(struct RoadPointFrame *obj, f32 x, void *out);
+f32 coli_get_road_width(CarProgress *self, f32 *out_ratio);
+void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio);
+void coli_get_road_point(CarProgress *obj, f32 x, void *out);
 int coli_find_sect_near_start(void *pos, f32 *out);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 s32 coli_find_sect_on_branch(Vec3 *pos, f32 *out_ratio, s32 index, s32 branch, Vec3 *out_pos);
@@ -2410,15 +2364,15 @@ void coli_enter_node(u32 flags, Motion *a, Vec3 *b, void *c, f32 d)
 /* fzgx:end coli_enter_node */
 
 /* fzgx:begin coli_test_child_nodes */
-void coli_test_child_nodes(void * end, void * start, u32 flags, struct ColiTestNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect) {
+void coli_test_child_nodes(void * end, void * start, u32 flags, CourseTrackNode *node, struct ColiNodeScale *node_scale, int branch, void * ctx, void * curve_cache, f32 time, s32 sect) {
     struct ColiNodeScale saved;
     int i;
-    struct ColiTestNode *entry;
+    CourseTrackNode *entry;
 
-    if (node->count > 0) {
+    if (node->child_count > 0) {
         mathutil_mtxA_push();
-        entry = node->entries;
-        for (i = 0; i < node->count; i++, entry++) {
+        entry = node->children;
+        for (i = 0; i < node->child_count; i++, entry++) {
             if (branch == 0 || entry->branch == 0 || entry->branch == branch) {
                 if ((entry->flags & 0x2) == 0) {
                     saved = *node_scale;
@@ -5123,7 +5077,7 @@ f32 coli_calc_lineseg_lineseg_distance_sq(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4
 /* fzgx:end coli_calc_lineseg_lineseg_distance_sq */
 
 /* fzgx:begin coli_get_road_width */
-f32 coli_get_road_width(RoadWidthFrame *self, f32 *out_ratio) {
+f32 coli_get_road_width(CarProgress *self, f32 *out_ratio) {
     u32 flags = self->m_search;
     f32 ratio;
     f32 width;
@@ -5177,7 +5131,7 @@ f32 coli_get_road_width(RoadWidthFrame *self, f32 *out_ratio) {
 #define MTXA LC_MTXA
 
 
-void coli_calc_mtxA_on_road(RoadMtxFrame *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio) {
+void coli_calc_mtxA_on_road(ColiProbe *obj, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio) {
     f32 distance;
     f32 (*mtx)[4];
     u32 flags;
@@ -5186,7 +5140,7 @@ void coli_calc_mtxA_on_road(RoadMtxFrame *obj, s32 point_only, Vec3 *out, f32 po
 
     if (0.0 == height_ratio) {
         mathutil_mtxA_set_3x3(obj);
-        mathutil_mtxA_set_translate(&obj->pos);
+        mathutil_mtxA_set_translate(&obj->floor_pos);
     } else {
         mathutil_mtxA_from_mtx(obj);
     }
@@ -5245,7 +5199,7 @@ void coli_calc_mtxA_on_road(RoadMtxFrame *obj, s32 point_only, Vec3 *out, f32 po
 /* fzgx:end coli_calc_mtxA_on_road */
 
 /* fzgx:begin coli_get_road_point */
-void coli_get_road_point(struct RoadPointFrame *obj, f32 x, void *out) {
+void coli_get_road_point(CarProgress *obj, f32 x, void *out) {
     f32 ratio;
     f32 scale;
 

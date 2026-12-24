@@ -390,15 +390,6 @@ typedef struct SelCarMapCellRef {
 
 /* sel_config_init */
 typedef struct {
-    u8 pad_0[0x2];
-    s16 car;
-    u8 pad_4[0x4];
-    u8 color_bit;
-    u8 pad_9[0x17];
-} SelSavedPlayer;
-
-/* sel_config_init */
-typedef struct {
     u32 player;
     Rob *robs;
     Rob (*partner_robs)[2];
@@ -443,18 +434,6 @@ typedef struct {
 } SelMachineConfigParams;
 
 /* sel_caution_main */
-/* sel_card_all_main */
-typedef struct {
-    u8 pad_0[0x16];
-    u8 confirmed;
-    u8 alt_next_screen;
-    u8 pad_18[8];
-    u16 sound_delay;
-} SelCardScreenView;
-
-
-
-
 /* sel_update_mode_menu */
 struct NavigationTable { s16 entry[12][8]; };
 
@@ -2992,7 +2971,7 @@ void sel_config_init(void) {
     RaceSelect *gs2;
     SelMachineConfigSetup *desc;
     RaceSelectPlayer *player;
-    SelSavedPlayer records[4];
+    RaceSelectPlayer records[4];
     u32 heap;
     u32 size;
     s16 shift;

@@ -1,3 +1,4 @@
+#include "game/main_rel/car_types.h"
 #include "dolphin/os_address.h"
 #include "version.h"
 #include "game/pad_state.h"
@@ -570,10 +571,6 @@ void replay_add_goal_events(void) {
 }
 
 extern void *car_get_body(int);
-typedef struct ReplayRacer {
-    u8 pad_0[0x474];
-    s8 port;
-} ReplayRacer;
 void replay_init_playback(void) {
     ReplayState *state;
     ReplayInput *start;
@@ -596,7 +593,7 @@ void replay_init_playback(void) {
     }
     for (i = 0; i < 4; i++) {
         if (replay_state.active[i] != 0) {
-            ((ReplayRacer *)car_get_body(i))->port = state->buffer->index;
+            ((CarBody *)car_get_body(i))->port = state->buffer->index;
             state->buffer->index++;
         }
         replay_state.repeat[i] = 0;

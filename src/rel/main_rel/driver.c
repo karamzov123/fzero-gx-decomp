@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sum of squares of the math library's inline-asm kernels. */
+#include "dol/av_model.h"
 #include "game/driver.h"
 #include "game/driver_pose.h"
 #include "game/main_rel/car_types.h"
@@ -34,13 +35,6 @@ typedef struct Resource {
     u8 pad_0[8];
     void *file;
 } Resource;
-
-struct DriverDrawModel {
-	u8 pad_0[4];
-	u32 flags;
-	u8 pad_8[0x16];
-	u8 count;
-};
 
 typedef struct DriverFoundModel {
     u8 start_to_center[0x14];
@@ -83,7 +77,7 @@ extern void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 
 extern void mathutil_mtxA_from_rotate_z(s16 angle);
 extern void mathutil_mtxA_set_3x3_rotate_z(s32 angle);
 extern void **av_disp_get_mtx_table(void);
-extern void av_disp_reset_model_mtxs(struct DriverDrawModel *, void *);
+extern void av_disp_reset_model_mtxs(AvModel *, void *);
 extern void driver_update_torso(Driver *driver, CarBody *veh);
 extern void driver_update_head(Driver *driver, CarBody *veh);
 extern void debug_print_set_kind(u8 value);
@@ -529,7 +523,7 @@ void driver_draw(Driver *self, s32 enlarged) {
 	void **out;
 	void *model;
 	CharacterPart *part;
-	struct DriverDrawModel *rec;
+	AvModel *rec;
 	s32 ok;
 
 	model = self->model;
@@ -537,7 +531,7 @@ void driver_draw(Driver *self, s32 enlarged) {
 	mathutil_mtxA_push();
 	for (i = 0; i < self->part_count; i++) {
 		part = &self->parts[i];
-		rec = (struct DriverDrawModel *)av_load_find_model(model, part->model_name);
+		rec = (AvModel *)av_load_find_model(model, part->model_name);
 		if (rec != 0) {
 			mathutil_mtxA_from_mtxB_translate(&self->pos);
 			mathutil_mtxA_rotate_z(self->rot_z);
@@ -552,7 +546,7 @@ void driver_draw(Driver *self, s32 enlarged) {
 			ok = 1;
 			if ((rec->flags & 0xC) != 0 && part->joints != NULL) {
 				s32 j;
-				for (j = 0; j < rec->count; j++) {
+				for (j = 0; j < rec->matrixCount; j++) {
 					const s8 *str = (const s8 *)part->joints;
 					u8 c = str[j];
 					s8 idx = driver_get_joint_index(c);

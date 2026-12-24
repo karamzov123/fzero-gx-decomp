@@ -1,3 +1,4 @@
+#include "game/main_rel/car_progress.h"
 #include "dolphin/os_address.h"
 #include "game/main_rel/car_types.h"
 #include "types.h"
@@ -132,12 +133,6 @@ typedef struct ADXTHandle {
     s32 pending_offset_sectors;
     s32 pending_file_sectors;
 } ADXTHandle;
-
-typedef struct SoundCar {
-    u8 pad_0[0x4B0];
-    s16 slide_roll_angle;
-} SoundCar;
-
 
 typedef struct {
     f32 x;
@@ -2452,19 +2447,10 @@ void sound_prepare_final_lap_bgm(u8 course_id)
 
 
 
-typedef struct {
-    u8 pad_0[0x118];
-    s32 lap;
-} SoundRaceRecord;
-
-
-
-
-
 void sound_update_final_lap_bgm(void) {
     
     RaceState info;
-    SoundRaceRecord *entry;
+    CarProgress *entry;
     s32 id;
     u32 i;
     u8 course_id;
@@ -2992,7 +2978,7 @@ void sound_play_car_event_se(u32 car_index, u32 slot) {
     f32 speed;
     u32 flags;
     u32 flags2;
-    SoundCar *obj;
+    CarBody *obj;
     s32 car = car_index;
 
     speed = car_get_speed(car);
@@ -3527,13 +3513,7 @@ void sound_calc_car_doppler_pitch(s32 index, u8 engine_pitch, u8 view, s8 *pitch
     *fine = (*fine < -64) ? -64 : ((*fine > 63) ? 63 : *fine);
 }
 
-typedef struct {
-    u8 pad[0x10C];
-    s32 is_reverse;
-    s32 reverse_changed;
-} SoundCarProgress;
-
-void sound_play_reverse_and_lap_se(u32 car, u8 unused_value, SoundCarProgress *state) {
+void sound_play_reverse_and_lap_se(u32 car, u8 unused_value, CarProgress *state) {
     u32 flags;
 
     flags = car_get_flags(car);

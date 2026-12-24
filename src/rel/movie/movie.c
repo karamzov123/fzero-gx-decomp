@@ -1,3 +1,4 @@
+#include "sofdec/mwply.h"
 #include "dolphin/os_address.h"
 #include "types.h"
 #include "game/movie_display.h"
@@ -68,20 +69,6 @@ typedef struct MovieInit {
     u32 server_mode;
     u8 pad_10[0x10];
 } MovieInit;
-
-typedef struct MovieConfig {
-    u32 file_type;
-    u32 maximum_bps;
-    u32 width;
-    u32 height;
-    u32 frame_count;
-    u32 stream_count;
-    void *work;
-    u32 work_size;
-    u32 composition_mode;
-    u8 pad_24[0xC];
-} MovieConfig;
-
 
 typedef struct MovieSubtitle {
     s32 start;
@@ -926,7 +913,7 @@ void movie_mpeg_play_init(void) {
     s8 i;
     u32 size;
     LoadHandle result;
-    MovieConfig config;
+    MwsCreateParams config;
     MovieInit init;
     char path[32];
 
@@ -966,7 +953,7 @@ void movie_mpeg_play_init(void) {
     init.display_latency = 1;
     init.server_mode = 0;
     movie_mwPlyInitSfdFx_func(&init);
-    mem_util_set(&config, 0, sizeof(MovieConfig));
+    mem_util_set(&config, 0, sizeof(MwsCreateParams));
     config.composition_mode = 0;
     config.file_type = 1;
     config.maximum_bps = 0xC00000;

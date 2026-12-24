@@ -270,16 +270,6 @@ typedef struct {
     char *pad_b[5];
 } MemcardSlotCaptions;
 
-/* memcard_has_succeeded */
-typedef struct {
-    u8 pad_0[0xc];
-    u32 mday;
-    u32 mon;
-    s32 year;
-    u8 pad_18[0x10];
-} CalDateView;
-
-
 /* memcard_update_file_menu */
 typedef unsigned long long u64_L;
 

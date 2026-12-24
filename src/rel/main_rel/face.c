@@ -318,21 +318,6 @@ void face_preload(u8 *racer_colors) {
 /* fzgx:begin face_load_all */
 
 
-typedef struct {
-    u32 flags;
-    u32 car_index;
-    u32 stock_car;
-    u8 pad_C[0x4];
-    u32 shown_rank;
-    u32 rank;
-    u32 player;
-    u32 change_delay;
-    u8 pad_20[0x18];
-    u32 shake_timer;
-    u32 hop_timer;
-    u8 pad_40[0x24];
-} Ent;
-
 extern u8 face_get_rank(u32);
 extern u32 game_get_player_at_rank(u8);
 extern void face_switch_to_heap(void);
@@ -341,7 +326,7 @@ extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 
 void face_load_all(void) {
-    Ent *obj;
+    FaceListEntry *obj;
     s32 count;
     u32 mask;
     s32 i;
@@ -368,7 +353,7 @@ void face_load_all(void) {
             }
         }
 
-        obj = (Ent *)face_entries;
+        obj = (FaceListEntry *)face_entries;
         for (i = 0; (u32)i < face_entry_count; i++, obj++) {
             if (obj == 0) {
                 face_restore_heap();
@@ -389,7 +374,7 @@ void face_load_all(void) {
 
         count = 0;
         if ((s32)face_players_only != 0) {
-            obj = (Ent *)face_entries;
+            obj = (FaceListEntry *)face_entries;
             for (i = 0; (u32)i < face_entry_count; i++) {
                 u8 res = face_get_rank(i);
                 if (obj == 0) {
@@ -416,7 +401,7 @@ void face_load_all(void) {
                 }
             }
         } else {
-            obj = (Ent *)face_entries;
+            obj = (FaceListEntry *)face_entries;
             for (n = 0; (u32)n < face_car_num; n++) {
                 u8 res = face_get_rank(n);
                 s32 lim;
@@ -565,24 +550,6 @@ void face_update_pos(FaceObj *o) {
 
 /* fzgx:begin Face */
 
-typedef struct FaceEntry {
-    u32 flags;
-    u32 car_index;
-    s32 stock_car;
-    u8 padC[4];
-    u32 shown_rank;
-    u32 rank;
-    u32 player;
-    u32 change_delay;
-    u8 pad20[0x18];
-    u32 shake_timer;
-    u32 hop_timer;
-    u8 pad40[0x20];
-    void *texture;
-} FaceEntry;
-
-
-
 extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
 
@@ -590,12 +557,12 @@ void Face(void *context) {
     s8 index;
     s32 id;
     u8 j;
-    FaceEntry *entry;
-    FaceEntry *g;
+    FaceListEntry *entry;
+    FaceListEntry *g;
     u32 idx;
     u8 m;
-    FaceEntry *f;
-    FaceEntry *e;
+    FaceListEntry *f;
+    FaceListEntry *e;
     u8 i;
     u8 n;
     u8 slot;
@@ -606,11 +573,11 @@ void Face(void *context) {
 
     if (camera_get_view_count() <= 1 && (s32)face_heap != -1) {
         face_switch_to_heap();
-        e = (FaceEntry *)face_entries;
+        e = (FaceListEntry *)face_entries;
         for (i = 0; i < face_entry_count; i++, e++) {
             e->rank = face_get_rank((u8)e->car_index);
         }
-        entry = (FaceEntry *)face_entries;
+        entry = (FaceListEntry *)face_entries;
         for (j = 0; j < face_entry_count; j++, entry++) {
             face_update_pos((void *)entry);
             if (entry->hop_timer != 0) {
@@ -630,7 +597,7 @@ void Face(void *context) {
             if (entry->change_delay != 0) {
                 continue;
             }
-            f = (FaceEntry *)face_entries;
+            f = (FaceListEntry *)face_entries;
             for (k = 0; k < face_entry_count; k++, f++) {
                 if ((s32)face_players_only == 0 && f->shown_rank < 6 && f->rank >= 6) {
                     idx = (u8)f->car_index;
@@ -665,7 +632,7 @@ void Face(void *context) {
                 if (slot >= 6) {
                     continue;
                 }
-                g = (FaceEntry *)face_entries;
+                g = (FaceListEntry *)face_entries;
                 found = 1;
                 f = g;
                 for (n = 0; n < face_entry_count; n++, f++) {

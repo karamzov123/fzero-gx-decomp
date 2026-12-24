@@ -1,3 +1,4 @@
+#include "dol/av_model.h"
 #include "types.h"
 #include "game/spot_light.h"
 #include "rel/main_rel/camera_view.h"
@@ -138,16 +139,9 @@ void bg_big_exit_dummy(void) {
     camera_get_view_count();
 }
 
-typedef struct {
-    u8 pad_0[0x14];
-    f32 radius;
-    u8 pad_18[0xC];
-    void *textureObjects;
-} BgBigModel;
-
-s32 bg_big_register_model(s32 mode, BgBigModel **model) {
+s32 bg_big_register_model(s32 mode, AvModel **model) {
     BgBigWork *dest;
-    BgBigModel *obj;
+    AvModel *obj;
     void *val;
 
     obj = *model;
@@ -161,7 +155,7 @@ s32 bg_big_register_model(s32 mode, BgBigModel **model) {
         dest->unread_radius = obj->radius;
         break;
     case 4:
-        dest->flare.model = (struct AvModel *)obj;
+        dest->flare.model = obj;
         break;
     }
     return 1;

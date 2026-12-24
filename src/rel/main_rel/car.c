@@ -1,3 +1,4 @@
+#include "dol/av_model.h"
 #include "game/car_load_entry.h"
 #include "game/emb_projection.h"
 #include "game/light.h"
@@ -88,12 +89,6 @@ typedef struct {
 } CarColorCallbackObj;
 
 /* car_free_emblem_models */
-typedef struct {
-    u8 pad_00[0x1C];
-    u16 translucentCount;
-} CarDrawModelHeader;
-
-/* car_free_emblem_models */
 
 /* car_free_emblem_models */
 typedef struct {
@@ -155,13 +150,6 @@ typedef struct CarCrashModel {
 
 
 
-
-/* car_init_models */
-typedef struct CarInitInput {
-    u8 pad0[0xc];
-    u32 flags;
-    u8 pad10[0x10];
-} CarInitInput;
 
 /* car_init_models */
 typedef struct CarShadow {
@@ -270,14 +258,6 @@ typedef struct {
     u32 count;
     u8 *data;
 } EntryTable;
-
-/* car_print_tex_list */
-typedef struct {
-    u8 pad0[4];
-    u32 data_offset;
-    u16 width;
-    u16 height;
-} CarTexEntry;
 
 /* car_draw_model_tex_info */
 typedef struct CarDebugTexObj CarDebugTexObj;
@@ -405,7 +385,7 @@ extern void DrawOrdSys(void);
 extern void frustum_save(void);
 extern void frustum_restore(void);
 extern void objput_draw_model(void *);
-extern void objput_draw_model_unsplit(CarDrawModelHeader *);
+extern void objput_draw_model_unsplit(AvModel *);
 extern void objput_set_add_color_u8(GXColor *);
 extern void shadowmap_init(void *, int);
 extern void shadowmap_free(void *, int);
@@ -519,7 +499,7 @@ void car_set_port_and_camera_slot(u8 car_index, s8 port, s8 camera_slot);
 s32 car_compare_load_entry(CarLoadEntry *a, CarLoadEntry *b);
 s32 car_compare_index(Car *a, Car *b);
 void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode);
-void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarInitInput *input, u32 count, u32 load_mode);
+void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarLoadEntry *input, u32 count, u32 load_mode);
 void car_init_emblem_projection(void *manager, u8 index, Car *car, EmbProjection *work_base, u8 flag);
 void *car_get_machine_parameters(s16 port, s16 car_type, void *out);
 CarBody *car_init_bodies(TaskManager *manager, TaskManager *unused, CarLoadEntry *items, u32 count);
@@ -2601,7 +2581,7 @@ void car_load_race_cars(CarLoadEntry *entries, u32 count, s32 mode) {
 // car_code_str_rgaze: .data size 0x8, 15 refs from car.c
 
 
-void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarInitInput *input, u32 count, u32 load_mode)
+void car_init_models(TaskManager *update_manager, TaskManager *draw_manager, CarLoadEntry *input, u32 count, u32 load_mode)
 {
 
     CarBody *runtimeBase;
@@ -4740,7 +4720,7 @@ void car_draw_parts_common(Car *self, CarJointSource *joint_source, s8 lod, int 
             if (flag != 0) {
                 objput_draw_model_immediate(p);
             } else {
-                objput_draw_model_unsplit((CarDrawModelHeader *)p);
+                objput_draw_model_unsplit((AvModel *)p);
             }
             n += 1;
         }
@@ -7813,7 +7793,7 @@ void car_print_tex_list(EntryTable *table) {
 
     offset = 0;
     for (index = 0; index < table->count; offset += 0x10, index++) {
-        CarTexEntry *entry = (CarTexEntry *)(table->data + offset);
+        CarTex *entry = (CarTex *)(table->data + offset);
         debug_text_printf("%2d:%3uX%3u %u\n", index, entry->width,
                    entry->height, entry->data_offset);
     }

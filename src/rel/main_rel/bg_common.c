@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "game/main_rel/car_progress.h"
 #include "dolphin/gx/GXStruct.h"
 #include "fpscr.h"
 #include "game/scene_models.h"
@@ -1400,17 +1401,12 @@ extern u32 bg_common_marker_object_ids[2];
 struct StartGateLapEntries { u32 a[10]; };
 extern void *car_get_progress(s32);
 
-typedef struct StartGateProgress {
-    u8 pad_000[0x11C];
-    s32 line_cross_count;
-} StartGateProgress;
-
 void start_gate_update_view(void) {
     CourseObject *panel2;
     StartGateState *gate;
     CourseObject *panel1;
     s32 car;
-    StartGateProgress *progress;
+    CarProgress *progress;
     AvModel *model;
     AvTexture *texture;
     CourseObject *frame_object;

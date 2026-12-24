@@ -1,3 +1,4 @@
+#include "game/race_select.h"
 #include "game/emb_projection.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/car_types.h"
@@ -338,8 +339,6 @@ struct SelModeIcon {
 typedef struct { u8 minutes; u8 seconds; u16 ms; u8 car_id; u8 pad_5[3]; u8 balance; u8 stock_car; u16 max_speed; u8 unused_bytes[3]; u8 max_speed_car; u8 best_lap_car; u8 best_lap_minutes; u8 best_lap_seconds; u8 pad_13; u16 best_lap_ms; u8 pad_16[2]; u16 run_count; u8 pad_1a[6]; } SelAxCourseMenuRecord;
 /* sel_disp_ac_course_menu */
 
-/* sel_disp_course_model */
-typedef struct { u8 pad[0x90]; s16 course; u16 pad92; u32 flags; } SelCourseModelView;
 /* sel_disp_ac_entries */
 struct SelAcEntryArgs {
     int slot;
@@ -713,7 +712,7 @@ extern void mathutil_mtxA_from_view_look_at_roll(SelLookAtVec *, SelLookAtVec *,
 extern s32 game_progress_is_cup_won(u8, u8);
 extern int sel_is_course_owned(s16 value);
 extern void sel_disp_course_cursor(s32 x, s32 y, s32 w, s32 h, f32 alpha);
-extern void sel_disp_course_model(const SelCourseModelView *select, s32 x_offset);
+extern void sel_disp_course_model(const RaceSelect *select, s32 x_offset);
 extern void sels_disp_course_difficulty(s16 course);
 extern void sels_disp_course_music_toggle(u8 course);
 extern void sels_disp_cup_icons(s16, s32, s32);
@@ -4103,7 +4102,7 @@ void sel_disp_course_menu(RaceSelect *input, u32 draw_model) {
     }
     sel_disp_left_right_arrows( (RaceSelect *)(select), 232);
     if ((s32)draw_model != 0) {
-        sel_disp_course_model( (const SelCourseModelView *)(RaceSelect *)(select), 0);
+        sel_disp_course_model( (const RaceSelect *)(RaceSelect *)(select), 0);
     }
 }
 /* fzgx:end sel_disp_course_menu */
@@ -4255,7 +4254,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             font_print("\x81\x9A");
         }
         if (draw_model) {
-            sel_disp_course_model((const SelCourseModelView *)select, panel_x);
+            sel_disp_course_model((const RaceSelect *)select, panel_x);
         }
 
         pkt = sprite_default_packet;
@@ -4532,7 +4531,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
 /* fzgx:end sel_disp_ac_course_menu */
 
 /* fzgx:begin sel_disp_course_model */
-void sel_disp_course_model(const SelCourseModelView *select, s32 x_offset) {
+void sel_disp_course_model(const RaceSelect *select, s32 x_offset) {
     if ((s8)sel_is_course_selectable[select->course] != 0) {
         if (select->flags & 0x40000000) {
             stage_draw_select(1, sel_course_decide_frames == 0, x_offset + 6, 0x81, 0x124, 0x68, 1.0f);

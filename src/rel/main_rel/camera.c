@@ -24,14 +24,6 @@
 #include "version.h"
 
 
-typedef struct {
-    u8 pad_0[0x49c];
-    CarProgress *progress;
-} SoundCar;
-
-
-
-
 extern void free_camera_update_on_line(void);
 extern void free_camera_update_by_pad(void);
 extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
@@ -1668,7 +1660,7 @@ void camera_mix_car_sounds(Vec3 *pos, u8 count, u8 max) {
                 }
             }
 
-            target = ((SoundCar *)car_get_body(id))->progress;
+            target = ((CarBody *)car_get_body(id))->progress;
             if (target != 0) {
                 sound_play_reverse_and_lap_se(id, me, target);
                 if (numCams < 2 && target != 0 && target != (CarProgress *)-1) {

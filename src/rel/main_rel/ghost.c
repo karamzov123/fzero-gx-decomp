@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
+#include "game/main_rel/car_progress.h"
 #include "dolphin/os_address.h"
 #include "game/car_load_entry.h"
 #include "dolphin/gx/GXStruct.h"
@@ -98,12 +99,6 @@ typedef struct {
         };
     };
 } GhostGoalRecord;
-typedef struct {
-u8 pad0[0x1e0];
-u8 min;
-u8 sec;
-u16 ms;
-} GhostGoalTime;
 typedef Vec3 V3;
 typedef V3 GVec;
 typedef struct GhostVec4 {
@@ -2981,7 +2976,7 @@ void ghost_calc_finish(void)
     s16 yaw;
     s16 roll;
     u8 destroy_count;
-    GhostGoalTime *goal_record;
+    CarProgress *goal_record;
     GhostRecordTimeView *rec;
     GhostRecordTimeView **recs;
     s16 *body;
@@ -3007,7 +3002,7 @@ void ghost_calc_finish(void)
             if (mode_current == 9) {
                 if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
-                    ptime = (goal_record->min * 60000 + goal_record->sec * 1000 + goal_record->ms) ;
+                    ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                     rec = (GhostRecordTimeView *)ghost_records[0];
                     if (ptime >= (rec->min * 60000 + rec->sec * 1000 + rec->ms) ) {
                         ghost_result = 3;
@@ -3022,7 +3017,7 @@ void ghost_calc_finish(void)
             } else {
                 if (ghost_count != 0 && (s32)ghost_run_failed == 0) {
                     goal_record = game_get_goal_record(0, &speed, &destroy_count);
-                    ptime = (goal_record->min * 60000 + goal_record->sec * 1000 + goal_record->ms) ;
+                    ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                     count = ghost_count;
                     ghost_result = 1;
                     recs = (GhostRecordTimeView **)ghost_records;
@@ -3040,7 +3035,7 @@ void ghost_calc_finish(void)
             }
             if (ghost_staff_course[0] != 0xff) {
                 goal_record = game_get_goal_record(0, &speed, &destroy_count);
-                ptime = (goal_record->min * 60000 + goal_record->sec * 1000 + goal_record->ms) ;
+                ptime = (goal_record->total_time.min * 60000 + goal_record->total_time.sec * 1000 + goal_record->total_time.ms) ;
                 if ((s32)ghost_last_is_own_run != 0) {
                     recs = (GhostRecordTimeView **)ghost_records;
                     recs += ghost_count;

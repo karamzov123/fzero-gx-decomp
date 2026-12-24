@@ -294,15 +294,6 @@ typedef struct HudWarningSprite {
 } HudWarningSprite;
 
 /* _prologue */
-typedef struct {
-    u8 pad_0[0x1E0];
-    u8 min;
-    u8 sec;
-    u16 ms;
-} ClearRecord;
-
-
-/* _prologue */
 
 /* _prologue */
 
@@ -430,15 +421,6 @@ typedef struct {
     u8 pad_64[0x14];
     void (*update)(void);
 } HudReverseWarningSprite;
-
-/* hud_update_reverse_warning */
-typedef struct HudWarningProgress {
-    u8 pad0[0x10c];
-    s32 is_reverse;
-} HudWarningProgress;
-
-
-
 
 /* hud_draw_course_view */
 
@@ -2266,10 +2248,6 @@ s32 lap_count;
 
 /* fzgx:begin hud_draw_lap_count_split */
 void hud_draw_lap_count_split(s32 car_index, s32 x, s32 y) {
-    typedef struct {
-        u8 pad_0[0x118];
-        s32 lap;
-    } HudLapCountProgress;
     FontDrawPacket packet;
     u32 digit_images[10] = {HUD_IMAGE(0x9440), HUD_IMAGE(0x9441), HUD_IMAGE(0x9442), HUD_IMAGE(0x9443), HUD_IMAGE(0x9444), HUD_IMAGE(0x9445), HUD_IMAGE(0x9446), HUD_IMAGE(0x9447), HUD_IMAGE(0x9448), HUD_IMAGE(0x9449)};
     s32 lap_number;
@@ -2395,13 +2373,8 @@ void hud_draw_player_number(s32 car_index, s32 x, s32 y) {
 
 /* fzgx:begin hud_show_reverse_warning */
 void hud_show_reverse_warning(int car_index) {
-    typedef struct {
-        u8 pad_00[0x10C];
-        s32 is_reverse;
-        s32 reverse_changed;
-    } HudReverseProgress;
     u32 index;
-    HudReverseProgress *actor;
+    CarProgress *actor;
     HudReverseWarningSprite *state;
     f32 factor;
 
@@ -2410,7 +2383,7 @@ void hud_show_reverse_warning(int car_index) {
         return;
     }
 
-    actor = (HudReverseProgress *)car_get_progress(car_index);
+    actor = (CarProgress *)car_get_progress(car_index);
     if (actor == 0) {
         return;
     }
@@ -2469,7 +2442,7 @@ void hud_show_reverse_warning(int car_index) {
 void hud_update_reverse_warning(HudWarningSprite *object) {
     s32 state;
     s32 car_index;
-    HudWarningProgress *target;
+    CarProgress *target;
 
     state = object->state;
     object->state = (state + 1 > 59) ? 0 : ((++state < 0) ? 59 : state);
@@ -2596,12 +2569,6 @@ static inline f32 hud_calc_count_shrink_scale(s32 n, f32 scale) {
 #define YDEC
 
 #define p3_s s
-
-typedef struct HudStoryProgress {
-    u8 pad_00[0xF8];
-    f32 race_distance;         /* 0x0F8 */
-    f32 course_length;         /* 0x0FC */
-} HudStoryProgress;
 
 void hud_draw_story_gauges(void) {
     FontDrawPacket count_packet;
@@ -2816,7 +2783,7 @@ void hud_draw_story_gauges(void) {
             sprite_set_wide_anchor(0xA0);
         }
         if (hud_story_source.race_state != NULL && hud_story_source.progress != NULL) {
-            HudStoryProgress *u8p = (HudStoryProgress *)hud_story_source.progress;
+            CarProgress *u8p = (CarProgress *)hud_story_source.progress;
             v = u8p->course_length * hud_story_source.race_state[4] - u8p->race_distance;
         }
         x0 = 105.0f;
@@ -2870,7 +2837,7 @@ void hud_draw_story_messages(void) {
 #if VERSION != VERSION_JPN
     f32 goal_max_speed;
     u8 destroy_count;
-    ClearRecord *rec;
+    CarProgress *rec;
 #endif
     s32 n;
     s32 m;
@@ -3031,7 +2998,7 @@ void hud_draw_story_messages(void) {
 
 #if VERSION != VERSION_JPN
     if ((hud_flags[camera_get_current_view()] >> 1) & 1) {
-        rec = ((ClearRecord *)game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count));
+        rec = ((CarProgress *)game_get_goal_record(car_get_own_player_index(), &goal_max_speed, &destroy_count));
         font_reset();
         font_set_type(5);
         font_enable_flags(0x80000000);
@@ -3045,7 +3012,7 @@ void hud_draw_story_messages(void) {
         font_set_type(5);
         font_set_scale(1.5f, 1.5f);
         font_set_pos(320.0f, 320.0f);
-        font_printf("%2d'%02d\"%03d\n", rec->min, rec->sec, rec->ms);
+        font_printf("%2d'%02d\"%03d\n", rec->total_time.min, rec->total_time.sec, rec->total_time.ms);
     }
 #endif
 

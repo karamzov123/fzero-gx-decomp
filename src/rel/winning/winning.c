@@ -1,3 +1,4 @@
+#include "game/course_data.h"
 #include "game/main_rel/cpu_driver.h"
 #include "game/car_load_entry.h"
 #include "game/main_rel/car_types.h"
@@ -42,11 +43,6 @@ typedef struct LightObj {
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-typedef struct PodiumObject {
-    u8 pad_0[0xC];
-    Vec3 pos;
-} PodiumObject;
-
 typedef struct StageInfo {
     u8 pad_0[0x10];
     u8 other_robs_pos[0xC];
@@ -54,8 +50,8 @@ typedef struct StageInfo {
     Vec3 second_place_pos;
     Vec3 third_place_pos;
     u8 pad_40[0xC];
-    PodiumObject *place_objects[2];
-    PodiumObject *third_place_object;
+    CourseObject *place_objects[2];
+    CourseObject *third_place_object;
 } StageInfo;
 
 typedef struct WinningSubmode {

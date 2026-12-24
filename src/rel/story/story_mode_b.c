@@ -1,3 +1,4 @@
+#include "game/main_rel/cpu_driver.h"
 #include "game/main_rel/car_types.h"
 #include "game/main_rel/car_progress.h"
 #include "game/machine_parameters.h"
@@ -51,37 +52,16 @@ typedef struct StoryContext {
 } StoryContext;
 
 
-typedef struct StoryVehicle {
-    u32 flags;
-    u8 pad_4[0x78];
-    Vec3 pos;
-    u8 pad_88[0xF4];
-    f32 speed;
-    u8 pad_180[4];
-    f32 energy;
-    u8 pad_188[0x2FA];
-    u8 destroy_count;
-} StoryVehicle;
-
-
-typedef struct StoryPlayer {
-    u8 pad_0[0x115];
-    u8 rank;
-    u8 pad_116[2];
-    s32 lap;
-} StoryPlayer;
-
-
 typedef struct StoryPlayerList {
     u8 pad_0[0x2C];
-    StoryPlayer *records[4];
+    CarProgress *records[4];
 } StoryPlayerList;
 
 
 
 extern s16 game_get_submode(void);
 extern u8 car_get_rank(int);
-extern StoryVehicle *car_get_body(int);
+extern CarBody *car_get_body(int);
 extern CarProgress *car_get_progress(s32);
 extern s32 car_get_sect(u32);
 extern f32 car_get_sect_ratio(u32);
@@ -93,13 +73,12 @@ s32 Scenario_CompareF32(u32 op, f32 a, f32 b);
 
 
 typedef struct { f32 x,y,z; } ActionVec;
-typedef struct { u32 flags; u8 pad4[0x2e]; u8 mode; } CarControl;
 typedef struct {
     u32 flags; s16 index; s16 kind; f32 mass,grip_limit,grip_factor,steer_torque;
     u8 pad18[0x7c]; ActionVec momentum,angular_momentum; u8 padac[0xd0];
     f32 speed; f32 air_pitch; f32 energy; u8 pad188[0x98];
     f32 accel_power,engine_speed,boost_thrust,top_speed_factor; u8 pad230[0xc]; f32 engine_speed_loss;
-    u8 pad240[0x244]; CarControl *cpu_driver; u8 pad488[0x14]; void *progress;
+    u8 pad240[0x244]; CpuDriver *cpu_driver; u8 pad488[0x14]; void *progress;
     u8 pad4a0[0x13a]; u16 max_energy;
 } ActionCar;
 
@@ -480,7 +459,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         }
         case 5: {
             PhysObj *object = phys_get_obj(a, b);
-            StoryVehicle *vehicle = car_get_body(c);
+            CarBody *vehicle = car_get_body(c);
             result = Scenario_CompareF32(4, storyDistanceSquared(&object->pos, &vehicle->pos), radius*radius);
             break;
         }
@@ -493,7 +472,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
     case 9: {
         s32 op = (s32)trigger->second_operand;
         f32 value = trigger->float_operand;
-        StoryVehicle *vehicle = car_get_body((s32)trigger->first_operand);
+        CarBody *vehicle = car_get_body((s32)trigger->first_operand);
         result = Scenario_CompareF32(op, vehicle->speed, value);
         break;
     }
@@ -502,7 +481,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         Vec3 *pos = (Vec3 *)trigger->second_operand;
         s32 op = trigger->third_operand;
         f32 radius = trigger->float_operand;
-        StoryVehicle *vehicle;
+        CarBody *vehicle;
         if ((intptr_t)pos == 0) pos = &car_get_body(scenario_player_car)->pos;
         vehicle = car_get_body(id);
         result = Scenario_CompareF32(op, storyDistanceSquared(pos, &vehicle->pos), radius*radius);
@@ -541,7 +520,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         s32 id;
         f32 value;
         f32 current;
-        StoryVehicle *vehicle;
+        CarBody *vehicle;
         id = (s32)trigger->first_operand;
         kind = (s32)trigger->second_operand;
         op = trigger->third_operand;
@@ -585,7 +564,7 @@ s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger_arg) {
         s32 op = (s32)trigger->second_operand;
         s32 value = trigger->third_operand;
         StoryPlayerList *slot = (StoryPlayerList *)((u8 *)scenario_race_state + car_get_rank((s32)trigger->first_operand) * 4);
-        StoryPlayer *player = slot->records[0];
+        CarProgress *player = slot->records[0];
         result = Scenario_CompareS32(op, player->lap, value);
         break;
     }
@@ -1020,7 +999,7 @@ for(i=first;i<=end;i++) {
         else end=first;
         {
 for(i=first;i<=end;i++) {
-            CarControl *control=((ActionCar *)car_get_body(i))->cpu_driver;
+            CpuDriver *control=((ActionCar *)car_get_body(i))->cpu_driver;
             switch(op) {
             case -99: control->flags|=value; break;
             case -98: control->flags&=~value; break;

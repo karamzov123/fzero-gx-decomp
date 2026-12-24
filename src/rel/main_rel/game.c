@@ -213,16 +213,6 @@ typedef struct GameLink {
 } GameLink;
 
 /* game_customize_init */
-typedef struct GameRecord {
-    u8 pad_0[0x2];
-    s16 car;
-    u8 pad_4[0x4];
-    u8 color_bit;
-    u8 pad_9[0x17];
-} GameRecord;
-
-
-/* game_customize_init */
 typedef enum { GAME_SHIFT_SINGLE = 0, GAME_SHIFT_MULTI = 4 } GameShift;
 
 
@@ -250,18 +240,6 @@ typedef struct {
 
 /* game_calc_standings */
 typedef struct {
-    u32 name;
-    u16 total_points;
-    u8 pad_6[2];
-    u8 rank;
-    u8 pad_9[0x7A];
-    u8 prev_rank;
-    u8 pad_84[0x1A];
-    u16 win_count;
-} StandingsPlayer;
-
-/* game_calc_standings */
-typedef struct {
     u8 pad_0[5];
     u8 mode;
     u8 pad_6[2];
@@ -271,7 +249,7 @@ typedef struct {
     u8 rank_order[0x99];
     u8 race_index;
     u8 pad_A8[0x2C];
-    StandingsPlayer players[30];
+    GamePlayer players[30];
     u8 standings[0x20];
     u8 pad_13B4[0xC4];
     u16 vs_win_counts[4];
@@ -5953,7 +5931,7 @@ void game_course_intro_exit(void)
 /* game_customize_init: block-private types (p0b) */
 
 void game_customize_init(void) {
-    GameRecord records[4];
+    RaceSelectPlayer records[4];
     s8 single;
     u32 saved;
     u32 lod_mask;
@@ -7891,7 +7869,7 @@ void game_calc_standings(void)
     s32 cnt;
     s32 score;
     s32 other;
-    StandingsPlayer *p;
+    GamePlayer *p;
 
     for (j = 0; j < lim; i++, j++) {
         if (!((StandingsRaceState *)&game_race_state)->mode) {

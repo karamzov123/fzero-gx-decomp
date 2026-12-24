@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares and cross products of the math library's inline-asm kernels. */
+#include "game/spot_light.h"
 #include "version.h"
 #include "game/scene_models.h"
 #include "rel/main_rel/frustum.h"
@@ -963,16 +964,9 @@ u32 bg_san_register_model(s32 index, FnInput *input) {
 }
 
 typedef struct {
-    CourseObject *object;
-    u8 pad_4[0x4];
-    u32 flags;
-    u8 pad_C[0xA0];
-} BgSanSpotLight;
-
-typedef struct {
     u8 pad_0[0x6D4];
     s32 light_count;
-    BgSanSpotLight lights[1];
+    SpotLight lights[1];
 } BgSanSpotLightWork;
 
 s32 bg_san_register_entry(s32 rule, CourseObject *object) {
