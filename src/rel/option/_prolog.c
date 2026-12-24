@@ -25,6 +25,7 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/mode_api.h"
 
 
 /* option_common_disp */
@@ -232,7 +233,6 @@ typedef struct OptionLabel {
 
 extern void ADXT_Stop(void *);
 extern s32 option_step_selection(u32 value, u32 min, u32 max, s32 port, u32 is_horizontal);
-extern void mode_set_draw_before_exit(u32);
 extern void bitmap_cache_open(int, int);
 extern void bitmap_cache_close(u32);
 extern void pad_clamp_stick_gate(s8 *, s8 *, StickPoint *, StickRange *);

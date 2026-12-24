@@ -18,6 +18,7 @@
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/game_api.h"
+#include "rel/main_rel/avline_api.h"
 
 /* One entry of the selection table that emb_projection_set_customize_selection installs (8 bytes). */
 typedef struct {
@@ -66,7 +67,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 #include "mathutil_data.h"
 extern void objput_draw_model(void *value);
-extern void avline_set_blend(u32 type, u32 src, u32 dst, u32 op);
 #ifdef __MWERKS__
 extern void car_draw_body_emblem(void *, f32);
 #else

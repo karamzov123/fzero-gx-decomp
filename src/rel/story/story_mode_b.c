@@ -16,6 +16,8 @@
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/phys_api.h"
+#include "rel/main_rel/camera_api.h"
+#include "rel/main_rel/ghost_api.h"
 
 
 typedef struct Vec {
@@ -97,7 +99,6 @@ extern CarProgress *car_get_progress(s32);
 extern StoryEventObject *phys_get_obj(s16, s16);
 extern s32 car_get_sect(u32);
 extern f32 car_get_sect_ratio(u32);
-extern u32 ghost_get_result(void);
 
 s32 Scenario_EvalTrigger(StoryContext *context, StoryTrigger *trigger);
 void Scenario_RunAction(StoryContext *context, StoryTrigger *trigger);
@@ -134,7 +135,6 @@ extern void coli_get_road_point(void *,f32,void *);
 extern void car_phys_crash(void *);
 extern void car_set_all_cpu_control(void);
 extern void car_restore_all_player_control(void);
-extern void camera_set_view_state(u8,s16);
 extern s32 game_is_pause_flag_set(void);
 extern u32 sound_pending_flags;
 #include "game/story_progress.h"

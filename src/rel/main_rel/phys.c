@@ -43,6 +43,7 @@
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/avline_api.h"
 
 
 typedef float f32;
@@ -82,7 +83,6 @@ typedef struct {
 } HitPoint;
 
 
-extern void avline_set_line_width(u8 line_width);
 extern void avline_draw_strip_color(u16, void *, void *);
 extern void phys_split_vec(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void mathutil_vec_to_euler(const Vec3 *input, s16 *output);

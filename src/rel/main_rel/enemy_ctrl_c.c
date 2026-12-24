@@ -8,6 +8,7 @@
 #include "lc_mtx.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/game_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
 /* _prologue */
 typedef signed short s16;
@@ -97,11 +98,8 @@ u8 *enemy_ctrl_get_line_data(void);
 void enemy_ctrl_set_enabled(u8 value);
 void hud_draw_screen(void);
 void hud_draw_view(void);
-extern void hud_draw_view_split(void);
 void hud_draw_energy_meter_split(s32 car_index, s32 x, s32 y);
-extern void hud_draw_rank(int);
 void hud_draw_rank_split(s32 car_index, s32 x, s32 y);
-extern void hud_draw_rank_ac(int, int, int);
 void hud_draw_speed_split(s32 car_index, s32 x, s32 y);
 void hud_start_lap_list_scroll(u8 value);
 void hud_draw_split_dummy(s32 car_index, s32 x, s32 y);

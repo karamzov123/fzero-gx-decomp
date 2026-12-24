@@ -39,6 +39,7 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/avline_api.h"
 
 #define EFFECT_MODEL(index) ((void *)effect_models->entries[index].model)
 
@@ -803,13 +804,8 @@ extern void objput_draw_model(void *);
 extern void objput_draw_model_culled(void *object);
 extern void objput_draw_model_culled_mtxA(void *object);
 extern void objput_queue_model(void *);
-extern void avline_set_line_width(u8);
-extern void avline_set_blend(u32, u32, u32, u32);
 extern void avline_draw_seg_vtx(void *, void *);
 extern void avline_draw_strip_vtx(u16, void *);
-extern void avline_init_pool(void);
-extern void avline_free_pool(void);
-extern void avline_reset_pool(void);
 extern s32 avline_add_buffered(u16, u16, void *);
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_init(void *effect);

@@ -53,6 +53,9 @@ extern u32 game_rand_seed;
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/ghost_api.h"
+#include "rel/main_rel/mode_api.h"
+#include "rel/main_rel/sound_api.h"
 
 
 
@@ -74,13 +77,11 @@ extern void (*disc_error_set_end_callback(void (*callback)(void)))(void);
 extern void reset_exec(void);
 extern void memcard_is_writing(void);
 extern void memcard_init(void);
-extern void sound_aram_init(void);
 extern void pad_init(void);
 extern void font_load_file_to_aram(void);
 extern void font_init(void);
 extern void load_init_bitmaps(void);
 extern void window_load(void);
-extern void mode_init(void);
 extern void ord_tbl_init_buffer(void *, u32);
 extern void ord_tbl_init(void *, u32, f32, f32, f32);
 extern void objput_init(void);
@@ -98,8 +99,6 @@ extern s32 CARDSetDiskID(s32, const void *);
 extern void av_frame_show_buffer(void);
 extern void av_frame_set_retrace_interval(s32);
 extern void alloc_init(void);
-extern void sound_system_init(void);
-extern void ghost_init(void);
 extern void av_frame_begin(void);
 extern void window_call_hook_2(void);
 extern void debug_print_flush_buffer(void);
@@ -109,14 +108,12 @@ extern void pad_update(void);
 extern void memcard_update(void);
 extern void pause_update_flags(void);
 extern void load_update(void);
-extern void mode_update(void);
 extern void DrawOrdSys(void);
 #ifdef __MWERKS__
 extern u32 av_frame_set_draw_sync(void);
 #else
 extern u16 av_frame_set_draw_sync(void);
 #endif
-extern void sound_system_update(void);
 extern void memcard_draw(void);
 extern s32 *bg_big_get_noops_enabled_ptr(void);
 extern void bg_big_first_gated_noop(void);
@@ -142,7 +139,6 @@ extern void bitmap_reload_all(void);
 extern void mmu_map_range(u32 ea, uintptr_t pa, u32 size, u32 write_through, u32 cache_inhibit, u32 pp);
 extern void mmu_set_write_protect(uintptr_t start_ea, u32 size, u32 protect);
 extern s32 calc_mul_sub_add(s32 a, s32 b, s32 c, s32 d);
-extern void sound_streams_pause(void);
 extern void RumbleStopAll(void);
 
 void main_reserve_arena_buffers(void);
@@ -886,7 +882,6 @@ void main_pause_for_disc_error(void) {
 
 
 extern void pad_clear_pending_buttons(void);
-extern void sound_streams_resume(void);
 
 void main_resume_after_disc_error(void) {
     sound_streams_resume();

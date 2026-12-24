@@ -58,6 +58,7 @@ typedef struct { u8 pad_0[0x10]; ClothDangleVec intr; } ClothDangleCamera;
 typedef Vec3 ClothSpinVec;
 
 #include "game/pad_state.h"
+#include "rel/main_rel/avline_api.h"
 #include "rel/main_rel/driver_api.h"
 #include "game/game_main.h"
 
@@ -67,8 +68,6 @@ extern void av_load_free_texture_list(void *);
 extern void *av_disp_get_effective_vertices(void *);
 extern void *av_disp_get_effective_header(void *);
 extern void debug_text_printf(const char *, ...);
-extern void avline_set_line_width(u8);
-extern void avline_set_blend(u32, u32, u32, u32);
 extern void avline_queue_seg(ClothLineVertex *, ClothLineVertex *);
 extern void *free_camera_get(void);
 extern f32 mathutil_sin(u32);

@@ -40,6 +40,7 @@ extern u8 car_get_rank(u32);
 #include "dol/avfile.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/effect_api.h"
 extern s32 face_compare_rank(u8*, u8*);
 /* link state names: a static table of a header that many translation units include (unread here) */
 static char *face_link_state_names[45] = {
@@ -533,7 +534,6 @@ typedef struct {
     u32 hop_timer;     /* 0x3C */
 } FaceObj;
 
-extern u16 effect_rand15(void);
 
 void face_update_pos(FaceObj *o) {
     FaceVec d = { 0.0f, 0.0f, 0.0f };

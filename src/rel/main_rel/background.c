@@ -30,6 +30,7 @@
 #include "game/rand.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/camera_api.h"
 
 /* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
 typedef struct {
@@ -183,7 +184,6 @@ extern void background_find_start_models(int);
 extern s8 car_get_count(void);
 extern void background_start_object_motion(CourseObjectSkeleton *, s32);
 extern intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarsest, f32 value);
-extern s32 camera_is_live_course_shot(void);
 extern u32 coli_find_nearest_sect(void *, void *);
 extern void *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *outId, f32 *outF, s32 advance, f32 scale);
 extern void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *outId, f32 *outF, CourseModelSet *threshold_table, f32 scale);
@@ -207,13 +207,10 @@ extern void av_disp_setup_first_material(void *);
 extern void av_material_load_sphere_map_mtxs(void);
 extern void av_disp_draw_model_geometry(void *);
 extern u32 car_get_lap(u32 index);
-extern s32 camera_is_live_stage_shot(void);
 extern void *car_get_body(int index);
 extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
-extern u32 camera_get_current_view_flags(void);
 extern u8 live_camera_get_course_record_kind(void);
-extern u32 camera_is_fix_mode(void);
 extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"
 extern u8 * coli_get_state(void);

@@ -25,6 +25,7 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/mode_api.h"
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
@@ -136,9 +137,6 @@ typedef struct ARQRequest {
 extern struct ProfileState profile_state;
 
 
-extern void mode_submode_error_init(void);
-extern void mode_submode_noop_main(void);
-extern void mode_submode_noop_exit(void);
 #include "rel/main_rel/task_manager.h"
 extern void timer_set_main_events_done(void);
 extern void event_exec(void);

@@ -30,6 +30,8 @@ typedef struct {
 
 
 #include "game/marker_matrix.h"
+#include "rel/main_rel/game_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 typedef struct {
     f32 x, y, z;
@@ -46,14 +48,8 @@ typedef struct {
 extern void C_MTXOrtho(Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern s32 camera_get_mode(void);
 extern void game_get_race_state(RaceState *);
-extern s16 game_get_submode(void);
-extern u32 game_get_surviving_racer_count(void);
-extern s32 game_get_rival_car_index(void);
 extern s32 bitmap_is_loaded(s32);
 extern void font_set_color(GXColor value);
-extern void sprite_set_wide_anchor(u32);
-extern void sprite_save_wide_anchor(void);
-extern void sprite_restore_wide_anchor(void);
 extern void *ord_tbl_get_entry_for_pos(void *);
 extern void ord_tbl_insert_node(void *, void *);
 extern void *ord_tbl_alloc_node(u32);

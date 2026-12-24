@@ -46,6 +46,8 @@
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
 /* car_draw_body_emblem */
 typedef struct {
@@ -461,8 +463,6 @@ extern void shadowmap_set_target(void *, void *, void *);
 extern void shadowmap_render(void *);
 extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(void *, GXColor *);
-extern void effect_free_type(s32 id);
-extern void effect_car_spawn_car_hit(s8, s8);
 void car_test_init_cars(Car *cars);
 extern void burner_create_car_burners(void *, void *);
 extern s8 screen_is_wide(void);
@@ -481,11 +481,8 @@ extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *format, ...);
 extern void debug_text_set_pos(s16, s16);
 extern void enemy_ctrl_setup_cars(CarBody *);
-extern void enemy_ctrl_reset_ai_wrapper(CarBody *);
-extern void enemy_ctrl_reset_ai(CarBody *);
 extern void EnemyControlMain(void *car);
 extern void enemy_ctrl_apply_ai_output(CarBody *);
-extern void enemy_ctrl_set_enabled(u8);
 extern CarTexList *mdlload_texture_list(char *);
 extern void av_file_change_dir(const char *path);
 extern u32 mathutil_vec_is_nan_or_inf(f32 *vec);

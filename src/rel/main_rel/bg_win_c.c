@@ -17,6 +17,7 @@
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/ghost_api.h"
 
 /* GFZJ01 lacks one entry of the image table below 0x941E, so its ids from 0x9420 on are one lower. */
 #define BG_WIN_IMAGE(usa) VERSION_SELECT(usa, usa, (usa) - 1)
@@ -80,7 +81,6 @@ extern void game_result_draw_view_end(int, int);
 extern u32 bitmap_is_loaded(s32);
 extern u16 bitmap_get_image_height(u32);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
-extern u32 ghost_get_result(void);
 extern void game_result_set_view_scissor_shift_x(const FontDrawPacket *, FontVertex *);
 extern void ax_get_dummy_course_record(u8, Time *);
 extern u32 result_get_rank(s32);

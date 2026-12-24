@@ -11,6 +11,8 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 #include "rel/main_rel/screen_effect_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/game_api.h"
 
 u16 replay_unused_u16 = 0;
 u8 replay_flags __attribute__((aligned(4))) = 0;
@@ -279,11 +281,7 @@ u32 replay_is_recording(void) {
     return (u32)PPC_CNTLZW(((flags >> 2) & 1)) >> 5;
 }
 
-extern u32 enemy_ctrl_get_random_seed(void);
 extern u32 game_rand_seed;
-extern u8 game_get_racer_car(u8);
-extern u8 game_get_racer_color(u8);
-extern u8 game_get_racer_balance(u8);
 extern u8 car_get_rank(s32);
 extern void game_get_race_state(RaceState *);
 void replay_init_recording(void) {
@@ -371,7 +369,6 @@ extern s8 car_get_count(void);
 extern u8 car_get_rank(s32);
 extern u32 car_get_flags(int);
 extern u8 car_get_port(int);
-extern s16 game_get_submode(void);
 extern void car_get_pos(int, void *);
 extern f32 car_get_course_gap(u32, s32);
 static inline int replay_is_recording_inline(void) {

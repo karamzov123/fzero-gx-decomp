@@ -45,13 +45,11 @@ typedef struct ColipPhysObj {
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/phys_api.h"
-extern f32 car_get_speed(int index);
+#include "rel/main_rel/car_api.h"
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy);
 extern void effect_car_spawn_thunder03();
 extern void car_get_ground_normal(int, void *);
-extern u32 car_get_flags(int index);
-extern u32 car_get_surface_flags(int index);
 extern void *car_get_data(s8 index);
 extern void effect_car_spawn_repair();
 extern void effect_car_update_wreck(EffectObject *car, void *ground_normal);
@@ -59,7 +57,6 @@ extern void effect_car_spawn_story_explosion(void *car, void *ground_normal);
 extern void effect_car_spawn_explosion(EffectObject *self, void *ground_normal);
 extern void effect_car_spawn_ufo_effects(void *car, void *ground_normal, u16 restart_timer);
 extern void car_get_pos(int value, void *result);
-extern void car_get_body_mtx(int index, void *mtx);
 extern void effect_car_spawn_belt(EffectObject *car);
 extern CarProgress *car_get_progress(s32 index);
 extern void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count);
@@ -74,7 +71,6 @@ extern void effect_car_spawn_drift_ptcl(EffectObject *car, Vec3 *normal);
 extern void effect_car_spawn_jump_ptcl();
 extern void effect_car_spawn_spin_atk(EffectObject *car);
 extern void bg_noise_set_level(f32 level);
-extern void *car_get_body(int index);
 extern void car_get_prev_pos(int, void *);
 #ifdef __MWERKS__
 extern void mathutil_vec_set_len(f32, void *, void *);
@@ -95,7 +91,6 @@ extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 f
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
 extern void *phys_get_obj(s16 type, s16 index);
 extern void car_get_effect_pos(u32 index, Vec3 *out);
-extern u8 car_get_camera_slot(int index);
 extern s16 effect_spawn_for_car_pool2(void *source);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);

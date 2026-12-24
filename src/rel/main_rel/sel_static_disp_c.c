@@ -20,15 +20,12 @@
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/game_api.h"
 
 
 extern u32 game_result_input_frames;
 extern u16 game_view_end_timers[4];
-extern void game_open_result_menu(void);
-extern void game_calc_standings(void);
-extern s32 game_is_sound_enabled(void);
-extern void game_start_prize_message_in_game(void);
-extern int car_get_own_player_index(void);
 extern s32 game_progress_is_course_owned(u8);
 extern u32 result_get_rank(s32 index);
 extern s32 ranking_load_course(s32);

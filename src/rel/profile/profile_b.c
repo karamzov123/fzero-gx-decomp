@@ -39,6 +39,8 @@ extern s32 sels_stock_car_ratings[41][3];
 #include "mathutil_data.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 /* Old-style declaration: profile_draw_title_bar leaves out the image argument. r3 still holds the image there, and only
  * a call without the argument gives retail's register order. A host build passes the image. */
@@ -53,17 +55,12 @@ extern void sprite_draw_nine_slice_margins(FontDrawPacket *, f32, f32, f32, f32,
 #if VERSION == VERSION_PAL
 extern void font_printf_fit_width(f32, const char *, ...); /* prints text squeezed into a width */
 #endif
-extern void sprite_set_cell_grid(u16, u16, u16, u16, u16, u16);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
 extern void sprite_skew_callback(const FontDrawPacket *packet, FontVertex *vertex);
 extern f32 mathutil_sin(s32);
 extern s16 game_progress_count_owned_cars(void);
 extern s32 game_progress_is_car_owned(s16);
 extern s32 game_progress_is_ending_movie_unlocked(u32);
-extern void SelS_DispPolygonBG(void *);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_message_bar_full(void *);
-extern void sels_disp_button_guide(u32);
 #ifdef __MWERKS__
 extern void car_draw(void *, s8, void *, u32, u32, f32);
 #else

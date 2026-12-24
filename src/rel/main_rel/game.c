@@ -55,6 +55,11 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/phys_api.h"
 #include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/background_api.h"
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/memcard_api.h"
+#include "rel/main_rel/sprite_api.h"
 
 
 
@@ -420,20 +425,12 @@ extern u16 bitmap_get_image_height(u32);
 extern void fade_set_color(GXColor value);
 extern void fade_clear_active(void);
 extern void sprite_reset_objects(void);
-extern void sprite_draw_nine_slice_tiled(void *, u32, u32, u32, u32);
 extern s8 camera_set_type(s8 type, u32 car_index);
 extern void DrawOrdSys(void);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
 extern void objput_set_alpha(f32);
 extern void objput_set_tex_mtx(s32 index, void *mtx);
 extern void camera_reset_all_views(void);
-extern void effect_init(void);
-extern void Effect(void);
-extern void effect_exit(void);
-extern void EffectDisp(void);
-extern void EffectDispBefore(void);
-extern void EffectDispAfter(void);
-extern void effect_reset(void);
 extern void camera_reset_viewport(u32);
 extern void camera_manager_destroy(void);
 extern void camera_change_view_car(void);
@@ -507,11 +504,6 @@ extern void Burner(void);
 extern void burner_exit(void);
 extern void BurnerDisp(void);
 extern void burner_reset_all(void);
-extern void background_start(void);
-extern void BackGroundCalc(void);
-extern void background_call_view_hook(void);
-extern void BackGroundDisp(void);
-extern void background_preload(int, int);
 extern void sound_scene_begin(void);
 extern void sound_update_race(void);
 extern void sound_scene_end(void);
@@ -528,18 +520,8 @@ extern void sound_countdown_play(s32);
 extern void driver_set_color_for_car(Car *, s32);
 extern void debug_print_enable(void);
 extern void debug_print_disable(void);
-extern int memcard_is_card_inserted(int);
 extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
-extern void enemy_ctrl_free(void);
-extern void enemy_ctrl_set_enabled(u8);
-extern void hud_draw_screen(void);
-extern void hud_draw_view(void);
-extern void hud_start_lap_list_scroll(u8 value);
-extern void hud_init(void);
-extern void hud_hide_all(void);
-extern void hud_set_lap_time(u32, u32);
-extern void hud_set_best_lap_time(u32 view, u32 time);
 extern void face_create_heap(void);
 extern void face_destroy_heap(void);
 extern void face_init(void);

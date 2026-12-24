@@ -50,6 +50,8 @@ typedef struct PPScene {
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/sound_api.h"
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -78,7 +80,6 @@ extern void CalcSingleLight(LightDef *);
 extern void parts_set_color_record(void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
-extern void sound_play_pilot_exchange_se(s32);
 #include "game/mode.h"
 
 #include "game/sound_streams.h"
@@ -99,16 +100,8 @@ extern void load_free_mode_bitmaps(s16);
 extern void bitmap_cache_open(int, int);
 extern void bitmap_cache_close(int);
 extern void screen_fade_set_alpha(f32);
-extern void sound_scene_begin(void);
-extern void sound_scene_end(void);
-extern void sound_bgm_play(void *h, u8 track);
 extern void game_get_race_state(RaceState *);
 extern void sels_set_time_limit(s32 value);
-extern void SelS_DispPolygonBG(void *);
-extern void SelS_DispSpriteBG(void);
-extern void sels_disp_ac_card_icons(void);
-extern void sels_disp_ac_button_guide(u32 buttons, s32 alternate);
-extern void sels_disp_message_bar_full(void *);
 extern void sprite_draw_nine_slice(FontDrawPacket *, f32, f32, f32, f32);
 typedef struct PPCardSerial {
     u32 serial_high;
@@ -213,11 +206,8 @@ extern s16 parts_get_kind(s16);
 
 
 extern void sels_disp_param_graph(s16 x, s16 y, s16 z, void *rec, s32 image, GXColor color, FontVertexCallback callback, f32 alpha);
-extern char *sels_get_weight_class_text(f32, s16, char *);
 extern void *parts_calc_car_parameters(s16, s16, s16, MachineParameterRecord *);
 extern char *parts_get_car_name(s16, s16, s16, char *, s16);
-extern void sels_disp_message_bar(void *);
-extern void sels_disp_time_left(void);
 
 extern s32 sels_is_time_over(void);
 extern s32 memcard_enabled;

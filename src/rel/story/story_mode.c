@@ -36,6 +36,8 @@
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/mode_api.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -163,13 +165,8 @@ extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
-extern void hud_draw_screen(void);
-extern void hud_draw_view(void);
 extern void reset_exec(void);
 extern void ghost_set_story_ghost(s32);
-extern void mode_submode_error_init(void);
-extern void mode_submode_noop_main(void);
-extern void mode_submode_noop_exit(void);
 
 void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *race);
 void Scenario_Main(StoryContext *context);

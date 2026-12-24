@@ -42,8 +42,6 @@ extern void (*game_replay_event_reader)(void);
 
 extern u32 replay_read_bits(u8 *stream, u32 *pos, u32 bits);
 extern MachineRecord *game_get_machine_records_ptr(void);
-extern void replay_set_random_seed(u32);
-extern void replay_set_input_end(u16 count);
 extern void sels_set_machine_records(MachineRecord *);
 extern void game_set_race_mode(u8);
 extern void game_init_race_state(RaceState *setup, u8 lap_count, u8 time_limit_laps, u8 course, u8 next_game_mode, u8 racers, u32 flags);
@@ -58,9 +56,10 @@ extern void game_request_start(void (*)(RaceState *), u8);
 extern void game_set_start_flags(s32);
 extern void game_clear_start_flags(s32);
 extern void game_get_race_state(RaceState *);
-extern void hud_hide_all(void);
 extern u32 game_run_frame(void);
 #include "rel/main_rel/task_manager.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
+#include "rel/main_rel/replay_api.h"
 extern void fade_set_color(GXColor color);
 extern void rep_memcard_init(TaskManager *);
 extern void rep_memcard_set_next_state(u32);

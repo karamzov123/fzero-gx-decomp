@@ -57,6 +57,9 @@ extern StarterBoxVertex starter_box_vertices[8];
 #include "game/main_rel/rain.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/car_api.h"
+#include "rel/main_rel/effect_api.h"
+#include "rel/main_rel/game_api.h"
 
 /* GFZJ01 ships its own build of this file: the source is nine lines shorter before the
    debug calls below (their __LINE__ arguments). */
@@ -588,7 +591,6 @@ extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
 
-extern u16 effect_rand15(void);
 
 typedef struct {
     s32 tev_stage;
@@ -983,7 +985,6 @@ extern s32 starter_path_random;
 
 extern void camera_reset_viewport(int);
 extern void car_get_pos(s32, StarterVec *);
-extern void car_get_body_mtx(s32, void *);
 extern u32 game_rand_seed;
 extern s32 camera_get_view_kind(s32);
 extern void camera_reset_viewport(int);
@@ -1123,9 +1124,7 @@ extern u32 bg_common_marker_object_ids[2];
 #endif  // GAME_MAIN_REL_BG_COMMON_TYPES_H
 
 extern u32 game_rand_seed;
-extern s16 game_get_submode(void);
 extern s32 camera_get_view_kind(s32);
-extern u32 car_get_flags(s32);
 extern s32 replay_is_playing(void);
 extern u8 sound_starter_se_played;
 extern void starter_calc_path(int, int);
@@ -1412,9 +1411,6 @@ extern void load_free_slot_at(s32 addr, s32 free_locked);
 extern u32 bg_common_marker_object_ids[2];
 
 struct StartGateLapEntries { u32 a[10]; };
-extern s16 game_get_submode(void);
-extern uintptr_t car_get_bodies(void);
-extern u8 game_get_lap_count(void);
 extern void *car_get_progress(s32);
 
 typedef struct StartGateProgress {

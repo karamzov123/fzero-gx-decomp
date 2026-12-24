@@ -16,8 +16,8 @@ extern u8 result_mode;
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/ranking_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
-extern void hud_hide_all(void);
 extern void game_init_race_state(void *, u8, u8, u8, u8, u8, u32);
 extern void game_request_start(void (*setup)(RaceState *), u8 hosted);
 extern void game_set_exit_callback(void (*setup)(RaceState *gs));

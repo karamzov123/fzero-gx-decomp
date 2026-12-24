@@ -16,6 +16,7 @@
 #include "psvec.h"
 #include "rel/main_rel/coli_api.h"
 #include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/enemy_ctrl_api.h"
 
 /* one course line entry (0x80 bytes); coli_get_road_width measures it */
 typedef struct LineEntry {
@@ -52,7 +53,6 @@ extern f32 enemy_ctrl_line_step;
 extern f32 enemy_ctrl_line_scale;
 
 extern f32 coli_get_road_width(LineEntry *, f32 *);
-extern u8 *enemy_ctrl_get_line_data(void);
 extern u8 *coli_get_state(void);
 extern void debug_text_printf(const char *, ...);
 extern void mathutil_mtxA_rotate_z(s32);
