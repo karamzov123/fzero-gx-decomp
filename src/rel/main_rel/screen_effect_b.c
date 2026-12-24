@@ -885,274 +885,274 @@ intptr_t stage_select_lod_model(CourseModelSet *lod_table, u32 *out, s32 coarses
 
 static inline f32 stage_clamp_lod_fade(f32 value, f32 low, f32 high)
 {
-if (value < low) {
-return low;
-}
-if (value > high) {
-return high;
-}
-return value;
+    if (value < low) {
+        return low;
+    }
+    if (value > high) {
+        return high;
+    }
+    return value;
 }
 void *stage_select_lod_model_with_fade(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, s32 coarsest, f32 scale) { s32 draw_lod_count;
-s32 lod_count;
-CourseModelSet *tbl;
-struct AvModel *obj;
-CourseModelLod *e;
-s32 i;
-s32 has1;
-s32 has40;
-s32 count;
-f32 result;
-f32 depth;
-f32 dist;
-f32 size;
-f32 factor;
-f32 t;
-f32 k;
-f32 prev_threshold;
-CourseModelLod *p;
-Vec3 pos;
-size = scale;
-*outF = 1.0f;
-e = lod_table->lods;
-obj = e->model;
-if (obj == ((void *)0) ) {
-return ((void *)0) ;
-}
-tbl = lod_table;
-count = tbl->count;
-has40 = tbl->flags & 0x40;
-has1 = tbl->flags & 1;
-lod_count = has40 ? count - 2 : count;
-draw_lod_count = has1 ? lod_count - 1 : lod_count;
-if (tbl->flags & 0x80) {
-result = 0.0f;
-} else {
-result = main_float_max;
-}
-mathutil_mtxA_tf_point(&obj->center, &pos);
-depth = -pos.z;
-dist = -av_system_mathutil_data->mtxA[2][3];
-if (tbl->flags & 2) {
-if (dist < 1.1920929e-07f) {
-i = 0;
-} else {
-for (i = 0; i < tbl->count; i++, e++) {
-if (dist < e->threshold) {
-if (has1) {
-result = dist;
-p = tbl->lods + lod_count - 1;
-prev_threshold = p[-1].threshold;
-t = (dist - prev_threshold) / (p->threshold - prev_threshold);
-*outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
-}
-if (has40) {
-if (!(tbl->flags & 0x80)) {
-factor = 2.0f * obj->radius;
-size = factor * size;
-result = 240.0f * size / (depth * get_perspective_tan());
-} else if (!has1) {
-result = dist;
-}
-}
-break;
-}
-}
-}
-} else {
-if (depth < 1.1920929e-07f) {
-i = 0;
-} else {
-f32 factorB = 2.0f * obj->radius;
-f32 half_height;
-size = factorB * size;
-k = depth * get_perspective_tan();
-half_height = 240.0f;
-for (i = 0; i < draw_lod_count; i++, e++) {
-t = e->threshold / half_height;
-if (size > t * k) {
-if (has1) {
-result = 240.0f * size / k;
-p = tbl->lods + lod_count - 1;
-prev_threshold = p[-1].threshold;
-t = (result - prev_threshold) / (p->threshold - prev_threshold);
-*outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
-}
-if (has40) {
-if (tbl->flags & 0x80) {
-result = dist;
-} else if (!has1) {
-result = 240.0f * size / k;
-}
-}
-break;
-}
-}
-}
-}
-if (e->model != ((void *)0) && i < draw_lod_count) {
-if (coarsest && i != draw_lod_count - 1) {
-    s32 j;
-    for (j = i; j < draw_lod_count - 1; j++) {
-        e++;
-        if (!e->model) {
-            e--;
-            break;
+    s32 lod_count;
+    CourseModelSet *tbl;
+    struct AvModel *obj;
+    CourseModelLod *e;
+    s32 i;
+    s32 has1;
+    s32 has40;
+    s32 count;
+    f32 result;
+    f32 depth;
+    f32 dist;
+    f32 size;
+    f32 factor;
+    f32 t;
+    f32 k;
+    f32 prev_threshold;
+    CourseModelLod *p;
+    Vec3 pos;
+    size = scale;
+    *outF = 1.0f;
+    e = lod_table->lods;
+    obj = e->model;
+    if (obj == ((void *)0) ) {
+        return ((void *)0) ;
+    }
+    tbl = lod_table;
+    count = tbl->count;
+    has40 = tbl->flags & 0x40;
+    has1 = tbl->flags & 1;
+    lod_count = has40 ? count - 2 : count;
+    draw_lod_count = has1 ? lod_count - 1 : lod_count;
+    if (tbl->flags & 0x80) {
+        result = 0.0f;
+    } else {
+        result = main_float_max;
+    }
+    mathutil_mtxA_tf_point(&obj->center, &pos);
+    depth = -pos.z;
+    dist = -av_system_mathutil_data->mtxA[2][3];
+    if (tbl->flags & 2) {
+        if (dist < 1.1920929e-07f) {
+            i = 0;
+        } else {
+            for (i = 0; i < tbl->count; i++, e++) {
+                if (dist < e->threshold) {
+                    if (has1) {
+                        result = dist;
+                        p = tbl->lods + lod_count - 1;
+                        prev_threshold = p[-1].threshold;
+                        t = (dist - prev_threshold) / (p->threshold - prev_threshold);
+                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                    }
+                    if (has40) {
+                        if (!(tbl->flags & 0x80)) {
+                            factor = 2.0f * obj->radius;
+                            size = factor * size;
+                            result = 240.0f * size / (depth * get_perspective_tan());
+                        } else if (!has1) {
+                            result = dist;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    } else {
+        if (depth < 1.1920929e-07f) {
+            i = 0;
+        } else {
+            f32 factorB = 2.0f * obj->radius;
+            f32 half_height;
+            size = factorB * size;
+            k = depth * get_perspective_tan();
+            half_height = 240.0f;
+            for (i = 0; i < draw_lod_count; i++, e++) {
+                t = e->threshold / half_height;
+                if (size > t * k) {
+                    if (has1) {
+                        result = 240.0f * size / k;
+                        p = tbl->lods + lod_count - 1;
+                        prev_threshold = p[-1].threshold;
+                        t = (result - prev_threshold) / (p->threshold - prev_threshold);
+                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                    }
+                    if (has40) {
+                        if (tbl->flags & 0x80) {
+                            result = dist;
+                        } else if (!has1) {
+                            result = 240.0f * size / k;
+                        }
+                    }
+                    break;
+                }
+            }
         }
     }
-}
-if (has40) {
-f32 last_threshold;
-if (*outF >= 1.0f) {
-p = tbl->lods + count - 1;
-last_threshold = p->threshold;
-t = (last_threshold - result) / (last_threshold - p[-1].threshold);
-*outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
-}
-}
-if (*outF > 0.0f) {
-if (out_flags != ((void *)0) ) {
-*out_flags = e->flags;
-}
-return e->model;
-}
-}
-if (out_flags != ((void *)0) ) {
-*out_flags = 0;
-}
-return ((void *)0) ;
+    if (e->model != ((void *)0) && i < draw_lod_count) {
+        if (coarsest && i != draw_lod_count - 1) {
+            s32 j;
+            for (j = i; j < draw_lod_count - 1; j++) {
+                e++;
+                if (!e->model) {
+                    e--;
+                    break;
+                }
+            }
+        }
+        if (has40) {
+            f32 last_threshold;
+            if (*outF >= 1.0f) {
+                p = tbl->lods + count - 1;
+                last_threshold = p->threshold;
+                t = (last_threshold - result) / (last_threshold - p[-1].threshold);
+                *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
+            }
+        }
+        if (*outF > 0.0f) {
+            if (out_flags != ((void *)0) ) {
+                *out_flags = e->flags;
+            }
+            return e->model;
+        }
+    }
+    if (out_flags != ((void *)0) ) {
+        *out_flags = 0;
+    }
+    return ((void *)0) ;
 }
 
 void *stage_select_lod_model_by_table(CourseModelSet *lod_table, u32 *out_flags, f32 *outF, CourseModelSet *threshold_table, f32 scale) { s32 draw_lod_count;
-s32 lod_count;
-CourseModelSet *tbl;
-struct AvModel *obj;
-CourseModelLod *e;
-s32 i;
-s32 has1;
-s32 has40;
-s32 count;
-f32 result;
-f32 depth;
-f32 dist;
-f32 factor;
-f32 t;
-f32 k;
-f32 prev_threshold;
-CourseModelLod *p;
-Vec3 pos;
-*outF = 1.0f;
-obj = lod_table->lods->model;
-if (obj == ((void *)0) ) {
-return ((void *)0) ;
-}
-if (threshold_table != ((void *)0) ) {
-tbl = threshold_table;
-} else {
-tbl = lod_table;
-}
-count = tbl->count;
-has40 = tbl->flags & 0x40;
-e = tbl->lods;
-has1 = tbl->flags & 1;
-lod_count = has40 ? count - 2 : count;
-draw_lod_count = has1 ? lod_count - 1 : lod_count;
-if (tbl->flags & 0x80) {
-result = 0.0f;
-} else {
-result = main_float_max;
-}
-mathutil_mtxA_tf_point(&obj->center, &pos);
-depth = -pos.z;
-if (lod_table->flags & 2) {
-dist = -av_system_mathutil_data->mtxA[2][3];
-} else {
-dist = depth;
-}
-if (threshold_table != ((void *)0) ) {
-dist -= obj->radius;
-}
-if (tbl->flags & 2) {
-if (dist < 1.1920929e-07f) {
-i = 0;
-} else {
-for (i = 0; i < tbl->count; i++, e++) {
-if (dist < e->threshold) {
-if (has1) {
-result = dist;
-p = tbl->lods + lod_count - 1;
-prev_threshold = p[-1].threshold;
-t = (dist - prev_threshold) / (p->threshold - prev_threshold);
-*outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
-}
-if (has40) {
-if (!(tbl->flags & 0x80)) {
-factor = 2.0f * obj->radius;
-scale = factor * scale;
-result = 240.0f * scale / (depth * get_perspective_tan());
-} else if (!has1) {
-result = dist;
-}
-}
-break;
-}
-}
-}
-} else {
-if (depth < 1.1920929e-07f) {
-i = 0;
-} else {
-f32 factorB = 2.0f * obj->radius;
-f32 scaled = factorB * scale;
-f32 half_height;
-k = depth * get_perspective_tan();
-half_height = 240.0f;
-for (i = 0; i < draw_lod_count; i++, e++) {
-t = e->threshold / half_height;
-if (scaled > t * k) {
-if (has1) {
-result = 240.0f * scaled / k;
-p = tbl->lods + lod_count - 1;
-prev_threshold = p[-1].threshold;
-t = (result - prev_threshold) / (p->threshold - prev_threshold);
-*outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
-}
-if (has40) {
-if (tbl->flags & 0x80) {
-result = dist;
-} else if (!has1) {
-result = 240.0f * scaled / k;
-}
-}
-break;
-}
-}
-}
-}
-if (e->model != ((void *)0) && i < draw_lod_count) {
-if (threshold_table != ((void *)0) ) {
-obj = stage_get_last_lod_model( (ModelLodTable *)(CourseModelSet *)(lod_table));
-}
-if (has40) {
-f32 last_threshold;
-if (*outF >= 1.0f) {
-p = tbl->lods + count - 1;
-last_threshold = p->threshold;
-t = (last_threshold - result) / (last_threshold - p[-1].threshold);
-*outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
-}
-}
-if (*outF > 0.0f && obj != ((void *)0) ) {
-if (out_flags != ((void *)0) ) {
-*out_flags = e->flags;
-}
-return obj;
-}
-}
-if (out_flags != ((void *)0) ) {
-*out_flags = 0;
-}
-return ((void *)0) ;
+    s32 lod_count;
+    CourseModelSet *tbl;
+    struct AvModel *obj;
+    CourseModelLod *e;
+    s32 i;
+    s32 has1;
+    s32 has40;
+    s32 count;
+    f32 result;
+    f32 depth;
+    f32 dist;
+    f32 factor;
+    f32 t;
+    f32 k;
+    f32 prev_threshold;
+    CourseModelLod *p;
+    Vec3 pos;
+    *outF = 1.0f;
+    obj = lod_table->lods->model;
+    if (obj == ((void *)0) ) {
+        return ((void *)0) ;
+    }
+    if (threshold_table != ((void *)0) ) {
+        tbl = threshold_table;
+    } else {
+        tbl = lod_table;
+    }
+    count = tbl->count;
+    has40 = tbl->flags & 0x40;
+    e = tbl->lods;
+    has1 = tbl->flags & 1;
+    lod_count = has40 ? count - 2 : count;
+    draw_lod_count = has1 ? lod_count - 1 : lod_count;
+    if (tbl->flags & 0x80) {
+        result = 0.0f;
+    } else {
+        result = main_float_max;
+    }
+    mathutil_mtxA_tf_point(&obj->center, &pos);
+    depth = -pos.z;
+    if (lod_table->flags & 2) {
+        dist = -av_system_mathutil_data->mtxA[2][3];
+    } else {
+        dist = depth;
+    }
+    if (threshold_table != ((void *)0) ) {
+        dist -= obj->radius;
+    }
+    if (tbl->flags & 2) {
+        if (dist < 1.1920929e-07f) {
+            i = 0;
+        } else {
+            for (i = 0; i < tbl->count; i++, e++) {
+                if (dist < e->threshold) {
+                    if (has1) {
+                        result = dist;
+                        p = tbl->lods + lod_count - 1;
+                        prev_threshold = p[-1].threshold;
+                        t = (dist - prev_threshold) / (p->threshold - prev_threshold);
+                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                    }
+                    if (has40) {
+                        if (!(tbl->flags & 0x80)) {
+                            factor = 2.0f * obj->radius;
+                            scale = factor * scale;
+                            result = 240.0f * scale / (depth * get_perspective_tan());
+                        } else if (!has1) {
+                            result = dist;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    } else {
+        if (depth < 1.1920929e-07f) {
+            i = 0;
+        } else {
+            f32 factorB = 2.0f * obj->radius;
+            f32 scaled = factorB * scale;
+            f32 half_height;
+            k = depth * get_perspective_tan();
+            half_height = 240.0f;
+            for (i = 0; i < draw_lod_count; i++, e++) {
+                t = e->threshold / half_height;
+                if (scaled > t * k) {
+                    if (has1) {
+                        result = 240.0f * scaled / k;
+                        p = tbl->lods + lod_count - 1;
+                        prev_threshold = p[-1].threshold;
+                        t = (result - prev_threshold) / (p->threshold - prev_threshold);
+                        *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f) ;
+                    }
+                    if (has40) {
+                        if (tbl->flags & 0x80) {
+                            result = dist;
+                        } else if (!has1) {
+                            result = 240.0f * scaled / k;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    if (e->model != ((void *)0) && i < draw_lod_count) {
+        if (threshold_table != ((void *)0) ) {
+            obj = stage_get_last_lod_model( (ModelLodTable *)(CourseModelSet *)(lod_table));
+        }
+        if (has40) {
+            f32 last_threshold;
+            if (*outF >= 1.0f) {
+                p = tbl->lods + count - 1;
+                last_threshold = p->threshold;
+                t = (last_threshold - result) / (last_threshold - p[-1].threshold);
+                *outF = stage_clamp_lod_fade(t, 0.0f, 1.0f);
+            }
+        }
+        if (*outF > 0.0f && obj != ((void *)0) ) {
+            if (out_flags != ((void *)0) ) {
+                *out_flags = e->flags;
+            }
+            return obj;
+        }
+    }
+    if (out_flags != ((void *)0) ) {
+        *out_flags = 0;
+    }
+    return ((void *)0) ;
 }
 
 

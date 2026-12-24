@@ -345,62 +345,62 @@ static inline void driver_init(Driver *obj, s8 kind, s8 chara_id) {
     }
 }
 void driver_init_pose(Driver *obj, Skeleton *src, s8 kind, s8 type, Vec3 *seat) {
-f32 (*joints)[3][4];
-DriverPose *entry;
-s32 i;
-driver_init(obj, kind, type);
-if (seat != NULL) {
-obj->seat = *seat;
-} else {
-obj->seat = driver_seat_positions[type];
-}
-if (src != NULL) {
-joints = obj->joints;
-for (i = 0; i < 10; i++, joints++) {
-mathutil_mtx_copy(src->joints[(s8)(&driver_joint_ids.root_joint_id)[i]].mtx, joints);
-}
-obj->hand_offset[0].x = src->joints[9].mtx[0][3];
-obj->hand_offset[0].y = src->joints[9].mtx[1][3];
-obj->hand_offset[0].z = src->joints[9].mtx[2][3];
-obj->hand_offset[1].x = src->joints[14].mtx[0][3];
-obj->hand_offset[1].y = src->joints[14].mtx[1][3];
-obj->hand_offset[1].z = src->joints[14].mtx[2][3];
-obj->upper_arm = src->joints[8].length;
-obj->forearm = src->joints[9].length;
-} else {
-f32 (*joints)[3][4];
-s32 j;
-joints = obj->joints;
-for (j = 0; j < 10; j++, joints++) {
-driver_calc_mtxA_from_pose(&driver_poses[type], j);
-mathutil_mtxA_to_mtx(joints);
-}
-entry = driver_poses;
-entry += type;
-obj->hand_offset[0].x = entry->hand_pos.x;
-obj->hand_offset[0].y = entry->hand_pos.y;
-obj->hand_offset[0].z = entry->hand_pos.z;
-obj->hand_offset[1].x = -entry->hand_pos.x;
-obj->hand_offset[1].y = entry->hand_pos.y;
-obj->hand_offset[1].z = entry->hand_pos.z;
-obj->upper_arm = entry->len1;
-obj->forearm = entry->len2;
-}
-mathutil_mtxA_from_mtx(obj->joints[1]);
-mathutil_mtxA_to_mtx(obj->mtx[0]);
-mathutil_mtxA_invert();
-mathutil_mtxA_push();
-mathutil_mtxA_mult_right(obj->joints[3]);
-mathutil_mtxA_to_mtx(obj->mtx[1]);
-mathutil_mtxA_pop();
-mathutil_mtxA_push();
-mathutil_mtxA_mult_right(obj->joints[5]);
-mathutil_mtxA_to_mtx(obj->mtx[2]);
-mathutil_mtxA_pop();
-mathutil_mtxA_push();
-mathutil_mtxA_mult_right(obj->joints[2]);
-mathutil_mtxA_to_mtx(obj->mtx[3]);
-mathutil_mtxA_pop();
+    f32 (*joints)[3][4];
+    DriverPose *entry;
+    s32 i;
+    driver_init(obj, kind, type);
+    if (seat != NULL) {
+        obj->seat = *seat;
+    } else {
+        obj->seat = driver_seat_positions[type];
+    }
+    if (src != NULL) {
+        joints = obj->joints;
+        for (i = 0; i < 10; i++, joints++) {
+            mathutil_mtx_copy(src->joints[(s8)(&driver_joint_ids.root_joint_id)[i]].mtx, joints);
+        }
+        obj->hand_offset[0].x = src->joints[9].mtx[0][3];
+        obj->hand_offset[0].y = src->joints[9].mtx[1][3];
+        obj->hand_offset[0].z = src->joints[9].mtx[2][3];
+        obj->hand_offset[1].x = src->joints[14].mtx[0][3];
+        obj->hand_offset[1].y = src->joints[14].mtx[1][3];
+        obj->hand_offset[1].z = src->joints[14].mtx[2][3];
+        obj->upper_arm = src->joints[8].length;
+        obj->forearm = src->joints[9].length;
+    } else {
+        f32 (*joints)[3][4];
+        s32 j;
+        joints = obj->joints;
+        for (j = 0; j < 10; j++, joints++) {
+            driver_calc_mtxA_from_pose(&driver_poses[type], j);
+            mathutil_mtxA_to_mtx(joints);
+        }
+        entry = driver_poses;
+        entry += type;
+        obj->hand_offset[0].x = entry->hand_pos.x;
+        obj->hand_offset[0].y = entry->hand_pos.y;
+        obj->hand_offset[0].z = entry->hand_pos.z;
+        obj->hand_offset[1].x = -entry->hand_pos.x;
+        obj->hand_offset[1].y = entry->hand_pos.y;
+        obj->hand_offset[1].z = entry->hand_pos.z;
+        obj->upper_arm = entry->len1;
+        obj->forearm = entry->len2;
+    }
+    mathutil_mtxA_from_mtx(obj->joints[1]);
+    mathutil_mtxA_to_mtx(obj->mtx[0]);
+    mathutil_mtxA_invert();
+    mathutil_mtxA_push();
+    mathutil_mtxA_mult_right(obj->joints[3]);
+    mathutil_mtxA_to_mtx(obj->mtx[1]);
+    mathutil_mtxA_pop();
+    mathutil_mtxA_push();
+    mathutil_mtxA_mult_right(obj->joints[5]);
+    mathutil_mtxA_to_mtx(obj->mtx[2]);
+    mathutil_mtxA_pop();
+    mathutil_mtxA_push();
+    mathutil_mtxA_mult_right(obj->joints[2]);
+    mathutil_mtxA_to_mtx(obj->mtx[3]);
+    mathutil_mtxA_pop();
 }
 
 // Initialize the selected car data and build its localized display values.

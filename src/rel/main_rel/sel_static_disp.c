@@ -3993,39 +3993,39 @@ typedef float f32;
 
 
 void sels_disp_rob_views_4p(struct RobViews4pContext *ctx) {
-s32 view;
-s32 i;
-FontDrawPacket loc;
-i = 0;
-ctx->f[0] = 0.0f;
-ctx->f[1] = 0.62f;
-ctx->f[2] = -2.64f;
-ctx->f[3] = 0.03f;
-ctx->f[4] = 0.64f;
-ctx->f[5] = 0.0f;
-view = 0;
-for (; i < 4; i++) {
-s16 v = race_select.players[i].car;
-u8 k = sels_get_player_order((u8)i);
-if (v != -1) {
-ctx->index = i;
-loc = sprite_default_packet;
-loc.x = ((k % 2) * 300 + 224);
-loc.y = (((k >> 1) & 0x7f) * 200 + 176);
-loc.z = 1.6e2f;
-loc.flags = 10;
-if ((sel_half_size_views[0]) != 0) {
-loc.scale_x *= 2.0f;
-loc.scale_y *= 2.0f;
-}
-loc.scale_x *= 1.0857143f;
-loc.scale_y *= 1.0857143f;
-render_view_init(&ctx->rob_views[view], 0xa0, 0x8c);
-ctx->rob_views[view].fov_y = 3.0e1f;
-render_view_draw_as_sprite(&ctx->rob_views[view], &loc, (RenderViewCallback)sels_rob_view_callback, ctx);
-view++;
-}
-}
+    s32 view;
+    s32 i;
+    FontDrawPacket loc;
+    i = 0;
+    ctx->f[0] = 0.0f;
+    ctx->f[1] = 0.62f;
+    ctx->f[2] = -2.64f;
+    ctx->f[3] = 0.03f;
+    ctx->f[4] = 0.64f;
+    ctx->f[5] = 0.0f;
+    view = 0;
+    for (; i < 4; i++) {
+        s16 v = race_select.players[i].car;
+        u8 k = sels_get_player_order((u8)i);
+        if (v != -1) {
+            ctx->index = i;
+            loc = sprite_default_packet;
+            loc.x = ((k % 2) * 300 + 224);
+            loc.y = (((k >> 1) & 0x7f) * 200 + 176);
+            loc.z = 1.6e2f;
+            loc.flags = 10;
+            if ((sel_half_size_views[0]) != 0) {
+                loc.scale_x *= 2.0f;
+                loc.scale_y *= 2.0f;
+            }
+            loc.scale_x *= 1.0857143f;
+            loc.scale_y *= 1.0857143f;
+            render_view_init(&ctx->rob_views[view], 0xa0, 0x8c);
+            ctx->rob_views[view].fov_y = 3.0e1f;
+            render_view_draw_as_sprite(&ctx->rob_views[view], &loc, (RenderViewCallback)sels_rob_view_callback, ctx);
+            view++;
+        }
+    }
 }
 
 void sels_disp_pilot_name(s16 x, s16 y, s32 align, s16 car, s32 unavailable, f32 scale_x, f32 scale_y) {

@@ -959,110 +959,110 @@ static void pad_update_replay(void) {
 
 
 void pad_update_repeat(void) {
-GamePadRepeatView *bits;
-s8 *axes;
-u32 i;
-u8 *t;
-s32 j;
-u32 sh;
-s32 pressed;
-u8 *repeat_timer;
-u8 *lv;
-u32 mask;
-s32 k;
-s32 analog_pressed;
-u8 cur;
-s32 sh2;
-u8 old;
-u8 level;
-bits = (GamePadRepeatView *)(pad_buttons);
-axes = (s8 *)(&pad_axes);
-for (i = 0; i < 4; i++, bits++, axes += 16) {
-if (pad_status[i].err == -1) {
-mem_util_set(bits, 0, 20);
-} else {
-t = pad_button_repeat_timers[i];
-for (j = 0; j < 13; t++, j++) {
-sh = 31 - j;
-if (sh == 24) {
-continue;
-}
-if (BIT_TEST(bits->pressed_buttons, j) ) {
-*t = 0;
-pressed = 1;
-} else {
-pressed = 0;
-if (*t != 0) {
-(*t)--;
-}
-}
-if (*t != 0 || !BIT_TEST(bits->held_buttons, j) ) {
-bits->repeat_buttons &= ~(0x80000000 >> sh);
-} else {
-if (pressed) {
-*t = 20;
-} else {
-*t = 4;
-}
-bits->repeat_buttons |= 0x80000000 >> sh;
-}
-}
-repeat_timer = pad_axis_repeat_timers[i];
-lv = pad_axis_repeat_levels[i];
-for (k = 0; k < 12; repeat_timer++, lv++, k++) {
-if (BIT_TEST(bits->pressed_analog, k) ) {
-*repeat_timer = 0;
-analog_pressed = 1;
-} else {
-analog_pressed = 0;
-if (*repeat_timer != 0) {
-(*repeat_timer)--;
-}
-}
-sh2 = 31 - k;
-mask = 0x80000000 >> sh2;
-bits->repeat_analog &= ~mask;
-cur = *repeat_timer;
-if (cur == 0 && BIT_TEST(bits->held_analog, k) ) {
-old = *lv;
-switch (sh2) {
-case 31:
-case 30:
-level = PPC_ABS(axes[0]);
-break;
-case 29:
-case 28:
-level = PPC_ABS(axes[1]);
-break;
-case 27:
-case 26:
-level = PPC_ABS(axes[2]);
-break;
-case 25:
-case 24:
-level = PPC_ABS(axes[3]);
-break;
-default:
-level = 72;
-break;
-}
-*lv = level;
-if (analog_pressed) {
-*repeat_timer = 20;
-} else if (level >= 30 && level >= old) {
-if (pad_controller_kinds[i] == 1) {
-*repeat_timer = (level * -4 + 340) / 13;
-} else {
-*repeat_timer = (level * -17 + 1350) / 42;
-}
-} else {
-continue;
-}
-bits->repeat_analog |= mask;
-}
-}
-}
-}
+    GamePadRepeatView *bits;
+    s8 *axes;
+    u32 i;
+    u8 *t;
+    s32 j;
+    u32 sh;
+    s32 pressed;
+    u8 *repeat_timer;
+    u8 *lv;
+    u32 mask;
+    s32 k;
+    s32 analog_pressed;
+    u8 cur;
+    s32 sh2;
+    u8 old;
+    u8 level;
+    bits = (GamePadRepeatView *)(pad_buttons);
+    axes = (s8 *)(&pad_axes);
+    for (i = 0; i < 4; i++, bits++, axes += 16) {
+        if (pad_status[i].err == -1) {
+            mem_util_set(bits, 0, 20);
+        } else {
+            t = pad_button_repeat_timers[i];
+            for (j = 0; j < 13; t++, j++) {
+                sh = 31 - j;
+                if (sh == 24) {
+                    continue;
+                }
+                if (BIT_TEST(bits->pressed_buttons, j) ) {
+                    *t = 0;
+                    pressed = 1;
+                } else {
+                    pressed = 0;
+                    if (*t != 0) {
+                        (*t)--;
+                    }
+                }
+                if (*t != 0 || !BIT_TEST(bits->held_buttons, j) ) {
+                    bits->repeat_buttons &= ~(0x80000000 >> sh);
+                } else {
+                    if (pressed) {
+                        *t = 20;
+                    } else {
+                        *t = 4;
+                    }
+                    bits->repeat_buttons |= 0x80000000 >> sh;
+                }
+            }
+            repeat_timer = pad_axis_repeat_timers[i];
+            lv = pad_axis_repeat_levels[i];
+            for (k = 0; k < 12; repeat_timer++, lv++, k++) {
+                if (BIT_TEST(bits->pressed_analog, k) ) {
+                    *repeat_timer = 0;
+                    analog_pressed = 1;
+                } else {
+                    analog_pressed = 0;
+                    if (*repeat_timer != 0) {
+                        (*repeat_timer)--;
+                    }
+                }
+                sh2 = 31 - k;
+                mask = 0x80000000 >> sh2;
+                bits->repeat_analog &= ~mask;
+                cur = *repeat_timer;
+                if (cur == 0 && BIT_TEST(bits->held_analog, k) ) {
+                    old = *lv;
+                    switch (sh2) {
+                    case 31:
+                    case 30:
+                        level = PPC_ABS(axes[0]);
+                        break;
+                    case 29:
+                    case 28:
+                        level = PPC_ABS(axes[1]);
+                        break;
+                    case 27:
+                    case 26:
+                        level = PPC_ABS(axes[2]);
+                        break;
+                    case 25:
+                    case 24:
+                        level = PPC_ABS(axes[3]);
+                        break;
+                    default:
+                        level = 72;
+                        break;
+                    }
+                    *lv = level;
+                    if (analog_pressed) {
+                        *repeat_timer = 20;
+                    } else if (level >= 30 && level >= old) {
+                        if (pad_controller_kinds[i] == 1) {
+                            *repeat_timer = (level * -4 + 340) / 13;
+                        } else {
+                            *repeat_timer = (level * -17 + 1350) / 42;
+                        }
+                    } else {
+                        continue;
+                    }
+                    bits->repeat_analog |= mask;
+                }
+            }
+        }
+    }
 }
 
 

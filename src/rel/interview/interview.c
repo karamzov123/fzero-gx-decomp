@@ -95113,87 +95113,87 @@ extern char *strtable_get(StringTable *table, u32 index);
 static inline GXColor interview_get_debug_color(GXColor *array, InterviewIndex index) { return array[index]; }
 void interview_draw_debug(void) {
 
-GXColor white;
-Rob *entry;
-InterviewIndex i;
-CamParams *cam;
-const char *name;
-GXColor grey;
-GXColors cols = { { {0x00, 0xFF, 0x00, 0xFF}, {0x80, 0x80, 0x80, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF} } };
-char label[0x20];
-char buf[0x84];
-cam = free_camera_get();
-if (free_camera_is_editor_open() != 0) {
-return;
-}
-font_reset();
-font_set_z(2.0f );
-font_set_scale(0.5f , 0.5f );
-font_set_pos(10.0f , 100.0f );
-white = interview_get_debug_color(cols.c, 2);
-grey = interview_get_debug_color(cols.c, 1);
-entry = interview_robs[0];
-for (i = 0; i < 12; i++) {
-if (i < 8) {
-name = rob_chara_file_names[sels_get_car_chara_id((InterviewCharaId)entry->character)];
-} else {
-name = "interviewer";
-}
-if (i == interview_debug_cursor) {
-font_set_color(interview_get_debug_color(cols.c, 0));
-} else {
-font_set_color(white);
-}
-if (i == 0) {
-car_get_name(sels_get_chara_car(entry->character), 5, label);
-font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
-} else if (i == 1) {
-font_printf("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
-} else {
-switch (i - 2) {
-case 0:
-font_printf("\x94w\x8Ci \x81" "F %s \n", interview_debug_color_names[interview_debug_color_index]);
-break;
-case 1:
-font_printf("\x83p\x81[\x83X: %5.2f\n", cam->fov);
-break;
-case 2:
-sprintf(buf, "q_%s[%d]", name, interview_debug_question_index);
-font_printf("\x8E\xBF\x96\xE2[%2d] \x81" "F %s \n", interview_debug_question_index + 1, buf);
-break;
-case 3:
-sprintf(buf, "a_%s[%d]", name, interview_debug_answer_index);
-font_printf("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", interview_debug_answer_index + 1, buf);
-break;
-case 4:
-font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
-font_set_color(grey);
-font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
-break;
-case 5:
-font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", interview_debug_voice_wait_timer, interview_debug_voice_wait);
-break;
-case 6:
-font_printf("BGM   Volume:[%4d]\n", interview_bgm_volume);
-break;
-case 7:
-font_printf("Voice Volume:[%4d]\n", interview_voice_volume);
-break;
-case 8:
-entry = interview_robs[1];
-font_printf("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
-font_set_color(grey);
-font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
-break;
-case 9:
-font_printf("INT MAN [%2d]:%3d\n", interview_script_work.question + 1, interview_script_work.frame);
-break;
-default:
-font_printf("DUMMY\n");
-break;
-}
-}
-}
+    GXColor white;
+    Rob *entry;
+    InterviewIndex i;
+    CamParams *cam;
+    const char *name;
+    GXColor grey;
+    GXColors cols = { { {0x00, 0xFF, 0x00, 0xFF}, {0x80, 0x80, 0x80, 0xFF}, {0xFF, 0xFF, 0xFF, 0xFF} } };
+    char label[0x20];
+    char buf[0x84];
+    cam = free_camera_get();
+    if (free_camera_is_editor_open() != 0) {
+        return;
+    }
+    font_reset();
+    font_set_z(2.0f );
+    font_set_scale(0.5f , 0.5f );
+    font_set_pos(10.0f , 100.0f );
+    white = interview_get_debug_color(cols.c, 2);
+    grey = interview_get_debug_color(cols.c, 1);
+    entry = interview_robs[0];
+    for (i = 0; i < 12; i++) {
+        if (i < 8) {
+            name = rob_chara_file_names[sels_get_car_chara_id((InterviewCharaId)entry->character)];
+        } else {
+            name = "interviewer";
+        }
+        if (i == interview_debug_cursor) {
+            font_set_color(interview_get_debug_color(cols.c, 0));
+        } else {
+            font_set_color(white);
+        }
+        if (i == 0) {
+            car_get_name(sels_get_chara_car(entry->character), 5, label);
+            font_printf("%1d\x88\xCA : %s(%s) \n", i + 1, name, label);
+        } else if (i == 1) {
+            font_printf("\x83" "C\x83\x93\x83^\x83r\x83\x85\x83" "A\x81[\n");
+        } else {
+            switch (i - 2) {
+            case 0:
+                font_printf("\x94w\x8Ci \x81" "F %s \n", interview_debug_color_names[interview_debug_color_index]);
+                break;
+            case 1:
+                font_printf("\x83p\x81[\x83X: %5.2f\n", cam->fov);
+                break;
+            case 2:
+                sprintf(buf, "q_%s[%d]", name, interview_debug_question_index);
+                font_printf("\x8E\xBF\x96\xE2[%2d] \x81" "F %s \n", interview_debug_question_index + 1, buf);
+                break;
+            case 3:
+                sprintf(buf, "a_%s[%d]", name, interview_debug_answer_index);
+                font_printf("\x93\x9A\x82\xA6[%2d] \x81" "F %s \n", interview_debug_answer_index + 1, buf);
+                break;
+            case 4:
+                font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d] \x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
+                font_set_color(grey);
+                font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
+                break;
+            case 5:
+                font_printf("\x83\x82\x81[\x83V\x83\x87\x83\x93\x81\x95\x90\xBA WAIT:[%3d/%3d]\n", interview_debug_voice_wait_timer, interview_debug_voice_wait);
+                break;
+            case 6:
+                font_printf("BGM   Volume:[%4d]\n", interview_bgm_volume);
+                break;
+            case 7:
+                font_printf("Voice Volume:[%4d]\n", interview_voice_volume);
+                break;
+            case 8:
+                entry = interview_robs[1];
+                font_printf("INT\x83\x82\x81[\x83V\x83\x87\x83\x93[%2d]\x81" "F %s ", entry->slots[ROB_BODY].motion, strtable_get(&entry->slots[ROB_BODY].motions->names, entry->slots[ROB_BODY].motion));
+                font_set_color(grey);
+                font_printf("[%5.1f/%5.1f][%3d]\n", entry->slots[ROB_BODY].skeleton->motion.frame, entry->slots[ROB_BODY].skeleton->motion.length, interview_debug_voice_wait);
+                break;
+            case 9:
+                font_printf("INT MAN [%2d]:%3d\n", interview_script_work.question + 1, interview_script_work.frame);
+                break;
+            default:
+                font_printf("DUMMY\n");
+                break;
+            }
+        }
+    }
 }
 
 

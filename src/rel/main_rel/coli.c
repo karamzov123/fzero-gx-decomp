@@ -3183,53 +3183,53 @@ typedef struct SurfaceCurveKey {
 } SurfaceCurveKey;
 
 void coli_test_surface_strip(u32 end, void *pos, u32 flags, StcoliEntity *entity, f32 *out, u32 ctx, void *work, s32 index, f32 value) {
-u32 shapes[9] = {0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44};
-u32 counts[9] = {0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20};
-Vec3 local;
-u8 *cfg;
-s32 i;
-SurfaceCurveKey *shape;
-f32 minV;
-f32 maxV;
-f32 t;
-f32 width;
-u32 n;
-s32 empty;
-if ((flags & 0x200000) != 0) {
-empty = 1;
-minV = main_float_max;
-maxV = 0.0f;
-cfg = entity->curves;
-for (i = 0; i < 9; i++) {
-shape = *(SurfaceCurveKey **)(cfg + shapes[i]);
-if (shape != ((void *)0) ) {
-t = shape->time;
-n = *(u32 *)(cfg + counts[i]);
-if (minV > t) {
-minV = t;
-}
-t = shape[n - 1].time;
-if (maxV < t) {
-maxV = t;
-}
-empty = 0;
-}
-}
-if (empty || (minV < value && value < maxV)) {
-coli_apply_node_curves((void *)entity, (void *)out, (void *)work, value);
-t = *out;
-if (t < 0.0f) {
-t = -t;
-}
-width = 2.5f + (0.5f * t);
-mathutil_mtxA_rigid_inv_tf_point(pos, (void *)&local);
-if (-5.0f < local.y && local.y < 10.0f) {
-if (-width < local.x && local.x < width) {
-game_scene_work->coli.surface_flags |= entity->flags & 0x1E0000;
-}
-}
-}
-}
+    u32 shapes[9] = {0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44};
+    u32 counts[9] = {0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20};
+    Vec3 local;
+    u8 *cfg;
+    s32 i;
+    SurfaceCurveKey *shape;
+    f32 minV;
+    f32 maxV;
+    f32 t;
+    f32 width;
+    u32 n;
+    s32 empty;
+    if ((flags & 0x200000) != 0) {
+        empty = 1;
+        minV = main_float_max;
+        maxV = 0.0f;
+        cfg = entity->curves;
+        for (i = 0; i < 9; i++) {
+            shape = *(SurfaceCurveKey **)(cfg + shapes[i]);
+            if (shape != ((void *)0) ) {
+                t = shape->time;
+                n = *(u32 *)(cfg + counts[i]);
+                if (minV > t) {
+                    minV = t;
+                }
+                t = shape[n - 1].time;
+                if (maxV < t) {
+                    maxV = t;
+                }
+                empty = 0;
+            }
+        }
+        if (empty || (minV < value && value < maxV)) {
+            coli_apply_node_curves((void *)entity, (void *)out, (void *)work, value);
+            t = *out;
+            if (t < 0.0f) {
+                t = -t;
+            }
+            width = 2.5f + (0.5f * t);
+            mathutil_mtxA_rigid_inv_tf_point(pos, (void *)&local);
+            if (-5.0f < local.y && local.y < 10.0f) {
+                if (-width < local.x && local.x < width) {
+                    game_scene_work->coli.surface_flags |= entity->flags & 0x1E0000;
+                }
+            }
+        }
+    }
 }
 /* fzgx:end coli_test_surface_strip */
 

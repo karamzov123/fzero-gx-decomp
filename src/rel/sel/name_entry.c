@@ -312,144 +312,144 @@ GXColor color;
 static inline s32 name_entry_sign(s32 x) { return x < 0 ? -1 : x > 0; }
 void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 {
-struct NameEntryLetter *p;
-u8 name[4];
-GXColor ph;
-FontDrawPacket packet;
-f32 f;
-u32 t;
-u32 bit_index;
-s32 e;
-p = letter;
-if (name_entry_is_closing != 0) {
-alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
-event_finish_current();
-return;
-}
-bit_index = (p->index + 1) & 0x1F;
-t = sel_name_entry_work->erase_bits;
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
-if (p->state != 1 || p->timer != 0x18) {
-p->state = 4;
-p->timer = 0x10;
-sel_name_entry_work->erase_bits &= ~(0x80000000U >> p->index);
-if (strncmp(p->letter, "\x81@", 2) == 0) {
-strncpy(p->letter, "\x81\xe7", 2);
-name[0] = p->letter[0];
-name[1] = p->letter[1];
-}
-}
-}
-name[0] = p->letter[0];
-name[1] = p->letter[1];
-name[2] = 0;
-font_reset();
-font_set_type(0x2A);
-font_set_align(9);
-switch (p->state) {
-case 1:
-{
-u16 cur_x = p->x;
-s32 delta_x = p->target_x - cur_x;
-f64 dd = 0.21 * delta_x;
-if ((s32)dd != 0) {
-p->x = (cur_x + dd);
-} else {
-e = name_entry_sign(delta_x);
-p->x += e;
-}
-{
-u16 cur_y = p->y;
-s32 delta_y = p->target_y - cur_y;
-dd = 0.21 * delta_y;
-if ((s32)dd != 0) {
-p->y = (cur_y + dd);
-} else {
-e = name_entry_sign(delta_y);
-p->y += e;
-}
-}
-}
-font_set_color(p->color);
-font_set_pos(p->x, p->y);
-{
-f64 scale_d = 1.6666666666666667 * (0.5 + (0x18 - p->timer) / 48.0f);
-font_set_scale(scale_d, scale_d);
-}
-if (p->timer == 1) {
-p->state = 2;
-p->x = p->target_x;
-p->y = p->target_y;
-}
-break;
-case 2:
-if (p->timer == 0) {
-p->timer = 4;
-sound_se_play(0xA9010100);
-}
-ph = p->color;
-{
-f32 quarter = 0.25f;
-f = p->timer * quarter;
-{
-ph.r += (255 - ph.r) * f;
-ph.g += (255 - ph.g) * f;
-ph.b += (255 - ph.b) * f;
-}
-}
-font_set_color(ph);
-font_set_pos(p->x, p->y);
-{
-f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
-font_set_scale(scale_d, scale_d);
-}
-packet = sprite_default_packet;
-packet.image = 0x8F09;
-packet.x = p->x;
-packet.y = p->y;
-packet.z = 0.13f;
-packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
-packet.flags = 0xA;
-SprToBuf((FontDrawPacket *)&packet);
-if (p->timer == 1) {
-p->state = 3;
-if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
-strncpy(p->letter, "\x81@", 2);
-name[0] = p->letter[0];
-name[1] = p->letter[1];
-}
-}
-break;
-case 3:
-font_set_color(p->color);
-font_set_pos(p->x, p->y);
-font_set_scale(1.6666666f, 1.6666666f);
-break;
-case 4:
-if (p->timer == 0) {
-alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
-event_finish_current();
-return;
-}
-font_set_color(p->color);
-font_set_pos(p->x, p->y);
-{
-f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * (f32)(0x10 - p->timer));
-font_set_scale(scale_d, scale_d);
-}
-{
-f32 alpha = p->timer;
-alpha *= 0.0625f;
-font_set_alpha(alpha);
-}
-break;
-}
+    struct NameEntryLetter *p;
+    u8 name[4];
+    GXColor ph;
+    FontDrawPacket packet;
+    f32 f;
+    u32 t;
+    u32 bit_index;
+    s32 e;
+    p = letter;
+    if (name_entry_is_closing != 0) {
+        alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(251, 351, 251));
+        event_finish_current();
+        return;
+    }
+    bit_index = (p->index + 1) & 0x1F;
+    t = sel_name_entry_work->erase_bits;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
+    if (PPC_RLWNM(t, bit_index, 31, 31) != 0) {
+        if (p->state != 1 || p->timer != 0x18) {
+            p->state = 4;
+            p->timer = 0x10;
+            sel_name_entry_work->erase_bits &= ~(0x80000000U >> p->index);
+            if (strncmp(p->letter, "\x81@", 2) == 0) {
+                strncpy(p->letter, "\x81\xe7", 2);
+                name[0] = p->letter[0];
+                name[1] = p->letter[1];
+            }
+        }
+    }
+    name[0] = p->letter[0];
+    name[1] = p->letter[1];
+    name[2] = 0;
+    font_reset();
+    font_set_type(0x2A);
+    font_set_align(9);
+    switch (p->state) {
+    case 1:
+        {
+            u16 cur_x = p->x;
+            s32 delta_x = p->target_x - cur_x;
+            f64 dd = 0.21 * delta_x;
+            if ((s32)dd != 0) {
+                p->x = (cur_x + dd);
+            } else {
+                e = name_entry_sign(delta_x);
+                p->x += e;
+            }
+            {
+                u16 cur_y = p->y;
+                s32 delta_y = p->target_y - cur_y;
+                dd = 0.21 * delta_y;
+                if ((s32)dd != 0) {
+                    p->y = (cur_y + dd);
+                } else {
+                    e = name_entry_sign(delta_y);
+                    p->y += e;
+                }
+            }
+        }
+        font_set_color(p->color);
+        font_set_pos(p->x, p->y);
+        {
+            f64 scale_d = 1.6666666666666667 * (0.5 + (0x18 - p->timer) / 48.0f);
+            font_set_scale(scale_d, scale_d);
+        }
+        if (p->timer == 1) {
+            p->state = 2;
+            p->x = p->target_x;
+            p->y = p->target_y;
+        }
+        break;
+    case 2:
+        if (p->timer == 0) {
+            p->timer = 4;
+            sound_se_play(0xA9010100);
+        }
+        ph = p->color;
+        {
+            f32 quarter = 0.25f;
+            f = p->timer * quarter;
+            {
+                ph.r += (255 - ph.r) * f;
+                ph.g += (255 - ph.g) * f;
+                ph.b += (255 - ph.b) * f;
+            }
+        }
+        font_set_color(ph);
+        font_set_pos(p->x, p->y);
+        {
+            f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
+            font_set_scale(scale_d, scale_d);
+        }
+        packet = sprite_default_packet;
+        packet.image = 0x8F09;
+        packet.x = p->x;
+        packet.y = p->y;
+        packet.z = 0.13f;
+        packet.scale_x = packet.scale_y = (1.5 + 2.0 * f);
+        packet.flags = 0xA;
+        SprToBuf((FontDrawPacket *)&packet);
+        if (p->timer == 1) {
+            p->state = 3;
+            if (strncmp(p->letter, "\x81\xe7", 2) == 0) {
+                strncpy(p->letter, "\x81@", 2);
+                name[0] = p->letter[0];
+                name[1] = p->letter[1];
+            }
+        }
+        break;
+    case 3:
+        font_set_color(p->color);
+        font_set_pos(p->x, p->y);
+        font_set_scale(1.6666666f, 1.6666666f);
+        break;
+    case 4:
+        if (p->timer == 0) {
+            alloc_free_to_heap(__OSCurrHeap, p, "name_entry.c", VERSION_SELECT(361, 461, 361));
+            event_finish_current();
+            return;
+        }
+        font_set_color(p->color);
+        font_set_pos(p->x, p->y);
+        {
+            f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * (f32)(0x10 - p->timer));
+            font_set_scale(scale_d, scale_d);
+        }
+        {
+            f32 alpha = p->timer;
+            alpha *= 0.0625f;
+            font_set_alpha(alpha);
+        }
+        break;
+    }
 #if VERSION == VERSION_PAL
-font_enable_flags(0x80000000U);
+    font_enable_flags(0x80000000U);
 #endif
-font_print((const char *)name);
-p->timer--;
+    font_print((const char *)name);
+    p->timer--;
 }
 /* fzgx:end name_entry_fixed_letter_task */
 
@@ -1196,69 +1196,69 @@ static void name_entry_set_name_if_empty(void) {
 }
 
 void name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
-NameEntryLineInit *n;
-u32 i;
+    NameEntryLineInit *n;
+    u32 i;
 
-u16 *clear;
-sel_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
-av_copy_memset_lc(sel_name_entry_work, 0, sizeof(*sel_name_entry_work));
-sel_name_entry_work->main_manager = main_manager;
-sel_name_entry_work->disp_manager = disp_manager;
-event_set_manager(main_manager);
-sel_name_entry_work->main_task = event_set("name_entry_main", (TaskCallback)name_entry_main_task, 0, 0xa);
-bitmap_load(0x8f);
-if (mode_current != 1) {
-bitmap_load(0x9a);
-bitmap_load(0x9e);
-scene_models_load(1);
-}
-event_set_manager(disp_manager);
-sel_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallback)name_entry_disp_main_task, 0, 0xa);
+    u16 *clear;
+    sel_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
+    av_copy_memset_lc(sel_name_entry_work, 0, sizeof(*sel_name_entry_work));
+    sel_name_entry_work->main_manager = main_manager;
+    sel_name_entry_work->disp_manager = disp_manager;
+    event_set_manager(main_manager);
+    sel_name_entry_work->main_task = event_set("name_entry_main", (TaskCallback)name_entry_main_task, 0, 0xa);
+    bitmap_load(0x8f);
+    if (mode_current != 1) {
+        bitmap_load(0x9a);
+        bitmap_load(0x9e);
+        scene_models_load(1);
+    }
+    event_set_manager(disp_manager);
+    sel_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallback)name_entry_disp_main_task, 0, 0xa);
 #if VERSION == VERSION_PAL
-sel_name_entry_work->pages = name_entry_pages[main_language];
-sel_name_entry_work->page_count = name_entry_page_counts[main_language];
+    sel_name_entry_work->pages = name_entry_pages[main_language];
+    sel_name_entry_work->page_count = name_entry_page_counts[main_language];
 #else
-if (main_language == 5) {
-sel_name_entry_work->pages = name_entry_pages_japanese;
-sel_name_entry_work->page_count = 4;
-} else {
-sel_name_entry_work->pages = name_entry_pages_english;
-sel_name_entry_work->page_count = 4;
-}
+    if (main_language == 5) {
+        sel_name_entry_work->pages = name_entry_pages_japanese;
+        sel_name_entry_work->page_count = 4;
+    } else {
+        sel_name_entry_work->pages = name_entry_pages_english;
+        sel_name_entry_work->page_count = 4;
+    }
 #endif
-for (i = 0; i < sel_name_entry_work->page_count; i++) {
-n = (NameEntryLineInit *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
-av_copy_memset_lc(n, 0, 0xc);
-n->page = i;
-switch ((u8)i) {
-case 0:
-n->y = 0xb2;
-n->glyph_size.f = name_entry_glyph_size(0);
-break;
-case 1:
-n->y = 0x114;
-n->glyph_size.f = name_entry_glyph_size(1);
-break;
-case 2:
-n->y = 0x139;
-n->glyph_size.f = name_entry_glyph_size(2);
-break;
-case 3:
-n->y = 0x54;
-n->glyph_size.f = name_entry_glyph_size(1);
-break;
-}
-event_set("name_entry_line", (TaskCallback)name_entry_line_task, n, 0xb);
-}
-sel_name_entry_work->port = port;
-clear = (u16 *)sel_name_entry_work->pages;
-for (i = 0; i < sel_name_entry_work->page_count; i++) {
-*clear = 0;
-}
-sel_name_entry_work->cursor_x = 0x62;
-sound_se_play(0xa9100000U);
-name_entry_is_closing = 0;
-sel_name_entry_resume_requested = 0;
+    for (i = 0; i < sel_name_entry_work->page_count; i++) {
+        n = (NameEntryLineInit *)alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
+        av_copy_memset_lc(n, 0, 0xc);
+        n->page = i;
+        switch ((u8)i) {
+        case 0:
+            n->y = 0xb2;
+            n->glyph_size.f = name_entry_glyph_size(0);
+            break;
+        case 1:
+            n->y = 0x114;
+            n->glyph_size.f = name_entry_glyph_size(1);
+            break;
+        case 2:
+            n->y = 0x139;
+            n->glyph_size.f = name_entry_glyph_size(2);
+            break;
+        case 3:
+            n->y = 0x54;
+            n->glyph_size.f = name_entry_glyph_size(1);
+            break;
+        }
+        event_set("name_entry_line", (TaskCallback)name_entry_line_task, n, 0xb);
+    }
+    sel_name_entry_work->port = port;
+    clear = (u16 *)sel_name_entry_work->pages;
+    for (i = 0; i < sel_name_entry_work->page_count; i++) {
+        *clear = 0;
+    }
+    sel_name_entry_work->cursor_x = 0x62;
+    sound_se_play(0xa9100000U);
+    name_entry_is_closing = 0;
+    sel_name_entry_resume_requested = 0;
 }
 /* fzgx:end name_entry_init */
 

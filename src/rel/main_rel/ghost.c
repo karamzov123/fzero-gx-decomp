@@ -2990,158 +2990,158 @@ void ghost_draw_cars(void) {
 
 void ghost_calc_finish(void)
 {
-char objName[0x100];
-char itemName[0x100];
-f32 mtx[3][4];
-f32 speed;
-u32 packed0;
-u32 packed1;
-u32 packed2;
-s16 pitch;
-s16 yaw;
-s16 roll;
-u8 destroy_count;
-GhostGoalTime *goal_record;
-GhostRecordTimeView *rec;
-GhostRecordTimeView **recs;
-s16 *body;
-u32 ptime;
-u32 rtime;
-u32 i;
-union { u8 *slot; Car **objs; } cursor;
-union { CarPart **items; u8 *ghost; } otherCursor;
-s32 j;
-s32 count;
-s32 f;
-u8 *keep_flags;
-if ((s32)ghost_active != 0 &&ghost_run_next_frame != 0 ) {
-if ((s32)ghost_run_is_finished != 0) {
-ghost_next_state = 0;
-} else {
-i = 0;
-cursor.slot = (u8 *)ghost_draw_mtxs;
-for (; i < 5; i++) {
-mem_util_set(cursor.slot, 0, 0x30);
-cursor.slot += 0x30;
-}
-if (mode_current == 9) {
-if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
-goal_record = game_get_goal_record(0, &speed, &destroy_count);
-ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
-rec = (GhostRecordTimeView *)ghost_records[0];
-if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
-ghost_result = 3;
-} else {
-ghost_result = 1;
-}
-} else if ((s32)ghost_run_failed != 0) {
-ghost_result = 0;
-} else if (ghost_count == 0) {
-ghost_result = 0;
-}
-} else {
-if (ghost_count != 0 && (s32)ghost_run_failed == 0) {
-goal_record = game_get_goal_record(0, &speed, &destroy_count);
-ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
-count = ghost_count;
-ghost_result = 1;
-recs = (GhostRecordTimeView **)ghost_records;
-for (j = 0; j < count; j++) {
-rec = recs[j];
-if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
-ghost_result = 3;
-}
-}
-} else if ((s32)ghost_run_failed != 0) {
-ghost_result = 0;
-} else if (ghost_count == 0) {
-ghost_result = 0;
-}
-}
-if (ghost_staff_course[0] != 0xff) {
-goal_record = game_get_goal_record(0, &speed, &destroy_count);
-ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
-if ((s32)ghost_last_is_own_run != 0) {
-recs = (GhostRecordTimeView **)ghost_records;
-recs += ghost_count;
-rec = recs[-2];
-rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
-} else {
-recs = (GhostRecordTimeView **)ghost_records;
-recs += ghost_count;
-rec = recs[-1];
-rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
-}
-if (rtime > ptime) {
-ghost_staff_result = 1;
-} else {
-ghost_staff_result = 3;
-}
-} else {
-ghost_staff_result = 0;
-}
-ghost_run_is_finished = 1;
-car_get_model_mtx(0, mtx);
-for (f = ghost_run_time - 3; f < ghost_run_time; f++) {
-if (f > 0 && f < 0x7080) {
-keep_flags = (u8 *)ghost_run_keep_flags;
-keep_flags[f] = 1;
-}
-}
-mathutil_mtxA_from_mtx((Vec3 *)mtx);
-mathutil_mtxA_to_roll_yaw_pitch(&roll, &yaw, &pitch);
-((GhostFrame *)ghost_run_next_frame)->pitch = pitch >> 8;
-((GhostFrame *)ghost_run_next_frame)->yaw = yaw;
-((GhostFrame *)ghost_run_next_frame)->roll = roll >> 8;
-((GhostFrame *)ghost_run_next_frame)->frame_delta = ghost_run_time - ghost_run_last_sample_time;
-packed0 = ghost_pack_float(&mtx[0][3]);
-packed1 = ghost_pack_float(&mtx[1][3]);
-packed2 = ghost_pack_float(&mtx[2][3]);
-ghost_pack_pos(&((GhostFrame *)ghost_run_next_frame)->pos_packed0, &packed0, &packed1, &packed2);
-((GhostFrame *)ghost_run_next_frame)->lap = game_get_lap_count();
-((GhostFrame *)ghost_run_next_frame)->lap_progress = 0;
-*(u8 *)ghost_run_next_keep_flag = 1;
-ghost_run_next_frame += sizeof(GhostFrame);
-ghost_run_next_keep_flag++;
-ghost_run_frame_num++;
-ghost_run_last_sample_time = ghost_run_time;
-ghost_run_time++;
-ghost_run_finished = 1;
-ghost_run_car = 0;
-body = car_get_body(0);
-if (body != ((void *)0) ) {
-ghost_run_car = body[3];
-}
-cursor.objs = (Car **)ghost_cars;
-otherCursor.items = ghost_parts_cars;
-{
-for (i = 0; i < 5; i++) {
-if (cursor.objs[i] != ((void *)0) ) {
-if (cursor.objs[i]->archive_id != -1) {
-ArchiveFreeARC(cursor.objs[i]->archive_id);
-cursor.objs[i]->archive_id = -1;
-}
-car_free(cursor.objs[i]);
-alloc_free_to_heap(__OSCurrHeap, (void *)(cursor.objs[i]), "ghost.c", GHOST_LINE(0xd89));
-sprintf(objName, "carobj[%d]\n", i);
-cursor.objs[i] = ((void *)0) ;
-}
-if (otherCursor.items[i] != ((void *)0) ) {
-parts_free_car(otherCursor.items[i]);
-alloc_free_to_heap(__OSCurrHeap, (void *)(otherCursor.items[i]), "ghost.c", GHOST_LINE(0xd93));
-sprintf(itemName, "pcarobj[%d]\n", i);
-otherCursor.items[i] = ((void *)0) ;
-}
-}
-}
-otherCursor.ghost = (u8 *)ghost_car_bodies;
-for (i = 0; i < ghost_count; i++) {
-burner_free_car_burners(otherCursor.ghost + i * 0x620);
-}
-ghost_next_state = 0;
-}
-}
-return;
+    char objName[0x100];
+    char itemName[0x100];
+    f32 mtx[3][4];
+    f32 speed;
+    u32 packed0;
+    u32 packed1;
+    u32 packed2;
+    s16 pitch;
+    s16 yaw;
+    s16 roll;
+    u8 destroy_count;
+    GhostGoalTime *goal_record;
+    GhostRecordTimeView *rec;
+    GhostRecordTimeView **recs;
+    s16 *body;
+    u32 ptime;
+    u32 rtime;
+    u32 i;
+    union { u8 *slot; Car **objs; } cursor;
+    union { CarPart **items; u8 *ghost; } otherCursor;
+    s32 j;
+    s32 count;
+    s32 f;
+    u8 *keep_flags;
+    if ((s32)ghost_active != 0 &&ghost_run_next_frame != 0 ) {
+        if ((s32)ghost_run_is_finished != 0) {
+            ghost_next_state = 0;
+        } else {
+            i = 0;
+            cursor.slot = (u8 *)ghost_draw_mtxs;
+            for (; i < 5; i++) {
+                mem_util_set(cursor.slot, 0, 0x30);
+                cursor.slot += 0x30;
+            }
+            if (mode_current == 9) {
+                if ((s32)ghost_story_index >= 0 && (s32)ghost_run_failed == 0) {
+                    goal_record = game_get_goal_record(0, &speed, &destroy_count);
+                    ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
+                    rec = (GhostRecordTimeView *)ghost_records[0];
+                    if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
+                        ghost_result = 3;
+                    } else {
+                        ghost_result = 1;
+                    }
+                } else if ((s32)ghost_run_failed != 0) {
+                    ghost_result = 0;
+                } else if (ghost_count == 0) {
+                    ghost_result = 0;
+                }
+            } else {
+                if (ghost_count != 0 && (s32)ghost_run_failed == 0) {
+                    goal_record = game_get_goal_record(0, &speed, &destroy_count);
+                    ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
+                    count = ghost_count;
+                    ghost_result = 1;
+                    recs = (GhostRecordTimeView **)ghost_records;
+                    for (j = 0; j < count; j++) {
+                        rec = recs[j];
+                        if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
+                            ghost_result = 3;
+                        }
+                    }
+                } else if ((s32)ghost_run_failed != 0) {
+                    ghost_result = 0;
+                } else if (ghost_count == 0) {
+                    ghost_result = 0;
+                }
+            }
+            if (ghost_staff_course[0] != 0xff) {
+                goal_record = game_get_goal_record(0, &speed, &destroy_count);
+                ptime = ((goal_record)->min * 60000 + (goal_record)->sec * 1000 + (goal_record)->ms) ;
+                if ((s32)ghost_last_is_own_run != 0) {
+                    recs = (GhostRecordTimeView **)ghost_records;
+                    recs += ghost_count;
+                    rec = recs[-2];
+                    rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
+                } else {
+                    recs = (GhostRecordTimeView **)ghost_records;
+                    recs += ghost_count;
+                    rec = recs[-1];
+                    rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
+                }
+                if (rtime > ptime) {
+                    ghost_staff_result = 1;
+                } else {
+                    ghost_staff_result = 3;
+                }
+            } else {
+                ghost_staff_result = 0;
+            }
+            ghost_run_is_finished = 1;
+            car_get_model_mtx(0, mtx);
+            for (f = ghost_run_time - 3; f < ghost_run_time; f++) {
+                if (f > 0 && f < 0x7080) {
+                    keep_flags = (u8 *)ghost_run_keep_flags;
+                    keep_flags[f] = 1;
+                }
+            }
+            mathutil_mtxA_from_mtx((Vec3 *)mtx);
+            mathutil_mtxA_to_roll_yaw_pitch(&roll, &yaw, &pitch);
+            ((GhostFrame *)ghost_run_next_frame)->pitch = pitch >> 8;
+            ((GhostFrame *)ghost_run_next_frame)->yaw = yaw;
+            ((GhostFrame *)ghost_run_next_frame)->roll = roll >> 8;
+            ((GhostFrame *)ghost_run_next_frame)->frame_delta = ghost_run_time - ghost_run_last_sample_time;
+            packed0 = ghost_pack_float(&mtx[0][3]);
+            packed1 = ghost_pack_float(&mtx[1][3]);
+            packed2 = ghost_pack_float(&mtx[2][3]);
+            ghost_pack_pos(&((GhostFrame *)ghost_run_next_frame)->pos_packed0, &packed0, &packed1, &packed2);
+            ((GhostFrame *)ghost_run_next_frame)->lap = game_get_lap_count();
+            ((GhostFrame *)ghost_run_next_frame)->lap_progress = 0;
+            *(u8 *)ghost_run_next_keep_flag = 1;
+            ghost_run_next_frame += sizeof(GhostFrame);
+            ghost_run_next_keep_flag++;
+            ghost_run_frame_num++;
+            ghost_run_last_sample_time = ghost_run_time;
+            ghost_run_time++;
+            ghost_run_finished = 1;
+            ghost_run_car = 0;
+            body = car_get_body(0);
+            if (body != ((void *)0) ) {
+                ghost_run_car = body[3];
+            }
+            cursor.objs = (Car **)ghost_cars;
+            otherCursor.items = ghost_parts_cars;
+            {
+                for (i = 0; i < 5; i++) {
+                    if (cursor.objs[i] != ((void *)0) ) {
+                        if (cursor.objs[i]->archive_id != -1) {
+                            ArchiveFreeARC(cursor.objs[i]->archive_id);
+                            cursor.objs[i]->archive_id = -1;
+                        }
+                        car_free(cursor.objs[i]);
+                        alloc_free_to_heap(__OSCurrHeap, (void *)(cursor.objs[i]), "ghost.c", GHOST_LINE(0xd89));
+                        sprintf(objName, "carobj[%d]\n", i);
+                        cursor.objs[i] = ((void *)0) ;
+                    }
+                    if (otherCursor.items[i] != ((void *)0) ) {
+                        parts_free_car(otherCursor.items[i]);
+                        alloc_free_to_heap(__OSCurrHeap, (void *)(otherCursor.items[i]), "ghost.c", GHOST_LINE(0xd93));
+                        sprintf(itemName, "pcarobj[%d]\n", i);
+                        otherCursor.items[i] = ((void *)0) ;
+                    }
+                }
+            }
+            otherCursor.ghost = (u8 *)ghost_car_bodies;
+            for (i = 0; i < ghost_count; i++) {
+                burner_free_car_burners(otherCursor.ghost + i * 0x620);
+            }
+            ghost_next_state = 0;
+        }
+    }
+    return;
 }
 
 #undef FZGX_TYPEDEF_Vec3
@@ -5153,28 +5153,28 @@ s32 ghost_get_staff_result(void) {
 /* fzgx-tu: ghost_get_result */
 
 u32 ghost_get_result(void) {
-f32 a;
-u8 b;
-GhostGoalRecord *rec;
-u32 result;
-GhostHeader *cur;
-u32 goal_ms;
-u32 ghost_ms;
-if (mode_current == 9) {
-if (ghost_story_index >= 0) {
-rec = game_get_goal_record(0, &a, &b);
-cur = (GhostHeader *)ghost_records[0];
-result = 1;
-goal_ms = rec->min * 60000 + rec->sec * 1000 + rec->ms;
-ghost_ms = cur->min * 60000 + cur->sec * 1000 + cur->ms;
-if (goal_ms >= ghost_ms) {
-result = 3;
-}
-return result;
-}
-return 0;
-}
-return ghost_result;
+    f32 a;
+    u8 b;
+    GhostGoalRecord *rec;
+    u32 result;
+    GhostHeader *cur;
+    u32 goal_ms;
+    u32 ghost_ms;
+    if (mode_current == 9) {
+        if (ghost_story_index >= 0) {
+            rec = game_get_goal_record(0, &a, &b);
+            cur = (GhostHeader *)ghost_records[0];
+            result = 1;
+            goal_ms = rec->min * 60000 + rec->sec * 1000 + rec->ms;
+            ghost_ms = cur->min * 60000 + cur->sec * 1000 + cur->ms;
+            if (goal_ms >= ghost_ms) {
+                result = 3;
+            }
+            return result;
+        }
+        return 0;
+    }
+    return ghost_result;
 }
 
 

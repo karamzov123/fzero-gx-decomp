@@ -143,57 +143,57 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
 /* F-Zero AX's counterpart (main.dol 80109ef0) reads these state words as separate globals too. The pad tests are
  * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
 void cloth_calc_task(void) {
-ClothObj *obj;
-ClothCalcVertex *vertices;
-obj = cloth_test_archive->entries[cloth_test_model_index].model;
-if (obj == ((void *)0) ) {
-return;
-}
-vertices = (ClothCalcVertex *)av_disp_get_effective_vertices(obj);
-if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
-cloth_test_state ^= 1;
-}
-if (PAD_BIT(pad_any_buttons.pressed.buttons, 3)) {
-cloth_test_mode = ((u32)cloth_test_mode + 4) % 3;
-if (obj->flags & 0x10) {
-u32 i;
-u32 j;
-for (i = 0; i < cloth_node_count; i++) {
-cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
-for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
-}
-{ ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
-}
-}
-} else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
-cloth_test_mode = ((u32)cloth_test_mode + 2) % 3;
-if (obj->flags & 0x10) {
-u32 i;
-u32 j;
-for (i = 0; i < cloth_node_count; i++) {
-cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
-for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
-vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
-}
-{ ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
-}
-}
-}
-if (obj->flags & 0x10) {
-switch (cloth_test_mode) {
-case 0:
-default:
-cloth_update_wave_mode();
-break;
-case 1:
-cloth_update_dangle_mode();
-break;
-case 2:
-cloth_update_spin_mode();
-break;
-}
-}
+    ClothObj *obj;
+    ClothCalcVertex *vertices;
+    obj = cloth_test_archive->entries[cloth_test_model_index].model;
+    if (obj == ((void *)0) ) {
+        return;
+    }
+    vertices = (ClothCalcVertex *)av_disp_get_effective_vertices(obj);
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 4)) {
+        cloth_test_state ^= 1;
+    }
+    if (PAD_BIT(pad_any_buttons.pressed.buttons, 3)) {
+        cloth_test_mode = ((u32)cloth_test_mode + 4) % 3;
+        if (obj->flags & 0x10) {
+            u32 i;
+            u32 j;
+            for (i = 0; i < cloth_node_count; i++) {
+                cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
+                for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
+                    vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                }
+                { ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
+            }
+        }
+    } else if (PAD_BIT(pad_any_buttons.pressed.buttons, 2)) {
+        cloth_test_mode = ((u32)cloth_test_mode + 2) % 3;
+        if (obj->flags & 0x10) {
+            u32 i;
+            u32 j;
+            for (i = 0; i < cloth_node_count; i++) {
+                cloth_nodes[i].pos = cloth_nodes[i].rest_pos;
+                for (j = 0; j < cloth_nodes[i].vertex_count; j++) {
+                    vertices[cloth_nodes[i].vertex_indices[j]].v = cloth_nodes[i].pos;
+                }
+                { ClothVec z = { 0.0f, 0.0f, 0.0f }; cloth_nodes[i].step = z; }
+            }
+        }
+    }
+    if (obj->flags & 0x10) {
+        switch (cloth_test_mode) {
+        case 0:
+        default:
+            cloth_update_wave_mode();
+            break;
+        case 1:
+            cloth_update_dangle_mode();
+            break;
+        case 2:
+            cloth_update_spin_mode();
+            break;
+        }
+    }
 }
 
 void cloth_disp_task(void) {

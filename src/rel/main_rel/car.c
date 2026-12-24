@@ -3674,107 +3674,107 @@ void CarDisp(Car *car) {
 static char car_str_fmt_speed_per_frame[12] = "%2.2f m/f\n";
 
 void CarUpdate(struct RaceRanking *race) {
-u32 i;
-u32 j;
-u8 forced;
-s32 wasSet;
-u32 flags;
-u32 bit;
-Car *a;
-Car *b;
-CarBody *car;
-s32 slot;
-u8 best;
-u8 rank;
-forced = 0;
-flags = race->flags;
-bit = flags & 0x200000;
-wasSet = (flags >> 21) & 1;
-if (race != ((void *)0) ) {
-if (flags & 0x20) {
-race = ((void *)0) ;
-} else if (!(flags & 0x4000) || bit) {
-forced = 1;
-race->flags |= 0x200000;
-}
-}
-for (i = 0; i < car_body_count; i++) {
-for (j = i + 1; j < car_body_count; j++) {
-if (car_phys_collide_cars(&car_bodies[i], &car_bodies[j]) != 0) {
-a = car_get_data(car_bodies[i].index);
-b = car_get_data(car_bodies[j].index);
-if (a->flags & 0x200000) {
-car_phys_crash((void *)&car_bodies[i]);
-}
-if (b->flags & 0x200000) {
-car_phys_crash((void *)&car_bodies[j]);
-}
-effect_car_spawn_car_hit(i, j);
-}
-}
-}
-for (car = car_bodies, j = 0; j < car_body_count; j++, car++) {
-if (car->flags2 & 8) {
-mathutil_mtxA_from_mtx((void *)car->body_mtx);
-mathutil_mtxA_set_translate(&car->pos);
-car_phys_collide_course(car);
-}
-}
-for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-car_phys_end_frame(car);
-}
-for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-car_update_progress(car, 0, (void *)race);
-}
-if (!forced && car_race_inactive == 0) {
-for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-CarProgress *info = car->progress;
-if (!(car->flags & 0x08010000) && race != ((void *)0) ) {
-s32 ok = info->lap >= race->lap;
-ok &= car_race_inactive == 0 && !(race->flags & 0x40);
-if (ok) {
-car_phys_finish_race(car);
-}
-}
-}
-} else {
-for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-car->energy = 100.0f;
-}
-}
-if (race != ((void *)0) ) {
-car_init_ranking_callback(race);
-car_init_ranking_callback = car_update_ranking;
-race->slotMask = 0;
-best = car_body_count;
-for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-slot = -1;
-if (!(car->flags & 0x20000000)) {
-if (i < ((u32)game_get_player_count())) {
-slot = i;
-} else {
-rank = car->progress->rank;
-if (rank < best) {
-slot = 4;
-best = rank;
-}
-}
-if (slot != -1) {
-race->slotMask |= 1 << slot;
-race->slots[slot] = car->pos;
-}
-}
-}
-}
-if (car_update_callback != ((void *)0) ) {
-for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
-car_update_callback(car);
-}
-}
-car_race_inactive = car_race_inactive_copy != 0;
-if (race != ((void *)0) && wasSet == 0) {
-race->flags &= ~0x200000;
-}
+    u32 i;
+    u32 j;
+    u8 forced;
+    s32 wasSet;
+    u32 flags;
+    u32 bit;
+    Car *a;
+    Car *b;
+    CarBody *car;
+    s32 slot;
+    u8 best;
+    u8 rank;
+    forced = 0;
+    flags = race->flags;
+    bit = flags & 0x200000;
+    wasSet = (flags >> 21) & 1;
+    if (race != ((void *)0) ) {
+        if (flags & 0x20) {
+            race = ((void *)0) ;
+        } else if (!(flags & 0x4000) || bit) {
+            forced = 1;
+            race->flags |= 0x200000;
+        }
+    }
+    for (i = 0; i < car_body_count; i++) {
+        for (j = i + 1; j < car_body_count; j++) {
+            if (car_phys_collide_cars(&car_bodies[i], &car_bodies[j]) != 0) {
+                a = car_get_data(car_bodies[i].index);
+                b = car_get_data(car_bodies[j].index);
+                if (a->flags & 0x200000) {
+                    car_phys_crash((void *)&car_bodies[i]);
+                }
+                if (b->flags & 0x200000) {
+                    car_phys_crash((void *)&car_bodies[j]);
+                }
+                effect_car_spawn_car_hit(i, j);
+            }
+        }
+    }
+    for (car = car_bodies, j = 0; j < car_body_count; j++, car++) {
+        if (car->flags2 & 8) {
+            mathutil_mtxA_from_mtx((void *)car->body_mtx);
+            mathutil_mtxA_set_translate(&car->pos);
+            car_phys_collide_course(car);
+        }
+    }
+    for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
+        car_phys_end_frame(car);
+    }
+    for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
+        car_update_progress(car, 0, (void *)race);
+    }
+    if (!forced && car_race_inactive == 0) {
+        for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
+            CarProgress *info = car->progress;
+            if (!(car->flags & 0x08010000) && race != ((void *)0) ) {
+                s32 ok = info->lap >= race->lap;
+                ok &= car_race_inactive == 0 && !(race->flags & 0x40);
+                if (ok) {
+                    car_phys_finish_race(car);
+                }
+            }
+        }
+    } else {
+        for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
+            car->energy = 100.0f;
+        }
+    }
+    if (race != ((void *)0) ) {
+        car_init_ranking_callback(race);
+        car_init_ranking_callback = car_update_ranking;
+        race->slotMask = 0;
+        best = car_body_count;
+        for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
+            slot = -1;
+            if (!(car->flags & 0x20000000)) {
+                if (i < ((u32)game_get_player_count())) {
+                    slot = i;
+                } else {
+                    rank = car->progress->rank;
+                    if (rank < best) {
+                        slot = 4;
+                        best = rank;
+                    }
+                }
+                if (slot != -1) {
+                    race->slotMask |= 1 << slot;
+                    race->slots[slot] = car->pos;
+                }
+            }
+        }
+    }
+    if (car_update_callback != ((void *)0) ) {
+        for (car = car_bodies, i = 0; i < car_body_count; i++, car++) {
+            car_update_callback(car);
+        }
+    }
+    car_race_inactive = car_race_inactive_copy != 0;
+    if (race != ((void *)0) && wasSet == 0) {
+        race->flags &= ~0x200000;
+    }
 }
 /* fzgx:end CarUpdate */
 
@@ -8308,77 +8308,77 @@ void car_measure_lod_draw_times(void) {
 
 /* fzgx:begin SetAllCarLOD */
 void SetAllCarLOD(void) {
-s32 i;
-u32 limit;
-Car *car;
-s16 course_or_lod;
-RaceState info;
-u32 total;
-game_get_race_state( &info);
-total = 0;
-switch (camera_get_view_count()) {
-case 1:
-course_or_lod = stage_get_course_id();
-if (course_or_lod == 40) {
-limit = 2100;
-} else if (course_or_lod == 25) {
-limit = 1300;
-} else {
-limit = 1600;
-}
-break;
-case 2:
-limit = 1600;
-break;
-case 3:
-limit = 600;
-break;
-case 4:
-default:
-limit = 600;
-break;
-}
-if ((info.flags & 0x4000) && (game_get_submode() == 40 || game_get_countdown_timer() > 0)) {
-car_skip_draw_screen_size = 8.0f;
-} else {
-car_skip_draw_screen_size = 5.0f;
-}
-for (i = 0; i < info.racer_count; i++) {
-car = car_get_data(i);
-car->lod = car_select_lod((void *)car);
-course_or_lod = car->lod;
-if (course_or_lod != 5 && car_bodies[i].wreck_frames >= 0xf0) {
-car->lod = 3;
-total += 50;
-} else if (course_or_lod != 5) {
-total += car_lod_draw_times[i][course_or_lod];
-}
-}
-if (total > limit || car_has_emb_projection) {
-for (i = 0; i < info.racer_count; i++) {
-car = car_get_data(i);
-if (car_can_skip_draw[i]) {
-total -= car_lod_draw_times[i][car->lod];
-car->lod = 5;
-}
-}
-if (total > limit) {
-for (i = 0; i < info.racer_count; i++) {
-car = car_get_data(i);
-if (car->lod > 0 && car->lod < 3) {
-car_coarsen_lod((void *)car, (void *)&total, i);
-}
-}
-if (total > limit) {
-for (i = 0; i < info.racer_count; i++) {
-car = car_get_data(i);
-if (car->lod == 0) {
-car_coarsen_lod((void *)car, (void *)&total, i);
-}
-}
-}
-}
-}
+    s32 i;
+    u32 limit;
+    Car *car;
+    s16 course_or_lod;
+    RaceState info;
+    u32 total;
+    game_get_race_state( &info);
+    total = 0;
+    switch (camera_get_view_count()) {
+    case 1:
+        course_or_lod = stage_get_course_id();
+        if (course_or_lod == 40) {
+            limit = 2100;
+        } else if (course_or_lod == 25) {
+            limit = 1300;
+        } else {
+            limit = 1600;
+        }
+        break;
+    case 2:
+        limit = 1600;
+        break;
+    case 3:
+        limit = 600;
+        break;
+    case 4:
+    default:
+        limit = 600;
+        break;
+    }
+    if ((info.flags & 0x4000) && (game_get_submode() == 40 || game_get_countdown_timer() > 0)) {
+        car_skip_draw_screen_size = 8.0f;
+    } else {
+        car_skip_draw_screen_size = 5.0f;
+    }
+    for (i = 0; i < info.racer_count; i++) {
+        car = car_get_data(i);
+        car->lod = car_select_lod((void *)car);
+        course_or_lod = car->lod;
+        if (course_or_lod != 5 && car_bodies[i].wreck_frames >= 0xf0) {
+            car->lod = 3;
+            total += 50;
+        } else if (course_or_lod != 5) {
+            total += car_lod_draw_times[i][course_or_lod];
+        }
+    }
+    if (total > limit || car_has_emb_projection) {
+        for (i = 0; i < info.racer_count; i++) {
+            car = car_get_data(i);
+            if (car_can_skip_draw[i]) {
+                total -= car_lod_draw_times[i][car->lod];
+                car->lod = 5;
+            }
+        }
+        if (total > limit) {
+            for (i = 0; i < info.racer_count; i++) {
+                car = car_get_data(i);
+                if (car->lod > 0 && car->lod < 3) {
+                    car_coarsen_lod((void *)car, (void *)&total, i);
+                }
+            }
+            if (total > limit) {
+                for (i = 0; i < info.racer_count; i++) {
+                    car = car_get_data(i);
+                    if (car->lod == 0) {
+                        car_coarsen_lod((void *)car, (void *)&total, i);
+                    }
+                }
+            }
+        }
+    }
 }
 /* fzgx:end SetAllCarLOD */
 

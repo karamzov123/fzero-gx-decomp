@@ -112,104 +112,104 @@ u32 size;
 typedef struct HeapView { f32 x, y, z; } HeapView;
 static inline void VERT(f32 x, f32 y, f32 z) { GXPosition3f32(x, y, z); }
 void bg_lig_draw_heap_map(s32 heap, HeapView *pos, f32 width, f32 height) {
-HeapBlock *head;
-uintptr_t lo;
-uintptr_t hi;
-HeapBlock *block;
-u32 index;
-HeapBlock *scan;
-u32 count;
-f32 depth;
-head = (HeapBlock *)OSGetHeapDesc(heap);
-lo = (uintptr_t)OSGetArenaLo();
-hi = (uintptr_t)OSGetArenaHi();
-gx_cache_set_z_mode(0, 7, 0);
-gx_cache_set_num_chans(1);
-gx_cache_set_num_tex_gens(0);
-gx_cache_set_num_tev_stages(1);
-gx_cache_set_tev_direct(0);
-gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
-gx_cache_set_tev_swap_mode(0, 0, 0);
-gx_cache_set_tev_order(0, 255, 255, 4);
-gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
-gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
-gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
-gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
-gx_cache_set_blend_mode(1, 4, 5, 0);
-gx_cache_set_cull_mode(2);
-gxutil_set_vtx_desc_direct(512);
-{
-GXColor color = { 0x00, 0x00, 0x00, 0xFF };
-GXSetTevColor(1, color);
-}
-GXBegin(128, 7, 4);
-VERT(pos->x, pos->y, pos->z);
-VERT(pos->x+width, pos->y, pos->z);
-VERT(pos->x+width, pos->y+height, pos->z);
-VERT(pos->x, pos->y+height, pos->z);
-width -= 1.0f;
-height -= 1.0f;
-pos->x += 1.0f;
-pos->y += 1.0f;
-{
-GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
-GXSetTevColor(1, color);
-}
-GXBegin(128, 7, 4);
-VERT(pos->x, pos->y, pos->z-0.001f);
-VERT(pos->x+width, pos->y, pos->z-0.001f);
-VERT(pos->x+width, pos->y+height, pos->z-0.001f);
-VERT(pos->x, pos->y+height, pos->z-0.001f);
-{
-GXColor color = { 0x00, 0xFF, 0x00, 0xFF };
-GXSetTevColor(1, color);
-}
-GXBegin(128, 7, 4);
-depth = 0.002f;
-VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
-VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
-if (head) {
-block = (HeapBlock *)head->size;
-while (block) {
-GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
-GXSetTevColor(1, color);
-GXBegin(128, 7, 4);
-VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
-VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
-block = block->next;
-}
-head = head->next;
-count = 0;
-scan = head;
-while (scan) {
-scan = scan->next;
-if (scan) {
-count++;
-}
-}
-index = 0;
-while (head) {
-GXColor color = { 0x00, 0x00, 0xFF, 0xFF };
-GXSetTevColor(1, color);
-if (head->next) {
-if (index == (game_total_frame_count >> 7) % count) {
-GXColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
-GXSetTevColor(1, blink);
-}
-index++;
-}
-GXBegin(128, 7, 4);
-VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
-VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
-VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
-head = head->next;
-}
-}
+    HeapBlock *head;
+    uintptr_t lo;
+    uintptr_t hi;
+    HeapBlock *block;
+    u32 index;
+    HeapBlock *scan;
+    u32 count;
+    f32 depth;
+    head = (HeapBlock *)OSGetHeapDesc(heap);
+    lo = (uintptr_t)OSGetArenaLo();
+    hi = (uintptr_t)OSGetArenaHi();
+    gx_cache_set_z_mode(0, 7, 0);
+    gx_cache_set_num_chans(1);
+    gx_cache_set_num_tex_gens(0);
+    gx_cache_set_num_tev_stages(1);
+    gx_cache_set_tev_direct(0);
+    gx_cache_set_chan_ctrl(4, 0, 0, 0, 0, 2, 2);
+    gx_cache_set_tev_swap_mode(0, 0, 0);
+    gx_cache_set_tev_order(0, 255, 255, 4);
+    gx_cache_set_tev_color_in(0, 15, 15, 15, 2);
+    gx_cache_set_tev_color_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_tev_alpha_in(0, 7, 7, 7, 1);
+    gx_cache_set_tev_alpha_op(0, 0, 0, 0, 1, 0);
+    gx_cache_set_blend_mode(1, 4, 5, 0);
+    gx_cache_set_cull_mode(2);
+    gxutil_set_vtx_desc_direct(512);
+    {
+        GXColor color = { 0x00, 0x00, 0x00, 0xFF };
+        GXSetTevColor(1, color);
+    }
+    GXBegin(128, 7, 4);
+    VERT(pos->x, pos->y, pos->z);
+    VERT(pos->x+width, pos->y, pos->z);
+    VERT(pos->x+width, pos->y+height, pos->z);
+    VERT(pos->x, pos->y+height, pos->z);
+    width -= 1.0f;
+    height -= 1.0f;
+    pos->x += 1.0f;
+    pos->y += 1.0f;
+    {
+        GXColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
+        GXSetTevColor(1, color);
+    }
+    GXBegin(128, 7, 4);
+    VERT(pos->x, pos->y, pos->z-0.001f);
+    VERT(pos->x+width, pos->y, pos->z-0.001f);
+    VERT(pos->x+width, pos->y+height, pos->z-0.001f);
+    VERT(pos->x, pos->y+height, pos->z-0.001f);
+    {
+        GXColor color = { 0x00, 0xFF, 0x00, 0xFF };
+        GXSetTevColor(1, color);
+    }
+    GXBegin(128, 7, 4);
+    depth = 0.002f;
+    VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
+    VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
+    VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+    VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+    if (head) {
+        block = (HeapBlock *)head->size;
+        while (block) {
+            GXColor color = { 0xFF, 0x00, 0x00, 0xFF };
+            GXSetTevColor(1, color);
+            GXBegin(128, 7, 4);
+            VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
+            VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
+            VERT(pos->x+width*((((uintptr_t)block+block->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
+            VERT(pos->x+(((uintptr_t)(block) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+            block = block->next;
+        }
+        head = head->next;
+        count = 0;
+        scan = head;
+        while (scan) {
+            scan = scan->next;
+            if (scan) {
+                count++;
+            }
+        }
+        index = 0;
+        while (head) {
+            GXColor color = { 0x00, 0x00, 0xFF, 0xFF };
+            GXSetTevColor(1, color);
+            if (head->next) {
+                if (index == (game_total_frame_count >> 7) % count) {
+                    GXColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
+                    GXSetTevColor(1, blink);
+                }
+                index++;
+            }
+            GXBegin(128, 7, 4);
+            VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
+            VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
+            VERT(pos->x+width*((((uintptr_t)head+head->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
+            VERT(pos->x+(((uintptr_t)(head) + 0x80000000)) *width/25165824.0f , pos->y+height, pos->z-depth);
+            head = head->next;
+        }
+    }
 }
 
 // Stubs of the link functions.

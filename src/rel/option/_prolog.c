@@ -1766,89 +1766,89 @@ void option_calib_draw_stick(void) {
 /* GX write-gather pipe: every store is a FIFO push, so it must stay volatile. */
 
 void option_calib_draw_value(char *label, s32 above, u16 depth, GXColor outline, GXColor fill, s32 value) {
-char buf[64];
-f32 top;
-f32 half_width;
-f32 left;
-f32 bottom;
-f32 y;
-f32 half_height;
-f32 z;
-f32 right;
+    char buf[64];
+    f32 top;
+    f32 half_width;
+    f32 left;
+    f32 bottom;
+    f32 y;
+    f32 half_height;
+    f32 z;
+    f32 right;
 
-font_reset();
-font_set_vertex_callback(sprite_outline_callback);
-font_set_vertex_callback_param(5.0f);
-font_set_scale(0.8f, 0.8f);
+    font_reset();
+    font_set_vertex_callback(sprite_outline_callback);
+    font_set_vertex_callback_param(5.0f);
+    font_set_scale(0.8f, 0.8f);
 #if VERSION == VERSION_JPN
-sprintf(buf, "%s%4d", label, value);
-half_width = 90.0f;
+    sprintf(buf, "%s%4d", label, value);
+    half_width = 90.0f;
 #else
-if (main_language == 5) {
-sprintf(buf, "%s%4d", label, value);
-half_width = 90.0f;
-} else {
-sprintf(buf, option_str_format_s, label, value);
-half_width = 135.0f;
-}
+    if (main_language == 5) {
+        sprintf(buf, "%s%4d", label, value);
+        half_width = 90.0f;
+    } else {
+        sprintf(buf, option_str_format_s, label, value);
+        half_width = 135.0f;
+    }
 #endif
-y = 300.0f;
-half_height = 0.5f * (10.0f + font_get_height(buf));
-z = -0.01f * depth;
-if (above) {
-y -= 50.0f + half_height;
-} else {
-y += 50.0f + half_height;
-}
-GXSetTevColor(1, fill);
-GXBegin(0x80, 7, 4);
-top = y - half_height;
-bottom = y + half_height;
-left = 320.0f - half_width;
-right = 320.0f + half_width;
-GXPosition3f32(left, top, z);
-GXPosition3f32(right, top, z);
-GXPosition3f32(right, bottom, z);
-GXPosition3f32(left, bottom, z);
-gx_cache_set_line_width(10, 0);
-GXSetTevColor(1, outline);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(left, top, z);
-GXPosition3f32(right, top, z);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(right, top, z);
-GXPosition3f32(right, bottom, z);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(right, bottom, z);
-GXPosition3f32(left, bottom, z);
-GXBegin(0xA8, 7, 2);
-GXPosition3f32(left, bottom, z);
-GXPosition3f32(left, top, z);
+    y = 300.0f;
+    half_height = 0.5f * (10.0f + font_get_height(buf));
+    z = -0.01f * depth;
+    if (above) {
+        y -= 50.0f + half_height;
+    } else {
+        y += 50.0f + half_height;
+    }
+    GXSetTevColor(1, fill);
+    GXBegin(0x80, 7, 4);
+    top = y - half_height;
+    bottom = y + half_height;
+    left = 320.0f - half_width;
+    right = 320.0f + half_width;
+    GXPosition3f32(left, top, z);
+    GXPosition3f32(right, top, z);
+    GXPosition3f32(right, bottom, z);
+    GXPosition3f32(left, bottom, z);
+    gx_cache_set_line_width(10, 0);
+    GXSetTevColor(1, outline);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(left, top, z);
+    GXPosition3f32(right, top, z);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(right, top, z);
+    GXPosition3f32(right, bottom, z);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(right, bottom, z);
+    GXPosition3f32(left, bottom, z);
+    GXBegin(0xA8, 7, 2);
+    GXPosition3f32(left, bottom, z);
+    GXPosition3f32(left, top, z);
 #if VERSION == VERSION_JPN
-font_set_align(9);
-font_set_pos(320.0f, y);
-font_print(buf);
+    font_set_align(9);
+    font_set_pos(320.0f, y);
+    font_print(buf);
 #else
-if (main_language == 5) {
-font_set_align(9);
-font_set_pos(320.0f, y);
-OPTION_FONT_SHADOW();
-font_print(buf);
-} else {
-font_set_align(8);
-OPTION_FONT_SHADOW();
+    if (main_language == 5) {
+        font_set_align(9);
+        font_set_pos(320.0f, y);
+        OPTION_FONT_SHADOW();
+        font_print(buf);
+    } else {
+        font_set_align(8);
+        OPTION_FONT_SHADOW();
 #if VERSION == VERSION_PAL
-if (main_language != 0) {
-font_set_scale(0.6f, 0.8f);
-} else {
-font_set_scale(0.8f, 0.8f);
-}
+        if (main_language != 0) {
+            font_set_scale(0.6f, 0.8f);
+        } else {
+            font_set_scale(0.8f, 0.8f);
+        }
 #endif
-font_set_pos(192.0f, y);
-font_print(buf);
-font_set_pos(380.0f, y);
-font_printf("%4d", value);
-}
+        font_set_pos(192.0f, y);
+        font_print(buf);
+        font_set_pos(380.0f, y);
+        font_printf("%4d", value);
+    }
 #endif
 }
 
@@ -3918,70 +3918,70 @@ void option_pcust_draw_bindings(void) {
 }
 
 void option_pcust_disp(void) {
-char *str;
-u32 flags;
-u8 count;
-char buf[512];
-str = option_captions_please_wait[main_language];
-flags = 0x20000000;
-font_reset();
-font_set_align(1);
-OPTION_FONT_SHADOW();
-switch (option_pcust_state) {
-case 0:
-flags = OPTION_GUIDE_A;
-str = option_captions_press_a_to_adjust[main_language];
-font_set_vertex_callback(sprite_outline_callback);
-font_set_vertex_callback_param(5.0f);
-option_draw_title(240.0f, 0.8f, option_captions_customize_controller[main_language]);
-break;
-case 1:
-if (option_pcust_changed == 0) {
-flags = 0;
-str = option_captions_please_wait[main_language];
-} else {
-flags = OPTION_GUIDE_AB;
-str = option_captions_choose_up_down[main_language];
-option_draw_confirm(option_pcust_confirm_cursor & 1, option_captions_save_changes[main_language]);
-}
-break;
-case 2:
-flags = OPTION_GUIDE_A;
-str = option_captions_choose_up_down[main_language];
-option_pcust_draw_bindings();
-break;
-case 3:
-case 4:
-flags = OPTION_GUIDE_AB;
-str = option_captions_change_controls[main_language];
-option_pcust_draw_bindings();
-break;
-case 5:
-flags = OPTION_GUIDE_AB;
-str = option_captions_choose_up_down[main_language];
-option_draw_confirm(option_pcust_confirm_cursor, option_captions_return_to_defaults[main_language]);
-option_pcust_draw_bindings();
-break;
-case 6:
-flags = OPTION_GUIDE_AB;
-str = option_captions_choose_up_down[main_language];
-option_draw_confirm(option_pcust_confirm_cursor, option_captions_is_this_ok[main_language]);
-option_pcust_draw_bindings();
-break;
-case 7:
-count = option_pcust_port;
-str = "";
-flags = 0;
-font_reset();
-font_set_vertex_callback(sprite_outline_callback);
-font_set_vertex_callback_param(5.0f);
-OPTION_FONT_SHADOW();
-sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
-option_draw_title(240.0f, 0.8f, buf);
-break;
-}
-sels_disp_message_bar(str);
-sels_disp_button_guide(flags);
+    char *str;
+    u32 flags;
+    u8 count;
+    char buf[512];
+    str = option_captions_please_wait[main_language];
+    flags = 0x20000000;
+    font_reset();
+    font_set_align(1);
+    OPTION_FONT_SHADOW();
+    switch (option_pcust_state) {
+    case 0:
+        flags = OPTION_GUIDE_A;
+        str = option_captions_press_a_to_adjust[main_language];
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        option_draw_title(240.0f, 0.8f, option_captions_customize_controller[main_language]);
+        break;
+    case 1:
+        if (option_pcust_changed == 0) {
+            flags = 0;
+            str = option_captions_please_wait[main_language];
+        } else {
+            flags = OPTION_GUIDE_AB;
+            str = option_captions_choose_up_down[main_language];
+            option_draw_confirm(option_pcust_confirm_cursor & 1, option_captions_save_changes[main_language]);
+        }
+        break;
+    case 2:
+        flags = OPTION_GUIDE_A;
+        str = option_captions_choose_up_down[main_language];
+        option_pcust_draw_bindings();
+        break;
+    case 3:
+    case 4:
+        flags = OPTION_GUIDE_AB;
+        str = option_captions_change_controls[main_language];
+        option_pcust_draw_bindings();
+        break;
+    case 5:
+        flags = OPTION_GUIDE_AB;
+        str = option_captions_choose_up_down[main_language];
+        option_draw_confirm(option_pcust_confirm_cursor, option_captions_return_to_defaults[main_language]);
+        option_pcust_draw_bindings();
+        break;
+    case 6:
+        flags = OPTION_GUIDE_AB;
+        str = option_captions_choose_up_down[main_language];
+        option_draw_confirm(option_pcust_confirm_cursor, option_captions_is_this_ok[main_language]);
+        option_pcust_draw_bindings();
+        break;
+    case 7:
+        count = option_pcust_port;
+        str = "";
+        flags = 0;
+        font_reset();
+        font_set_vertex_callback(sprite_outline_callback);
+        font_set_vertex_callback_param(5.0f);
+        OPTION_FONT_SHADOW();
+        sprintf(buf, option_captions_controller_disconnected[main_language], count + 1);
+        option_draw_title(240.0f, 0.8f, buf);
+        break;
+    }
+    sels_disp_message_bar(str);
+    sels_disp_button_guide(flags);
 }
 
 void option_pcust_init(void) {

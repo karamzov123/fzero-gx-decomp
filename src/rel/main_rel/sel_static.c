@@ -319,17 +319,17 @@ void sels_exit_machine_config(void *ctx, void *main_manager, void *draw_manager,
 
 /* fzgx:begin sels_set_default_part_colors */
 void sels_set_default_part_colors(s16 player, s16 color_set) {
-MachineRecord *p;
-s16 i;
-s16 j;
-u8 k;
-p = game_get_machine_records_ptr() + player;
-k = color_set % 4;
-for (i = 0; i < 3; i++) {
-for (j = 0; j < 1; j++) {
-p->parts[i].colors[j] = parts_get_default_color(p->parts[i].id, k + j);
-}
-}
+    MachineRecord *p;
+    s16 i;
+    s16 j;
+    u8 k;
+    p = game_get_machine_records_ptr() + player;
+    k = color_set % 4;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 1; j++) {
+            p->parts[i].colors[j] = parts_get_default_color(p->parts[i].id, k + j);
+        }
+    }
 }
 /* fzgx:end sels_set_default_part_colors */
 
@@ -1195,48 +1195,48 @@ void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void 
 typedef unsigned short u16;
 
 static inline u32 sels_pick_rob_motion(s16 slot, Rob *car, const char **names, u32 index, RaceSelect *mgr) {
-u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
-u8 table3[3] = { 1, 0, 2 };
-u32 cnt;
-if ((u8)index == 1) {
-index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
-} else {
-do {
-if (mgr->flags & 0x40000000) {
-index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[sels_wait_motion_step[slot] % 3]]);
-cnt = sels_wait_motion_step[slot] + 1;
-sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;
-} else {
-index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table8[sels_wait_motion_step[slot] % 8]]);
-cnt = sels_wait_motion_step[slot] + 1;
-sels_wait_motion_step[slot] = (cnt > 8) ? 0 : cnt;
-}
-} while (index == 0xFFFFFFFF);
-}
-return index;
+    u8 table8[8] = { 0, 0, 0, 1, 0, 0, 0, 2 };
+    u8 table3[3] = { 1, 0, 2 };
+    u32 cnt;
+    if ((u8)index == 1) {
+        index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[0]);
+    } else {
+        do {
+            if (mgr->flags & 0x40000000) {
+                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table3[sels_wait_motion_step[slot] % 3]]);
+                cnt = sels_wait_motion_step[slot] + 1;
+                sels_wait_motion_step[slot] = (cnt > 3) ? 0 : cnt;
+            } else {
+                index = strtable_find(&car->slots[ROB_BODY].skeleton->motions->names, names[table8[sels_wait_motion_step[slot] % 8]]);
+                cnt = sels_wait_motion_step[slot] + 1;
+                sels_wait_motion_step[slot] = (cnt > 8) ? 0 : cnt;
+            }
+        } while (index == 0xFFFFFFFF);
+    }
+    return index;
 }
 void sels_set_player_rob_motion(s16 slot, s16 id, Rob *rob, Rob *others, s32 only_at_end, const char **names, u32 name_num) {
-RaceSelect *mgr;
-s16 i;
-if (id == -1 || rob == ((void *)0) ) {
-return;
-}
-mgr = &race_select;
-if (mgr->flags & 0x80000000) {
-return;
-}
-if (only_at_end == 1) {
-if (rob_is_motion_at_end(&rob->slots[ROB_BODY]) == 0) {
-return;
-}
-}
-name_num = sels_pick_rob_motion(slot, rob, names, name_num, mgr);
-rob_set_motion(rob, &rob->slots[ROB_BODY], name_num);
-rob->flags &= 0x7FFFFFFF;
-for (i = 0; i < sels_get_partner_num(id); i++) {
-rob_set_motion(&others[i], &others[i].slots[ROB_BODY], name_num);
-others[i].flags &= 0x7FFFFFFF;
-}
+    RaceSelect *mgr;
+    s16 i;
+    if (id == -1 || rob == ((void *)0) ) {
+        return;
+    }
+    mgr = &race_select;
+    if (mgr->flags & 0x80000000) {
+        return;
+    }
+    if (only_at_end == 1) {
+        if (rob_is_motion_at_end(&rob->slots[ROB_BODY]) == 0) {
+            return;
+        }
+    }
+    name_num = sels_pick_rob_motion(slot, rob, names, name_num, mgr);
+    rob_set_motion(rob, &rob->slots[ROB_BODY], name_num);
+    rob->flags &= 0x7FFFFFFF;
+    for (i = 0; i < sels_get_partner_num(id); i++) {
+        rob_set_motion(&others[i], &others[i].slots[ROB_BODY], name_num);
+        others[i].flags &= 0x7FFFFFFF;
+    }
 }
 /* fzgx:end sels_set_player_rob_motion */
 

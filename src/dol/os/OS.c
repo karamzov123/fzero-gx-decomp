@@ -494,9 +494,9 @@ static void __OSDBIntegrator(void) {  }
 #ifdef __MWERKS__
 asm void __OSDBJump(void) {
     nofralloc
-    bla     0x60
-entry __OSDBJUMPEND
-}
+        bla     0x60
+        entry __OSDBJUMPEND
+    }
 #else
 void __OSDBJump(void) {  }
 #endif
