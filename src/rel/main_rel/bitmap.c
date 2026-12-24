@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/gx/GXFunc.h"
@@ -51,7 +52,6 @@ char bitmap_str_none[5] = "none";
    (four for the fallback lookup, two for the allocate guard in bitmap_load_common). */
 #define BITMAP_LINE(usa) ((usa) + VERSION_SELECT(0, 6, 0))
 
-typedef struct { u32 kind; u8 pad_4[0x58]; } LoadHandle;
 typedef struct { u32 flags; u32 offset; u16 width; u16 height; } BitmapImageView;
 s32 bitmap_load_common(BitmapResource *record,s32 heap_id,s32 to_arena,s32 allocate) {
  BitmapImageInfo *entry;

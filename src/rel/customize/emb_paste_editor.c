@@ -1,5 +1,6 @@
 #include "game/emb_projection.h"
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "game/main_rel/car_types.h"
 #include "game/card_file.h"
 #include "game/machine_record.h"
@@ -107,7 +108,6 @@ typedef struct {
     void (*update)(void);
 } PasteStateHandler;
 
-typedef struct { u8 bytes[0x5C]; } LoadResult;
 
 
 typedef struct GXLightObj {
@@ -2066,8 +2066,8 @@ char *emb_paste_get_state_text(s32 language, u32 state) {
 void emb_paste_init(void) {
     u8 buffer1[0x2000] __attribute__((aligned(32)));
     u8 buffer2[0x2000] __attribute__((aligned(32)));
-    LoadResult file1;
-    LoadResult file2;
+    LoadHandle file1;
+    LoadHandle file2;
     static char *emb_paste_sample_paths[6] = {"./emblem/sample.bin", "./emblem/sample.bin", "./emblem/sample.bin",
                                        "./emblem/sample.bin", "./emblem/sample.bin", "./emblem/sample.bin"};
     static char *emb_paste_chara_paths[6] = {"./emblem/chara.bin", "./emblem/chara.bin", "./emblem/chara.bin",

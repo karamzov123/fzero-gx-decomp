@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -468,14 +469,14 @@ void emblem_maker_draw_help(void) {
 }
 
 u32 emblem_maker_load_samples(const char *path, u8 **out) {
-    u8 file[0x60];
+    LoadHandle file;
     u8 buffer[0x2000] __attribute__((aligned(32)));
     u8 i;
     u32 count;
     u32 size;
 
-    if (load_open((void *)path, file) != 0) {
-        size = load_get_size(file);
+    if (load_open((void *)path, &file) != 0) {
+        size = load_get_size(&file);
         count = size >> 13;
         if (count >= 0xc2) {
             count = 0xc2;
@@ -484,17 +485,17 @@ u32 emblem_maker_load_samples(const char *path, u8 **out) {
             for (i = 0; i < count; i++) {
                 emblem_maker_samples[i] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
                 mem_util_set(emblem_maker_samples[i], 0, 0x2000);
-                load_read(file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                load_read(&file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
                 mem_util_copy(emblem_maker_samples[i], buffer, 0x2000);
             }
-            load_close(file);
+            load_close(&file);
         }
     }
     return count;
 }
 
 u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
-    u8 file[0x60];
+    LoadHandle file;
     u8 buffer[0x2000] __attribute__((aligned(32)));
     u8 i;
     u8 count;
@@ -502,8 +503,8 @@ u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
     u32 size;
 
     count = 0;
-    if (load_open((void *)path, file) != 0) {
-        size = load_get_size(file);
+    if (load_open((void *)path, &file) != 0) {
+        size = load_get_size(&file);
         limit = size >> 13;
         if (limit >= 0x2c) {
             limit = 0x2c;
@@ -516,13 +517,13 @@ u32 emblem_maker_load_chara_samples(const char *path, u8 **out) {
                     (game_progress_is_car_owned(i) != 0)) {
                     out[count] = alloc_from_heap(__OSCurrHeap, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
                     mem_util_set(out[count], 0, 0x2000);
-                    load_read(file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
+                    load_read(&file, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
                     mem_util_copy(out[count], buffer, 0x2000);
                     count++;
                 }
             }
         }
-        load_close(file);
+        load_close(&file);
     }
     return count;
 }

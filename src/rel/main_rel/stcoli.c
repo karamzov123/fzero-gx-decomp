@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dol/mathutil.h"
@@ -261,7 +262,7 @@ static inline void init_runtimes(void) {
 
 void stcoli_load(s32 course, s32 load_skeletons) {
     char path[32];
-    u8 file[0x5C];
+    LoadHandle file;
     u32 compSize;
     u32 uncompSize;
     void *compData;
@@ -273,18 +274,18 @@ void stcoli_load(s32 course, s32 load_skeletons) {
         stcoli_debug_course = -1;
     }
     sprintf((void *)path, (void *)("stage/COLI_COURSE%02d.lz"), course);
-    if (load_open(path, file) == 0) {
-        load_open("stage/COLI_COURSE01.lz", file);
+    if (load_open(path, &file) == 0) {
+        load_open("stage/COLI_COURSE01.lz", &file);
     }
-    load_read(file, som_lz_header, 0x20, 0);
+    load_read(&file, som_lz_header, 0x20, 0);
     compSize = (PPC_LWBRX(som_lz_header, 0) + 0x27) & ~0x1F;
     uncompSize = (PPC_LWBRX(som_lz_header, 4) + 0x1F) & ~0x1F;
     uncompData = alloc_from_heap(__OSCurrHeap, uncompSize, "stcoli.c", 0x181);
     compData = alloc_from_heap(__OSCurrHeap, compSize, "stcoli.c", 0x182);
-    if (load_read(file, compData, compSize, 0) < 0) {
+    if (load_read(&file, compData, compSize, 0) < 0) {
         OSPanic((void *)("stcoli.c"), 0x184, (void *)("cannot Read"));
     }
-    if (load_close(file) == 0) {
+    if (load_close(&file) == 0) {
         OSPanic((void *)("stcoli.c"), 0x185, (void *)("cannot Close"));
     }
     som_decode_mem(compData, uncompData);

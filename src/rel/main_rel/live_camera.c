@@ -2,6 +2,7 @@
 #include "game/main_rel/car_types.h"
 #include "game/mode.h"
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/sound_se.h"
@@ -122,19 +123,6 @@ extern u32 live_camera_rival_car;
 // live_camera_str_live_camera_c: .data size 0xE, 1 refs from live_camera.c (own data block)
 
 // live_camera_str_livecam_error: .data size 0xF, 1 refs from live_camera.c (own data block)
-
-typedef struct {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} LiveCamLoadSlot;
-
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    LiveCamLoadSlot entry;
-} LiveCamLoadHandle;
 
 typedef struct {
     f32 x;
@@ -2108,7 +2096,7 @@ void live_camera_load_data(void) {
     s32 size;
     s32 mode;
     char path[128];
-    LiveCamLoadHandle file;
+    LoadHandle file;
 
     if (live_camera_table_num >= 0 && live_camera_course_record_num >= 0 && live_camera_ball_point_num >= 0) {
         return;

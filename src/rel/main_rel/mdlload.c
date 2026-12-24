@@ -2,6 +2,7 @@
 #include "game/mode.h"
 #include "dol/av_model_archive.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/som_api.h"
 #include "rel/main_rel/camera_view.h"
 #include "dolphin/gx/GXFunc.h"
@@ -90,7 +91,7 @@ void *mdlload_model_archive_from_memory(void *data, void *base, void *texture) {
 }
 
 void *mdlload_model_archive_lz(void *name, void *textures) {
-    u8 local[0x58];
+    LoadHandle local;
     u32 size1;
     u32 size0;
     void *buffer1;
@@ -98,18 +99,18 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
     void *buffer0;
     AvModelArchive *object;
 
-    if (load_open(name, local) == 0) {
+    if (load_open(name, &local) == 0) {
         return 0;
     }
-    if (load_read(local, som_lz_header, 32, 0) < 0) {
+    if (load_read(&local, som_lz_header, 32, 0) < 0) {
         return 0;
     }
 
     size0 = (PPC_LWBRX(som_lz_header, 0) + 39) & ~31;
     size1 = (PPC_LWBRX(som_lz_header, 4) + 31) & ~31;
 
-    buffer0 = alloc_from_heap(__OSCurrHeap, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
-    data = (u8 *)buffer0 + 32;
+    buffer0 = alloc_from_heap(__OSCurrHeap, ((size1 + 31) & ~31) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
+    data = (u8 *)buffer0 + AV_ARCHIVE_HEADER_SIZE;
     if (data == 0) {
         return 0;
     }
@@ -117,10 +118,10 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
     if (buffer1 == 0) {
         return 0;
     }
-    if (load_read(local, buffer1, size0, 0) < 0) {
+    if (load_read(&local, buffer1, size0, 0) < 0) {
         return 0;
     }
-    if (load_close(local) == 0) {
+    if (load_close(&local) == 0) {
         return 0;
     }
     som_decode_mem(buffer1, data);
@@ -133,28 +134,28 @@ void *mdlload_model_archive_lz(void *name, void *textures) {
 
 // Reads the size from the header and decodes the .lz straight from the file.
 void *mdlload_model_archive_lz_unbuffered(void *name, void *textures) {
-    u8 buffer[0x58];
+    LoadHandle buffer;
     u32 data_size;
     AvModelArchive *result;
     u32 aligned_size;
     void *data;
 
-    if (load_open(name, buffer) == 0) {
+    if (load_open(name, &buffer) == 0) {
         return 0;
     }
-    if (load_read(buffer, som_lz_header, 32, 0) < 0) {
+    if (load_read(&buffer, som_lz_header, 32, 0) < 0) {
         return 0;
     }
 
     (void)PPC_LWBRX(som_lz_header, 0);
     data_size = PPC_LWBRX(som_lz_header, 4);
     aligned_size = (data_size + 0x1f) & ~0x1f;
-    data = alloc_from_heap(__OSCurrHeap, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
-    result = (AvModelArchive *)((u8 *)data + 0x20);
+    data = alloc_from_heap(__OSCurrHeap, ((aligned_size + 0x1f) & ~0x1f) + AV_ARCHIVE_HEADER_SIZE, "mdlload.c", 0x7a);
+    result = (AvModelArchive *)((u8 *)data + AV_ARCHIVE_HEADER_SIZE);
     if (result == 0) {
         return 0;
     }
-    if (load_close(buffer) == 0) {
+    if (load_close(&buffer) == 0) {
         return 0;
     }
 
@@ -174,7 +175,7 @@ void *mdlload_texture_list_from_memory(void *data, void *base) {
 }
 
 void *mdlload_texture_list_lz(void *name) {
-    u8 file[96];
+    LoadHandle file;
     u32 size2;
     u32 size;
     void *compressed_data;
@@ -182,10 +183,10 @@ void *mdlload_texture_list_lz(void *name) {
     void *data;
     struct AvTextureList *result;
 
-    if (load_open(name, file) == 0) {
+    if (load_open(name, &file) == 0) {
         return 0;
     }
-    if (load_read(file, som_lz_header, 0x20, 0) < 0) {
+    if (load_read(&file, som_lz_header, 0x20, 0) < 0) {
         return 0;
     }
 
@@ -201,10 +202,10 @@ void *mdlload_texture_list_lz(void *name) {
     if (compressed_data == 0) {
         return 0;
     }
-    if (load_read(file, compressed_data, size, 0) < 0) {
+    if (load_read(&file, compressed_data, size, 0) < 0) {
         return 0;
     }
-    if (load_close(file) == 0) {
+    if (load_close(&file) == 0) {
         return 0;
     }
 
@@ -218,17 +219,17 @@ void *mdlload_texture_list_lz(void *name) {
 }
 
 void *mdlload_texture_list_lz_unbuffered(void *name) {
-    u8 buffer[96];
+    LoadHandle buffer;
     s32 *aligned;
     u32 size;
     struct AvTextureList *list;
     u32 first_header_word;
     u32 unpacked_size;
 
-    if (load_open(name, buffer) == 0) {
+    if (load_open(name, &buffer) == 0) {
         return 0;
     }
-    if (load_read(buffer, som_lz_header, 32, 0) < 0) {
+    if (load_read(&buffer, som_lz_header, 32, 0) < 0) {
         return 0;
     }
 
@@ -240,7 +241,7 @@ void *mdlload_texture_list_lz_unbuffered(void *name) {
     if (aligned == NULL) {
         return 0;
     }
-    if (load_close(buffer) == 0) {
+    if (load_close(&buffer) == 0) {
         return 0;
     }
 

@@ -178,15 +178,15 @@ void mpvdec_DecodeDMacroblocks(MPVContext *context, SJ *stream) {
 
 static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset, const u32 **words, u32 *bits, u32 *next_bits, int *bit_offset) { *words = (const u32 *)((unsigned long)data & ~3UL);
     *bit_offset = (int)(data - (const u8 *)*words) * 8;
-    *bits = (*words)[0];
-    *next_bits = (*words)[1];
+    *bits = BE32((*words)[0]);
+    *next_bits = BE32((*words)[1]);
     *bits <<= *bit_offset;
     *words += 2;
     *bit_offset += extra_offset;
     if (*bit_offset >= 32) {
         *bit_offset -= 32;
         *bits = *next_bits << *bit_offset;
-        *next_bits = *(*words)++;
+        *next_bits = BE32(*(*words)++);
     } else {
         *bits <<= extra_offset;
     }

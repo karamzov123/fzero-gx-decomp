@@ -10,6 +10,7 @@
 #include "rel/main_rel/heap.h"
 #include "dolphin/dvd.h"
 #include "dol/avfile.h"
+#include "rel/main_rel/load_handle.h"
 #include "sdk_addresses.h"
 #include "rel/main_rel/sprite_api.h"
 
@@ -73,15 +74,6 @@ extern void bitmap_load_to_heap(s32 index, s32 heap_id);
 /* bitmap sets: per set, ten (bitmap, heap_id) pairs ended by -1 */
 extern s32 load_mode_bitmap_sets[15][10][2];
 
-/* An ARAM slot. flags: 0x80000000 being loaded, 0x40000000 file, 0x10000000 locked, 0x08000000 unnamed,
- * 0x04000000 archive. */
-typedef struct LoadSlot {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} LoadSlot;
-
 /* A queued load command */
 typedef struct LoadCommand {
     u32 type;
@@ -100,13 +92,6 @@ typedef struct LoadWork {
     u32 total;
 } LoadWork;
 
-/* An opened file: kind 1 is a file already in ARAM (slot), else a DOL file */
-typedef struct LoadHandle {
-    s32 kind;
-    AvFile file;
-    LoadSlot slot;
-} LoadHandle;
-
 typedef void (*LoadCallback)(u32);
 
 /* load.c .bss. The `= 0` objects lead the section in definition order; the others follow in first-use order. */
@@ -122,7 +107,7 @@ LoadCommand load_commands[0x200];
 u32 load_aram_cursor;                 /* ARAM allocation cursor */
 u32 load_aram_start;                 /* ARAM start */
 s32 load_next_free_slot;                 /* next free slot */
-s32 load_async_busy[16];             /* ARQ ring busy */
+intptr_t load_async_busy[16];             /* ARQ ring busy */
 s32 load_stream_kind;                 /* kind of the file being streamed */
 s32 load_lock_new_slots;
 u8 *load_stream_buffer;                 /* stream buffer */
@@ -415,9 +400,9 @@ uintptr_t load_read_async(LoadHandle *handle, void *addr, s32 length, u32 offset
     i = load_async_write_index;
     n = i + 1;
     load_async_write_index = i + 1;
-    indexBytes = i << 2;
+    indexBytes = i * sizeof(LoadCallback);
     req = &load_async_requests[i];
-    *(s32 *)((u8 *)load_async_busy + indexBytes) = 1;
+    *(intptr_t *)((u8 *)load_async_busy + indexBytes) = 1;
     *(LoadCallback *)((u8 *)load_async_callbacks + indexBytes) = callback;
     off = offset;
     load_async_write_index = (n > 15) ? 0 : n;

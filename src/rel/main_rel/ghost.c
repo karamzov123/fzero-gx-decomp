@@ -8,6 +8,7 @@
 #include "msl/math.h"
 #include "game/game_progress.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sound_se.h"
 #include "rel/main_rel/camera_view.h"
@@ -686,43 +687,43 @@ u32 ghost_staff_times[30] = {
     0x00206394, 0x0023B04C, 0x0020310C, 0x00000000, 0x001062B2, 0x001260B2, 0x00206345, 0x00312110, 0x003322E4, 0x0002E37D};
 
 void ghost_init(void) {
-    u32* frame_time_ptr;
-    u32* pos_x_ptr;
-    u32* pos_y_ptr;
-    u32* pos_z_ptr;
-    u32* pitch_ptr;
-    u32* yaw_ptr;
-    u32* roll_ptr;
-    u32* lap_ptr;
-    u32* progress_ptr;
-    u32* record_ptr;
+    f32 **frame_time_ptr;
+    f32 **pos_x_ptr;
+    f32 **pos_y_ptr;
+    f32 **pos_z_ptr;
+    u8 **pitch_ptr;
+    s16 **yaw_ptr;
+    u8 **roll_ptr;
+    u8 **lap_ptr;
+    u16 **progress_ptr;
+    u8 **record_ptr;
     int i;
 
     mem_util_set(ghost_list, 0, sizeof(ghost_list));
     mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 
-    frame_time_ptr = (u32*)ghost_frame_times;
-    pos_x_ptr = (u32*)ghost_xs;
-    pos_y_ptr = (u32*)ghost_ys;
-    pos_z_ptr = (u32*)ghost_zs;
-    pitch_ptr = (u32*)ghost_pitches;
-    yaw_ptr = (u32*)ghost_yaws;
-    roll_ptr = (u32*)ghost_rolls;
-    lap_ptr = (u32*)ghost_laps;
-    progress_ptr = (u32*)ghost_lap_progress;
-    record_ptr = (u32*)ghost_records;
+    frame_time_ptr = ghost_frame_times;
+    pos_x_ptr = ghost_xs;
+    pos_y_ptr = ghost_ys;
+    pos_z_ptr = ghost_zs;
+    pitch_ptr = ghost_pitches;
+    yaw_ptr = ghost_yaws;
+    roll_ptr = ghost_rolls;
+    lap_ptr = ghost_laps;
+    progress_ptr = ghost_lap_progress;
+    record_ptr = ghost_records;
 
     for (i = 5; i != 0; i--) {
-        *frame_time_ptr++ = 0;
-        *pos_x_ptr++ = 0;
-        *pos_y_ptr++ = 0;
-        *pos_z_ptr++ = 0;
-        *pitch_ptr++ = 0;
-        *yaw_ptr++ = 0;
-        *roll_ptr++ = 0;
-        *lap_ptr++ = 0;
-        *progress_ptr++ = 0;
-        *record_ptr++ = 0;
+        *frame_time_ptr++ = NULL;
+        *pos_x_ptr++ = NULL;
+        *pos_y_ptr++ = NULL;
+        *pos_z_ptr++ = NULL;
+        *pitch_ptr++ = NULL;
+        *yaw_ptr++ = NULL;
+        *roll_ptr++ = NULL;
+        *lap_ptr++ = NULL;
+        *progress_ptr++ = NULL;
+        *record_ptr++ = NULL;
     }
 
     ghost_story_index = -1;
@@ -733,8 +734,8 @@ void ghost_init(void) {
 /* fzgx-tu: ghost_load */
 
 void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
-    u8 file1[0x5C];
-    u8 file2[0x5C];
+    LoadHandle file1;
+    LoadHandle file2;
     char path1[0x100];
     char path2[0x100];
     s32 size;
@@ -777,13 +778,13 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         ghost_records[0] = alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x25E));
         sprintf(path1, "story_ghost/%s", ghost_story_file_names[ghost_story_index]);
         OSReport("StoryGhost : %s  %d\n", path1, DVDConvertPathToEntrynum(path1));
-        if (load_open(path1, file1) != 0) {
+        if (load_open(path1, &file1) != 0) {
             ghost_count++;
-            size = (load_get_size(file1) + 0x1F) & ~0x1F;
+            size = (load_get_size(&file1) + 0x1F) & ~0x1F;
             ghost_file_buffer = alloc_zeroed_from_heap(__OSCurrHeap, size, "ghost.c", GHOST_LINE(0x264));
             DCFlushRange(ghost_file_buffer, size + 0x20);
-            load_read(file1, ghost_file_buffer, size, 0);
-            load_close(file1);
+            load_read(&file1, ghost_file_buffer, size, 0);
+            load_close(&file1);
             ghost_decode_file();
         }
     }
@@ -791,12 +792,12 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         ghost_records[ghost_count - 1] =
             alloc_zeroed_from_heap(__OSCurrHeap, 0x3EA8, "ghost.c", GHOST_LINE(0x27A));
         sprintf(path2, "./staff_ghost/ghost%d.dat", ghost_staff_course[0]);
-        if (load_open(path2, file2) != 0) {
-            size = (load_get_size(file2) + 0x1F) & ~0x1F;
+        if (load_open(path2, &file2) != 0) {
+            size = (load_get_size(&file2) + 0x1F) & ~0x1F;
             ghost_file_buffer = alloc_zeroed_from_heap(__OSCurrHeap, size, "ghost.c", GHOST_LINE(0x27E));
             DCFlushRange(ghost_file_buffer, size + 0x20);
-            load_read(file2, ghost_file_buffer, size, 0);
-            load_close(file2);
+            load_read(&file2, ghost_file_buffer, size, 0);
+            load_close(&file2);
             ghost_decode_file();
         } else {
             ghost_count--;

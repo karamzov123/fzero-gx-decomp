@@ -6,6 +6,7 @@
 #include "game/race_result.h"
 #include "game/save_data.h"
 #include "rel/main_rel/load_api.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/frustum.h"
 #include "rel/main_rel/camera_view.h"
@@ -107,21 +108,6 @@ typedef struct {
 
 
 
-
-/* car_calc_load_size */
-typedef struct {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} CarLoadFileEntry;
-
-/* car_calc_load_size */
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    CarLoadFileEntry entry;
-} CarLoadHandle;
 
 /* car_calc_load_size */
 typedef struct {
@@ -1768,7 +1754,7 @@ static inline s32 load_all(CarListEntry *list, s8 count) {
     s32 bit;
     s16 k;
     s32 flag;
-    CarLoadHandle res;
+    LoadHandle res;
     char buf[0x20];
 
     total = 0;

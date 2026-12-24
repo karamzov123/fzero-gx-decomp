@@ -18,7 +18,7 @@ typedef struct MPVRunLevelEntry {
 } MPVRunLevelEntry;
 
 /* The decoder tables mpv_bdec.c and DCT_FsriInitScaleTbl build at the start of the library's locked-cache
- * work area; the VLC tables follow at 0x1B0. Every handle points into it. */
+ * work area. Every handle points into it. */
 typedef struct MPVIndexWork {
     u16 dc_sign_masks[16];      /* 0x000 */
     s8 scan[64];                /* 0x020: zigzag scan in the DCT's order */
@@ -26,6 +26,15 @@ typedef struct MPVIndexWork {
     u8 group_table[32];         /* 0x160 */
     MPVRunLevelEntry run_levels[6]; /* 0x180 */
 } MPVIndexWork;
+
+#define MPVVLC_VLC_AREA_SIZE 0x5B0
+
+/* The locked-cache part of the library's work area. */
+typedef struct MPVCacheWork {
+    MPVIndexWork index;
+    u8 vlc[MPVVLC_VLC_AREA_SIZE];  /* 0x1B0 */
+    u8 clip[0x400];                /* 0x760 */
+} MPVCacheWork;
 
 typedef struct MPVBitReader {
     u32 bits;
@@ -134,7 +143,7 @@ typedef struct MPVPictureAttributes {
 /* MPV_SetCond/MPV_GetCond values: [3] motion compensation table, [5] output block count switch, [7] copied to
  * callback_countdown, [8]/[9] the macroblock callback and its argument (stored as integers, as the library does). */
 typedef struct MPVConditionState {
-    s32 conditions[16];
+    intptr_t conditions[16];
     MPVPictureAttributes picture; /* 0x40 */
 } MPVConditionState;
 
@@ -273,7 +282,7 @@ struct MPVContext {
     s32 dc_predictor_cr;
     DctFsriBlock *dct_output_blocks[6]; /* 0x324 */
     s32 unused_before_transform;
-    MPVTransformWorkspace transform; /* 0x340 */
+    MPVTransformWorkspace transform __attribute__((aligned(32))); /* 0x340 */
     u8 intra_quant_matrix[64];       /* 0xC40 */
     u8 nonintra_quant_matrix[64];    /* 0xC80 */
     u8 prediction[0x600];            /* 0xCC0: motion compensation and IDCT workspace */
@@ -301,12 +310,17 @@ struct MPVContext {
     MPVMacroblockPosition macroblock_positions[(0x2000 - 0x1344) / 2]; /* 0x1344 */
 };
 
+/* The library's work area: one slot for each handle and one for the library itself, aligned to 32 bytes. */
+#define MPV_SLOT_SIZE sizeof(MPVContext)
+#define MPV_WORK_SIZE(max_handles) (((max_handles) + 1) * MPV_SLOT_SIZE + 0x20)
+
 s32 MPV_ReportError(MPVContext *handle, s32 error); /* MPVERR_SetCode */
 s32 MPV_CheckHandle(MPVContext *handle);            /* MPVLIB_CheckHn: 0 when the handle is in use, else -1 */
 void MPV_InitErrInfo(MPVErrorInfo *info);           /* MPVERR_InitErrInf */
 
 #ifdef __MWERKS__
 typedef char MPVIndexWorkSizeCheck[sizeof(MPVIndexWork) == 0x1B0 ? 1 : -1];
+typedef char MPVCacheWorkSizeCheck[sizeof(MPVCacheWork) == 0xB60 ? 1 : -1];
 typedef char MPVPictureAttributesSizeCheck[sizeof(MPVPictureAttributes) == 0x50 ? 1 : -1];
 typedef char MPVTransformWorkspaceSizeCheck[sizeof(MPVTransformWorkspace) == 0x900 ? 1 : -1];
 typedef char MPVContextOutputCheck[(int)&((MPVContext *)0)->output == 0x264 ? 1 : -1];

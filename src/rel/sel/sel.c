@@ -4,6 +4,7 @@
 #include "game/machine_record.h"
 #include "game/rep_memcard_tables.h"
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "game/render_view.h"
 #include "game/memcard_request.h"
 #include "game/save_data.h"
@@ -36,11 +37,6 @@
 
 
 /* one course entry of the table at SelState.screen_states */
-
-typedef struct {
-    u8 pad_0[0x58];
-    void *value;
-} SelArcInfo;
 
 typedef struct {
     s16 id;
@@ -753,7 +749,7 @@ static inline void sel_reset_players(void) {
 }
 
 void _prolog(void) {
-    SelArcInfo info;
+    LoadHandle info;
     RaceSelect *state;
     u32 heap;
     u32 size;

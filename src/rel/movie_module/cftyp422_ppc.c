@@ -964,30 +964,29 @@ static inline u8 cft_clamp_u8(f32 v) {
     return (u8)iv;
 }
 
+/* Stores one pixel of a GX_TF_RGBA8 tile: 4x4 alpha and red pairs, then 4x4 green and blue pairs. */
+static inline void cft_store_tile_pixel(u8 *tile, s32 pixel, f32 alpha, f32 red, f32 green, f32 blue) {
+    tile[pixel * 2] = cft_clamp_u8(alpha);
+    tile[pixel * 2 + 1] = cft_clamp_u8(red);
+    tile[pixel * 2 + 0x20] = cft_clamp_u8(green);
+    tile[pixel * 2 + 0x21] = cft_clamp_u8(blue);
+}
+
 void CFT_Ycc420plnToArgb8888Tbl(const CFTYcc420Planar *src, CFTArgb8888Output *dst, const CFTArgbTable *table) {
-    s32 w = dst->plane.width;
-    s32 h = dst->plane.height;
-    u8 *out_row = (u8 *)dst->plane.pixels;
-    const u8 *y_row = src->y;
-    const u8 *cb_row = src->cb;
-    const u8 *cr_row = src->cr;
+    s32 width = src->y_stride / 4 * 4;
+    s32 height = dst->plane.height / 4 * 4;
+    s32 tile_row_size = (width / 4 + (dst->plane.pitch - src->y_stride) / 4) * 0x40;
     s32 row;
     s32 col;
-    for (row = 0; row < h; row++) {
-        u8 *out = out_row;
-        const u8 *cb = cb_row + (row >> 1) * src->cb_stride;
-        const u8 *cr = cr_row + (row >> 1) * src->cr_stride;
-        for (col = 0; col < w; col++) {
-            const f32 *ye = &table->planes.y[y_row[col] * CFT_CHANNELS];
-            const f32 *cbe = &table->planes.cb[cb[col >> 1] * CFT_CHANNELS];
-            const f32 *cre = &table->planes.cr[cr[col >> 1] * CFT_CHANNELS];
-            out[col * 4 + 0] = cft_clamp_u8(ye[CFT_ALPHA] + cbe[CFT_ALPHA] + cre[CFT_ALPHA]);
-            out[col * 4 + 1] = cft_clamp_u8(ye[CFT_RED] + cbe[CFT_RED] + cre[CFT_RED]);
-            out[col * 4 + 2] = cft_clamp_u8(ye[CFT_GREEN] + cbe[CFT_GREEN] + cre[CFT_GREEN]);
-            out[col * 4 + 3] = cft_clamp_u8(ye[CFT_BLUE] + cbe[CFT_BLUE] + cre[CFT_BLUE]);
+    for (row = 0; row < height; row++) {
+        u8 *tiles = (u8 *)dst->plane.pixels + row / 4 * tile_row_size;
+        for (col = 0; col < width; col++) {
+            const f32 *y = &table->planes.y[src->y[row * src->y_stride + col] * CFT_CHANNELS];
+            const f32 *cb = &table->planes.cb[src->cb[row / 2 * src->cb_stride + col / 2] * CFT_CHANNELS];
+            const f32 *cr = &table->planes.cr[src->cr[row / 2 * src->cb_stride + col / 2] * CFT_CHANNELS];
+            cft_store_tile_pixel(tiles + col / 4 * 0x40, row % 4 * 4 + col % 4, y[CFT_ALPHA], y[CFT_RED] + cr[CFT_RED],
+                                 y[CFT_RED] + (cr[CFT_GREEN] + cb[CFT_GREEN]), y[CFT_RED] + cb[CFT_BLUE]);
         }
-        y_row += src->y_stride;
-        out_row += dst->plane.pitch;
     }
 }
 #endif
@@ -1329,29 +1328,20 @@ extern f32 cft_ycc_cr_g[256];
 extern f32 cft_ycc_cr_r[256];
 
 void CFT_Ycc420plnToArgb8888(const CFTYcc420Planar *src, CFTArgb8888Output *dst) {
-    s32 w = dst->plane.width;
-    s32 h = dst->plane.height;
-    u8 *out_row = (u8 *)dst->plane.pixels;
-    const u8 *y_row = src->y;
-    const u8 *cb_row = src->cb;
-    const u8 *cr_row = src->cr;
+    s32 width = src->y_stride / 4 * 4;
+    s32 height = dst->plane.height / 4 * 4;
+    s32 tile_row_size = (width / 4 + (dst->plane.pitch - src->y_stride) / 4) * 0x40;
     s32 row;
     s32 col;
-    for (row = 0; row < h; row++) {
-        u8 *out = out_row;
-        const u8 *cb = cb_row + (row >> 1) * src->cb_stride;
-        const u8 *cr = cr_row + (row >> 1) * src->cr_stride;
-        for (col = 0; col < w; col++) {
-            f32 yv = cft_ycc_y_r[y_row[col]];
-            u8 cbi = cb[col >> 1];
-            u8 cri = cr[col >> 1];
-            out[col * 4 + 0] = 255;
-            out[col * 4 + 1] = cft_clamp_u8(yv + cft_ycc_cr_r[cri]);
-            out[col * 4 + 2] = cft_clamp_u8(yv + cft_ycc_cb_g[cbi] + cft_ycc_cr_g[cri]);
-            out[col * 4 + 3] = cft_clamp_u8(yv + cft_ycc_cb_b[cbi]);
+    for (row = 0; row < height; row++) {
+        u8 *tiles = (u8 *)dst->plane.pixels + row / 4 * tile_row_size;
+        for (col = 0; col < width; col++) {
+            f32 y = cft_ycc_y_r[src->y[row * src->y_stride + col]];
+            u8 cb = src->cb[row / 2 * src->cb_stride + col / 2];
+            u8 cr = src->cr[row / 2 * src->cb_stride + col / 2];
+            cft_store_tile_pixel(tiles + col / 4 * 0x40, row % 4 * 4 + col % 4, 255.0f, y + cft_ycc_cr_r[cr],
+                                 y + (cft_ycc_cb_g[cb] + cft_ycc_cr_g[cr]), y + cft_ycc_cb_b[cb]);
         }
-        y_row += src->y_stride;
-        out_row += dst->plane.pitch;
     }
 }
 #endif

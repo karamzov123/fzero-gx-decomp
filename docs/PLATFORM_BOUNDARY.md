@@ -9,12 +9,12 @@ python3 tools/consolidate/hostlink.py --undefined   # one copy at a time: it wri
 ```
 
 58 symbols on 2026-12-23. The link test uses `-nostdlib`, so the C library's own functions (libm) appear too. This says that the names
-resolve, not that the game runs: nobody has run a host build.
+resolve, not that the game runs: it has never been run whole on a host (see "What has run on a host").
 
 | Group | Symbols | Used by | What a port does |
 |---|---|---|---|
 | Hardware registers | `__AIRegs` `__DIRegs` `__DSPRegs` `__DVDRegs` `__EXIRegs` `__MEMRegs` `__PIRegs` `__SIRegs` `__VIRegs` `OSResetPIRegs` | SDK files only (`dolphin/hw_regs.h`) | Replace the SDK file with the platform's own AI, DVD, DSP, EXI, PAD and VI layer. Do not emulate the registers. |
-| Graphics FIFO | `GXWGFifo` `__GXWGFifo` | `dolphin/gx.h` `GX_WRITE_*`, `gxutil.c`, `avdisp.c`, `psvec_fifo.h`, `perfdraw.c` | Send the `GX_WRITE_*` macros to the port's command stream. This is the one boundary that game code reaches through inline functions. |
+| Graphics FIFO | `GXWGFifo` `__GXWGFifo` | `dolphin/gx.h` `GX_WRITE_*`, `GXVert.h`, the GX library, `gxutil.c`, `avdisp.c`, `psvec_fifo.h`, `perfdraw.c`; written directly in `effect.c`, `movie.c`, `option/_prolog.c` | Send every write to the port's command stream. `coli.c`, `title/operation.c` and `GXTev.c` write through the constant address `GX_FIFO_BASE` instead, so the link does not report them. |
 | OS low memory | `__OSActiveThreadQueue` `__OSBusClock` `__OSCoreClock` `__OSCurrentContext` `__OSCurrentThread` `__OSDeviceCode` `__OSFPUContext` `__OSModuleInfoList` `__OSStringTable` `__OSTVMode` `__OSWirelessPadFixMode` `__EXIProbeStartTime` `PADGameChoice` `OSResetRebootFlag` `OS_REBOOT_BOOL` `GameChoice` | SDK files | Ordinary variables: `AT_EXTERN T x AT_ADDRESS(a);` is a plain `extern` on a host, so define each once. `OSResetRebootFlag` and `OS_REBOOT_BOOL` are the same byte. |
 | Boot and reset | `BOOT_REGION_START` `BOOT_REGION_END` `OSRebootClearedWord` `OSRebootHotResetCode` | `OS.c`, `OSReboot.c` | Not needed: a port does not reboot into the IPL. |
 | Linker symbols | `__ArenaLo` `__ArenaHi` `_stack_addr` `_stack_end` `_ctors` `_dtors` `_rom_copy_info` `_bss_init_info` | `__start.c`, `OS.c`, `OSThread.c`, runtime | The host's loader does this work. Give `OSInit` an arena from the host allocator. |
@@ -30,6 +30,69 @@ resolve, not that the game runs: nobody has run a host build.
 once for MWCC and once for other compilers. MWCC decides whether a value is narrowed at the call from the prototype in view, so in the
 remaining pairs the caller was compiled with a different prototype from the definition's. The host form of a pair follows the
 definition; the MWCC form is evidence about the original headers and must stay until one prototype gives both.
+
+## File formats and byte order
+
+Everything here comes from reading the code. The first words of one file per format on the Japanese disc were compared with it, except
+where the note says otherwise. No conversion is written. Of the big-endian files only staff ghosts have been read on a host, swapped by the test program.
+
+Except where marked LE, files are big-endian, and the game uses them in place through structs. "Swap" means byte order only. "Rebuild"
+means the file has 32-bit slots that the loader turns into pointers, so a 64-bit host needs new records, not swapped ones; a 32-bit
+little-endian host needs only the swap. Convert each buffer once: some loaders return the same memory again.
+
+| Format | Loader | Contents | Host work | One place? |
+|---|---|---|---|---|
+| `.lz` | `som.c`, `sample/_prolog.c` | LE sizes, then LZSS bytes | None | |
+| `.arc` | `ARCInitHandle` (`arc.c`); `load_find_in_archives`, `load_extend_archive` (`load.c`) | `ARCHeader`, `ARCEntry`: offsets, no pointers | Swap | No. `load.c` reads the header and entries again from ARAM, and the entry type as a byte where `arc.c` tests a word. |
+| `.gma` models | `av_disp_init_model_archive`, `av_disp_init_model` (`avdisp.c`) | `AvModelEntry`, `AvModel`, `AvTexture`, `AvMaterial`, skin data, GX display lists | Rebuild. The code finds the textures behind each `AvModel` with `sizeof`, so the new headers need their 64-bit size. Vertices and display lists stay big-endian for the graphics layer | Yes, but `av_load_single_model` enters at the second function |
+| `.tpl` textures | `av_load_texture_list*` (`avload.c`); `bitmap_load_common` (`bitmap.c`); `face_load` (`face.c`); colour variants in `rob.c` | Count, 16-byte entries with offsets, GX pixel tiles | Swap the table; the graphics layer decodes the pixels | No: four readers |
+| `stage/COLI_COURSE*.lz` | `stcoli_load` (`stcoli.c`) | `CourseFile` and all it points to, nodes nested | Rebuild the whole graph | Yes, after `som_decode_mem` |
+| `.skl` skeletons | `skl_init` (`motasglist_b.c`) | Count, then variable-length joints | Swap | Nearly: `rob.c` and `background.c` read the count first |
+| `.mta` motions | `offset_table_relocate` (`game_b.c`), from `motasglist*.c` and `rob.c` | Offset table, motions with `u16` and `f32` keys used in place | Rebuild the table, swap the keys | Yes |
+| `.mal` motion lists | `motasglist_create` (`motasglist.c`) | `MotaFile`: offsets copied to native structs | Swap | Yes |
+| `.ltt` in `lip/*.lip.arc` (seen on the European disc by name only) | `rob_load_talk` (`rob.c`) | Count, words with 3-bit and 29-bit fields | Swap, and the bit-field order is reversed | Yes |
+| `.fmi` vehicle setup | `car.c`, `sel_static_disp_d.c` | Raw bytes copied over the start of `Car` and `CarPart` | Swap field by field | No: two copies |
+| `game/cardata.lz` | `main_load_car_data` (`_prolog.c`) | LE words, 0xB4 per machine | Byte order is handled. The table lives at the fixed address 0x23800000 through `mmu_map_range`, and `MachineParameterRecord` starts with a pointer | No: `car.c` and `sel_static_disp_d.c` read that address |
+| `game/*.gmo` texts | `bg_win_set_string_table` (`bg_win.c`) | LE offsets, strings | None | |
+| `enemy_line/line*.bin` | `enemy_ctrl_init` (`enemy_ctrl.c`) | Bytes | None | |
+| `cam/livecam_*.bin` | `live_camera_load_data` (`live_camera.c`) | Three record arrays, no pointers | Swap | Yes |
+| `dlg/*_int*.bin` | `interview_load_scripts` (`interview.c`) | 16 `InterviewScript`, last field an offset made a pointer | Rebuild | Yes |
+| `emblem/*.bin`, `font/*.bin`, `memcard/*.bin` | `emblem.c`, `font.c`, `memcard.c` | Raw GX pixels, no header | Graphics layer | |
+| `snd/normal_se/PACK*` | `SndLoad*` (`sasnd_core.c`) | `SndFileHeader`, `SndBank`: offsets; sequences and waves | Swap by section; the bank is read as long as it is loaded | At load, one step per section |
+| `.adx`, `.ahx`, `.sfd` | `src/dol/adx`, `src/dol/ahx`, `movie_module` | Streams | None: read through `byte_order.h` or bytewise | |
+| `movie/*.txt` | `movie.c` | Text | None | |
+| `*_ghost/*`, card file 2 | `ghost_decode_file` (`ghost.c`) | `GhostHeader`, 1000 `GhostRec`, no pointers | Swap, and back when saving | Yes, each way |
+| Replay, card file 5 | `replay.c` | Bit stream written byte by byte | None | |
+| `operation/op_fzc_*.bin` (not on the Japanese or European disc) | `operation_menu_init` (`title/operation.c`) | Memory images of `CarBody`, `CarProgress`, 4 `TrackQuery`, `CurveCache` | Leave out, or rebuild field by field. Without the files `operation_watch_main` copies from NULL. | Yes |
+
+Memory card files (`memcard.c`): the checksum is a CRC over the file's bytes, so convert after the check on loading and before the
+checksum on saving. The game save is `SaveData` (`game/save_data.h`); `game_progress_unscramble` works on bytes but takes its seed
+from the word at 0x60, so read that word as big-endian there and swap `GameProgress` after it; the reverse holds in `game_progress_scramble`. The garage file holds `MachineRecord`s
+(`game/machine_record.h`). Neither has pointers. The game's own cards stay readable only if a port keeps the big-endian file.
+
+Steering wheels: `LGOpen` (`lg.c`) hands out a pointer as a `u32`, and `ranking.c` keeps it in a 32-bit field. A port should replace
+this library and the `force_effect_*` functions together.
+
+## What has run on a host
+
+`python3 tools/consolidate/hostrun.py` compiles pieces of the game with gcc and sanitizers for 64-bit little-endian Linux and calls them
+from a test program. Nothing has run on another system. Some areas need the Japanese disc image and ffmpeg.
+
+| Piece | Compared with | Result |
+|---|---|---|
+| Math, matrix, quaternion and spline code | The host's math library | Right, except the faults listed below |
+| Strings, memory, number parsing, `printf` | The host's C library | Right, but `strcpy` reads the whole last word, which a sanitizer reports. `%a` cuts digits where glibc rounds. |
+| LZ, file loader, queue into auxiliary memory | `tools/avlz.py`, disc files through a stand-in disc | Same bytes |
+| Archive lookup (`arc.c`) | An archive built in host byte order | Right; a disc archive is refused, as the table above says |
+| THP bit reader, inverse DCT, colour rows | Reference formulas | Right |
+| ADX and AHX decoders | ffmpeg, one retail file each | Right within rounding |
+| MPEG-1 decoder, movie frame to texture | ffmpeg on one retail movie, the GX tile layout | Right within rounding |
+| Replay record, pack, read and play back | What was recorded | Right |
+| Card checksum, ghost positions, staff ghosts | Known values, the ghosts' own goal times | Right, except the packing of 0 |
+| Collision helpers | Numeric references | Right |
+
+Never run: start-up, the main loop, any game mode, conversion or use of models, textures, courses and motions, everything that draws,
+splitting `.sfd` files, the sound driver, memory card access, pad input.
 
 ## Faults of the original game that a port has to guard
 
@@ -47,3 +110,5 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
 | `spline_init` (`spline.c`) | Reads past its arrays when it gets two keys | Handle fewer than three keys apart |
 | `mathutil_quat_from_two_vecs` (`mathutil_quat.c`) | Exactly opposite vectors give a wrong rotation, because the axis is not perpendicular to them | Take any perpendicular axis |
+| `ghost_pack_float` (`ghost.c`) | 0, values nearer to 0 than 2^-15 and values from 65536 up need more than the 21 bits that `ghost_pack_pos` gives them, which changes the neighbouring coordinate | Clamp the exponent |
+| `ReplayInfoEncode` (`replay.c`) | `done` has 4 entries but is read for every racer, and written when a computer racer finishes first; from racer 28 on that hits `buffer` | Use `done` for the first four racers only |

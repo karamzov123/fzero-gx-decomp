@@ -131,7 +131,6 @@ void MPVVLC_CalcMacroblockOffset(MPVContext *movie, s32 index, MPVBlockOffsets *
     out->chroma = (d.quot << 3) * chroma_stride + (d.rem << 3);
     out->luma = (d.quot << 4) * luma_stride + (d.rem << 4);
 }
-#define MPVVLC_VLC_AREA_SIZE 0x5B0
 
 /* MPVVLC_IsVlcSizErr: tests the size of the tables that MPVVLC_InitTables copies to the work area. */
 s32 MPVVLC_IsVlcSizErr(void) {

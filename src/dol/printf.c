@@ -498,8 +498,22 @@ char *double2hex(long double num, char *buff, print_format format) {
     decimal dec;
 
     p = buff;
+#ifdef __MWERKS__
+#define NUM_BYTES ((char *)&num)
     ld = num;
     sptr = (short *)&ld;
+#else
+/* The code below reads the bytes of a big-endian 64-bit double. */
+#define NUM_BYTES num_bytes
+    union { double value; unsigned long long bits; } image = {num};
+    char num_bytes[8];
+    short high = (short)(image.bits >> 48);
+
+    for (int i = 0; i < 8; i++) {
+        num_bytes[i] = (char)(image.bits >> (56 - 8 * i));
+    }
+    sptr = &high;
+#endif
 
     if (format.precision > 509) {
         return 0;
@@ -526,7 +540,7 @@ char *double2hex(long double num, char *buff, print_format format) {
 
         return p;
     } else if (*dec.sig.text == 'N') {
-        if (*(char *)&num & 0x80) {
+        if (*NUM_BYTES & 0x80) {
             p = buff - 5;
             if (format.conversion_char == 'A')
                 strcpy(p, "-NAN");
@@ -562,7 +576,7 @@ char *double2hex(long double num, char *buff, print_format format) {
     else
         *--p = 'P';
 
-    q = (char *)&num;
+    q = NUM_BYTES;
 
     for (hex_precision = format.precision; hex_precision >= 1; hex_precision--) {
         working_byte = *(q + 1 + hex_precision / 2);
@@ -610,6 +624,8 @@ char *double2hex(long double num, char *buff, print_format format) {
 
     return p;
 }
+
+#undef NUM_BYTES
 
 void round_decimal(decimal *dec, int new_length) {
     char c;

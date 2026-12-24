@@ -1237,7 +1237,7 @@ s32 SndLoadBankAndWaves(SndFileHeader *hdr, SndFileHeader *wave, u32 bankIndex) 
                 sndState->bankState[bankIndex].base = sndState->waveArea[idx];
                 if (wave->size != 0) {
                     sndArqBusy = 1;
-                    ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)wave, sndState->waveArea[idx], wave->size + 0x20,
+                    ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)wave, sndState->waveArea[idx], wave->size + 0x20,
                                    SndArqCallback);
                     while (1) {
                         if (sndArqBusy == 0) {
@@ -1312,7 +1312,7 @@ s32 SndLoadBankAndWaveFiles(char *bankName, char *waveName, u32 bankIndex) {
                         len = DVDReadPrio(&fi, buf, size, 0, 2);
                         DCInvalidateRange(buf, len);
                         sndArqBusy = 1;
-                        ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, sndState->waveArea[idx], size, SndArqFreeCallback);
+                        ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, sndState->waveArea[idx], size, SndArqFreeCallback);
                         while (1) {
                             if (sndArqBusy == 0) {
                                 break;
@@ -1342,7 +1342,7 @@ s32 SndLoadBankAndWaveFiles(char *bankName, char *waveName, u32 bankIndex) {
                                 rem -= len;
                                 DCInvalidateRange(buf, len);
                                 sndArqBusy = 1;
-                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, size, SndArqCallback);
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, size, SndArqCallback);
                                 while (sndArqBusy != 0) {
                                 }
                                 dst += len;
@@ -1351,7 +1351,7 @@ s32 SndLoadBankAndWaveFiles(char *bankName, char *waveName, u32 bankIndex) {
                                 len = DVDReadPrio(&fi, buf, rem, off, 2);
                                 DCInvalidateRange(buf, len);
                                 sndArqBusy = 1;
-                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, rem, SndArqFreeCallback);
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, rem, SndArqFreeCallback);
                                 while (1) {
                                     if (sndArqBusy == 0) {
                                         break;
@@ -1367,7 +1367,7 @@ s32 SndLoadBankAndWaveFiles(char *bankName, char *waveName, u32 bankIndex) {
                                 rem -= len;
                                 DCInvalidateRange(buf, len);
                                 sndArqBusy = 1;
-                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, chunk, SndArqCallback);
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, chunk, SndArqCallback);
                                 while (sndArqBusy != 0) {
                                 }
                                 dst += len;
@@ -1376,7 +1376,7 @@ s32 SndLoadBankAndWaveFiles(char *bankName, char *waveName, u32 bankIndex) {
                                 len = DVDReadPrio(&fi, buf, rem, off, 2);
                                 DCInvalidateRange(buf, len);
                                 sndArqBusy = 1;
-                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (u32)buf, dst, rem, SndArqCallback);
+                                ARQPostRequest(&snd_wave_arq_request, 0, 0, 1, (uintptr_t)buf, dst, rem, SndArqCallback);
                                 while (1) {
                                     if (sndArqBusy == 0) {
                                         break;

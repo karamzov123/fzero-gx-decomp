@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/som_api.h"
 #include "dolphin/os/OSCache.h"
@@ -95,7 +96,7 @@ s32 ArchiveAllocARC(char *name, u32 leave_gap)
 {
     int i;
     ArchiveEntry *base = archive_table.entries;
-    u8 buf[0x60];
+    LoadHandle buf;
 
     for (i = 0; i < 64; i++) {
         if (base[i].active == 0) {
@@ -105,7 +106,7 @@ s32 ArchiveAllocARC(char *name, u32 leave_gap)
     }
     OSPanic(archive_str_archive_c, 0x7f, archiveFull);
 found:
-    if (load_open(name, buf) == 1) {
+    if (load_open(name, &buf) == 1) {
         int len = strlen(name);
         u32 flag;
         if (len >= 3 && strncmp(&name[len - 3], compressedExtension, 3) == 0) {
@@ -113,7 +114,7 @@ found:
         } else {
             flag = 0;
         }
-        if (ARCInitHandle(archive_read(buf, flag, leave_gap),
+        if (ARCInitHandle(archive_read(&buf, flag, leave_gap),
                         &archive_table.entries[archive_current_id].handle) == 0) {
             OSPanic(archive_str_archive_c, 0x94, badFormat);
         }
@@ -209,7 +210,7 @@ void ArchiveFreeARC(s32 idx) {
 s32 archive_copy_file(const char *path, void *dst, u32 size) {
     void *result;
     ARCFileInfo work;
-    u8 info[0x60];
+    LoadHandle info;
 
     if (archive_enabled != 0) {
         intptr_t id = archive_current_id;
@@ -224,11 +225,11 @@ s32 archive_copy_file(const char *path, void *dst, u32 size) {
             return 0;
         }
     } else {
-        if (load_open(path, info) != 0) {
+        if (load_open(path, &info) != 0) {
             s32 aligned;
-            aligned = (load_get_size(info) + 0x1F) & ~0x1F;
-            load_read(info, dst, aligned, 0);
-            load_close(info);
+            aligned = (load_get_size(&info) + 0x1F) & ~0x1F;
+            load_read(&info, dst, aligned, 0);
+            load_close(&info);
         }
     }
 
@@ -240,7 +241,7 @@ s32 archive_copy_file(const char *path, void *dst, u32 size) {
 s32 alloc_read(const char *path, void *out_data) {
     void *result;
     ARCFileInfo work;
-    u8 info[0x60];
+    LoadHandle info;
 
     if (archive_enabled != 0) {
         intptr_t id = archive_current_id;
@@ -255,13 +256,13 @@ s32 alloc_read(const char *path, void *out_data) {
             return 0;
         }
     } else {
-        if (load_open((void *)path, info) != 0) {
+        if (load_open((void *)path, &info) != 0) {
             s32 aligned;
-            aligned = (load_get_size(info) + 0x1F) & ~0x1F;
+            aligned = (load_get_size(&info) + 0x1F) & ~0x1F;
             *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
                                        archive_str_archive_c, 0x188);
-            load_read(info, *(void **)out_data, aligned, 0);
-            load_close(info);
+            load_read(&info, *(void **)out_data, aligned, 0);
+            load_close(&info);
         } else {
             OSPanic(archive_str_archive_c, 0x18C, archive_str_alloc_read_cant_open);
         }
@@ -276,7 +277,7 @@ s32 archive_try_alloc_read(void *path, void *out_data) {
     void *result;
     s32 ok = 1;
     ARCFileInfo work;
-    u8 info[0x50];
+    LoadHandle info;
 
     if (archive_enabled != 0) {
         intptr_t id = archive_current_id;
@@ -291,15 +292,15 @@ s32 archive_try_alloc_read(void *path, void *out_data) {
             ok = 0;
         }
     } else {
-        if (load_open(path, info) != 0) {
+        if (load_open(path, &info) != 0) {
 {
     s32 aligned;
-            aligned = (load_get_size(info) + 0x1F) & ~0x1F;
+            aligned = (load_get_size(&info) + 0x1F) & ~0x1F;
             *(void **)out_data = alloc_from_heap(__OSCurrHeap, aligned,
                                        archive_str_archive_c, 0x1AC);
-            load_read(info, *(void **)out_data, aligned, 0);
+            load_read(&info, *(void **)out_data, aligned, 0);
 }
-            load_close(info);
+            load_close(&info);
         } else {
             ok = 0;
         }

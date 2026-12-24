@@ -2,6 +2,7 @@
 #include "types.h"
 #include "game/main_rel/car_progress.h"
 #include "game/mode.h"
+#include "rel/main_rel/load_handle.h"
 #include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
 #include "msl/stdio.h"
@@ -159,10 +160,6 @@ typedef struct {
     u8 pad_20[0x3E0];
     struct EnemyRoadProbe lanes[1];
 } EnemyTrack;
-
-typedef struct {
-    u8 pad_0[0x60];
-} EnemyLineLoadHandle;
 
 typedef struct CpuOutput {
     u32 flags;
@@ -587,7 +584,7 @@ void enemy_ctrl_init(Machine *cars) {
     u32 prev;
     s32 lane;
     u32 count;
-    EnemyLineLoadHandle res;
+    LoadHandle res;
     char name[32];
     f32 sect_ratio;
 

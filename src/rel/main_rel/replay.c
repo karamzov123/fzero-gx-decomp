@@ -356,7 +356,9 @@ typedef struct {
 u16 event_count;
 u8 ranks[4];
 } ReplayRankTrack;
+/* The bits of replay_flags by name. The most significant bit comes first on the console, last on a little-endian host. */
 typedef struct {
+#if defined(__MWERKS__) || __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
 u8 unused_bit_80 : 1;
 u8 unused_bit_40 : 1;
 u8 not_started : 1;
@@ -365,6 +367,16 @@ u8 paused : 1;
 u8 playback : 1;
 u8 recording : 1;
 u8 active : 1;
+#else
+u8 active : 1;
+u8 recording : 1;
+u8 playback : 1;
+u8 paused : 1;
+u8 input_finished : 1;
+u8 not_started : 1;
+u8 unused_bit_40 : 1;
+u8 unused_bit_80 : 1;
+#endif
 } ReplayFlagBits;
 extern s8 car_get_count(void);
 extern u8 car_get_rank(s32);

@@ -25,7 +25,6 @@ s32 (*av_load_read_func)(struct DVDFileInfo *file, void *buffer, s32 length, s32
 s32 (*av_load_close_func)(struct DVDFileInfo *file);
 void (*av_load_after_close_func)(struct DVDFileInfo *file);
 /* an archive's header, kept 32-byte aligned in front of the file */
-#define AV_ARCHIVE_HEADER_SIZE ((sizeof(AvModelArchive) + 31) & ~31)
 
 AvAllocFn av_load_alloc_func;
 AvFreeFn av_load_free_func;

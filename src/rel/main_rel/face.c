@@ -2,6 +2,7 @@
 #include "game/mode.h"
 #include "dolphin/gx/GXStruct.h"
 #include "types.h"
+#include "rel/main_rel/load_handle.h"
 #include "game/name_tables.h"
 #include "rel/main_rel/load_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -57,19 +58,6 @@ u32 face_heap = -1; /* the face heap */
 static u32 face_prev_heap = -1; /* the heap that was current before it */
 
 /* fzgx:begin face_load */
-typedef struct {
-    u32 flags;
-    s32 id;
-    u32 addr;
-    u32 size;
-} LoadEntry;
-
-typedef struct {
-    u32 kind;
-    u8 pad_4[0x48];
-    LoadEntry entry;
-} LoadResult;
-
 extern s8 car_get_kind(s8 index);
 extern void *car_get_data(s8 index);
 #include "game/story_progress.h"
@@ -77,15 +65,15 @@ extern void *car_get_data(s8 index);
 /* Loads the face texture and model of one car. */
 s32 face_load(u8 car_index) {
     char buf[0x78];
-    LoadResult res;
+    LoadHandle res;
     s32 sid;
     Car *ptr;
     s16 f;
     char *chara_name;
     u8 stock_car;
     u8 color_variant;
-    u32 *entry;
-    u32 *aligned;
+    struct AvTextureList *list;
+    s32 *aligned;
     u32 size;
     u32 *aligned2;
     u32 size2;
@@ -136,18 +124,18 @@ s32 face_load(u8 car_index) {
     }
     size = load_get_size(&res);
     if (face_textures[car_index] != 0) {
-        entry = (u32 *)face_textures[car_index];
+        list = face_textures[car_index];
     } else {
-        entry = alloc_from_heap(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
+        list = alloc_from_heap(__OSCurrHeap, ((size + 0x1F) & ~0x1F) + 0x20, "face.c", 0xD2);
     }
-    aligned = (u32 *)(((uintptr_t)entry + 0x3F) & ~0x1F);
+    aligned = (s32 *)(((uintptr_t)list + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
     load_read(&res, aligned, size, 0);
-    entry[0] = aligned[0];
-    ((u32 **)entry)[1] = &aligned[1];
-    ((u32 **)entry)[2] = aligned;
-    entry[3] = 0;
-    face_textures[car_index] = entry;
+    list->count = aligned[0];
+    list->entries = &aligned[1];
+    list->file = aligned;
+    list->flags = 0;
+    face_textures[car_index] = list;
     sprintf(buf, "%s_face.gma", chara_name);
     if (mode_current == MD_STORY) {
         switch (story_progress.chapter) {
@@ -178,9 +166,9 @@ s32 face_load(u8 car_index) {
     if (face_models[car_index] != 0) {
         archive = (AvModelArchive *)face_models[car_index];
     } else {
-        archive = alloc_from_heap(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + 0x20, "face.c", 0x121);
+        archive = alloc_from_heap(__OSCurrHeap, ((size2 + 0x1F) & ~0x1F) + AV_ARCHIVE_HEADER_SIZE, "face.c", 0x121);
     }
-    aligned2 = (u32 *)((u8 *)archive + 0x20);
+    aligned2 = (u32 *)((u8 *)archive + AV_ARCHIVE_HEADER_SIZE);
     DCInvalidateRange(aligned2, size2);
     load_read(&res, aligned2, size2, 0);
     av_load_model_archive_from_memory(aligned2, archive, face_textures[car_index]);

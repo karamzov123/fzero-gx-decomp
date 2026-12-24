@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game/scene_models.h"
+#include "rel/main_rel/load_handle.h"
 #include "game/movie_display.h"
 #include "game/movie_player_table.h"
 #include "game/rel_module.h"
@@ -82,7 +83,6 @@ typedef struct MovieConfig {
     u8 pad_24[0xC];
 } MovieConfig;
 
-typedef struct { u32 words[0x18]; } MovieLoadResult;
 
 typedef struct MovieSubtitle {
     s32 start;
@@ -919,7 +919,7 @@ void movie_mpeg_play_init(void) {
     s16 pending;
     s8 i;
     u32 size;
-    MovieLoadResult result;
+    LoadHandle result;
     MovieConfig config;
     MovieInit init;
     char path[32];
