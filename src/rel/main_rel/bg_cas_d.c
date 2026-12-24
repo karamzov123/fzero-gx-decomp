@@ -678,10 +678,10 @@ static inline f32 bg_met_clamp(f32 value, f32 minimum, f32 maximum) {
 }
 
 /* squared length of a vector */
-static inline f32 vec3_len_sq(const void *v) {
-    f32 x = ((const Vec3 *)v)->x;
-    f32 y = ((const Vec3 *)v)->y;
-    f32 z = ((const Vec3 *)v)->z;
+static inline f32 vec3_len_sq(const Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
 
     return mathutil_sum_of_sq_3(x, y, z);
 }

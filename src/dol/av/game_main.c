@@ -244,7 +244,7 @@ void game_main_init_pad(void) {
 void game_main_run_sample_rel(void) {
     u32 total;
     DVDFileInfo file_info;
-    void *module;
+    Module *module;
     u32 padding;
     void *arena_hi;
     u32 size;
@@ -259,7 +259,7 @@ void game_main_run_sample_rel(void) {
     disc_read_sync(&file_info, module, size, 0);
     DVDClose(&file_info);
     OSLink(module, 0);
-    entry = ((Module *)module)->entry();
+    entry = module->entry();
     OSUnlink(module);
     av_copy_memset_lc(module, total & 0xFF, 0);
     OSSetArenaHi(arena_hi);

@@ -83,7 +83,7 @@ extern void mathutil_vec_to_euler(const Vec3 *input, s16 *output);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
-extern void phys_set_obj_alpha(void *base, f32 value);
+extern void phys_set_obj_alpha(PhysObj *base, f32 value);
 extern void phys_draw_hit_vecs(PhysObj *);
 extern f32 phys_get_obj_alpha(PhysObj *self);
 #include "game/game_main.h"
@@ -91,7 +91,7 @@ extern void background_draw_object_range(void *objects, u32 first, u32 last, Vec
 extern s32 test_scaled_sphere_in_frustum(void *center, f32 radius, f32 scale);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void debug_text_printf(const char *format, ...);
-extern void phys_print_info_at_obj(void *base, Cb print);
+extern void phys_print_info_at_obj(PhysObj *base, Cb print);
 extern void phys_print_flags_at_obj(void *obj, Cb print);
 extern void phys_print_speed_at_obj(PhysObj *, void (*)(const char *, ...));
 extern f32 mathutil_vec_cos_between(Vec3 *a, Vec3 *b);
@@ -102,7 +102,7 @@ extern void mathutil_vec_set_len(const f32 *src, f32 *dst, f32 length);
 #define mathutil_vec_set_len(scale, src, dst) (mathutil_vec_set_len)((const f32 *)(src), (f32 *)(dst), (scale))
 #endif
 extern u32 game_rand_seed;
-extern void phys_set_obj_rot(void *base, const void *value);
+extern void phys_set_obj_rot(PhysObj *base, const void *value);
 extern void mathutil_quat_from_two_vecs(f32 *quat, Vec3 *from, Vec3 *to);
 extern void mathutil_mtxA_from_quat(void *);
 extern void sound_play_se_at_pos(u32 sound_id, Vec3 *pos);
@@ -119,17 +119,17 @@ extern u8 * coli_get_state(void);
 extern s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 extern s32 coli_sweep_course(Vec3 *, Vec3 *, f32 *, HitPoint *, s32, s32 *, u32, void *, void *, void *);
 extern s16 phys_calc_cylinder_hit(Vec3 *prev_pos, Vec3 *pos, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *push, Vec3 *out, f32 radius, f32 height);
-extern void phys_set_obj_vel(void *object, void *source);
+extern void phys_set_obj_vel(PhysObj *object, void *source);
 extern void phys_set_obj_scale(void *base, void *value);
-extern void phys_set_obj_normal(void *base, const void *value);
-extern void phys_set_obj_restitution(void *base, f32 value);
-extern void phys_set_obj_mass(void *base, f32 value);
-extern void phys_set_obj_static_friction(void *base, f32 value);
-extern void phys_set_obj_pos(void *base, void *value);
-extern void phys_set_obj_force(void *base, void *value);
-extern void phys_set_obj_accel(void *base, void *value);
-extern void phys_set_obj_ang_vel(void *base, void *value);
-extern void phys_set_obj_air_drag(void *, f32);
+extern void phys_set_obj_normal(PhysObj *base, const void *value);
+extern void phys_set_obj_restitution(PhysObj *base, f32 value);
+extern void phys_set_obj_mass(PhysObj *base, f32 value);
+extern void phys_set_obj_static_friction(PhysObj *base, f32 value);
+extern void phys_set_obj_pos(PhysObj *base, void *value);
+extern void phys_set_obj_force(PhysObj *base, void *value);
+extern void phys_set_obj_accel(PhysObj *base, void *value);
+extern void phys_set_obj_ang_vel(PhysObj *base, void *value);
+extern void phys_set_obj_air_drag(PhysObj *, f32);
 extern s16 phys_get_obj_count(s16);
 extern void * phys_get_obj(s16, s16);
 extern void phys_reset_obj(PhysObj *obj, u8 *str);
@@ -169,24 +169,24 @@ extern void coli_calc_road_frames(f32 ratio, s32 index, void *curve_cache);
 extern void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache);
 #define coli_calc_road_frames(t, index, curve_cache) (coli_calc_road_frames)((index), (t), (curve_cache))
 #endif
-extern s16 phys_get_obj_id(void *base);
-extern s16 phys_get_obj_type(void *base);
+extern s16 phys_get_obj_id(PhysObj *base);
+extern s16 phys_get_obj_type(PhysObj *base);
 extern s16 phys_get_obj_sect(PhysObj *self);
-extern u32 phys_get_obj_hit_car_mask(void *base);
+extern u32 phys_get_obj_hit_car_mask(PhysObj *base);
 extern Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
 extern f32 phys_get_obj_speed(PhysObj *self);
 extern Vec3 *phys_get_obj_rot_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_scale_ptr(PhysObj *self);
-extern f32 phys_get_obj_restitution(void *base);
-extern f32 phys_get_obj_mass(void *base);
-extern f32 phys_get_obj_static_friction(void *base);
-extern f32 phys_get_obj_kinetic_friction(void *base);
-extern void * phys_get_obj_force_ptr(void *base);
-extern void * phys_get_obj_accel_ptr(void *base);
-extern void * phys_get_obj_ang_vel_ptr(void *base);
-extern f32 phys_get_obj_radius(void *base);
-extern f32 phys_get_obj_air_drag(void *base);
+extern f32 phys_get_obj_restitution(PhysObj *base);
+extern f32 phys_get_obj_mass(PhysObj *base);
+extern f32 phys_get_obj_static_friction(PhysObj *base);
+extern f32 phys_get_obj_kinetic_friction(PhysObj *base);
+extern void * phys_get_obj_force_ptr(PhysObj *base);
+extern void * phys_get_obj_accel_ptr(PhysObj *base);
+extern void * phys_get_obj_ang_vel_ptr(PhysObj *base);
+extern f32 phys_get_obj_radius(PhysObj *base);
+extern f32 phys_get_obj_air_drag(PhysObj *base);
 extern void avline_draw_seg_color(Vec3 *a, Vec3 *b, u8 *c);
 extern void phys_test_draw_floor_grid(s16 a, s16 b, f32 w, f32 h);
 extern void av_disp_setup_first_material(void *);
@@ -907,7 +907,7 @@ void phys_move_obj_by_curves(PhysObj *obj) {
     f32 dist_sq;
     f32 time = obj->curve_frame / 60.0f;
     f32 next;
-    void *player_car;
+    CarBody *player_car;
     BgForMatrixAngles angles;
     if (obj->curve_frame < 0) time = 0.0f;
     mathutil_mtxA_push();
@@ -932,7 +932,7 @@ void phys_move_obj_by_curves(PhysObj *obj) {
         next_slope = bg_curve_eval_slope(next, curves[4].count, curves[4].keys);
         if (slope < next_slope) {
             player_car = car_get_body(0);
-            dist_sq = phys_vec_distance_sq(&((CarBody *)player_car)->pos, &obj->pos);
+            dist_sq = phys_vec_distance_sq(&player_car->pos, &obj->pos);
             if (dist_sq < 1000000.0f) {
                 slope_delta = next_slope-slope;
                 if (slope_delta > 5.0f && dist_sq < 250000.0f) {
@@ -3016,11 +3016,11 @@ typedef struct {
     f32 view_z;
 } Out;
 
-void phys_print_info_at_obj(void *base, Cb print) {
+void phys_print_info_at_obj(PhysObj *base, Cb print) {
     Out out;
 
     mathutil_mtxA_from_mtxB(base, print);
-    mathutil_mtxA_project_to_screen_culled(&((PhysObj *)base)->pos, &out.screen_x, get_perspective_tan());
+    mathutil_mtxA_project_to_screen_culled(&base->pos, &out.screen_x, get_perspective_tan());
     phys_print_info(base, out.screen_x, out.screen_y, print);
 }
 
@@ -3164,13 +3164,13 @@ s16 phys_count_remaining_objs(s16 type) {
 }
 
 /* fzgx-tu: phys_get_obj_id */
-s16 phys_get_obj_id(void *base) {
-    return ((PhysObj *)base)->id;
+s16 phys_get_obj_id(PhysObj *base) {
+    return base->id;
 }
 
 /* fzgx-tu: phys_get_obj_type */
-s16 phys_get_obj_type(void *base) {
-    return ((PhysObj *)base)->type;
+s16 phys_get_obj_type(PhysObj *base) {
+    return base->type;
 }
 
 /* fzgx-tu: phys_get_obj_alpha */
@@ -3222,77 +3222,77 @@ s32 phys_has_obj_flags(struct PhysFlagTestObj *obj, u64 mask) {
 }
 
 /* fzgx-tu: phys_get_obj_restitution */
-f32 phys_get_obj_restitution(void *base) {
-    return ((PhysObj *)base)->restitution;
+f32 phys_get_obj_restitution(PhysObj *base) {
+    return base->restitution;
 }
 
 /* fzgx-tu: phys_get_obj_mass */
-f32 phys_get_obj_mass(void *base) {
-    return ((PhysObj *)base)->mass;
+f32 phys_get_obj_mass(PhysObj *base) {
+    return base->mass;
 }
 
 /* fzgx-tu: phys_get_obj_static_friction */
-f32 phys_get_obj_static_friction(void *base) {
-    return ((PhysObj *)base)->static_friction;
+f32 phys_get_obj_static_friction(PhysObj *base) {
+    return base->static_friction;
 }
 
 /* fzgx-tu: phys_get_obj_kinetic_friction */
-f32 phys_get_obj_kinetic_friction(void *base) {
-    return ((PhysObj *)base)->kinetic_friction;
+f32 phys_get_obj_kinetic_friction(PhysObj *base) {
+    return base->kinetic_friction;
 }
 
 /* fzgx-tu: phys_get_obj_hit_car_mask */
-u32 phys_get_obj_hit_car_mask(void *base) {
-    return ((PhysObj *)base)->hit_car_mask;
+u32 phys_get_obj_hit_car_mask(PhysObj *base) {
+    return base->hit_car_mask;
 }
 
 /* fzgx-tu: phys_get_obj_force_ptr */
-void * phys_get_obj_force_ptr(void *base) {
-    return &((PhysObj *)base)->force;
+void * phys_get_obj_force_ptr(PhysObj *base) {
+    return &base->force;
 }
 
 /* fzgx-tu: phys_get_obj_accel_ptr */
-void * phys_get_obj_accel_ptr(void *base) {
-    return &((PhysObj *)base)->accel;
+void * phys_get_obj_accel_ptr(PhysObj *base) {
+    return &base->accel;
 }
 
 /* fzgx-tu: phys_get_obj_ang_vel_ptr */
-void * phys_get_obj_ang_vel_ptr(void *base) {
-    return &((PhysObj *)base)->ang_vel;
+void * phys_get_obj_ang_vel_ptr(PhysObj *base) {
+    return &base->ang_vel;
 }
 
 /* fzgx-tu: phys_get_obj_radius */
-f32 phys_get_obj_radius(void *base) {
-    return ((PhysObj *)base)->radius;
+f32 phys_get_obj_radius(PhysObj *base) {
+    return base->radius;
 }
 
 /* fzgx-tu: phys_get_obj_air_drag */
-f32 phys_get_obj_air_drag(void *base) {
-    return ((PhysObj *)base)->air_drag;
+f32 phys_get_obj_air_drag(PhysObj *base) {
+    return base->air_drag;
 }
 
 /* fzgx-tu: phys_set_obj_alpha */
-void phys_set_obj_alpha(void *base, f32 value) {
-    ((PhysObj *)base)->alpha = value;
+void phys_set_obj_alpha(PhysObj *base, f32 value) {
+    base->alpha = value;
 }
 
 /* fzgx-tu: phys_set_obj_vel */
 // Initializes the object's 12-byte value, clearing it or copying from the source.
-void phys_set_obj_vel(void *object, void *source) {
+void phys_set_obj_vel(PhysObj *object, void *source) {
     if (source == 0) {
-        mem_util_set(&((PhysObj *)object)->vel, 0, 0xc);
+        mem_util_set(&object->vel, 0, 0xc);
     } else {
-        mem_util_copy(&((PhysObj *)object)->vel, source, 0xc);
+        mem_util_copy(&object->vel, source, 0xc);
     }
 }
 
 /* fzgx-tu: phys_set_obj_rot */
 // Clears or copies the object's 12-byte value at offset 0x78.
-void phys_set_obj_rot(void *base, const void *value) {
+void phys_set_obj_rot(PhysObj *base, const void *value) {
     if (value == 0) {
-        mem_util_set(&((PhysObj *)base)->rot, 0, 0xc);
+        mem_util_set(&base->rot, 0, 0xc);
     } else {
-        mem_util_copy(&((PhysObj *)base)->rot, value, 0xc);
+        mem_util_copy(&base->rot, value, 0xc);
     }
 }
 
@@ -3321,12 +3321,12 @@ void phys_set_obj_scale(void *base, void *value) {
 
 /* fzgx-tu: phys_set_obj_normal */
 // Copies the supplied three-word value, or the shared default when no value is provided.
-void phys_set_obj_normal(void *base, const void *value) {
+void phys_set_obj_normal(PhysObj *base, const void *value) {
     if (value == 0) {
         Vec3 up = {0.0f, 1.0f, 0.0f};
-        mem_util_copy(&((PhysObj *)base)->normal, &up, 0xc);
+        mem_util_copy(&base->normal, &up, 0xc);
     } else {
-        mem_util_copy(&((PhysObj *)base)->normal, value, 0xc);
+        mem_util_copy(&base->normal, value, 0xc);
     }
 }
 
@@ -3356,66 +3356,66 @@ void phys_clear_obj_flags(struct PhysFlagClearObj *obj, u64 mask) {
 }
 
 /* fzgx-tu: phys_set_obj_restitution */
-void phys_set_obj_restitution(void *base, f32 value) {
-    ((PhysObj *)base)->restitution = value;
+void phys_set_obj_restitution(PhysObj *base, f32 value) {
+    base->restitution = value;
 }
 
 /* fzgx-tu: phys_set_obj_mass */
-void phys_set_obj_mass(void *base, f32 value) {
-    ((PhysObj *)base)->mass = value;
+void phys_set_obj_mass(PhysObj *base, f32 value) {
+    base->mass = value;
 }
 
 /* fzgx-tu: phys_set_obj_static_friction */
 // phys_set_obj_static_friction: Store float value at offset 0x20 in base pointer
-void phys_set_obj_static_friction(void *base, f32 value) {
-    ((PhysObj *)base)->static_friction = value;
+void phys_set_obj_static_friction(PhysObj *base, f32 value) {
+    base->static_friction = value;
 }
 
 /* fzgx-tu: phys_set_obj_pos */
-void phys_set_obj_pos(void *base, void *value) {
+void phys_set_obj_pos(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->pos), 0, 0xC);
+        mem_util_set((&base->pos), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->pos), value, 0xC);
+        mem_util_copy((&base->pos), value, 0xC);
     }
 
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->prev_pos), 0, 0xC);
+        mem_util_set((&base->prev_pos), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->prev_pos), value, 0xC);
+        mem_util_copy((&base->prev_pos), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_force */
-void phys_set_obj_force(void *base, void *value) {
+void phys_set_obj_force(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->force), 0, 0xC);
+        mem_util_set((&base->force), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->force), value, 0xC);
+        mem_util_copy((&base->force), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_accel */
-void phys_set_obj_accel(void *base, void *value) {
+void phys_set_obj_accel(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->accel), 0, 0xC);
+        mem_util_set((&base->accel), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->accel), value, 0xC);
+        mem_util_copy((&base->accel), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_ang_vel */
-void phys_set_obj_ang_vel(void *base, void *value) {
+void phys_set_obj_ang_vel(PhysObj *base, void *value) {
     if (value == NULL) {
-        mem_util_set((&((PhysObj *)base)->ang_vel), 0, 0xC);
+        mem_util_set((&base->ang_vel), 0, 0xC);
     } else {
-        mem_util_copy((&((PhysObj *)base)->ang_vel), value, 0xC);
+        mem_util_copy((&base->ang_vel), value, 0xC);
     }
 }
 
 /* fzgx-tu: phys_set_obj_air_drag */
-void phys_set_obj_air_drag(void *base, f32 value) {
-    ((PhysObj *)base)->air_drag = value;
+void phys_set_obj_air_drag(PhysObj *base, f32 value) {
+    base->air_drag = value;
 }
 
 /* fzgx-tu: phys_test_draw_floor_grid */

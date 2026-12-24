@@ -47,7 +47,7 @@ int HeapContextIndex;
 
 void *OSAllocFromHeapFileLine(int heap, u32 size, const char *file, int line);
 void OSFreeToHeapFileLine(int heap, void *ptr, const char *file, int line);
-long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line);
+long OSResizeAllocFileLine(Cell *ptr, u32 size, const char *file, int line);
 void OSInitHeapContexts(void *arena);
 void OSEnterHeapContext(int heap);
 void OSLeaveHeapContext(void);
@@ -380,7 +380,7 @@ static inline Cell *DLLookup(Cell *list, Cell *cell) {
     return NULL;
 }
 
-long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line) {
+long OSResizeAllocFileLine(Cell *ptr, u32 size, const char *file, int line) {
     HeapDesc *hd;
     int heap;
     long mergedSize;

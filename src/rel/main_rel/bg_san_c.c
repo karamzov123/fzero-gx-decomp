@@ -571,8 +571,8 @@ typedef struct BgPorTrailDrawView {
     u8 trail[0x808];                /* 0x18 */
 } BgPorTrailDrawView;
 
-void bg_por_draw_ship_trail(void *ship_trail) {
-    BgPorTrailDrawView *self = (BgPorTrailDrawView *)ship_trail;
+void bg_por_draw_ship_trail(BgPorTrailDrawView *ship_trail) {
+    BgPorTrailDrawView *self = ship_trail;
     s32 v3_r2;
     BgPorDrawShipObject *source;
     u8 *trail;

@@ -102,7 +102,7 @@ extern s16 effect_car_spawn_ufo();
 extern void effect_car_spawn_ufo_thunder02();
 extern void effect_car_spawn_bomb_fire(EffectObject *car, Vec3 *vel, u32 count, f32 scale);
 extern void effect_car_spawn_bomb_missiles(EffectObject *car, Vec3 *dir);
-extern void effect_car_spawn_break_ptcl(void *car, void *dir, s32 count, u8 use_pool2);
+extern void effect_car_spawn_break_ptcl(void *car, Vec3 *dir, s32 count, u8 use_pool2);
 extern void mathutil_mtxA_from_look_dir(void *position, void *up, void *dir);
 extern void effect_car_spawn_spark_burst(EffectObject *source, Vec3 *dir, f32 strength, f32 spread);
 extern void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta);
@@ -178,7 +178,7 @@ static inline f32 effect_car_nearest_view_dist(const Vec3 *pos) {
 void effect_car_update(EffectObject *effect) {
     EffectObject *car = effect;
     u32 flags;
-    void *state;
+    Car *state;
     s16 id;
     CarBody *data;
     s16 lod;
@@ -202,7 +202,7 @@ void effect_car_update(EffectObject *effect) {
     data = effect->user_data;
     is_wrecked = 0;
     state = car_get_data(id);
-    lod = ((Car *)state)->lod;
+    lod = state->lod;
     car_get_pos(id, &car_pos);
     distance = effect_car_nearest_view_dist(&car_pos);
     prev_pos = car->pos;
@@ -245,8 +245,8 @@ void effect_car_update(EffectObject *effect) {
         effect_car_update_wreck(effect,&ground_normal);
         return;
     }
-    ((Car *)state)->flags &= ~0x200000;
-    ((Car *)state)->flags &= ~0x1000000;
+    state->flags &= ~0x200000;
+    state->flags &= ~0x1000000;
     effect->rot_vel.y = 0;
     effect->per_type_state = 0;
     if (lod >= 5 && data->camera_slot == -1) return;
@@ -2505,7 +2505,7 @@ static void effect_car_stripped_zero_constants(f32 *f) {
     f[0] = v[0] + v[1] + v[2];
 }
 
-void effect_car_spawn_break_ptcl(void *car, void *dir, s32 count, u8 use_pool2) {
+void effect_car_spawn_break_ptcl(void *car, Vec3 *dir, s32 count, u8 use_pool2) {
     EffectObject *self = car;
     CarBody *body = self->user_data;
     EffectObject debris;
@@ -2533,9 +2533,9 @@ void effect_car_spawn_break_ptcl(void *car, void *dir, s32 count, u8 use_pool2) 
             debris.vel.y += (f64)(spread * (effect_rand15() / 32767.0f - 0.5));
             debris.vel.z += (f64)(spread * (effect_rand15() / 32767.0f - 0.5));
             mathutil_vec_set_len(0.7f, dir, dir);
-            debris.vel.x += ((Vec3 *)dir)->x;
-            debris.vel.y += ((Vec3 *)dir)->y;
-            debris.vel.z += ((Vec3 *)dir)->z;
+            debris.vel.x += dir->x;
+            debris.vel.y += dir->y;
+            debris.vel.z += dir->z;
             debris.pos.x -= self->vel.x;
             debris.pos.y -= self->vel.y;
             debris.pos.z -= self->vel.z;

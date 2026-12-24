@@ -142,10 +142,10 @@ extern u32 game_rand_seed;
 #define RND() ((f32)rand15() / 32767.0f)
 
 /* squared length of a vector */
-static inline f32 bg_fir_vec_sq_len(const void *v) {
-    f32 x = ((const Vec3 *)v)->x;
-    f32 y = ((const Vec3 *)v)->y;
-    f32 z = ((const Vec3 *)v)->z;
+static inline f32 bg_fir_vec_sq_len(const Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
 
     return mathutil_sum_of_sq_3(x, y, z);
 }

@@ -3282,7 +3282,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     u8 drift_slot;
     u8 point_count;
     u32 i;
-    void *body;
+    CarBody *body;
     f32 pitch;
     u8 drift_volume;
     s8 fade_volume;
@@ -3291,7 +3291,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     u8 air_level;
     u8 target_volume;
     s32 view_count;
-    void *car_body;
+    CarBody *car_body;
 
     plays_air = 0;
     plays_drift = 0;
@@ -3315,7 +3315,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
                 point_count = 0;
                 car_body = car_get_body(car_id);
                 for (point = 0; point < 4; point++) {
-                    if ((((CarBody *)car_body)->corners[point].flags & 0x4) != 0) {
+                    if ((car_body->corners[point].flags & 0x4) != 0) {
                         point_count++;
                     }
                 }
@@ -3335,7 +3335,7 @@ void sound_update_car_air_and_drift_sounds(s32 car_index, u32 flags, u32 slot, u
     body = car_get_body(car_index);
     if (plays_air != 0) {
         if (car_get_speed(car_index) > 5.0f && game_is_sound_enabled() != 0 && (flags & 0x880) == 0 && (flags & 0x2) != 0) {
-            pitch = ((CarBody *)body)->air_pitch;
+            pitch = body->air_pitch;
             if (pitch < 0.0f) {
                 air_level_f = 30.0f - (f32)(-0.600000024f * pitch);
             } else {
