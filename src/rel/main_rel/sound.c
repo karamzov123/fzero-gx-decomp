@@ -2656,7 +2656,7 @@ void sound_stream_fade(u32 flags, s32 frames) {
     f32 volume_range;
     s32 voice_step;
     /* WARNING: compiler-diff device, not original code: the volatile local. Retail stores the truncated step to the
-     * frame and loads it back; without volatile the function is two instructions short (620 plain forms and helpers tried). */
+     * frame and loads it back; without volatile the function is two instructions short (630 plain forms and helpers tried). */
     volatile s32 truncated_step;  /* fzgx-allow: S2 retail round-trips the float through a stack slot */
     u8 *bank_step_ptr;
     s32 i;
