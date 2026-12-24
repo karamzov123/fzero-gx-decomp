@@ -12,6 +12,7 @@
 #include "types.h"
 #include "layout_check.h"
 #include "game/vec3.h"
+#include "game/main_rel/cpu_driver.h"
 
 typedef struct CarModelItem {
     u32 flags;
@@ -220,7 +221,7 @@ typedef struct CarBody {
     u8 run_frames;
     u8 destroy_count;
     u8 air_frames;
-    void *cpu_driver;  /* the CPU driver's state */
+    CpuDriver *cpu_driver;
     TrackQuery *track_queries[4];  /* one per corner */
     CurveCache *curve_cache;
     CarProgress *progress;
