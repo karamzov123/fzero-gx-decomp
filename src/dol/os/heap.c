@@ -374,108 +374,57 @@ long OSResizeAlloc(void *ptr, u32 size) {
     return OSResizeAllocFileLine(ptr, size, "", 0);
 }
 
-static inline u32 find_block(u32 link, uintptr_t address) {
-    while (link) {
-        if (link == address) return link;
-        link = *(u32 *)(link + 4);
+static inline Cell *DLLookup(Cell *list, Cell *cell) {
+    for (; list != NULL; list = list->next) {
+        if (list == cell) {
+            return list;
+        }
     }
-    return 0;
+    return NULL;
 }
 
 long OSResizeAllocFileLine(void *ptr, u32 size, const char *file, int line) {
-    uintptr_t address = (uintptr_t)ptr;
-    u32 heap;
-    u32 hdOffset, adjacentFree, allocHead, newAllocHead, allocNext, allocPrev, oldFreeHead, mergedNext, blockSize, mergedSize, restNext, restPrev, allocatedHead;
-    uintptr_t freePrev, freeHead, cellSize, freeNext, newSize, rest, hd, cell, leftoverSize, blockEnd, cellEnd;
+    HeapDesc *hd;
+    int heap;
+    long mergedSize;
+    Cell *cell;
+    long newSize;
+    long oldSize;
+    Cell *rest;
+    Cell *next;
+    long leftoverSize;
+
     heap = CurrHeap;
     OSEnterHeapContext(0);
-    hdOffset = heap * 12;
-    cell = address - 32;
-    cellSize = *(u32 *)(cell + 8);
-    hd = (u32)HeapArray + hdOffset;
-    cellEnd = cell + cellSize;
-    adjacentFree = find_block(*(u32 *)(hd + 4), cellEnd);
-    if (!adjacentFree && cellSize <= size + 64) return 0;
-    allocNext = *(u32 *)(cell + 4);
-    allocHead = *(u32 *)(hd + 8);
-    if (allocNext != 0) {
-        *(u32 *)allocNext = *(u32 *)cell;
+    hd = &HeapArray[heap];
+    cell = (Cell *)ptr - 1;
+    oldSize = cell->size;
+    next = (Cell *)((u8 *)cell + oldSize);
+    if (DLLookup(hd->free, next) == NULL && oldSize <= size + MINOBJSIZE) {
+        return 0;
     }
-    allocPrev = *(u32 *)cell;
-    newAllocHead = allocHead;
-    if (allocPrev == 0) {
-        newAllocHead = *(u32 *)(cell + 4);
+    hd->allocated = DLExtract(hd->allocated, cell);
+    hd->free = DLInsert(hd->free, cell);
+    size += HEADERSIZE + ALIGNMENT - 1;
+    size &= ~(ALIGNMENT - 1);
+    newSize = size;
+    rest = (Cell *)((u8 *)cell + newSize);
+    leftoverSize = oldSize - newSize;
+    mergedSize = cell->size;
+    cell->size = newSize;
+    rest->size = mergedSize - newSize;
+    rest->prev = cell->prev;
+    rest->next = cell->next;
+    if (rest->next != NULL) {
+        rest->next->prev = rest;
+    }
+    if (rest->prev != NULL) {
+        rest->prev->next = rest;
     } else {
-        *(u32 *)(allocPrev + 4) = *(u32 *)(cell + 4);
+        hd->free = rest;
     }
-    *(u32 *)(hd + 8) = newAllocHead;
-    freeHead = *(u32 *)(hd + 4);
-    freeNext = freeHead;
-    freePrev = 0;
-    while (freeNext != 0) {
-        if (cell <= freeNext) break;
-        freePrev = freeNext;
-        freeNext = *(u32 *)(freeNext + 4);
-    }
-    oldFreeHead = freeHead;
-    *(u32 *)(cell + 4) = freeNext;
-    *(u32 *)cell = freePrev;
-    mergedNext = freeNext;
-    if (freeNext != 0) {
-        *(u32 *)mergedNext = cell;
-        blockSize = *(u32 *)(cell + 8);
-        blockEnd = cell + blockSize;
-        if (blockEnd == mergedNext) {
-            *(u32 *)(cell + 8) = blockSize + *(u32 *)(mergedNext + 8);
-            mergedNext = *(u32 *)(mergedNext + 4);
-            *(u32 *)(cell + 4) = mergedNext;
-            if (mergedNext != 0) *(u32 *)mergedNext = cell;
-        }
-    }
-    freeHead = oldFreeHead;
-    if (freePrev != 0) {
-        *(u32 *)(freePrev + 4) = cell;
-        blockSize = *(u32 *)(freePrev + 8);
-        blockEnd = freePrev + blockSize;
-        if (blockEnd == cell) {
-            *(u32 *)(freePrev + 8) = blockSize + *(u32 *)(cell + 8);
-            *(u32 *)(freePrev + 4) = mergedNext;
-            if (mergedNext != 0) *(u32 *)mergedNext = freePrev;
-        }
-    } else {
-        freeHead = cell;
-    }
-    *(u32 *)(hd + 4) = freeHead;
-    newSize = (size + 63) & ~31;
-    rest = cell + newSize;
-    leftoverSize = cellSize - newSize;
-    mergedSize = *(u32 *)(cell + 8);
-    *(u32 *)(cell + 8) = newSize;
-    *(u32 *)(rest + 8) = mergedSize - newSize;
-    *(u32 *)rest = *(u32 *)cell;
-    *(u32 *)(rest + 4) = *(u32 *)(cell + 4);
-    restNext = *(u32 *)(rest + 4);
-    if (restNext != 0) *(u32 *)restNext = rest;
-    restPrev = *(u32 *)rest;
-    if (restPrev != 0) *(u32 *)(restPrev + 4) = rest;
-    else *(u32 *)(hd + 4) = rest;
-    allocatedHead = *(u32 *)(hd + 8);
-    *(u32 *)(cell + 4) = allocatedHead;
-    *(u32 *)cell = 0;
-    if (allocatedHead != 0) *(u32 *)allocatedHead = cell;
-    *(u32 *)(hd + 8) = cell;
-    if (HeapContextIndex != -1) {
-        HeapContexts[HeapContextIndex].currHeap = __OSCurrHeap;
-        HeapContexts[HeapContextIndex].heapArray = HeapArray;
-        HeapContexts[HeapContextIndex].numHeaps = NumHeaps;
-        HeapContexts[HeapContextIndex].arenaStart = (void *)ArenaStart;
-        HeapContexts[HeapContextIndex].arenaEnd = (void *)ArenaEnd;
-        __OSCurrHeap = DisplacedHeapContext.currHeap;
-        HeapArray = DisplacedHeapContext.heapArray;
-        NumHeaps = DisplacedHeapContext.numHeaps;
-        ArenaStart = DisplacedHeapContext.arenaStart;
-        ArenaEnd = DisplacedHeapContext.arenaEnd;
-    }
+    hd->allocated = DLAddFront(hd->allocated, cell);
+    OSLeaveHeapContext();
     return -leftoverSize;
 }
 
