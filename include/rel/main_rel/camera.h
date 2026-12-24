@@ -12,7 +12,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // game_camera_entries: .bss size 0x4, 14 refs from camera.c
-extern GameCamera *game_camera_entries;  // array of 0x1FC-byte records
+extern GameCamera *game_camera_entries;
 
 // free_camera_line_offset_x: .bss size 0x4, 9 refs from camera.c
 extern f32 free_camera_line_offset_x;
@@ -20,10 +20,10 @@ extern f32 free_camera_line_offset_x;
 // free_camera: .bss size 0x24, 9 refs from camera.c
 extern CameraState free_camera;
 
-// live_camera: .bss size 0x4, 6 refs from camera.c
+// live_camera: .bss size 0x4, 8 refs from camera.c
 extern LiveCamera *live_camera;
 
-// free_camera_keys: .bss size 0x70, 5 refs from camera.c
+// free_camera_keys: .bss size 0x48, 0 refs from camera.c
 extern CameraState free_camera_keys[2];
 
 // free_camera_control_enabled: .bss size 0x1, 3 refs from camera.c

@@ -34,7 +34,7 @@ extern u32 debug_save_buffer;
 // debug_save_last: .bss size 0x20, 2 refs from alloc.c
 extern u32 debug_save_last[8];
 
-// live_camera: .bss size 0x4, 2 refs from alloc.c
+// live_camera: .bss size 0x4, 0 refs from alloc.c
 extern LiveCamera *live_camera;
 
 // fade_str_fade_ctrl: .data size 0xA, 1 refs from alloc.c (own data block)

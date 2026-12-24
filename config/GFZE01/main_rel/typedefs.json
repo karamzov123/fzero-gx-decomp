@@ -6,10 +6,10 @@
   "self": "CameraState"
  },
  "game_camera_entries": {
-  "target": "GameCameraEntry"
+  "type": "GameCamera *"
  },
  "free_camera_keys": {
-  "self": "CameraParameters"
+  "type": "CameraState[2]"
  },
  "race_select": {
   "type": "RaceSelect"
@@ -36,13 +36,13 @@
   "type": "RaceState"
  },
  "live_camera": {
-  "target": "LiveCamera"
+  "type": "LiveCamera *"
  },
  "live_camera_table_num": {
   "type": "s32"
  },
  "live_camera_table": {
-  "target": "Obj_1_bss_17C4_At0"
+  "type": "LiveCameraKey *"
  },
  "accessory_joint_ids": {
   "array": {
@@ -410,5 +410,11 @@
  },
  "screen_effect_mode_images": {
   "type": "ScreenEffectImages[38]"
+ },
+ "camera_manager": {
+  "type": "CameraManager *"
+ },
+ "live_camera_shot_init_funcs": {
+  "type": "void (*[7])(LiveCamera *camera)"
  }
 }

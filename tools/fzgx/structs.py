@@ -412,7 +412,8 @@ OWNED_HEADERS = {"GamePad": "game/pad.h", "SoundStreams": "game/sound_streams.h"
                  "AvModelArchive": "dol/av_model_archive.h", "AvModel": "dol/av_model.h",
                  "BackgroundQuad": "game/main_rel/sprites.h",
                  "MachineParts": "game/main_rel/parts.h", "CustomizeStockParts": "game/main_rel/parts.h", "CarPart": "game/main_rel/parts.h",
-                 "ScreenImageFormat": "game/main_rel/screen_effect_images.h", "ScreenEffectImages": "game/main_rel/screen_effect_images.h"}
+                 "ScreenImageFormat": "game/main_rel/screen_effect_images.h", "ScreenEffectImages": "game/main_rel/screen_effect_images.h",
+                 "CameraManager": "game/game_camera.h", "CameraState": "game/game_camera.h", "GameCamera": "game/game_camera.h", "LiveCamera": "game/game_camera.h", "LiveCameraKey": "game/game_camera.h"}
 
 
 def _include_shared_types(out: List[str]) -> List[str]:

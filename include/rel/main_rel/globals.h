@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/game_camera.h"
 #include "game/race_state.h"
 #include "game/replay_state.h"
 #include "game/game_progress.h"
@@ -305,7 +306,6 @@ extern u8 game_player_car_count;
 extern AvModelArchive *effect_models;
 
 // camera_manager: .bss size 0x4, referenced by 42 functions, shape {'object': 140, 'pointer': 7}
-#include "game/game_camera.h"
 extern CameraManager *camera_manager;
 
 // effect_rand_seed: .data size 0x4, referenced by 41 functions, shape {'object': 185}

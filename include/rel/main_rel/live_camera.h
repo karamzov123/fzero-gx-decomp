@@ -18,7 +18,7 @@ extern u8 live_camera_str_overtake[0xC];
 extern u8 live_camera_cleared_u8;
 
 // live_camera_table: .bss size 0x4, 4 refs from live_camera.c
-extern LiveCameraKey *live_camera_table;  // array of 0x54-byte records
+extern LiveCameraKey *live_camera_table;
 
 // live_camera_time_step: .data size 0x2, 4 refs from live_camera.c (own data block)
 extern s16 live_camera_time_step;
