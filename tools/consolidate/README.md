@@ -99,3 +99,11 @@ count) links on the GameCube and breaks on a 64-bit host.
   one, and keeps the change when the unit's code is identical. What it cannot fix goes to `build/protofix_bad.json`.
   Run a build and the host compile afterwards.
   It also casts arguments whose class changes, but never a pointer to `u32`: that conflict stays listed, because the definition is wrong.
+
+## Trying source forms
+
+- `lab.py`: compiles candidate texts of one file and compares objects in three regions; see its docstring. Used for
+  every hand search of the device audit.
+- `casts.py FILE...`: strips redundant pointer casts around names and string literals.
+- When retail's frame is 8 bytes larger than the C gives, look for an inlined helper with its own local, or a local
+  that is never read, before keeping a steering construct. This replaced the one-member struct wrappers in the DOL.
