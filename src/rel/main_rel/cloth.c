@@ -542,7 +542,7 @@ void cloth_build_mesh(void *model) {
         total_links = column_count * (row_count + 1) + row_count * (column_count + 1);
         cloth_link_count = total_links;
         cloth_links = (CasEdge *)
-            alloc_zeroed_from_heap(__OSCurrHeap, total_links * 24, "cloth.c", 433);
+            alloc_zeroed_from_heap(__OSCurrHeap, total_links * sizeof(CasEdge), "cloth.c", 433);
         vertex_or_index = 0;
         vertex_index_or_node = (uintptr_t)cloth_nodes;
         link_index = 0;

@@ -1,16 +1,14 @@
-#include "types.h"
+#include "dol/ahx.h"
 
 
 /* Dot products of the 32 floats at samples with 32-float rows of matrix: rows 0-15 go to out[0..15] and,
  * negated, to out[32..17]; rows 33-47 go to out[33..47] and out[63..49]; out[16] = 0 and
  * out[48] = -(sum of the 32 inputs). matrix is walked as a parameter: a local copy for the second
  * loop gets a different register. */
-void AhxSynthApplyMatrix(f32 *samples, f32 *matrix, void *results) {
+void AhxSynthApplyMatrix(f32 *in, f32 *matrix, f32 *out) {
     s32 i;
-    f32 *in = samples;
     f32 *base;
     f32 *row;
-    f32 *out = results;
     f32 *lo1;
     f32 *hi1;
     f32 *lo2;

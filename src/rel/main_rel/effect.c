@@ -1088,7 +1088,7 @@ void effect_update_car_dirt(EffectObject *p);
 void effect_draw_car_dirt(EffectObject *obj);
 void effect_init_car_bomb_missile(EffectObject *object);
 void effect_exit_car_bomb_missile(void);
-void effect_update_car_bomb_missile(void *effect);
+void effect_update_car_bomb_missile(EffectObject *effect);
 void effect_draw_car_bomb_missile(EffectObject *effect);
 void effect_init_car_bomb_missile_smoke(u8 *object);
 void effect_update_car_bomb_missile_smoke(EffectObject *obj);
@@ -1367,7 +1367,7 @@ void effect_exit(void) {
             obj->state = index;
         }
         count--;
-        obj = (EffectObject *)((u8 *)obj + 0xe8);
+        obj++;
     }
 
     obj = effect_pool2;
@@ -1380,7 +1380,7 @@ void effect_exit(void) {
             obj->state = index;
         }
         count--;
-        obj = (EffectObject *)((u8 *)obj + 0xe8);
+        obj++;
     }
 
     alloc_free_to_heap(__OSCurrHeap, effect_pool,
@@ -1516,7 +1516,7 @@ void EffectDispBefore(void) {
             effect_draw_hboard_plane_distort_tex(effect);
         }
         count -= 1;
-        effect = (EffectObject *)((u8 *)(effect) + 0xE8);
+        effect++;
     } while (count > 0);
     remaining = 0xC8;
     effect2 = effect_pool2;
@@ -1525,7 +1525,7 @@ void EffectDispBefore(void) {
             effect_draw_hboard_plane_distort_tex(effect2);
         }
         remaining -= 1;
-        effect2 = (EffectObject *)((u8 *)(effect2) + 0xE8);
+        effect2++;
     } while (remaining > 0);
 }
 /* fzgx:end EffectDispBefore */
@@ -1654,7 +1654,7 @@ slot_found:
     }
 
     obj = effect_pool2 + i;
-    memcpy(obj, source, 0xe8);
+    memcpy(obj, source, sizeof(EffectObject));
     obj->state = 1;
     obj->index = i;
     effect_init_funcs[obj->type](obj);
@@ -1730,7 +1730,7 @@ void effect_reset(void) {
                 buffer1.model = effect->model;
                 buffer1.view_count_mask = effect->view_count_mask;
                 buffer1.car_index = effect->car_index;
-                mem_util_set(effect, 0, 0xe8);
+                mem_util_set(effect, 0, sizeof(EffectObject));
                 mem_util_copy(effect, &buffer1, sizeof(buffer1));
             } else if (effect->type != 4) {
                 effect->state = 3;
@@ -1753,7 +1753,7 @@ void effect_reset(void) {
                 buffer2.model = effect->model;
                 buffer2.view_count_mask = effect->view_count_mask;
                 buffer2.car_index = effect->car_index;
-                mem_util_set(effect, 0, 0xe8);
+                mem_util_set(effect, 0, sizeof(EffectObject));
                 mem_util_copy(effect, &buffer2, sizeof(buffer2));
             } else if (effect->type != 4) {
                 effect->state = 3;
@@ -2415,7 +2415,7 @@ void effect_update_rstart_e3scn_ptcl(EffectObject *effect) {
     effect->pos.y += effect->vel.y;
     effect->pos.z += effect->vel.z;
 
-    memset(&spawn, 0, 0xe8);
+    memset(&spawn, 0, sizeof(spawn));
     spawn.car_index = effect->car_index;
     spawn.type = 8;
     spawn.view_count_mask = 0xffff;
@@ -2579,7 +2579,7 @@ void effect_update_rstart_e3scn_ring(EffectObject *effect) {
     f32 t;
 
     car_get_model_mtx(effect->car_index, av_system_mathutil_data->mtxA);
-    mathutil_mtxA_tf_point((u8 *)effect + 0x94, (u8 *)effect + 0x3c);
+    mathutil_mtxA_tf_point(&effect->per_type_vec_a, &effect->pos);
 
     effect->rot.z += effect_rand_step();
     effect->scale_target *= 0.95f;
@@ -4866,7 +4866,7 @@ int effect_init_hboard_plane_impl(HboardPlaneEffect *obj) {
     f32 initial;
     f32 value;
 
-    obj->tex = alloc_from_heap(__OSCurrHeap, 0x24, "effect.c", 0x17a6);
+    obj->tex = alloc_from_heap(__OSCurrHeap, sizeof(EffectChild), "effect.c", 0x17a6);
     child = (EffectChild *)obj->tex;
     size = GXGetTexBufferSize(0x14, 0xe, 0, 0, 0);
     child->image = alloc_from_heap(__OSCurrHeap, size, "effect.c", 0x17ab);
@@ -6527,7 +6527,7 @@ if (distance > 0.1f + radius) {
 /* fzgx:begin effect_init_car_ufo */
 void effect_init_car_ufo(EffectObject *effect) {
     effect->timer = 10;
-    car_get_body_mtx(effect->car_index, (u8 *)effect + 0xb8);
+    car_get_body_mtx(effect->car_index, effect->mtx);
 }
 /* fzgx:end effect_init_car_ufo */
 
@@ -6720,7 +6720,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
     if (800.0f <= car_speed && car_speed < 1000.0f) count = 2;
     if (1000.0f <= car_speed) count = 2;
     while (count) {
-        memset(&effect, 0, 0xE8);
+        memset(&effect, 0, sizeof(effect));
         {
         f32 pz, py, px;
         f32 randvz;
@@ -6763,7 +6763,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         effect.drag_target = (0.02 + car_speed / 1000.0f);
         effect.per_type_short_a = 364;
         effect_spawn(&effect);
-        memset(&effect, 0, 0xE8);
+        memset(&effect, 0, sizeof(effect));
         effect.type = 22;
         effect.view_count_mask = 0xFFFF;
         effect.model = EFFECT_MODEL(EFFECT_MODEL_45);
@@ -6787,7 +6787,7 @@ void effect_update_car_bomb_ctrl(EffectObject *ctrl) {
         effect_spawn(&effect);
         count--;
     }
-    memset(&effect, 0, 0xE8);
+    memset(&effect, 0, sizeof(effect));
     effect.car_index = ctrl->car_index;
     effect.type = 16;
     effect.view_count_mask = 1;
@@ -6940,7 +6940,7 @@ void effect_draw_car_dirt(EffectObject *obj) {
 
     model = EFFECT_MODEL(EFFECT_MODEL_36);
     car_get_body_mtx(obj->car_index, body_mtx);
-    mathutil_mtxA_from_mtxB_translate((u8 *)obj + 0x3c);
+    mathutil_mtxA_from_mtxB_translate(&obj->pos);
     mathutil_mtxA_mult_right(body_mtx);
     mathutil_mtxA_set_3x3_rotate_y(0);
     mathutil_mtxA_rotate_x(0x4000);
@@ -6971,78 +6971,59 @@ void effect_exit_car_bomb_missile(void) {
 /* fzgx:end effect_exit_car_bomb_missile */
 
 /* fzgx:begin effect_update_car_bomb_missile */
-#define F(p,n) (*(f32 *)((u8 *)(p)+(n)))
-
-#define S(p,n) (*(s16 *)((u8 *)(p)+(n)))
-
-#define U(p,n) (*(u16 *)((u8 *)(p)+(n)))
-
-#define I(p,n) (*(s32 *)((u8 *)(p)+(n)))
-
-#define B(p,n) (*(s8 *)((u8 *)(p)+(n)))
-
-#define V(p,n) (*(Vec3 *)((u8 *)(p)+(n)))
-
-void effect_update_car_bomb_missile(void *effect) {
-
-    u8 spawn[232];
-    void *body;
+void effect_update_car_bomb_missile(EffectObject *effect) {
+    EffectObject spawn;
+    EffectCarBody *body;
     s16 i;
     u32 unused_word_a,unused_word_b,unused_word_c,unused_word_d,unused_word_e;
     s32 n;
-    f32 retain,drag,unused_float_a,unused_float_b,unused_float_c,unused_float_d,brightness,unused_float_e;
-    f64 unused_double_a,unused_double_b,unused_double_c,unused_double_d;
-    retain=1.0f-F(effect,136);
-    F(effect,72)=F(effect,72)*retain;
-    F(effect,76)=F(effect,76)*retain;
-    F(effect,80)=F(effect,80)*retain;
-    F(effect,76)+= -0.015;
-    psvec_add((u8 *)effect+60,(u8 *)effect+72,(u8 *)effect+60);
-    drag=F(effect,136);
-    F(effect,136)=drag+(0.03f*(F(effect,140)-drag));
-    if(I(effect,16)<40) F(effect,180)=(F(effect,180)*(I(effect,16)/40.0f));
-    n=I(effect,16);
+    f32 retain,drag,unused_float_a,unused_float_b,unused_float_c,unused_float_d,brightness,gain_base;
+    f64 unused_double_a,unused_double_b,rand_max,unused_double_c;
+    retain = 1.0f-effect->drag;
+    effect->vel.x = effect->vel.x*retain;
+    effect->vel.y = effect->vel.y*retain;
+    effect->vel.z = effect->vel.z*retain;
+    effect->vel.y +=  -0.015;
+    psvec_add(&effect->pos, &effect->vel, &effect->pos);
+    drag = effect->drag;
+    effect->drag = drag+(0.03f*(effect->drag_target-drag));
+    if(effect->timer<40) effect->intensity = (effect->intensity*(effect->timer/40.0f));
+    n = effect->timer;
     if(n<40) {
         /* the fade factor is re-spelled per component: MWCC CSEs the register-only expression */
-        F(effect,28)*=1.0f-(1.0f+(-0.025f*n));
-        F(effect,32)*=1.0f-(1.0f+(-0.025f*n));
-        F(effect,36)*=1.0f-(1.0f+(-0.025f*n));
+        effect->color.x *= 1.0f-(1.0f+(-0.025f*n));
+        effect->color.y *= 1.0f-(1.0f+(-0.025f*n));
+        effect->color.z *= 1.0f-(1.0f+(-0.025f*n));
     }
-    body=car_get_body(S(effect,24));
-    memset(spawn,0,232);
-    S(spawn,24)=S(effect,24);
-    S(spawn,12)=36;
-    U(spawn,26)=0xFFFF;
-    ((EffectObject *)spawn)->model = EFFECT_MODEL(EFFECT_MODEL_41);
-    for(i=1;i>0;i--) {
-        V(spawn,60)=V(effect,60);
-        V(spawn,72)=V(effect,72);
-        I(spawn,16)=(F(effect,180)*(60.0f*(0.5f+(0.2f*EFFECT_RAND01()))));
-        F(spawn,72)*=0.9f;
-        F(spawn,76)*=0.9f;
-        F(spawn,80)*=0.9f;
-        F(spawn,60)-=F(spawn,72);
-        F(spawn,64)-=F(spawn,76);
-        F(spawn,68)-=F(spawn,80);
-        F(spawn,40)=F(effect,40)*(F(effect,180)*(0.3f+(0.2f*EFFECT_RAND01())));
-        F(spawn,44)=F(effect,40)*(F(effect,180)*(10.0+(5.0f*EFFECT_RAND01())));
-        brightness=0.8f+(0.2f*EFFECT_RAND01());
-        F(spawn,28)=(255.0f*(0.5f*(1.0f+brightness)))/255.0f;
-        F(spawn,32)=(224.0f*brightness)/255.0f;
-        F(spawn,36)=(176.0f*brightness)/255.0f;
-        F(spawn,136)=0.003*EFFECT_RAND01();
-        F(spawn,140)=0.02f;
-        S(spawn,172)=364;
-        if(B(body,1141)!=-1) effect_spawn_for_car_pool2((EffectObject *)spawn);
-        else effect_spawn_for_car(spawn);
+    body = car_get_body(effect->car_index);
+    memset(&spawn, 0, sizeof(spawn));
+    spawn.car_index = effect->car_index;
+    spawn.type = 36;
+    spawn.view_count_mask = 0xFFFF;
+    spawn.model = EFFECT_MODEL(EFFECT_MODEL_41);
+    for(i = 1;i>0;i--) {
+        spawn.pos = effect->pos;
+        spawn.vel = effect->vel;
+        spawn.timer = (effect->intensity*(60.0f*(0.5f+(0.2f*EFFECT_RAND01()))));
+        spawn.vel.x *= 0.9f;
+        spawn.vel.y *= 0.9f;
+        spawn.vel.z *= 0.9f;
+        spawn.pos.x -= spawn.vel.x;
+        spawn.pos.y -= spawn.vel.y;
+        spawn.pos.z -= spawn.vel.z;
+        spawn.scale = effect->scale*(effect->intensity*(0.3f+(0.2f*EFFECT_RAND01())));
+        spawn.scale_target = effect->scale*(effect->intensity*(10.0+(5.0f*EFFECT_RAND01())));
+        brightness = 0.8f+(0.2f*EFFECT_RAND01());
+        spawn.color.x = (255.0f*(0.5f*(1.0f+brightness)))/255.0f;
+        spawn.color.y = (224.0f*brightness)/255.0f;
+        spawn.color.z = (176.0f*brightness)/255.0f;
+        spawn.drag = 0.003*EFFECT_RAND01();
+        spawn.drag_target = 0.02f;
+        spawn.per_type_short_a = 364;
+        if((s8)body->camera_slot!=-1) effect_spawn_for_car_pool2(&spawn);
+        else effect_spawn_for_car(&spawn);
     }
 }
-#undef F
-#undef S
-#undef U
-#undef I
-#undef B
-#undef V
 /* fzgx:end effect_update_car_bomb_missile */
 
 /* fzgx:begin effect_draw_car_bomb_missile */

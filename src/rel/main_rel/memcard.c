@@ -2078,7 +2078,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
         goto use_extra; /* fzgx-allow: S1 case 3 shares case 2's tail; retail jumps into it rather than duplicating the block */
     }
 
-    entry->work = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0xF0, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
+    entry->work = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CardWork), (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
     if (param->file_type == 0) {
         param->flags = 4;
     }
@@ -9588,7 +9588,7 @@ s32 memcard_draw_space_warning(s32 index)
 void memcard_draw_error(s32 idx, u8 mode, s32 type, u32 result) {
     CardWork *work;
 
-    memcard_slots[idx].work = (void *)alloc_zeroed_from_heap(__OSCurrHeap, 0xF0, "memcard.c", MC_LINE(0x2744));
+    memcard_slots[idx].work = (void *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CardWork), "memcard.c", MC_LINE(0x2744));
     memcard_slots[idx].mode = mode;
     memcard_slots[idx].work->result = result;
     memcard_slots[idx].work->file_type = type;

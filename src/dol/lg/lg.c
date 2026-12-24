@@ -62,46 +62,6 @@ typedef struct LGRawStatus {
     s8 status;
 } LGRawStatus;
 
-typedef struct LGDevice {
-    s32 index;
-    LGFlags flags;
-    u8 pad_5[3];
-    s32 value;
-    u16 raw_buttons;
-    u8 raw_flags;
-    u8 raw_wheel;
-    u8 raw_accel;
-    u8 raw_brake;
-    u8 raw_left_paddle;
-    u8 raw_right_paddle;
-    s8 state;
-    u8 pad_15[6];
-    s8 min_wheel;
-    u8 min_accel;
-    u8 min_brake;
-    u8 min_combined;
-    u8 min_left_paddle;
-    u8 min_right_paddle;
-    u8 pad_21[4];
-    u8 max_wheel;
-    u8 max_accel;
-    u8 max_brake;
-    u8 max_combined;
-    u8 max_left_paddle;
-    u8 max_right_paddle;
-    u8 pad_2b[4];
-    u8 dead_wheel;
-    u8 dead_accel;
-    u8 dead_brake;
-    u8 pad_32;
-    u8 dead_left_paddle;
-    u8 dead_right_paddle;
-    u8 pad_35[15];
-    LGStatus status;
-    u8 pad_4E[2];
-    u8 ff_data[0x1248 - 0x50];
-} LGDevice;
-
 typedef struct LGForceEffect {
     u8 type;
     u8 pad_1[3];
@@ -142,8 +102,8 @@ typedef struct LGForceEffect {
             s16 negative_coefficient;
             s16 positive_coefficient;
         } condition;
-        u8 raw[0x1C];
     } u;
+    void *owner;
     u32 flags;
     u8 pad_2C[0xC];
     s32 lo;
@@ -157,6 +117,8 @@ struct LGCondParam {
     s16 negative_coefficient;
     s16 positive_coefficient;
 };
+
+typedef struct LGFFData LGFFData;
 
 typedef struct LGEffect {
     u8 type;
@@ -177,7 +139,7 @@ typedef struct LGEffect {
     };
     s16 offset;
     u8 pad_16[0xE];
-    void *owner;
+    LGFFData *owner;
     u32 flags;
     u32 elapsed;
     u32 delay_left;
@@ -193,13 +155,9 @@ struct LGEnvelope {
     u8 fade_level;
 };
 
-typedef struct LGSub {
-    u32 index;
-    u8 pad_4[0x43];
-    s8 wheel;
-} LGSub;
+typedef struct LGDevice LGDevice;
 
-typedef struct LGFFData {
+struct LGFFData {
     struct LGFFData *self;
     u32 last_time;
     s32 wheel;
@@ -212,11 +170,53 @@ typedef struct LGFFData {
     s32 time_history[16];
     s32 history_pos;
     s32 output_force;
-    u32 *device;
+    LGDevice *device;
     LGEffect *items[64];
-    u8 pad_1F4[0x1000];
+    LGEffect effects[64];
     s32 gain;
-} LGFFData;
+};
+
+#define LG_INVALID_HANDLE 0xFFFFFFFF
+
+struct LGDevice {
+    s32 index;
+    LGFlags flags;
+    u8 pad_5[3];
+    s32 value;
+    u16 raw_buttons;
+    u8 raw_flags;
+    u8 raw_wheel;
+    u8 raw_accel;
+    u8 raw_brake;
+    u8 raw_left_paddle;
+    u8 raw_right_paddle;
+    s8 state;
+    u8 pad_15[6];
+    s8 min_wheel;
+    u8 min_accel;
+    u8 min_brake;
+    u8 min_combined;
+    u8 min_left_paddle;
+    u8 min_right_paddle;
+    u8 pad_21[4];
+    u8 max_wheel;
+    u8 max_accel;
+    u8 max_brake;
+    u8 max_combined;
+    u8 max_left_paddle;
+    u8 max_right_paddle;
+    u8 pad_2b[4];
+    u8 dead_wheel;
+    u8 dead_accel;
+    u8 dead_brake;
+    u8 pad_32;
+    u8 dead_left_paddle;
+    u8 dead_right_paddle;
+    u8 pad_35[15];
+    LGStatus status;
+    u8 pad_4E[2];
+    LGFFData ff_data;
+};
 
 LGDevice lg_devices[4];
 s32 lg_wave_tables_initialized;
@@ -247,11 +247,11 @@ s32 LGClose(void *handle);
 void LGFFInit(LGFFData *ff);
 void LGFFInitForceTable(void);
 s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params);
-s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, u32 params);
+s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, const LGForceEffect *params);
 s32 LGFFDestroyEffect(LGFFData *data, u32 effectId);
 s32 LGFFStartEffect(LGFFData *data, u32 effectId);
 s32 LGFFStopEffect(LGFFData *data, u32 effectId);
-s32 LGFFOpen(LGFFData *data, void *value);
+s32 LGFFOpen(LGFFData *data, LGDevice *value);
 s32 LGFFDestroyAllEffects(LGFFData *data);
 u32 LGFFAllocEffectID(LGFFData *data);
 void LGEffectInit(void *effect);
@@ -263,7 +263,7 @@ s32 LGEffectApplyEnvelope(LGEffect *effect, struct LGEnvelope *envelope, s32 lev
 void LGEffectCalcDirectedForce(u32 level, u32 angle, s32 *force);
 s32 LGEffectCalcSpring(LGEffect *effect, struct LGCondParam *cond);
 s32 LGEffectCalcDamper(LGEffect *effect, struct LGCondParam *cond);
-void LGFFInitState(LGFFData *ff, void *self);
+void LGFFInitState(LGFFData *ff, LGFFData *self);
 s32 LGFFUpdate(LGFFData *ff);
 
 void LGResetCallback(u32 chan, u32 result) {
@@ -413,15 +413,13 @@ void LGUpdateStatus(LGStatus *status, LGStatus *raw, LGCalib *calib) {
 }
 
 void LGSamplingCallback(void) {
-    u8 *base;
     s32 i;
     LGDevice *entry;
     LGRawStatus *out;
 
     i = 0;
-    base = (u8 *)lg_devices;
     do {
-        entry = (LGDevice *)(base + i * 0x1248);
+        entry = &lg_devices[i];
         if (entry->flags.open) {
             out = (LGRawStatus *)((u8 *)entry + 0xc);
             SIReadSteering(i, out);
@@ -432,7 +430,7 @@ void LGSamplingCallback(void) {
                 break;
             case 0:
                 LGUpdateStatus(&entry->status, (LGStatus *)out, (LGCalib *)((u8 *)entry + 0x18));
-                LGFFUpdate((LGFFData *)entry->ff_data);
+                LGFFUpdate(&entry->ff_data);
                 break;
             }
         }
@@ -484,24 +482,17 @@ void LGInitDevice(LGDevice *device, s32 index) {
 }
 
 void LGInit(void) {
-    s32 off;
-    u8 *base;
     LGDevice *entry;
     s32 i;
 
     if (lg_initialized == 0) {
-        base = (u8 *)lg_devices;
-        i = 0;
-        off = 0;
-        do {
-            entry = (LGDevice *)(base + i * 0x1248);
-            LGFFInit((LGFFData *)entry->ff_data);
+        for (i = 0; i < 4; i++) {
+            entry = &lg_devices[i];
+            LGFFInit(&entry->ff_data);
             LGInitDevice(entry, i);
             SIResetSteeringAsync(i, LGResetCallback);
             SIReadSteering(i, (u8 *)entry + 0xc);
-            i++;
-            off += 0x1248;
-        } while (i < 4);
+        }
         SISetSteeringSamplingCallback((uintptr_t)LGSamplingCallback);
         lg_initialized = 1;
     }
@@ -509,12 +500,10 @@ void LGInit(void) {
 
 void LGExit(void) {
     s32 i;
-    u8 *base;
 
     if (lg_initialized != 0) {
-        base = (u8 *)lg_devices;
         for (i = 0; i < 4; i++) {
-            LGClose((LGDevice *)(base + i * 0x1248));
+            LGClose(&lg_devices[i]);
             SIControlSteering(i, 0x400, 0);
         }
         lg_initialized = 0;
@@ -522,7 +511,6 @@ void LGExit(void) {
 }
 
 s32 LGOpen(s32 index, u32 *out) {
-    s32 offset;
     LGDevice *entry;
     u8 *data;
     s8 state;
@@ -534,8 +522,7 @@ s32 LGOpen(s32 index, u32 *out) {
         return -2;
     }
 
-    offset = index * 0x1248;
-    entry = (LGDevice *)((u8 *)lg_devices + offset);
+    entry = &lg_devices[index];
     if (entry->flags.disconnected) {
         LGClose(entry);
     }
@@ -547,20 +534,20 @@ s32 LGOpen(s32 index, u32 *out) {
         LGInitDevice(entry, index);
         data = (u8 *)entry + 0xc;
         SIReadSteering(index, data);
-        state = ((u8 *)lg_devices)[offset + 0x14];
+        state = lg_devices[index].state;
         switch (state) {
         case -1:
-            ((s8 *)lg_devices)[offset + 0x4d] = -1;
+            lg_devices[index].status.err = -1;
             return -4;
         case 0:
             LGUpdateStatus(&entry->status, (LGStatus *)data, (LGCalib *)((u8 *)entry + 0x18));
             break;
         }
-        ((u8 *)lg_devices)[offset + 0x4d] = 0;
+        lg_devices[index].status.err = 0;
         *out = (u32)entry;
         entry->index = index;
         entry->value = *out;
-        LGFFOpen((LGFFData *)entry->ff_data, entry);
+        LGFFOpen(&entry->ff_data, entry);
         entry->flags.open = 1;
         return 0;
     }
@@ -578,7 +565,7 @@ inline s32 LGClose(void *handle) {
     }
     data->flags.open = 0;
     data->flags.disconnected = 0;
-    LGFFDestroyAllEffects((LGFFData *)data->ff_data);
+    LGFFDestroyAllEffects(&data->ff_data);
     data->value = -1;
     return 0;
 }
@@ -621,10 +608,10 @@ s32 LGDownloadForceEffect(LGDevice *data, u32 *effect_id, u8 *params) {
         LGClose(data);
         return -2;
     }
-    return LGFFDownloadEffect((LGFFData *)data->ff_data, effect_id, params);
+    return LGFFDownloadEffect(&data->ff_data, effect_id, params);
 }
 
-s32 LGUpdateForceEffect(u32 effectId, u32 params) {
+s32 LGUpdateForceEffect(u32 effectId, const LGForceEffect *params) {
     u32 index;
     LGDevice *entry;
 
@@ -643,7 +630,7 @@ s32 LGUpdateForceEffect(u32 effectId, u32 params) {
         LGClose(entry);
         return -2;
     }
-    return LGFFUpdateEffect((LGFFData *)entry->ff_data, effectId, params);
+    return LGFFUpdateEffect(&entry->ff_data, effectId, params);
 }
 
 s32 LGStartForceEffect(u32 value) {
@@ -662,7 +649,7 @@ s32 LGStartForceEffect(u32 value) {
         LGClose(entry);
         return -2;
     }
-    return LGFFStartEffect((LGFFData *)entry->ff_data, value);
+    return LGFFStartEffect(&entry->ff_data, value);
 }
 
 s32 LGStopForceEffect(u32 value) {
@@ -681,7 +668,7 @@ s32 LGStopForceEffect(u32 value) {
         LGClose(entry);
         return -2;
     }
-    return LGFFStopEffect((LGFFData *)entry->ff_data, value);
+    return LGFFStopEffect(&entry->ff_data, value);
 }
 
 s32 LGDestroyForceEffect(u32 value) {
@@ -700,7 +687,7 @@ s32 LGDestroyForceEffect(u32 value) {
         LGClose(entry);
         return -2;
     }
-    return LGFFDestroyEffect((LGFFData *)entry->ff_data, value);
+    return LGFFDestroyEffect(&entry->ff_data, value);
 }
 
 void LGFFInit(LGFFData *ff) {
@@ -750,7 +737,7 @@ s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params) {
     } else {
         index = value & 0x3F;
         type = *params;
-        record = (LGEffect *)((u8 *)ff + (index << 6) + 0x1F4);
+        record = &ff->effects[index];
         switch (type) {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
             LGEffectInit(record);
@@ -769,12 +756,12 @@ s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params) {
     return result;
 }
 
-s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, u32 params) {
+s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, const LGForceEffect *params) {
     s32 result;
 
     result = -2;
     if (data->items[effectId & 0x3f] != 0) {
-        result = LGEffectSetParams((LGForceEffect *)data->items[effectId & 0x3f], (const LGForceEffect *)params);
+        result = LGEffectSetParams((LGForceEffect *)data->items[effectId & 0x3f], params);
     }
     return result;
 }
@@ -810,7 +797,7 @@ s32 LGFFStopEffect(LGFFData *data, u32 effectId) {
     return result;
 }
 
-s32 LGFFOpen(LGFFData *data, void *value) {
+s32 LGFFOpen(LGFFData *data, LGDevice *value) {
     u32 i;
     data->gain = 0xff;
     for (i = 0; i < 64; i++) {
@@ -843,7 +830,7 @@ u32 LGFFAllocEffectID(LGFFData *data) {
         if (data->items[index] == 0) {
             lg_next_effect_slot = index + 1;
             lg_next_effect_slot &= 0x3f;
-            result = (index & 0x3f) | (((*data->device << 16) | ((lg_effect_id_serial & 0xff) << 8)) & ~0x3f);
+            result = (index & 0x3f) | (((data->device->index << 16) | ((lg_effect_id_serial & 0xff) << 8)) & ~0x3f);
             break;
         }
     }
@@ -879,7 +866,7 @@ static inline void ClearAligned(u32 *p, u32 n) {
 void LGEffectInit(void *effect) {
     s32 j;
 
-    ClearAligned(effect, 0x40);
+    ClearAligned(effect, sizeof(LGEffect));
     if (lg_wave_tables_initialized == 0) {
         for (j = 0; j < 64; j++) {
             f32 s = (f32)sin(3.1415927f * (f32)j / 128.0f);
@@ -1157,7 +1144,7 @@ s32 LGEffectCalcSpring(LGEffect *effect, struct LGCondParam *cond) {
     s32 delta;
 
     bound = effect->phase_or_lo;
-    current = *(s32 *)((u8 *)effect->owner + 0xc);
+    current = effect->owner->position;
     if (current < bound) {
         delta = current - bound;
         value = delta * cond->negative_coefficient / 0x20000;
@@ -1191,7 +1178,7 @@ s32 LGEffectCalcDamper(LGEffect *effect, struct LGCondParam *cond) {
     s32 limit;
     s32 value;
 
-    current = *(s32 *)((u8 *)effect->owner + 0x64);
+    current = effect->owner->velocity;
     if (current < 0) {
         scale = -cond->negative_coefficient;
         limit = cond->negative_saturation;
@@ -1219,7 +1206,7 @@ static inline void LGFFLoadFilter(LGFFData *ff, s32 *src) {
     }
 }
 
-void LGFFInitState(LGFFData *ff, void *self) {
+void LGFFInitState(LGFFData *ff, LGFFData *self) {
     u32 local[1] = {0x1000};
     s32 i;
 
@@ -1360,7 +1347,7 @@ s32 LGFFUpdate(LGFFData *ff) {
     flags = now - ff->last_time;  /* elapsed ms; flags is reused as scratch below */
     ff->last_time = now;
     previous_wheel = ff->wheel;
-    ff->wheel = ((LGSub *)ff->self->device)->wheel;
+    ff->wheel = ff->self->device->status.wheel;
     ff->position = ff->wheel << 12;
     dt = LGFFPushSample(ff, ff->wheel - previous_wheel, flags);
     LGFFFilterVelocity(ff);
@@ -1413,9 +1400,9 @@ s32 LGFFUpdate(LGFFData *ff) {
     if (ff->output_force != r) {
         ff->output_force = r;
         if (r == 0) {
-            SIControlSteering(((LGSub *)ff->self->device)->index, 0x400, 0);
+            SIControlSteering(ff->self->device->index, 0x400, 0);
         } else {
-            SIControlSteering(((LGSub *)ff->self->device)->index, 0x600, r);
+            SIControlSteering(ff->self->device->index, 0x600, r);
         }
     }
     return r;

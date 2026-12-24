@@ -8,12 +8,14 @@
 typedef struct AvTexture {
     /* 0x00 */ u32 flags;
     /* 0x04 */ u16 index;
-    /* 0x06 */ u16 unused_half;
+    /* 0x06 */ s8 lod_bias;    /* in tenths */
+    /* 0x07 */ u8 max_aniso;
     /* 0x08 */ void *object;
     /* 0x0C */ u8 strength;
     /* 0x0D */ u8 replaceable;      /* 1: the layer whose texture the race swaps (bg_common.c) */
     /* 0x10 */ u32 blend; /* bits 0-3 colour mode, 4-7 alpha mode, 8-9 texture matrix */
-    /* 0x14 */ u8 pad_14[0xC];
+    /* 0x14 */ void *image;
+    /* 0x18 */ u8 pad_18[8];
 } AvTexture;
 
 /* 0x40-byte model header; AvTexture layers follow it. */

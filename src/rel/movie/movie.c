@@ -970,7 +970,7 @@ void movie_mpeg_play_init(void) {
     } else {
         sCapture = 0;
     }
-    mem_util_set(&init, 0, 0x20);
+    mem_util_set(&init, 0, sizeof(init));
 #if VERSION == VERSION_PAL
     init.rate = !sPal50 ? 59.94f : 50.0f;
 #else
@@ -980,7 +980,7 @@ void movie_mpeg_play_init(void) {
     init.display_latency = 1;
     init.server_mode = 0;
     movie_mwPlyInitSfdFx_func(&init);
-    mem_util_set(&config, 0, 0x30);
+    mem_util_set(&config, 0, sizeof(config));
     config.composition_mode = 0;
     config.file_type = 1;
     config.maximum_bps = 0xC00000;

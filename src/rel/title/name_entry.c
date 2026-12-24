@@ -1152,7 +1152,7 @@ NameEntryLineInit *n;
 u32 i;
 u16 *clear;
 title_name_entry_work = (NameEntryWork *)alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
-av_copy_memset_lc(title_name_entry_work, 0, 0x40);
+av_copy_memset_lc(title_name_entry_work, 0, sizeof(*title_name_entry_work));
 title_name_entry_work->main_manager = main_manager;
 title_name_entry_work->disp_manager = disp_manager;
 event_set_manager(main_manager);

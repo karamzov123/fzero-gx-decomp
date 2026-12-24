@@ -214,6 +214,8 @@ u32 PPCMffpscr(void) {
         mffs f31
         stfd f31, m.f
     }
+#else
+    m.u.fpscr = 0;
 #endif
     return m.u.fpscr;
 }

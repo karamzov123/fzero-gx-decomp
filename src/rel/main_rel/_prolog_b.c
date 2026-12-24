@@ -1067,18 +1067,16 @@ bits->repeat_analog |= mask;
 
 
 void pad_init(void) {
-    u8 *pad_bss;
-    pad_bss = (u8 *)&pad_reset_bits;
-    mem_util_set((pad_bss + 80), 0, 48);
-    mem_util_set((pad_bss + 32), 0, 48);
-    mem_util_set((pad_bss + 128), 0, 80);
-    mem_util_set((pad_bss + 208), 0, 64);
-    mem_util_set((pad_bss + 272), 0, 24);
-    mem_util_set((pad_bss + 840), 0, 4);
-    mem_util_set((pad_bss + 844), 0, 52);
-    mem_util_set((pad_bss + 896), 0, 48);
-    mem_util_set((pad_bss + 944), 0, 48);
-    mem_util_set((pad_bss + 24), 0, 8);
+    mem_util_set(pad_status, 0, sizeof(pad_status));
+    mem_util_set(pad_raw_status, 0, sizeof(pad_raw_status));
+    mem_util_set(pad_buttons, 0, sizeof(pad_buttons));
+    mem_util_set(pad_axes, 0, sizeof(pad_axes));
+    mem_util_set(pad_controls, 0, sizeof(pad_controls));
+    mem_util_set(pad_new_requests, 0, sizeof(pad_new_requests));
+    mem_util_set(pad_button_repeat_timers, 0, sizeof(pad_button_repeat_timers));
+    mem_util_set(pad_axis_repeat_timers, 0, sizeof(pad_axis_repeat_timers));
+    mem_util_set(pad_axis_repeat_levels, 0, sizeof(pad_axis_repeat_levels));
+    mem_util_set(pad_retrace_pending_buttons, 0, sizeof(pad_retrace_pending_buttons));
     force_effect_init();
 }
 

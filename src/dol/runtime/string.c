@@ -233,6 +233,13 @@ int strcmp(const char *lhs_str, const char *rhs_str) {
                 goto adjust; /* MSL: the word holds the end of the string */
             }
         }
+        left = (const unsigned char *)wl;
+        right = (const unsigned char *)wr;
+        while (*left == *right) { /* a word compare orders strings on big-endian machines only */
+            left++;
+            right++;
+        }
+        return *left - *right;
     }
 #endif
 

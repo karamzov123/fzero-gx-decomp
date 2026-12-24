@@ -130,7 +130,6 @@ typedef struct {
 } GhostQuat;
 typedef struct { f32 x, y, z, w; } Quat;
 #include "dolphin/ar.h"
-typedef struct GCar Obj440;
 typedef struct GhostCarLoadEntry {
     s16 index;
     s16 car;
@@ -168,24 +167,6 @@ typedef struct {
 } GhostRecord;
 #include "game/marker_matrix.h"
 typedef struct {
-    void **model;
-    u32 a, b;
-} GModelSlot;
-typedef struct GCar {
-    u8 pad_000[0x324];
-    s32 archive_id;
-    s8 kind;
-    u8 pad_329[0x334 - 0x329];
-    GModelSlot models[3];
-    u8 pad_358[0x390 - 0x358];
-    u32 flags;
-    u8 pad_394[0x3A0 - 0x394];
-    void *parts;
-    u32 emblem_models;
-    u8 pad_3A8[0x3BA - 0x3A8];
-    s16 lod;
-} GCar;
-typedef struct {
 u8 pad0[0x24];
 u8 min;
 u8 sec;
@@ -213,15 +194,6 @@ typedef struct {
 #else
 #define GHOST_LINE(n) (n)
 #endif
-/* GFZP01 holds the ghost labels in five languages: every .data object after them sits 0xDC later. */
-#define GHOST_DATA_GROWTH VERSION_SELECT(0, 0xDC, -0x2C)
-typedef struct {
-    u8 pad_000[0x1D4 + GHOST_DATA_GROWTH];
-    s32 state;
-    u8 pad_1D8[0x08];
-    s32 saved_state;
-    u8 work[0x100];
-} MainRelData;
 typedef struct {
     u32 time[3];
 } GhostTimeWords;
@@ -697,7 +669,7 @@ u8 ghost_loaded_count[4];
 
 GVec ghost_positions[5];
 
-Obj440 *ghost_cars[5];
+Car *ghost_cars[5];
 
 CarPart *ghost_parts_cars[5];
 
@@ -802,8 +774,8 @@ void ghost_init(void) {
     u32* record_ptr;
     int i;
 
-    mem_util_set(ghost_list, 0, 0x13d8);
-    mem_util_set(ghost_list_frames, 0, 0x1fc);
+    mem_util_set(ghost_list, 0, sizeof(ghost_list));
+    mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 
     frame_time_ptr = (u32*)ghost_frame_times;
     pos_x_ptr = (u32*)ghost_xs;
@@ -914,8 +886,8 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
         ghost_state_id = 0x10;
     }
     mem_util_set(ghost_positions, 0, 0x3C);
-    mem_util_set(ghost_cars, 0, 0x14);
-    mem_util_set(ghost_parts_cars, 0, 0x14);
+    mem_util_set(ghost_cars, 0, sizeof(ghost_cars));
+    mem_util_set(ghost_parts_cars, 0, sizeof(ghost_parts_cars));
     ghost_time_diff = 0;
     ghost_last_is_own_run = 0;
     ghost_race_setup_mode = 1;
@@ -1079,7 +1051,7 @@ void ghost_free(void) {
     ghost_calc_event = 0;
     ghost_disp_event = 0;
     for (i = 0; i < 0x7F; i++) {
-        mem_util_set(&ghost_list[i], 0, 0x28);
+        mem_util_set(&ghost_list[i], 0, sizeof(GhostSlot));
     }
     ghost_run_failed = 1;
     ghost_run_finished = 0;
@@ -1297,8 +1269,8 @@ void ghost_setup_race(s32 is_replay) {
                 if (ghost_parts_cars[i] != NULL) {
                     continue;
                 }
-                ghost_parts_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0xA20, "ghost.c", GHOST_LINE(1245));
-                DCInvalidateRange(ghost_parts_cars[i], 0xA20);
+                ghost_parts_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, 3 * sizeof(CarPart), "ghost.c", GHOST_LINE(1245));
+                DCInvalidateRange(ghost_parts_cars[i], 3 * sizeof(CarPart));
                 sprintf(pcarobj, "pcarobj[%d]\n", i);
                 if (ghost_count <= 1) {
                     parts.lod_mask = 1;
@@ -1313,7 +1285,7 @@ void ghost_setup_race(s32 is_replay) {
                 av_file_change_dir("vehicle_parts/");
                 parts_load_car(&parts, ghost_parts_cars[i]);
                 av_file_change_dir("..");
-                ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x440, "ghost.c", GHOST_LINE(1268));
+                ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "ghost.c", GHOST_LINE(1268));
                 if (ghost_count <= 1) {
                     ghost_cars[i]->lod = 0;
                 } else if (ghost_count <= 3) {
@@ -1328,8 +1300,8 @@ void ghost_setup_race(s32 is_replay) {
                 if (ghost_cars[i] != NULL) {
                     continue;
                 }
-                ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x440, "ghost.c", GHOST_LINE(1284));
-                DCInvalidateRange(ghost_cars[i], 0x440);
+                ghost_cars[i] = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(Car), "ghost.c", GHOST_LINE(1284));
+                DCInvalidateRange(ghost_cars[i], sizeof(Car));
                 sprintf(carobj, "carobj[%d]\n", i);
                 car_init_load_entry(ghost_car_numbers[i], &ghost_car_load_entry);
                 if (ghost_count <= 1) {
@@ -1368,7 +1340,7 @@ void ghost_setup_race(s32 is_replay) {
                 ghost_cars[i]->parts = NULL;
                 ghost_cars[i]->flags = 0;
             }
-            ghost_cars[i]->emblem_models = 0;
+            ghost_cars[i]->emblem_models = NULL;
         }
         for (i = 0; i < 5; i++) {
             mem_util_set(&ghost_draw_mtxs[i], 0, 0x30);
@@ -1395,17 +1367,15 @@ void ghost_set_run_failed(u32 value) {
 // State 11 (save_start) keeps the state to return to; the new state starts at the next GhostCalc.
 
 void ghost_request_state(int mode) {
-    u32* state = (u32*)"OVERTAKE";
-
     if ((int)ghost_active == 0) {
         return;
     }
 
     if (mode == 11) {
-        state[(0x1e0 + GHOST_DATA_GROWTH) / 4] = state[(0x1d4 + GHOST_DATA_GROWTH) / 4];
+        ghost_saved_state = ghost_state_id;
     }
 
-    state[(0x1d8 + GHOST_DATA_GROWTH) / 4] = mode;
+    ghost_next_state = mode;
 }
 
 /* fzgx-tu: ghost_get_count */
@@ -1577,8 +1547,8 @@ void ghost_start_list_load(void) {
 
     ghost_menu_course = -1;
     ghost_list_requested = 1;
-    mem_util_set(ghost_list, 0, 0x13d8);
-    mem_util_set(ghost_list_frames, 0, 0x1fc);
+    mem_util_set(ghost_list, 0, sizeof(ghost_list));
+    mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 
     if (memcard_is_card_inserted(0) == 0 && memcard_is_card_inserted(1) == 0) {
         ghost_list_load_pending = 0;
@@ -1652,7 +1622,7 @@ s32 ghost_update_list_load(void) {
 			mem_util_copy(ghost_list_frames[i], buf, 0x3e80);
 			alloc_free_to_heap(__OSCurrHeap, (void *)buf, (const char *)((u8 *)"ghost.c"), GHOST_LINE(0x689));
 		} else {
-			mem_util_set(&ghost_list[i], 0, 0x28);
+			mem_util_set(&ghost_list[i], 0, sizeof(GhostSlot));
 			ghost_list_frames[i] = 0;
 		}
 	}
@@ -2623,10 +2593,10 @@ void ghost_disp_race(void) {
             if (ghost_parts_cars[i] != NULL) {
                 parts_draw_car_immediate(ghost_parts_cars[i], ghost_cars[i]->lod, 0.01f);
             } else if (ghost_cars[i] != NULL) {
-                objput_draw_model_immediate(*ghost_cars[i]->models[lod].model);
+                objput_draw_model_immediate(*ghost_cars[i]->lods[lod].models);
                 mathutil_mtxA_push();
                 car_calc_part_mtxs_from_joints(ghost_cars[i], ghost_cars[i]);
-                { GCar *car = ghost_cars[i]; car_draw_parts(car, car, car->lod, 0.01f); }
+                { Car *car = ghost_cars[i]; car_draw_parts(car, car, car->lod, 0.01f); }
                 mathutil_mtx_stack_drop();
             }
             d = 1.0f;
@@ -2680,7 +2650,7 @@ void ghost_disp_race(void) {
                     if (ghost_cars[i]->kind >= 41) {
                         OSPanic("ghost.c", GHOST_LINE(2845), "type is invalid\n");
                     }
-                    objput_draw_model_immediate(*ghost_cars[i]->models[lod].model);
+                    objput_draw_model_immediate(*ghost_cars[i]->lods[lod].models);
                     mathutil_mtxA_push();
                     car_calc_part_mtxs_from_joints(ghost_cars[i], ghost_cars[i]);
                     car_draw_parts_immediate(ghost_cars[i], ghost_cars[i], ghost_cars[i]->lod, fade);
@@ -3026,7 +2996,7 @@ void ghost_draw_cars(void) {
             if (ghost_parts_cars[i] != NULL) {
                 parts_draw_car_immediate(ghost_parts_cars[i], ghost_cars[i]->lod, 0.01f);
             } else if (ghost_cars[i] != NULL) {
-                objput_draw_model_immediate(*ghost_cars[i]->models[lod].model);
+                objput_draw_model_immediate(*ghost_cars[i]->lods[lod].models);
                 mathutil_mtxA_push();
                 car_calc_part_mtxs_from_joints(ghost_cars[i], ghost_cars[i]);
                 car_draw_parts(ghost_cars[i], ghost_cars[i], ghost_cars[i]->lod, 0.01f);
@@ -3064,7 +3034,7 @@ void ghost_draw_cars(void) {
                     if (ghost_cars[i]->kind >= 41) {
                         OSPanic("ghost.c", GHOST_LINE(3173), "type is invalid\n");
                     }
-                    objput_draw_model_immediate(*ghost_cars[i]->models[model].model);
+                    objput_draw_model_immediate(*ghost_cars[i]->lods[model].models);
                     mathutil_mtxA_push();
                     car_calc_part_mtxs_from_joints(ghost_cars[i], ghost_cars[i]);
                     car_draw_parts_immediate(ghost_cars[i], ghost_cars[i], ghost_cars[i]->lod, fade);
@@ -3498,11 +3468,8 @@ void ghost_calc_save_menu(void) {
 
 void ghost_disp_save_menu(void) {
     s32 i;
-    MainRelData *data;
-
     s32 status;
 
-    data = (MainRelData *)"OVERTAKE";
     ghost_draw_cars();
     status = (s8)memcard_update_file_menu(&ghost_file_menu);
     if (status == 2) {
@@ -3510,7 +3477,7 @@ void ghost_disp_save_menu(void) {
         return;
     }
     if (status == 0) {
-        data->state = 5;
+        ghost_state_id = 5;
         return;
     }
 
@@ -3518,11 +3485,11 @@ void ghost_disp_save_menu(void) {
     memcard_free_file_lists();
     for (i = 0; i < 0x7F; i++) {
         if (ghost_list_frames[i] != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)ghost_list_frames[i], (const char *)(void *)&data->work[0xF0], GHOST_LINE(0xEBA));
+            alloc_free_to_heap(__OSCurrHeap, (void *)ghost_list_frames[i], "ghost.c", GHOST_LINE(0xEBA));
             ghost_list_frames[i] = 0;
         }
     }
-    data->state = data->saved_state;
+    ghost_state_id = ghost_saved_state;
     bitmap_cache_close(2);
     bitmap_destroy_heap(2);
 }
@@ -5058,7 +5025,7 @@ void ghost_make_quats(u32 count, GhostVec4 *quats, const u8 *pitch,
 
 
 void ghost_update_car_body(FnObject *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx) {
-    Obj440 *entry;
+    Car *entry;
     f32 dist_sq;
     f32 t;
 
@@ -5209,8 +5176,8 @@ void ghost_unpack_pos(u32 *in, u32 *x, u32 *y, u32 *z) {
 /* fzgx-tu: ghost_clear_list */
 
 void ghost_clear_list(s32 unused) {
-    mem_util_set(&ghost_list, 0, 0x13d8);
-    mem_util_set(&ghost_list_frames, 0, 0x1fc);
+    mem_util_set(ghost_list, 0, sizeof(ghost_list));
+    mem_util_set(ghost_list_frames, 0, sizeof(ghost_list_frames));
 }
 
 /* fzgx-tu: ghost_aram_done */

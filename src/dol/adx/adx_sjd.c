@@ -31,8 +31,8 @@ void ADXSJD_TakeSnapshot(AdxSjdHandle *handle) {
     ADXB_TakeSnapshot(handle->decoder);
 }
 
-void *ADXSJD_GetSpsdInfo(void *ptr) {
-    return (u8 *)ptr + 0x58;
+void *ADXSJD_GetSpsdInfo(AdxSjdHandle *handle) {
+    return handle->spsd_info;
 }
 
 s32 ADXSJD_GetDefPan(AdxSjdHandle *handle, s32 channel) {
@@ -391,7 +391,7 @@ void ADXSJD_Destroy(AdxSjdHandle *handle) {
             ADXB_Destroy(decoder);
         }
         ADXCRS_Lock();
-        memset(handle, 0, 156);
+        memset(handle, 0, sizeof(*handle));
         ADXCRS_Unlock();
     }
 }
@@ -446,10 +446,10 @@ AdxSjdHandle *ADXSJD_Create(SJ *input, s32 channel_count, SJ **output) {
 }
 
 void ADXSJD_Finish(void) {
-    memset(&adxsjd_obj, 0, 2496);
+    memset(adxsjd_obj, 0, sizeof(adxsjd_obj));
 }
 
 void ADXSJD_Init(void) {
     ADXB_Init();
-    memset(&adxsjd_obj, 0, 2496);
+    memset(adxsjd_obj, 0, sizeof(adxsjd_obj));
 }

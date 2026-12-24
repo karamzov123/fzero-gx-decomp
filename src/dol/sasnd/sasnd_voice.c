@@ -547,7 +547,7 @@ void SndExecCommand(u32 message) {
                     index = obj->slotMap[0][0][bankOffset + (sub = (word >> 22) & 0x3c)];
                 }
                 if (index != 0xff) {
-                    indexOffset = (u8)index << 5;
+                    indexOffset = (u8)index * sizeof(SndSlot);
                     if (!(obj->slot[(u8)index].flags & 2)) {
                     scan = 0;
                     table = data + *(u32 *)(data + 0x1c);

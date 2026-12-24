@@ -1,6 +1,6 @@
 /* CRI AHX MPEG audio decoding and synthesis filter tables. */
 #include "types.h"
-#include "dol/mpeg_audio.h"
+#include "dol/ahx.h"
 
 u32 ahxSubbandLimits[1] = {
     0x0000001EU
@@ -4191,24 +4191,22 @@ u32 ahxSampleMasks[10] = {
     0x00000000U, 0x00000001U, 0x00000003U, 0x00000007U, 0x0000000FU, 0x0000001FU, 0x0000003FU, 0x0000007FU, 0x000000FFU, 0x00000000U
 };
 
-typedef void (*AhxSynthFn)(f32 *ring, f32 *window, void *out);
-
-extern void AhxSynthWindowPos15(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos14(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos13(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos12(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos11(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos10(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos9(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos8(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos7(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos6(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos5(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos4(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos3(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos2(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos1(f32 *ring, f32 *window, void *out);
-extern void AhxSynthWindowPos0(f32 *ring, f32 *window, void *out);
+extern void AhxSynthWindowPos15(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos14(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos13(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos12(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos11(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos10(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos9(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos8(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos7(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos6(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos5(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos4(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos3(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos2(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos1(f32 *ring, f32 *window, s16 *out);
+extern void AhxSynthWindowPos0(f32 *ring, f32 *window, s16 *out);
 
 AhxSynthFn ahxSynthWindowFuncs[16] = {
     AhxSynthWindowPos0,

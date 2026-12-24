@@ -12,12 +12,7 @@
 #include "dolphin/hw_regs.h"
 #include "sdk_addresses.h"
 #include "dolphin/dvd.h"
-
-/* the AX voice block read by the sequencer tick */
-typedef struct SndAxVoice {
-    u8 pad_0[0x146];
-    u16 state;
-} SndAxVoice;
+#include "dolphin/ax.h"
 
 #if VERSION == VERSION_PAL
 /* Header of a bank file: "gcax", then "DTPK" for a sound bank or "PCMD" for its wave data. 1.30
@@ -928,7 +923,7 @@ void SndUpdate(void) {
         if (type == 0xFF) {
             continue;
         }
-        if (((SndAxVoice *)sndState->voice[i].obj)->state == 0) {
+        if (((AXVPB *)sndState->voice[i].obj)->pb.state == 0) {
             if (type != 4 || sndState->voice[i].playState != 0) {
                 SndKillVoice(i);
             }
@@ -2101,7 +2096,7 @@ void SndUpdateVoices(void) {
         if (type == 0xFF) {
             continue;
         }
-        if (((SndAxVoice *)sndState->voice[i].obj)->state == 0) {
+        if (((AXVPB *)sndState->voice[i].obj)->pb.state == 0) {
             if (type != 4 || sndState->voice[i].playState != 0) {
                 SndKillVoice(i);
             }

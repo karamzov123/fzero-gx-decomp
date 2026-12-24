@@ -6,7 +6,7 @@
 /* ARAM DMA request queue (ARQ), Dolphin SDK names. */
 #ifndef FZGX_TYPEDEF_ARQRequest
 #define FZGX_TYPEDEF_ARQRequest
-typedef void (*ARQCallback)(u32 pointerToARQRequest);
+typedef void (*ARQCallback)(uintptr_t pointerToARQRequest);
 
 typedef struct ARQRequest {
     struct ARQRequest *next;

@@ -1,42 +1,25 @@
 /* Small wrappers between the loader and the display code: texture binding, the heap and one DVD file. */
 #include "types.h"
 #include "dolphin/os/OSAlloc.h"
-
-typedef struct AvTexture {
-    u32 flags;
-    u16 index;
-    u16 pad06;
-    u32 object;
-} AvTexture;
-
-typedef struct AvTextureList {
-    u32 pad00;
-    void *entries;
-} AvTextureList;
-
-/* SDK DVDFileInfo. */
-typedef struct DVDFileInfo {
-    u8 block[0x30];
-    u32 startAddr;
-    u32 length;
-    void *callback;
-} DVDFileInfo;
+#include "dolphin/dvd.h"
+#include "dol/av_model.h"
+#include "dol/av_model_archive.h"
 
 DVDFileInfo av_support_dvd_file;
 
 
-extern void av_load_init_tex_obj(AvTexture *, void *, AvTextureList *);
+extern void av_load_init_tex_obj(AvTexture *, void *, struct AvTextureList *);
 extern BOOL DVDOpen(const char *path, DVDFileInfo *file);
 extern s32 DVDReadPrio(DVDFileInfo *file, void *buffer, s32 length, s32 offset, s32 priority);
 extern BOOL DVDClose(DVDFileInfo *file);
 
-void av_support_init_layer_texture(AvTexture *layer, AvTextureList *list) {
+void av_support_init_layer_texture(AvTexture *layer, struct AvTextureList *textures) {
     if (layer->flags & 0x00200000) {
-        layer->object = 0;
-    } else if (list == 0) {
-        layer->object = 0;
+        layer->object = NULL;
+    } else if (textures == NULL) {
+        layer->object = NULL;
     } else {
-        av_load_init_tex_obj(layer, (u8 *)list->entries + layer->index * 16, list);
+        av_load_init_tex_obj(layer, (u8 *)textures->entries + layer->index * 16, textures);
     }
 }
 

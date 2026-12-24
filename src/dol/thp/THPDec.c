@@ -259,15 +259,15 @@ s32 JpegDecBuildHuffLookup(ThpDec *decoder, u8 tabIndex) {
 
     for (i = 1; i <= 16; i++) {
         if (p->bits[i - 1] != 0) {
-            p->valptr[i - 1] = acc - p->huffcode[acc];
+            p->valptr[i] = acc - p->huffcode[acc];
             acc += p->bits[i - 1];
-            p->maxcode[i - 1] = p->huffcode[acc - 1];
+            p->maxcode[i] = p->huffcode[acc - 1];
         } else {
-            p->maxcode[i - 1] = -1;
-            p->valptr[i - 1] = -1;
+            p->maxcode[i] = -1;
+            p->valptr[i] = -1;
         }
     }
-    p->sentinel = 0xFFFFF;
+    p->maxcode[17] = 0xFFFFF;
     return 0;
 }
 
@@ -302,7 +302,60 @@ s32 JpegDecSetupMcu(ThpDec *d) {
 
 /* IDCT workspace: one 8x8 block of pass-1 results as paired singles */
 f32 jpeg_dec_idct_workspace[64] __attribute__((aligned(32)));
-void JpegDecDecodeBlock(u8 *self, u8 idx, s16 *out);
+void JpegDecDecodeBlock(THPDecoder *decoder, u8 idx, s16 *out);
+
+#ifndef __MWERKS__
+/* The inverse DCT of the two decoders below, for a compiler without paired singles: the AAN flow graph on rows,
+   then on columns. `step` leads to the next line of pixels, `half` to the fifth one. */
+static void host_idct8(f32 *s, s32 n) {
+    f32 a = s[0] + s[4 * n];
+    f32 b = s[0] - s[4 * n];
+    f32 c = s[2 * n] + s[6 * n];
+    f32 d = (s[2 * n] - s[6 * n]) * 1.4142135f - c;
+    f32 even0 = a + c;
+    f32 even1 = b + d;
+    f32 even2 = b - d;
+    f32 even3 = a - c;
+    f32 z13 = s[5 * n] + s[3 * n];
+    f32 z10 = s[5 * n] - s[3 * n];
+    f32 z11 = s[n] + s[7 * n];
+    f32 z12 = s[n] - s[7 * n];
+    f32 z5 = (z10 + z12) * 1.847759f;
+    f32 odd7 = z11 + z13;
+    f32 odd6 = z10 * -2.613126f + z5 - odd7;
+    f32 odd5 = (z11 - z13) * 1.4142135f - odd6;
+    f32 odd4 = z12 * 1.0823922f - z5 + odd5;
+
+    s[0] = even0 + odd7;
+    s[7 * n] = even0 - odd7;
+    s[n] = even1 + odd6;
+    s[6 * n] = even1 - odd6;
+    s[2 * n] = even2 + odd5;
+    s[5 * n] = even2 - odd5;
+    s[4 * n] = even3 + odd4;
+    s[3 * n] = even3 - odd4;
+}
+
+static void host_idct(u8 *out, const s16 *in, const f32 *q, u32 step, u32 half) {
+    f32 block[64];
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        block[i] = in[i] * q[i];
+    }
+    for (i = 0; i < 8; i++) {
+        host_idct8(&block[i * 8], 1);
+    }
+    for (i = 0; i < 8; i++) {
+        host_idct8(&block[i], 8);
+    }
+    for (i = 0; i < 64; i++) {
+        f32 pixel = (block[i] + 1024.0f) * 0.125f;
+
+        out[(i >> 5) * half + (i >> 3) % 4 * step + i % 8] = pixel <= 0.0f ? 0 : pixel >= 255.0f ? 255 : (u8)pixel;
+    }
+}
+#endif
 
 u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec) {
     register f32 kBias;
@@ -329,7 +382,7 @@ u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec) {
 
     for (x = 0; x < dec->mcux; x++) {
         for (b = 0; b < dec->nblocks; b++) {
-            JpegDecDecodeBlock((u8 *)dec, dec->mcu[b], (s16 *)dec->blocks[b]);
+            JpegDecDecodeBlock(dec, dec->mcu[b], (s16 *)dec->blocks[b]);
         }
         blk = 0;
         for (c = 0; c < dec->numComp; c++) {
@@ -349,8 +402,8 @@ u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec) {
                     in = (s16 *)dec->blocks[blk + col];
                     q = dec->quant[dec->comps[c].tq];
                     ws = jpeg_dec_idct_workspace - 2;
-                    for (i = 0; i < 8; i++) {
 #ifdef __MWERKS__
+                    for (i = 0; i < 8; i++) {
                         asm {
                             lwz coef_word, 0xc(in)
                             cmpwi coef_word, 0x0
@@ -479,14 +532,14 @@ u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec) {
                             psq_stu f9, 0x8(ws), 0, 0
                         pass1_next:
                         }
-#endif
                     }
+#endif
                     stride = dec->comps[c].width;
                     obase = dec->comps[c].dest;
                     off = xoff + y * stride;
                     ws = jpeg_dec_idct_workspace;
-                    for (i = 0; i < 4; i++) {
 #ifdef __MWERKS__
+                    for (i = 0; i < 4; i++) {
                         asm {
                             psq_l f9, 0x0(ws), 0, 0
                             psq_l f8, 0x80(ws), 0, 0
@@ -540,8 +593,10 @@ u8 JpegDecDecodeMcuRowLinear(THPDecoder *dec) {
                             psq_stux f8, out, stride, 0, 6
                             psq_stux f9, out, stride, 0, 6
                         }
-#endif
                     }
+#else
+                    host_idct(obase + off, in, q, stride, stride * 4);
+#endif
                     xoff += 8;
                 }
                 blk += (u8)comp->hs;
@@ -605,7 +660,7 @@ u8 JpegDecDecodeMcuRowTiled(THPDecoder *dec) {
 
     for (x = 0; x < dec->mcux; x++) {
         for (b = 0; b < dec->nblocks; b++) {
-            JpegDecDecodeBlock((u8 *)dec, dec->mcu[b], (s16 *)dec->blocks[b]);
+            JpegDecDecodeBlock(dec, dec->mcu[b], (s16 *)dec->blocks[b]);
         }
         blk = 0;
         for (c = 0; c < dec->numComp; c++) {
@@ -887,6 +942,8 @@ u8 JpegDecDecodeMcuRowTiled(THPDecoder *dec) {
                         psq_st f3, 0x0(lower_half_out), 0, 6
                         psq_st f2, 0x8(lower_half_out), 0, 6
                     }
+#else
+                    host_idct((u8 *)in + stride * y + xoff, (s16 *)dec->blocks[blk + col], q, 8, stride * 4);
 #endif
                     xoff += 32;
                 }
@@ -912,42 +969,15 @@ u8 JpegDecDecodeMcuRowTiled(THPDecoder *dec) {
 #include "ppc_intrinsics.h"
 #include "psvec_quant.h"
 
-struct ThpTable {
-    u8 pad_0[0x10];
-    u32 vals;
-    s32 maxcode[0x12];
-    u32 valptr[0x13];
-};
-
-struct ThpRoot {
-    u8 pad_0[0x420];
-    struct ThpTable table[0x100];
-};
-
-struct CompState {
-    u8 dc_table;
-    u8 ac_table;
-    s16 predictor;
-    u8 pad_4[0x2c];
-};
-
-struct CompStates {
-    u8 pad_0[0x6c4];
-    struct CompState comp[0x100];
-};
-
 extern const u8 jpeg_dec_zigzag_order[80];
 
 u32 JpegDecReadBits(THPDecoder *decoder, u32 count);
-s32 JpegDecDecodeHuffDc(struct ThpRoot *self, u8 index);
-s32 JpegDecDecodeHuffAc(THPDecoder *decoder, struct ThpTable *data);
+s32 JpegDecDecodeHuffDc(THPDecoder *decoder, u8 index);
+s32 JpegDecDecodeHuffAc(THPDecoder *decoder, ThpHuffTab *table);
 
-void JpegDecDecodeBlock(u8 *self, u8 idx, s16 *out) {
-    u8 *comp;
-    struct ThpTable *d;
-    s32 off;
+void JpegDecDecodeBlock(THPDecoder *decoder, u8 idx, s16 *out) {
+    ThpHuffTab *table;
     s32 n;
-    struct CompStates *state;
     s16 v;
     s32 i;
     s32 r;
@@ -957,36 +987,31 @@ void JpegDecDecodeBlock(u8 *self, u8 idx, s16 *out) {
     u8 selector;
 
     PPC_DCBZ(out, 0);
-    off = idx * 0x30;
-    comp = self + off;
-    selector = (comp[0x6c4] & 0x7F) << 1;
+    selector = (decoder->comps[idx].dc & 0x7F) << 1;
     PPC_DCBZ(out, 0x20);
-    n = JpegDecDecodeHuffDc((struct ThpRoot *)self, selector);
+    n = JpegDecDecodeHuffDc(decoder, selector);
     PPC_DCBZ(out, 0x40);
     v = 0;
     PPC_DCBZ(out, 0x60);
-    d = (struct ThpTable *)(self + (u8)((comp[0x6c5] << 1) + 1) * 0xa8 + 0x420);
+    table = &decoder->huff[(u8)((decoder->comps[idx].ac << 1) + 1)];
     if (n != 0) {
-        v = JpegDecReadBits((THPDecoder *)self, n & 0xFF);
+        v = JpegDecReadBits(decoder, n & 0xFF);
         if (PPC_CNTLZW(v) > (32 - n)) {
             v = (-1 << n) + v;
             v++;
         }
     }
-    {
-        state = (struct CompStates *)(self + off);
-        v = state->comp[0].predictor + v;
-        state->comp[0].predictor = v;
-        out[0] = v;
-    }
+    v = (s16)decoder->comps[idx].pred + v;
+    decoder->comps[idx].pred = v;
+    out[0] = v;
     i = 1;
     while (i < 64) {
-        r = JpegDecDecodeHuffAc((THPDecoder *)self, d);
+        r = JpegDecDecodeHuffAc(decoder, table);
         m = r & 0xF;
         t = r >> 4;
         if (m != 0) {
             i += t;
-            w = JpegDecReadBits((THPDecoder *)self, m);
+            w = JpegDecReadBits(decoder, m);
             if (PPC_CNTLZW(w) > (32 - m)) {
                 w = (-1 << m) + w;
                 w++;
@@ -1032,37 +1057,34 @@ u32 JpegDecReadBits(THPDecoder *decoder, u32 count) {
     return v;
 }
 
-s32 JpegDecDecodeHuffDc(struct ThpRoot *self, u8 index) {
-    struct ThpTable *table;
+s32 JpegDecDecodeHuffDc(THPDecoder *decoder, u8 index) {
+    ThpHuffTab *table;
     s32 value;
     u32 i;
 
-    table = &self->table[index];
+    table = &decoder->huff[index];
     i = 1;
-    value = JpegDecReadBit((THPDecoder *)self);
+    value = JpegDecReadBit(decoder);
     while (value > table->maxcode[i]) {
         value <<= 1;
-        value |= JpegDecReadBit((THPDecoder *)self);
+        value |= JpegDecReadBit(decoder);
         i++;
     }
-    return ((u8 *)(value + table->valptr[i]))[table->vals];
+    return *(u8 *)(value + table->valptr[i] + (uintptr_t)table->vals);
 }
 
-s32 JpegDecDecodeHuffAc(THPDecoder *decoder, struct ThpTable *data) {
-    u8 *cursor;
-    int result;
-    int index;
-    index = 1;
-    result = JpegDecReadBit(decoder);
-    cursor = (u8 *)data + 4;
+s32 JpegDecDecodeHuffAc(THPDecoder *decoder, ThpHuffTab *table) {
+    s32 value;
+    s32 i;
 
-    while (result > *(int *)(cursor + 0x14)) {
-        result <<= 1;
-        result |= JpegDecReadBit(decoder);
-        cursor += 4;
-        index += 1;
+    i = 1;
+    value = JpegDecReadBit(decoder);
+    while (value > table->maxcode[i]) {
+        value <<= 1;
+        value |= JpegDecReadBit(decoder);
+        i++;
     }
-    return *(u8 *)((((result) + (data->valptr[index])) + data->vals));
+    return *(u8 *)(value + table->valptr[i] + (uintptr_t)table->vals);
 }
 
 void JpegDecConvRow422ToYUY2(register void *d, register void *a, register void *b, register void *c, u32 n) {

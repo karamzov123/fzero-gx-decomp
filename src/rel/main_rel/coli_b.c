@@ -833,7 +833,7 @@ void car_phys_clear_track_query(TrackQuery *self) {
 /* fzgx:begin car_phys_clear_curve_cache */
 void car_phys_clear_curve_cache(void *self) {
     if (self != 0) {
-        memset(self, 0, 0x194);
+        memset(self, 0, sizeof(CurveCache));
     }
 }
 /* fzgx:end car_phys_clear_curve_cache */
@@ -842,11 +842,11 @@ void car_phys_clear_curve_cache(void *self) {
 void car_phys_reset_progress(CarProgress *self, int value) {
     if (self != 0) {
         if (value != 0) {
-            memset(self, 0, 0x1fc);
+            memset(self, 0, sizeof(CarProgress));
             self->line_cross_count = -1;
             self->gate_mask = -1;
         } else {
-            memset(self, 0, 0x117);
+            memset(self, 0, (uintptr_t)&((CarProgress *)0)->best_lap_index);
         }
         self->needs_sect_search = value;
         self->sects = &self->followed_sects[0];
