@@ -1462,67 +1462,47 @@ void operation_watch_main(void) {
 }
 
 void operation_menu_init(void) {
-    OpReplay *replay;
-    u32 *size;
-    u8 **data;
-    u8 **machine_data;
-    u8 **progress_data;
-    u8 **curve_cache;
-    u8 **track_query_data;
-    u8 res[0x5c];
-    u8 buf[0xfc];
     s32 i;
-    uintptr_t base;
     s32 j;
-    uintptr_t dest;
+    u8 file[0x5c];
+    char path[0xfc];
 
     debug_text_clear();
     fade_stop();
     screen_fade_set_alpha(0.0f);
     system_cursor.countdown = 1200;
-    replay = operation_replays;
-    size = operation_demo_replay_sizes;
-    data = operation_replay_data;
-    machine_data = operation_demo_car_data;
-    progress_data = operation_demo_progress_data;
-    curve_cache = operation_demo_curve_cache_data;
-    track_query_data = operation_demo_track_query_data[0];
     for (i = 0; i < 9; i++) {
-        sprintf((char *)buf, "operation/op_rep_%s.bin", replay->name);
-        if (load_open((const char *)buf, res) != 0) {
-            size[0] = load_get_size(res);
-            data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, size[0], "operation.c", 2454);
-            DCFlushRange(data[0], size[0] + 32);
-            load_read(res, data[0], (size[0] + 31) & ~31, 0);
-            load_close(res);
+        sprintf(path, "operation/op_rep_%s.bin", operation_replays[i].name);
+        if (load_open(path, file) != 0) {
+            operation_demo_replay_sizes[i] = load_get_size(file);
+            operation_replay_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, operation_demo_replay_sizes[i], "operation.c", 2454);
+            DCFlushRange(operation_replay_data[i], operation_demo_replay_sizes[i] + 32);
+            load_read(file, operation_replay_data[i], (operation_demo_replay_sizes[i] + 31) & ~31, 0);
+            load_close(file);
         }
-        sprintf((char *)buf, "operation/op_fzc_%s.bin", replay->name);
-        if (load_open((const char *)buf, res) != 0) {
-            machine_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
-            progress_data[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x1fc, "operation.c", 2473);
-            curve_cache[0] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0x194, "operation.c", 2474);
+        sprintf(path, "operation/op_fzc_%s.bin", operation_replays[i].name);
+        if (load_open(path, file) != 0) {
+            u8 *data;
+
+            operation_demo_car_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x620, "operation.c", 2472);
+            operation_demo_progress_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x1fc, "operation.c", 2473);
+            operation_demo_curve_cache_data[i] = alloc_zeroed_from_heap(__OSCurrHeap, 0x194, "operation.c", 2474);
             for (j = 0; j < 4; j++) {
-                track_query_data[j] = (u8 *)alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
+                operation_demo_track_query_data[i][j] = alloc_zeroed_from_heap(__OSCurrHeap, 0xc0, "operation.c", 2476);
             }
-            load_read(res, operation_stream, (load_get_size(res) + 31) & ~31, 0);
-            load_close(res);
-            base = (uintptr_t)operation_stream;
-            mem_util_copy(machine_data[0], (void *)base, 0x5a0);
-            mem_util_copy(progress_data[0], (void *)(base + 0x5a0), 0x1fc);
-            dest = base + 0x79c;
+            load_read(file, operation_stream, (load_get_size(file) + 31) & ~31, 0);
+            load_close(file);
+            data = operation_stream;
+            mem_util_copy(operation_demo_car_data[i], data, 0x5a0);
+            data += 0x5a0;
+            mem_util_copy(operation_demo_progress_data[i], data, 0x1fc);
+            data += 0x1fc;
             for (j = 0; j < 4; j++) {
-                mem_util_copy(track_query_data[j], (void *)dest, 0xc0);
-                dest += 0xc0;
+                mem_util_copy(operation_demo_track_query_data[i][j], data, 0xc0);
+                data += 0xc0;
             }
-            mem_util_copy(curve_cache[0], (void *)dest, 0x194);
+            mem_util_copy(operation_demo_curve_cache_data[i], data, 0x194);
         }
-        replay++;
-        size++;
-        data++;
-        machine_data++;
-        progress_data++;
-        curve_cache++;
-        track_query_data += 4;
     }
 }
 
