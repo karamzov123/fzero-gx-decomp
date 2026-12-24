@@ -137,17 +137,17 @@ void CalcLights(CalcLightDesc **lights, s32 useOverride, s32 in_view_space, s32 
     av_material_set_ambient_color(ambient.r / 255.0f, ambient.g / 255.0f, ambient.b / 255.0f);
     mathutil_mtxA_pop();
 }
-void CalcSingleLight(void *light) {
+void CalcSingleLight(CalcLightDesc *light) {
     CalcLightDesc *lights[2];
 
     lights[0] = light;
     lights[1] = NULL;
     CalcLights(lights, 0, 1, 0);
 }
-void GameCalcLight(void *lights) {
+void GameCalcLight(CalcLightDesc **lights) {
     CalcLights(lights, 1, 0, 0);
 }
-void CarCalcLight(void *lights) {
+void CarCalcLight(CalcLightDesc **lights) {
     CalcLights(lights, 1, 0, 1);
 }
 // Returns whether the progress differs from the one in the save data.

@@ -207,7 +207,7 @@ extern void stage_find_course_map_model(void);
 
 /* .bss */
 u32 screen_effect_noise_type = 0;
-uintptr_t screen_effect_heap_block = 0;
+u8 *screen_effect_heap_block = 0;
 u32 screen_effect_heap_size = 0; /* no retained code reads this word */
 u32 screen_effect_heap = 0;
 u32 screen_effect_prev_heap = 0;
@@ -235,16 +235,16 @@ void screen_effect_create_heap(u32 size) {
         OSPanic((const char *)screen_effect_str_screen_effect_c, 369, screen_effect_str_cant_double_create_heap);
     }
     screen_effect_heap_size = size;
-    screen_effect_heap_block = (uintptr_t)alloc_from_heap(__OSCurrHeap, size, (const char *)screen_effect_str_screen_effect_c, 372);
+    screen_effect_heap_block = alloc_from_heap(__OSCurrHeap, size, (const char *)screen_effect_str_screen_effect_c, 372);
     {
         extern int OSCreateSubHeap(void *start, void *end);
-        screen_effect_heap = OSCreateSubHeap((void *)screen_effect_heap_block, (void *)(screen_effect_heap_block + screen_effect_heap_size));
+        screen_effect_heap = OSCreateSubHeap(screen_effect_heap_block, screen_effect_heap_block + screen_effect_heap_size);
     }
 }
 
 void screen_effect_free_heap(void) {
     if (screen_effect_heap_block != 0) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)screen_effect_heap_block, (const char *)screen_effect_str_screen_effect_c, 0xf9);
+        alloc_free_to_heap(__OSCurrHeap, screen_effect_heap_block, (const char *)screen_effect_str_screen_effect_c, 0xf9);
         screen_effect_heap_block = 0;
     }
 }
