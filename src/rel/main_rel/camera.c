@@ -1,3 +1,6 @@
+#include "game/main_rel/car_types.h"
+#include "game/main_rel/car_progress.h"
+#include "game/game_camera.h"
 #include "game/bg_for_camera.h"
 #include "ppc_intrinsics.h"
 #include "game/pad_state.h"
@@ -22,15 +25,6 @@
 
 
 typedef struct {
-    u8 pad_0[0x68];
-    f32 road_flat_width;
-    u8 pad_6C[0x10];
-    u32 m_search;
-    u8 pad_80[0x98];
-    u32 lap;
-} CarProgress;
-
-typedef struct {
     u8 pad_0[0x49c];
     CarProgress *progress;
 } SoundCar;
@@ -38,10 +32,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u8 pad_0[0x475];
-    s8 camera_slot;
-} CameraCarBodyView;
 extern void free_camera_update_on_line(void);
 extern void free_camera_update_by_pad(void);
 extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
@@ -51,7 +41,7 @@ extern s8 car_get_camera_slot(s32 index);
 extern u8 free_camera_editor_open;
 extern s32 camera_get_view_kind(s32 value);
 extern f32 free_camera_ease[6];
-extern CameraCarBodyView *car_get_body(s32 index);
+extern CarBody *car_get_body(s32 index);
 #include "mathutil_data.h"
 #include "game/scene_work.h"
 #include "rel/main_rel/perspective.h"
@@ -1058,28 +1048,14 @@ s16 camera_get_3p_live_car(void) {
     return -1;
 }
 
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x44];
-    u8 mode;
-} ViewCarManagerView;
-
-typedef struct {
-    u8 pad_0[0x6];
-    s16 car_index;
-} ViewCarLiveView;
-
-
-
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
 s16 camera_get_view_car(s32 index) {
-    ViewCarManagerView * state;
+    CameraManager * state;
 {
     
-    state = (ViewCarManagerView *)camera_manager;
+    state = (CameraManager *)camera_manager;
 
     if (state == 0) {
         return -1;
@@ -1089,7 +1065,7 @@ s16 camera_get_view_car(s32 index) {
         return -1;
     }
 
-    switch ((s8)state->mode) {
+    switch ((s8)(u8)state->mode) {
     case 9:
     case 10:
         return live_camera->car_index;

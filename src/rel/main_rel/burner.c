@@ -591,11 +591,10 @@ void burner_flame_queue(BurnerQueueView *b) {
     }
 }
 
-typedef Vec3 BurnerVec;
 
 
 typedef struct {
-    BurnerVec pos;
+    Vec3 pos;
     f32 size;
     s16 rot;
     u16 flags;
@@ -603,18 +602,8 @@ typedef struct {
 } BurnerSprite;
 
 typedef struct {
-    u8 pad_0[0x4];
-    s16 index;
-    s16 kind;
-    u8 pad_8[0x74];
-    BurnerVec pos;     /* 0x7C */
-    u8 pad_88[0x3ED];
-    s8 camera_slot;              /* 0x475 */
-} BurnerCarBody;
-
-typedef struct {
     u8 pad_0[0x8];
-    BurnerVec pos;
+    Vec3 pos;
     u8 pad_14[0x10];
     void *tex;
 } BurnerFlameModel;
@@ -625,14 +614,14 @@ typedef struct {
     f32 size;
     u8 pad_28[0x1C];
     s32 frame;
-    BurnerCarBody *owner;
-    BurnerVec worldDir;
-    BurnerVec worldPos;
+    CarBody *owner;
+    Vec3 worldDir;
+    Vec3 worldPos;
     u8 pad_64[0xC];
     s16 angle;
     f32 strength;
-    BurnerVec trail[4][21];
-    BurnerVec color;
+    Vec3 trail[4][21];
+    Vec3 color;
     u8 mtx[0x30];
     f32 brightness;
     s32 burstTimer;
@@ -644,7 +633,7 @@ typedef struct {
 } BurnerDrawNode;
 
 
-extern f32 burner_calc_near_camera_fade(BurnerCarBody *owner);
+extern f32 burner_calc_near_camera_fade(CarBody *owner);
 extern f32 mathutil_vec_cos_between(void *, void *);
 extern int camera_is_view_driving(u8);
 extern void bg_draw_sprite_list(s32, BurnerSprite *);
@@ -679,12 +668,12 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
     BurnerDrawView *b = event->burner;
     s16 ang;
     BurnerFlameModel *em;
-    BurnerCarBody *owner = b->owner;
+    CarBody *owner = b->owner;
     s32 i;
-    BurnerVec pos;
-    BurnerVec dir;
-    BurnerVec fwd;
-    BurnerVec color;
+    Vec3 pos;
+    Vec3 dir;
+    Vec3 fwd;
+    Vec3 color;
     f32 size;
     f32 bright;
     f32 strength;
@@ -752,7 +741,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         }
         if (test_sphere_in_frustum(&emit->pos, sz)) {
             BurnerSprite p;
-            BurnerVec c;
+            Vec3 c;
             gx_cache_load_tex_obj(emit->tex, 0);
             p.flags = 0;
             p.pos = emit->pos;
@@ -781,7 +770,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         }
         if (test_sphere_in_frustum(&emit->pos, sz)) {
             BurnerSprite p;
-            BurnerVec c;
+            Vec3 c;
             z = LC_MTX[11];
             psvec_set(&pos, z, LC_MTX[7], LC_MTX[3]);
             burner_pull_to_camera(z, 1.7f);
@@ -817,7 +806,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                 sz = pers_tan * (sz * (-0.2f * pos.z));
                 if (test_sphere_in_frustum(&emit->pos, sz)) {
                     BurnerSprite p;
-                    BurnerVec c;
+                    Vec3 c;
                     z = pos.z;
                     burner_pull_to_camera(z, 2.0f);
                     gx_cache_load_tex_obj(emit->tex, 0);
@@ -861,7 +850,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
         fa = -(fa * size / (pos.z * pers_tan));
         if (fa > 0.05f) {
             GXColor col;
-            BurnerVec c;
+            Vec3 c;
             s32 n;
             BurnerSprite *pp;
             f32 rem;
@@ -945,7 +934,7 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                     for (i = 0; i < 4; i++) {
                         BurnerSprite sprites[21];
                         GXColor col;
-                        BurnerVec c;
+                        Vec3 c;
                         s32 n;
                         BurnerSprite *pp;
                         s32 j;
@@ -981,8 +970,8 @@ void burner_flame_draw_node(BurnerDrawNode *event) {
                         camera_get_view_follow_mtx(camera_get_current_view(), av_system_mathutil_data->mtxA);
                         mathutil_mtxA_set_translate(&b->worldPos);
                         for (j = 0; rem > 0.0f; rem -= 0.5f, j++) {
-                            BurnerVec *newest = &b->trail[burner_trail_index][j];
-                            BurnerVec *older = &b->trail[i][j];
+                            Vec3 *newest = &b->trail[burner_trail_index][j];
+                            Vec3 *older = &b->trail[i][j];
                             f32 dist_sq = mathutil_vec_distance_sq(older, newest);
                             if (dist_sq < 0.05) {
                                 continue;
@@ -1041,7 +1030,7 @@ static inline f32 clampz(f32 t)
 }
 
 /* 0 when the car is close to the current camera, rising to 1 at a squared distance of 50 */
-f32 burner_calc_near_camera_fade(BurnerCarBody *owner)
+f32 burner_calc_near_camera_fade(CarBody *owner)
 {
     Vec3 camera;
     f32 r = 1.0f;

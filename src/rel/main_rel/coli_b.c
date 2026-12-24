@@ -72,31 +72,6 @@ typedef struct {
     u8 cleared_float_to_normal_force[0x5c - 0x4];
 } Corner;
 
-/* car_phys_apply_steer_torque */
-typedef struct {
-    u32 flags;                  // 0x0
-    u8 index_to_grip_factor[0x14 - 0x4];
-    f32 steer_torque;                    // 0x14
-    f32 slide_steer_torque;                    // 0x18
-    u8 pad_1c[0xa4 - 0x1c];
-    f32 angular_momentum_y;                    // 0xa4
-    u8 pad_a8[0x1f8 - 0xa8];
-    f32 slide;                   // 0x1f8
-    f32 steer;                   // 0x1fc
-    u8 accel_brake_and_unread_float[0x20c - 0x200];
-    f32 prev_steer;                   // 0x20c
-    u8 points_to_thrust_cut_frames[0x244 - 0x210];
-    Corner corner[4];           // 0x244
-} ColObj;
-
-/* car_phys_apply_angular_momentum */
-typedef struct {
-    f32 pad[43];
-    f32 inertia_x;
-    f32 inertia_y;
-    f32 inertia_z;
-} CarInertiaView;
-
 /* car_phys_calc_draw_mtx */
 typedef struct {
     f32 x;
@@ -231,7 +206,7 @@ int car_phys_take_damage(CarBody *self, f32 value);
 void car_phys_crash(CarBody *self);
 void car_phys_finish_race(CarBody *self);
 s32 car_phys_sweep_spheres(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *flag, f32 p, f32 q);
-f32 car_phys_apply_steer_torque(ColObj *p);
+f32 car_phys_apply_steer_torque(CarBody *p);
 void car_phys_apply_drive(CarBody *p, void *momentum, f32 steer_torque);
 void car_phys_update_drift_flags(CarBody *self);
 s32 car_phys_calc_course_push(CarBody *m);
@@ -244,7 +219,7 @@ void car_phys_hit_mine(CarBody *r);
 void car_phys_check_surfaces(CarBody *self);
 void car_phys_update_attacks(CarBody *self);
 void car_phys_begin_frame(CarBody *p, u32 *out, void *normal);
-void car_phys_apply_angular_momentum(CarInertiaView *body, Vec3 *src, f32 bias);
+void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias);
 void car_phys_apply_torque(CarBody *self, Vec3 *vec, void *force);
 void car_phys_apply_gravity_and_align(CarBody *p);
 void car_phys_apply_drag(CarBody *p);
@@ -1487,7 +1462,7 @@ s32 car_phys_sweep_spheres(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, f32 *out, s32 *fl
 
 // 0x5c
 
-f32 car_phys_apply_steer_torque(ColObj *p) {
+f32 car_phys_apply_steer_torque(CarBody *p) {
     f32 torque, v, s;
     u32 flags = p->flags;
     int i;
@@ -1499,7 +1474,7 @@ f32 car_phys_apply_steer_torque(ColObj *p) {
     v = 1.0f;
     s = 0.25f;
     for (i = 0; i < 4; i++) {
-        if (p->corner[i].flags & 4) {
+        if (p->corners[i].flags & 4) {
             v -= s;
         }
     }
@@ -1514,10 +1489,10 @@ f32 car_phys_apply_steer_torque(ColObj *p) {
 
     {
         f32 t = 1.5f * torque;
-        p->angular_momentum_y += t;
+        p->angular_momentum.y += t;
     }
-    if (PPC_FABS(p->angular_momentum_y) < 1.0) {
-        p->angular_momentum_y = 0.0f;
+    if (PPC_FABS(p->angular_momentum.y) < 1.0) {
+        p->angular_momentum.y = 0.0f;
     }
     p->prev_steer = p->steer;
     return torque;
@@ -2996,7 +2971,7 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
 /* fzgx:end car_phys_begin_frame */
 
 /* fzgx:begin car_phys_apply_angular_momentum */
-void car_phys_apply_angular_momentum(CarInertiaView *body, Vec3 *src, f32 bias)
+void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
 {
     Vec3 v;
     Mtx mtx;

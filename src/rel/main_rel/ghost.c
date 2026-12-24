@@ -106,11 +106,6 @@ u16 ms;
 } GhostGoalTime;
 typedef Vec3 V3;
 typedef V3 GVec;
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} GhostVec;
 typedef struct GhostVec4 {
     f32 x;
     f32 y;
@@ -216,22 +211,6 @@ typedef struct {
     u16 lap_progress;
     u8 pad8[8];
 } GhostKey;
-typedef struct {
-    u32 flags;
-    s16 index;
-    s16 kind;
-    u8 pad_8[0x7C - 0x8];
-    GhostVec pos;
-    u8 pad_88[0xEC - 0x88];
-    u8 body_mtx[0x14C - 0xEC];
-    u8 mtx[0x200 - 0x14C];
-    f32 accel;
-    u8 pad_204[0x224 - 0x204];
-    f32 engine_speed;
-    u8 pad_228[0x475 - 0x228];
-    u8 camera_slot;
-    u8 pad_476[0x620 - 0x476];
-} GhostCarBody;
 typedef struct {
     f32 m[3][4];
 } GhostMtx;
@@ -650,7 +629,7 @@ CarLoadEntry ghost_car_load_entry[5];
 
 GMtx ghost_draw_mtxs[5];
 
-GhostCarBody ghost_car_bodies[5];
+CarBody ghost_car_bodies[5];
 
 char *ghost_replay_event_names[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
 
@@ -5592,7 +5571,7 @@ void ghost_reset_story_start_timer(void) {
 void StoryGhostStartDisp(void) {
     GhostMtx mtx;
     GhostQuat quat;
-    GhostVec pos;
+    Vec3 pos;
     f32 height;
     f32 scale;
     f32 lab_t4;

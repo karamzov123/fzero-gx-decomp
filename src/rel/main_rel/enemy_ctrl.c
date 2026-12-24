@@ -1,4 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+#include "game/main_rel/car_types.h"
+#include "game/main_rel/car_progress.h"
 #include "types.h"
 #include "rel/main_rel/load_api.h"
 #include "dol/mem_util.h"
@@ -149,28 +151,6 @@ typedef struct {
 } Machine;
 
 typedef struct {
-    u8 pad_0[0x7C];
-    u32 m_search;
-    u8 pad_80[4];
-    f32 road_width;
-    s32 branch_record_count;
-    s32 branch;
-    u8 pad_90[0x68];
-    f32 race_distance;
-    u8 pad_FC[4];
-    f32 lap_distance;
-    u16 yaw_on_road;
-    u8 pad_106[2];
-    f32 rel_xpos;
-    u8 pad_10C[9];
-    u8 rank;
-    u8 pad_116[2];
-    s32 lap;
-} Progress;
-
-
-
-typedef struct {
     u8 pad_0[0x1C];
     s32 laneCount;
     u8 pad_20[0x3E0];
@@ -187,19 +167,6 @@ typedef struct CpuOutput {
     f32 slide;
 } CpuOutput;
 
-typedef struct CpuOutputCar {
-    u32 flags;
-    u8 pad_4[0x1f0];
-    f32 pitch;
-    f32 slide;
-    f32 steer;
-    f32 accel;
-    f32 brake;
-    u8 pad_208[0x27c];
-    CpuOutput *cpu_driver;
-} CpuOutputCar;
-
-
 extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);
 extern void *stcoli_get_cpu_zones(void);
 extern void *coli_get_state(void);
@@ -211,7 +178,7 @@ extern s32 coli_find_sect_at_distance(f32 *out, s32 start, f32 x);
 #define coli_find_sect_at_distance(out, pos, prev) (coli_find_sect_at_distance)((out), (s32)(prev), (pos))
 #endif
 extern Machine *car_get_body(s32 index);
-extern Progress *car_get_progress(s32 index);
+extern CarProgress *car_get_progress(s32 index);
 extern f32 car_get_speed(s32 index);
 extern u8 car_get_count(void);
 extern u32 car_has_drifting_corner(u32 index);
@@ -734,7 +701,7 @@ void enemy_ctrl_setup_cars(Machine *racer) {
 }
 
 void EnemyTotalControlMain(Machine *cars) {
-    Progress *progress;
+    CarProgress *progress;
     u32 i;
     u32 j;
     CpuBlock *cpu;
@@ -943,7 +910,7 @@ static inline s16 cpu_find_slot(u32 zone) {
 
 /* the state the race position asks for */
 
-static inline u8 cpu_wanted_state(Progress *prog) {
+static inline u8 cpu_wanted_state(CarProgress *prog) {
     if (cpu_best_player_rank >= prog->rank) {
         return 0;
     } else if (cpu_worst_player_rank > prog->rank) {
@@ -962,8 +929,8 @@ void EnemyControlMain(Machine *car) {
     s32 slot;
     f32 v[3];
     f32 distance;
-    Progress *prog;
-    Progress *other;
+    CarProgress *prog;
+    CarProgress *other;
     CpuZone *zone;
     f32 road_width;
     u32 zi;
@@ -1829,7 +1796,7 @@ void EnemyControlMain(Machine *car) {
     ai->last_pos = prog->lap_distance;
 }
 
-void enemy_ctrl_apply_ai_output(CpuOutputCar *self) {
+void enemy_ctrl_apply_ai_output(CarBody *self) {
     CpuOutput *data = self->cpu_driver;
 
     self->steer = data->steer;
