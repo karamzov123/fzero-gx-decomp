@@ -323,23 +323,6 @@ typedef struct {
 typedef struct CarDebugTexObj CarDebugTexObj;
 
 /* car_draw_model_tex_info */
-typedef struct CarDbgEntry {
-    u32 flags;
-    u16 id;
-    u8 pad_06[2];
-    CarDebugTexObj *data;
-    u8 pad_0C[0x14];
-} CarDbgEntry;
-
-/* car_draw_model_tex_info */
-typedef struct CarDbgObj {
-    u8 pad_00[0x18];
-    u16 count;
-    u8 pad_1A[0x26];
-    CarDbgEntry entries[1];
-} CarDbgObj;
-
-/* car_draw_model_tex_info */
 typedef struct CarDbgRect {
     f32 z;
     f32 x1;
@@ -734,7 +717,7 @@ void *car_get_vtx_percent_ptr(void);
 f32 car_get_side_gap(u32 a, s32 b);
 f32 car_get_course_gap(u32 a, s32 b);
 void car_print_tex_list(EntryTable *table);
-void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale);
+void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale);
 u32 car_get_kind_flags(s16 index);
 s16 car_get_cost(s16 index);
 u32 car_is_owned(s16 car_type);
@@ -4695,7 +4678,7 @@ void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 
 
 /* fzgx:begin car_draw_main_model */
 void car_draw_main_model(Car *car, s8 index, f32 alpha) {
-    CarModelItem *item;
+    AvTexture *item;
     int i;
     int kind;
     u32 flag;
@@ -4713,10 +4696,10 @@ void car_draw_main_model(Car *car, s8 index, f32 alpha) {
     }
 
     kind = car->kind;
-    item = model->items;
+    item = (AvTexture *)(model + 1);
     flag = car->flags & 0x00100000;
 
-    for (i = 0; i < model->ntex; i++, item++) {
+    for (i = 0; i < model->textureCount; i++, item++) {
         if (!(item->flags & 0x00020000)) {
             continue;
         }
@@ -7854,9 +7837,9 @@ void car_print_tex_list(EntryTable *table) {
 /* fzgx:end car_print_tex_list */
 
 /* fzgx:begin car_draw_model_tex_info */
-void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale) {
-    CarDbgEntry *entries;
-    CarDbgEntry *e;
+void car_draw_model_tex_info(AvModel *obj, s8 tex_index, s16 x, s16 y, u32 value, f32 scale) {
+    AvTexture *entries;
+    AvTexture *e;
     s8 i;
     f32 cx;
     f32 cy;
@@ -7870,32 +7853,32 @@ void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 val
     u32 wrap_t;
     u8 has_mipmap;
 
-    entries = obj->entries;
+    entries = (AvTexture *)(obj + 1);
     cx = (x - 320.0f) / 320.0f;
     cy = (y - 240.0f) / 240.0f;
 
     rect.flag = (pad_any_buttons.held.buttons >> 11) & 1;
     mem_util_set((void *)&rect, 0, sizeof(rect));
     mem_util_copy(&rect.value, &value, 4);
-    tex_index = MIN(tex_index, obj->count - 1);
+    tex_index = MIN(tex_index, obj->textureCount - 1);
     debug_text_set_pos(x, y);
     if (obj != NULL && entries != NULL) {
-        debug_text_printf("%2d/%2d\n", tex_index + 1, obj->count);
+        debug_text_printf("%2d/%2d\n", tex_index + 1, obj->textureCount);
     }
     e = entries;
-    for (i = 0; i < obj->count; e++, i++) {
+    for (i = 0; i < obj->textureCount; e++, i++) {
         if (i != tex_index) {
             continue;
         }
         if (e != NULL) {
-            debug_text_printf("texno[%2d]\n", e->id);
+            debug_text_printf("texno[%2d]\n", e->index);
         }
-        if (e == NULL || e->data == NULL) {
+        if (e == NULL || e->object == NULL) {
             debug_text_printf("NULL\n");
         } else if (e->flags & 0x200000) {
             debug_text_printf("CmnTex\n");
         } else {
-            GXGetTexObjAll(e->data, &image_ptr, &width, &height, &tex_format, &wrap_s, &wrap_t, &has_mipmap);
+            GXGetTexObjAll(e->object, &image_ptr, &width, &height, &tex_format, &wrap_s, &wrap_t, &has_mipmap);
             rect.x0 = cx;
             rect.y0 = cy;
             t = scale * ((f32)width / height);
@@ -7904,7 +7887,7 @@ void car_draw_model_tex_info(CarDbgObj *obj, s8 tex_index, s16 x, s16 y, u32 val
             rect.y1 = cy + MIN(t, scale);
             rect.z = -1.0f;
             debug_text_printf("%3dX%3d\n", width, height);
-            render_draw_texture_preview(e->data, &rect);
+            render_draw_texture_preview(e->object, &rect);
         }
     }
 }

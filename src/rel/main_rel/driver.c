@@ -1,3 +1,4 @@
+#include "dol/av_model_archive.h"
 #include "game/driver.h"
 #include "game/driver_pose.h"
 #include "game/main_rel/car_types.h"
@@ -29,10 +30,6 @@ typedef struct {
     char *reg_save_area;
 } DriverVaListState;
 
-typedef struct Resource {
-    u8 pad_0[8];
-    void *file;
-} Resource;
 
 struct DriverDrawModel {
 	u8 pad_0[4];
@@ -171,7 +168,7 @@ static inline void driver_copy_textures(Car *entry, s32 variant) {
     s32 j;
     Driver *slot;
     s8 chara_id;
-    Resource *resource;
+    struct AvTextureList *resource;
 
     car_kind = entry->kind;
     for (j = 0; j < 3; j++) {
@@ -189,7 +186,7 @@ static inline void driver_copy_textures(Car *entry, s32 variant) {
                     sprintf(buffer, driver_texture_variant_format, rob_chara_file_names[chara_id], variant);
                 }
                 resource = mdlload_texture_list(buffer);
-                mem_util_copy((void *)av_load_get_texture_data(((Resource *)slot->textures)->file, 0),
+                mem_util_copy((void *)av_load_get_texture_data(((struct AvTextureList *)slot->textures)->file, 0),
                             (void *)av_load_get_texture_data(resource->file, 0), av_disp_calc_tex_size(resource));
                 av_load_free_texture_list(resource);
             }

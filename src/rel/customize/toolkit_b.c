@@ -7,6 +7,7 @@
 #include "rel/customize/customize_state.h"
 #include "game/game_progress.h"
 #include "game/light.h"
+#include "dol/av_model.h"
 #include "game/scene_models.h"
 #include "dol/gxutil.h"
 #include "dol/mathutil.h"
@@ -51,14 +52,8 @@ extern s16 customize_cursor_car;
 /* ---- main.rel ---- */
 /* a loaded model: textures with flag 0x20000 take their matrix from objput_set_tex_mtx */
 typedef struct {
-    u32 flags;
-    u8 pad_4[0x1C];
-} CustomizeTexture;
-typedef struct {
-    u8 pad_0[0x18];
-    u16 texture_count;
-    u8 pad_1A[0x26];
-    CustomizeTexture textures[1];
+    AvModel header;
+    AvTexture textures[1];
 } CustomizeShape;
 
 typedef struct {
@@ -1352,11 +1347,11 @@ s32 customize_item_shop_view_callback(void) {
 void customize_draw_base(void) {
     s16 i;
     CustomizeShape *shape;
-    CustomizeTexture *texture;
+    AvTexture *texture;
 
     shape = (CustomizeShape *)scene_models[SCENE_MODELS_CUSTOM]->entries[0].model;
     texture = shape->textures;
-    for (i = 0; i < shape->texture_count; i++, texture++) {
+    for (i = 0; i < shape->header.textureCount; i++, texture++) {
         if (texture->flags & 0x20000) {
             objput_load_or_clear_tex_mtxs(1);
             mathutil_mtx_from_identity(av_system_mathutil_data->scratchMtx);

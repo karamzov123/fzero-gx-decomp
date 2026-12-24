@@ -1089,8 +1089,8 @@ void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
 }
 
 
-int bg_met_register_model(int index, u32 *value) {
-    BackgroundWork *obj = current_background.work;
+int bg_met_register_model(int index, void **value) {
+    BgMetCometField *obj = (BgMetCometField *)current_background.work;
 
     switch (index) {
     case 0:

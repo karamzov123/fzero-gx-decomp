@@ -10,6 +10,7 @@
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
 #include "types.h"
+#include "dol/av_model.h"
 #include "game/main_rel/course_work.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -83,14 +84,14 @@ void bg_san_init(void) {
 
     view_count = camera_get_view_count();
     obj = current_background.work;
-    obj->spot_light_count = 0;
+    ((BgSanWork *)obj)->spots.count = 0;
     background_init_common();
     obj->cloud_brightness = (0.0f);
     bg_san_init_dust(obj);
 
-    if (obj->distort_texture != 0
+    if (((BgSanWork *)obj)->distort_texture != 0
         && (view_count == 1 || (view_count == 2 && camera_get_2p_split_type() == 1))) {
-        screen_effect_set_distort_tex((void *)obj->distort_texture);
+        screen_effect_set_distort_tex(((BgSanWork *)obj)->distort_texture);
     } else {
         screen_effect_free_all();
         screen_effect_free_heap();
@@ -450,10 +451,10 @@ void bg_san_draw_dust_particle(BgSanDustNode *node) {
 	u32 stackbuf[3];
 	uintptr_t handle;
 	BgSanDustSource *src;
-	u32 *model_words;
+	AvModel *model;
 
 	src = node->source;
-	model_words = (u32 *)effect_models->entries[EFFECT_MODEL_46].model;
+	model = effect_models->entries[EFFECT_MODEL_46].model;
 	mathutil_mtxA_from_mtxB();
 	mathutil_mtxA_tf_point(src, stackbuf);
 	mathutil_mtxA_from_translate(stackbuf);
@@ -467,7 +468,7 @@ void bg_san_draw_dust_particle(BgSanDustNode *node) {
 	obj.color.bytes[3] = 0xFF;
 	obj.flags |= 2;
 	obj.cull_radius = 2.0 * obj.half_size;
-	handle = model_words[9];
+	handle = (uintptr_t)model->textureObjects;
 	gx_cache_set_num_chans(0);
 	gx_cache_set_cull_mode(1);
 	gx_cache_load_tex_obj((void *)handle, 0);
@@ -953,19 +954,10 @@ void bg_san_draw_spot_lights(BgSanWork *work, u32 view_count_mask) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0x24];
-    u32 textureObjects;
-} FnInputData;
-
-typedef struct {
-    FnInputData *model;
-} FnInput;
-
-u32 bg_san_register_model(s32 index, FnInput *input) {
-    FnInputData *data = input->model;
-    BackgroundWork *state = current_background.work;
-    u32 value = data->textureObjects;
+u32 bg_san_register_model(s32 index, AvModel **input) {
+    AvModel *data = *input;
+    BgSanWork *state = (BgSanWork *)current_background.work;
+    void *value = data->textureObjects;
 
     switch (index) {
     case 0:
@@ -975,13 +967,13 @@ u32 bg_san_register_model(s32 index, FnInput *input) {
         state->unread_model_1_textures = value;
         break;
     case 2:
-        if (((BgSanWork *)state)->flag_model_a == 0) {
-            ((BgSanWork *)state)->flag_model_a = data;
+        if (state->flag_model_a == 0) {
+            state->flag_model_a = data;
         }
         break;
     case 3:
-        if (((BgSanWork *)state)->flag_model_b == 0) {
-            ((BgSanWork *)state)->flag_model_b = data;
+        if (state->flag_model_b == 0) {
+            state->flag_model_b = data;
         }
         break;
     }
@@ -989,58 +981,45 @@ u32 bg_san_register_model(s32 index, FnInput *input) {
     return 1;
 }
 
-typedef struct {
-    CourseObject *object;
-    u8 pad_4[0x4];
-    u32 flags;
-    u8 pad_C[0xA0];
-} BgSanSpotLight;
-
-typedef struct {
-    u8 pad_0[0x6D4];
-    s32 light_count;
-    BgSanSpotLight lights[1];
-} BgSanSpotLightWork;
-
 s32 bg_san_register_entry(s32 rule, CourseObject *object) {
-    BgSanSpotLightWork *base = (BgSanSpotLightWork *)current_background.work;
+    BgSanWork *base = (BgSanWork *)current_background.work;
 
     switch (rule) {
     case 0:
-        base->lights[base->light_count].flags |= 0x40000000;
-        base->lights[base->light_count].flags |= 0x10000000;
-        base->lights[base->light_count].object = object;
-        base->light_count += 1;
-        if (base->light_count >= 0x20) {
+        base->spots.lights[base->spots.count].flags |= 0x40000000;
+        base->spots.lights[base->spots.count].flags |= 0x10000000;
+        base->spots.lights[base->spots.count].object = object;
+        base->spots.count += 1;
+        if (base->spots.count >= 0x20) {
             OSPanic("bg_san.c", 0x4E7, "SPOT LIGHT OVER!");
         }
         break;
     case 1:
-        base->lights[base->light_count].flags |= 0x40000000;
-        base->lights[base->light_count].flags |= 0x20000000;
-        base->lights[base->light_count].object = object;
-        base->light_count += 1;
-        if (base->light_count >= 0x20) {
+        base->spots.lights[base->spots.count].flags |= 0x40000000;
+        base->spots.lights[base->spots.count].flags |= 0x20000000;
+        base->spots.lights[base->spots.count].object = object;
+        base->spots.count += 1;
+        if (base->spots.count >= 0x20) {
             OSPanic("bg_san.c", 0x4EE, "SPOT LIGHT OVER!");
         }
         break;
     case 2:
-        base->lights[base->light_count].flags |= 0x40000000;
-        base->lights[base->light_count].flags |= 0x10000000;
-        base->lights[base->light_count].flags |= 0x08000000;
-        base->lights[base->light_count].object = object;
-        base->light_count += 1;
-        if (base->light_count >= 0x20) {
+        base->spots.lights[base->spots.count].flags |= 0x40000000;
+        base->spots.lights[base->spots.count].flags |= 0x10000000;
+        base->spots.lights[base->spots.count].flags |= 0x08000000;
+        base->spots.lights[base->spots.count].object = object;
+        base->spots.count += 1;
+        if (base->spots.count >= 0x20) {
             OSPanic("bg_san.c", 0x4F6, "SPOT LIGHT OVER!");
         }
         break;
     case 3:
-        base->lights[base->light_count].flags |= 0x40000000;
-        base->lights[base->light_count].flags |= 0x20000000;
-        base->lights[base->light_count].flags |= 0x08000000;
-        base->lights[base->light_count].object = object;
-        base->light_count += 1;
-        if (base->light_count >= 0x20) {
+        base->spots.lights[base->spots.count].flags |= 0x40000000;
+        base->spots.lights[base->spots.count].flags |= 0x20000000;
+        base->spots.lights[base->spots.count].flags |= 0x08000000;
+        base->spots.lights[base->spots.count].object = object;
+        base->spots.count += 1;
+        if (base->spots.count >= 0x20) {
             OSPanic("bg_san.c", 0x4FE, "SPOT LIGHT OVER!");
         }
         break;

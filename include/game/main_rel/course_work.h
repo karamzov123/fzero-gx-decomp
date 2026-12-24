@@ -100,7 +100,9 @@ typedef struct CourseFlag {
 
 /* bg_san (bg_san.c) */
 typedef struct BgSanWork {
-    u8 pad_0000[0x6D4];
+    u8 pad_0000[0x6CC];
+    void *distort_texture;
+    void *unread_model_1_textures;
     SpotLightList spots;
     void *flag_model_a;
     void *flag_model_b;

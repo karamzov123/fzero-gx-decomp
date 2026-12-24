@@ -13,8 +13,8 @@ typedef struct PartSelection {
 
 typedef struct CarPartLod {
     u32 count;
-    struct CarModel *models;
-    struct CarModel **entries;
+    struct AvModel *models;
+    struct AvModel **entries;
 } CarPartLod;
 
 /* Three 0x360-byte records per vehicle. car_load_race_cars assigns each machine

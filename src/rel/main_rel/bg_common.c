@@ -1770,18 +1770,8 @@ extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 
 /* local views of the two models this function reads from the common model list (scene_models[2]): a texture
  * count at 0x18 and 0x20-byte texture records from 0x40, each with a GXTexObj pointer at 0x8 and a flag at 0xD */
 typedef struct {
-    u8 pad_0[0x8];
-    void *object;
-    u8 pad_C;
-    u8 replaceable;
-    u8 pad_E[0x12];
-} StarterCompoTexture;
-
-typedef struct {
-    u8 pad_0[0x18];
-    u16 textureCount;
-    u8 pad_1A[0x26];
-    StarterCompoTexture textures[1];
+    AvModel header;
+    AvTexture textures[1];
 } StarterCompoModel;
 
 
@@ -1794,7 +1784,7 @@ void starter_load_compo(void) {
     StarterCompoModel *model;
     s16 k;
     s16 i;
-    StarterCompoTexture *tex;
+    AvTexture *tex;
     u32 size;
 
     load_queue_file("jpeg/compo.arc", 3);
@@ -1842,7 +1832,7 @@ void starter_load_compo(void) {
     for (j = 0; j < 2; j++) {
         model = models[j];
         tex = model->textures;
-        for (k = 0; k < model->textureCount; k++) {
+        for (k = 0; k < model->header.textureCount; k++) {
             if (tex->replaceable == 1) {
                 starter_compo_tex_objs[starter_compo_tex_obj_count++] = (uintptr_t)tex->object;
                 GXInitTexObj(tex->object, starter_compo_images[starter_compo_image_index], 0x80,

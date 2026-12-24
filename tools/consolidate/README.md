@@ -21,6 +21,7 @@ Run from the repository root; dry-run first.
 | `hostlink.py [--types] [--undefined]` | compiles every file for the host, links each module, and counts symbols that files declare with different types and symbols a port must supply |
 | `hostrun.py [AREA...]` | runs, on the host and with sanitizers, the code that needs no graphics, sound or console hardware, and compares it with references |
 | `hostgx.py` | records what the GX library and the drawing code write to the graphics FIFO on the host, decodes it strictly, and compares registers and vertices with the inputs |
+| `hostmodel.py [REGEX]` | loads every model and texture file of your own discs with the game's loader on a 64-bit little-endian host, with sanitizers, and compares the result with a separate reading of the file; `hostmodel_convert.py` is the converter, a reference for a port |
 | `proto_pairs.py [FILE...]` | lists prototypes written once for MWCC and once for other compilers; `hostlink.py` sees only the second form |
 | `sizes64.py` | lists literal sizes in allocations, clears and copies of objects that contain pointers, so they are wrong where a pointer has 8 bytes |
 | `shiftable.py [--list] [--self-test]` | after a build: links the DOL and all RELs again with padding in front of every object, into `build/<VERSION>/shift/`, and lists words, register offsets, buffer alignments and REL table entries that depend on the old layout (about 5 s; `--self-test` hides addresses in copies of objects and must find them). Growing a struct needs a compile and is not covered |

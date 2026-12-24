@@ -8,6 +8,7 @@
 #include "msl/stdio.h"
 #include "dolphin/os/OSError.h"
 #include "rel/main_rel/heap.h"
+#include "dol/av_material.h"
 #include "dol/av_model.h"
 #include "dol/av_model_archive.h"
 #include "game/course_data.h"
@@ -19,11 +20,6 @@
 
 
 
-
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x1C];
-} ColiModelTexture;
 
 typedef struct {
     AvModelArchive *archive;
@@ -95,9 +91,9 @@ static inline AvModel *stcoli_find_model(CourseModelLod *elem, ColiModelSet **li
 }
 
 void stcoli_bind_groups(ColiModelSet **model_sets) {
-    ColiModelTexture *bits;
+    AvTexture *bits;
     u16 *idx;
-    u8 *hdr;
+    AvMaterial *material;
     s32 n;
     s32 i;
     AvModel *found;
@@ -110,10 +106,10 @@ void stcoli_bind_groups(ColiModelSet **model_sets) {
         for (j = 0; j < g->count; j++, e++) {
             e->model = found = stcoli_find_model(e, model_sets);
             if (found != 0 && found->opaqueCount == 1 && found->translucentCount == 0) {
-                bits = (ColiModelTexture *)((u8 *)found + 0x40);
-                hdr = (u8 *)found + found->materialOffset;
-                n = hdr[0x12];
-                idx = (u16 *)(hdr + 0x16);
+                bits = (AvTexture *)(found + 1);
+                material = (AvMaterial *)((u8 *)found + found->materialOffset);
+                n = material->textureCount;
+                idx = material->textures;
                 for (; n > 0; n--) {
                     if (bits[*idx].flags & 1) {
                         e->flags |= 0x10;

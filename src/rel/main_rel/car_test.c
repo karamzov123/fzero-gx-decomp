@@ -209,12 +209,12 @@ static void disp_model_info(CarTest *test, CarModelInfo *info) {
         model = info->model;
         debug_text_printf("center    :%2.2f %2.2f %2.2f\n", model->center.x, model->center.y, model->center.z);
         debug_text_printf("radius    :%2.2f\n", model->radius);
-        debug_text_printf("ntex      :%d\n", model->ntex);
+        debug_text_printf("ntex      :%d\n", model->textureCount);
     } else {
         model = test->cars[test->car].lods[test->lod].models[test->model];
         debug_text_printf("center    :%2.2f %2.2f %2.2f\n", model->center.x, model->center.y, model->center.z);
         debug_text_printf("radius    :%2.2f\n", model->radius);
-        debug_text_printf("ntex      :%d\n", model->ntex);
+        debug_text_printf("ntex      :%d\n", model->textureCount);
     }
 }
 
@@ -673,7 +673,7 @@ void car_test_update(CarTest *test) {
                 tex_step++;
             }
             {
-                s32 tex_count = (s8)(*test->cars[test->car].lods[test->lod].models)->ntex;
+                s32 tex_count = (s8)(*test->cars[test->car].lods[test->lod].models)->textureCount;
 
                 if (tex_step != 0) {
                     s32 last = tex_count - 1;
