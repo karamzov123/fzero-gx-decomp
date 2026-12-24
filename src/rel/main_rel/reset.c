@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/lg.h"
 #include "dolphin/vi.h"
 #include "msl/string.h"
 #include "dolphin/os/OSError.h"
@@ -9,7 +10,6 @@
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/sound_api.h"
 
-extern void LGExit(void);
 extern void (*av_frame_set_timeout_callback(void (*callback)(void)))(void);
 extern void av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);

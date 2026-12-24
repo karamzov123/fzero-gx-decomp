@@ -5,6 +5,7 @@
  * loop, a state word is reloaded after a store to it). With it the plain source below gives retail's instructions in
  * all 37 functions. tools/download_tool.py installs it from the pinned mweppc release. */
 #include "types.h"
+#include "dol/lg.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
@@ -16,18 +17,6 @@ typedef struct LGFlags {
     u8 disconnected : 1;
     u8 rest : 6;
 } LGFlags;
-
-typedef struct LGStatus {
-    u16 buttons;
-    u8 flags;
-    s8 wheel;
-    u8 accel;
-    u8 brake;
-    s8 combined;
-    u8 left_paddle;
-    u8 right_paddle;
-    s8 err;
-} LGStatus;
 
 typedef struct LGRawStatus {
     u16 buttons;
@@ -67,53 +56,19 @@ typedef struct LGCalib {
     s32 pedal_wait;
 } LGCalib;
 
-typedef struct LGForceEffect {
-    u8 type;
-    u8 pad_1[3];
-    u32 duration;
-    u32 start_delay;
-    union {
-        struct {
-            s16 level;
-            u16 angle;
-            u32 attack_time;
-            u32 fade_time;
-            u8 attack_level;
-            u8 fade_level;
-        } constant;
-        struct {
-            s16 level;
-            s16 end_level;
-            u16 angle;
-        } ramp;
-        struct {
-            u8 level;
-            u8 pad_D;
-            u16 angle;
-            u16 period;
-            u16 phase;
-            s16 offset;
-            u16 pad_16;
-            u32 attack_time;
-            u32 fade_time;
-            u8 attack_level;
-            u8 fade_level;
-        } periodic;
-        struct {
-            s8 center;
-            u8 width;
-            u8 negative_saturation;
-            u8 positive_saturation;
-            s16 negative_coefficient;
-            s16 positive_coefficient;
-        } condition;
-    } u;
-    void *owner;
+typedef struct LGFFData LGFFData;
+
+/* A playing effect as LGEffectSetParams fills it; LGEffect names the same bytes for the update. */
+typedef struct LGEffectParams {
+    LGForceEffect effect;
+    LGFFData *owner;
     u32 flags;
-    u8 pad_2C[0xC];
+    u32 elapsed;
+    u32 delay_left;
+    s32 force;
     s32 lo;
     s32 hi;
-} LGForceEffect;
+} LGEffectParams;
 
 struct LGCondParam {
     u8 pad_0[0x2];
@@ -122,8 +77,6 @@ struct LGCondParam {
     s16 negative_coefficient;
     s16 positive_coefficient;
 };
-
-typedef struct LGFFData LGFFData;
 
 struct LGEnvelope {
     u32 attack_time;
@@ -181,13 +134,11 @@ struct LGFFData {
     s32 gain;
 };
 
-#define LG_INVALID_HANDLE 0xFFFFFFFF
-
 struct LGDevice {
     s32 index;
     LGFlags flags;
     u8 pad_5[3];
-    s32 value;
+    LGHandle value;
     LGRawStatus raw;
     LGCalib calib;
     LGStatus status;
@@ -220,10 +171,9 @@ extern f64 pow(f32, f32);
 extern f64 pow(f64, f64);
 #endif
 extern f64 sin(f64);
-s32 LGClose(void *handle);
 void LGFFInit(LGFFData *ff);
 void LGFFInitForceTable(void);
-s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params);
+s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, const LGForceEffect *params);
 s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, const LGForceEffect *params);
 s32 LGFFDestroyEffect(LGFFData *data, u32 effectId);
 s32 LGFFStartEffect(LGFFData *data, u32 effectId);
@@ -232,7 +182,7 @@ s32 LGFFOpen(LGFFData *data, LGDevice *value);
 s32 LGFFDestroyAllEffects(LGFFData *data);
 u32 LGFFAllocEffectID(LGFFData *data);
 void LGEffectInit(void *effect);
-s32 LGEffectSetParams(LGForceEffect *dst, const LGForceEffect *src);
+s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src);
 s32 LGEffectStart(LGEffect *effect);
 s32 LGEffectStop(LGEffect *effect);
 s32 LGEffectUpdate(LGEffect *effect, u32 step);
@@ -413,7 +363,7 @@ void LGInitDevice(LGDevice *device, s32 index) {
     entry->index = index;
     entry->flags.open = 0;
     entry->flags.disconnected = 0;
-    entry->value = -1;
+    entry->value = LG_INVALID_HANDLE;
     entry->raw.buttons = 0;
     entry->raw.flags = 0;
     entry->raw.wheel = 0;
@@ -479,7 +429,7 @@ void LGExit(void) {
     }
 }
 
-s32 LGOpen(s32 index, u32 *out) {
+s32 LGOpen(s32 index, LGHandle *out) {
     LGDevice *entry;
     LGRawStatus *data;
     s8 state;
@@ -513,7 +463,7 @@ s32 LGOpen(s32 index, u32 *out) {
             break;
         }
         lg_devices[index].status.err = 0;
-        *out = (u32)entry;
+        *out = entry;
         entry->index = index;
         entry->value = *out;
         LGFFOpen(&entry->ff_data, entry);
@@ -523,10 +473,10 @@ s32 LGOpen(s32 index, u32 *out) {
     return -4;
 }
 
-inline s32 LGClose(void *handle) {
+inline s32 LGClose(LGHandle handle) {
     LGDevice *data = handle;
 
-    if (data == 0 || data == (void *)-1) {
+    if (data == 0 || data == LG_INVALID_HANDLE) {
         return -2;
     }
     if (data->flags.open == 0) {
@@ -535,7 +485,7 @@ inline s32 LGClose(void *handle) {
     data->flags.open = 0;
     data->flags.disconnected = 0;
     LGFFDestroyAllEffects(&data->ff_data);
-    data->value = -1;
+    data->value = LG_INVALID_HANDLE;
     return 0;
 }
 
@@ -560,8 +510,10 @@ s32 LGRead(LGStatus *out) {
     return 0;
 }
 
-s32 LGDownloadForceEffect(LGDevice *data, u32 *effect_id, u8 *params) {
-    if (data == 0 || data == (void *)-1) {
+s32 LGDownloadForceEffect(LGHandle handle, u32 *effect_id, const LGForceEffect *params) {
+    LGDevice *data = handle;
+
+    if (data == 0 || data == LG_INVALID_HANDLE) {
         return -2;
     }
     if (data->flags.open == 0) {
@@ -691,7 +643,7 @@ void LGFFInitForceTable(void) {
     }
 }
 
-s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params) {
+s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, const LGForceEffect *params) {
     u32 value;
     s32 result;
     s32 type;
@@ -705,13 +657,21 @@ s32 LGFFDownloadEffect(LGFFData *ff, u32 *out, u8 *params) {
         result = -5;
     } else {
         index = value & 0x3F;
-        type = *params;
+        type = params->type;
         record = &ff->effects[index];
         switch (type) {
-        case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
+        case LG_FORCE_CONSTANT:
+        case LG_FORCE_RAMP:
+        case LG_FORCE_SINE:
+        case LG_FORCE_SQUARE:
+        case LG_FORCE_TRIANGLE:
+        case LG_FORCE_SAW_UP:
+        case LG_FORCE_SAW_DOWN:
+        case LG_FORCE_SPRING:
+        case LG_FORCE_DAMPER:
             LGEffectInit(record);
             record->owner = ff;
-            LGEffectSetParams((LGForceEffect *)record, (const LGForceEffect *)params);
+            LGEffectSetParams((LGEffectParams *)record, params);
             break;
         default:
             *out = 0xFFFFFFFF;
@@ -730,7 +690,7 @@ s32 LGFFUpdateEffect(LGFFData *data, u32 effectId, const LGForceEffect *params) 
 
     result = -2;
     if (data->items[effectId & 0x3f] != 0) {
-        result = LGEffectSetParams((LGForceEffect *)data->items[effectId & 0x3f], params);
+        result = LGEffectSetParams((LGEffectParams *)data->items[effectId & 0x3f], params);
     }
     return result;
 }
@@ -851,69 +811,69 @@ void LGEffectInit(void *effect) {
 /* angle in degrees to a 0..255 fraction of a turn */
 #define WRAP_ANGLE(a) ((((a) % 360) << 8) / 360)
 
-s32 LGEffectSetParams(LGForceEffect *dst, const LGForceEffect *src) {
+s32 LGEffectSetParams(LGEffectParams *dst, const LGForceEffect *src) {
     s32 result;
     s32 type;
     s32 t;
 
     result = 0;
     type = src->type;
-    dst->type = type;
-    dst->duration = src->duration;
-    dst->start_delay = src->start_delay;
+    dst->effect.type = type;
+    dst->effect.duration = src->duration;
+    dst->effect.start_delay = src->start_delay;
 
     switch (type) {
-    case 0:
+    case LG_FORCE_CONSTANT:
         dst->flags |= 0x14;
         t = CLAMP_S(src->u.constant.level);
-        dst->u.constant.level = CLAMP_H(t);
-        dst->u.constant.angle = WRAP_ANGLE(src->u.constant.angle);
-        dst->u.constant.attack_time = src->u.constant.attack_time;
-        dst->u.constant.fade_time = src->u.constant.fade_time;
-        dst->u.constant.attack_level = CLAMP_H((s32)src->u.constant.attack_level);
-        dst->u.constant.fade_level = CLAMP_H((s32)src->u.constant.fade_level);
+        dst->effect.u.constant.level = CLAMP_H(t);
+        dst->effect.u.constant.angle = WRAP_ANGLE(src->u.constant.angle);
+        dst->effect.u.constant.attack_time = src->u.constant.attack_time;
+        dst->effect.u.constant.fade_time = src->u.constant.fade_time;
+        dst->effect.u.constant.attack_level = CLAMP_H((s32)src->u.constant.attack_level);
+        dst->effect.u.constant.fade_level = CLAMP_H((s32)src->u.constant.fade_level);
         break;
-    case 1:
+    case LG_FORCE_RAMP:
         dst->flags |= 0x24;
         t = CLAMP_S(src->u.ramp.level);
-        dst->u.ramp.level = CLAMP_H(t);
+        dst->effect.u.ramp.level = CLAMP_H(t);
         t = CLAMP_S(src->u.ramp.end_level);
-        dst->u.ramp.end_level = CLAMP_H(t);
-        dst->u.ramp.angle = WRAP_ANGLE(src->u.ramp.angle);
+        dst->effect.u.ramp.end_level = CLAMP_H(t);
+        dst->effect.u.ramp.angle = WRAP_ANGLE(src->u.ramp.angle);
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case LG_FORCE_SINE:
+    case LG_FORCE_SQUARE:
+    case LG_FORCE_TRIANGLE:
+    case LG_FORCE_SAW_UP:
+    case LG_FORCE_SAW_DOWN:
         dst->flags |= 0x44;
-        dst->u.periodic.level = CLAMP_H((s32)src->u.periodic.level);
-        dst->u.periodic.angle = WRAP_ANGLE(src->u.periodic.angle);
-        dst->u.periodic.period = src->u.periodic.period < 2 ? 2 : src->u.periodic.period;
-        dst->u.periodic.phase = WRAP_ANGLE(src->u.periodic.phase);
+        dst->effect.u.periodic.level = CLAMP_H((s32)src->u.periodic.level);
+        dst->effect.u.periodic.angle = WRAP_ANGLE(src->u.periodic.angle);
+        dst->effect.u.periodic.period = src->u.periodic.period < 2 ? 2 : src->u.periodic.period;
+        dst->effect.u.periodic.phase = WRAP_ANGLE(src->u.periodic.phase);
         t = CLAMP_S(src->u.periodic.offset);
-        dst->u.periodic.offset = CLAMP_H(t);
-        dst->u.periodic.attack_time = src->u.periodic.attack_time;
-        dst->u.periodic.fade_time = src->u.periodic.fade_time;
-        dst->u.periodic.attack_level = CLAMP_H((s32)src->u.periodic.attack_level);
-        dst->u.periodic.fade_level = CLAMP_H((s32)src->u.periodic.fade_level);
-        if (dst->u.periodic.period < 4) {
-            dst->u.periodic.phase = 0x40;
+        dst->effect.u.periodic.offset = CLAMP_H(t);
+        dst->effect.u.periodic.attack_time = src->u.periodic.attack_time;
+        dst->effect.u.periodic.fade_time = src->u.periodic.fade_time;
+        dst->effect.u.periodic.attack_level = CLAMP_H((s32)src->u.periodic.attack_level);
+        dst->effect.u.periodic.fade_level = CLAMP_H((s32)src->u.periodic.fade_level);
+        if (dst->effect.u.periodic.period < 4) {
+            dst->effect.u.periodic.phase = 0x40;
         }
         break;
-    case 7:
-    case 8:
+    case LG_FORCE_SPRING:
+    case LG_FORCE_DAMPER:
         dst->flags |= 0x80;
-        dst->u.condition.center = src->u.condition.center;
-        dst->u.condition.width = src->u.condition.width;
+        dst->effect.u.condition.center = src->u.condition.center;
+        dst->effect.u.condition.width = src->u.condition.width;
         t = CLAMP_S(src->u.condition.positive_coefficient);
-        dst->u.condition.positive_coefficient = CLAMP_H(t);
+        dst->effect.u.condition.positive_coefficient = CLAMP_H(t);
         t = CLAMP_S(src->u.condition.negative_coefficient);
-        dst->u.condition.negative_coefficient = CLAMP_H(t);
-        dst->u.condition.negative_saturation = (u32)src->u.condition.negative_saturation >> 1;
-        dst->u.condition.positive_saturation = (u32)src->u.condition.positive_saturation >> 1;
-        dst->lo = (dst->u.condition.center - ((u32)dst->u.condition.width >> 1)) << 12;
-        dst->hi = (dst->u.condition.center + ((u32)dst->u.condition.width >> 1)) << 12;
+        dst->effect.u.condition.negative_coefficient = CLAMP_H(t);
+        dst->effect.u.condition.negative_saturation = (u32)src->u.condition.negative_saturation >> 1;
+        dst->effect.u.condition.positive_saturation = (u32)src->u.condition.positive_saturation >> 1;
+        dst->lo = (dst->effect.u.condition.center - ((u32)dst->effect.u.condition.width >> 1)) << 12;
+        dst->hi = (dst->effect.u.condition.center + ((u32)dst->effect.u.condition.width >> 1)) << 12;
         break;
     default:
         result = -2;
@@ -987,7 +947,7 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
             if (effect->phase_or_lo >= 0x1000000) effect->phase_or_lo -= effect->phase_or_lo & ~0xFFFFFF;
             magnitude = LGEffectApplyEnvelope(effect, &effect->envelope, effect->level);
             switch (effect->type) {
-            case 2:
+            case LG_FORCE_SINE:
                 angle = (effect->phase_or_lo >> 16) & 0xFF;
                 if (angle < 64) sine = lg_sine_table[angle];
                 else if (angle < 128) sine = lg_sine_table[127 - angle];
@@ -995,11 +955,11 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
                 else sine = -lg_sine_table[255 - angle];
                 wave = sine;
                 break;
-            case 3:
+            case LG_FORCE_SQUARE:
                 wave = -1024;
                 if ((effect->phase_or_lo >> 16) < 128) wave = 1024;
                 break;
-            case 4:
+            case LG_FORCE_TRIANGLE:
                 angle = (effect->phase_or_lo >> 16) & 0xFF;
                 if (angle < 64) triangle = lg_ramp_table[angle];
                 else if (angle < 128) triangle = lg_ramp_table[127 - angle];
@@ -1007,8 +967,8 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
                 else triangle = -lg_ramp_table[255 - angle];
                 wave = triangle;
                 break;
-            case 5: wave = lg_ramp_table[(effect->phase_or_lo >> 18) & 63]; break;
-            case 6: wave = lg_ramp_table[(255 - ((effect->phase_or_lo >> 16) & 255)) >> 2]; break;
+            case LG_FORCE_SAW_UP: wave = lg_ramp_table[(effect->phase_or_lo >> 18) & 63]; break;
+            case LG_FORCE_SAW_DOWN: wave = lg_ramp_table[(255 - ((effect->phase_or_lo >> 16) & 255)) >> 2]; break;
             default: wave = 0; break;
             }
             rounding = 512;
@@ -1019,10 +979,10 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
         } else if (effect->flags & 0x80) {
             lab_t1 = &effect->cond;
             switch (effect->type) {
-            case 7:
+            case LG_FORCE_SPRING:
                 effect->force = LGEffectCalcSpring(effect, lab_t1);
                 break;
-            case 8:
+            case LG_FORCE_DAMPER:
                 effect->force = LGEffectCalcDamper(effect, lab_t1);
                 if ((s32)effect->force == 0) effect->force += 1;
                 break;

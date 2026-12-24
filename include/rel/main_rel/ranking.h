@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_RANKING_H
 
 #include "types.h"
+#include "game/main_rel/force_effect.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/rank_entries.h"
 #include "rel/main_rel/credit_line.h"
@@ -13,27 +14,7 @@
 extern PasswordData password_data;
 
 // force_effect_wheels: .bss size 0x140, 7 refs from ranking.c
-typedef struct {
-    u32 flags;  // 0 loads, 2 stores
-    u32 device;  // 3 loads, 4 stores
-    u32 spring_effect;  // 0 loads, 3 stores
-    u32 cornering_effect;  // 0 loads, 3 stores
-    u32 landing_effect;  // 0 loads, 3 stores
-    u32 boost_effect;  // 0 loads, 3 stores
-    u32 engine_effect;  // 0 loads, 3 stores
-    u32 hit_effect;  // 0 loads, 3 stores
-    u32 dirt_effect;  // 0 loads, 3 stores
-    u32 test_effect;  // 0 loads, 3 stores
-    u32 crash_effect;  // 0 loads, 3 stores
-    u32 explosion_effect;  // 0 loads, 3 stores
-    u8 dirt_level;  // 0 loads, 2 stores
-    u8 pad_31[0x3];
-    f32 mass;  // 1 loads, 3 stores
-    u8 pad_38[0x14];
-    u8 car_flags;  // 1 loads, 0 stores
-    u8 pad_4D[0xF3];
-} ForceEffectWheels;
-extern ForceEffectWheels force_effect_wheels;
+extern ForceEffectWheel force_effect_wheels[4];
 
 // bitmap_caches: .data size 0xF0 (4 x 0x3C), 5 refs from ranking.c (own data block)
 #include "rel/main_rel/ranking_archive.h"

@@ -1,5 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "dolphin/gx/GXStruct.h"
+#include "dol/lg.h"
+#include "dolphin/pad.h"
 #include "types.h"
 #include "byte_order.h"
 #include "dolphin/gx/GXFunc.h"
@@ -52,18 +54,6 @@ typedef struct StringGroup {
     s32 numStrings;
 } StringGroup;
 
-typedef struct {
-    u16 button;
-    u8 flags_to_right_paddle[7];
-    s8 err;
-} Rec8;
-
-typedef struct {
-    u16 button;
-    u8 stickX_to_analogB[8];
-    s8 err;
-} RecC;
-
 #define SPACE_WIDTH VERSION_SELECT(8.0, 8.0, 12.0)
 
 #include "mathutil_data.h"
@@ -101,8 +91,6 @@ extern s32 av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);
 extern void av_frame_begin(void);
 extern s32 OSGetResetSwitchState(void);
-extern void PADRead(void *);
-extern void LGRead(void *);
 extern void (*av_frame_set_timeout_callback(void (*)(void)))(void);
 extern void OSResetSystem(int, u32, int);
 s32 disc_error_is_wide_char(u8 *str);
@@ -953,9 +941,9 @@ void disc_error_set_poll_callback(void (*callback)(void)) {
 }
 
 void disc_error_check_reset(void) {
-    RecC pads[4];
-    Rec8 wheels[4];
-    RecC *p;
+    PADStatus pads[4];
+    LGStatus wheels[4];
+    PADStatus *p;
     u32 j;
     u32 i;
     u32 n;
@@ -966,8 +954,8 @@ void disc_error_check_reset(void) {
 
     p = pads;
     for (j = 0; j < 4; j++) {
-        if (wheels[j].err != -1) {
-            p[j].button = wheels[j].button;
+        if (wheels[j].err != LG_ERR_NO_CONTROLLER) {
+            p[j].button = wheels[j].buttons;
             p[j].err = 0;
         }
     }

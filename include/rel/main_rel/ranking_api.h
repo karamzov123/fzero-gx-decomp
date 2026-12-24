@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_RANKING_API_H
 
 #include "types.h"
+#include "game/main_rel/force_effect.h"
 
 void ranking_alloc(void);
 void ranking_free(void);
@@ -33,17 +34,24 @@ void ac_setup_calibration_init(void);
 void ac_setup_calibration_main(void);
 void ac_setup_calibration_exit(void);
 void force_effect_init(void);
-void force_effect_init_wheel(s32 id, s32 index);
-void force_effect_set_car_state(s32 index, void *status);
+void force_effect_init_wheel(LGHandle device, s32 index);
+void force_effect_set_car_state(s32 index, const ForceEffectCarState *car);
 void force_effect_remove_wheel(s32 index);
 void force_effect_reset(s32 index);
 void force_effect_update(s32 index);
 void force_effect_play_test(s32 index);
-void force_effect_start_spring(void *wheel);
-void force_effect_stop_spring(void *wheel);
-void force_effect_stop_all_but_spring(void *entry);
-void force_effect_stop_driving(void *wheel);
-void force_effect_update_cornering(void *arg0_p);
-void force_effect_update_engine(void *slot_p);
+void force_effect_start_spring(ForceEffectWheel *wheel);
+void force_effect_stop_spring(ForceEffectWheel *wheel);
+void force_effect_stop_all_but_spring(ForceEffectWheel *wheel);
+void force_effect_stop_driving(ForceEffectWheel *wheel);
+void force_effect_update_cornering(ForceEffectWheel *wheel);
+void force_effect_update_engine(ForceEffectWheel *wheel);
+void force_effect_update_boost(ForceEffectWheel *wheel);
+void force_effect_update_landing(ForceEffectWheel *wheel);
+void force_effect_update_hit(ForceEffectWheel *wheel);
+void force_effect_update_dirt(ForceEffectWheel *wheel);
+void force_effect_play_test_pulse(ForceEffectWheel *wheel);
+void force_effect_update_crash(ForceEffectWheel *wheel);
+void force_effect_update_explosion(ForceEffectWheel *wheel);
 
 #endif

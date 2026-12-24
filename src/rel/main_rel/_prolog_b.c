@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
+#include "dolphin/pad.h"
 #include "game/save_data.h"
 #include "game/pad_state.h"
 #include "dol/mem_util.h"
@@ -11,44 +12,23 @@
 #include "rel/main_rel/pad_analog.h"
 #include "rel/main_rel/heap.h"
 #include "game/flag_bit.h"
+#include "rel/main_rel/ranking_api.h"
 
 
 
-
-typedef struct PADStatusRawView {
-    u16 button;
-    s8 stickX;
-    s8 stickY;
-    s8 substickX;
-    s8 substickY;
-    u8 triggerLeft;
-    u8 triggerRight;
-    u8 analogA;
-    u8 analogB;
-    s8 err;
-} PADStatusRawView;
 
 struct PadAxesView {
     s8 stickX; s8 stickY; s8 substickX; s8 substickY;
     u8 triggerLeft; u8 triggerRight; u8 analogA; u8 analogB;
 };
 
-extern void force_effect_init_wheel(s32 id, s32 index);
-extern void force_effect_remove_wheel(s32 index);
 extern void reset_check(void *);
-extern void PADRead(void *);
 extern u32 SIProbe(s32 chan);
-extern s32 LGOpen(s32 index, u32 *out);
-extern void LGRead(void *);
-extern BOOL PADRecalibrate(u32 mask);
-extern int PADReset(u32 mask);
 extern s32 game_is_paused(void);
 extern u8 pad_get_controller_kind(u32 port);
 extern u32 pad_calc_pressure(u16 *state, s8 *values, u32 flags);
 extern s8 pad_calc_signed_axis(u16 *state, struct PadAxesView *axes, u32 binding, s8 previous);
-extern void force_effect_init(void);
-extern void pad_poll_raw(PADStatusRawView *pads);
-extern void PADClamp(PADStatus *pads);
+extern void pad_poll_raw(PADStatus *pads);
 extern void pad_update_analog_bits(u8 *values, u32 flags, u16 *result);
 extern s32 game_is_replay_enabled(void);
 extern void pad_update_controls(PadAxes *axes);
@@ -111,7 +91,9 @@ StickRange pad_axis_max_ranges[4] __attribute__((aligned(8))) = { { 0x78, 0x78 }
 StickRange pad_axis_dead_zones[4] __attribute__((aligned(8))) = { { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 } };
 u8 pad_wheel_steering_settings[4] __attribute__((aligned(8))) = { 1, 1, 1, 1 };
 u8 pad_polled_since_retrace __attribute__((aligned(4))) = 1;
-u32 pad_wheel_handles[4] __attribute__((aligned(8))) = { 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU };
+LGHandle pad_wheel_handles[4] __attribute__((aligned(8))) = {
+    LG_INVALID_HANDLE, LG_INVALID_HANDLE, LG_INVALID_HANDLE, LG_INVALID_HANDLE
+};
 u8 pad_controller_kinds[8] __attribute__((aligned(8))) = { 1, 1, 1, 1, 0, 0, 0, 0 };
 
 
@@ -141,17 +123,6 @@ extern const struct PrologUnusedFloatView {
 } prolog_unused_float;
 
 
-typedef struct PadSrc {
-    u16 button;
-    u8 flags;
-    u8 wheel;
-    u8 accel;
-    u8 brake;
-    u8 combined;
-    u8 left_paddle;
-    u8 right_paddle;
-    s8 err;
-} PadSrc;
 
 
 #define resetBits pad_reset_bits
@@ -162,14 +133,14 @@ typedef struct PadSrc {
 
 /* layout primer: touches the .bss objects in retail order */
 
-void pad_poll_raw(PADStatusRawView *pads) {
+void pad_poll_raw(PADStatus *pads) {
     s32 i;
     u32 r;
     u32 chan;
     u32 bits;
     u32 t;
-    PADStatusRawView old[4];
-    PadSrc src[4];
+    PADStatus old[4];
+    LGStatus src[4];
     u32 lab_t2;
 
     mem_util_copy(old, pads, sizeof(old));
@@ -179,7 +150,7 @@ void pad_poll_raw(PADStatusRawView *pads) {
         siType[i] = SIProbe(i);
         switch (siType[i]) {
         case 0x08000000:
-            if (pad_wheel_handles[i] == -1) {
+            if (pad_wheel_handles[i] == LG_INVALID_HANDLE) {
                 LGOpen(i, &pad_wheel_handles[i]);
                 force_effect_init_wheel(pad_wheel_handles[i], i);
                 pad_controller_kinds[i] = 0;
@@ -196,9 +167,9 @@ void pad_poll_raw(PADStatusRawView *pads) {
         case 0x8:
         default:
             if (pad_controller_kinds[i] != 0) {
-                if (pad_wheel_handles[i] != -1) {
+                if (pad_wheel_handles[i] != LG_INVALID_HANDLE) {
                     force_effect_remove_wheel(i);
-                    pad_wheel_handles[i] = -1;
+                    pad_wheel_handles[i] = LG_INVALID_HANDLE;
                 }
                 pad_controller_kinds[i] = 0;
             }
@@ -206,16 +177,16 @@ void pad_poll_raw(PADStatusRawView *pads) {
         }
     }
 
-    if (pad_wheel_handles[0] != -1 || pad_wheel_handles[1] != -1 || pad_wheel_handles[2] != -1 || pad_wheel_handles[3] != -1) {
+    if (pad_wheel_handles[0] != LG_INVALID_HANDLE || pad_wheel_handles[1] != LG_INVALID_HANDLE || pad_wheel_handles[2] != LG_INVALID_HANDLE || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
         LGRead(src);
         for (i = 0; i < 4; i++) {
-            if (src[i].err != -1) {
+            if (src[i].err != LG_ERR_NO_CONTROLLER) {
                 if (src[i].flags & 8) {
                     pad_controller_kinds[i] = 3;
                 } else {
                     pad_controller_kinds[i] = 2;
                 }
-                pads[i].button = src[i].button;
+                pads[i].button = src[i].buttons;
                 pads[i].stickX = src[i].wheel;
                 pads[i].stickY = 0;
                 pads[i].substickX = 0;
@@ -596,7 +567,7 @@ static void pad_update_buttons(void) {
     PadPortAxes *stick;
     u32 port;
 
-    pad_poll_raw((PADStatusRawView *)pad_raw_status);
+    pad_poll_raw(pad_raw_status);
     mem_util_copy(pad_status, pad_raw_status, sizeof(pad_status));
     PADClamp(pad_raw_status);
 
@@ -1184,18 +1155,6 @@ void pad_update(void) {
 
 
 
-struct LGStatusPollView {
-    u16 val;
-    u8 pad[7];
-    u8 flag;
-};
-
-struct PADStatusPollView {
-    u16 val;
-    u8 pad[8];
-    u8 flag;
-};
-
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
@@ -1204,8 +1163,8 @@ void pad_poll_in_retrace(void) {
     u8 flag;
     u32 *q;
     u32 i;
-    struct PADStatusPollView out[4];
-    struct LGStatusPollView in[4];
+    PADStatus out[4];
+    LGStatus in[4];
 
     
     flag = pad_polled_since_retrace;
@@ -1224,29 +1183,29 @@ void pad_poll_in_retrace(void) {
                 i++;
                 q++;
             } while (i < 4);
-            if (pad_wheel_handles[0] + 0x10000 != 0xffff
-                    || pad_wheel_handles[1] + 0x10000 != 0xffff
-                    || pad_wheel_handles[2] + 0x10000 != 0xffff
-                    || pad_wheel_handles[3] + 0x10000 != 0xffff) {
+            if (pad_wheel_handles[0] != LG_INVALID_HANDLE
+                    || pad_wheel_handles[1] != LG_INVALID_HANDLE
+                    || pad_wheel_handles[2] != LG_INVALID_HANDLE
+                    || pad_wheel_handles[3] != LG_INVALID_HANDLE) {
                 LGRead(in);
                 for (i = 0; i < 4; i++) {
-                    if ((s8)in[i].flag != -1) {
-                        out[i].val = in[i].val;
-                        out[i].flag = 0;
+                    if (in[i].err != LG_ERR_NO_CONTROLLER) {
+                        out[i].button = in[i].buttons;
+                        out[i].err = 0;
                     }
                 }
             }
             for (i = 0; i < 4; i++) {
-                if ((s8)out[i].flag == -3) {
-                    out[i].val = 0;
+                if (out[i].err == -3) {
+                    out[i].button = 0;
                 }
             }
             {
                 u16 *m = pad_retrace_pending_buttons;
-                m[0] |= out[0].val;
-                m[1] |= out[1].val;
-                m[2] |= out[2].val;
-                m[3] |= out[3].val;
+                m[0] |= out[0].button;
+                m[1] |= out[1].button;
+                m[2] |= out[2].button;
+                m[3] |= out[3].button;
             }
             reset_check(out);
         }

@@ -7,7 +7,8 @@ Run from the repository root, after build/gate.sh made the region trees (build/r
     show(L, text, 'function')    instruction diff against the loaded file
     order(L, text, 'function')   search the order of the local declarations
 Headers come from the region trees (the last gated commit). After a header edit use Lab(..., headers=True): the
-reference still has the old headers, the candidates see include/ of the working tree first.
+reference still has the old headers, the candidates see include/ of the working tree first. When the file on disk
+already needs the new headers, rev='HEAD' (the gated commit) takes the reference text from git.
 The reference is the loaded file, not retail: load only a file whose gate passed. Test every edit here in all three
 regions, also one that looks harmless (`&array` against `array` changed the code size).
 """
@@ -23,8 +24,8 @@ sys.path[:0] = ['tools/consolidate', 'tools']
 import inert_census as ic
 U_=json.load(open('config/GFZE01/units.json')); P_=ic.profiles()
 class Lab:
-    def __init__(s,path,regions=('GFZE01',),headers=False):
-        s.path=path; s.text=open(path).read(); s.U=ic.Unit(path,U_,P_); s.all=dict(s.U.p)
+    def __init__(s,path,regions=('GFZE01',),headers=False,rev=None):
+        s.path=path; s.text=subprocess.check_output(['git','show',f'{rev}:{path}'],text=True) if rev else open(path).read(); s.U=ic.Unit(path,U_,P_); s.all=dict(s.U.p)
         s.U.p={v:s.all[v] for v in regions if v in s.all}
         with tempfile.TemporaryDirectory() as td: s.base=s.U.compile(s.text,td)
         assert None not in s.base.values()

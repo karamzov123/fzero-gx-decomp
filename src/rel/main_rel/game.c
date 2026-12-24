@@ -142,20 +142,6 @@
 /* game_update_racer */
 
 
-/* game_update_racer */
-
-
-/* game_update_racer */
-typedef struct {
-    f32 mass;
-    f32 lateral_force;
-    f32 angular_momentum_y;
-    f32 speed;
-    f32 engine_speed;
-    f32 local_momentum_y;
-    u8 flags;
-    u8 engine_wave_index;
-} RacerStatus;
 
 /* game_control_racer */
 
@@ -4005,7 +3991,7 @@ void game_update_racer(CarBody *racer) {
 #if VERSION != VERSION_JPN
     s32 c;
 #endif
-    RacerStatus status;
+    ForceEffectCarState status;
 
     idx = racer->port;
     if (idx != -1 && !(game_race_state.flags & 0x800)) {
@@ -4029,9 +4015,9 @@ void game_update_racer(CarBody *racer) {
 #endif
         if (VERSION_SELECT(c, c, b)) {
             if (racer->flags & 0x8000) {
-                status.flags |= 1;
+                status.flags |= FORCE_CAR_FULL_ENGINE;
             } else {
-                status.flags &= ~1;
+                status.flags &= ~FORCE_CAR_FULL_ENGINE;
             }
             status.mass = racer->mass;
             status.speed = racer->speed;
@@ -4039,26 +4025,26 @@ void game_update_racer(CarBody *racer) {
             status.angular_momentum_y = racer->angular_momentum.y;
             status.engine_speed = racer->engine_speed;
             if (racer->flags & 0x400040) {
-                status.flags |= 8;
+                status.flags |= FORCE_CAR_BOOSTED;
             }
             if (racer->flags & 0x10) {
-                status.flags |= 4;
+                status.flags |= FORCE_CAR_LANDED;
                 status.local_momentum_y = racer->local_momentum_y;
             }
             if (racer->flags & 0x2800000) {
-                status.flags |= 0x10;
+                status.flags |= FORCE_CAR_HIT;
             }
             if ((racer->surface_flags >> 29) & 1) {
-                status.flags |= 0x20;
+                status.flags |= FORCE_CAR_ON_DIRT;
             }
             if (racer->flags & 0x80) {
                 if (racer->flags & 0x40000000) {
-                    status.flags |= 0x40;
+                    status.flags |= FORCE_CAR_CRASHED;
                 }
                 if (!(racer->flags2 & 0x10) && racer->wreck_frames == 0xEF) {
-                    status.flags |= 2;
+                    status.flags |= FORCE_CAR_EXPLODED;
                 }
-                status.flags |= 0x80;
+                status.flags |= FORCE_CAR_WRECKED;
             }
         } else {
             status.mass = 0.0f;
@@ -7875,7 +7861,7 @@ void game_calc_standings(void)
         }
         id = (&game_race_state)->rank_order[i];
         cnt = 0;
-        p = &((StandingsRaceState *)&game_race_state)->players[id];
+        p = &(&game_race_state)->players[id];
         if (!((StandingsRaceState *)&game_race_state)->mode) {
             score = (&game_race_state)->vs_points[id];
             p->total_points = score;

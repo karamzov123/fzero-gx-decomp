@@ -767,5 +767,8 @@
  },
  "rel_loader_module": {
   "type": "RelModule"
+ },
+ "force_effect_wheels": {
+  "type": "ForceEffectWheel[4]"
  }
 }

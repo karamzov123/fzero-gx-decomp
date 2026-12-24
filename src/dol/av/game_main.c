@@ -1,5 +1,6 @@
 /* Game entry: boot, module loading and the variables every module shares. */
 #include "dolphin/os_address.h"
+#include "dol/lg.h"
 #include "dolphin/gx/GXStruct.h"
 #include "dol/avfile.h"
 #include "game/game_main.h"
@@ -63,7 +64,6 @@ extern void OSSetStringTable(const void *table);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern void PADSetAnalogMode(u32 mode);
-extern void LGInit(void);
 extern BOOL OSLink(void *newModule, void *bss);
 extern s32 OSUnlink(void *);
 extern void *av_copy_memset_lc(void *, u32, u32);
