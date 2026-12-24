@@ -2602,13 +2602,13 @@ void font_load_file_to_aram(void)
     u32 size;
     char *src = "./font/fnt_asc_24x24.bin";
     AvFile file;
-    uintptr_t arenaHi;
+    void *arenaHi;
     void *p;
     u32 q;
     s32 flag;
     s32 opened;
 
-    arenaHi = (uintptr_t)OSGetArenaHi();
+    arenaHi = OSGetArenaHi();
 
     opened = av_file_open(src, &file);
     if (opened == 0) {
@@ -2635,7 +2635,7 @@ void font_load_file_to_aram(void)
     }
 
     ARQSetChunkSize(q);
-    OSSetArenaHi((void *)arenaHi);
+    OSSetArenaHi(arenaHi);
 }
 
 void font_read_glyph_from_aram(u8 font_type, s32 glyph_index, void *buffer)

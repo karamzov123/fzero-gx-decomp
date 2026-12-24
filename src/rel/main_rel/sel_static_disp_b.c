@@ -551,11 +551,11 @@ void result_draw_time(void) {
 
 /* fzgx:begin result_draw_course_header */
 void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
-    uintptr_t course_name;
+    char *course_name;
     RaceState *race;
     f32 bracket_scale;
     s32 cursor_x;
-    uintptr_t venue_name;
+    char *venue_name;
     f32 venue_scale;
     f32 spacing;
     f32 course_scale;
@@ -573,7 +573,7 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_pos((s32)pos_x, (s32)pos_y);
     font_printf("[");
     race = &game_race_state;
-    venue_name = (uintptr_t)background_venue_names[background_index_by_course[race->course_id]];
+    venue_name = background_venue_names[background_index_by_course[race->course_id]];
     cursor_x = pos_x;
     cursor_x += 23.0f;
     font_set_spacing(2.0f, 0.0f);
@@ -582,11 +582,11 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_pos(cursor_x, (s32)pos_y);
     font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
-    font_print((const char *)venue_name);
-    venue_width = font_get_max_width((const void *)venue_name);
+    font_print(venue_name);
+    venue_width = font_get_max_width(venue_name);
     cursor_x += venue_width;
     cursor_x += 14;
-    course_name = (uintptr_t)background_course_names_by_language[race->course_id][main_language];
+    course_name = background_course_names_by_language[race->course_id][main_language];
     font_set_type(42);
     spacing = 0.0f;
     font_set_spacing(spacing, spacing);
@@ -595,8 +595,8 @@ void result_draw_course_header(u32 pos_x, u32 pos_y, u32 view) {
     font_set_pos(cursor_x, (s32)pos_y);
     font_enable_flags(0x80000000);
     font_set_space_scale(0.5f);
-    font_print((const char *)course_name);
-    course_width = font_get_max_width((const void *)course_name);
+    font_print(course_name);
+    course_width = font_get_max_width(course_name);
     cursor_x += course_width;
     font_set_type(8);
     close_scale = 0.9583333134651184f;

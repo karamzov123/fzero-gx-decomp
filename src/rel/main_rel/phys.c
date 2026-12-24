@@ -493,7 +493,7 @@ void phys_draw_obj_vecs(PhysObj *obj) {
 
 
 void phys_draw_obj(PhysObj *obj) {
-    uintptr_t obj_addr;
+    void *obj_addr;
     f32 radius;
     f32 blue_alpha;
     f32 green_alpha;
@@ -507,12 +507,12 @@ void phys_draw_obj(PhysObj *obj) {
     DDMtx tempMtx;
     s16 angles[3];
     f32 length;
-    obj_addr = (uintptr_t)obj;
+    obj_addr = obj;
 
     if (obj != 0) {
     if ((FLAGS & 1ULL) == 0) {
     if ((FLAGS & 128ULL) != 0) {
-        phys_draw_obj_vecs((PhysObj *)obj_addr);
+        phys_draw_obj_vecs(obj_addr);
     }
     if ((FLAGS & 16384ULL) != 0) {
         if ((FLAGS & 0x40000000ULL) != 0) {

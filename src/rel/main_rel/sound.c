@@ -1483,12 +1483,12 @@ u8 sound_prev_car_laps[4];
 
 // Initialize the sound resource and register it with the sound system.
 void *sound_axfx_alloc(u32 size) {
-    uintptr_t result;
+    void *result;
 
     sound_saved_heap = OSSetCurrentHeap(alloc_get_system_heap());
-    result = (uintptr_t)alloc_from_heap(__OSCurrHeap, size, sound_str_file, SOUND_LINE(0x94, 0x92, 185));
+    result = alloc_from_heap(__OSCurrHeap, size, sound_str_file, SOUND_LINE(0x94, 0x92, 185));
     OSSetCurrentHeap(sound_saved_heap);
-    return (void *)result;
+    return result;
 }
 
 // Frees to the system heap for the AXFX library.

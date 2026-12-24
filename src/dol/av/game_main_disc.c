@@ -483,13 +483,13 @@ static void InitFontCache(void) {
     StringGroup *group;
     void *font;
     void *font_load_buffer;
-    uintptr_t arena;
+    void *arena;
     s32 groupIndex;
     u32 language;
     char **strings;
     s32 stringIndex;
 
-    arena = (uintptr_t)OSGetArenaHi();
+    arena = OSGetArenaHi();
     font = OSAllocFromArenaHi(0x10120, 32);
     font_load_buffer = OSAllocFromArenaHi(0x3000, 32);
     OSLoadFont((OSFontHeader *)font, font_load_buffer);
@@ -524,7 +524,7 @@ static void InitFontCache(void) {
             }
         }
     }
-    OSSetArenaHi((void *)arena);
+    OSSetArenaHi(arena);
 }
 #endif
 
@@ -778,7 +778,7 @@ static inline void InitFontCache(void) {
     s32 groupIndex;
     char **strings;
     s32 stringIndex;
-    uintptr_t arena;
+    void *arena;
 
     if (OSGetFontEncode() == 1) {
         disc_message_groups = VERSION_SELECT(discMessagesEnglish, discMessagesEnglish, discMessagesJapanese);
@@ -787,7 +787,7 @@ static inline void InitFontCache(void) {
         disc_message_groups = discMessagesEnglish;
         disc_message_group_count = 6;
     }
-    arena = (uintptr_t)OSGetArenaHi();
+    arena = OSGetArenaHi();
     if (OSGetFontEncode() == 1) {
         font = OSAllocFromArenaHi(0x90EE4, 32);
         font_load_buffer = OSAllocFromArenaHi(0x4D000, 32);
@@ -826,7 +826,7 @@ static inline void InitFontCache(void) {
             disc_font_glyph_count = count;
         }
     }
-    OSSetArenaHi((void *)arena);
+    OSSetArenaHi(arena);
     disc_error_set_poll_callback(disc_error_check_reset);
     disc_error_set_skip_callback(0);
 }

@@ -6039,14 +6039,14 @@ void effect_update_car_break_ptcl(EffectObject *effect) {
 /* fzgx:begin effect_draw_car_break_ptcl */
 void effect_draw_car_break_ptcl(EffectObject *effect) {
     f32 lift;
-    uintptr_t model;
+    void *model;
     f32 z;
     f32 model_scale;
     u32 timer;
     f32 alpha;
     Vec3 draw_pos;
     lift = effect->scale_target;
-    model = (uintptr_t)effect->model;
+    model = effect->model;
     draw_pos.x = effect->pos.x + (lift * effect->per_type_vec_b.x);
     draw_pos.y = effect->pos.y + (lift * effect->per_type_vec_b.y);
     z = effect->pos.z;
@@ -6066,7 +6066,7 @@ void effect_draw_car_break_ptcl(EffectObject *effect) {
         alpha = 1.0f;
     }
     objput_set_alpha(alpha);
-    objput_draw_model((void *)model);
+    objput_draw_model(model);
 }
 /* fzgx:end effect_draw_car_break_ptcl */
 

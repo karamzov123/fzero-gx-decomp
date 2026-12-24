@@ -12803,7 +12803,7 @@ void memcard_recover_tmp_file(void) {
     char file_name[32];
     char old_name[32];
     s32 chan;
-    uintptr_t workArea;
+    void *workArea;
     s32 res;
 
     if (memcard_saving_file_name[0] == 0) {
@@ -12811,7 +12811,7 @@ void memcard_recover_tmp_file(void) {
     }
 
     chan = memcard_last_slot;
-    workArea = (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x3594));
+    workArea = alloc_zeroed_from_heap(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x3594));
 
     do {
         res = (s32)CARDGetResultCode(chan);
@@ -12822,12 +12822,12 @@ void memcard_recover_tmp_file(void) {
     } while (res == -1);
 
     do {
-        res = (int)CARDMount(chan, (void *)workArea, 0);
+        res = (int)CARDMount(chan, workArea, 0);
     } while (res == -1);
 
     if (res != 0) {
         if (workArea != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35ab));
+            alloc_free_to_heap(__OSCurrHeap, workArea, "memcard.c", MC_LINE(0x35ab));
         }
         memcard_saving_file_name[0] = 0;
         return;
@@ -12846,7 +12846,7 @@ void memcard_recover_tmp_file(void) {
         } while (res == -1);
 
         if (workArea != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35c2));
+            alloc_free_to_heap(__OSCurrHeap, workArea, "memcard.c", MC_LINE(0x35c2));
         }
         memcard_saving_file_name[0] = 0;
         return;
@@ -12878,7 +12878,7 @@ void memcard_recover_tmp_file(void) {
     } while (res == -1);
 
     if (workArea != 0) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)workArea, "memcard.c", MC_LINE(0x35ef));
+        alloc_free_to_heap(__OSCurrHeap, workArea, "memcard.c", MC_LINE(0x35ef));
     }
     memcard_saving_file_name[0] = 0;
 }

@@ -1617,14 +1617,14 @@ static inline s8 car_has_data(Car *car) {
 
 static inline void car_free_tex_lists(Car *car) {
     s16 i;
-    uintptr_t tex;
+    void *tex;
 
     car->body = 0;
     i = 0;
     while (i < 4) {
-        tex = (uintptr_t)car->tex[i];
+        tex = car->tex[i];
         if (tex != 0) {
-            av_load_free_texture_list((void *)tex);
+            av_load_free_texture_list(tex);
             car->tex[i] = 0;
         }
         i++;
@@ -1633,18 +1633,18 @@ static inline void car_free_tex_lists(Car *car) {
 
 static inline void car_free_lod_models(Car *car) {
     s16 i;
-    uintptr_t ptr;
+    void *ptr;
 
     i = 0;
     while (i < 5) {
-        ptr = (uintptr_t)car->lods[i].info;
+        ptr = car->lods[i].info;
         if (ptr != 0) {
-            av_load_free_model_archive((void *)ptr);
+            av_load_free_model_archive(ptr);
             car->lods[i].info = 0;
         }
-        ptr = (uintptr_t)car->lods[i].models;
+        ptr = car->lods[i].models;
         if (ptr != 0) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)ptr, (const char *)car_str_file, 0x290);
+            alloc_free_to_heap(__OSCurrHeap, ptr, (const char *)car_str_file, 0x290);
             car->lods[i].models = 0;
         }
         i++;
@@ -3899,8 +3899,8 @@ void car_free_bodies(void) {
 /* fzgx:begin car_free_models */
 void car_free_models(void) {
     s16 i;
-    uintptr_t emb_buffer;
-    uintptr_t t;
+    void *emb_buffer;
+    void *t;
 
     shadowmap_free((void *)car_shadows, car_body_count);
     alloc_free_to_heap(__OSCurrHeap, car_shadows, car_str_file, 0xdfa);
@@ -3913,9 +3913,9 @@ void car_free_models(void) {
     }
     car_free_array(car_records, car_body_count);
 
-    t = (uintptr_t)car_part_buffers;
+    t = car_part_buffers;
     if (t) {
-        alloc_free_to_heap(__OSCurrHeap, (void *)t, car_str_file, 0xdff);
+        alloc_free_to_heap(__OSCurrHeap, t, car_str_file, 0xdff);
         car_part_buffers = 0;
     }
     car_custom_car_count = 0;
@@ -3933,9 +3933,9 @@ void car_free_models(void) {
     }
     if (mode_current == 14 || mode_current == 2 || mode_current == 12) {
         emb_projection_disable_draw();
-        emb_buffer = (uintptr_t)car_emb_projection_buffer;
+        emb_buffer = car_emb_projection_buffer;
         if (emb_buffer) {
-            alloc_free_to_heap(__OSCurrHeap, (void *)emb_buffer, car_str_file, 0xe1b);
+            alloc_free_to_heap(__OSCurrHeap, emb_buffer, car_str_file, 0xe1b);
             car_emb_projection_buffer = 0;
         }
     }
@@ -4709,12 +4709,12 @@ void car_draw(Car *car, s8 a, Car *joint_source, s16 is_animated, u8 color, f32 
     if (car->cv != i) {
         void *v = car->tex[i % 4];
         if (v != 0) {
-            uintptr_t s;
+            void *s;
             av_load_init_archive_textures(car->lods[signed_a].info, v);
-            s = (uintptr_t)car->lods[signed_a].info;
+            s = car->lods[signed_a].info;
             {
                 CarTexRemapTable remap = car_tex_remap;
-                av_load_init_external_textures((void *)s, car_common_textures, remap.entries);
+                av_load_init_external_textures(s, car_common_textures, remap.entries);
             }
         }
         car->cv = color;
