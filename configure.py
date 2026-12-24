@@ -353,7 +353,7 @@ config.libs = [
 #   "split_next_for": {<VERSION>: {<section>: <USA symbol right after the section>}} (optional:
 #       the section spans its first symbol both tables place up to that symbol; a "0x..." value
 #       is the region address of the section's end, for the last unit of a module)}
-#   "split_start_for": {<VERSION>: {<section>: <symbol of this version's own symbols.txt>}} (optional:
+#   "split_start_for": {<VERSION>: {<section>: <symbol of this version's own symbols.txt, or the "0x..." address>}} (optional:
 #       with split_next_for, the section starts at that symbol; the region has objects ahead of
 #       the first shared symbol that the USA build does not have, or lacks the USA's first objects; for
 #       a section the USA split lacks altogether, it is the whole extent, with an optional alignment:
@@ -524,10 +524,10 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
                     end = rg_addr
                     if start_at is not None:
-                        if (start_at not in rg_syms or rg_syms[start_at][0] != sec
-                                or any(rg_syms[start_at][1] > x[1] for x in shared)):
+                        s_sec, s_addr, _ = (sec, int(start_at, 16), 0) if start_at.startswith("0x") else rg_syms.get(start_at, (None, 0, 0))
+                        if s_sec != sec or any(s_addr > x[1] for x in shared):
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
-                        d = rg_syms[start_at][1] - lo
+                        d = s_addr - lo
                     else:
                         d = shared[0][1] - lo
                 else:
