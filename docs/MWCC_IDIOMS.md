@@ -1559,6 +1559,10 @@ A file whose public functions are expanded in their callers was built with autom
 that is still called then had a pragma or was over one of the limits in the original. The size limit (512) counts
 the automatic candidates a function calls, so a small function around a large one is kept too
 (sfd_tim.c SFTIM_IsGetFrmTimeTunit).
+Measured with GC/2.0 on toy files: a function is a candidate up to 30 statements, counted before its own calls are expanded. An assignment,
+call or return counts 1, `if` 1, `else` 1 more, each `&&` or `||` 1, `while` 2, `for` 4, each plus its body. Its size estimate then includes
+every candidate it calls, also one that is itself over 512; a callee over 30 statements adds only the call. So a small function
+stays a call when it has over 30 statements (mpv_vlc.c, fills as `for` loops) or calls a large function of few statements (sfd_mps.c).
 
 A constant in `.rodata` ahead of its place comes from a function the linker dropped: sfd_tim.c's int-to-float
 constant precedes 10000.0f because the static function that judges the tolerance converts it first.

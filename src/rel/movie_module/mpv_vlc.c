@@ -65,22 +65,6 @@ void mpvvlc_InitDcSizC(void);
 void mpvvlc2_InitDcSizY(void);
 void mpvvlc2_InitDcSizC(void);
 void mpvvlc_InitIntRunLevel(void);
-static inline void mpvvlc_EmitDc(signed char **output, long count, signed char value) {
-    int i;
-    for (i = 0; i < count; i++) {
-        *(*output)++ = value;
-    }
-}
-
-
-static inline void mpvvlc_fill_u8(signed char **output, long count, signed char value) {
-    int i;
-    for (i = 0; i < count; i++) {
-        *(*output)++ = value;
-    }
-}
-
-
 static inline void mpvvlc_EmitCbp(signed short **output, long count, signed short value) {
     int i;
     for (i = 0; i < count; i++) {
@@ -615,8 +599,8 @@ void mpvvlc_InitMbTypePpic(void) {
 }
 void mpvvlc_InitMbTypeBpic(void) {
     signed short *output = mpvvlt_b_mbtype;
-    int i;
-    long entry_count = 16;
+    long i;
+
     *output++ = 0x1F00;
     *output++ = 0x1106;
     *output++ = 0x1606;
@@ -633,9 +617,9 @@ void mpvvlc_InitMbTypeBpic(void) {
         *output++ = 0x0403;
     for (i = 0; i < 8; i++)
         *output++ = 0x0603;
-    for (i = 0; i < entry_count; i++)
+    for (i = 0; i < 16; i++)
         *output++ = 0x0C02;
-    for (i = 0; i < entry_count; i++)
+    for (i = 0; i < 16; i++)
         *output++ = 0x0E02;
 }
 
@@ -866,40 +850,92 @@ signed short *mpvvlc_InitCbpSub2(signed short *output) {
 
 void mpvvlc_InitDcSizY(void) {
     signed char *output = (signed char *)mpvvlt_y_dcsiz;
-    mpvvlc_fill_u8(&output, 32, 0x12);
-    mpvvlc_fill_u8(&output, 32, 0x22);
-    mpvvlc_fill_u8(&output, 16, 0x03);
-    mpvvlc_fill_u8(&output, 16, 0x33);
-    mpvvlc_fill_u8(&output, 16, 0x43);
-    mpvvlc_fill_u8(&output, 8, 0x54);
-    mpvvlc_fill_u8(&output, 4, 0x65);
-    mpvvlc_fill_u8(&output, 2, 0x76);
+    long i;
+
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x12;
+    }
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x22;
+    }
+    for (i = 0; i < 16; i++) {
+        *output++ = 0x03;
+    }
+    for (i = 0; i < 16; i++) {
+        *output++ = 0x33;
+    }
+    for (i = 0; i < 16; i++) {
+        *output++ = 0x43;
+    }
+    for (i = 0; i < 8; i++) {
+        *output++ = 0x54;
+    }
+    for (i = 0; i < 4; i++) {
+        *output++ = 0x65;
+    }
+    for (i = 0; i < 2; i++) {
+        *output++ = 0x76;
+    }
     *output++ = 0x87;
     *output = 0x87;
 }
 
 void mpvvlc_InitDcSizC(void) {
     signed char *output = (signed char *)mpvvlt_c_dcsiz;
-    mpvvlc_fill_u8(&output, 32, 0x02);
-    mpvvlc_fill_u8(&output, 32, 0x12);
-    mpvvlc_fill_u8(&output, 32, 0x22);
-    mpvvlc_fill_u8(&output, 16, 0x33);
-    mpvvlc_fill_u8(&output, 8, 0x44);
-    mpvvlc_fill_u8(&output, 4, 0x55);
-    mpvvlc_fill_u8(&output, 2, 0x66);
+    long i;
+
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x02;
+    }
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x12;
+    }
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x22;
+    }
+    for (i = 0; i < 16; i++) {
+        *output++ = 0x33;
+    }
+    for (i = 0; i < 8; i++) {
+        *output++ = 0x44;
+    }
+    for (i = 0; i < 4; i++) {
+        *output++ = 0x55;
+    }
+    for (i = 0; i < 2; i++) {
+        *output++ = 0x66;
+    }
     *output++ = 0x77;
     *output = 0x88;
 }
 void mpvvlc2_InitDcSizY(void) {
     signed char *output = (signed char *)mpvvlt2_y_dcsiz;
-    mpvvlc_EmitDc(&output, 256, 0x12);
-    mpvvlc_EmitDc(&output, 256, 0x22);
-    mpvvlc_EmitDc(&output, 128, 0x03);
-    mpvvlc_EmitDc(&output, 128, 0x33);
-    mpvvlc_EmitDc(&output, 128, 0x43);
-    mpvvlc_EmitDc(&output, 64, 0x54);
-    mpvvlc_EmitDc(&output, 32, 0x65);
-    mpvvlc_EmitDc(&output, 16, 0x76);
+    long i;
+
+    for (i = 0; i < 256; i++) {
+        *output++ = 0x12;
+    }
+    for (i = 0; i < 256; i++) {
+        *output++ = 0x22;
+    }
+    for (i = 0; i < 128; i++) {
+        *output++ = 0x03;
+    }
+    for (i = 0; i < 128; i++) {
+        *output++ = 0x33;
+    }
+    for (i = 0; i < 128; i++) {
+        *output++ = 0x43;
+    }
+    for (i = 0; i < 64; i++) {
+        *output++ = 0x54;
+    }
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x65;
+    }
+    for (i = 0; i < 16; i++) {
+        *output++ = 0x76;
+    }
     output[0] = 0x87;
     output[1] = 0x87;
     output[2] = 0x87;
@@ -919,13 +955,29 @@ void mpvvlc2_InitDcSizY(void) {
 }
 void mpvvlc2_InitDcSizC(void) {
     signed char *output = (signed char *)mpvvlt2_c_dcsiz;
-    mpvvlc_EmitDc(&output, 256, 0x02);
-    mpvvlc_EmitDc(&output, 256, 0x12);
-    mpvvlc_EmitDc(&output, 256, 0x22);
-    mpvvlc_EmitDc(&output, 128, 0x33);
-    mpvvlc_EmitDc(&output, 64, 0x44);
-    mpvvlc_EmitDc(&output, 32, 0x55);
-    mpvvlc_EmitDc(&output, 16, 0x66);
+    long i;
+
+    for (i = 0; i < 256; i++) {
+        *output++ = 0x02;
+    }
+    for (i = 0; i < 256; i++) {
+        *output++ = 0x12;
+    }
+    for (i = 0; i < 256; i++) {
+        *output++ = 0x22;
+    }
+    for (i = 0; i < 128; i++) {
+        *output++ = 0x33;
+    }
+    for (i = 0; i < 64; i++) {
+        *output++ = 0x44;
+    }
+    for (i = 0; i < 32; i++) {
+        *output++ = 0x55;
+    }
+    for (i = 0; i < 16; i++) {
+        *output++ = 0x66;
+    }
     output[0] = 0x77;
     output[1] = 0x77;
     output[2] = 0x77;

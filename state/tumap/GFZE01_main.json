@@ -3986,7 +3986,7 @@
       "file": "sasnd_core.c",
       "text": [
         "800658B4",
-        "80069B10"
+        "80068EB4"
       ],
       "functions": [
         "SndSendFxCommand",
@@ -4004,17 +4004,31 @@
         "SndUpdate",
         "SndExit",
         "SndInitState",
-        "SndInit",
+        "SndInit"
+      ],
+      "how": {
+        "literal-dedupe+section-order": 16
+      },
+      "lib": "sasnd",
+      "notes": "Owns .bss 0x801932A8..0x80199670 and .sbss 0x801A6C78..0x801A6C88: 0x80067DE4 addresses the effect work areas off one section base, and 0x80068BFC initializes the state at 0x801A6C80 from .bss 0x80193B48. .rodata 0x80092BD8..0x80092C38 holds the version and loader strings. .sdata2 0x801A7328..0x801A7348."
+    },
+    {
+      "file": "sasnd_seq.c",
+      "text": [
+        "80068EB4",
+        "80069B10"
+      ],
+      "functions": [
         "SndRunSeqs",
         "SndStopSeqs",
         "SndExecSeqCommand",
         "SndForwardSeqCommand"
       ],
       "how": {
-        "literal-dedupe+section-order": 20
+        "literal-dedupe+section-order": 4
       },
       "lib": "sasnd",
-      "notes": "Owns .bss 0x801932A8..0x80199670 and .sbss 0x801A6C78..0x801A6C88: 0x80067DE4 addresses the effect work areas off one section base, and 0x80068BFC initializes the state at 0x801A6C80 from .bss 0x80193B48. .rodata runs version string, loader strings, 0x80092C38 table (0x8006953C), wave table, so 0x80065F34..0x80069AE0 is one contribution. .sdata2 0x801A7328..0x801A7350."
+      "notes": "The sequencer. SndInit, the first function of sasnd_core.c, ends that file, and these calls of its SndPushOutCommand are not expanded under automatic inlining. Owns .sdata 0x801A6608..0x801A6610; the PAL build adds SndUpdateSeqTimers and its literals after those of sasnd_core.c."
     },
     {
       "file": "sasnd_mix.c",

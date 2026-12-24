@@ -4982,30 +4982,45 @@
       "SndUpdate",
       "SndExit",
       "SndInitState",
-      "SndInit",
+      "SndInit"
+    ],
+    "status": "matching",
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x8006A3A4",
+        ".rodata": "snd_fade_step_table",
+        ".bss": "lg_devices",
+        ".sdata2": "0x801AA858"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".bss": "snd_aux_a_reverb_hi_dpl2"
+      }
+    }
+  },
+  {
+    "module": "main",
+    "source": "dol/sasnd/sasnd_seq.c",
+    "symbols": [
       "SndRunSeqs",
       "SndStopSeqs",
       "SndExecSeqCommand",
       "SndForwardSeqCommand"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
-      "-inline",
-      "on,noauto,deferred"
-    ],
     "collapsed": true,
     "split_next_for": {
       "GFZP01": {
         ".text": "SndKillMixVoices",
-        ".rodata": "snd_fade_step_table",
-        ".bss": "lg_devices"
+        ".sdata2": "snd_wave_table_ptr"
       }
     },
     "split_start_for": {
       "GFZP01": {
-        ".bss": "snd_aux_a_reverb_hi_dpl2"
+        ".text": "SndUpdateSeqTimers",
+        ".sdata2": "rgn_801AA858"
       }
     }
   },
@@ -11176,15 +11191,7 @@
       "MPVVLC_GetMacroblockOffset",
       "MPVVLC_SkipBMacroblocks"
     ],
-    "status": "matching",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
-      "-str",
-      "reuse,readonly",
-      "-inline",
-      "on,noauto,deferred"
-    ]
+    "status": "matching"
   },
   {
     "module": "movie_module",
@@ -11727,14 +11734,6 @@
       "SFMPS_Finish",
       "SFMPS_Init",
       "SFD_SetElementOutSj"
-    ],
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
-      "-str",
-      "reuse,readonly",
-      "-inline",
-      "on,noauto,deferred"
     ]
   },
   {

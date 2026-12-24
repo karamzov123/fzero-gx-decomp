@@ -10,8 +10,9 @@ The sfd and mwsfd files show it: they contain inlined bodies of functions that c
 files match either way, so their functions are written in the reverse of the `.text` order, which puts Init and Finish first.
 What still differs, measured 2026-12-23:
 
-- mpv_vlc.c, mwsfdcre.c, mwsfdply.c, mwsfdsvr.c, sfd_mps.c, sfd_mpv.c, sfx_cnv.c: `noauto`. Retail calls a function that automatic
-  inlining expands in our source. In sfd_hds.c the cause was the source: helpers written out by hand.
+- mwsfdcre.c, mwsfdply.c, mwsfdsvr.c, sfd_mpv.c, sfx_cnv.c: `noauto`. Retail calls a function that automatic inlining expands in our
+  source, because ours is under the size limit (docs/MWCC_IDIOMS.md, "What MWCC inlines automatically"). In sfd_hds.c, sfd_mps.c and
+  mpv_vlc.c the cause was the source: helpers or loops written differently.
 - cftyp422_ppc.c: no `deferred`. Its two whole-function asm converters would be emitted ahead of the compiled functions.
 - mwsfdsfx.c: `-opt nopropagation`. dct_fsri.c: GC/2.5, see below.
 

@@ -128,7 +128,7 @@ These are in the retail code, so the matching source keeps them. The GameCube su
 | `sample_lz_decode_impl` (`sample/_prolog.c`) | Returns the address of its own local | Return the value |
 | `sfmpv_DecodeOneUnit` (`sfd_mpv.c`) | `chunk` is unset on the slice path | Clear it first |
 | `SndReleaseVoice` (`sasnd_voice.c`) | Divides by a release count that can be 0; PowerPC does not trap | Use 1 for 0, as the PAL build does |
-| `SndExecSeqCommand` (`sasnd_core.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
+| `SndExecSeqCommand` (`sasnd_seq.c`) | Writes `seq[127]` when all 16 players are busy | Drop the command |
 | `ahx_synth.c` | Relies on float to integer conversion saturating | Clamp before converting |
 | `spline_init` (`spline.c`) | Reads past its arrays when it gets two keys | Handle fewer than three keys apart |
 | `mathutil_quat_from_two_vecs` (`mathutil_quat.c`) | Exactly opposite vectors give a wrong rotation, because the axis is not perpendicular to them | Take any perpendicular axis |
