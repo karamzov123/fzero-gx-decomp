@@ -15,41 +15,11 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/phys_api.h"
 
-typedef struct {
-    u32 flags;
-    f32 steer;
-    f32 pitch;
-    f32 accel;
-    f32 brake;
-    f32 slide;
-    f32 target;
-    f32 lateral; /* wanted position */
-    f32 prev_lateral;
-    f32 line_slack;
-    u8 pad_28[0xA];
-    u8 mode;
-} CpuBlock;
-
-typedef struct {
-    u32 flags;
-    s16 id;
-    s16 kind;
-    u8 pad_8[0x74];
-    Vec3 pos;
-    u8 pad_88[0x54];
-    f32 start_charge;
-    u8 pad_E0[0x9C];
-    f32 speed;
-    u8 pad_180[4];
-    f32 energy;
-    u8 pad_188[0x2FC];
-    CpuBlock *cpu_driver;
-} Machine;
 #include "game/story_progress.h"
 extern u32 game_rand_seed;
 extern CarProgress *car_get_progress(s32 index);
-extern void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress);
-extern void EnemyControlMain(Machine *car);
+extern void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress);
+extern void EnemyControlMain(CarBody *car);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_scale_ptr(PhysObj *self);
@@ -109,14 +79,14 @@ static inline f64 mind(f64 a, f64 b) {
     return b;
 }
 
-static inline void cpu_pedals(CpuBlock *ai, f32 brake, f32 accel) {
+static inline void cpu_pedals(CpuDriver *ai, f32 brake, f32 accel) {
     ai->brake = brake;
     ai->accel = accel;
 }
 
 /* WARNING: compiler-diff device, not original code: predict_base, progress_ratio and the local
  * lookScale together fix the scratch registers f0-f3. */
-static inline void predict_base(Machine *m, CarProgress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
+static inline void predict_base(CarBody *m, CarProgress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
     psvec_scale(&self->road_forward, factor * m->speed, scaled);
     psvec_add(&m->pos, scaled, out);
 }
@@ -128,8 +98,8 @@ static inline f32 progress_ratio(CarProgress *self) {
 
 /* Built with -opt nopropagation,nodeadstore (units.json). The flag only keeps the dead pedal compare below alive
  * and is part of that stand-in: without the compare, the default flags give the same code. */
-void enemy_ctrl_update_scripted_mode(Machine *m) {
-    CpuBlock *ai;
+void enemy_ctrl_update_scripted_mode(CarBody *m) {
+    CpuDriver *ai;
     CarProgress *self;
     s8 level;
     CarBody *player_body;
@@ -169,7 +139,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
     s32 pedalCmp; /* stand-in, see the note in case 5-8 */
 
     level = story_progress.difficulty;
-    self = car_get_progress(m->id);
+    self = car_get_progress(m->index);
     ai = m->cpu_driver;
     player_body = (car_get_body(0));
     player = car_get_progress(0);
@@ -190,10 +160,10 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
         ai->brake = 0.0f;
         if (near && !(m->flags & 0x2800000)) {
             ai->accel = 0.3f;
-            ai->lateral = -0.42f + 0.84f * ((m->id >> 1) & 1);
+            ai->lateral = -0.42f + 0.84f * ((m->index >> 1) & 1);
         } else {
             ai->accel = 0.3f;
-            ai->lateral = -0.225f + 0.15f * (m->id % 4);
+            ai->lateral = -0.225f + 0.15f * (m->index % 4);
         }
         enemy_ctrl_steer_to_lateral(ai, self);
         break;
@@ -342,7 +312,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
             }
         }
         car1 = car_get_progress(1);
-        lim = enemy_ctrl_formation[m->id].lateral / self->road_flat_width;
+        lim = enemy_ctrl_formation[m->index].lateral / self->road_flat_width;
         ai->lateral = player->rel_xpos / player->road_flat_width;
         ai->lateral = CLAMP(ai->lateral, -0.125f, 0.125f);
         ai->lateral += lim;
@@ -356,7 +326,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
         }
         ai->lateral = CLAMP(ai->lateral, -0.45f + 0.1f * lim, 0.45f + 0.1f * lim);
         ai->brake = 0.0f;
-        if (m->id == 1 || ai->mode != 15) {
+        if (m->index == 1 || ai->mode != 15) {
             if (player_body->flags & 0x20) {
                 ai->accel = 1.3f;
             } else if (self->race_distance - player->race_distance >
@@ -372,7 +342,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
             }
         } else {
             ai->accel = ((car1->race_distance - self->race_distance) -
-                            (enemy_ctrl_formation[m->id].distance - enemy_ctrl_formation[1].distance)) / 5.0f;
+                            (enemy_ctrl_formation[m->index].distance - enemy_ctrl_formation[1].distance)) / 5.0f;
         }
         if (ai->accel > 1.3) {
             ai->accel = 1.3f;
@@ -390,7 +360,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
     case 19: {
         f32 laneOfs;
         car1 = car_get_progress(1);
-        laneOfs = enemy_ctrl_formation[m->id].lateral / self->road_flat_width;
+        laneOfs = enemy_ctrl_formation[m->index].lateral / self->road_flat_width;
         ai->lateral = player->rel_xpos / player->road_flat_width;
         ai->brake = 0.0f;
         ai->accel = 10.0f + player->race_distance - self->race_distance;
@@ -407,7 +377,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
                 }
             } else {
                 r = 0.95f * car_get_speed(0);
-                if (car_get_speed(m->id) > r && car_get_speed(m->id) > 600.0f) {
+                if (car_get_speed(m->index) > r && car_get_speed(m->index) > 600.0f) {
                     ai->accel = 0.0f;
                     ai->brake = 100.0f * -ai->accel;
                 } else if (ai->accel > -0.1f &&
@@ -417,7 +387,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
                     ai->accel = 0.8f;
                 }
             }
-            if (car_get_speed(m->id) < 500.0f) {
+            if (car_get_speed(m->index) < 500.0f) {
                 ai->accel = 0.8f;
             }
         }
@@ -443,9 +413,9 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
                 ai->brake = 0.5f;
             }
             ai->accel = 0.6f;
-            ai->lateral = -0.38f + 0.76f * ((m->id >> 1) & 1);
+            ai->lateral = -0.38f + 0.76f * ((m->index >> 1) & 1);
         } else {
-            ai->lateral = -0.225f + 0.15f * (m->id % 4);
+            ai->lateral = -0.225f + 0.15f * (m->index % 4);
             if (far) {
                 ai->accel = 0.5f;
             } else {
@@ -460,7 +430,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
         saved_kind = m->kind;
         ai->flags &= ~1;
         ai->flags |= 0x10;
-        m->kind = m->id;
+        m->kind = m->index;
         EnemyControlMain(m);
         m->kind = saved_kind;
         ai->flags &= ~0x10;
@@ -473,7 +443,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
         } else {
             cpu_pedals(ai, 1.0f, 0.0f);
         }
-        ai->lateral = -0.38f + 0.76f * ((m->id >> 1) & 1);
+        ai->lateral = -0.38f + 0.76f * ((m->index >> 1) & 1);
         enemy_ctrl_steer_to_lateral(ai, self);
         break;
     case 25: {
@@ -630,7 +600,7 @@ void enemy_ctrl_update_scripted_mode(Machine *m) {
 /* fzgx:end enemy_ctrl_update_scripted_mode */
 
 /* fzgx:begin enemy_ctrl_steer_to_lateral */
-void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress) {
+void enemy_ctrl_steer_to_lateral(CpuDriver *ai, CarProgress *progress) {
     f32 v;
     u16 t;
 
@@ -653,14 +623,14 @@ void enemy_ctrl_steer_to_lateral(CpuBlock *ai, CarProgress *progress) {
 /* fzgx:end enemy_ctrl_steer_to_lateral */
 
 /* fzgx:begin enemy_ctrl_update_formation */
-void enemy_ctrl_update_formation(Machine *machine) {
+void enemy_ctrl_update_formation(CarBody *machine) {
     CarProgress *racer;
     CarProgress *player;
-    CpuBlock *ai;
+    CpuDriver *ai;
     f32 offset;
     f32 spacing;
 
-    racer = car_get_progress(machine->id);
+    racer = car_get_progress(machine->index);
     player = car_get_progress(0);
     ai = machine->cpu_driver;
     ai->lateral = 0.0f;

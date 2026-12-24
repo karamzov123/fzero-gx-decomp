@@ -42,30 +42,6 @@ typedef struct LightObj {
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-/* a race machine object, 0x620 bytes */
-typedef struct WinCar {
-    u32 flags;
-    u8 pad_4[0x8];
-    f32 grip_limit;
-    u8 pad_10[0x6C];
-    f32 pos_x;
-    u8 pad_80[0x4];
-    f32 pos_z;
-    u8 pad_88[0xC];
-    f32 momentum_x;
-    f32 momentum_y;
-    f32 momentum_z;
-    u8 pad_A0[0x3C];
-    f32 start_charge;
-    u8 pad_E0[0x120];
-    f32 accel;
-    u8 pad_204[0x280];
-    CpuDriver *cpu_driver;
-    u8 pad_488[0x198];
-} WinCar;
-
-
-
 typedef struct PodiumObject {
     u8 pad_0[0xC];
     Vec3 pos;
@@ -161,7 +137,7 @@ extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_clear_all_start_hold(void);
 extern void car_set_port_and_camera_slot(u8, s8, s8);
 extern void car_init_models(TaskManager *, TaskManager *, CarLoadEntry *, u32, u32);
-extern WinCar *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
+extern CarBody *car_init_bodies(TaskManager *, TaskManager *, CarLoadEntry *, u32);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
 extern void car_exit(void);
 extern void car_place_on_start_grid_at_speed(f32);
@@ -216,7 +192,7 @@ extern void bg_win_gx_hide_podium_spot(void);
 extern void StaffRollMain(void *context);
 extern void StaffRollInit(u32, u32, f32);
 extern void StaffRollDisp(void *context);
-extern void car_phys_set_params(WinCar *, MachineParameterRecord *);
+extern void car_phys_set_params(CarBody *, MachineParameterRecord *);
 extern void render_claim_clear_color(GXColor color);
 extern void ADXT_SetOutVol(void *, s32);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
@@ -326,7 +302,7 @@ u8 winning_has_custom_machine;
 u16 winning_thanks_phase;
 f32 winning_diamond_cup_notice_alpha;
 f32 winning_master_class_notice_alpha;
-WinCar *winning_run_cars;
+CarBody *winning_run_cars;
 s32 winning_highlight_place;
 s32 winning_highlight_active;
 s32 winning_winner_robs_visible;
@@ -800,7 +776,7 @@ void winning_begin_exit(void) {
 void winning_run_init(void) {
     MachineParameterRecord param;
     s16 i;
-    WinCar *car;
+    CarBody *car;
     CpuDriver *cpu_driver;
 
     winning_frame = 0;
@@ -863,10 +839,10 @@ static inline f32 winning_clamp(f32 value, f32 low, f32 high) {
 }
 
 void winning_run_update(void) {
-    WinCar *car;
+    CarBody *car;
     s16 index;
     s32 first_index;
-    WinCar *first_car;
+    CarBody *first_car;
     FontDrawPacket packet;
     GamePlayer result;
     f32 fade;
@@ -1835,7 +1811,7 @@ void winning_run_load_cars(void) {
     s16 i;
     CpuDriver *cpu_driver;
     Car *rcar;
-    WinCar *car;
+    CarBody *car;
     s16 j;
     MachineParameterRecord *preset;
     s16 slot;
@@ -1956,21 +1932,21 @@ void winning_run_load_cars(void) {
         switch (j) {
         case 0:
             cpu_driver->mode = 0x22;
-            car->pos_x = 0.0f;
-            car->pos_z = 1.0f;
-            vec_set_xyz(&car->momentum_x, 0.0f, 0.0f, 0.0f);
+            car->pos.x = 0.0f;
+            car->pos.z = 1.0f;
+            vec_set_xyz(&car->momentum.x, 0.0f, 0.0f, 0.0f);
             break;
         case 1:
             cpu_driver->mode = 0x23;
-            car->pos_x = 4.0f;
-            car->pos_z = 5.0f;
-            vec_set_xyz(&car->momentum_x, 0.0f, 0.0f, 0.0f);
+            car->pos.x = 4.0f;
+            car->pos.z = 5.0f;
+            vec_set_xyz(&car->momentum.x, 0.0f, 0.0f, 0.0f);
             break;
         case 2:
             cpu_driver->mode = 0x24;
-            car->pos_x = -4.0f;
-            car->pos_z = 5.0f;
-            vec_set_xyz(&car->momentum_x, 0.0f, 0.0f, 0.0f);
+            car->pos.x = -4.0f;
+            car->pos.z = 5.0f;
+            vec_set_xyz(&car->momentum.x, 0.0f, 0.0f, 0.0f);
             break;
         }
         mem_util_copy(&param, preset, sizeof(MachineParameterRecord));
