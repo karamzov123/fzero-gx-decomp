@@ -71,7 +71,7 @@ extern void bg_met_draw_comet_particles(void *);
 extern void bg_met_init_motes(void *);
 extern void bg_met_update_motes(void *);
 extern void bg_met_draw_motes(void *);
-extern void background_init_common();
+extern void background_init_common(void);
 
 
 // bg_met_load: No-op return
@@ -88,7 +88,7 @@ void bg_met_init(void) {
     BackgroundWork *obj;
 
     obj = current_background.work;
-    background_init_common(&current_background);
+    background_init_common();
     bg_met_init_motes(obj);
     bg_met_init_comets(obj);
     ((BgMetTimerWork *)obj)->add_color_timer = 0;
@@ -1123,7 +1123,7 @@ void bg_mut_load(void) {
 
 void bg_mut_init(void) {
     BackgroundWork *ptr = current_background.work;
-    background_init_common(&current_background);
+    background_init_common();
     ptr->placed_object_index_or_cube_count = -1;
 }
 

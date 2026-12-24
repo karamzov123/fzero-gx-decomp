@@ -34,7 +34,7 @@ extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void face_restore_heap(void);
-extern s16 game_get_submode();
+extern s16 game_get_submode(void);
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
 #include "msl/stdlib.h"
@@ -924,7 +924,7 @@ FaceListEntry *face_find_by_rank(s32 player) {
 
     for (i = 0; i < face_entry_count; i++) {
         if (player == face_entries[i].shown_rank) {
-            if (game_get_submode(player) == 0x29 &&
+            if (game_get_submode() == 0x29 &&
                 (car_get_flags(face_entries[i].car_index) & 0x20000880) != 0) {
                 return 0;
             }

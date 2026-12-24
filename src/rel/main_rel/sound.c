@@ -219,7 +219,7 @@ extern void AXARTQuit(void);
 extern void MIXQuit(void);
 extern void AXQuit(void);
 extern void sound_load_mode_bank(void);
-extern s32 game_is_sound_enabled();
+extern s32 game_is_sound_enabled(void);
 extern void sound_update_car_landing_se(void);
 extern void sound_update_car_pit_and_brake_sounds(void);
 extern u32 car_get_flags(s32 index);
@@ -3099,7 +3099,7 @@ void sound_play_car_slot_se(s32 index, u32 value) {
 void sound_play_car_low_energy_se(s32 car, s32 counter) {
     u8 *entry;
 
-    if (game_is_sound_enabled(car, counter) != 0) {
+    if (game_is_sound_enabled() != 0) {
         switch (counter) {
         case 0:
             if ((car_get_flags(car) & 0x280) == 0) {

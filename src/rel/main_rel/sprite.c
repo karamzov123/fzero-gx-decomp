@@ -149,7 +149,7 @@ extern u16 bitmap_get_image_height(u32);
 extern s32 bitmap_get_image_format(u32);
 extern u16 screen_get_fb_width(void);
 extern u16 screen_get_xfb_height(void);
-extern s8 screen_is_wide();
+extern s8 screen_is_wide(void);
 extern s32 screen_get_mode(void);
 extern f32 get_aspect_ratio(void);
 extern void save_perspective(void);
@@ -1702,7 +1702,7 @@ f32 sprite_get_wide_x(s32 value) {
     s32 base;
     f32 scaled;
 
-    if ((s8)screen_is_wide(value) && sprite_wide_anchor_enabled != 0) {
+    if ((s8)screen_is_wide() && sprite_wide_anchor_enabled != 0) {
         base = sprite_wide_anchor_x;
         scaled = (value - base) * 0.75f;
         return base + scaled;
@@ -1715,7 +1715,7 @@ f32 sprite_get_wide_x(s32 value) {
 // A width, times 0.75 on a wide screen with the wide anchor on.
 
 f32 sprite_get_wide_width(s32 value) {
-    if ((s8)screen_is_wide(value) && sprite_wide_anchor_enabled != 0) {
+    if ((s8)screen_is_wide() && sprite_wide_anchor_enabled != 0) {
         return 0.75f * value;
     }
 

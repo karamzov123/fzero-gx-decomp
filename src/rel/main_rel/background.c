@@ -131,7 +131,7 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
-extern u32 background_get_view_count_mask();
+extern u32 background_get_view_count_mask(void);
 extern s16 game_get_submode(void);
 extern u8 result_mode;
 extern s32 av_frame_wait_draw_done(void);
@@ -2157,7 +2157,7 @@ void background_setup_view(void) {
         draw_mask = 0x80000000;
     }
     current_background.lap_mask = bits;
-    current_background.view_count_mask = (u32)background_get_view_count_mask(&current_background);
+    current_background.view_count_mask = (u32)background_get_view_count_mask();
     data = &current_background;
     data->draw_area_mask = draw_mask;
     data->multi_view = data->view_count > 1;
