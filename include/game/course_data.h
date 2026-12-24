@@ -29,6 +29,14 @@ typedef struct CourseCheckpoint {
     /* 0x4E */ u8 pad_4E[2];
 } CourseCheckpoint;
 
+/* Index of a curve in CourseTrackCurves. */
+enum {
+    TRACK_SCALE_X, TRACK_SCALE_Y, TRACK_SCALE_Z,
+    TRACK_ROT_X, TRACK_ROT_Y, TRACK_ROT_Z,
+    TRACK_POS_X, TRACK_POS_Y, TRACK_POS_Z,
+    TRACK_CURVE_COUNT
+};
+
 /* Scale, rotation and position curves of a track node, three of each. */
 typedef struct CourseTrackCurves {
     /* 0x00 */ s32 counts[9];
@@ -46,7 +54,9 @@ typedef struct CourseTrackNode {
     /* 0x20 */ Vec3 rot;
     /* 0x2C */ Vec3 pos;
     /* 0x38 */ u32 draw_area_flags;
-    /* 0x3C */ u8 pad_3C[0x10];
+    /* 0x3C */ f32 right_height; /* of the walls beside the road */
+    /* 0x40 */ f32 left_height;
+    /* 0x44 */ u8 pad_44[8];
     /* 0x4C */ s32 branch;
 } CourseTrackNode;
 
