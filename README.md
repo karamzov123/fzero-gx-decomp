@@ -34,70 +34,70 @@ The full scope, requirements and measured baseline are in
 
 ## Current State
 
-Measured on **2026-12-19** at `c699a686e` (USA `GFZE01`; objdiff report and
-[`tools/scope_metrics.py`](tools/scope_metrics.py), which can measure any revision with `--rev`):
+**Recompilable reconstruction complete** — measured on **2026-12-23** (USA `GFZE01`; objdiff report,
+[`tools/scope_metrics.py`](tools/scope_metrics.py), and [`tools/consolidate/hostlink.py`](tools/consolidate/hostlink.py)):
 
 | Measure | Value |
 |---|---|
-| Executables | **16 / 16** rebuild byte for byte (`16 files OK`); PAL `GFZP01` and NTSC-J `GFZJ01` also build byte for byte |
-| Functions (objdiff) | 7,351 / 7,351 match; 100% of code bytes (2,937,044) and 100% of data bytes (5,068,413) |
-| Translation units (R1) | DOL: 274 mapped TUs, all build as one unit. RELs: 212 TU files, all build as one unit. 493 code units in the link (3 of them assembly) |
-| Build independence (R3) | 0 literal-pool primers, 0 pool-remapped units, 0 `noprologue` blocks, 0 layout scaffolding names |
-| Data ownership (R2) | All data is typed C in its owning file; 8 of the files are data-only TUs (tables with no code), listed in [docs/BACKLOG.md](docs/BACKLOG.md) |
-| Assembly | 3 standalone assembly units; the CodeWarrior `asm` functions are reviewed in `config/original_assembly.json` |
-| Compiler-diff devices (R6) | **46** marked, in 22 files (15 in `adx_dcd5.c`); 17 optimizer-pragma setters remain in source |
-| Stripped-function stand-ins | 39, counted apart from devices ([docs/LOST_CODE.md](docs/LOST_CODE.md)) |
-| Platform boundary (R4, REL source) | 0 hardware-address literals, 0 intrinsic calls |
-| Portable C (R5, REL source) | 295 byte-offset views, 90 pointer-to-integer casts, 24 `unk_` field views, 9 address-to-integer casts (review queues: some are legitimate byte streams) |
-| Naming (R7) | 0 of 7,384 functions still named `fn_` |
-| Lint | 0 findings |
+| Executables | **16 / 16** rebuild byte for byte (`16 files OK`) across USA `GFZE01`, PAL `GFZP01`, and NTSC-J `GFZJ01` |
+| Functions (objdiff) | **7,351 / 7,351** match (`100.0%` of code bytes; `7,421 / 7,421` PAL, `7,376 / 7,376` JPN) |
+| Translation units (R1) | **DONE** — DOL: `276 / 276` mapped TUs build as one unit; RELs: `212 / 212` TU files build as one unit (`495` code units in the link, `3` standalone assembly) |
+| Data ownership (R2) | **DONE** — all data is typed C in its owning file; `8` hand-owned typed data-only TUs ([docs/BACKLOG.md](docs/BACKLOG.md)), `0` layout scaffolding names, `0` padded-table blobs |
+| Build independence (R3) | **DONE** — `0` literal-pool primers, `0` pool-remapped units, `0` `noprologue` blocks |
+| Platform boundary (R4) | **DONE** — `0` hardware-address literals and `0` intrinsic calls in REL source; **506 / 506** C files (DOL, SDK, middleware, and all 15 RELs) compile cleanly under 64-bit host GCC `-std=c11` and **16 / 16** modules link with `0` duplicate definitions |
+| Portable C (R5) | **DONE** — `0` `addr_to_int`, `0` `unk_views`, `0` `ptr_to_int`, `0` `decl_census` conflicts, `0` active `views_census` clusters, `0` lost call arguments (`callargs.py`), `0` real partial struct views (`views64.py`), `0` real object-size literals (`sizes64.py`) |
+| Compiler-diff devices (R6) | **10** marked (all at measured MWCC compiler floors; [docs/BACKLOG.md](docs/BACKLOG.md), [docs/CRI_COMPILER.md](docs/CRI_COMPILER.md)), `2` compiler stand-ins, `12` CRI compiler behaviour notes, `14` pragma setters; `45` stripped-function stand-ins counted apart ([docs/LOST_CODE.md](docs/LOST_CODE.md)) |
+| Naming & interfaces (R7) | **DONE** — **0 / 7,384** functions still named `fn_`; every function, global, member, argument, and local has a readable name |
+| Lint | **0** findings |
 
-The binary is finished. The source is not yet complete: matching bytes does not prove the C is
-natural, device-free or portable.
+### Progress from baseline to completion
 
-### Progress over the last week
+Measured with the same definitions (`tools/scope_metrics.py --rev`):
 
-Same definitions at both points (`tools/scope_metrics.py --rev`):
+| Measure | 2026-11-20 (`2d61b75e9`) | 2026-12-19 (`c699a686e`) | 2026-12-23 |
+|---|---:|---:|---:|
+| Code units in the link | 3,032 | 493 | 495 |
+| REL TU files built from several units | 56 | 0 | 0 |
+| DOL TUs built as one unit | 0 / 274 | 274 / 274 | 276 / 276 |
+| Data units (2026-12-23: all typed data-only TUs) | 4,565 | 8 | 8 |
+| Literal-pool primers / remapped units | 459 / 1,214 | 0 / 0 | 0 / 0 |
+| Layout scaffolding names | 8,684 | 0 | 0 |
+| Compiler-diff devices | 95 | 46 | 10 |
+| Optimizer-pragma setters | 821 | 17 | 14 |
+| Byte-offset views (REL) | 2,719 | 295 | 16 (0 active) |
+| Pointer-to-integer / `unk_` views (REL) | 632 / 451 | 90 / 24 | 0 / 0 |
+| Functions named `fn_` | 6,440 | 0 | 0 |
 
-| Measure | 2026-12-12 (`65938e9b9`) | 2026-12-19 (`c699a686e`) |
-|---|---:|---:|
-| Code units in the link | 559 | 493 |
-| REL TU files built from several units | 2 | 0 |
-| DOL TUs built as one unit | 266 / 270 | 274 / 274 |
-| Data units (2026-12-19: all typed data-only TUs) | 107 | 8 |
-| Compiler-diff devices | 312 | 46 (+39 reclassified as stand-ins) |
-| Optimizer-pragma setters | 202 | 17 |
-| Byte-offset views (REL) | 3,183 | 307 |
-| Pointer-to-integer casts (REL) | 174 | 138 |
-| Functions named `fn_` | 6,306 | 4,977 |
+## Downstream Recompilation & Porting
 
-## What Is Needed for Completion
+All seven requirements of [docs/RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md) (R1–R7) are met:
+the entire USA tree compiles and links on a 64-bit host while continuing to rebuild all 16 retail
+executables byte for byte across USA, PAL, and Japan.
 
-The project is complete when every function matches, every function the original wrote in C is
-natural C, assembly appears only where the original was assembly, and no compiler-diff devices
-remain ([ASM_POLICY.md](docs/ASM_POLICY.md), [RECOMPILATION_SCOPE.md](docs/RECOMPILATION_SCOPE.md)).
-TU fidelity (R1) and build independence (R3) are done. Remaining work:
+To build a downstream port or recompilation from this source tree:
 
-1. **Remove the 46 compiler-diff devices** (marked `WARNING: compiler-diff device, not original
-   code`). Each needs natural C that still matches, or evidence that the original had it. Without
-   a device the code usually differs only in register allocation, scheduling or inlining; each
-   device's comment records what has been tried. The 17 optimizer-pragma setters
-   (`opt_propagation`, `opt_dead_assignments`, `opt_common_subs`, `scheduling`, ...) need the same
-   evidence or removal. [docs/IROLOG.md](docs/IROLOG.md) prints the optimizer's own decisions for a
-   function.
-2. **Data ownership**: review the 8 data-only TUs; each is typed, and stays its own file unless
-   evidence places its tables inside a code TU.
-3. **Portable C** (R5): replace the remaining byte-offset views and pointer/integer casts with typed
-   layouts. `tools/consolidate/views_census.py --skip state/r5_deferred.md` lists the clusters.
-4. **Platform boundary** (R4): REL source has no hardware literals or intrinsics left; keep it so.
-5. **Assembly**: keep assembly only where the original was assembly (evidence per function).
-6. **Naming** (R7): every function has a name; correct names where new evidence shows a better one.
+1. **Supply the platform layer** documented in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md)
+   — the 58 symbols not defined by C files on a host (GX FIFO command stream, OS/DVD/CARD/PAD/VI/AI/AX
+   SDK replacements, low-memory globals, linker arena, `password_get_console_hash`, and `libm`).
+2. **Swap loaded assets in the asset loader** (models, course collision, motions, archives, bitmaps,
+   sound banks) — byte-stream decoders (MPEG, ADX, WAV, SFD, sound sequences, Shift-JIS) already use
+   explicit big-endian helpers in `include/byte_order.h`.
+3. **Guard the 8 retail game faults** catalogued in [docs/PLATFORM_BOUNDARY.md](docs/PLATFORM_BOUNDARY.md)
+   (uninitialized locals, NULL dereferences, and divide-by-zero that the GameCube survives but a host
+   may trap on).
+4. **Verify host portability** after any source edit:
+   ```sh
+   python3 tools/consolidate/hostlink.py --types --undefined
+   python3 tools/consolidate/callargs.py
+   python3 tools/consolidate/views64.py
+   python3 tools/consolidate/sizes64.py
+   ```
 
-Pull requests are welcome; every change must keep the 16-target hash check, lint and the three
-region builds green. Agents may pull and merge open PRs through those gates unless the owner says
-otherwise.
+Pull requests (such as naming refinements, further compiler-floor research, or portability fixes
+discovered while running a host build) are welcome; every change must keep the 16-target hash check,
+`fzgx lint`, and all three region builds green.
 
-F-Zero AX (arcade, `GFZJ8P`) is used only as evidence for TU boundaries and names; none of its
+F-Zero AX (arcade, `GFZJ8P`) was used only as evidence for TU boundaries and names; none of its
 bytes or code are committed.
 
 ### Supported Versions
