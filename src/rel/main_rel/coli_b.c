@@ -609,38 +609,23 @@ const f32 stcoli_unknown_918 = 0.57f;
 
 void car_phys_reset(CarBody *self, int keep) {
     s32 i;
-    f32 zero;
 
-    self->momentum.x = 0.0f;
-    self->momentum.y = 0.0f;
-    self->momentum.z = 0.0f;
+    vec_set_xyz(&self->momentum, 0.0f, 0.0f, 0.0f);
     self->steer_momentum_x = 0.0f;
     self->steer_momentum_y = 0.0f;
     self->steer_momentum_z = 0.0f;
     self->local_momentum_x = 0.0f;
     self->local_momentum_y = 0.0f;
     self->local_momentum_z = 0.0f;
-    self->angular_momentum.x = 0.0f;
-    self->angular_momentum.y = 0.0f;
-    self->angular_momentum.z = 0.0f;
-    self->course_push.x = 0.0f;
-    self->course_push.y = 0.0f;
-    self->course_push.z = 0.0f;
-    self->push_min.x = 0.0f;
-    self->push_min.y = 0.0f;
-    self->push_min.z = 0.0f;
-    self->push_max.x = 0.0f;
-    self->push_max.y = 0.0f;
-    self->push_max.z = 0.0f;
+    vec_set_xyz(&self->angular_momentum, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->course_push, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->push_min, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->push_max, 0.0f, 0.0f, 0.0f);
     self->cleared_float_a = 0.0f;
     self->cleared_float_b = 0.0f;
     self->cleared_float_c = 0.0f;
-    self->wreck_angular_momentum_sum.x = 0.0f;
-    self->wreck_angular_momentum_sum.y = 0.0f;
-    self->wreck_angular_momentum_sum.z = 0.0f;
-    self->wreck_angular_momentum.x = 0.0f;
-    self->wreck_angular_momentum.y = 0.0f;
-    self->wreck_angular_momentum.z = 0.0f;
+    vec_set_xyz(&self->wreck_angular_momentum_sum, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&self->wreck_angular_momentum, 0.0f, 0.0f, 0.0f);
     mathutil_mtxA_tf_vec_xyz(&self->ground_normal, 0.0f, 1.0f, 0.0f);
     mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->pos);
     mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &self->prev_pos);
@@ -752,9 +737,7 @@ void car_phys_reset(CarBody *self, int keep) {
     self->boost_thrust = 0.0f;
     self->thrust_cut_timer = 0;
     self->thrust_cut_frames = 0;
-    self->effect_pos_x.x = 0.0f;
-    self->effect_pos_x.y = 0.0f;
-    self->effect_pos_x.z = 0.0f;
+    vec_set_xyz(&self->effect_pos_x, 0.0f, 0.0f, 0.0f);
     if (keep) {
         self->flags &= 0x24000300;
         self->restart_count = 0;
@@ -768,28 +751,21 @@ void car_phys_reset(CarBody *self, int keep) {
     }
     self->flags2 &= ~0x3B0;
 
-    /* WARNING: compiler-diff device, not original code: `zero = zero` keeps the variable from being replaced by a
-     * hoisted constant, which would take f31 instead of retail's f22. */
-    zero = 0.0f;
-    for (i = 0; i < 4; i++, zero = zero) {
+    for (i = 0; i < 4; i++) {
         CarCorner *corner = &self->corners[i];
         BodyPoint *sub = &self->body_points[i];
 
         corner->flags = 0;
-        corner->compression = zero;
-        corner->normal_force = zero;
+        corner->compression = 0.0f;
+        corner->normal_force = 0.0f;
         mathutil_mtxA_tf_point(&corner->pos, &corner->prev_pos);
         mathutil_mtxA_tf_point(&corner->pos, &corner->contact);
-        corner->force.x = zero;
-        corner->force.y = zero;
-        corner->force.z = zero;
-        mathutil_mtxA_tf_vec_xyz(&corner->hit_normal, zero, 1.0f, zero);
+        vec_set_xyz(&corner->force, 0.0f, 0.0f, 0.0f);
+        mathutil_mtxA_tf_vec_xyz(&corner->hit_normal, 0.0f, 1.0f, 0.0f);
         mathutil_mtxA_tf_vec_xyz(&corner->normal, 0.0f, 1.0f, 0.0f);
         mathutil_mtxA_tf_point_xyz(&sub->sweep_start, 0.0f, 0.1f, 0.0f);
         mathutil_mtxA_tf_point(&sub->pos, &sub->world_pos);
-        sub->push.x = zero;
-        sub->push.y = zero;
-        sub->push.z = zero;
+        vec_set_xyz(&sub->push, 0.0f, 0.0f, 0.0f);
     }
     for (i = 0; i < 4; i++) {
         car_phys_clear_track_query(self->track_queries[i]);

@@ -1434,6 +1434,12 @@ empty arm (`bge +8; b`) that is not turned round. `p == NULL`, `p != NULL` and `
 float parameter tested for truth (`if (f)`) with a constant argument also folds late. Many bodies leave the same trace,
 so the trace shows that something was folded, not what.
 
+### A loop constant in the lowest saved FPR: `vec_set_xyz` in the loop
+
+In coli_b.c `car_phys_reset` retail keeps the loop's `0.0f` in f22, which the matrix kernels also use. Three plain stores
+to `corner->force` give f31 (22 lines). `vec_set_xyz` there gives 0; on `sub->push` alone, still 22. The function's other
+vector clears match either way. F-Zero AX shows inline stores and no call, which an expanded helper would also leave.
+
 ### One more copy propagation, if constant propagation changed anything
 
 After the loop transformations MWCC forwards copies once. It cannot forward a parameter copy `mr vreg, rN` while one of

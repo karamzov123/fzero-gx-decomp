@@ -132,7 +132,7 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   in a local, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
-  only an f64 step in the last argument closes it. `coli_b.c:772` (`zero = zero`): keeps the local from being replaced by a hoisted constant (changes `car_phys_reset` when removed).
+  only an f64 step in the last argument closes it.
 - **R7 (Naming & interfaces)**: `fn_named: 0 / 7,384`: every function, global, member, argument and local has a readable name (2026-12-23).
 
 ### History & blocker notes
