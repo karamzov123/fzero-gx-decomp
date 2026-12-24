@@ -298,7 +298,7 @@ f32 enemy_ctrl_line_scale;
 
 
 void enemy_ctrl_setup_cars(CarBody *racer);
-void enemy_ctrl_reset_ai(void *body);
+void enemy_ctrl_reset_ai(CarBody *body);
 
 #define LINE(lane, i) enemy_ctrl_line_data[((lane) << 9) + (i)]
 
@@ -707,7 +707,7 @@ void enemy_ctrl_free(void) {
     enemy_ctrl_cpu_pairs = NULL;
 }
 
-void enemy_ctrl_reset_ai_wrapper(void *body) {
+void enemy_ctrl_reset_ai_wrapper(CarBody *body) {
     enemy_ctrl_reset_ai(body);
 }
 
@@ -717,7 +717,7 @@ static inline f64 clamp_value(f32 x) {
     return x;
 }
 
-void enemy_ctrl_reset_ai(void *body) {
+void enemy_ctrl_reset_ai(CarBody *body) {
     CarBody *car = body;
     CpuDriver *ai;
     u32 saved_heap;

@@ -137,7 +137,7 @@ void scene_models_free(u32 index) {
     game_scene_model_entries[index] = -1;
 }
 
-void offset_table_relocate(void *raw) {
+void offset_table_relocate(RelocData *raw) {
     RelocData *data = raw;
     uintptr_t *values = data->values;
     u32 count = data->count;
