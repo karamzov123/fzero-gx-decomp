@@ -217,8 +217,8 @@ static inline void WriteBPReg(u32 value) {
 
 /* WARNING: compiler-diff device, not original code: the file is built with -opt nolifetimes (units.json) for this
  * function alone. Without it two register copies are missing (`mr r10, r0` after each field mask), in every compiler
- * from GC/1.3 to 2.7. No spelling of the field packing brings them back (12,000 forms: macros, helpers, unions,
- * __rlwimi, mixed signedness). It was not the library's setting: 5 of the 17 files in dol/av change under it. */
+ * from GC/1.3 to 2.7. No spelling of the field packing brings them back (52,000 forms: macros, helpers, unions,
+ * __rlwimi, mixed signedness, separate locals; docs/BACKLOG.md has the cause). It was not the library's setting: 5 of the 17 files in dol/av change under it. */
 void gxutil_set_fog_color(GXStateColor color) {
     u32 reg;
 

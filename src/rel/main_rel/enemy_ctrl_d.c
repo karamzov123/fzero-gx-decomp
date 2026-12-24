@@ -82,20 +82,6 @@ static inline void cpu_pedals(CpuDriver *ai, f32 brake, f32 accel) {
     ai->accel = accel;
 }
 
-/* WARNING: compiler-diff device, not original code: predict_base, progress_ratio and the local
- * lookScale together fix the scratch registers f0-f3. */
-static inline void predict_base(CarBody *m, CarProgress *self, f32 factor, Vec3 *scaled, Vec3 *out) {
-    psvec_scale(&self->road.forward, factor * m->speed, scaled);
-    psvec_add(&m->pos, scaled, out);
-}
-
-static inline f32 progress_ratio(CarProgress *self) {
-    f32 position = self->rel_xpos;
-    return position / self->road.road_flat_width;
-}
-
-/* Built with -opt nopropagation,nodeadstore (units.json). The flag only keeps the dead pedal compare below alive
- * and is part of that stand-in: without the compare, the default flags give the same code. */
 void enemy_ctrl_update_scripted_mode(CarBody *m) {
     CpuDriver *ai;
     CarProgress *self;
@@ -108,6 +94,7 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
     void *obj;
     f32 selfRatio;
     f32 player_ratio;
+    f32 player_dist_sq;
     f32 r;
     f32 cos_side;
     f32 lensq;
@@ -133,8 +120,6 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
     Vec3 pt;
     Vec3 diff;
     Vec3 cross;
-    f32 lookScale; /* look-ahead constant held in a local, see the case 5-8 header */
-    s32 pedalCmp; /* stand-in, see the note in case 5-8 */
 
     level = story_progress.difficulty;
     self = car_get_progress(m->index);
@@ -179,16 +164,17 @@ void enemy_ctrl_update_scripted_mode(CarBody *m) {
     case 7:
     case 8:
         found = 0;
-        /* Held in a local: passing the literal changes the registers. */
-        lookScale = 0.023148148f;
-        predict_base(m, self, lookScale, &scaled, &base);
-        selfRatio = progress_ratio(self);
+        psvec_scale(&self->road.forward, 0.023148148f * m->speed, &scaled);
+        psvec_add(&m->pos, &scaled, &base);
+        selfRatio = self->rel_xpos / self->road.road_flat_width;
         player_ratio = player->rel_xpos / player->road.road_flat_width;
-        ai->brake = 0.0f;
-        /* COMPILER STAND-IN, not original code: a dead float compare between the two pedal stores. It fixes the
-         * schedule and emits nothing. The honest form is `cpu_pedals(ai, 0.0f, 1.0f);`. */
-        pedalCmp = ai->brake < ai->accel;
-        ai->accel = 1.0f;
+        /* WARNING: compiler-diff device, not original code: this value is never read and the statement is inferred.
+         * Retail's registers and schedule show that the original computed something here with one of mathutil's
+         * assembly kernels and dropped it: MWCC removes such a value only after it has scheduled the code. A squared
+         * distance fits at every position before the pedals and with several pairs of points; which one the original
+         * used is unknown. Without it 29 words differ. */
+        player_dist_sq = mathutil_vec_distance_sq(&m->pos, &player_body->pos);
+        cpu_pedals(ai, 0.0f, 1.0f);
         ai->line_slack = 0.0f;
         ai->lateral = -0.1f;
         for (i = 0; i < phys_get_obj_count(2); i++) {

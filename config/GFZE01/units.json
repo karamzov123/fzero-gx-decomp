@@ -8149,12 +8149,6 @@
       "enemy_ctrl_update_formation"
     ],
     "status": "matching",
-    "extra_cflags": [
-      "-opt",
-      "nopropagation,nodeadstore",
-      "-fp_contract",
-      "off"
-    ],
     "tu": "rel/main_rel/enemy_ctrl_d.c"
   },
   {

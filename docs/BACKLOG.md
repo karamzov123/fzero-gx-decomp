@@ -135,7 +135,11 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   (`tools/consolidate/inert_census.py`) is not finished, so 24 is a lower bound. Removed the same day: `coli_b.c`
   `car_phys_reset` (`zero = zero`; the original sets the corner force with the engine's `vec_set_xyz`) and three unmarked
   spellings in `bg_common.c`, `accessory.c` and `effect_car.c`. Newly marked: `gxutil.c`, built with `-opt nolifetimes`
-  for `gxutil_set_fog_color` alone (12,000 forms without the flag, none matches).
+  for `gxutil_set_fog_color` alone (52,000 forms without the flag, none matches). The cause is known (IRO_SplitLifetimes and
+  expression propagation, from the recovered source): each packing step must end in a declared local, of its own or never split, that is
+  still used twice when the second optimizer pass starts. The best form (separate locals, stores between the steps) has both copies and is one instruction short.
+  An assembly statement that reads the register word also keeps it whole and matches in all regions without the flag, but nothing in retail
+  shows such a statement, and a dead register move would be the worst kind of device.
   Also newly marked: `profile_b.c` (a call without its argument, 68 words with it). A sweep of every unread local whose
   removal changes an object found the SDK pads of `dvd.c`, `arc.c`, `CARDBlock.c`, `CARDDir.c`, `SISteering.c`, `db.c` and
   `phys.c`: all came from an inlined helper, a function-level local or a private copy of a type, and are gone. When
@@ -148,8 +152,9 @@ All 8 remaining data units are hand-owned, typed data-only TUs (zero generated `
   function): plain C everywhere, 3 to 12 words off over all compilers and 235 options, all for one reason, where the stack
   parameters are loaded (docs/CRI_COMPILER.md). `mpvabdec.c` is solved: the MPV
   library is built with the top-down inliner (2026-12-24, docs/CRI_COMPILER.md).
-  `enemy_ctrl_d.c`: 29 words over 36,000 forms of the case 5-8 block (statement orders, helper shapes, constant or speed
-  in a local, clamped pedal helpers, both flag sets); the honest form needs no `-opt` override. `_prolog_c.c`: no slot type, tick helper or
+  `enemy_ctrl_d.c`: plain C with the default flags since 2026-12-24, except one inferred line, an unread squared distance (29 words
+  without it). An assembly kernel whose result is dropped survives the optimizer and is removed only after scheduling, so it moves registers
+  and leaves no code; 312 of 360 spellings match. Look for a dropped kernel result before trying statement orders. `_prolog_c.c`: no slot type, tick helper or
   address passed to an inline function spills the parameter (880 forms), and no optimization level or pragma does.
   `rep_memcard.c`: 24 words over 150,000 helper, loop and pointer-or-object forms. `spline.c`: 2 words over 370,000 forms;
   only an f64 step in the last argument closes it.
