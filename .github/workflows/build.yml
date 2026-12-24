@@ -83,6 +83,10 @@ jobs:
             --binutils /binutils --compilers /compilers
         ninja all_source progress build/${{ matrix.version }}/report.json
 
+    # Links again with padding in front of every object; fails on an address that does not follow.
+    - name: Shiftability
+      run: python3 -P tools/consolidate/shiftable.py
+
     # Partial C bodies scored for decomp.dev's fuzzy match only; exact measures are guarded.
     - name: Fuzzy match
       if: hashFiles(format('fuzzy/{0}/index.json', matrix.version)) != ''
