@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_quat.h"
 #include "game/quat.h"
@@ -153,8 +154,6 @@ extern void car_draw_parts(void *, void *, s8, f32);
 extern void car_draw_parts_immediate(void *, void *, s8, f32);
 extern f32 sprite_to_viewport_y(f32);
 extern f32 sprite_to_viewport_x(f32);
-extern void av_material_set_blend_override(s32, s32);
-extern void av_material_reset_blend_override(void);
 void ghost_aram_done(void);
 extern void spline_init(u32, void *, f32 *, void *);
 void ghost_make_quats(u32 count, Quat *quats, const u8 *pitch, const s16 *yaw, const u8 *roll);

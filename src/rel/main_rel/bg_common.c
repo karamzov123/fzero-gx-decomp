@@ -1,6 +1,7 @@
 #include "game/mtx34.h"
 #include "game/main_rel/background_name_rule.h"
 #include "dol/av_material.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "dolphin/gx/GXInternal.h"

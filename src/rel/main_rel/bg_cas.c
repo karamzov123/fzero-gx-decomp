@@ -1,5 +1,6 @@
 #include "game/mtx34.h"
 #include "dol/mtx.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/phys_types.h"
@@ -499,12 +500,12 @@ void bg_cas_update_coins(void) {
     }
 }
 
-int bg_cas_register_model(int rule, void **value) {
+s32 bg_cas_register_model(s32 rule, AvModelEntry *entry) {
     BgCasWork *work = (BgCasWork *)current_background.work;
 
     switch (rule) {
     case 0:
-        work->dice_model = *value;
+        work->dice_model = entry->model;
         break;
     default:
         break;

@@ -1,5 +1,6 @@
 #include "game/quat.h"
 #include "msl/math_functions.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "dol/mathutil.h"
 #include "types.h"

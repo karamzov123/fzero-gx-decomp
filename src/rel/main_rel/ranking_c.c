@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/car_progress.h"
@@ -228,7 +229,7 @@ void bg_rai_draw(void) {
 void bg_rai_noop(void) {
 }
 
-s32 bg_rai_register_model(u32 kind, void *object) {
+s32 bg_rai_register_model(s32 kind, AvModelEntry *entry) {
     return 0;
 }
 

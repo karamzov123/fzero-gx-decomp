@@ -3,6 +3,7 @@
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
 #include "dol/lg.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/camera_api.h"

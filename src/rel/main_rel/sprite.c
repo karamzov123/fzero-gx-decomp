@@ -1,3 +1,5 @@
+#include "rel/main_rel/font_api.h"
+#include "dol/mtx.h"
 #include "game/mtx34.h"
 #include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
@@ -72,8 +74,6 @@ struct OutlineStyle { GXColor color; f32 x, y; };
 
 
 
-extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern u16 bitmap_get_image_height(u32);
 extern s32 bitmap_get_image_format(u32);
 extern int vsprintf(char *buf, const char *format, __va_list args);
@@ -90,7 +90,6 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_rotate_z(s32);
 #include "msl/stdlib.h"
 
-void TEXSprPut_Sub(FontDrawPacket *packet);
 void font_apply_style(const FontDrawPacket *params, f32 out[4][3]);
 f32 *sprite_get_object0_x_ptr(void);
 f32 *sprite_get_object0_y_ptr(void);

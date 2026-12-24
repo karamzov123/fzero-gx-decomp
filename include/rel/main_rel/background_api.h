@@ -3,6 +3,7 @@
 
 #include "game/course_data.h"
 #include "types.h"
+#include "dol/av_model_archive.h"
 
 void background_init(void);
 void background_init_common(void);
@@ -27,7 +28,7 @@ s32 background_is_3p_or_4p(void);
 u32 background_get_view_count_mask(void);
 void background_free_model_files(void);
 void background_draw_joint_model(void *model, void *skeleton, void *joint_indices);
-s32 background_register_start_model(s32 rule_index, void **entry);
+s32 background_register_start_model(s32 rule_index, AvModelEntry *entry);
 void background_find_start_models(int course_id);
 void background_init_start_grid(void);
 void background_draw_start_grid(void);

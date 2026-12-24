@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_RANKING_D_API_H
 
 #include "types.h"
+#include "dol/av_model_archive.h"
 #include "dol/av_model.h"
 #include "rel/main_rel/ranking_archive.h"
 
@@ -32,6 +33,6 @@ void bg_win_gx_show_ground(void);
 void bg_win_gx_show_podium(void);
 void bg_win_gx_hide_podium(void);
 void bg_win_gx_hide_podium_spot(void);
-u32 bg_win_gx_register_model(s32 kind, AvModel **value);
+s32 bg_win_gx_register_model(s32 kind, AvModelEntry *entry);
 
 #endif

@@ -1,4 +1,6 @@
+#include "dol/mtx.h"
 #include "rel/main_rel/car_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/camera_api.h"
@@ -218,7 +220,6 @@ void bg_for_queue_green_light(void *context) {
 extern void car_get_ground_normal(s32, Vec3 *);
 extern CarProgress *car_get_progress(s32);
 
-extern void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 extern void gxutil_set_projectionv(f32 *);
 
 static inline void bg_for_vec_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
@@ -340,19 +341,19 @@ void bg_for_spawn_smoke(void) {
 
 #include "rel/main_rel/bg_san.h"
 
-s32 bg_for_register_model(s32 value, void **data) {
+s32 bg_for_register_model(s32 value, AvModelEntry *entry) {
     BgForWork *obj;
 
     obj = current_background.work;
     switch (value) {
     case 0:
-        obj->leaf_model = *data;
+        obj->leaf_model = entry->model;
         break;
     case 1:
-        obj->flare.model = *data;
+        obj->flare.model = entry->model;
         break;
     case 2:
-        obj->green_light_model = *data;
+        obj->green_light_model = entry->model;
         break;
     }
     return 1;

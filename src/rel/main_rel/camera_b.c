@@ -114,7 +114,6 @@ extern void car_get_ground_normal(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);
 extern void mathutil_mtxA_from_look_dir(void *,void *,void *);
-extern void mathutil_mtx_quat_slerp(void *first, f32 amount, void *second, void *out);
 extern int coli_find_nearest_sect(void *, void *);
 extern void car_get_prev_pos(s32 index, Vec3 *out);
 extern void camera_load_goal_move(GameCamera *camera);
@@ -960,7 +959,6 @@ void camera_update_goal_moves(GameCamera *camera) {
     }
 }
 
-extern s32 tv_scale_frame_count(u32 frames);
 #if VERSION == VERSION_PAL
 #define CAMERA_SCALE_FRAMES(x) tv_scale_frame_count(x)
 #else
@@ -995,7 +993,6 @@ void camera_load_goal_move(GameCamera *camera) {
     camera->roll = config.roll;
 }
 
-extern s32 tv_scale_frame_count(u32);
 #if VERSION == VERSION_PAL
 #define CAMERA_SCALE_FRAMES(x) tv_scale_frame_count(x)
 #else

@@ -20,6 +20,7 @@
 #include "dol/ahx.h"
 #include "dol/sasnd.h"
 #include "dol/lg.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "rel/interview/interview_api.h"

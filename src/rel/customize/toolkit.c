@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/customize/emb_memcard_api.h"
 #include "rel/customize/emblem_api.h"

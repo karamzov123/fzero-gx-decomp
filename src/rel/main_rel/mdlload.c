@@ -1,4 +1,6 @@
+#include "dolphin/gx/GXInternal.h"
 #include "dol/av_material.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/bg_lig_b_api.h"
 #include "rel/main_rel/coli_api.h"
@@ -43,8 +45,6 @@ extern u8 som_lz_header[32];
 
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
 /* SMB1 mathutil_mtxA_tf_vec (DOL mathutil asm) */
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern void camera_reset_viewport(s32 index);
 extern s32 camera_is_sphere_visible(void *pos, f32 radius);
 extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
@@ -869,6 +869,6 @@ void bg_lig_update_undrawn_clouds(BgLigWork *work) {
 /* sqrt(0.5); nothing in retail references it */
 const f32 mdlload_unused_f32_sqrt_half = 0.70710677f;
 
-s32 bg_lig_register_model(u32 kind, void *model) {
+s32 bg_lig_register_model(s32 kind, AvModelEntry *entry) {
     return 0;
 }

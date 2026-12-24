@@ -1,4 +1,5 @@
 #include "game/mtx34.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/_prolog_api.h"
 #include "rel/main_rel/objput_api.h"
@@ -977,18 +978,18 @@ void bg_met_setup_sprite_tev(int use_texture_color, int use_texture_alpha) {
 }
 
 
-int bg_met_register_model(int index, void **value) {
+s32 bg_met_register_model(s32 index, AvModelEntry *entry) {
     BgMetWork *obj = (BgMetWork *)current_background.work;
 
     switch (index) {
     case 0:
-        obj->comet_model = *value;
+        obj->comet_model = entry->model;
         break;
     case 1:
-        obj->path_trail_model = *value;
+        obj->path_trail_model = entry->model;
         break;
     case 2:
-        obj->sky_trail_model = *value;
+        obj->sky_trail_model = entry->model;
         break;
     default:
         break;
@@ -1043,7 +1044,7 @@ void bg_mut_noop(void) {
 }
 
 
-s32 bg_mut_register_model(u32 kind, void *model) {
+s32 bg_mut_register_model(s32 kind, AvModelEntry *entry) {
     return 0;
 }
 

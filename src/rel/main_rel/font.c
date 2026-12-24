@@ -1,5 +1,6 @@
 #include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "dolphin/ar.h"
 #include "minmax.h"

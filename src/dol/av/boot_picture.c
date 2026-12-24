@@ -1,4 +1,5 @@
 /* Boot picture: drawn for a few frames at start-up. */
+#include "dol/mtx.h"
 #include "dolphin/gx/GXTexObj.h"
 #include "dolphin/gx/GXInternal.h"
 #include "dol/av.h"
@@ -18,7 +19,6 @@ typedef f32 Mtx44[4][4];
 #include "mathutil_data.h"
 
 s32 boot_picture_busy_wait(void);
-extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 right, f32 near, f32 far);
 void boot_picture_init_tex_obj(GXTexObj *tex_obj);
 void boot_picture_draw(void *tex_obj);
 

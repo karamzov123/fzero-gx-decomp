@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "dol/av_material.h"
 #include "rel/main_rel/car_api.h"
 #include "dol/thp.h"
@@ -16,7 +17,6 @@ extern int JpegDecReadHeader(void *ctx, void *status, void *work, void *data, vo
 
 
 
-extern AvMaterialCallback av_material_set_callback(AvMaterialCallback callback);
 
 void parts_color_callback(AvMaterialCall *call);
 

@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/memcard_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "sofdec/adx_lib.h"
@@ -268,8 +269,6 @@ extern u32 color_pulse_at_frame(GXColor *from, GXColor *to, f32 speed, s32 count
 extern GXColor color_pulse_at_frame(GXColor from, GXColor to, f32 speed, s32 counter);
 #endif
 extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
-extern void gxutil_save_projection(void);
-extern void gxutil_restore_projection(void);
 #include "game/sound_streams.h"
 #include "game/mode.h"
 

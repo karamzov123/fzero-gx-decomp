@@ -1,3 +1,4 @@
+#include "rel/main_rel/burner_api.h"
 #include "game/mtx34.h"
 #include "dol/render.h"
 #include "dol/av_material.h"
@@ -206,7 +207,6 @@ extern void shadowmap_set_target(ShadowMap *, CarBody *, Car *);
 extern void shadowmap_render(void *);
 extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(ShadowMap *, GXColor *);
-extern void burner_create_car_burners(CarBody *car, CarFmi *fmi);
 extern f32 get_perspective_tan(void);
 #ifdef __MWERKS__
 extern s32 car_is_forced_mid_lod(u8);

@@ -1,3 +1,10 @@
+#include "rel/main_rel/bg_san_api.h"
+#include "rel/main_rel/bg_san_b_api.h"
+#include "rel/main_rel/bg_san_d_api.h"
+#include "rel/main_rel/bg_cas_api.h"
+#include "rel/main_rel/bg_cas_d_api.h"
+#include "rel/main_rel/bg_tow_api.h"
+#include "rel/main_rel/ranking_d_api.h"
 #include "game/mtx34.h"
 #include "game/main_rel/background_name_rule.h"
 #include "rel/main_rel/bg_san_c_api.h"
@@ -74,7 +81,6 @@ typedef struct {
 extern void load_unlock_file(char *path);
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
-extern void bg_san_set_creature_prev_pos(const Vec3 *pos, s16 index);
 extern void bg_san_spawn_dust(void *pos, f32 scale);
 extern void background_for_each_named_object(CourseObject *objects, s32 count, BackgroundNameRule *rules, s32 (*filter)(s32, CourseObject *));
 extern void background_draw_start_grid(void);
@@ -85,7 +91,6 @@ extern s32 background_is_3p_or_4p();
 
 
 
-typedef s32 (*FilterCallback)(u32, void *);
 
 typedef struct {
     f32 x;
@@ -94,7 +99,6 @@ typedef struct {
 } DrawMtxVec;
 
 
-typedef s32 (*FilterCallback)(u32, void *);
 extern void background_update_object_anims(CourseObject *obj, s32 count, s32 reset);
 extern void background_draw_objects(void *objects, s32 object_count);
 #ifdef __MWERKS__
@@ -126,7 +130,7 @@ extern void background_draw_common(void);
 extern void background_free_model_files(void);
 extern u32 av_disp_calc_tex_size(void *list);
 extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
-extern void background_for_each_named_model(void *name_rules, FilterCallback callback);
+extern void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback);
 extern void background_find_start_models(int);
 extern s8 car_get_count(void);
 extern void background_start_object_motion(CourseObjectSkeleton *, s32);
@@ -135,7 +139,6 @@ extern void mathutil_sin_cos_split(s32, f32 *, f32 *);
 extern void mathutil_mtxA_rotate_z(s32 angle);
 extern void background_apply_billboard(s32 mode);
 extern void background_pull_mtx_toward_view(Vec3 *center, f32 radius);
-extern void bg_san_get_creature_prev_pos(Vec3 *, s16);
 extern void objput_set_add_color_u8(const u32 *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void objput_draw_model(void *value);
@@ -150,81 +153,10 @@ extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
 #include "mathutil_data.h"
 extern void car_calc_mtxA_from_grid_slot(s32 index, f32 road_flat_width);
-extern s32 background_register_start_model(s32 rule_index, void **entry);
 extern void objput_draw_model_culled_mtxA(AvModel *);
 extern void av_disp_draw_model(AvModel *);
 extern f32 (**av_disp_get_mtx_table(void))[4];
 
-extern void bg_san_load(void);
-extern void bg_san_init(void);
-extern void bg_san_start(void);
-extern void bg_san_update(void);
-extern void bg_san_exit(void);
-extern void bg_san_draw(void);
-extern void bg_san_noop(void);
-extern s32 bg_san_register_model(u32, void *);
-extern s32 bg_san_register_entry(s32, CourseObject *);
-extern void bg_big_load(void);
-extern void bg_big_init(void);
-extern void bg_big_start(void);
-extern void bg_big_update(void);
-extern void bg_big_exit(void);
-extern void bg_big_draw(void);
-extern void bg_big_noop(void);
-extern s32 bg_big_register_model(u32, void *);
-extern s32 bg_big_register_entry(s32 mode, CourseObject *object);
-extern void bg_for_load(void);
-extern void bg_for_init(void);
-extern void bg_for_start(void);
-extern void bg_for_update(void);
-extern void bg_for_exit(void);
-extern void bg_for_draw(void);
-extern void bg_for_noop(void);
-extern s32 bg_for_register_model(u32, void *);
-extern void bg_cas_load(void);
-extern void bg_cas_init(void);
-extern void bg_cas_start(void);
-extern void bg_cas_update(void);
-extern void bg_cas_exit(void);
-extern void bg_cas_draw(void);
-extern void bg_cas_noop(void);
-extern s32 bg_cas_register_model(u32, void *);
-extern s32 bg_cas_register_entry(s32 rule, CourseObject *value);
-extern void bg_met_load(void);
-extern void bg_met_init(void);
-extern void bg_met_start(void);
-extern void bg_met_update(void);
-extern void bg_met_exit(void);
-extern void bg_met_draw(void);
-extern void bg_met_noop(void);
-extern s32 bg_met_register_model(u32, void *);
-extern s32 bg_met_register_entry(s32, CourseObject *);
-extern void bg_mut_load(void);
-extern void bg_mut_init(void);
-extern void bg_mut_start(void);
-extern void bg_mut_update(void);
-extern void bg_mut_exit(void);
-extern void bg_mut_draw(void);
-extern void bg_mut_noop(void);
-extern s32 bg_mut_register_model(u32, void *);
-extern s32 bg_mut_register_entry(s32 rule, CourseObject *object);
-extern void bg_tow_load(void);
-extern void bg_tow_init(void);
-extern void bg_tow_start(void);
-extern void bg_tow_update(void);
-extern void bg_tow_exit(void);
-extern void bg_tow_draw(void);
-extern void bg_tow_noop(void);
-extern s32 bg_tow_register_model(u32, void *);
-extern s32 bg_tow_register_entry(s32, CourseObject *);
-extern void bg_win_gx_load(void);
-extern void bg_win_gx_init(void);
-extern void bg_win_gx_start(void);
-extern void bg_win_gx_update(void);
-extern void bg_win_gx_exit(void);
-extern void bg_win_gx_draw(void);
-extern void bg_win_gx_noop(void);
-extern s32 bg_win_gx_register_model(u32, void *);
 extern LightPair light_scene_pair_00_null;
 extern LightPair light_scene_pair_01_mute_city;
 extern LightPair light_scene_pair_02_port_town;
@@ -2221,19 +2153,14 @@ void *background_find_model(const char *name, s32 match_type) {
 }
 
 
-typedef struct {
-    s32 type;
-    const char *str;
-} NameFilter;
-
-void background_for_each_named_model(void *name_rules, FilterCallback callback) {
+void background_for_each_named_model(BackgroundNameRule *name_rules, NamedModelCallback callback) {
     static AvModelArchive **tables[] = {&background_model_archive, NULL};
     s32 n;
     u32 idx;
     AvModelEntry *e;
     AvModelArchive ***p;
     s32 slen;
-    NameFilter *q;
+    BackgroundNameRule *q;
     const char *s;
     s32 ok;
     AvModelArchive *g;
@@ -2253,20 +2180,20 @@ void background_for_each_named_model(void *name_rules, FilterCallback callback) 
             s = e->name;
             slen = strlen(s);
             q = name_rules;
-            for (idx = 0; q->str != 0; idx++, q++) {
+            for (idx = 0; q->name != 0; idx++, q++) {
                 switch (q->type) {
                 case 0:
-                    res = mathutil_strn_equal(s, q->str, strlen(q->str));
+                    res = mathutil_strn_equal(s, q->name, strlen(q->name));
                     break;
                 case 1:
-                    res = mathutil_str_equal(s, q->str);
+                    res = mathutil_str_equal(s, q->name);
                     break;
                 case 2: {
-                    s32 len = strlen(q->str);
+                    s32 len = strlen(q->name);
                     if (len > slen) {
                         res = 0;
                     } else {
-                        res = mathutil_strn_equal(s + (slen - len), q->str, len);
+                        res = mathutil_strn_equal(s + (slen - len), q->name, len);
                     }
                     break;
                 }
@@ -2541,11 +2468,11 @@ void background_free_skeletons(CourseObject *items, s32 count) {
     }
 }
 
-s32 background_register_start_model(s32 rule_index, void **entry) {
+s32 background_register_start_model(s32 rule_index, AvModelEntry *entry) {
     if (rule_index == 0) {
-        current_background.board_model = *entry;
+        current_background.board_model = entry->model;
     } else {
-        current_background.grid_model = *entry;
+        current_background.grid_model = entry->model;
     }
     {
         s32 result;
@@ -2569,7 +2496,7 @@ void background_find_start_models(int course_id) {
         {1, "S_GRID2"},
         {3, NULL},
     };
-    void *table;
+    BackgroundNameRule *table;
 
     current_background.board_model = 0;
     current_background.grid_model = 0;
@@ -2577,7 +2504,7 @@ void background_find_start_models(int course_id) {
     if (course_id == 0x2b) {
         table = board2_rules;
     }
-    background_for_each_named_model(table, (FilterCallback)background_register_start_model);
+    background_for_each_named_model(table, background_register_start_model);
 }
 
 void background_init_start_grid(void) {

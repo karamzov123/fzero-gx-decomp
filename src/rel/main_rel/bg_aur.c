@@ -790,7 +790,7 @@ void bg_aur_restore_elevator_objects(BgAurWork *work) {
     }
 }
 
-s32 bg_aur_register_model(u32 kind, void *model) {
+s32 bg_aur_register_model(s32 kind, AvModelEntry *entry) {
     return 1;
 }
 

@@ -84,6 +84,20 @@ def undeclare(t, name):
         if x != t: return x
 
 
+EMPTY_PAIR = re.compile(r'(?m)^#if(?:def __MWERKS__|ndef __MWERKS__|n?def __GNUC__)[^\n]*\n(?:#else[^\n]*\n)?#endif[^\n]*\n')
+
+
+def mwcc(path, t):
+    """the game compiler's messages"""
+    import inert_census as ic, lab, shlex
+    u = ic.Unit(path, lab.U_, lab.P_); mv, fl = u.p['GFZE01']
+    with tempfile.TemporaryDirectory() as td:
+        c = pathlib.Path(td) / 'a.c'; c.write_text(t)
+        r = subprocess.run(['build/tools/wibo', f'build/compilers/{mv}/mwcceppc.exe', '-i', str(ic.ROOT.resolve() / 'include'), *shlex.split(fl),
+                            '-c', str(c), '-o', td + '/a.o'], capture_output=True, text=True, errors='replace', cwd=ic.ROOT / 'build/r2/GFZE01')
+    return r.stdout + r.stderr
+
+
 def one(a):
     p, names, own = a
     from lab import Lab
@@ -106,7 +120,16 @@ def one(a):
             x = y
         else: return 'too many conflicts'
         r = L.try_(x)
-        if r != 'SAME': return 'object: ' + r[:60]
+        for _ in range(12):  # MWCC sees prototypes the host does not (long is not int; the __MWERKS__ side of a pair)
+            if 'does not compile' not in r: break
+            m = re.search(r"identifier '(\w+)\(", mwcc(p, x).replace('\n#   ', ''))
+            y = m and undeclare(x, m[1])
+            if not y or y == x: break
+            x = EMPTY_PAIR.sub('', y); e = errors(p, x)
+            if e: return f'without the private {m[1]}: {e[0]}'
+            r = L.try_(x)
+        else: return 'too many conflicts'
+        if r != 'SAME': return 'object: ' + r[:60] + ' ' + ' '.join(l.strip('# ') for l in mwcc(p, x).split('\n')[4:8])[:160]
         cur = x; left.difference_update(g)
 
     def grow(g):

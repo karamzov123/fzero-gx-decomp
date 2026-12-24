@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/stcoli_api.h"
 #include "rel/main_rel/live_camera_api.h"
 #include "dolphin/gx/GXInternal.h"
@@ -71,13 +72,11 @@ typedef struct {
 } LoadArgs;
 
 typedef ObjputModelView ScreenEffectModelView;
-extern s32 av_frame_wait_draw_done(void);
 extern void stage_init_objects(void);
 extern void stage_init_fog(void);
 extern void stage_find_course_map_model(void);
 extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(void *);
-extern void av_load_free_model_archive(void *);
 extern intptr_t stage_select_lod_model(CourseModelSet *manager, u32 *out, s32 coarsest, f32 value);
 extern s32 load_unlock_file(const char *path);
 extern void stage_update_object_anims(void);
@@ -104,7 +103,6 @@ extern void stage_draw_course_map_image(s32 large);
 extern void gxutil_set_projectionv(f32 *);
 extern AvModelArchive *background_model_archive;
 extern u32 av_disp_calc_tex_size(void *list);
-extern u32 av_disp_calc_vtx_num(AvModelArchive *archive);
 extern void stcoli_bind_groups(void *);
 extern u16 sels_get_cup_course(s16 cup, s16 index);
 extern void stage_unload_select(void);

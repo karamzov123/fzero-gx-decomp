@@ -1,4 +1,5 @@
 #include "rel/main_rel/bg_cas_b_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "dol/av_model.h"
 #include "game/main_rel/course_work.h"
@@ -116,12 +117,12 @@ void bg_big_exit_dummy(BgBigWork *work) {
     camera_get_view_count();
 }
 
-s32 bg_big_register_model(s32 mode, AvModel **model) {
+s32 bg_big_register_model(s32 mode, AvModelEntry *entry) {
     BgBigWork *dest;
     AvModel *obj;
     void *val;
 
-    obj = *model;
+    obj = entry->model;
     dest = current_background.work;
     val = obj->textureObjects;
     switch (mode) {

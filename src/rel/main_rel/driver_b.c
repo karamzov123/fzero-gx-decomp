@@ -1,3 +1,4 @@
+#include "dol/mtx.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
 #include "types.h"
@@ -26,7 +27,6 @@ typedef struct Draw2d {
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
-extern void C_MTXOrtho(void *out, f32 top, f32 bottom, f32 left, f32 fractionalBits, f32 near, f32 far);
 void draw2d_rect_fill(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 Draw2d draw2d_state;

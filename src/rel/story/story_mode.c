@@ -1,5 +1,6 @@
 #include "game/mtx34.h"
 #include "rel/main_rel/som_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/font_api.h"
 #include "dol/lg.h"

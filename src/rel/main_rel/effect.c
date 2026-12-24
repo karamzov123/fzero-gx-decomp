@@ -1,3 +1,5 @@
+#include "dol/av.h"
+#include "dolphin/gx/GXInternal.h"
 #include "dol/mathutil_angle.h"
 #include "dolphin/gx/GXTexObj.h"
 #include "game/mtx34.h"
@@ -524,8 +526,6 @@ typedef struct {
 
 /* effect_draw_car_bomb_missile_smoke */
 
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
 extern u32 camera_get_current_view_flags(void);
 extern s16 camera_get_view_preset_id(u32);
 struct TrackQuery;
@@ -546,14 +546,12 @@ extern u32 car_get_ground_normal(u32, struct BombGroundNormal *);
 extern void car_get_pos(int, void *);
 extern void car_get_prev_pos(int, void *);
 extern void *car_get_data(s8);
-extern void GXCopyTex(void* dest, u8 clear);
 extern void mathutil_mtx_nlerp_rotation(f32 t, void *unused_second_arg, void *to_rows, void *out);
 #include "dol/boot_picture.h"
 extern u32 game_rand_seed;
 #include "game/game_main.h"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
-extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 
 void effect_init(void);
 void Effect(void *context);

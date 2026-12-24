@@ -1,5 +1,6 @@
 #include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/_prolog_d_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_c_api.h"
 #include "dolphin/gx/GXFunc.h"

@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_MDLLOAD_API_H
 
 #include "types.h"
+#include "dol/av_model_archive.h"
 
 /* rel/main_rel/mdlload.c */
 void *mdlload_model_archive_lz(void *name, void *textures);
@@ -17,6 +18,6 @@ void bg_lig_update(void);
 void bg_lig_exit(void);
 void bg_lig_draw(void);
 void bg_lig_noop(void);
-s32 bg_lig_register_model(u32 kind, void *model);
+s32 bg_lig_register_model(s32 kind, AvModelEntry *entry);
 
 #endif

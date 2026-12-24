@@ -1,3 +1,4 @@
+#include "sofdec/mpv_lib.h"
 #include "sofdec/memcpyd.h"
 #include "sofdec/dct.h"
 #include "sofdec/memsetd.h"
@@ -25,13 +26,7 @@ typedef struct MovieManager {
 } MovieManager;
 
 extern void MPV_DefaultCallback(void);
-extern void MPVM2V_Destroy(void *);
-extern void MPVCMC_InitSecondaryBlocks(MPVContext *handle);
-extern void MPV_SetPicUsrBuf(MPVContext *handle, void *buffer, s32 capacity);
-extern void MPV_SetUsrSj(MPVContext *handle, s32 index, SJ *stream, void *callback, void *argument);
 #include "sofdec/mpv.h"
-extern void *MPVM2V_Create(void);
-extern void MPVM2V_Finish(void);
 
 typedef struct MovieDefaultConfig {
     uintptr_t conditions[8];
@@ -51,13 +46,6 @@ const MovieDefaultConfig mpv_default_conditions = {
     0x5A5A5A5A,
 };
 
-extern s32 MPVVLC_IsVlcSizErr(void);
-extern void MPV_ResetGlobalErrInfo(void);
-extern void MPV_FrmStub(void);
-extern void MPVVLC_InitTables(u8 *vlc);
-extern void MPV_InitBlockDecode(MPVIndexWork *work);
-extern void MPVUMC_InitFuncTables(void);
-extern void MPVM2V_Init(void);
 MPVContext *MPV_InitHandle(MPVContext *handle);
 
 /* CRI's source order: the functions are in the reverse of their address order, as in the CC0 MK Deception

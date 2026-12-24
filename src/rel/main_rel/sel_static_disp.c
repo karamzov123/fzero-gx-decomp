@@ -1,6 +1,7 @@
 #include "game/mtx34.h"
 #include "game/main_rel/ax_course_record.h"
 #include "msl/math_functions.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"

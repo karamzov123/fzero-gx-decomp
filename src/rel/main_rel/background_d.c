@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "types.h"
 #include "dol/gx_state_cache.h"

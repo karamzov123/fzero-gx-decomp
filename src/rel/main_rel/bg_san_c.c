@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/background_api.h"
@@ -264,7 +265,6 @@ s32 bg_por_last_car = -1;
 
 extern CarProgress *car_get_progress(s32);
 
-extern void gxutil_load_pos_nrm_mtx(void *matrix, s32 id);
 extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
@@ -526,7 +526,7 @@ f32 bg_por_nearest_view_dist(Vec3 *pos) {
     return best;
 }
 
-s32 bg_por_register_model(u32 kind, void *model) {
+s32 bg_por_register_model(s32 kind, AvModelEntry *entry) {
     return 0;
 }
 

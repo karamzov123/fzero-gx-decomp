@@ -599,25 +599,25 @@ void bg_win_gx_hide_podium_spot(void) {
     }
 }
 
-u32 bg_win_gx_register_model(s32 kind, AvModel **value) {
+s32 bg_win_gx_register_model(s32 kind, AvModelEntry *entry) {
     BgWinGxWork *obj;
 
     obj = (BgWinGxWork *)current_background.work;
     switch (kind) {
     case 3:
-        obj->models[0] = *value;
+        obj->models[0] = entry->model;
         break;
     case 1:
-        obj->models[3] = *value;
+        obj->models[3] = entry->model;
         break;
     case 2:
-        obj->models[4] = *value;
+        obj->models[4] = entry->model;
         break;
     case 4:
-        obj->models[1] = *value;
+        obj->models[1] = entry->model;
         break;
     case 0:
-        obj->models[2] = *value;
+        obj->models[2] = entry->model;
         break;
     default:
         break;

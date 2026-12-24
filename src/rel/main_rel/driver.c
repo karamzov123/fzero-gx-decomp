@@ -1,5 +1,6 @@
 #include "rel/main_rel/_prolog_b_api.h"
 #include "rel/main_rel/mdlload_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/print_api.h"
 #include "dol/av_model_archive.h"

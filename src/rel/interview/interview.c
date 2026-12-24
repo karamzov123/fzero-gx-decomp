@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "game/interview_script.h"
@@ -93909,7 +93910,6 @@ void interview_exit(void) {
 }
 
 
-extern void av_material_set_ambient_color(f32,f32,f32);
 void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager) {
     RaceResultEntry *winner;
 
@@ -94518,7 +94518,6 @@ void interview_update_extra_models(void) {
 }
 
 
-extern void *av_load_find_model(void *, char *);
 
 void interview_draw_extra_models(void) {
     Vec3 translation;
@@ -95274,7 +95273,6 @@ extern u32 interview_board_rand_state;
 extern u32 game_rand_seed;
 
 extern s32 sprite_draw_now(FontDrawPacket *);
-extern void *av_load_find_model(void *, char *);
 extern void *av_disp_reset_model_mtxs(AvModel *, void **);
 void interview_draw_board_closeup(void) {
     Rob *rob;

@@ -1,6 +1,7 @@
 #include "dol/mtx.h"
 #include "game/mtx34.h"
 #include "dol/av_material.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/frustum_api.h"
 #include "rel/main_rel/coli_b_api.h"

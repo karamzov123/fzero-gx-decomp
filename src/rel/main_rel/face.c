@@ -1,3 +1,5 @@
+#include "dol/av.h"
+#include "dol/mtx.h"
 #include "game/main_rel/face_types.h"
 #include "dolphin/os/OSInternal.h"
 #include "dolphin/gx/GXInternal.h"
@@ -39,7 +41,6 @@ uintptr_t face_heap_memory;
 
 extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
-extern void av_load_free_model_archive(void *archive);
 extern void face_restore_heap(void);
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
@@ -322,7 +323,6 @@ extern u8 face_get_rank(u32);
 extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
-extern void av_load_free_model_archive(void *archive);
 
 void face_load_all(void) {
     FaceListEntry *obj;
@@ -481,7 +481,6 @@ void face_free_all(void) {
 /* fzgx:begin face_update_pos */
 extern void face_switch_to_heap(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
-extern void av_load_free_model_archive(void *archive);
 extern void face_restore_heap(void);
 extern u32 car_get_flags(s32 value);
 extern u8 car_get_rank(u32);
@@ -670,10 +669,7 @@ extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
 extern f32 car_get_energy(u32);
 extern CarBody *car_get_body(int index);
-extern void C_MTXPerspective(f32 (*)[4], f32, f32, f32, f32);
-extern void av_material_set_ambient_color(f32, f32, f32);
 extern void av_disp_get_mtx_table(void);
-extern void *av_load_find_model(void *, void *);
 #ifdef __MWERKS__
 extern void mathutil_mtxA_rotate_x(s16);
 #else

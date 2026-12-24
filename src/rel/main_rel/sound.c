@@ -1,6 +1,8 @@
+#include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/ghost_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "dolphin/os/OSRtc.h"
 #include "rel/main_rel/alloc_api.h"
@@ -168,8 +170,6 @@ extern s32 ADXT_GetOutVol(ADXTHandle *adxt);
 extern u32 car_get_flags2(u32 index);
 extern void car_get_pos(s32 index, Vec3 *out);
 extern void car_get_prev_pos(int index, Vec3 *out);
-extern void camera_get_view_prev_pos(u8 index, Vec3 *out);
-extern s8 camera_get_mode(void);
 
 #include "game/sound_slot.h"
 

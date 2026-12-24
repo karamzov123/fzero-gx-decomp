@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/shop_item.h"
 #include "rel/main_rel/sprite_api.h"
 #include "rel/main_rel/sel_static_disp_d_api.h"
@@ -144,7 +145,6 @@ extern void customize_set_parts_from_garage_slot(s16 slot);
 extern void customize_set_parts_from_garage_slot(s16 slot, s32 check);
 #define LOAD_SLOT(slot) customize_set_parts_from_garage_slot(slot, 1)
 #endif
-extern void av_disp_set_alpha(f32);
 void customize_emblem_paste_view_callback(EmbProjection *projection);
 /* The two screen-mode words of sels_disp_button_guide; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
 #define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)

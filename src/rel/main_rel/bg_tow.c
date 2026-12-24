@@ -1,6 +1,7 @@
 #include "game/mtx34.h"
 #include "rel/main_rel/car_api.h"
 #include "game/main_rel/live_camera_types.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
 #include "types.h"
@@ -301,12 +302,12 @@ void bg_tow_draw_search_parts(BgTowWork *work, const Vec3 *offset, void *rotatio
     }
 }
 
-u32 bg_tow_register_model(s32 kind, void **source) {
+s32 bg_tow_register_model(s32 kind, AvModelEntry *entry) {
     BgTowWork *work = current_background.work;
 
     switch (kind) {
     case 0:
-        work->model = *source;
+        work->model = entry->model;
         break;
     default:
         break;

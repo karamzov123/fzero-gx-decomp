@@ -7,6 +7,7 @@
 #include "rel/main_rel/live_camera_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/bg_win_c_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "msl/math_functions.h"
 #include "rel/main_rel/sprite_api.h"

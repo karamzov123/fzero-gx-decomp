@@ -6,7 +6,6 @@
 #include "dol/gx_state_cache.h"
 #include "game/vec3.h"
 #include "dol/mathutil.h"
-#include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
 #include "dol/av_model.h"
 #include "dol/av_model_archive.h"

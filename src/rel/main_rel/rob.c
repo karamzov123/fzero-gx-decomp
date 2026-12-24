@@ -3,6 +3,7 @@
 #include "rel/winning/winning_api.h"
 #include "dol/render.h"
 #include "dolphin/os/OSInternal.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "dolphin/os/OSRtc.h"
 #include "rel/main_rel/car_api.h"

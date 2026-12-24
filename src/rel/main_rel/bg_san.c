@@ -1,5 +1,6 @@
 #include "game/main_rel/model_vertex.h"
 #include "rel/main_rel/alloc_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/car_api.h"
@@ -808,8 +809,8 @@ void bg_san_draw_spot_lights(BgSanWork *work, u32 view_count_mask) {
     }
 }
 
-u32 bg_san_register_model(s32 index, AvModel **input) {
-    AvModel *data = *input;
+s32 bg_san_register_model(s32 index, AvModelEntry *entry) {
+    AvModel *data = entry->model;
     BgSanWork *state = (BgSanWork *)current_background.work;
     void *value = data->textureObjects;
 

@@ -58,10 +58,6 @@ extern void PSMTXScale(void *, f32, f32, f32);
 extern void GXCopyTex(void *, u8);
 extern void GXSetTevColor(s32 id, GXColor color);
 extern void gxutil_set_projectionv(void *);
-extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
-extern void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
-extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, s32 format, u8 mipmap);
-extern void gx_cache_set_copy_clear(GXColor color, u32 z);
 #include "mathutil_data.h"
 extern void objput_draw_model(void *value);
 #ifdef __MWERKS__

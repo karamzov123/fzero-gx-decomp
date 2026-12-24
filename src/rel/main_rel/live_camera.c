@@ -1,5 +1,6 @@
 #include "game/mtx34.h"
 #include "rel/main_rel/live_camera.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
 #include "rel/main_rel/frustum_api.h"

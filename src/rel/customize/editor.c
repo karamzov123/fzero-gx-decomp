@@ -1,6 +1,7 @@
 #include "rel/customize/toolkit_api.h"
 #include "rel/customize/editor_b_api.h"
 #include "rel/customize/emblem_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/driver_b_api.h"
 #include "rel/customize/emblem_canvas_api.h"

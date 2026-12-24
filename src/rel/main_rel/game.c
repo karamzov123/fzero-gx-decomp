@@ -27,6 +27,7 @@
 #include "rel/main_rel/bg_for_api.h"
 #include "rel/main_rel/rumble_api.h"
 #include "rel/main_rel/spline_c_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "dolphin/os/OSInternal.h"
 #include "dol/sasnd.h"

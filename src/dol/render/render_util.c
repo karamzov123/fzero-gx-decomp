@@ -1,3 +1,4 @@
+#include "dol/av.h"
 #include "game/mtx34.h"
 #include "dol/mathutil_angle.h"
 #include "dol/mathutil_quat.h"
@@ -41,11 +42,6 @@ extern s32 render_clear_color_claimed;
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
 
-extern void gxutil_set_mat_color0(GXColor color);
-extern void gxutil_set_amb_color0(GXColor color);
-extern void av_copy_memcpy_lc(void *, void *, u32);
-extern void av_copy_memset_lc(void *, int, u32);
-extern void av_copy_memcpy_words(void *, void *, u32);
 extern void PSMTXQuat(void *, Quat *);
 void render_fill_view(GXColor *color);
 void render_setup_texture_preview(void *texture, RenderRect *rect);

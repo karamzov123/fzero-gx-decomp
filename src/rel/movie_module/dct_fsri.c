@@ -1,11 +1,9 @@
+#include "sofdec/dct.h"
 #include "sofdec/mpv_context.h"
 #include "types.h"
 #include "sofdec/mpvidct_ppc.h"
 
 #include "msl/string.h"
-const char *DCT_GetVersion(void);
-void DCT_AcInit(void);
-void DCT_AcIdctDouble(const double *input, double *output);
 
 const double dct_fsri_scale_factors[8] = {
     0.35355339059327379, 0.49039264020161522, 0.46193976625564337, 0.41573480615127262,

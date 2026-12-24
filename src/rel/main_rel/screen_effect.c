@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXInternal.h"
 #include "game/mtx34.h"
 #include "dolphin/gx/GXPriv.h"
 #include "rel/main_rel/screen.h"
@@ -155,8 +156,6 @@ extern void screen_effect_setup_noise(ScreenEffect *effect);
 extern void screen_effect_draw_depth_grid(const Vec3 *corners, const DepthGridRect *rect, const DepthGridCopyRect *copy_rect);
 extern void sprite_load_mask_stage(FontDrawPacket *packet, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx);
 extern void mathutil_mtxA_rotate_z(s32);
-extern void GXSetTevColor(s32 id, GXColor color);
-extern void GXSetTevColorS10(s32 id, GXColorS10 color);
 extern void gx_cache_invalidate(void);
 extern void gx_cache_set_tev_swap_mode_table(s32 index, s32 red, s32 green, s32 blue, s32 alpha);
 extern void gx_cache_set_tev_kcolor(s32 index, GXColor color);
@@ -164,11 +163,9 @@ extern void gx_cache_set_ind_tex_order(s32 stage, s32 coord, s32 map);
 extern void gx_cache_set_ind_tex_coord_scale(s32 index, s32 s, s32 t);
 extern void gx_cache_set_ind_tex_mtx(int index, void *offset, s8 value);
 extern void gx_cache_set_tev_ind_warp(s32 stage, s32 indStage, u8 signedOffset, u8 replace, s32 matrix);
-extern void GXSetAlphaCompare(u32 comp0, u8 ref0, u32 op, u32 comp1, u8 ref1);
 extern void screen_effect_capture_image(ScreenEffect *, u32);
 extern void screen_effect_draw_sphere_cull_front(void);
 extern void screen_effect_draw_sphere_cull_back(void);
-extern void GXCopyTex(void* dest, u8 clear);
 extern void gx_cache_set_tex_copy_src(u16 left, u16 top, u16 width, u16 height);
 #ifdef __MWERKS__
 extern void gx_cache_set_tex_copy_dst(u16 width, u16 height, u32 format, u32 mipmap);
@@ -181,9 +178,6 @@ extern void screen_effect_calc_image_sizes(ScreenEffect *obj);
 extern void screen_effect_alloc_image(ScreenEffect *effect, u8 index);
 extern void screen_effect_init_tex_obj(ScreenEffect *, u8);
 extern void screen_effect_image_noop(void);
-extern u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
-extern void GXInitTexObj(void *obj, void* image_ptr, u16 width, u16 height, u32 format, u32 wrap_s, u32 wrap_t, u8 mipmap);
-extern void GXInitTexObjLOD(void *obj, u32 min_filt, u32 mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, u32 max_aniso);
 extern u32 game_rand_seed;
 extern void screen_effect_setup_noise_tev(void);
 extern void screen_effect_load_noise_mtx(void);
@@ -200,7 +194,6 @@ extern u16 GXGetTexObjHeight(GXTexObj *obj);
 extern u16 GXGetTexObjWidth(GXTexObj *obj);
 extern u32 GXGetTexObjData(GXTexObj *obj);
 extern u8 screen_effect_depth_to_alpha(u32);
-extern void GXDrawSphere(u8 numMajor, u8 numMinor);
 extern void screen_effect_check_image_index(u8 slot, u8 index);
 extern s32 av_frame_wait_draw_done(void);
 extern void av_frame_show_buffer(void);

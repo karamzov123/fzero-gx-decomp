@@ -3,6 +3,7 @@
 #include "rel/main_rel/bitmap_api.h"
 #include "rel/main_rel/ranking_api.h"
 #include "rel/main_rel/sel_static_disp_b_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "minmax.h"
 #include "game/main_rel/car_types.h"

@@ -6,6 +6,7 @@
 #include "rel/main_rel/bg_aur_b_api.h"
 #include "rel/main_rel/font_api.h"
 #include "rel/main_rel/spline_c_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/sel_static_disp_c_api.h"
 #include "rel/main_rel/car_name.h"

@@ -2,6 +2,7 @@
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * get_line_sample_point rebuilds a point, its half-width and normal from a recorded sample. */
 #include "game/main_rel/car_types.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "types.h"
 #include "dol/mathutil.h"

@@ -1,3 +1,4 @@
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "minmax.h"
 #include "types.h"

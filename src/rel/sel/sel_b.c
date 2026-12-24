@@ -2,6 +2,7 @@
 #include "rel/main_rel/ghost_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/alloc_api.h"
+#include "dol/mathutil_angle.h"
 #include "dol/av.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/font_api.h"
