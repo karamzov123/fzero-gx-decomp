@@ -731,5 +731,41 @@
  },
  "live_camera_shot_ease": {
   "type": "CamEase"
+ },
+ "effect_exit_funcs": {
+  "type": "EffectHandler [69]"
+ },
+ "effect_update_funcs": {
+  "type": "EffectHandler [69]"
+ },
+ "effect_init_funcs": {
+  "type": "EffectHandler [69]"
+ },
+ "coli_test_funcs": {
+  "type": "ColiTestFn [33]"
+ },
+ "font_state": {
+  "type": "FontState"
+ },
+ "font_saved_state": {
+  "type": "FontState"
+ },
+ "font_char_counts": {
+  "type": "s32 [0x2C]"
+ },
+ "font_chars": {
+  "type": "u16 []"
+ },
+ "font_glyph_heaps": {
+  "type": "s32 []"
+ },
+ "game_racer_cars": {
+  "type": "s8 [0x20]"
+ },
+ "rob_test_name_str_gazelle": {
+  "type": "char []"
+ },
+ "rel_loader_module": {
+  "type": "RelModule"
  }
 }

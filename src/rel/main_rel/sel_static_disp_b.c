@@ -236,7 +236,7 @@ typedef struct {
     s32 index;
     s32 stock_car;
     char *record_name;
-    FontStateView *racer_name;
+    const char *racer_name;
     u8 pad_30[0x1C];
     s32 racer;
     u8 pad_50[0x14];
@@ -358,7 +358,7 @@ extern s32 ranking_get_new_record_index(void);
 extern s32 ranking_get_course_records(u32 id, TimeRecord *time, TimeRecord *max_speed, TimeRecord *best_lap);
 extern u16 bitmap_get_image_height(u32);
 extern void font_set_add_color(GXColor value);
-extern void font_print_fit_width(f32, FontStateView *);
+extern void font_print_fit_width(f32, const char *);
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
 extern void sprite_draw_tiled(FontDrawPacket *packet, f32 dx, f32 dy);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
@@ -1306,7 +1306,7 @@ void result_draw_faces(s32 pos_x, s32 pos_y, u32 view) {
                 font_set_style(2);
                 font_set_space_scale(0.5f);
                 font_enable_flags(3U << 30);
-                font_print_fit_width(80.0f, (FontStateView *)license_name);
+                font_print_fit_width(80.0f, license_name);
             } else {
                 font_reset();
                 font_set_pos(center_x, 21.0f + center_y);
@@ -2443,9 +2443,9 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
         }
         if (result_show_pilots != 0) {
             if (mathutil_str_equal(rob_chara_names[sels_get_car_chara_id(row->stock_car)], "GOMAR & SHIOH") != 0) {
-                font_print_fit_width(170.0f, (FontStateView *)"GOMAR , SHIOH");
+                font_print_fit_width(170.0f, "GOMAR , SHIOH");
             } else {
-                font_print_fit_width(170.0f, (FontStateView *)rob_chara_names[sels_get_car_chara_id(row->stock_car)]);
+                font_print_fit_width(170.0f, rob_chara_names[sels_get_car_chara_id(row->stock_car)]);
             }
         } else {
             font_print_fit_width(170.0f, row->racer_name);

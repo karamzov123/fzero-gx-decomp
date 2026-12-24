@@ -399,7 +399,7 @@ typedef struct {
     s32 x;
     s32 y;
     s32 height;
-    FontStateView *title;
+    const char *title;
     const char *message;
     u32 icon;
     u32 icon_y;
@@ -614,7 +614,7 @@ extern s32 vsprintf(void *s, const void *format, void *args);
 #else
 extern int vsprintf(char *buf, const char *format, va_list args);
 #endif
-extern void font_print_fit_width(f32, FontStateView *);
+extern void font_print_fit_width(f32, const char *);
 extern u8 link_get_own_index(void);
 extern u8 ax_get_course_index(u8 value);
 extern char *ordinal_get_suffix(u32 number); /* ordinal suffix of a number: font.c ordinal_lookup_suffix reads it as u32 */
@@ -4210,7 +4210,7 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
             font_print("\x93\xEF\x88\xD5\x93x\x81" "F");
         } else {
             font_enable_flags(0x80000000);
-            font_print_fit_width(100.0f, (FontStateView *)"Difficulty:");
+            font_print_fit_width(100.0f, "Difficulty:");
         }
         for (course_number = 1; (u8)course_number <= index_in_cup + 1; course_number++) {
             font_set_pos(138 + panel_x + (u8)course_number * 18, 256.0f);
@@ -4675,7 +4675,7 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
             font_enable_flags(0x80000000);
             font_set_z(0.0900000036f);
             font_set_pos(x + 32, y + 11);
-            font_print_fit_width(72.0f, (FontStateView *)"\x82\xA2\x82\xEB\x82\xCD\x82\xC9\x82\xD9\x82\xD6\x82\xC6\x82\xBF");
+            font_print_fit_width(72.0f, "\x82\xA2\x82\xEB\x82\xCD\x82\xC9\x82\xD9\x82\xD6\x82\xC6\x82\xBF");
             packet = sprite_default_packet;
             packet.image = 0x9500;
             packet.x = x + 116;
@@ -4687,7 +4687,7 @@ void sel_disp_ac_course_record(const RaceSelect *select, s32 x, s32 y) {
             sprite_draw_rank_icon(&packet, 0);
             font_set_align(10);
             font_set_pos(x + 240, y + 11);
-            font_print_fit_width(112.0f, (FontStateView *)"Z\x8B\x89");
+            font_print_fit_width(112.0f, "Z\x8B\x89");
             font_set_align(8);
             font_set_pos(x + 32, y + 24);
             if (main_language == 5) {
@@ -6066,7 +6066,7 @@ void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, .
     font_set_scale((0.583333313f), 0.583333313f);
     font_set_space_scale(0.5f);
     font_set_z(10.0f);
-    font_print_fit_width((176.0f), (FontStateView *)text);
+    font_print_fit_width((176.0f), text);
 }
 /* fzgx:end sel_disp_magcard_data_row */
 
@@ -6198,7 +6198,7 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
     font_set_align(8);
     font_set_pos((385.0f), (f32)text_y);
     font_set_color(color2);
-    font_print_fit_width((62.0f), (FontStateView *)"\x82\xD9\x82\xE8\x82\xB1\x82\xB5 \x83m\x83\x8A\x82\xB1");
+    font_print_fit_width((62.0f), "\x82\xD9\x82\xE8\x82\xB1\x82\xB5 \x83m\x83\x8A\x82\xB1");
     packet = sprite_default_packet;
     packet.image = 0x9500;
     packet.x = 426.0f;
@@ -6210,7 +6210,7 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
     sprite_draw_rank_icon(&packet, 0);
     font_set_align(10);
     font_set_pos((50.0f) + packet.x, (f32)text_y);
-    font_print_fit_width((120.0f), (FontStateView *)"\x83" "A\x83\x8D\x83}\x83" "e\x83\x89\x83s\x81[\x82`\x8B\x89\x83\x89\x83" "C\x83Z\x83\x93\x83X");
+    font_print_fit_width((120.0f), "\x83" "A\x83\x8D\x83}\x83" "e\x83\x89\x83s\x81[\x82`\x8B\x89\x83\x89\x83" "C\x83Z\x83\x93\x83X");
     font_set_align(8);
     if (main_language == 5) {
         font_set_pos((367.0f), (f32)(text_y + 14));
@@ -6460,7 +6460,7 @@ void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
         sp.flags = 10;
         sp.scale_x = 0.699999988f;
         sp.scale_y = 0.699999988f;
-        font_print_fit_width((110.0f), (FontStateView *)"\x82\xC6\x82\xC4\x82\xE0\x82\xA0\x82\xF1\x82\xE7\x82\xC1\x82\xAB\x81[\x83\x89\x83" "C\x83Z\x83\x93\x83X");
+        font_print_fit_width((110.0f), "\x82\xC6\x82\xC4\x82\xE0\x82\xA0\x82\xF1\x82\xE7\x82\xC1\x82\xAB\x81[\x83\x89\x83" "C\x83Z\x83\x93\x83X");
         sprite_draw_rank_icon(&sp, 0);
 
         y += 28.0f;
@@ -6757,8 +6757,8 @@ s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog) {
         case 0x64:
         case 0x65:
             dialog->title = sel_magcard_texts[1][main_language];
-            dialog->panels[0].title = (FontStateView *)sel_magcard_texts[2][main_language];
-            dialog->panels[1].title = (FontStateView *)sel_magcard_texts[3][main_language];
+            dialog->panels[0].title = sel_magcard_texts[2][main_language];
+            dialog->panels[1].title = sel_magcard_texts[3][main_language];
             dialog->panels[0].message = "";
             dialog->panels[1].message = "";
             dialog->panels[0].icon = 6;
@@ -6796,7 +6796,7 @@ s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog) {
         case 7:
             dialog->side = 1;
             dialog->title = sel_magcard_texts[9][main_language];
-            dialog->panels[1].title = (FontStateView *)sel_magcard_texts[10][main_language];
+            dialog->panels[1].title = sel_magcard_texts[10][main_language];
             dialog->panels[1].message = "";
             dialog->panels[1].icon = 7;
             break;
@@ -7181,7 +7181,7 @@ void sel_disp_card_all_message_box(s32 page, s32 slide_timer, s32 unused_value) 
         font_set_scale((0.625f), 0.625f);
         font_set_align((u32)(9));
         font_set_space_scale(0.5f);
-        font_print_fit_width((466.0f), (FontStateView *)value);
+        font_print_fit_width((466.0f), value);
         sprite_draw_frame(0, (3.2e+02f), 204.0f,
             (5e+02f), 37.5f + font_get_height(value),
             z);
@@ -7256,7 +7256,7 @@ void sel_disp_card_all_panel_icon(s32 icon, s32 x, s32 y, s32 z, f32 alpha) {
             }
             font_set_align((u32)(1));
             font_set_scale(K(0x48), K(0x48));
-            font_print_fit_width(K(0x126C), (FontStateView *)sel_memcard_texts[28][main_language]);
+            font_print_fit_width(K(0x126C), sel_memcard_texts[28][main_language]);
         }
         break;
     case 2: case 5: case 7:

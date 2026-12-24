@@ -132,11 +132,7 @@ extern s16 mode_current_submode;
 extern TicketMessage game_prize_message;
 
 // game_racer_cars: .bss size 0x20, 2 refs from game.c
-typedef struct {
-    u8 car;  // 6 loads, 0 stores
-    u8 pad_1[0x1F];
-} GameRacerCars;
-extern GameRacerCars game_racer_cars;
+extern s8 game_racer_cars[0x20];
 
 // story_progress: .bss size 0xC, 2 refs from game.c
 extern StoryProgress story_progress;

@@ -353,7 +353,7 @@ typedef struct CARDFileInfo_L_C3378 {
 } CARDFileInfo_L_C3378;
 
 extern void sprite_draw_nine_slice(FontDrawPacket *packet, f32 width, f32 height, f32 a, f32 b);
-extern void font_set_color(); /* font.c: callers pass a GXColor by value or a u32 pointer */
+#include "font_color.h"
 extern s32 CARDFormatAsync(s32 chan, CARDCallback callback);
 extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, DVDFileInfo *);
@@ -9275,7 +9275,7 @@ s32 memcard_draw_space_warning(s32 index)
     font_set_pos((slide + 320), 100.0f);
     font_set_z(0.09f);
     color = header_color;
-    font_set_color(&color);
+    font_set_color(color);
     font_set_scale(1.1111111640930176f , 1.1111111640930176f);
     if ((game_total_frame_count & 63) < 48) {
         font_set_alpha(alpha);
@@ -11635,7 +11635,7 @@ void memcard_draw_course_name(s32 course, s32 x, s32 y, f32 text_scale, f32 z)
 {
     GXColor color = {0xB0, 0xFF, 0xB0, 0x00};
 
-    font_set_color(&color);
+    font_set_color(color);
 
     font_set_scale(16.0f * text_scale / 24.0f, 16.0f * text_scale / 24.0f);
 
@@ -11765,7 +11765,7 @@ void memcard_draw_mode_difficulty(u8 a, u8 b, s32 x, s32 y, f32 scale) {
         font_set_pos(x, y);
         {
             GXColor color = {0xFF, 0xB0, 0xB0, 0xFF};
-            font_set_color(&color);
+            font_set_color(color);
         }
         font_set_scale(scale, scale);
         if (a == 1) {
@@ -11784,7 +11784,7 @@ void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s3
     GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
     MemcardCarNameBuf name_buf;
 
-    font_set_color(&color);
+    font_set_color(color);
     font_set_align(8);
     font_set_pos(a, b);
     font_set_scale(value, value);
@@ -11818,7 +11818,7 @@ void memcard_draw_detail_car_name(s32 x, s32 y, f32 value, u32 car_type, u32 is_
     font_set_vertex_callback_param(1.0f);
     {
         GXColor color = {0xFF, 0xFF, 0xA0, 0xFF};
-        font_set_color(&color);
+        font_set_color(color);
     }
     font_set_align(9);
     font_set_pos(x, y);
@@ -12661,7 +12661,7 @@ s32 memcard_update_game_save(void) {
     font_set_scale(phase, phase);
     font_set_z(0.11f);
     {
-    font_set_color(&(GXColor){0xFF, 0xFF, 0x00, 0xFF});
+    font_set_color((GXColor){0xFF, 0xFF, 0x00, 0xFF});
     }
     width = font_get_max_width(STR(0x8E8));
     width += 30.0f;

@@ -307,7 +307,7 @@ s32 car_phys_update_restart(CarBody *m);
 void car_phys_clear_course_state(CarBody *car);
 
 /* ---- coli.c file-scope data */
-typedef void (*ColiTestFn)(void *, void *, u32, void *, void *, void *, void *, s32, f32);
+#include "game/main_rel/coli_test.h"
 typedef void (*ColiDrawFn)(void *, void *, f32);
 
 ColiTestFn coli_test_funcs[33] = {

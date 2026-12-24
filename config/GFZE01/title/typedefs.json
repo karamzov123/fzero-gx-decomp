@@ -7,5 +7,11 @@
  },
  "title_main_event_manager": {
   "type": "TaskManager *"
+ },
+ "title_name_entry_japanese_pages": {
+  "type": "NameEntryPage [4]"
+ },
+ "title_name_entry_work": {
+  "type": "NameEntryWork *"
  }
 }

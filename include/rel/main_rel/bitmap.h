@@ -23,15 +23,8 @@ extern s32 font_furigana_markup;
 // font_table: .data size 0x9A0, 0 refs from bitmap.c
 extern FontInfo font_table[44];
 
-// font_chars: .data size 0xAD8, 2 refs from bitmap.c (own data block)
-#ifndef FZGX_TYPEDEF_FontCharCodes
-#define FZGX_TYPEDEF_FontCharCodes
-typedef struct {
-    u16 first_char;  // 2 loads, 0 stores
-    u8 pad_2[0xAD6];
-} FontCharCodes;
-#endif
-extern FontCharCodes font_chars;
+// font_chars: .data size 0xAD8, 0 refs from bitmap.c
+extern u16 font_chars[];
 
 // font_furigana_visible: .data size 0x4, 0 refs from bitmap.c
 extern s32 font_furigana_visible;

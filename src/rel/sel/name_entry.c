@@ -16,43 +16,9 @@
 #include "font.h"
 #include "rel/main_rel/task_manager.h"
 
-/* sel_name_entry_work: the name-entry work area */
-typedef struct {
-    u32 flags; /* 11 loads, 6 stores */
-    TaskManager *main_manager; /* 1 loads, 1 stores */
-    TaskManager *disp_manager; /* 4 loads, 1 stores */
-    u8 port; /* 8 loads, 1 stores */
-    u8 page; /* 5 loads, 4 stores */
-    u8 letter_index; /* 10 loads, 3 stores */
-    u8 row; /* 3 loads, 12 stores */
-    s8 dial_speed; /* 1 loads, 0 stores */
-    u8 dial_angle; /* 2 loads, 1 stores */
-    u16 cursor_x; /* 3 loads, 3 stores */
-    u8 up_arrow_timer; /* 2 loads, 2 stores */
-    u8 down_arrow_timer; /* 2 loads, 2 stores */
-    u8 left_arrow_timer; /* 2 loads, 2 stores */
-    u8 right_arrow_timer; /* 2 loads, 2 stores */
-    u32 main_task; /* 1 loads, 1 stores */
-    u32 disp_task; /* 1 loads, 1 stores */
-    u32 erase_bits; /* 3 loads, 2 stores */
-    u8 pad_24[0x4];
-    u8 name[0xE]; /* the name: two bytes for each character */
-    u8 last_char; /* 2 loads, 1 stores */
-    u8 last_char_trail; /* 0 loads, 1 stores */
-    u8 pad_38[0x2];
-    u8 dial_pulse_timer; /* 2 loads, 2 stores */
-    u8 page_count; /* 5 loads, 2 stores */
-    void *pages; /* 4 loads, 2 stores */
-} NameEntryWork;
+#include "game/name_entry.h"
 
 
-/* One page of the character table: the cursor, the character count, up to three character rows and the page name. */
-typedef struct {
-    u16 cursor;
-    u16 count;
-    const char *rows[3];
-    const char *label;
-} NameEntryPage;
 
 #include "game/mode.h"
 #include "game/game_main.h"
@@ -457,15 +423,6 @@ void name_entry_fixed_letter_task(struct NameEntryLetter *letter)
 extern GXColor color_pulse(GXColor from, GXColor to, f32 speed);
 #include "dol/boot_picture.h"
 
-/* One line of letters on the screen (one per character page), created in name_entry_init. */
-typedef struct NameEntryLine {
-    u8 page;
-    s8 offset_x;
-    u8 cursor;
-    u8 pad_3;
-    u16 y;
-    f32 glyph_size;
-} NameEntryLine;
 
 /* The glyph size of a line of letters by its distance from the chosen page. */
 static f32 name_entry_glyph_size(s32 index) {
@@ -507,7 +464,7 @@ void name_entry_line_task(NameEntryLine *line) {
     font_set_type(42);
     font_set_align(9);
     font_set_spacing(12.0f, 0.0f);
-    page = &((NameEntryPage *)sel_name_entry_work->pages)[line->page];
+    page = &sel_name_entry_work->pages[line->page];
     if (page->cursor - 10 >= 0 && page->cursor + 11 <= page->count) {
         strncpy(text, page->rows[0] + (page->cursor - 10) * 2, 42);
     } else if (page->cursor < 10) {
@@ -660,7 +617,7 @@ void name_entry_main_task(void *context) {
     if (FLAG_BIT(sel_name_entry_work->flags, 31) && sel_name_entry_resume_requested == 0) {
         return;
     }
-    page = (NameEntryPage *)sel_name_entry_work->pages + sel_name_entry_work->page;
+    page = sel_name_entry_work->pages + sel_name_entry_work->page;
     if (PAD_BIT(pad_buttons[sel_name_entry_work->port].pressed.buttons, 12)) {
         if (page->cursor == page->count - 1) {
             sel_name_entry_work->flags |= 0x20000000;
@@ -901,7 +858,7 @@ void name_entry_disp_main_task(void *context) {
     NameEntryPage *page;
     font_reset();
     {
-        page = (NameEntryPage *)sel_name_entry_work->pages + sel_name_entry_work->page;
+        page = sel_name_entry_work->pages + sel_name_entry_work->page;
         if (sel_name_entry_work->dial_pulse_timer != 0) {
             pulse_scale = name_entry_pulse_scale(sel_name_entry_work->dial_pulse_timer);
             sel_name_entry_work->dial_pulse_timer--;
@@ -1135,25 +1092,6 @@ void name_entry_disp_main_task(void *context) {
 /* fzgx:end name_entry_disp_main_task */
 
 /* fzgx:begin name_entry_init */
-typedef union Word8 {
-u32 w;
-f32 f;
-} Word8;
-typedef struct NameEntryLineInit {
-u8 page;
-u8 pad_1[3];
-u16 y;
-Word8 glyph_size;
-s8 port;
-u8 pad_d[0x5];
-u16 cursor_x;
-u8 pad_14[0x4];
-u32 unused_word;
-u32 unused_second_word;
-u8 pad_20[0x1b];
-u8 page_count;
-u32 pages;
-} NameEntryLineInit;
 
 /* Creates the letter object for one character of the name. */
 static inline void name_entry_add_letter(u8 index, u8 *ch, GXColor *color) {
@@ -1196,10 +1134,10 @@ static void name_entry_set_name_if_empty(void) {
 }
 
 void name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 port) {
-    NameEntryLineInit *n;
+    NameEntryLine *n;
     u32 i;
 
-    u16 *clear;
+    NameEntryPage *first_page;
     sel_name_entry_work = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryWork), "name_entry.c", VERSION_SELECT(1263, 1363, 1261));
     av_copy_memset_lc(sel_name_entry_work, 0, sizeof(*sel_name_entry_work));
     sel_name_entry_work->main_manager = main_manager;
@@ -1227,33 +1165,33 @@ void name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 po
     }
 #endif
     for (i = 0; i < sel_name_entry_work->page_count; i++) {
-        n = alloc_from_heap(__OSCurrHeap, 0xc, "name_entry.c", VERSION_SELECT(421, 522, 421));
-        av_copy_memset_lc(n, 0, 0xc);
+        n = alloc_from_heap(__OSCurrHeap, sizeof(NameEntryLine), "name_entry.c", VERSION_SELECT(421, 522, 421));
+        av_copy_memset_lc(n, 0, sizeof(*n));
         n->page = i;
         switch ((u8)i) {
         case 0:
             n->y = 0xb2;
-            n->glyph_size.f = name_entry_glyph_size(0);
+            n->glyph_size = name_entry_glyph_size(0);
             break;
         case 1:
             n->y = 0x114;
-            n->glyph_size.f = name_entry_glyph_size(1);
+            n->glyph_size = name_entry_glyph_size(1);
             break;
         case 2:
             n->y = 0x139;
-            n->glyph_size.f = name_entry_glyph_size(2);
+            n->glyph_size = name_entry_glyph_size(2);
             break;
         case 3:
             n->y = 0x54;
-            n->glyph_size.f = name_entry_glyph_size(1);
+            n->glyph_size = name_entry_glyph_size(1);
             break;
         }
         event_set("name_entry_line", (TaskCallback)name_entry_line_task, n, 0xb);
     }
     sel_name_entry_work->port = port;
-    clear = sel_name_entry_work->pages;
+    first_page = sel_name_entry_work->pages;
     for (i = 0; i < sel_name_entry_work->page_count; i++) {
-        *clear = 0;
+        first_page->cursor = 0; /* each pass clears the first page, not page i */
     }
     sel_name_entry_work->cursor_x = 0x62;
     sound_se_play(0xa9100000U);

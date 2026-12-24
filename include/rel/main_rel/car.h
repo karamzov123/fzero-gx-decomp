@@ -14,8 +14,8 @@
 // car_code_str_rgaze: .data size 0x8, 15 refs from car.c
 extern u32 car_code_str_rgaze;
 
-// rob_test_name_str_gazelle: .data size 0x8, 11 refs from car.c (own data block)
-extern u32 rob_test_name_str_gazelle;
+// rob_test_name_str_gazelle: .data size 0x8, 0 refs from car.c
+extern char rob_test_name_str_gazelle[];
 
 // car_str_file: .data size 0xC, 10 refs from car.c (own data block)
 extern u8 car_str_file[0xC];

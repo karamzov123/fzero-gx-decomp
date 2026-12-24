@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_DRIVER_H
 
 #include "types.h"
+#include "game/rel_module.h"
 #include "game/main_rel/print_types.h"
 #include "game/driver.h"
 #include "game/driver_pose.h"
@@ -38,8 +39,8 @@ extern Driver **driver_list;
 // retrace_count: .bss size 0x8, 3 refs from driver.c
 extern u32 retrace_count;
 
-// rel_loader_module: .bss size 0x8, 2 refs from driver.c
-extern u32 rel_loader_module;
+// rel_loader_module: .bss size 0x8, 0 refs from driver.c
+extern RelModule rel_loader_module;
 
 // driver_cockpit_seat_offsets: .data size 0x12C, 2 refs from driver.c (own data block)
 extern Vec3 driver_cockpit_seat_offsets[25];

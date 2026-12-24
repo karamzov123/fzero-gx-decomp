@@ -1,6 +1,6 @@
 {
  "sel_name_entry_work": {
-  "target": "NameEntryWork"
+  "type": "NameEntryWork *"
  },
  "sel_car_map": {
   "type": "CarMapCell[6][19]"
@@ -55,5 +55,17 @@
  },
  "sel_pilot_view_load_states": {
   "type": "SelPilotViewLoadState [4]"
+ },
+ "name_entry_pages_japanese": {
+  "type": "NameEntryPage [4]"
+ },
+ "sel_str_file_sel": {
+  "type": "char []"
+ },
+ "sel_messages": {
+  "type": "char * [][6]"
+ },
+ "sel_scenes": {
+  "type": "SelScene []"
  }
 }

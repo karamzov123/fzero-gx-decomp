@@ -990,7 +990,6 @@ char *effect_type_names[68] = {
     "ET_TMP015", "ET_TMP016", "ET_TMP017", "ET_TMP018", "ET_TMP019", "ET_TMP020", "ET_TMP021", "ET_TMP022",
     "ET_TMP023", "ET_TMP024"
 };
-typedef void (*EffectHandler)(EffectObject *);
 EffectHandler effect_init_funcs[69] = {
     effect_init_coli_particle, effect_init_car_effect, effect_init_drift_ptcl,
     effect_init_carstab_srip01, effect_init_car_colip, effect_init_car_thunder01,

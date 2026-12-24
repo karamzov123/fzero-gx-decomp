@@ -9,26 +9,7 @@
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // emblem_maker_editor: .bss size 0x2C, 10 refs from emblem.c
-typedef struct {
-    u32 flags;  // 5 loads, 3 stores
-    u8 pad_4[0x4];
-    u8 color_r;  // 1 loads, 0 stores
-    u8 color_g;  // 1 loads, 0 stores
-    u8 color_b;  // 1 loads, 0 stores
-    u8 color_a;  // 1 loads, 0 stores
-    u8 pad_C[0x4];
-    s16 x;  // 2 loads, 1 stores
-    s16 y;  // 2 loads, 1 stores
-    s16 time;  // 3 loads, 0 stores
-    s16 undo_newest;  // 4 loads, 3 stores
-    s16 undo_oldest;  // 3 loads, 2 stores
-    s16 undo_pos;  // 14 loads, 6 stores
-    u8 tool;  // 1 loads, 0 stores
-    u8 pad_1D[0x3];
-    u32 canvas;  // 3 loads, 0 stores
-    u8 pad_24[0x8];
-} EmblemEditorState;
-extern EmblemEditorState emblem_maker_editor;
+extern EmblemEditor emblem_maker_editor;
 
 // emblem_canvas_width: .bss size 0x2, 7 refs from emblem.c
 extern u16 emblem_canvas_width;

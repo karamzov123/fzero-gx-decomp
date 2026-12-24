@@ -33,15 +33,8 @@ extern FontDrawPacket *sprite_last_mask;
 // sprite_buf_count: .bss size 0x2, 0 refs from font.c
 extern u16 sprite_buf_count;
 
-// font_chars: .data size 0xAD8, 5 refs from font.c
-#ifndef FZGX_TYPEDEF_FontCharCodes
-#define FZGX_TYPEDEF_FontCharCodes
-typedef struct {
-    u16 first_char;  // 2 loads, 0 stores
-    u8 pad_2[0xAD6];
-} FontCharCodes;
-#endif
-extern FontCharCodes font_chars;
+// font_chars: .data size 0xAD8, 7 refs from font.c (own data block)
+extern u16 font_chars[];
 
 // font_furigana_markup: .bss size 0x4, 7 refs from font.c
 extern s32 font_furigana_markup;
@@ -62,12 +55,7 @@ extern f32 font_furigana_offset_y;
 extern FontViewer font_test_state;
 
 // font_char_counts: .bss size 0xB0, 3 refs from font.c
-typedef struct {
-    u32 font_0_count;  // 2 loads, 3 stores
-    u32 font_1_count;  // 0 loads, 1 stores
-    u8 pad_8[0xA8];
-} FontCharCounts;
-extern FontCharCounts font_char_counts;
+extern s32 font_char_counts[0x2C];
 
 // font_highlight_bounds: .bss size 0x14, 3 refs from font.c
 extern FontBounds font_highlight_bounds;
@@ -94,18 +82,13 @@ extern Frustum frustum_saved;
 extern u8 sprite_pixels_tex_obj[0x20];
 
 // font_saved_state: .bss size 0x5C, 2 refs from font.c
-typedef struct {
-    u32 home_x;  // 2 loads, 2 stores
-    u32 x;  // 1 loads, 1 stores
-    u8 pad_8[0x54];
-} FontSavedState;
-extern FontSavedState font_saved_state;
+extern FontState font_saved_state;
 
 // font_state_saved: .bss size 0x1, 2 refs from font.c
 extern u8 font_state_saved;
 
-// font_glyph_heaps: .bss size 0x15B0, 2 refs from font.c
-extern u8 font_glyph_heaps[0x15B0];
+// font_glyph_heaps: .bss size 0x15AC, 3 refs from font.c
+extern s32 font_glyph_heaps[];
 
 // sprite_offset_x: .bss size 0x4, 0 refs from font.c
 extern s32 sprite_offset_x;

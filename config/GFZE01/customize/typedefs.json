@@ -111,5 +111,8 @@
  },
  "customize_shop_items": {
   "type": "CustomizeShopItem [44]"
+ },
+ "emblem_maker_editor": {
+  "type": "EmblemEditor"
  }
 }

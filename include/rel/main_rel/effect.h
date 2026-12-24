@@ -13,7 +13,7 @@
 extern EffectObject *effect_pool;  // array of 190 records
 
 // effect_init_funcs: .data size 0x114, 7 refs from effect.c
-extern u8 effect_init_funcs[0x114];
+extern EffectHandler effect_init_funcs[69];
 
 // effect_next_serial: .bss size 0x2, 6 refs from effect.c
 extern s16 effect_next_serial;

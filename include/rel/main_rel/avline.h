@@ -18,8 +18,8 @@ extern u16 avline_buffered_count;
 // effect_pool: .bss size 0x2, 3 refs from avline.c
 extern EffectObject *effect_pool;  // array of 190 records
 
-// effect_exit_funcs: .data size 0x114, 3 refs from avline.c (own data block)
-extern u8 effect_exit_funcs[0x114];
+// effect_exit_funcs: .data size 0x114, 0 refs from avline.c (own data block)
+extern EffectHandler effect_exit_funcs[69];
 
 // effect_gravity_dir_ptr: .data size 0x4, 3 refs from avline.c (own data block)
 typedef struct {
@@ -34,7 +34,7 @@ extern GravityDir *effect_gravity_dir_ptr;
 // effect_pool2: .bss size 0x4, 2 refs from avline.c
 extern EffectObject *effect_pool2;  // array of 200 records
 
-// effect_update_funcs: .data size 0x228, 1 refs from avline.c (own data block)
-extern u8 effect_update_funcs[0x228];
+// effect_update_funcs: .data size 0x114, 0 refs from avline.c (own data block)
+extern EffectHandler effect_update_funcs[69];
 
 #endif  // REL_MAIN_REL_AVLINE_H

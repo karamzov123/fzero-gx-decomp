@@ -52,4 +52,7 @@ typedef struct EffectObject {
 
 s16 effect_spawn(const EffectObject *source);
 
+/* An entry of the init, update and exit tables: one function per effect id. */
+typedef void (*EffectHandler)(EffectObject *);
+
 #endif

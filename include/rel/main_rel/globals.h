@@ -2,6 +2,7 @@
 #define REL_MAIN_REL_GLOBALS_H
 
 #include "types.h"
+#include "game/main_rel/font_types.h"
 #include "game/main_rel/sprite_object.h"
 #include "game/main_rel/objput_types.h"
 #include "game/game_camera.h"
@@ -313,42 +314,8 @@ extern CameraManager *camera_manager;
 // effect_rand_seed: .data size 0x4, referenced by 41 functions, shape {'object': 185}
 extern u32 effect_rand_seed;
 
-// font_state: .bss size 0x5C, referenced by 38 functions, shape {'object': 236}
-typedef struct {
-    f32 home_x;  // 2 loads, 9 stores
-    f32 x;  // 3 loads, 8 stores
-    f32 y;  // 2 loads, 7 stores
-    s16 font;  // 9 loads, 7 stores
-    s16 rotation;  // 2 loads, 3 stores
-    u32 color;  // 2 loads, 9 stores
-    u32 color_add;  // 0 loads, 6 stores
-    f32 z;  // 2 loads, 3 stores
-    f32 scale_x;  // 7 loads, 15 stores
-    f32 scale_y;  // 3 loads, 11 stores
-    f32 space_scale;  // 0 loads, 3 stores
-    f32 alpha;  // 2 loads, 3 stores
-    u32 flags;  // 11 loads, 11 stores
-    u16 width;  // 0 loads, 2 stores
-    u16 shadow_x;  // 0 loads, 3 stores
-    u16 shadow_y;  // 0 loads, 3 stores
-    u8 align;  // 0 loads, 3 stores
-    u8 style;  // 0 loads, 4 stores
-    f32 shadow_alpha;  // 0 loads, 3 stores
-    f32 spacing;  // 6 loads, 3 stores
-    f32 line_spacing;  // 1 loads, 3 stores
-    u8 buffered;  // 3 loads, 3 stores
-    u8 viewport_relative;  // 3 loads, 3 stores
-    u8 skip_draw_setup;  // 6 loads, 3 stores
-    u8 clip_enabled;  // 3 loads, 3 stores
-    s16 clip_x;  // 3 loads, 3 stores
-    s16 clip_y;  // 3 loads, 3 stores
-    s16 clip_width;  // 3 loads, 3 stores
-    s16 clip_height;  // 3 loads, 3 stores
-    f32 vertex_callback_param;  // 0 loads, 3 stores
-    FontVertexCallback vertex_callback;
-    u32 anchor;  // 3 loads, 3 stores
-} FontStateView;
-extern FontStateView font_state;
+// font_state: .bss size 0x5C, referenced by 38 functions, shape {'object': 237}
+extern FontState font_state;
 
 // sound_cleared_first_word: .bss size 0x4, referenced by 33 functions, shape {'object': 584}
 extern u32 sound_cleared_first_word;
