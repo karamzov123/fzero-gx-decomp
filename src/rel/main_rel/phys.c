@@ -61,12 +61,6 @@ typedef unsigned long long u64;
 typedef unsigned short u16;
 
 
-struct PhysRandSeed {
-    u32 seed;
-};
-
-
-
 
 
 typedef struct {
@@ -1827,7 +1821,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     f32 etank_mass;
     f32 etank_friction;
     f32 etank_air_drag;
-    struct { u32 a[6]; } radii = {{0x3FE00000, 0x40F00000, 0x3F800000, 0x3F800000, 0x3F800000, 0x40A00000}};
+    u32 radii[6] = {0x3FE00000, 0x40F00000, 0x3F800000, 0x3F800000, 0x3F800000, 0x40A00000};
     AvModelArchive *rock_archive;
     struct AvModel *rock_course_model;
     struct AvModel *rock_background_model;
@@ -1836,7 +1830,7 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     struct AvModel *srock_background_model;
     /* 2 instruction(s) not lifted: see the ??? markers */
     obj_type = type;
-    type_radius = ((f32 *)radii.a)[obj->type];
+    type_radius = ((f32 *)radii)[obj->type];
     obj->radius = type_radius;
     obj->coli_group_mask = (1 << obj->type);
     switch (obj_type) {
@@ -1946,9 +1940,9 @@ void phys_init_obj(s16 type, s16 index, PhysObj * obj) {
     case PHYS_TYPE_COIN: {
     obj->shape = 0;
 
-    seed = (*((struct PhysRandSeed *)&game_rand_seed)).seed * 0x676A4B6B + 13259;
+    seed = game_rand_seed * 0x676A4B6B + 13259;
     rand_value = (seed >> 16) & 0x7FFF;
-    (*((struct PhysRandSeed *)&game_rand_seed)).seed = seed;
+    game_rand_seed = seed;
     step = (s32)rand_value % 6;
     step_f = step;
     obj->restitution = 0.5f + step_f / 10.0f;
@@ -3583,7 +3577,7 @@ void phys_test_draw(void) {
     if (phys_etank_count != 0) {
         obj = phys_etank_objs;
     }
-    phys_test_draw_menu( (PhysDebugObj *)(void *)(obj));
+    phys_test_draw_menu( (PhysDebugObj *)obj);
 }
 
 #include "game/main_rel/phys_types.h"
@@ -3854,14 +3848,14 @@ f=phys_vec_sq_len(&delta);
 if((2.0f+size)*(2.0f+size)>=f) {
 if(((GameCamera *)game_camera_get())->view_preset==0) continue;
 mem_util_copy(&facing,&car->ground_normal,12);
-mathutil_quat_from_two_vecs( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
+mathutil_quat_from_two_vecs( (f32 *)quat, (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
 mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(void *)(&angles));
 factor1=-3.0f*size;
 psvec_scale(&facing,factor1,&facing);
 } else {
 facing.x=0.0f; facing.y=1.0f; facing.z=0.0f;
-mathutil_quat_from_two_vecs( (f32 *)(void *)(quat), (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
+mathutil_quat_from_two_vecs( (f32 *)quat, (Vec3 *)(void *)(&base), (Vec3 *)(void *)(&facing));
 mathutil_mtxA_from_quat(quat);
 mathutil_mtxA_to_euler_zyx( (BgForMatrixAngles *)(void *)(&angles));
 factor2=-2.0f*size;

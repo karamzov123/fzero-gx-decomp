@@ -1,7 +1,6 @@
 #include "types.h"
 #include "dol/mem_util.h"
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/spline.h"
 
 extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
@@ -11,16 +10,29 @@ extern void PADControlMotor(int index, int value);
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 void RumbleStopAll(void);
 
+/* one controller port */
+typedef struct RumbleRequest {
+    u8 kind;
+    u8 pad_1;
+    u16 frames;
+} RumbleRequest;
+
+typedef struct RumbleMotorState {
+    u8 kind;
+    u8 pad_1;
+    u16 frames;
+} RumbleMotorState;
+
 u8 rumble_enable_mask = 0x0F;
 
 u8 rumble_flags = 0;
-RumbleRequest rumble_requests;
-RumbleMotorState rumble_motor_states;
+RumbleRequest rumble_requests[4];
+RumbleMotorState rumble_motor_states[4];
 u32 rumble_event_id;
 
 void RumbleInit(void) {
-    mem_util_set(&rumble_requests, 0, 0x10);
-    mem_util_set(&rumble_motor_states, 0, 0x10);
+    mem_util_set(rumble_requests, 0, sizeof(rumble_requests));
+    mem_util_set(rumble_motor_states, 0, sizeof(rumble_motor_states));
     rumble_flags |= 1;
 }
 
@@ -29,8 +41,8 @@ void RumbleMain(void) {
     RumbleMotorState *dst;
     RumbleRequest *src;
 
-    dst = &rumble_motor_states;
-    src = &rumble_requests;
+    dst = rumble_motor_states;
+    src = rumble_requests;
     for (i = 0; i < 4; i++) {
         if (src->kind != 0) {
             dst->kind = src->kind;
@@ -42,11 +54,11 @@ void RumbleMain(void) {
             }
             src->kind = 0;
         }
-        dst = (RumbleMotorState *)((u8 *)dst + 4);
-        src = (RumbleRequest *)((u8 *)src + 4);
+        dst++;
+        src++;
     }
 
-    dst = &rumble_motor_states;
+    dst = rumble_motor_states;
     for (i = 0; i < 4; i++) {
         if (dst->kind == 6) {
             PADControlMotor(i, 0);
@@ -78,7 +90,7 @@ void RumbleMain(void) {
                 dst->frames = 0;
             }
         }
-        dst = (RumbleMotorState *)((u8 *)dst + 4);
+        dst++;
     }
 }
 
@@ -111,7 +123,7 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
         if (val > 180) return;
         if ((rumble_enable_mask & (1 << idx)) == 0) return;
         if (kind == 6 || kind == 5) val = 0;
-        p = (RumbleRequest *)((u8 *)&rumble_requests + (idx << 2));
+        p = &rumble_requests[idx];
         switch (p->kind) {
         case 6:
             if (kind == 5) p->kind = kind;
@@ -202,6 +214,6 @@ void RumbleStopAll(void) {
     values[2] = 2;
     values[3] = 2;
     PADControlAllMotors(values);
-    mem_util_set(&rumble_requests, 0, 0x10);
-    mem_util_set(&rumble_motor_states, 0, 0x10);
+    mem_util_set(rumble_requests, 0, sizeof(rumble_requests));
+    mem_util_set(rumble_motor_states, 0, sizeof(rumble_motor_states));
 }

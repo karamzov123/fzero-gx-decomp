@@ -134,20 +134,8 @@ int mfCiGetNumTr(void *object) {
     return handle->transfer_length;
 }
 
-struct MfCiSctLenView {
-    s32 used_and_status;
-    s32 sector_length;
-    s32 file_size;
-    s32 sector_count;
-    s32 sector_position;
-    s32 transfer_length;
-    s32 request_sectors;
-    u8 pad_1C[0x9D4];
-};
-
 void mfCiSetSctLen(void *object, int sector_length) {
-    struct MfCiSctLenView *handle = object;
-    struct { s32 value; } rounded_size;
+    MfCiObject *handle = object;
     s32 t;
 
     if (handle == 0) {
@@ -157,9 +145,7 @@ void mfCiSetSctLen(void *object, int sector_length) {
     } else {
         t = handle->sector_position * handle->sector_length;
         handle->sector_length = sector_length;
-        rounded_size.value = handle->sector_length + handle->file_size;
-        rounded_size.value = rounded_size.value - 1;
-        handle->sector_count = rounded_size.value / handle->sector_length;
+        handle->sector_count = (handle->file_size + (handle->sector_length - 1)) / handle->sector_length;
         handle->sector_position = t / handle->sector_length;
         handle->transfer_length = handle->request_sectors * sector_length;
     }

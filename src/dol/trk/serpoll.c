@@ -1,13 +1,7 @@
 #include "types.h"
 #include "dolphin/os/OSError.h"
 
-typedef struct TRKBuffer {
-    u32 mutex;
-    BOOL isInUse;
-    u32 length;
-    u32 position;
-    u8 data[(0x800 + 0x80)];
-} TRKBuffer;
+#include "dol/trk/trk_buffer.h"
 
 typedef struct InitData {
     u32 eventType;
@@ -30,7 +24,7 @@ extern int TRKGetFreeBuffer(int *id, TRKBuffer **buffer);
 extern s32 TRKSetBufferPosition(void *value, u32 position);
 extern s32 TRKReadUARTN(void *data, u32 size);
 extern s32 TRKAppendBuffer_ui8(void *buffer, const void *data, u32 length);
-extern uintptr_t TRKReleaseBuffer(u32 index);
+extern void TRKReleaseBuffer(s32 index);
 extern u32 GetTRKConnected(void);
 extern void SetTRKConnected(u32);
 extern s32 TRKDoConnect(void);

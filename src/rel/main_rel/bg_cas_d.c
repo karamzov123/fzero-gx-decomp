@@ -238,7 +238,7 @@ void bg_met_update_comets(BgMetWork *group) {
     if (main_get_frame_retrace_count() > 1U) {
         target_density = (0.0f);
     }
-    camera_get_view_pos(0U, (u32 *)(void *)(view_pos));
+    camera_get_view_pos(0U, (u32 *)view_pos);
     if (coli_get_trigger_area_flags(view_pos, 1U) != 0U) {
         max_density = (0.0f);
     } else if (coli_get_trigger_area_flags(view_pos, 2U) != 0U) {
@@ -661,7 +661,7 @@ void bg_met_update_motes(BgMetMotes *mote_field) {
     mathutil_mtxA_rigid_inv_tf_origin(&eye);
     camera_speed = mathutil_sqrt(mathutil_vec_distance_sq((Vec3 *)&eye, (Vec3 *)&prev_eye));
     mote_field->camera_speed = camera_speed;
-    camera_get_view_pos(0, (u32 *)(void *)(view_pos));
+    camera_get_view_pos(0, (u32 *)view_pos);
     trigger_flags = coli_get_trigger_area_flags(view_pos, 4096);
     if (trigger_flags != 0) {
         scratch_value = 0.0;

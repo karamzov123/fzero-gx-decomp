@@ -238,7 +238,7 @@ void cbForStateError(u32 intType) {
 
     if (intType == 16) {
         block = executing;
-        *(s32 *)((u8 *)block + 12) = -1;
+        block->state = -1;
         stateTimeout();
     } else {
         __DVDPrintFatalMessage();
@@ -1050,37 +1050,22 @@ s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block) {
 }
 
 s32 DVDGetDriveStatus(void) {
-    u32 enabled;
-    uintptr_t retVal;
-    u32 innerEnabled;
-    u32 outer_interrupt_state, inner_interrupt_state, restore_result;
-    outer_interrupt_state = OSDisableInterrupts();
-    enabled = (outer_interrupt_state + 0);
-    innerEnabled = outer_interrupt_state;
-    if ((s32)FatalErrorFlag != 0) {
-    retVal = -1;
+    BOOL enabled;
+    s32 retVal;
+
+    enabled = OSDisableInterrupts();
+    if (FatalErrorFlag) {
+        retVal = -1;
+    } else if (PausingFlag) {
+        retVal = 8;
     } else {
-    if ((s32)PausingFlag != 0) {
-    retVal = 8;
-    } else {
-    retVal = (uintptr_t)executing;
-    if (retVal == 0) {
-    retVal = 0;
-    } else {
-    if (retVal == (uintptr_t)&DummyCommandBlock) {
-    retVal = 0;
-    } else {
-    inner_interrupt_state = OSDisableInterrupts();
-    innerEnabled = inner_interrupt_state;
-    retVal = *(u32 *)((u8 *)retVal + 12);
-    if ((intptr_t)retVal == 3) {
-    retVal = 1;
-    }
-    restore_result = OSRestoreInterrupts(innerEnabled);
-    innerEnabled = restore_result;
-    }
-    }
-    }
+        if (executing == NULL) {
+            retVal = 0;
+        } else if (executing == &DummyCommandBlock) {
+            retVal = 0;
+        } else {
+            retVal = DVDGetCommandBlockStatus(executing);
+        }
     }
     OSRestoreInterrupts(enabled);
     return retVal;

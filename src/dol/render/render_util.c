@@ -15,10 +15,6 @@ typedef struct RenderQuat {
     u8 data[0x10];
 } RenderQuat;
 
-typedef union RenderColor {
-    GXColor c;
-    u32 word;
-} RenderColor;
 
 typedef union FloatBits {
     f32 f;

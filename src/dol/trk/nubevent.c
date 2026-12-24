@@ -49,7 +49,7 @@ typedef struct TRKEventQueue {
 
 TRKEventQueue gTRKEventQueue __attribute__((aligned(8)));
 
-extern uintptr_t TRKReleaseBuffer(u32);
+extern void TRKReleaseBuffer(s32);
 int TRKInitializeMutex(void *mutex);
 int TRKAcquireMutex(void *mutex);
 int TRKReleaseMutex(void *mutex);
@@ -109,5 +109,5 @@ void TRKConstructEvent(TRKEvent *event, NubEventType type) {
 }
 
 void TRKDestructEvent(TRKEvent *event) {
-    TRKReleaseBuffer((u32)event->msgBufID);
+    TRKReleaseBuffer(event->msgBufID);
 }

@@ -31,14 +31,12 @@ extern int disc_read_sync(DVDFileInfo*, void*, u32, u32);
 void window_load_rel(void* path, FaceWindowModule* output);
 
 void window_load(void) {
-    struct {
-        u32 a[16];
-    } path;
+    u32 path[16];
 
-    strcpy((char *)&path, VERSION_SELECT("fze.", "fzp.", "fz."));
-    strcat((char *)&path, "window");
-    strcat((char *)&path, ".rel");
-    window_load_rel(&path, &window_loader_module);
+    strcpy((char *)path, VERSION_SELECT("fze.", "fzp.", "fz."));
+    strcat((char *)path, "window");
+    strcat((char *)path, ".rel");
+    window_load_rel(path, &window_loader_module);
 }
 /* fzgx:end window_load */
 

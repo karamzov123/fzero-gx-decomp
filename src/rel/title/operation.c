@@ -329,8 +329,7 @@ void operation_read_replay(s32 starts_race) {
     s32 n;
 
     operation_replay_bit_position = 0;
-    read_value = OP_READ(8);
-    read_value;
+    OP_READ(8);
     read_value = OP_READ(6);
     a = read_value;
     replay_set_random_seed(OP_READ(32));
@@ -340,8 +339,7 @@ void operation_read_replay(s32 starts_race) {
     count = read_value;
     read_value = OP_READ(3);
     race_select.class_id = read_value;
-    read_value = OP_READ(2);
-    read_value;
+    OP_READ(2);
     n = 0;
     for (i = 0; i < count; i++) {
         read_value = OP_READ(1);

@@ -110,14 +110,14 @@ void mathutil_vec_to_euler(const Vec3 *input, s16 *output) {
     dst[2] = 0;
 }
 
-void mathutil_vec_to_pitch_yaw(void *vec, s16 *pitch, s16 *yaw) {
+void mathutil_vec_to_pitch_yaw(Vec3 *vec, s16 *pitch, s16 *yaw) {
     f32 x;
     f32 y;
     f32 z;
 
-    x = -(*(f32 *)((u8 *)(vec)));
-    y = *(f32 *)((u8 *)(vec) + 4);
-    z = -(*(f32 *)((u8 *)(vec) + 8));
+    x = -(vec->x);
+    y = vec->y;
+    z = -(vec->z);
     (*pitch) = mathutil_atan2(y, mathutil_sqrt(mathutil_sum_of_sq_2(x, z)));
     (*yaw) = mathutil_atan2(x, z);
 }

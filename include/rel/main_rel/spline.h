@@ -32,24 +32,6 @@ extern u8 rumble_flags;
 // rumble_enable_mask: .data size 0x1, 3 refs from spline.c (own data block)
 extern u8 rumble_enable_mask;
 
-// rumble_requests: .bss size 0x10, 3 refs from spline.c
-typedef struct {
-    u8 kind;  // 2 loads, 11 stores
-    u8 pad_1[0x1];
-    u16 frames;  // 5 loads, 5 stores
-    u8 pad_4[0xC];
-} RumbleRequest;
-extern RumbleRequest rumble_requests;
-
-// rumble_motor_states: .bss size 0x10, 2 refs from spline.c
-typedef struct {
-    u8 kind;  // 3 loads, 4 stores
-    u8 pad_1[0x1];
-    u16 frames;  // 2 loads, 4 stores
-    u8 pad_4[0xC];
-} RumbleMotorState;
-extern RumbleMotorState rumble_motor_states;
-
 // bg_cas_dice_faces: .data size 0x60, 1 refs from spline.c (own data block)
 /* A face of the unit cube: its corner indices and inward normal. */
 typedef struct CubeFace {

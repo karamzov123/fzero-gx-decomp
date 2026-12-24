@@ -15,9 +15,6 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/phys_api.h"
 
-typedef struct {
-    u32 flags;
-} DriverPad;
 
 typedef struct {
     u32 flags;

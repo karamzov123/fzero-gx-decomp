@@ -94,7 +94,7 @@ u32 perf_max_samples;
 PerfFrame *perf_frames;
 PerfEvent *perf_events;
 u32 perf_current_frame;
-volatile u32 perf_sample_count; /* fzgx-allow: S2 SDK asynchronous state */
+volatile s32 perf_sample_count; /* fzgx-allow: S2 SDK asynchronous state */
 void (*perf_draw_sync_callback)(u32);
 u32 perf_unread_init_argument;
 PerfAllocFn perf_alloc_func;
@@ -408,17 +408,7 @@ void PERFEventEnd(u8 id) {
 }
 
 void PERFStartAutoSample(void) {
-    u32 max = perf_max_samples - 1;
-    u32 idx;
-
-    if (perf_sample_count >= max) {
-        perf_sample_count = max;
-        idx = perf_sample_count;
-    } else {
-        idx = perf_sample_count;
-        perf_sample_count = idx + 1;
-    }
-    CurrAutoSample = idx;
+    CurrAutoSample = PERFGetNewSample();
 
     perf_frames[perf_current_frame].entries[CurrAutoSample].id = 0xff;
     perf_frames[perf_current_frame].entries[CurrAutoSample].split = 0;
@@ -440,88 +430,37 @@ void PERFEndAutoSample(void) {
 }
 
 void PERFTimerCallback(void) {
-    u32 scratch_word;
-    u32 sample;
-    struct { u32 source; } pending;
-    if ((s32)perf_sample_count != 0) {
-        if (CurrToken < 65535) {
-            pending.source = (u8)CurrToken;
-            scratch_word = CurrToken;
-            if ((s32)((scratch_word >> 8) & 0xF) != perf_frame_sync_id) {
-                if (CurrAutoSample >= 0) {
-                    perf_frames[perf_current_frame].entries[CurrAutoSample].gpEnd = PPCMfpmc4();
-                    PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[CurrAutoSample], 1);
-                    perf_frames[perf_current_frame].entries[CurrAutoSample].gpEndCacheMissCycles = PPCMfpmc3();
-                    perf_frames[perf_current_frame].entries[CurrAutoSample].gpEndInstructions = PPCMfpmc1();
-                }
-                CurrAutoSample = -1;
-                scratch_word = perf_max_samples - 1;
-                if (perf_sample_count >= scratch_word) {
-                    perf_sample_count = scratch_word;
-                    scratch_word = perf_sample_count;
-                } else {
-                    scratch_word = perf_sample_count;
-                    perf_sample_count = scratch_word + 1;
-                }
-                CurrAutoSample = scratch_word;
-                perf_frames[perf_current_frame].entries[CurrAutoSample].id = 255;
-                perf_frames[perf_current_frame].entries[CurrAutoSample].split = 0;
-                PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[CurrAutoSample], 0);
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpStart = PPCMfpmc4();
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpEnd = 0;
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpStartCacheMissCycles = PPCMfpmc3();
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpStartInstructions = PPCMfpmc1();
+    s32 sample;
+    u8 source;
+    u32 token; /* never read: retail's frame has its slot */
+
+    if (perf_sample_count != 0) {
+        if (CurrToken < 0xFFFF) {
+            source = (u8)CurrToken;
+            if (((s32)(CurrToken >> 8) & 0xF) != perf_frame_sync_id) {
+                PERFEndAutoSample();
+                PERFStartAutoSample();
             } else {
-                scratch_word = perf_max_samples - 1;
-                if (perf_sample_count >= scratch_word) {
-                    perf_sample_count = scratch_word;
-                    sample = perf_sample_count;
-                } else {
-                    sample = perf_sample_count;
-                    perf_sample_count = sample + 1;
-                }
+                sample = PERFGetNewSample();
                 memcpy(&perf_frames[perf_current_frame].entries[sample],
-                       &perf_frames[perf_current_frame].entries[pending.source], 176);
+                       &perf_frames[perf_current_frame].entries[source], 176);
                 perf_frames[perf_current_frame].entries[sample].gpEnd = PPCMfpmc4();
                 perf_frames[perf_current_frame].entries[sample].gpEndCacheMissCycles = PPCMfpmc3();
                 perf_frames[perf_current_frame].entries[sample].gpEndInstructions = PPCMfpmc1();
                 PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[sample], 1);
                 perf_frames[perf_current_frame].entries[sample].id = 255;
-                perf_frames[perf_current_frame].entries[pending.source].gpStart = PPCMfpmc4();
-                perf_frames[perf_current_frame].entries[pending.source].gpStartCacheMissCycles = PPCMfpmc3();
-                perf_frames[perf_current_frame].entries[pending.source].gpStartInstructions = PPCMfpmc1();
-                PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[pending.source], 0);
-                perf_frames[perf_current_frame].entries[pending.source].split = 1;
+                perf_frames[perf_current_frame].entries[source].gpStart = PPCMfpmc4();
+                perf_frames[perf_current_frame].entries[source].gpStartCacheMissCycles = PPCMfpmc3();
+                perf_frames[perf_current_frame].entries[source].gpStartInstructions = PPCMfpmc1();
+                PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[source], 0);
+                perf_frames[perf_current_frame].entries[source].split = 1;
                 CurrAutoSample = -1;
             }
+        } else if (CurrAutoSample < 0) {
+            OSReport("PERF : AUTOSAMPLE < 0!!!! SHOULD NEVER HAPPEN!\n");
         } else {
-            if (CurrAutoSample < 0) {
-                OSReport("PERF : AUTOSAMPLE < 0!!!! SHOULD NEVER HAPPEN!\n");
-            } else {
-                if (CurrAutoSample >= 0) {
-                    perf_frames[perf_current_frame].entries[CurrAutoSample].gpEnd = PPCMfpmc4();
-                    PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[CurrAutoSample], 1);
-                    perf_frames[perf_current_frame].entries[CurrAutoSample].gpEndCacheMissCycles = PPCMfpmc3();
-                    perf_frames[perf_current_frame].entries[CurrAutoSample].gpEndInstructions = PPCMfpmc1();
-                }
-                CurrAutoSample = -1;
-                scratch_word = perf_max_samples - 1;
-                if (perf_sample_count >= scratch_word) {
-                    perf_sample_count = scratch_word;
-                    scratch_word = perf_sample_count;
-                } else {
-                    scratch_word = perf_sample_count;
-                    perf_sample_count = scratch_word + 1;
-                }
-                CurrAutoSample = scratch_word;
-                perf_frames[perf_current_frame].entries[CurrAutoSample].id = 255;
-                perf_frames[perf_current_frame].entries[CurrAutoSample].split = 0;
-                PERFGetAllMemMetrics(&perf_frames[perf_current_frame].entries[CurrAutoSample], 0);
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpStart = PPCMfpmc4();
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpEnd = 0;
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpStartCacheMissCycles = PPCMfpmc3();
-                perf_frames[perf_current_frame].entries[CurrAutoSample].gpStartInstructions = PPCMfpmc1();
-            }
+            PERFEndAutoSample();
+            PERFStartAutoSample();
         }
     }
 }

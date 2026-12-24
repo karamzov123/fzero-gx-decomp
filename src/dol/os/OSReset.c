@@ -148,8 +148,8 @@ static inline void KillThreads(void) {
     OSThread *next;
     thread = *(OSThread **)RESET_CACHED(0xdc);
     while (thread != 0) {
-        next = *(OSThread **)((u8 *)thread + 764);
-        switch (*(u16 *)((u8 *)thread + 712)) {
+        next = thread->linkActive.next;
+        switch (thread->state) {
         case 1:
         case 4:
             OSCancelThread(thread);

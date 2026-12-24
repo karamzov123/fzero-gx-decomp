@@ -45,7 +45,7 @@ void LSC_Finish(void) {
 }
 
 void LSC_Init(void) {
-    f64 critical_state[1];
+    u32 critical_state;
     u32 value;
 
     (void)lsc_build;

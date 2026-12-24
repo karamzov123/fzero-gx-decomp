@@ -5,10 +5,7 @@
 
 void ADXERR_Init(void);
 
-struct AdxtFsSvrStep {
-    u32 step;
-};
-extern struct AdxtFsSvrStep adxt_fs_server_step[];
+extern s32 adxt_fs_server_step[2];
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 extern void ADXSTM_ExecServer(void);

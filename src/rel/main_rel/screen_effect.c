@@ -1698,7 +1698,7 @@ void screen_effect_draw_glow(void) {
     f32 half,half_width,half_height,tex_s0,tex_t0,tex_s1,tex_t1;
     u32 efb_height;
     f32 zero,quad_min,screen_width,screen_height;
-    struct { f32 a[6]; } viewport;
+    f32 viewport[6];
     u16 raw_efb_height;
     gx_cache_set_tev_kcolor(0, screen_effect_glow_threshold);
     gxutil_draw_noop();
@@ -1737,7 +1737,7 @@ void screen_effect_draw_glow(void) {
     tex_t0 = (half-half_height);
     tex_s1 = (half+half_width);
     tex_t1 = (half+half_height);
-    GXGetViewportv((f32 *)&viewport);
+    GXGetViewportv((f32 *)viewport);
     raw_efb_height = screen_get_efb_height();
     efb_height = (raw_efb_height & 0xFFFF);
     zero = 0.0f;
@@ -1754,7 +1754,7 @@ void screen_effect_draw_glow(void) {
     GXTexCoord2f32(tex_s1, tex_t1);
     GXPosition3f32(quad_min, screen_height, 0.0f);
     GXTexCoord2f32(tex_s0, tex_t1);
-    GXSetViewport(viewport.a[0],viewport.a[1],viewport.a[2],viewport.a[3],viewport.a[4],viewport.a[5]);
+    GXSetViewport(viewport[0],viewport[1],viewport[2],viewport[3],viewport[4],viewport[5]);
 }
 
 void screen_effect_setup_noise(ScreenEffect *effect) {

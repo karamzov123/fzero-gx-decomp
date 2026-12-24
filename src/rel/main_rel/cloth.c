@@ -393,7 +393,7 @@ void cloth_build_mesh(void *model) {
             if ((found_index + 0x10000U) != 65535) {
                 found_node = nodes + found_index * 68;
                 ((CasNode *)found_node)->vertex_indices[((CasNode *)found_node)->vertex_count] = vertex_index_or_node;
-                ((CasNode *)((u8 *)cloth_nodes + found_index * 68))->vertex_count++;
+                ((CasNode *)cloth_nodes)[found_index].vertex_count++;
             } else {
                 node_offset = (u32)(scratch_word * 68);
                 new_node_or_index = nodes + node_offset;

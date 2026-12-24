@@ -376,7 +376,7 @@ extern void OSTicksToCalendarTime(OSTime, OSCalendarTime *);
 extern void parts_get_car_name(u8, u8, u8, u32 *, s16);
 #else
 extern char *parts_get_car_name(s16, s16, s16, char *, s16);
-#define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), (char *)(out), (l))
+#define parts_get_car_name(b, c, bo, out, l) (parts_get_car_name)((s16)(b), (s16)(c), (s16)(bo), out, (l))
 #endif
 extern void *rep_memcard_get_data(s32 *);
 extern u16 memcard_calc_crc16(const u8 *, u32);
@@ -410,7 +410,7 @@ extern void sprite_set_alpha_scale(f32 value);
 extern void car_get_name(u8, s16, u32 *);
 #else
 extern char *car_get_name(s16, s16, char *);
-#define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), (char *)(out))
+#define car_get_name(c, l, out) (car_get_name)((s16)(c), (l), out)
 #endif
 extern void screen_set_mode(u8 value);
 extern u32 screen_get_mode(void);
@@ -1990,7 +1990,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
         goto use_extra; /* fzgx-allow: S1 case 3 shares case 2's tail; retail jumps into it rather than duplicating the block */
     }
 
-    entry->work = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CardWork), (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x33C)));
+    entry->work = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, sizeof(CardWork), "memcard.c", MC_LINE(0x33C)));
     if (param->file_type == 0) {
         param->flags = 4;
     }
@@ -2031,7 +2031,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
         entry->work->flags |= 0x20;
         strcpy((void *)entry->work->fileName, (void *)entry->work->kind->name);
         strncat(entry->work->fileName, param->name, 0x1F - ((unsigned long)strlen(entry->work->fileName)));
-        strcat((void *)entry->work->fileName, (void *)((char *)((u8 *)".dat")));
+        strcat((void *)entry->work->fileName, ".dat");
     } else {
         CardWork *obj = entry->work;
         u32 size = obj->kind->data_size;
@@ -2062,7 +2062,7 @@ void memcard_start_request(u8 mode, u8 slot, MemcardRequest *param) {
             if (mode == 0) {
                 strcpy((void *)memcard_saving_file_name, (void *)entry->work->fileName);
             }
-            entry->work->buffer = alloc_from_heap(__OSCurrHeap, entry->work->size, (void *)((char *)((u8 *)"memcard.c")), MC_LINE(0x3A8));
+            entry->work->buffer = alloc_from_heap(__OSCurrHeap, entry->work->size, "memcard.c", MC_LINE(0x3A8));
             mem_util_set(entry->work->buffer, 0, entry->work->size);
         }
     }
@@ -2242,7 +2242,7 @@ static void memcard_build_file_header(CardTask *a) {
 
     a->work->buffer->type = a->work->file_type;
     a->work->buffer->version = kind->version;
-    strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+    strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
     strcpy(path, memcard_str_path_memcard_dir);
     if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
         strcat(path, memcard_str_sys_e_bin);
@@ -2563,7 +2563,7 @@ void memcard_detach_callback(int index) {
 /* VIEWS */
 void memcard_enter_mount(CardTask *obj) {
     obj->workArea = alloc_from_heap(__OSCurrHeap, 0xA000,
-                           (void *)"memcard.c", MC_LINE(0x657));
+                           "memcard.c", MC_LINE(0x657));
     obj->work->timeout = 0x12c;
     obj->detached = 0;
     CARDMountAsync(obj->chan, obj->workArea, (CARDCallback)memcard_detach_callback, 0);
@@ -3025,7 +3025,7 @@ void memcard_enter_save_end(CardTask *card_slot) {
         do {
 
         } while (CARDUnmount(card_slot->chan) == -1);
-        alloc_free_to_heap(__OSCurrHeap, card_slot->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
+        alloc_free_to_heap(__OSCurrHeap, card_slot->workArea, "memcard.c", MC_LINE(0x3C8));
         card_slot->detached = 0;
         card_slot->workArea = NULL;
         work = card_slot->work;
@@ -3039,7 +3039,7 @@ void memcard_enter_save_end(CardTask *card_slot) {
     }
     buffer_work = card_slot->work;
     if (!(buffer_work->flags & 0x20)) {
-        alloc_free_to_heap(__OSCurrHeap, buffer_work->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
+        alloc_free_to_heap(__OSCurrHeap, buffer_work->buffer, "memcard.c", MC_LINE(0x3D4));
     }
     if (card_slot->mode == 4) {
         if (memcard_buffers_swapped != 0) {
@@ -3051,7 +3051,7 @@ void memcard_enter_save_end(CardTask *card_slot) {
         }
         spare_buffer = card_slot->work->fileBuffer;
         if (spare_buffer != 0) {
-            alloc_free_to_heap(__OSCurrHeap, spare_buffer, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            alloc_free_to_heap(__OSCurrHeap, spare_buffer, "memcard.c", MC_LINE(0x3DE));
             card_slot->work->fileBuffer = NULL;
         }
     }
@@ -3119,7 +3119,7 @@ void memcard_enter_load_end(CardTask *card_slot) {
         do {
 
         } while (CARDUnmount(card_slot->chan) == -1);
-        alloc_free_to_heap(__OSCurrHeap, card_slot->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
+        alloc_free_to_heap(__OSCurrHeap, card_slot->workArea, "memcard.c", MC_LINE(0x3C8));
         card_slot->detached = 0;
         card_slot->workArea = NULL;
         work = card_slot->work;
@@ -3133,7 +3133,7 @@ void memcard_enter_load_end(CardTask *card_slot) {
     }
     buffer_work = card_slot->work;
     if (!(buffer_work->flags & 0x20)) {
-        alloc_free_to_heap(__OSCurrHeap, buffer_work->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
+        alloc_free_to_heap(__OSCurrHeap, buffer_work->buffer, "memcard.c", MC_LINE(0x3D4));
     }
     if (card_slot->mode == 4) {
         if (memcard_buffers_swapped != 0) {
@@ -3145,7 +3145,7 @@ void memcard_enter_load_end(CardTask *card_slot) {
         }
         spare_buffer = card_slot->work->fileBuffer;
         if (spare_buffer != 0) {
-            alloc_free_to_heap(__OSCurrHeap, spare_buffer, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            alloc_free_to_heap(__OSCurrHeap, spare_buffer, "memcard.c", MC_LINE(0x3DE));
             card_slot->work->fileBuffer = NULL;
         }
     }
@@ -3224,7 +3224,7 @@ void memcard_enter_list_end(void *card_slot) {
         do {
 
         } while (CARDUnmount(obj->chan) == -1);
-        alloc_free_to_heap(__OSCurrHeap, obj->workArea, (const char *)("memcard.c"), MC_LINE(0x3C8));
+        alloc_free_to_heap(__OSCurrHeap, obj->workArea, "memcard.c", MC_LINE(0x3C8));
         obj->detached = 0;
         obj->workArea = NULL;
         unmounted_job = obj->work;
@@ -3238,7 +3238,7 @@ void memcard_enter_list_end(void *card_slot) {
     }
     free_job = obj->work;
     if (!(free_job->flags & 0x20)) {
-        alloc_free_to_heap(__OSCurrHeap, free_job->buffer, (const char *)("memcard.c"), MC_LINE(0x3D4));
+        alloc_free_to_heap(__OSCurrHeap, free_job->buffer, "memcard.c", MC_LINE(0x3D4));
     }
     if (obj->mode == 4) {
         if (memcard_buffers_swapped != 0) {
@@ -3250,7 +3250,7 @@ void memcard_enter_list_end(void *card_slot) {
         }
         spare_buffer = obj->work->fileBuffer;
         if (spare_buffer != 0) {
-            alloc_free_to_heap(__OSCurrHeap, spare_buffer, (const char *)("memcard.c"), MC_LINE(0x3DE));
+            alloc_free_to_heap(__OSCurrHeap, spare_buffer, "memcard.c", MC_LINE(0x3DE));
             obj->work->fileBuffer = NULL;
         }
     }
@@ -3853,7 +3853,7 @@ void memcard_update_save_mode(CardTask *a)
                 char *newName;
                 newName = a->work->newName;
                 oldName = a->work->fileName;
-                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
+                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, "memcard.c", MC_LINE(499));
                 strncpy(swap_name, oldName, 0x20);
                 strncpy(oldName, newName, 0x20);
                 strncpy(newName, swap_name, 0x20);
@@ -3896,10 +3896,10 @@ void memcard_update_save_mode(CardTask *a)
                 const MemcardFileType *kind = a->work->kind;
                 a->work->buffer->type = a->work->file_type;
                 a->work->buffer->version = kind->version;
-                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy((void *)path1, (void *)memcard_str_path_memcard_dir);
                 if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
-                    strcat((void *)path1, (void *)((memcard_str_sys_e_bin)));
+                    strcat((void *)path1, memcard_str_sys_e_bin);
                 } else {
                     strcat((void *)path1, (void *)kind->file);
                 }
@@ -3934,10 +3934,10 @@ void memcard_update_save_mode(CardTask *a)
                     const MemcardFileType *kind = a->work->kind;
                     a->work->buffer->type = a->work->file_type;
                     a->work->buffer->version = kind->version;
-                    strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                    strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                     strcpy((void *)path2, (void *)memcard_str_path_memcard_dir);
                     if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
-                        strcat((void *)path2, (void *)((memcard_str_sys_e_bin)));
+                        strcat((void *)path2, memcard_str_sys_e_bin);
                     } else {
                         strcat((void *)path2, (void *)kind->file);
                     }
@@ -4006,10 +4006,10 @@ void memcard_update_save_mode(CardTask *a)
                 const MemcardFileType *kind = a->work->kind;
                 a->work->buffer->type = a->work->file_type;
                 a->work->buffer->version = kind->version;
-                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy((void *)path3, (void *)memcard_str_path_memcard_dir);
                 if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
-                    strcat((void *)path3, (void *)((memcard_str_sys_e_bin)));
+                    strcat((void *)path3, memcard_str_sys_e_bin);
                 } else {
                     strcat((void *)path3, (void *)kind->file);
                 }
@@ -4038,10 +4038,10 @@ void memcard_update_save_mode(CardTask *a)
                 const MemcardFileType *kind = a->work->kind;
                 a->work->buffer->type = a->work->file_type;
                 a->work->buffer->version = kind->version;
-                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy((void *)path4, (void *)memcard_str_path_memcard_dir);
                 if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
-                    strcat((void *)path4, (void *)((memcard_str_sys_e_bin)));
+                    strcat((void *)path4, memcard_str_sys_e_bin);
                 } else {
                     strcat((void *)path4, (void *)kind->file);
                 }
@@ -4087,10 +4087,10 @@ void memcard_update_save_mode(CardTask *a)
                 const MemcardFileType *kind = a->work->kind;
                 a->work->buffer->type = a->work->file_type;
                 a->work->buffer->version = kind->version;
-                strncpy(a->work->buffer->title, (void *)((memcard_str_fzero_gx)), 0x20);
+                strncpy(a->work->buffer->title, memcard_str_fzero_gx, 0x20);
                 strcpy((void *)path5, (void *)memcard_str_path_memcard_dir);
                 if (main_language != LANGUAGE_JAPANESE && strcmp(kind->file, (memcard_str_sys_bin)) == 0) {
-                    strcat((void *)path5, (void *)((memcard_str_sys_e_bin)));
+                    strcat((void *)path5, memcard_str_sys_e_bin);
                 } else {
                     strcat((void *)path5, (void *)kind->file);
                 }
@@ -4238,7 +4238,7 @@ void memcard_update_save_mode(CardTask *a)
                 a->submode_request = MEMCARD_SM_DELETE_OLD;
                 newName = a->work->newName;
                 oldName = a->work->fileName;
-                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
+                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, "memcard.c", MC_LINE(499));
                 strncpy(swap_name, oldName, 0x20);
                 strncpy(oldName, newName, 0x20);
                 strncpy(newName, swap_name, 0x20);
@@ -4274,7 +4274,7 @@ void memcard_update_save_mode(CardTask *a)
                 char *newName;
                 newName = a->work->newName;
                 oldName = a->work->fileName;
-                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, (void *)"memcard.c", MC_LINE(499));
+                swap_name = alloc_from_heap(__OSCurrHeap, 0x20, "memcard.c", MC_LINE(499));
                 strncpy(swap_name, oldName, 0x20);
                 strncpy(oldName, newName, 0x20);
                 strncpy(newName, swap_name, 0x20);
@@ -5037,10 +5037,10 @@ void memcard_update_save_sector_mode(CardTask *card_slot) {
                         kind = card_slot->work->kind;
                         card_slot->work->buffer->type = card_slot->work->file_type;
                         card_slot->work->buffer->version = kind->version;
-                        strncpy(card_slot->work->buffer->title, (void *)(memcard_str_fzero_gx), 0x20);
-                        strcpy((void *)((char *)path.w), (void *)(memcard_str_path_memcard_dir));
-                        if (main_language != LANGUAGE_JAPANESE && strcmp((void *)((const char *)kind->file), (void *)(memcard_str_sys_bin)) == 0) {
-                            strcat((void *)((char *)path.w), (void *)(memcard_str_sys_e_bin));
+                        strncpy(card_slot->work->buffer->title, memcard_str_fzero_gx, 0x20);
+                        strcpy((void *)((char *)path.w), memcard_str_path_memcard_dir);
+                        if (main_language != LANGUAGE_JAPANESE && strcmp((void *)((const char *)kind->file), memcard_str_sys_bin) == 0) {
+                            strcat((void *)((char *)path.w), memcard_str_sys_e_bin);
                         } else {
                             strcat((void *)((char *)path.w), (void *)((const char *)kind->file));
                         }
@@ -7949,7 +7949,7 @@ void memcard_draw_slot_select(void) {
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
     font_set_alpha(0.009999999776482582f);
-    font_print((void *)("A"));
+    font_print("A");
     font_reset();
 }
 
@@ -7991,11 +7991,11 @@ void memcard_draw_format_query(void) {
 #endif
     }
     font_set_pos(320.0f, 198.0f);
-    memcard_replace_text((void *)buf, (void *)memcard_captions[MC_RAW(35)][main_language], (void *)("SLOT"),
+    memcard_replace_text((void *)buf, (void *)memcard_captions[MC_RAW(35)][main_language], "SLOT",
                (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
                                 : memcard_captions[MC_RAW(38)][main_language]));
 #if VERSION != VERSION_JPN
-    memcard_replace_text((void *)buf, (void *)buf, (void *)("SLOT"),
+    memcard_replace_text((void *)buf, (void *)buf, "SLOT",
                (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
                                 : memcard_captions[MC_RAW(38)][main_language]));
 #endif
@@ -8049,7 +8049,7 @@ void memcard_draw_format_query(void) {
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
     font_set_alpha(0.01f);
-    font_print((void *)("A"));
+    font_print("A");
     font_reset();
 }
 
@@ -8092,25 +8092,25 @@ void memcard_draw_overwrite_query(void) {
     }
     font_set_pos(320.0f, 192.0f);
     if (card->work->file_type == 4) {
-        memcard_replace_text((void *)buf, (void *)memcard_captions[MC_ID(105)][main_language], (void *)("SLOT"),
+        memcard_replace_text((void *)buf, (void *)memcard_captions[MC_ID(105)][main_language], "SLOT",
                    (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
                                     : memcard_captions[MC_RAW(38)][main_language]));
 #if VERSION != VERSION_JPN
-        memcard_replace_text((void *)buf, (void *)buf, (void *)("SLOT"),
+        memcard_replace_text((void *)buf, (void *)buf, "SLOT",
                    (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
                                     : memcard_captions[MC_RAW(38)][main_language]));
 #endif
     } else {
-        memcard_replace_text((void *)buf, (void *)memcard_captions[MC_RAW(46)][main_language], (void *)("SLOT"),
+        memcard_replace_text((void *)buf, (void *)memcard_captions[MC_RAW(46)][main_language], "SLOT",
                    (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
                                     : memcard_captions[MC_RAW(38)][main_language]));
 #if VERSION != VERSION_JPN
-        memcard_replace_text((void *)buf, (void *)buf, (void *)("SLOT"),
+        memcard_replace_text((void *)buf, (void *)buf, "SLOT",
                    (void *)(card->chan == 0 ? memcard_captions[MC_RAW(37)][main_language]
                                     : memcard_captions[MC_RAW(38)][main_language]));
 #endif
     }
-    memcard_replace_text((void *)buf, (void *)buf, (void *)("FILE"),
+    memcard_replace_text((void *)buf, (void *)buf, "FILE",
                (void *)(memcard_captions[card->work->kind->caption][main_language]));
     font_print((void *)buf);
     pulse = memcard_pulse_black_white(card->flags);
@@ -8162,7 +8162,7 @@ void memcard_draw_overwrite_query(void) {
     font_enable_shadow();
     font_set_pos(320.0f, 350.0f);
     font_set_alpha(0.01f);
-    font_print((void *)("A"));
+    font_print("A");
     font_reset();
 }
 
@@ -8680,12 +8680,12 @@ title = -1;
 }
 }
 if (title != -1) {
-memcard_replace_text((void *)buf, (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [title][main_language]), (void *)((char *)(((u8 *)"FILE"))), (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [nameidx][main_language]));
+memcard_replace_text((void *)buf, (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [title][main_language]), "FILE", (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [nameidx][main_language]));
 #if VERSION != VERSION_JPN
 if (busy & 1) {
-memcard_replace_text((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_A);
+memcard_replace_text((void *)buf, (void *)buf, "SLOT", (void *)SLOT_TEXT_A);
 } else if (busy & 2) {
-memcard_replace_text((void *)buf, (void *)buf, (void *)((char *)(((u8 *)"SLOT"))), (void *)SLOT_TEXT_B);
+memcard_replace_text((void *)buf, (void *)buf, "SLOT", (void *)SLOT_TEXT_B);
 }
 #endif
 } else {
@@ -8711,7 +8711,7 @@ CardTask *cur = (memcard_slots[0].submode == MEMCARD_SM_OVERWRITE_QUERY) ? &memc
 if (cur->work->file_type == 4) {
 font_set_pos(320.0f , 120.0f );
 font_set_alpha(0.0001f );
-font_print((void *)((char *)(((u8 *)"A"))));
+font_print("A");
 font_set_alpha(1.0f );
 font_set_pos(320.0f , 180.0f );
 font_print((void *)buf);
@@ -8779,23 +8779,23 @@ if (cardmask < 3) {
 if (ids[cardmask - 1] == MC_RAW(0x2a) || ids[cardmask - 1] == MC_RAW(0x2c)) {
 font_set_scale(0.7f , 0.7f );
 }
-memcard_replace_text((void *)line, (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [ids[cardmask - 1]][main_language]), (void *)((char *)(((u8 *)"SLOT"))),
+memcard_replace_text((void *)line, (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [ids[cardmask - 1]][main_language]), "SLOT",
 (void *)((cardmask - 1 == 0) ? SLOT_TEXT_A : SLOT_TEXT_B));
 #if VERSION != VERSION_JPN
-memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"SLOT"))),
+memcard_replace_text((void *)line, (void *)line, "SLOT",
 (void *)((cardmask - 1 == 0) ? SLOT_TEXT_A : SLOT_TEXT_B));
 #endif
-memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"FILE"))), (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [names[cardmask - 1]][main_language]));
+memcard_replace_text((void *)line, (void *)line, "FILE", (void *)(((MemcardCaptionRow *)(((u8 *)memcard_captions))) [names[cardmask - 1]][main_language]));
 if (memcard_slots [cardmask - 1].work != 0) {
-sprintf((void *)free_num_text, (void *)((char *)(((u8 *)"%d"))), memcard_slots [cardmask - 1].work->freeBytes / 0x2000);
-memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"FREE"))), (void *)free_num_text);
+sprintf((void *)free_num_text, "%d", memcard_slots [cardmask - 1].work->freeBytes / 0x2000);
+memcard_replace_text((void *)line, (void *)line, "FREE", (void *)free_num_text);
 } else {
-sprintf((void *)free_num_text, (void *)((char *)(((u8 *)"%d"))), memcard_slots [cardmask - 1].freeBlocks);
-memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"FREE"))), (void *)free_num_text);
+sprintf((void *)free_num_text, "%d", memcard_slots [cardmask - 1].freeBlocks);
+memcard_replace_text((void *)line, (void *)line, "FREE", (void *)free_num_text);
 }
 if (memcard_slots [cardmask - 1].work != 0) {
-sprintf((void *)required_num_text, (void *)((char *)(((u8 *)"%d"))), memcard_slots [cardmask - 1].work->size >> 13);
-memcard_replace_text((void *)line, (void *)line, (void *)((char *)(((u8 *)"REQUIRED"))), (void *)required_num_text);
+sprintf((void *)required_num_text, "%d", memcard_slots [cardmask - 1].work->size >> 13);
+memcard_replace_text((void *)line, (void *)line, "REQUIRED", (void *)required_num_text);
 }
 if (bits & 4) {
 font_set_pos(320.0f , 240.0f );
@@ -9017,7 +9017,7 @@ int memcard_mount_and_check(s32 index) {
     CardTask *card;
 
     card = &memcard_slots[index];
-    card->workArea = (alloc_from_heap(__OSCurrHeap, 0xA000, (void *)"memcard.c", MC_LINE(0x256D)));
+    card->workArea = (alloc_from_heap(__OSCurrHeap, 0xA000, "memcard.c", MC_LINE(0x256D)));
     do {
         status = CARDMount(index, card->workArea, 0);
     } while (status == -1);
@@ -9596,7 +9596,7 @@ void memcard_request_file_list(s32 index, s32 flags) {
 }
 
 /* VIEWS */
-#define FILE_STR ((const char *)"memcard.c")
+#define FILE_STR ("memcard.c")
 
 #if VERSION == VERSION_PAL
 /* retries CARDGetSerialNo while the card is busy; the PAL mount paths read the serial through it */
@@ -10537,30 +10537,30 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #else
             if (menu->result[menu->card] == -2) {
                 if (menu->card == 0) {
-                    memcard_replace_text((void *)text, (void *)(MSG(75)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(75)), "SLOT", (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    memcard_replace_text((void *)text, (void *)(MSG(75)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(75)), "SLOT", (void *)(MSG(38)));
                 }
                 font_printf(text);
             } else if (menu->result[menu->card] == -13 || menu->result[menu->card] == -126) {
                 if (menu->card == 0) {
-                    memcard_replace_text((void *)text, (void *)(MSG(34)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(34)), "SLOT", (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    memcard_replace_text((void *)text, (void *)(MSG(34)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(34)), "SLOT", (void *)(MSG(38)));
                 }
                 font_printf(text);
             } else if (menu->result[menu->card] == -6) {
                 if (menu->card == 0) {
-                    memcard_replace_text((void *)text, (void *)(MSG(54)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(54)), "SLOT", (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    memcard_replace_text((void *)text, (void *)(MSG(54)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(54)), "SLOT", (void *)(MSG(38)));
                 }
                 font_printf(text);
             } else {
                 if (menu->card == 0) {
-                    memcard_replace_text((void *)text, (void *)(MSG(31)), (void *)("SLOT"), (void *)(MSG(37)));
+                    memcard_replace_text((void *)text, (void *)(MSG(31)), "SLOT", (void *)(MSG(37)));
                 } else if (menu->card == 1) {
-                    memcard_replace_text((void *)text, (void *)(MSG(31)), (void *)("SLOT"), (void *)(MSG(38)));
+                    memcard_replace_text((void *)text, (void *)(MSG(31)), "SLOT", (void *)(MSG(38)));
                 }
                 font_printf(text);
             }
@@ -10595,7 +10595,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION == VERSION_JPN
             font_printf(MSG(89));
 #else
-            memcard_replace_text((void *)text, (void *)(MSG(89)), (void *)("SLOT"), (void *)(MSG(37)));
+            memcard_replace_text((void *)text, (void *)(MSG(89)), "SLOT", (void *)(MSG(37)));
             font_printf(text);
 #endif
             font_set_furigana_markup(0);
@@ -10625,7 +10625,7 @@ void memcard_draw_file_menu(MemcardFileMenu *menu) {
 #if VERSION == VERSION_JPN
             font_printf(MSG(89));
 #else
-            memcard_replace_text((void *)text, (void *)(MSG(89)), (void *)("SLOT"), (void *)(MSG(38)));
+            memcard_replace_text((void *)text, (void *)(MSG(89)), "SLOT", (void *)(MSG(38)));
             font_printf(text);
 #endif
             font_set_furigana_markup(0);
@@ -11811,10 +11811,10 @@ void memcard_draw_list_car_name(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s3
     font_set_z((0.0600000024f));
 
     if ((u8)c >= 0x29 && (u8)d != 0) {
-        parts_get_car_name(e, f, g, name_buf.w, main_language);
+        parts_get_car_name(e, f, g, (void *)name_buf.w, main_language);
         font_printf_fit_width(VERSION_SELECT(100.0f, 95.0f, 100.0f), (void *)name_buf.w);
     } else {
-        car_get_name(c, main_language, name_buf.w);
+        car_get_name(c, main_language, (void *)name_buf.w);
         font_printf_fit_width(VERSION_SELECT(100.0f, 92.0f, 100.0f), (void *)name_buf.w);
     }
 }
@@ -11914,21 +11914,21 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
     size = (menu->size + 0x405F) & ~0x1FFF;
     if (size >= 0x6000) {
         small = 0;
-        memcard_menu_buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
+        memcard_menu_buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, size, "memcard.c", MC_LINE(0x316F)));
     } else {
         small = 1;
-        memcard_menu_buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
+        memcard_menu_buffer = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, 0x6000, "memcard.c", MC_LINE(0x3172)));
     }
     buf = memcard_menu_buffer;
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     switch (menu->file_type) {
     case 2:
-        sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
+        sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         if (menu->count[menu->mark_card] - 1 != menu->mark_index) {
             strcpy((void *)name, (void *)memcard_files[menu->mark_card][menu->mark_index].name);
         } else {
-            sprintf(name, (const char *)"%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
+            sprintf(name, "%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
         }
         size2 = 0x3EA8;
         { char **names = ((char **)memcard_ghost_file_paths);
@@ -11938,12 +11938,12 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
         }}
         break;
     case 4:
-        sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
+        sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         size2 = menu->size;
         if (menu->count[menu->mark_card] - 1 != menu->mark_index) {
             strcpy((void *)name, (void *)memcard_files[menu->mark_card][menu->mark_index].name);
         } else {
-            sprintf(name, (const char *)"%05X%05X%06X%08X", size2, size2, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
+            sprintf(name, "%05X%05X%06X%08X", size2, size2, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
         }
         { char **names = ((char **)memcard_emblem_file_paths);
         if (load_open(names[main_language], &file) != 0) {
@@ -11953,17 +11953,17 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
         icon = memcard_scale_texture((void *)menu->buffer, 0x40, 0x40, 0.5f);
         memcard_blit_texture((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
         mem_util_copy(buf + 0x1860, icon, 0x800);
-        alloc_free_to_heap(__OSCurrHeap, icon, (const char *)"memcard.c", MC_LINE(0x31A3));
+        alloc_free_to_heap(__OSCurrHeap, icon, "memcard.c", MC_LINE(0x31A3));
         break;
     case 5:
-        sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
-        sprintf(name, (const char *)"%08X", menu->size);
+        sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
+        sprintf(name, "%08X", menu->size);
         if (small) {
             size2 = 0x3F80;
         } else {
             size2 = menu->size;
         }
-        sprintf(name, (const char *)"%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
+        sprintf(name, "%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
         { char **names = ((char **)memcard_replay_file_paths);
         if (load_open(names[main_language], &file) != 0) {
             load_read(&file, buf + 0x60, 0x2000, 0);
@@ -11973,7 +11973,7 @@ void memcard_start_file_save(MemcardFileMenu *menu, McFile *first, McFile *secon
     }
 
     strncpy((void *)((char *)(buf + 0x24)), (void *)date, 0x20);
-    sprintf(memcard_saved_file_name, (const char *)"%s", name);
+    sprintf(memcard_saved_file_name, "%s", name);
     memcard_saved_file_type = second->type;
     memcard_saved_file_size = (size2 + 0x405F) & ~0x1FFF;
     mem_util_copy(buf + 0x2060, menu->buffer, menu->size);
@@ -12027,19 +12027,19 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     CalTime ct;
 
     size = second->size >= 0x6000 ? second->size : 0x6000;
-    memcard_menu_buffer = buf = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
+    memcard_menu_buffer = buf = ((void *)alloc_zeroed_from_heap(__OSCurrHeap, size, "memcard.c", MC_LINE(0x320C)));
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     if (second->type == 2) {
-        sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
-        sprintf(name, (const char *)"%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
+        sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
+        sprintf(name, "%08x%08x", (u32)(OSGetTime() >> 32), (u32)OSGetTime());
         size = 0x3EA8;
         if (load_open(((char **)memcard_ghost_file_paths)[main_language], &file) != 0) {
             load_read(&file, buf + 0x60, 0x2000, 0);
             load_close(&file);
         }
     } else if (second->type == 4) {
-        sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
+        sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         size = 0;
         for (i = 0; i < 5; i++) {
             c = ((u8 *)second->name)[i];
@@ -12050,7 +12050,7 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
             }
             size += c << ((4 - i) * 4);
         }
-        sprintf(name, (const char *)"%05X%05X%06X%08X", size, size, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
+        sprintf(name, "%05X%05X%06X%08X", size, size, (u32)(((OSGetTime() >> 32) << 2) >> 2), OSGetTick());
         if (load_open(((char **)memcard_emblem_file_paths)[main_language], &file) != 0) {
             load_read(&file, buf + 0x60, 0x2000, 0);
             load_close(&file);
@@ -12058,13 +12058,13 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
         icon = memcard_scale_texture(second->info, 0x40, 0x40, 0.5f);
         memcard_blit_texture((void *)(buf + 0x60), 0x60, 0x20, (void *)icon, 0x20, 0x20, 0x40, 0);
         mem_util_copy(buf + 0x1860, icon, 0x800);
-        alloc_free_to_heap(__OSCurrHeap, icon, (const char *)"memcard.c", MC_LINE(0x322E));
+        alloc_free_to_heap(__OSCurrHeap, icon, "memcard.c", MC_LINE(0x322E));
     } else {
-        sprintf(date, (const char *)"%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
+        sprintf(date, "%02d/%02d/%02d %02d:%02d", ct.year % 100, ct.mon + 1, ct.mday, ct.hour, ct.min);
         strncpy((void *)name, (void *)((char *)second->name), 8);
         name[8] = 0;
         size -= 0x2060;
-        sprintf(name, (const char *)"%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
+        sprintf(name, "%s%05X%08X", name, (u32)(((OSGetTime() >> 32) << 12) >> 12), OSGetTick());
         if (load_open(((char **)memcard_replay_file_paths)[main_language], &file) != 0) {
             load_read(&file, buf + 0x60, 0x2000, 0);
             load_close(&file);
@@ -12072,11 +12072,11 @@ void memcard_start_file_copy(MemcardFileMenu *menu, McFile *first, McFile *secon
     }
 
     strncpy((void *)((char *)(buf + 0x24)), (void *)date, 0x20);
-    sprintf(memcard_saved_file_name, (const char *)"%s", name);
+    sprintf(memcard_saved_file_name, "%s", name);
     memcard_saved_file_type = second->type;
     memcard_saved_file_size = (size + 0x405F) & ~0x1FFF;
     if (second->info != 0) {
-        OSReport((const char *)"mem_size: %d\n", size);
+        OSReport("mem_size: %d\n", size);
         mem_util_copy(buf + 0x2060, second->info, size);
     }
     mem_util_set(&request, 0, sizeof(request));
@@ -12235,7 +12235,7 @@ void memcard_remove_file_entry(uintptr_t menu, McFile *file, void *unused2) {
     int which;
 
     if (file->info != 0) {
-        alloc_free_to_heap(__OSCurrHeap, file->info, (void *)"memcard.c", MC_LINE(0x32F8));
+        alloc_free_to_heap(__OSCurrHeap, file->info, "memcard.c", MC_LINE(0x32F8));
         file->info = 0;
     }
     for (i = 0; i < 127; i++) {
@@ -12298,12 +12298,12 @@ void *memcard_scale_texture(void *src, u32 h, u32 w, f32 scale) {
 
     n = h * w;
     size = scale * (scale * n);
-    out = alloc_from_heap(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3328));
-    linear_image = alloc_from_heap(__OSCurrHeap, size * 2, (void *)"memcard.c", MC_LINE(0x3329));
-    red = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332B));
-    green = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332C));
-    blue = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332D));
-    alpha = alloc_from_heap(__OSCurrHeap, n * 4, (void *)"memcard.c", MC_LINE(0x332E));
+    out = alloc_from_heap(__OSCurrHeap, size * 2, "memcard.c", MC_LINE(0x3328));
+    linear_image = alloc_from_heap(__OSCurrHeap, size * 2, "memcard.c", MC_LINE(0x3329));
+    red = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332B));
+    green = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332C));
+    blue = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332D));
+    alpha = alloc_from_heap(__OSCurrHeap, n * 4, "memcard.c", MC_LINE(0x332E));
 
     dst = linear_image;
     p = src;
@@ -12378,11 +12378,11 @@ void *memcard_scale_texture(void *src, u32 h, u32 w, f32 scale) {
         }
     }
 
-    alloc_free_to_heap(__OSCurrHeap, alpha, (void *)"memcard.c", MC_LINE(0x3380));
-    alloc_free_to_heap(__OSCurrHeap, blue, (void *)"memcard.c", MC_LINE(0x3381));
-    alloc_free_to_heap(__OSCurrHeap, green, (void *)"memcard.c", MC_LINE(0x3382));
-    alloc_free_to_heap(__OSCurrHeap, red, (void *)"memcard.c", MC_LINE(0x3383));
-    alloc_free_to_heap(__OSCurrHeap, linear_image, (void *)"memcard.c", MC_LINE(0x3385));
+    alloc_free_to_heap(__OSCurrHeap, alpha, "memcard.c", MC_LINE(0x3380));
+    alloc_free_to_heap(__OSCurrHeap, blue, "memcard.c", MC_LINE(0x3381));
+    alloc_free_to_heap(__OSCurrHeap, green, "memcard.c", MC_LINE(0x3382));
+    alloc_free_to_heap(__OSCurrHeap, red, "memcard.c", MC_LINE(0x3383));
+    alloc_free_to_heap(__OSCurrHeap, linear_image, "memcard.c", MC_LINE(0x3385));
     return out;
 }
 
@@ -12429,11 +12429,11 @@ s32 memcard_update_game_save(void) {
     f32 scale_or_phase;
     SaveRaceSelect *settings;
     u8 *serialized_data;
-    struct { char text[256]; } comment;
+    char comment[256];
     FontDrawPacket packet;
     MemcardRequest request;
     OSCalendarTime calendar;
-    struct { char text[32]; } date;
+    char date[32];
 
     s32 condition_result;
     s32 y;
@@ -12499,17 +12499,17 @@ s32 memcard_update_game_save(void) {
             mem_util_copy(serialized_data, race_select.balance, 4);
             mem_util_copy(serialized_data + 4, &race_select.cup, 6);
             mem_util_copy(serialized_data + 10, race_select.players, 128);
-            strncpy((void *)comment.text, (void *)memcard_slots[memcard_game_slot].game_comment, 32);
+            strncpy((void *)comment, (void *)memcard_slots[memcard_game_slot].game_comment, 32);
             OSTicksToCalendarTime(OSGetTime(), &calendar);
-            sprintf(date.text, (const char *)"%02d/%02d/%02d ",
+            sprintf(date, "%02d/%02d/%02d ",
                 calendar.year % 100, calendar.mon + 1, calendar.mday);
-            strncpy((void *)comment.text, (void *)date.text, 8);
+            strncpy((void *)comment, (void *)date, 8);
             memset(&request, 0, sizeof(request));
             request.flags = 4;
             request.file_type = 1;
             request.flags |= 0x2000;
             request.buffer = &memcard_game_data;
-            request.comment = comment.text;
+            request.comment = comment;
             memcard_start_request(0, 0, &request);
         }
         memcard_game_save_started[0] = 1;
@@ -12767,7 +12767,7 @@ void memcard_apply_game_data(void) {
 
     if ((u32)(src + 0x8A -
               memcard_race_settings->balance) != 0x8A) {
-        OSPanic((void *)"memcard.c", MC_LINE(0x3532), (void *)"OKASII by tokieda\n");
+        OSPanic("memcard.c", MC_LINE(0x3532), "OKASII by tokieda\n");
     }
     load_game_progress_from_save();
 }
@@ -12797,7 +12797,7 @@ void memcard_store_race_settings(void) {
 
     if ((u32)(serialized_data + 0x8A -
               memcard_race_settings->balance) != 0x8A) {
-        OSPanic((void *)"memcard.c", MC_LINE(0x3578), (void *)"OKASII by tokieda\n");
+        OSPanic("memcard.c", MC_LINE(0x3578), "OKASII by tokieda\n");
     }
 }
 

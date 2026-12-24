@@ -11,10 +11,8 @@ struct MWCriticalSection {
 void MWInitializeCriticalSection(void *section) {
 }
 
-void MWEnterCriticalSection(void *cs) {
-    u32 interrupt_state;
-    interrupt_state = OSDisableInterrupts();
-    *(u32 *)((u8 *)cs + 0) = interrupt_state;
+void MWEnterCriticalSection(struct MWCriticalSection *cs) {
+    cs->interrupt_state = OSDisableInterrupts();
 }
 
 void MWExitCriticalSection(struct MWCriticalSection *cs) {

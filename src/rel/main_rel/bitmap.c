@@ -110,8 +110,7 @@ s32 bitmap_load_common(BitmapResource *record,s32 heap_id,s32 to_arena,s32 alloc
   } else dst=record->images;
   hdr=(u8 *)(((uintptr_t)(dst+1)+0x1F)&~(uintptr_t)0x1F);
   load_read(&info,hdr,sizeC,0);
-  closed = load_close(&info);
-  closed;
+  load_close(&info);
  }
 #if VERSION == VERSION_PAL
  /* PAL rebuilds the texture header only when it allocated a new buffer. */

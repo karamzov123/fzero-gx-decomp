@@ -74,7 +74,7 @@ void game_main_init_render_state(void);
 void game_main_init_scene_work(void);
 void game_main_restore_saved_region(void);
 void game_main_load_string_table(void);
-u8 game_main_init_pad(void);
+void game_main_init_pad(void);
 void game_main_run_sample_rel(void);
 void boot_picture_show(void);
 
@@ -232,17 +232,13 @@ void game_main_load_string_table(void) {
     }
 }
 
-u8 game_main_init_pad(void) {
-    u32 scratch_word;
+void game_main_init_pad(void) {
     if (game_pad_init_count == 0) {
         PADInit();
-        scratch_word = 3;
-        PADSetAnalogMode(scratch_word);
+        PADSetAnalogMode(3);
         LGInit();
-        scratch_word = game_pad_init_count;
-        game_pad_init_count = (scratch_word + 1);
+        game_pad_init_count++;
     }
-    return scratch_word;
 }
 
 void game_main_run_sample_rel(void) {

@@ -1583,7 +1583,7 @@ void LiveCameraExec(LiveCamera *camera, f32 unused_value) {
     else
         camera->car_index = camera->selected_car_index;
     ((LiveCamExecShotFunc *)live_camera_shot_update_funcs)[camera->shot](camera, live_camera_shot_update_funcs);
-    live_camera_update_shake( (LiveCamera *)(void *)(camera));
+    live_camera_update_shake((LiveCamera *)camera);
     mathutil_mtx_copy(camera->cam_mtx.m, camera->cam_old_mtx.m);
     if (camera->shot == 1 || camera->shot == 2)
         mathutil_mtxA_from_view_look_at_up( (Vec3 *)(void *)(&camera->pos), (Vec3 *)(void *)(&camera->up_vec), (Vec3 *)(void *)(&camera->intr));

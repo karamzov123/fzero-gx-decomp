@@ -269,7 +269,7 @@ void stcoli_load(s32 course, s32 load_skeletons) {
         course = stcoli_debug_course;
         stcoli_debug_course = -1;
     }
-    sprintf((void *)path, (void *)("stage/COLI_COURSE%02d.lz"), course);
+    sprintf((void *)path, "stage/COLI_COURSE%02d.lz", course);
     if (load_open(path, &file) == 0) {
         load_open("stage/COLI_COURSE01.lz", &file);
     }
@@ -279,10 +279,10 @@ void stcoli_load(s32 course, s32 load_skeletons) {
     uncompData = alloc_from_heap(__OSCurrHeap, uncompSize, "stcoli.c", 0x181);
     compData = alloc_from_heap(__OSCurrHeap, compSize, "stcoli.c", 0x182);
     if (load_read(&file, compData, compSize, 0) < 0) {
-        OSPanic((void *)("stcoli.c"), 0x184, (void *)("cannot Read"));
+        OSPanic("stcoli.c", 0x184, "cannot Read");
     }
     if (load_close(&file) == 0) {
-        OSPanic((void *)("stcoli.c"), 0x185, (void *)("cannot Close"));
+        OSPanic("stcoli.c", 0x185, "cannot Close");
     }
     som_decode_mem(compData, uncompData);
     alloc_free_to_heap(__OSCurrHeap, compData, "stcoli.c", 0x189);

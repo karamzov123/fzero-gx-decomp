@@ -421,11 +421,12 @@ DVDLowCallback DVDLowClearCallback() {
 }
 
 void __DVDLowSetWAType(u32 type, u32 seekLocation) {
-    u32 interrupt_state;
-    interrupt_state = OSDisableInterrupts();
-    WorkAroundType = (type + 0);
-    WorkAroundSeekLocation = (seekLocation + 0);
-    OSRestoreInterrupts(interrupt_state);
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    WorkAroundType = type;
+    WorkAroundSeekLocation = seekLocation;
+    OSRestoreInterrupts(enabled);
 }
 
 #if VERSION == VERSION_PAL

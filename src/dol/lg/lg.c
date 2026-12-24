@@ -29,6 +29,17 @@ typedef struct LGStatus {
     s8 err;
 } LGStatus;
 
+typedef struct LGRawStatus {
+    u16 buttons;
+    u8 flags;
+    s8 wheel;
+    u8 accel;
+    u8 brake;
+    u8 left_paddle;
+    u8 right_paddle;
+    s8 status;
+} LGRawStatus;
+
 typedef struct LGCalib {
     u8 pad_0[3];
     s8 min_wheel;
@@ -52,15 +63,9 @@ typedef struct LGCalib {
     u8 dead_left_paddle;
     u8 dead_right_paddle;
     u8 pad_1D;
-    LGStatus last_raw;
+    LGRawStatus last_raw;
     s32 pedal_wait;
 } LGCalib;
-
-typedef struct LGRawStatus {
-    u16 buttons;
-    u8 data[6];
-    s8 status;
-} LGRawStatus;
 
 typedef struct LGForceEffect {
     u8 type;
@@ -120,6 +125,13 @@ struct LGCondParam {
 
 typedef struct LGFFData LGFFData;
 
+struct LGEnvelope {
+    u32 attack_time;
+    u32 fade_time;
+    u8 attack_level;
+    u8 fade_level;
+};
+
 typedef struct LGEffect {
     u8 type;
     u8 pad_1[3];
@@ -138,7 +150,7 @@ typedef struct LGEffect {
         struct LGCondParam cond;
     };
     s16 offset;
-    u8 pad_16[0xE];
+    struct LGEnvelope envelope;
     LGFFData *owner;
     u32 flags;
     u32 elapsed;
@@ -147,13 +159,6 @@ typedef struct LGEffect {
     u32 phase_or_lo;
     u32 hi;
 } LGEffect;
-
-struct LGEnvelope {
-    u32 attack_time;
-    u32 fade_time;
-    u8 attack_level;
-    u8 fade_level;
-};
 
 typedef struct LGDevice LGDevice;
 
@@ -183,36 +188,8 @@ struct LGDevice {
     LGFlags flags;
     u8 pad_5[3];
     s32 value;
-    u16 raw_buttons;
-    u8 raw_flags;
-    u8 raw_wheel;
-    u8 raw_accel;
-    u8 raw_brake;
-    u8 raw_left_paddle;
-    u8 raw_right_paddle;
-    s8 state;
-    u8 pad_15[6];
-    s8 min_wheel;
-    u8 min_accel;
-    u8 min_brake;
-    u8 min_combined;
-    u8 min_left_paddle;
-    u8 min_right_paddle;
-    u8 pad_21[4];
-    u8 max_wheel;
-    u8 max_accel;
-    u8 max_brake;
-    u8 max_combined;
-    u8 max_left_paddle;
-    u8 max_right_paddle;
-    u8 pad_2b[4];
-    u8 dead_wheel;
-    u8 dead_accel;
-    u8 dead_brake;
-    u8 pad_32;
-    u8 dead_left_paddle;
-    u8 dead_right_paddle;
-    u8 pad_35[15];
+    LGRawStatus raw;
+    LGCalib calib;
     LGStatus status;
     u8 pad_4E[2];
     LGFFData ff_data;
@@ -315,7 +292,7 @@ static inline s8 LGCalcHalfDifference(s32 a, s32 b) {
     return result;
 }
 
-void LGUpdatePedals(LGStatus *out, LGStatus *in, LGCalib *calib) {
+void LGUpdatePedals(LGStatus *out, LGRawStatus *in, LGCalib *calib) {
     if ((in->flags ^ calib->last_raw.flags) & 8) {
         calib->pedal_wait = 0x40;
         calib->min_accel = 0x50;
@@ -345,15 +322,7 @@ void LGUpdatePedals(LGStatus *out, LGStatus *in, LGCalib *calib) {
     }
 }
 
-typedef struct LGRawPaddles {
-    u16 buttons;
-    u8 pad_2[4];
-    u8 left_paddle;
-    u8 right_paddle;
-} LGRawPaddles;
-
-void LGUpdatePaddles(LGStatus *out, LGStatus *in_pad, LGCalib *calib) {
-    LGRawPaddles *in = (LGRawPaddles *)in_pad;
+void LGUpdatePaddles(LGStatus *out, LGRawStatus *in, LGCalib *calib) {
     s32 value;
 
     if (in->left_paddle > calib->max_left_paddle - calib->dead_left_paddle * 2) {
@@ -402,7 +371,7 @@ static inline s8 LGScaleSignedAxis(s8 value, s8 *min, s8 *max, s8 dead) {
     return result;
 }
 
-void LGUpdateStatus(LGStatus *status, LGStatus *raw, LGCalib *calib) {
+void LGUpdateStatus(LGStatus *status, LGRawStatus *raw, LGCalib *calib) {
     status->wheel = LGScaleSignedAxis(raw->wheel, &calib->min_wheel, &calib->max_wheel, calib->dead_wheel);
     LGUpdatePedals(status, raw, calib);
     LGUpdatePaddles(status, raw, calib);
@@ -421,7 +390,7 @@ void LGSamplingCallback(void) {
     do {
         entry = &lg_devices[i];
         if (entry->flags.open) {
-            out = (LGRawStatus *)((u8 *)entry + 0xc);
+            out = &entry->raw;
             SIReadSteering(i, out);
             switch (out->status) {
             case -1:
@@ -429,7 +398,7 @@ void LGSamplingCallback(void) {
                 entry->flags.disconnected = 1;
                 break;
             case 0:
-                LGUpdateStatus(&entry->status, (LGStatus *)out, (LGCalib *)((u8 *)entry + 0x18));
+                LGUpdateStatus(&entry->status, out, &entry->calib);
                 LGFFUpdate(&entry->ff_data);
                 break;
             }
@@ -445,40 +414,40 @@ void LGInitDevice(LGDevice *device, s32 index) {
     entry->flags.open = 0;
     entry->flags.disconnected = 0;
     entry->value = -1;
-    entry->raw_buttons = 0;
-    entry->raw_flags = 0;
-    entry->raw_wheel = 0;
-    entry->raw_accel = 128;
-    entry->raw_brake = 128;
-    entry->raw_left_paddle = 128;
-    entry->raw_right_paddle = 128;
-    entry->state = -1;
-    entry->min_wheel = -64;
-    entry->min_left_paddle = 80;
-    entry->min_right_paddle = 80;
-    entry->max_wheel = 64;
-    entry->max_left_paddle = 176;
-    entry->max_right_paddle = 176;
-    entry->dead_wheel = 6;
-    entry->dead_left_paddle = 12;
-    entry->dead_right_paddle = 12;
-    entry->min_accel = 80;
-    entry->min_brake = 80;
-    value = entry->min_accel - entry->min_brake;
+    entry->raw.buttons = 0;
+    entry->raw.flags = 0;
+    entry->raw.wheel = 0;
+    entry->raw.accel = 128;
+    entry->raw.brake = 128;
+    entry->raw.left_paddle = 128;
+    entry->raw.right_paddle = 128;
+    entry->raw.status = -1;
+    entry->calib.min_wheel = -64;
+    entry->calib.min_left_paddle = 80;
+    entry->calib.min_right_paddle = 80;
+    entry->calib.max_wheel = 64;
+    entry->calib.max_left_paddle = 176;
+    entry->calib.max_right_paddle = 176;
+    entry->calib.dead_wheel = 6;
+    entry->calib.dead_left_paddle = 12;
+    entry->calib.dead_right_paddle = 12;
+    entry->calib.min_accel = 80;
+    entry->calib.min_brake = 80;
+    value = entry->calib.min_accel - entry->calib.min_brake;
     value /= 2;
     if (value < -128) value = -128;
     else if (value > 127) value = 127;
-    entry->min_combined = value;
-    entry->max_accel = 176;
-    entry->max_brake = 176;
-    value = entry->max_accel - entry->max_brake;
+    entry->calib.min_combined = value;
+    entry->calib.max_accel = 176;
+    entry->calib.max_brake = 176;
+    value = entry->calib.max_accel - entry->calib.max_brake;
     value /= 2;
     if (value < -128) value = -128;
     else if (value > 127) value = 127;
-    entry->max_combined = value;
-    entry->dead_accel = 10;
-    entry->dead_brake = 10;
-    LGUpdateStatus(&entry->status, (LGStatus *)&entry->raw_buttons, (LGCalib *)((u8 *)entry + 0x18));
+    entry->calib.max_combined = value;
+    entry->calib.dead_accel = 10;
+    entry->calib.dead_brake = 10;
+    LGUpdateStatus(&entry->status, &entry->raw, &entry->calib);
 }
 
 void LGInit(void) {
@@ -491,7 +460,7 @@ void LGInit(void) {
             LGFFInit(&entry->ff_data);
             LGInitDevice(entry, i);
             SIResetSteeringAsync(i, LGResetCallback);
-            SIReadSteering(i, (u8 *)entry + 0xc);
+            SIReadSteering(i, &entry->raw);
         }
         SISetSteeringSamplingCallback((uintptr_t)LGSamplingCallback);
         lg_initialized = 1;
@@ -512,7 +481,7 @@ void LGExit(void) {
 
 s32 LGOpen(s32 index, u32 *out) {
     LGDevice *entry;
-    u8 *data;
+    LGRawStatus *data;
     s8 state;
 
     if (index >= 4 || index < 0) {
@@ -532,15 +501,15 @@ s32 LGOpen(s32 index, u32 *out) {
     }
     if (SIResetSteeringAsync(index, LGResetCallback) != -1) {
         LGInitDevice(entry, index);
-        data = (u8 *)entry + 0xc;
+        data = &entry->raw;
         SIReadSteering(index, data);
-        state = lg_devices[index].state;
+        state = lg_devices[index].raw.status;
         switch (state) {
         case -1:
             lg_devices[index].status.err = -1;
             return -4;
         case 0:
-            LGUpdateStatus(&entry->status, (LGStatus *)data, (LGCalib *)((u8 *)entry + 0x18));
+            LGUpdateStatus(&entry->status, data, &entry->calib);
             break;
         }
         lg_devices[index].status.err = 0;
@@ -1013,7 +982,7 @@ s32 LGEffectUpdate(LGEffect *effect, u32 step) {
             step = (step << 24) / effect->period_or_ramp_angle;
             effect->phase_or_lo += step;
             if (effect->phase_or_lo >= 0x1000000) effect->phase_or_lo -= effect->phase_or_lo & ~0xFFFFFF;
-            magnitude = LGEffectApplyEnvelope(effect, (struct LGEnvelope *)((u8 *)effect + 0x18), effect->level);
+            magnitude = LGEffectApplyEnvelope(effect, &effect->envelope, effect->level);
             switch (effect->type) {
             case 2:
                 angle = (effect->phase_or_lo >> 16) & 0xFF;
@@ -1207,7 +1176,7 @@ static inline void LGFFLoadFilter(LGFFData *ff, s32 *src) {
 }
 
 void LGFFInitState(LGFFData *ff, LGFFData *self) {
-    u32 local[1] = {0x1000};
+    s32 coefs[1] = {0x1000};
     s32 i;
 
     ff->last_time = 0;
@@ -1227,7 +1196,7 @@ void LGFFInitState(LGFFData *ff, LGFFData *self) {
 
     ff->last_time = OSGetTick() / ((OS_BUS_CLOCK / 4) / 1000);
 
-    LGFFLoadFilter(ff, (s32 *)local);
+    LGFFLoadFilter(ff, coefs);
 
     ff->filter_pos = 0;
 

@@ -59,7 +59,7 @@ u32 ARAlloc(u32 value) {
     previous = __AR_StackPointer;
     __AR_StackPointer += value;
     *__AR_BlockLength = value;
-    __AR_BlockLength = (u32 *)((u8 *)__AR_BlockLength + 4);
+    __AR_BlockLength++;
     __AR_FreeBlocks = __AR_FreeBlocks - 1;
     OSRestoreInterrupts(state);
     return previous;
@@ -67,7 +67,7 @@ u32 ARAlloc(u32 value) {
 
 u32 ARFree(u32 *length) {
     u32 state = OSDisableInterrupts();
-    __AR_BlockLength = (u32 *)((u8 *)__AR_BlockLength - 4);
+    __AR_BlockLength--;
     if (length != 0) {
         *length = *__AR_BlockLength;
     }
