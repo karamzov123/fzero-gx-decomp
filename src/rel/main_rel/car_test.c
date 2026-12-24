@@ -54,6 +54,7 @@ typedef struct Line3 {
 
 #include "game/game_main.h"
 #include "font_color.h"
+#include "rel/main_rel/driver_api.h"
 
 extern u32 timer_slot_elapsed_us(u32);
 extern void timer_slot_start(u32);
@@ -65,8 +66,6 @@ extern void car_calc_part_mtxs_from_joints(Car *, Car *);
 extern void driver_update_for_car(Car *);
 extern void driver_draw_for_car(Car *, s32);
 extern void debug_text_printf(const char *, ...);
-extern void debug_text_set_pos_in_cells(int, int);
-extern void debug_text_set_pos(u16, u16);
 extern void av_material_set_specular_scale(f32, f32, f32);
 extern void av_material_set_texture_enable(u32);
 extern void mathutil_mtxA_rotate_y(s32 angle);

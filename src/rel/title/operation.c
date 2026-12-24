@@ -32,6 +32,7 @@
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/driver_api.h"
 
 
 /* A 2D sprite of the card pages: angle, scale and position. */
@@ -126,7 +127,6 @@ extern s8 camera_set_type(s8, u32);
 extern void sprite_draw_frame(void *, f32, f32, f32, f32, f32);
 extern OpMachine *car_get_body(u32);
 extern void burner_reset_car(void *);
-extern void debug_text_clear(void);
 extern void hud_hide_all(void);
 extern void hud_draw_energy_meter_for_operation(s32 car_index);
 extern void replay_set_mode(u32);

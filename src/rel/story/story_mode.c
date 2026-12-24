@@ -35,6 +35,7 @@
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/driver_api.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -162,7 +163,6 @@ extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
 extern u32 light_calc_buf_size(u16, u16, u16);
 extern void car_preload(void *);
-extern void debug_text_clear(void);
 extern void hud_draw_screen(void);
 extern void hud_draw_view(void);
 extern void reset_exec(void);

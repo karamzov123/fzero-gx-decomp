@@ -58,6 +58,7 @@ extern u8 sel_half_size_views[0x18];
 #include "game/sound_streams.h"
 #include "dol/avfile.h"
 #include "rel/main_rel/archive.h"
+#include "rel/main_rel/screen_effect_api.h"
 #include "rel/main_rel/screen.h"
 
 extern s32 car_map_find_car(s16 *, s16 *, s16, u32, SelCell *, s16, s16);
@@ -664,12 +665,9 @@ extern s32 sels_is_time_over(void);
 extern u32 ghost_update_list_load(void);
 extern u8 memcard_get_busy_slots(void);
 extern void sels_find_cup_course(s16, void *, void *);
-extern void stage_preload_select(s32);
-extern void stage_load_select(u32);
 extern void sound_play_course_select_se(s16);
 extern void ghost_start_list_load(void);
 extern void ghost_store_selected(void);
-extern void stage_unload_select(void);
 u8 sel_course_secret_armed;
 s32 sel_machine_config_rob_events[4];
 s32 sel_machine_config_partner_events[4][2];
@@ -717,7 +715,6 @@ extern u32 game_rand_seed;
 extern int car_get_own_player_index(void);
 extern void sels_set_default_part_colors(s16, s16);
 extern void sels_init_machine_config(u8 *, void *, void *, s32 *, void *, s32 *);
-extern void stage_preload(s32 stage, int value);
 extern void background_preload(int, int);
 extern void load_set_lock_new_slots(u32);
 extern void scene_models_preload_effects(void);
@@ -736,7 +733,6 @@ extern void link_get_player_car(u8, s8 *, s8 *);
 extern u8 link_get_record_index(u8);
 extern void sels_set_part_color_set(s16, s16);
 extern s32 sels_update_machine_config(void *, void *, void *, void *, void *, s32 *, s32);
-extern void stage_unlock_files(s32);
 extern void background_unlock_files(s32);
 extern void sels_set_player_rob_motion(s16, s16, void *, void *, s32, const char * *, u32);
 extern void av_load_init_archive_textures(void *, void *);

@@ -13,6 +13,8 @@
 #include "rel/main_rel/face.h"
 #include "font_color.h"
 #include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/phys_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
@@ -530,7 +532,6 @@ extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, .
 extern u8 camera_get_3p_layout(void);
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u16 effect_rand15(void);
-extern s16 stage_get_course_id(void);
 extern int car_get_own_player_index(void);
 extern Progress *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
@@ -544,8 +545,6 @@ extern EnemyCtrlFace *face_get_entry(s32);
 extern s32 face_is_players_only(void);
 extern u8 face_get_entry_count(void);
 extern FaceListEntry *face_find_by_rank(s32 player);
-extern s16 phys_get_obj_count(s16 type);
-extern s16 phys_count_remaining_objs(s16 type);
 extern int ghost_get_count(void);
 extern void *ghost_get_pos(u32 i);
 extern void mathutil_mtxA_project_to_screen(HudWorldPos *, HudScreenPos *, f32);

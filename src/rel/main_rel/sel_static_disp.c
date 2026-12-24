@@ -42,6 +42,7 @@
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 typedef struct SelVec3 {
     f32 x;
@@ -141,7 +142,6 @@ extern s32 sels_disp_ac_control_icon(s32 draw, s32 x, s32 y, u8 button);
 extern void sels_disp_polygon_bg_common(intptr_t draw_corners, s32 reduced);
 extern void SelS_DispSpriteBG(void);
 extern void sels_disp_button_guide(u32 buttons);
-extern void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale);
 extern void CalcSingleLight(void *value);
 extern void sels_disp_message_bar_sized(const char *message, s32 ac_mode);
 extern void sels_disp_next_course(u8 course);

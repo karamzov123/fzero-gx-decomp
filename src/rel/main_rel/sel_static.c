@@ -23,6 +23,7 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
 #include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 typedef struct {
     u16 state;
@@ -68,8 +69,6 @@ struct SelRobEndWait { u16 state; };
 
 extern s32 sels_update_machine_config_players(Rob *robs, Rob (*partners)[2], RaceSelect *data, MachinePlayerState *states, intptr_t force);
 #include "game/game_main.h"
-extern void stage_load_select(u32 course);
-extern void stage_unload_select(void);
 extern void sels_free_player_robs(Rob *objs, Rob (*subObjs)[2], u32 rob_lod_mask, void *owner, s32 *handles, s32 *subHandles, s32 tracked);
 extern void sels_free_unused_car_textures(Car *entries);
 extern s16 sels_get_car_chara_id(s16 car);

@@ -13,8 +13,6 @@
 #include "psvec.h"
 #include "rel/main_rel/bg_cas.h"
 
-extern void screen_effect_free_all(void);
-extern void screen_effect_free_heap(void);
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
 extern void bg_cas_start_coin_spawner(int *value);
 extern void bg_cas_update_coins(void);
@@ -24,6 +22,7 @@ extern void bg_cas_update_coins(void);
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 typedef struct BgCasDiceViews {
     u8 pad0[0x104];
@@ -75,7 +74,6 @@ Vec3 bg_cas_dice_corners[8] = {
 
 #include "dol/boot_picture.h"
 extern u8 ScrefcSetMode(s32, void *, s32);
-extern void screen_effect_set_image(u8, u8, void *);
 extern void screen_effect_set_callback(u8, void *);
 extern void bg_cas_draw_dice(void);
 
@@ -88,8 +86,6 @@ void bg_cas_load(void) {
     screen_effect_set_callback((u8)obj->effect_slot, bg_cas_draw_dice);
 }
 
-extern void screen_effect_free_all(void);
-extern void screen_effect_free_heap(void);
 extern void bg_cas_init_coin_spawner(BgCasCoinSpawner *data);
 extern void bg_cas_start_coin_spawner(int *value);
 
@@ -219,8 +215,6 @@ typedef struct {
 } NdcPos;
 
 #include "mathutil_data.h"
-extern void screen_effect_set_capture_disabled(u8, u8);
-extern void *screen_effect_get_tex_obj(u8, u8);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);

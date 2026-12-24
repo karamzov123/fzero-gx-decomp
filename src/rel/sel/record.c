@@ -28,12 +28,10 @@ extern s16 sels_get_cup_course(s16, s16);
 extern s32 game_progress_is_course_owned(u8);
 extern void result_list_set_page_rows(u8);
 extern void result_ranking_init(void);
-extern void ranking_alloc(void);
-extern s32 ranking_load_course(s32);
-extern void ranking_free(void);
 extern void result_ranking_exit(void);
 #include "game/game_main.h"
 #include "font_color.h"
+#include "rel/main_rel/ranking_api.h"
 extern void font_begin_highlight_bounds(void);
 extern void sprite_draw_buffer(void);
 extern void sprite_draw_nine_slice(void *, f32, f32, f32, f32);

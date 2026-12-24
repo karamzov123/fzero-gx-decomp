@@ -57,6 +57,7 @@ typedef struct {
 #include "game/mode.h"
 #include "game/game_main.h"
 #include "font_color.h"
+#include "rel/main_rel/driver_api.h"
 
 
 #include "game/name_tables.h"
@@ -64,7 +65,6 @@ typedef struct {
 extern TaskNode *event_finish_current(void);
 extern void scene_models_load(u32);
 extern void scene_models_free(u32 index);
-extern void debug_text_clear(void);
 extern s32 name_entry_censor_name(u8 *);
 extern void SelS_DispSpriteBG(void);
 extern void SelS_DispPolygonBG(void *);

@@ -18,6 +18,8 @@
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 
 
@@ -240,13 +242,10 @@ extern f32 camera_calc_road_forward_cos(RoadCosCarBody *body);
 extern s16 car_get_camera_road_up_flag(int index);
 extern void car_get_road_up(int index, u32 *out);
 extern f32 car_get_camera_up_rate(int index);
-extern s16 stage_get_course_id(void);
 extern void game_camera_update_shake(GameCameraShakeView *camera);
 extern void camera_reset_goal_moves(GoalMoveResetCamera *);
 extern void camera_update_goal_moves(GoalMoveUpdateCamera *);
 extern u16 car_get_restart_timer(int index);
-extern void debug_text_set_pos_in_cells(int col, int row);
-extern void debug_text_puts(const char *text);
 extern void car_get_ground_normal(int,void *);
 extern void frustum_set_camera(void *,void *,f32,f32,f32,f32);
 extern void frustum_get(u8 *data);

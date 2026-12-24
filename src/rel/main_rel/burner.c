@@ -30,7 +30,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
 extern u8 result_mode;
-extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);
@@ -47,6 +46,7 @@ extern void mathutil_mtxA_from_scale_uniform(f32);
 #include "font.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 extern void sprite_draw_now(void *);
 
 typedef struct BurnerObj {
@@ -548,7 +548,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern s32 mathutil_strn_equal(const char *, const char *, s32);
 extern s32 mathutil_str_equal(const char *, const char *);
 extern u8 result_mode;
-extern u8 stage_is_file_load_disabled(void);
 extern void av_load_free_texture_list(struct AvTextureList *list);
 extern void av_load_free_model_archive(void *archive);
 extern void objput_draw_model_with_func(void (*callback)(void), void *obj, void *callback_arg0, void *callback_arg1);

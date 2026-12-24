@@ -29,6 +29,7 @@
 #include "rel/main_rel/memcard_api.h"
 #include "rel/main_rel/objput_api.h"
 #include "rel/main_rel/sel_static_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 extern RenderView customize_render_views[4];
 typedef struct {
@@ -139,7 +140,6 @@ extern void mathutil_mtxA_rotate_y(s32);
 void customize_draw_base(void);
 extern void car_draw(void *, s8, void *, s16, u8, f32);
 extern s16 ghost_get_staff_car_type(s32 course);
-extern void stage_draw_select(s32 lit, s32 spin, u32 x, u32 y, u32 w, u32 h, f32 scale);
 extern void objput_draw_model(void *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void parts_set_color_record(void *);

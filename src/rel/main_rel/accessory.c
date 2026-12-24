@@ -37,6 +37,7 @@
 #include "game/rand.h"
 #include "game/accessory.h"
 #include "dol/av_model_archive.h"
+#include "rel/main_rel/driver_api.h"
 
 /* a vertex of a model that is not skinned */
 typedef struct {
@@ -87,7 +88,6 @@ typedef struct {
     u16 run_count;
 } AxCourseRecord;
 
-extern void debug_text_set_pos_in_cells(int, int);
 extern void CalcSingleLight(void *);
 extern void mathutil_quat_from_two_vecs(void *, void *, void *);
 extern void *av_disp_get_effective_vertices(AvModel *);

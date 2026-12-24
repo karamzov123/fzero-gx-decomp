@@ -10,6 +10,7 @@
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
 #include "rel/main_rel/car_api.h"
+#include "rel/main_rel/phys_api.h"
 
 typedef struct {
     u8 pad_0[0x50];
@@ -69,8 +70,6 @@ extern void * phys_get_obj(s16 type, s16 index);
 extern Vec3 *phys_get_obj_vel_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_pos_ptr(PhysObj *self);
 extern Vec3 *phys_get_obj_scale_ptr(PhysObj *self);
-extern f32 phys_get_obj_radius(void *base);
-extern s16 phys_get_obj_count(s16 type);
 extern f32 mathutil_vec_cos_between(Vec3 *, Vec3 *);
 /* fzgx:begin enemy_ctrl_update_scripted_mode */
 typedef struct {

@@ -27,6 +27,7 @@
 #include "game/main_rel/car_types.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/car_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 /* stcoli_unload */
 typedef struct {
@@ -135,7 +136,6 @@ typedef struct ContactAxisResult {
 
 
 extern void effect_car_spawn_mine_hit(s32, Vec3 *, Vec3 *, f32);
-extern s16 stage_get_course_id(void);
 extern CarProgress *car_get_progress(s32 index);
 extern void *car_get_data(s8 index);
 extern void car_update_progress_without_race(CarBody *car, s32 reset);

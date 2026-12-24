@@ -25,6 +25,7 @@
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/sprite_api.h"
+#include "rel/main_rel/coli_api.h"
 
 
 
@@ -106,7 +107,6 @@ extern void live_camera_preload_data(s32 course_id);
 extern s32 load_unlock_file(const char *path);
 extern s16 camera_get_view_car(s32 index);
 extern s32 camera_is_live_course_shot(void);
-extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 extern void stage_update_object_anims(void);
 extern void stage_calc_fog_anim(f32 time);
 extern void stage_calc_object_centers(void);

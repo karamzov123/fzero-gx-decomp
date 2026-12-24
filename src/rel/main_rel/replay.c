@@ -10,6 +10,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 u16 replay_unused_u16 = 0;
 u8 replay_flags __attribute__((aligned(4))) = 0;
@@ -658,12 +659,9 @@ void ReplayInfoDecode(ReplayState *state) {
 }
 
 #include "dol/boot_picture.h"
-extern s16 stage_get_course_id(void);
 extern MachineRecord *game_get_machine_records_ptr(void);
 extern void rep_memcard_set_data(void *data, u32 size);
 extern void game_get_race_state(RaceState *);
-extern void screen_effect_suspend(void);
-extern void screen_effect_resume(void);
 extern void replay_write_bits(u8 *, u32 *, u32, u32, u32);
 extern void replay_write_f32(u8 *, u32 *, u32, f32);
 void replay_pack(void) {

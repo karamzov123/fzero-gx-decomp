@@ -43,6 +43,8 @@ typedef struct ColipPhysObj {
 
 #include "game/game_main.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/coli_api.h"
+#include "rel/main_rel/phys_api.h"
 extern f32 car_get_speed(int index);
 extern s32 camera_is_sphere_visible(void *, f32);
 extern void effect_car_spawn_smoke(EffectObject *car, Vec3 *dir, f32 energy);
@@ -60,7 +62,6 @@ extern void car_get_pos(int value, void *result);
 extern void car_get_body_mtx(int index, void *mtx);
 extern void effect_car_spawn_belt(EffectObject *car);
 extern CarProgress *car_get_progress(s32 index);
-extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 extern void effect_car_spawn_leaves(EffectObject *car, void *unused, u32 count);
 extern void effect_car_spawn_water_jump_ptcl();
 extern void effect_car_spawn_water_smoke(EffectObject *car, void *ground_normal);
@@ -93,7 +94,6 @@ extern void effect_car_spawn_break_ball_bomb(EffectObject *car, void *ground_nor
 extern void effect_car_spawn_orange_hitmark2(EffectObject *car, f32 *axis, u32 frames, f32 size);
 extern void effect_car_spawn_break_smoke(EffectObject *car, Vec3 *dir, u32 random_skip, f32 base_scale, f32 target_scale);
 extern void *phys_get_obj(s16 type, s16 index);
-extern s16 phys_get_obj_count(s16 type);
 extern void car_get_effect_pos(u32 index, Vec3 *out);
 extern u8 car_get_camera_slot(int index);
 extern s16 effect_spawn_for_car_pool2(void *source);

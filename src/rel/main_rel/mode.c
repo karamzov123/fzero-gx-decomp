@@ -14,15 +14,12 @@ extern void window_call_hook_3(void);
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
+#include "rel/main_rel/ranking_api.h"
 
 extern void rel_loader_load(void);
 extern void rel_loader_call_mode_main(void);
 extern void rel_loader_call_mode_draw(void);
 extern void rel_loader_unload(void);
-extern void ac_setup_init(void);
-extern void ac_setup_main(void);
-extern void ac_setup_draw(void);
-extern void ac_setup_exit(void);
 extern void error_disp_init(void);
 extern void error_disp_main(void);
 extern void error_disp_draw(void);
@@ -33,21 +30,6 @@ extern void mode_submode_noop_exit(void);
 extern void rel_loader_call_submode_init(void);
 extern void rel_loader_call_submode_main(void);
 extern void rel_loader_call_submode_exit(void);
-extern void ac_setup_motor_init(void);
-extern void ac_setup_motor_main(void);
-extern void ac_setup_motor_exit(void);
-extern void ac_setup_com_init(void);
-extern void ac_setup_com_main(void);
-extern void ac_setup_com_exit(void);
-extern void ac_setup_magcard_init(void);
-extern void ac_setup_magcard_main(void);
-extern void ac_setup_magcard_exit(void);
-extern void ac_setup_dimmclear_init(void);
-extern void ac_setup_dimmclear_main(void);
-extern void ac_setup_dimmclear_exit(void);
-extern void ac_setup_calibration_init(void);
-extern void ac_setup_calibration_main(void);
-extern void ac_setup_calibration_exit(void);
 
 void mode_reset_camera_window(void);
 

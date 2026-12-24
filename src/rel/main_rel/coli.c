@@ -32,6 +32,7 @@
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 #include "rel/main_rel/background_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 /* stcoli_unload */
 typedef struct StcoliNode StcoliNode;
@@ -341,7 +342,6 @@ typedef struct {
     f32 pos_x;
 } CapsuleDrawNode;
 
-extern s16 stage_get_course_id(void);
 extern void mathutil_mtxA_rigid_inv_tf_vec(void *, Vec3 *);
 extern CourseCellState *stcoli_cell_states;
 extern f32 main_float_max;

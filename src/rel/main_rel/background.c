@@ -28,6 +28,8 @@
 #include "mathutil_lc.h"
 #include "version.h"
 #include "game/rand.h"
+#include "rel/main_rel/coli_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 /* the background module's per-background name-match rule: type 0 prefix, 1 exact, 2 suffix; a NULL name ends a list */
 typedef struct {
@@ -59,7 +61,6 @@ typedef struct {
 extern void load_unlock_file(char *path);
 extern AvModelArchive *background_model_archive;
 extern struct AvTextureList *background_texture_list;
-extern void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
 #ifdef __MWERKS__
 extern void bg_san_set_creature_prev_pos(const f32 *pos, s32 index);
 #else
@@ -154,14 +155,12 @@ extern s32 mathutil_str_equal(const char *, const char *);
 extern u32 background_get_view_count_mask();
 extern s16 game_get_submode(void);
 extern u8 result_mode;
-extern u8 stage_is_file_load_disabled(void);
 extern s32 av_frame_wait_draw_done(void);
 extern void av_load_free_texture_list(void *textures);
 extern void av_load_free_model_archive(void *archive);
 extern void background_draw_joint_model_func(JointModel *burner, Skeleton *skeleton, u8 *indices);
 #include "game/scene_work.h"
 extern void car_get_pos(u32 index, void *out);
-extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 extern void mathutil_mtxA_from_scale_uniform(f32);
 extern u32 game_rand_seed;
 #include "game/game_main.h"
@@ -169,7 +168,6 @@ extern u32 game_rand_seed;
 extern void background_init_start_grid(void);
 extern void bg_common_init(void);
 extern void background_reset_object_anims(void);
-extern s16 stage_get_course_id(void);
 extern void bg_common_update(void);
 extern void background_update_common(void);
 extern void bg_common_draw(void);
@@ -215,7 +213,6 @@ extern void *car_get_progress(s32 index);
 extern u32 car_get_flags(int index);
 extern u32 camera_get_current_view_flags(void);
 extern u8 live_camera_get_course_record_kind(void);
-extern u32 coli_get_draw_area_flags(void *pos, u32 mask);
 extern u32 camera_is_fix_mode(void);
 extern void mathutil_mtxA_rigid_inv_tf_origin(MtxOriginVec *);
 #include "mathutil_data.h"

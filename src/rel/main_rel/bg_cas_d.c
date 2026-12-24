@@ -35,8 +35,8 @@ typedef struct {
 #include "game/scene_work.h"
 #include "mathutil_data.h"
 #include "dol/gx_state_cache.h"
+#include "rel/main_rel/coli_api.h"
 extern void bg_met_setup_sprite_tev(int, int);
-extern u32 coli_get_trigger_area_flags(void *pos, u32 mask);
 extern void objput_draw_model(void *value);
 extern void objput_set_cull_radius_scale(f32 scale);
 extern void objput_set_alpha(f32 alpha);

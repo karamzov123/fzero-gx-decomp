@@ -17,7 +17,6 @@ extern void background_update_common(void);
 extern void background_draw_common(void);
 extern void background_init_common(void);
 extern u32 background_get_view_count_mask(void);
-extern void screen_effect_free_heap(void);
 extern void *ord_tbl_get_entry(s32);
 extern void *ord_tbl_alloc_node(s32);
 extern void bg_for_draw_green_light();
@@ -29,6 +28,7 @@ void bg_for_load(void) {
 
 #include "rel/main_rel/bg_san.h"
 #include "dol/gx_state_cache.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 extern void bg_for_init_spot_lights();
 

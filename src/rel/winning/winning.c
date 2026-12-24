@@ -45,6 +45,8 @@ typedef struct LiveCamera {
 #include "game/rob.h"
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 typedef struct WinCpuDriver {
     u32 flags;
@@ -179,10 +181,6 @@ extern void LightMain(u8 *buf);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
-extern void StageCalc(void);
-extern void StageDisp(void);
-extern void stage_unload(void);
-extern void stage_load(u32);
 extern void FogMain(void);
 extern void FogOff();
 extern void car_init_load_entry(s8, CarEntry *);
@@ -214,9 +212,6 @@ extern void sound_stream_fade(s32, s16);
 extern void sound_stream_fade(u32, s32);
 #endif
 extern void debug_text_printf(const char *, ...);
-extern void debug_text_puts(const char *);
-extern void debug_text_set_pos_in_cells(int, int);
-extern void debug_text_set_color(u8);
 extern u8 memcard_get_busy_slots(void);
 extern void memcard_init_game_save(void);
 extern s32 memcard_update_game_save(void);

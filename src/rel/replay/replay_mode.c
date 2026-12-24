@@ -38,6 +38,7 @@ extern void (*game_replay_event_reader)(void);
 #include "font.h"
 #include "rel/main_rel/sound_api.h"
 #include "rel/main_rel/sel_static_disp_api.h"
+#include "rel/main_rel/driver_api.h"
 
 extern u32 replay_read_bits(u8 *stream, u32 *pos, u32 bits);
 extern MachineRecord *game_get_machine_records_ptr(void);
@@ -58,7 +59,6 @@ extern void game_set_start_flags(s32);
 extern void game_clear_start_flags(s32);
 extern void game_get_race_state(RaceState *);
 extern void hud_hide_all(void);
-extern void debug_text_clear(void);
 extern u32 game_run_frame(void);
 #include "rel/main_rel/task_manager.h"
 extern void fade_set_color(GXColor color);

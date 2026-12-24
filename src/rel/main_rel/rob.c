@@ -29,6 +29,7 @@
 #include "game/rob.h"
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/driver_api.h"
 
 /* A model file a character wears or carries besides its own models. */
 typedef struct {
@@ -92,8 +93,6 @@ extern s32 ord_tbl_get_entry_index(void *entry);
 extern void objput_queue_model(AvModel *);
 extern void objput_queue_model_at_entry(AvModel *, s32);
 extern void debug_text_printf(const char *format, ...);
-extern void debug_text_set_pos_in_cells(int, int);
-extern void debug_text_set_color(u8 color_code);
 extern void free_camera_set_view(Vec3 *, Vec3 *, s16);
 extern void render_claim_clear_color(GXColor color);
 extern void OSResizeAlloc(void *, u32);

@@ -42,6 +42,7 @@
 #include "rel/main_rel/screen.h"
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 
 typedef float f32;
@@ -141,7 +142,6 @@ extern void phys_reset_obj(PhysObj *obj, u8 *str);
 extern void phys_copy_placements(void);
 extern void phys_init_obj(s16 type, s16 index, PhysObj * obj);
 extern void phys_place_objs_on_stage(void);
-extern s16 stage_get_course_id(void);
 extern void phys_set_obj_flags(void *base, u64 mask);
 extern BgCasCoinSpawner *bg_cas_get_coin_spawner(void);
 extern void phys_alloc_tables(void);

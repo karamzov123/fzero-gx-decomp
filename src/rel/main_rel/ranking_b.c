@@ -17,9 +17,9 @@ extern void alloc_recreate_main_heap(void);
 #include "rel/main_rel/background_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/sound_api.h"
+#include "rel/main_rel/ranking_api.h"
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect();
 extern s32 LGDestroyForceEffect(u32 value);
@@ -29,9 +29,7 @@ extern u32 StaffRollIsActive(void);
 extern void event_finish_current(void);
 extern void bitmap_cache_setup(int index, int flag);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s16 value);
 extern void bitmap_load_to_heap(s16 index, u32 heap_id);
@@ -144,7 +142,6 @@ extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect();
 extern s32 LGDestroyForceEffect(u32 value);
@@ -154,9 +151,7 @@ extern u32 StaffRollIsActive(void);
 extern void event_finish_current(void);
 extern void bitmap_cache_setup(int index, int flag);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s16 value);
 extern void bitmap_load_to_heap(s16 index, u32 heap_id);
@@ -314,7 +309,6 @@ extern void alloc_recreate_main_heap(void);
 
 
 extern u8 ac_setup_magcard_state[8];
-extern void force_effect_start_spring(void *);
 extern void force_effect_play_test_pulse();
 extern void LGStopForceEffect();
 extern s32 LGDestroyForceEffect(u32 value);
@@ -324,9 +318,7 @@ extern u32 StaffRollIsActive(void);
 extern void event_finish_current(void);
 extern void bitmap_cache_setup(int index, int flag);
 
-extern void force_effect_start_spring(void *entry);
 
-extern void force_effect_stop_all_but_spring(void *entry);
 extern s16 bitmap_cache_touch(s16 value, BitmapCache *entry);
 extern void bitmap_free_keep_heap(s16 value);
 extern void bitmap_load_to_heap(s16 index, u32 heap_id);

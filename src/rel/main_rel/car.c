@@ -45,6 +45,7 @@
 #include "rel/main_rel/camera_api.h"
 #include "rel/main_rel/game_api.h"
 #include "rel/main_rel/spline_api.h"
+#include "rel/main_rel/screen_effect_api.h"
 
 /* car_draw_body_emblem */
 typedef struct {
@@ -462,7 +463,6 @@ extern void shadowmap_update(void *);
 extern void shadowmap_queue_quad(void *, GXColor *);
 extern void effect_free_type(s32 id);
 extern void effect_car_spawn_car_hit(s8, s8);
-extern s16 stage_get_course_id(void);
 void car_test_init_cars(Car *cars);
 extern void burner_create_car_burners(void *, void *);
 extern s8 screen_is_wide(void);

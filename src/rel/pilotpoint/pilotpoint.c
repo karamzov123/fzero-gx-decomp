@@ -49,6 +49,7 @@ typedef struct PPScene {
 #include "font_color.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/screen.h"
+#include "rel/main_rel/driver_api.h"
 #ifdef __MWERKS__
 extern f32 mathutil_sin(s16);
 #else
@@ -98,7 +99,6 @@ extern void load_free_mode_bitmaps(s16);
 extern void bitmap_cache_open(int, int);
 extern void bitmap_cache_close(int);
 extern void screen_fade_set_alpha(f32);
-extern void debug_text_clear(void);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *h, u8 track);

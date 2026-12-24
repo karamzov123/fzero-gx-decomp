@@ -38,6 +38,7 @@
 #include "dol/gx_state_cache.h"
 #include "rel/main_rel/perspective.h"
 #include "rel/main_rel/background_api.h"
+#include "rel/main_rel/driver_api.h"
 
 #define EFFECT_MODEL(index) ((void *)effect_models->entries[index].model)
 
@@ -836,7 +837,6 @@ extern void bg_draw_sprite(BgSprite *sprite);
 extern void ptclput_init(void);
 extern void ptclput_free(void);
 extern void ptclput_reset(void);
-extern void debug_text_puts(const char *);
 extern void GXCopyTex(void* dest, u8 clear);
 extern void mathutil_mtxA_rigid_inv_tf_origin(void *);
 extern void mathutil_mtxA_rigid_inv_tf_vec(Vec3 *, Vec3 *);

@@ -14,6 +14,8 @@
 #include "mathutil_mtxA_translate_y.h"
 #include "mathutil_mtxA_y_axis_scaled.h"
 #include "psvec.h"
+#include "rel/main_rel/coli_api.h"
+#include "rel/main_rel/driver_api.h"
 
 /* one course line entry (0x80 bytes); coli_get_road_width measures it */
 typedef struct LineEntry {
@@ -52,11 +54,7 @@ extern f32 enemy_ctrl_line_scale;
 extern f32 coli_get_road_width(LineEntry *, f32 *);
 extern u8 *enemy_ctrl_get_line_data(void);
 extern u8 *coli_get_state(void);
-extern void coli_calc_road_frames(s32 index, f32 t, void *curve_cache);
-extern s32 coli_find_sect_at_distance(f32 *, s32, f32);
-extern void debug_text_set_pos_in_cells(s32, s32);
 extern void debug_text_printf(const char *, ...);
-extern void debug_text_puts(const char *);
 extern void mathutil_mtxA_rotate_z(s32);
 s16 get_line_unread_minus_one = -1;
 

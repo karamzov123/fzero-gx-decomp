@@ -52,6 +52,9 @@
 #include "font_color.h"
 #include "rel/main_rel/archive.h"
 #include "rel/main_rel/perspective.h"
+#include "rel/main_rel/driver_api.h"
+#include "rel/main_rel/phys_api.h"
+#include "rel/main_rel/ranking_api.h"
 
 
 
@@ -369,14 +372,6 @@ extern void rep_memcard_init(TaskManager *);
 extern void rep_memcard_exit(void);
 extern s32 rep_memcard_is_busy(void);
 extern void rep_memcard_set_next_state(s32);
-extern void ranking_alloc(void);
-extern void ranking_free(void);
-extern s32 ranking_load_course(s32);
-extern void ranking_set_has_new_record(u32);
-extern void ranking_set_new_record_index(u32);
-extern void force_effect_set_car_state(s32, RacerStatus *);
-extern void force_effect_reset(s32);
-extern void force_effect_update(s32);
 extern void bitmap_cache_open_in_heap(s32, s32, s32);
 extern void bitmap_cache_close(int);
 extern char *bg_win_translate_string(char *name);
@@ -531,7 +526,6 @@ extern void sound_send_track_command(int track, u32 command, int command_value);
 extern void sound_send_system_command(int bank, u32 command, int command_value);
 extern void sound_countdown_play(s32);
 extern void driver_set_color_for_car(Car *, s32);
-extern void debug_text_clear(void);
 extern void debug_print_enable(void);
 extern void debug_print_disable(void);
 extern int memcard_is_card_inserted(int);
@@ -558,13 +552,6 @@ extern u32 face_get_heap(void);
 extern void reset_exec(void);
 extern void reset_force(void);
 extern void fix_camera_set_pose(GameVec *, GameVec *, GameVec *);
-extern void phys_init(void);
-extern void phys_free(void);
-extern void phys_restart(void);
-extern void PhysObjDisp(void);
-extern void PhysObjPostDisp(void);
-extern void PhysObjCalc(void);
-extern void PhysShadowPreRend(void);
 extern void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course);
 extern void ghost_free(void);
 extern void ghost_setup_race(s32);
