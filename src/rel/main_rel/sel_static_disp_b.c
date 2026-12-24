@@ -437,7 +437,7 @@ void result_draw_to_menu(void);
 void result_draw_mission(void);
 void result_draw_none(void);
 void result_init(void);
-void GameResultCtrl(void);
+void GameResultCtrl(void *context);
 void result_list_reset_scroll(void);
 void result_list_set_page_rows(u8 mode);
 void result_none_init(void);
@@ -2236,7 +2236,7 @@ void result_draw_row_car_name(s32 list_kind, ResultCarNameRow *entry) {
     font_reset();
     font_set_type(22);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+    font_set_vertex_callback(result_set_right_scissor);
     font_set_z(47.0f);
     font_enable_uppercase();
     font_set_space_scale(0.5f);
@@ -2295,7 +2295,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
 
     if (in_4_5_6_9_10(list_kind)) {
         font_reset();
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_outline);
+        font_set_vertex_callback(result_set_right_scissor_outline);
         font_set_vertex_callback_param(0.0f);
         font_set_align(8);
         font_set_pos((row->x_offset + 180 + row->detail_slide_x), (row->draw_y + 21));
@@ -2414,7 +2414,7 @@ void result_draw_row_name(s32 list_kind, const ResultNameRow *row) {
         font_reset();
         font_set_type(21);
         font_enable_flags(0x80000000);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_skew);
+        font_set_vertex_callback(result_set_right_scissor_skew);
         if (in_8_9_10(list_kind) || in_4_5_6_9_10(list_kind)) {
             font_set_pos((row->x_offset + 166 + row->detail_slide_x), (row->draw_y + 11));
         } else if (in_0_1(list_kind)) {
@@ -2489,7 +2489,7 @@ void result_draw_row_race_points(s32 list_kind, ResultRacePointsRow *obj) {
     }
     font_reset();
     font_set_type(0x1B);
-    font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+    font_set_vertex_callback(result_set_right_scissor);
     font_set_pos(x, y);
     font_set_z(47.0f);
     font_set_align(2);
@@ -2567,7 +2567,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_reset();
         font_set_type(0x15);
         font_enable_flags(0x80000000);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_skew);
+        font_set_vertex_callback(result_set_right_scissor_skew);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_z(47.0f);
         font_set_scale(0.8f, 1.0f);
@@ -2577,7 +2577,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_reset();
         font_set_type(0x15);
         font_enable_flags(0x80000000);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor_skew);
+        font_set_vertex_callback(result_set_right_scissor_skew);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
         font_set_z(47.0f);
         font_set_scale(0.8f, 1.0f);
@@ -2613,14 +2613,14 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
         font_set_type(0x12);
         font_enable_flags(0x80000000);
         font_set_pos((row->detail_slide_x + 0x1C0), y);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+        font_set_vertex_callback(result_set_right_scissor);
         font_set_z(47.0f);
         font_print(buf);
     } else {
         font_reset();
         font_set_type(0x12);
         font_set_pos((x + row->detail_slide_x), y);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+        font_set_vertex_callback(result_set_right_scissor);
         font_set_z(47.0f);
         font_printf("%04d", row->total_points);
         packet = result_points_font_packet;
@@ -2647,7 +2647,7 @@ void result_draw_row_value(s32 list_kind, const ResultValueRow *row) {
             font_reset();
             font_set_type(0x1A);
             font_set_pos((row->rank_slide_x + 24), (row->draw_y + 28));
-            font_set_vertex_callback((FontVertexCallback)result_set_left_scissor);
+            font_set_vertex_callback(result_set_left_scissor);
             font_set_z(47.0f);
             font_printf("%2d", diff);
         }
@@ -2683,7 +2683,7 @@ void result_draw_row_win_count(s32 list_kind, const ResultWinCountRow *row) {
         font_set_align(1);
         font_set_pos((x + 0x22), (y + 0x18));
         font_set_z(44.0f);
-        font_set_vertex_callback((FontVertexCallback)result_set_right_scissor);
+        font_set_vertex_callback(result_set_right_scissor);
         font_printf("%d", n >= 99 ? 99 : n);
     }
 }

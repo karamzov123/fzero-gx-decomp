@@ -254,7 +254,7 @@ void sprite_two_color_callback(const FontDrawPacket *packet);
 void sprite_outline_callback(const struct FontDrawPacket *sprite_packet, struct FontVertex *vertices);
 void sprite_load_pixels_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_additive_callback(const FontDrawPacket *packet);
-void sprite_gradient_callback(void);
+void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, ...);
 void sprite_round_outline_callback_0deg(const FontDrawPacket *packet, FontVertex *vertices);
 void sprite_round_outline_callback_22deg(const FontDrawPacket *packet, FontVertex *vertices);
@@ -1887,7 +1887,7 @@ void sprite_additive_callback(const FontDrawPacket *packet) {
 /* fzgx:end sprite_additive_callback */
 
 /* fzgx:begin sprite_gradient_callback */
-void sprite_gradient_callback(void) {
+void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices) {
     u8 scratch[0x30];
     SpriteMaskPacket *state;
     BitmapResource *entry;

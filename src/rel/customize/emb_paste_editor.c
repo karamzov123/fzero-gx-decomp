@@ -169,7 +169,7 @@ void emb_paste_draw_machine_emblems(void);
 void emb_paste_draw_parts_list(s16 language);
 void emb_paste_draw_emblem_bank(void);
 void emb_paste_draw_machine(PasteCam *cam);
-void emblem_paste_disp(void);
+void emblem_paste_disp(void *context);
 void emb_paste_draw_help(void);
 void emb_paste_setup_light(void);
 s16 emb_paste_count_emblems(MachineEmblem *entry);
@@ -957,7 +957,7 @@ static inline void draw_part(void) {
 /* REVIEW NOTE: F-Zero AX (disc GFZJ8P Rev C, fzD.customize.rel 0x900188CC) does not call the vector setter in its version of
  * this function, and its code here differs. The use of vec_set_xyz is inferred from GX's own code:
  * plain member stores leave 2 diff lines in the second camera. */
-void emblem_paste_disp(void) {
+void emblem_paste_disp(void *context) {
     FontDrawPacket packet1;
     Matrix44 projection;
     Matrix34 matrix;
@@ -2123,7 +2123,7 @@ void emb_paste_init(void) {
     emb_paste_state.changed[2] = 0;
     emb_paste_state.changed[3] = 0;
     event_set_manager(emb_paste_state.draw_event_manager);
-    emb_paste_state.disp_event = event_set("emblem_paste_disp", (TaskCallback)emblem_paste_disp, 0, 6);
+    emb_paste_state.disp_event = event_set("emblem_paste_disp", emblem_paste_disp, 0, 6);
     emb_paste_car = alloc_from_heap(__OSCurrHeap, sizeof(Car), "emb_paste_editor.c", VERSION_SELECT(0xA3B, 0xA81, 0xA20));
     mem_util_set(emb_paste_car, 0, sizeof(Car));
     if (!(CUR.flags & 0x40000000)) {

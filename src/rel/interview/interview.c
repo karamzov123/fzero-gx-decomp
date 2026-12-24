@@ -81,12 +81,12 @@ extern void interview_init(void);
 extern void interview_main(void);
 extern void interview_exit(void);
 extern void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_event_manager);
-extern void InterviewCalc(void);
-extern void InterviewDisp(void);
+extern void InterviewCalc(void *context);
+extern void InterviewDisp(void *context);
 extern void interview_exit_scene(void *calc_event_manager, void *disp_event_manager);
 extern void interview_init_tv_logo(void);
 extern void interview_update_tv_logo(void);
-extern void tv_logo_disp(void);
+extern void tv_logo_disp(void *context);
 extern void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index);
 extern void interview_load_robs(void);
 extern void interview_exec_robs(void);
@@ -123,8 +123,8 @@ extern void interview_start_reply_talk();
 extern void interview_start_closing_talk();
 extern void interview_start_script();
 extern void interview_stop_script();
-extern void mot_light_calc(void);
-extern void mot_light_disp(void);
+extern void mot_light_calc(void *context);
+extern void mot_light_disp(void *context);
 extern void interview_start_camera();
 extern void interview_update_camera();
 /* the 0x5E-byte record at interview_script_work+0x18 that interview_update_camera and interview_start_camera hand to interview_start_camera_move and interview_calc_camera */
@@ -189,12 +189,12 @@ extern void objput_set_cull_radius_scale(f32);
 extern void mathutil_mtxA_rotate_z(s32);
 extern void objput_set_alpha(f32);
 extern s32 rob_free_lip_archive(s16 value);
-extern void StageCalc(void);
-extern void BackGroundCalc(void);
-extern void FogMain(void);
+extern void StageCalc(void *context);
+extern void BackGroundCalc(void *context);
+extern void FogMain(void *context);
 extern void FogOff(void);
-extern void StageDisp(void);
-extern void BackGroundDisp(void);
+extern void StageDisp(void *context);
+extern void BackGroundDisp(void *context);
 extern void stage_load(int);
 extern void stage_unload(void);
 extern char *car_get_file_name(s16, char *, s32);
@@ -93998,14 +93998,14 @@ void interview_init_scene(TaskManager *calc_event_manager, TaskManager *disp_eve
     interview_load_sp_winner();
     interview_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "interview.c", IV_LINE(0x758, 0x72e));
     event_set_manager(calc_event_manager);
-    event_set("InterviewCalc", (TaskCallback)InterviewCalc, 0, 5);
+    event_set("InterviewCalc", InterviewCalc, 0, 5);
     event_set_manager(disp_event_manager);
     light_init_buf(interview_light_buffer);
     event_set("LightMain", (TaskCallback)LightMain, interview_light_buffer, 3);
-    event_set("mot_light_calc", (TaskCallback)mot_light_calc, 0, 5);
-    event_set("InterviewDisp", (TaskCallback)InterviewDisp, 0, 0xB);
-    event_set("mot_light_disp", (TaskCallback)mot_light_disp, 0, 0xC);
-    event_set("tv_logo_disp", (TaskCallback)tv_logo_disp, 0, 0x1C);
+    event_set("mot_light_calc", mot_light_calc, 0, 5);
+    event_set("InterviewDisp", InterviewDisp, 0, 0xB);
+    event_set("mot_light_disp", mot_light_disp, 0, 0xC);
+    event_set("tv_logo_disp", tv_logo_disp, 0, 0x1C);
     interview_init_tv_logo();
     interview_init_stage();
     interview_load_car();
@@ -94046,7 +94046,7 @@ extern void subtitle_set_pos(s32, s32);
 extern void subtitle_set_line_spacing(f32);
 extern void subtitle_set_char_interval(s32);
 extern void subtitle_update(void);
-void InterviewCalc(void) {
+void InterviewCalc(void *context) {
     if (interview_flags & (~0x7fffffff)) {
         interview_update_debug();
     }
@@ -94080,7 +94080,7 @@ void InterviewCalc(void) {
 
 extern void *free_camera_get(void);
 
-void InterviewDisp(void) {
+void InterviewDisp(void *context) {
     free_camera_get();
     if (!((pad_any_buttons.held.analog >> 9) & 1) && (interview_flags & 2147483648U) != 0) {
         interview_draw_debug();
@@ -94244,7 +94244,7 @@ void interview_update_tv_logo(void) {
 }
 
 extern void mathutil_mtxA_rotate_y(s32);
-void tv_logo_disp(void) {
+void tv_logo_disp(void *context) {
     void *object;
     s16 i;
     u8 *base;
@@ -94368,7 +94368,7 @@ void interview_load_rob(s16 chara_id, s16 slot, s16 entry_index) {
     }
 
     event_set_manager(interview_scene_disp_event_manager);
-    event_set("RobDispClip", (TaskCallback)RobDispClip, obj, 10);
+    event_set("RobDispClip", RobDispClip, obj, 10);
 }
 
 extern s16 sels_get_partner_chara_id(s16, s16);
@@ -94558,7 +94558,7 @@ void interview_load_sp_winner(void) {
         obj->lod = 1;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], interview_str_motion_int_wait);
         event_set_manager(interview_scene_calc_event_manager);
-        event_set("RobExec", (TaskCallback)RobExec, obj, 10);
+        event_set("RobExec", RobExec, obj, 10);
         event_set("sp_winners_set", (TaskCallback)sp_winners_set, obj, 11);
         break;
     case 8:
@@ -94566,7 +94566,7 @@ void interview_load_sp_winner(void) {
         obj->lod = 3;
         rob_set_motion_by_name(obj, &obj->slots[ROB_BODY], "WIN_WAIT");
         event_set_manager(interview_scene_calc_event_manager);
-        event_set("RobExec", (TaskCallback)RobExec, obj, 10);
+        event_set("RobExec", RobExec, obj, 10);
         break;
     }
     if (obj->color != color) {
@@ -94669,13 +94669,13 @@ void interview_free_sp_winner(void) {
 void interview_init_stage(void) {
 
     event_set_manager(interview_scene_calc_event_manager);
-    event_set("StageCalc", (TaskCallback)StageCalc, 0, 0x15);
-    event_set("BackGroundCalc", (TaskCallback)BackGroundCalc, 0, 0x17);
+    event_set("StageCalc", StageCalc, 0, 0x15);
+    event_set("BackGroundCalc", BackGroundCalc, 0, 0x17);
     event_set_manager(interview_scene_disp_event_manager);
-    event_set("FogMain", (TaskCallback)FogMain, 0, 4);
+    event_set("FogMain", FogMain, 0, 4);
     event_set("FogOff", (TaskCallback)FogOff, 0, 0x1d);
-    event_set("StageDisp", (TaskCallback)StageDisp, 0, 7);
-    event_set("BackGroundDisp", (TaskCallback)BackGroundDisp, 0, 10);
+    event_set("StageDisp", StageDisp, 0, 7);
+    event_set("BackGroundDisp", BackGroundDisp, 0, 10);
     stage_load(0x31);
 }
 /* Unknown retail object: .data 0x640F4, a word 0x10 between the interview_init_stage and interview_load_car string literals; no reader found. */
@@ -95820,7 +95820,7 @@ void interview_stop_script(InterviewWork *self) {
 }
 
 
-void mot_light_calc(void) {
+void mot_light_calc(void *context) {
 
     light_load_spec(&interview_light_pos.x);
     GXInitLightPos(interview_light_obj, interview_light_pos.x, interview_light_pos.y, interview_light_pos.z);
@@ -95833,7 +95833,7 @@ void mot_light_calc(void) {
 }
 
 // mot_light_disp: empty in retail (single blr).
-void mot_light_disp(void) {
+void mot_light_disp(void *context) {
 }
 
 

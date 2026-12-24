@@ -99,15 +99,15 @@ extern void mode_submode_noop_exit(void);
 
 void colchg_mode_main(void);
 void colchg_mode_draw(void);
-void light_calc(void);
+void light_calc(void *context);
 void colchg_submode_init(void);
-void colchg_menu_disp(void);
+void colchg_menu_disp(void *context);
 void colchg_selcar_disp(Car *cars);
 void colchg_selmate_disp(Car *cars);
 void colchg_chgcol_disp(Car *cars);
-void colchg_ezsel_disp(void);
-void colchg_save_disp(void);
-void colchg_load_disp(void);
+void colchg_ezsel_disp(void *context);
+void colchg_save_disp(void *context);
+void colchg_load_disp(void *context);
 void colchg_load_cars(void);
 s32 colchg_car_from_above_view_callback(Car *car);
 s32 colchg_car_from_below_view_callback(Car *car);
@@ -146,7 +146,7 @@ void _prolog(void) {
     av_material_set_ambient_color(0.25f, 0.25f, 0.25f);
     event_set_manager(colchg_disp_event_manager);
     event_set("LightMain", (TaskCallback)LightMain, colchg_light_buf, 2);
-    event_set("light_calc", (TaskCallback)light_calc, 0, 3);
+    event_set("light_calc", light_calc, 0, 3);
     for (i = 0; i < 2; i++) {
         render_view_init(&colchg_views[i], 0x200, 0x200);
         render_view_alloc_image(&colchg_views[i]);
@@ -200,7 +200,7 @@ void _epilog(void) {
 void colchg_menu_init(void) {
     // Creates the display event of the menu.
     event_set_manager(colchg_disp_event_manager);
-    colchg_disp_event = event_set("colchg_menu_disp", (TaskCallback)colchg_menu_disp, 0, 8);
+    colchg_disp_event = event_set("colchg_menu_disp", colchg_menu_disp, 0, 8);
     fade_begin(1, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_menu_init */
@@ -450,7 +450,7 @@ void colchg_chgcol_exit(void) {
 // Register the easy-selection display callback and retain its menu handle.
 void colchg_ezsel_init(void) {
     event_set_manager(colchg_disp_event_manager);
-    colchg_disp_event = event_set("colchg_ezsel_disp", (TaskCallback)colchg_ezsel_disp, 0, 8);
+    colchg_disp_event = event_set("colchg_ezsel_disp", colchg_ezsel_disp, 0, 8);
 }
 /* fzgx:end colchg_ezsel_init */
 
@@ -493,7 +493,7 @@ void colchg_ezsel_exit(void) {
 // Register the save-screen callback and reset the color-change save state.
 void colchg_save_init(void) {
     event_set_manager(colchg_disp_event_manager);
-    colchg_disp_event = event_set("colchg_save_disp", (TaskCallback)colchg_save_disp, 0, 8);
+    colchg_disp_event = event_set("colchg_save_disp", colchg_save_disp, 0, 8);
     mode_next = 10;
 }
 /* fzgx:end colchg_save_init */
@@ -521,7 +521,7 @@ void colchg_save_exit(void) {
 void colchg_load_init(void) {
     colchg_load_cars();
     event_set_manager(colchg_disp_event_manager);
-    colchg_disp_event = event_set("colchg_load_disp", (TaskCallback)colchg_load_disp, 0, 8);
+    colchg_disp_event = event_set("colchg_load_disp", colchg_load_disp, 0, 8);
     fade_begin(1, 15, colchg_disp_event_manager);
 }
 /* fzgx:end colchg_load_init */
@@ -549,7 +549,7 @@ void colchg_load_exit(void) {
 /* fzgx:end colchg_load_exit */
 
 /* fzgx:begin colchg_menu_disp */
-void colchg_menu_disp(void) {
+void colchg_menu_disp(void *context) {
     s8 i;
 
     font_set_pos(160.0f, 50.0f);
@@ -710,7 +710,7 @@ void colchg_chgcol_disp(Car *cars) {
 
 /* fzgx:begin colchg_ezsel_disp */
 #include "rel/main_rel/car_name.h"
-void colchg_ezsel_disp(void) {
+void colchg_ezsel_disp(void *context) {
     char name[0x20];
 
     debug_text_set_pos_in_cells(0x14, 0x14);
@@ -719,21 +719,21 @@ void colchg_ezsel_disp(void) {
 /* fzgx:end colchg_ezsel_disp */
 
 /* fzgx:begin colchg_save_disp */
-void colchg_save_disp(void) {
+void colchg_save_disp(void *context) {
     debug_text_set_pos_in_cells(0x14, 0x14);
     debug_text_printf("Save?\n");
 }
 /* fzgx:end colchg_save_disp */
 
 /* fzgx:begin colchg_load_disp */
-void colchg_load_disp(void) {
+void colchg_load_disp(void *context) {
     debug_text_set_pos_in_cells(0x14, 0xA);
     debug_text_printf("Select Load Data\n");
 }
 /* fzgx:end colchg_load_disp */
 
 /* fzgx:begin light_calc */
-void light_calc(void) {
+void light_calc(void *context) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     LightObj light;
     Vec3 dir;

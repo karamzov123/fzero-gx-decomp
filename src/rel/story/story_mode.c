@@ -170,7 +170,7 @@ extern void ghost_set_story_ghost(s32);
 
 void Scenario_Init(StoryContext *context, StoryTrigger *triggers, RaceState *race);
 void Scenario_Main(StoryContext *context);
-void Scenario_Disp(void);
+void Scenario_Disp(void *context);
 void story_mode_main(void);
 void story_mode_draw(void);
 void story_mode_submode_init(void);
@@ -5406,7 +5406,7 @@ s32 story_mode_game_race_start_init(RaceState *race) {
     event_set_manager(story_mode_main_event_manager);
     story_mode_scenario_main_event = event_set("Scenario_Main", (TaskCallback)Scenario_Main, &story_mode_scenario_context, 1);
     event_set_manager(story_mode_draw_event_manager);
-    story_mode_scenario_disp_event = event_set("Scenario_Disp", (TaskCallback)Scenario_Disp, &story_mode_scenario_context, 1);
+    story_mode_scenario_disp_event = event_set("Scenario_Disp", Scenario_Disp, &story_mode_scenario_context, 1);
     event_set_manager(story_mode_draw_event_manager);
     story_mode_wait_timer = 420;
     return 0;

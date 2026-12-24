@@ -4,6 +4,8 @@ goto to a label followed by `return x;`      -> return x;
 goto to the step at the end of a loop        -> a for loop with that step, and continue
 goto to an empty label at the end of a loop  -> continue
 goto to the line after the loop              -> break
+goto to the end of a void function           -> return;
+if (c) goto a label further down its block   -> if (!c) { ... }
 Kept only where the object code is the same in all three regions; a label without users goes too.
 """
 import re
@@ -29,6 +31,46 @@ def parent_loop(lines, i, a):
                 if re.match(r'\s*switch\b', lines[k]):
                     return None
     return None
+
+
+FLIP = {'==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
+
+
+def negate(c):
+    m = re.fullmatch(r'([\w.\[\]>()-]+?) (==|!=|<=|>=|<|>) ([\w.-]+)', c)
+    if m and m[1].count('(') == m[1].count(')') and not re.search(r'\.\d|\d\.', c):
+        return f'{m[1]} {FLIP[m[2]]} {m[3]}'
+    if re.fullmatch(r'![\w.>\[\]-]+(\([^()]*\))?', c):
+        return c[1:]
+    return '!' + c if re.fullmatch(r'\w+(\([^()]*\))?', c) else f'!({c})'
+
+
+def skips(lines, lb, at, users, a):
+    """The last goto of a label becomes an if around the lines it skips."""
+    i = users[-1]
+    if i > at:
+        return
+    m = re.match(r'(\s*)if \((.*)\) goto ' + lb + ';' + NOTE + '$', lines[i])
+    s, e = i, i
+    if not m and re.match(r'\s*goto ' + lb + ';' + NOTE + '$', lines[i]) and lines[i + 1].strip() == '}':
+        s = i - 1
+        while s > a and not lines[s].rstrip().endswith('{'):
+            s -= 1
+        m = re.match(r'(\s*)if \((.*)\) \{$', lines[s]); e = i + 1
+        if any(x.strip() and not re.match(r'\s*/\*.*\*/$', x) for x in lines[s + 1:i]):
+            return
+    if not m:
+        return
+    body = lines[e + 1:at]; d = 0
+    for l in body:
+        d += l.count('{') - l.count('}')
+        if d < 0:
+            return
+    if d:
+        return
+    body = ['    ' + l if l.strip() and not l.startswith('#') else l for l in body]
+    rest = lines[at + 1:] if len(users) == 1 else lines[at:]
+    yield lb, '\n'.join(lines[:s] + [f'{m[1]}if ({negate(m[2])}) {{'] + body + [m[1] + '}'] + rest)
 
 
 def variants(t):
@@ -59,6 +101,9 @@ def variants(t):
             if ret:
                 yield lb, put(ret[1])
                 continue
+            if n == b and re.match(r'(static |inline |extern )*void\b(?! \*)', lines[a]):
+                yield lb, put('return;')
+            yield from skips(lines, lb, at, users, a)
             lo = [parent_loop(lines, i, a) for i in users]
             if all(lo) and len(set(lo)) == 1:
                 s, e = lo[0]

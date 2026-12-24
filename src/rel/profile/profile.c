@@ -4515,7 +4515,7 @@ static inline void profile_load_partner_robs(s16 index, struct ProfileState *sta
         rob_load(&profile_state.partners[i].rob, sels_get_partner_chara_id(index, i), state->rob_lod_mask, state->rob_color_mask);
         rob_set_motion(&profile_state.partners[i].rob, &profile_state.partners[i].rob.slots[ROB_BODY], name);
         event_set_manager(profile_calc_event_manager);
-        profile_partner_rob_events[i] = event_set(profile_str_rob_exec, (TaskCallback)RobExec, &profile_state.partners[i].rob, 8);
+        profile_partner_rob_events[i] = event_set(profile_str_rob_exec, RobExec, &profile_state.partners[i].rob, 8);
     }
 }
 
@@ -4533,7 +4533,7 @@ void profile_driver_main(void) {
         name = strtable_find(&profile_state.pilot.rob.slots[ROB_BODY].skeleton->motions->names, profile_motion_names[0]);
         rob_set_motion(rob, &profile_state.pilot.rob.slots[ROB_BODY], name);
         event_set_manager(profile_calc_event_manager);
-        profile_driver_rob_event = event_set(profile_str_rob_exec, (TaskCallback)RobExec, rob, 8);
+        profile_driver_rob_event = event_set(profile_str_rob_exec, RobExec, rob, 8);
         profile_load_partner_robs(index, &profile_state, name);
         profile_state.rob_load_state = 4;
         profile_state.anim_flags = 0;
@@ -4589,7 +4589,7 @@ void profile_movie_init(void);
 void profile_movie_main(void);
 void profile_movie_exit(void);
 s16 profile_update_movie(void);
-void profile_set_scissor(void);
+void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
 /* --- rel/profile/profile_driver_exit.c --- */
 
@@ -4923,6 +4923,6 @@ s16 profile_update_movie(void) {
 /* --- rel/profile/profile_set_scissor.c --- */
 
 #include "rel/profile/profile_shared.h"
-void profile_set_scissor(void) {
+void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices) {
     gx_cache_set_scissor(profile_scissor_rect.x, profile_scissor_rect.y, profile_scissor_rect.width, profile_scissor_rect.height);
 }

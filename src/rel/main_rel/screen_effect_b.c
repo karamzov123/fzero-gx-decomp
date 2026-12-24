@@ -330,7 +330,7 @@ static inline int stage_is_fog_view(u32 channel, s32 *out_channel) {
     return channel < count;
 }
 
-void StageCalc(void) {
+void StageCalc(void *context) {
     FogChannel *cur;
     FogChannel *prev;
     FogChannel *next;
@@ -438,7 +438,7 @@ void StageCalc(void) {
 
 
 
-void StageDisp(void) {
+void StageDisp(void *context) {
     CourseFile **coli;
     u32 i;
     CourseCellState *runtime;

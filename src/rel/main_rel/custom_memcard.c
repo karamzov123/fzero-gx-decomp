@@ -26,7 +26,7 @@ typedef struct {
 } CustomMemcardAsync;
 
 void CustomMemcardMain(void);
-void CustomMemcardDisp(void);
+void CustomMemcardDisp(void *context);
 void custom_memcard_game_init(void);
 void custom_memcard_game_process(void);
 void custom_memcard_save_init(void);
@@ -89,7 +89,7 @@ void custom_memcard_init(TaskManager *main_manager, TaskManager *disp_manager) {
     event_set_manager(main_manager);
     custom_memcard_main_event_id = event_set("CustomMemcardMain", (TaskCallback)CustomMemcardMain, 0, 8);
     event_set_manager(disp_manager);
-    custom_memcard_disp_event_id = event_set("CustomMemcardDisp", (TaskCallback)CustomMemcardDisp, 0, 8);
+    custom_memcard_disp_event_id = event_set("CustomMemcardDisp", CustomMemcardDisp, 0, 8);
 }
 
 void CustomMemcardMain(void) {
@@ -106,7 +106,7 @@ void CustomMemcardMain(void) {
     }
 }
 
-void CustomMemcardDisp(void) {
+void CustomMemcardDisp(void *context) {
 }
 
 void custom_memcard_exit(void) {

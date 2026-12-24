@@ -52,7 +52,7 @@ extern u8 game_progress_is_subtitles_on(void);
 extern void bitmap_cache_open(s32 index, s32 flag);
 extern void bitmap_cache_close(s32 index);
 
-void RepMemcardEvent(void);
+void RepMemcardEvent(void *context);
 void rep_memcard_state_init(void);
 void rep_memcard_state_wait(void);
 void rep_memcard_state_action_init(void);
@@ -84,7 +84,7 @@ void rep_memcard_init(TaskManager *event_manager) {
     rep_memcard_event_manager = event_manager;
     rep_memcard_event_id = -1;
     event_set_manager(event_manager);
-    rep_memcard_event_id = event_set("RepMemcardEvent", (TaskCallback)RepMemcardEvent, 0, 18);
+    rep_memcard_event_id = event_set("RepMemcardEvent", RepMemcardEvent, 0, 18);
     rep_memcard_prev_state = -1;
     rep_memcard_state = -1;
     rep_memcard_next_state = -1;
@@ -95,7 +95,7 @@ void rep_memcard_init(TaskManager *event_manager) {
     memcard_init_file_lists();
 }
 
-void RepMemcardEvent(void) {
+void RepMemcardEvent(void *context) {
     if (rep_memcard_next_state >= 0) {
         rep_memcard_prev_state = rep_memcard_state;
         rep_memcard_state = rep_memcard_next_state;

@@ -245,8 +245,8 @@ void ghost_draw_cars(void);
 extern void bitmap_cache_close(int);
 extern void bitmap_destroy_heap(s32);
 #include "rel/main_rel/task_manager.h"
-void GhostCalc(void);
-void GhostDisp(void);
+void GhostCalc(void *context);
+void GhostDisp(void *context);
 extern s32 DVDConvertPathToEntrynum(const char *pathPtr);
 void ghost_decode_file(void);
 void ghost_set_selected(s32 index);
@@ -791,9 +791,9 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
     ghost_calc_event_manager = a;
     ghost_disp_event_manager = b;
     event_set_manager(a);
-    ghost_calc_event = event_set("GhostCalc", (TaskCallback)GhostCalc, 0, 0x1D);
+    ghost_calc_event = event_set("GhostCalc", GhostCalc, 0, 0x1D);
     event_set_manager(b);
-    ghost_disp_event = event_set("GhostDisp", (TaskCallback)GhostDisp, 0, 0x1A);
+    ghost_disp_event = event_set("GhostDisp", GhostDisp, 0, 0x1A);
     ghost_too_big_to_save = 0;
     ghost_next_state = -1;
     ghost_result = 0;
@@ -852,7 +852,7 @@ void ghost_load(TaskManager *a, TaskManager *b, u8 race_type, u8 course) {
 
 /* fzgx-tu: GhostCalc */
 
-void GhostCalc(void) {
+void GhostCalc(void *context) {
     
     s32 next;
     if ((s32)ghost_active == 0) return;
@@ -877,7 +877,7 @@ void GhostCalc(void) {
 
 // Runs the draw function of the current ghost state.
 
-void GhostDisp(void) {
+void GhostDisp(void *context) {
     u32 value;
 
     if ((s32)ghost_active == 0) {

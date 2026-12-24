@@ -1239,7 +1239,7 @@ enum {
     STARTER_PASS_CENTER
 };
 
-void StarterDisp(void) {
+void StarterDisp(void *context) {
     Vec *vertices;
     StarterBoxFace *face;
     AvModelArchive **models;

@@ -51,7 +51,7 @@ void FogInit(void) {
     }
 }
 
-void FogMain(void) {
+void FogMain(void *context) {
     if (stcoli_data != 0 && (s8)fog_update_disabled == 0) {
         u32 idx = camera_get_current_view();
 

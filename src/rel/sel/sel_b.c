@@ -552,12 +552,12 @@ extern s16 sels_use_normal_car_map;
 
 
 
-extern void SelMagCardCheckDisp(void);
-extern void SelMagCardBuyDisp(void);
-extern void SelChallengerWaitDisp(void);
-extern void SelMagCardSucceedDisp(void);
+extern void SelMagCardCheckDisp(void *context);
+extern void SelMagCardBuyDisp(void *context);
+extern void SelChallengerWaitDisp(void *context);
+extern void SelMagCardSucceedDisp(void *context);
 extern void stage_draw_select(u32, u32, u32, u32, u32, u32, f32);
-extern void SelModeDisp(void);
+extern void SelModeDisp(void *context);
 extern s16 sel_get_screen_step(RaceSelect *self, s32 index);
 extern u8 memcard_get_busy_slots(void);
 extern int memcard_is_card_inserted(int index);
@@ -566,7 +566,7 @@ extern MachineRecord *game_get_machine_records_ptr(void);
 extern int memcard_get_game_card_serial(SelCardSerial *);
 extern void SelComDisp(void *task, f32 overwritten_float);
 extern u32 game_progress_is_master_class_unlocked(void);
-extern void SelChallengerStandbyDisp(void);
+extern void SelChallengerStandbyDisp(void *context);
 extern u32 game_progress_is_diamond_cup_unlocked(void);
 extern u32 game_progress_is_ax_cup_unlocked(s32 for_grand_prix);
 extern s32 game_progress_is_course_owned(u8);
@@ -1484,7 +1484,7 @@ void sel_disp_vs_debug_text(RaceSelect *select) {
 
 
 
-void SelModeDisp(void) {
+void SelModeDisp(void *context) {
     s32 active;
     s32 is_master_unlocked;
     s16 mode;
@@ -1896,7 +1896,7 @@ static void sel_disp_debug_course_select(CourseSelectPanel *panel) {
     }
 }
 
-void SelCourseDisp(void) {
+void SelCourseDisp(void *context) {
     s16 mode;
     u8 font_index;
     u16 count;
@@ -2114,7 +2114,7 @@ static void sel_stripped_card_report(const char **s) {
 /* fzgx:end sel_disp_car_name_grid */
 
 /* fzgx:begin SelCarMapDisp */
-void SelCarMapDisp(void) {
+void SelCarMapDisp(void *context) {
     if ((race_select.flags & 0x40000000) != 0 &&
         sels_use_normal_car_map == 0) {
         sel_disp_car_map_ac();
@@ -5587,7 +5587,7 @@ void sel_disp_magcard_data_message(s16 x, s16 y) {
 /* fzgx:end sel_disp_magcard_data_message */
 
 /* fzgx:begin SelMagCardDataDisp */
-void SelMagCardDataDisp(void) {
+void SelMagCardDataDisp(void *context) {
     Config config;
     FontDrawPacket desc;
     FontDrawPacket last;
@@ -5692,7 +5692,7 @@ void SelMagCardDataDisp(void) {
 /* fzgx:end SelMagCardDataDisp */
 
 /* fzgx:begin SelCautionDisp */
-void SelCautionDisp(void) {
+void SelCautionDisp(void *context) {
     FontDrawPacket packet;
 
     packet = sprite_default_packet;
@@ -5736,39 +5736,39 @@ void SelCautionDisp(void) {
 /* fzgx:begin SelMagCardCheckDisp */
 // SelMagCardCheckDisp: empty in retail (single blr).
 
-void SelMagCardCheckDisp(void) {
+void SelMagCardCheckDisp(void *context) {
 }
 /* fzgx:end SelMagCardCheckDisp */
 
 /* fzgx:begin SelMagCardBuyDisp */
 // SelMagCardBuyDisp: empty in retail (single blr).
 
-void SelMagCardBuyDisp(void) {
+void SelMagCardBuyDisp(void *context) {
 }
 /* fzgx:end SelMagCardBuyDisp */
 
 /* fzgx:begin SelMagCardSucceedDisp */
 // SelMagCardSucceedDisp: empty in retail (single blr).
 
-void SelMagCardSucceedDisp(void) {
+void SelMagCardSucceedDisp(void *context) {
 }
 /* fzgx:end SelMagCardSucceedDisp */
 
 /* fzgx:begin SelMagNameInputDisp */
-void SelMagNameInputDisp(void) {
+void SelMagNameInputDisp(void *context) {
     sels_disp_time_left();
 }
 /* fzgx:end SelMagNameInputDisp */
 
 /* fzgx:begin SelChallengerStandbyDisp */
-void SelChallengerStandbyDisp(void) {
+void SelChallengerStandbyDisp(void *context) {
     sels_disp_time_left();
     sel_disp_challenger_common();
 }
 /* fzgx:end SelChallengerStandbyDisp */
 
 /* fzgx:begin SelChallengerWaitDisp */
-void SelChallengerWaitDisp(void) {
+void SelChallengerWaitDisp(void *context) {
     sels_disp_time_left();
     sel_disp_challenger_common();
 }
@@ -6665,7 +6665,7 @@ void sel_disp_challenger_title(void) {
 /* fzgx:end sel_disp_challenger_title */
 
 /* fzgx:begin SelCardAllDisp */
-void SelCardAllDisp(void) {
+void SelCardAllDisp(void *context) {
     
     s32 old_page;
     s32 index;
@@ -7640,7 +7640,7 @@ void sel_disp_opponent_wait_message(void) {
 /* fzgx:end sel_disp_opponent_wait_message */
 
 /* fzgx:begin SelStartYourEngineDisp */
-void SelStartYourEngineDisp(void) {
+void SelStartYourEngineDisp(void *context) {
     char text[0x100];
     FontDrawPacket packet;
     u32 lang = main_language == 5 ? 0 : main_language;
@@ -7726,7 +7726,7 @@ void SelStartYourEngineDisp(void) {
 /* fzgx:end SelStartYourEngineDisp */
 
 /* fzgx:begin SelRecordDisp */
-void SelRecordDisp(void) {
+void SelRecordDisp(void *context) {
     RaceSelect *globals;
 
     sels_disp_course_background(sel_record_course_id, 1, 0);

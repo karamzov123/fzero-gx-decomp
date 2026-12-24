@@ -199,11 +199,11 @@ u8 ax_get_course_index(u8 value);
 u8 ax_get_car_number(u8 value);
 void ax_get_dummy_course_record(u8 unused, AxCourseRecord *data);
 void check_reset(void);
-void Check(void);
-void CheckDisp(void);
+void Check(void *context);
+void CheckDisp(void *context);
 void check_draw_overhead_tags(void);
 void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
-void check_setup_tag_ortho(void);
+void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
 s8 check_get_car_with_port(s8 car_index);
 
 /* TU A (retail accessory.c 107900..128DD8): .data 3F510..405C0 and .bss 86ED0..8975C. The string literals used by the
@@ -952,19 +952,17 @@ void accessory_push_nodes_from_sphere(Accessory *self, s32 idx, f32 radius, f32 
         f32 dist_sq_center;
 
         /* retail keeps the skip flag test as a branch to the common increment tail */
-        if ((*e).flags & 1) {
-            goto next; /* skip to the loop increment tail */
+        if (!((*e).flags & 1)) {
+            dx = (*e).pos.x - center.x;
+            dy = (*e).pos.y;
+            dy -= center.y;
+            dz = (*e).pos.z;
+            dz -= center.z;
+            dist_sq_center = mathutil_sum_of_sq_3(dx, dy, dz);
+            if (dist_sq_center < sq) {
+                psvec_sub_scale_add(&e->pos, &center, r * mathutil_rsqrt(dist_sq_center), &d, &e->pos);
+            }
         }
-        dx = (*e).pos.x - center.x;
-        dy = (*e).pos.y;
-        dy -= center.y;
-        dz = (*e).pos.z;
-        dz -= center.z;
-        dist_sq_center = mathutil_sum_of_sq_3(dx, dy, dz);
-        if (dist_sq_center < sq) {
-            psvec_sub_scale_add(&e->pos, &center, r * mathutil_rsqrt(dist_sq_center), &d, &e->pos);
-        }
-    next:
         i += 1;
         e++;
     }

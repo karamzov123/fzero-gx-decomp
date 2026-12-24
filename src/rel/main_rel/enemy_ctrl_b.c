@@ -520,7 +520,7 @@ extern void sprite_set_wide_anchor(u32 value);
 extern void sprite_clear_wide_anchor(void);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
-extern void sprite_gradient_callback(void);
+extern void sprite_gradient_callback(const FontDrawPacket *packet, FontVertex *vertices);
 #ifdef __MWERKS__
 extern u32 sprite_printf_outline(u32, u32, const char *, f32, ...);
 #else
@@ -3356,7 +3356,7 @@ void hud_draw_outlined_text(f32 x, f32 y, const char *text, f32 alpha) {
     font_enable_flags(0x80000000);
 #endif
     font_set_pos(x, y);
-    font_set_vertex_callback((FontVertexCallback)sprite_gradient_callback);
+    font_set_vertex_callback(sprite_gradient_callback);
     font_set_z(1.0f);
     font_printf(text);
 }

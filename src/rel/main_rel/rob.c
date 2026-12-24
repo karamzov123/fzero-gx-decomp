@@ -257,7 +257,7 @@ void car_restore_all_player_control(void);
 s32 car_is_debug_enabled(void);
 void car_set_debug_enabled(u8 value);
 void car_measure_lod_draw_times(void);
-void SetAllCarLOD(void);
+void SetAllCarLOD(void *context);
 void car_load_story_model(void);
 void car_free_story_model(void);
 void car_draw_story_model(void *mtx);

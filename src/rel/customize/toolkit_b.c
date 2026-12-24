@@ -144,7 +144,7 @@ extern void objput_draw_model(void *);
 extern void objput_draw_model_at_entry(void *obj, s32 index);
 extern void parts_set_color_record(void *);
 extern void sprite_draw_nine_slice_margins(void *, f32, f32, f32, f32, f32, f32);
-s32 customize_color_change_view_callback(void);
+s32 customize_color_change_view_callback(void *context);
 extern s32 customize_is_garage_slot_changed(s16);
 void customize_draw_category_tabs(s16 x, s16 y, s16 z, s16 step, s32 no_pilot);
 void customize_draw_color_sliders(s16 x, s16 y, s16 z);
@@ -153,7 +153,7 @@ extern void SelS_DispSpriteBG(void);
 extern void sels_disp_button_guide(u32 buttons);
 extern void sels_disp_message_bar_full(void *);
 extern char *parts_get_name(s16, char *, s16);
-s32 customize_item_shop_view_callback(void);
+s32 customize_item_shop_view_callback(void *context);
 void customize_draw_tickets(s16 x, s16 y, s16 z, s16 step, s32 amount);
 extern void customize_get_visible_range(s16 *, s16 *, int);
 void customize_draw_item_shop_list(s16 x, s16 y, s16 z);
@@ -161,7 +161,7 @@ extern void sprite_set_offset(s32, s32);
 extern void sprite_set_alpha_scale(f32);
 extern void sprite_draw_window(void *, f32, f32, f32, f32, f32);
 void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected);
-s32 customize_parts_shop_view_callback(void);
+s32 customize_parts_shop_view_callback(void *context);
 void customize_draw_scroll_bar(s16 x, s16 y, s16 z, f32 width, f32 height, f32 position, f32 length);
 void customize_draw_parts_shop_list(s16 x, s16 y, s16 z);
 extern u32 parts_get_color_byte(u32, s16);
@@ -175,7 +175,7 @@ extern s32 game_progress_is_item_new(s16);
 extern s32 game_progress_is_item_owned(s16);
 extern char *game_progress_get_item_kind_name(s16, s16, char *);
 extern char * game_progress_get_item_name(s16, s16, char *);
-s32 customize_parts_select_view_callback(void);
+s32 customize_parts_select_view_callback(void *context);
 void customize_draw_parts_select_list(s16 x, s16 y, s16 z);
 extern s16 game_progress_count_owned_cars(void);
 extern s32 game_progress_is_car_owned(s16);
@@ -1243,7 +1243,7 @@ void customize_draw_garage_menu(s16 kind) {
 #undef SETUP_SPRITE
 #undef SET_COLOR
 
-s32 customize_parts_shop_view_callback(void) {
+s32 customize_parts_shop_view_callback(void *context) {
     PartInfo *item;
 
     item = &customize_shop_parts[customize_panel.index];
@@ -1285,7 +1285,7 @@ s32 customize_parts_shop_view_callback(void) {
     return 0;
 }
 
-s32 customize_item_shop_view_callback(void) {
+s32 customize_item_shop_view_callback(void *context) {
     CustomizeShopItem *item;
     CustomizeShape *shape;
     Car *machine;
@@ -1398,7 +1398,7 @@ void customize_draw_base(void) {
 }
 
 /* The three chosen parts: the category being picked blinks, the other two are faint unless all are shown. */
-s32 customize_parts_select_view_callback(void) {
+s32 customize_parts_select_view_callback(void *context) {
     s16 i;
     s16 index;
     s16 controller;
@@ -1492,7 +1492,7 @@ s32 customize_parts_select_view_callback(void) {
     return 0;
 }
 
-s32 customize_color_change_view_callback(void) {
+s32 customize_color_change_view_callback(void *context) {
     s16 index;
 
     index = customize_state.garage_slot;
@@ -2263,7 +2263,7 @@ void customize_draw_item_shop_list(s16 x, s16 y, s16 z) {
     }
 }
 
-void CD_PartsShopDisp(void) {
+void CD_PartsShopDisp(void *context) {
     FontDrawPacket pkt;
     s16 first;
     s16 last;
@@ -2279,7 +2279,7 @@ void CD_PartsShopDisp(void) {
 #if VERSION != VERSION_JPN
     customize_render_views[0].aspect = get_aspect_ratio();
 #endif
-    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_parts_shop_view_callback, NULL);
+    render_view_draw(&customize_render_views[0], customize_parts_shop_view_callback, NULL);
     customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
 #if VERSION == VERSION_JPN
     if (customize_shop_part_count > 6)
@@ -2810,7 +2810,7 @@ void customize_draw_pilot_card(s16 car, s16 x, s16 y, s16 z, f32 alpha, f32 scal
     }
 }
 
-void CD_PartsSelDisp(void) {
+void CD_PartsSelDisp(void *context) {
     s16 language;
     FontDrawPacket packet;
 
@@ -2830,7 +2830,7 @@ void CD_PartsSelDisp(void) {
         customize_render_views[0].top = 0.0f;
         customize_render_views[0].width = customize_render_views[0].scissor_width;
         customize_render_views[0].height = customize_render_views[0].scissor_height;
-        render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_parts_select_view_callback, NULL);
+        render_view_draw(&customize_render_views[0], customize_parts_select_view_callback, NULL);
         customize_draw_parts_select_list(166, 214, 200);
         cat = customize_panel.category;
 #if VERSION == VERSION_JPN
@@ -3273,7 +3273,7 @@ void customize_draw_color_sliders(s16 x, s16 y, s16 z) {
 }
 
 /* The colour page of the part selection: the chosen part's row over the colour panel. */
-void CD_ColChgDisp(void) {
+void CD_ColChgDisp(void *context) {
     FontDrawPacket pkt;
     char text[64];
     s16 language;
@@ -3289,7 +3289,7 @@ void CD_ColChgDisp(void) {
     customize_render_views[0].top = 0.0f;
     customize_render_views[0].width = customize_render_views[0].scissor_width;
     customize_render_views[0].height = customize_render_views[0].scissor_height;
-    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_color_change_view_callback, NULL);
+    render_view_draw(&customize_render_views[0], customize_color_change_view_callback, NULL);
     SelS_DispSpriteBG();
     if (customize_is_garage_slot_changed(customize_state.garage_slot) == 1) {
         sels_disp_button_guide(TOOLKIT_B_MODE_B);
@@ -3659,7 +3659,7 @@ void customize_draw_selector(s16 x, s16 y, s16 z, s32 image) {
 /* The machine shop: the 7x7 grid, three rows at a time. F-Zero AX's debug build (GFZJ8P Rev C, fzD.customize.rel
    0x90032620) gave the order the clip rectangle is set in, the variable shared by the first scan and the row loop,
    and the two cell flags taken as 1 or 0. */
-void CD_CarShopDisp(void) {
+void CD_CarShopDisp(void *context) {
     FontDrawPacket pkt;
     FontDrawPacket view;
     s16 first;
@@ -3917,7 +3917,7 @@ void customize_draw_car_select_cell(s16 x, s16 y, s16 z, s16 unused, s16 unavail
 }
 
 /* The garage's machine grid, written as CD_CarShopDisp is (AX fzD.customize.rel 0x90032620). */
-void CD_FZCarSelDisp(void) {
+void CD_FZCarSelDisp(void *context) {
     FontDrawPacket pkt;
     FontDrawPacket view;
     s16 first;
@@ -4070,7 +4070,7 @@ static inline void customize_draw_garage_slot_spec(s16 index, FontVertexCallback
     }
 }
 
-void CD_SaveNoSel(void) {
+void CD_SaveNoSel(void *context) {
     FontDrawPacket pkt;
     f32 scale;
     f32 turn;
@@ -4236,7 +4236,7 @@ static void customize_set_shop_top_frame(FontDrawPacket *packet, s32 selected) {
     }
 }
 
-void CD_ShopTopDisp(void) {
+void CD_ShopTopDisp(void *context) {
     FontDrawPacket sprite;
     FontDrawPacket frame;
     s16 i;
@@ -4333,7 +4333,7 @@ void CD_ShopTopDisp(void) {
     sels_disp_button_guide(TOOLKIT_B_MODE_A);
 }
 
-void CD_ItemShopDisp(void) {
+void CD_ItemShopDisp(void *context) {
     FontDrawPacket pkt;
     s16 first;
     s16 last;
@@ -4352,7 +4352,7 @@ void CD_ItemShopDisp(void) {
 #if VERSION != VERSION_JPN
     customize_render_views[0].aspect = get_aspect_ratio();
 #endif
-    render_view_draw(&customize_render_views[0], (RenderViewCallback)customize_item_shop_view_callback, NULL);
+    render_view_draw(&customize_render_views[0], customize_item_shop_view_callback, NULL);
     customize_draw_tickets(552, 25, 5, 15, game_progress.tickets);
 #if VERSION == VERSION_JPN
     if (customize_shop_item_count > 5)
@@ -4552,7 +4552,7 @@ void customize_draw_top_menu_item(s16 x, s16 y, s16 z, s16 item, s32 selected) {
     sprite_draw_nine_slice(&pkt, 136.0f, 100.0f, 8.0f, 8.0f);
 }
 
-void CustomizeMemcardDisp(void) {
+void CustomizeMemcardDisp(void *context) {
 #if VERSION != VERSION_JPN
     char text[0x108];
 #endif
@@ -4592,7 +4592,7 @@ void CustomizeMemcardDisp(void) {
 #endif
 }
 
-void CustomizeTopDisp(void) {
+void CustomizeTopDisp(void *context) {
     FontDrawPacket pkt;
     s16 i;
 

@@ -85,11 +85,11 @@ extern void mathutil_mtxA_rotate_z_s_c(f32, f32);
 #include "mathutil_data.h"
 
 void check_reset(void);
-void Check(void);
-void CheckDisp(void);
+void Check(void *context);
+void CheckDisp(void *context);
 void check_draw_overhead_tags(void);
 void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model, u8 is_view_space, u8 is_rival, u8 is_low, f32 persp_tan);
-void check_setup_tag_ortho(void);
+void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices);
 void check_draw_tag_text(DisplayData *tag);
 s8 check_get_car_with_port(s8 car_index);
 
@@ -109,7 +109,7 @@ void check_reset(void) {
     check_show_tag_text[0] = 0;
 }
 
-void Check(void) {
+void Check(void *context) {
     s16 item;
     u32 i;
     u32 j;
@@ -160,7 +160,7 @@ static inline f32 remap(f32 x, f32 x0, f32 y0, f32 x1, f32 y1) {
     return (y0 * x1 - y1 * x0) / (x1 - x0) + x * ((y1 - y0) / (x1 - x0));
 }
 
-void CheckDisp(void) {
+void CheckDisp(void *context) {
     s32 player;
     f32 dist;
     u32 target;
@@ -624,7 +624,7 @@ void check_draw_marker_tag(void *mtx, struct Vec3 *normal, u8 *text, void *model
 
 
 
-void check_setup_tag_ortho(void) {
+void check_setup_tag_ortho(const FontDrawPacket *packet, FontVertex *vertices) {
     Mtx44 out;
 
     C_MTXOrtho(&out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
@@ -659,7 +659,7 @@ void check_draw_tag_text(DisplayData *tag)
     font_set_z(-depth);
     mathutil_mtxA_project_to_screen(&vec, (void *)&vec, scale);
     font_set_pos(vec.x, vec.y);
-    font_set_vertex_callback((FontVertexCallback)check_setup_tag_ortho);
+    font_set_vertex_callback(check_setup_tag_ortho);
     font_enable_shadow();
     font_set_align(0x11);
     if (tag->scale < 0.5f) {

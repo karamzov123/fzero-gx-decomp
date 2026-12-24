@@ -81,7 +81,7 @@ f32 StaffRollInit(u32 style, u32 roll_index, f32 speed) {
     return speed;
 }
 
-void StaffRollMain(void) {
+void StaffRollMain(void *context) {
     u8 index;
 
     if (staff_roll_finished == 0) {
@@ -103,7 +103,7 @@ void StaffRollMain(void) {
     }
 }
 
-void StaffRollDisp(void) {
+void StaffRollDisp(void *context) {
     s8 style;
     u32 is_active;
     style = staff_roll_style;

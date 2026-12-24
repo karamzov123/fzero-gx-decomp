@@ -1208,7 +1208,7 @@ void background_start(void) {
  * step byte; counter 1 holds while game_get_submode returns 0x27) that wrap at 6885000 and are mirrored as floats,
  * then runs the background's update handler while its index is positive and background_is_3p_or_4p is 0 (fewer than three
  * views), and background_update_common otherwise. */
-void BackGroundCalc(void) {
+void BackGroundCalc(void *context) {
     u32 viewports;
     s32 i;
 
@@ -1267,7 +1267,7 @@ void background_set_add_color(BackgroundColor *color) {
     current_background.add_color = *color;
 }
 
-void BackGroundDisp(void) {
+void BackGroundDisp(void *context) {
     u32 viewports;
     f32 near;
     f32 far;

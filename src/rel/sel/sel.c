@@ -588,7 +588,7 @@ void sel_free_stream_buffer(void **handle);
 void sel_store_aram_cursor(u32 *cursor);
 u32 sel_is_game_data_loaded(void);
 u8 sel_is_game_data_load_started(void);
-void memcard_load_calc(void);
+void memcard_load_calc(void *context);
 void sel_memcard_check_init(void);
 void sel_memcard_check_main(void);
 // sel_memcard_check_exit: empty in retail (single blr). void sel_memcard_check_exit(void);
@@ -619,14 +619,14 @@ extern void game_set_player_entrants(u8, TitleSlotInfo *);
 extern struct ADXTHandle *ADXT_Create(s32, void *, s32);
 extern void sound_bgm_play_new(void *, u32);
 extern void sels_set_time_limit(s32);
-extern void SelModeDisp(void);
+extern void SelModeDisp(void *context);
 s32 sel_disp_event;
 u32 sel_screen_frame_counter;
 extern void sels_set_player_decision(s16, u32, u32);
 extern u8 sel_secret_course_music;
 extern u8 sels_music_0_on;
 extern u8 sels_music_1_on;
-extern void SelCourseDisp(void);
+extern void SelCourseDisp(void *context);
 extern void ghost_clear_race_ghosts(void);
 extern int game_progress_is_course_owned(u8);
 u16 sel_course_decide_frames;
@@ -651,7 +651,7 @@ RenderView sel_rob_views[4];
 extern void sels_clear_player_state(void *);
 extern void car_map_init_sel(s16 *, s16, void *, s16, s16);
 extern void sels_set_machine_records(void *);
-extern void SelCarMapDisp(void);
+extern void SelCarMapDisp(void *context);
 extern int memcard_get_game_card_serial(s64 *);
 extern void sel_show_custom_car_models(void);
 extern s32 memcard_enabled;
@@ -661,10 +661,10 @@ extern Car *sels_get_emblem_car_model(u8);
 extern void sel_hide_custom_car_models(void);
 extern void fade_stop(void);
 extern void sels_init_car_color_sets(void);
-extern void SelStartYourEngineDisp(void);
+extern void SelStartYourEngineDisp(void *context);
 #include "game/game_main.h"
 extern s32 load_is_busy(void);
-extern void SelRecordDisp(void);
+extern void SelRecordDisp(void *context);
 extern void record_init(void);
 extern void cmd_code_init(void *value);
 extern u8 sel_record_course_id;
@@ -696,23 +696,23 @@ extern void sels_set_player_rob_motion(s16, s16, void *, void *, s32, const char
 extern void av_load_init_archive_textures(void *, void *);
 extern void sels_exit_machine_config(void *, void *, void *, void *, void *, void *);
 extern void sels_free_custom_car_models(MachineParts *parts);
-extern void SelMagCardCheckDisp(void);
+extern void SelMagCardCheckDisp(void *context);
 #include "game/scene_models.h"
 extern void *mdlload_texture_list(void *);
 extern s16 sels_get_car_chara_id(s16);
 extern s16 sels_get_partner_chara_id(s16, s16);
 extern s16 sels_get_partner_num(s16);
-extern void SelMagCardDataDisp(void);
+extern void SelMagCardDataDisp(void *context);
 Rob sel_pilots[4];    /* the mode of each player */
 extern u32 sels_get_time_left(void);
 extern void av_load_free_texture_list(void *);
-extern void SelMagCardBuyDisp(void);
-extern void SelMagNameInputDisp(void);
+extern void SelMagCardBuyDisp(void *context);
+extern void SelMagNameInputDisp(void *context);
 extern void name_entry_init(void *main_manager, void *disp_manager, u8 port);
 extern void name_entry_confirm(void);
 extern s32 name_entry_update(void);
 extern void name_entry_exit(void);
-extern void SelChallengerStandbyDisp(void);
+extern void SelChallengerStandbyDisp(void *context);
 extern u8 link_stub_one(void);
 Rob sel_partner_robs[4][2]; /* and the ones that come with it */
 s32 sel_magcard_load_state;
@@ -724,9 +724,9 @@ extern int link_stub_zero_c(void);
 extern int link_is_state(void);
 #define link_is_state(records) (link_is_state)()
 #endif
-extern void SelChallengerWaitDisp(void);
-extern void SelCautionDisp(void);
-extern void SelCardAllDisp(void);
+extern void SelChallengerWaitDisp(void *context);
+extern void SelCautionDisp(void *context);
+extern void SelCardAllDisp(void *context);
 extern void memcard_forget_game_card(void);
 u8 sel_challenger_standby_frames;
 extern void car_load_array(Car *, CarLoadEntry *, s8);
@@ -772,7 +772,7 @@ extern u32 memcard_has_succeeded(void);
 extern void memcard_start_request(u8, u8, MemcardRequest *);
 extern void load_game_progress_from_save(void);
 u32 sel_game_data_loaded;
-extern void SelMagCardSucceedDisp(void);
+extern void SelMagCardSucceedDisp(void *context);
 extern void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float);
 u8 sel_game_data_load_started;
 SelAfterMemcardFlags sel_after_memcard_flags;
@@ -1309,7 +1309,7 @@ void sel_mode_init(void) {
     s16 previous;
 
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = (event_set("SelModeDisp", (TaskCallback)SelModeDisp, 0, 8));
+    sel_disp_event = (event_set("SelModeDisp", SelModeDisp, 0, 8));
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     audio = ((u8 *)sound_streams);
     sel_screen_frame_counter = 0;
@@ -1571,7 +1571,7 @@ void sel_course_init(void) {
     s32 v;
 
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelCourseDisp", (TaskCallback)SelCourseDisp, 0, 8);
+    sel_disp_event = event_set("SelCourseDisp", SelCourseDisp, 0, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
 #if VERSION != VERSION_JPN
@@ -2226,7 +2226,7 @@ void sel_machine_init(void) {
     }
     event_set_manager(sel_draw_event_manager);
     if (sel_disp_event == -1) {
-        sel_disp_event = event_set("SelCarMapDisp", (TaskCallback)SelCarMapDisp, 0, 8);
+        sel_disp_event = event_set("SelCarMapDisp", SelCarMapDisp, 0, 8);
     }
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
@@ -2642,7 +2642,7 @@ void sel_machine_exit(void) {
 
 void sel_start_your_engine_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelStartYourEngineDisp", (TaskCallback)SelStartYourEngineDisp, 0, 8);
+    sel_disp_event = event_set("SelStartYourEngineDisp", SelStartYourEngineDisp, 0, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
@@ -2706,7 +2706,7 @@ void sel_start_your_engine_exit(void) {
 
 void sel_record_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = (event_set("SelRecordDisp", (TaskCallback)SelRecordDisp, 0, 8));
+    sel_disp_event = (event_set("SelRecordDisp", SelRecordDisp, 0, 8));
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
@@ -3786,7 +3786,7 @@ void sel_magcard_init(void) {
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelMagCardCheckDisp", (TaskCallback)SelMagCardCheckDisp, 0, 8);
+    sel_disp_event = event_set("SelMagCardCheckDisp", SelMagCardCheckDisp, 0, 8);
     sels_set_time_limit(480);
     sel_next_screen = -1;
 }
@@ -3956,7 +3956,7 @@ void sel_magcard_data_init(void) {
                     names, 1);
     }
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelMagCardDataDisp", (TaskCallback)SelMagCardDataDisp, 0, 8);
+    sel_disp_event = event_set("SelMagCardDataDisp", SelMagCardDataDisp, 0, 8);
     if (sel_magcard_load_state == 1) {
         sels_set_time_limit(0x1E0);
     } else {
@@ -4157,7 +4157,7 @@ void sel_magcard_data_exit(void) {
 
 void sel_magcard_buy_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelMagCardBuyDisp", (TaskCallback)SelMagCardBuyDisp, 0, 8);
+    sel_disp_event = event_set("SelMagCardBuyDisp", SelMagCardBuyDisp, 0, 8);
     sels_set_time_limit(480);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
@@ -4223,7 +4223,7 @@ void sel_magcard_buy_exit(void) {
 /* fzgx:begin sel_mag_name_input_init */
 void sel_mag_name_input_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelMagNameInputDisp", (TaskCallback)SelMagNameInputDisp, 0, 8);
+    sel_disp_event = event_set("SelMagNameInputDisp", SelMagNameInputDisp, 0, 8);
     sels_set_time_limit(3600);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
@@ -4287,7 +4287,7 @@ void sel_mag_name_input_exit(void) {
 /* fzgx:begin sel_challenger_standby_init */
 void sel_challenger_standby_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelChallengerStandbyDisp", (TaskCallback)SelChallengerStandbyDisp, 0, 8);
+    sel_disp_event = event_set("SelChallengerStandbyDisp", SelChallengerStandbyDisp, 0, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     sels_set_time_limit(900);
@@ -4390,7 +4390,7 @@ void sel_challenger_wait_init(void) {
     s32 lab_t0;
 
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelChallengerWaitDisp", (TaskCallback)SelChallengerWaitDisp, 0, 8);
+    sel_disp_event = event_set("SelChallengerWaitDisp", SelChallengerWaitDisp, 0, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     lab_t0 = 0x384;
@@ -4461,7 +4461,7 @@ void sel_challenger_wait_exit(void) {
 
 void sel_caution_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = (event_set("SelCautionDisp", (TaskCallback)SelCautionDisp, 0, 8));
+    sel_disp_event = (event_set("SelCautionDisp", SelCautionDisp, 0, 8));
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
@@ -4534,7 +4534,7 @@ s32 sel_memcard_load_event = -1;
 
 void sel_card_all_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelCardAllDisp", (TaskCallback)SelCardAllDisp, NULL, 8);
+    sel_disp_event = event_set("SelCardAllDisp", SelCardAllDisp, NULL, 8);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;
     sel_next_screen = -1;
@@ -4544,7 +4544,7 @@ void sel_card_all_init(void) {
     if (memcard_enabled != 0) {
         memcard_forget_game_card();
         event_set_manager(sel_main_event_manager);
-        sel_memcard_load_event = event_set("memcard_load_calc", (TaskCallback)memcard_load_calc, &sel_card_load_calc_arg, 8);
+        sel_memcard_load_event = event_set("memcard_load_calc", memcard_load_calc, &sel_card_load_calc_arg, 8);
     }
     sound_bgm_play_new(sound_streams->bgm, 3);
     race_select.screen_states->sound_delay = 0x4F;
@@ -6128,7 +6128,7 @@ u8 sel_is_game_data_load_started(void) {
 /* fzgx:end sel_is_game_data_load_started */
 
 /* fzgx:begin memcard_load_calc */
-void memcard_load_calc(void) {
+void memcard_load_calc(void *context) {
     MemcardRequest request;
     if (memcard_get_busy_slots() != 0) return;
     if ((memcard_enabled) != 0 && memcard_is_card_inserted(1) != 0) {
@@ -6265,7 +6265,7 @@ void sel_custdata_load_exit(void) {
 
 void sel_magcard_succeed_init(void) {
     event_set_manager(sel_draw_event_manager);
-    sel_disp_event = event_set("SelMagCardSucceedDisp", (TaskCallback)SelMagCardSucceedDisp, 0, 8);
+    sel_disp_event = event_set("SelMagCardSucceedDisp", SelMagCardSucceedDisp, 0, 8);
     sels_set_time_limit(480);
     fade_begin(1, sel_fade_frames, sel_draw_event_manager);
     sel_screen_frame_counter = 0;

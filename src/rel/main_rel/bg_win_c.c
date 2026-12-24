@@ -97,7 +97,7 @@ u8 game_result_second_gap_requested;
 s32 game_result_lap_leaders[8];
 TaskManager *game_result_second_gap_manager;
 
-void GameResultDisp(void) {
+void GameResultDisp(void *context) {
     s32 index;
     u8 mask;
     u8 flags;

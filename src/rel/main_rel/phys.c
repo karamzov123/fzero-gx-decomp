@@ -2645,7 +2645,7 @@ void PhysObjDisp(void) {
 #include "game/main_rel/phys_types.h"
 
 
-void PhysObjPostDisp(void) {
+void PhysObjPostDisp(void *context) {
 
     if (phys_shadow.flags & (1U << 31)) {
         FontDrawPacket packet = sprite_default_packet;
@@ -2899,7 +2899,7 @@ void phys_calc_objs(PhysObj *objs, s16 count) {
 #include "rel/main_rel/phys.h"
 
 
-void PhysObjCalc(void) {
+void PhysObjCalc(void *context) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
@@ -4265,7 +4265,7 @@ static void phys_stripped_model_names(char *name) {
 }
 
 /* fzgx-tu: PhysShadowPreRend */
-void PhysShadowPreRend(void) {
+void PhysShadowPreRend(void *context) {
     Camera *camera;
     f32 fov_y;
 

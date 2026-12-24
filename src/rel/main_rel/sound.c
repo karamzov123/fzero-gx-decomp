@@ -2811,47 +2811,42 @@ void sound_play_car_wall_hit_se(s32 car, f32 power) {
 
         snd = tab[off + 2];
     }
-    if (snd == 0) {
-        /* fzgx-allow: S1 no sound assigned: join the shared counter-update tail */
-        goto tail;
-    }
-    if (sound_wall_hits[id].hit_count != 0) {
-        /* fzgx-allow: S1 already counting: join the shared counter-update tail */
-        goto tail;
-    }
-    if (car_get_flags(id) & (0x800
+    if (snd != 0) {
+        if (sound_wall_hits[id].hit_count == 0) {
+            if (car_get_flags(id) & (0x800
 #if VERSION != VERSION_JPN
-                          | 0x80
+                                  | 0x80
 #endif
-                          )) {
-        return;
-    }
-    SndSendControlChange(1, 0x10, 0xB0270000, snd);
+                                  )) {
+                return;
+            }
+            SndSendControlChange(1, 0x10, 0xB0270000, snd);
 
-    {
-        f32 scale = 0.25f;
-        strength = sound_wall_hit_clamp(power * scale, 1.0f, 0.0f);
-    }
+            {
+                f32 scale = 0.25f;
+                strength = sound_wall_hit_clamp(power * scale, 1.0f, 0.0f);
+            }
 
-    if (strength < 0.125f) {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090000);
-        }
-    } else if (strength < 0.400000006f) {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090200);
-        }
-    } else if (strength < 0.75f) {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090500);
-        }
-    } else {
-        if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
-            SndSendCommand(0xA9090600);
+            if (strength < 0.125f) {
+                if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                    SndSendCommand(0xA9090000);
+                }
+            } else if (strength < 0.400000006f) {
+                if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                    SndSendCommand(0xA9090200);
+                }
+            } else if (strength < 0.75f) {
+                if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                    SndSendCommand(0xA9090500);
+                }
+            } else {
+                if (sound_is_paused == 0 && sound_active_voice_count <= 0x2D) {
+                    SndSendCommand(0xA9090600);
+                }
+            }
+
         }
     }
-
-tail:
     /* shared tail reached from three exits */
     sound_wall_hits[id].hit_count++;
     sound_wall_hits[id].idle_frames = 0;

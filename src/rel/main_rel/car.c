@@ -716,7 +716,7 @@ void car_restore_all_player_control(void);
 s32 car_is_debug_enabled(void);
 void car_set_debug_enabled(u8 value);
 void car_measure_lod_draw_times(void);
-void SetAllCarLOD(void);
+void SetAllCarLOD(void *context);
 void car_coarsen_lod(Car *car, s32 *value, s32 row);
 void car_load_story_model(void);
 void car_free_story_model(void);
@@ -8307,7 +8307,7 @@ void car_measure_lod_draw_times(void) {
 /* fzgx:end car_measure_lod_draw_times */
 
 /* fzgx:begin SetAllCarLOD */
-void SetAllCarLOD(void) {
+void SetAllCarLOD(void *context) {
     s32 i;
     u32 limit;
     Car *car;

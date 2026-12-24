@@ -880,82 +880,82 @@ void effect_draw_car_effect(void *effect);
 void effect_exit_car_effect(void *effect);
 void effect_init_car_colip(void *effect);
 void effect_update_car_colip(void *effect);
-void effect_draw_car_colip(void);
-void effect_exit_car_colip(void);
-void effect_init_dummy(void);
-void effect_update_dummy(void);
-void effect_draw_dummy(void);
-void effect_exit_dummy(void);
-void effect_init_coli_particle(void);
-void effect_update_coli_particle(void);
-void effect_draw_coli_particle(void);
-void effect_exit_coli_particle(void);
+void effect_draw_car_colip(EffectObject *effect);
+void effect_exit_car_colip(EffectObject *effect);
+void effect_init_dummy(EffectObject *effect);
+void effect_update_dummy(EffectObject *effect);
+void effect_draw_dummy(EffectObject *effect);
+void effect_exit_dummy(EffectObject *effect);
+void effect_init_coli_particle(EffectObject *effect);
+void effect_update_coli_particle(EffectObject *effect);
+void effect_draw_coli_particle(EffectObject *effect);
+void effect_exit_coli_particle(EffectObject *effect);
 void effect_init_drift_ptcl(void *obj);
 void effect_update_drift_ptcl(EffectObject *self);
 void effect_draw_drift_ptcl(EffectObject *effect);
-void effect_exit_drift_ptcl(void);
+void effect_exit_drift_ptcl(EffectObject *effect);
 void effect_init_carstab_srip01(EffectObject *effect);
 void effect_update_carstab_srip01(EffectObject *effect);
 void effect_draw_carstab_srip01(EffectObject *effect);
-void effect_exit_carstab_srip01(void);
+void effect_exit_carstab_srip01(EffectObject *effect);
 void effect_init_car_thunder01(EffectObject *effect);
 void effect_update_car_thunder01(EffectObject *effect);
 void effect_draw_car_thunder01(EffectObject *effect);
-void effect_exit_car_thunder01(void);
+void effect_exit_car_thunder01(EffectObject *effect);
 void effect_init_rocket_start_e3scn(EffectObject *data);
 void effect_update_rocket_start_e3scn(EffectObject *effect);
-void effect_draw_rocket_start_e3scn(void);
-void effect_exit_rocket_start_e3scn(void);
+void effect_draw_rocket_start_e3scn(EffectObject *effect);
+void effect_exit_rocket_start_e3scn(EffectObject *effect);
 void effect_init_rstart_e3scn_ptcl(EffectObject *out);
 void effect_update_rstart_e3scn_ptcl(EffectObject *effect);
 void effect_draw_rstart_e3scn_ptcl(EffectObject *effect);
-void effect_exit_rstart_e3scn_ptcl(void);
+void effect_exit_rstart_e3scn_ptcl(EffectObject *effect);
 void effect_init_rstart_e3scn_ptclfrag(EffectObject *out);
 void effect_update_rstart_e3scn_ptclfrag(EffectObject *p);
 void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect);
-void effect_exit_rstart_e3scn_ptclfrag(void);
+void effect_exit_rstart_e3scn_ptclfrag(EffectObject *effect);
 void effect_init_rstart_e3scn_ring(EffectObject *effect);
 void effect_update_rstart_e3scn_ring(EffectObject *effect);
 void effect_draw_rstart_e3scn_ring(EffectObject *p);
-void effect_exit_rstart_e3scn_ring(void);
+void effect_exit_rstart_e3scn_ring(EffectObject *effect);
 void effect_init_car_front_thunder(EffectObject *obj);
 void effect_update_car_front_thunder(EffectObject *effect);
 void effect_draw_car_front_thunder(EffectObject *e);
-void effect_exit_car_front_thunder(void);
+void effect_exit_car_front_thunder(EffectObject *effect);
 void effect_init_car_front_thunder_out(EffectObject *effect);
 void effect_update_car_front_thunder_out(EffectObject *effect);
 void effect_draw_car_front_thunder_out(EffectObject *effect);
-void effect_exit_car_front_thunder_out(void);
+void effect_exit_car_front_thunder_out(EffectObject *effect);
 void effect_init_car_belt(EffectObject *self);
 void effect_update_car_belt(EffectObject *self);
 void effect_draw_car_belt(EffectObject *effect);
-void effect_exit_car_belt(void);
+void effect_exit_car_belt(EffectObject *effect);
 void effect_init_car_smoke(EffectObject *obj);
 void effect_update_car_smoke(EffectObject *p);
 void effect_draw_car_smoke(EffectObject *self);
-void effect_exit_car_smoke(void);
+void effect_exit_car_smoke(EffectObject *effect);
 void effect_init_car_repair(EffectObject *self);
-void effect_exit_car_repair(void);
+void effect_exit_car_repair(EffectObject *effect);
 void effect_update_car_repair(EffectObject *effect);
 void effect_draw_car_repair(EffectObject *self);
 void effect_init_car_spark(EffectObject *self);
-void effect_exit_car_spark(void);
+void effect_exit_car_spark(EffectObject *effect);
 void effect_update_car_spark(EffectObject *obj);
 void effect_draw_car_spark(EffectObject *effect);
 void effect_init_car_thunder02(EffectObject *effect);
 void effect_update_car_thunder02(EffectObject *effect);
 void effect_draw_car_thunder02(EffectObject *object);
 void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_second_arg, u32 unused_third_arg);
-void effect_exit_car_thunder02(void);
+void effect_exit_car_thunder02(EffectObject *effect);
 void effect_init_car_thunder03(EffectObject *effect);
 void effect_update_car_thunder03(EffectObject *effect);
 void effect_draw_car_thunder03(EffectObject *effect);
-void effect_exit_car_thunder03(void);
-void effect_init_car_emergency(void);
-void effect_update_car_emergency(void);
+void effect_exit_car_thunder03(EffectObject *effect);
+void effect_init_car_emergency(EffectObject *effect);
+void effect_update_car_emergency(EffectObject *effect);
 void effect_draw_car_emergency(EffectObject *object);
 void effect_draw_car_emergency_node(EmergencyDrawNode *object);
-void effect_exit_car_emergency(void);
+void effect_exit_car_emergency(EffectObject *effect);
 void effect_init_bg_thunder01(EffectObject *p);
 void effect_exit_bg_thunder01(EffectObject *object);
 void effect_update_bg_thunder01(EffectObject *effect);
@@ -963,13 +963,13 @@ void effect_draw_bg_thunder01(EffectObject *effect);
 void effect_init_car_leaf(EffectObject *effect);
 void effect_update_car_leaf(EffectObject *obj);
 void effect_draw_car_leaf(EffectObject *obj, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2);
-void effect_exit_car_leaf(void);
+void effect_exit_car_leaf(EffectObject *effect);
 void effect_init_car_hitmark(EffectObject *effect);
-void effect_exit_car_hitmark(void);
+void effect_exit_car_hitmark(EffectObject *effect);
 void effect_update_car_hitmark(EffectObject *this);
 void effect_draw_car_hitmark(HitmarkEffect *effect);
-void effect_init_car_hitmark2(void);
-void effect_exit_car_hitmark2(void);
+void effect_init_car_hitmark2(EffectObject *effect);
+void effect_exit_car_hitmark2(EffectObject *effect);
 void effect_update_car_hitmark2(EffectObject *obj);
 void effect_draw_car_hitmark2(EffectObject *self);
 void effect_init_car_turbo_end(EffectObject *p, u32 unused1, u32 unused2, u32 unused3);
@@ -979,7 +979,7 @@ void effect_exit_car_turbo_end(EffectObject *object);
 void effect_init_car_jump_ptcl(EffectObject *object);
 void effect_update_car_jump_ptcl(EffectObject *p);
 void effect_draw_car_jump_ptcl(EffectObject *obj);
-void effect_exit_car_jump_ptcl(void);
+void effect_exit_car_jump_ptcl(EffectObject *effect);
 void effect_init_hboard_plane(void *effect);
 void effect_update_hboard_plane(void *effect);
 void effect_draw_hboard_plane(void *effect);
@@ -991,13 +991,13 @@ void effect_setup_hboard_plane_tev(void *distort_tex);
 void effect_init_car_water(EffectObject *obj);
 void effect_update_car_water(EffectObject *p);
 void effect_draw_car_water(EffectObject *e);
-void effect_exit_car_water(void);
+void effect_exit_car_water(EffectObject *effect);
 void effect_init_car_water_smoke(EffectObject *obj);
 void effect_update_car_water_smoke(EffectObject *p);
 void effect_draw_car_water_smoke(EffectObject *obj);
-void effect_exit_car_water_smoke(void);
+void effect_exit_car_water_smoke(EffectObject *effect);
 void effect_init_car_spin_atk(EffectObject *obj);
-void effect_exit_car_spin_atk(void);
+void effect_exit_car_spin_atk(EffectObject *effect);
 void effect_reset_car_spin_atk_trail(EffectObject *effect);
 void effect_update_car_spin_atk(EffectObject *e);
 void effect_draw_car_spin_atk(EffectObject *object);
@@ -1006,49 +1006,49 @@ void effect_init_car_break_smoke(EffectObject *object);
 void effect_update_car_break_smoke(u8 *effect);
 void effect_draw_car_break_smoke(EffectObject *self);
 void effect_draw_smoke_node(ArgObj *draw_node);
-void effect_exit_car_break_smoke(void);
-void effect_init_car_break_start_ptcl(void);
-void effect_exit_car_break_start_ptcl(void);
+void effect_exit_car_break_smoke(EffectObject *effect);
+void effect_init_car_break_start_ptcl(EffectObject *effect);
+void effect_exit_car_break_start_ptcl(EffectObject *effect);
 void effect_update_car_break_start_ptcl(EffectObject *effect);
 void effect_draw_car_break_start_ptcl(EffectObject *self);
-void effect_init_car_break_ptcl(void);
-void effect_exit_car_break_ptcl(void);
+void effect_init_car_break_ptcl(EffectObject *effect);
+void effect_exit_car_break_ptcl(EffectObject *effect);
 void effect_update_car_break_ptcl(EffectObject *effect);
 void effect_draw_car_break_ptcl(EffectObject *);
 void effect_init_car_break_ball(EffectObject *obj);
 void effect_update_car_break_ball(void *effect);
 void effect_draw_car_break_ball(EffectObject *object);
 void effect_draw_car_break_ball_node(BreakBallDrawNode *node);
-void effect_exit_car_break_ball(void);
+void effect_exit_car_break_ball(EffectObject *effect);
 void effect_init_car_break_ball_bomb(EffectObject *object);
 void effect_update_car_break_ball_bomb(EffectObject *p);
 void effect_draw_car_break_ball_bomb(EffectObject *object);
 void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event);
-void effect_exit_car_break_ball_bomb(void);
+void effect_exit_car_break_ball_bomb(EffectObject *effect);
 void effect_init_car_bomb_fire(EffectObject *obj);
-void effect_exit_car_bomb_fire(void);
+void effect_exit_car_bomb_fire(EffectObject *effect);
 void effect_update_car_bomb_fire(EffectObject *p);
 void effect_draw_car_bomb_fire(EffectObject *self);
 void effect_init_car_ufo(EffectObject *effect);
-void effect_exit_car_ufo(void);
+void effect_exit_car_ufo(EffectObject *effect);
 void effect_update_car_ufo(EffectObject *eff);
 void effect_draw_car_ufo(EffectObject *this);
 void effect_init_car_bomb_ctrl(EffectObject *effect);
-void effect_exit_car_bomb_ctrl(void);
+void effect_exit_car_bomb_ctrl(EffectObject *effect);
 void effect_update_car_bomb_ctrl(EffectObject *ctrl);
 void effect_draw_car_bomb_ctrl(EffectObject *effect);
 void effect_init_car_dirt(EffectObject *effect);
-void effect_exit_car_dirt(void);
+void effect_exit_car_dirt(EffectObject *effect);
 void effect_update_car_dirt(EffectObject *p);
 void effect_draw_car_dirt(EffectObject *obj);
 void effect_init_car_bomb_missile(EffectObject *object);
-void effect_exit_car_bomb_missile(void);
+void effect_exit_car_bomb_missile(EffectObject *effect);
 void effect_update_car_bomb_missile(EffectObject *effect);
 void effect_draw_car_bomb_missile(EffectObject *effect);
 void effect_init_car_bomb_missile_smoke(u8 *object);
 void effect_update_car_bomb_missile_smoke(EffectObject *obj);
 void effect_draw_car_bomb_missile_smoke(EffectObject *effect);
-void effect_exit_car_bomb_missile_smoke(void);
+void effect_exit_car_bomb_missile_smoke(EffectObject *effect);
 
 /* effect.c .data, retail order (1C698..1D628 before the first function) */
 u32 effect_unused_index_table[372] = {
@@ -1086,106 +1086,106 @@ char *effect_type_names[68] = {
     "ET_TMP015", "ET_TMP016", "ET_TMP017", "ET_TMP018", "ET_TMP019", "ET_TMP020", "ET_TMP021", "ET_TMP022",
     "ET_TMP023", "ET_TMP024"
 };
-typedef void (*EffectHandler)(void *);
+typedef void (*EffectHandler)(EffectObject *);
 EffectHandler effect_init_funcs[69] = {
-    (EffectHandler)effect_init_coli_particle, (EffectHandler)effect_init_car_effect, (EffectHandler)effect_init_drift_ptcl,
-    (EffectHandler)effect_init_carstab_srip01, (EffectHandler)effect_init_car_colip, (EffectHandler)effect_init_car_thunder01,
-    (EffectHandler)effect_init_rocket_start_e3scn, (EffectHandler)effect_init_rstart_e3scn_ptcl, (EffectHandler)effect_init_rstart_e3scn_ptclfrag,
-    (EffectHandler)effect_init_rstart_e3scn_ring, (EffectHandler)effect_init_car_front_thunder, (EffectHandler)effect_init_car_front_thunder_out,
-    (EffectHandler)effect_init_car_belt, (EffectHandler)effect_init_car_smoke, (EffectHandler)effect_init_car_repair,
-    (EffectHandler)effect_init_car_spark, (EffectHandler)effect_init_car_thunder02, (EffectHandler)effect_init_car_thunder03,
-    (EffectHandler)effect_init_car_emergency, (EffectHandler)effect_init_bg_thunder01, (EffectHandler)effect_init_car_leaf,
-    (EffectHandler)effect_init_car_hitmark, (EffectHandler)effect_init_car_hitmark2, (EffectHandler)effect_init_car_turbo_end,
-    (EffectHandler)effect_init_car_jump_ptcl, (EffectHandler)effect_init_hboard_plane, (EffectHandler)effect_init_car_water,
-    (EffectHandler)effect_init_car_water_smoke, (EffectHandler)effect_init_car_spin_atk, (EffectHandler)effect_init_car_break_smoke,
-    (EffectHandler)effect_init_car_break_start_ptcl, (EffectHandler)effect_init_car_break_ptcl, (EffectHandler)effect_init_car_break_ball,
-    (EffectHandler)effect_init_car_break_ball_bomb, (EffectHandler)effect_init_car_bomb_fire, (EffectHandler)effect_init_car_bomb_missile,
-    (EffectHandler)effect_init_car_bomb_missile_smoke, (EffectHandler)effect_init_car_ufo, (EffectHandler)effect_init_car_bomb_ctrl,
-    (EffectHandler)effect_init_car_dirt, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy,
-    (EffectHandler)effect_init_dummy, (EffectHandler)effect_init_dummy, NULL
+    effect_init_coli_particle, (EffectHandler)effect_init_car_effect, (EffectHandler)effect_init_drift_ptcl,
+    effect_init_carstab_srip01, (EffectHandler)effect_init_car_colip, effect_init_car_thunder01,
+    effect_init_rocket_start_e3scn, effect_init_rstart_e3scn_ptcl, effect_init_rstart_e3scn_ptclfrag,
+    effect_init_rstart_e3scn_ring, effect_init_car_front_thunder, effect_init_car_front_thunder_out,
+    effect_init_car_belt, effect_init_car_smoke, effect_init_car_repair,
+    effect_init_car_spark, effect_init_car_thunder02, effect_init_car_thunder03,
+    effect_init_car_emergency, effect_init_bg_thunder01, effect_init_car_leaf,
+    effect_init_car_hitmark, effect_init_car_hitmark2, (EffectHandler)effect_init_car_turbo_end,
+    effect_init_car_jump_ptcl, (EffectHandler)effect_init_hboard_plane, effect_init_car_water,
+    effect_init_car_water_smoke, effect_init_car_spin_atk, effect_init_car_break_smoke,
+    effect_init_car_break_start_ptcl, effect_init_car_break_ptcl, effect_init_car_break_ball,
+    effect_init_car_break_ball_bomb, effect_init_car_bomb_fire, effect_init_car_bomb_missile,
+    (EffectHandler)effect_init_car_bomb_missile_smoke, effect_init_car_ufo, effect_init_car_bomb_ctrl,
+    effect_init_car_dirt, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, effect_init_dummy,
+    effect_init_dummy, effect_init_dummy, NULL
 };
 EffectHandler effect_update_funcs[69] = {
-    (EffectHandler)effect_update_coli_particle, (EffectHandler)effect_update_car_effect, (EffectHandler)effect_update_drift_ptcl,
-    (EffectHandler)effect_update_carstab_srip01, (EffectHandler)effect_update_car_colip, (EffectHandler)effect_update_car_thunder01,
-    (EffectHandler)effect_update_rocket_start_e3scn, (EffectHandler)effect_update_rstart_e3scn_ptcl, (EffectHandler)effect_update_rstart_e3scn_ptclfrag,
-    (EffectHandler)effect_update_rstart_e3scn_ring, (EffectHandler)effect_update_car_front_thunder, (EffectHandler)effect_update_car_front_thunder_out,
-    (EffectHandler)effect_update_car_belt, (EffectHandler)effect_update_car_smoke, (EffectHandler)effect_update_car_repair,
-    (EffectHandler)effect_update_car_spark, (EffectHandler)effect_update_car_thunder02, (EffectHandler)effect_update_car_thunder03,
-    (EffectHandler)effect_update_car_emergency, (EffectHandler)effect_update_bg_thunder01, (EffectHandler)effect_update_car_leaf,
-    (EffectHandler)effect_update_car_hitmark, (EffectHandler)effect_update_car_hitmark2, (EffectHandler)effect_update_car_turbo_end,
-    (EffectHandler)effect_update_car_jump_ptcl, (EffectHandler)effect_update_hboard_plane, (EffectHandler)effect_update_car_water,
-    (EffectHandler)effect_update_car_water_smoke, (EffectHandler)effect_update_car_spin_atk, (EffectHandler)effect_update_car_break_smoke,
-    (EffectHandler)effect_update_car_break_start_ptcl, (EffectHandler)effect_update_car_break_ptcl, (EffectHandler)effect_update_car_break_ball,
-    (EffectHandler)effect_update_car_break_ball_bomb, (EffectHandler)effect_update_car_bomb_fire, (EffectHandler)effect_update_car_bomb_missile,
-    (EffectHandler)effect_update_car_bomb_missile_smoke, (EffectHandler)effect_update_car_ufo, (EffectHandler)effect_update_car_bomb_ctrl,
-    (EffectHandler)effect_update_car_dirt, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy,
-    (EffectHandler)effect_update_dummy, (EffectHandler)effect_update_dummy, NULL
+    effect_update_coli_particle, (EffectHandler)effect_update_car_effect, effect_update_drift_ptcl,
+    effect_update_carstab_srip01, (EffectHandler)effect_update_car_colip, effect_update_car_thunder01,
+    effect_update_rocket_start_e3scn, effect_update_rstart_e3scn_ptcl, effect_update_rstart_e3scn_ptclfrag,
+    effect_update_rstart_e3scn_ring, effect_update_car_front_thunder, effect_update_car_front_thunder_out,
+    effect_update_car_belt, effect_update_car_smoke, effect_update_car_repair,
+    effect_update_car_spark, effect_update_car_thunder02, effect_update_car_thunder03,
+    effect_update_car_emergency, effect_update_bg_thunder01, effect_update_car_leaf,
+    effect_update_car_hitmark, effect_update_car_hitmark2, effect_update_car_turbo_end,
+    effect_update_car_jump_ptcl, (EffectHandler)effect_update_hboard_plane, effect_update_car_water,
+    effect_update_car_water_smoke, effect_update_car_spin_atk, (EffectHandler)effect_update_car_break_smoke,
+    effect_update_car_break_start_ptcl, effect_update_car_break_ptcl, (EffectHandler)effect_update_car_break_ball,
+    effect_update_car_break_ball_bomb, effect_update_car_bomb_fire, effect_update_car_bomb_missile,
+    effect_update_car_bomb_missile_smoke, effect_update_car_ufo, effect_update_car_bomb_ctrl,
+    effect_update_car_dirt, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, effect_update_dummy,
+    effect_update_dummy, effect_update_dummy, NULL
 };
 EffectHandler effect_draw_funcs[69] = {
-    (EffectHandler)effect_draw_coli_particle, (EffectHandler)effect_draw_car_effect, (EffectHandler)effect_draw_drift_ptcl,
-    (EffectHandler)effect_draw_carstab_srip01, (EffectHandler)effect_draw_car_colip, (EffectHandler)effect_draw_car_thunder01,
-    (EffectHandler)effect_draw_rocket_start_e3scn, (EffectHandler)effect_draw_rstart_e3scn_ptcl, (EffectHandler)effect_draw_rstart_e3scn_ptclfrag,
-    (EffectHandler)effect_draw_rstart_e3scn_ring, (EffectHandler)effect_draw_car_front_thunder, (EffectHandler)effect_draw_car_front_thunder_out,
-    (EffectHandler)effect_draw_car_belt, (EffectHandler)effect_draw_car_smoke, (EffectHandler)effect_draw_car_repair,
-    (EffectHandler)effect_draw_car_spark, (EffectHandler)effect_draw_car_thunder02, (EffectHandler)effect_draw_car_thunder03,
-    (EffectHandler)effect_draw_car_emergency, (EffectHandler)effect_draw_bg_thunder01, (EffectHandler)effect_draw_car_leaf,
-    (EffectHandler)effect_draw_car_hitmark, (EffectHandler)effect_draw_car_hitmark2, (EffectHandler)effect_draw_car_turbo_end,
-    (EffectHandler)effect_draw_car_jump_ptcl, (EffectHandler)effect_draw_hboard_plane, (EffectHandler)effect_draw_car_water,
-    (EffectHandler)effect_draw_car_water_smoke, (EffectHandler)effect_draw_car_spin_atk, (EffectHandler)effect_draw_car_break_smoke,
-    (EffectHandler)effect_draw_car_break_start_ptcl, (EffectHandler)effect_draw_car_break_ptcl, (EffectHandler)effect_draw_car_break_ball,
-    (EffectHandler)effect_draw_car_break_ball_bomb, (EffectHandler)effect_draw_car_bomb_fire, (EffectHandler)effect_draw_car_bomb_missile,
-    (EffectHandler)effect_draw_car_bomb_missile_smoke, (EffectHandler)effect_draw_car_ufo, (EffectHandler)effect_draw_car_bomb_ctrl,
-    (EffectHandler)effect_draw_car_dirt, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy,
-    (EffectHandler)effect_draw_dummy, (EffectHandler)effect_draw_dummy, NULL
+    effect_draw_coli_particle, (EffectHandler)effect_draw_car_effect, effect_draw_drift_ptcl,
+    effect_draw_carstab_srip01, effect_draw_car_colip, effect_draw_car_thunder01,
+    effect_draw_rocket_start_e3scn, effect_draw_rstart_e3scn_ptcl, effect_draw_rstart_e3scn_ptclfrag,
+    effect_draw_rstart_e3scn_ring, effect_draw_car_front_thunder, effect_draw_car_front_thunder_out,
+    effect_draw_car_belt, effect_draw_car_smoke, effect_draw_car_repair,
+    effect_draw_car_spark, effect_draw_car_thunder02, effect_draw_car_thunder03,
+    effect_draw_car_emergency, effect_draw_bg_thunder01, (EffectHandler)effect_draw_car_leaf,
+    (EffectHandler)effect_draw_car_hitmark, effect_draw_car_hitmark2, effect_draw_car_turbo_end,
+    effect_draw_car_jump_ptcl, (EffectHandler)effect_draw_hboard_plane, effect_draw_car_water,
+    effect_draw_car_water_smoke, effect_draw_car_spin_atk, effect_draw_car_break_smoke,
+    effect_draw_car_break_start_ptcl, effect_draw_car_break_ptcl, effect_draw_car_break_ball,
+    effect_draw_car_break_ball_bomb, effect_draw_car_bomb_fire, effect_draw_car_bomb_missile,
+    effect_draw_car_bomb_missile_smoke, effect_draw_car_ufo, effect_draw_car_bomb_ctrl,
+    effect_draw_car_dirt, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, effect_draw_dummy,
+    effect_draw_dummy, effect_draw_dummy, NULL
 };
 EffectHandler effect_exit_funcs[69] = {
-    (EffectHandler)effect_exit_coli_particle, (EffectHandler)effect_exit_car_effect, (EffectHandler)effect_exit_drift_ptcl,
-    (EffectHandler)effect_exit_carstab_srip01, (EffectHandler)effect_exit_car_colip, (EffectHandler)effect_exit_car_thunder01,
-    (EffectHandler)effect_exit_rocket_start_e3scn, (EffectHandler)effect_exit_rstart_e3scn_ptcl, (EffectHandler)effect_exit_rstart_e3scn_ptclfrag,
-    (EffectHandler)effect_exit_rstart_e3scn_ring, (EffectHandler)effect_exit_car_front_thunder, (EffectHandler)effect_exit_car_front_thunder_out,
-    (EffectHandler)effect_exit_car_belt, (EffectHandler)effect_exit_car_smoke, (EffectHandler)effect_exit_car_repair,
-    (EffectHandler)effect_exit_car_spark, (EffectHandler)effect_exit_car_thunder02, (EffectHandler)effect_exit_car_thunder03,
-    (EffectHandler)effect_exit_car_emergency, (EffectHandler)effect_exit_bg_thunder01, (EffectHandler)effect_exit_car_leaf,
-    (EffectHandler)effect_exit_car_hitmark, (EffectHandler)effect_exit_car_hitmark2, (EffectHandler)effect_exit_car_turbo_end,
-    (EffectHandler)effect_exit_car_jump_ptcl, (EffectHandler)effect_exit_hboard_plane, (EffectHandler)effect_exit_car_water,
-    (EffectHandler)effect_exit_car_water_smoke, (EffectHandler)effect_exit_car_spin_atk, (EffectHandler)effect_exit_car_break_smoke,
-    (EffectHandler)effect_exit_car_break_start_ptcl, (EffectHandler)effect_exit_car_break_ptcl, (EffectHandler)effect_exit_car_break_ball,
-    (EffectHandler)effect_exit_car_break_ball_bomb, (EffectHandler)effect_exit_car_bomb_fire, (EffectHandler)effect_exit_car_bomb_missile,
-    (EffectHandler)effect_exit_car_bomb_missile_smoke, (EffectHandler)effect_exit_car_ufo, (EffectHandler)effect_exit_car_bomb_ctrl,
-    (EffectHandler)effect_exit_car_dirt, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy,
-    (EffectHandler)effect_exit_dummy, (EffectHandler)effect_exit_dummy, NULL
+    effect_exit_coli_particle, (EffectHandler)effect_exit_car_effect, effect_exit_drift_ptcl,
+    effect_exit_carstab_srip01, effect_exit_car_colip, effect_exit_car_thunder01,
+    effect_exit_rocket_start_e3scn, effect_exit_rstart_e3scn_ptcl, effect_exit_rstart_e3scn_ptclfrag,
+    effect_exit_rstart_e3scn_ring, effect_exit_car_front_thunder, effect_exit_car_front_thunder_out,
+    effect_exit_car_belt, effect_exit_car_smoke, effect_exit_car_repair,
+    effect_exit_car_spark, effect_exit_car_thunder02, effect_exit_car_thunder03,
+    effect_exit_car_emergency, effect_exit_bg_thunder01, effect_exit_car_leaf,
+    effect_exit_car_hitmark, effect_exit_car_hitmark2, effect_exit_car_turbo_end,
+    effect_exit_car_jump_ptcl, (EffectHandler)effect_exit_hboard_plane, effect_exit_car_water,
+    effect_exit_car_water_smoke, effect_exit_car_spin_atk, effect_exit_car_break_smoke,
+    effect_exit_car_break_start_ptcl, effect_exit_car_break_ptcl, effect_exit_car_break_ball,
+    effect_exit_car_break_ball_bomb, effect_exit_car_bomb_fire, effect_exit_car_bomb_missile,
+    effect_exit_car_bomb_missile_smoke, effect_exit_car_ufo, effect_exit_car_bomb_ctrl,
+    effect_exit_car_dirt, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, effect_exit_dummy,
+    effect_exit_dummy, effect_exit_dummy, NULL
 };
 u32 effect_rand_seed = 1;
 
@@ -1608,7 +1608,7 @@ slot_found:
 void effect_free_type(s32 type) {
     {
         EffectObject *obj;
-        void (**table)(void *);
+        EffectHandler *table;
         s32 count;
         s32 zero;
 
@@ -1627,7 +1627,7 @@ void effect_free_type(s32 type) {
     {
         s32 count;
         EffectObject *obj;
-        void (**table)(void *);
+        EffectHandler *table;
         s32 zero;
 
         obj = effect_pool2;
@@ -1742,72 +1742,72 @@ void effect_update_car_colip(void *effect) {
 /* fzgx:begin effect_draw_car_colip */
 // effect_draw_car_colip: empty in retail (single blr).
 
-void effect_draw_car_colip(void) {
+void effect_draw_car_colip(EffectObject *effect) {
 }
 /* fzgx:end effect_draw_car_colip */
 
 /* fzgx:begin effect_exit_car_colip */
 // effect_exit_car_colip: empty in retail (single blr).
 
-void effect_exit_car_colip(void) {
+void effect_exit_car_colip(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_colip */
 
 /* fzgx:begin effect_init_dummy */
 // effect_init_dummy: empty in retail (single blr).
 
-void effect_init_dummy(void) {
+void effect_init_dummy(EffectObject *effect) {
 }
 /* fzgx:end effect_init_dummy */
 
 /* fzgx:begin effect_update_dummy */
 // effect_update_dummy: empty in retail (single blr).
 
-void effect_update_dummy(void) {
+void effect_update_dummy(EffectObject *effect) {
 }
 /* fzgx:end effect_update_dummy */
 
 /* fzgx:begin effect_draw_dummy */
 // effect_draw_dummy: empty in retail (single blr).
 
-void effect_draw_dummy(void) {
+void effect_draw_dummy(EffectObject *effect) {
 }
 /* fzgx:end effect_draw_dummy */
 
 /* fzgx:begin effect_exit_dummy */
 // effect_exit_dummy: empty in retail (single blr).
 
-void effect_exit_dummy(void) {
+void effect_exit_dummy(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_dummy */
 
 /* fzgx:begin effect_init_coli_particle */
-EffectHandler effect_dummy_handlers[4] = {(EffectHandler)effect_init_dummy, (EffectHandler)effect_update_dummy, (EffectHandler)effect_draw_dummy, (EffectHandler)effect_exit_dummy};
+EffectHandler effect_dummy_handlers[4] = {effect_init_dummy, effect_update_dummy, effect_draw_dummy, effect_exit_dummy};
 
 // effect_init_coli_particle: empty in retail (single blr).
 
-void effect_init_coli_particle(void) {
+void effect_init_coli_particle(EffectObject *effect) {
 }
 /* fzgx:end effect_init_coli_particle */
 
 /* fzgx:begin effect_update_coli_particle */
 // effect_update_coli_particle: empty in retail (single blr).
 
-void effect_update_coli_particle(void) {
+void effect_update_coli_particle(EffectObject *effect) {
 }
 /* fzgx:end effect_update_coli_particle */
 
 /* fzgx:begin effect_draw_coli_particle */
 // effect_draw_coli_particle: empty in retail (single blr).
 
-void effect_draw_coli_particle(void) {
+void effect_draw_coli_particle(EffectObject *effect) {
 }
 /* fzgx:end effect_draw_coli_particle */
 
 /* fzgx:begin effect_exit_coli_particle */
 // effect_exit_coli_particle: empty in retail (single blr).
 
-void effect_exit_coli_particle(void) {
+void effect_exit_coli_particle(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_coli_particle */
 
@@ -1949,7 +1949,7 @@ void effect_draw_drift_ptcl(EffectObject *effect)
 /* fzgx:begin effect_exit_drift_ptcl */
 // effect_exit_drift_ptcl: empty in retail (single blr).
 
-void effect_exit_drift_ptcl(void) {
+void effect_exit_drift_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_drift_ptcl */
 
@@ -2020,7 +2020,7 @@ void effect_draw_carstab_srip01(EffectObject *effect) {
 /* fzgx:begin effect_exit_carstab_srip01 */
 // effect_exit_carstab_srip01: empty in retail (single blr).
 
-void effect_exit_carstab_srip01(void) {
+void effect_exit_carstab_srip01(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_carstab_srip01 */
 
@@ -2259,7 +2259,7 @@ void effect_draw_car_thunder01(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_thunder01 */
 // effect_exit_car_thunder01: empty in retail (single blr).
 
-void effect_exit_car_thunder01(void) {
+void effect_exit_car_thunder01(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_thunder01 */
 
@@ -2311,14 +2311,14 @@ void effect_update_rocket_start_e3scn(EffectObject *effect) {
 /* fzgx:begin effect_draw_rocket_start_e3scn */
 // effect_draw_rocket_start_e3scn: empty in retail (single blr).
 
-void effect_draw_rocket_start_e3scn(void) {
+void effect_draw_rocket_start_e3scn(EffectObject *effect) {
 }
 /* fzgx:end effect_draw_rocket_start_e3scn */
 
 /* fzgx:begin effect_exit_rocket_start_e3scn */
 // effect_exit_rocket_start_e3scn: empty in retail (single blr).
 
-void effect_exit_rocket_start_e3scn(void) {
+void effect_exit_rocket_start_e3scn(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_rocket_start_e3scn */
 
@@ -2403,7 +2403,7 @@ void effect_draw_rstart_e3scn_ptcl(EffectObject *effect) {
 /* fzgx:begin effect_exit_rstart_e3scn_ptcl */
 // effect_exit_rstart_e3scn_ptcl: empty in retail (single blr).
 
-void effect_exit_rstart_e3scn_ptcl(void) {
+void effect_exit_rstart_e3scn_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_rstart_e3scn_ptcl */
 
@@ -2483,7 +2483,7 @@ void effect_draw_rstart_e3scn_ptclfrag(EffectObject *effect) {
 /* fzgx:begin effect_exit_rstart_e3scn_ptclfrag */
 // effect_exit_rstart_e3scn_ptclfrag: empty in retail (single blr).
 
-void effect_exit_rstart_e3scn_ptclfrag(void) {
+void effect_exit_rstart_e3scn_ptclfrag(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_rstart_e3scn_ptclfrag */
 
@@ -2569,7 +2569,7 @@ void effect_draw_rstart_e3scn_ring(EffectObject *p)
 /* fzgx:begin effect_exit_rstart_e3scn_ring */
 // effect_exit_rstart_e3scn_ring: empty in retail (single blr).
 
-void effect_exit_rstart_e3scn_ring(void) {
+void effect_exit_rstart_e3scn_ring(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_rstart_e3scn_ring */
 
@@ -2728,7 +2728,7 @@ void effect_draw_car_front_thunder(EffectObject *e) {
 /* fzgx:begin effect_exit_car_front_thunder */
 // effect_exit_car_front_thunder: empty in retail (single blr).
 
-void effect_exit_car_front_thunder(void) {
+void effect_exit_car_front_thunder(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_front_thunder */
 
@@ -2866,7 +2866,7 @@ void effect_draw_car_front_thunder_out(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_front_thunder_out */
 // effect_exit_car_front_thunder_out: empty in retail (single blr).
 
-void effect_exit_car_front_thunder_out(void) {
+void effect_exit_car_front_thunder_out(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_front_thunder_out */
 
@@ -3010,7 +3010,7 @@ void effect_draw_car_belt(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_belt */
 // effect_exit_car_belt: empty in retail (single blr).
 
-void effect_exit_car_belt(void) {
+void effect_exit_car_belt(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_belt */
 
@@ -3096,7 +3096,7 @@ void effect_draw_car_smoke(EffectObject *self)
 /* fzgx:begin effect_exit_car_smoke */
 // effect_exit_car_smoke: empty in retail (single blr).
 
-void effect_exit_car_smoke(void) {
+void effect_exit_car_smoke(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_smoke */
 
@@ -3129,7 +3129,7 @@ void effect_init_car_repair(EffectObject *self)
 /* fzgx:begin effect_exit_car_repair */
 // effect_exit_car_repair: empty in retail (single blr).
 
-void effect_exit_car_repair(void) {
+void effect_exit_car_repair(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_repair */
 
@@ -3225,7 +3225,7 @@ void effect_init_car_spark(EffectObject *self) {
 /* fzgx:begin effect_exit_car_spark */
 // effect_exit_car_spark: empty in retail (single blr).
 
-void effect_exit_car_spark(void) {
+void effect_exit_car_spark(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_spark */
 
@@ -3728,7 +3728,7 @@ void effect_draw_car_thunder02_node(struct Thunder02DrawNode *node, u32 unused_s
 /* fzgx:begin effect_exit_car_thunder02 */
 // effect_exit_car_thunder02: empty in retail (single blr).
 
-void effect_exit_car_thunder02(void) {
+void effect_exit_car_thunder02(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_thunder02 */
 
@@ -3930,21 +3930,21 @@ void effect_draw_car_thunder03(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_thunder03 */
 // effect_exit_car_thunder03: empty in retail (single blr).
 
-void effect_exit_car_thunder03(void) {
+void effect_exit_car_thunder03(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_thunder03 */
 
 /* fzgx:begin effect_init_car_emergency */
 // effect_init_car_emergency: empty in retail (single blr).
 
-void effect_init_car_emergency(void) {
+void effect_init_car_emergency(EffectObject *effect) {
 }
 /* fzgx:end effect_init_car_emergency */
 
 /* fzgx:begin effect_update_car_emergency */
 // effect_update_car_emergency: empty in retail (single blr).
 
-void effect_update_car_emergency(void) {
+void effect_update_car_emergency(EffectObject *effect) {
 }
 /* fzgx:end effect_update_car_emergency */
 
@@ -4002,7 +4002,7 @@ void effect_draw_car_emergency_node(EmergencyDrawNode *object) {
 /* fzgx:begin effect_exit_car_emergency */
 // effect_exit_car_emergency: empty in retail (single blr).
 
-void effect_exit_car_emergency(void) {
+void effect_exit_car_emergency(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_emergency */
 
@@ -4334,7 +4334,7 @@ void effect_draw_car_leaf(EffectObject *obj, u32 lab_unused0, u32 lab_unused1, u
 /* fzgx:begin effect_exit_car_leaf */
 // effect_exit_car_leaf: empty in retail (single blr).
 
-void effect_exit_car_leaf(void) {
+void effect_exit_car_leaf(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_leaf */
 
@@ -4347,7 +4347,7 @@ void effect_init_car_hitmark(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_hitmark */
 // effect_exit_car_hitmark: empty in retail (single blr).
 
-void effect_exit_car_hitmark(void) {
+void effect_exit_car_hitmark(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_hitmark */
 
@@ -4422,14 +4422,14 @@ void effect_draw_car_hitmark(HitmarkEffect *effect) {
 /* fzgx:begin effect_init_car_hitmark2 */
 // effect_init_car_hitmark2: empty in retail (single blr).
 
-void effect_init_car_hitmark2(void) {
+void effect_init_car_hitmark2(EffectObject *effect) {
 }
 /* fzgx:end effect_init_car_hitmark2 */
 
 /* fzgx:begin effect_exit_car_hitmark2 */
 // effect_exit_car_hitmark2: empty in retail (single blr).
 
-void effect_exit_car_hitmark2(void) {
+void effect_exit_car_hitmark2(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_hitmark2 */
 
@@ -4744,7 +4744,7 @@ void effect_draw_car_jump_ptcl(EffectObject *obj) {
 /* fzgx:begin effect_exit_car_jump_ptcl */
 // effect_exit_car_jump_ptcl: empty in retail (single blr).
 
-void effect_exit_car_jump_ptcl(void) {
+void effect_exit_car_jump_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_jump_ptcl */
 
@@ -5243,7 +5243,7 @@ void effect_draw_car_water(EffectObject *e) {
 /* fzgx:begin effect_exit_car_water */
 // effect_exit_car_water: empty in retail (single blr).
 
-void effect_exit_car_water(void) {
+void effect_exit_car_water(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_water */
 
@@ -5323,7 +5323,7 @@ void effect_draw_car_water_smoke(EffectObject *obj) {
 /* fzgx:begin effect_exit_car_water_smoke */
 // effect_exit_car_water_smoke: empty in retail (single blr).
 
-void effect_exit_car_water_smoke(void) {
+void effect_exit_car_water_smoke(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_water_smoke */
 
@@ -5364,7 +5364,7 @@ void effect_init_car_spin_atk(EffectObject *obj) {
 /* fzgx:begin effect_exit_car_spin_atk */
 // effect_exit_car_spin_atk: empty in retail (single blr).
 
-void effect_exit_car_spin_atk(void) {
+void effect_exit_car_spin_atk(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_spin_atk */
 
@@ -5805,21 +5805,21 @@ void effect_draw_smoke_node(ArgObj *draw_node) {
 /* fzgx:begin effect_exit_car_break_smoke */
 // effect_exit_car_break_smoke: empty in retail (single blr).
 
-void effect_exit_car_break_smoke(void) {
+void effect_exit_car_break_smoke(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_break_smoke */
 
 /* fzgx:begin effect_init_car_break_start_ptcl */
 // effect_init_car_break_start_ptcl: empty in retail (single blr).
 
-void effect_init_car_break_start_ptcl(void) {
+void effect_init_car_break_start_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_init_car_break_start_ptcl */
 
 /* fzgx:begin effect_exit_car_break_start_ptcl */
 // effect_exit_car_break_start_ptcl: empty in retail (single blr).
 
-void effect_exit_car_break_start_ptcl(void) {
+void effect_exit_car_break_start_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_break_start_ptcl */
 
@@ -5886,14 +5886,14 @@ void effect_draw_car_break_start_ptcl(EffectObject *self) {
 /* fzgx:begin effect_init_car_break_ptcl */
 // effect_init_car_break_ptcl: empty in retail (single blr).
 
-void effect_init_car_break_ptcl(void) {
+void effect_init_car_break_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_init_car_break_ptcl */
 
 /* fzgx:begin effect_exit_car_break_ptcl */
 // effect_exit_car_break_ptcl: empty in retail (single blr).
 
-void effect_exit_car_break_ptcl(void) {
+void effect_exit_car_break_ptcl(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_break_ptcl */
 
@@ -6185,7 +6185,7 @@ void effect_draw_car_break_ball_node(BreakBallDrawNode *node) {
 /* fzgx:begin effect_exit_car_break_ball */
 // effect_exit_car_break_ball: empty in retail (single blr).
 
-void effect_exit_car_break_ball(void) {
+void effect_exit_car_break_ball(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_break_ball */
 
@@ -6349,7 +6349,7 @@ void effect_draw_car_break_ball_bomb_node(BreakBombDrawNode *event) {
 /* fzgx:begin effect_exit_car_break_ball_bomb */
 // effect_exit_car_break_ball_bomb: empty in retail (single blr).
 
-void effect_exit_car_break_ball_bomb(void) {
+void effect_exit_car_break_ball_bomb(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_break_ball_bomb */
 
@@ -6376,7 +6376,7 @@ void effect_init_car_bomb_fire(EffectObject *obj) {
 /* fzgx:begin effect_exit_car_bomb_fire */
 // effect_exit_car_bomb_fire: empty in retail (single blr).
 
-void effect_exit_car_bomb_fire(void) {
+void effect_exit_car_bomb_fire(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_bomb_fire */
 
@@ -6454,7 +6454,7 @@ void effect_init_car_ufo(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_ufo */
 // effect_exit_car_ufo: empty in retail (single blr).
 
-void effect_exit_car_ufo(void) {
+void effect_exit_car_ufo(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_ufo */
 
@@ -6567,7 +6567,7 @@ void effect_init_car_bomb_ctrl(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_bomb_ctrl */
 // effect_exit_car_bomb_ctrl: empty in retail (single blr).
 
-void effect_exit_car_bomb_ctrl(void) {
+void effect_exit_car_bomb_ctrl(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_bomb_ctrl */
 
@@ -6814,7 +6814,7 @@ void effect_init_car_dirt(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_dirt */
 // effect_exit_car_dirt: empty in retail (single blr).
 
-void effect_exit_car_dirt(void) {
+void effect_exit_car_dirt(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_dirt */
 
@@ -6885,7 +6885,7 @@ void effect_init_car_bomb_missile(EffectObject *object) {
 /* fzgx:begin effect_exit_car_bomb_missile */
 // effect_exit_car_bomb_missile: empty in retail (single blr).
 
-void effect_exit_car_bomb_missile(void) {
+void effect_exit_car_bomb_missile(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_bomb_missile */
 
@@ -7054,6 +7054,6 @@ void effect_draw_car_bomb_missile_smoke(EffectObject *effect) {
 /* fzgx:begin effect_exit_car_bomb_missile_smoke */
 // effect_exit_car_bomb_missile_smoke: empty in retail (single blr).
 
-void effect_exit_car_bomb_missile_smoke(void) {
+void effect_exit_car_bomb_missile_smoke(EffectObject *effect) {
 }
 /* fzgx:end effect_exit_car_bomb_missile_smoke */

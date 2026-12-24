@@ -147,8 +147,8 @@ extern void StaffRollStop(void);
 extern s32 StaffRollIsActive(void);
 extern s32 StaffRollIsFinished(void);
 extern f32 StaffRollInit(u32, u32, f32);
-extern void StaffRollMain(void);
-extern void StaffRollDisp(void);
+extern void StaffRollMain(void *context);
+extern void StaffRollDisp(void *context);
 extern void load_mode_bitmaps(s16);
 extern void load_free_mode_bitmaps(s16);
 extern void scene_models_load(u32);
@@ -194,9 +194,9 @@ void movie_test_main(void);
 void movie_test_exit(void);
 void movie_test_draw_menu(MovieMenuEntry *menu);
 void movie_mpeg_play_init(void);
-void movie_mpeg_play_main(void);
+void movie_mpeg_play_main(void *context);
 s16 movie_parse_number(u8 *text, s8 start, s8 count);
-void movie_mpeg_play_disp(void);
+void movie_mpeg_play_disp(void *context);
 void movie_mpeg_stop(void);
 void movie_mpeg_play_exit(void);
 void movie_mpeg_select_subtitle_file(s8 index);
@@ -1076,9 +1076,9 @@ void movie_mpeg_play_init(void) {
         VIWaitForRetrace();
     }
     event_set_manager(sPlayMainEventManager);
-    event_set("movie_mpeg_play_main", (TaskCallback)movie_mpeg_play_main, 0, 1);
+    event_set("movie_mpeg_play_main", movie_mpeg_play_main, 0, 1);
     event_set_manager(sPlayDispEventManager);
-    event_set("movie_mpeg_play_disp", (TaskCallback)movie_mpeg_play_disp, 0, 1);
+    event_set("movie_mpeg_play_disp", movie_mpeg_play_disp, 0, 1);
     av_system_set_deflicker(sDeflicker);
     sFadeMode = 0;
     sFade = 1.0f;
@@ -1091,7 +1091,7 @@ void movie_mpeg_play_init(void) {
 /* fzgx:end movie_mpeg_play_init */
 
 /* fzgx:begin movie_mpeg_play_main */
-void movie_mpeg_play_main(void) {
+void movie_mpeg_play_main(void *context) {
     u16 maxDuration;
     MovieCommand *command;
     u32 aram;
@@ -1125,9 +1125,9 @@ void movie_mpeg_play_main(void) {
                 StaffRollInit(0, 0, 0.75f);
 #endif
                 event_set_manager(sStaffRollMainEventManager);
-                event_set("StaffRollMain", (TaskCallback)StaffRollMain, 0, 2);
+                event_set("StaffRollMain", StaffRollMain, 0, 2);
                 event_set_manager(sStaffRollDispEventManager);
-                event_set("StaffRollDisp", (TaskCallback)StaffRollDisp, 0, 2);
+                event_set("StaffRollDisp", StaffRollDisp, 0, 2);
                 sStaffRoll = 1;
             }
             break;
@@ -1406,7 +1406,7 @@ s16 movie_parse_number(u8 *text, s8 start, s8 count) {
 #define TEMPLATE sprite_default_packet
 #define FIFO_Z 0.00010000000474974513f
 
-void movie_mpeg_play_disp(void) {
+void movie_mpeg_play_disp(void *context) {
     MovieCommand *entry;
     f32 screenW;
     f32 screenH;

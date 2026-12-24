@@ -118,7 +118,7 @@ void burner_init(void) {
 }
 
 /* Dispatchs each queued burner callback, then advances the burner frame. */
-void Burner(void) {
+void Burner(void *context) {
     BurnerObj *obj = burner_pool->next;
 
     while (obj != NULL) {
@@ -147,7 +147,7 @@ void burner_exit(void) {
     alloc_free_to_heap(__OSCurrHeap, burner_pool, "burner.c", 0x1d0);
 }
 
-void BurnerDisp(void) {
+void BurnerDisp(void *context) {
     BurnerObj *obj = burner_pool->next;
 
     while (obj != NULL) {

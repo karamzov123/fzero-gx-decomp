@@ -170,7 +170,7 @@ extern void LightMain(u8 *buf);
 extern void light_load_obj(LightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void light_set_mask(int);
-extern void FogMain(void);
+extern void FogMain(void *context);
 extern void FogOff();
 extern void car_init_load_entry(s8, CarLoadEntry *);
 extern void car_clear_all_start_hold(void);
@@ -186,12 +186,12 @@ extern Car *car_get_data(s8);
 extern s32 car_is_debug_enabled(void);
 extern void burner_init(void);
 extern void burner_exit(void);
-extern void Burner(void);
-extern void BurnerDisp(void);
+extern void Burner(void *context);
+extern void BurnerDisp(void *context);
 extern void background_start(void);
-extern void BackGroundCalc(void);
+extern void BackGroundCalc(void *context);
 extern void background_call_view_hook(void);
-extern void BackGroundDisp(void);
+extern void BackGroundDisp(void *context);
 extern void sound_scene_begin(void);
 extern void sound_scene_end(void);
 extern void sound_bgm_play(void *, u8);
@@ -228,9 +228,9 @@ extern void bg_win_gx_show_ground(void);
 extern void bg_win_gx_show_podium(void);
 extern void bg_win_gx_hide_podium(void);
 extern void bg_win_gx_hide_podium_spot(void);
-extern void StaffRollMain(void);
+extern void StaffRollMain(void *context);
 extern void StaffRollInit(u32, u32, f32);
-extern void StaffRollDisp(void);
+extern void StaffRollDisp(void *context);
 extern void car_phys_set_params(WinCar *, MachineParameterRecord *);
 extern void render_claim_clear_color(GXColor color);
 extern void ADXT_SetOutVol(void *, s32);
@@ -273,8 +273,8 @@ void winning_winning_init(void);
 void winning_winning_main(void);
 void winning_winning_exit(void);
 void winning_init(TaskManager *calc_manager, TaskManager *disp_manager);
-void WinningCalc(void);
-void WinningDisp(void);
+void WinningCalc(void *context);
+void WinningDisp(void *context);
 void winning_exit(TaskManager *calc_manager, TaskManager *disp_manager);
 void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask);
 void winning_update_winner_rob(Rob *rob);
@@ -300,8 +300,8 @@ void winning_debug_control(void);
 void winning_debug_draw(void);
 void winning_reset_result_page(void);
 void winning_draw_results(void);
-void mot_light_calc(void);
-void mot_light_disp(void);
+void mot_light_calc(void *context);
+void mot_light_disp(void *context);
 void winning_draw_diamond_cup_unlocked(f32 alpha);
 void winning_draw_master_class_unlocked(f32 alpha);
 
@@ -839,9 +839,9 @@ void winning_run_init(void) {
     if (winning_flags & 2) {
         StaffRollInit(1, 1, 1.0f);
         event_set_manager(winning_calc_event_manager);
-        event_set("StaffRollMain", (TaskCallback)StaffRollMain, NULL, 2);
+        event_set("StaffRollMain", StaffRollMain, NULL, 2);
         event_set_manager(winning_disp_event_manager);
-        event_set("StaffRollDisp", (TaskCallback)StaffRollDisp, NULL, 2);
+        event_set("StaffRollDisp", StaffRollDisp, NULL, 2);
     }
     winning_highlight_place = 0;
     winning_highlight_active = 0;
@@ -1196,13 +1196,13 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     }
     winning_light_buffer = alloc_from_heap(__OSCurrHeap, light_calc_buf_size(0x20, 0x20, 0x40), "winning.c", 0x647);
     event_set_manager(calc_manager);
-    event_set("WinningCalc", (TaskCallback)WinningCalc, NULL, 5);
+    event_set("WinningCalc", WinningCalc, NULL, 5);
     event_set_manager(disp_manager);
     light_init_buf(winning_light_buffer);
     event_set("LightMain", (TaskCallback)LightMain, winning_light_buffer, 3);
-    event_set("mot_light_calc", (TaskCallback)mot_light_calc, NULL, 5);
-    event_set("WinningDisp", (TaskCallback)WinningDisp, NULL, 10);
-    event_set("mot_light_disp", (TaskCallback)mot_light_disp, NULL, 11);
+    event_set("mot_light_calc", mot_light_calc, NULL, 5);
+    event_set("WinningDisp", WinningDisp, NULL, 10);
+    event_set("mot_light_disp", mot_light_disp, NULL, 11);
     winning_init_stage();
     {
         Vec3 dir = {0.0f, 0.0f, 200.0f};
@@ -1241,7 +1241,7 @@ void winning_init(TaskManager *calc_manager, TaskManager *disp_manager) {
 /* fzgx:end winning_init */
 
 /* fzgx:begin WinningCalc */
-void WinningCalc(void) {
+void WinningCalc(void *context) {
     if (winning_flags & 0x80000000) {
         winning_debug_control();
     }
@@ -1254,7 +1254,7 @@ void WinningCalc(void) {
 /* fzgx:end WinningCalc */
 
 /* fzgx:begin WinningDisp */
-void WinningDisp(void) {
+void WinningDisp(void *context) {
     if (winning_flags & 0x80000000) {
         winning_debug_draw();
     }
@@ -1360,10 +1360,10 @@ void winning_load_winner_rob(s16 id, s16 slot, s16 index, u32 lod_mask) {
     rob->flags |= 0xC0000000U;
     rob->winner = index;
     event_set_manager(winning_scene_calc_event_manager);
-    event_set("RobExec", (TaskCallback)RobExec, rob, 10);
+    event_set("RobExec", RobExec, rob, 10);
     event_set("set_winner_rank", (TaskCallback)set_winner_rank, rob, 11);
     event_set_manager(winning_scene_disp_event_manager);
-    event_set("RobDispClip", (TaskCallback)RobDispClip, rob, 10);
+    event_set("RobDispClip", RobDispClip, rob, 10);
 }
 /* fzgx:end winning_load_winner_rob */
 
@@ -1722,10 +1722,10 @@ static inline void winning_rob_create(s16 id) {
     rob->flags |= 0xC0000000U;
     rob->winner = winning_other_rob_place;
     event_set_manager(winning_scene_calc_event_manager);
-    event_set("RobExec", (TaskCallback)RobExec, rob, 10);
+    event_set("RobExec", RobExec, rob, 10);
     event_set("set_other_rob_pos", (TaskCallback)set_other_rob_pos, rob, 11);
     event_set_manager(winning_scene_disp_event_manager);
-    event_set("RobDispClip", (TaskCallback)RobDispClip, rob, 10);
+    event_set("RobDispClip", RobDispClip, rob, 10);
 }
 
 void winning_load_other_rob(s32 car) {
@@ -1800,13 +1800,13 @@ void winning_activate_robs(void) {
 /* fzgx:begin winning_init_stage */
 void winning_init_stage(void) {
     event_set_manager(winning_scene_calc_event_manager);
-    event_set("StageCalc", (TaskCallback)StageCalc, NULL, 21);
-    event_set("BackGroundCalc", (TaskCallback)BackGroundCalc, NULL, 23);
+    event_set("StageCalc", StageCalc, NULL, 21);
+    event_set("BackGroundCalc", BackGroundCalc, NULL, 23);
     event_set_manager(winning_scene_disp_event_manager);
-    event_set("FogMain", (TaskCallback)FogMain, NULL, 4);
+    event_set("FogMain", FogMain, NULL, 4);
     event_set("FogOff", (TaskCallback)FogOff, NULL, 29);
-    event_set("StageDisp", (TaskCallback)StageDisp, NULL, 7);
-    event_set("BackGroundDisp", (TaskCallback)BackGroundDisp, NULL, 10);
+    event_set("StageDisp", StageDisp, NULL, 7);
+    event_set("BackGroundDisp", BackGroundDisp, NULL, 10);
     FogOff();
     stage_load(50);
 }
@@ -1866,9 +1866,9 @@ void winning_run_load_cars(void) {
     event_init(winning_car_disp_event_manager, 128);
     burner_init();
     event_set_manager(winning_car_calc_event_manager);
-    event_set("Burner", (TaskCallback)Burner, NULL, 10);
+    event_set("Burner", Burner, NULL, 10);
     event_set_manager(winning_car_disp_event_manager);
-    event_set("BurnerDisp", (TaskCallback)BurnerDisp, NULL, 21);
+    event_set("BurnerDisp", BurnerDisp, NULL, 21);
     effect_init();
     winning_car_event_params = alloc_zeroed_from_heap(__OSCurrHeap, 0x14B8, "winning.c", 0xA66);
     *winning_car_event_params |= 0x20C040;
@@ -2745,7 +2745,7 @@ void winning_draw_results(void) {
 /* fzgx:end winning_draw_results */
 
 /* fzgx:begin mot_light_calc */
-void mot_light_calc(void) {
+void mot_light_calc(void *context) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
 
     light_load_spec(&winning_light_pos);
@@ -2761,7 +2761,7 @@ void mot_light_calc(void) {
 
 /* fzgx:begin mot_light_disp */
 // mot_light_disp: empty in retail (single blr).
-void mot_light_disp(void) {
+void mot_light_disp(void *context) {
 }
 /* fzgx:end mot_light_disp */
 

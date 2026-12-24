@@ -61,8 +61,8 @@ extern void color_picker_draw(s16);
 extern void emb_memcard_draw(void);
 extern void emblem_canvas_init(u16, u16, u8, u32);
 
-void emblem_maker_calc(void);
-void emblem_maker_disp(void);
+void emblem_maker_calc(void *context);
+void emblem_maker_disp(void *context);
 void emblem_maker_draw_help(void);
 u32 emblem_maker_load_samples(const char *path, u8 **out);
 u32 emblem_maker_load_chara_samples(const char *path, u8 **out);
@@ -174,9 +174,9 @@ void emblem_maker_init(void) {
 
     screen_fade_set_alpha(0.0f);
     event_set_manager(emblem_maker_calc_event_manager);
-    emblem_maker_calc_event = event_set("emblem_maker_calc", (TaskCallback)emblem_maker_calc, 0, 5);
+    emblem_maker_calc_event = event_set("emblem_maker_calc", emblem_maker_calc, 0, 5);
     event_set_manager(emblem_maker_disp_event_manager);
-    emblem_maker_disp_events[1] = event_set("emblem_maker_disp", (TaskCallback)emblem_maker_disp, 0, 5);
+    emblem_maker_disp_events[1] = event_set("emblem_maker_disp", emblem_maker_disp, 0, 5);
     emblem_maker_canvas_index = 0;
     emblem_maker_memcard_visible = 0;
     emb_memcard_done = 0;
@@ -252,7 +252,7 @@ void emblem_maker_main(void) {
     }
 }
 
-void emblem_maker_calc(void) {
+void emblem_maker_calc(void *context) {
     s32 v;
     u8 saved;
 
@@ -318,7 +318,7 @@ void emblem_maker_calc(void) {
     }
 }
 
-void emblem_maker_disp(void) {
+void emblem_maker_disp(void *context) {
     FontDrawPacket pkt;
     s32 c;
     s32 n;

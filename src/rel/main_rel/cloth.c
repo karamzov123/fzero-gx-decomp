@@ -93,8 +93,8 @@ u32 cloth_link_count = 0;
 u32 cloth_column_count = 0;
 u32 cloth_row_count = 0;
 
-void cloth_calc_task(void);
-void cloth_disp_task(void);
+void cloth_calc_task(void *context);
+void cloth_disp_task(void *context);
 extern void GXInvalidateTexAll(void);
 void cloth_build_mesh(void *model);
 void cloth_swap_records(void *record_a, void *record_b, s32 size);
@@ -119,9 +119,9 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
     cloth_test_archive = (ClothTable *)av_load_model_archive(buf, (void *)cloth_test_textures);
     GXInvalidateTexAll();
     event_set_manager(calc_manager);
-    event_set("ClothCalc", (TaskCallback)cloth_calc_task, 0, 5);
+    event_set("ClothCalc", cloth_calc_task, 0, 5);
     event_set_manager(disp_manager);
-    event_set("ClothDisp", (TaskCallback)cloth_disp_task, 0, 5);
+    event_set("ClothDisp", cloth_disp_task, 0, 5);
     cloth_test_mode = 1;
     d = *(u32 *)(((u8 *)cloth_test_models) + cloth_test_file_index * 0x104);
     idx = (cloth_test_model_index + d) % d;
@@ -142,7 +142,7 @@ void cloth_init(TaskManager *calc_manager, TaskManager *disp_manager) {
 
 /* F-Zero AX's counterpart (main.dol 80109ef0) reads these state words as separate globals too. The pad tests are
  * PAD_BIT, as in cloth_disp_task: retail loads the pad word again after the `^= 1` store. */
-void cloth_calc_task(void) {
+void cloth_calc_task(void *context) {
     ClothObj *obj;
     ClothCalcVertex *vertices;
     obj = cloth_test_archive->entries[cloth_test_model_index].model;
@@ -196,7 +196,7 @@ void cloth_calc_task(void) {
     }
 }
 
-void cloth_disp_task(void) {
+void cloth_disp_task(void *context) {
     ClothCamera *cam;
     ClothTable *table;
     ClothObj *model;

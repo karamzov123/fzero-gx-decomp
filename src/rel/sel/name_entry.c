@@ -644,7 +644,7 @@ static inline void name_entry_fly_letter(u8 index, const char *letter, GXColor c
     event_set("name_entry_fixed_letter", (TaskCallback)name_entry_fixed_letter_task, e, 0xB);
 }
 
-void name_entry_main_task(void) {
+void name_entry_main_task(void *context) {
     char letter[2];
     NameEntryPage *page;
     const char *src;
@@ -888,7 +888,7 @@ static inline f32 name_entry_pulse_scale(u8 c) {
     }
     return (0.5 + (f32)(10 - c) / 20.0);
 }
-void name_entry_disp_main_task(void) {
+void name_entry_disp_main_task(void *context) {
     FontDrawPacket packet;
     u8 buf[3];
     f32 pulse_scale;
@@ -1205,7 +1205,7 @@ void name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 po
     sel_name_entry_work->main_manager = main_manager;
     sel_name_entry_work->disp_manager = disp_manager;
     event_set_manager(main_manager);
-    sel_name_entry_work->main_task = event_set("name_entry_main", (TaskCallback)name_entry_main_task, 0, 0xa);
+    sel_name_entry_work->main_task = event_set("name_entry_main", name_entry_main_task, 0, 0xa);
     bitmap_load(0x8f);
     if (mode_current != 1) {
         bitmap_load(0x9a);
@@ -1213,7 +1213,7 @@ void name_entry_init(TaskManager *main_manager, TaskManager *disp_manager, u8 po
         scene_models_load(1);
     }
     event_set_manager(disp_manager);
-    sel_name_entry_work->disp_task = event_set("name_entry_disp_main", (TaskCallback)name_entry_disp_main_task, 0, 0xa);
+    sel_name_entry_work->disp_task = event_set("name_entry_disp_main", name_entry_disp_main_task, 0, 0xa);
 #if VERSION == VERSION_PAL
     sel_name_entry_work->pages = name_entry_pages[main_language];
     sel_name_entry_work->page_count = name_entry_page_counts[main_language];

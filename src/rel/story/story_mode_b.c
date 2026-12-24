@@ -314,7 +314,7 @@ void Scenario_Main(StoryContext *context) {
 }
 
 #if VERSION == VERSION_JPN
-void Scenario_Disp(void) {
+void Scenario_Disp(void *context) {
     FontDrawPacket packet;
 
     if (scenario_fade_modes != 0) {
@@ -334,7 +334,7 @@ void Scenario_Disp(void) {
     }
 }
 #else
-void Scenario_Disp(void) {
+void Scenario_Disp(void *context) {
     FontDrawPacket packet;
     u8 i;
 

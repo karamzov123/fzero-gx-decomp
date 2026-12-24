@@ -591,7 +591,7 @@ typedef struct FaceEntry {
 extern void face_switch_to_heap(void);
 extern void face_restore_heap(void);
 
-void Face(void) {
+void Face(void *context) {
     s8 index;
     s32 id;
     u8 j;
@@ -849,7 +849,7 @@ static inline void face_set_copy_clear(void) {
     gx_cache_set_copy_clear(c, 0xFFFFFF);
 }
 
-void FaceDisp(void) {
+void FaceDisp(void *context) {
     f32 saved[3][4];
     f32 viewport[6];
     f32 proj[7];

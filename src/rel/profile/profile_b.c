@@ -72,7 +72,7 @@ extern void CalcSingleLight(void *);
 extern void mathutil_mtxA_rotate_x(s32 angle);
 extern void mathutil_mtxA_rotate_y(s32 angle);
 extern void mathutil_mtxA_from_view_look_at_roll(void *, void *, s16);
-extern void profile_set_scissor(void);
+extern void profile_set_scissor(const FontDrawPacket *packet, FontVertex *vertices);
 
 /* wording of a string literal in the USA and the Japanese release */
 #define TEXT(usa, jpn) VERSION_SELECT(usa, usa, jpn)
@@ -211,7 +211,7 @@ void profile_draw_title_bar(s16 car) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(1.4444444f, 1.4444444f);
     font_enable_uppercase();
@@ -239,7 +239,7 @@ void profile_draw_title_bar(s16 car) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(1.0f, 1.0f);
     font_enable_uppercase();
@@ -330,7 +330,7 @@ void profile_draw_selection_footer(s16 car) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.7777778f, 0.7777778f);
     font_enable_uppercase();
@@ -357,7 +357,7 @@ void profile_draw_selection_footer(s16 car) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(1.4444444f, 1.4444444f);
     font_enable_uppercase();
@@ -413,7 +413,7 @@ void profile_draw_machine_emblem_panel(s16 car, s16 x, s16 y) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.7777778f, 0.7777778f);
     font_enable_uppercase();
@@ -513,7 +513,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.7777778f, 0.7777778f);
     font_enable_uppercase();
@@ -555,7 +555,7 @@ void profile_draw_pilot_bio_panel(s16 car) {
     font_set_pos(34 - shift, 141.0f + offset);
     font_set_alpha(alpha);
     font_set_z(0.5f);
-    font_set_vertex_callback((FontVertexCallback)profile_set_scissor);
+    font_set_vertex_callback(profile_set_scissor);
     font_set_spacing(0.0f, 7.0f);
     font_print(profile_bio_buffer.biographies[car][profile_state.language]);
     if (profile_state.bio_scroll_line != 0) {
@@ -796,7 +796,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = (s16)z;
     packet.alpha = alpha;
     packet.flags = 0x0400000F;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
     packet.scale_y *= scale;
@@ -808,7 +808,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = (s16)z;
     packet.alpha = alpha;
     packet.flags = 0x0408000D;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
     packet.scale_y *= scale;
@@ -820,7 +820,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = (s16)z;
     packet.alpha = alpha;
     packet.flags = 0x04100007;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
     packet.scale_y *= scale;
@@ -832,7 +832,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = (s16)z;
     packet.alpha = alpha;
     packet.flags = 0x04180005;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
     packet.scale_y *= scale;
@@ -844,7 +844,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = (s16)z - 1;
     packet.alpha = alpha;
     packet.flags = 0x0400000A;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.scale_x *= 0.75f;
     packet.scale_y *= 0.75f;
     packet.scale_x *= portraitScale;
@@ -859,7 +859,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = profile_float(z);
     packet.alpha = alpha;
     packet.flags = 0x04000005;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
     packet.scale_y *= scale;
@@ -874,7 +874,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
     packet.z = (s16)z;
     packet.alpha = alpha;
     packet.flags = 0x04000005;
-    packet.vertex_callback = (FontVertexCallback)profile_set_scissor;
+    packet.vertex_callback = profile_set_scissor;
     packet.color = (GXColor){ 0x00, 0xFF, 0xFF, 0x00 };
     packet.scale_x *= scale;
     packet.scale_y *= scale;
@@ -893,7 +893,7 @@ void profile_draw_pilot_card(s16 car, s32 x, s32 y, s32 z, f32 alpha, f32 scale,
         FontColor color = { 0x00, 0xFF, 0xFF, 0x00 };
         font_set_color(color);
     }
-    font_set_vertex_callback((FontVertexCallback)profile_set_scissor);
+    font_set_vertex_callback(profile_set_scissor);
     for (i = 0; i < strlen(rob_chara_names[sels_get_car_chara_id(car)]); i++) {
         if ((u8)rob_chara_names[sels_get_car_chara_id(car)][i] == '&') {
             buffer[i] = '_';
@@ -1176,7 +1176,7 @@ void ProfileMenuDisp(void *context) {
     font_reset();
     font_set_type(5);
     font_enable_flags(0x80000000);
-    font_set_vertex_callback((FontVertexCallback)sprite_skew_callback);
+    font_set_vertex_callback(sprite_skew_callback);
     font_set_vertex_callback_param(5.0f);
     font_set_scale(0.8888889f, 0.8888889f);
     font_enable_uppercase();
@@ -1287,7 +1287,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.z = 3.0f;
         packet.alpha = fade;
         packet.flags = 14;
-        render_view_draw_as_sprite(&profile_render_views[1], &packet, (RenderViewCallback)profile_pilot_view_callback, &profile_state);
+        render_view_draw_as_sprite(&profile_render_views[1], &packet, profile_pilot_view_callback, &profile_state);
         packet = sprite_default_packet;
         packet.image = profile_pilot_portrait_images[sels_get_car_chara_id(profile_state.car)][profile_state.color];
         packet.x = 440.0f;
@@ -1307,7 +1307,7 @@ void profile_draw_pilot_portrait_or_model(void) {
         packet.z = 3.0f;
         packet.alpha = 1.0f;
         packet.flags = 14;
-        render_view_draw_as_sprite(&profile_render_views[1], &packet, (RenderViewCallback)profile_pilot_view_callback, &profile_state);
+        render_view_draw_as_sprite(&profile_render_views[1], &packet, profile_pilot_view_callback, &profile_state);
         return;
     }
     packet = sprite_default_packet;
@@ -1333,7 +1333,7 @@ void DriverProfileDisp(void *context) {
     packet.y = 240.0f + sels_car_view_y_offsets[profile_state.car];
     packet.z = 300.0f;
     packet.flags = 10;
-    render_view_draw_as_sprite(profile_render_views, &packet, (RenderViewCallback)profile_turntable_machine_view_callback, &profile_state);
+    render_view_draw_as_sprite(profile_render_views, &packet, profile_turntable_machine_view_callback, &profile_state);
     profile_draw_pilot_portrait_or_model();
     SelS_DispPolygonBG(NULL);
     profile_draw_title_bar(profile_state.car);
@@ -1509,7 +1509,7 @@ void MachineProfileDisp(void *context) {
         packet.scale_y *= 1.34f;
     }
     packet.flags = 10;
-    render_view_draw_as_sprite(profile_render_views, &packet, (RenderViewCallback)profile_machine_preview_view_callback, &profile_state);
+    render_view_draw_as_sprite(profile_render_views, &packet, profile_machine_preview_view_callback, &profile_state);
     SelS_DispPolygonBG(0);
     if (profile_state.panels_hidden == 0) {
         profile_draw_title_bar(profile_state.car);

@@ -319,13 +319,13 @@ extern void free_camera_update(void);
 extern u32 live_camera_get_table_duration(void);
 extern void starter_init(void);
 extern void Starter(void *countdown, f32 unused_value);
-extern void StarterDisp(void);
+extern void StarterDisp(void *context);
 extern void starter_exit(void);
 extern void get_line_update(void *);
 extern void mode_set_draw_before_exit(s32);
 extern void check_reset(void);
-extern void Check(void);
-extern void CheckDisp(void);
+extern void Check(void *context);
+extern void CheckDisp(void *context);
 extern void sels_init_machine_config(GameLink *, TaskManager *, TaskManager *, s32 *, s32 *, s32 *);
 #ifdef __MWERKS__
 extern s16 sels_update_machine_config(GameLink *, TaskManager *, TaskManager *, void *, void *, void *, s32);
@@ -349,7 +349,7 @@ extern void sels_update_mini_stage(void);
 extern void sels_update_course_music(u16 course);
 extern s32 som_is_thread_running(void);
 extern void result_init(void);
-extern void GameResultCtrl(void);
+extern void GameResultCtrl(void *context);
 extern void result_list_reset_scroll(void);
 extern char *parts_get_name(s16 part, char *out, s16 language);
 extern void parts_copy_from_record(CarLoadEntry *, MachineRecord *);
@@ -360,7 +360,7 @@ extern void rep_memcard_set_next_state(s32);
 extern void bitmap_cache_open_in_heap(s32, s32, s32);
 extern void bitmap_cache_close(int);
 extern char *bg_win_translate_string(char *name);
-extern void GameResultDisp(void);
+extern void GameResultDisp(void *context);
 extern void game_result_hide_messages(s32 index);
 extern void game_result_reset(void);
 extern void game_result_show_leader_gap(s32 index, u32 value, void *manager);
@@ -422,15 +422,15 @@ extern u8 ScrefcSetMode(s32, const void *, s32);
 #endif
 extern void screen_effect_free_all(void);
 extern void stage_reset(void);
-extern void StageCalc(void);
-extern void StageDisp(void);
+extern void StageCalc(void *context);
+extern void StageDisp(void *context);
 extern void stage_unload(void);
 extern void stage_load(u32 course);
 extern void stage_preload(u32, int);
 extern u32 light_calc_buf_size(u16 maxLights, u16 maxSpecs, u16 maxSets);
 extern void light_init_buf(void *);
 extern void LightMain(u8 *buf);
-extern void FogMain(void);
+extern void FogMain(void *context);
 extern void FogOff(void);
 extern char *car_get_file_name(s16 car_type, char *name, s32 initialize);
 extern char *car_get_tex_file_name(s16 car_type, char *name, u8 suffix, s32 initialize);
@@ -478,11 +478,11 @@ extern void car_restore_all_player_control(void);
 extern s32 car_is_debug_enabled(void);
 extern void car_set_debug_enabled(u8);
 extern void car_measure_lod_draw_times(void);
-extern void SetAllCarLOD(void);
+extern void SetAllCarLOD(void *context);
 extern void burner_init(void);
-extern void Burner(void);
+extern void Burner(void *context);
 extern void burner_exit(void);
-extern void BurnerDisp(void);
+extern void BurnerDisp(void *context);
 extern void burner_reset_all(void);
 extern void sound_scene_begin(void);
 extern void sound_update_race(void);
@@ -508,8 +508,8 @@ extern void face_init(void);
 extern void face_preload(void *);
 extern void face_load_all(void);
 extern void face_free_all(void);
-extern void Face(void);
-extern void FaceDisp(void);
+extern void Face(void *context);
+extern void FaceDisp(void *context);
 extern u32 face_get_heap(void);
 extern void reset_exec(void);
 extern void reset_force(void);
@@ -552,7 +552,7 @@ extern u32 replay_get_frame(void);
 extern u32 replay_get_total_frames(void);
 extern u8 replay_can_be_saved(void);
 extern void RumbleInit(void);
-extern void RumbleMain(void);
+extern void RumbleMain(void *context);
 extern void RumbleEnd(void);
 extern void RumbleSetUnlessRetired(int port, void *kind, void *frames);
 extern void RumbleStopAll(void);
@@ -646,25 +646,25 @@ void game_color_approach(u8 *value, const u8 *target, int step);
 uintptr_t replay_exit_gap(void);
 s32 game_update_replay_quit_confirm(void);
 void game_award_gp_prizes(void);
-void disp_fail_record(void);
+void disp_fail_record(void *context);
 void game_format_prize_message(TicketMessage *msg);
 void disp_ticket_message(TicketMessage *box);
 void ticket_control(TicketMessage *obj);
 void game_save_race_result(s32 finished);
 s32 game_update_finish_wait(void);
-void to_gameover_event(void);
+void to_gameover_event(void *context);
 void game_init_race_standings(void);
 void game_calc_pilot_points(GamePlayer *player, CarBody *racer);
 void game_record_racer_result(CarBody *racer);
 s32 game_open_menu(u32 flags, u8 kind);
 s32 game_update_menu_input(void);
-void game_menu_disp(void);
+void game_menu_disp(void *context);
 void game_update_menu(void);
 void car_status_check(CarBody *car);
 void game_init_stage(void);
 void game_request_exit(void);
-void setting_gap(void);
-void next_stage_gap(void);
+void setting_gap(void *context);
+void next_stage_gap(void *context);
 void GameRestart_gap(s32 is_replay);
 void game_init_cars(void);
 void game_update_course_records(u32 race_index);
@@ -791,7 +791,7 @@ u8 *game_get_mission_display_state_ptr(void);
 s32 game_get_rival_car_index(void);
 s32 game_is_menu_open(void);
 void game_reset_capture_count(void);
-void game_capture(void);
+void game_capture(void *context);
 void game_store_capture(void);
 void game_start_capture(u32 frames);
 u8 game_get_capture_count(void);
@@ -1512,7 +1512,7 @@ static void game_reset_prize_message(void) {
     game_prize_message.music = 0xff;
 }
 
-void disp_fail_record(void) {
+void disp_fail_record(void *context) {
     FontDrawPacket packet;
     s32 count;
     f32 alpha;
@@ -2026,7 +2026,7 @@ s32 game_update_finish_wait(void)
 u16 game_after_finish_frames = 0;
 #endif
 
-void to_gameover_event(void) {
+void to_gameover_event(void *context) {
 
     if (fade_is_active() == 0) {
         s32 active = game_race_exit_pending;
@@ -2363,7 +2363,7 @@ static void game_start_gameover_event(void) {
 
     game_gameover_started = 1;
     old = event_set_manager(game_ui_event_manager);
-    event_set("to_gameover_event", (TaskCallback)to_gameover_event, 0, 13);
+    event_set("to_gameover_event", to_gameover_event, 0, 13);
     fade_begin(0, 30, game_ui_event_manager);
     sound_fade_flags |= 0x2C;
     event_set_manager(old);
@@ -2597,7 +2597,7 @@ static inline void game_init_menu_colors(s32 *i) {
     }
 }
 
-void game_menu_disp(void) {
+void game_menu_disp(void *context) {
     s32 keep;
     s32 i;
     s32 n;
@@ -3018,12 +3018,12 @@ void game_init_stage(void)
     game_calc_light_late_event = event_set("GameCalcLight", GameCalcLight, lights, 0x18);
     game_car_calc_light_event = event_set("CarCalcLight", CarCalcLight, background_car_lights[background_index_by_course[game_race_state.course_id]], 0x10);
     event_set_manager(game_main_event_manager);
-    game_stage_calc_event = event_set("StageCalc", (TaskCallback)StageCalc, NULL, 0x15);
-    game_background_calc_event = event_set("BackGroundCalc", (TaskCallback)BackGroundCalc, NULL, 0x17);
+    game_stage_calc_event = event_set("StageCalc", StageCalc, NULL, 0x15);
+    game_background_calc_event = event_set("BackGroundCalc", BackGroundCalc, NULL, 0x17);
     event_set_manager(game_draw_event_manager);
-    game_fog_event = event_set("FogMain", (TaskCallback)FogMain, NULL, 4);
-    game_stage_disp_event = event_set("StageDisp", (TaskCallback)StageDisp, NULL, 7);
-    game_background_disp_event = event_set("BackGroundDisp", (TaskCallback)BackGroundDisp, NULL, 0xa);
+    game_fog_event = event_set("FogMain", FogMain, NULL, 4);
+    game_stage_disp_event = event_set("StageDisp", StageDisp, NULL, 7);
+    game_background_disp_event = event_set("BackGroundDisp", BackGroundDisp, NULL, 0xa);
 
     if (mode_current != 10 && mode_current != 12) {
         load_queue_set_aram_cursor(game_save_aram_cursors[1]);
@@ -3056,10 +3056,10 @@ void game_init_stage(void)
     phys_init();
     event_set_manager(game_draw_event_manager);
     game_phys_obj_disp_event = event_set("PhysObjDisp", (TaskCallback)PhysObjDisp, NULL, 9);
-    game_phys_obj_post_disp_event = event_set("PhysObjPostDisp", (TaskCallback)PhysObjPostDisp, NULL, 0xb);
-    game_phys_shadow_event = event_set("PhysShadowPreRend", (TaskCallback)PhysShadowPreRend, NULL, 0);
+    game_phys_obj_post_disp_event = event_set("PhysObjPostDisp", PhysObjPostDisp, NULL, 0xb);
+    game_phys_shadow_event = event_set("PhysShadowPreRend", PhysShadowPreRend, NULL, 0);
     event_set_manager(game_main_event_manager);
-    game_phys_obj_calc_event = event_set("PhysObjCalc", (TaskCallback)PhysObjCalc, NULL, 8);
+    game_phys_obj_calc_event = event_set("PhysObjCalc", PhysObjCalc, NULL, 8);
     game_heap_report(__OSCurrHeap);
     rep_memcard_init(game_draw_event_manager);
     game_heap_report(__OSCurrHeap);
@@ -3155,7 +3155,7 @@ static inline void game_replay_release(void)
     event_set_manager(manager);
 }
 
-void setting_gap(void)
+void setting_gap(void *context)
 {
     GameStepFn func;
     u32 flags;
@@ -3245,11 +3245,11 @@ static void game_goto_setting(void)
     game_going_to_settings = 1;
     game_gap_countdown_frames = 0x3C;
     manager = event_set_manager(game_ui_event_manager);
-    event_set("setting_gap", (TaskCallback)setting_gap, 0, 2);
+    event_set("setting_gap", setting_gap, 0, 2);
     event_set_manager(manager);
 }
 
-void next_stage_gap(void)
+void next_stage_gap(void *context)
 {
     GameStepFn func;
     u32 flags;
@@ -3341,7 +3341,7 @@ static void game_goto_next_stage(void)
     game_going_next_stage = 1;
     game_gap_countdown_frames = 0x3C;
     manager = event_set_manager(game_ui_event_manager);
-    event_set("next_stage_gap", (TaskCallback)next_stage_gap, 0, 2);
+    event_set("next_stage_gap", next_stage_gap, 0, 2);
     event_set_manager(manager);
     game_save_prev_places(&game_race_state);
 }
@@ -4802,9 +4802,9 @@ static void game_add_car_events(void)
     burner_init();
     game_heap_report(__OSCurrHeap);
     event_set_manager(game_main_event_manager);
-    event_set("Burner", (TaskCallback)Burner, 0, 10);
+    event_set("Burner", Burner, 0, 10);
     event_set_manager(game_draw_event_manager);
-    event_set("BurnerDisp", (TaskCallback)BurnerDisp, 0, 21);
+    event_set("BurnerDisp", BurnerDisp, 0, 21);
     archive_set_saved_heap(saved);
     car_init_models(game_main_event_manager, game_draw_event_manager, game_car_entries, game_race_state.racer_count, 1);
     archive_take_saved_heap();
@@ -4813,12 +4813,12 @@ static void game_add_car_events(void)
     OSSetCurrentHeap(saved);
     result_init();
     event_set_manager(game_main_event_manager);
-    event_set("GameResultCtrl", (TaskCallback)GameResultCtrl, &game_race_state, 25);
+    event_set("GameResultCtrl", GameResultCtrl, &game_race_state, 25);
     event_set_manager(game_draw_event_manager);
-    event_set("GameResultDisp", (TaskCallback)GameResultDisp, &game_race_state, 28);
+    event_set("GameResultDisp", GameResultDisp, &game_race_state, 28);
     event_set_manager(game_draw_event_manager);
     car_measure_lod_draw_times();
-    event_set("SetAllCarLOD", (TaskCallback)SetAllCarLOD, 0, 1);
+    event_set("SetAllCarLOD", SetAllCarLOD, 0, 1);
 }
 
 static void game_set_rival_cars_from_grid(void) {
@@ -4916,9 +4916,9 @@ void game_init_race_objects(void) {
     if (mode_current != 10 && mode_current != 12) {
         check_reset();
         event_set_manager(game_main_event_manager);
-        event_set("Check", (TaskCallback)Check, 0, 12);
+        event_set("Check", Check, 0, 12);
         event_set_manager(game_draw_event_manager);
-        event_set("CheckDisp", (TaskCallback)CheckDisp, 0, 22);
+        event_set("CheckDisp", CheckDisp, 0, 22);
         game_heap_report(__OSCurrHeap);
     }
     size = light_calc_buf_size(32, 32, 64);
@@ -4946,12 +4946,12 @@ void game_init_race_objects(void) {
     game_reopen_pause_menu = 0;
     game_course_view_exited = 0;
     event_set_manager(game_ui_event_manager);
-    event_set("game_menu_disp", (TaskCallback)game_menu_disp, 0, 30);
+    event_set("game_menu_disp", game_menu_disp, 0, 30);
     game_init_menu_widget(&game_confirm_widget);
     game_confirm_widget.flags &= ~1;
     event_set("GameMenuWidgetDisp", (TaskCallback)GameMenuWidgetDisp, &game_confirm_widget, 30);
     game_reset_prize_message();
-    event_set("disp_fail_record", (TaskCallback)disp_fail_record, 0, 1);
+    event_set("disp_fail_record", disp_fail_record, 0, 1);
 }
 /* fzgx:end game_init_race_objects */
 
@@ -5023,11 +5023,11 @@ void game_setup_race_start(void)
         face_init();
         if (game_face_event == -1) {
             event_set_manager(game_main_event_manager);
-            game_face_event = event_set("Face", (TaskCallback)Face, 0, 0xC);
+            game_face_event = event_set("Face", Face, 0, 0xC);
         }
         if (game_face_disp_events[0] == -1) {
             event_set_manager(game_draw_event_manager);
-            game_face_disp_events[0] = event_set("FaceDisp", (TaskCallback)FaceDisp, 0, 0);
+            game_face_disp_events[0] = event_set("FaceDisp", FaceDisp, 0, 0);
         }
         face_get_heap();
     }
@@ -5036,12 +5036,12 @@ void game_setup_race_start(void)
         if (mode_current != 10 && mode_current != 12 && replay_is_playing() == 0) {
             event_set_manager(game_main_event_manager);
             RumbleInit();
-            rumble_event_id = event_set("RumbleMain", (TaskCallback)RumbleMain, 0, 0x1F);
+            rumble_event_id = event_set("RumbleMain", RumbleMain, 0, 0x1F);
         }
     } else if (mode_current != 10 && mode_current != 12) {
         event_set_manager(game_main_event_manager);
         RumbleInit();
-        rumble_event_id = event_set("RumbleMain", (TaskCallback)RumbleMain, 0, 0x1F);
+        rumble_event_id = event_set("RumbleMain", RumbleMain, 0, 0x1F);
     }
     game_race_state.flags &= ~0x800;
     if (game_race_state.flags & 0x00800000) {
@@ -6440,7 +6440,7 @@ void game_race_start_init(void)
         game_start_countdown_event = event_set("start_countdown", (TaskCallback)start_countdown, &game_countdown_timer, 0xD);
         game_starter_event = event_set("Starter", (TaskCallback)Starter, &game_countdown_timer, 0xD);
         event_set_manager(game_draw_event_manager);
-        game_starter_disp_event = event_set("StarterDisp", (TaskCallback)StarterDisp, NULL, 0x1A);
+        game_starter_disp_event = event_set("StarterDisp", StarterDisp, NULL, 0x1A);
         event_clear_create_mask();
     } else {
         game_countdown_timer = 0;
@@ -8742,7 +8742,7 @@ typedef struct GameCaptureRect {
     s32 half_size;
 } GameCaptureRect;
 
-void game_capture(void) {
+void game_capture(void *context) {
     u8 ok = 1;
     u32 n;
     void *buf;
@@ -8838,7 +8838,7 @@ void game_start_capture(u32 frames) {
         game_capture_frame_threshold = max;
     }
 
-    event_set("game_capture", (TaskCallback)game_capture, 0, 1);
+    event_set("game_capture", game_capture, 0, 1);
 }
 /* fzgx:end game_start_capture */
 

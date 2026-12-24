@@ -1042,7 +1042,7 @@ static inline void sels_set_partner_rob_events(s16 id, Rob *robs, s32 *handles, 
     for (j = 0; j < sels_get_partner_num(id); j++) {
         if (sels_get_partner_chara_id(id, j) != -1) {
             event_set_manager(manager);
-            handles[j] = event_set(robExec, (TaskCallback)RobExec, &robs[j], priority);
+            handles[j] = event_set(robExec, RobExec, &robs[j], priority);
         }
     }
 }
@@ -1087,7 +1087,7 @@ void sels_load_player_robs(Rob *robs, Rob (*partners)[2], u32 mask, TaskManager 
                 rob_load_without_arc((rob), chara_id, player_lod_mask, mask2);
             }
             event_set_manager(manager);
-            *event = event_set(robExec, (TaskCallback)RobExec, rob, level);
+            *event = event_set(robExec, RobExec, rob, level);
             sels_load_partner_robs(id, *partner_rob, player_lod_mask, mask2, tracked);
             sels_set_partner_rob_events(id, *partner_rob, *partner_event, level, manager);
             sels_set_player_rob_motion(player, id, rob, *partner_rob, 0, names, 1);

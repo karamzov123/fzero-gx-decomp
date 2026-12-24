@@ -230,66 +230,66 @@ void __ARChecksize(void) {
     save4 = (u32 *)OSRoundUp32B(save_pad_4);
     save5 = (u32 *)OSRoundUp32B(save_pad_5);
     for (i = 0; i < 8; i++) {
-        *(test_data + i) = 0xdeadbeef;
-        *(dummy_data + i) = 0xbad0bad0;
+        test_data[i] = 0xdeadbeef;
+        dummy_data[i] = 0xbad0bad0;
     }
-    DCFlushRange((void *)test_data, 0x20);
-    DCFlushRange((void *)dummy_data, 0x20);
+    DCFlushRange(test_data, 0x20);
+    DCFlushRange(dummy_data, 0x20);
     __AR_ExpansionSize = 0;
-    DCInvalidateRange((void *)save1, 0x20);
-    __ARReadDMA((uintptr_t)save1, ARAM_size + 0, 0x20);
+    DCInvalidateRange(save1, 0x20);
+    __ARReadDMA((uintptr_t)save1, ARAM_size, 0x20);
     PPCSync();
-    __ARWriteDMA((uintptr_t)test_data, ARAM_size + 0x0000000, 0x20);
-    memset((void *)buffer, 0, 0x20);
-    DCFlushRange((void *)buffer, 0x20);
-    __ARReadDMA((uintptr_t)buffer, ARAM_size + 0x0000000, 0x20);
+    __ARWriteDMA((uintptr_t)test_data, ARAM_size, 0x20);
+    memset(buffer, 0, 0x20);
+    DCFlushRange(buffer, 0x20);
+    __ARReadDMA((uintptr_t)buffer, ARAM_size, 0x20);
     PPCSync();
     if (buffer[0] == test_data[0]) {
-        DCInvalidateRange((void *)save2, 0x20);
+        DCInvalidateRange(save2, 0x20);
         __ARReadDMA((uintptr_t)save2, ARAM_size + 0x0200000, 0x20);
         PPCSync();
-        DCInvalidateRange((void *)save3, 0x20);
+        DCInvalidateRange(save3, 0x20);
         __ARReadDMA((uintptr_t)save3, ARAM_size + 0x1000000, 0x20);
         PPCSync();
-        DCInvalidateRange((void *)save4, 0x20);
+        DCInvalidateRange(save4, 0x20);
         __ARReadDMA((uintptr_t)save4, ARAM_size + 0x0000200, 0x20);
         PPCSync();
-        DCInvalidateRange((void *)save5, 0x20);
+        DCInvalidateRange(save5, 0x20);
         __ARReadDMA((uintptr_t)save5, ARAM_size + 0x0400000, 0x20);
         PPCSync();
         __ARWriteDMA((uintptr_t)dummy_data, ARAM_size + 0x0200000, 0x20);
-        __ARWriteDMA((uintptr_t)test_data, ARAM_size + 0x0000000, 0x20);
-        memset((void *)buffer, 0, 0x20);
-        DCFlushRange((void *)buffer, 0x20);
+        __ARWriteDMA((uintptr_t)test_data, ARAM_size, 0x20);
+        memset(buffer, 0, 0x20);
+        DCFlushRange(buffer, 0x20);
         __ARReadDMA((uintptr_t)buffer, ARAM_size + 0x0200000, 0x20);
         PPCSync();
         if (buffer[0] == test_data[0]) {
-            __ARWriteDMA((uintptr_t)save1, ARAM_size + 0x0000000, 0x20);
+            __ARWriteDMA((uintptr_t)save1, ARAM_size, 0x20);
             ARAM_mode |= 0 << 1;
             ARAM_size += 0x0200000;
             __AR_ExpansionSize = 0x0200000;
         } else {
             __ARWriteDMA((uintptr_t)dummy_data, ARAM_size + 0x1000000, 0x20);
-            __ARWriteDMA((uintptr_t)test_data, ARAM_size + 0x0000000, 0x20);
-            memset((void *)buffer, 0, 0x20);
-            DCFlushRange((void *)buffer, 0x20);
+            __ARWriteDMA((uintptr_t)test_data, ARAM_size, 0x20);
+            memset(buffer, 0, 0x20);
+            DCFlushRange(buffer, 0x20);
             __ARReadDMA((uintptr_t)buffer, ARAM_size + 0x1000000, 0x20);
             PPCSync();
             if (buffer[0] == test_data[0]) {
-                __ARWriteDMA((uintptr_t)save1, ARAM_size + 0x0000000, 0x20);
+                __ARWriteDMA((uintptr_t)save1, ARAM_size, 0x20);
                 __ARWriteDMA((uintptr_t)save2, ARAM_size + 0x0200000, 0x20);
                 ARAM_mode |= 4 << 1;
                 ARAM_size += 0x0400000;
                 __AR_ExpansionSize = 0x0400000;
             } else {
                 __ARWriteDMA((uintptr_t)dummy_data, ARAM_size + 0x0000200, 0x20);
-                __ARWriteDMA((uintptr_t)test_data, ARAM_size + 0x0000000, 0x20);
-                memset((void *)buffer, 0, 0x20);
-                DCFlushRange((void *)buffer, 0x20);
+                __ARWriteDMA((uintptr_t)test_data, ARAM_size, 0x20);
+                memset(buffer, 0, 0x20);
+                DCFlushRange(buffer, 0x20);
                 __ARReadDMA((uintptr_t)buffer, ARAM_size + 0x0000200, 0x20);
                 PPCSync();
                 if (buffer[0] == test_data[0]) {
-                    __ARWriteDMA((uintptr_t)save1, ARAM_size + 0x0000000, 0x20);
+                    __ARWriteDMA((uintptr_t)save1, ARAM_size, 0x20);
                     __ARWriteDMA((uintptr_t)save2, ARAM_size + 0x0200000, 0x20);
                     __ARWriteDMA((uintptr_t)save3, ARAM_size + 0x1000000, 0x20);
                     ARAM_mode |= 8 << 1;
@@ -297,13 +297,13 @@ void __ARChecksize(void) {
                     __AR_ExpansionSize = 0x0800000;
                 } else {
                     __ARWriteDMA((uintptr_t)dummy_data, ARAM_size + 0x0400000, 0x20);
-                    __ARWriteDMA((uintptr_t)test_data, ARAM_size + 0x0000000, 0x20);
-                    memset((void *)buffer, 0, 0x20);
-                    DCFlushRange((void *)buffer, 0x20);
+                    __ARWriteDMA((uintptr_t)test_data, ARAM_size, 0x20);
+                    memset(buffer, 0, 0x20);
+                    DCFlushRange(buffer, 0x20);
                     __ARReadDMA((uintptr_t)buffer, ARAM_size + 0x0400000, 0x20);
                     PPCSync();
                     if (buffer[0] == test_data[0]) {
-                        __ARWriteDMA((uintptr_t)save1, ARAM_size + 0x0000000, 0x20);
+                        __ARWriteDMA((uintptr_t)save1, ARAM_size, 0x20);
                         __ARWriteDMA((uintptr_t)save2, ARAM_size + 0x0200000, 0x20);
                         __ARWriteDMA((uintptr_t)save3, ARAM_size + 0x1000000, 0x20);
                         __ARWriteDMA((uintptr_t)save4, ARAM_size + 0x0000200, 0x20);
@@ -311,7 +311,7 @@ void __ARChecksize(void) {
                         ARAM_size += 0x1000000;
                         __AR_ExpansionSize = 0x1000000;
                     } else {
-                        __ARWriteDMA((uintptr_t)save1, ARAM_size + 0x0000000, 0x20);
+                        __ARWriteDMA((uintptr_t)save1, ARAM_size, 0x20);
                         __ARWriteDMA((uintptr_t)save2, ARAM_size + 0x0200000, 0x20);
                         __ARWriteDMA((uintptr_t)save3, ARAM_size + 0x1000000, 0x20);
                         __ARWriteDMA((uintptr_t)save4, ARAM_size + 0x0000200, 0x20);

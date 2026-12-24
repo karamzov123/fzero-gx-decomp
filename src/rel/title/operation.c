@@ -2367,7 +2367,7 @@ static inline void license_card_draw_blinking_model(void *model, f32 x, f32 y, f
     objput_set_mul_color(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void OperationCardDisp(void) {
+void OperationCardDisp(void *context) {
     f32 factor;
     LightDef light;
     f32 ortho[4][4];

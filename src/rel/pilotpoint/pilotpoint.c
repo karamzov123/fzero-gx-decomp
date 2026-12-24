@@ -1634,26 +1634,26 @@ void pilotpoint_load_offer_models(void) {
         n = 0;
         rob_load(elem, sels_get_car_chara_id(machine), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
         event_set_manager(pilotpoint_calc_event_manager);
-        pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+        pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
         rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         for (j = 0; j < sels_get_partner_num(machine); j++) {
             elem = &elem[j] + 1;
             rob_load(elem, sels_get_partner_chara_id(machine, j), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
             event_set_manager(pilotpoint_calc_event_manager);
-            pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+            pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
             rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
         }
         for (i = 0; i < pilotpoint_offer_pilot_count; i++) {
             elem = pilotpoint_offer_pilot_models[i].robs;
             rob_load(elem, sels_get_car_chara_id(machines[i]), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
             event_set_manager(pilotpoint_calc_event_manager);
-            pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+            pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
             rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             for (j = 0; j < sels_get_partner_num(machines[i]); j++) {
                 elem = &pilotpoint_offer_pilot_models[i].robs[j] + 1;
                 rob_load(elem, sels_get_partner_chara_id(machines[i], j), pilotpoint_pilot_lod_mask, pilotpoint_pilot_color_mask);
                 event_set_manager(pilotpoint_calc_event_manager);
-                pilotpoint_rob_events[n++] = event_set("RobExec", (TaskCallback)RobExec, elem, 8);
+                pilotpoint_rob_events[n++] = event_set("RobExec", RobExec, elem, 8);
                 rob_set_motion(elem, &elem->slots[ROB_BODY], strtable_find(&elem->slots[ROB_BODY].skeleton->motions->names, name));
             }
         }
@@ -2081,7 +2081,7 @@ s32 pilotpoint_offer_pilot_view_callback(s16 *pilot_index) {
 /* fzgx:end pilotpoint_offer_pilot_view_callback */
 
 /* fzgx:begin pilotpoint_preview_machine_view_callback */
-s32 pilotpoint_preview_machine_view_callback(void) {
+s32 pilotpoint_preview_machine_view_callback(void *context) {
     LightDef *light_def;
     LightDef light;
     f32 y;
@@ -2172,7 +2172,7 @@ static inline Rob *pilotpoint_find_preview_pilot(void) {
     return target;
 }
 
-s32 pilotpoint_preview_pilot_view_callback(void) {
+s32 pilotpoint_preview_pilot_view_callback(void *context) {
     Rob *obj;
     s16 id;
     s32 off;
@@ -2723,7 +2723,7 @@ void pilotpoint_draw_pilot_view(void) {
     s.scale_y = 0.75f;
     s.scale_x = 0.75f;
     s.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))pilotpoint_set_preview_pilot_scissor;
-    render_view_draw_as_sprite(pilotpoint_pilot_view, &s, (RenderViewCallback)pilotpoint_preview_pilot_view_callback, NULL);
+    render_view_draw_as_sprite(pilotpoint_pilot_view, &s, pilotpoint_preview_pilot_view_callback, NULL);
 
     {
     GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
@@ -3009,7 +3009,7 @@ static void pilotpoint_draw_machine_view(void) {
     s.y = 332.0f;
     s.z = 40.0f;
     s.flags = 10;
-    render_view_draw_as_sprite(pilotpoint_machine_view, &s, (RenderViewCallback)pilotpoint_preview_machine_view_callback, NULL);
+    render_view_draw_as_sprite(pilotpoint_machine_view, &s, pilotpoint_preview_machine_view_callback, NULL);
 
     {
     static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};
@@ -3059,7 +3059,7 @@ static inline void pilotpoint_calc_garage_intro(s16 *box_width, f32 *scale, f32 
 }
 
 #define PP_MAX(a, b) ((a) > (b) ? (a) : (b))
-void pilotpoint_garage_disp(void) {
+void pilotpoint_garage_disp(void *context) {
     f32 text_alpha;
     f32 box_scale;
     f32 text_scale;
@@ -3147,7 +3147,7 @@ void pilotpoint_garage_init(void) {
     pilotpoint_load_offer_models();
     sels_set_time_limit(2400);
     event_set_manager(pilotpoint_disp_event_manager);
-    pilotpoint_garage_disp_event = event_set("pilotpoint_garage_disp", (TaskCallback)pilotpoint_garage_disp, 0, 8);
+    pilotpoint_garage_disp_event = event_set("pilotpoint_garage_disp", pilotpoint_garage_disp, 0, 8);
     pilotpoint_next_submode = -1;
     sound_bgm_play(sound_streams->bgm, 15);
     pilotpoint_garage_intro_shown = 1;
@@ -3839,7 +3839,7 @@ extern void sync_game_progress_save(void);
 extern void memcard_make_file_comment(u32, void *);
 extern void memcard_start_request(u8 kind, u8 slot, MemcardRequest *param);
 extern s32 memcard_has_succeeded(void);
-void pilotpoint_memcard_disp(void);
+void pilotpoint_memcard_disp(void *context);
 
 
 void pilotpoint_machine_get_exit(void) {
@@ -3858,7 +3858,7 @@ void pilotpoint_memcard_init(void) {
     bitmap_load(151);
     sels_set_time_limit(4800);
     event_set_manager(pilotpoint_disp_event_manager);
-    pilotpoint_memcard_disp_event = event_set("pilotpoint_memcard_disp", (TaskCallback)pilotpoint_memcard_disp, 0, 8);
+    pilotpoint_memcard_disp_event = event_set("pilotpoint_memcard_disp", pilotpoint_memcard_disp, 0, 8);
 }
 /* fzgx:end pilotpoint_memcard_init */
 
@@ -3925,7 +3925,7 @@ const GXColor pilotpoint_unused_color_white = {0xFF, 0xFF, 0xFF, 0xFF};
 
 #define MSG2(i) pilotpoint_memcard_texts[i][main_language]
 
-void pilotpoint_memcard_disp(void) {
+void pilotpoint_memcard_disp(void *context) {
     char *msg;
     s32 result;
 

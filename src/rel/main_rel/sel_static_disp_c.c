@@ -455,7 +455,7 @@ void result_init(void) {
 /* fzgx:end result_init */
 
 /* fzgx:begin GameResultCtrl */
-void GameResultCtrl(void) {
+void GameResultCtrl(void *context) {
     s32 flag = 1;
 
     if ((game_race_state.flags & 0x8) == 0 && (game_race_state.flags & 0x1000) != 0) {

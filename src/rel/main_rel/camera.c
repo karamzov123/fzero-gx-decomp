@@ -99,8 +99,8 @@ extern s16 camera_get_view_car(s32 value);
 extern u32 camera_get_view_flags(u32);
 extern s32 camera_get_viewport_scale(s32 view, f32 *scale_x, f32 *scale_y);
 extern void camera_update_car_sounds(void);
-extern void CameraExec(void);
-extern void CameraDisp(void);
+extern void CameraExec(void *context);
+extern void CameraDisp(void *context);
 extern u8 *free_camera_get_view_mtx(void);
 extern CameraManager *free_camera_get(void);
 extern void camera_setup_view_mtx(CameraManager *);
@@ -162,9 +162,9 @@ void camera_manager_create(TaskManager *exec_event_manager, TaskManager *disp_ev
     camera_manager->layout_3p = camera_3p_layout;
 
     event_set_manager(camera_manager->exec_event_manager);
-    camera_manager->exec_event = event_set("CameraExec", (TaskCallback)CameraExec, 0, 0x15);
+    camera_manager->exec_event = event_set("CameraExec", CameraExec, 0, 0x15);
     event_set_manager(camera_manager->disp_event_manager);
-    camera_manager->disp_event = event_set("CameraDisp", (TaskCallback)CameraDisp, 0, 0x18);
+    camera_manager->disp_event = event_set("CameraDisp", CameraDisp, 0, 0x18);
     live_camera_init_bgm_select();
 }
 
@@ -803,14 +803,14 @@ void camera_reset_viewport(s32 index) {
     gx_cache_set_scissor(0, 0, width, height);
 }
 
-void CameraExec(void) {
+void CameraExec(void *context) {
     live_camera_change_car(live_camera);
     live_camera_change_mode(live_camera);
     live_camera_update_bgm_select();
 }
 
  // Update the camera using the active camera object.
-void CameraDisp(void) {
+void CameraDisp(void *context) {
     live_camera_draw_hud(live_camera);
 }
 

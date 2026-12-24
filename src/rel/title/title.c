@@ -154,7 +154,7 @@ extern void operation_exit(void);
 extern void license_card_init(void);
 extern void license_card_update(void);
 extern void license_card_exit(void);
-extern void OperationCardDisp(void);
+extern void OperationCardDisp(void *context);
 extern void title_ranking_screen_init(void);
 extern void title_ranking_screen_update(void);
 extern void title_ranking_screen_exit(void);
@@ -6009,7 +6009,7 @@ void title_card_init(void) {
         light_init_buf(title_light_buf);
         event_set_manager(title_event_manager);
         title_light_event = event_set("LightMain", (TaskCallback)LightMain, title_light_buf, 2);
-        title_license_card_disp_event = event_set("OperationCardDisp", (TaskCallback)OperationCardDisp, 0, 0x1C);
+        title_license_card_disp_event = event_set("OperationCardDisp", OperationCardDisp, 0, 0x1C);
     }
 }
 
