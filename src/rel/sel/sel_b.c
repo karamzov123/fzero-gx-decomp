@@ -169,17 +169,24 @@ extern u32 sel_game_data_loaded;
 /* sel_disp_class_menu */
 /* sel_disp_class_menu */
 /* sel_disp_class_menu */
-struct SelAcEntry {
-    u32 slot;
-    u32 player;
-    u32 can_join;
-    u32 has_card;
-    u32 has_entered;
-    u8 pad_14[0x10];
+/* one player's entry on the arcade screens: what the magnetic card and the menus say about them */
+typedef struct SelAcPlayer {
+    s32 slot;
+    s32 player;
+    s32 can_join;
+    s32 has_card;
+    s32 has_entered;
+    s32 has_selected_mode;
+    s32 unread_word;
+    u8 pad_1C[4];
+    u16 unread_halfword_20;
+    u16 unread_halfword_22;
     u16 participation_counts[6];
     u16 first_place_counts[6];
-    u8 best_ranks[1];
-};
+    u8 best_ranks[6];
+    u8 pad_42;
+    char name[17];
+} SelAcPlayer;
 /* sel_disp_class_menu */
 typedef struct SelVaListState {
     signed char gpr;
@@ -200,14 +207,6 @@ typedef SelVaList Sig_parse_format_va_list;
 /* sel_disp_ac_mode_menu */
 /* sel_disp_ac_mode_menu */
 /* sel_disp_debug_course_select */
-typedef struct CourseSelectPanel {
-    u8 pad_0[0x8C];
-    s16 cup;
-    s16 cup_course;
-    s16 course;
-    u8 pad_92[0x12];
-    u8 *items;
-} CourseSelectPanel;
 /* SelCourseDisp */
 /* sel_disp_car_name_grid */
 /* sel_disp_car_map */
@@ -258,20 +257,6 @@ struct SelModeIcon {
 /* sel_disp_ac_course_menu */
 
 /* sel_disp_ac_entries */
-struct SelAcEntryArgs {
-    int slot;
-    int player;
-    u8 pad[4];
-    int has_card;
-    int has_entered;
-    u8 pad2[0x0e];
-    u16 unread_halfword;
-    u16 participation_count_0;
-    u8 pad3[0x16];
-    u8 best_rank_0;
-    u8 pad4[6];
-    char name[17];
-};
 /* sel_disp_ac_ghost_choice */
 /* sel_disp_pilot_view_ac */
 /* sel_pilot_view_callback_ac */
@@ -326,49 +311,8 @@ struct SelLanguageOffsets { s32 a[6]; };
 /* sel_car_map_view_callback (renamed) */
 /* sel_disp_ac_course_record (renamed) */
 /* sel_disp_challenger_common (renamed) */
-typedef struct {
-    s32 slot;
-    s32 player;
-    s32 can_join;
-    s32 has_card;
-    s32 has_entered;
-    s32 has_selected_mode;
-    s32 unread_word;
-    u8 pad_1C[4];
-    u16 unread_halfword_20;
-    u16 unread_halfword_22;
-    u16 participation_count_0;
-    u16 participation_count_1;
-    u16 participation_count_2;
-    u16 participation_count_3;
-    u16 participation_count_4;
-    u16 participation_count_5;
-    u8 pad_30[0xC];
-    u8 best_rank_0;
-    u8 best_rank_1;
-    u8 best_rank_2;
-    u8 best_rank_3;
-    u8 best_rank_4;
-    u8 best_rank_5;
-    u8 pad_42;
-    char name[0x10];
-    u8 name_terminator;
-} SelChallengerTestEntry;
 /* sel_disp_challenger_common (renamed) */
 /* sel_disp_challenger_entry (renamed) */
-struct SelChallengerEntry {
-    s32 slot;
-    s32 player;
-    s32 can_join;
-    s32 has_card;
-    s32 has_entered;
-    s32 has_selected_mode;
-    u8 pad_18[0xC];
-    u16 participation_counts[6];
-    u8 pad_30[0xC];
-    u8 best_ranks[7];
-    u8 name[1];
-};
 extern int sel_count_controllers(void);
 extern RenderView sel_car_map_view[1];
 extern s32 memcard_enabled;
@@ -459,7 +403,7 @@ extern u8 sel_half_size_views[0x18];
 extern s32 sel_car_map_view_callback(void *context);
 extern s32 sprite_add_pixels(const FontDrawPacket *, u32, u16, u16, void *);
 extern void sprite_set_cell(FontDrawPacket *, u32, s16, s16);
-extern void sel_disp_ac_entry(struct SelAcEntry *entry);
+extern void sel_disp_ac_entry(SelAcPlayer *entry);
 extern void sel_disp_side_arrow(s32 x, s32 y, f32 t, s32 flag);
 extern void sel_noise_vertex_callback(const FontDrawPacket *packet, FontVertex *vertices);
 extern s32 sel_pilot_view_callback(void *context);
@@ -532,7 +476,7 @@ extern void sels_disp_pilot_name_japanese(s16 x, s16 y, f32 scaleX, f32 scaleY, 
 extern void sel_disp_magcard_data_row(u32 x, u32 y, const struct SelCardDataRow *row, ...);
 extern void sel_disp_challenger_title(void);
 extern void sel_disp_challenger_waiting(void);
-extern void sel_disp_challenger_entry(struct SelChallengerEntry *entry);
+extern void sel_disp_challenger_entry(SelAcPlayer *entry);
 extern u16 sel_own_entry_y;
 extern u16 sel_own_entry_x;
 extern s32 sel_fill_card_all_dialog(s32 page, SelectDialog *dialog);
@@ -1589,8 +1533,9 @@ static void sel_stripped_pulse(f32 *f) {
  * F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90012a88) has a function with the same traces in the same place,
  * called by the counterpart of SelCourseDisp. It showed the branches, the loop bounds and which field each line
  * prints; the fields here are GX's own, which sit 4 bytes later than in AX. */
-static void sel_disp_debug_course_select(CourseSelectPanel *panel) {
-    s16 page = *(s16 *)(panel->items + (s16)(mode_current_submode - SMD_SEL_MODE) * 0x94 + 0x14);
+static void sel_disp_debug_course_select(RaceSelect *select) {
+    RaceSelectScreen *screen = &select->screen_states[(s16)(mode_current_submode - SMD_SEL_MODE)];
+    s16 page = screen->step;
     s16 rows[11] = {0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x21, 0x22};
     s16 i;
 
@@ -1606,7 +1551,7 @@ static void sel_disp_debug_course_select(CourseSelectPanel *panel) {
             for (i = 0; i < 11; i++) {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                 font_set_color(white);
-                if (i == panel->cup) {
+                if (i == select->cup) {
                     GXColor green = {0x00, 0xFF, 0x00, 0x00};
                     font_set_color(green);
                 }
@@ -1626,7 +1571,7 @@ static void sel_disp_debug_course_select(CourseSelectPanel *panel) {
             for (i = 1; i < 5; i++) {
                 GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
                 font_set_color(white);
-                if (i == panel->cup) {
+                if (i == select->cup) {
                     GXColor green = {0x00, 0xFF, 0x00, 0x00};
                     font_set_color(green);
                 }
@@ -1645,13 +1590,13 @@ static void sel_disp_debug_course_select(CourseSelectPanel *panel) {
         font_set_pos(5.0f, 130.0f);
         font_set_scale(0.5f, 0.7f);
         font_printf("\n\n");
-        font_printf("%s", sel_menu_names[rows[panel->cup]][main_language]);
-        if (panel->cup == 0) {
+        font_printf("%s", sel_menu_names[rows[select->cup]][main_language]);
+        if (select->cup == 0) {
             font_printf("\n");
         } else {
-            font_printf("[%d]\n", panel->cup_course);
+            font_printf("[%d]\n", select->index_in_cup);
         }
-        font_printf("%2d:%s\n", panel->course, background_venue_names[background_index_by_course[panel->course]]);
+        font_printf("%2d:%s\n", select->course, background_venue_names[background_index_by_course[select->course]]);
         break;
     }
     }
@@ -4319,7 +4264,7 @@ void sel_disp_course_model(const RaceSelect *select, s32 x_offset) {
 /* fzgx:begin sel_disp_ac_entries */
 void sel_disp_ac_entries(void) {
     int i;
-    struct SelAcEntryArgs entry;
+    SelAcPlayer entry;
 
     if (sel_course_enlarge_timer == 0) {
         for (i = 0; i < 4; i++) {
@@ -4328,11 +4273,11 @@ void sel_disp_ac_entries(void) {
             entry.slot = i;
             entry.player = i;
             entry.name[16] = 0;
-            entry.unread_halfword = 999;
-            entry.participation_count_0 = 999;
-            entry.best_rank_0 = 30;
+            entry.unread_halfword_22 = 999;
+            entry.participation_counts[0] = 999;
+            entry.best_ranks[0] = 30;
             sprintf(entry.name, ("\x83" "A\x83\x93\x83g\x83j\x83I\x82\xCE\x82\xCE\x82\xCE"));
-            sel_disp_ac_entry( (struct SelAcEntry *)(void *)(&entry));
+            sel_disp_ac_entry(&entry);
         }
     }
 }
@@ -5532,12 +5477,12 @@ char *sel_captions_waiting_new_challengers[6] = {"Waiting for new challengers", 
 
 void sel_disp_challenger_common(void) {
     FontDrawPacket packet;
-    SelChallengerTestEntry entry;
+    SelAcPlayer entry;
     f32 t;
     u32 frame;
     s32 n;
     s32 i;
-    SelChallengerTestEntry *e;
+    SelAcPlayer *e;
 
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
@@ -5675,24 +5620,24 @@ void sel_disp_challenger_common(void) {
         entry.has_card = 1;
         entry.has_entered = 1;
         entry.has_selected_mode = 1;
-        entry.name_terminator = 0;
+        entry.name[16] = 0;
         entry.unread_word = i * 11234;
         entry.unread_halfword_20 = i * i * 3;
         entry.unread_halfword_22 = n * 2;
-        entry.participation_count_0 = n * 4;
-        entry.best_rank_0 = 0;
-        entry.participation_count_1 = n * 3;
-        entry.best_rank_1 = i + 2;
-        entry.participation_count_2 = n * 2;
-        entry.best_rank_2 = (i + 2) * 2;
-        entry.participation_count_3 = n;
-        entry.best_rank_3 = (i + 2) * 3;
-        entry.participation_count_4 = 0;
-        entry.best_rank_4 = (i + 2) * 4;
-        entry.participation_count_5 = -n;
-        entry.best_rank_5 = (i + 2) * 5;
+        entry.participation_counts[0] = n * 4;
+        entry.best_ranks[0] = 0;
+        entry.participation_counts[1] = n * 3;
+        entry.best_ranks[1] = i + 2;
+        entry.participation_counts[2] = n * 2;
+        entry.best_ranks[2] = (i + 2) * 2;
+        entry.participation_counts[3] = n;
+        entry.best_ranks[3] = (i + 2) * 3;
+        entry.participation_counts[4] = 0;
+        entry.best_ranks[4] = (i + 2) * 4;
+        entry.participation_counts[5] = -n;
+        entry.best_ranks[5] = (i + 2) * 5;
         sprintf(e->name, "\x83W\x83\x83\x83\x93\x83{\x82\xD3\x82\xB6\x82\xBD");
-        sel_disp_challenger_entry((struct SelChallengerEntry *)e);
+        sel_disp_challenger_entry(e);
     }
 }
 /* fzgx:end sel_disp_challenger_common */
@@ -5905,7 +5850,7 @@ static inline const char *selection_string(char **table) {return table[main_lang
 
 
 
-void sel_disp_ac_entry(struct SelAcEntry *entry) {
+void sel_disp_ac_entry(SelAcPlayer *entry) {
 
 
     s32 y;
@@ -6139,7 +6084,7 @@ void sel_disp_ac_entry(struct SelAcEntry *entry) {
 /* The cursor locals follow F-Zero AX (disc GFZJ8P Rev C, fzD.sel.rel, 0x90027258), the little-optimized build of
  * this function: the two halves share one column (x), one line (y) and one counter, the column is set once per half
  * and the calls subtract from it, and b is reused for the line the two columns start from. The numbers are GX's. */
-void sel_disp_challenger_entry(struct SelChallengerEntry *entry) {
+void sel_disp_challenger_entry(SelAcPlayer *entry) {
     char buf[256];
     FontDrawPacket sp;
     s32 a;

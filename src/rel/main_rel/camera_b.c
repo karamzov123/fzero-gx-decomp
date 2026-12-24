@@ -420,7 +420,7 @@ void GameCameraExec(GameCamera *cam) {
     speed = car_get_speed(cam->car_index);
     car_flags = car_get_flags(cam->car_index);
     if (progress) {
-        if (progress->m_search & 0x1000000) on_cylinder = 1;
+        if (progress->road.m_search & 0x1000000) on_cylinder = 1;
         else on_cylinder = 0;
     } else on_cylinder = 0;
     camera_update_view_state(cam);
@@ -693,8 +693,8 @@ void GameCameraExec(GameCamera *cam) {
                 v.z = preset.z0;
                 local_point = v;
             }
-            mathutil_mtxA_from_look_dir(&car_pos, &up_goal, &progress->road_forward);
-            if (!(progress->m_search & 0x1000000))
+            mathutil_mtxA_from_look_dir(&car_pos, &up_goal, &progress->road.forward);
+            if (!(progress->road.m_search & 0x1000000))
                 mathutil_mtxA_translate_xyz(-progress->rel_xpos, 0.0f , 0.0f );
             mathutil_mtxA_tf_point(&local_point, &pos_goal);
             mathutil_mtxA_set_3x3(car_mtx);
@@ -804,7 +804,7 @@ f32 camera_update_uphill_blend(GameCamera *self) {
     if (ent == 0) {
         return 0.0f;
     }
-    flag = ((ent->m_search >> 24) & 1);
+    flag = ((ent->road.m_search >> 24) & 1);
     car_get_pos(self->car_index, &pos);
     car_get_body_mtx(self->car_index, &big);
     mathutil_mtxA_set_3x3(&big);
@@ -1123,14 +1123,14 @@ f32 camera_calc_road_forward_cos(CarBody *body) {
     if (target == 0) {
         return 1.0f;
     }
-    if ((target->m_search & 0x01800000) == 0) {
+    if ((target->road.m_search & 0x01800000) == 0) {
         return 1.0f;
     }
 
     game_scene_work->scratchVec.x = -av_system_mathutil_data->mtxA[0][2];
     game_scene_work->scratchVec.y = -av_system_mathutil_data->mtxA[1][2];
     game_scene_work->scratchVec.z = -av_system_mathutil_data->mtxA[2][2];
-    return mathutil_vec_cos_between_unchecked(&game_scene_work->scratchVec, &target->road_forward);
+    return mathutil_vec_cos_between_unchecked(&game_scene_work->scratchVec, &target->road.forward);
 }
 
 void game_camera_update_shake(GameCamera *camera) {

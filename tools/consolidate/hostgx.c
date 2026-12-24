@@ -1189,7 +1189,7 @@ static void performance(void) {
         entries[i].end = 1500000 * (i + 1);
         entries[i].gpStart = 1100000 * (i + 1);
         entries[i].gpEnd = 1900000 * (i + 1);
-        entries[i].cacheMissCycles[1] = 100000 * (i + 1);
+        entries[i].gpEndCacheMissCycles = 100000 * (i + 1);
         for (; counter < entries[i].rasClocks; counter += 2) counter[1] = 40000;
         entries[i].rasClocks[1] = 200000;
     }

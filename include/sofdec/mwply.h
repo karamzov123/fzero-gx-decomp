@@ -62,6 +62,15 @@ typedef struct MwsFrame {
     int frame_type;
 } MwsFrame;
 
+/* Playback statistics that mwPlyGetPlyInf gives to the game. */
+typedef struct MwsPlyInf {
+    int drop_frames;
+    int skip_decode;
+    int skip_display;
+    int skip_empty_b;
+    int buffer_pause_count;
+} MwsPlyInf;
+
 typedef struct MwsCreateParams {
     int file_type;
     int maximum_bps;
@@ -199,6 +208,7 @@ typedef struct MwsInitParam {
     int display_cycle;
     int display_latency;
     int server_mode;
+    int reserved[4]; /* the game clears 0x20 bytes */
 } MwsInitParam;
 
 extern int mwsfd_init_flag; /* mwsfd_init_flag */

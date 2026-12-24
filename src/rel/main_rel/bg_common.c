@@ -1,3 +1,4 @@
+#include "game/main_rel/background_name_rule.h"
 #include "dol/av_material.h"
 #include "dol/av.h"
 #include "rel/main_rel/replay_api.h"
@@ -45,11 +46,6 @@ typedef struct {
     u8 *names[8];
     u32 tail[2];
 } BgCommonEventNames;
-
-typedef struct {
-    s32 type;
-    char *str;
-} BackgroundNameRule;
 
 typedef struct {
     u8 vtx[4];

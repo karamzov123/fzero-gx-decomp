@@ -1,3 +1,4 @@
+#include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "game/main_rel/face_types.h"
 #include "game/main_rel/bg_win_c_types.h"
 #include "game/main_rel/ax_course_record.h"
@@ -40,26 +41,6 @@
 /* Race HUD image ids from 0x9420 up: the Japanese image table has one entry less ahead of them. */
 #define HUD_IMAGE(id) VERSION_SELECT(id, id, (id) - 1)
 
-typedef struct {
-    u32 enabled;  // 1 loads, 0 stores
-    u16 x;  // 5 loads, 0 stores
-    u16 y;  // 5 loads, 0 stores
-    u16 screen_y;  // 0 loads, 1 stores
-    u8 pad_A[0x6];
-    u16 cols;  // 1 loads, 0 stores
-    u16 rows;  // 1 loads, 0 stores
-    u16 cell_size;  // 1 loads, 0 stores
-    u16 draw_x;  // 1 loads, 0 stores
-    u16 draw_y;  // 1 loads, 0 stores
-    u8 pad_1A[0x2];
-    u32 color;  // 1 loads, 0 stores
-    u8 alpha;  // 0 loads, 1 stores
-    u8 red;  // 0 loads, 1 stores
-    u8 green;  // 0 loads, 1 stores
-    u8 blue;  // 0 loads, 1 stores
-    u8 pad_24[0x4];
-} EfbPeekState;
-extern EfbPeekState efb_peek_state;
 
 typedef struct {
     u32 lap_time;
@@ -74,11 +55,6 @@ extern u32 sprite_wide_anchor_enabled;
 
 extern u32 sprite_wide_anchor_x;
 
-typedef struct {
-    u32 heap;  // 1 loads, 1 stores
-    u8 pad_4[0x100];
-} FacePrevHeapBlock;
-extern FacePrevHeapBlock face_prev_heap;
 
 #include "game/story_progress.h"
 
@@ -355,7 +331,6 @@ extern void sprite_printf_outline(s32 x, s32 y, f32 depth, const char *format, .
 #endif
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
 extern CarProgress *car_get_progress(s32 index);
-/* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
 
 
 extern const f64 hud_int_to_double_bias;
@@ -409,23 +384,6 @@ void hud_set_lap_time(u32 index, u32 value);
 void hud_set_best_lap_time(u32 view, u32 time);
 void hud_draw_course_map_marks(f32 fov, f32 x, f32 y);
 void hud_draw_energy_meter_for_operation(s32 car_index);
-extern s32 efb_peek_is_enabled(void);
-u16* efb_peek_get_x_ptr(void);
-u8* efb_peek_get_y_ptr(void);
-u8* efb_peek_get_screen_y_ptr(void);
-u8* efb_peek_get_depth_ptr(void);
-u8* efb_peek_get_cols_ptr(void);
-u8* efb_peek_get_rows_ptr(void);
-u16* efb_peek_get_cell_size_ptr(void);
-u8* efb_peek_get_draw_x_ptr(void);
-u16* efb_peek_get_draw_y_ptr(void);
-EfbPeekState* efb_peek_get_state(void);
-u8* efb_peek_get_alpha_ptr(void);
-u8* efb_peek_get_red_ptr(void);
-u8* efb_peek_get_green_ptr(void);
-u8* efb_peek_get_blue_ptr(void);
-void efb_peek_read(void);
-void efb_peek_draw(void);
 
 extern void hud_draw_lap_time(u32 pos_x, u32 pos_y, u32 view);
 extern void hud_draw_lap_count(s32 x, s32 y, s32 lap, s32 lap_count);

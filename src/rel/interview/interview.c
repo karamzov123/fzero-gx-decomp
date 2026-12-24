@@ -1,3 +1,4 @@
+#include "game/interview_script.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "dol/render.h"
@@ -90769,33 +90770,10 @@ InterviewCameraMove interview_camera_sherlock_q16[11] = {
 }
 };
 
-/* One scripted line of the interview. The dlg/*_int.bin files hold arrays of these records too (interview_load_scripts). */
-typedef struct {
-    s16 frame;
-    u8 motion[0x12];
-    f32 blend_time;
-} InterviewCue;
-typedef struct {
-    s16 unread_leading_half;
-    s16 question_talk_frame;
-    s16 raise_mike_frame;
-    s16 answer_talk_frame;
-    InterviewCue cues[5];
-    f32 wait_blend_time;
-    s16 reply_talk_frame;
-    u8 reply_talk[0x10];
-    s16 lower_mike_frame;
-    s16 closing_talk_frame;
-    u8 closing_talk[0x12];
-    f32 unread_float_a;
-    f32 unread_float_b;
-    u8 question[0x80];
-    char *text; /* 0x134 */
-} InterviewScript;
 
 InterviewScript *interview_load_scripts(u32 car);
 #define IV_SCRIPT(text) \
-    {0, 0, 0, 0, {{0, ""}, {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}}, 0.0f, 0, "", 0, 0, "", 1.0f, 1.0f, "", (char *)text}
+    {0, 0, 0, 0, {{0, ""}, {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}}, 0.0f, 0, "", 0, 0, "", 1.0f, 1.0f, "", (u8 *)text}
 
 #if VERSION != VERSION_JPN
 char interview_str_select_question_eng[18] = "Select a Question";
@@ -93470,7 +93448,6 @@ void interview_menu_exit(void) {
 }
 
 
-extern void subtitle_start(void *);
 
 void interview_update_state(void) {
     u16 state;
@@ -95703,7 +95680,6 @@ void interview_start_closing_talk(InterviewWork *object) {
 
 
 extern u32 game_rand_seed;
-extern void subtitle_start(void *);
 
 void interview_start_script(InterviewWork *interview) {
     interview->frame = 0;

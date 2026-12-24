@@ -57,8 +57,6 @@ extern void car_set_override_color(void *,u32);
 extern u32 car_get_flags(int);
 extern void car_place_on_course(void *, f32, f32, f32, f32, int);
 extern void car_init_ranking_without_race(void);
-extern u8 *coli_get_state(void);
-extern void coli_get_road_point(void *,f32,void *);
 extern void car_set_all_cpu_control(void);
 extern void car_restore_all_player_control(void);
 extern u32 sound_pending_flags;
@@ -940,7 +938,7 @@ for(i=first;i<=end;i++) {
         flags=car_get_flags(index);
         entry=coli_find_sect_at_distance(&result,0,x);
         coli_calc_road_frames(entry,result,0);
-        coli_get_road_point(((ColiState *)coli_get_state())->probes,z,&pos);
+        coli_get_road_point(coli_get_state()->probes,z,&pos);
         car_place_on_course(car,y,pos.x,pos.y,pos.z,entry);
         car_init_ranking_without_race();
         car->flags=flags|(car->flags&0x400);

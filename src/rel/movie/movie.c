@@ -45,29 +45,6 @@
 
 /* main_rel and DOL interfaces used by the movie module */
 
-typedef struct MoviePlayer MoviePlayer;
-typedef struct MoviePlayerVtbl {
-    u8 pad_0[0x14];
-    void (*destroy)(MoviePlayer *);                /* 0x14 */
-    void (*start)(MoviePlayer *, void *);       /* 0x18 */
-    void (*stop)(MoviePlayer *);               /* 0x1C */
-    s32 (*getState)(MoviePlayer *);             /* 0x20 */
-    u8 pad_24[4];
-    void (*setPause)(MoviePlayer *, s32);       /* 0x28 */
-    void (*setVolume)(MoviePlayer *, s32);      /* 0x2C */
-} MoviePlayerVtbl;
-struct MoviePlayer {
-    MoviePlayerVtbl *vtbl;
-};
-
-typedef struct MovieFrame {
-    u32 valid;
-    u8 pad_4[0x18];
-    s32 rate;
-    u8 pad_20[0x10];
-    s32 frame;
-    u8 pad_34[0x18];
-} MovieFrame;
 
 typedef struct MovieCommand {
     s16 type;
@@ -75,13 +52,6 @@ typedef struct MovieCommand {
     s16 frames;
 } MovieCommand;
 
-typedef struct MovieInit {
-    f32 rate;
-    u32 display_cycle;
-    u32 display_latency;
-    u32 server_mode;
-    u8 pad_10[0x10];
-} MovieInit;
 
 typedef struct MovieSubtitle {
     s32 start;
@@ -154,7 +124,7 @@ void movie_pause_for_disc_error(void);
 void movie_resume_after_disc_error(void);
 
 /* .bss: the player state block, then the module variables in first-use order */
-static MoviePlayer *sPlayer = NULL;     /* 0x00 */
+static MwsPlayer *sPlayer = NULL;     /* 0x00 */
 static s32 sBgmId = 0;                  /* 0x04 */
 static s32 sBgmWait = 0;                /* 0x08 */
 static s32 sBgmFade = 0;                /* 0x0C */
@@ -207,7 +177,7 @@ static GXTexObj sTexY;      /* 0x88 */
 static GXTexObj sTexUV;     /* 0xA8 */
 static u32 sCaptureSize;    /* 0xC8 */
 static void *sCapture;      /* 0xCC */
-static MovieFrame sFrame;   /* 0xD0 */
+static MwsFrame sFrame;   /* 0xD0 */
 static MovieCommand sCommands[100];         /* 0x11C */
 static char sMovieFiles[30][64];            /* 0x374 */
 static char *sSubtitleFiles[30];            /* 0xAF4 */
@@ -562,13 +532,13 @@ void movie_test_init(void) {
 void movie_test_main(void) {
     s32 delta;
     s8 v;
-    MoviePlayer *player;
+    MwsPlayer *player;
 
     if (sMode == 1) {
         if (sPauseReq != 0) {
             sPauseReq = 0;
             player = sPlayer;
-            player->vtbl->setPause(player, 0);
+            player->interface->pause(player, 0);
         }
     } else if (sMode == -1) {
         movie_mpeg_play_exit();
@@ -877,7 +847,7 @@ void movie_mpeg_play_init(void) {
     u32 size;
     LoadHandle result;
     MwsCreateParams config;
-    MovieInit init;
+    MwsInitParam init;
     char path[32];
 
     pending = 0;
@@ -908,9 +878,9 @@ void movie_mpeg_play_init(void) {
     }
     mem_util_set(&init, 0, sizeof(init));
 #if VERSION == VERSION_PAL
-    init.rate = !sPal50 ? 59.94f : 50.0f;
+    init.frame_rate = !sPal50 ? 59.94f : 50.0f;
 #else
-    init.rate = 59.94f;
+    init.frame_rate = 59.94f;
 #endif
     init.display_cycle = 1;
     init.display_latency = 1;
@@ -928,7 +898,7 @@ void movie_mpeg_play_init(void) {
     config.work = alloc_from_heap(__OSCurrHeap, config.work_size, "movie.c", VERSION_SELECT(1113, 1146, 1091));
     sPlayer = movie_mwPlyCreateSofdec_func(&config);
     sWork = config.work;
-    mem_util_set(&sFrame, 0, 0x4C);
+    mem_util_set(&sFrame, 0, sizeof(sFrame));
     sLineCount = 0;
     command = sCommands;
     while (strcmp(movie_script_commands[sLineCount], "end") != 0) {
@@ -1102,7 +1072,7 @@ void movie_mpeg_play_main(void *context) {
             sAdvance = 0;
             break;
         case 2:
-            sPlayer->vtbl->start(sPlayer, sMovieFiles[sCmdIndex]);
+            sPlayer->interface->start_fname(sPlayer, sMovieFiles[sCmdIndex]);
             sFadeMode = 1;
             sFade = 0.0f;
             sFadeStep = 0.016666668f;
@@ -1204,13 +1174,13 @@ void movie_mpeg_play_main(void *context) {
     case 2:
         movie_mwPlyGetCurFrm_func(sPlayer, &sFrame);
         movie_mpeg_select_subtitle_file(sCmdIndex);
-        frameScale = 30000.0f / sFrame.rate;
+        frameScale = 30000.0f / sFrame.frame_rate;
         while (sSubtitleText != 0) {
             movie_mpeg_read_subtitle(&subtitle);
             start = subtitle.start * frameScale;
             end = frameScale * (subtitle.start + subtitle.length);
             duration = end - start;
-            if (start > sFrame.frame || sFrame.frame >= end) {
+            if (start > sFrame.movie_frame_number || sFrame.movie_frame_number >= end) {
                 continue;
             }
             textY = ((s8)screen_is_wide() ? 360 : 334);
@@ -1253,7 +1223,7 @@ void movie_mpeg_play_main(void *context) {
             font_set_furigana_markup(0);
 #endif
         }
-        if (sFrame.valid != 0) {
+        if (sFrame.buffer != NULL) {
             GXInvalidateTexAll();
             GXInitTexObjData(&sTexY, sPlaneY[sBufIndex]);
             GXInitTexObjData(&sTexUV, sPlaneUV[sBufIndex]);
@@ -1265,7 +1235,7 @@ void movie_mpeg_play_main(void *context) {
                 sBufIndex = 0;
             }
             movie_mwPlyRelCurFrm_func(sPlayer);
-            if (sFrame.frame >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - command->frames - 30 && !sFadeMode) {
+            if (sFrame.movie_frame_number >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - command->frames - 30 && !sFadeMode) {
                 sFadeMode = 2;
                 sFade = 1.0f;
                 sFadeStep = 0.016666668f;
@@ -1273,9 +1243,9 @@ void movie_mpeg_play_main(void *context) {
         }
         break;
     }
-    if (sBgmMode != 0 && (!sBgmSync || sPlayer->vtbl->getState(sPlayer) == 2)) {
+    if (sBgmMode != 0 && (!sBgmSync || sPlayer->interface->get_stat(sPlayer) == 2)) {
         if (sBgmMode == 2) {
-            if (sFrame.frame >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - sBgmWait / 2) {
+            if (sFrame.movie_frame_number >= movie_mwPlyGetMaxFrameCount_func(sPlayer) - sBgmWait / 2) {
                 sound_fade_flags |= 1;
                 sound_stream_fade(1, sBgmFade);
                 sound_bgm_play(sound_streams->bgm, (u8)sBgmId);
@@ -1304,7 +1274,7 @@ void movie_mpeg_play_main(void *context) {
     switch (sFadeMode) {
     case 1:
         if (sFade + sFadeStep < 1.0f) {
-            if (command->type != 2 || sPlayer->vtbl->getState(sPlayer) == 2) {
+            if (command->type != 2 || sPlayer->interface->get_stat(sPlayer) == 2) {
                 sFade += sFadeStep;
             }
         } else {
@@ -1312,9 +1282,9 @@ void movie_mpeg_play_main(void *context) {
             sFadeMode = 0;
         }
         if (sVolume == -1 && sMode == 1) {
-            sPlayer->vtbl->setVolume(sPlayer, 0);
+            sPlayer->interface->set_out_vol(sPlayer, 0);
         } else {
-            sPlayer->vtbl->setVolume(sPlayer, sVolume - 999);
+            sPlayer->interface->set_out_vol(sPlayer, sVolume - 999);
         }
         break;
     case 2:
@@ -1329,9 +1299,9 @@ void movie_mpeg_play_main(void *context) {
             sAdvance = 1;
         }
         if (sVolume == -1 && sMode == 1) {
-            sPlayer->vtbl->setVolume(sPlayer, (s32)(500.0f * sFade) - 499);
+            sPlayer->interface->set_out_vol(sPlayer, (s32)(500.0f * sFade) - 499);
         } else {
-            sPlayer->vtbl->setVolume(sPlayer, sVolume - 999);
+            sPlayer->interface->set_out_vol(sPlayer, sVolume - 999);
         }
         break;
     }
@@ -1483,7 +1453,7 @@ void movie_mpeg_play_disp(void *context) {
         sprite_restore_wide_anchor();
         break;
     case 2:
-        if (sPlayer->vtbl->getState(sPlayer) == 2) {
+        if (sPlayer->interface->get_stat(sPlayer) == 2) {
             gx_cache_set_num_tex_gens(2);
             gx_cache_set_tex_coord_gen2(0, 1, 4, 60, 0, 125);
             gx_cache_set_tex_coord_gen2(1, 1, 4, 60, 0, 125);
@@ -1589,7 +1559,7 @@ void movie_mpeg_play_disp(void *context) {
 
 /* fzgx:begin movie_mpeg_stop */
 void movie_mpeg_stop(void) {
-    sPlayer->vtbl->stop(sPlayer);
+    sPlayer->interface->stop(sPlayer);
     sMode = 0;
     sPauseReq = 0;
 }
@@ -1597,18 +1567,18 @@ void movie_mpeg_stop(void) {
 
 /* fzgx:begin movie_mpeg_play_exit */
 void movie_mpeg_play_exit(void) {
-    MoviePlayer *player;
+    MwsPlayer *player;
     u8 i;
     s8 n;
 
     if (sMode == 1) {
         player = sPlayer;
-        player->vtbl->stop(player);
+        player->interface->stop(player);
         sMode = 0;
         sPauseReq = 0;
     }
     player = sPlayer;
-    player->vtbl->destroy(player);
+    player->interface->destroy(player);
     movie_mwPlyFinishSfdFx_func();
     sPlayer = 0;
     alloc_free_to_heap(__OSCurrHeap, sWork, "movie.c", VERSION_SELECT(1945, 2001, 1911));
@@ -1695,28 +1665,28 @@ u32 movie_mpeg_read_subtitle(MovieSubtitle *subtitle) {
 
 /* fzgx:begin movie_pause_for_disc_error */
 void movie_pause_for_disc_error(void) {
-    MoviePlayer *player;
+    MwsPlayer *player;
 
     if (sPrevDiscErrorBeginCallback != 0) {
         sPrevDiscErrorBeginCallback();
     }
     player = sPlayer;
     if (player != 0) {
-        player->vtbl->setPause(player, 1);
+        player->interface->pause(player, 1);
     }
 }
 /* fzgx:end movie_pause_for_disc_error */
 
 /* fzgx:begin movie_resume_after_disc_error */
 void movie_resume_after_disc_error(void) {
-    MoviePlayer *player;
+    MwsPlayer *player;
 
     if (sPrevDiscErrorBeginCallback != 0) {
         sPrevDiscErrorEndCallback();
     }
     player = sPlayer;
     if (player != 0) {
-        player->vtbl->setPause(player, 0);
+        player->interface->pause(player, 0);
     }
 }
 /* fzgx:end movie_resume_after_disc_error */

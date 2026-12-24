@@ -81,7 +81,7 @@ s32 face_load(u8 car_index) {
     u8 stock_car;
     u8 color_variant;
     struct AvTextureList *list;
-    s32 *aligned;
+    AvTextureFile *aligned;
     u32 size;
     u32 *aligned2;
     u32 size2;
@@ -136,11 +136,11 @@ s32 face_load(u8 car_index) {
     } else {
         list = alloc_from_heap(__OSCurrHeap, OSRoundUp32B(size) + 0x20, "face.c", 0xD2);
     }
-    aligned = (s32 *)(((uintptr_t)list + 0x3F) & ~0x1F);
+    aligned = (AvTextureFile *)(((uintptr_t)list + 0x3F) & ~0x1F);
     DCInvalidateRange(aligned, size);
     load_read(&res, aligned, size, 0);
-    list->count = aligned[0];
-    list->entries = &aligned[1];
+    list->count = aligned->count;
+    list->entries = aligned->entries;
     list->file = aligned;
     list->flags = 0;
     face_textures[car_index] = list;

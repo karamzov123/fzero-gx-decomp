@@ -2,6 +2,7 @@
 #define GAME_MAIN_REL_CAR_PROGRESS_H
 
 #include "types.h"
+#include "game/coli_probe.h"
 #include "game/vec3.h"
 
 /* a lap time: frame count, fraction and the minutes / seconds / milliseconds it reads as */
@@ -15,19 +16,7 @@ typedef struct CarTime {
 
 /* the race progress record a body's unk_49C points to (car_init_bodies allocates 0x1FC bytes) */
 typedef struct CarProgress {
-    u8 pad_0[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_38[0x4];
-    f32 capsule_flat_width;
-    f32 capsule_diameter;
-    u8 pad_44[0xC];
-    Vec3 road_forward;
-    Vec3 road_up;
-    f32 road_flat_width;
-    f32 hcylin;
-    u8 pad_70[0xC];
-    u32 m_search;
+    ColiProbe road;
     s32 needs_sect_search;
     f32 road_width;
     s32 branch_record_count;

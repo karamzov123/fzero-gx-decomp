@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "game/main_rel/model_vertex.h"
 #include "game/main_rel/ax_course_record.h"
 #include "game/quat.h"
@@ -42,10 +43,6 @@
 
 
 struct VertexPosBits { u32 a[3]; };
-
-typedef struct {
-    f32 pad_0[12];
-} Mtx;
 
 
 typedef struct MomoSuneNodeRow {
@@ -1009,7 +1006,7 @@ void accessory_rotate_from_sphere(Accessory *acc, s32 sphere_joint, s32 pivot_jo
     Vec3 c;
     Vec3 b;
     Quat q;
-    Mtx mtx;
+    Mtx34 mtx;
 
     rad2 = radius * radius;
     e = &self->owner->slots[ROB_BODY].skeleton->joints[sphere_joint];

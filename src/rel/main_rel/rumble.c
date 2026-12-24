@@ -10,23 +10,18 @@ void RumbleSet(s32 idx, intptr_t kind, intptr_t val);
 void RumbleStopAll(void);
 
 /* one controller port */
-typedef struct RumbleRequest {
+typedef struct RumbleState {
     u8 kind;
     u8 pad_1;
     u16 frames;
-} RumbleRequest;
+} RumbleState;
 
-typedef struct RumbleMotorState {
-    u8 kind;
-    u8 pad_1;
-    u16 frames;
-} RumbleMotorState;
 
 u8 rumble_enable_mask = 0x0F;
 
 u8 rumble_flags = 0;
-RumbleRequest rumble_requests[4];
-RumbleMotorState rumble_motor_states[4];
+RumbleState rumble_requests[4];
+RumbleState rumble_motor_states[4];
 u32 rumble_event_id;
 
 void RumbleInit(void) {
@@ -37,8 +32,8 @@ void RumbleInit(void) {
 
 void RumbleMain(void *context) {
     int i;
-    RumbleMotorState *dst;
-    RumbleRequest *src;
+    RumbleState *dst;
+    RumbleState *src;
 
     dst = rumble_motor_states;
     src = rumble_requests;
@@ -114,7 +109,7 @@ void RumbleSetUnlessRetired(int port, void *kind, void *frames) {
 }
 
 void RumbleSet(s32 idx, intptr_t kind, intptr_t val) {
-    RumbleRequest *p;
+    RumbleState *p;
     if ((rumble_flags & 1) == 0) return;
     if (kind == 0) return;
     if (idx < 0 || idx >= 4) return;

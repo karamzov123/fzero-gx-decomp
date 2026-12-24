@@ -26,7 +26,6 @@ _Static_assert(sizeof(AvMaterial) == 104 && __builtin_offsetof(AvMaterial, blend
 _Static_assert(sizeof(AvModelEntry) == 16, "AvModelEntry");
 
 typedef f32 Mtx[3][4];
-typedef struct TextureEntry { u32 flags, imageOffset; u16 width, height, maxLod, unused_half; } TextureEntry;
 typedef struct SkinHeader { u32 vertexCount, sourceOffset, vertexOffset; } SkinHeader;
 typedef struct DrawCall { u32 unused_word; AvMaterial *material; AvTexture *textures; u32 unused_tail[11]; } DrawCall;
 
@@ -232,7 +231,7 @@ static struct AvTextureList *load_list(const char *path, int mode, void **memory
 }
 
 static void print_list(struct AvTextureList *list) {
-    const TextureEntry *entry = list->entries;
+    const AvTextureFileEntry *entry = list->entries;
     int i;
     printf("textures %d size=%u\n", list->count, av_disp_calc_tex_size(list));
     for (i = 0; i < list->count; i++, entry++) {

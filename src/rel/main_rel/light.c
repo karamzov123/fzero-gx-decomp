@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "dol/av.h"
 #include "dolphin/gx/GXInternal.h"
 #include "types.h"
@@ -5,11 +6,6 @@
 #include "dolphin/os/OSError.h"
 #include "ppc_intrinsics.h"
 
-
-/* A loaded hardware light object (GXLightObj, 0x40 bytes). */
-typedef struct {
-    u32 data[16];
-} LightObj;
 
 /* A specular light setup (0xC bytes). */
 
@@ -109,7 +105,7 @@ static u32 light_sets_size;
 static u16 light_object_count;
 static u16 light_spec_count;
 static u16 light_set_count;
-static LightObj *light_objects;
+static GXLightObj *light_objects;
 static Vec3 *light_specs;
 static LightSet *light_sets;
 static u16 light_loaded_objects[8];
@@ -138,7 +134,7 @@ void light_init_buf(u8 *buf) {
 
     av_copy_memset_lc(buf, 0, light_objects_size + light_specs_size + light_sets_size);
     light_object_count = light_spec_count = light_set_count = 0;
-    light_objects = (LightObj *)buf;
+    light_objects = (GXLightObj *)buf;
     light_specs = (Vec3 *)(buf + light_objects_size);
     light_sets = (LightSet *)((u8 *)light_specs + light_specs_size);
     for (i = 0; i < 8; i++) {
@@ -159,7 +155,7 @@ void LightMain(void *context) {
     light_current_mask = 0;
 }
 
-void light_load_obj(LightObj *obj, u32 mask) {
+void light_load_obj(GXLightObj *obj, u32 mask) {
     s32 bit;
 
     if (light_object_count >= light_max_objects) {

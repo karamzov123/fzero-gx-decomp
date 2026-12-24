@@ -128,41 +128,25 @@ void BurnerDisp(void *context) {
     }
 }
 
-/* One burner of a machine part, in the part's data file. */
-typedef struct BurnerEmitter {
-    s8 type;
-    u8 pad_1[3];
-    Vec3 pos;
-    Vec3 dir;
-    f32 strength;
-    Vec3 color;
-    Vec3 boostColor;
-} BurnerEmitter;
 
-typedef struct BurnerPartData {
-    u8 pad_0[3];
-    s8 emitter_count;
-    u8 pad_4[0x3C];
-    BurnerEmitter emitters[1];
-} BurnerPartData;
 
-void burner_create_car_burners(void *owner, BurnerPartData *part) {
+void burner_create_car_burners(CarBody *car, CarFmi *fmi) {
     BurnerObj obj;
     s32 i;
 
     memset(&obj, 0, sizeof(obj));
-    obj.owner = owner;
-    for (i = 0; i < part->emitter_count; i++) {
-        obj.type = part->emitters[i].type;
-        obj.dir = part->emitters[i].dir;
-        obj.pos = part->emitters[i].pos;
-        obj.size = part->emitters[i].strength / 14.0f;
-        obj.color.x = part->emitters[i].color.x;
-        obj.color.y = part->emitters[i].color.y;
-        obj.color.z = part->emitters[i].color.z;
-        obj.boostColor.x = part->emitters[i].boostColor.x;
-        obj.boostColor.y = part->emitters[i].boostColor.y;
-        obj.boostColor.z = part->emitters[i].boostColor.z;
+    obj.owner = car;
+    for (i = 0; i < fmi->burner_count; i++) {
+        obj.type = fmi->burners[i].type;
+        obj.dir = fmi->burners[i].dir;
+        obj.pos = fmi->burners[i].pos;
+        obj.size = fmi->burners[i].strength / 14.0f;
+        obj.color.x = fmi->burners[i].color.x;
+        obj.color.y = fmi->burners[i].color.y;
+        obj.color.z = fmi->burners[i].color.z;
+        obj.boostColor.x = fmi->burners[i].boost_color.x;
+        obj.boostColor.y = fmi->burners[i].boost_color.y;
+        obj.boostColor.z = fmi->burners[i].boost_color.z;
         obj.brightness = burner_new_burner_brightness;
         burner_create(&obj);
     }

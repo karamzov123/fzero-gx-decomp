@@ -7945,7 +7945,7 @@ void yajirushi_disp(void *context) {
                     mathutil_mtxA_from_mtx(&a->body_mtx[0][0]);
                     mathutil_mtxA_z_axis_scaled(&vec, -1.0f);
                     if (a->restart_timer == 0 &&
-                        mathutil_vec_cos_between_unchecked(&vec, &b->road_forward) < 0.5) {
+                        mathutil_vec_cos_between_unchecked(&vec, &b->road.forward) < 0.5) {
                         if (game_arrow_timers[id] < 110) {
                             game_arrow_timers[id] += 1;
                         }
@@ -7963,7 +7963,7 @@ void yajirushi_disp(void *context) {
                         }
                     }
                     if (cnt != 0) {
-                        psvec_scale(&b->road_forward, 1000000.0f, &vec.x);
+                        psvec_scale(&b->road.forward, 1000000.0f, &vec.x);
                         psvec_add(&a->pos, &vec.x, &vec.x);
                         mathutil_mtxA_from_mtxB();
                         mathutil_mtxA_tf_point(&vec, &vec);

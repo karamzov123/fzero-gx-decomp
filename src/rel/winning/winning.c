@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/sel_static_api.h"
 #include "rel/main_rel/spline_api.h"
 #include "rel/main_rel/camera_api.h"
@@ -63,10 +64,6 @@
 
 
 
-typedef struct LightObj {
-    u8 data[0x40];
-} LightObj;
-
 
 
 #include "game/game_camera.h"
@@ -92,10 +89,10 @@ typedef struct ResultAnimation {
     char value[50];
 } ResultAnimation;
 
-typedef struct ResultRow {
+typedef struct ResultAnimationRow {
     u32 unread_word;
     ResultAnimation anim;
-} ResultRow;
+} ResultAnimationRow;
 
 extern u32 game_rand_seed;
 #include "game/game_main.h"
@@ -118,7 +115,7 @@ extern void sprite_set_wide_anchor(u32);
 extern void sprite_save_wide_anchor(void);
 extern void sprite_restore_wide_anchor(void);
 extern char *ordinal_get_suffix_for_language(s32 number, s32 column);
-extern void light_load_obj(LightObj *, int);
+extern void light_load_obj(GXLightObj *, int);
 extern void light_load_spec(Vec3 *);
 extern void car_create_update_event(u32 *, TaskManager *, void *);
 extern Car *car_get_data(s8);
@@ -134,9 +131,9 @@ extern void enemy_ctrl_init(void *);
 extern void EnemyTotalControlMain(void *cars);
 extern void get_line_update(void *);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightPos(LightObj *, f32, f32, f32);
-extern void GXInitLightDir(LightObj *, f32, f32, f32);
-extern void GXInitLightColor(LightObj *, GXColor);
+extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
+extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
+extern void GXInitLightColor(GXLightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
 
 void winning_mode_main(void);
@@ -243,8 +240,8 @@ Rob *winning_other_robs[30];
 s16 winning_other_rob_count;
 u32 *winning_car_event_params;
 s16 winning_result_page;
-ResultRow winning_result_rows[7];
-LightObj winning_light_obj;
+ResultAnimationRow winning_result_rows[7];
+GXLightObj winning_light_obj;
 u8 winning_unused_72_bytes[0x48];
 
 void _prolog(void) {
@@ -2040,7 +2037,7 @@ void winning_reset_result_page(void) {
 #if VERSION == VERSION_JPN
 /* Japan has one language, so its tables have no language index. */
 #define WINNING_TEXT(table) (table)
-ResultRow winning_course_result_rows[7] = {
+ResultAnimationRow winning_course_result_rows[7] = {
     {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
     {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "RANK", "1"}},
     {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TIME", "01'59\"980"}},
@@ -2049,7 +2046,7 @@ ResultRow winning_course_result_rows[7] = {
     {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "POINT", "98"}},
     {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTACK", "NONE"}},
 };
-ResultRow winning_total_result_rows[4] = {
+ResultAnimationRow winning_total_result_rows[4] = {
     {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
     {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "TOTAL RANK", "1"}},
     {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TOTAL POINT", "230"}},
@@ -2061,7 +2058,7 @@ char *winning_class_names[4] = {"NOVICE CLASS", "STANDARD CLASS", "EXPERT CLASS"
 #else
 #define WINNING_TEXT(table) ((table)[main_language])
 #if VERSION == VERSION_PAL
-ResultRow winning_course_result_rows[6][7] = {
+ResultAnimationRow winning_course_result_rows[6][7] = {
     {
         {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
         {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "RANK", "1"}},
@@ -2118,7 +2115,7 @@ ResultRow winning_course_result_rows[6][7] = {
     },
 };
 #else
-ResultRow winning_course_result_rows[6][7] = {
+ResultAnimationRow winning_course_result_rows[6][7] = {
     {
         {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
         {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "RANK", "1"}},
@@ -2176,7 +2173,7 @@ ResultRow winning_course_result_rows[6][7] = {
 };
 #endif
 #if VERSION == VERSION_PAL
-ResultRow winning_total_result_rows[6][4] = {
+ResultAnimationRow winning_total_result_rows[6][4] = {
     {
         {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
         {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "TOTAL RANK", "1"}},
@@ -2215,7 +2212,7 @@ ResultRow winning_total_result_rows[6][4] = {
     },
 };
 #else
-ResultRow winning_total_result_rows[6][4] = {
+ResultAnimationRow winning_total_result_rows[6][4] = {
     {
         {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
         {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "TOTAL RANK", "1"}},
@@ -2421,7 +2418,7 @@ void winning_draw_results(void) {
     if (winning_result_page == 5) count = 4;
     if (winning_frame == winning_result_page_frames[winning_result_page]) {
         if (winning_result_page == 5) {
-            memcpy(winning_result_rows, WINNING_TEXT(winning_total_result_rows), count * sizeof(ResultRow));
+            memcpy(winning_result_rows, WINNING_TEXT(winning_total_result_rows), count * sizeof(ResultAnimationRow));
             sprintf(winning_result_rows[0].anim.label, "%s", WINNING_TEXT(winning_cup_names)[cup]);
             if (!(winning_flags & 0x20000000)) {
                 total = &winning_result->player;
@@ -2430,7 +2427,7 @@ void winning_draw_results(void) {
                 sprintf(winning_result_rows[3].anim.value, "%d", total->total_destroy_count);
             }
         } else {
-            memcpy(winning_result_rows, WINNING_TEXT(winning_course_result_rows), count * sizeof(ResultRow));
+            memcpy(winning_result_rows, WINNING_TEXT(winning_course_result_rows), count * sizeof(ResultAnimationRow));
             sprintf(winning_result_rows[0].anim.label, "%s", background_course_names_by_language[sels_get_cup_course(cup,winning_result_page)][main_language]);
             if (!(winning_flags & 0x20000000)) {
                 player = &winning_result->player;

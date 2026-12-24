@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "rel/main_rel/screen.h"
 #include "dolphin/gx/GXInternal.h"
 #include "rel/main_rel/ranking_d_api.h"
@@ -39,11 +40,6 @@
 /* sprite_load_mask_stage */
 
 /* sprite_load_mask_stage */
-
-/* sprite_load_mask_stage */
-typedef struct {
-    f32 m[12];
-} Mtx;
 
 
 /* sprite_draw_quad */
@@ -461,7 +457,7 @@ void sprite_setup_gx(void) {
 
 /* fzgx:begin sprite_load_mask_stage */
 void sprite_load_mask_stage(FontDrawPacket *mask, u32 tev_stage, u32 tex_coord, u32 tex_map, u32 tex_mtx) {
-    Mtx mtx;
+    Mtx34 mtx;
     u32 tex_coord_id;
     s32 tex_mtx_id;
     u32 image;

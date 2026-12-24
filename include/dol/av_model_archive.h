@@ -27,10 +27,26 @@ typedef struct AvModelArchive {
 #define AV_MODEL_ARCHIVE_CALLER_STORAGE 1u
 
 struct AvModelFile;
+/* A texture as stored in a .tpl file. */
+typedef struct AvTextureFileEntry {
+    u32 flags;
+    u32 imageOffset;
+    u16 width;
+    u16 height;
+    u16 maxLod;
+    u16 unused_half;
+} AvTextureFileEntry;
+
+/* A .tpl file as loaded; the image offsets count from its start. */
+typedef struct AvTextureFile {
+    s32 count;
+    AvTextureFileEntry entries[1];
+} AvTextureFile;
+
 struct AvTextureList {
     s32 count;
-    void *entries;
-    s32 *file;
+    AvTextureFileEntry *entries;
+    AvTextureFile *file;
     u32 flags;
 };
 
@@ -55,8 +71,9 @@ void av_load_set_file_funcs(AvFileCallbacks *callbacks);
 AvAllocFn av_load_set_alloc_func(AvAllocFn alloc);
 AvFreeFn av_load_set_free_func(AvFreeFn release);
 
+uintptr_t av_load_get_texture_data(AvTextureFile *file, u32 index);
 struct AvTextureList *av_load_texture_list(const char *path);
-struct AvTextureList *av_load_texture_list_from_memory(s32 *file, struct AvTextureList *list);
+struct AvTextureList *av_load_texture_list_from_memory(AvTextureFile *file, struct AvTextureList *list);
 
 AvModelArchive *av_load_model_archive(const char *path, struct AvTextureList *textures);
 AvModelArchive *av_load_model_archive_from_memory(void *data, AvModelArchive *archive, struct AvTextureList *textures);

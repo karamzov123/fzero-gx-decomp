@@ -6,7 +6,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 
-#include "rel/main_rel/enemy_ctrl.h"
+#include "rel/main_rel/enemy_ctrl_c_api.h"
 #include "font.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/screen.h"
@@ -40,28 +40,10 @@ typedef signed char s8;
 /* The result is an int for its callers: hud_draw_rank and hud_draw_rank_ac use r3 as it is (no clrlwi), and face.c and
  * accessory.c declare u32 too. Retail's body (lbz, blr) fits both types. game.c still defines it as u8. */
 extern void sprite_calc_pulse_colors(u32, f32, u8, GXColor *, GXColor *);
-/* The result is signed for its caller: hud_draw_rank_faces tests it with cmpwi. face.c defines it as u32 (lwz, blr fits both). */
-extern s32 efb_peek_is_enabled(void);
-u16* efb_peek_get_x_ptr(void);
-u8* efb_peek_get_y_ptr(void);
-u8* efb_peek_get_screen_y_ptr(void);
-u8* efb_peek_get_depth_ptr(void);
-u8* efb_peek_get_cols_ptr(void);
-u8* efb_peek_get_rows_ptr(void);
-u16* efb_peek_get_cell_size_ptr(void);
-u8* efb_peek_get_draw_x_ptr(void);
-u16* efb_peek_get_draw_y_ptr(void);
-EfbPeekState* efb_peek_get_state(void);
-u8* efb_peek_get_alpha_ptr(void);
-u8* efb_peek_get_red_ptr(void);
-u8* efb_peek_get_green_ptr(void);
-u8* efb_peek_get_blue_ptr(void);
-void efb_peek_read(void);
-void efb_peek_draw(void);
 
 
 EfbPeekState efb_peek_state = {
-    0, 320, 240, 240, {0}, 25, 25, 6, 100, 100, {0}, 0xFF000000, 0, 0, 0, 0, {0}
+    0, 320, 240, 240, 0, 25, 25, 6, 100, 100, 0xFF000000
 };
 
 s32 efb_peek_is_enabled(void) {
@@ -72,32 +54,32 @@ u16* efb_peek_get_x_ptr(void) {
     return &efb_peek_state.x;
 }
 
-u8* efb_peek_get_y_ptr(void) {
-    return (u8*)&efb_peek_state.y;
+u16* efb_peek_get_y_ptr(void) {
+    return &efb_peek_state.y;
 }
 
-u8* efb_peek_get_screen_y_ptr(void) {
-    return (u8*)&efb_peek_state.screen_y;
+u16* efb_peek_get_screen_y_ptr(void) {
+    return &efb_peek_state.screen_y;
 }
 
-u8* efb_peek_get_depth_ptr(void) {
-    return (u8*)&efb_peek_state + 0xc;
+u32* efb_peek_get_depth_ptr(void) {
+    return &efb_peek_state.depth;
 }
 
-u8* efb_peek_get_cols_ptr(void) {
-    return (u8*)&efb_peek_state.cols;
+u16* efb_peek_get_cols_ptr(void) {
+    return &efb_peek_state.cols;
 }
 
-u8* efb_peek_get_rows_ptr(void) {
-    return (u8*)&efb_peek_state.rows;
+u16* efb_peek_get_rows_ptr(void) {
+    return &efb_peek_state.rows;
 }
 
 u16* efb_peek_get_cell_size_ptr(void) {
     return &efb_peek_state.cell_size;
 }
 
-u8* efb_peek_get_draw_x_ptr(void) {
-    return (u8*)&efb_peek_state.draw_x;
+u16* efb_peek_get_draw_x_ptr(void) {
+    return &efb_peek_state.draw_x;
 }
 
 u16* efb_peek_get_draw_y_ptr(void) {
@@ -131,7 +113,7 @@ void efb_peek_read(void) {
     efb_peek_state.red = efb_peek_state.color >> 16;
     efb_peek_state.green = efb_peek_state.color >> 8;
     efb_peek_state.blue = efb_peek_state.color;
-    GXPeekZ(efb_peek_state.x, efb_peek_state.y, (u32 *)&efb_peek_state.pad_A[2]);
+    GXPeekZ(efb_peek_state.x, efb_peek_state.y, &efb_peek_state.depth);
     efb_peek_state.screen_y = 480.0f * efb_peek_state.y / screen_get_xfb_height();
 }
 

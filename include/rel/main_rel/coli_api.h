@@ -2,9 +2,14 @@
 #define REL_MAIN_REL_COLI_API_H
 
 #include "game/main_rel/car_types.h"
+#include "game/scene_work.h"
 #include "game/vec3.h"
 #include "types.h"
 
+ColiState *coli_get_state(void);
+f32 coli_get_road_width(ColiProbe *road, f32 *out_ratio);
+void coli_calc_mtxA_on_road(ColiProbe *road, s32 point_only, Vec3 *out, f32 pos, f32 width, f32 height_ratio);
+void coli_get_road_point(ColiProbe *road, f32 pos, Vec3 *out);
 void coli_calc_road_frames(s32 index, f32 ratio, void *curve_cache);
 int coli_is_sect_range_joined(int current, int next, int limit);
 int coli_is_sect_range_without_cylinder_change(int a, int b, int c);

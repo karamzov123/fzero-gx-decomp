@@ -141,7 +141,6 @@ void ghost_disp_decode_selected(void);
 void ghost_write_aram(u32 aramAddr, void *buf, u32 len);
 extern void * car_get_progress(s32);
 void ghost_calc_race(void);
-extern void burner_create_car_burners(void *, void *);
 void StoryGhostStartDisp(void);
 void ghost_update_car_body(CarBody *body, s32 index, f32 *pos, f32 *prev_pos, void *mtx);
 s32 ghost_pack_float(const void *value);
@@ -1714,18 +1713,18 @@ void ghost_calc_start(void)
     }
     {
         s32 *pd = ghost_has_own_parts;
-        void **pa = (void **)ghost_cars;
+        Car **pa = ghost_cars;
         CarBody *pe = &ghost_car_bodies[0];
         CarPart **pc = ghost_parts_cars;
         u32 i;
         for (i = 0; i < ghost_count; i++) {
             if (*pd == 0) {
                 burner_set_new_burner_brightness(0.3f);
-                burner_create_car_burners(pe, *pa);
+                burner_create_car_burners(pe, &(*pa)->fmi);
                 burner_set_new_burner_brightness(0.0f);
             } else {
                 burner_set_new_burner_brightness(0.3f);
-                burner_create_car_burners(pe, (u8 *)*pc + 0x6e0);
+                burner_create_car_burners(pe, &(*pc)[2].fmi);
                 burner_set_new_burner_brightness(0.0f);
             }
             pd++;
@@ -1965,7 +1964,7 @@ void ghost_disp_race(void) {
                 ghost_update_car_body(&ghost_car_bodies[1], 0, (f32 *)&up, (f32 *)&up, &base_mtx);
                 StoryGhostStartDisp();
                 burner_set_new_burner_brightness(0.3f);
-                burner_create_car_burners(&ghost_car_bodies[1], ghost_cars[0]);
+                burner_create_car_burners(&ghost_car_bodies[1], &ghost_cars[0]->fmi);
                 burner_set_new_burner_brightness(0.0f);
             } else {
                 burner_free_car_burners(&ghost_car_bodies[1]);
@@ -3817,7 +3816,7 @@ void StoryGhostStartDisp(void) {
             mathutil_mtxA_from_translate(&pos);
             mathutil_mtxA_to_mtx(ghost_car_bodies[1].mtx);
             burner_set_new_burner_brightness(0.3f);
-            burner_create_car_burners(&ghost_car_bodies[1], ((Car *)ghost_cars[0]));
+            burner_create_car_burners(&ghost_car_bodies[1], &ghost_cars[0]->fmi);
             burner_set_new_burner_brightness(0.0f);
         }
         ghost_story_start_timer[0]++;

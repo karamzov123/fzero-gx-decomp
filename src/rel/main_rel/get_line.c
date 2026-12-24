@@ -1,6 +1,7 @@
 /* get_line.c: the course "line" debug probe. get_line_update prints the player's lateral position on its
  * line entry and records it, once per position step, in a 512-sample buffer per lap (`il`);
  * get_line_sample_point rebuilds a point, its half-width and normal from a recorded sample. */
+#include "game/main_rel/car_types.h"
 #include "dol/av.h"
 #include "types.h"
 #include "dol/mathutil.h"
@@ -19,42 +20,12 @@
 #include "rel/main_rel/driver_api.h"
 #include "rel/main_rel/enemy_ctrl_api.h"
 
-/* one course line entry (0x80 bytes); coli_get_road_width measures it */
-typedef struct LineEntry {
-    u8 pad_0[0x30];
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_38[0x4];
-    f32 capsule_flat_width;
-    f32 capsule_diameter;
-    u8 pad_44[0x18];
-    Vec3 normal;
-    f32 road_flat_width;
-    f32 hcylin;
-    Vec3 pos;
-    u32 m_search;
-    u8 pad_80[0x80];
-    f32 lap_distance;
-    u8 pad_104[0x4];
-    f32 rel_xpos;
-} LineEntry;
 
-typedef struct GetLineObj {
-    u32 flags;
-    u8 pad_4[0x498];
-    LineEntry *line;
-} GetLineObj;
 
-typedef struct LineEntryGroup {
-    u8 pad_0[0x1C];
-    s32 count;
-} LineEntryGroup;
 
 extern f32 enemy_ctrl_line_step;
 extern f32 enemy_ctrl_line_scale;
 
-extern f32 coli_get_road_width(LineEntry *, f32 *);
-extern u8 *coli_get_state(void);
 s16 get_line_unread_minus_one = -1;
 
 /* `il`, the sample buffer: 512 signed samples per lap row. Initialising the pointer emits it first;
@@ -71,14 +42,14 @@ s8 get_line_last_value;
 /* MWCC auto-inlines this helper at both uses and also emits its own copy first, which creates the
  * int-to-double constant ahead of get_line_update's literals (retail .rodata 0x7A48); the link strips
  * the unreferenced copy (strip_allow.txt). */
-static f32 get_line_pos(LineEntry *line) {
+static f32 get_line_pos(CarProgress *line) {
     return fpscr_floor(line->lap_distance * enemy_ctrl_line_scale);
 }
 
-static inline void get_line_init(GetLineObj *obj) {
-    LineEntry *first;
+static inline void get_line_init(CarBody *obj) {
+    CarProgress *first;
 
-    first = obj->line;
+    first = obj->progress;
     if (get_line_samples != NULL) {
         OSPanic("get_line.c", 0x3b, "get_line.c: il is already used.");
     }
@@ -92,11 +63,11 @@ static inline void get_line_init(GetLineObj *obj) {
     get_line_active = 1;
 }
 
-void get_line_update(GetLineObj *obj) {
+void get_line_update(CarBody *obj) {
     f32 pos;
     f32 scale;
     s8 val;
-    LineEntry *line;
+    CarProgress *line;
     f32 width;
 
     if (!get_line_active) {
@@ -105,21 +76,21 @@ void get_line_update(GetLineObj *obj) {
     if (obj->flags & 0x04000000) {
         return;
     }
-    line = obj->line;
-    width = coli_get_road_width(line, &scale);
+    line = obj->progress;
+    width = coli_get_road_width(&line->road, &scale);
     val = (f32)fpscr_floor(256.0 * (line->rel_xpos / width));
     debug_text_set_pos_in_cells(1, 0x1e);
     debug_text_printf("rel_xpos: %6.2f\n", line->rel_xpos);
     debug_text_printf("   scale: %6.2f\n", scale);
     debug_text_printf("   width: %6.2f\n", width);
-    debug_text_printf("    OUT?: %s\n", (line->m_search & 1) ? "TRUE " : "FALSE");
-    if ((line->m_search & 0x02200000) || 0.0f == scale) {
+    debug_text_printf("    OUT?: %s\n", (line->road.m_search & 1) ? "TRUE " : "FALSE");
+    if ((line->road.m_search & 0x02200000) || 0.0f == scale) {
         debug_text_puts("\n\n");
-    } else if (line->m_search & 0x01800000) {
-        debug_text_printf("  hcylin: %6.2f\n\n", line->hcylin);
-    } else if (line->m_search & 0x00400000) {
-        debug_text_printf("   scl_x: %6.2f\n", line->capsule_flat_width);
-        debug_text_printf("   scl_y: %6.2f\n", line->capsule_diameter);
+    } else if (line->road.m_search & 0x01800000) {
+        debug_text_printf("  hcylin: %6.2f\n\n", line->road.hcylin);
+    } else if (line->road.m_search & 0x00400000) {
+        debug_text_printf("   scl_x: %6.2f\n", line->road.capsule_flat_width);
+        debug_text_printf("   scl_y: %6.2f\n", line->road.capsule_diameter);
     } else {
         OSPanic("get_line.c", 0x6f, "???\n");
     }
@@ -142,29 +113,28 @@ void get_line_clear(void) {
 
 #define SAMPLE(i) (*(s8 *)(get_line_samples + (i) + (get_line_current_line << 9)))
 #define SAMPLE_AT(i) (*(s8 *)(get_line_samples + ((i) + (get_line_current_line << 9))))
-u32 get_line_sample_point(u8 *state,u32 sample_index,void *out_pos,void *out_up,void *out_half_height) {
- LineEntryGroup *group = (LineEntryGroup *)state;
+u32 get_line_sample_point(ColiState *state,u32 sample_index,Vec3 *out_pos,Vec3 *out_up,f32 *out_half_height) {
  f32 ratio,sect_ratio;
  s32 record_count,probe_index;
- LineEntry *probe;
+ ColiProbe *probe;
  f32 road_width;
  f32 pos,sign,width,half;
  f32 (*m)[4]=(void*)LC_BASE;
  u32 sect;
  sect=coli_find_sect_at_distance(&sect_ratio,0,sample_index*enemy_ctrl_line_step);
  coli_calc_road_frames(sect, sect_ratio, 0);
- record_count=group->count;
+ record_count=state->branch_record_count;
  if(record_count==1) probe_index=0;
  else probe_index=get_line_current_line%(record_count-1)+1;
- probe=(LineEntry *)&((ColiState *)state)->probes[probe_index];
+ probe=&state->probes[probe_index];
  road_width=coli_get_road_width(probe,&ratio);
  if(SAMPLE_AT(sample_index)==-128) {
   while(sample_index!=0 && SAMPLE_AT(sample_index)==-128) --sample_index;
  }
  if(0.0==ratio) {
-  mathutil_mtxA_set_3x3(probe);
-  mathutil_mtxA_set_translate(&probe->pos);
- } else mathutil_mtxA_from_mtx(probe);
+  mathutil_mtxA_set_3x3(probe->mtx);
+  mathutil_mtxA_set_translate(&probe->floor_pos);
+ } else mathutil_mtxA_from_mtx(probe->mtx);
  if(probe->m_search&1) ratio=-ratio;
  if(probe->m_search&0x02200000) {
   mathutil_mtxA_translate_x(road_width*(SAMPLE(sample_index)/256.0));
@@ -191,30 +161,30 @@ u32 get_line_sample_point(u8 *state,u32 sample_index,void *out_pos,void *out_up,
   }
   half=0.5*probe->capsule_diameter;
  }
- if(out_half_height) *(f32*)out_half_height=half;
+ if(out_half_height) *out_half_height=half;
  if(out_up) {
   if((probe->m_search&0x01400000) || ((probe->m_search&0x00800001)==0x00800001 && PPC_FABS(ratio)>0.5)) {
    if(probe->m_search&1) mathutil_mtxA_y_axis_scaled(out_up,-1.0f);
    else mathutil_mtxA_y_axis_scaled(out_up,1.0f);
-  } else *(Vec3*)out_up=probe->normal;
+  } else *out_up=probe->up;
  }
  psvec_set(out_pos,m[2][3],m[1][3],m[0][3]);
  return probe->m_search;
 }
 
 u32 get_line_get_cur_frame(Vec3 *out_pos, Vec3 *out_up, Vec3 *out_forward, f32 *out_half_height) {
-    u8 *coli_state;
-    u32 prev_pos[3];
-    u32 next_pos[3];
+    ColiState *coli_state;
+    Vec3 prev_pos;
+    Vec3 next_pos;
     s32 next_index;
     s32 prev_index;
     coli_state = coli_get_state();
     prev_index = get_line_sample_index - 1;
     prev_index = prev_index < 0 ? 511 : prev_index;
-    get_line_sample_point(coli_state, prev_index, prev_pos, 0, 0);
+    get_line_sample_point(coli_state, prev_index, &prev_pos, 0, 0);
     next_index = get_line_sample_index + 1;
-    get_line_sample_point(coli_state, next_index < 512 ? next_index : 0, next_pos, 0, 0);
-    psvec_sub(next_pos, prev_pos, out_forward);
+    get_line_sample_point(coli_state, next_index < 512 ? next_index : 0, &next_pos, 0, 0);
+    psvec_sub(&next_pos, &prev_pos, out_forward);
     mathutil_vec_normalize_len(out_forward);
     return get_line_sample_point(coli_state, get_line_sample_index, out_pos, out_up, out_half_height);
 }

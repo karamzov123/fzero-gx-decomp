@@ -93,8 +93,8 @@ typedef struct {
 
 
 extern void coli_calc_road_frames(s32 index, f32 t, void *fill_byte);
-extern void *coli_get_state(void);
-extern void coli_get_road_point(ColiProbe *lane, f32 t, f32 *dst);
+extern ColiState *coli_get_state(void);
+extern void coli_get_road_point(ColiProbe *road, f32 pos, Vec3 *out);
 #ifdef __MWERKS__
 extern u32 coli_find_sect_at_distance(f32 *out, f32 pos, u32 prev);
 #else
@@ -301,7 +301,7 @@ CpuSlot *enemy_ctrl_cpu_slots = NULL;
 u16 enemy_ctrl_cpu_slot_count = 0;
 CpuPairs *enemy_ctrl_cpu_pairs = NULL;
 s8 *enemy_ctrl_line_data = NULL;
-f32 (*enemy_ctrl_line_points)[3] = NULL;
+Vec3 *enemy_ctrl_line_points = NULL;
 u32 enemy_ctrl_pad_0 = 0;
 f32 *enemy_ctrl_current_ranges = NULL;
 CpuLevel enemy_ctrl_cpu_level;
@@ -425,7 +425,7 @@ static inline void cpu_init_slots(s32 index) {
     f32 left;
     f32 right;
     f32 mid;
-    f32 *dest;
+    Vec3 *dest;
     u32 sublane;
     ColiState *t;
     f32 sect_param;
@@ -445,7 +445,7 @@ static inline void cpu_init_slots(s32 index) {
         } else {
             mid = 0.5 * (left + right);
         }
-        dest = ((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
+        dest = &((CpuSlot *)((u8 *)enemy_ctrl_cpu_slots + k))->pos;
         sublane = e->group;
         coli_calc_road_frames(coli_find_sect_at_distance(&sect_param, e->start, 0), sect_param, 0);
         t = coli_get_state();
@@ -475,7 +475,7 @@ void enemy_ctrl_init(CarBody *cars) {
     loaded = 0;
     enemy_ctrl_cpu_pairs = alloc_from_heap(__OSCurrHeap, 540, "enemy_ctrl.c", 0x297);
     enemy_ctrl_line_data = alloc_from_heap(__OSCurrHeap, 0x800, "enemy_ctrl.c", 0x298);
-    enemy_ctrl_line_points = (f32 (*)[3])alloc_from_heap(__OSCurrHeap, 0x6000, "enemy_ctrl.c", 0x299);
+    enemy_ctrl_line_points = alloc_from_heap(__OSCurrHeap, 4 * 512 * sizeof(Vec3), "enemy_ctrl.c", 0x299);
     sprintf(name, "line%02d.bin", game_get_course_id());
     fp = fopen(name, "rb");
     if (fp != NULL) {
@@ -513,7 +513,7 @@ void enemy_ctrl_init(CarBody *cars) {
             } else {
                 lane = j % (track->branch_record_count - 1) + 1;
             }
-            coli_get_road_point(&track->probes[lane], enemy_ctrl_line_data[j * 512 + i] / 256.0, enemy_ctrl_line_points[j * 512 + i]);
+            coli_get_road_point(&track->probes[lane], enemy_ctrl_line_data[j * 512 + i] / 256.0, &enemy_ctrl_line_points[j * 512 + i]);
         }
     }
 
@@ -928,7 +928,7 @@ void EnemyControlMain(CarBody *car) {
 
     angle = prog->yaw_on_road;
     dir = angle > 0 ? 1 : (angle < 0 ? -1 : 0);
-    if ((prog->m_search & 0x1400000) && fabs(ai->lateral) > 0.25) {
+    if ((prog->road.m_search & 0x1400000) && fabs(ai->lateral) > 0.25) {
         dir *= -1;
     }
     abs_angle = abs(angle);
@@ -1188,13 +1188,13 @@ void EnemyControlMain(CarBody *car) {
                 if (car->energy > 95.0) {
                     continue;
                 }
-                if ((prog->m_search & 0x400000) && fabs(ai->lateral) > 0.25) {
+                if ((prog->road.m_search & 0x400000) && fabs(ai->lateral) > 0.25) {
                     continue;
                 }
                 if (ai->lateral > z->left && ai->lateral < z->right) {
                     distance = ai->lateral;
                 } else {
-                    if (!(prog->m_search & 0x1400000)) {
+                    if (!(prog->road.m_search & 0x1400000)) {
                         lim = 0.5 - 10.0 * scale;
                         lo = CLAMP_LOW_FIRST(z->left, -lim, lim);
                         hi = CLAMP_LOW_FIRST(z->right, -lim, lim);
@@ -1244,7 +1244,7 @@ void EnemyControlMain(CarBody *car) {
                     continue;
                 }
                 distance = road_width * (0.5 * (z->left + z->right));
-                if (prog->m_search & 0x1400000) {
+                if (prog->road.m_search & 0x1400000) {
                     f32 alt;
 
                     if (distance < 0.0) {
@@ -1301,7 +1301,7 @@ void EnemyControlMain(CarBody *car) {
         done = 1;
         zone = &enemy_ctrl_cpu_zones[ai->zone];
         if ((prog->branch != 0 && zone->group != prog->branch) || car->energy > 99.0 || zone->end < prog->lap_distance ||
-            ((prog->m_search & 0x400000) && fabs(ai->lateral) > 0.25)) {
+            ((prog->road.m_search & 0x400000) && fabs(ai->lateral) > 0.25)) {
             ai->flags &= ~0x10000000;
             ai->zone = 0xFF;
             ai->zone_type = 0xFF;
@@ -1315,7 +1315,7 @@ void EnemyControlMain(CarBody *car) {
         if (((ai->flags >> 28) & 1) && ai->zone_type == 3) {
             slot = cpu_find_slot(ai->zone);
             zone = &enemy_ctrl_cpu_zones[ai->zone];
-            if (!(prog->m_search & 0x1400000) && fabs(ai->lateral) > fabs(ai->prev_lateral) && fabs(ai->lateral) > 0.4 && !(car->flags & 2)) {
+            if (!(prog->road.m_search & 0x1400000) && fabs(ai->lateral) > fabs(ai->prev_lateral) && fabs(ai->lateral) > 0.4 && !(car->flags & 2)) {
                 ai->flags &= ~0x10000000;
                 ai->zone = 0xFF;
                 ai->zone_type = 0xFF;
@@ -1326,7 +1326,7 @@ void EnemyControlMain(CarBody *car) {
                 ai->zone_type = 0xFF;
             } else {
                 mathutil_mtxA_rigid_inv_tf_point(&car->pos, a);
-                mathutil_mtxA_rigid_inv_tf_point(enemy_ctrl_cpu_slots[slot].pos, b);
+                mathutil_mtxA_rigid_inv_tf_point(&enemy_ctrl_cpu_slots[slot].pos, b);
                 use_line = 0;
             }
         }
@@ -1359,10 +1359,10 @@ void EnemyControlMain(CarBody *car) {
                     prev += 512;
                 }
             } while (LINE(ai->lane, prev) == -128);
-            mathutil_mtxA_rigid_inv_tf_point(POINT(ai->lane, idx), a);
-            mathutil_mtxA_rigid_inv_tf_point(POINT(ai->lane, next), c);
-            mathutil_mtxA_rigid_inv_tf_point(POINT(ai->lane, prev), d);
-            mathutil_mtxA_rigid_inv_tf_point(POINT(ai->lane, far), b);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, idx), a);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, next), c);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, prev), d);
+            mathutil_mtxA_rigid_inv_tf_point(&POINT(ai->lane, far), b);
             a[0] = a[0] * (1.0 - t) + c[0] * t;
             a[1] = a[1] * (1.0 - t) + c[1] * t;
             a[2] = a[2] * (1.0 - t) + c[2] * t;
@@ -1382,7 +1382,7 @@ void EnemyControlMain(CarBody *car) {
         f32 want_lat = ai->target * road_width;
         f32 off = want_lat - prog->rel_xpos;
 
-        if (prog->m_search & 0x1400000) {
+        if (prog->road.m_search & 0x1400000) {
             f32 off_r = want_lat - (prog->rel_xpos + road_width);
             f32 off_l = want_lat - (prog->rel_xpos - road_width);
 
@@ -1585,7 +1585,7 @@ void EnemyControlMain(CarBody *car) {
     }
     if (!((ai->flags >> 28) & 1)) {
         base = ai->line_slack;
-        if (!(prog->m_search & 0x1400000)) {
+        if (!(prog->road.m_search & 0x1400000)) {
             f64 used = road_width * fabs(ai->lateral);
             f64 limit = 0.5 * road_width - 10.0;
 

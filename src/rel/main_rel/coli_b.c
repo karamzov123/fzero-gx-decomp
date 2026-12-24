@@ -1,3 +1,4 @@
+#include "game/mtx34.h"
 #include "game/quat.h"
 #include "rel/main_rel/effect_car_api.h"
 #include "rel/main_rel/rumble_api.h"
@@ -35,12 +36,6 @@
 #include "rel/main_rel/car_api.h"
 #include "rel/main_rel/screen_effect_api.h"
 
-/* stcoli_unload */
-typedef struct {
-    f32 m[10];
-    f64 d;
-} Mtx;
-
 
 /* coli_sweep_road */
 
@@ -54,11 +49,6 @@ typedef struct {
 /* car_phys_apply_steer_torque */
 
 /* car_phys_calc_draw_mtx */
-
-/* car_phys_calc_draw_mtx */
-typedef struct {
-    f32 m[3][4];
-} Mtx34;
 
 /* car_phys_sweep_point */
 struct PointSweepWords { u32 a[3]; };
@@ -126,7 +116,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
 void coli_test_flat_road(void);
-ColiState *coli_get_state(void);
 s32 coli_sweep_course(Vec3 *end, Vec3 *start, f32 *outT, Vec3 *outNrm, u32 flags, s32 *sects, s32 branch_record_count, TrackQuery *ctx, CurveCache *curve_cache, CarBody *racer);
 s32 coli_find_nearest_sect(Vec3 *pos, f32 *out_ratio);
 void car_phys_init(CarBody *obj, MachineParameterRecord *desc);
@@ -2881,8 +2870,8 @@ void car_phys_begin_frame(CarBody *p, u32 *out, void *normal) {
 /* fzgx:begin car_phys_apply_angular_momentum */
 void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
 {
-    Vec3 v;
-    Mtx mtx;
+    Quat v; /* the axis, then the rotation about it */
+    Mtx34 mtx;
     f32 len;
 
     v.x = src->x;
@@ -2908,9 +2897,9 @@ void car_phys_apply_angular_momentum(CarBody *body, Vec3 *src, f32 bias)
     v.x /= body->inertia_x;
     v.y /= body->inertia_y;
     v.z /= body->inertia_z;
-    len = car_phys_vec_len(&v);
+    len = car_phys_vec_len((Vec3 *)&v);
 
-    mathutil_quat_from_axis_angle(&v, &v, (10430.378f * len));
+    mathutil_quat_from_axis_angle(&v, (Vec3 *)&v, 10430.378f * len);
     mathutil_mtxA_push();
     mathutil_mtxA_from_quat(&v);
     mathutil_mtxA_to_mtx(&mtx);
@@ -3856,13 +3845,13 @@ f32 car_phys_get_road_heading_cos(void *car) {
     CarProgress *progress;
 
     progress = obj->progress;
-    if (!(progress->m_search & 0x01800000) || (obj->ground_proximity <= 0.0f)) {
+    if (!(progress->road.m_search & 0x01800000) || (obj->ground_proximity <= 0.0f)) {
         return (1.0f);
     }
     game_scene_work->scratchVec.x = -av_system_mathutil_data->mtxA[0][2];
     game_scene_work->scratchVec.y = -av_system_mathutil_data->mtxA[1][2];
     game_scene_work->scratchVec.z = -av_system_mathutil_data->mtxA[2][2];
-    return mathutil_vec_cos_between_unchecked(&game_scene_work->scratchVec, &progress->road_forward);
+    return mathutil_vec_cos_between_unchecked(&game_scene_work->scratchVec, &progress->road.forward);
 }
 /* fzgx:end car_phys_get_road_heading_cos */
 

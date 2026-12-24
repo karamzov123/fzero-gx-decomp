@@ -1,3 +1,4 @@
+#include "dolphin/gx/GXLightObj.h"
 #include "rel/main_rel/light_api.h"
 #include "rel/main_rel/_prolog_d_api.h"
 #include "rel/main_rel/_prolog_c_api.h"
@@ -47,10 +48,6 @@ typedef struct ColorEntry {
 
 
 
-typedef struct LightObj {
-    u8 data[0x40];
-} LightObj;
-
 
 #include "game/pad_state.h"
 
@@ -68,12 +65,12 @@ extern ColorEntry *car_color_lists[];
 extern void car_free_stock_array(void *);
 extern void car_draw(Car *, s8, Car *, s16, u8, f32);
 extern void light_load_spec(Vec3 *);
-extern void GXInitLightPos(LightObj *, f32, f32, f32);
-extern void GXInitLightDir(LightObj *, f32, f32, f32);
+extern void GXInitLightPos(GXLightObj *, f32, f32, f32);
+extern void GXInitLightDir(GXLightObj *, f32, f32, f32);
 extern void GXInitLightSpot(void *lt_obj, f32 cutoff, u32 spot_func);
-extern void GXInitLightColor(LightObj *, GXColor);
+extern void GXInitLightColor(GXLightObj *, GXColor);
 extern void GXInitLightDistAttn(void *lt_obj, f32 ref_dist, f32 ref_br, u32 dist_func);
-extern void light_load_obj(LightObj *, int);
+extern void light_load_obj(GXLightObj *, int);
 extern void car_load_array(void *, CarLoadEntry *, s8);
 
 void colchg_mode_main(void);
@@ -716,7 +713,7 @@ void colchg_load_disp(void *context) {
 /* fzgx:begin light_calc */
 void light_calc(void *context) {
     static const GXColor color = {0xFF, 0xFF, 0xFF, 0xFF};
-    LightObj light;
+    GXLightObj light;
     Vec3 dir;
 
     mathutil_mtxA_from_mtxB();
