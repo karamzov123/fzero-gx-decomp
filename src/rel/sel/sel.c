@@ -3058,7 +3058,7 @@ void sel_config_init(void) {
     desc->use_rob_arc = 1;
     desc->unread_one_word = 1;
     sels_init_machine_config((u8 *)desc, sel_main_event_manager, sel_draw_event_manager,
-                (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
+                sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                 &sel_disp_event);
     fade_frames = sel_fade_frames;
     sel_next_screen = (-1);
@@ -3546,8 +3546,8 @@ void sel_config_main(void) {
     if (!(gs->flags & 0x40000000) && race_select.mode == 0) {
         switch (sel_get_screen_step( &race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config( (SelMachineConfigParams *)(&(*((SelMachineConfigParams *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
-                                 (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
+            result = sels_update_machine_config( (SelMachineConfigParams *)&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+                                 sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                                  &sel_disp_event, 1);
             if (result == 1) {
                 race_select.setting_cursor = 8;
@@ -3621,8 +3621,8 @@ void sel_config_main(void) {
     } else if (!(gs->flags & 0x40000000) && race_select.mode == 3) {
         switch (sel_get_screen_step( &race_select, mode_current_submode)) {
         case 0:
-            result = sels_update_machine_config( (SelMachineConfigParams *)(&(*((SelMachineConfigParams *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
-                                 (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
+            result = sels_update_machine_config( (SelMachineConfigParams *)&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+                                 sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                                  &sel_disp_event, 1);
             if (result == 1) {
                 race_select.setting_cursor = 8;
@@ -3694,8 +3694,8 @@ void sel_config_main(void) {
             break;
         }
     } else {
-        result = sels_update_machine_config( (SelMachineConfigParams *)(&(*((SelMachineConfigParams *)&sel_machine_config))), sel_main_event_manager, sel_draw_event_manager,
-                             (*(s32 (*)[4])&sel_machine_config_rob_events), (*(u8 (*)[0x20])&sel_machine_config_partner_events),
+        result = sels_update_machine_config( (SelMachineConfigParams *)&sel_machine_config, sel_main_event_manager, sel_draw_event_manager,
+                             sel_machine_config_rob_events, (*(u8 (*)[0x20])&sel_machine_config_partner_events),
                              &sel_disp_event, 0);
         if (result == 1) {
             flags = gs->flags;

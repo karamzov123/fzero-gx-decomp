@@ -8898,10 +8898,10 @@ void memcard_make_file_comment(s32 file_type, char *comment) {
 
         strncpy(comment, memcard_slots[(s8)memcard_game_slot].game_comment, 0x20);
         OSTicksToCalendarTime(OSGetTime(), &ct);
-        year = ((CalDateView *)&ct)->year % 100;
+        year = ct.year % 100;
         sprintf((char *)buf, "%02d/%02d/%02d ",
-                year, ((CalDateView *)&ct)->mon + 1,
-                ((CalDateView *)&ct)->mday);
+                year, ct.mon + 1,
+                ct.mday);
         strncpy(comment, (const char *)buf, 8);
     }
 }

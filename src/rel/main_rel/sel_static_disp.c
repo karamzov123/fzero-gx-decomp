@@ -6429,7 +6429,7 @@ void sels_disp_menu_window(u32 x, u32 y, u32 full_width, u32 full_height, u32 fl
     packet.flags = flags;
     inner = 0.99f * width;
     packet.alpha = 0.64705884f * CLAMP(inner / 96.0f);
-    *(GXColor *)&packet.color = sels_menu_window_color;
+    packet.color = sels_menu_window_color;
     sprite_draw_nine_slice(&packet, MAXF(inner, 96.0f), MAXF(0.9f * ((s16)full_height * rate), 56.0f), 2.0f, 2.0f);
 
     packet = sprite_default_packet;

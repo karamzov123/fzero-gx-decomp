@@ -1928,7 +1928,7 @@ PhysBackgroundWork *state;
 s32 i;
 CourseObject *entry;
 s16 j;
-state = ((PhysBackground *)&current_background)->work;
+state = (PhysBackgroundWork *)current_background.work;
 if ((obj->flags & 0x2000000ULL) != 0) {
 switch (background_index_by_course[stage_get_course_id()]) {
 case 1:

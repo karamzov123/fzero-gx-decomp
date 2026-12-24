@@ -2064,7 +2064,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
             } else if (flags & 0x20000000) {
                 font_printf("MemCard%d\n", cell->id - 0x29);
             } else {
-                font_printf("%s\n", ((char *)car_get_name(cell->id, (s16)(*(u32 *)&main_language), buf)));
+                font_printf("%s\n", ((char *)car_get_name(cell->id, (s16)main_language, buf)));
             }
         }
     }
@@ -2090,7 +2090,7 @@ void sel_disp_car_name_grid(RaceSelect *select, f32 x, f32 y, f32 sx, f32 sy) {
         } else if (flags & 0x20000000) {
             font_printf("MemCard%d\n", cell->id - 0x29);
         } else {
-            font_printf("%s\n", ((char *)car_get_name(cell->id, (s16)(*(u32 *)&main_language), buf)));
+            font_printf("%s\n", ((char *)car_get_name(cell->id, (s16)main_language, buf)));
         }
     }
     font_set_color(white);
@@ -2634,7 +2634,7 @@ void sel_disp_car_map_cells(void) {
                     font_set_scale(0.4274509847164154f, 0.4274509847164154f);
                     font_set_pos(packet.x, packet.y);
                     font_set_z(99.0f);
-                    font_printf(sel_get_message(23, (*(u32 *)&main_language)));
+                    font_printf(sel_get_message(23, main_language));
                 }
             }
             if (cell->flags & 0x10000000) {
@@ -2710,7 +2710,7 @@ void sel_disp_car_map_cells_ac(void) {
                 }
                 font_set_pos(sel_car_map_offset.x + (f32)(sel_car_map_scale.x * (f32)(startX + col * spacing)), trans->y + (f32)(scale->y * (f32)(277 + row * 40)));
                 font_set_z(99.0f);
-                font_printf(sel_get_message(23, (s16)(*(u32 *)&main_language)));
+                font_printf(sel_get_message(23, (s16)main_language));
             } else if (entry->id == -1 || (entry->flags & 0x40000000)) {
                 continue;
             }
@@ -3379,7 +3379,7 @@ void SelComDisp(void *task, f32 overwritten_float) {
     text_scale = (1.25f);
     font_set_scale(text_scale, text_scale);
     font_set_pos((3.2e+02f), (2.4e+02f));
-    if ((s32)(*(u32 *)&main_language) == 5) {
+    if ((s32)main_language == 5) {
     x = (3.2e+02f);
     argument_or_result = 0;
     sprite_draw_text_in_frame(argument_or_result, "\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", x, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
@@ -3402,7 +3402,7 @@ void SelSinglecheckDisp(u32 overwritten_value, f32 overwritten_float) {
     text_scale = (1.25f);
     font_set_scale(text_scale, text_scale);
     font_set_pos((3.2e+02f), (2.4e+02f));
-    if ((s32)(*(u32 *)&main_language) == 5) {
+    if ((s32)main_language == 5) {
     x = (3.2e+02f);
     argument_or_result = 0;
     sprite_draw_text_in_frame((void *)argument_or_result, "\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", x, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
